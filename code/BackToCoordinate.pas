@@ -66249,7 +66249,7 @@ Group13.AddRoute(CoordinateInterpolator1692.AnyEvent('value_changed', True), Coo
 X3D0.AddChildren([Group13]);
 end;
 
-function CreateBackToCoordinate: TX3DRootNode;
+procedure InitBackToCoordinateGroup0;
 begin
   InitBackToCoordinatePart0;
   InitBackToCoordinatePart1;
@@ -66291,6 +66291,10 @@ begin
   InitBackToCoordinatePart37;
   InitBackToCoordinatePart38;
   InitBackToCoordinatePart39;
+end;
+
+procedure InitBackToCoordinateGroup1;
+begin
   InitBackToCoordinatePart40;
   InitBackToCoordinatePart41;
   InitBackToCoordinatePart42;
@@ -66331,6 +66335,10 @@ begin
   InitBackToCoordinatePart77;
   InitBackToCoordinatePart78;
   InitBackToCoordinatePart79;
+end;
+
+procedure InitBackToCoordinateGroup2;
+begin
   InitBackToCoordinatePart80;
   InitBackToCoordinatePart81;
   InitBackToCoordinatePart82;
@@ -66371,6 +66379,10 @@ begin
   InitBackToCoordinatePart117;
   InitBackToCoordinatePart118;
   InitBackToCoordinatePart119;
+end;
+
+procedure InitBackToCoordinateGroup3;
+begin
   InitBackToCoordinatePart120;
   InitBackToCoordinatePart121;
   InitBackToCoordinatePart122;
@@ -66411,6 +66423,10 @@ begin
   InitBackToCoordinatePart157;
   InitBackToCoordinatePart158;
   InitBackToCoordinatePart159;
+end;
+
+procedure InitBackToCoordinateGroup4;
+begin
   InitBackToCoordinatePart160;
   InitBackToCoordinatePart161;
   InitBackToCoordinatePart162;
@@ -66451,6 +66467,10 @@ begin
   InitBackToCoordinatePart197;
   InitBackToCoordinatePart198;
   InitBackToCoordinatePart199;
+end;
+
+procedure InitBackToCoordinateGroup5;
+begin
   InitBackToCoordinatePart200;
   InitBackToCoordinatePart201;
   InitBackToCoordinatePart202;
@@ -66491,6 +66511,10 @@ begin
   InitBackToCoordinatePart237;
   InitBackToCoordinatePart238;
   InitBackToCoordinatePart239;
+end;
+
+procedure InitBackToCoordinateGroup6;
+begin
   InitBackToCoordinatePart240;
   InitBackToCoordinatePart241;
   InitBackToCoordinatePart242;
@@ -66531,6 +66555,10 @@ begin
   InitBackToCoordinatePart277;
   InitBackToCoordinatePart278;
   InitBackToCoordinatePart279;
+end;
+
+procedure InitBackToCoordinateGroup7;
+begin
   InitBackToCoordinatePart280;
   InitBackToCoordinatePart281;
   InitBackToCoordinatePart282;
@@ -66571,6 +66599,10 @@ begin
   InitBackToCoordinatePart317;
   InitBackToCoordinatePart318;
   InitBackToCoordinatePart319;
+end;
+
+procedure InitBackToCoordinateGroup8;
+begin
   InitBackToCoordinatePart320;
   InitBackToCoordinatePart321;
   InitBackToCoordinatePart322;
@@ -66611,6 +66643,10 @@ begin
   InitBackToCoordinatePart357;
   InitBackToCoordinatePart358;
   InitBackToCoordinatePart359;
+end;
+
+procedure InitBackToCoordinateGroup9;
+begin
   InitBackToCoordinatePart360;
   InitBackToCoordinatePart361;
   InitBackToCoordinatePart362;
@@ -66651,6 +66687,10 @@ begin
   InitBackToCoordinatePart397;
   InitBackToCoordinatePart398;
   InitBackToCoordinatePart399;
+end;
+
+procedure InitBackToCoordinateGroup10;
+begin
   InitBackToCoordinatePart400;
   InitBackToCoordinatePart401;
   InitBackToCoordinatePart402;
@@ -66691,6 +66731,10 @@ begin
   InitBackToCoordinatePart437;
   InitBackToCoordinatePart438;
   InitBackToCoordinatePart439;
+end;
+
+procedure InitBackToCoordinateGroup11;
+begin
   InitBackToCoordinatePart440;
   InitBackToCoordinatePart441;
   InitBackToCoordinatePart442;
@@ -66731,6 +66775,10 @@ begin
   InitBackToCoordinatePart477;
   InitBackToCoordinatePart478;
   InitBackToCoordinatePart479;
+end;
+
+procedure InitBackToCoordinateGroup12;
+begin
   InitBackToCoordinatePart480;
   InitBackToCoordinatePart481;
   InitBackToCoordinatePart482;
@@ -66771,6 +66819,10 @@ begin
   InitBackToCoordinatePart517;
   InitBackToCoordinatePart518;
   InitBackToCoordinatePart519;
+end;
+
+procedure InitBackToCoordinateGroup13;
+begin
   InitBackToCoordinatePart520;
   InitBackToCoordinatePart521;
   InitBackToCoordinatePart522;
@@ -66811,6 +66863,10 @@ begin
   InitBackToCoordinatePart557;
   InitBackToCoordinatePart558;
   InitBackToCoordinatePart559;
+end;
+
+procedure InitBackToCoordinateGroup14;
+begin
   InitBackToCoordinatePart560;
   InitBackToCoordinatePart561;
   InitBackToCoordinatePart562;
@@ -66851,6 +66907,10 @@ begin
   InitBackToCoordinatePart597;
   InitBackToCoordinatePart598;
   InitBackToCoordinatePart599;
+end;
+
+procedure InitBackToCoordinateGroup15;
+begin
   InitBackToCoordinatePart600;
   InitBackToCoordinatePart601;
   InitBackToCoordinatePart602;
@@ -66891,6 +66951,10 @@ begin
   InitBackToCoordinatePart637;
   InitBackToCoordinatePart638;
   InitBackToCoordinatePart639;
+end;
+
+procedure InitBackToCoordinateGroup16;
+begin
   InitBackToCoordinatePart640;
   InitBackToCoordinatePart641;
   InitBackToCoordinatePart642;
@@ -66931,6 +66995,10 @@ begin
   InitBackToCoordinatePart677;
   InitBackToCoordinatePart678;
   InitBackToCoordinatePart679;
+end;
+
+procedure InitBackToCoordinateGroup17;
+begin
   InitBackToCoordinatePart680;
   InitBackToCoordinatePart681;
   InitBackToCoordinatePart682;
@@ -66971,6 +67039,10 @@ begin
   InitBackToCoordinatePart717;
   InitBackToCoordinatePart718;
   InitBackToCoordinatePart719;
+end;
+
+procedure InitBackToCoordinateGroup18;
+begin
   InitBackToCoordinatePart720;
   InitBackToCoordinatePart721;
   InitBackToCoordinatePart722;
@@ -67011,6 +67083,10 @@ begin
   InitBackToCoordinatePart757;
   InitBackToCoordinatePart758;
   InitBackToCoordinatePart759;
+end;
+
+procedure InitBackToCoordinateGroup19;
+begin
   InitBackToCoordinatePart760;
   InitBackToCoordinatePart761;
   InitBackToCoordinatePart762;
@@ -67051,6 +67127,10 @@ begin
   InitBackToCoordinatePart797;
   InitBackToCoordinatePart798;
   InitBackToCoordinatePart799;
+end;
+
+procedure InitBackToCoordinateGroup20;
+begin
   InitBackToCoordinatePart800;
   InitBackToCoordinatePart801;
   InitBackToCoordinatePart802;
@@ -67091,6 +67171,10 @@ begin
   InitBackToCoordinatePart837;
   InitBackToCoordinatePart838;
   InitBackToCoordinatePart839;
+end;
+
+procedure InitBackToCoordinateGroup21;
+begin
   InitBackToCoordinatePart840;
   InitBackToCoordinatePart841;
   InitBackToCoordinatePart842;
@@ -67131,6 +67215,10 @@ begin
   InitBackToCoordinatePart877;
   InitBackToCoordinatePart878;
   InitBackToCoordinatePart879;
+end;
+
+procedure InitBackToCoordinateGroup22;
+begin
   InitBackToCoordinatePart880;
   InitBackToCoordinatePart881;
   InitBackToCoordinatePart882;
@@ -67171,6 +67259,10 @@ begin
   InitBackToCoordinatePart917;
   InitBackToCoordinatePart918;
   InitBackToCoordinatePart919;
+end;
+
+procedure InitBackToCoordinateGroup23;
+begin
   InitBackToCoordinatePart920;
   InitBackToCoordinatePart921;
   InitBackToCoordinatePart922;
@@ -67211,6 +67303,10 @@ begin
   InitBackToCoordinatePart957;
   InitBackToCoordinatePart958;
   InitBackToCoordinatePart959;
+end;
+
+procedure InitBackToCoordinateGroup24;
+begin
   InitBackToCoordinatePart960;
   InitBackToCoordinatePart961;
   InitBackToCoordinatePart962;
@@ -67251,6 +67347,10 @@ begin
   InitBackToCoordinatePart997;
   InitBackToCoordinatePart998;
   InitBackToCoordinatePart999;
+end;
+
+procedure InitBackToCoordinateGroup25;
+begin
   InitBackToCoordinatePart1000;
   InitBackToCoordinatePart1001;
   InitBackToCoordinatePart1002;
@@ -67291,6 +67391,10 @@ begin
   InitBackToCoordinatePart1037;
   InitBackToCoordinatePart1038;
   InitBackToCoordinatePart1039;
+end;
+
+procedure InitBackToCoordinateGroup26;
+begin
   InitBackToCoordinatePart1040;
   InitBackToCoordinatePart1041;
   InitBackToCoordinatePart1042;
@@ -67331,6 +67435,10 @@ begin
   InitBackToCoordinatePart1077;
   InitBackToCoordinatePart1078;
   InitBackToCoordinatePart1079;
+end;
+
+procedure InitBackToCoordinateGroup27;
+begin
   InitBackToCoordinatePart1080;
   InitBackToCoordinatePart1081;
   InitBackToCoordinatePart1082;
@@ -67371,6 +67479,10 @@ begin
   InitBackToCoordinatePart1117;
   InitBackToCoordinatePart1118;
   InitBackToCoordinatePart1119;
+end;
+
+procedure InitBackToCoordinateGroup28;
+begin
   InitBackToCoordinatePart1120;
   InitBackToCoordinatePart1121;
   InitBackToCoordinatePart1122;
@@ -67411,6 +67523,10 @@ begin
   InitBackToCoordinatePart1157;
   InitBackToCoordinatePart1158;
   InitBackToCoordinatePart1159;
+end;
+
+procedure InitBackToCoordinateGroup29;
+begin
   InitBackToCoordinatePart1160;
   InitBackToCoordinatePart1161;
   InitBackToCoordinatePart1162;
@@ -67451,6 +67567,10 @@ begin
   InitBackToCoordinatePart1197;
   InitBackToCoordinatePart1198;
   InitBackToCoordinatePart1199;
+end;
+
+procedure InitBackToCoordinateGroup30;
+begin
   InitBackToCoordinatePart1200;
   InitBackToCoordinatePart1201;
   InitBackToCoordinatePart1202;
@@ -67491,6 +67611,10 @@ begin
   InitBackToCoordinatePart1237;
   InitBackToCoordinatePart1238;
   InitBackToCoordinatePart1239;
+end;
+
+procedure InitBackToCoordinateGroup31;
+begin
   InitBackToCoordinatePart1240;
   InitBackToCoordinatePart1241;
   InitBackToCoordinatePart1242;
@@ -67531,6 +67655,10 @@ begin
   InitBackToCoordinatePart1277;
   InitBackToCoordinatePart1278;
   InitBackToCoordinatePart1279;
+end;
+
+procedure InitBackToCoordinateGroup32;
+begin
   InitBackToCoordinatePart1280;
   InitBackToCoordinatePart1281;
   InitBackToCoordinatePart1282;
@@ -67571,6 +67699,10 @@ begin
   InitBackToCoordinatePart1317;
   InitBackToCoordinatePart1318;
   InitBackToCoordinatePart1319;
+end;
+
+procedure InitBackToCoordinateGroup33;
+begin
   InitBackToCoordinatePart1320;
   InitBackToCoordinatePart1321;
   InitBackToCoordinatePart1322;
@@ -67611,6 +67743,10 @@ begin
   InitBackToCoordinatePart1357;
   InitBackToCoordinatePart1358;
   InitBackToCoordinatePart1359;
+end;
+
+procedure InitBackToCoordinateGroup34;
+begin
   InitBackToCoordinatePart1360;
   InitBackToCoordinatePart1361;
   InitBackToCoordinatePart1362;
@@ -67651,6 +67787,10 @@ begin
   InitBackToCoordinatePart1397;
   InitBackToCoordinatePart1398;
   InitBackToCoordinatePart1399;
+end;
+
+procedure InitBackToCoordinateGroup35;
+begin
   InitBackToCoordinatePart1400;
   InitBackToCoordinatePart1401;
   InitBackToCoordinatePart1402;
@@ -67691,6 +67831,10 @@ begin
   InitBackToCoordinatePart1437;
   InitBackToCoordinatePart1438;
   InitBackToCoordinatePart1439;
+end;
+
+procedure InitBackToCoordinateGroup36;
+begin
   InitBackToCoordinatePart1440;
   InitBackToCoordinatePart1441;
   InitBackToCoordinatePart1442;
@@ -67717,6 +67861,47 @@ begin
   InitBackToCoordinatePart1463;
   InitBackToCoordinatePart1464;
   InitBackToCoordinatePart1465;
+end;
+
+function CreateBackToCoordinate: TX3DRootNode;
+begin
+  InitBackToCoordinateGroup0;
+  InitBackToCoordinateGroup1;
+  InitBackToCoordinateGroup2;
+  InitBackToCoordinateGroup3;
+  InitBackToCoordinateGroup4;
+  InitBackToCoordinateGroup5;
+  InitBackToCoordinateGroup6;
+  InitBackToCoordinateGroup7;
+  InitBackToCoordinateGroup8;
+  InitBackToCoordinateGroup9;
+  InitBackToCoordinateGroup10;
+  InitBackToCoordinateGroup11;
+  InitBackToCoordinateGroup12;
+  InitBackToCoordinateGroup13;
+  InitBackToCoordinateGroup14;
+  InitBackToCoordinateGroup15;
+  InitBackToCoordinateGroup16;
+  InitBackToCoordinateGroup17;
+  InitBackToCoordinateGroup18;
+  InitBackToCoordinateGroup19;
+  InitBackToCoordinateGroup20;
+  InitBackToCoordinateGroup21;
+  InitBackToCoordinateGroup22;
+  InitBackToCoordinateGroup23;
+  InitBackToCoordinateGroup24;
+  InitBackToCoordinateGroup25;
+  InitBackToCoordinateGroup26;
+  InitBackToCoordinateGroup27;
+  InitBackToCoordinateGroup28;
+  InitBackToCoordinateGroup29;
+  InitBackToCoordinateGroup30;
+  InitBackToCoordinateGroup31;
+  InitBackToCoordinateGroup32;
+  InitBackToCoordinateGroup33;
+  InitBackToCoordinateGroup34;
+  InitBackToCoordinateGroup35;
+  InitBackToCoordinateGroup36;
   Result := X3D0;
 end;
 

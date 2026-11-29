@@ -4643,7 +4643,7 @@ Group5.FdChildren.Add(Transform239);
 X3D0.AddChildren([Group5]);
 end;
 
-function CreateJoeDemo5JoeSkin5_Final: TX3DRootNode;
+procedure InitJoeDemo5JoeSkin5_FinalGroup0;
 begin
   InitJoeDemo5JoeSkin5_FinalPart0;
   InitJoeDemo5JoeSkin5_FinalPart1;
@@ -4685,6 +4685,10 @@ begin
   InitJoeDemo5JoeSkin5_FinalPart37;
   InitJoeDemo5JoeSkin5_FinalPart38;
   InitJoeDemo5JoeSkin5_FinalPart39;
+end;
+
+procedure InitJoeDemo5JoeSkin5_FinalGroup1;
+begin
   InitJoeDemo5JoeSkin5_FinalPart40;
   InitJoeDemo5JoeSkin5_FinalPart41;
   InitJoeDemo5JoeSkin5_FinalPart42;
@@ -4725,6 +4729,10 @@ begin
   InitJoeDemo5JoeSkin5_FinalPart77;
   InitJoeDemo5JoeSkin5_FinalPart78;
   InitJoeDemo5JoeSkin5_FinalPart79;
+end;
+
+procedure InitJoeDemo5JoeSkin5_FinalGroup2;
+begin
   InitJoeDemo5JoeSkin5_FinalPart80;
   InitJoeDemo5JoeSkin5_FinalPart81;
   InitJoeDemo5JoeSkin5_FinalPart82;
@@ -4747,6 +4755,13 @@ begin
   InitJoeDemo5JoeSkin5_FinalPart99;
   InitJoeDemo5JoeSkin5_FinalPart100;
   InitJoeDemo5JoeSkin5_FinalPart101;
+end;
+
+function CreateJoeDemo5JoeSkin5_Final: TX3DRootNode;
+begin
+  InitJoeDemo5JoeSkin5_FinalGroup0;
+  InitJoeDemo5JoeSkin5_FinalGroup1;
+  InitJoeDemo5JoeSkin5_FinalGroup2;
   Result := X3D0;
 end;
 

@@ -5902,7 +5902,7 @@ Group11.FdChildren.Add(HAnimHumanoid43);
 X3D0.AddChildren([Group11]);
 end;
 
-function CreateHumanoid4NoSegSite: TX3DRootNode;
+procedure InitHumanoid4NoSegSiteGroup0;
 begin
   InitHumanoid4NoSegSitePart0;
   InitHumanoid4NoSegSitePart1;
@@ -5944,6 +5944,10 @@ begin
   InitHumanoid4NoSegSitePart37;
   InitHumanoid4NoSegSitePart38;
   InitHumanoid4NoSegSitePart39;
+end;
+
+procedure InitHumanoid4NoSegSiteGroup1;
+begin
   InitHumanoid4NoSegSitePart40;
   InitHumanoid4NoSegSitePart41;
   InitHumanoid4NoSegSitePart42;
@@ -5984,6 +5988,10 @@ begin
   InitHumanoid4NoSegSitePart77;
   InitHumanoid4NoSegSitePart78;
   InitHumanoid4NoSegSitePart79;
+end;
+
+procedure InitHumanoid4NoSegSiteGroup2;
+begin
   InitHumanoid4NoSegSitePart80;
   InitHumanoid4NoSegSitePart81;
   InitHumanoid4NoSegSitePart82;
@@ -6024,6 +6032,10 @@ begin
   InitHumanoid4NoSegSitePart117;
   InitHumanoid4NoSegSitePart118;
   InitHumanoid4NoSegSitePart119;
+end;
+
+procedure InitHumanoid4NoSegSiteGroup3;
+begin
   InitHumanoid4NoSegSitePart120;
   InitHumanoid4NoSegSitePart121;
   InitHumanoid4NoSegSitePart122;
@@ -6034,6 +6046,14 @@ begin
   InitHumanoid4NoSegSitePart127;
   InitHumanoid4NoSegSitePart128;
   InitHumanoid4NoSegSitePart129;
+end;
+
+function CreateHumanoid4NoSegSite: TX3DRootNode;
+begin
+  InitHumanoid4NoSegSiteGroup0;
+  InitHumanoid4NoSegSiteGroup1;
+  InitHumanoid4NoSegSiteGroup2;
+  InitHumanoid4NoSegSiteGroup3;
   Result := X3D0;
 end;
 

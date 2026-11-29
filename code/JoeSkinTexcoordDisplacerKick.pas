@@ -6259,7 +6259,7 @@ Group22.FdChildren.Add(Group555);
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJoeSkinTexcoordDisplacerKick: TX3DRootNode;
+procedure InitJoeSkinTexcoordDisplacerKickGroup0;
 begin
   InitJoeSkinTexcoordDisplacerKickPart0;
   InitJoeSkinTexcoordDisplacerKickPart1;
@@ -6301,6 +6301,10 @@ begin
   InitJoeSkinTexcoordDisplacerKickPart37;
   InitJoeSkinTexcoordDisplacerKickPart38;
   InitJoeSkinTexcoordDisplacerKickPart39;
+end;
+
+procedure InitJoeSkinTexcoordDisplacerKickGroup1;
+begin
   InitJoeSkinTexcoordDisplacerKickPart40;
   InitJoeSkinTexcoordDisplacerKickPart41;
   InitJoeSkinTexcoordDisplacerKickPart42;
@@ -6341,6 +6345,10 @@ begin
   InitJoeSkinTexcoordDisplacerKickPart77;
   InitJoeSkinTexcoordDisplacerKickPart78;
   InitJoeSkinTexcoordDisplacerKickPart79;
+end;
+
+procedure InitJoeSkinTexcoordDisplacerKickGroup2;
+begin
   InitJoeSkinTexcoordDisplacerKickPart80;
   InitJoeSkinTexcoordDisplacerKickPart81;
   InitJoeSkinTexcoordDisplacerKickPart82;
@@ -6381,6 +6389,10 @@ begin
   InitJoeSkinTexcoordDisplacerKickPart117;
   InitJoeSkinTexcoordDisplacerKickPart118;
   InitJoeSkinTexcoordDisplacerKickPart119;
+end;
+
+procedure InitJoeSkinTexcoordDisplacerKickGroup3;
+begin
   InitJoeSkinTexcoordDisplacerKickPart120;
   InitJoeSkinTexcoordDisplacerKickPart121;
   InitJoeSkinTexcoordDisplacerKickPart122;
@@ -6398,6 +6410,14 @@ begin
   InitJoeSkinTexcoordDisplacerKickPart134;
   InitJoeSkinTexcoordDisplacerKickPart135;
   InitJoeSkinTexcoordDisplacerKickPart136;
+end;
+
+function CreateJoeSkinTexcoordDisplacerKick: TX3DRootNode;
+begin
+  InitJoeSkinTexcoordDisplacerKickGroup0;
+  InitJoeSkinTexcoordDisplacerKickGroup1;
+  InitJoeSkinTexcoordDisplacerKickGroup2;
+  InitJoeSkinTexcoordDisplacerKickGroup3;
   Result := X3D0;
 end;
 

@@ -47993,7 +47993,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinCheekPuffer: TX3DRootNode;
+procedure InitJinCheekPufferGroup0;
 begin
   InitJinCheekPufferPart0;
   InitJinCheekPufferPart1;
@@ -48035,6 +48035,10 @@ begin
   InitJinCheekPufferPart37;
   InitJinCheekPufferPart38;
   InitJinCheekPufferPart39;
+end;
+
+procedure InitJinCheekPufferGroup1;
+begin
   InitJinCheekPufferPart40;
   InitJinCheekPufferPart41;
   InitJinCheekPufferPart42;
@@ -48075,6 +48079,10 @@ begin
   InitJinCheekPufferPart77;
   InitJinCheekPufferPart78;
   InitJinCheekPufferPart79;
+end;
+
+procedure InitJinCheekPufferGroup2;
+begin
   InitJinCheekPufferPart80;
   InitJinCheekPufferPart81;
   InitJinCheekPufferPart82;
@@ -48115,6 +48123,10 @@ begin
   InitJinCheekPufferPart117;
   InitJinCheekPufferPart118;
   InitJinCheekPufferPart119;
+end;
+
+procedure InitJinCheekPufferGroup3;
+begin
   InitJinCheekPufferPart120;
   InitJinCheekPufferPart121;
   InitJinCheekPufferPart122;
@@ -48155,6 +48167,10 @@ begin
   InitJinCheekPufferPart157;
   InitJinCheekPufferPart158;
   InitJinCheekPufferPart159;
+end;
+
+procedure InitJinCheekPufferGroup4;
+begin
   InitJinCheekPufferPart160;
   InitJinCheekPufferPart161;
   InitJinCheekPufferPart162;
@@ -48195,6 +48211,10 @@ begin
   InitJinCheekPufferPart197;
   InitJinCheekPufferPart198;
   InitJinCheekPufferPart199;
+end;
+
+procedure InitJinCheekPufferGroup5;
+begin
   InitJinCheekPufferPart200;
   InitJinCheekPufferPart201;
   InitJinCheekPufferPart202;
@@ -48235,6 +48255,10 @@ begin
   InitJinCheekPufferPart237;
   InitJinCheekPufferPart238;
   InitJinCheekPufferPart239;
+end;
+
+procedure InitJinCheekPufferGroup6;
+begin
   InitJinCheekPufferPart240;
   InitJinCheekPufferPart241;
   InitJinCheekPufferPart242;
@@ -48275,6 +48299,10 @@ begin
   InitJinCheekPufferPart277;
   InitJinCheekPufferPart278;
   InitJinCheekPufferPart279;
+end;
+
+procedure InitJinCheekPufferGroup7;
+begin
   InitJinCheekPufferPart280;
   InitJinCheekPufferPart281;
   InitJinCheekPufferPart282;
@@ -48315,6 +48343,10 @@ begin
   InitJinCheekPufferPart317;
   InitJinCheekPufferPart318;
   InitJinCheekPufferPart319;
+end;
+
+procedure InitJinCheekPufferGroup8;
+begin
   InitJinCheekPufferPart320;
   InitJinCheekPufferPart321;
   InitJinCheekPufferPart322;
@@ -48355,6 +48387,10 @@ begin
   InitJinCheekPufferPart357;
   InitJinCheekPufferPart358;
   InitJinCheekPufferPart359;
+end;
+
+procedure InitJinCheekPufferGroup9;
+begin
   InitJinCheekPufferPart360;
   InitJinCheekPufferPart361;
   InitJinCheekPufferPart362;
@@ -48395,6 +48431,10 @@ begin
   InitJinCheekPufferPart397;
   InitJinCheekPufferPart398;
   InitJinCheekPufferPart399;
+end;
+
+procedure InitJinCheekPufferGroup10;
+begin
   InitJinCheekPufferPart400;
   InitJinCheekPufferPart401;
   InitJinCheekPufferPart402;
@@ -48435,6 +48475,10 @@ begin
   InitJinCheekPufferPart437;
   InitJinCheekPufferPart438;
   InitJinCheekPufferPart439;
+end;
+
+procedure InitJinCheekPufferGroup11;
+begin
   InitJinCheekPufferPart440;
   InitJinCheekPufferPart441;
   InitJinCheekPufferPart442;
@@ -48475,6 +48519,10 @@ begin
   InitJinCheekPufferPart477;
   InitJinCheekPufferPart478;
   InitJinCheekPufferPart479;
+end;
+
+procedure InitJinCheekPufferGroup12;
+begin
   InitJinCheekPufferPart480;
   InitJinCheekPufferPart481;
   InitJinCheekPufferPart482;
@@ -48515,6 +48563,10 @@ begin
   InitJinCheekPufferPart517;
   InitJinCheekPufferPart518;
   InitJinCheekPufferPart519;
+end;
+
+procedure InitJinCheekPufferGroup13;
+begin
   InitJinCheekPufferPart520;
   InitJinCheekPufferPart521;
   InitJinCheekPufferPart522;
@@ -48555,6 +48607,10 @@ begin
   InitJinCheekPufferPart557;
   InitJinCheekPufferPart558;
   InitJinCheekPufferPart559;
+end;
+
+procedure InitJinCheekPufferGroup14;
+begin
   InitJinCheekPufferPart560;
   InitJinCheekPufferPart561;
   InitJinCheekPufferPart562;
@@ -48595,6 +48651,10 @@ begin
   InitJinCheekPufferPart597;
   InitJinCheekPufferPart598;
   InitJinCheekPufferPart599;
+end;
+
+procedure InitJinCheekPufferGroup15;
+begin
   InitJinCheekPufferPart600;
   InitJinCheekPufferPart601;
   InitJinCheekPufferPart602;
@@ -48635,6 +48695,10 @@ begin
   InitJinCheekPufferPart637;
   InitJinCheekPufferPart638;
   InitJinCheekPufferPart639;
+end;
+
+procedure InitJinCheekPufferGroup16;
+begin
   InitJinCheekPufferPart640;
   InitJinCheekPufferPart641;
   InitJinCheekPufferPart642;
@@ -48675,6 +48739,10 @@ begin
   InitJinCheekPufferPart677;
   InitJinCheekPufferPart678;
   InitJinCheekPufferPart679;
+end;
+
+procedure InitJinCheekPufferGroup17;
+begin
   InitJinCheekPufferPart680;
   InitJinCheekPufferPart681;
   InitJinCheekPufferPart682;
@@ -48715,6 +48783,10 @@ begin
   InitJinCheekPufferPart717;
   InitJinCheekPufferPart718;
   InitJinCheekPufferPart719;
+end;
+
+procedure InitJinCheekPufferGroup18;
+begin
   InitJinCheekPufferPart720;
   InitJinCheekPufferPart721;
   InitJinCheekPufferPart722;
@@ -48755,6 +48827,10 @@ begin
   InitJinCheekPufferPart757;
   InitJinCheekPufferPart758;
   InitJinCheekPufferPart759;
+end;
+
+procedure InitJinCheekPufferGroup19;
+begin
   InitJinCheekPufferPart760;
   InitJinCheekPufferPart761;
   InitJinCheekPufferPart762;
@@ -48795,6 +48871,10 @@ begin
   InitJinCheekPufferPart797;
   InitJinCheekPufferPart798;
   InitJinCheekPufferPart799;
+end;
+
+procedure InitJinCheekPufferGroup20;
+begin
   InitJinCheekPufferPart800;
   InitJinCheekPufferPart801;
   InitJinCheekPufferPart802;
@@ -48835,6 +48915,10 @@ begin
   InitJinCheekPufferPart837;
   InitJinCheekPufferPart838;
   InitJinCheekPufferPart839;
+end;
+
+procedure InitJinCheekPufferGroup21;
+begin
   InitJinCheekPufferPart840;
   InitJinCheekPufferPart841;
   InitJinCheekPufferPart842;
@@ -48875,6 +48959,10 @@ begin
   InitJinCheekPufferPart877;
   InitJinCheekPufferPart878;
   InitJinCheekPufferPart879;
+end;
+
+procedure InitJinCheekPufferGroup22;
+begin
   InitJinCheekPufferPart880;
   InitJinCheekPufferPart881;
   InitJinCheekPufferPart882;
@@ -48915,6 +49003,10 @@ begin
   InitJinCheekPufferPart917;
   InitJinCheekPufferPart918;
   InitJinCheekPufferPart919;
+end;
+
+procedure InitJinCheekPufferGroup23;
+begin
   InitJinCheekPufferPart920;
   InitJinCheekPufferPart921;
   InitJinCheekPufferPart922;
@@ -48955,6 +49047,10 @@ begin
   InitJinCheekPufferPart957;
   InitJinCheekPufferPart958;
   InitJinCheekPufferPart959;
+end;
+
+procedure InitJinCheekPufferGroup24;
+begin
   InitJinCheekPufferPart960;
   InitJinCheekPufferPart961;
   InitJinCheekPufferPart962;
@@ -48995,6 +49091,10 @@ begin
   InitJinCheekPufferPart997;
   InitJinCheekPufferPart998;
   InitJinCheekPufferPart999;
+end;
+
+procedure InitJinCheekPufferGroup25;
+begin
   InitJinCheekPufferPart1000;
   InitJinCheekPufferPart1001;
   InitJinCheekPufferPart1002;
@@ -49035,6 +49135,10 @@ begin
   InitJinCheekPufferPart1037;
   InitJinCheekPufferPart1038;
   InitJinCheekPufferPart1039;
+end;
+
+procedure InitJinCheekPufferGroup26;
+begin
   InitJinCheekPufferPart1040;
   InitJinCheekPufferPart1041;
   InitJinCheekPufferPart1042;
@@ -49075,10 +49179,46 @@ begin
   InitJinCheekPufferPart1077;
   InitJinCheekPufferPart1078;
   InitJinCheekPufferPart1079;
+end;
+
+procedure InitJinCheekPufferGroup27;
+begin
   InitJinCheekPufferPart1080;
   InitJinCheekPufferPart1081;
   InitJinCheekPufferPart1082;
   InitJinCheekPufferPart1083;
+end;
+
+function CreateJinCheekPuffer: TX3DRootNode;
+begin
+  InitJinCheekPufferGroup0;
+  InitJinCheekPufferGroup1;
+  InitJinCheekPufferGroup2;
+  InitJinCheekPufferGroup3;
+  InitJinCheekPufferGroup4;
+  InitJinCheekPufferGroup5;
+  InitJinCheekPufferGroup6;
+  InitJinCheekPufferGroup7;
+  InitJinCheekPufferGroup8;
+  InitJinCheekPufferGroup9;
+  InitJinCheekPufferGroup10;
+  InitJinCheekPufferGroup11;
+  InitJinCheekPufferGroup12;
+  InitJinCheekPufferGroup13;
+  InitJinCheekPufferGroup14;
+  InitJinCheekPufferGroup15;
+  InitJinCheekPufferGroup16;
+  InitJinCheekPufferGroup17;
+  InitJinCheekPufferGroup18;
+  InitJinCheekPufferGroup19;
+  InitJinCheekPufferGroup20;
+  InitJinCheekPufferGroup21;
+  InitJinCheekPufferGroup22;
+  InitJinCheekPufferGroup23;
+  InitJinCheekPufferGroup24;
+  InitJinCheekPufferGroup25;
+  InitJinCheekPufferGroup26;
+  InitJinCheekPufferGroup27;
   Result := X3D0;
 end;
 

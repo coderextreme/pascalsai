@@ -7612,7 +7612,7 @@ Group15.FdChildren.Add(GeoLOD17);
 X3D0.AddChildren([Group15]);
 end;
 
-function CreateSquawLOD023: TX3DRootNode;
+procedure InitSquawLOD023Group0;
 begin
   InitSquawLOD023Part0;
   InitSquawLOD023Part1;
@@ -7654,6 +7654,10 @@ begin
   InitSquawLOD023Part37;
   InitSquawLOD023Part38;
   InitSquawLOD023Part39;
+end;
+
+procedure InitSquawLOD023Group1;
+begin
   InitSquawLOD023Part40;
   InitSquawLOD023Part41;
   InitSquawLOD023Part42;
@@ -7694,6 +7698,10 @@ begin
   InitSquawLOD023Part77;
   InitSquawLOD023Part78;
   InitSquawLOD023Part79;
+end;
+
+procedure InitSquawLOD023Group2;
+begin
   InitSquawLOD023Part80;
   InitSquawLOD023Part81;
   InitSquawLOD023Part82;
@@ -7734,6 +7742,10 @@ begin
   InitSquawLOD023Part117;
   InitSquawLOD023Part118;
   InitSquawLOD023Part119;
+end;
+
+procedure InitSquawLOD023Group3;
+begin
   InitSquawLOD023Part120;
   InitSquawLOD023Part121;
   InitSquawLOD023Part122;
@@ -7774,6 +7786,10 @@ begin
   InitSquawLOD023Part157;
   InitSquawLOD023Part158;
   InitSquawLOD023Part159;
+end;
+
+procedure InitSquawLOD023Group4;
+begin
   InitSquawLOD023Part160;
   InitSquawLOD023Part161;
   InitSquawLOD023Part162;
@@ -7787,6 +7803,15 @@ begin
   InitSquawLOD023Part170;
   InitSquawLOD023Part171;
   InitSquawLOD023Part172;
+end;
+
+function CreateSquawLOD023: TX3DRootNode;
+begin
+  InitSquawLOD023Group0;
+  InitSquawLOD023Group1;
+  InitSquawLOD023Group2;
+  InitSquawLOD023Group3;
+  InitSquawLOD023Group4;
   Result := X3D0;
 end;
 

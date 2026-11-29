@@ -47959,7 +47959,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinLidDroop: TX3DRootNode;
+procedure InitJinLidDroopGroup0;
 begin
   InitJinLidDroopPart0;
   InitJinLidDroopPart1;
@@ -48001,6 +48001,10 @@ begin
   InitJinLidDroopPart37;
   InitJinLidDroopPart38;
   InitJinLidDroopPart39;
+end;
+
+procedure InitJinLidDroopGroup1;
+begin
   InitJinLidDroopPart40;
   InitJinLidDroopPart41;
   InitJinLidDroopPart42;
@@ -48041,6 +48045,10 @@ begin
   InitJinLidDroopPart77;
   InitJinLidDroopPart78;
   InitJinLidDroopPart79;
+end;
+
+procedure InitJinLidDroopGroup2;
+begin
   InitJinLidDroopPart80;
   InitJinLidDroopPart81;
   InitJinLidDroopPart82;
@@ -48081,6 +48089,10 @@ begin
   InitJinLidDroopPart117;
   InitJinLidDroopPart118;
   InitJinLidDroopPart119;
+end;
+
+procedure InitJinLidDroopGroup3;
+begin
   InitJinLidDroopPart120;
   InitJinLidDroopPart121;
   InitJinLidDroopPart122;
@@ -48121,6 +48133,10 @@ begin
   InitJinLidDroopPart157;
   InitJinLidDroopPart158;
   InitJinLidDroopPart159;
+end;
+
+procedure InitJinLidDroopGroup4;
+begin
   InitJinLidDroopPart160;
   InitJinLidDroopPart161;
   InitJinLidDroopPart162;
@@ -48161,6 +48177,10 @@ begin
   InitJinLidDroopPart197;
   InitJinLidDroopPart198;
   InitJinLidDroopPart199;
+end;
+
+procedure InitJinLidDroopGroup5;
+begin
   InitJinLidDroopPart200;
   InitJinLidDroopPart201;
   InitJinLidDroopPart202;
@@ -48201,6 +48221,10 @@ begin
   InitJinLidDroopPart237;
   InitJinLidDroopPart238;
   InitJinLidDroopPart239;
+end;
+
+procedure InitJinLidDroopGroup6;
+begin
   InitJinLidDroopPart240;
   InitJinLidDroopPart241;
   InitJinLidDroopPart242;
@@ -48241,6 +48265,10 @@ begin
   InitJinLidDroopPart277;
   InitJinLidDroopPart278;
   InitJinLidDroopPart279;
+end;
+
+procedure InitJinLidDroopGroup7;
+begin
   InitJinLidDroopPart280;
   InitJinLidDroopPart281;
   InitJinLidDroopPart282;
@@ -48281,6 +48309,10 @@ begin
   InitJinLidDroopPart317;
   InitJinLidDroopPart318;
   InitJinLidDroopPart319;
+end;
+
+procedure InitJinLidDroopGroup8;
+begin
   InitJinLidDroopPart320;
   InitJinLidDroopPart321;
   InitJinLidDroopPart322;
@@ -48321,6 +48353,10 @@ begin
   InitJinLidDroopPart357;
   InitJinLidDroopPart358;
   InitJinLidDroopPart359;
+end;
+
+procedure InitJinLidDroopGroup9;
+begin
   InitJinLidDroopPart360;
   InitJinLidDroopPart361;
   InitJinLidDroopPart362;
@@ -48361,6 +48397,10 @@ begin
   InitJinLidDroopPart397;
   InitJinLidDroopPart398;
   InitJinLidDroopPart399;
+end;
+
+procedure InitJinLidDroopGroup10;
+begin
   InitJinLidDroopPart400;
   InitJinLidDroopPart401;
   InitJinLidDroopPart402;
@@ -48401,6 +48441,10 @@ begin
   InitJinLidDroopPart437;
   InitJinLidDroopPart438;
   InitJinLidDroopPart439;
+end;
+
+procedure InitJinLidDroopGroup11;
+begin
   InitJinLidDroopPart440;
   InitJinLidDroopPart441;
   InitJinLidDroopPart442;
@@ -48441,6 +48485,10 @@ begin
   InitJinLidDroopPart477;
   InitJinLidDroopPart478;
   InitJinLidDroopPart479;
+end;
+
+procedure InitJinLidDroopGroup12;
+begin
   InitJinLidDroopPart480;
   InitJinLidDroopPart481;
   InitJinLidDroopPart482;
@@ -48481,6 +48529,10 @@ begin
   InitJinLidDroopPart517;
   InitJinLidDroopPart518;
   InitJinLidDroopPart519;
+end;
+
+procedure InitJinLidDroopGroup13;
+begin
   InitJinLidDroopPart520;
   InitJinLidDroopPart521;
   InitJinLidDroopPart522;
@@ -48521,6 +48573,10 @@ begin
   InitJinLidDroopPart557;
   InitJinLidDroopPart558;
   InitJinLidDroopPart559;
+end;
+
+procedure InitJinLidDroopGroup14;
+begin
   InitJinLidDroopPart560;
   InitJinLidDroopPart561;
   InitJinLidDroopPart562;
@@ -48561,6 +48617,10 @@ begin
   InitJinLidDroopPart597;
   InitJinLidDroopPart598;
   InitJinLidDroopPart599;
+end;
+
+procedure InitJinLidDroopGroup15;
+begin
   InitJinLidDroopPart600;
   InitJinLidDroopPart601;
   InitJinLidDroopPart602;
@@ -48601,6 +48661,10 @@ begin
   InitJinLidDroopPart637;
   InitJinLidDroopPart638;
   InitJinLidDroopPart639;
+end;
+
+procedure InitJinLidDroopGroup16;
+begin
   InitJinLidDroopPart640;
   InitJinLidDroopPart641;
   InitJinLidDroopPart642;
@@ -48641,6 +48705,10 @@ begin
   InitJinLidDroopPart677;
   InitJinLidDroopPart678;
   InitJinLidDroopPart679;
+end;
+
+procedure InitJinLidDroopGroup17;
+begin
   InitJinLidDroopPart680;
   InitJinLidDroopPart681;
   InitJinLidDroopPart682;
@@ -48681,6 +48749,10 @@ begin
   InitJinLidDroopPart717;
   InitJinLidDroopPart718;
   InitJinLidDroopPart719;
+end;
+
+procedure InitJinLidDroopGroup18;
+begin
   InitJinLidDroopPart720;
   InitJinLidDroopPart721;
   InitJinLidDroopPart722;
@@ -48721,6 +48793,10 @@ begin
   InitJinLidDroopPart757;
   InitJinLidDroopPart758;
   InitJinLidDroopPart759;
+end;
+
+procedure InitJinLidDroopGroup19;
+begin
   InitJinLidDroopPart760;
   InitJinLidDroopPart761;
   InitJinLidDroopPart762;
@@ -48761,6 +48837,10 @@ begin
   InitJinLidDroopPart797;
   InitJinLidDroopPart798;
   InitJinLidDroopPart799;
+end;
+
+procedure InitJinLidDroopGroup20;
+begin
   InitJinLidDroopPart800;
   InitJinLidDroopPart801;
   InitJinLidDroopPart802;
@@ -48801,6 +48881,10 @@ begin
   InitJinLidDroopPart837;
   InitJinLidDroopPart838;
   InitJinLidDroopPart839;
+end;
+
+procedure InitJinLidDroopGroup21;
+begin
   InitJinLidDroopPart840;
   InitJinLidDroopPart841;
   InitJinLidDroopPart842;
@@ -48841,6 +48925,10 @@ begin
   InitJinLidDroopPart877;
   InitJinLidDroopPart878;
   InitJinLidDroopPart879;
+end;
+
+procedure InitJinLidDroopGroup22;
+begin
   InitJinLidDroopPart880;
   InitJinLidDroopPart881;
   InitJinLidDroopPart882;
@@ -48881,6 +48969,10 @@ begin
   InitJinLidDroopPart917;
   InitJinLidDroopPart918;
   InitJinLidDroopPart919;
+end;
+
+procedure InitJinLidDroopGroup23;
+begin
   InitJinLidDroopPart920;
   InitJinLidDroopPart921;
   InitJinLidDroopPart922;
@@ -48921,6 +49013,10 @@ begin
   InitJinLidDroopPart957;
   InitJinLidDroopPart958;
   InitJinLidDroopPart959;
+end;
+
+procedure InitJinLidDroopGroup24;
+begin
   InitJinLidDroopPart960;
   InitJinLidDroopPart961;
   InitJinLidDroopPart962;
@@ -48961,6 +49057,10 @@ begin
   InitJinLidDroopPart997;
   InitJinLidDroopPart998;
   InitJinLidDroopPart999;
+end;
+
+procedure InitJinLidDroopGroup25;
+begin
   InitJinLidDroopPart1000;
   InitJinLidDroopPart1001;
   InitJinLidDroopPart1002;
@@ -49001,6 +49101,10 @@ begin
   InitJinLidDroopPart1037;
   InitJinLidDroopPart1038;
   InitJinLidDroopPart1039;
+end;
+
+procedure InitJinLidDroopGroup26;
+begin
   InitJinLidDroopPart1040;
   InitJinLidDroopPart1041;
   InitJinLidDroopPart1042;
@@ -49041,9 +49145,45 @@ begin
   InitJinLidDroopPart1077;
   InitJinLidDroopPart1078;
   InitJinLidDroopPart1079;
+end;
+
+procedure InitJinLidDroopGroup27;
+begin
   InitJinLidDroopPart1080;
   InitJinLidDroopPart1081;
   InitJinLidDroopPart1082;
+end;
+
+function CreateJinLidDroop: TX3DRootNode;
+begin
+  InitJinLidDroopGroup0;
+  InitJinLidDroopGroup1;
+  InitJinLidDroopGroup2;
+  InitJinLidDroopGroup3;
+  InitJinLidDroopGroup4;
+  InitJinLidDroopGroup5;
+  InitJinLidDroopGroup6;
+  InitJinLidDroopGroup7;
+  InitJinLidDroopGroup8;
+  InitJinLidDroopGroup9;
+  InitJinLidDroopGroup10;
+  InitJinLidDroopGroup11;
+  InitJinLidDroopGroup12;
+  InitJinLidDroopGroup13;
+  InitJinLidDroopGroup14;
+  InitJinLidDroopGroup15;
+  InitJinLidDroopGroup16;
+  InitJinLidDroopGroup17;
+  InitJinLidDroopGroup18;
+  InitJinLidDroopGroup19;
+  InitJinLidDroopGroup20;
+  InitJinLidDroopGroup21;
+  InitJinLidDroopGroup22;
+  InitJinLidDroopGroup23;
+  InitJinLidDroopGroup24;
+  InitJinLidDroopGroup25;
+  InitJinLidDroopGroup26;
+  InitJinLidDroopGroup27;
   Result := X3D0;
 end;
 

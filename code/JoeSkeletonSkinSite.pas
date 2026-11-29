@@ -8972,7 +8972,7 @@ X3D0.ExportNode(HAnimHumanoid75, 'JoeSkeletonSkinSite');
 X3D0.AddChildren([Group32]);
 end;
 
-function CreateJoeSkeletonSkinSite: TX3DRootNode;
+procedure InitJoeSkeletonSkinSiteGroup0;
 begin
   InitJoeSkeletonSkinSitePart0;
   InitJoeSkeletonSkinSitePart1;
@@ -9014,6 +9014,10 @@ begin
   InitJoeSkeletonSkinSitePart37;
   InitJoeSkeletonSkinSitePart38;
   InitJoeSkeletonSkinSitePart39;
+end;
+
+procedure InitJoeSkeletonSkinSiteGroup1;
+begin
   InitJoeSkeletonSkinSitePart40;
   InitJoeSkeletonSkinSitePart41;
   InitJoeSkeletonSkinSitePart42;
@@ -9054,6 +9058,10 @@ begin
   InitJoeSkeletonSkinSitePart77;
   InitJoeSkeletonSkinSitePart78;
   InitJoeSkeletonSkinSitePart79;
+end;
+
+procedure InitJoeSkeletonSkinSiteGroup2;
+begin
   InitJoeSkeletonSkinSitePart80;
   InitJoeSkeletonSkinSitePart81;
   InitJoeSkeletonSkinSitePart82;
@@ -9094,6 +9102,10 @@ begin
   InitJoeSkeletonSkinSitePart117;
   InitJoeSkeletonSkinSitePart118;
   InitJoeSkeletonSkinSitePart119;
+end;
+
+procedure InitJoeSkeletonSkinSiteGroup3;
+begin
   InitJoeSkeletonSkinSitePart120;
   InitJoeSkeletonSkinSitePart121;
   InitJoeSkeletonSkinSitePart122;
@@ -9134,6 +9146,10 @@ begin
   InitJoeSkeletonSkinSitePart157;
   InitJoeSkeletonSkinSitePart158;
   InitJoeSkeletonSkinSitePart159;
+end;
+
+procedure InitJoeSkeletonSkinSiteGroup4;
+begin
   InitJoeSkeletonSkinSitePart160;
   InitJoeSkeletonSkinSitePart161;
   InitJoeSkeletonSkinSitePart162;
@@ -9160,6 +9176,15 @@ begin
   InitJoeSkeletonSkinSitePart183;
   InitJoeSkeletonSkinSitePart184;
   InitJoeSkeletonSkinSitePart185;
+end;
+
+function CreateJoeSkeletonSkinSite: TX3DRootNode;
+begin
+  InitJoeSkeletonSkinSiteGroup0;
+  InitJoeSkeletonSkinSiteGroup1;
+  InitJoeSkeletonSkinSiteGroup2;
+  InitJoeSkeletonSkinSiteGroup3;
+  InitJoeSkeletonSkinSiteGroup4;
   Result := X3D0;
 end;
 

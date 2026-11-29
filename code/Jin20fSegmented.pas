@@ -10721,7 +10721,7 @@ Group4.FdChildren.Add(Transform2378);
 X3D0.AddChildren([Group4]);
 end;
 
-function CreateJin20fSegmented: TX3DRootNode;
+procedure InitJin20fSegmentedGroup0;
 begin
   InitJin20fSegmentedPart0;
   InitJin20fSegmentedPart1;
@@ -10763,6 +10763,10 @@ begin
   InitJin20fSegmentedPart37;
   InitJin20fSegmentedPart38;
   InitJin20fSegmentedPart39;
+end;
+
+procedure InitJin20fSegmentedGroup1;
+begin
   InitJin20fSegmentedPart40;
   InitJin20fSegmentedPart41;
   InitJin20fSegmentedPart42;
@@ -10803,6 +10807,10 @@ begin
   InitJin20fSegmentedPart77;
   InitJin20fSegmentedPart78;
   InitJin20fSegmentedPart79;
+end;
+
+procedure InitJin20fSegmentedGroup2;
+begin
   InitJin20fSegmentedPart80;
   InitJin20fSegmentedPart81;
   InitJin20fSegmentedPart82;
@@ -10843,6 +10851,10 @@ begin
   InitJin20fSegmentedPart117;
   InitJin20fSegmentedPart118;
   InitJin20fSegmentedPart119;
+end;
+
+procedure InitJin20fSegmentedGroup3;
+begin
   InitJin20fSegmentedPart120;
   InitJin20fSegmentedPart121;
   InitJin20fSegmentedPart122;
@@ -10883,6 +10895,10 @@ begin
   InitJin20fSegmentedPart157;
   InitJin20fSegmentedPart158;
   InitJin20fSegmentedPart159;
+end;
+
+procedure InitJin20fSegmentedGroup4;
+begin
   InitJin20fSegmentedPart160;
   InitJin20fSegmentedPart161;
   InitJin20fSegmentedPart162;
@@ -10913,6 +10929,15 @@ begin
   InitJin20fSegmentedPart187;
   InitJin20fSegmentedPart188;
   InitJin20fSegmentedPart189;
+end;
+
+function CreateJin20fSegmented: TX3DRootNode;
+begin
+  InitJin20fSegmentedGroup0;
+  InitJin20fSegmentedGroup1;
+  InitJin20fSegmentedGroup2;
+  InitJin20fSegmentedGroup3;
+  InitJin20fSegmentedGroup4;
   Result := X3D0;
 end;
 

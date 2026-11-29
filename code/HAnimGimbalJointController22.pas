@@ -17123,7 +17123,7 @@ Group12.AddRoute(TouchSensor3163.EventIsOver, FieldVal4416);
 X3D0.AddChildren([Group12]);
 end;
 
-function CreateHAnimGimbalJointController22: TX3DRootNode;
+procedure InitHAnimGimbalJointController22Group0;
 begin
   InitHAnimGimbalJointController22Part0;
   InitHAnimGimbalJointController22Part1;
@@ -17165,6 +17165,10 @@ begin
   InitHAnimGimbalJointController22Part37;
   InitHAnimGimbalJointController22Part38;
   InitHAnimGimbalJointController22Part39;
+end;
+
+procedure InitHAnimGimbalJointController22Group1;
+begin
   InitHAnimGimbalJointController22Part40;
   InitHAnimGimbalJointController22Part41;
   InitHAnimGimbalJointController22Part42;
@@ -17205,6 +17209,10 @@ begin
   InitHAnimGimbalJointController22Part77;
   InitHAnimGimbalJointController22Part78;
   InitHAnimGimbalJointController22Part79;
+end;
+
+procedure InitHAnimGimbalJointController22Group2;
+begin
   InitHAnimGimbalJointController22Part80;
   InitHAnimGimbalJointController22Part81;
   InitHAnimGimbalJointController22Part82;
@@ -17245,6 +17253,10 @@ begin
   InitHAnimGimbalJointController22Part117;
   InitHAnimGimbalJointController22Part118;
   InitHAnimGimbalJointController22Part119;
+end;
+
+procedure InitHAnimGimbalJointController22Group3;
+begin
   InitHAnimGimbalJointController22Part120;
   InitHAnimGimbalJointController22Part121;
   InitHAnimGimbalJointController22Part122;
@@ -17285,6 +17297,10 @@ begin
   InitHAnimGimbalJointController22Part157;
   InitHAnimGimbalJointController22Part158;
   InitHAnimGimbalJointController22Part159;
+end;
+
+procedure InitHAnimGimbalJointController22Group4;
+begin
   InitHAnimGimbalJointController22Part160;
   InitHAnimGimbalJointController22Part161;
   InitHAnimGimbalJointController22Part162;
@@ -17325,6 +17341,10 @@ begin
   InitHAnimGimbalJointController22Part197;
   InitHAnimGimbalJointController22Part198;
   InitHAnimGimbalJointController22Part199;
+end;
+
+procedure InitHAnimGimbalJointController22Group5;
+begin
   InitHAnimGimbalJointController22Part200;
   InitHAnimGimbalJointController22Part201;
   InitHAnimGimbalJointController22Part202;
@@ -17365,6 +17385,10 @@ begin
   InitHAnimGimbalJointController22Part237;
   InitHAnimGimbalJointController22Part238;
   InitHAnimGimbalJointController22Part239;
+end;
+
+procedure InitHAnimGimbalJointController22Group6;
+begin
   InitHAnimGimbalJointController22Part240;
   InitHAnimGimbalJointController22Part241;
   InitHAnimGimbalJointController22Part242;
@@ -17405,6 +17429,10 @@ begin
   InitHAnimGimbalJointController22Part277;
   InitHAnimGimbalJointController22Part278;
   InitHAnimGimbalJointController22Part279;
+end;
+
+procedure InitHAnimGimbalJointController22Group7;
+begin
   InitHAnimGimbalJointController22Part280;
   InitHAnimGimbalJointController22Part281;
   InitHAnimGimbalJointController22Part282;
@@ -17441,6 +17469,18 @@ begin
   InitHAnimGimbalJointController22Part313;
   InitHAnimGimbalJointController22Part314;
   InitHAnimGimbalJointController22Part315;
+end;
+
+function CreateHAnimGimbalJointController22: TX3DRootNode;
+begin
+  InitHAnimGimbalJointController22Group0;
+  InitHAnimGimbalJointController22Group1;
+  InitHAnimGimbalJointController22Group2;
+  InitHAnimGimbalJointController22Group3;
+  InitHAnimGimbalJointController22Group4;
+  InitHAnimGimbalJointController22Group5;
+  InitHAnimGimbalJointController22Group6;
+  InitHAnimGimbalJointController22Group7;
   Result := X3D0;
 end;
 

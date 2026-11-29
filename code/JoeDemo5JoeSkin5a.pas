@@ -28868,7 +28868,7 @@ Group5.FdChildren.Add(Group6981);
 X3D0.AddChildren([Group5]);
 end;
 
-function CreateJoeDemo5JoeSkin5a: TX3DRootNode;
+procedure InitJoeDemo5JoeSkin5aGroup0;
 begin
   InitJoeDemo5JoeSkin5aPart0;
   InitJoeDemo5JoeSkin5aPart1;
@@ -28910,6 +28910,10 @@ begin
   InitJoeDemo5JoeSkin5aPart37;
   InitJoeDemo5JoeSkin5aPart38;
   InitJoeDemo5JoeSkin5aPart39;
+end;
+
+procedure InitJoeDemo5JoeSkin5aGroup1;
+begin
   InitJoeDemo5JoeSkin5aPart40;
   InitJoeDemo5JoeSkin5aPart41;
   InitJoeDemo5JoeSkin5aPart42;
@@ -28950,6 +28954,10 @@ begin
   InitJoeDemo5JoeSkin5aPart77;
   InitJoeDemo5JoeSkin5aPart78;
   InitJoeDemo5JoeSkin5aPart79;
+end;
+
+procedure InitJoeDemo5JoeSkin5aGroup2;
+begin
   InitJoeDemo5JoeSkin5aPart80;
   InitJoeDemo5JoeSkin5aPart81;
   InitJoeDemo5JoeSkin5aPart82;
@@ -28990,6 +28998,10 @@ begin
   InitJoeDemo5JoeSkin5aPart117;
   InitJoeDemo5JoeSkin5aPart118;
   InitJoeDemo5JoeSkin5aPart119;
+end;
+
+procedure InitJoeDemo5JoeSkin5aGroup3;
+begin
   InitJoeDemo5JoeSkin5aPart120;
   InitJoeDemo5JoeSkin5aPart121;
   InitJoeDemo5JoeSkin5aPart122;
@@ -29030,6 +29042,10 @@ begin
   InitJoeDemo5JoeSkin5aPart157;
   InitJoeDemo5JoeSkin5aPart158;
   InitJoeDemo5JoeSkin5aPart159;
+end;
+
+procedure InitJoeDemo5JoeSkin5aGroup4;
+begin
   InitJoeDemo5JoeSkin5aPart160;
   InitJoeDemo5JoeSkin5aPart161;
   InitJoeDemo5JoeSkin5aPart162;
@@ -29070,6 +29086,10 @@ begin
   InitJoeDemo5JoeSkin5aPart197;
   InitJoeDemo5JoeSkin5aPart198;
   InitJoeDemo5JoeSkin5aPart199;
+end;
+
+procedure InitJoeDemo5JoeSkin5aGroup5;
+begin
   InitJoeDemo5JoeSkin5aPart200;
   InitJoeDemo5JoeSkin5aPart201;
   InitJoeDemo5JoeSkin5aPart202;
@@ -29110,6 +29130,10 @@ begin
   InitJoeDemo5JoeSkin5aPart237;
   InitJoeDemo5JoeSkin5aPart238;
   InitJoeDemo5JoeSkin5aPart239;
+end;
+
+procedure InitJoeDemo5JoeSkin5aGroup6;
+begin
   InitJoeDemo5JoeSkin5aPart240;
   InitJoeDemo5JoeSkin5aPart241;
   InitJoeDemo5JoeSkin5aPart242;
@@ -29150,6 +29174,10 @@ begin
   InitJoeDemo5JoeSkin5aPart277;
   InitJoeDemo5JoeSkin5aPart278;
   InitJoeDemo5JoeSkin5aPart279;
+end;
+
+procedure InitJoeDemo5JoeSkin5aGroup7;
+begin
   InitJoeDemo5JoeSkin5aPart280;
   InitJoeDemo5JoeSkin5aPart281;
   InitJoeDemo5JoeSkin5aPart282;
@@ -29190,6 +29218,10 @@ begin
   InitJoeDemo5JoeSkin5aPart317;
   InitJoeDemo5JoeSkin5aPart318;
   InitJoeDemo5JoeSkin5aPart319;
+end;
+
+procedure InitJoeDemo5JoeSkin5aGroup8;
+begin
   InitJoeDemo5JoeSkin5aPart320;
   InitJoeDemo5JoeSkin5aPart321;
   InitJoeDemo5JoeSkin5aPart322;
@@ -29230,6 +29262,10 @@ begin
   InitJoeDemo5JoeSkin5aPart357;
   InitJoeDemo5JoeSkin5aPart358;
   InitJoeDemo5JoeSkin5aPart359;
+end;
+
+procedure InitJoeDemo5JoeSkin5aGroup9;
+begin
   InitJoeDemo5JoeSkin5aPart360;
   InitJoeDemo5JoeSkin5aPart361;
   InitJoeDemo5JoeSkin5aPart362;
@@ -29270,6 +29306,10 @@ begin
   InitJoeDemo5JoeSkin5aPart397;
   InitJoeDemo5JoeSkin5aPart398;
   InitJoeDemo5JoeSkin5aPart399;
+end;
+
+procedure InitJoeDemo5JoeSkin5aGroup10;
+begin
   InitJoeDemo5JoeSkin5aPart400;
   InitJoeDemo5JoeSkin5aPart401;
   InitJoeDemo5JoeSkin5aPart402;
@@ -29310,6 +29350,10 @@ begin
   InitJoeDemo5JoeSkin5aPart437;
   InitJoeDemo5JoeSkin5aPart438;
   InitJoeDemo5JoeSkin5aPart439;
+end;
+
+procedure InitJoeDemo5JoeSkin5aGroup11;
+begin
   InitJoeDemo5JoeSkin5aPart440;
   InitJoeDemo5JoeSkin5aPart441;
   InitJoeDemo5JoeSkin5aPart442;
@@ -29350,6 +29394,10 @@ begin
   InitJoeDemo5JoeSkin5aPart477;
   InitJoeDemo5JoeSkin5aPart478;
   InitJoeDemo5JoeSkin5aPart479;
+end;
+
+procedure InitJoeDemo5JoeSkin5aGroup12;
+begin
   InitJoeDemo5JoeSkin5aPart480;
   InitJoeDemo5JoeSkin5aPart481;
   InitJoeDemo5JoeSkin5aPart482;
@@ -29390,6 +29438,10 @@ begin
   InitJoeDemo5JoeSkin5aPart517;
   InitJoeDemo5JoeSkin5aPart518;
   InitJoeDemo5JoeSkin5aPart519;
+end;
+
+procedure InitJoeDemo5JoeSkin5aGroup13;
+begin
   InitJoeDemo5JoeSkin5aPart520;
   InitJoeDemo5JoeSkin5aPart521;
   InitJoeDemo5JoeSkin5aPart522;
@@ -29430,6 +29482,10 @@ begin
   InitJoeDemo5JoeSkin5aPart557;
   InitJoeDemo5JoeSkin5aPart558;
   InitJoeDemo5JoeSkin5aPart559;
+end;
+
+procedure InitJoeDemo5JoeSkin5aGroup14;
+begin
   InitJoeDemo5JoeSkin5aPart560;
   InitJoeDemo5JoeSkin5aPart561;
   InitJoeDemo5JoeSkin5aPart562;
@@ -29470,7 +29526,31 @@ begin
   InitJoeDemo5JoeSkin5aPart597;
   InitJoeDemo5JoeSkin5aPart598;
   InitJoeDemo5JoeSkin5aPart599;
+end;
+
+procedure InitJoeDemo5JoeSkin5aGroup15;
+begin
   InitJoeDemo5JoeSkin5aPart600;
+end;
+
+function CreateJoeDemo5JoeSkin5a: TX3DRootNode;
+begin
+  InitJoeDemo5JoeSkin5aGroup0;
+  InitJoeDemo5JoeSkin5aGroup1;
+  InitJoeDemo5JoeSkin5aGroup2;
+  InitJoeDemo5JoeSkin5aGroup3;
+  InitJoeDemo5JoeSkin5aGroup4;
+  InitJoeDemo5JoeSkin5aGroup5;
+  InitJoeDemo5JoeSkin5aGroup6;
+  InitJoeDemo5JoeSkin5aGroup7;
+  InitJoeDemo5JoeSkin5aGroup8;
+  InitJoeDemo5JoeSkin5aGroup9;
+  InitJoeDemo5JoeSkin5aGroup10;
+  InitJoeDemo5JoeSkin5aGroup11;
+  InitJoeDemo5JoeSkin5aGroup12;
+  InitJoeDemo5JoeSkin5aGroup13;
+  InitJoeDemo5JoeSkin5aGroup14;
+  InitJoeDemo5JoeSkin5aGroup15;
   Result := X3D0;
 end;
 

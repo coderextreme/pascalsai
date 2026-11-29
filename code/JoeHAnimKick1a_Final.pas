@@ -4587,7 +4587,7 @@ Group6.FdChildren.Add(Transform227);
 X3D0.AddChildren([Group6]);
 end;
 
-function CreateJoeHAnimKick1a_Final: TX3DRootNode;
+procedure InitJoeHAnimKick1a_FinalGroup0;
 begin
   InitJoeHAnimKick1a_FinalPart0;
   InitJoeHAnimKick1a_FinalPart1;
@@ -4629,6 +4629,10 @@ begin
   InitJoeHAnimKick1a_FinalPart37;
   InitJoeHAnimKick1a_FinalPart38;
   InitJoeHAnimKick1a_FinalPart39;
+end;
+
+procedure InitJoeHAnimKick1a_FinalGroup1;
+begin
   InitJoeHAnimKick1a_FinalPart40;
   InitJoeHAnimKick1a_FinalPart41;
   InitJoeHAnimKick1a_FinalPart42;
@@ -4669,6 +4673,10 @@ begin
   InitJoeHAnimKick1a_FinalPart77;
   InitJoeHAnimKick1a_FinalPart78;
   InitJoeHAnimKick1a_FinalPart79;
+end;
+
+procedure InitJoeHAnimKick1a_FinalGroup2;
+begin
   InitJoeHAnimKick1a_FinalPart80;
   InitJoeHAnimKick1a_FinalPart81;
   InitJoeHAnimKick1a_FinalPart82;
@@ -4690,6 +4698,13 @@ begin
   InitJoeHAnimKick1a_FinalPart98;
   InitJoeHAnimKick1a_FinalPart99;
   InitJoeHAnimKick1a_FinalPart100;
+end;
+
+function CreateJoeHAnimKick1a_Final: TX3DRootNode;
+begin
+  InitJoeHAnimKick1a_FinalGroup0;
+  InitJoeHAnimKick1a_FinalGroup1;
+  InitJoeHAnimKick1a_FinalGroup2;
   Result := X3D0;
 end;
 

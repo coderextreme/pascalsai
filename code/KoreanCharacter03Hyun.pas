@@ -10226,7 +10226,7 @@ X3D0.ExportNode(HAnimHumanoid24, 'KoreanCharacter03Hyun');
 X3D0.AddChildren([Group20]);
 end;
 
-function CreateKoreanCharacter03Hyun: TX3DRootNode;
+procedure InitKoreanCharacter03HyunGroup0;
 begin
   InitKoreanCharacter03HyunPart0;
   InitKoreanCharacter03HyunPart1;
@@ -10268,6 +10268,10 @@ begin
   InitKoreanCharacter03HyunPart37;
   InitKoreanCharacter03HyunPart38;
   InitKoreanCharacter03HyunPart39;
+end;
+
+procedure InitKoreanCharacter03HyunGroup1;
+begin
   InitKoreanCharacter03HyunPart40;
   InitKoreanCharacter03HyunPart41;
   InitKoreanCharacter03HyunPart42;
@@ -10308,6 +10312,10 @@ begin
   InitKoreanCharacter03HyunPart77;
   InitKoreanCharacter03HyunPart78;
   InitKoreanCharacter03HyunPart79;
+end;
+
+procedure InitKoreanCharacter03HyunGroup2;
+begin
   InitKoreanCharacter03HyunPart80;
   InitKoreanCharacter03HyunPart81;
   InitKoreanCharacter03HyunPart82;
@@ -10348,6 +10356,10 @@ begin
   InitKoreanCharacter03HyunPart117;
   InitKoreanCharacter03HyunPart118;
   InitKoreanCharacter03HyunPart119;
+end;
+
+procedure InitKoreanCharacter03HyunGroup3;
+begin
   InitKoreanCharacter03HyunPart120;
   InitKoreanCharacter03HyunPart121;
   InitKoreanCharacter03HyunPart122;
@@ -10388,6 +10400,10 @@ begin
   InitKoreanCharacter03HyunPart157;
   InitKoreanCharacter03HyunPart158;
   InitKoreanCharacter03HyunPart159;
+end;
+
+procedure InitKoreanCharacter03HyunGroup4;
+begin
   InitKoreanCharacter03HyunPart160;
   InitKoreanCharacter03HyunPart161;
   InitKoreanCharacter03HyunPart162;
@@ -10428,6 +10444,10 @@ begin
   InitKoreanCharacter03HyunPart197;
   InitKoreanCharacter03HyunPart198;
   InitKoreanCharacter03HyunPart199;
+end;
+
+procedure InitKoreanCharacter03HyunGroup5;
+begin
   InitKoreanCharacter03HyunPart200;
   InitKoreanCharacter03HyunPart201;
   InitKoreanCharacter03HyunPart202;
@@ -10457,6 +10477,16 @@ begin
   InitKoreanCharacter03HyunPart226;
   InitKoreanCharacter03HyunPart227;
   InitKoreanCharacter03HyunPart228;
+end;
+
+function CreateKoreanCharacter03Hyun: TX3DRootNode;
+begin
+  InitKoreanCharacter03HyunGroup0;
+  InitKoreanCharacter03HyunGroup1;
+  InitKoreanCharacter03HyunGroup2;
+  InitKoreanCharacter03HyunGroup3;
+  InitKoreanCharacter03HyunGroup4;
+  InitKoreanCharacter03HyunGroup5;
   Result := X3D0;
 end;
 

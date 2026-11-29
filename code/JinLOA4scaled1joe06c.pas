@@ -22434,7 +22434,7 @@ Group22.AddRoute(TouchSensor2635.EventTouchTime, TimeSensor1497.FdStartTime.Even
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinLOA4scaled1joe06c: TX3DRootNode;
+procedure InitJinLOA4scaled1joe06cGroup0;
 begin
   InitJinLOA4scaled1joe06cPart0;
   InitJinLOA4scaled1joe06cPart1;
@@ -22476,6 +22476,10 @@ begin
   InitJinLOA4scaled1joe06cPart37;
   InitJinLOA4scaled1joe06cPart38;
   InitJinLOA4scaled1joe06cPart39;
+end;
+
+procedure InitJinLOA4scaled1joe06cGroup1;
+begin
   InitJinLOA4scaled1joe06cPart40;
   InitJinLOA4scaled1joe06cPart41;
   InitJinLOA4scaled1joe06cPart42;
@@ -22516,6 +22520,10 @@ begin
   InitJinLOA4scaled1joe06cPart77;
   InitJinLOA4scaled1joe06cPart78;
   InitJinLOA4scaled1joe06cPart79;
+end;
+
+procedure InitJinLOA4scaled1joe06cGroup2;
+begin
   InitJinLOA4scaled1joe06cPart80;
   InitJinLOA4scaled1joe06cPart81;
   InitJinLOA4scaled1joe06cPart82;
@@ -22556,6 +22564,10 @@ begin
   InitJinLOA4scaled1joe06cPart117;
   InitJinLOA4scaled1joe06cPart118;
   InitJinLOA4scaled1joe06cPart119;
+end;
+
+procedure InitJinLOA4scaled1joe06cGroup3;
+begin
   InitJinLOA4scaled1joe06cPart120;
   InitJinLOA4scaled1joe06cPart121;
   InitJinLOA4scaled1joe06cPart122;
@@ -22596,6 +22608,10 @@ begin
   InitJinLOA4scaled1joe06cPart157;
   InitJinLOA4scaled1joe06cPart158;
   InitJinLOA4scaled1joe06cPart159;
+end;
+
+procedure InitJinLOA4scaled1joe06cGroup4;
+begin
   InitJinLOA4scaled1joe06cPart160;
   InitJinLOA4scaled1joe06cPart161;
   InitJinLOA4scaled1joe06cPart162;
@@ -22636,6 +22652,10 @@ begin
   InitJinLOA4scaled1joe06cPart197;
   InitJinLOA4scaled1joe06cPart198;
   InitJinLOA4scaled1joe06cPart199;
+end;
+
+procedure InitJinLOA4scaled1joe06cGroup5;
+begin
   InitJinLOA4scaled1joe06cPart200;
   InitJinLOA4scaled1joe06cPart201;
   InitJinLOA4scaled1joe06cPart202;
@@ -22676,6 +22696,10 @@ begin
   InitJinLOA4scaled1joe06cPart237;
   InitJinLOA4scaled1joe06cPart238;
   InitJinLOA4scaled1joe06cPart239;
+end;
+
+procedure InitJinLOA4scaled1joe06cGroup6;
+begin
   InitJinLOA4scaled1joe06cPart240;
   InitJinLOA4scaled1joe06cPart241;
   InitJinLOA4scaled1joe06cPart242;
@@ -22716,6 +22740,10 @@ begin
   InitJinLOA4scaled1joe06cPart277;
   InitJinLOA4scaled1joe06cPart278;
   InitJinLOA4scaled1joe06cPart279;
+end;
+
+procedure InitJinLOA4scaled1joe06cGroup7;
+begin
   InitJinLOA4scaled1joe06cPart280;
   InitJinLOA4scaled1joe06cPart281;
   InitJinLOA4scaled1joe06cPart282;
@@ -22756,6 +22784,10 @@ begin
   InitJinLOA4scaled1joe06cPart317;
   InitJinLOA4scaled1joe06cPart318;
   InitJinLOA4scaled1joe06cPart319;
+end;
+
+procedure InitJinLOA4scaled1joe06cGroup8;
+begin
   InitJinLOA4scaled1joe06cPart320;
   InitJinLOA4scaled1joe06cPart321;
   InitJinLOA4scaled1joe06cPart322;
@@ -22796,6 +22828,10 @@ begin
   InitJinLOA4scaled1joe06cPart357;
   InitJinLOA4scaled1joe06cPart358;
   InitJinLOA4scaled1joe06cPart359;
+end;
+
+procedure InitJinLOA4scaled1joe06cGroup9;
+begin
   InitJinLOA4scaled1joe06cPart360;
   InitJinLOA4scaled1joe06cPart361;
   InitJinLOA4scaled1joe06cPart362;
@@ -22836,6 +22872,10 @@ begin
   InitJinLOA4scaled1joe06cPart397;
   InitJinLOA4scaled1joe06cPart398;
   InitJinLOA4scaled1joe06cPart399;
+end;
+
+procedure InitJinLOA4scaled1joe06cGroup10;
+begin
   InitJinLOA4scaled1joe06cPart400;
   InitJinLOA4scaled1joe06cPart401;
   InitJinLOA4scaled1joe06cPart402;
@@ -22876,6 +22916,10 @@ begin
   InitJinLOA4scaled1joe06cPart437;
   InitJinLOA4scaled1joe06cPart438;
   InitJinLOA4scaled1joe06cPart439;
+end;
+
+procedure InitJinLOA4scaled1joe06cGroup11;
+begin
   InitJinLOA4scaled1joe06cPart440;
   InitJinLOA4scaled1joe06cPart441;
   InitJinLOA4scaled1joe06cPart442;
@@ -22908,6 +22952,22 @@ begin
   InitJinLOA4scaled1joe06cPart469;
   InitJinLOA4scaled1joe06cPart470;
   InitJinLOA4scaled1joe06cPart471;
+end;
+
+function CreateJinLOA4scaled1joe06c: TX3DRootNode;
+begin
+  InitJinLOA4scaled1joe06cGroup0;
+  InitJinLOA4scaled1joe06cGroup1;
+  InitJinLOA4scaled1joe06cGroup2;
+  InitJinLOA4scaled1joe06cGroup3;
+  InitJinLOA4scaled1joe06cGroup4;
+  InitJinLOA4scaled1joe06cGroup5;
+  InitJinLOA4scaled1joe06cGroup6;
+  InitJinLOA4scaled1joe06cGroup7;
+  InitJinLOA4scaled1joe06cGroup8;
+  InitJinLOA4scaled1joe06cGroup9;
+  InitJinLOA4scaled1joe06cGroup10;
+  InitJinLOA4scaled1joe06cGroup11;
   Result := X3D0;
 end;
 

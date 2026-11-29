@@ -101452,7 +101452,7 @@ Group17.FdChildren.Add(Shape20);
 X3D0.AddChildren([Group17]);
 end;
 
-function CreateIcosahedronSubdivisionLevel5: TX3DRootNode;
+procedure InitIcosahedronSubdivisionLevel5Group0;
 begin
   InitIcosahedronSubdivisionLevel5Part0;
   InitIcosahedronSubdivisionLevel5Part1;
@@ -101494,6 +101494,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part37;
   InitIcosahedronSubdivisionLevel5Part38;
   InitIcosahedronSubdivisionLevel5Part39;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group1;
+begin
   InitIcosahedronSubdivisionLevel5Part40;
   InitIcosahedronSubdivisionLevel5Part41;
   InitIcosahedronSubdivisionLevel5Part42;
@@ -101534,6 +101538,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part77;
   InitIcosahedronSubdivisionLevel5Part78;
   InitIcosahedronSubdivisionLevel5Part79;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group2;
+begin
   InitIcosahedronSubdivisionLevel5Part80;
   InitIcosahedronSubdivisionLevel5Part81;
   InitIcosahedronSubdivisionLevel5Part82;
@@ -101574,6 +101582,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part117;
   InitIcosahedronSubdivisionLevel5Part118;
   InitIcosahedronSubdivisionLevel5Part119;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group3;
+begin
   InitIcosahedronSubdivisionLevel5Part120;
   InitIcosahedronSubdivisionLevel5Part121;
   InitIcosahedronSubdivisionLevel5Part122;
@@ -101614,6 +101626,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part157;
   InitIcosahedronSubdivisionLevel5Part158;
   InitIcosahedronSubdivisionLevel5Part159;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group4;
+begin
   InitIcosahedronSubdivisionLevel5Part160;
   InitIcosahedronSubdivisionLevel5Part161;
   InitIcosahedronSubdivisionLevel5Part162;
@@ -101654,6 +101670,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part197;
   InitIcosahedronSubdivisionLevel5Part198;
   InitIcosahedronSubdivisionLevel5Part199;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group5;
+begin
   InitIcosahedronSubdivisionLevel5Part200;
   InitIcosahedronSubdivisionLevel5Part201;
   InitIcosahedronSubdivisionLevel5Part202;
@@ -101694,6 +101714,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part237;
   InitIcosahedronSubdivisionLevel5Part238;
   InitIcosahedronSubdivisionLevel5Part239;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group6;
+begin
   InitIcosahedronSubdivisionLevel5Part240;
   InitIcosahedronSubdivisionLevel5Part241;
   InitIcosahedronSubdivisionLevel5Part242;
@@ -101734,6 +101758,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part277;
   InitIcosahedronSubdivisionLevel5Part278;
   InitIcosahedronSubdivisionLevel5Part279;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group7;
+begin
   InitIcosahedronSubdivisionLevel5Part280;
   InitIcosahedronSubdivisionLevel5Part281;
   InitIcosahedronSubdivisionLevel5Part282;
@@ -101774,6 +101802,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part317;
   InitIcosahedronSubdivisionLevel5Part318;
   InitIcosahedronSubdivisionLevel5Part319;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group8;
+begin
   InitIcosahedronSubdivisionLevel5Part320;
   InitIcosahedronSubdivisionLevel5Part321;
   InitIcosahedronSubdivisionLevel5Part322;
@@ -101814,6 +101846,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part357;
   InitIcosahedronSubdivisionLevel5Part358;
   InitIcosahedronSubdivisionLevel5Part359;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group9;
+begin
   InitIcosahedronSubdivisionLevel5Part360;
   InitIcosahedronSubdivisionLevel5Part361;
   InitIcosahedronSubdivisionLevel5Part362;
@@ -101854,6 +101890,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part397;
   InitIcosahedronSubdivisionLevel5Part398;
   InitIcosahedronSubdivisionLevel5Part399;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group10;
+begin
   InitIcosahedronSubdivisionLevel5Part400;
   InitIcosahedronSubdivisionLevel5Part401;
   InitIcosahedronSubdivisionLevel5Part402;
@@ -101894,6 +101934,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part437;
   InitIcosahedronSubdivisionLevel5Part438;
   InitIcosahedronSubdivisionLevel5Part439;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group11;
+begin
   InitIcosahedronSubdivisionLevel5Part440;
   InitIcosahedronSubdivisionLevel5Part441;
   InitIcosahedronSubdivisionLevel5Part442;
@@ -101934,6 +101978,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part477;
   InitIcosahedronSubdivisionLevel5Part478;
   InitIcosahedronSubdivisionLevel5Part479;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group12;
+begin
   InitIcosahedronSubdivisionLevel5Part480;
   InitIcosahedronSubdivisionLevel5Part481;
   InitIcosahedronSubdivisionLevel5Part482;
@@ -101974,6 +102022,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part517;
   InitIcosahedronSubdivisionLevel5Part518;
   InitIcosahedronSubdivisionLevel5Part519;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group13;
+begin
   InitIcosahedronSubdivisionLevel5Part520;
   InitIcosahedronSubdivisionLevel5Part521;
   InitIcosahedronSubdivisionLevel5Part522;
@@ -102014,6 +102066,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part557;
   InitIcosahedronSubdivisionLevel5Part558;
   InitIcosahedronSubdivisionLevel5Part559;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group14;
+begin
   InitIcosahedronSubdivisionLevel5Part560;
   InitIcosahedronSubdivisionLevel5Part561;
   InitIcosahedronSubdivisionLevel5Part562;
@@ -102054,6 +102110,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part597;
   InitIcosahedronSubdivisionLevel5Part598;
   InitIcosahedronSubdivisionLevel5Part599;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group15;
+begin
   InitIcosahedronSubdivisionLevel5Part600;
   InitIcosahedronSubdivisionLevel5Part601;
   InitIcosahedronSubdivisionLevel5Part602;
@@ -102094,6 +102154,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part637;
   InitIcosahedronSubdivisionLevel5Part638;
   InitIcosahedronSubdivisionLevel5Part639;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group16;
+begin
   InitIcosahedronSubdivisionLevel5Part640;
   InitIcosahedronSubdivisionLevel5Part641;
   InitIcosahedronSubdivisionLevel5Part642;
@@ -102134,6 +102198,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part677;
   InitIcosahedronSubdivisionLevel5Part678;
   InitIcosahedronSubdivisionLevel5Part679;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group17;
+begin
   InitIcosahedronSubdivisionLevel5Part680;
   InitIcosahedronSubdivisionLevel5Part681;
   InitIcosahedronSubdivisionLevel5Part682;
@@ -102174,6 +102242,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part717;
   InitIcosahedronSubdivisionLevel5Part718;
   InitIcosahedronSubdivisionLevel5Part719;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group18;
+begin
   InitIcosahedronSubdivisionLevel5Part720;
   InitIcosahedronSubdivisionLevel5Part721;
   InitIcosahedronSubdivisionLevel5Part722;
@@ -102214,6 +102286,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part757;
   InitIcosahedronSubdivisionLevel5Part758;
   InitIcosahedronSubdivisionLevel5Part759;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group19;
+begin
   InitIcosahedronSubdivisionLevel5Part760;
   InitIcosahedronSubdivisionLevel5Part761;
   InitIcosahedronSubdivisionLevel5Part762;
@@ -102254,6 +102330,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part797;
   InitIcosahedronSubdivisionLevel5Part798;
   InitIcosahedronSubdivisionLevel5Part799;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group20;
+begin
   InitIcosahedronSubdivisionLevel5Part800;
   InitIcosahedronSubdivisionLevel5Part801;
   InitIcosahedronSubdivisionLevel5Part802;
@@ -102294,6 +102374,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part837;
   InitIcosahedronSubdivisionLevel5Part838;
   InitIcosahedronSubdivisionLevel5Part839;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group21;
+begin
   InitIcosahedronSubdivisionLevel5Part840;
   InitIcosahedronSubdivisionLevel5Part841;
   InitIcosahedronSubdivisionLevel5Part842;
@@ -102334,6 +102418,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part877;
   InitIcosahedronSubdivisionLevel5Part878;
   InitIcosahedronSubdivisionLevel5Part879;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group22;
+begin
   InitIcosahedronSubdivisionLevel5Part880;
   InitIcosahedronSubdivisionLevel5Part881;
   InitIcosahedronSubdivisionLevel5Part882;
@@ -102374,6 +102462,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part917;
   InitIcosahedronSubdivisionLevel5Part918;
   InitIcosahedronSubdivisionLevel5Part919;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group23;
+begin
   InitIcosahedronSubdivisionLevel5Part920;
   InitIcosahedronSubdivisionLevel5Part921;
   InitIcosahedronSubdivisionLevel5Part922;
@@ -102414,6 +102506,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part957;
   InitIcosahedronSubdivisionLevel5Part958;
   InitIcosahedronSubdivisionLevel5Part959;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group24;
+begin
   InitIcosahedronSubdivisionLevel5Part960;
   InitIcosahedronSubdivisionLevel5Part961;
   InitIcosahedronSubdivisionLevel5Part962;
@@ -102454,6 +102550,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part997;
   InitIcosahedronSubdivisionLevel5Part998;
   InitIcosahedronSubdivisionLevel5Part999;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group25;
+begin
   InitIcosahedronSubdivisionLevel5Part1000;
   InitIcosahedronSubdivisionLevel5Part1001;
   InitIcosahedronSubdivisionLevel5Part1002;
@@ -102494,6 +102594,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1037;
   InitIcosahedronSubdivisionLevel5Part1038;
   InitIcosahedronSubdivisionLevel5Part1039;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group26;
+begin
   InitIcosahedronSubdivisionLevel5Part1040;
   InitIcosahedronSubdivisionLevel5Part1041;
   InitIcosahedronSubdivisionLevel5Part1042;
@@ -102534,6 +102638,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1077;
   InitIcosahedronSubdivisionLevel5Part1078;
   InitIcosahedronSubdivisionLevel5Part1079;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group27;
+begin
   InitIcosahedronSubdivisionLevel5Part1080;
   InitIcosahedronSubdivisionLevel5Part1081;
   InitIcosahedronSubdivisionLevel5Part1082;
@@ -102574,6 +102682,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1117;
   InitIcosahedronSubdivisionLevel5Part1118;
   InitIcosahedronSubdivisionLevel5Part1119;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group28;
+begin
   InitIcosahedronSubdivisionLevel5Part1120;
   InitIcosahedronSubdivisionLevel5Part1121;
   InitIcosahedronSubdivisionLevel5Part1122;
@@ -102614,6 +102726,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1157;
   InitIcosahedronSubdivisionLevel5Part1158;
   InitIcosahedronSubdivisionLevel5Part1159;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group29;
+begin
   InitIcosahedronSubdivisionLevel5Part1160;
   InitIcosahedronSubdivisionLevel5Part1161;
   InitIcosahedronSubdivisionLevel5Part1162;
@@ -102654,6 +102770,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1197;
   InitIcosahedronSubdivisionLevel5Part1198;
   InitIcosahedronSubdivisionLevel5Part1199;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group30;
+begin
   InitIcosahedronSubdivisionLevel5Part1200;
   InitIcosahedronSubdivisionLevel5Part1201;
   InitIcosahedronSubdivisionLevel5Part1202;
@@ -102694,6 +102814,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1237;
   InitIcosahedronSubdivisionLevel5Part1238;
   InitIcosahedronSubdivisionLevel5Part1239;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group31;
+begin
   InitIcosahedronSubdivisionLevel5Part1240;
   InitIcosahedronSubdivisionLevel5Part1241;
   InitIcosahedronSubdivisionLevel5Part1242;
@@ -102734,6 +102858,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1277;
   InitIcosahedronSubdivisionLevel5Part1278;
   InitIcosahedronSubdivisionLevel5Part1279;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group32;
+begin
   InitIcosahedronSubdivisionLevel5Part1280;
   InitIcosahedronSubdivisionLevel5Part1281;
   InitIcosahedronSubdivisionLevel5Part1282;
@@ -102774,6 +102902,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1317;
   InitIcosahedronSubdivisionLevel5Part1318;
   InitIcosahedronSubdivisionLevel5Part1319;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group33;
+begin
   InitIcosahedronSubdivisionLevel5Part1320;
   InitIcosahedronSubdivisionLevel5Part1321;
   InitIcosahedronSubdivisionLevel5Part1322;
@@ -102814,6 +102946,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1357;
   InitIcosahedronSubdivisionLevel5Part1358;
   InitIcosahedronSubdivisionLevel5Part1359;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group34;
+begin
   InitIcosahedronSubdivisionLevel5Part1360;
   InitIcosahedronSubdivisionLevel5Part1361;
   InitIcosahedronSubdivisionLevel5Part1362;
@@ -102854,6 +102990,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1397;
   InitIcosahedronSubdivisionLevel5Part1398;
   InitIcosahedronSubdivisionLevel5Part1399;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group35;
+begin
   InitIcosahedronSubdivisionLevel5Part1400;
   InitIcosahedronSubdivisionLevel5Part1401;
   InitIcosahedronSubdivisionLevel5Part1402;
@@ -102894,6 +103034,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1437;
   InitIcosahedronSubdivisionLevel5Part1438;
   InitIcosahedronSubdivisionLevel5Part1439;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group36;
+begin
   InitIcosahedronSubdivisionLevel5Part1440;
   InitIcosahedronSubdivisionLevel5Part1441;
   InitIcosahedronSubdivisionLevel5Part1442;
@@ -102934,6 +103078,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1477;
   InitIcosahedronSubdivisionLevel5Part1478;
   InitIcosahedronSubdivisionLevel5Part1479;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group37;
+begin
   InitIcosahedronSubdivisionLevel5Part1480;
   InitIcosahedronSubdivisionLevel5Part1481;
   InitIcosahedronSubdivisionLevel5Part1482;
@@ -102974,6 +103122,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1517;
   InitIcosahedronSubdivisionLevel5Part1518;
   InitIcosahedronSubdivisionLevel5Part1519;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group38;
+begin
   InitIcosahedronSubdivisionLevel5Part1520;
   InitIcosahedronSubdivisionLevel5Part1521;
   InitIcosahedronSubdivisionLevel5Part1522;
@@ -103014,6 +103166,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1557;
   InitIcosahedronSubdivisionLevel5Part1558;
   InitIcosahedronSubdivisionLevel5Part1559;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group39;
+begin
   InitIcosahedronSubdivisionLevel5Part1560;
   InitIcosahedronSubdivisionLevel5Part1561;
   InitIcosahedronSubdivisionLevel5Part1562;
@@ -103054,6 +103210,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1597;
   InitIcosahedronSubdivisionLevel5Part1598;
   InitIcosahedronSubdivisionLevel5Part1599;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group40;
+begin
   InitIcosahedronSubdivisionLevel5Part1600;
   InitIcosahedronSubdivisionLevel5Part1601;
   InitIcosahedronSubdivisionLevel5Part1602;
@@ -103094,6 +103254,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1637;
   InitIcosahedronSubdivisionLevel5Part1638;
   InitIcosahedronSubdivisionLevel5Part1639;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group41;
+begin
   InitIcosahedronSubdivisionLevel5Part1640;
   InitIcosahedronSubdivisionLevel5Part1641;
   InitIcosahedronSubdivisionLevel5Part1642;
@@ -103134,6 +103298,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1677;
   InitIcosahedronSubdivisionLevel5Part1678;
   InitIcosahedronSubdivisionLevel5Part1679;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group42;
+begin
   InitIcosahedronSubdivisionLevel5Part1680;
   InitIcosahedronSubdivisionLevel5Part1681;
   InitIcosahedronSubdivisionLevel5Part1682;
@@ -103174,6 +103342,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1717;
   InitIcosahedronSubdivisionLevel5Part1718;
   InitIcosahedronSubdivisionLevel5Part1719;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group43;
+begin
   InitIcosahedronSubdivisionLevel5Part1720;
   InitIcosahedronSubdivisionLevel5Part1721;
   InitIcosahedronSubdivisionLevel5Part1722;
@@ -103214,6 +103386,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1757;
   InitIcosahedronSubdivisionLevel5Part1758;
   InitIcosahedronSubdivisionLevel5Part1759;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group44;
+begin
   InitIcosahedronSubdivisionLevel5Part1760;
   InitIcosahedronSubdivisionLevel5Part1761;
   InitIcosahedronSubdivisionLevel5Part1762;
@@ -103254,6 +103430,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1797;
   InitIcosahedronSubdivisionLevel5Part1798;
   InitIcosahedronSubdivisionLevel5Part1799;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group45;
+begin
   InitIcosahedronSubdivisionLevel5Part1800;
   InitIcosahedronSubdivisionLevel5Part1801;
   InitIcosahedronSubdivisionLevel5Part1802;
@@ -103294,6 +103474,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1837;
   InitIcosahedronSubdivisionLevel5Part1838;
   InitIcosahedronSubdivisionLevel5Part1839;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group46;
+begin
   InitIcosahedronSubdivisionLevel5Part1840;
   InitIcosahedronSubdivisionLevel5Part1841;
   InitIcosahedronSubdivisionLevel5Part1842;
@@ -103334,6 +103518,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1877;
   InitIcosahedronSubdivisionLevel5Part1878;
   InitIcosahedronSubdivisionLevel5Part1879;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group47;
+begin
   InitIcosahedronSubdivisionLevel5Part1880;
   InitIcosahedronSubdivisionLevel5Part1881;
   InitIcosahedronSubdivisionLevel5Part1882;
@@ -103374,6 +103562,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1917;
   InitIcosahedronSubdivisionLevel5Part1918;
   InitIcosahedronSubdivisionLevel5Part1919;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group48;
+begin
   InitIcosahedronSubdivisionLevel5Part1920;
   InitIcosahedronSubdivisionLevel5Part1921;
   InitIcosahedronSubdivisionLevel5Part1922;
@@ -103414,6 +103606,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1957;
   InitIcosahedronSubdivisionLevel5Part1958;
   InitIcosahedronSubdivisionLevel5Part1959;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group49;
+begin
   InitIcosahedronSubdivisionLevel5Part1960;
   InitIcosahedronSubdivisionLevel5Part1961;
   InitIcosahedronSubdivisionLevel5Part1962;
@@ -103454,6 +103650,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part1997;
   InitIcosahedronSubdivisionLevel5Part1998;
   InitIcosahedronSubdivisionLevel5Part1999;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group50;
+begin
   InitIcosahedronSubdivisionLevel5Part2000;
   InitIcosahedronSubdivisionLevel5Part2001;
   InitIcosahedronSubdivisionLevel5Part2002;
@@ -103494,6 +103694,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part2037;
   InitIcosahedronSubdivisionLevel5Part2038;
   InitIcosahedronSubdivisionLevel5Part2039;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group51;
+begin
   InitIcosahedronSubdivisionLevel5Part2040;
   InitIcosahedronSubdivisionLevel5Part2041;
   InitIcosahedronSubdivisionLevel5Part2042;
@@ -103534,6 +103738,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part2077;
   InitIcosahedronSubdivisionLevel5Part2078;
   InitIcosahedronSubdivisionLevel5Part2079;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group52;
+begin
   InitIcosahedronSubdivisionLevel5Part2080;
   InitIcosahedronSubdivisionLevel5Part2081;
   InitIcosahedronSubdivisionLevel5Part2082;
@@ -103574,6 +103782,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part2117;
   InitIcosahedronSubdivisionLevel5Part2118;
   InitIcosahedronSubdivisionLevel5Part2119;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group53;
+begin
   InitIcosahedronSubdivisionLevel5Part2120;
   InitIcosahedronSubdivisionLevel5Part2121;
   InitIcosahedronSubdivisionLevel5Part2122;
@@ -103614,6 +103826,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part2157;
   InitIcosahedronSubdivisionLevel5Part2158;
   InitIcosahedronSubdivisionLevel5Part2159;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group54;
+begin
   InitIcosahedronSubdivisionLevel5Part2160;
   InitIcosahedronSubdivisionLevel5Part2161;
   InitIcosahedronSubdivisionLevel5Part2162;
@@ -103654,6 +103870,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part2197;
   InitIcosahedronSubdivisionLevel5Part2198;
   InitIcosahedronSubdivisionLevel5Part2199;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group55;
+begin
   InitIcosahedronSubdivisionLevel5Part2200;
   InitIcosahedronSubdivisionLevel5Part2201;
   InitIcosahedronSubdivisionLevel5Part2202;
@@ -103694,6 +103914,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part2237;
   InitIcosahedronSubdivisionLevel5Part2238;
   InitIcosahedronSubdivisionLevel5Part2239;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group56;
+begin
   InitIcosahedronSubdivisionLevel5Part2240;
   InitIcosahedronSubdivisionLevel5Part2241;
   InitIcosahedronSubdivisionLevel5Part2242;
@@ -103734,6 +103958,10 @@ begin
   InitIcosahedronSubdivisionLevel5Part2277;
   InitIcosahedronSubdivisionLevel5Part2278;
   InitIcosahedronSubdivisionLevel5Part2279;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group57;
+begin
   InitIcosahedronSubdivisionLevel5Part2280;
   InitIcosahedronSubdivisionLevel5Part2281;
   InitIcosahedronSubdivisionLevel5Part2282;
@@ -103760,6 +103988,78 @@ begin
   InitIcosahedronSubdivisionLevel5Part2303;
   InitIcosahedronSubdivisionLevel5Part2304;
   InitIcosahedronSubdivisionLevel5Part2305;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group58;
+begin
+  InitIcosahedronSubdivisionLevel5Group0;
+  InitIcosahedronSubdivisionLevel5Group1;
+  InitIcosahedronSubdivisionLevel5Group2;
+  InitIcosahedronSubdivisionLevel5Group3;
+  InitIcosahedronSubdivisionLevel5Group4;
+  InitIcosahedronSubdivisionLevel5Group5;
+  InitIcosahedronSubdivisionLevel5Group6;
+  InitIcosahedronSubdivisionLevel5Group7;
+  InitIcosahedronSubdivisionLevel5Group8;
+  InitIcosahedronSubdivisionLevel5Group9;
+  InitIcosahedronSubdivisionLevel5Group10;
+  InitIcosahedronSubdivisionLevel5Group11;
+  InitIcosahedronSubdivisionLevel5Group12;
+  InitIcosahedronSubdivisionLevel5Group13;
+  InitIcosahedronSubdivisionLevel5Group14;
+  InitIcosahedronSubdivisionLevel5Group15;
+  InitIcosahedronSubdivisionLevel5Group16;
+  InitIcosahedronSubdivisionLevel5Group17;
+  InitIcosahedronSubdivisionLevel5Group18;
+  InitIcosahedronSubdivisionLevel5Group19;
+  InitIcosahedronSubdivisionLevel5Group20;
+  InitIcosahedronSubdivisionLevel5Group21;
+  InitIcosahedronSubdivisionLevel5Group22;
+  InitIcosahedronSubdivisionLevel5Group23;
+  InitIcosahedronSubdivisionLevel5Group24;
+  InitIcosahedronSubdivisionLevel5Group25;
+  InitIcosahedronSubdivisionLevel5Group26;
+  InitIcosahedronSubdivisionLevel5Group27;
+  InitIcosahedronSubdivisionLevel5Group28;
+  InitIcosahedronSubdivisionLevel5Group29;
+  InitIcosahedronSubdivisionLevel5Group30;
+  InitIcosahedronSubdivisionLevel5Group31;
+  InitIcosahedronSubdivisionLevel5Group32;
+  InitIcosahedronSubdivisionLevel5Group33;
+  InitIcosahedronSubdivisionLevel5Group34;
+  InitIcosahedronSubdivisionLevel5Group35;
+  InitIcosahedronSubdivisionLevel5Group36;
+  InitIcosahedronSubdivisionLevel5Group37;
+  InitIcosahedronSubdivisionLevel5Group38;
+  InitIcosahedronSubdivisionLevel5Group39;
+end;
+
+procedure InitIcosahedronSubdivisionLevel5Group59;
+begin
+  InitIcosahedronSubdivisionLevel5Group40;
+  InitIcosahedronSubdivisionLevel5Group41;
+  InitIcosahedronSubdivisionLevel5Group42;
+  InitIcosahedronSubdivisionLevel5Group43;
+  InitIcosahedronSubdivisionLevel5Group44;
+  InitIcosahedronSubdivisionLevel5Group45;
+  InitIcosahedronSubdivisionLevel5Group46;
+  InitIcosahedronSubdivisionLevel5Group47;
+  InitIcosahedronSubdivisionLevel5Group48;
+  InitIcosahedronSubdivisionLevel5Group49;
+  InitIcosahedronSubdivisionLevel5Group50;
+  InitIcosahedronSubdivisionLevel5Group51;
+  InitIcosahedronSubdivisionLevel5Group52;
+  InitIcosahedronSubdivisionLevel5Group53;
+  InitIcosahedronSubdivisionLevel5Group54;
+  InitIcosahedronSubdivisionLevel5Group55;
+  InitIcosahedronSubdivisionLevel5Group56;
+  InitIcosahedronSubdivisionLevel5Group57;
+end;
+
+function CreateIcosahedronSubdivisionLevel5: TX3DRootNode;
+begin
+  InitIcosahedronSubdivisionLevel5Group58;
+  InitIcosahedronSubdivisionLevel5Group59;
   Result := X3D0;
 end;
 

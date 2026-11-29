@@ -3330,7 +3330,7 @@ Group17.AddRoute(OrientationInterpolator40.AnyEvent('value_changed', True), Tran
 X3D0.AddChildren([Group17]);
 end;
 
-function CreateRotationTests: TX3DRootNode;
+procedure InitRotationTestsGroup0;
 begin
   InitRotationTestsPart0;
   InitRotationTestsPart1;
@@ -3372,6 +3372,10 @@ begin
   InitRotationTestsPart37;
   InitRotationTestsPart38;
   InitRotationTestsPart39;
+end;
+
+procedure InitRotationTestsGroup1;
+begin
   InitRotationTestsPart40;
   InitRotationTestsPart41;
   InitRotationTestsPart42;
@@ -3407,6 +3411,12 @@ begin
   InitRotationTestsPart72;
   InitRotationTestsPart73;
   InitRotationTestsPart74;
+end;
+
+function CreateRotationTests: TX3DRootNode;
+begin
+  InitRotationTestsGroup0;
+  InitRotationTestsGroup1;
   Result := X3D0;
 end;
 

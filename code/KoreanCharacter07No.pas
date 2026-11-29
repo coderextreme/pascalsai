@@ -18691,7 +18691,7 @@ X3D0.ExportNode(HAnimHumanoid24, 'KoreanCharacter07No');
 X3D0.AddChildren([Group20]);
 end;
 
-function CreateKoreanCharacter07No: TX3DRootNode;
+procedure InitKoreanCharacter07NoGroup0;
 begin
   InitKoreanCharacter07NoPart0;
   InitKoreanCharacter07NoPart1;
@@ -18733,6 +18733,10 @@ begin
   InitKoreanCharacter07NoPart37;
   InitKoreanCharacter07NoPart38;
   InitKoreanCharacter07NoPart39;
+end;
+
+procedure InitKoreanCharacter07NoGroup1;
+begin
   InitKoreanCharacter07NoPart40;
   InitKoreanCharacter07NoPart41;
   InitKoreanCharacter07NoPart42;
@@ -18773,6 +18777,10 @@ begin
   InitKoreanCharacter07NoPart77;
   InitKoreanCharacter07NoPart78;
   InitKoreanCharacter07NoPart79;
+end;
+
+procedure InitKoreanCharacter07NoGroup2;
+begin
   InitKoreanCharacter07NoPart80;
   InitKoreanCharacter07NoPart81;
   InitKoreanCharacter07NoPart82;
@@ -18813,6 +18821,10 @@ begin
   InitKoreanCharacter07NoPart117;
   InitKoreanCharacter07NoPart118;
   InitKoreanCharacter07NoPart119;
+end;
+
+procedure InitKoreanCharacter07NoGroup3;
+begin
   InitKoreanCharacter07NoPart120;
   InitKoreanCharacter07NoPart121;
   InitKoreanCharacter07NoPart122;
@@ -18853,6 +18865,10 @@ begin
   InitKoreanCharacter07NoPart157;
   InitKoreanCharacter07NoPart158;
   InitKoreanCharacter07NoPart159;
+end;
+
+procedure InitKoreanCharacter07NoGroup4;
+begin
   InitKoreanCharacter07NoPart160;
   InitKoreanCharacter07NoPart161;
   InitKoreanCharacter07NoPart162;
@@ -18893,6 +18909,10 @@ begin
   InitKoreanCharacter07NoPart197;
   InitKoreanCharacter07NoPart198;
   InitKoreanCharacter07NoPart199;
+end;
+
+procedure InitKoreanCharacter07NoGroup5;
+begin
   InitKoreanCharacter07NoPart200;
   InitKoreanCharacter07NoPart201;
   InitKoreanCharacter07NoPart202;
@@ -18933,6 +18953,10 @@ begin
   InitKoreanCharacter07NoPart237;
   InitKoreanCharacter07NoPart238;
   InitKoreanCharacter07NoPart239;
+end;
+
+procedure InitKoreanCharacter07NoGroup6;
+begin
   InitKoreanCharacter07NoPart240;
   InitKoreanCharacter07NoPart241;
   InitKoreanCharacter07NoPart242;
@@ -18973,6 +18997,10 @@ begin
   InitKoreanCharacter07NoPart277;
   InitKoreanCharacter07NoPart278;
   InitKoreanCharacter07NoPart279;
+end;
+
+procedure InitKoreanCharacter07NoGroup7;
+begin
   InitKoreanCharacter07NoPart280;
   InitKoreanCharacter07NoPart281;
   InitKoreanCharacter07NoPart282;
@@ -19013,6 +19041,10 @@ begin
   InitKoreanCharacter07NoPart317;
   InitKoreanCharacter07NoPart318;
   InitKoreanCharacter07NoPart319;
+end;
+
+procedure InitKoreanCharacter07NoGroup8;
+begin
   InitKoreanCharacter07NoPart320;
   InitKoreanCharacter07NoPart321;
   InitKoreanCharacter07NoPart322;
@@ -19053,6 +19085,10 @@ begin
   InitKoreanCharacter07NoPart357;
   InitKoreanCharacter07NoPart358;
   InitKoreanCharacter07NoPart359;
+end;
+
+procedure InitKoreanCharacter07NoGroup9;
+begin
   InitKoreanCharacter07NoPart360;
   InitKoreanCharacter07NoPart361;
   InitKoreanCharacter07NoPart362;
@@ -19093,6 +19129,10 @@ begin
   InitKoreanCharacter07NoPart397;
   InitKoreanCharacter07NoPart398;
   InitKoreanCharacter07NoPart399;
+end;
+
+procedure InitKoreanCharacter07NoGroup10;
+begin
   InitKoreanCharacter07NoPart400;
   InitKoreanCharacter07NoPart401;
   InitKoreanCharacter07NoPart402;
@@ -19114,6 +19154,21 @@ begin
   InitKoreanCharacter07NoPart418;
   InitKoreanCharacter07NoPart419;
   InitKoreanCharacter07NoPart420;
+end;
+
+function CreateKoreanCharacter07No: TX3DRootNode;
+begin
+  InitKoreanCharacter07NoGroup0;
+  InitKoreanCharacter07NoGroup1;
+  InitKoreanCharacter07NoGroup2;
+  InitKoreanCharacter07NoGroup3;
+  InitKoreanCharacter07NoGroup4;
+  InitKoreanCharacter07NoGroup5;
+  InitKoreanCharacter07NoGroup6;
+  InitKoreanCharacter07NoGroup7;
+  InitKoreanCharacter07NoGroup8;
+  InitKoreanCharacter07NoGroup9;
+  InitKoreanCharacter07NoGroup10;
   Result := X3D0;
 end;
 

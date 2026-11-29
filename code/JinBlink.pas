@@ -47959,7 +47959,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinBlink: TX3DRootNode;
+procedure InitJinBlinkGroup0;
 begin
   InitJinBlinkPart0;
   InitJinBlinkPart1;
@@ -48001,6 +48001,10 @@ begin
   InitJinBlinkPart37;
   InitJinBlinkPart38;
   InitJinBlinkPart39;
+end;
+
+procedure InitJinBlinkGroup1;
+begin
   InitJinBlinkPart40;
   InitJinBlinkPart41;
   InitJinBlinkPart42;
@@ -48041,6 +48045,10 @@ begin
   InitJinBlinkPart77;
   InitJinBlinkPart78;
   InitJinBlinkPart79;
+end;
+
+procedure InitJinBlinkGroup2;
+begin
   InitJinBlinkPart80;
   InitJinBlinkPart81;
   InitJinBlinkPart82;
@@ -48081,6 +48089,10 @@ begin
   InitJinBlinkPart117;
   InitJinBlinkPart118;
   InitJinBlinkPart119;
+end;
+
+procedure InitJinBlinkGroup3;
+begin
   InitJinBlinkPart120;
   InitJinBlinkPart121;
   InitJinBlinkPart122;
@@ -48121,6 +48133,10 @@ begin
   InitJinBlinkPart157;
   InitJinBlinkPart158;
   InitJinBlinkPart159;
+end;
+
+procedure InitJinBlinkGroup4;
+begin
   InitJinBlinkPart160;
   InitJinBlinkPart161;
   InitJinBlinkPart162;
@@ -48161,6 +48177,10 @@ begin
   InitJinBlinkPart197;
   InitJinBlinkPart198;
   InitJinBlinkPart199;
+end;
+
+procedure InitJinBlinkGroup5;
+begin
   InitJinBlinkPart200;
   InitJinBlinkPart201;
   InitJinBlinkPart202;
@@ -48201,6 +48221,10 @@ begin
   InitJinBlinkPart237;
   InitJinBlinkPart238;
   InitJinBlinkPart239;
+end;
+
+procedure InitJinBlinkGroup6;
+begin
   InitJinBlinkPart240;
   InitJinBlinkPart241;
   InitJinBlinkPart242;
@@ -48241,6 +48265,10 @@ begin
   InitJinBlinkPart277;
   InitJinBlinkPart278;
   InitJinBlinkPart279;
+end;
+
+procedure InitJinBlinkGroup7;
+begin
   InitJinBlinkPart280;
   InitJinBlinkPart281;
   InitJinBlinkPart282;
@@ -48281,6 +48309,10 @@ begin
   InitJinBlinkPart317;
   InitJinBlinkPart318;
   InitJinBlinkPart319;
+end;
+
+procedure InitJinBlinkGroup8;
+begin
   InitJinBlinkPart320;
   InitJinBlinkPart321;
   InitJinBlinkPart322;
@@ -48321,6 +48353,10 @@ begin
   InitJinBlinkPart357;
   InitJinBlinkPart358;
   InitJinBlinkPart359;
+end;
+
+procedure InitJinBlinkGroup9;
+begin
   InitJinBlinkPart360;
   InitJinBlinkPart361;
   InitJinBlinkPart362;
@@ -48361,6 +48397,10 @@ begin
   InitJinBlinkPart397;
   InitJinBlinkPart398;
   InitJinBlinkPart399;
+end;
+
+procedure InitJinBlinkGroup10;
+begin
   InitJinBlinkPart400;
   InitJinBlinkPart401;
   InitJinBlinkPart402;
@@ -48401,6 +48441,10 @@ begin
   InitJinBlinkPart437;
   InitJinBlinkPart438;
   InitJinBlinkPart439;
+end;
+
+procedure InitJinBlinkGroup11;
+begin
   InitJinBlinkPart440;
   InitJinBlinkPart441;
   InitJinBlinkPart442;
@@ -48441,6 +48485,10 @@ begin
   InitJinBlinkPart477;
   InitJinBlinkPart478;
   InitJinBlinkPart479;
+end;
+
+procedure InitJinBlinkGroup12;
+begin
   InitJinBlinkPart480;
   InitJinBlinkPart481;
   InitJinBlinkPart482;
@@ -48481,6 +48529,10 @@ begin
   InitJinBlinkPart517;
   InitJinBlinkPart518;
   InitJinBlinkPart519;
+end;
+
+procedure InitJinBlinkGroup13;
+begin
   InitJinBlinkPart520;
   InitJinBlinkPart521;
   InitJinBlinkPart522;
@@ -48521,6 +48573,10 @@ begin
   InitJinBlinkPart557;
   InitJinBlinkPart558;
   InitJinBlinkPart559;
+end;
+
+procedure InitJinBlinkGroup14;
+begin
   InitJinBlinkPart560;
   InitJinBlinkPart561;
   InitJinBlinkPart562;
@@ -48561,6 +48617,10 @@ begin
   InitJinBlinkPart597;
   InitJinBlinkPart598;
   InitJinBlinkPart599;
+end;
+
+procedure InitJinBlinkGroup15;
+begin
   InitJinBlinkPart600;
   InitJinBlinkPart601;
   InitJinBlinkPart602;
@@ -48601,6 +48661,10 @@ begin
   InitJinBlinkPart637;
   InitJinBlinkPart638;
   InitJinBlinkPart639;
+end;
+
+procedure InitJinBlinkGroup16;
+begin
   InitJinBlinkPart640;
   InitJinBlinkPart641;
   InitJinBlinkPart642;
@@ -48641,6 +48705,10 @@ begin
   InitJinBlinkPart677;
   InitJinBlinkPart678;
   InitJinBlinkPart679;
+end;
+
+procedure InitJinBlinkGroup17;
+begin
   InitJinBlinkPart680;
   InitJinBlinkPart681;
   InitJinBlinkPart682;
@@ -48681,6 +48749,10 @@ begin
   InitJinBlinkPart717;
   InitJinBlinkPart718;
   InitJinBlinkPart719;
+end;
+
+procedure InitJinBlinkGroup18;
+begin
   InitJinBlinkPart720;
   InitJinBlinkPart721;
   InitJinBlinkPart722;
@@ -48721,6 +48793,10 @@ begin
   InitJinBlinkPart757;
   InitJinBlinkPart758;
   InitJinBlinkPart759;
+end;
+
+procedure InitJinBlinkGroup19;
+begin
   InitJinBlinkPart760;
   InitJinBlinkPart761;
   InitJinBlinkPart762;
@@ -48761,6 +48837,10 @@ begin
   InitJinBlinkPart797;
   InitJinBlinkPart798;
   InitJinBlinkPart799;
+end;
+
+procedure InitJinBlinkGroup20;
+begin
   InitJinBlinkPart800;
   InitJinBlinkPart801;
   InitJinBlinkPart802;
@@ -48801,6 +48881,10 @@ begin
   InitJinBlinkPart837;
   InitJinBlinkPart838;
   InitJinBlinkPart839;
+end;
+
+procedure InitJinBlinkGroup21;
+begin
   InitJinBlinkPart840;
   InitJinBlinkPart841;
   InitJinBlinkPart842;
@@ -48841,6 +48925,10 @@ begin
   InitJinBlinkPart877;
   InitJinBlinkPart878;
   InitJinBlinkPart879;
+end;
+
+procedure InitJinBlinkGroup22;
+begin
   InitJinBlinkPart880;
   InitJinBlinkPart881;
   InitJinBlinkPart882;
@@ -48881,6 +48969,10 @@ begin
   InitJinBlinkPart917;
   InitJinBlinkPart918;
   InitJinBlinkPart919;
+end;
+
+procedure InitJinBlinkGroup23;
+begin
   InitJinBlinkPart920;
   InitJinBlinkPart921;
   InitJinBlinkPart922;
@@ -48921,6 +49013,10 @@ begin
   InitJinBlinkPart957;
   InitJinBlinkPart958;
   InitJinBlinkPart959;
+end;
+
+procedure InitJinBlinkGroup24;
+begin
   InitJinBlinkPart960;
   InitJinBlinkPart961;
   InitJinBlinkPart962;
@@ -48961,6 +49057,10 @@ begin
   InitJinBlinkPart997;
   InitJinBlinkPart998;
   InitJinBlinkPart999;
+end;
+
+procedure InitJinBlinkGroup25;
+begin
   InitJinBlinkPart1000;
   InitJinBlinkPart1001;
   InitJinBlinkPart1002;
@@ -49001,6 +49101,10 @@ begin
   InitJinBlinkPart1037;
   InitJinBlinkPart1038;
   InitJinBlinkPart1039;
+end;
+
+procedure InitJinBlinkGroup26;
+begin
   InitJinBlinkPart1040;
   InitJinBlinkPart1041;
   InitJinBlinkPart1042;
@@ -49041,9 +49145,45 @@ begin
   InitJinBlinkPart1077;
   InitJinBlinkPart1078;
   InitJinBlinkPart1079;
+end;
+
+procedure InitJinBlinkGroup27;
+begin
   InitJinBlinkPart1080;
   InitJinBlinkPart1081;
   InitJinBlinkPart1082;
+end;
+
+function CreateJinBlink: TX3DRootNode;
+begin
+  InitJinBlinkGroup0;
+  InitJinBlinkGroup1;
+  InitJinBlinkGroup2;
+  InitJinBlinkGroup3;
+  InitJinBlinkGroup4;
+  InitJinBlinkGroup5;
+  InitJinBlinkGroup6;
+  InitJinBlinkGroup7;
+  InitJinBlinkGroup8;
+  InitJinBlinkGroup9;
+  InitJinBlinkGroup10;
+  InitJinBlinkGroup11;
+  InitJinBlinkGroup12;
+  InitJinBlinkGroup13;
+  InitJinBlinkGroup14;
+  InitJinBlinkGroup15;
+  InitJinBlinkGroup16;
+  InitJinBlinkGroup17;
+  InitJinBlinkGroup18;
+  InitJinBlinkGroup19;
+  InitJinBlinkGroup20;
+  InitJinBlinkGroup21;
+  InitJinBlinkGroup22;
+  InitJinBlinkGroup23;
+  InitJinBlinkGroup24;
+  InitJinBlinkGroup25;
+  InitJinBlinkGroup26;
+  InitJinBlinkGroup27;
   Result := X3D0;
 end;
 

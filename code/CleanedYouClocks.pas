@@ -55901,7 +55901,7 @@ Group13.FdChildren.Add(LayerSet14);
 X3D0.AddChildren([Group13]);
 end;
 
-function CreateCleanedYouClocks: TX3DRootNode;
+procedure InitCleanedYouClocksGroup0;
 begin
   InitCleanedYouClocksPart0;
   InitCleanedYouClocksPart1;
@@ -55943,6 +55943,10 @@ begin
   InitCleanedYouClocksPart37;
   InitCleanedYouClocksPart38;
   InitCleanedYouClocksPart39;
+end;
+
+procedure InitCleanedYouClocksGroup1;
+begin
   InitCleanedYouClocksPart40;
   InitCleanedYouClocksPart41;
   InitCleanedYouClocksPart42;
@@ -55983,6 +55987,10 @@ begin
   InitCleanedYouClocksPart77;
   InitCleanedYouClocksPart78;
   InitCleanedYouClocksPart79;
+end;
+
+procedure InitCleanedYouClocksGroup2;
+begin
   InitCleanedYouClocksPart80;
   InitCleanedYouClocksPart81;
   InitCleanedYouClocksPart82;
@@ -56023,6 +56031,10 @@ begin
   InitCleanedYouClocksPart117;
   InitCleanedYouClocksPart118;
   InitCleanedYouClocksPart119;
+end;
+
+procedure InitCleanedYouClocksGroup3;
+begin
   InitCleanedYouClocksPart120;
   InitCleanedYouClocksPart121;
   InitCleanedYouClocksPart122;
@@ -56063,6 +56075,10 @@ begin
   InitCleanedYouClocksPart157;
   InitCleanedYouClocksPart158;
   InitCleanedYouClocksPart159;
+end;
+
+procedure InitCleanedYouClocksGroup4;
+begin
   InitCleanedYouClocksPart160;
   InitCleanedYouClocksPart161;
   InitCleanedYouClocksPart162;
@@ -56103,6 +56119,10 @@ begin
   InitCleanedYouClocksPart197;
   InitCleanedYouClocksPart198;
   InitCleanedYouClocksPart199;
+end;
+
+procedure InitCleanedYouClocksGroup5;
+begin
   InitCleanedYouClocksPart200;
   InitCleanedYouClocksPart201;
   InitCleanedYouClocksPart202;
@@ -56143,6 +56163,10 @@ begin
   InitCleanedYouClocksPart237;
   InitCleanedYouClocksPart238;
   InitCleanedYouClocksPart239;
+end;
+
+procedure InitCleanedYouClocksGroup6;
+begin
   InitCleanedYouClocksPart240;
   InitCleanedYouClocksPart241;
   InitCleanedYouClocksPart242;
@@ -56183,6 +56207,10 @@ begin
   InitCleanedYouClocksPart277;
   InitCleanedYouClocksPart278;
   InitCleanedYouClocksPart279;
+end;
+
+procedure InitCleanedYouClocksGroup7;
+begin
   InitCleanedYouClocksPart280;
   InitCleanedYouClocksPart281;
   InitCleanedYouClocksPart282;
@@ -56223,6 +56251,10 @@ begin
   InitCleanedYouClocksPart317;
   InitCleanedYouClocksPart318;
   InitCleanedYouClocksPart319;
+end;
+
+procedure InitCleanedYouClocksGroup8;
+begin
   InitCleanedYouClocksPart320;
   InitCleanedYouClocksPart321;
   InitCleanedYouClocksPart322;
@@ -56263,6 +56295,10 @@ begin
   InitCleanedYouClocksPart357;
   InitCleanedYouClocksPart358;
   InitCleanedYouClocksPart359;
+end;
+
+procedure InitCleanedYouClocksGroup9;
+begin
   InitCleanedYouClocksPart360;
   InitCleanedYouClocksPart361;
   InitCleanedYouClocksPart362;
@@ -56303,6 +56339,10 @@ begin
   InitCleanedYouClocksPart397;
   InitCleanedYouClocksPart398;
   InitCleanedYouClocksPart399;
+end;
+
+procedure InitCleanedYouClocksGroup10;
+begin
   InitCleanedYouClocksPart400;
   InitCleanedYouClocksPart401;
   InitCleanedYouClocksPart402;
@@ -56343,6 +56383,10 @@ begin
   InitCleanedYouClocksPart437;
   InitCleanedYouClocksPart438;
   InitCleanedYouClocksPart439;
+end;
+
+procedure InitCleanedYouClocksGroup11;
+begin
   InitCleanedYouClocksPart440;
   InitCleanedYouClocksPart441;
   InitCleanedYouClocksPart442;
@@ -56383,6 +56427,10 @@ begin
   InitCleanedYouClocksPart477;
   InitCleanedYouClocksPart478;
   InitCleanedYouClocksPart479;
+end;
+
+procedure InitCleanedYouClocksGroup12;
+begin
   InitCleanedYouClocksPart480;
   InitCleanedYouClocksPart481;
   InitCleanedYouClocksPart482;
@@ -56423,6 +56471,10 @@ begin
   InitCleanedYouClocksPart517;
   InitCleanedYouClocksPart518;
   InitCleanedYouClocksPart519;
+end;
+
+procedure InitCleanedYouClocksGroup13;
+begin
   InitCleanedYouClocksPart520;
   InitCleanedYouClocksPart521;
   InitCleanedYouClocksPart522;
@@ -56463,6 +56515,10 @@ begin
   InitCleanedYouClocksPart557;
   InitCleanedYouClocksPart558;
   InitCleanedYouClocksPart559;
+end;
+
+procedure InitCleanedYouClocksGroup14;
+begin
   InitCleanedYouClocksPart560;
   InitCleanedYouClocksPart561;
   InitCleanedYouClocksPart562;
@@ -56503,6 +56559,10 @@ begin
   InitCleanedYouClocksPart597;
   InitCleanedYouClocksPart598;
   InitCleanedYouClocksPart599;
+end;
+
+procedure InitCleanedYouClocksGroup15;
+begin
   InitCleanedYouClocksPart600;
   InitCleanedYouClocksPart601;
   InitCleanedYouClocksPart602;
@@ -56543,6 +56603,10 @@ begin
   InitCleanedYouClocksPart637;
   InitCleanedYouClocksPart638;
   InitCleanedYouClocksPart639;
+end;
+
+procedure InitCleanedYouClocksGroup16;
+begin
   InitCleanedYouClocksPart640;
   InitCleanedYouClocksPart641;
   InitCleanedYouClocksPart642;
@@ -56583,6 +56647,10 @@ begin
   InitCleanedYouClocksPart677;
   InitCleanedYouClocksPart678;
   InitCleanedYouClocksPart679;
+end;
+
+procedure InitCleanedYouClocksGroup17;
+begin
   InitCleanedYouClocksPart680;
   InitCleanedYouClocksPart681;
   InitCleanedYouClocksPart682;
@@ -56623,6 +56691,10 @@ begin
   InitCleanedYouClocksPart717;
   InitCleanedYouClocksPart718;
   InitCleanedYouClocksPart719;
+end;
+
+procedure InitCleanedYouClocksGroup18;
+begin
   InitCleanedYouClocksPart720;
   InitCleanedYouClocksPart721;
   InitCleanedYouClocksPart722;
@@ -56663,6 +56735,10 @@ begin
   InitCleanedYouClocksPart757;
   InitCleanedYouClocksPart758;
   InitCleanedYouClocksPart759;
+end;
+
+procedure InitCleanedYouClocksGroup19;
+begin
   InitCleanedYouClocksPart760;
   InitCleanedYouClocksPart761;
   InitCleanedYouClocksPart762;
@@ -56703,6 +56779,10 @@ begin
   InitCleanedYouClocksPart797;
   InitCleanedYouClocksPart798;
   InitCleanedYouClocksPart799;
+end;
+
+procedure InitCleanedYouClocksGroup20;
+begin
   InitCleanedYouClocksPart800;
   InitCleanedYouClocksPart801;
   InitCleanedYouClocksPart802;
@@ -56743,6 +56823,10 @@ begin
   InitCleanedYouClocksPart837;
   InitCleanedYouClocksPart838;
   InitCleanedYouClocksPart839;
+end;
+
+procedure InitCleanedYouClocksGroup21;
+begin
   InitCleanedYouClocksPart840;
   InitCleanedYouClocksPart841;
   InitCleanedYouClocksPart842;
@@ -56783,6 +56867,10 @@ begin
   InitCleanedYouClocksPart877;
   InitCleanedYouClocksPart878;
   InitCleanedYouClocksPart879;
+end;
+
+procedure InitCleanedYouClocksGroup22;
+begin
   InitCleanedYouClocksPart880;
   InitCleanedYouClocksPart881;
   InitCleanedYouClocksPart882;
@@ -56823,6 +56911,10 @@ begin
   InitCleanedYouClocksPart917;
   InitCleanedYouClocksPart918;
   InitCleanedYouClocksPart919;
+end;
+
+procedure InitCleanedYouClocksGroup23;
+begin
   InitCleanedYouClocksPart920;
   InitCleanedYouClocksPart921;
   InitCleanedYouClocksPart922;
@@ -56863,6 +56955,10 @@ begin
   InitCleanedYouClocksPart957;
   InitCleanedYouClocksPart958;
   InitCleanedYouClocksPart959;
+end;
+
+procedure InitCleanedYouClocksGroup24;
+begin
   InitCleanedYouClocksPart960;
   InitCleanedYouClocksPart961;
   InitCleanedYouClocksPart962;
@@ -56903,6 +56999,10 @@ begin
   InitCleanedYouClocksPart997;
   InitCleanedYouClocksPart998;
   InitCleanedYouClocksPart999;
+end;
+
+procedure InitCleanedYouClocksGroup25;
+begin
   InitCleanedYouClocksPart1000;
   InitCleanedYouClocksPart1001;
   InitCleanedYouClocksPart1002;
@@ -56943,6 +57043,10 @@ begin
   InitCleanedYouClocksPart1037;
   InitCleanedYouClocksPart1038;
   InitCleanedYouClocksPart1039;
+end;
+
+procedure InitCleanedYouClocksGroup26;
+begin
   InitCleanedYouClocksPart1040;
   InitCleanedYouClocksPart1041;
   InitCleanedYouClocksPart1042;
@@ -56983,6 +57087,10 @@ begin
   InitCleanedYouClocksPart1077;
   InitCleanedYouClocksPart1078;
   InitCleanedYouClocksPart1079;
+end;
+
+procedure InitCleanedYouClocksGroup27;
+begin
   InitCleanedYouClocksPart1080;
   InitCleanedYouClocksPart1081;
   InitCleanedYouClocksPart1082;
@@ -57023,6 +57131,10 @@ begin
   InitCleanedYouClocksPart1117;
   InitCleanedYouClocksPart1118;
   InitCleanedYouClocksPart1119;
+end;
+
+procedure InitCleanedYouClocksGroup28;
+begin
   InitCleanedYouClocksPart1120;
   InitCleanedYouClocksPart1121;
   InitCleanedYouClocksPart1122;
@@ -57063,6 +57175,10 @@ begin
   InitCleanedYouClocksPart1157;
   InitCleanedYouClocksPart1158;
   InitCleanedYouClocksPart1159;
+end;
+
+procedure InitCleanedYouClocksGroup29;
+begin
   InitCleanedYouClocksPart1160;
   InitCleanedYouClocksPart1161;
   InitCleanedYouClocksPart1162;
@@ -57103,6 +57219,10 @@ begin
   InitCleanedYouClocksPart1197;
   InitCleanedYouClocksPart1198;
   InitCleanedYouClocksPart1199;
+end;
+
+procedure InitCleanedYouClocksGroup30;
+begin
   InitCleanedYouClocksPart1200;
   InitCleanedYouClocksPart1201;
   InitCleanedYouClocksPart1202;
@@ -57143,6 +57263,10 @@ begin
   InitCleanedYouClocksPart1237;
   InitCleanedYouClocksPart1238;
   InitCleanedYouClocksPart1239;
+end;
+
+procedure InitCleanedYouClocksGroup31;
+begin
   InitCleanedYouClocksPart1240;
   InitCleanedYouClocksPart1241;
   InitCleanedYouClocksPart1242;
@@ -57156,6 +57280,42 @@ begin
   InitCleanedYouClocksPart1250;
   InitCleanedYouClocksPart1251;
   InitCleanedYouClocksPart1252;
+end;
+
+function CreateCleanedYouClocks: TX3DRootNode;
+begin
+  InitCleanedYouClocksGroup0;
+  InitCleanedYouClocksGroup1;
+  InitCleanedYouClocksGroup2;
+  InitCleanedYouClocksGroup3;
+  InitCleanedYouClocksGroup4;
+  InitCleanedYouClocksGroup5;
+  InitCleanedYouClocksGroup6;
+  InitCleanedYouClocksGroup7;
+  InitCleanedYouClocksGroup8;
+  InitCleanedYouClocksGroup9;
+  InitCleanedYouClocksGroup10;
+  InitCleanedYouClocksGroup11;
+  InitCleanedYouClocksGroup12;
+  InitCleanedYouClocksGroup13;
+  InitCleanedYouClocksGroup14;
+  InitCleanedYouClocksGroup15;
+  InitCleanedYouClocksGroup16;
+  InitCleanedYouClocksGroup17;
+  InitCleanedYouClocksGroup18;
+  InitCleanedYouClocksGroup19;
+  InitCleanedYouClocksGroup20;
+  InitCleanedYouClocksGroup21;
+  InitCleanedYouClocksGroup22;
+  InitCleanedYouClocksGroup23;
+  InitCleanedYouClocksGroup24;
+  InitCleanedYouClocksGroup25;
+  InitCleanedYouClocksGroup26;
+  InitCleanedYouClocksGroup27;
+  InitCleanedYouClocksGroup28;
+  InitCleanedYouClocksGroup29;
+  InitCleanedYouClocksGroup30;
+  InitCleanedYouClocksGroup31;
   Result := X3D0;
 end;
 

@@ -47971,7 +47971,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinLipStretcher: TX3DRootNode;
+procedure InitJinLipStretcherGroup0;
 begin
   InitJinLipStretcherPart0;
   InitJinLipStretcherPart1;
@@ -48013,6 +48013,10 @@ begin
   InitJinLipStretcherPart37;
   InitJinLipStretcherPart38;
   InitJinLipStretcherPart39;
+end;
+
+procedure InitJinLipStretcherGroup1;
+begin
   InitJinLipStretcherPart40;
   InitJinLipStretcherPart41;
   InitJinLipStretcherPart42;
@@ -48053,6 +48057,10 @@ begin
   InitJinLipStretcherPart77;
   InitJinLipStretcherPart78;
   InitJinLipStretcherPart79;
+end;
+
+procedure InitJinLipStretcherGroup2;
+begin
   InitJinLipStretcherPart80;
   InitJinLipStretcherPart81;
   InitJinLipStretcherPart82;
@@ -48093,6 +48101,10 @@ begin
   InitJinLipStretcherPart117;
   InitJinLipStretcherPart118;
   InitJinLipStretcherPart119;
+end;
+
+procedure InitJinLipStretcherGroup3;
+begin
   InitJinLipStretcherPart120;
   InitJinLipStretcherPart121;
   InitJinLipStretcherPart122;
@@ -48133,6 +48145,10 @@ begin
   InitJinLipStretcherPart157;
   InitJinLipStretcherPart158;
   InitJinLipStretcherPart159;
+end;
+
+procedure InitJinLipStretcherGroup4;
+begin
   InitJinLipStretcherPart160;
   InitJinLipStretcherPart161;
   InitJinLipStretcherPart162;
@@ -48173,6 +48189,10 @@ begin
   InitJinLipStretcherPart197;
   InitJinLipStretcherPart198;
   InitJinLipStretcherPart199;
+end;
+
+procedure InitJinLipStretcherGroup5;
+begin
   InitJinLipStretcherPart200;
   InitJinLipStretcherPart201;
   InitJinLipStretcherPart202;
@@ -48213,6 +48233,10 @@ begin
   InitJinLipStretcherPart237;
   InitJinLipStretcherPart238;
   InitJinLipStretcherPart239;
+end;
+
+procedure InitJinLipStretcherGroup6;
+begin
   InitJinLipStretcherPart240;
   InitJinLipStretcherPart241;
   InitJinLipStretcherPart242;
@@ -48253,6 +48277,10 @@ begin
   InitJinLipStretcherPart277;
   InitJinLipStretcherPart278;
   InitJinLipStretcherPart279;
+end;
+
+procedure InitJinLipStretcherGroup7;
+begin
   InitJinLipStretcherPart280;
   InitJinLipStretcherPart281;
   InitJinLipStretcherPart282;
@@ -48293,6 +48321,10 @@ begin
   InitJinLipStretcherPart317;
   InitJinLipStretcherPart318;
   InitJinLipStretcherPart319;
+end;
+
+procedure InitJinLipStretcherGroup8;
+begin
   InitJinLipStretcherPart320;
   InitJinLipStretcherPart321;
   InitJinLipStretcherPart322;
@@ -48333,6 +48365,10 @@ begin
   InitJinLipStretcherPart357;
   InitJinLipStretcherPart358;
   InitJinLipStretcherPart359;
+end;
+
+procedure InitJinLipStretcherGroup9;
+begin
   InitJinLipStretcherPart360;
   InitJinLipStretcherPart361;
   InitJinLipStretcherPart362;
@@ -48373,6 +48409,10 @@ begin
   InitJinLipStretcherPart397;
   InitJinLipStretcherPart398;
   InitJinLipStretcherPart399;
+end;
+
+procedure InitJinLipStretcherGroup10;
+begin
   InitJinLipStretcherPart400;
   InitJinLipStretcherPart401;
   InitJinLipStretcherPart402;
@@ -48413,6 +48453,10 @@ begin
   InitJinLipStretcherPart437;
   InitJinLipStretcherPart438;
   InitJinLipStretcherPart439;
+end;
+
+procedure InitJinLipStretcherGroup11;
+begin
   InitJinLipStretcherPart440;
   InitJinLipStretcherPart441;
   InitJinLipStretcherPart442;
@@ -48453,6 +48497,10 @@ begin
   InitJinLipStretcherPart477;
   InitJinLipStretcherPart478;
   InitJinLipStretcherPart479;
+end;
+
+procedure InitJinLipStretcherGroup12;
+begin
   InitJinLipStretcherPart480;
   InitJinLipStretcherPart481;
   InitJinLipStretcherPart482;
@@ -48493,6 +48541,10 @@ begin
   InitJinLipStretcherPart517;
   InitJinLipStretcherPart518;
   InitJinLipStretcherPart519;
+end;
+
+procedure InitJinLipStretcherGroup13;
+begin
   InitJinLipStretcherPart520;
   InitJinLipStretcherPart521;
   InitJinLipStretcherPart522;
@@ -48533,6 +48585,10 @@ begin
   InitJinLipStretcherPart557;
   InitJinLipStretcherPart558;
   InitJinLipStretcherPart559;
+end;
+
+procedure InitJinLipStretcherGroup14;
+begin
   InitJinLipStretcherPart560;
   InitJinLipStretcherPart561;
   InitJinLipStretcherPart562;
@@ -48573,6 +48629,10 @@ begin
   InitJinLipStretcherPart597;
   InitJinLipStretcherPart598;
   InitJinLipStretcherPart599;
+end;
+
+procedure InitJinLipStretcherGroup15;
+begin
   InitJinLipStretcherPart600;
   InitJinLipStretcherPart601;
   InitJinLipStretcherPart602;
@@ -48613,6 +48673,10 @@ begin
   InitJinLipStretcherPart637;
   InitJinLipStretcherPart638;
   InitJinLipStretcherPart639;
+end;
+
+procedure InitJinLipStretcherGroup16;
+begin
   InitJinLipStretcherPart640;
   InitJinLipStretcherPart641;
   InitJinLipStretcherPart642;
@@ -48653,6 +48717,10 @@ begin
   InitJinLipStretcherPart677;
   InitJinLipStretcherPart678;
   InitJinLipStretcherPart679;
+end;
+
+procedure InitJinLipStretcherGroup17;
+begin
   InitJinLipStretcherPart680;
   InitJinLipStretcherPart681;
   InitJinLipStretcherPart682;
@@ -48693,6 +48761,10 @@ begin
   InitJinLipStretcherPart717;
   InitJinLipStretcherPart718;
   InitJinLipStretcherPart719;
+end;
+
+procedure InitJinLipStretcherGroup18;
+begin
   InitJinLipStretcherPart720;
   InitJinLipStretcherPart721;
   InitJinLipStretcherPart722;
@@ -48733,6 +48805,10 @@ begin
   InitJinLipStretcherPart757;
   InitJinLipStretcherPart758;
   InitJinLipStretcherPart759;
+end;
+
+procedure InitJinLipStretcherGroup19;
+begin
   InitJinLipStretcherPart760;
   InitJinLipStretcherPart761;
   InitJinLipStretcherPart762;
@@ -48773,6 +48849,10 @@ begin
   InitJinLipStretcherPart797;
   InitJinLipStretcherPart798;
   InitJinLipStretcherPart799;
+end;
+
+procedure InitJinLipStretcherGroup20;
+begin
   InitJinLipStretcherPart800;
   InitJinLipStretcherPart801;
   InitJinLipStretcherPart802;
@@ -48813,6 +48893,10 @@ begin
   InitJinLipStretcherPart837;
   InitJinLipStretcherPart838;
   InitJinLipStretcherPart839;
+end;
+
+procedure InitJinLipStretcherGroup21;
+begin
   InitJinLipStretcherPart840;
   InitJinLipStretcherPart841;
   InitJinLipStretcherPart842;
@@ -48853,6 +48937,10 @@ begin
   InitJinLipStretcherPart877;
   InitJinLipStretcherPart878;
   InitJinLipStretcherPart879;
+end;
+
+procedure InitJinLipStretcherGroup22;
+begin
   InitJinLipStretcherPart880;
   InitJinLipStretcherPart881;
   InitJinLipStretcherPart882;
@@ -48893,6 +48981,10 @@ begin
   InitJinLipStretcherPart917;
   InitJinLipStretcherPart918;
   InitJinLipStretcherPart919;
+end;
+
+procedure InitJinLipStretcherGroup23;
+begin
   InitJinLipStretcherPart920;
   InitJinLipStretcherPart921;
   InitJinLipStretcherPart922;
@@ -48933,6 +49025,10 @@ begin
   InitJinLipStretcherPart957;
   InitJinLipStretcherPart958;
   InitJinLipStretcherPart959;
+end;
+
+procedure InitJinLipStretcherGroup24;
+begin
   InitJinLipStretcherPart960;
   InitJinLipStretcherPart961;
   InitJinLipStretcherPart962;
@@ -48973,6 +49069,10 @@ begin
   InitJinLipStretcherPart997;
   InitJinLipStretcherPart998;
   InitJinLipStretcherPart999;
+end;
+
+procedure InitJinLipStretcherGroup25;
+begin
   InitJinLipStretcherPart1000;
   InitJinLipStretcherPart1001;
   InitJinLipStretcherPart1002;
@@ -49013,6 +49113,10 @@ begin
   InitJinLipStretcherPart1037;
   InitJinLipStretcherPart1038;
   InitJinLipStretcherPart1039;
+end;
+
+procedure InitJinLipStretcherGroup26;
+begin
   InitJinLipStretcherPart1040;
   InitJinLipStretcherPart1041;
   InitJinLipStretcherPart1042;
@@ -49053,9 +49157,45 @@ begin
   InitJinLipStretcherPart1077;
   InitJinLipStretcherPart1078;
   InitJinLipStretcherPart1079;
+end;
+
+procedure InitJinLipStretcherGroup27;
+begin
   InitJinLipStretcherPart1080;
   InitJinLipStretcherPart1081;
   InitJinLipStretcherPart1082;
+end;
+
+function CreateJinLipStretcher: TX3DRootNode;
+begin
+  InitJinLipStretcherGroup0;
+  InitJinLipStretcherGroup1;
+  InitJinLipStretcherGroup2;
+  InitJinLipStretcherGroup3;
+  InitJinLipStretcherGroup4;
+  InitJinLipStretcherGroup5;
+  InitJinLipStretcherGroup6;
+  InitJinLipStretcherGroup7;
+  InitJinLipStretcherGroup8;
+  InitJinLipStretcherGroup9;
+  InitJinLipStretcherGroup10;
+  InitJinLipStretcherGroup11;
+  InitJinLipStretcherGroup12;
+  InitJinLipStretcherGroup13;
+  InitJinLipStretcherGroup14;
+  InitJinLipStretcherGroup15;
+  InitJinLipStretcherGroup16;
+  InitJinLipStretcherGroup17;
+  InitJinLipStretcherGroup18;
+  InitJinLipStretcherGroup19;
+  InitJinLipStretcherGroup20;
+  InitJinLipStretcherGroup21;
+  InitJinLipStretcherGroup22;
+  InitJinLipStretcherGroup23;
+  InitJinLipStretcherGroup24;
+  InitJinLipStretcherGroup25;
+  InitJinLipStretcherGroup26;
+  InitJinLipStretcherGroup27;
   Result := X3D0;
 end;
 

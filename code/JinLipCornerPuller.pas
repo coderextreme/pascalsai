@@ -47792,7 +47792,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinLipCornerPuller: TX3DRootNode;
+procedure InitJinLipCornerPullerGroup0;
 begin
   InitJinLipCornerPullerPart0;
   InitJinLipCornerPullerPart1;
@@ -47834,6 +47834,10 @@ begin
   InitJinLipCornerPullerPart37;
   InitJinLipCornerPullerPart38;
   InitJinLipCornerPullerPart39;
+end;
+
+procedure InitJinLipCornerPullerGroup1;
+begin
   InitJinLipCornerPullerPart40;
   InitJinLipCornerPullerPart41;
   InitJinLipCornerPullerPart42;
@@ -47874,6 +47878,10 @@ begin
   InitJinLipCornerPullerPart77;
   InitJinLipCornerPullerPart78;
   InitJinLipCornerPullerPart79;
+end;
+
+procedure InitJinLipCornerPullerGroup2;
+begin
   InitJinLipCornerPullerPart80;
   InitJinLipCornerPullerPart81;
   InitJinLipCornerPullerPart82;
@@ -47914,6 +47922,10 @@ begin
   InitJinLipCornerPullerPart117;
   InitJinLipCornerPullerPart118;
   InitJinLipCornerPullerPart119;
+end;
+
+procedure InitJinLipCornerPullerGroup3;
+begin
   InitJinLipCornerPullerPart120;
   InitJinLipCornerPullerPart121;
   InitJinLipCornerPullerPart122;
@@ -47954,6 +47966,10 @@ begin
   InitJinLipCornerPullerPart157;
   InitJinLipCornerPullerPart158;
   InitJinLipCornerPullerPart159;
+end;
+
+procedure InitJinLipCornerPullerGroup4;
+begin
   InitJinLipCornerPullerPart160;
   InitJinLipCornerPullerPart161;
   InitJinLipCornerPullerPart162;
@@ -47994,6 +48010,10 @@ begin
   InitJinLipCornerPullerPart197;
   InitJinLipCornerPullerPart198;
   InitJinLipCornerPullerPart199;
+end;
+
+procedure InitJinLipCornerPullerGroup5;
+begin
   InitJinLipCornerPullerPart200;
   InitJinLipCornerPullerPart201;
   InitJinLipCornerPullerPart202;
@@ -48034,6 +48054,10 @@ begin
   InitJinLipCornerPullerPart237;
   InitJinLipCornerPullerPart238;
   InitJinLipCornerPullerPart239;
+end;
+
+procedure InitJinLipCornerPullerGroup6;
+begin
   InitJinLipCornerPullerPart240;
   InitJinLipCornerPullerPart241;
   InitJinLipCornerPullerPart242;
@@ -48074,6 +48098,10 @@ begin
   InitJinLipCornerPullerPart277;
   InitJinLipCornerPullerPart278;
   InitJinLipCornerPullerPart279;
+end;
+
+procedure InitJinLipCornerPullerGroup7;
+begin
   InitJinLipCornerPullerPart280;
   InitJinLipCornerPullerPart281;
   InitJinLipCornerPullerPart282;
@@ -48114,6 +48142,10 @@ begin
   InitJinLipCornerPullerPart317;
   InitJinLipCornerPullerPart318;
   InitJinLipCornerPullerPart319;
+end;
+
+procedure InitJinLipCornerPullerGroup8;
+begin
   InitJinLipCornerPullerPart320;
   InitJinLipCornerPullerPart321;
   InitJinLipCornerPullerPart322;
@@ -48154,6 +48186,10 @@ begin
   InitJinLipCornerPullerPart357;
   InitJinLipCornerPullerPart358;
   InitJinLipCornerPullerPart359;
+end;
+
+procedure InitJinLipCornerPullerGroup9;
+begin
   InitJinLipCornerPullerPart360;
   InitJinLipCornerPullerPart361;
   InitJinLipCornerPullerPart362;
@@ -48194,6 +48230,10 @@ begin
   InitJinLipCornerPullerPart397;
   InitJinLipCornerPullerPart398;
   InitJinLipCornerPullerPart399;
+end;
+
+procedure InitJinLipCornerPullerGroup10;
+begin
   InitJinLipCornerPullerPart400;
   InitJinLipCornerPullerPart401;
   InitJinLipCornerPullerPart402;
@@ -48234,6 +48274,10 @@ begin
   InitJinLipCornerPullerPart437;
   InitJinLipCornerPullerPart438;
   InitJinLipCornerPullerPart439;
+end;
+
+procedure InitJinLipCornerPullerGroup11;
+begin
   InitJinLipCornerPullerPart440;
   InitJinLipCornerPullerPart441;
   InitJinLipCornerPullerPart442;
@@ -48274,6 +48318,10 @@ begin
   InitJinLipCornerPullerPart477;
   InitJinLipCornerPullerPart478;
   InitJinLipCornerPullerPart479;
+end;
+
+procedure InitJinLipCornerPullerGroup12;
+begin
   InitJinLipCornerPullerPart480;
   InitJinLipCornerPullerPart481;
   InitJinLipCornerPullerPart482;
@@ -48314,6 +48362,10 @@ begin
   InitJinLipCornerPullerPart517;
   InitJinLipCornerPullerPart518;
   InitJinLipCornerPullerPart519;
+end;
+
+procedure InitJinLipCornerPullerGroup13;
+begin
   InitJinLipCornerPullerPart520;
   InitJinLipCornerPullerPart521;
   InitJinLipCornerPullerPart522;
@@ -48354,6 +48406,10 @@ begin
   InitJinLipCornerPullerPart557;
   InitJinLipCornerPullerPart558;
   InitJinLipCornerPullerPart559;
+end;
+
+procedure InitJinLipCornerPullerGroup14;
+begin
   InitJinLipCornerPullerPart560;
   InitJinLipCornerPullerPart561;
   InitJinLipCornerPullerPart562;
@@ -48394,6 +48450,10 @@ begin
   InitJinLipCornerPullerPart597;
   InitJinLipCornerPullerPart598;
   InitJinLipCornerPullerPart599;
+end;
+
+procedure InitJinLipCornerPullerGroup15;
+begin
   InitJinLipCornerPullerPart600;
   InitJinLipCornerPullerPart601;
   InitJinLipCornerPullerPart602;
@@ -48434,6 +48494,10 @@ begin
   InitJinLipCornerPullerPart637;
   InitJinLipCornerPullerPart638;
   InitJinLipCornerPullerPart639;
+end;
+
+procedure InitJinLipCornerPullerGroup16;
+begin
   InitJinLipCornerPullerPart640;
   InitJinLipCornerPullerPart641;
   InitJinLipCornerPullerPart642;
@@ -48474,6 +48538,10 @@ begin
   InitJinLipCornerPullerPart677;
   InitJinLipCornerPullerPart678;
   InitJinLipCornerPullerPart679;
+end;
+
+procedure InitJinLipCornerPullerGroup17;
+begin
   InitJinLipCornerPullerPart680;
   InitJinLipCornerPullerPart681;
   InitJinLipCornerPullerPart682;
@@ -48514,6 +48582,10 @@ begin
   InitJinLipCornerPullerPart717;
   InitJinLipCornerPullerPart718;
   InitJinLipCornerPullerPart719;
+end;
+
+procedure InitJinLipCornerPullerGroup18;
+begin
   InitJinLipCornerPullerPart720;
   InitJinLipCornerPullerPart721;
   InitJinLipCornerPullerPart722;
@@ -48554,6 +48626,10 @@ begin
   InitJinLipCornerPullerPart757;
   InitJinLipCornerPullerPart758;
   InitJinLipCornerPullerPart759;
+end;
+
+procedure InitJinLipCornerPullerGroup19;
+begin
   InitJinLipCornerPullerPart760;
   InitJinLipCornerPullerPart761;
   InitJinLipCornerPullerPart762;
@@ -48594,6 +48670,10 @@ begin
   InitJinLipCornerPullerPart797;
   InitJinLipCornerPullerPart798;
   InitJinLipCornerPullerPart799;
+end;
+
+procedure InitJinLipCornerPullerGroup20;
+begin
   InitJinLipCornerPullerPart800;
   InitJinLipCornerPullerPart801;
   InitJinLipCornerPullerPart802;
@@ -48634,6 +48714,10 @@ begin
   InitJinLipCornerPullerPart837;
   InitJinLipCornerPullerPart838;
   InitJinLipCornerPullerPart839;
+end;
+
+procedure InitJinLipCornerPullerGroup21;
+begin
   InitJinLipCornerPullerPart840;
   InitJinLipCornerPullerPart841;
   InitJinLipCornerPullerPart842;
@@ -48674,6 +48758,10 @@ begin
   InitJinLipCornerPullerPart877;
   InitJinLipCornerPullerPart878;
   InitJinLipCornerPullerPart879;
+end;
+
+procedure InitJinLipCornerPullerGroup22;
+begin
   InitJinLipCornerPullerPart880;
   InitJinLipCornerPullerPart881;
   InitJinLipCornerPullerPart882;
@@ -48714,6 +48802,10 @@ begin
   InitJinLipCornerPullerPart917;
   InitJinLipCornerPullerPart918;
   InitJinLipCornerPullerPart919;
+end;
+
+procedure InitJinLipCornerPullerGroup23;
+begin
   InitJinLipCornerPullerPart920;
   InitJinLipCornerPullerPart921;
   InitJinLipCornerPullerPart922;
@@ -48754,6 +48846,10 @@ begin
   InitJinLipCornerPullerPart957;
   InitJinLipCornerPullerPart958;
   InitJinLipCornerPullerPart959;
+end;
+
+procedure InitJinLipCornerPullerGroup24;
+begin
   InitJinLipCornerPullerPart960;
   InitJinLipCornerPullerPart961;
   InitJinLipCornerPullerPart962;
@@ -48794,6 +48890,10 @@ begin
   InitJinLipCornerPullerPart997;
   InitJinLipCornerPullerPart998;
   InitJinLipCornerPullerPart999;
+end;
+
+procedure InitJinLipCornerPullerGroup25;
+begin
   InitJinLipCornerPullerPart1000;
   InitJinLipCornerPullerPart1001;
   InitJinLipCornerPullerPart1002;
@@ -48834,6 +48934,10 @@ begin
   InitJinLipCornerPullerPart1037;
   InitJinLipCornerPullerPart1038;
   InitJinLipCornerPullerPart1039;
+end;
+
+procedure InitJinLipCornerPullerGroup26;
+begin
   InitJinLipCornerPullerPart1040;
   InitJinLipCornerPullerPart1041;
   InitJinLipCornerPullerPart1042;
@@ -48873,6 +48977,37 @@ begin
   InitJinLipCornerPullerPart1076;
   InitJinLipCornerPullerPart1077;
   InitJinLipCornerPullerPart1078;
+end;
+
+function CreateJinLipCornerPuller: TX3DRootNode;
+begin
+  InitJinLipCornerPullerGroup0;
+  InitJinLipCornerPullerGroup1;
+  InitJinLipCornerPullerGroup2;
+  InitJinLipCornerPullerGroup3;
+  InitJinLipCornerPullerGroup4;
+  InitJinLipCornerPullerGroup5;
+  InitJinLipCornerPullerGroup6;
+  InitJinLipCornerPullerGroup7;
+  InitJinLipCornerPullerGroup8;
+  InitJinLipCornerPullerGroup9;
+  InitJinLipCornerPullerGroup10;
+  InitJinLipCornerPullerGroup11;
+  InitJinLipCornerPullerGroup12;
+  InitJinLipCornerPullerGroup13;
+  InitJinLipCornerPullerGroup14;
+  InitJinLipCornerPullerGroup15;
+  InitJinLipCornerPullerGroup16;
+  InitJinLipCornerPullerGroup17;
+  InitJinLipCornerPullerGroup18;
+  InitJinLipCornerPullerGroup19;
+  InitJinLipCornerPullerGroup20;
+  InitJinLipCornerPullerGroup21;
+  InitJinLipCornerPullerGroup22;
+  InitJinLipCornerPullerGroup23;
+  InitJinLipCornerPullerGroup24;
+  InitJinLipCornerPullerGroup25;
+  InitJinLipCornerPullerGroup26;
   Result := X3D0;
 end;
 

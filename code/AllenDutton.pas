@@ -100008,7 +100008,7 @@ Group21.AddRoute(PositionInterpolator328.AnyEvent('value_changed', True), HAnimJ
 X3D0.AddChildren([Group21]);
 end;
 
-function CreateAllenDutton: TX3DRootNode;
+procedure InitAllenDuttonGroup0;
 begin
   InitAllenDuttonPart0;
   InitAllenDuttonPart1;
@@ -100050,6 +100050,10 @@ begin
   InitAllenDuttonPart37;
   InitAllenDuttonPart38;
   InitAllenDuttonPart39;
+end;
+
+procedure InitAllenDuttonGroup1;
+begin
   InitAllenDuttonPart40;
   InitAllenDuttonPart41;
   InitAllenDuttonPart42;
@@ -100090,6 +100094,10 @@ begin
   InitAllenDuttonPart77;
   InitAllenDuttonPart78;
   InitAllenDuttonPart79;
+end;
+
+procedure InitAllenDuttonGroup2;
+begin
   InitAllenDuttonPart80;
   InitAllenDuttonPart81;
   InitAllenDuttonPart82;
@@ -100130,6 +100138,10 @@ begin
   InitAllenDuttonPart117;
   InitAllenDuttonPart118;
   InitAllenDuttonPart119;
+end;
+
+procedure InitAllenDuttonGroup3;
+begin
   InitAllenDuttonPart120;
   InitAllenDuttonPart121;
   InitAllenDuttonPart122;
@@ -100170,6 +100182,10 @@ begin
   InitAllenDuttonPart157;
   InitAllenDuttonPart158;
   InitAllenDuttonPart159;
+end;
+
+procedure InitAllenDuttonGroup4;
+begin
   InitAllenDuttonPart160;
   InitAllenDuttonPart161;
   InitAllenDuttonPart162;
@@ -100210,6 +100226,10 @@ begin
   InitAllenDuttonPart197;
   InitAllenDuttonPart198;
   InitAllenDuttonPart199;
+end;
+
+procedure InitAllenDuttonGroup5;
+begin
   InitAllenDuttonPart200;
   InitAllenDuttonPart201;
   InitAllenDuttonPart202;
@@ -100250,6 +100270,10 @@ begin
   InitAllenDuttonPart237;
   InitAllenDuttonPart238;
   InitAllenDuttonPart239;
+end;
+
+procedure InitAllenDuttonGroup6;
+begin
   InitAllenDuttonPart240;
   InitAllenDuttonPart241;
   InitAllenDuttonPart242;
@@ -100290,6 +100314,10 @@ begin
   InitAllenDuttonPart277;
   InitAllenDuttonPart278;
   InitAllenDuttonPart279;
+end;
+
+procedure InitAllenDuttonGroup7;
+begin
   InitAllenDuttonPart280;
   InitAllenDuttonPart281;
   InitAllenDuttonPart282;
@@ -100330,6 +100358,10 @@ begin
   InitAllenDuttonPart317;
   InitAllenDuttonPart318;
   InitAllenDuttonPart319;
+end;
+
+procedure InitAllenDuttonGroup8;
+begin
   InitAllenDuttonPart320;
   InitAllenDuttonPart321;
   InitAllenDuttonPart322;
@@ -100370,6 +100402,10 @@ begin
   InitAllenDuttonPart357;
   InitAllenDuttonPart358;
   InitAllenDuttonPart359;
+end;
+
+procedure InitAllenDuttonGroup9;
+begin
   InitAllenDuttonPart360;
   InitAllenDuttonPart361;
   InitAllenDuttonPart362;
@@ -100410,6 +100446,10 @@ begin
   InitAllenDuttonPart397;
   InitAllenDuttonPart398;
   InitAllenDuttonPart399;
+end;
+
+procedure InitAllenDuttonGroup10;
+begin
   InitAllenDuttonPart400;
   InitAllenDuttonPart401;
   InitAllenDuttonPart402;
@@ -100450,6 +100490,10 @@ begin
   InitAllenDuttonPart437;
   InitAllenDuttonPart438;
   InitAllenDuttonPart439;
+end;
+
+procedure InitAllenDuttonGroup11;
+begin
   InitAllenDuttonPart440;
   InitAllenDuttonPart441;
   InitAllenDuttonPart442;
@@ -100490,6 +100534,10 @@ begin
   InitAllenDuttonPart477;
   InitAllenDuttonPart478;
   InitAllenDuttonPart479;
+end;
+
+procedure InitAllenDuttonGroup12;
+begin
   InitAllenDuttonPart480;
   InitAllenDuttonPart481;
   InitAllenDuttonPart482;
@@ -100530,6 +100578,10 @@ begin
   InitAllenDuttonPart517;
   InitAllenDuttonPart518;
   InitAllenDuttonPart519;
+end;
+
+procedure InitAllenDuttonGroup13;
+begin
   InitAllenDuttonPart520;
   InitAllenDuttonPart521;
   InitAllenDuttonPart522;
@@ -100570,6 +100622,10 @@ begin
   InitAllenDuttonPart557;
   InitAllenDuttonPart558;
   InitAllenDuttonPart559;
+end;
+
+procedure InitAllenDuttonGroup14;
+begin
   InitAllenDuttonPart560;
   InitAllenDuttonPart561;
   InitAllenDuttonPart562;
@@ -100610,6 +100666,10 @@ begin
   InitAllenDuttonPart597;
   InitAllenDuttonPart598;
   InitAllenDuttonPart599;
+end;
+
+procedure InitAllenDuttonGroup15;
+begin
   InitAllenDuttonPart600;
   InitAllenDuttonPart601;
   InitAllenDuttonPart602;
@@ -100650,6 +100710,10 @@ begin
   InitAllenDuttonPart637;
   InitAllenDuttonPart638;
   InitAllenDuttonPart639;
+end;
+
+procedure InitAllenDuttonGroup16;
+begin
   InitAllenDuttonPart640;
   InitAllenDuttonPart641;
   InitAllenDuttonPart642;
@@ -100690,6 +100754,10 @@ begin
   InitAllenDuttonPart677;
   InitAllenDuttonPart678;
   InitAllenDuttonPart679;
+end;
+
+procedure InitAllenDuttonGroup17;
+begin
   InitAllenDuttonPart680;
   InitAllenDuttonPart681;
   InitAllenDuttonPart682;
@@ -100730,6 +100798,10 @@ begin
   InitAllenDuttonPart717;
   InitAllenDuttonPart718;
   InitAllenDuttonPart719;
+end;
+
+procedure InitAllenDuttonGroup18;
+begin
   InitAllenDuttonPart720;
   InitAllenDuttonPart721;
   InitAllenDuttonPart722;
@@ -100770,6 +100842,10 @@ begin
   InitAllenDuttonPart757;
   InitAllenDuttonPart758;
   InitAllenDuttonPart759;
+end;
+
+procedure InitAllenDuttonGroup19;
+begin
   InitAllenDuttonPart760;
   InitAllenDuttonPart761;
   InitAllenDuttonPart762;
@@ -100810,6 +100886,10 @@ begin
   InitAllenDuttonPart797;
   InitAllenDuttonPart798;
   InitAllenDuttonPart799;
+end;
+
+procedure InitAllenDuttonGroup20;
+begin
   InitAllenDuttonPart800;
   InitAllenDuttonPart801;
   InitAllenDuttonPart802;
@@ -100850,6 +100930,10 @@ begin
   InitAllenDuttonPart837;
   InitAllenDuttonPart838;
   InitAllenDuttonPart839;
+end;
+
+procedure InitAllenDuttonGroup21;
+begin
   InitAllenDuttonPart840;
   InitAllenDuttonPart841;
   InitAllenDuttonPart842;
@@ -100890,6 +100974,10 @@ begin
   InitAllenDuttonPart877;
   InitAllenDuttonPart878;
   InitAllenDuttonPart879;
+end;
+
+procedure InitAllenDuttonGroup22;
+begin
   InitAllenDuttonPart880;
   InitAllenDuttonPart881;
   InitAllenDuttonPart882;
@@ -100930,6 +101018,10 @@ begin
   InitAllenDuttonPart917;
   InitAllenDuttonPart918;
   InitAllenDuttonPart919;
+end;
+
+procedure InitAllenDuttonGroup23;
+begin
   InitAllenDuttonPart920;
   InitAllenDuttonPart921;
   InitAllenDuttonPart922;
@@ -100970,6 +101062,10 @@ begin
   InitAllenDuttonPart957;
   InitAllenDuttonPart958;
   InitAllenDuttonPart959;
+end;
+
+procedure InitAllenDuttonGroup24;
+begin
   InitAllenDuttonPart960;
   InitAllenDuttonPart961;
   InitAllenDuttonPart962;
@@ -101010,6 +101106,10 @@ begin
   InitAllenDuttonPart997;
   InitAllenDuttonPart998;
   InitAllenDuttonPart999;
+end;
+
+procedure InitAllenDuttonGroup25;
+begin
   InitAllenDuttonPart1000;
   InitAllenDuttonPart1001;
   InitAllenDuttonPart1002;
@@ -101050,6 +101150,10 @@ begin
   InitAllenDuttonPart1037;
   InitAllenDuttonPart1038;
   InitAllenDuttonPart1039;
+end;
+
+procedure InitAllenDuttonGroup26;
+begin
   InitAllenDuttonPart1040;
   InitAllenDuttonPart1041;
   InitAllenDuttonPart1042;
@@ -101090,6 +101194,10 @@ begin
   InitAllenDuttonPart1077;
   InitAllenDuttonPart1078;
   InitAllenDuttonPart1079;
+end;
+
+procedure InitAllenDuttonGroup27;
+begin
   InitAllenDuttonPart1080;
   InitAllenDuttonPart1081;
   InitAllenDuttonPart1082;
@@ -101130,6 +101238,10 @@ begin
   InitAllenDuttonPart1117;
   InitAllenDuttonPart1118;
   InitAllenDuttonPart1119;
+end;
+
+procedure InitAllenDuttonGroup28;
+begin
   InitAllenDuttonPart1120;
   InitAllenDuttonPart1121;
   InitAllenDuttonPart1122;
@@ -101170,6 +101282,10 @@ begin
   InitAllenDuttonPart1157;
   InitAllenDuttonPart1158;
   InitAllenDuttonPart1159;
+end;
+
+procedure InitAllenDuttonGroup29;
+begin
   InitAllenDuttonPart1160;
   InitAllenDuttonPart1161;
   InitAllenDuttonPart1162;
@@ -101210,6 +101326,10 @@ begin
   InitAllenDuttonPart1197;
   InitAllenDuttonPart1198;
   InitAllenDuttonPart1199;
+end;
+
+procedure InitAllenDuttonGroup30;
+begin
   InitAllenDuttonPart1200;
   InitAllenDuttonPart1201;
   InitAllenDuttonPart1202;
@@ -101250,6 +101370,10 @@ begin
   InitAllenDuttonPart1237;
   InitAllenDuttonPart1238;
   InitAllenDuttonPart1239;
+end;
+
+procedure InitAllenDuttonGroup31;
+begin
   InitAllenDuttonPart1240;
   InitAllenDuttonPart1241;
   InitAllenDuttonPart1242;
@@ -101290,6 +101414,10 @@ begin
   InitAllenDuttonPart1277;
   InitAllenDuttonPart1278;
   InitAllenDuttonPart1279;
+end;
+
+procedure InitAllenDuttonGroup32;
+begin
   InitAllenDuttonPart1280;
   InitAllenDuttonPart1281;
   InitAllenDuttonPart1282;
@@ -101330,6 +101458,10 @@ begin
   InitAllenDuttonPart1317;
   InitAllenDuttonPart1318;
   InitAllenDuttonPart1319;
+end;
+
+procedure InitAllenDuttonGroup33;
+begin
   InitAllenDuttonPart1320;
   InitAllenDuttonPart1321;
   InitAllenDuttonPart1322;
@@ -101370,6 +101502,10 @@ begin
   InitAllenDuttonPart1357;
   InitAllenDuttonPart1358;
   InitAllenDuttonPart1359;
+end;
+
+procedure InitAllenDuttonGroup34;
+begin
   InitAllenDuttonPart1360;
   InitAllenDuttonPart1361;
   InitAllenDuttonPart1362;
@@ -101410,6 +101546,10 @@ begin
   InitAllenDuttonPart1397;
   InitAllenDuttonPart1398;
   InitAllenDuttonPart1399;
+end;
+
+procedure InitAllenDuttonGroup35;
+begin
   InitAllenDuttonPart1400;
   InitAllenDuttonPart1401;
   InitAllenDuttonPart1402;
@@ -101450,6 +101590,10 @@ begin
   InitAllenDuttonPart1437;
   InitAllenDuttonPart1438;
   InitAllenDuttonPart1439;
+end;
+
+procedure InitAllenDuttonGroup36;
+begin
   InitAllenDuttonPart1440;
   InitAllenDuttonPart1441;
   InitAllenDuttonPart1442;
@@ -101490,6 +101634,10 @@ begin
   InitAllenDuttonPart1477;
   InitAllenDuttonPart1478;
   InitAllenDuttonPart1479;
+end;
+
+procedure InitAllenDuttonGroup37;
+begin
   InitAllenDuttonPart1480;
   InitAllenDuttonPart1481;
   InitAllenDuttonPart1482;
@@ -101530,6 +101678,10 @@ begin
   InitAllenDuttonPart1517;
   InitAllenDuttonPart1518;
   InitAllenDuttonPart1519;
+end;
+
+procedure InitAllenDuttonGroup38;
+begin
   InitAllenDuttonPart1520;
   InitAllenDuttonPart1521;
   InitAllenDuttonPart1522;
@@ -101570,6 +101722,10 @@ begin
   InitAllenDuttonPart1557;
   InitAllenDuttonPart1558;
   InitAllenDuttonPart1559;
+end;
+
+procedure InitAllenDuttonGroup39;
+begin
   InitAllenDuttonPart1560;
   InitAllenDuttonPart1561;
   InitAllenDuttonPart1562;
@@ -101610,6 +101766,10 @@ begin
   InitAllenDuttonPart1597;
   InitAllenDuttonPart1598;
   InitAllenDuttonPart1599;
+end;
+
+procedure InitAllenDuttonGroup40;
+begin
   InitAllenDuttonPart1600;
   InitAllenDuttonPart1601;
   InitAllenDuttonPart1602;
@@ -101650,6 +101810,10 @@ begin
   InitAllenDuttonPart1637;
   InitAllenDuttonPart1638;
   InitAllenDuttonPart1639;
+end;
+
+procedure InitAllenDuttonGroup41;
+begin
   InitAllenDuttonPart1640;
   InitAllenDuttonPart1641;
   InitAllenDuttonPart1642;
@@ -101690,6 +101854,10 @@ begin
   InitAllenDuttonPart1677;
   InitAllenDuttonPart1678;
   InitAllenDuttonPart1679;
+end;
+
+procedure InitAllenDuttonGroup42;
+begin
   InitAllenDuttonPart1680;
   InitAllenDuttonPart1681;
   InitAllenDuttonPart1682;
@@ -101730,6 +101898,10 @@ begin
   InitAllenDuttonPart1717;
   InitAllenDuttonPart1718;
   InitAllenDuttonPart1719;
+end;
+
+procedure InitAllenDuttonGroup43;
+begin
   InitAllenDuttonPart1720;
   InitAllenDuttonPart1721;
   InitAllenDuttonPart1722;
@@ -101770,6 +101942,10 @@ begin
   InitAllenDuttonPart1757;
   InitAllenDuttonPart1758;
   InitAllenDuttonPart1759;
+end;
+
+procedure InitAllenDuttonGroup44;
+begin
   InitAllenDuttonPart1760;
   InitAllenDuttonPart1761;
   InitAllenDuttonPart1762;
@@ -101810,6 +101986,10 @@ begin
   InitAllenDuttonPart1797;
   InitAllenDuttonPart1798;
   InitAllenDuttonPart1799;
+end;
+
+procedure InitAllenDuttonGroup45;
+begin
   InitAllenDuttonPart1800;
   InitAllenDuttonPart1801;
   InitAllenDuttonPart1802;
@@ -101850,6 +102030,10 @@ begin
   InitAllenDuttonPart1837;
   InitAllenDuttonPart1838;
   InitAllenDuttonPart1839;
+end;
+
+procedure InitAllenDuttonGroup46;
+begin
   InitAllenDuttonPart1840;
   InitAllenDuttonPart1841;
   InitAllenDuttonPart1842;
@@ -101890,6 +102074,10 @@ begin
   InitAllenDuttonPart1877;
   InitAllenDuttonPart1878;
   InitAllenDuttonPart1879;
+end;
+
+procedure InitAllenDuttonGroup47;
+begin
   InitAllenDuttonPart1880;
   InitAllenDuttonPart1881;
   InitAllenDuttonPart1882;
@@ -101930,6 +102118,10 @@ begin
   InitAllenDuttonPart1917;
   InitAllenDuttonPart1918;
   InitAllenDuttonPart1919;
+end;
+
+procedure InitAllenDuttonGroup48;
+begin
   InitAllenDuttonPart1920;
   InitAllenDuttonPart1921;
   InitAllenDuttonPart1922;
@@ -101970,6 +102162,10 @@ begin
   InitAllenDuttonPart1957;
   InitAllenDuttonPart1958;
   InitAllenDuttonPart1959;
+end;
+
+procedure InitAllenDuttonGroup49;
+begin
   InitAllenDuttonPart1960;
   InitAllenDuttonPart1961;
   InitAllenDuttonPart1962;
@@ -102010,6 +102206,10 @@ begin
   InitAllenDuttonPart1997;
   InitAllenDuttonPart1998;
   InitAllenDuttonPart1999;
+end;
+
+procedure InitAllenDuttonGroup50;
+begin
   InitAllenDuttonPart2000;
   InitAllenDuttonPart2001;
   InitAllenDuttonPart2002;
@@ -102050,6 +102250,10 @@ begin
   InitAllenDuttonPart2037;
   InitAllenDuttonPart2038;
   InitAllenDuttonPart2039;
+end;
+
+procedure InitAllenDuttonGroup51;
+begin
   InitAllenDuttonPart2040;
   InitAllenDuttonPart2041;
   InitAllenDuttonPart2042;
@@ -102090,6 +102294,10 @@ begin
   InitAllenDuttonPart2077;
   InitAllenDuttonPart2078;
   InitAllenDuttonPart2079;
+end;
+
+procedure InitAllenDuttonGroup52;
+begin
   InitAllenDuttonPart2080;
   InitAllenDuttonPart2081;
   InitAllenDuttonPart2082;
@@ -102130,6 +102338,10 @@ begin
   InitAllenDuttonPart2117;
   InitAllenDuttonPart2118;
   InitAllenDuttonPart2119;
+end;
+
+procedure InitAllenDuttonGroup53;
+begin
   InitAllenDuttonPart2120;
   InitAllenDuttonPart2121;
   InitAllenDuttonPart2122;
@@ -102170,6 +102382,10 @@ begin
   InitAllenDuttonPart2157;
   InitAllenDuttonPart2158;
   InitAllenDuttonPart2159;
+end;
+
+procedure InitAllenDuttonGroup54;
+begin
   InitAllenDuttonPart2160;
   InitAllenDuttonPart2161;
   InitAllenDuttonPart2162;
@@ -102210,6 +102426,10 @@ begin
   InitAllenDuttonPart2197;
   InitAllenDuttonPart2198;
   InitAllenDuttonPart2199;
+end;
+
+procedure InitAllenDuttonGroup55;
+begin
   InitAllenDuttonPart2200;
   InitAllenDuttonPart2201;
   InitAllenDuttonPart2202;
@@ -102250,6 +102470,10 @@ begin
   InitAllenDuttonPart2237;
   InitAllenDuttonPart2238;
   InitAllenDuttonPart2239;
+end;
+
+procedure InitAllenDuttonGroup56;
+begin
   InitAllenDuttonPart2240;
   InitAllenDuttonPart2241;
   InitAllenDuttonPart2242;
@@ -102277,6 +102501,77 @@ begin
   InitAllenDuttonPart2264;
   InitAllenDuttonPart2265;
   InitAllenDuttonPart2266;
+end;
+
+procedure InitAllenDuttonGroup57;
+begin
+  InitAllenDuttonGroup0;
+  InitAllenDuttonGroup1;
+  InitAllenDuttonGroup2;
+  InitAllenDuttonGroup3;
+  InitAllenDuttonGroup4;
+  InitAllenDuttonGroup5;
+  InitAllenDuttonGroup6;
+  InitAllenDuttonGroup7;
+  InitAllenDuttonGroup8;
+  InitAllenDuttonGroup9;
+  InitAllenDuttonGroup10;
+  InitAllenDuttonGroup11;
+  InitAllenDuttonGroup12;
+  InitAllenDuttonGroup13;
+  InitAllenDuttonGroup14;
+  InitAllenDuttonGroup15;
+  InitAllenDuttonGroup16;
+  InitAllenDuttonGroup17;
+  InitAllenDuttonGroup18;
+  InitAllenDuttonGroup19;
+  InitAllenDuttonGroup20;
+  InitAllenDuttonGroup21;
+  InitAllenDuttonGroup22;
+  InitAllenDuttonGroup23;
+  InitAllenDuttonGroup24;
+  InitAllenDuttonGroup25;
+  InitAllenDuttonGroup26;
+  InitAllenDuttonGroup27;
+  InitAllenDuttonGroup28;
+  InitAllenDuttonGroup29;
+  InitAllenDuttonGroup30;
+  InitAllenDuttonGroup31;
+  InitAllenDuttonGroup32;
+  InitAllenDuttonGroup33;
+  InitAllenDuttonGroup34;
+  InitAllenDuttonGroup35;
+  InitAllenDuttonGroup36;
+  InitAllenDuttonGroup37;
+  InitAllenDuttonGroup38;
+  InitAllenDuttonGroup39;
+end;
+
+procedure InitAllenDuttonGroup58;
+begin
+  InitAllenDuttonGroup40;
+  InitAllenDuttonGroup41;
+  InitAllenDuttonGroup42;
+  InitAllenDuttonGroup43;
+  InitAllenDuttonGroup44;
+  InitAllenDuttonGroup45;
+  InitAllenDuttonGroup46;
+  InitAllenDuttonGroup47;
+  InitAllenDuttonGroup48;
+  InitAllenDuttonGroup49;
+  InitAllenDuttonGroup50;
+  InitAllenDuttonGroup51;
+  InitAllenDuttonGroup52;
+  InitAllenDuttonGroup53;
+  InitAllenDuttonGroup54;
+  InitAllenDuttonGroup55;
+  InitAllenDuttonGroup56;
+end;
+
+function CreateAllenDutton: TX3DRootNode;
+begin
+  InitAllenDuttonGroup57;
+  InitAllenDuttonGroup58;
   Result := X3D0;
 end;
 

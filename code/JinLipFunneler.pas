@@ -47979,7 +47979,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinLipFunneler: TX3DRootNode;
+procedure InitJinLipFunnelerGroup0;
 begin
   InitJinLipFunnelerPart0;
   InitJinLipFunnelerPart1;
@@ -48021,6 +48021,10 @@ begin
   InitJinLipFunnelerPart37;
   InitJinLipFunnelerPart38;
   InitJinLipFunnelerPart39;
+end;
+
+procedure InitJinLipFunnelerGroup1;
+begin
   InitJinLipFunnelerPart40;
   InitJinLipFunnelerPart41;
   InitJinLipFunnelerPart42;
@@ -48061,6 +48065,10 @@ begin
   InitJinLipFunnelerPart77;
   InitJinLipFunnelerPart78;
   InitJinLipFunnelerPart79;
+end;
+
+procedure InitJinLipFunnelerGroup2;
+begin
   InitJinLipFunnelerPart80;
   InitJinLipFunnelerPart81;
   InitJinLipFunnelerPart82;
@@ -48101,6 +48109,10 @@ begin
   InitJinLipFunnelerPart117;
   InitJinLipFunnelerPart118;
   InitJinLipFunnelerPart119;
+end;
+
+procedure InitJinLipFunnelerGroup3;
+begin
   InitJinLipFunnelerPart120;
   InitJinLipFunnelerPart121;
   InitJinLipFunnelerPart122;
@@ -48141,6 +48153,10 @@ begin
   InitJinLipFunnelerPart157;
   InitJinLipFunnelerPart158;
   InitJinLipFunnelerPart159;
+end;
+
+procedure InitJinLipFunnelerGroup4;
+begin
   InitJinLipFunnelerPart160;
   InitJinLipFunnelerPart161;
   InitJinLipFunnelerPart162;
@@ -48181,6 +48197,10 @@ begin
   InitJinLipFunnelerPart197;
   InitJinLipFunnelerPart198;
   InitJinLipFunnelerPart199;
+end;
+
+procedure InitJinLipFunnelerGroup5;
+begin
   InitJinLipFunnelerPart200;
   InitJinLipFunnelerPart201;
   InitJinLipFunnelerPart202;
@@ -48221,6 +48241,10 @@ begin
   InitJinLipFunnelerPart237;
   InitJinLipFunnelerPart238;
   InitJinLipFunnelerPart239;
+end;
+
+procedure InitJinLipFunnelerGroup6;
+begin
   InitJinLipFunnelerPart240;
   InitJinLipFunnelerPart241;
   InitJinLipFunnelerPart242;
@@ -48261,6 +48285,10 @@ begin
   InitJinLipFunnelerPart277;
   InitJinLipFunnelerPart278;
   InitJinLipFunnelerPart279;
+end;
+
+procedure InitJinLipFunnelerGroup7;
+begin
   InitJinLipFunnelerPart280;
   InitJinLipFunnelerPart281;
   InitJinLipFunnelerPart282;
@@ -48301,6 +48329,10 @@ begin
   InitJinLipFunnelerPart317;
   InitJinLipFunnelerPart318;
   InitJinLipFunnelerPart319;
+end;
+
+procedure InitJinLipFunnelerGroup8;
+begin
   InitJinLipFunnelerPart320;
   InitJinLipFunnelerPart321;
   InitJinLipFunnelerPart322;
@@ -48341,6 +48373,10 @@ begin
   InitJinLipFunnelerPart357;
   InitJinLipFunnelerPart358;
   InitJinLipFunnelerPart359;
+end;
+
+procedure InitJinLipFunnelerGroup9;
+begin
   InitJinLipFunnelerPart360;
   InitJinLipFunnelerPart361;
   InitJinLipFunnelerPart362;
@@ -48381,6 +48417,10 @@ begin
   InitJinLipFunnelerPart397;
   InitJinLipFunnelerPart398;
   InitJinLipFunnelerPart399;
+end;
+
+procedure InitJinLipFunnelerGroup10;
+begin
   InitJinLipFunnelerPart400;
   InitJinLipFunnelerPart401;
   InitJinLipFunnelerPart402;
@@ -48421,6 +48461,10 @@ begin
   InitJinLipFunnelerPart437;
   InitJinLipFunnelerPart438;
   InitJinLipFunnelerPart439;
+end;
+
+procedure InitJinLipFunnelerGroup11;
+begin
   InitJinLipFunnelerPart440;
   InitJinLipFunnelerPart441;
   InitJinLipFunnelerPart442;
@@ -48461,6 +48505,10 @@ begin
   InitJinLipFunnelerPart477;
   InitJinLipFunnelerPart478;
   InitJinLipFunnelerPart479;
+end;
+
+procedure InitJinLipFunnelerGroup12;
+begin
   InitJinLipFunnelerPart480;
   InitJinLipFunnelerPart481;
   InitJinLipFunnelerPart482;
@@ -48501,6 +48549,10 @@ begin
   InitJinLipFunnelerPart517;
   InitJinLipFunnelerPart518;
   InitJinLipFunnelerPart519;
+end;
+
+procedure InitJinLipFunnelerGroup13;
+begin
   InitJinLipFunnelerPart520;
   InitJinLipFunnelerPart521;
   InitJinLipFunnelerPart522;
@@ -48541,6 +48593,10 @@ begin
   InitJinLipFunnelerPart557;
   InitJinLipFunnelerPart558;
   InitJinLipFunnelerPart559;
+end;
+
+procedure InitJinLipFunnelerGroup14;
+begin
   InitJinLipFunnelerPart560;
   InitJinLipFunnelerPart561;
   InitJinLipFunnelerPart562;
@@ -48581,6 +48637,10 @@ begin
   InitJinLipFunnelerPart597;
   InitJinLipFunnelerPart598;
   InitJinLipFunnelerPart599;
+end;
+
+procedure InitJinLipFunnelerGroup15;
+begin
   InitJinLipFunnelerPart600;
   InitJinLipFunnelerPart601;
   InitJinLipFunnelerPart602;
@@ -48621,6 +48681,10 @@ begin
   InitJinLipFunnelerPart637;
   InitJinLipFunnelerPart638;
   InitJinLipFunnelerPart639;
+end;
+
+procedure InitJinLipFunnelerGroup16;
+begin
   InitJinLipFunnelerPart640;
   InitJinLipFunnelerPart641;
   InitJinLipFunnelerPart642;
@@ -48661,6 +48725,10 @@ begin
   InitJinLipFunnelerPart677;
   InitJinLipFunnelerPart678;
   InitJinLipFunnelerPart679;
+end;
+
+procedure InitJinLipFunnelerGroup17;
+begin
   InitJinLipFunnelerPart680;
   InitJinLipFunnelerPart681;
   InitJinLipFunnelerPart682;
@@ -48701,6 +48769,10 @@ begin
   InitJinLipFunnelerPart717;
   InitJinLipFunnelerPart718;
   InitJinLipFunnelerPart719;
+end;
+
+procedure InitJinLipFunnelerGroup18;
+begin
   InitJinLipFunnelerPart720;
   InitJinLipFunnelerPart721;
   InitJinLipFunnelerPart722;
@@ -48741,6 +48813,10 @@ begin
   InitJinLipFunnelerPart757;
   InitJinLipFunnelerPart758;
   InitJinLipFunnelerPart759;
+end;
+
+procedure InitJinLipFunnelerGroup19;
+begin
   InitJinLipFunnelerPart760;
   InitJinLipFunnelerPart761;
   InitJinLipFunnelerPart762;
@@ -48781,6 +48857,10 @@ begin
   InitJinLipFunnelerPart797;
   InitJinLipFunnelerPart798;
   InitJinLipFunnelerPart799;
+end;
+
+procedure InitJinLipFunnelerGroup20;
+begin
   InitJinLipFunnelerPart800;
   InitJinLipFunnelerPart801;
   InitJinLipFunnelerPart802;
@@ -48821,6 +48901,10 @@ begin
   InitJinLipFunnelerPart837;
   InitJinLipFunnelerPart838;
   InitJinLipFunnelerPart839;
+end;
+
+procedure InitJinLipFunnelerGroup21;
+begin
   InitJinLipFunnelerPart840;
   InitJinLipFunnelerPart841;
   InitJinLipFunnelerPart842;
@@ -48861,6 +48945,10 @@ begin
   InitJinLipFunnelerPart877;
   InitJinLipFunnelerPart878;
   InitJinLipFunnelerPart879;
+end;
+
+procedure InitJinLipFunnelerGroup22;
+begin
   InitJinLipFunnelerPart880;
   InitJinLipFunnelerPart881;
   InitJinLipFunnelerPart882;
@@ -48901,6 +48989,10 @@ begin
   InitJinLipFunnelerPart917;
   InitJinLipFunnelerPart918;
   InitJinLipFunnelerPart919;
+end;
+
+procedure InitJinLipFunnelerGroup23;
+begin
   InitJinLipFunnelerPart920;
   InitJinLipFunnelerPart921;
   InitJinLipFunnelerPart922;
@@ -48941,6 +49033,10 @@ begin
   InitJinLipFunnelerPart957;
   InitJinLipFunnelerPart958;
   InitJinLipFunnelerPart959;
+end;
+
+procedure InitJinLipFunnelerGroup24;
+begin
   InitJinLipFunnelerPart960;
   InitJinLipFunnelerPart961;
   InitJinLipFunnelerPart962;
@@ -48981,6 +49077,10 @@ begin
   InitJinLipFunnelerPart997;
   InitJinLipFunnelerPart998;
   InitJinLipFunnelerPart999;
+end;
+
+procedure InitJinLipFunnelerGroup25;
+begin
   InitJinLipFunnelerPart1000;
   InitJinLipFunnelerPart1001;
   InitJinLipFunnelerPart1002;
@@ -49021,6 +49121,10 @@ begin
   InitJinLipFunnelerPart1037;
   InitJinLipFunnelerPart1038;
   InitJinLipFunnelerPart1039;
+end;
+
+procedure InitJinLipFunnelerGroup26;
+begin
   InitJinLipFunnelerPart1040;
   InitJinLipFunnelerPart1041;
   InitJinLipFunnelerPart1042;
@@ -49061,9 +49165,45 @@ begin
   InitJinLipFunnelerPart1077;
   InitJinLipFunnelerPart1078;
   InitJinLipFunnelerPart1079;
+end;
+
+procedure InitJinLipFunnelerGroup27;
+begin
   InitJinLipFunnelerPart1080;
   InitJinLipFunnelerPart1081;
   InitJinLipFunnelerPart1082;
+end;
+
+function CreateJinLipFunneler: TX3DRootNode;
+begin
+  InitJinLipFunnelerGroup0;
+  InitJinLipFunnelerGroup1;
+  InitJinLipFunnelerGroup2;
+  InitJinLipFunnelerGroup3;
+  InitJinLipFunnelerGroup4;
+  InitJinLipFunnelerGroup5;
+  InitJinLipFunnelerGroup6;
+  InitJinLipFunnelerGroup7;
+  InitJinLipFunnelerGroup8;
+  InitJinLipFunnelerGroup9;
+  InitJinLipFunnelerGroup10;
+  InitJinLipFunnelerGroup11;
+  InitJinLipFunnelerGroup12;
+  InitJinLipFunnelerGroup13;
+  InitJinLipFunnelerGroup14;
+  InitJinLipFunnelerGroup15;
+  InitJinLipFunnelerGroup16;
+  InitJinLipFunnelerGroup17;
+  InitJinLipFunnelerGroup18;
+  InitJinLipFunnelerGroup19;
+  InitJinLipFunnelerGroup20;
+  InitJinLipFunnelerGroup21;
+  InitJinLipFunnelerGroup22;
+  InitJinLipFunnelerGroup23;
+  InitJinLipFunnelerGroup24;
+  InitJinLipFunnelerGroup25;
+  InitJinLipFunnelerGroup26;
+  InitJinLipFunnelerGroup27;
   Result := X3D0;
 end;
 

@@ -5823,7 +5823,7 @@ Group18.FdChildren.Add(Group551);
 X3D0.AddChildren([Group18]);
 end;
 
-function CreateJoeKickAnimation: TX3DRootNode;
+procedure InitJoeKickAnimationGroup0;
 begin
   InitJoeKickAnimationPart0;
   InitJoeKickAnimationPart1;
@@ -5865,6 +5865,10 @@ begin
   InitJoeKickAnimationPart37;
   InitJoeKickAnimationPart38;
   InitJoeKickAnimationPart39;
+end;
+
+procedure InitJoeKickAnimationGroup1;
+begin
   InitJoeKickAnimationPart40;
   InitJoeKickAnimationPart41;
   InitJoeKickAnimationPart42;
@@ -5905,6 +5909,10 @@ begin
   InitJoeKickAnimationPart77;
   InitJoeKickAnimationPart78;
   InitJoeKickAnimationPart79;
+end;
+
+procedure InitJoeKickAnimationGroup2;
+begin
   InitJoeKickAnimationPart80;
   InitJoeKickAnimationPart81;
   InitJoeKickAnimationPart82;
@@ -5945,6 +5953,10 @@ begin
   InitJoeKickAnimationPart117;
   InitJoeKickAnimationPart118;
   InitJoeKickAnimationPart119;
+end;
+
+procedure InitJoeKickAnimationGroup3;
+begin
   InitJoeKickAnimationPart120;
   InitJoeKickAnimationPart121;
   InitJoeKickAnimationPart122;
@@ -5952,6 +5964,14 @@ begin
   InitJoeKickAnimationPart124;
   InitJoeKickAnimationPart125;
   InitJoeKickAnimationPart126;
+end;
+
+function CreateJoeKickAnimation: TX3DRootNode;
+begin
+  InitJoeKickAnimationGroup0;
+  InitJoeKickAnimationGroup1;
+  InitJoeKickAnimationGroup2;
+  InitJoeKickAnimationGroup3;
   Result := X3D0;
 end;
 

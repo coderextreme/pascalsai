@@ -6505,7 +6505,7 @@ Group18.FdChildren.Add(ProtoInstance1020.Instantiate);
 X3D0.AddChildren([Group18]);
 end;
 
-function CreateHAnimBehaviorPrototypes: TX3DRootNode;
+procedure InitHAnimBehaviorPrototypesGroup0;
 begin
   InitHAnimBehaviorPrototypesPart0;
   InitHAnimBehaviorPrototypesPart1;
@@ -6547,6 +6547,10 @@ begin
   InitHAnimBehaviorPrototypesPart37;
   InitHAnimBehaviorPrototypesPart38;
   InitHAnimBehaviorPrototypesPart39;
+end;
+
+procedure InitHAnimBehaviorPrototypesGroup1;
+begin
   InitHAnimBehaviorPrototypesPart40;
   InitHAnimBehaviorPrototypesPart41;
   InitHAnimBehaviorPrototypesPart42;
@@ -6587,6 +6591,10 @@ begin
   InitHAnimBehaviorPrototypesPart77;
   InitHAnimBehaviorPrototypesPart78;
   InitHAnimBehaviorPrototypesPart79;
+end;
+
+procedure InitHAnimBehaviorPrototypesGroup2;
+begin
   InitHAnimBehaviorPrototypesPart80;
   InitHAnimBehaviorPrototypesPart81;
   InitHAnimBehaviorPrototypesPart82;
@@ -6623,6 +6631,13 @@ begin
   InitHAnimBehaviorPrototypesPart113;
   InitHAnimBehaviorPrototypesPart114;
   InitHAnimBehaviorPrototypesPart115;
+end;
+
+function CreateHAnimBehaviorPrototypes: TX3DRootNode;
+begin
+  InitHAnimBehaviorPrototypesGroup0;
+  InitHAnimBehaviorPrototypesGroup1;
+  InitHAnimBehaviorPrototypesGroup2;
   Result := X3D0;
 end;
 

@@ -12299,7 +12299,7 @@ Group18.FdChildren.Add(Shape27);
 X3D0.AddChildren([Group18]);
 end;
 
-function CreateTeapot: TX3DRootNode;
+procedure InitTeapotGroup0;
 begin
   InitTeapotPart0;
   InitTeapotPart1;
@@ -12341,6 +12341,10 @@ begin
   InitTeapotPart37;
   InitTeapotPart38;
   InitTeapotPart39;
+end;
+
+procedure InitTeapotGroup1;
+begin
   InitTeapotPart40;
   InitTeapotPart41;
   InitTeapotPart42;
@@ -12381,6 +12385,10 @@ begin
   InitTeapotPart77;
   InitTeapotPart78;
   InitTeapotPart79;
+end;
+
+procedure InitTeapotGroup2;
+begin
   InitTeapotPart80;
   InitTeapotPart81;
   InitTeapotPart82;
@@ -12421,6 +12429,10 @@ begin
   InitTeapotPart117;
   InitTeapotPart118;
   InitTeapotPart119;
+end;
+
+procedure InitTeapotGroup3;
+begin
   InitTeapotPart120;
   InitTeapotPart121;
   InitTeapotPart122;
@@ -12461,6 +12473,10 @@ begin
   InitTeapotPart157;
   InitTeapotPart158;
   InitTeapotPart159;
+end;
+
+procedure InitTeapotGroup4;
+begin
   InitTeapotPart160;
   InitTeapotPart161;
   InitTeapotPart162;
@@ -12501,6 +12517,10 @@ begin
   InitTeapotPart197;
   InitTeapotPart198;
   InitTeapotPart199;
+end;
+
+procedure InitTeapotGroup5;
+begin
   InitTeapotPart200;
   InitTeapotPart201;
   InitTeapotPart202;
@@ -12541,6 +12561,10 @@ begin
   InitTeapotPart237;
   InitTeapotPart238;
   InitTeapotPart239;
+end;
+
+procedure InitTeapotGroup6;
+begin
   InitTeapotPart240;
   InitTeapotPart241;
   InitTeapotPart242;
@@ -12580,6 +12604,17 @@ begin
   InitTeapotPart276;
   InitTeapotPart277;
   InitTeapotPart278;
+end;
+
+function CreateTeapot: TX3DRootNode;
+begin
+  InitTeapotGroup0;
+  InitTeapotGroup1;
+  InitTeapotGroup2;
+  InitTeapotGroup3;
+  InitTeapotGroup4;
+  InitTeapotGroup5;
+  InitTeapotGroup6;
   Result := X3D0;
 end;
 

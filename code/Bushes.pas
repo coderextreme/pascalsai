@@ -23103,7 +23103,7 @@ Group13.FdChildren.Add(Shape30);
 X3D0.AddChildren([Group13]);
 end;
 
-function CreateBushes: TX3DRootNode;
+procedure InitBushesGroup0;
 begin
   InitBushesPart0;
   InitBushesPart1;
@@ -23145,6 +23145,10 @@ begin
   InitBushesPart37;
   InitBushesPart38;
   InitBushesPart39;
+end;
+
+procedure InitBushesGroup1;
+begin
   InitBushesPart40;
   InitBushesPart41;
   InitBushesPart42;
@@ -23185,6 +23189,10 @@ begin
   InitBushesPart77;
   InitBushesPart78;
   InitBushesPart79;
+end;
+
+procedure InitBushesGroup2;
+begin
   InitBushesPart80;
   InitBushesPart81;
   InitBushesPart82;
@@ -23225,6 +23233,10 @@ begin
   InitBushesPart117;
   InitBushesPart118;
   InitBushesPart119;
+end;
+
+procedure InitBushesGroup3;
+begin
   InitBushesPart120;
   InitBushesPart121;
   InitBushesPart122;
@@ -23265,6 +23277,10 @@ begin
   InitBushesPart157;
   InitBushesPart158;
   InitBushesPart159;
+end;
+
+procedure InitBushesGroup4;
+begin
   InitBushesPart160;
   InitBushesPart161;
   InitBushesPart162;
@@ -23305,6 +23321,10 @@ begin
   InitBushesPart197;
   InitBushesPart198;
   InitBushesPart199;
+end;
+
+procedure InitBushesGroup5;
+begin
   InitBushesPart200;
   InitBushesPart201;
   InitBushesPart202;
@@ -23345,6 +23365,10 @@ begin
   InitBushesPart237;
   InitBushesPart238;
   InitBushesPart239;
+end;
+
+procedure InitBushesGroup6;
+begin
   InitBushesPart240;
   InitBushesPart241;
   InitBushesPart242;
@@ -23385,6 +23409,10 @@ begin
   InitBushesPart277;
   InitBushesPart278;
   InitBushesPart279;
+end;
+
+procedure InitBushesGroup7;
+begin
   InitBushesPart280;
   InitBushesPart281;
   InitBushesPart282;
@@ -23425,6 +23453,10 @@ begin
   InitBushesPart317;
   InitBushesPart318;
   InitBushesPart319;
+end;
+
+procedure InitBushesGroup8;
+begin
   InitBushesPart320;
   InitBushesPart321;
   InitBushesPart322;
@@ -23465,6 +23497,10 @@ begin
   InitBushesPart357;
   InitBushesPart358;
   InitBushesPart359;
+end;
+
+procedure InitBushesGroup9;
+begin
   InitBushesPart360;
   InitBushesPart361;
   InitBushesPart362;
@@ -23505,6 +23541,10 @@ begin
   InitBushesPart397;
   InitBushesPart398;
   InitBushesPart399;
+end;
+
+procedure InitBushesGroup10;
+begin
   InitBushesPart400;
   InitBushesPart401;
   InitBushesPart402;
@@ -23545,6 +23585,10 @@ begin
   InitBushesPart437;
   InitBushesPart438;
   InitBushesPart439;
+end;
+
+procedure InitBushesGroup11;
+begin
   InitBushesPart440;
   InitBushesPart441;
   InitBushesPart442;
@@ -23585,6 +23629,10 @@ begin
   InitBushesPart477;
   InitBushesPart478;
   InitBushesPart479;
+end;
+
+procedure InitBushesGroup12;
+begin
   InitBushesPart480;
   InitBushesPart481;
   InitBushesPart482;
@@ -23625,11 +23673,33 @@ begin
   InitBushesPart517;
   InitBushesPart518;
   InitBushesPart519;
+end;
+
+procedure InitBushesGroup13;
+begin
   InitBushesPart520;
   InitBushesPart521;
   InitBushesPart522;
   InitBushesPart523;
   InitBushesPart524;
+end;
+
+function CreateBushes: TX3DRootNode;
+begin
+  InitBushesGroup0;
+  InitBushesGroup1;
+  InitBushesGroup2;
+  InitBushesGroup3;
+  InitBushesGroup4;
+  InitBushesGroup5;
+  InitBushesGroup6;
+  InitBushesGroup7;
+  InitBushesGroup8;
+  InitBushesGroup9;
+  InitBushesGroup10;
+  InitBushesGroup11;
+  InitBushesGroup12;
+  InitBushesGroup13;
   Result := X3D0;
 end;
 

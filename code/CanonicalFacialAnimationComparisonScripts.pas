@@ -54755,14 +54755,8 @@ Group9.FdChildren.Add(ProtoInstance1221.Instantiate);
 X3D0.AddChildren([Group9]);
 end;
 
-function CreateCanonicalFacialAnimationComparisonScripts: TX3DRootNode;
-var
-  Binder: TCanonicalFacialAnimationComparisonScriptsScriptBinder;
-  _i: Integer;
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup0;
 begin
-  for _i := 0 to High(CompiledScript1037List) do
-    FreeAndNil(CompiledScript1037List[_i]);
-  SetLength(CompiledScript1037List, 0);
   InitCanonicalFacialAnimationComparisonScriptsPart0;
   InitCanonicalFacialAnimationComparisonScriptsPart1;
   InitCanonicalFacialAnimationComparisonScriptsPart2;
@@ -54803,6 +54797,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart37;
   InitCanonicalFacialAnimationComparisonScriptsPart38;
   InitCanonicalFacialAnimationComparisonScriptsPart39;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup1;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart40;
   InitCanonicalFacialAnimationComparisonScriptsPart41;
   InitCanonicalFacialAnimationComparisonScriptsPart42;
@@ -54843,6 +54841,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart77;
   InitCanonicalFacialAnimationComparisonScriptsPart78;
   InitCanonicalFacialAnimationComparisonScriptsPart79;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup2;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart80;
   InitCanonicalFacialAnimationComparisonScriptsPart81;
   InitCanonicalFacialAnimationComparisonScriptsPart82;
@@ -54883,6 +54885,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart117;
   InitCanonicalFacialAnimationComparisonScriptsPart118;
   InitCanonicalFacialAnimationComparisonScriptsPart119;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup3;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart120;
   InitCanonicalFacialAnimationComparisonScriptsPart121;
   InitCanonicalFacialAnimationComparisonScriptsPart122;
@@ -54923,6 +54929,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart157;
   InitCanonicalFacialAnimationComparisonScriptsPart158;
   InitCanonicalFacialAnimationComparisonScriptsPart159;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup4;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart160;
   InitCanonicalFacialAnimationComparisonScriptsPart161;
   InitCanonicalFacialAnimationComparisonScriptsPart162;
@@ -54963,6 +54973,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart197;
   InitCanonicalFacialAnimationComparisonScriptsPart198;
   InitCanonicalFacialAnimationComparisonScriptsPart199;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup5;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart200;
   InitCanonicalFacialAnimationComparisonScriptsPart201;
   InitCanonicalFacialAnimationComparisonScriptsPart202;
@@ -55003,6 +55017,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart237;
   InitCanonicalFacialAnimationComparisonScriptsPart238;
   InitCanonicalFacialAnimationComparisonScriptsPart239;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup6;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart240;
   InitCanonicalFacialAnimationComparisonScriptsPart241;
   InitCanonicalFacialAnimationComparisonScriptsPart242;
@@ -55043,6 +55061,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart277;
   InitCanonicalFacialAnimationComparisonScriptsPart278;
   InitCanonicalFacialAnimationComparisonScriptsPart279;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup7;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart280;
   InitCanonicalFacialAnimationComparisonScriptsPart281;
   InitCanonicalFacialAnimationComparisonScriptsPart282;
@@ -55083,6 +55105,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart317;
   InitCanonicalFacialAnimationComparisonScriptsPart318;
   InitCanonicalFacialAnimationComparisonScriptsPart319;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup8;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart320;
   InitCanonicalFacialAnimationComparisonScriptsPart321;
   InitCanonicalFacialAnimationComparisonScriptsPart322;
@@ -55123,6 +55149,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart357;
   InitCanonicalFacialAnimationComparisonScriptsPart358;
   InitCanonicalFacialAnimationComparisonScriptsPart359;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup9;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart360;
   InitCanonicalFacialAnimationComparisonScriptsPart361;
   InitCanonicalFacialAnimationComparisonScriptsPart362;
@@ -55163,6 +55193,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart397;
   InitCanonicalFacialAnimationComparisonScriptsPart398;
   InitCanonicalFacialAnimationComparisonScriptsPart399;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup10;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart400;
   InitCanonicalFacialAnimationComparisonScriptsPart401;
   InitCanonicalFacialAnimationComparisonScriptsPart402;
@@ -55203,6 +55237,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart437;
   InitCanonicalFacialAnimationComparisonScriptsPart438;
   InitCanonicalFacialAnimationComparisonScriptsPart439;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup11;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart440;
   InitCanonicalFacialAnimationComparisonScriptsPart441;
   InitCanonicalFacialAnimationComparisonScriptsPart442;
@@ -55243,6 +55281,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart477;
   InitCanonicalFacialAnimationComparisonScriptsPart478;
   InitCanonicalFacialAnimationComparisonScriptsPart479;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup12;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart480;
   InitCanonicalFacialAnimationComparisonScriptsPart481;
   InitCanonicalFacialAnimationComparisonScriptsPart482;
@@ -55283,6 +55325,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart517;
   InitCanonicalFacialAnimationComparisonScriptsPart518;
   InitCanonicalFacialAnimationComparisonScriptsPart519;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup13;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart520;
   InitCanonicalFacialAnimationComparisonScriptsPart521;
   InitCanonicalFacialAnimationComparisonScriptsPart522;
@@ -55323,6 +55369,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart557;
   InitCanonicalFacialAnimationComparisonScriptsPart558;
   InitCanonicalFacialAnimationComparisonScriptsPart559;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup14;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart560;
   InitCanonicalFacialAnimationComparisonScriptsPart561;
   InitCanonicalFacialAnimationComparisonScriptsPart562;
@@ -55363,6 +55413,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart597;
   InitCanonicalFacialAnimationComparisonScriptsPart598;
   InitCanonicalFacialAnimationComparisonScriptsPart599;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup15;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart600;
   InitCanonicalFacialAnimationComparisonScriptsPart601;
   InitCanonicalFacialAnimationComparisonScriptsPart602;
@@ -55403,6 +55457,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart637;
   InitCanonicalFacialAnimationComparisonScriptsPart638;
   InitCanonicalFacialAnimationComparisonScriptsPart639;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup16;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart640;
   InitCanonicalFacialAnimationComparisonScriptsPart641;
   InitCanonicalFacialAnimationComparisonScriptsPart642;
@@ -55443,6 +55501,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart677;
   InitCanonicalFacialAnimationComparisonScriptsPart678;
   InitCanonicalFacialAnimationComparisonScriptsPart679;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup17;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart680;
   InitCanonicalFacialAnimationComparisonScriptsPart681;
   InitCanonicalFacialAnimationComparisonScriptsPart682;
@@ -55483,6 +55545,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart717;
   InitCanonicalFacialAnimationComparisonScriptsPart718;
   InitCanonicalFacialAnimationComparisonScriptsPart719;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup18;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart720;
   InitCanonicalFacialAnimationComparisonScriptsPart721;
   InitCanonicalFacialAnimationComparisonScriptsPart722;
@@ -55523,6 +55589,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart757;
   InitCanonicalFacialAnimationComparisonScriptsPart758;
   InitCanonicalFacialAnimationComparisonScriptsPart759;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup19;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart760;
   InitCanonicalFacialAnimationComparisonScriptsPart761;
   InitCanonicalFacialAnimationComparisonScriptsPart762;
@@ -55563,6 +55633,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart797;
   InitCanonicalFacialAnimationComparisonScriptsPart798;
   InitCanonicalFacialAnimationComparisonScriptsPart799;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup20;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart800;
   InitCanonicalFacialAnimationComparisonScriptsPart801;
   InitCanonicalFacialAnimationComparisonScriptsPart802;
@@ -55603,6 +55677,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart837;
   InitCanonicalFacialAnimationComparisonScriptsPart838;
   InitCanonicalFacialAnimationComparisonScriptsPart839;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup21;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart840;
   InitCanonicalFacialAnimationComparisonScriptsPart841;
   InitCanonicalFacialAnimationComparisonScriptsPart842;
@@ -55643,6 +55721,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart877;
   InitCanonicalFacialAnimationComparisonScriptsPart878;
   InitCanonicalFacialAnimationComparisonScriptsPart879;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup22;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart880;
   InitCanonicalFacialAnimationComparisonScriptsPart881;
   InitCanonicalFacialAnimationComparisonScriptsPart882;
@@ -55683,6 +55765,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart917;
   InitCanonicalFacialAnimationComparisonScriptsPart918;
   InitCanonicalFacialAnimationComparisonScriptsPart919;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup23;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart920;
   InitCanonicalFacialAnimationComparisonScriptsPart921;
   InitCanonicalFacialAnimationComparisonScriptsPart922;
@@ -55723,6 +55809,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart957;
   InitCanonicalFacialAnimationComparisonScriptsPart958;
   InitCanonicalFacialAnimationComparisonScriptsPart959;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup24;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart960;
   InitCanonicalFacialAnimationComparisonScriptsPart961;
   InitCanonicalFacialAnimationComparisonScriptsPart962;
@@ -55763,6 +55853,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart997;
   InitCanonicalFacialAnimationComparisonScriptsPart998;
   InitCanonicalFacialAnimationComparisonScriptsPart999;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup25;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart1000;
   InitCanonicalFacialAnimationComparisonScriptsPart1001;
   InitCanonicalFacialAnimationComparisonScriptsPart1002;
@@ -55803,6 +55897,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart1037;
   InitCanonicalFacialAnimationComparisonScriptsPart1038;
   InitCanonicalFacialAnimationComparisonScriptsPart1039;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup26;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart1040;
   InitCanonicalFacialAnimationComparisonScriptsPart1041;
   InitCanonicalFacialAnimationComparisonScriptsPart1042;
@@ -55843,6 +55941,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart1077;
   InitCanonicalFacialAnimationComparisonScriptsPart1078;
   InitCanonicalFacialAnimationComparisonScriptsPart1079;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup27;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart1080;
   InitCanonicalFacialAnimationComparisonScriptsPart1081;
   InitCanonicalFacialAnimationComparisonScriptsPart1082;
@@ -55883,6 +55985,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart1117;
   InitCanonicalFacialAnimationComparisonScriptsPart1118;
   InitCanonicalFacialAnimationComparisonScriptsPart1119;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup28;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart1120;
   InitCanonicalFacialAnimationComparisonScriptsPart1121;
   InitCanonicalFacialAnimationComparisonScriptsPart1122;
@@ -55923,6 +56029,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart1157;
   InitCanonicalFacialAnimationComparisonScriptsPart1158;
   InitCanonicalFacialAnimationComparisonScriptsPart1159;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup29;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart1160;
   InitCanonicalFacialAnimationComparisonScriptsPart1161;
   InitCanonicalFacialAnimationComparisonScriptsPart1162;
@@ -55963,6 +56073,10 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart1197;
   InitCanonicalFacialAnimationComparisonScriptsPart1198;
   InitCanonicalFacialAnimationComparisonScriptsPart1199;
+end;
+
+procedure InitCanonicalFacialAnimationComparisonScriptsGroup30;
+begin
   InitCanonicalFacialAnimationComparisonScriptsPart1200;
   InitCanonicalFacialAnimationComparisonScriptsPart1201;
   InitCanonicalFacialAnimationComparisonScriptsPart1202;
@@ -55987,6 +56101,47 @@ begin
   InitCanonicalFacialAnimationComparisonScriptsPart1221;
   InitCanonicalFacialAnimationComparisonScriptsPart1222;
   InitCanonicalFacialAnimationComparisonScriptsPart1223;
+end;
+
+function CreateCanonicalFacialAnimationComparisonScripts: TX3DRootNode;
+var
+  Binder: TCanonicalFacialAnimationComparisonScriptsScriptBinder;
+  _i: Integer;
+begin
+  for _i := 0 to High(CompiledScript1037List) do
+    FreeAndNil(CompiledScript1037List[_i]);
+  SetLength(CompiledScript1037List, 0);
+  InitCanonicalFacialAnimationComparisonScriptsGroup0;
+  InitCanonicalFacialAnimationComparisonScriptsGroup1;
+  InitCanonicalFacialAnimationComparisonScriptsGroup2;
+  InitCanonicalFacialAnimationComparisonScriptsGroup3;
+  InitCanonicalFacialAnimationComparisonScriptsGroup4;
+  InitCanonicalFacialAnimationComparisonScriptsGroup5;
+  InitCanonicalFacialAnimationComparisonScriptsGroup6;
+  InitCanonicalFacialAnimationComparisonScriptsGroup7;
+  InitCanonicalFacialAnimationComparisonScriptsGroup8;
+  InitCanonicalFacialAnimationComparisonScriptsGroup9;
+  InitCanonicalFacialAnimationComparisonScriptsGroup10;
+  InitCanonicalFacialAnimationComparisonScriptsGroup11;
+  InitCanonicalFacialAnimationComparisonScriptsGroup12;
+  InitCanonicalFacialAnimationComparisonScriptsGroup13;
+  InitCanonicalFacialAnimationComparisonScriptsGroup14;
+  InitCanonicalFacialAnimationComparisonScriptsGroup15;
+  InitCanonicalFacialAnimationComparisonScriptsGroup16;
+  InitCanonicalFacialAnimationComparisonScriptsGroup17;
+  InitCanonicalFacialAnimationComparisonScriptsGroup18;
+  InitCanonicalFacialAnimationComparisonScriptsGroup19;
+  InitCanonicalFacialAnimationComparisonScriptsGroup20;
+  InitCanonicalFacialAnimationComparisonScriptsGroup21;
+  InitCanonicalFacialAnimationComparisonScriptsGroup22;
+  InitCanonicalFacialAnimationComparisonScriptsGroup23;
+  InitCanonicalFacialAnimationComparisonScriptsGroup24;
+  InitCanonicalFacialAnimationComparisonScriptsGroup25;
+  InitCanonicalFacialAnimationComparisonScriptsGroup26;
+  InitCanonicalFacialAnimationComparisonScriptsGroup27;
+  InitCanonicalFacialAnimationComparisonScriptsGroup28;
+  InitCanonicalFacialAnimationComparisonScriptsGroup29;
+  InitCanonicalFacialAnimationComparisonScriptsGroup30;
   Binder := TCanonicalFacialAnimationComparisonScriptsScriptBinder.Create;
   try
     X3D0.EnumerateNodes(TScriptNode, {$ifdef FPC}@{$endif}Binder.BindNode, False);

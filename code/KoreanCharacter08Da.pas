@@ -21912,7 +21912,7 @@ X3D0.ExportNode(HAnimHumanoid25, 'KoreanCharacter08Da');
 X3D0.AddChildren([Group21]);
 end;
 
-function CreateKoreanCharacter08Da: TX3DRootNode;
+procedure InitKoreanCharacter08DaGroup0;
 begin
   InitKoreanCharacter08DaPart0;
   InitKoreanCharacter08DaPart1;
@@ -21954,6 +21954,10 @@ begin
   InitKoreanCharacter08DaPart37;
   InitKoreanCharacter08DaPart38;
   InitKoreanCharacter08DaPart39;
+end;
+
+procedure InitKoreanCharacter08DaGroup1;
+begin
   InitKoreanCharacter08DaPart40;
   InitKoreanCharacter08DaPart41;
   InitKoreanCharacter08DaPart42;
@@ -21994,6 +21998,10 @@ begin
   InitKoreanCharacter08DaPart77;
   InitKoreanCharacter08DaPart78;
   InitKoreanCharacter08DaPart79;
+end;
+
+procedure InitKoreanCharacter08DaGroup2;
+begin
   InitKoreanCharacter08DaPart80;
   InitKoreanCharacter08DaPart81;
   InitKoreanCharacter08DaPart82;
@@ -22034,6 +22042,10 @@ begin
   InitKoreanCharacter08DaPart117;
   InitKoreanCharacter08DaPart118;
   InitKoreanCharacter08DaPart119;
+end;
+
+procedure InitKoreanCharacter08DaGroup3;
+begin
   InitKoreanCharacter08DaPart120;
   InitKoreanCharacter08DaPart121;
   InitKoreanCharacter08DaPart122;
@@ -22074,6 +22086,10 @@ begin
   InitKoreanCharacter08DaPart157;
   InitKoreanCharacter08DaPart158;
   InitKoreanCharacter08DaPart159;
+end;
+
+procedure InitKoreanCharacter08DaGroup4;
+begin
   InitKoreanCharacter08DaPart160;
   InitKoreanCharacter08DaPart161;
   InitKoreanCharacter08DaPart162;
@@ -22114,6 +22130,10 @@ begin
   InitKoreanCharacter08DaPart197;
   InitKoreanCharacter08DaPart198;
   InitKoreanCharacter08DaPart199;
+end;
+
+procedure InitKoreanCharacter08DaGroup5;
+begin
   InitKoreanCharacter08DaPart200;
   InitKoreanCharacter08DaPart201;
   InitKoreanCharacter08DaPart202;
@@ -22154,6 +22174,10 @@ begin
   InitKoreanCharacter08DaPart237;
   InitKoreanCharacter08DaPart238;
   InitKoreanCharacter08DaPart239;
+end;
+
+procedure InitKoreanCharacter08DaGroup6;
+begin
   InitKoreanCharacter08DaPart240;
   InitKoreanCharacter08DaPart241;
   InitKoreanCharacter08DaPart242;
@@ -22194,6 +22218,10 @@ begin
   InitKoreanCharacter08DaPart277;
   InitKoreanCharacter08DaPart278;
   InitKoreanCharacter08DaPart279;
+end;
+
+procedure InitKoreanCharacter08DaGroup7;
+begin
   InitKoreanCharacter08DaPart280;
   InitKoreanCharacter08DaPart281;
   InitKoreanCharacter08DaPart282;
@@ -22234,6 +22262,10 @@ begin
   InitKoreanCharacter08DaPart317;
   InitKoreanCharacter08DaPart318;
   InitKoreanCharacter08DaPart319;
+end;
+
+procedure InitKoreanCharacter08DaGroup8;
+begin
   InitKoreanCharacter08DaPart320;
   InitKoreanCharacter08DaPart321;
   InitKoreanCharacter08DaPart322;
@@ -22274,6 +22306,10 @@ begin
   InitKoreanCharacter08DaPart357;
   InitKoreanCharacter08DaPart358;
   InitKoreanCharacter08DaPart359;
+end;
+
+procedure InitKoreanCharacter08DaGroup9;
+begin
   InitKoreanCharacter08DaPart360;
   InitKoreanCharacter08DaPart361;
   InitKoreanCharacter08DaPart362;
@@ -22314,6 +22350,10 @@ begin
   InitKoreanCharacter08DaPart397;
   InitKoreanCharacter08DaPart398;
   InitKoreanCharacter08DaPart399;
+end;
+
+procedure InitKoreanCharacter08DaGroup10;
+begin
   InitKoreanCharacter08DaPart400;
   InitKoreanCharacter08DaPart401;
   InitKoreanCharacter08DaPart402;
@@ -22354,6 +22394,10 @@ begin
   InitKoreanCharacter08DaPart437;
   InitKoreanCharacter08DaPart438;
   InitKoreanCharacter08DaPart439;
+end;
+
+procedure InitKoreanCharacter08DaGroup11;
+begin
   InitKoreanCharacter08DaPart440;
   InitKoreanCharacter08DaPart441;
   InitKoreanCharacter08DaPart442;
@@ -22394,6 +22438,10 @@ begin
   InitKoreanCharacter08DaPart477;
   InitKoreanCharacter08DaPart478;
   InitKoreanCharacter08DaPart479;
+end;
+
+procedure InitKoreanCharacter08DaGroup12;
+begin
   InitKoreanCharacter08DaPart480;
   InitKoreanCharacter08DaPart481;
   InitKoreanCharacter08DaPart482;
@@ -22408,6 +22456,23 @@ begin
   InitKoreanCharacter08DaPart491;
   InitKoreanCharacter08DaPart492;
   InitKoreanCharacter08DaPart493;
+end;
+
+function CreateKoreanCharacter08Da: TX3DRootNode;
+begin
+  InitKoreanCharacter08DaGroup0;
+  InitKoreanCharacter08DaGroup1;
+  InitKoreanCharacter08DaGroup2;
+  InitKoreanCharacter08DaGroup3;
+  InitKoreanCharacter08DaGroup4;
+  InitKoreanCharacter08DaGroup5;
+  InitKoreanCharacter08DaGroup6;
+  InitKoreanCharacter08DaGroup7;
+  InitKoreanCharacter08DaGroup8;
+  InitKoreanCharacter08DaGroup9;
+  InitKoreanCharacter08DaGroup10;
+  InitKoreanCharacter08DaGroup11;
+  InitKoreanCharacter08DaGroup12;
   Result := X3D0;
 end;
 

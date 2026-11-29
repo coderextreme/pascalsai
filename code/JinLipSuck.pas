@@ -47979,7 +47979,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinLipSuck: TX3DRootNode;
+procedure InitJinLipSuckGroup0;
 begin
   InitJinLipSuckPart0;
   InitJinLipSuckPart1;
@@ -48021,6 +48021,10 @@ begin
   InitJinLipSuckPart37;
   InitJinLipSuckPart38;
   InitJinLipSuckPart39;
+end;
+
+procedure InitJinLipSuckGroup1;
+begin
   InitJinLipSuckPart40;
   InitJinLipSuckPart41;
   InitJinLipSuckPart42;
@@ -48061,6 +48065,10 @@ begin
   InitJinLipSuckPart77;
   InitJinLipSuckPart78;
   InitJinLipSuckPart79;
+end;
+
+procedure InitJinLipSuckGroup2;
+begin
   InitJinLipSuckPart80;
   InitJinLipSuckPart81;
   InitJinLipSuckPart82;
@@ -48101,6 +48109,10 @@ begin
   InitJinLipSuckPart117;
   InitJinLipSuckPart118;
   InitJinLipSuckPart119;
+end;
+
+procedure InitJinLipSuckGroup3;
+begin
   InitJinLipSuckPart120;
   InitJinLipSuckPart121;
   InitJinLipSuckPart122;
@@ -48141,6 +48153,10 @@ begin
   InitJinLipSuckPart157;
   InitJinLipSuckPart158;
   InitJinLipSuckPart159;
+end;
+
+procedure InitJinLipSuckGroup4;
+begin
   InitJinLipSuckPart160;
   InitJinLipSuckPart161;
   InitJinLipSuckPart162;
@@ -48181,6 +48197,10 @@ begin
   InitJinLipSuckPart197;
   InitJinLipSuckPart198;
   InitJinLipSuckPart199;
+end;
+
+procedure InitJinLipSuckGroup5;
+begin
   InitJinLipSuckPart200;
   InitJinLipSuckPart201;
   InitJinLipSuckPart202;
@@ -48221,6 +48241,10 @@ begin
   InitJinLipSuckPart237;
   InitJinLipSuckPart238;
   InitJinLipSuckPart239;
+end;
+
+procedure InitJinLipSuckGroup6;
+begin
   InitJinLipSuckPart240;
   InitJinLipSuckPart241;
   InitJinLipSuckPart242;
@@ -48261,6 +48285,10 @@ begin
   InitJinLipSuckPart277;
   InitJinLipSuckPart278;
   InitJinLipSuckPart279;
+end;
+
+procedure InitJinLipSuckGroup7;
+begin
   InitJinLipSuckPart280;
   InitJinLipSuckPart281;
   InitJinLipSuckPart282;
@@ -48301,6 +48329,10 @@ begin
   InitJinLipSuckPart317;
   InitJinLipSuckPart318;
   InitJinLipSuckPart319;
+end;
+
+procedure InitJinLipSuckGroup8;
+begin
   InitJinLipSuckPart320;
   InitJinLipSuckPart321;
   InitJinLipSuckPart322;
@@ -48341,6 +48373,10 @@ begin
   InitJinLipSuckPart357;
   InitJinLipSuckPart358;
   InitJinLipSuckPart359;
+end;
+
+procedure InitJinLipSuckGroup9;
+begin
   InitJinLipSuckPart360;
   InitJinLipSuckPart361;
   InitJinLipSuckPart362;
@@ -48381,6 +48417,10 @@ begin
   InitJinLipSuckPart397;
   InitJinLipSuckPart398;
   InitJinLipSuckPart399;
+end;
+
+procedure InitJinLipSuckGroup10;
+begin
   InitJinLipSuckPart400;
   InitJinLipSuckPart401;
   InitJinLipSuckPart402;
@@ -48421,6 +48461,10 @@ begin
   InitJinLipSuckPart437;
   InitJinLipSuckPart438;
   InitJinLipSuckPart439;
+end;
+
+procedure InitJinLipSuckGroup11;
+begin
   InitJinLipSuckPart440;
   InitJinLipSuckPart441;
   InitJinLipSuckPart442;
@@ -48461,6 +48505,10 @@ begin
   InitJinLipSuckPart477;
   InitJinLipSuckPart478;
   InitJinLipSuckPart479;
+end;
+
+procedure InitJinLipSuckGroup12;
+begin
   InitJinLipSuckPart480;
   InitJinLipSuckPart481;
   InitJinLipSuckPart482;
@@ -48501,6 +48549,10 @@ begin
   InitJinLipSuckPart517;
   InitJinLipSuckPart518;
   InitJinLipSuckPart519;
+end;
+
+procedure InitJinLipSuckGroup13;
+begin
   InitJinLipSuckPart520;
   InitJinLipSuckPart521;
   InitJinLipSuckPart522;
@@ -48541,6 +48593,10 @@ begin
   InitJinLipSuckPart557;
   InitJinLipSuckPart558;
   InitJinLipSuckPart559;
+end;
+
+procedure InitJinLipSuckGroup14;
+begin
   InitJinLipSuckPart560;
   InitJinLipSuckPart561;
   InitJinLipSuckPart562;
@@ -48581,6 +48637,10 @@ begin
   InitJinLipSuckPart597;
   InitJinLipSuckPart598;
   InitJinLipSuckPart599;
+end;
+
+procedure InitJinLipSuckGroup15;
+begin
   InitJinLipSuckPart600;
   InitJinLipSuckPart601;
   InitJinLipSuckPart602;
@@ -48621,6 +48681,10 @@ begin
   InitJinLipSuckPart637;
   InitJinLipSuckPart638;
   InitJinLipSuckPart639;
+end;
+
+procedure InitJinLipSuckGroup16;
+begin
   InitJinLipSuckPart640;
   InitJinLipSuckPart641;
   InitJinLipSuckPart642;
@@ -48661,6 +48725,10 @@ begin
   InitJinLipSuckPart677;
   InitJinLipSuckPart678;
   InitJinLipSuckPart679;
+end;
+
+procedure InitJinLipSuckGroup17;
+begin
   InitJinLipSuckPart680;
   InitJinLipSuckPart681;
   InitJinLipSuckPart682;
@@ -48701,6 +48769,10 @@ begin
   InitJinLipSuckPart717;
   InitJinLipSuckPart718;
   InitJinLipSuckPart719;
+end;
+
+procedure InitJinLipSuckGroup18;
+begin
   InitJinLipSuckPart720;
   InitJinLipSuckPart721;
   InitJinLipSuckPart722;
@@ -48741,6 +48813,10 @@ begin
   InitJinLipSuckPart757;
   InitJinLipSuckPart758;
   InitJinLipSuckPart759;
+end;
+
+procedure InitJinLipSuckGroup19;
+begin
   InitJinLipSuckPart760;
   InitJinLipSuckPart761;
   InitJinLipSuckPart762;
@@ -48781,6 +48857,10 @@ begin
   InitJinLipSuckPart797;
   InitJinLipSuckPart798;
   InitJinLipSuckPart799;
+end;
+
+procedure InitJinLipSuckGroup20;
+begin
   InitJinLipSuckPart800;
   InitJinLipSuckPart801;
   InitJinLipSuckPart802;
@@ -48821,6 +48901,10 @@ begin
   InitJinLipSuckPart837;
   InitJinLipSuckPart838;
   InitJinLipSuckPart839;
+end;
+
+procedure InitJinLipSuckGroup21;
+begin
   InitJinLipSuckPart840;
   InitJinLipSuckPart841;
   InitJinLipSuckPart842;
@@ -48861,6 +48945,10 @@ begin
   InitJinLipSuckPart877;
   InitJinLipSuckPart878;
   InitJinLipSuckPart879;
+end;
+
+procedure InitJinLipSuckGroup22;
+begin
   InitJinLipSuckPart880;
   InitJinLipSuckPart881;
   InitJinLipSuckPart882;
@@ -48901,6 +48989,10 @@ begin
   InitJinLipSuckPart917;
   InitJinLipSuckPart918;
   InitJinLipSuckPart919;
+end;
+
+procedure InitJinLipSuckGroup23;
+begin
   InitJinLipSuckPart920;
   InitJinLipSuckPart921;
   InitJinLipSuckPart922;
@@ -48941,6 +49033,10 @@ begin
   InitJinLipSuckPart957;
   InitJinLipSuckPart958;
   InitJinLipSuckPart959;
+end;
+
+procedure InitJinLipSuckGroup24;
+begin
   InitJinLipSuckPart960;
   InitJinLipSuckPart961;
   InitJinLipSuckPart962;
@@ -48981,6 +49077,10 @@ begin
   InitJinLipSuckPart997;
   InitJinLipSuckPart998;
   InitJinLipSuckPart999;
+end;
+
+procedure InitJinLipSuckGroup25;
+begin
   InitJinLipSuckPart1000;
   InitJinLipSuckPart1001;
   InitJinLipSuckPart1002;
@@ -49021,6 +49121,10 @@ begin
   InitJinLipSuckPart1037;
   InitJinLipSuckPart1038;
   InitJinLipSuckPart1039;
+end;
+
+procedure InitJinLipSuckGroup26;
+begin
   InitJinLipSuckPart1040;
   InitJinLipSuckPart1041;
   InitJinLipSuckPart1042;
@@ -49061,9 +49165,45 @@ begin
   InitJinLipSuckPart1077;
   InitJinLipSuckPart1078;
   InitJinLipSuckPart1079;
+end;
+
+procedure InitJinLipSuckGroup27;
+begin
   InitJinLipSuckPart1080;
   InitJinLipSuckPart1081;
   InitJinLipSuckPart1082;
+end;
+
+function CreateJinLipSuck: TX3DRootNode;
+begin
+  InitJinLipSuckGroup0;
+  InitJinLipSuckGroup1;
+  InitJinLipSuckGroup2;
+  InitJinLipSuckGroup3;
+  InitJinLipSuckGroup4;
+  InitJinLipSuckGroup5;
+  InitJinLipSuckGroup6;
+  InitJinLipSuckGroup7;
+  InitJinLipSuckGroup8;
+  InitJinLipSuckGroup9;
+  InitJinLipSuckGroup10;
+  InitJinLipSuckGroup11;
+  InitJinLipSuckGroup12;
+  InitJinLipSuckGroup13;
+  InitJinLipSuckGroup14;
+  InitJinLipSuckGroup15;
+  InitJinLipSuckGroup16;
+  InitJinLipSuckGroup17;
+  InitJinLipSuckGroup18;
+  InitJinLipSuckGroup19;
+  InitJinLipSuckGroup20;
+  InitJinLipSuckGroup21;
+  InitJinLipSuckGroup22;
+  InitJinLipSuckGroup23;
+  InitJinLipSuckGroup24;
+  InitJinLipSuckGroup25;
+  InitJinLipSuckGroup26;
+  InitJinLipSuckGroup27;
   Result := X3D0;
 end;
 

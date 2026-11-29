@@ -54467,7 +54467,7 @@ Group3.FdChildren.Add(Group7098);
 X3D0.AddChildren([Group3]);
 end;
 
-function CreateJinSkeletonAndOneMeshToBeScaled4: TX3DRootNode;
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group0;
 begin
   InitJinSkeletonAndOneMeshToBeScaled4Part0;
   InitJinSkeletonAndOneMeshToBeScaled4Part1;
@@ -54509,6 +54509,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part37;
   InitJinSkeletonAndOneMeshToBeScaled4Part38;
   InitJinSkeletonAndOneMeshToBeScaled4Part39;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group1;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part40;
   InitJinSkeletonAndOneMeshToBeScaled4Part41;
   InitJinSkeletonAndOneMeshToBeScaled4Part42;
@@ -54549,6 +54553,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part77;
   InitJinSkeletonAndOneMeshToBeScaled4Part78;
   InitJinSkeletonAndOneMeshToBeScaled4Part79;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group2;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part80;
   InitJinSkeletonAndOneMeshToBeScaled4Part81;
   InitJinSkeletonAndOneMeshToBeScaled4Part82;
@@ -54589,6 +54597,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part117;
   InitJinSkeletonAndOneMeshToBeScaled4Part118;
   InitJinSkeletonAndOneMeshToBeScaled4Part119;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group3;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part120;
   InitJinSkeletonAndOneMeshToBeScaled4Part121;
   InitJinSkeletonAndOneMeshToBeScaled4Part122;
@@ -54629,6 +54641,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part157;
   InitJinSkeletonAndOneMeshToBeScaled4Part158;
   InitJinSkeletonAndOneMeshToBeScaled4Part159;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group4;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part160;
   InitJinSkeletonAndOneMeshToBeScaled4Part161;
   InitJinSkeletonAndOneMeshToBeScaled4Part162;
@@ -54669,6 +54685,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part197;
   InitJinSkeletonAndOneMeshToBeScaled4Part198;
   InitJinSkeletonAndOneMeshToBeScaled4Part199;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group5;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part200;
   InitJinSkeletonAndOneMeshToBeScaled4Part201;
   InitJinSkeletonAndOneMeshToBeScaled4Part202;
@@ -54709,6 +54729,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part237;
   InitJinSkeletonAndOneMeshToBeScaled4Part238;
   InitJinSkeletonAndOneMeshToBeScaled4Part239;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group6;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part240;
   InitJinSkeletonAndOneMeshToBeScaled4Part241;
   InitJinSkeletonAndOneMeshToBeScaled4Part242;
@@ -54749,6 +54773,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part277;
   InitJinSkeletonAndOneMeshToBeScaled4Part278;
   InitJinSkeletonAndOneMeshToBeScaled4Part279;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group7;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part280;
   InitJinSkeletonAndOneMeshToBeScaled4Part281;
   InitJinSkeletonAndOneMeshToBeScaled4Part282;
@@ -54789,6 +54817,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part317;
   InitJinSkeletonAndOneMeshToBeScaled4Part318;
   InitJinSkeletonAndOneMeshToBeScaled4Part319;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group8;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part320;
   InitJinSkeletonAndOneMeshToBeScaled4Part321;
   InitJinSkeletonAndOneMeshToBeScaled4Part322;
@@ -54829,6 +54861,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part357;
   InitJinSkeletonAndOneMeshToBeScaled4Part358;
   InitJinSkeletonAndOneMeshToBeScaled4Part359;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group9;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part360;
   InitJinSkeletonAndOneMeshToBeScaled4Part361;
   InitJinSkeletonAndOneMeshToBeScaled4Part362;
@@ -54869,6 +54905,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part397;
   InitJinSkeletonAndOneMeshToBeScaled4Part398;
   InitJinSkeletonAndOneMeshToBeScaled4Part399;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group10;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part400;
   InitJinSkeletonAndOneMeshToBeScaled4Part401;
   InitJinSkeletonAndOneMeshToBeScaled4Part402;
@@ -54909,6 +54949,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part437;
   InitJinSkeletonAndOneMeshToBeScaled4Part438;
   InitJinSkeletonAndOneMeshToBeScaled4Part439;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group11;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part440;
   InitJinSkeletonAndOneMeshToBeScaled4Part441;
   InitJinSkeletonAndOneMeshToBeScaled4Part442;
@@ -54949,6 +54993,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part477;
   InitJinSkeletonAndOneMeshToBeScaled4Part478;
   InitJinSkeletonAndOneMeshToBeScaled4Part479;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group12;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part480;
   InitJinSkeletonAndOneMeshToBeScaled4Part481;
   InitJinSkeletonAndOneMeshToBeScaled4Part482;
@@ -54989,6 +55037,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part517;
   InitJinSkeletonAndOneMeshToBeScaled4Part518;
   InitJinSkeletonAndOneMeshToBeScaled4Part519;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group13;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part520;
   InitJinSkeletonAndOneMeshToBeScaled4Part521;
   InitJinSkeletonAndOneMeshToBeScaled4Part522;
@@ -55029,6 +55081,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part557;
   InitJinSkeletonAndOneMeshToBeScaled4Part558;
   InitJinSkeletonAndOneMeshToBeScaled4Part559;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group14;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part560;
   InitJinSkeletonAndOneMeshToBeScaled4Part561;
   InitJinSkeletonAndOneMeshToBeScaled4Part562;
@@ -55069,6 +55125,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part597;
   InitJinSkeletonAndOneMeshToBeScaled4Part598;
   InitJinSkeletonAndOneMeshToBeScaled4Part599;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group15;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part600;
   InitJinSkeletonAndOneMeshToBeScaled4Part601;
   InitJinSkeletonAndOneMeshToBeScaled4Part602;
@@ -55109,6 +55169,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part637;
   InitJinSkeletonAndOneMeshToBeScaled4Part638;
   InitJinSkeletonAndOneMeshToBeScaled4Part639;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group16;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part640;
   InitJinSkeletonAndOneMeshToBeScaled4Part641;
   InitJinSkeletonAndOneMeshToBeScaled4Part642;
@@ -55149,6 +55213,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part677;
   InitJinSkeletonAndOneMeshToBeScaled4Part678;
   InitJinSkeletonAndOneMeshToBeScaled4Part679;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group17;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part680;
   InitJinSkeletonAndOneMeshToBeScaled4Part681;
   InitJinSkeletonAndOneMeshToBeScaled4Part682;
@@ -55189,6 +55257,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part717;
   InitJinSkeletonAndOneMeshToBeScaled4Part718;
   InitJinSkeletonAndOneMeshToBeScaled4Part719;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group18;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part720;
   InitJinSkeletonAndOneMeshToBeScaled4Part721;
   InitJinSkeletonAndOneMeshToBeScaled4Part722;
@@ -55229,6 +55301,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part757;
   InitJinSkeletonAndOneMeshToBeScaled4Part758;
   InitJinSkeletonAndOneMeshToBeScaled4Part759;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group19;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part760;
   InitJinSkeletonAndOneMeshToBeScaled4Part761;
   InitJinSkeletonAndOneMeshToBeScaled4Part762;
@@ -55269,6 +55345,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part797;
   InitJinSkeletonAndOneMeshToBeScaled4Part798;
   InitJinSkeletonAndOneMeshToBeScaled4Part799;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group20;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part800;
   InitJinSkeletonAndOneMeshToBeScaled4Part801;
   InitJinSkeletonAndOneMeshToBeScaled4Part802;
@@ -55309,6 +55389,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part837;
   InitJinSkeletonAndOneMeshToBeScaled4Part838;
   InitJinSkeletonAndOneMeshToBeScaled4Part839;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group21;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part840;
   InitJinSkeletonAndOneMeshToBeScaled4Part841;
   InitJinSkeletonAndOneMeshToBeScaled4Part842;
@@ -55349,6 +55433,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part877;
   InitJinSkeletonAndOneMeshToBeScaled4Part878;
   InitJinSkeletonAndOneMeshToBeScaled4Part879;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group22;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part880;
   InitJinSkeletonAndOneMeshToBeScaled4Part881;
   InitJinSkeletonAndOneMeshToBeScaled4Part882;
@@ -55389,6 +55477,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part917;
   InitJinSkeletonAndOneMeshToBeScaled4Part918;
   InitJinSkeletonAndOneMeshToBeScaled4Part919;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group23;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part920;
   InitJinSkeletonAndOneMeshToBeScaled4Part921;
   InitJinSkeletonAndOneMeshToBeScaled4Part922;
@@ -55429,6 +55521,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part957;
   InitJinSkeletonAndOneMeshToBeScaled4Part958;
   InitJinSkeletonAndOneMeshToBeScaled4Part959;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group24;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part960;
   InitJinSkeletonAndOneMeshToBeScaled4Part961;
   InitJinSkeletonAndOneMeshToBeScaled4Part962;
@@ -55469,6 +55565,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part997;
   InitJinSkeletonAndOneMeshToBeScaled4Part998;
   InitJinSkeletonAndOneMeshToBeScaled4Part999;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group25;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part1000;
   InitJinSkeletonAndOneMeshToBeScaled4Part1001;
   InitJinSkeletonAndOneMeshToBeScaled4Part1002;
@@ -55509,6 +55609,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part1037;
   InitJinSkeletonAndOneMeshToBeScaled4Part1038;
   InitJinSkeletonAndOneMeshToBeScaled4Part1039;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group26;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part1040;
   InitJinSkeletonAndOneMeshToBeScaled4Part1041;
   InitJinSkeletonAndOneMeshToBeScaled4Part1042;
@@ -55549,6 +55653,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part1077;
   InitJinSkeletonAndOneMeshToBeScaled4Part1078;
   InitJinSkeletonAndOneMeshToBeScaled4Part1079;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group27;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part1080;
   InitJinSkeletonAndOneMeshToBeScaled4Part1081;
   InitJinSkeletonAndOneMeshToBeScaled4Part1082;
@@ -55589,6 +55697,10 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part1117;
   InitJinSkeletonAndOneMeshToBeScaled4Part1118;
   InitJinSkeletonAndOneMeshToBeScaled4Part1119;
+end;
+
+procedure InitJinSkeletonAndOneMeshToBeScaled4Group28;
+begin
   InitJinSkeletonAndOneMeshToBeScaled4Part1120;
   InitJinSkeletonAndOneMeshToBeScaled4Part1121;
   InitJinSkeletonAndOneMeshToBeScaled4Part1122;
@@ -55617,6 +55729,39 @@ begin
   InitJinSkeletonAndOneMeshToBeScaled4Part1145;
   InitJinSkeletonAndOneMeshToBeScaled4Part1146;
   InitJinSkeletonAndOneMeshToBeScaled4Part1147;
+end;
+
+function CreateJinSkeletonAndOneMeshToBeScaled4: TX3DRootNode;
+begin
+  InitJinSkeletonAndOneMeshToBeScaled4Group0;
+  InitJinSkeletonAndOneMeshToBeScaled4Group1;
+  InitJinSkeletonAndOneMeshToBeScaled4Group2;
+  InitJinSkeletonAndOneMeshToBeScaled4Group3;
+  InitJinSkeletonAndOneMeshToBeScaled4Group4;
+  InitJinSkeletonAndOneMeshToBeScaled4Group5;
+  InitJinSkeletonAndOneMeshToBeScaled4Group6;
+  InitJinSkeletonAndOneMeshToBeScaled4Group7;
+  InitJinSkeletonAndOneMeshToBeScaled4Group8;
+  InitJinSkeletonAndOneMeshToBeScaled4Group9;
+  InitJinSkeletonAndOneMeshToBeScaled4Group10;
+  InitJinSkeletonAndOneMeshToBeScaled4Group11;
+  InitJinSkeletonAndOneMeshToBeScaled4Group12;
+  InitJinSkeletonAndOneMeshToBeScaled4Group13;
+  InitJinSkeletonAndOneMeshToBeScaled4Group14;
+  InitJinSkeletonAndOneMeshToBeScaled4Group15;
+  InitJinSkeletonAndOneMeshToBeScaled4Group16;
+  InitJinSkeletonAndOneMeshToBeScaled4Group17;
+  InitJinSkeletonAndOneMeshToBeScaled4Group18;
+  InitJinSkeletonAndOneMeshToBeScaled4Group19;
+  InitJinSkeletonAndOneMeshToBeScaled4Group20;
+  InitJinSkeletonAndOneMeshToBeScaled4Group21;
+  InitJinSkeletonAndOneMeshToBeScaled4Group22;
+  InitJinSkeletonAndOneMeshToBeScaled4Group23;
+  InitJinSkeletonAndOneMeshToBeScaled4Group24;
+  InitJinSkeletonAndOneMeshToBeScaled4Group25;
+  InitJinSkeletonAndOneMeshToBeScaled4Group26;
+  InitJinSkeletonAndOneMeshToBeScaled4Group27;
+  InitJinSkeletonAndOneMeshToBeScaled4Group28;
   Result := X3D0;
 end;
 

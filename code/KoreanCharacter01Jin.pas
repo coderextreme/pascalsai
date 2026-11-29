@@ -10318,7 +10318,7 @@ X3D0.ExportNode(HAnimHumanoid24, 'KoreanCharacter01Jin');
 X3D0.AddChildren([Group20]);
 end;
 
-function CreateKoreanCharacter01Jin: TX3DRootNode;
+procedure InitKoreanCharacter01JinGroup0;
 begin
   InitKoreanCharacter01JinPart0;
   InitKoreanCharacter01JinPart1;
@@ -10360,6 +10360,10 @@ begin
   InitKoreanCharacter01JinPart37;
   InitKoreanCharacter01JinPart38;
   InitKoreanCharacter01JinPart39;
+end;
+
+procedure InitKoreanCharacter01JinGroup1;
+begin
   InitKoreanCharacter01JinPart40;
   InitKoreanCharacter01JinPart41;
   InitKoreanCharacter01JinPart42;
@@ -10400,6 +10404,10 @@ begin
   InitKoreanCharacter01JinPart77;
   InitKoreanCharacter01JinPart78;
   InitKoreanCharacter01JinPart79;
+end;
+
+procedure InitKoreanCharacter01JinGroup2;
+begin
   InitKoreanCharacter01JinPart80;
   InitKoreanCharacter01JinPart81;
   InitKoreanCharacter01JinPart82;
@@ -10440,6 +10448,10 @@ begin
   InitKoreanCharacter01JinPart117;
   InitKoreanCharacter01JinPart118;
   InitKoreanCharacter01JinPart119;
+end;
+
+procedure InitKoreanCharacter01JinGroup3;
+begin
   InitKoreanCharacter01JinPart120;
   InitKoreanCharacter01JinPart121;
   InitKoreanCharacter01JinPart122;
@@ -10480,6 +10492,10 @@ begin
   InitKoreanCharacter01JinPart157;
   InitKoreanCharacter01JinPart158;
   InitKoreanCharacter01JinPart159;
+end;
+
+procedure InitKoreanCharacter01JinGroup4;
+begin
   InitKoreanCharacter01JinPart160;
   InitKoreanCharacter01JinPart161;
   InitKoreanCharacter01JinPart162;
@@ -10520,6 +10536,10 @@ begin
   InitKoreanCharacter01JinPart197;
   InitKoreanCharacter01JinPart198;
   InitKoreanCharacter01JinPart199;
+end;
+
+procedure InitKoreanCharacter01JinGroup5;
+begin
   InitKoreanCharacter01JinPart200;
   InitKoreanCharacter01JinPart201;
   InitKoreanCharacter01JinPart202;
@@ -10551,6 +10571,16 @@ begin
   InitKoreanCharacter01JinPart228;
   InitKoreanCharacter01JinPart229;
   InitKoreanCharacter01JinPart230;
+end;
+
+function CreateKoreanCharacter01Jin: TX3DRootNode;
+begin
+  InitKoreanCharacter01JinGroup0;
+  InitKoreanCharacter01JinGroup1;
+  InitKoreanCharacter01JinGroup2;
+  InitKoreanCharacter01JinGroup3;
+  InitKoreanCharacter01JinGroup4;
+  InitKoreanCharacter01JinGroup5;
   Result := X3D0;
 end;
 

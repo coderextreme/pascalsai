@@ -18811,7 +18811,7 @@ Group19.AddRoute(TouchSensor2069.EventTouchTime, TimeSensor1638.FdStartTime.Even
 X3D0.AddChildren([Group19]);
 end;
 
-function CreateJinLOA4: TX3DRootNode;
+procedure InitJinLOA4Group0;
 begin
   InitJinLOA4Part0;
   InitJinLOA4Part1;
@@ -18853,6 +18853,10 @@ begin
   InitJinLOA4Part37;
   InitJinLOA4Part38;
   InitJinLOA4Part39;
+end;
+
+procedure InitJinLOA4Group1;
+begin
   InitJinLOA4Part40;
   InitJinLOA4Part41;
   InitJinLOA4Part42;
@@ -18893,6 +18897,10 @@ begin
   InitJinLOA4Part77;
   InitJinLOA4Part78;
   InitJinLOA4Part79;
+end;
+
+procedure InitJinLOA4Group2;
+begin
   InitJinLOA4Part80;
   InitJinLOA4Part81;
   InitJinLOA4Part82;
@@ -18933,6 +18941,10 @@ begin
   InitJinLOA4Part117;
   InitJinLOA4Part118;
   InitJinLOA4Part119;
+end;
+
+procedure InitJinLOA4Group3;
+begin
   InitJinLOA4Part120;
   InitJinLOA4Part121;
   InitJinLOA4Part122;
@@ -18973,6 +18985,10 @@ begin
   InitJinLOA4Part157;
   InitJinLOA4Part158;
   InitJinLOA4Part159;
+end;
+
+procedure InitJinLOA4Group4;
+begin
   InitJinLOA4Part160;
   InitJinLOA4Part161;
   InitJinLOA4Part162;
@@ -19013,6 +19029,10 @@ begin
   InitJinLOA4Part197;
   InitJinLOA4Part198;
   InitJinLOA4Part199;
+end;
+
+procedure InitJinLOA4Group5;
+begin
   InitJinLOA4Part200;
   InitJinLOA4Part201;
   InitJinLOA4Part202;
@@ -19053,6 +19073,10 @@ begin
   InitJinLOA4Part237;
   InitJinLOA4Part238;
   InitJinLOA4Part239;
+end;
+
+procedure InitJinLOA4Group6;
+begin
   InitJinLOA4Part240;
   InitJinLOA4Part241;
   InitJinLOA4Part242;
@@ -19093,6 +19117,10 @@ begin
   InitJinLOA4Part277;
   InitJinLOA4Part278;
   InitJinLOA4Part279;
+end;
+
+procedure InitJinLOA4Group7;
+begin
   InitJinLOA4Part280;
   InitJinLOA4Part281;
   InitJinLOA4Part282;
@@ -19133,6 +19161,10 @@ begin
   InitJinLOA4Part317;
   InitJinLOA4Part318;
   InitJinLOA4Part319;
+end;
+
+procedure InitJinLOA4Group8;
+begin
   InitJinLOA4Part320;
   InitJinLOA4Part321;
   InitJinLOA4Part322;
@@ -19173,6 +19205,10 @@ begin
   InitJinLOA4Part357;
   InitJinLOA4Part358;
   InitJinLOA4Part359;
+end;
+
+procedure InitJinLOA4Group9;
+begin
   InitJinLOA4Part360;
   InitJinLOA4Part361;
   InitJinLOA4Part362;
@@ -19201,6 +19237,20 @@ begin
   InitJinLOA4Part385;
   InitJinLOA4Part386;
   InitJinLOA4Part387;
+end;
+
+function CreateJinLOA4: TX3DRootNode;
+begin
+  InitJinLOA4Group0;
+  InitJinLOA4Group1;
+  InitJinLOA4Group2;
+  InitJinLOA4Group3;
+  InitJinLOA4Group4;
+  InitJinLOA4Group5;
+  InitJinLOA4Group6;
+  InitJinLOA4Group7;
+  InitJinLOA4Group8;
+  InitJinLOA4Group9;
   Result := X3D0;
 end;
 

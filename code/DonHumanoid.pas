@@ -11852,7 +11852,7 @@ Group11.FdChildren.Add(HAnimHumanoid38);
 X3D0.AddChildren([Group11]);
 end;
 
-function CreateDonHumanoid: TX3DRootNode;
+procedure InitDonHumanoidGroup0;
 begin
   InitDonHumanoidPart0;
   InitDonHumanoidPart1;
@@ -11894,6 +11894,10 @@ begin
   InitDonHumanoidPart37;
   InitDonHumanoidPart38;
   InitDonHumanoidPart39;
+end;
+
+procedure InitDonHumanoidGroup1;
+begin
   InitDonHumanoidPart40;
   InitDonHumanoidPart41;
   InitDonHumanoidPart42;
@@ -11934,6 +11938,10 @@ begin
   InitDonHumanoidPart77;
   InitDonHumanoidPart78;
   InitDonHumanoidPart79;
+end;
+
+procedure InitDonHumanoidGroup2;
+begin
   InitDonHumanoidPart80;
   InitDonHumanoidPart81;
   InitDonHumanoidPart82;
@@ -11974,6 +11982,10 @@ begin
   InitDonHumanoidPart117;
   InitDonHumanoidPart118;
   InitDonHumanoidPart119;
+end;
+
+procedure InitDonHumanoidGroup3;
+begin
   InitDonHumanoidPart120;
   InitDonHumanoidPart121;
   InitDonHumanoidPart122;
@@ -12014,6 +12026,10 @@ begin
   InitDonHumanoidPart157;
   InitDonHumanoidPart158;
   InitDonHumanoidPart159;
+end;
+
+procedure InitDonHumanoidGroup4;
+begin
   InitDonHumanoidPart160;
   InitDonHumanoidPart161;
   InitDonHumanoidPart162;
@@ -12054,6 +12070,10 @@ begin
   InitDonHumanoidPart197;
   InitDonHumanoidPart198;
   InitDonHumanoidPart199;
+end;
+
+procedure InitDonHumanoidGroup5;
+begin
   InitDonHumanoidPart200;
   InitDonHumanoidPart201;
   InitDonHumanoidPart202;
@@ -12089,6 +12109,16 @@ begin
   InitDonHumanoidPart232;
   InitDonHumanoidPart233;
   InitDonHumanoidPart234;
+end;
+
+function CreateDonHumanoid: TX3DRootNode;
+begin
+  InitDonHumanoidGroup0;
+  InitDonHumanoidGroup1;
+  InitDonHumanoidGroup2;
+  InitDonHumanoidGroup3;
+  InitDonHumanoidGroup4;
+  InitDonHumanoidGroup5;
   Result := X3D0;
 end;
 

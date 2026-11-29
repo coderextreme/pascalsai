@@ -34378,7 +34378,7 @@ Group12.FdChildren.Add(Shape15);
 X3D0.AddChildren([Group12]);
 end;
 
-function CreateCane: TX3DRootNode;
+procedure InitCaneGroup0;
 begin
   InitCanePart0;
   InitCanePart1;
@@ -34420,6 +34420,10 @@ begin
   InitCanePart37;
   InitCanePart38;
   InitCanePart39;
+end;
+
+procedure InitCaneGroup1;
+begin
   InitCanePart40;
   InitCanePart41;
   InitCanePart42;
@@ -34460,6 +34464,10 @@ begin
   InitCanePart77;
   InitCanePart78;
   InitCanePart79;
+end;
+
+procedure InitCaneGroup2;
+begin
   InitCanePart80;
   InitCanePart81;
   InitCanePart82;
@@ -34500,6 +34508,10 @@ begin
   InitCanePart117;
   InitCanePart118;
   InitCanePart119;
+end;
+
+procedure InitCaneGroup3;
+begin
   InitCanePart120;
   InitCanePart121;
   InitCanePart122;
@@ -34540,6 +34552,10 @@ begin
   InitCanePart157;
   InitCanePart158;
   InitCanePart159;
+end;
+
+procedure InitCaneGroup4;
+begin
   InitCanePart160;
   InitCanePart161;
   InitCanePart162;
@@ -34580,6 +34596,10 @@ begin
   InitCanePart197;
   InitCanePart198;
   InitCanePart199;
+end;
+
+procedure InitCaneGroup5;
+begin
   InitCanePart200;
   InitCanePart201;
   InitCanePart202;
@@ -34620,6 +34640,10 @@ begin
   InitCanePart237;
   InitCanePart238;
   InitCanePart239;
+end;
+
+procedure InitCaneGroup6;
+begin
   InitCanePart240;
   InitCanePart241;
   InitCanePart242;
@@ -34660,6 +34684,10 @@ begin
   InitCanePart277;
   InitCanePart278;
   InitCanePart279;
+end;
+
+procedure InitCaneGroup7;
+begin
   InitCanePart280;
   InitCanePart281;
   InitCanePart282;
@@ -34700,6 +34728,10 @@ begin
   InitCanePart317;
   InitCanePart318;
   InitCanePart319;
+end;
+
+procedure InitCaneGroup8;
+begin
   InitCanePart320;
   InitCanePart321;
   InitCanePart322;
@@ -34740,6 +34772,10 @@ begin
   InitCanePart357;
   InitCanePart358;
   InitCanePart359;
+end;
+
+procedure InitCaneGroup9;
+begin
   InitCanePart360;
   InitCanePart361;
   InitCanePart362;
@@ -34780,6 +34816,10 @@ begin
   InitCanePart397;
   InitCanePart398;
   InitCanePart399;
+end;
+
+procedure InitCaneGroup10;
+begin
   InitCanePart400;
   InitCanePart401;
   InitCanePart402;
@@ -34820,6 +34860,10 @@ begin
   InitCanePart437;
   InitCanePart438;
   InitCanePart439;
+end;
+
+procedure InitCaneGroup11;
+begin
   InitCanePart440;
   InitCanePart441;
   InitCanePart442;
@@ -34860,6 +34904,10 @@ begin
   InitCanePart477;
   InitCanePart478;
   InitCanePart479;
+end;
+
+procedure InitCaneGroup12;
+begin
   InitCanePart480;
   InitCanePart481;
   InitCanePart482;
@@ -34900,6 +34948,10 @@ begin
   InitCanePart517;
   InitCanePart518;
   InitCanePart519;
+end;
+
+procedure InitCaneGroup13;
+begin
   InitCanePart520;
   InitCanePart521;
   InitCanePart522;
@@ -34940,6 +34992,10 @@ begin
   InitCanePart557;
   InitCanePart558;
   InitCanePart559;
+end;
+
+procedure InitCaneGroup14;
+begin
   InitCanePart560;
   InitCanePart561;
   InitCanePart562;
@@ -34980,6 +35036,10 @@ begin
   InitCanePart597;
   InitCanePart598;
   InitCanePart599;
+end;
+
+procedure InitCaneGroup15;
+begin
   InitCanePart600;
   InitCanePart601;
   InitCanePart602;
@@ -35020,6 +35080,10 @@ begin
   InitCanePart637;
   InitCanePart638;
   InitCanePart639;
+end;
+
+procedure InitCaneGroup16;
+begin
   InitCanePart640;
   InitCanePart641;
   InitCanePart642;
@@ -35060,6 +35124,10 @@ begin
   InitCanePart677;
   InitCanePart678;
   InitCanePart679;
+end;
+
+procedure InitCaneGroup17;
+begin
   InitCanePart680;
   InitCanePart681;
   InitCanePart682;
@@ -35100,6 +35168,10 @@ begin
   InitCanePart717;
   InitCanePart718;
   InitCanePart719;
+end;
+
+procedure InitCaneGroup18;
+begin
   InitCanePart720;
   InitCanePart721;
   InitCanePart722;
@@ -35140,6 +35212,10 @@ begin
   InitCanePart757;
   InitCanePart758;
   InitCanePart759;
+end;
+
+procedure InitCaneGroup19;
+begin
   InitCanePart760;
   InitCanePart761;
   InitCanePart762;
@@ -35161,6 +35237,30 @@ begin
   InitCanePart778;
   InitCanePart779;
   InitCanePart780;
+end;
+
+function CreateCane: TX3DRootNode;
+begin
+  InitCaneGroup0;
+  InitCaneGroup1;
+  InitCaneGroup2;
+  InitCaneGroup3;
+  InitCaneGroup4;
+  InitCaneGroup5;
+  InitCaneGroup6;
+  InitCaneGroup7;
+  InitCaneGroup8;
+  InitCaneGroup9;
+  InitCaneGroup10;
+  InitCaneGroup11;
+  InitCaneGroup12;
+  InitCaneGroup13;
+  InitCaneGroup14;
+  InitCaneGroup15;
+  InitCaneGroup16;
+  InitCaneGroup17;
+  InitCaneGroup18;
+  InitCaneGroup19;
   Result := X3D0;
 end;
 

@@ -47955,7 +47955,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinNasolabialDeepener: TX3DRootNode;
+procedure InitJinNasolabialDeepenerGroup0;
 begin
   InitJinNasolabialDeepenerPart0;
   InitJinNasolabialDeepenerPart1;
@@ -47997,6 +47997,10 @@ begin
   InitJinNasolabialDeepenerPart37;
   InitJinNasolabialDeepenerPart38;
   InitJinNasolabialDeepenerPart39;
+end;
+
+procedure InitJinNasolabialDeepenerGroup1;
+begin
   InitJinNasolabialDeepenerPart40;
   InitJinNasolabialDeepenerPart41;
   InitJinNasolabialDeepenerPart42;
@@ -48037,6 +48041,10 @@ begin
   InitJinNasolabialDeepenerPart77;
   InitJinNasolabialDeepenerPart78;
   InitJinNasolabialDeepenerPart79;
+end;
+
+procedure InitJinNasolabialDeepenerGroup2;
+begin
   InitJinNasolabialDeepenerPart80;
   InitJinNasolabialDeepenerPart81;
   InitJinNasolabialDeepenerPart82;
@@ -48077,6 +48085,10 @@ begin
   InitJinNasolabialDeepenerPart117;
   InitJinNasolabialDeepenerPart118;
   InitJinNasolabialDeepenerPart119;
+end;
+
+procedure InitJinNasolabialDeepenerGroup3;
+begin
   InitJinNasolabialDeepenerPart120;
   InitJinNasolabialDeepenerPart121;
   InitJinNasolabialDeepenerPart122;
@@ -48117,6 +48129,10 @@ begin
   InitJinNasolabialDeepenerPart157;
   InitJinNasolabialDeepenerPart158;
   InitJinNasolabialDeepenerPart159;
+end;
+
+procedure InitJinNasolabialDeepenerGroup4;
+begin
   InitJinNasolabialDeepenerPart160;
   InitJinNasolabialDeepenerPart161;
   InitJinNasolabialDeepenerPart162;
@@ -48157,6 +48173,10 @@ begin
   InitJinNasolabialDeepenerPart197;
   InitJinNasolabialDeepenerPart198;
   InitJinNasolabialDeepenerPart199;
+end;
+
+procedure InitJinNasolabialDeepenerGroup5;
+begin
   InitJinNasolabialDeepenerPart200;
   InitJinNasolabialDeepenerPart201;
   InitJinNasolabialDeepenerPart202;
@@ -48197,6 +48217,10 @@ begin
   InitJinNasolabialDeepenerPart237;
   InitJinNasolabialDeepenerPart238;
   InitJinNasolabialDeepenerPart239;
+end;
+
+procedure InitJinNasolabialDeepenerGroup6;
+begin
   InitJinNasolabialDeepenerPart240;
   InitJinNasolabialDeepenerPart241;
   InitJinNasolabialDeepenerPart242;
@@ -48237,6 +48261,10 @@ begin
   InitJinNasolabialDeepenerPart277;
   InitJinNasolabialDeepenerPart278;
   InitJinNasolabialDeepenerPart279;
+end;
+
+procedure InitJinNasolabialDeepenerGroup7;
+begin
   InitJinNasolabialDeepenerPart280;
   InitJinNasolabialDeepenerPart281;
   InitJinNasolabialDeepenerPart282;
@@ -48277,6 +48305,10 @@ begin
   InitJinNasolabialDeepenerPart317;
   InitJinNasolabialDeepenerPart318;
   InitJinNasolabialDeepenerPart319;
+end;
+
+procedure InitJinNasolabialDeepenerGroup8;
+begin
   InitJinNasolabialDeepenerPart320;
   InitJinNasolabialDeepenerPart321;
   InitJinNasolabialDeepenerPart322;
@@ -48317,6 +48349,10 @@ begin
   InitJinNasolabialDeepenerPart357;
   InitJinNasolabialDeepenerPart358;
   InitJinNasolabialDeepenerPart359;
+end;
+
+procedure InitJinNasolabialDeepenerGroup9;
+begin
   InitJinNasolabialDeepenerPart360;
   InitJinNasolabialDeepenerPart361;
   InitJinNasolabialDeepenerPart362;
@@ -48357,6 +48393,10 @@ begin
   InitJinNasolabialDeepenerPart397;
   InitJinNasolabialDeepenerPart398;
   InitJinNasolabialDeepenerPart399;
+end;
+
+procedure InitJinNasolabialDeepenerGroup10;
+begin
   InitJinNasolabialDeepenerPart400;
   InitJinNasolabialDeepenerPart401;
   InitJinNasolabialDeepenerPart402;
@@ -48397,6 +48437,10 @@ begin
   InitJinNasolabialDeepenerPart437;
   InitJinNasolabialDeepenerPart438;
   InitJinNasolabialDeepenerPart439;
+end;
+
+procedure InitJinNasolabialDeepenerGroup11;
+begin
   InitJinNasolabialDeepenerPart440;
   InitJinNasolabialDeepenerPart441;
   InitJinNasolabialDeepenerPart442;
@@ -48437,6 +48481,10 @@ begin
   InitJinNasolabialDeepenerPart477;
   InitJinNasolabialDeepenerPart478;
   InitJinNasolabialDeepenerPart479;
+end;
+
+procedure InitJinNasolabialDeepenerGroup12;
+begin
   InitJinNasolabialDeepenerPart480;
   InitJinNasolabialDeepenerPart481;
   InitJinNasolabialDeepenerPart482;
@@ -48477,6 +48525,10 @@ begin
   InitJinNasolabialDeepenerPart517;
   InitJinNasolabialDeepenerPart518;
   InitJinNasolabialDeepenerPart519;
+end;
+
+procedure InitJinNasolabialDeepenerGroup13;
+begin
   InitJinNasolabialDeepenerPart520;
   InitJinNasolabialDeepenerPart521;
   InitJinNasolabialDeepenerPart522;
@@ -48517,6 +48569,10 @@ begin
   InitJinNasolabialDeepenerPart557;
   InitJinNasolabialDeepenerPart558;
   InitJinNasolabialDeepenerPart559;
+end;
+
+procedure InitJinNasolabialDeepenerGroup14;
+begin
   InitJinNasolabialDeepenerPart560;
   InitJinNasolabialDeepenerPart561;
   InitJinNasolabialDeepenerPart562;
@@ -48557,6 +48613,10 @@ begin
   InitJinNasolabialDeepenerPart597;
   InitJinNasolabialDeepenerPart598;
   InitJinNasolabialDeepenerPart599;
+end;
+
+procedure InitJinNasolabialDeepenerGroup15;
+begin
   InitJinNasolabialDeepenerPart600;
   InitJinNasolabialDeepenerPart601;
   InitJinNasolabialDeepenerPart602;
@@ -48597,6 +48657,10 @@ begin
   InitJinNasolabialDeepenerPart637;
   InitJinNasolabialDeepenerPart638;
   InitJinNasolabialDeepenerPart639;
+end;
+
+procedure InitJinNasolabialDeepenerGroup16;
+begin
   InitJinNasolabialDeepenerPart640;
   InitJinNasolabialDeepenerPart641;
   InitJinNasolabialDeepenerPart642;
@@ -48637,6 +48701,10 @@ begin
   InitJinNasolabialDeepenerPart677;
   InitJinNasolabialDeepenerPart678;
   InitJinNasolabialDeepenerPart679;
+end;
+
+procedure InitJinNasolabialDeepenerGroup17;
+begin
   InitJinNasolabialDeepenerPart680;
   InitJinNasolabialDeepenerPart681;
   InitJinNasolabialDeepenerPart682;
@@ -48677,6 +48745,10 @@ begin
   InitJinNasolabialDeepenerPart717;
   InitJinNasolabialDeepenerPart718;
   InitJinNasolabialDeepenerPart719;
+end;
+
+procedure InitJinNasolabialDeepenerGroup18;
+begin
   InitJinNasolabialDeepenerPart720;
   InitJinNasolabialDeepenerPart721;
   InitJinNasolabialDeepenerPart722;
@@ -48717,6 +48789,10 @@ begin
   InitJinNasolabialDeepenerPart757;
   InitJinNasolabialDeepenerPart758;
   InitJinNasolabialDeepenerPart759;
+end;
+
+procedure InitJinNasolabialDeepenerGroup19;
+begin
   InitJinNasolabialDeepenerPart760;
   InitJinNasolabialDeepenerPart761;
   InitJinNasolabialDeepenerPart762;
@@ -48757,6 +48833,10 @@ begin
   InitJinNasolabialDeepenerPart797;
   InitJinNasolabialDeepenerPart798;
   InitJinNasolabialDeepenerPart799;
+end;
+
+procedure InitJinNasolabialDeepenerGroup20;
+begin
   InitJinNasolabialDeepenerPart800;
   InitJinNasolabialDeepenerPart801;
   InitJinNasolabialDeepenerPart802;
@@ -48797,6 +48877,10 @@ begin
   InitJinNasolabialDeepenerPart837;
   InitJinNasolabialDeepenerPart838;
   InitJinNasolabialDeepenerPart839;
+end;
+
+procedure InitJinNasolabialDeepenerGroup21;
+begin
   InitJinNasolabialDeepenerPart840;
   InitJinNasolabialDeepenerPart841;
   InitJinNasolabialDeepenerPart842;
@@ -48837,6 +48921,10 @@ begin
   InitJinNasolabialDeepenerPart877;
   InitJinNasolabialDeepenerPart878;
   InitJinNasolabialDeepenerPart879;
+end;
+
+procedure InitJinNasolabialDeepenerGroup22;
+begin
   InitJinNasolabialDeepenerPart880;
   InitJinNasolabialDeepenerPart881;
   InitJinNasolabialDeepenerPart882;
@@ -48877,6 +48965,10 @@ begin
   InitJinNasolabialDeepenerPart917;
   InitJinNasolabialDeepenerPart918;
   InitJinNasolabialDeepenerPart919;
+end;
+
+procedure InitJinNasolabialDeepenerGroup23;
+begin
   InitJinNasolabialDeepenerPart920;
   InitJinNasolabialDeepenerPart921;
   InitJinNasolabialDeepenerPart922;
@@ -48917,6 +49009,10 @@ begin
   InitJinNasolabialDeepenerPart957;
   InitJinNasolabialDeepenerPart958;
   InitJinNasolabialDeepenerPart959;
+end;
+
+procedure InitJinNasolabialDeepenerGroup24;
+begin
   InitJinNasolabialDeepenerPart960;
   InitJinNasolabialDeepenerPart961;
   InitJinNasolabialDeepenerPart962;
@@ -48957,6 +49053,10 @@ begin
   InitJinNasolabialDeepenerPart997;
   InitJinNasolabialDeepenerPart998;
   InitJinNasolabialDeepenerPart999;
+end;
+
+procedure InitJinNasolabialDeepenerGroup25;
+begin
   InitJinNasolabialDeepenerPart1000;
   InitJinNasolabialDeepenerPart1001;
   InitJinNasolabialDeepenerPart1002;
@@ -48997,6 +49097,10 @@ begin
   InitJinNasolabialDeepenerPart1037;
   InitJinNasolabialDeepenerPart1038;
   InitJinNasolabialDeepenerPart1039;
+end;
+
+procedure InitJinNasolabialDeepenerGroup26;
+begin
   InitJinNasolabialDeepenerPart1040;
   InitJinNasolabialDeepenerPart1041;
   InitJinNasolabialDeepenerPart1042;
@@ -49037,9 +49141,45 @@ begin
   InitJinNasolabialDeepenerPart1077;
   InitJinNasolabialDeepenerPart1078;
   InitJinNasolabialDeepenerPart1079;
+end;
+
+procedure InitJinNasolabialDeepenerGroup27;
+begin
   InitJinNasolabialDeepenerPart1080;
   InitJinNasolabialDeepenerPart1081;
   InitJinNasolabialDeepenerPart1082;
+end;
+
+function CreateJinNasolabialDeepener: TX3DRootNode;
+begin
+  InitJinNasolabialDeepenerGroup0;
+  InitJinNasolabialDeepenerGroup1;
+  InitJinNasolabialDeepenerGroup2;
+  InitJinNasolabialDeepenerGroup3;
+  InitJinNasolabialDeepenerGroup4;
+  InitJinNasolabialDeepenerGroup5;
+  InitJinNasolabialDeepenerGroup6;
+  InitJinNasolabialDeepenerGroup7;
+  InitJinNasolabialDeepenerGroup8;
+  InitJinNasolabialDeepenerGroup9;
+  InitJinNasolabialDeepenerGroup10;
+  InitJinNasolabialDeepenerGroup11;
+  InitJinNasolabialDeepenerGroup12;
+  InitJinNasolabialDeepenerGroup13;
+  InitJinNasolabialDeepenerGroup14;
+  InitJinNasolabialDeepenerGroup15;
+  InitJinNasolabialDeepenerGroup16;
+  InitJinNasolabialDeepenerGroup17;
+  InitJinNasolabialDeepenerGroup18;
+  InitJinNasolabialDeepenerGroup19;
+  InitJinNasolabialDeepenerGroup20;
+  InitJinNasolabialDeepenerGroup21;
+  InitJinNasolabialDeepenerGroup22;
+  InitJinNasolabialDeepenerGroup23;
+  InitJinNasolabialDeepenerGroup24;
+  InitJinNasolabialDeepenerGroup25;
+  InitJinNasolabialDeepenerGroup26;
+  InitJinNasolabialDeepenerGroup27;
   Result := X3D0;
 end;
 

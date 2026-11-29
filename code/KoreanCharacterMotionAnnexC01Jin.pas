@@ -30681,7 +30681,7 @@ Group21.FdChildren.Add(Group226);
 X3D0.AddChildren([Group21]);
 end;
 
-function CreateKoreanCharacterMotionAnnexC01Jin: TX3DRootNode;
+procedure InitKoreanCharacterMotionAnnexC01JinGroup0;
 begin
   InitKoreanCharacterMotionAnnexC01JinPart0;
   InitKoreanCharacterMotionAnnexC01JinPart1;
@@ -30723,6 +30723,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart37;
   InitKoreanCharacterMotionAnnexC01JinPart38;
   InitKoreanCharacterMotionAnnexC01JinPart39;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup1;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart40;
   InitKoreanCharacterMotionAnnexC01JinPart41;
   InitKoreanCharacterMotionAnnexC01JinPart42;
@@ -30763,6 +30767,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart77;
   InitKoreanCharacterMotionAnnexC01JinPart78;
   InitKoreanCharacterMotionAnnexC01JinPart79;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup2;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart80;
   InitKoreanCharacterMotionAnnexC01JinPart81;
   InitKoreanCharacterMotionAnnexC01JinPart82;
@@ -30803,6 +30811,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart117;
   InitKoreanCharacterMotionAnnexC01JinPart118;
   InitKoreanCharacterMotionAnnexC01JinPart119;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup3;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart120;
   InitKoreanCharacterMotionAnnexC01JinPart121;
   InitKoreanCharacterMotionAnnexC01JinPart122;
@@ -30843,6 +30855,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart157;
   InitKoreanCharacterMotionAnnexC01JinPart158;
   InitKoreanCharacterMotionAnnexC01JinPart159;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup4;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart160;
   InitKoreanCharacterMotionAnnexC01JinPart161;
   InitKoreanCharacterMotionAnnexC01JinPart162;
@@ -30883,6 +30899,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart197;
   InitKoreanCharacterMotionAnnexC01JinPart198;
   InitKoreanCharacterMotionAnnexC01JinPart199;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup5;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart200;
   InitKoreanCharacterMotionAnnexC01JinPart201;
   InitKoreanCharacterMotionAnnexC01JinPart202;
@@ -30923,6 +30943,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart237;
   InitKoreanCharacterMotionAnnexC01JinPart238;
   InitKoreanCharacterMotionAnnexC01JinPart239;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup6;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart240;
   InitKoreanCharacterMotionAnnexC01JinPart241;
   InitKoreanCharacterMotionAnnexC01JinPart242;
@@ -30963,6 +30987,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart277;
   InitKoreanCharacterMotionAnnexC01JinPart278;
   InitKoreanCharacterMotionAnnexC01JinPart279;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup7;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart280;
   InitKoreanCharacterMotionAnnexC01JinPart281;
   InitKoreanCharacterMotionAnnexC01JinPart282;
@@ -31003,6 +31031,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart317;
   InitKoreanCharacterMotionAnnexC01JinPart318;
   InitKoreanCharacterMotionAnnexC01JinPart319;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup8;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart320;
   InitKoreanCharacterMotionAnnexC01JinPart321;
   InitKoreanCharacterMotionAnnexC01JinPart322;
@@ -31043,6 +31075,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart357;
   InitKoreanCharacterMotionAnnexC01JinPart358;
   InitKoreanCharacterMotionAnnexC01JinPart359;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup9;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart360;
   InitKoreanCharacterMotionAnnexC01JinPart361;
   InitKoreanCharacterMotionAnnexC01JinPart362;
@@ -31083,6 +31119,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart397;
   InitKoreanCharacterMotionAnnexC01JinPart398;
   InitKoreanCharacterMotionAnnexC01JinPart399;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup10;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart400;
   InitKoreanCharacterMotionAnnexC01JinPart401;
   InitKoreanCharacterMotionAnnexC01JinPart402;
@@ -31123,6 +31163,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart437;
   InitKoreanCharacterMotionAnnexC01JinPart438;
   InitKoreanCharacterMotionAnnexC01JinPart439;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup11;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart440;
   InitKoreanCharacterMotionAnnexC01JinPart441;
   InitKoreanCharacterMotionAnnexC01JinPart442;
@@ -31163,6 +31207,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart477;
   InitKoreanCharacterMotionAnnexC01JinPart478;
   InitKoreanCharacterMotionAnnexC01JinPart479;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup12;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart480;
   InitKoreanCharacterMotionAnnexC01JinPart481;
   InitKoreanCharacterMotionAnnexC01JinPart482;
@@ -31203,6 +31251,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart517;
   InitKoreanCharacterMotionAnnexC01JinPart518;
   InitKoreanCharacterMotionAnnexC01JinPart519;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup13;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart520;
   InitKoreanCharacterMotionAnnexC01JinPart521;
   InitKoreanCharacterMotionAnnexC01JinPart522;
@@ -31243,6 +31295,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart557;
   InitKoreanCharacterMotionAnnexC01JinPart558;
   InitKoreanCharacterMotionAnnexC01JinPart559;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup14;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart560;
   InitKoreanCharacterMotionAnnexC01JinPart561;
   InitKoreanCharacterMotionAnnexC01JinPart562;
@@ -31283,6 +31339,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart597;
   InitKoreanCharacterMotionAnnexC01JinPart598;
   InitKoreanCharacterMotionAnnexC01JinPart599;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup15;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart600;
   InitKoreanCharacterMotionAnnexC01JinPart601;
   InitKoreanCharacterMotionAnnexC01JinPart602;
@@ -31323,6 +31383,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart637;
   InitKoreanCharacterMotionAnnexC01JinPart638;
   InitKoreanCharacterMotionAnnexC01JinPart639;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup16;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart640;
   InitKoreanCharacterMotionAnnexC01JinPart641;
   InitKoreanCharacterMotionAnnexC01JinPart642;
@@ -31363,6 +31427,10 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart677;
   InitKoreanCharacterMotionAnnexC01JinPart678;
   InitKoreanCharacterMotionAnnexC01JinPart679;
+end;
+
+procedure InitKoreanCharacterMotionAnnexC01JinGroup17;
+begin
   InitKoreanCharacterMotionAnnexC01JinPart680;
   InitKoreanCharacterMotionAnnexC01JinPart681;
   InitKoreanCharacterMotionAnnexC01JinPart682;
@@ -31376,6 +31444,28 @@ begin
   InitKoreanCharacterMotionAnnexC01JinPart690;
   InitKoreanCharacterMotionAnnexC01JinPart691;
   InitKoreanCharacterMotionAnnexC01JinPart692;
+end;
+
+function CreateKoreanCharacterMotionAnnexC01Jin: TX3DRootNode;
+begin
+  InitKoreanCharacterMotionAnnexC01JinGroup0;
+  InitKoreanCharacterMotionAnnexC01JinGroup1;
+  InitKoreanCharacterMotionAnnexC01JinGroup2;
+  InitKoreanCharacterMotionAnnexC01JinGroup3;
+  InitKoreanCharacterMotionAnnexC01JinGroup4;
+  InitKoreanCharacterMotionAnnexC01JinGroup5;
+  InitKoreanCharacterMotionAnnexC01JinGroup6;
+  InitKoreanCharacterMotionAnnexC01JinGroup7;
+  InitKoreanCharacterMotionAnnexC01JinGroup8;
+  InitKoreanCharacterMotionAnnexC01JinGroup9;
+  InitKoreanCharacterMotionAnnexC01JinGroup10;
+  InitKoreanCharacterMotionAnnexC01JinGroup11;
+  InitKoreanCharacterMotionAnnexC01JinGroup12;
+  InitKoreanCharacterMotionAnnexC01JinGroup13;
+  InitKoreanCharacterMotionAnnexC01JinGroup14;
+  InitKoreanCharacterMotionAnnexC01JinGroup15;
+  InitKoreanCharacterMotionAnnexC01JinGroup16;
+  InitKoreanCharacterMotionAnnexC01JinGroup17;
   Result := X3D0;
 end;
 

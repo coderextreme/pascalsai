@@ -18889,7 +18889,7 @@ Group19.FdChildren.Add(HAnimHumanoid23);
 X3D0.AddChildren([Group19]);
 end;
 
-function CreateJinLOA4_4: TX3DRootNode;
+procedure InitJinLOA4_4Group0;
 begin
   InitJinLOA4_4Part0;
   InitJinLOA4_4Part1;
@@ -18931,6 +18931,10 @@ begin
   InitJinLOA4_4Part37;
   InitJinLOA4_4Part38;
   InitJinLOA4_4Part39;
+end;
+
+procedure InitJinLOA4_4Group1;
+begin
   InitJinLOA4_4Part40;
   InitJinLOA4_4Part41;
   InitJinLOA4_4Part42;
@@ -18971,6 +18975,10 @@ begin
   InitJinLOA4_4Part77;
   InitJinLOA4_4Part78;
   InitJinLOA4_4Part79;
+end;
+
+procedure InitJinLOA4_4Group2;
+begin
   InitJinLOA4_4Part80;
   InitJinLOA4_4Part81;
   InitJinLOA4_4Part82;
@@ -19011,6 +19019,10 @@ begin
   InitJinLOA4_4Part117;
   InitJinLOA4_4Part118;
   InitJinLOA4_4Part119;
+end;
+
+procedure InitJinLOA4_4Group3;
+begin
   InitJinLOA4_4Part120;
   InitJinLOA4_4Part121;
   InitJinLOA4_4Part122;
@@ -19051,6 +19063,10 @@ begin
   InitJinLOA4_4Part157;
   InitJinLOA4_4Part158;
   InitJinLOA4_4Part159;
+end;
+
+procedure InitJinLOA4_4Group4;
+begin
   InitJinLOA4_4Part160;
   InitJinLOA4_4Part161;
   InitJinLOA4_4Part162;
@@ -19091,6 +19107,10 @@ begin
   InitJinLOA4_4Part197;
   InitJinLOA4_4Part198;
   InitJinLOA4_4Part199;
+end;
+
+procedure InitJinLOA4_4Group5;
+begin
   InitJinLOA4_4Part200;
   InitJinLOA4_4Part201;
   InitJinLOA4_4Part202;
@@ -19131,6 +19151,10 @@ begin
   InitJinLOA4_4Part237;
   InitJinLOA4_4Part238;
   InitJinLOA4_4Part239;
+end;
+
+procedure InitJinLOA4_4Group6;
+begin
   InitJinLOA4_4Part240;
   InitJinLOA4_4Part241;
   InitJinLOA4_4Part242;
@@ -19171,6 +19195,10 @@ begin
   InitJinLOA4_4Part277;
   InitJinLOA4_4Part278;
   InitJinLOA4_4Part279;
+end;
+
+procedure InitJinLOA4_4Group7;
+begin
   InitJinLOA4_4Part280;
   InitJinLOA4_4Part281;
   InitJinLOA4_4Part282;
@@ -19211,6 +19239,10 @@ begin
   InitJinLOA4_4Part317;
   InitJinLOA4_4Part318;
   InitJinLOA4_4Part319;
+end;
+
+procedure InitJinLOA4_4Group8;
+begin
   InitJinLOA4_4Part320;
   InitJinLOA4_4Part321;
   InitJinLOA4_4Part322;
@@ -19251,6 +19283,10 @@ begin
   InitJinLOA4_4Part357;
   InitJinLOA4_4Part358;
   InitJinLOA4_4Part359;
+end;
+
+procedure InitJinLOA4_4Group9;
+begin
   InitJinLOA4_4Part360;
   InitJinLOA4_4Part361;
   InitJinLOA4_4Part362;
@@ -19290,6 +19326,20 @@ begin
   InitJinLOA4_4Part396;
   InitJinLOA4_4Part397;
   InitJinLOA4_4Part398;
+end;
+
+function CreateJinLOA4_4: TX3DRootNode;
+begin
+  InitJinLOA4_4Group0;
+  InitJinLOA4_4Group1;
+  InitJinLOA4_4Group2;
+  InitJinLOA4_4Group3;
+  InitJinLOA4_4Group4;
+  InitJinLOA4_4Group5;
+  InitJinLOA4_4Group6;
+  InitJinLOA4_4Group7;
+  InitJinLOA4_4Group8;
+  InitJinLOA4_4Group9;
   Result := X3D0;
 end;
 

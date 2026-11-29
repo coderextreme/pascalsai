@@ -719440,7 +719440,7 @@ Group17.AddRoute(OrientationInterpolator353.AnyEvent('value_changed', True), HAn
 X3D0.AddChildren([Group17]);
 end;
 
-function CreateNew2Template: TX3DRootNode;
+procedure InitNew2TemplateGroup0;
 begin
   InitNew2TemplatePart0;
   InitNew2TemplatePart1;
@@ -719482,6 +719482,10 @@ begin
   InitNew2TemplatePart37;
   InitNew2TemplatePart38;
   InitNew2TemplatePart39;
+end;
+
+procedure InitNew2TemplateGroup1;
+begin
   InitNew2TemplatePart40;
   InitNew2TemplatePart41;
   InitNew2TemplatePart42;
@@ -719522,6 +719526,10 @@ begin
   InitNew2TemplatePart77;
   InitNew2TemplatePart78;
   InitNew2TemplatePart79;
+end;
+
+procedure InitNew2TemplateGroup2;
+begin
   InitNew2TemplatePart80;
   InitNew2TemplatePart81;
   InitNew2TemplatePart82;
@@ -719562,6 +719570,10 @@ begin
   InitNew2TemplatePart117;
   InitNew2TemplatePart118;
   InitNew2TemplatePart119;
+end;
+
+procedure InitNew2TemplateGroup3;
+begin
   InitNew2TemplatePart120;
   InitNew2TemplatePart121;
   InitNew2TemplatePart122;
@@ -719602,6 +719614,10 @@ begin
   InitNew2TemplatePart157;
   InitNew2TemplatePart158;
   InitNew2TemplatePart159;
+end;
+
+procedure InitNew2TemplateGroup4;
+begin
   InitNew2TemplatePart160;
   InitNew2TemplatePart161;
   InitNew2TemplatePart162;
@@ -719642,6 +719658,10 @@ begin
   InitNew2TemplatePart197;
   InitNew2TemplatePart198;
   InitNew2TemplatePart199;
+end;
+
+procedure InitNew2TemplateGroup5;
+begin
   InitNew2TemplatePart200;
   InitNew2TemplatePart201;
   InitNew2TemplatePart202;
@@ -719682,6 +719702,10 @@ begin
   InitNew2TemplatePart237;
   InitNew2TemplatePart238;
   InitNew2TemplatePart239;
+end;
+
+procedure InitNew2TemplateGroup6;
+begin
   InitNew2TemplatePart240;
   InitNew2TemplatePart241;
   InitNew2TemplatePart242;
@@ -719722,6 +719746,10 @@ begin
   InitNew2TemplatePart277;
   InitNew2TemplatePart278;
   InitNew2TemplatePart279;
+end;
+
+procedure InitNew2TemplateGroup7;
+begin
   InitNew2TemplatePart280;
   InitNew2TemplatePart281;
   InitNew2TemplatePart282;
@@ -719762,6 +719790,10 @@ begin
   InitNew2TemplatePart317;
   InitNew2TemplatePart318;
   InitNew2TemplatePart319;
+end;
+
+procedure InitNew2TemplateGroup8;
+begin
   InitNew2TemplatePart320;
   InitNew2TemplatePart321;
   InitNew2TemplatePart322;
@@ -719802,6 +719834,10 @@ begin
   InitNew2TemplatePart357;
   InitNew2TemplatePart358;
   InitNew2TemplatePart359;
+end;
+
+procedure InitNew2TemplateGroup9;
+begin
   InitNew2TemplatePart360;
   InitNew2TemplatePart361;
   InitNew2TemplatePart362;
@@ -719842,6 +719878,10 @@ begin
   InitNew2TemplatePart397;
   InitNew2TemplatePart398;
   InitNew2TemplatePart399;
+end;
+
+procedure InitNew2TemplateGroup10;
+begin
   InitNew2TemplatePart400;
   InitNew2TemplatePart401;
   InitNew2TemplatePart402;
@@ -719882,6 +719922,10 @@ begin
   InitNew2TemplatePart437;
   InitNew2TemplatePart438;
   InitNew2TemplatePart439;
+end;
+
+procedure InitNew2TemplateGroup11;
+begin
   InitNew2TemplatePart440;
   InitNew2TemplatePart441;
   InitNew2TemplatePart442;
@@ -719922,6 +719966,10 @@ begin
   InitNew2TemplatePart477;
   InitNew2TemplatePart478;
   InitNew2TemplatePart479;
+end;
+
+procedure InitNew2TemplateGroup12;
+begin
   InitNew2TemplatePart480;
   InitNew2TemplatePart481;
   InitNew2TemplatePart482;
@@ -719962,6 +720010,10 @@ begin
   InitNew2TemplatePart517;
   InitNew2TemplatePart518;
   InitNew2TemplatePart519;
+end;
+
+procedure InitNew2TemplateGroup13;
+begin
   InitNew2TemplatePart520;
   InitNew2TemplatePart521;
   InitNew2TemplatePart522;
@@ -720002,6 +720054,10 @@ begin
   InitNew2TemplatePart557;
   InitNew2TemplatePart558;
   InitNew2TemplatePart559;
+end;
+
+procedure InitNew2TemplateGroup14;
+begin
   InitNew2TemplatePart560;
   InitNew2TemplatePart561;
   InitNew2TemplatePart562;
@@ -720042,6 +720098,10 @@ begin
   InitNew2TemplatePart597;
   InitNew2TemplatePart598;
   InitNew2TemplatePart599;
+end;
+
+procedure InitNew2TemplateGroup15;
+begin
   InitNew2TemplatePart600;
   InitNew2TemplatePart601;
   InitNew2TemplatePart602;
@@ -720082,6 +720142,10 @@ begin
   InitNew2TemplatePart637;
   InitNew2TemplatePart638;
   InitNew2TemplatePart639;
+end;
+
+procedure InitNew2TemplateGroup16;
+begin
   InitNew2TemplatePart640;
   InitNew2TemplatePart641;
   InitNew2TemplatePart642;
@@ -720122,6 +720186,10 @@ begin
   InitNew2TemplatePart677;
   InitNew2TemplatePart678;
   InitNew2TemplatePart679;
+end;
+
+procedure InitNew2TemplateGroup17;
+begin
   InitNew2TemplatePart680;
   InitNew2TemplatePart681;
   InitNew2TemplatePart682;
@@ -720162,6 +720230,10 @@ begin
   InitNew2TemplatePart717;
   InitNew2TemplatePart718;
   InitNew2TemplatePart719;
+end;
+
+procedure InitNew2TemplateGroup18;
+begin
   InitNew2TemplatePart720;
   InitNew2TemplatePart721;
   InitNew2TemplatePart722;
@@ -720202,6 +720274,10 @@ begin
   InitNew2TemplatePart757;
   InitNew2TemplatePart758;
   InitNew2TemplatePart759;
+end;
+
+procedure InitNew2TemplateGroup19;
+begin
   InitNew2TemplatePart760;
   InitNew2TemplatePart761;
   InitNew2TemplatePart762;
@@ -720242,6 +720318,10 @@ begin
   InitNew2TemplatePart797;
   InitNew2TemplatePart798;
   InitNew2TemplatePart799;
+end;
+
+procedure InitNew2TemplateGroup20;
+begin
   InitNew2TemplatePart800;
   InitNew2TemplatePart801;
   InitNew2TemplatePart802;
@@ -720282,6 +720362,10 @@ begin
   InitNew2TemplatePart837;
   InitNew2TemplatePart838;
   InitNew2TemplatePart839;
+end;
+
+procedure InitNew2TemplateGroup21;
+begin
   InitNew2TemplatePart840;
   InitNew2TemplatePart841;
   InitNew2TemplatePart842;
@@ -720322,6 +720406,10 @@ begin
   InitNew2TemplatePart877;
   InitNew2TemplatePart878;
   InitNew2TemplatePart879;
+end;
+
+procedure InitNew2TemplateGroup22;
+begin
   InitNew2TemplatePart880;
   InitNew2TemplatePart881;
   InitNew2TemplatePart882;
@@ -720362,6 +720450,10 @@ begin
   InitNew2TemplatePart917;
   InitNew2TemplatePart918;
   InitNew2TemplatePart919;
+end;
+
+procedure InitNew2TemplateGroup23;
+begin
   InitNew2TemplatePart920;
   InitNew2TemplatePart921;
   InitNew2TemplatePart922;
@@ -720402,6 +720494,10 @@ begin
   InitNew2TemplatePart957;
   InitNew2TemplatePart958;
   InitNew2TemplatePart959;
+end;
+
+procedure InitNew2TemplateGroup24;
+begin
   InitNew2TemplatePart960;
   InitNew2TemplatePart961;
   InitNew2TemplatePart962;
@@ -720442,6 +720538,10 @@ begin
   InitNew2TemplatePart997;
   InitNew2TemplatePart998;
   InitNew2TemplatePart999;
+end;
+
+procedure InitNew2TemplateGroup25;
+begin
   InitNew2TemplatePart1000;
   InitNew2TemplatePart1001;
   InitNew2TemplatePart1002;
@@ -720482,6 +720582,10 @@ begin
   InitNew2TemplatePart1037;
   InitNew2TemplatePart1038;
   InitNew2TemplatePart1039;
+end;
+
+procedure InitNew2TemplateGroup26;
+begin
   InitNew2TemplatePart1040;
   InitNew2TemplatePart1041;
   InitNew2TemplatePart1042;
@@ -720522,6 +720626,10 @@ begin
   InitNew2TemplatePart1077;
   InitNew2TemplatePart1078;
   InitNew2TemplatePart1079;
+end;
+
+procedure InitNew2TemplateGroup27;
+begin
   InitNew2TemplatePart1080;
   InitNew2TemplatePart1081;
   InitNew2TemplatePart1082;
@@ -720562,6 +720670,10 @@ begin
   InitNew2TemplatePart1117;
   InitNew2TemplatePart1118;
   InitNew2TemplatePart1119;
+end;
+
+procedure InitNew2TemplateGroup28;
+begin
   InitNew2TemplatePart1120;
   InitNew2TemplatePart1121;
   InitNew2TemplatePart1122;
@@ -720602,6 +720714,10 @@ begin
   InitNew2TemplatePart1157;
   InitNew2TemplatePart1158;
   InitNew2TemplatePart1159;
+end;
+
+procedure InitNew2TemplateGroup29;
+begin
   InitNew2TemplatePart1160;
   InitNew2TemplatePart1161;
   InitNew2TemplatePart1162;
@@ -720642,6 +720758,10 @@ begin
   InitNew2TemplatePart1197;
   InitNew2TemplatePart1198;
   InitNew2TemplatePart1199;
+end;
+
+procedure InitNew2TemplateGroup30;
+begin
   InitNew2TemplatePart1200;
   InitNew2TemplatePart1201;
   InitNew2TemplatePart1202;
@@ -720682,6 +720802,10 @@ begin
   InitNew2TemplatePart1237;
   InitNew2TemplatePart1238;
   InitNew2TemplatePart1239;
+end;
+
+procedure InitNew2TemplateGroup31;
+begin
   InitNew2TemplatePart1240;
   InitNew2TemplatePart1241;
   InitNew2TemplatePart1242;
@@ -720722,6 +720846,10 @@ begin
   InitNew2TemplatePart1277;
   InitNew2TemplatePart1278;
   InitNew2TemplatePart1279;
+end;
+
+procedure InitNew2TemplateGroup32;
+begin
   InitNew2TemplatePart1280;
   InitNew2TemplatePart1281;
   InitNew2TemplatePart1282;
@@ -720762,6 +720890,10 @@ begin
   InitNew2TemplatePart1317;
   InitNew2TemplatePart1318;
   InitNew2TemplatePart1319;
+end;
+
+procedure InitNew2TemplateGroup33;
+begin
   InitNew2TemplatePart1320;
   InitNew2TemplatePart1321;
   InitNew2TemplatePart1322;
@@ -720802,6 +720934,10 @@ begin
   InitNew2TemplatePart1357;
   InitNew2TemplatePart1358;
   InitNew2TemplatePart1359;
+end;
+
+procedure InitNew2TemplateGroup34;
+begin
   InitNew2TemplatePart1360;
   InitNew2TemplatePart1361;
   InitNew2TemplatePart1362;
@@ -720842,6 +720978,10 @@ begin
   InitNew2TemplatePart1397;
   InitNew2TemplatePart1398;
   InitNew2TemplatePart1399;
+end;
+
+procedure InitNew2TemplateGroup35;
+begin
   InitNew2TemplatePart1400;
   InitNew2TemplatePart1401;
   InitNew2TemplatePart1402;
@@ -720882,6 +721022,10 @@ begin
   InitNew2TemplatePart1437;
   InitNew2TemplatePart1438;
   InitNew2TemplatePart1439;
+end;
+
+procedure InitNew2TemplateGroup36;
+begin
   InitNew2TemplatePart1440;
   InitNew2TemplatePart1441;
   InitNew2TemplatePart1442;
@@ -720922,6 +721066,10 @@ begin
   InitNew2TemplatePart1477;
   InitNew2TemplatePart1478;
   InitNew2TemplatePart1479;
+end;
+
+procedure InitNew2TemplateGroup37;
+begin
   InitNew2TemplatePart1480;
   InitNew2TemplatePart1481;
   InitNew2TemplatePart1482;
@@ -720962,6 +721110,10 @@ begin
   InitNew2TemplatePart1517;
   InitNew2TemplatePart1518;
   InitNew2TemplatePart1519;
+end;
+
+procedure InitNew2TemplateGroup38;
+begin
   InitNew2TemplatePart1520;
   InitNew2TemplatePart1521;
   InitNew2TemplatePart1522;
@@ -721002,6 +721154,10 @@ begin
   InitNew2TemplatePart1557;
   InitNew2TemplatePart1558;
   InitNew2TemplatePart1559;
+end;
+
+procedure InitNew2TemplateGroup39;
+begin
   InitNew2TemplatePart1560;
   InitNew2TemplatePart1561;
   InitNew2TemplatePart1562;
@@ -721042,6 +721198,10 @@ begin
   InitNew2TemplatePart1597;
   InitNew2TemplatePart1598;
   InitNew2TemplatePart1599;
+end;
+
+procedure InitNew2TemplateGroup40;
+begin
   InitNew2TemplatePart1600;
   InitNew2TemplatePart1601;
   InitNew2TemplatePart1602;
@@ -721082,6 +721242,10 @@ begin
   InitNew2TemplatePart1637;
   InitNew2TemplatePart1638;
   InitNew2TemplatePart1639;
+end;
+
+procedure InitNew2TemplateGroup41;
+begin
   InitNew2TemplatePart1640;
   InitNew2TemplatePart1641;
   InitNew2TemplatePart1642;
@@ -721122,6 +721286,10 @@ begin
   InitNew2TemplatePart1677;
   InitNew2TemplatePart1678;
   InitNew2TemplatePart1679;
+end;
+
+procedure InitNew2TemplateGroup42;
+begin
   InitNew2TemplatePart1680;
   InitNew2TemplatePart1681;
   InitNew2TemplatePart1682;
@@ -721162,6 +721330,10 @@ begin
   InitNew2TemplatePart1717;
   InitNew2TemplatePart1718;
   InitNew2TemplatePart1719;
+end;
+
+procedure InitNew2TemplateGroup43;
+begin
   InitNew2TemplatePart1720;
   InitNew2TemplatePart1721;
   InitNew2TemplatePart1722;
@@ -721202,6 +721374,10 @@ begin
   InitNew2TemplatePart1757;
   InitNew2TemplatePart1758;
   InitNew2TemplatePart1759;
+end;
+
+procedure InitNew2TemplateGroup44;
+begin
   InitNew2TemplatePart1760;
   InitNew2TemplatePart1761;
   InitNew2TemplatePart1762;
@@ -721242,6 +721418,10 @@ begin
   InitNew2TemplatePart1797;
   InitNew2TemplatePart1798;
   InitNew2TemplatePart1799;
+end;
+
+procedure InitNew2TemplateGroup45;
+begin
   InitNew2TemplatePart1800;
   InitNew2TemplatePart1801;
   InitNew2TemplatePart1802;
@@ -721282,6 +721462,10 @@ begin
   InitNew2TemplatePart1837;
   InitNew2TemplatePart1838;
   InitNew2TemplatePart1839;
+end;
+
+procedure InitNew2TemplateGroup46;
+begin
   InitNew2TemplatePart1840;
   InitNew2TemplatePart1841;
   InitNew2TemplatePart1842;
@@ -721322,6 +721506,10 @@ begin
   InitNew2TemplatePart1877;
   InitNew2TemplatePart1878;
   InitNew2TemplatePart1879;
+end;
+
+procedure InitNew2TemplateGroup47;
+begin
   InitNew2TemplatePart1880;
   InitNew2TemplatePart1881;
   InitNew2TemplatePart1882;
@@ -721362,6 +721550,10 @@ begin
   InitNew2TemplatePart1917;
   InitNew2TemplatePart1918;
   InitNew2TemplatePart1919;
+end;
+
+procedure InitNew2TemplateGroup48;
+begin
   InitNew2TemplatePart1920;
   InitNew2TemplatePart1921;
   InitNew2TemplatePart1922;
@@ -721402,6 +721594,10 @@ begin
   InitNew2TemplatePart1957;
   InitNew2TemplatePart1958;
   InitNew2TemplatePart1959;
+end;
+
+procedure InitNew2TemplateGroup49;
+begin
   InitNew2TemplatePart1960;
   InitNew2TemplatePart1961;
   InitNew2TemplatePart1962;
@@ -721442,6 +721638,10 @@ begin
   InitNew2TemplatePart1997;
   InitNew2TemplatePart1998;
   InitNew2TemplatePart1999;
+end;
+
+procedure InitNew2TemplateGroup50;
+begin
   InitNew2TemplatePart2000;
   InitNew2TemplatePart2001;
   InitNew2TemplatePart2002;
@@ -721482,6 +721682,10 @@ begin
   InitNew2TemplatePart2037;
   InitNew2TemplatePart2038;
   InitNew2TemplatePart2039;
+end;
+
+procedure InitNew2TemplateGroup51;
+begin
   InitNew2TemplatePart2040;
   InitNew2TemplatePart2041;
   InitNew2TemplatePart2042;
@@ -721522,6 +721726,10 @@ begin
   InitNew2TemplatePart2077;
   InitNew2TemplatePart2078;
   InitNew2TemplatePart2079;
+end;
+
+procedure InitNew2TemplateGroup52;
+begin
   InitNew2TemplatePart2080;
   InitNew2TemplatePart2081;
   InitNew2TemplatePart2082;
@@ -721562,6 +721770,10 @@ begin
   InitNew2TemplatePart2117;
   InitNew2TemplatePart2118;
   InitNew2TemplatePart2119;
+end;
+
+procedure InitNew2TemplateGroup53;
+begin
   InitNew2TemplatePart2120;
   InitNew2TemplatePart2121;
   InitNew2TemplatePart2122;
@@ -721602,6 +721814,10 @@ begin
   InitNew2TemplatePart2157;
   InitNew2TemplatePart2158;
   InitNew2TemplatePart2159;
+end;
+
+procedure InitNew2TemplateGroup54;
+begin
   InitNew2TemplatePart2160;
   InitNew2TemplatePart2161;
   InitNew2TemplatePart2162;
@@ -721642,6 +721858,10 @@ begin
   InitNew2TemplatePart2197;
   InitNew2TemplatePart2198;
   InitNew2TemplatePart2199;
+end;
+
+procedure InitNew2TemplateGroup55;
+begin
   InitNew2TemplatePart2200;
   InitNew2TemplatePart2201;
   InitNew2TemplatePart2202;
@@ -721682,6 +721902,10 @@ begin
   InitNew2TemplatePart2237;
   InitNew2TemplatePart2238;
   InitNew2TemplatePart2239;
+end;
+
+procedure InitNew2TemplateGroup56;
+begin
   InitNew2TemplatePart2240;
   InitNew2TemplatePart2241;
   InitNew2TemplatePart2242;
@@ -721722,6 +721946,10 @@ begin
   InitNew2TemplatePart2277;
   InitNew2TemplatePart2278;
   InitNew2TemplatePart2279;
+end;
+
+procedure InitNew2TemplateGroup57;
+begin
   InitNew2TemplatePart2280;
   InitNew2TemplatePart2281;
   InitNew2TemplatePart2282;
@@ -721762,6 +721990,10 @@ begin
   InitNew2TemplatePart2317;
   InitNew2TemplatePart2318;
   InitNew2TemplatePart2319;
+end;
+
+procedure InitNew2TemplateGroup58;
+begin
   InitNew2TemplatePart2320;
   InitNew2TemplatePart2321;
   InitNew2TemplatePart2322;
@@ -721802,6 +722034,10 @@ begin
   InitNew2TemplatePart2357;
   InitNew2TemplatePart2358;
   InitNew2TemplatePart2359;
+end;
+
+procedure InitNew2TemplateGroup59;
+begin
   InitNew2TemplatePart2360;
   InitNew2TemplatePart2361;
   InitNew2TemplatePart2362;
@@ -721842,6 +722078,10 @@ begin
   InitNew2TemplatePart2397;
   InitNew2TemplatePart2398;
   InitNew2TemplatePart2399;
+end;
+
+procedure InitNew2TemplateGroup60;
+begin
   InitNew2TemplatePart2400;
   InitNew2TemplatePart2401;
   InitNew2TemplatePart2402;
@@ -721882,6 +722122,10 @@ begin
   InitNew2TemplatePart2437;
   InitNew2TemplatePart2438;
   InitNew2TemplatePart2439;
+end;
+
+procedure InitNew2TemplateGroup61;
+begin
   InitNew2TemplatePart2440;
   InitNew2TemplatePart2441;
   InitNew2TemplatePart2442;
@@ -721922,6 +722166,10 @@ begin
   InitNew2TemplatePart2477;
   InitNew2TemplatePart2478;
   InitNew2TemplatePart2479;
+end;
+
+procedure InitNew2TemplateGroup62;
+begin
   InitNew2TemplatePart2480;
   InitNew2TemplatePart2481;
   InitNew2TemplatePart2482;
@@ -721962,6 +722210,10 @@ begin
   InitNew2TemplatePart2517;
   InitNew2TemplatePart2518;
   InitNew2TemplatePart2519;
+end;
+
+procedure InitNew2TemplateGroup63;
+begin
   InitNew2TemplatePart2520;
   InitNew2TemplatePart2521;
   InitNew2TemplatePart2522;
@@ -722002,6 +722254,10 @@ begin
   InitNew2TemplatePart2557;
   InitNew2TemplatePart2558;
   InitNew2TemplatePart2559;
+end;
+
+procedure InitNew2TemplateGroup64;
+begin
   InitNew2TemplatePart2560;
   InitNew2TemplatePart2561;
   InitNew2TemplatePart2562;
@@ -722042,6 +722298,10 @@ begin
   InitNew2TemplatePart2597;
   InitNew2TemplatePart2598;
   InitNew2TemplatePart2599;
+end;
+
+procedure InitNew2TemplateGroup65;
+begin
   InitNew2TemplatePart2600;
   InitNew2TemplatePart2601;
   InitNew2TemplatePart2602;
@@ -722082,6 +722342,10 @@ begin
   InitNew2TemplatePart2637;
   InitNew2TemplatePart2638;
   InitNew2TemplatePart2639;
+end;
+
+procedure InitNew2TemplateGroup66;
+begin
   InitNew2TemplatePart2640;
   InitNew2TemplatePart2641;
   InitNew2TemplatePart2642;
@@ -722122,6 +722386,10 @@ begin
   InitNew2TemplatePart2677;
   InitNew2TemplatePart2678;
   InitNew2TemplatePart2679;
+end;
+
+procedure InitNew2TemplateGroup67;
+begin
   InitNew2TemplatePart2680;
   InitNew2TemplatePart2681;
   InitNew2TemplatePart2682;
@@ -722162,6 +722430,10 @@ begin
   InitNew2TemplatePart2717;
   InitNew2TemplatePart2718;
   InitNew2TemplatePart2719;
+end;
+
+procedure InitNew2TemplateGroup68;
+begin
   InitNew2TemplatePart2720;
   InitNew2TemplatePart2721;
   InitNew2TemplatePart2722;
@@ -722202,6 +722474,10 @@ begin
   InitNew2TemplatePart2757;
   InitNew2TemplatePart2758;
   InitNew2TemplatePart2759;
+end;
+
+procedure InitNew2TemplateGroup69;
+begin
   InitNew2TemplatePart2760;
   InitNew2TemplatePart2761;
   InitNew2TemplatePart2762;
@@ -722242,6 +722518,10 @@ begin
   InitNew2TemplatePart2797;
   InitNew2TemplatePart2798;
   InitNew2TemplatePart2799;
+end;
+
+procedure InitNew2TemplateGroup70;
+begin
   InitNew2TemplatePart2800;
   InitNew2TemplatePart2801;
   InitNew2TemplatePart2802;
@@ -722282,6 +722562,10 @@ begin
   InitNew2TemplatePart2837;
   InitNew2TemplatePart2838;
   InitNew2TemplatePart2839;
+end;
+
+procedure InitNew2TemplateGroup71;
+begin
   InitNew2TemplatePart2840;
   InitNew2TemplatePart2841;
   InitNew2TemplatePart2842;
@@ -722322,6 +722606,10 @@ begin
   InitNew2TemplatePart2877;
   InitNew2TemplatePart2878;
   InitNew2TemplatePart2879;
+end;
+
+procedure InitNew2TemplateGroup72;
+begin
   InitNew2TemplatePart2880;
   InitNew2TemplatePart2881;
   InitNew2TemplatePart2882;
@@ -722362,6 +722650,10 @@ begin
   InitNew2TemplatePart2917;
   InitNew2TemplatePart2918;
   InitNew2TemplatePart2919;
+end;
+
+procedure InitNew2TemplateGroup73;
+begin
   InitNew2TemplatePart2920;
   InitNew2TemplatePart2921;
   InitNew2TemplatePart2922;
@@ -722402,6 +722694,10 @@ begin
   InitNew2TemplatePart2957;
   InitNew2TemplatePart2958;
   InitNew2TemplatePart2959;
+end;
+
+procedure InitNew2TemplateGroup74;
+begin
   InitNew2TemplatePart2960;
   InitNew2TemplatePart2961;
   InitNew2TemplatePart2962;
@@ -722442,6 +722738,10 @@ begin
   InitNew2TemplatePart2997;
   InitNew2TemplatePart2998;
   InitNew2TemplatePart2999;
+end;
+
+procedure InitNew2TemplateGroup75;
+begin
   InitNew2TemplatePart3000;
   InitNew2TemplatePart3001;
   InitNew2TemplatePart3002;
@@ -722482,6 +722782,10 @@ begin
   InitNew2TemplatePart3037;
   InitNew2TemplatePart3038;
   InitNew2TemplatePart3039;
+end;
+
+procedure InitNew2TemplateGroup76;
+begin
   InitNew2TemplatePart3040;
   InitNew2TemplatePart3041;
   InitNew2TemplatePart3042;
@@ -722522,6 +722826,10 @@ begin
   InitNew2TemplatePart3077;
   InitNew2TemplatePart3078;
   InitNew2TemplatePart3079;
+end;
+
+procedure InitNew2TemplateGroup77;
+begin
   InitNew2TemplatePart3080;
   InitNew2TemplatePart3081;
   InitNew2TemplatePart3082;
@@ -722562,6 +722870,10 @@ begin
   InitNew2TemplatePart3117;
   InitNew2TemplatePart3118;
   InitNew2TemplatePart3119;
+end;
+
+procedure InitNew2TemplateGroup78;
+begin
   InitNew2TemplatePart3120;
   InitNew2TemplatePart3121;
   InitNew2TemplatePart3122;
@@ -722602,6 +722914,10 @@ begin
   InitNew2TemplatePart3157;
   InitNew2TemplatePart3158;
   InitNew2TemplatePart3159;
+end;
+
+procedure InitNew2TemplateGroup79;
+begin
   InitNew2TemplatePart3160;
   InitNew2TemplatePart3161;
   InitNew2TemplatePart3162;
@@ -722642,6 +722958,10 @@ begin
   InitNew2TemplatePart3197;
   InitNew2TemplatePart3198;
   InitNew2TemplatePart3199;
+end;
+
+procedure InitNew2TemplateGroup80;
+begin
   InitNew2TemplatePart3200;
   InitNew2TemplatePart3201;
   InitNew2TemplatePart3202;
@@ -722682,6 +723002,10 @@ begin
   InitNew2TemplatePart3237;
   InitNew2TemplatePart3238;
   InitNew2TemplatePart3239;
+end;
+
+procedure InitNew2TemplateGroup81;
+begin
   InitNew2TemplatePart3240;
   InitNew2TemplatePart3241;
   InitNew2TemplatePart3242;
@@ -722722,6 +723046,10 @@ begin
   InitNew2TemplatePart3277;
   InitNew2TemplatePart3278;
   InitNew2TemplatePart3279;
+end;
+
+procedure InitNew2TemplateGroup82;
+begin
   InitNew2TemplatePart3280;
   InitNew2TemplatePart3281;
   InitNew2TemplatePart3282;
@@ -722762,6 +723090,10 @@ begin
   InitNew2TemplatePart3317;
   InitNew2TemplatePart3318;
   InitNew2TemplatePart3319;
+end;
+
+procedure InitNew2TemplateGroup83;
+begin
   InitNew2TemplatePart3320;
   InitNew2TemplatePart3321;
   InitNew2TemplatePart3322;
@@ -722802,6 +723134,10 @@ begin
   InitNew2TemplatePart3357;
   InitNew2TemplatePart3358;
   InitNew2TemplatePart3359;
+end;
+
+procedure InitNew2TemplateGroup84;
+begin
   InitNew2TemplatePart3360;
   InitNew2TemplatePart3361;
   InitNew2TemplatePart3362;
@@ -722842,6 +723178,10 @@ begin
   InitNew2TemplatePart3397;
   InitNew2TemplatePart3398;
   InitNew2TemplatePart3399;
+end;
+
+procedure InitNew2TemplateGroup85;
+begin
   InitNew2TemplatePart3400;
   InitNew2TemplatePart3401;
   InitNew2TemplatePart3402;
@@ -722882,6 +723222,10 @@ begin
   InitNew2TemplatePart3437;
   InitNew2TemplatePart3438;
   InitNew2TemplatePart3439;
+end;
+
+procedure InitNew2TemplateGroup86;
+begin
   InitNew2TemplatePart3440;
   InitNew2TemplatePart3441;
   InitNew2TemplatePart3442;
@@ -722922,6 +723266,10 @@ begin
   InitNew2TemplatePart3477;
   InitNew2TemplatePart3478;
   InitNew2TemplatePart3479;
+end;
+
+procedure InitNew2TemplateGroup87;
+begin
   InitNew2TemplatePart3480;
   InitNew2TemplatePart3481;
   InitNew2TemplatePart3482;
@@ -722962,6 +723310,10 @@ begin
   InitNew2TemplatePart3517;
   InitNew2TemplatePart3518;
   InitNew2TemplatePart3519;
+end;
+
+procedure InitNew2TemplateGroup88;
+begin
   InitNew2TemplatePart3520;
   InitNew2TemplatePart3521;
   InitNew2TemplatePart3522;
@@ -723002,6 +723354,10 @@ begin
   InitNew2TemplatePart3557;
   InitNew2TemplatePart3558;
   InitNew2TemplatePart3559;
+end;
+
+procedure InitNew2TemplateGroup89;
+begin
   InitNew2TemplatePart3560;
   InitNew2TemplatePart3561;
   InitNew2TemplatePart3562;
@@ -723042,6 +723398,10 @@ begin
   InitNew2TemplatePart3597;
   InitNew2TemplatePart3598;
   InitNew2TemplatePart3599;
+end;
+
+procedure InitNew2TemplateGroup90;
+begin
   InitNew2TemplatePart3600;
   InitNew2TemplatePart3601;
   InitNew2TemplatePart3602;
@@ -723082,6 +723442,10 @@ begin
   InitNew2TemplatePart3637;
   InitNew2TemplatePart3638;
   InitNew2TemplatePart3639;
+end;
+
+procedure InitNew2TemplateGroup91;
+begin
   InitNew2TemplatePart3640;
   InitNew2TemplatePart3641;
   InitNew2TemplatePart3642;
@@ -723122,6 +723486,10 @@ begin
   InitNew2TemplatePart3677;
   InitNew2TemplatePart3678;
   InitNew2TemplatePart3679;
+end;
+
+procedure InitNew2TemplateGroup92;
+begin
   InitNew2TemplatePart3680;
   InitNew2TemplatePart3681;
   InitNew2TemplatePart3682;
@@ -723162,6 +723530,10 @@ begin
   InitNew2TemplatePart3717;
   InitNew2TemplatePart3718;
   InitNew2TemplatePart3719;
+end;
+
+procedure InitNew2TemplateGroup93;
+begin
   InitNew2TemplatePart3720;
   InitNew2TemplatePart3721;
   InitNew2TemplatePart3722;
@@ -723202,6 +723574,10 @@ begin
   InitNew2TemplatePart3757;
   InitNew2TemplatePart3758;
   InitNew2TemplatePart3759;
+end;
+
+procedure InitNew2TemplateGroup94;
+begin
   InitNew2TemplatePart3760;
   InitNew2TemplatePart3761;
   InitNew2TemplatePart3762;
@@ -723242,6 +723618,10 @@ begin
   InitNew2TemplatePart3797;
   InitNew2TemplatePart3798;
   InitNew2TemplatePart3799;
+end;
+
+procedure InitNew2TemplateGroup95;
+begin
   InitNew2TemplatePart3800;
   InitNew2TemplatePart3801;
   InitNew2TemplatePart3802;
@@ -723282,6 +723662,10 @@ begin
   InitNew2TemplatePart3837;
   InitNew2TemplatePart3838;
   InitNew2TemplatePart3839;
+end;
+
+procedure InitNew2TemplateGroup96;
+begin
   InitNew2TemplatePart3840;
   InitNew2TemplatePart3841;
   InitNew2TemplatePart3842;
@@ -723322,6 +723706,10 @@ begin
   InitNew2TemplatePart3877;
   InitNew2TemplatePart3878;
   InitNew2TemplatePart3879;
+end;
+
+procedure InitNew2TemplateGroup97;
+begin
   InitNew2TemplatePart3880;
   InitNew2TemplatePart3881;
   InitNew2TemplatePart3882;
@@ -723362,6 +723750,10 @@ begin
   InitNew2TemplatePart3917;
   InitNew2TemplatePart3918;
   InitNew2TemplatePart3919;
+end;
+
+procedure InitNew2TemplateGroup98;
+begin
   InitNew2TemplatePart3920;
   InitNew2TemplatePart3921;
   InitNew2TemplatePart3922;
@@ -723402,6 +723794,10 @@ begin
   InitNew2TemplatePart3957;
   InitNew2TemplatePart3958;
   InitNew2TemplatePart3959;
+end;
+
+procedure InitNew2TemplateGroup99;
+begin
   InitNew2TemplatePart3960;
   InitNew2TemplatePart3961;
   InitNew2TemplatePart3962;
@@ -723442,6 +723838,10 @@ begin
   InitNew2TemplatePart3997;
   InitNew2TemplatePart3998;
   InitNew2TemplatePart3999;
+end;
+
+procedure InitNew2TemplateGroup100;
+begin
   InitNew2TemplatePart4000;
   InitNew2TemplatePart4001;
   InitNew2TemplatePart4002;
@@ -723482,6 +723882,10 @@ begin
   InitNew2TemplatePart4037;
   InitNew2TemplatePart4038;
   InitNew2TemplatePart4039;
+end;
+
+procedure InitNew2TemplateGroup101;
+begin
   InitNew2TemplatePart4040;
   InitNew2TemplatePart4041;
   InitNew2TemplatePart4042;
@@ -723522,6 +723926,10 @@ begin
   InitNew2TemplatePart4077;
   InitNew2TemplatePart4078;
   InitNew2TemplatePart4079;
+end;
+
+procedure InitNew2TemplateGroup102;
+begin
   InitNew2TemplatePart4080;
   InitNew2TemplatePart4081;
   InitNew2TemplatePart4082;
@@ -723562,6 +723970,10 @@ begin
   InitNew2TemplatePart4117;
   InitNew2TemplatePart4118;
   InitNew2TemplatePart4119;
+end;
+
+procedure InitNew2TemplateGroup103;
+begin
   InitNew2TemplatePart4120;
   InitNew2TemplatePart4121;
   InitNew2TemplatePart4122;
@@ -723602,6 +724014,10 @@ begin
   InitNew2TemplatePart4157;
   InitNew2TemplatePart4158;
   InitNew2TemplatePart4159;
+end;
+
+procedure InitNew2TemplateGroup104;
+begin
   InitNew2TemplatePart4160;
   InitNew2TemplatePart4161;
   InitNew2TemplatePart4162;
@@ -723642,6 +724058,10 @@ begin
   InitNew2TemplatePart4197;
   InitNew2TemplatePart4198;
   InitNew2TemplatePart4199;
+end;
+
+procedure InitNew2TemplateGroup105;
+begin
   InitNew2TemplatePart4200;
   InitNew2TemplatePart4201;
   InitNew2TemplatePart4202;
@@ -723682,6 +724102,10 @@ begin
   InitNew2TemplatePart4237;
   InitNew2TemplatePart4238;
   InitNew2TemplatePart4239;
+end;
+
+procedure InitNew2TemplateGroup106;
+begin
   InitNew2TemplatePart4240;
   InitNew2TemplatePart4241;
   InitNew2TemplatePart4242;
@@ -723722,6 +724146,10 @@ begin
   InitNew2TemplatePart4277;
   InitNew2TemplatePart4278;
   InitNew2TemplatePart4279;
+end;
+
+procedure InitNew2TemplateGroup107;
+begin
   InitNew2TemplatePart4280;
   InitNew2TemplatePart4281;
   InitNew2TemplatePart4282;
@@ -723762,6 +724190,10 @@ begin
   InitNew2TemplatePart4317;
   InitNew2TemplatePart4318;
   InitNew2TemplatePart4319;
+end;
+
+procedure InitNew2TemplateGroup108;
+begin
   InitNew2TemplatePart4320;
   InitNew2TemplatePart4321;
   InitNew2TemplatePart4322;
@@ -723802,6 +724234,10 @@ begin
   InitNew2TemplatePart4357;
   InitNew2TemplatePart4358;
   InitNew2TemplatePart4359;
+end;
+
+procedure InitNew2TemplateGroup109;
+begin
   InitNew2TemplatePart4360;
   InitNew2TemplatePart4361;
   InitNew2TemplatePart4362;
@@ -723842,6 +724278,10 @@ begin
   InitNew2TemplatePart4397;
   InitNew2TemplatePart4398;
   InitNew2TemplatePart4399;
+end;
+
+procedure InitNew2TemplateGroup110;
+begin
   InitNew2TemplatePart4400;
   InitNew2TemplatePart4401;
   InitNew2TemplatePart4402;
@@ -723882,6 +724322,10 @@ begin
   InitNew2TemplatePart4437;
   InitNew2TemplatePart4438;
   InitNew2TemplatePart4439;
+end;
+
+procedure InitNew2TemplateGroup111;
+begin
   InitNew2TemplatePart4440;
   InitNew2TemplatePart4441;
   InitNew2TemplatePart4442;
@@ -723922,6 +724366,10 @@ begin
   InitNew2TemplatePart4477;
   InitNew2TemplatePart4478;
   InitNew2TemplatePart4479;
+end;
+
+procedure InitNew2TemplateGroup112;
+begin
   InitNew2TemplatePart4480;
   InitNew2TemplatePart4481;
   InitNew2TemplatePart4482;
@@ -723962,6 +724410,10 @@ begin
   InitNew2TemplatePart4517;
   InitNew2TemplatePart4518;
   InitNew2TemplatePart4519;
+end;
+
+procedure InitNew2TemplateGroup113;
+begin
   InitNew2TemplatePart4520;
   InitNew2TemplatePart4521;
   InitNew2TemplatePart4522;
@@ -724002,6 +724454,10 @@ begin
   InitNew2TemplatePart4557;
   InitNew2TemplatePart4558;
   InitNew2TemplatePart4559;
+end;
+
+procedure InitNew2TemplateGroup114;
+begin
   InitNew2TemplatePart4560;
   InitNew2TemplatePart4561;
   InitNew2TemplatePart4562;
@@ -724042,6 +724498,10 @@ begin
   InitNew2TemplatePart4597;
   InitNew2TemplatePart4598;
   InitNew2TemplatePart4599;
+end;
+
+procedure InitNew2TemplateGroup115;
+begin
   InitNew2TemplatePart4600;
   InitNew2TemplatePart4601;
   InitNew2TemplatePart4602;
@@ -724082,6 +724542,10 @@ begin
   InitNew2TemplatePart4637;
   InitNew2TemplatePart4638;
   InitNew2TemplatePart4639;
+end;
+
+procedure InitNew2TemplateGroup116;
+begin
   InitNew2TemplatePart4640;
   InitNew2TemplatePart4641;
   InitNew2TemplatePart4642;
@@ -724122,6 +724586,10 @@ begin
   InitNew2TemplatePart4677;
   InitNew2TemplatePart4678;
   InitNew2TemplatePart4679;
+end;
+
+procedure InitNew2TemplateGroup117;
+begin
   InitNew2TemplatePart4680;
   InitNew2TemplatePart4681;
   InitNew2TemplatePart4682;
@@ -724162,6 +724630,10 @@ begin
   InitNew2TemplatePart4717;
   InitNew2TemplatePart4718;
   InitNew2TemplatePart4719;
+end;
+
+procedure InitNew2TemplateGroup118;
+begin
   InitNew2TemplatePart4720;
   InitNew2TemplatePart4721;
   InitNew2TemplatePart4722;
@@ -724202,6 +724674,10 @@ begin
   InitNew2TemplatePart4757;
   InitNew2TemplatePart4758;
   InitNew2TemplatePart4759;
+end;
+
+procedure InitNew2TemplateGroup119;
+begin
   InitNew2TemplatePart4760;
   InitNew2TemplatePart4761;
   InitNew2TemplatePart4762;
@@ -724242,6 +724718,10 @@ begin
   InitNew2TemplatePart4797;
   InitNew2TemplatePart4798;
   InitNew2TemplatePart4799;
+end;
+
+procedure InitNew2TemplateGroup120;
+begin
   InitNew2TemplatePart4800;
   InitNew2TemplatePart4801;
   InitNew2TemplatePart4802;
@@ -724282,6 +724762,10 @@ begin
   InitNew2TemplatePart4837;
   InitNew2TemplatePart4838;
   InitNew2TemplatePart4839;
+end;
+
+procedure InitNew2TemplateGroup121;
+begin
   InitNew2TemplatePart4840;
   InitNew2TemplatePart4841;
   InitNew2TemplatePart4842;
@@ -724322,6 +724806,10 @@ begin
   InitNew2TemplatePart4877;
   InitNew2TemplatePart4878;
   InitNew2TemplatePart4879;
+end;
+
+procedure InitNew2TemplateGroup122;
+begin
   InitNew2TemplatePart4880;
   InitNew2TemplatePart4881;
   InitNew2TemplatePart4882;
@@ -724362,6 +724850,10 @@ begin
   InitNew2TemplatePart4917;
   InitNew2TemplatePart4918;
   InitNew2TemplatePart4919;
+end;
+
+procedure InitNew2TemplateGroup123;
+begin
   InitNew2TemplatePart4920;
   InitNew2TemplatePart4921;
   InitNew2TemplatePart4922;
@@ -724402,6 +724894,10 @@ begin
   InitNew2TemplatePart4957;
   InitNew2TemplatePart4958;
   InitNew2TemplatePart4959;
+end;
+
+procedure InitNew2TemplateGroup124;
+begin
   InitNew2TemplatePart4960;
   InitNew2TemplatePart4961;
   InitNew2TemplatePart4962;
@@ -724442,6 +724938,10 @@ begin
   InitNew2TemplatePart4997;
   InitNew2TemplatePart4998;
   InitNew2TemplatePart4999;
+end;
+
+procedure InitNew2TemplateGroup125;
+begin
   InitNew2TemplatePart5000;
   InitNew2TemplatePart5001;
   InitNew2TemplatePart5002;
@@ -724482,6 +724982,10 @@ begin
   InitNew2TemplatePart5037;
   InitNew2TemplatePart5038;
   InitNew2TemplatePart5039;
+end;
+
+procedure InitNew2TemplateGroup126;
+begin
   InitNew2TemplatePart5040;
   InitNew2TemplatePart5041;
   InitNew2TemplatePart5042;
@@ -724522,6 +725026,10 @@ begin
   InitNew2TemplatePart5077;
   InitNew2TemplatePart5078;
   InitNew2TemplatePart5079;
+end;
+
+procedure InitNew2TemplateGroup127;
+begin
   InitNew2TemplatePart5080;
   InitNew2TemplatePart5081;
   InitNew2TemplatePart5082;
@@ -724562,6 +725070,10 @@ begin
   InitNew2TemplatePart5117;
   InitNew2TemplatePart5118;
   InitNew2TemplatePart5119;
+end;
+
+procedure InitNew2TemplateGroup128;
+begin
   InitNew2TemplatePart5120;
   InitNew2TemplatePart5121;
   InitNew2TemplatePart5122;
@@ -724602,6 +725114,10 @@ begin
   InitNew2TemplatePart5157;
   InitNew2TemplatePart5158;
   InitNew2TemplatePart5159;
+end;
+
+procedure InitNew2TemplateGroup129;
+begin
   InitNew2TemplatePart5160;
   InitNew2TemplatePart5161;
   InitNew2TemplatePart5162;
@@ -724642,6 +725158,10 @@ begin
   InitNew2TemplatePart5197;
   InitNew2TemplatePart5198;
   InitNew2TemplatePart5199;
+end;
+
+procedure InitNew2TemplateGroup130;
+begin
   InitNew2TemplatePart5200;
   InitNew2TemplatePart5201;
   InitNew2TemplatePart5202;
@@ -724682,6 +725202,10 @@ begin
   InitNew2TemplatePart5237;
   InitNew2TemplatePart5238;
   InitNew2TemplatePart5239;
+end;
+
+procedure InitNew2TemplateGroup131;
+begin
   InitNew2TemplatePart5240;
   InitNew2TemplatePart5241;
   InitNew2TemplatePart5242;
@@ -724722,6 +725246,10 @@ begin
   InitNew2TemplatePart5277;
   InitNew2TemplatePart5278;
   InitNew2TemplatePart5279;
+end;
+
+procedure InitNew2TemplateGroup132;
+begin
   InitNew2TemplatePart5280;
   InitNew2TemplatePart5281;
   InitNew2TemplatePart5282;
@@ -724762,6 +725290,10 @@ begin
   InitNew2TemplatePart5317;
   InitNew2TemplatePart5318;
   InitNew2TemplatePart5319;
+end;
+
+procedure InitNew2TemplateGroup133;
+begin
   InitNew2TemplatePart5320;
   InitNew2TemplatePart5321;
   InitNew2TemplatePart5322;
@@ -724802,6 +725334,10 @@ begin
   InitNew2TemplatePart5357;
   InitNew2TemplatePart5358;
   InitNew2TemplatePart5359;
+end;
+
+procedure InitNew2TemplateGroup134;
+begin
   InitNew2TemplatePart5360;
   InitNew2TemplatePart5361;
   InitNew2TemplatePart5362;
@@ -724842,6 +725378,10 @@ begin
   InitNew2TemplatePart5397;
   InitNew2TemplatePart5398;
   InitNew2TemplatePart5399;
+end;
+
+procedure InitNew2TemplateGroup135;
+begin
   InitNew2TemplatePart5400;
   InitNew2TemplatePart5401;
   InitNew2TemplatePart5402;
@@ -724882,6 +725422,10 @@ begin
   InitNew2TemplatePart5437;
   InitNew2TemplatePart5438;
   InitNew2TemplatePart5439;
+end;
+
+procedure InitNew2TemplateGroup136;
+begin
   InitNew2TemplatePart5440;
   InitNew2TemplatePart5441;
   InitNew2TemplatePart5442;
@@ -724922,6 +725466,10 @@ begin
   InitNew2TemplatePart5477;
   InitNew2TemplatePart5478;
   InitNew2TemplatePart5479;
+end;
+
+procedure InitNew2TemplateGroup137;
+begin
   InitNew2TemplatePart5480;
   InitNew2TemplatePart5481;
   InitNew2TemplatePart5482;
@@ -724962,6 +725510,10 @@ begin
   InitNew2TemplatePart5517;
   InitNew2TemplatePart5518;
   InitNew2TemplatePart5519;
+end;
+
+procedure InitNew2TemplateGroup138;
+begin
   InitNew2TemplatePart5520;
   InitNew2TemplatePart5521;
   InitNew2TemplatePart5522;
@@ -725002,6 +725554,10 @@ begin
   InitNew2TemplatePart5557;
   InitNew2TemplatePart5558;
   InitNew2TemplatePart5559;
+end;
+
+procedure InitNew2TemplateGroup139;
+begin
   InitNew2TemplatePart5560;
   InitNew2TemplatePart5561;
   InitNew2TemplatePart5562;
@@ -725042,6 +725598,10 @@ begin
   InitNew2TemplatePart5597;
   InitNew2TemplatePart5598;
   InitNew2TemplatePart5599;
+end;
+
+procedure InitNew2TemplateGroup140;
+begin
   InitNew2TemplatePart5600;
   InitNew2TemplatePart5601;
   InitNew2TemplatePart5602;
@@ -725082,6 +725642,10 @@ begin
   InitNew2TemplatePart5637;
   InitNew2TemplatePart5638;
   InitNew2TemplatePart5639;
+end;
+
+procedure InitNew2TemplateGroup141;
+begin
   InitNew2TemplatePart5640;
   InitNew2TemplatePart5641;
   InitNew2TemplatePart5642;
@@ -725122,6 +725686,10 @@ begin
   InitNew2TemplatePart5677;
   InitNew2TemplatePart5678;
   InitNew2TemplatePart5679;
+end;
+
+procedure InitNew2TemplateGroup142;
+begin
   InitNew2TemplatePart5680;
   InitNew2TemplatePart5681;
   InitNew2TemplatePart5682;
@@ -725162,6 +725730,10 @@ begin
   InitNew2TemplatePart5717;
   InitNew2TemplatePart5718;
   InitNew2TemplatePart5719;
+end;
+
+procedure InitNew2TemplateGroup143;
+begin
   InitNew2TemplatePart5720;
   InitNew2TemplatePart5721;
   InitNew2TemplatePart5722;
@@ -725202,6 +725774,10 @@ begin
   InitNew2TemplatePart5757;
   InitNew2TemplatePart5758;
   InitNew2TemplatePart5759;
+end;
+
+procedure InitNew2TemplateGroup144;
+begin
   InitNew2TemplatePart5760;
   InitNew2TemplatePart5761;
   InitNew2TemplatePart5762;
@@ -725242,6 +725818,10 @@ begin
   InitNew2TemplatePart5797;
   InitNew2TemplatePart5798;
   InitNew2TemplatePart5799;
+end;
+
+procedure InitNew2TemplateGroup145;
+begin
   InitNew2TemplatePart5800;
   InitNew2TemplatePart5801;
   InitNew2TemplatePart5802;
@@ -725282,6 +725862,10 @@ begin
   InitNew2TemplatePart5837;
   InitNew2TemplatePart5838;
   InitNew2TemplatePart5839;
+end;
+
+procedure InitNew2TemplateGroup146;
+begin
   InitNew2TemplatePart5840;
   InitNew2TemplatePart5841;
   InitNew2TemplatePart5842;
@@ -725322,6 +725906,10 @@ begin
   InitNew2TemplatePart5877;
   InitNew2TemplatePart5878;
   InitNew2TemplatePart5879;
+end;
+
+procedure InitNew2TemplateGroup147;
+begin
   InitNew2TemplatePart5880;
   InitNew2TemplatePart5881;
   InitNew2TemplatePart5882;
@@ -725362,6 +725950,10 @@ begin
   InitNew2TemplatePart5917;
   InitNew2TemplatePart5918;
   InitNew2TemplatePart5919;
+end;
+
+procedure InitNew2TemplateGroup148;
+begin
   InitNew2TemplatePart5920;
   InitNew2TemplatePart5921;
   InitNew2TemplatePart5922;
@@ -725402,6 +725994,10 @@ begin
   InitNew2TemplatePart5957;
   InitNew2TemplatePart5958;
   InitNew2TemplatePart5959;
+end;
+
+procedure InitNew2TemplateGroup149;
+begin
   InitNew2TemplatePart5960;
   InitNew2TemplatePart5961;
   InitNew2TemplatePart5962;
@@ -725442,6 +726038,10 @@ begin
   InitNew2TemplatePart5997;
   InitNew2TemplatePart5998;
   InitNew2TemplatePart5999;
+end;
+
+procedure InitNew2TemplateGroup150;
+begin
   InitNew2TemplatePart6000;
   InitNew2TemplatePart6001;
   InitNew2TemplatePart6002;
@@ -725482,6 +726082,10 @@ begin
   InitNew2TemplatePart6037;
   InitNew2TemplatePart6038;
   InitNew2TemplatePart6039;
+end;
+
+procedure InitNew2TemplateGroup151;
+begin
   InitNew2TemplatePart6040;
   InitNew2TemplatePart6041;
   InitNew2TemplatePart6042;
@@ -725522,6 +726126,10 @@ begin
   InitNew2TemplatePart6077;
   InitNew2TemplatePart6078;
   InitNew2TemplatePart6079;
+end;
+
+procedure InitNew2TemplateGroup152;
+begin
   InitNew2TemplatePart6080;
   InitNew2TemplatePart6081;
   InitNew2TemplatePart6082;
@@ -725562,6 +726170,10 @@ begin
   InitNew2TemplatePart6117;
   InitNew2TemplatePart6118;
   InitNew2TemplatePart6119;
+end;
+
+procedure InitNew2TemplateGroup153;
+begin
   InitNew2TemplatePart6120;
   InitNew2TemplatePart6121;
   InitNew2TemplatePart6122;
@@ -725602,6 +726214,10 @@ begin
   InitNew2TemplatePart6157;
   InitNew2TemplatePart6158;
   InitNew2TemplatePart6159;
+end;
+
+procedure InitNew2TemplateGroup154;
+begin
   InitNew2TemplatePart6160;
   InitNew2TemplatePart6161;
   InitNew2TemplatePart6162;
@@ -725642,6 +726258,10 @@ begin
   InitNew2TemplatePart6197;
   InitNew2TemplatePart6198;
   InitNew2TemplatePart6199;
+end;
+
+procedure InitNew2TemplateGroup155;
+begin
   InitNew2TemplatePart6200;
   InitNew2TemplatePart6201;
   InitNew2TemplatePart6202;
@@ -725682,6 +726302,10 @@ begin
   InitNew2TemplatePart6237;
   InitNew2TemplatePart6238;
   InitNew2TemplatePart6239;
+end;
+
+procedure InitNew2TemplateGroup156;
+begin
   InitNew2TemplatePart6240;
   InitNew2TemplatePart6241;
   InitNew2TemplatePart6242;
@@ -725722,6 +726346,10 @@ begin
   InitNew2TemplatePart6277;
   InitNew2TemplatePart6278;
   InitNew2TemplatePart6279;
+end;
+
+procedure InitNew2TemplateGroup157;
+begin
   InitNew2TemplatePart6280;
   InitNew2TemplatePart6281;
   InitNew2TemplatePart6282;
@@ -725762,6 +726390,10 @@ begin
   InitNew2TemplatePart6317;
   InitNew2TemplatePart6318;
   InitNew2TemplatePart6319;
+end;
+
+procedure InitNew2TemplateGroup158;
+begin
   InitNew2TemplatePart6320;
   InitNew2TemplatePart6321;
   InitNew2TemplatePart6322;
@@ -725802,6 +726434,10 @@ begin
   InitNew2TemplatePart6357;
   InitNew2TemplatePart6358;
   InitNew2TemplatePart6359;
+end;
+
+procedure InitNew2TemplateGroup159;
+begin
   InitNew2TemplatePart6360;
   InitNew2TemplatePart6361;
   InitNew2TemplatePart6362;
@@ -725842,6 +726478,10 @@ begin
   InitNew2TemplatePart6397;
   InitNew2TemplatePart6398;
   InitNew2TemplatePart6399;
+end;
+
+procedure InitNew2TemplateGroup160;
+begin
   InitNew2TemplatePart6400;
   InitNew2TemplatePart6401;
   InitNew2TemplatePart6402;
@@ -725882,6 +726522,10 @@ begin
   InitNew2TemplatePart6437;
   InitNew2TemplatePart6438;
   InitNew2TemplatePart6439;
+end;
+
+procedure InitNew2TemplateGroup161;
+begin
   InitNew2TemplatePart6440;
   InitNew2TemplatePart6441;
   InitNew2TemplatePart6442;
@@ -725922,6 +726566,10 @@ begin
   InitNew2TemplatePart6477;
   InitNew2TemplatePart6478;
   InitNew2TemplatePart6479;
+end;
+
+procedure InitNew2TemplateGroup162;
+begin
   InitNew2TemplatePart6480;
   InitNew2TemplatePart6481;
   InitNew2TemplatePart6482;
@@ -725962,6 +726610,10 @@ begin
   InitNew2TemplatePart6517;
   InitNew2TemplatePart6518;
   InitNew2TemplatePart6519;
+end;
+
+procedure InitNew2TemplateGroup163;
+begin
   InitNew2TemplatePart6520;
   InitNew2TemplatePart6521;
   InitNew2TemplatePart6522;
@@ -726002,6 +726654,10 @@ begin
   InitNew2TemplatePart6557;
   InitNew2TemplatePart6558;
   InitNew2TemplatePart6559;
+end;
+
+procedure InitNew2TemplateGroup164;
+begin
   InitNew2TemplatePart6560;
   InitNew2TemplatePart6561;
   InitNew2TemplatePart6562;
@@ -726042,6 +726698,10 @@ begin
   InitNew2TemplatePart6597;
   InitNew2TemplatePart6598;
   InitNew2TemplatePart6599;
+end;
+
+procedure InitNew2TemplateGroup165;
+begin
   InitNew2TemplatePart6600;
   InitNew2TemplatePart6601;
   InitNew2TemplatePart6602;
@@ -726082,6 +726742,10 @@ begin
   InitNew2TemplatePart6637;
   InitNew2TemplatePart6638;
   InitNew2TemplatePart6639;
+end;
+
+procedure InitNew2TemplateGroup166;
+begin
   InitNew2TemplatePart6640;
   InitNew2TemplatePart6641;
   InitNew2TemplatePart6642;
@@ -726122,6 +726786,10 @@ begin
   InitNew2TemplatePart6677;
   InitNew2TemplatePart6678;
   InitNew2TemplatePart6679;
+end;
+
+procedure InitNew2TemplateGroup167;
+begin
   InitNew2TemplatePart6680;
   InitNew2TemplatePart6681;
   InitNew2TemplatePart6682;
@@ -726162,6 +726830,10 @@ begin
   InitNew2TemplatePart6717;
   InitNew2TemplatePart6718;
   InitNew2TemplatePart6719;
+end;
+
+procedure InitNew2TemplateGroup168;
+begin
   InitNew2TemplatePart6720;
   InitNew2TemplatePart6721;
   InitNew2TemplatePart6722;
@@ -726202,6 +726874,10 @@ begin
   InitNew2TemplatePart6757;
   InitNew2TemplatePart6758;
   InitNew2TemplatePart6759;
+end;
+
+procedure InitNew2TemplateGroup169;
+begin
   InitNew2TemplatePart6760;
   InitNew2TemplatePart6761;
   InitNew2TemplatePart6762;
@@ -726242,6 +726918,10 @@ begin
   InitNew2TemplatePart6797;
   InitNew2TemplatePart6798;
   InitNew2TemplatePart6799;
+end;
+
+procedure InitNew2TemplateGroup170;
+begin
   InitNew2TemplatePart6800;
   InitNew2TemplatePart6801;
   InitNew2TemplatePart6802;
@@ -726282,6 +726962,10 @@ begin
   InitNew2TemplatePart6837;
   InitNew2TemplatePart6838;
   InitNew2TemplatePart6839;
+end;
+
+procedure InitNew2TemplateGroup171;
+begin
   InitNew2TemplatePart6840;
   InitNew2TemplatePart6841;
   InitNew2TemplatePart6842;
@@ -726322,6 +727006,10 @@ begin
   InitNew2TemplatePart6877;
   InitNew2TemplatePart6878;
   InitNew2TemplatePart6879;
+end;
+
+procedure InitNew2TemplateGroup172;
+begin
   InitNew2TemplatePart6880;
   InitNew2TemplatePart6881;
   InitNew2TemplatePart6882;
@@ -726362,6 +727050,10 @@ begin
   InitNew2TemplatePart6917;
   InitNew2TemplatePart6918;
   InitNew2TemplatePart6919;
+end;
+
+procedure InitNew2TemplateGroup173;
+begin
   InitNew2TemplatePart6920;
   InitNew2TemplatePart6921;
   InitNew2TemplatePart6922;
@@ -726402,6 +727094,10 @@ begin
   InitNew2TemplatePart6957;
   InitNew2TemplatePart6958;
   InitNew2TemplatePart6959;
+end;
+
+procedure InitNew2TemplateGroup174;
+begin
   InitNew2TemplatePart6960;
   InitNew2TemplatePart6961;
   InitNew2TemplatePart6962;
@@ -726442,6 +727138,10 @@ begin
   InitNew2TemplatePart6997;
   InitNew2TemplatePart6998;
   InitNew2TemplatePart6999;
+end;
+
+procedure InitNew2TemplateGroup175;
+begin
   InitNew2TemplatePart7000;
   InitNew2TemplatePart7001;
   InitNew2TemplatePart7002;
@@ -726482,6 +727182,10 @@ begin
   InitNew2TemplatePart7037;
   InitNew2TemplatePart7038;
   InitNew2TemplatePart7039;
+end;
+
+procedure InitNew2TemplateGroup176;
+begin
   InitNew2TemplatePart7040;
   InitNew2TemplatePart7041;
   InitNew2TemplatePart7042;
@@ -726522,6 +727226,10 @@ begin
   InitNew2TemplatePart7077;
   InitNew2TemplatePart7078;
   InitNew2TemplatePart7079;
+end;
+
+procedure InitNew2TemplateGroup177;
+begin
   InitNew2TemplatePart7080;
   InitNew2TemplatePart7081;
   InitNew2TemplatePart7082;
@@ -726562,6 +727270,10 @@ begin
   InitNew2TemplatePart7117;
   InitNew2TemplatePart7118;
   InitNew2TemplatePart7119;
+end;
+
+procedure InitNew2TemplateGroup178;
+begin
   InitNew2TemplatePart7120;
   InitNew2TemplatePart7121;
   InitNew2TemplatePart7122;
@@ -726602,6 +727314,10 @@ begin
   InitNew2TemplatePart7157;
   InitNew2TemplatePart7158;
   InitNew2TemplatePart7159;
+end;
+
+procedure InitNew2TemplateGroup179;
+begin
   InitNew2TemplatePart7160;
   InitNew2TemplatePart7161;
   InitNew2TemplatePart7162;
@@ -726642,6 +727358,10 @@ begin
   InitNew2TemplatePart7197;
   InitNew2TemplatePart7198;
   InitNew2TemplatePart7199;
+end;
+
+procedure InitNew2TemplateGroup180;
+begin
   InitNew2TemplatePart7200;
   InitNew2TemplatePart7201;
   InitNew2TemplatePart7202;
@@ -726682,6 +727402,10 @@ begin
   InitNew2TemplatePart7237;
   InitNew2TemplatePart7238;
   InitNew2TemplatePart7239;
+end;
+
+procedure InitNew2TemplateGroup181;
+begin
   InitNew2TemplatePart7240;
   InitNew2TemplatePart7241;
   InitNew2TemplatePart7242;
@@ -726722,6 +727446,10 @@ begin
   InitNew2TemplatePart7277;
   InitNew2TemplatePart7278;
   InitNew2TemplatePart7279;
+end;
+
+procedure InitNew2TemplateGroup182;
+begin
   InitNew2TemplatePart7280;
   InitNew2TemplatePart7281;
   InitNew2TemplatePart7282;
@@ -726762,6 +727490,10 @@ begin
   InitNew2TemplatePart7317;
   InitNew2TemplatePart7318;
   InitNew2TemplatePart7319;
+end;
+
+procedure InitNew2TemplateGroup183;
+begin
   InitNew2TemplatePart7320;
   InitNew2TemplatePart7321;
   InitNew2TemplatePart7322;
@@ -726802,6 +727534,10 @@ begin
   InitNew2TemplatePart7357;
   InitNew2TemplatePart7358;
   InitNew2TemplatePart7359;
+end;
+
+procedure InitNew2TemplateGroup184;
+begin
   InitNew2TemplatePart7360;
   InitNew2TemplatePart7361;
   InitNew2TemplatePart7362;
@@ -726842,6 +727578,10 @@ begin
   InitNew2TemplatePart7397;
   InitNew2TemplatePart7398;
   InitNew2TemplatePart7399;
+end;
+
+procedure InitNew2TemplateGroup185;
+begin
   InitNew2TemplatePart7400;
   InitNew2TemplatePart7401;
   InitNew2TemplatePart7402;
@@ -726882,6 +727622,10 @@ begin
   InitNew2TemplatePart7437;
   InitNew2TemplatePart7438;
   InitNew2TemplatePart7439;
+end;
+
+procedure InitNew2TemplateGroup186;
+begin
   InitNew2TemplatePart7440;
   InitNew2TemplatePart7441;
   InitNew2TemplatePart7442;
@@ -726922,6 +727666,10 @@ begin
   InitNew2TemplatePart7477;
   InitNew2TemplatePart7478;
   InitNew2TemplatePart7479;
+end;
+
+procedure InitNew2TemplateGroup187;
+begin
   InitNew2TemplatePart7480;
   InitNew2TemplatePart7481;
   InitNew2TemplatePart7482;
@@ -726962,6 +727710,10 @@ begin
   InitNew2TemplatePart7517;
   InitNew2TemplatePart7518;
   InitNew2TemplatePart7519;
+end;
+
+procedure InitNew2TemplateGroup188;
+begin
   InitNew2TemplatePart7520;
   InitNew2TemplatePart7521;
   InitNew2TemplatePart7522;
@@ -727002,6 +727754,10 @@ begin
   InitNew2TemplatePart7557;
   InitNew2TemplatePart7558;
   InitNew2TemplatePart7559;
+end;
+
+procedure InitNew2TemplateGroup189;
+begin
   InitNew2TemplatePart7560;
   InitNew2TemplatePart7561;
   InitNew2TemplatePart7562;
@@ -727042,6 +727798,10 @@ begin
   InitNew2TemplatePart7597;
   InitNew2TemplatePart7598;
   InitNew2TemplatePart7599;
+end;
+
+procedure InitNew2TemplateGroup190;
+begin
   InitNew2TemplatePart7600;
   InitNew2TemplatePart7601;
   InitNew2TemplatePart7602;
@@ -727082,6 +727842,10 @@ begin
   InitNew2TemplatePart7637;
   InitNew2TemplatePart7638;
   InitNew2TemplatePart7639;
+end;
+
+procedure InitNew2TemplateGroup191;
+begin
   InitNew2TemplatePart7640;
   InitNew2TemplatePart7641;
   InitNew2TemplatePart7642;
@@ -727122,6 +727886,10 @@ begin
   InitNew2TemplatePart7677;
   InitNew2TemplatePart7678;
   InitNew2TemplatePart7679;
+end;
+
+procedure InitNew2TemplateGroup192;
+begin
   InitNew2TemplatePart7680;
   InitNew2TemplatePart7681;
   InitNew2TemplatePart7682;
@@ -727162,6 +727930,10 @@ begin
   InitNew2TemplatePart7717;
   InitNew2TemplatePart7718;
   InitNew2TemplatePart7719;
+end;
+
+procedure InitNew2TemplateGroup193;
+begin
   InitNew2TemplatePart7720;
   InitNew2TemplatePart7721;
   InitNew2TemplatePart7722;
@@ -727202,6 +727974,10 @@ begin
   InitNew2TemplatePart7757;
   InitNew2TemplatePart7758;
   InitNew2TemplatePart7759;
+end;
+
+procedure InitNew2TemplateGroup194;
+begin
   InitNew2TemplatePart7760;
   InitNew2TemplatePart7761;
   InitNew2TemplatePart7762;
@@ -727242,6 +728018,10 @@ begin
   InitNew2TemplatePart7797;
   InitNew2TemplatePart7798;
   InitNew2TemplatePart7799;
+end;
+
+procedure InitNew2TemplateGroup195;
+begin
   InitNew2TemplatePart7800;
   InitNew2TemplatePart7801;
   InitNew2TemplatePart7802;
@@ -727282,6 +728062,10 @@ begin
   InitNew2TemplatePart7837;
   InitNew2TemplatePart7838;
   InitNew2TemplatePart7839;
+end;
+
+procedure InitNew2TemplateGroup196;
+begin
   InitNew2TemplatePart7840;
   InitNew2TemplatePart7841;
   InitNew2TemplatePart7842;
@@ -727322,6 +728106,10 @@ begin
   InitNew2TemplatePart7877;
   InitNew2TemplatePart7878;
   InitNew2TemplatePart7879;
+end;
+
+procedure InitNew2TemplateGroup197;
+begin
   InitNew2TemplatePart7880;
   InitNew2TemplatePart7881;
   InitNew2TemplatePart7882;
@@ -727362,6 +728150,10 @@ begin
   InitNew2TemplatePart7917;
   InitNew2TemplatePart7918;
   InitNew2TemplatePart7919;
+end;
+
+procedure InitNew2TemplateGroup198;
+begin
   InitNew2TemplatePart7920;
   InitNew2TemplatePart7921;
   InitNew2TemplatePart7922;
@@ -727402,6 +728194,10 @@ begin
   InitNew2TemplatePart7957;
   InitNew2TemplatePart7958;
   InitNew2TemplatePart7959;
+end;
+
+procedure InitNew2TemplateGroup199;
+begin
   InitNew2TemplatePart7960;
   InitNew2TemplatePart7961;
   InitNew2TemplatePart7962;
@@ -727442,6 +728238,10 @@ begin
   InitNew2TemplatePart7997;
   InitNew2TemplatePart7998;
   InitNew2TemplatePart7999;
+end;
+
+procedure InitNew2TemplateGroup200;
+begin
   InitNew2TemplatePart8000;
   InitNew2TemplatePart8001;
   InitNew2TemplatePart8002;
@@ -727482,6 +728282,10 @@ begin
   InitNew2TemplatePart8037;
   InitNew2TemplatePart8038;
   InitNew2TemplatePart8039;
+end;
+
+procedure InitNew2TemplateGroup201;
+begin
   InitNew2TemplatePart8040;
   InitNew2TemplatePart8041;
   InitNew2TemplatePart8042;
@@ -727522,6 +728326,10 @@ begin
   InitNew2TemplatePart8077;
   InitNew2TemplatePart8078;
   InitNew2TemplatePart8079;
+end;
+
+procedure InitNew2TemplateGroup202;
+begin
   InitNew2TemplatePart8080;
   InitNew2TemplatePart8081;
   InitNew2TemplatePart8082;
@@ -727562,6 +728370,10 @@ begin
   InitNew2TemplatePart8117;
   InitNew2TemplatePart8118;
   InitNew2TemplatePart8119;
+end;
+
+procedure InitNew2TemplateGroup203;
+begin
   InitNew2TemplatePart8120;
   InitNew2TemplatePart8121;
   InitNew2TemplatePart8122;
@@ -727602,6 +728414,10 @@ begin
   InitNew2TemplatePart8157;
   InitNew2TemplatePart8158;
   InitNew2TemplatePart8159;
+end;
+
+procedure InitNew2TemplateGroup204;
+begin
   InitNew2TemplatePart8160;
   InitNew2TemplatePart8161;
   InitNew2TemplatePart8162;
@@ -727642,6 +728458,10 @@ begin
   InitNew2TemplatePart8197;
   InitNew2TemplatePart8198;
   InitNew2TemplatePart8199;
+end;
+
+procedure InitNew2TemplateGroup205;
+begin
   InitNew2TemplatePart8200;
   InitNew2TemplatePart8201;
   InitNew2TemplatePart8202;
@@ -727682,6 +728502,10 @@ begin
   InitNew2TemplatePart8237;
   InitNew2TemplatePart8238;
   InitNew2TemplatePart8239;
+end;
+
+procedure InitNew2TemplateGroup206;
+begin
   InitNew2TemplatePart8240;
   InitNew2TemplatePart8241;
   InitNew2TemplatePart8242;
@@ -727722,6 +728546,10 @@ begin
   InitNew2TemplatePart8277;
   InitNew2TemplatePart8278;
   InitNew2TemplatePart8279;
+end;
+
+procedure InitNew2TemplateGroup207;
+begin
   InitNew2TemplatePart8280;
   InitNew2TemplatePart8281;
   InitNew2TemplatePart8282;
@@ -727762,6 +728590,10 @@ begin
   InitNew2TemplatePart8317;
   InitNew2TemplatePart8318;
   InitNew2TemplatePart8319;
+end;
+
+procedure InitNew2TemplateGroup208;
+begin
   InitNew2TemplatePart8320;
   InitNew2TemplatePart8321;
   InitNew2TemplatePart8322;
@@ -727802,6 +728634,10 @@ begin
   InitNew2TemplatePart8357;
   InitNew2TemplatePart8358;
   InitNew2TemplatePart8359;
+end;
+
+procedure InitNew2TemplateGroup209;
+begin
   InitNew2TemplatePart8360;
   InitNew2TemplatePart8361;
   InitNew2TemplatePart8362;
@@ -727842,6 +728678,10 @@ begin
   InitNew2TemplatePart8397;
   InitNew2TemplatePart8398;
   InitNew2TemplatePart8399;
+end;
+
+procedure InitNew2TemplateGroup210;
+begin
   InitNew2TemplatePart8400;
   InitNew2TemplatePart8401;
   InitNew2TemplatePart8402;
@@ -727882,6 +728722,10 @@ begin
   InitNew2TemplatePart8437;
   InitNew2TemplatePart8438;
   InitNew2TemplatePart8439;
+end;
+
+procedure InitNew2TemplateGroup211;
+begin
   InitNew2TemplatePart8440;
   InitNew2TemplatePart8441;
   InitNew2TemplatePart8442;
@@ -727922,6 +728766,10 @@ begin
   InitNew2TemplatePart8477;
   InitNew2TemplatePart8478;
   InitNew2TemplatePart8479;
+end;
+
+procedure InitNew2TemplateGroup212;
+begin
   InitNew2TemplatePart8480;
   InitNew2TemplatePart8481;
   InitNew2TemplatePart8482;
@@ -727962,6 +728810,10 @@ begin
   InitNew2TemplatePart8517;
   InitNew2TemplatePart8518;
   InitNew2TemplatePart8519;
+end;
+
+procedure InitNew2TemplateGroup213;
+begin
   InitNew2TemplatePart8520;
   InitNew2TemplatePart8521;
   InitNew2TemplatePart8522;
@@ -728002,6 +728854,10 @@ begin
   InitNew2TemplatePart8557;
   InitNew2TemplatePart8558;
   InitNew2TemplatePart8559;
+end;
+
+procedure InitNew2TemplateGroup214;
+begin
   InitNew2TemplatePart8560;
   InitNew2TemplatePart8561;
   InitNew2TemplatePart8562;
@@ -728042,6 +728898,10 @@ begin
   InitNew2TemplatePart8597;
   InitNew2TemplatePart8598;
   InitNew2TemplatePart8599;
+end;
+
+procedure InitNew2TemplateGroup215;
+begin
   InitNew2TemplatePart8600;
   InitNew2TemplatePart8601;
   InitNew2TemplatePart8602;
@@ -728082,6 +728942,10 @@ begin
   InitNew2TemplatePart8637;
   InitNew2TemplatePart8638;
   InitNew2TemplatePart8639;
+end;
+
+procedure InitNew2TemplateGroup216;
+begin
   InitNew2TemplatePart8640;
   InitNew2TemplatePart8641;
   InitNew2TemplatePart8642;
@@ -728122,6 +728986,10 @@ begin
   InitNew2TemplatePart8677;
   InitNew2TemplatePart8678;
   InitNew2TemplatePart8679;
+end;
+
+procedure InitNew2TemplateGroup217;
+begin
   InitNew2TemplatePart8680;
   InitNew2TemplatePart8681;
   InitNew2TemplatePart8682;
@@ -728162,6 +729030,10 @@ begin
   InitNew2TemplatePart8717;
   InitNew2TemplatePart8718;
   InitNew2TemplatePart8719;
+end;
+
+procedure InitNew2TemplateGroup218;
+begin
   InitNew2TemplatePart8720;
   InitNew2TemplatePart8721;
   InitNew2TemplatePart8722;
@@ -728202,6 +729074,10 @@ begin
   InitNew2TemplatePart8757;
   InitNew2TemplatePart8758;
   InitNew2TemplatePart8759;
+end;
+
+procedure InitNew2TemplateGroup219;
+begin
   InitNew2TemplatePart8760;
   InitNew2TemplatePart8761;
   InitNew2TemplatePart8762;
@@ -728242,6 +729118,10 @@ begin
   InitNew2TemplatePart8797;
   InitNew2TemplatePart8798;
   InitNew2TemplatePart8799;
+end;
+
+procedure InitNew2TemplateGroup220;
+begin
   InitNew2TemplatePart8800;
   InitNew2TemplatePart8801;
   InitNew2TemplatePart8802;
@@ -728282,6 +729162,10 @@ begin
   InitNew2TemplatePart8837;
   InitNew2TemplatePart8838;
   InitNew2TemplatePart8839;
+end;
+
+procedure InitNew2TemplateGroup221;
+begin
   InitNew2TemplatePart8840;
   InitNew2TemplatePart8841;
   InitNew2TemplatePart8842;
@@ -728322,6 +729206,10 @@ begin
   InitNew2TemplatePart8877;
   InitNew2TemplatePart8878;
   InitNew2TemplatePart8879;
+end;
+
+procedure InitNew2TemplateGroup222;
+begin
   InitNew2TemplatePart8880;
   InitNew2TemplatePart8881;
   InitNew2TemplatePart8882;
@@ -728362,6 +729250,10 @@ begin
   InitNew2TemplatePart8917;
   InitNew2TemplatePart8918;
   InitNew2TemplatePart8919;
+end;
+
+procedure InitNew2TemplateGroup223;
+begin
   InitNew2TemplatePart8920;
   InitNew2TemplatePart8921;
   InitNew2TemplatePart8922;
@@ -728402,6 +729294,10 @@ begin
   InitNew2TemplatePart8957;
   InitNew2TemplatePart8958;
   InitNew2TemplatePart8959;
+end;
+
+procedure InitNew2TemplateGroup224;
+begin
   InitNew2TemplatePart8960;
   InitNew2TemplatePart8961;
   InitNew2TemplatePart8962;
@@ -728442,6 +729338,10 @@ begin
   InitNew2TemplatePart8997;
   InitNew2TemplatePart8998;
   InitNew2TemplatePart8999;
+end;
+
+procedure InitNew2TemplateGroup225;
+begin
   InitNew2TemplatePart9000;
   InitNew2TemplatePart9001;
   InitNew2TemplatePart9002;
@@ -728482,6 +729382,10 @@ begin
   InitNew2TemplatePart9037;
   InitNew2TemplatePart9038;
   InitNew2TemplatePart9039;
+end;
+
+procedure InitNew2TemplateGroup226;
+begin
   InitNew2TemplatePart9040;
   InitNew2TemplatePart9041;
   InitNew2TemplatePart9042;
@@ -728522,6 +729426,10 @@ begin
   InitNew2TemplatePart9077;
   InitNew2TemplatePart9078;
   InitNew2TemplatePart9079;
+end;
+
+procedure InitNew2TemplateGroup227;
+begin
   InitNew2TemplatePart9080;
   InitNew2TemplatePart9081;
   InitNew2TemplatePart9082;
@@ -728562,6 +729470,10 @@ begin
   InitNew2TemplatePart9117;
   InitNew2TemplatePart9118;
   InitNew2TemplatePart9119;
+end;
+
+procedure InitNew2TemplateGroup228;
+begin
   InitNew2TemplatePart9120;
   InitNew2TemplatePart9121;
   InitNew2TemplatePart9122;
@@ -728602,6 +729514,10 @@ begin
   InitNew2TemplatePart9157;
   InitNew2TemplatePart9158;
   InitNew2TemplatePart9159;
+end;
+
+procedure InitNew2TemplateGroup229;
+begin
   InitNew2TemplatePart9160;
   InitNew2TemplatePart9161;
   InitNew2TemplatePart9162;
@@ -728642,6 +729558,10 @@ begin
   InitNew2TemplatePart9197;
   InitNew2TemplatePart9198;
   InitNew2TemplatePart9199;
+end;
+
+procedure InitNew2TemplateGroup230;
+begin
   InitNew2TemplatePart9200;
   InitNew2TemplatePart9201;
   InitNew2TemplatePart9202;
@@ -728682,6 +729602,10 @@ begin
   InitNew2TemplatePart9237;
   InitNew2TemplatePart9238;
   InitNew2TemplatePart9239;
+end;
+
+procedure InitNew2TemplateGroup231;
+begin
   InitNew2TemplatePart9240;
   InitNew2TemplatePart9241;
   InitNew2TemplatePart9242;
@@ -728722,6 +729646,10 @@ begin
   InitNew2TemplatePart9277;
   InitNew2TemplatePart9278;
   InitNew2TemplatePart9279;
+end;
+
+procedure InitNew2TemplateGroup232;
+begin
   InitNew2TemplatePart9280;
   InitNew2TemplatePart9281;
   InitNew2TemplatePart9282;
@@ -728762,6 +729690,10 @@ begin
   InitNew2TemplatePart9317;
   InitNew2TemplatePart9318;
   InitNew2TemplatePart9319;
+end;
+
+procedure InitNew2TemplateGroup233;
+begin
   InitNew2TemplatePart9320;
   InitNew2TemplatePart9321;
   InitNew2TemplatePart9322;
@@ -728802,6 +729734,10 @@ begin
   InitNew2TemplatePart9357;
   InitNew2TemplatePart9358;
   InitNew2TemplatePart9359;
+end;
+
+procedure InitNew2TemplateGroup234;
+begin
   InitNew2TemplatePart9360;
   InitNew2TemplatePart9361;
   InitNew2TemplatePart9362;
@@ -728842,6 +729778,10 @@ begin
   InitNew2TemplatePart9397;
   InitNew2TemplatePart9398;
   InitNew2TemplatePart9399;
+end;
+
+procedure InitNew2TemplateGroup235;
+begin
   InitNew2TemplatePart9400;
   InitNew2TemplatePart9401;
   InitNew2TemplatePart9402;
@@ -728882,6 +729822,10 @@ begin
   InitNew2TemplatePart9437;
   InitNew2TemplatePart9438;
   InitNew2TemplatePart9439;
+end;
+
+procedure InitNew2TemplateGroup236;
+begin
   InitNew2TemplatePart9440;
   InitNew2TemplatePart9441;
   InitNew2TemplatePart9442;
@@ -728922,6 +729866,10 @@ begin
   InitNew2TemplatePart9477;
   InitNew2TemplatePart9478;
   InitNew2TemplatePart9479;
+end;
+
+procedure InitNew2TemplateGroup237;
+begin
   InitNew2TemplatePart9480;
   InitNew2TemplatePart9481;
   InitNew2TemplatePart9482;
@@ -728962,6 +729910,10 @@ begin
   InitNew2TemplatePart9517;
   InitNew2TemplatePart9518;
   InitNew2TemplatePart9519;
+end;
+
+procedure InitNew2TemplateGroup238;
+begin
   InitNew2TemplatePart9520;
   InitNew2TemplatePart9521;
   InitNew2TemplatePart9522;
@@ -729002,6 +729954,10 @@ begin
   InitNew2TemplatePart9557;
   InitNew2TemplatePart9558;
   InitNew2TemplatePart9559;
+end;
+
+procedure InitNew2TemplateGroup239;
+begin
   InitNew2TemplatePart9560;
   InitNew2TemplatePart9561;
   InitNew2TemplatePart9562;
@@ -729042,6 +729998,10 @@ begin
   InitNew2TemplatePart9597;
   InitNew2TemplatePart9598;
   InitNew2TemplatePart9599;
+end;
+
+procedure InitNew2TemplateGroup240;
+begin
   InitNew2TemplatePart9600;
   InitNew2TemplatePart9601;
   InitNew2TemplatePart9602;
@@ -729082,6 +730042,10 @@ begin
   InitNew2TemplatePart9637;
   InitNew2TemplatePart9638;
   InitNew2TemplatePart9639;
+end;
+
+procedure InitNew2TemplateGroup241;
+begin
   InitNew2TemplatePart9640;
   InitNew2TemplatePart9641;
   InitNew2TemplatePart9642;
@@ -729122,6 +730086,10 @@ begin
   InitNew2TemplatePart9677;
   InitNew2TemplatePart9678;
   InitNew2TemplatePart9679;
+end;
+
+procedure InitNew2TemplateGroup242;
+begin
   InitNew2TemplatePart9680;
   InitNew2TemplatePart9681;
   InitNew2TemplatePart9682;
@@ -729162,6 +730130,10 @@ begin
   InitNew2TemplatePart9717;
   InitNew2TemplatePart9718;
   InitNew2TemplatePart9719;
+end;
+
+procedure InitNew2TemplateGroup243;
+begin
   InitNew2TemplatePart9720;
   InitNew2TemplatePart9721;
   InitNew2TemplatePart9722;
@@ -729202,6 +730174,10 @@ begin
   InitNew2TemplatePart9757;
   InitNew2TemplatePart9758;
   InitNew2TemplatePart9759;
+end;
+
+procedure InitNew2TemplateGroup244;
+begin
   InitNew2TemplatePart9760;
   InitNew2TemplatePart9761;
   InitNew2TemplatePart9762;
@@ -729242,6 +730218,10 @@ begin
   InitNew2TemplatePart9797;
   InitNew2TemplatePart9798;
   InitNew2TemplatePart9799;
+end;
+
+procedure InitNew2TemplateGroup245;
+begin
   InitNew2TemplatePart9800;
   InitNew2TemplatePart9801;
   InitNew2TemplatePart9802;
@@ -729282,6 +730262,10 @@ begin
   InitNew2TemplatePart9837;
   InitNew2TemplatePart9838;
   InitNew2TemplatePart9839;
+end;
+
+procedure InitNew2TemplateGroup246;
+begin
   InitNew2TemplatePart9840;
   InitNew2TemplatePart9841;
   InitNew2TemplatePart9842;
@@ -729322,6 +730306,10 @@ begin
   InitNew2TemplatePart9877;
   InitNew2TemplatePart9878;
   InitNew2TemplatePart9879;
+end;
+
+procedure InitNew2TemplateGroup247;
+begin
   InitNew2TemplatePart9880;
   InitNew2TemplatePart9881;
   InitNew2TemplatePart9882;
@@ -729362,6 +730350,10 @@ begin
   InitNew2TemplatePart9917;
   InitNew2TemplatePart9918;
   InitNew2TemplatePart9919;
+end;
+
+procedure InitNew2TemplateGroup248;
+begin
   InitNew2TemplatePart9920;
   InitNew2TemplatePart9921;
   InitNew2TemplatePart9922;
@@ -729402,6 +730394,10 @@ begin
   InitNew2TemplatePart9957;
   InitNew2TemplatePart9958;
   InitNew2TemplatePart9959;
+end;
+
+procedure InitNew2TemplateGroup249;
+begin
   InitNew2TemplatePart9960;
   InitNew2TemplatePart9961;
   InitNew2TemplatePart9962;
@@ -729442,6 +730438,10 @@ begin
   InitNew2TemplatePart9997;
   InitNew2TemplatePart9998;
   InitNew2TemplatePart9999;
+end;
+
+procedure InitNew2TemplateGroup250;
+begin
   InitNew2TemplatePart10000;
   InitNew2TemplatePart10001;
   InitNew2TemplatePart10002;
@@ -729482,6 +730482,10 @@ begin
   InitNew2TemplatePart10037;
   InitNew2TemplatePart10038;
   InitNew2TemplatePart10039;
+end;
+
+procedure InitNew2TemplateGroup251;
+begin
   InitNew2TemplatePart10040;
   InitNew2TemplatePart10041;
   InitNew2TemplatePart10042;
@@ -729522,6 +730526,10 @@ begin
   InitNew2TemplatePart10077;
   InitNew2TemplatePart10078;
   InitNew2TemplatePart10079;
+end;
+
+procedure InitNew2TemplateGroup252;
+begin
   InitNew2TemplatePart10080;
   InitNew2TemplatePart10081;
   InitNew2TemplatePart10082;
@@ -729562,6 +730570,10 @@ begin
   InitNew2TemplatePart10117;
   InitNew2TemplatePart10118;
   InitNew2TemplatePart10119;
+end;
+
+procedure InitNew2TemplateGroup253;
+begin
   InitNew2TemplatePart10120;
   InitNew2TemplatePart10121;
   InitNew2TemplatePart10122;
@@ -729602,6 +730614,10 @@ begin
   InitNew2TemplatePart10157;
   InitNew2TemplatePart10158;
   InitNew2TemplatePart10159;
+end;
+
+procedure InitNew2TemplateGroup254;
+begin
   InitNew2TemplatePart10160;
   InitNew2TemplatePart10161;
   InitNew2TemplatePart10162;
@@ -729642,6 +730658,10 @@ begin
   InitNew2TemplatePart10197;
   InitNew2TemplatePart10198;
   InitNew2TemplatePart10199;
+end;
+
+procedure InitNew2TemplateGroup255;
+begin
   InitNew2TemplatePart10200;
   InitNew2TemplatePart10201;
   InitNew2TemplatePart10202;
@@ -729682,6 +730702,10 @@ begin
   InitNew2TemplatePart10237;
   InitNew2TemplatePart10238;
   InitNew2TemplatePart10239;
+end;
+
+procedure InitNew2TemplateGroup256;
+begin
   InitNew2TemplatePart10240;
   InitNew2TemplatePart10241;
   InitNew2TemplatePart10242;
@@ -729722,6 +730746,10 @@ begin
   InitNew2TemplatePart10277;
   InitNew2TemplatePart10278;
   InitNew2TemplatePart10279;
+end;
+
+procedure InitNew2TemplateGroup257;
+begin
   InitNew2TemplatePart10280;
   InitNew2TemplatePart10281;
   InitNew2TemplatePart10282;
@@ -729762,6 +730790,10 @@ begin
   InitNew2TemplatePart10317;
   InitNew2TemplatePart10318;
   InitNew2TemplatePart10319;
+end;
+
+procedure InitNew2TemplateGroup258;
+begin
   InitNew2TemplatePart10320;
   InitNew2TemplatePart10321;
   InitNew2TemplatePart10322;
@@ -729802,6 +730834,10 @@ begin
   InitNew2TemplatePart10357;
   InitNew2TemplatePart10358;
   InitNew2TemplatePart10359;
+end;
+
+procedure InitNew2TemplateGroup259;
+begin
   InitNew2TemplatePart10360;
   InitNew2TemplatePart10361;
   InitNew2TemplatePart10362;
@@ -729842,6 +730878,10 @@ begin
   InitNew2TemplatePart10397;
   InitNew2TemplatePart10398;
   InitNew2TemplatePart10399;
+end;
+
+procedure InitNew2TemplateGroup260;
+begin
   InitNew2TemplatePart10400;
   InitNew2TemplatePart10401;
   InitNew2TemplatePart10402;
@@ -729882,6 +730922,10 @@ begin
   InitNew2TemplatePart10437;
   InitNew2TemplatePart10438;
   InitNew2TemplatePart10439;
+end;
+
+procedure InitNew2TemplateGroup261;
+begin
   InitNew2TemplatePart10440;
   InitNew2TemplatePart10441;
   InitNew2TemplatePart10442;
@@ -729922,6 +730966,10 @@ begin
   InitNew2TemplatePart10477;
   InitNew2TemplatePart10478;
   InitNew2TemplatePart10479;
+end;
+
+procedure InitNew2TemplateGroup262;
+begin
   InitNew2TemplatePart10480;
   InitNew2TemplatePart10481;
   InitNew2TemplatePart10482;
@@ -729962,6 +731010,10 @@ begin
   InitNew2TemplatePart10517;
   InitNew2TemplatePart10518;
   InitNew2TemplatePart10519;
+end;
+
+procedure InitNew2TemplateGroup263;
+begin
   InitNew2TemplatePart10520;
   InitNew2TemplatePart10521;
   InitNew2TemplatePart10522;
@@ -730002,6 +731054,10 @@ begin
   InitNew2TemplatePart10557;
   InitNew2TemplatePart10558;
   InitNew2TemplatePart10559;
+end;
+
+procedure InitNew2TemplateGroup264;
+begin
   InitNew2TemplatePart10560;
   InitNew2TemplatePart10561;
   InitNew2TemplatePart10562;
@@ -730042,6 +731098,10 @@ begin
   InitNew2TemplatePart10597;
   InitNew2TemplatePart10598;
   InitNew2TemplatePart10599;
+end;
+
+procedure InitNew2TemplateGroup265;
+begin
   InitNew2TemplatePart10600;
   InitNew2TemplatePart10601;
   InitNew2TemplatePart10602;
@@ -730082,6 +731142,10 @@ begin
   InitNew2TemplatePart10637;
   InitNew2TemplatePart10638;
   InitNew2TemplatePart10639;
+end;
+
+procedure InitNew2TemplateGroup266;
+begin
   InitNew2TemplatePart10640;
   InitNew2TemplatePart10641;
   InitNew2TemplatePart10642;
@@ -730122,6 +731186,10 @@ begin
   InitNew2TemplatePart10677;
   InitNew2TemplatePart10678;
   InitNew2TemplatePart10679;
+end;
+
+procedure InitNew2TemplateGroup267;
+begin
   InitNew2TemplatePart10680;
   InitNew2TemplatePart10681;
   InitNew2TemplatePart10682;
@@ -730162,6 +731230,10 @@ begin
   InitNew2TemplatePart10717;
   InitNew2TemplatePart10718;
   InitNew2TemplatePart10719;
+end;
+
+procedure InitNew2TemplateGroup268;
+begin
   InitNew2TemplatePart10720;
   InitNew2TemplatePart10721;
   InitNew2TemplatePart10722;
@@ -730202,6 +731274,10 @@ begin
   InitNew2TemplatePart10757;
   InitNew2TemplatePart10758;
   InitNew2TemplatePart10759;
+end;
+
+procedure InitNew2TemplateGroup269;
+begin
   InitNew2TemplatePart10760;
   InitNew2TemplatePart10761;
   InitNew2TemplatePart10762;
@@ -730242,6 +731318,10 @@ begin
   InitNew2TemplatePart10797;
   InitNew2TemplatePart10798;
   InitNew2TemplatePart10799;
+end;
+
+procedure InitNew2TemplateGroup270;
+begin
   InitNew2TemplatePart10800;
   InitNew2TemplatePart10801;
   InitNew2TemplatePart10802;
@@ -730282,6 +731362,10 @@ begin
   InitNew2TemplatePart10837;
   InitNew2TemplatePart10838;
   InitNew2TemplatePart10839;
+end;
+
+procedure InitNew2TemplateGroup271;
+begin
   InitNew2TemplatePart10840;
   InitNew2TemplatePart10841;
   InitNew2TemplatePart10842;
@@ -730322,6 +731406,10 @@ begin
   InitNew2TemplatePart10877;
   InitNew2TemplatePart10878;
   InitNew2TemplatePart10879;
+end;
+
+procedure InitNew2TemplateGroup272;
+begin
   InitNew2TemplatePart10880;
   InitNew2TemplatePart10881;
   InitNew2TemplatePart10882;
@@ -730362,6 +731450,10 @@ begin
   InitNew2TemplatePart10917;
   InitNew2TemplatePart10918;
   InitNew2TemplatePart10919;
+end;
+
+procedure InitNew2TemplateGroup273;
+begin
   InitNew2TemplatePart10920;
   InitNew2TemplatePart10921;
   InitNew2TemplatePart10922;
@@ -730402,6 +731494,10 @@ begin
   InitNew2TemplatePart10957;
   InitNew2TemplatePart10958;
   InitNew2TemplatePart10959;
+end;
+
+procedure InitNew2TemplateGroup274;
+begin
   InitNew2TemplatePart10960;
   InitNew2TemplatePart10961;
   InitNew2TemplatePart10962;
@@ -730442,6 +731538,10 @@ begin
   InitNew2TemplatePart10997;
   InitNew2TemplatePart10998;
   InitNew2TemplatePart10999;
+end;
+
+procedure InitNew2TemplateGroup275;
+begin
   InitNew2TemplatePart11000;
   InitNew2TemplatePart11001;
   InitNew2TemplatePart11002;
@@ -730482,6 +731582,10 @@ begin
   InitNew2TemplatePart11037;
   InitNew2TemplatePart11038;
   InitNew2TemplatePart11039;
+end;
+
+procedure InitNew2TemplateGroup276;
+begin
   InitNew2TemplatePart11040;
   InitNew2TemplatePart11041;
   InitNew2TemplatePart11042;
@@ -730522,6 +731626,10 @@ begin
   InitNew2TemplatePart11077;
   InitNew2TemplatePart11078;
   InitNew2TemplatePart11079;
+end;
+
+procedure InitNew2TemplateGroup277;
+begin
   InitNew2TemplatePart11080;
   InitNew2TemplatePart11081;
   InitNew2TemplatePart11082;
@@ -730562,6 +731670,10 @@ begin
   InitNew2TemplatePart11117;
   InitNew2TemplatePart11118;
   InitNew2TemplatePart11119;
+end;
+
+procedure InitNew2TemplateGroup278;
+begin
   InitNew2TemplatePart11120;
   InitNew2TemplatePart11121;
   InitNew2TemplatePart11122;
@@ -730602,6 +731714,10 @@ begin
   InitNew2TemplatePart11157;
   InitNew2TemplatePart11158;
   InitNew2TemplatePart11159;
+end;
+
+procedure InitNew2TemplateGroup279;
+begin
   InitNew2TemplatePart11160;
   InitNew2TemplatePart11161;
   InitNew2TemplatePart11162;
@@ -730642,6 +731758,10 @@ begin
   InitNew2TemplatePart11197;
   InitNew2TemplatePart11198;
   InitNew2TemplatePart11199;
+end;
+
+procedure InitNew2TemplateGroup280;
+begin
   InitNew2TemplatePart11200;
   InitNew2TemplatePart11201;
   InitNew2TemplatePart11202;
@@ -730682,6 +731802,10 @@ begin
   InitNew2TemplatePart11237;
   InitNew2TemplatePart11238;
   InitNew2TemplatePart11239;
+end;
+
+procedure InitNew2TemplateGroup281;
+begin
   InitNew2TemplatePart11240;
   InitNew2TemplatePart11241;
   InitNew2TemplatePart11242;
@@ -730722,6 +731846,10 @@ begin
   InitNew2TemplatePart11277;
   InitNew2TemplatePart11278;
   InitNew2TemplatePart11279;
+end;
+
+procedure InitNew2TemplateGroup282;
+begin
   InitNew2TemplatePart11280;
   InitNew2TemplatePart11281;
   InitNew2TemplatePart11282;
@@ -730762,6 +731890,10 @@ begin
   InitNew2TemplatePart11317;
   InitNew2TemplatePart11318;
   InitNew2TemplatePart11319;
+end;
+
+procedure InitNew2TemplateGroup283;
+begin
   InitNew2TemplatePart11320;
   InitNew2TemplatePart11321;
   InitNew2TemplatePart11322;
@@ -730802,6 +731934,10 @@ begin
   InitNew2TemplatePart11357;
   InitNew2TemplatePart11358;
   InitNew2TemplatePart11359;
+end;
+
+procedure InitNew2TemplateGroup284;
+begin
   InitNew2TemplatePart11360;
   InitNew2TemplatePart11361;
   InitNew2TemplatePart11362;
@@ -730842,6 +731978,10 @@ begin
   InitNew2TemplatePart11397;
   InitNew2TemplatePart11398;
   InitNew2TemplatePart11399;
+end;
+
+procedure InitNew2TemplateGroup285;
+begin
   InitNew2TemplatePart11400;
   InitNew2TemplatePart11401;
   InitNew2TemplatePart11402;
@@ -730882,6 +732022,10 @@ begin
   InitNew2TemplatePart11437;
   InitNew2TemplatePart11438;
   InitNew2TemplatePart11439;
+end;
+
+procedure InitNew2TemplateGroup286;
+begin
   InitNew2TemplatePart11440;
   InitNew2TemplatePart11441;
   InitNew2TemplatePart11442;
@@ -730922,6 +732066,10 @@ begin
   InitNew2TemplatePart11477;
   InitNew2TemplatePart11478;
   InitNew2TemplatePart11479;
+end;
+
+procedure InitNew2TemplateGroup287;
+begin
   InitNew2TemplatePart11480;
   InitNew2TemplatePart11481;
   InitNew2TemplatePart11482;
@@ -730962,6 +732110,10 @@ begin
   InitNew2TemplatePart11517;
   InitNew2TemplatePart11518;
   InitNew2TemplatePart11519;
+end;
+
+procedure InitNew2TemplateGroup288;
+begin
   InitNew2TemplatePart11520;
   InitNew2TemplatePart11521;
   InitNew2TemplatePart11522;
@@ -731002,6 +732154,10 @@ begin
   InitNew2TemplatePart11557;
   InitNew2TemplatePart11558;
   InitNew2TemplatePart11559;
+end;
+
+procedure InitNew2TemplateGroup289;
+begin
   InitNew2TemplatePart11560;
   InitNew2TemplatePart11561;
   InitNew2TemplatePart11562;
@@ -731042,6 +732198,10 @@ begin
   InitNew2TemplatePart11597;
   InitNew2TemplatePart11598;
   InitNew2TemplatePart11599;
+end;
+
+procedure InitNew2TemplateGroup290;
+begin
   InitNew2TemplatePart11600;
   InitNew2TemplatePart11601;
   InitNew2TemplatePart11602;
@@ -731082,6 +732242,10 @@ begin
   InitNew2TemplatePart11637;
   InitNew2TemplatePart11638;
   InitNew2TemplatePart11639;
+end;
+
+procedure InitNew2TemplateGroup291;
+begin
   InitNew2TemplatePart11640;
   InitNew2TemplatePart11641;
   InitNew2TemplatePart11642;
@@ -731122,6 +732286,10 @@ begin
   InitNew2TemplatePart11677;
   InitNew2TemplatePart11678;
   InitNew2TemplatePart11679;
+end;
+
+procedure InitNew2TemplateGroup292;
+begin
   InitNew2TemplatePart11680;
   InitNew2TemplatePart11681;
   InitNew2TemplatePart11682;
@@ -731162,6 +732330,10 @@ begin
   InitNew2TemplatePart11717;
   InitNew2TemplatePart11718;
   InitNew2TemplatePart11719;
+end;
+
+procedure InitNew2TemplateGroup293;
+begin
   InitNew2TemplatePart11720;
   InitNew2TemplatePart11721;
   InitNew2TemplatePart11722;
@@ -731202,6 +732374,10 @@ begin
   InitNew2TemplatePart11757;
   InitNew2TemplatePart11758;
   InitNew2TemplatePart11759;
+end;
+
+procedure InitNew2TemplateGroup294;
+begin
   InitNew2TemplatePart11760;
   InitNew2TemplatePart11761;
   InitNew2TemplatePart11762;
@@ -731242,6 +732418,10 @@ begin
   InitNew2TemplatePart11797;
   InitNew2TemplatePart11798;
   InitNew2TemplatePart11799;
+end;
+
+procedure InitNew2TemplateGroup295;
+begin
   InitNew2TemplatePart11800;
   InitNew2TemplatePart11801;
   InitNew2TemplatePart11802;
@@ -731282,6 +732462,10 @@ begin
   InitNew2TemplatePart11837;
   InitNew2TemplatePart11838;
   InitNew2TemplatePart11839;
+end;
+
+procedure InitNew2TemplateGroup296;
+begin
   InitNew2TemplatePart11840;
   InitNew2TemplatePart11841;
   InitNew2TemplatePart11842;
@@ -731322,6 +732506,10 @@ begin
   InitNew2TemplatePart11877;
   InitNew2TemplatePart11878;
   InitNew2TemplatePart11879;
+end;
+
+procedure InitNew2TemplateGroup297;
+begin
   InitNew2TemplatePart11880;
   InitNew2TemplatePart11881;
   InitNew2TemplatePart11882;
@@ -731362,6 +732550,10 @@ begin
   InitNew2TemplatePart11917;
   InitNew2TemplatePart11918;
   InitNew2TemplatePart11919;
+end;
+
+procedure InitNew2TemplateGroup298;
+begin
   InitNew2TemplatePart11920;
   InitNew2TemplatePart11921;
   InitNew2TemplatePart11922;
@@ -731402,6 +732594,10 @@ begin
   InitNew2TemplatePart11957;
   InitNew2TemplatePart11958;
   InitNew2TemplatePart11959;
+end;
+
+procedure InitNew2TemplateGroup299;
+begin
   InitNew2TemplatePart11960;
   InitNew2TemplatePart11961;
   InitNew2TemplatePart11962;
@@ -731442,6 +732638,10 @@ begin
   InitNew2TemplatePart11997;
   InitNew2TemplatePart11998;
   InitNew2TemplatePart11999;
+end;
+
+procedure InitNew2TemplateGroup300;
+begin
   InitNew2TemplatePart12000;
   InitNew2TemplatePart12001;
   InitNew2TemplatePart12002;
@@ -731482,6 +732682,10 @@ begin
   InitNew2TemplatePart12037;
   InitNew2TemplatePart12038;
   InitNew2TemplatePart12039;
+end;
+
+procedure InitNew2TemplateGroup301;
+begin
   InitNew2TemplatePart12040;
   InitNew2TemplatePart12041;
   InitNew2TemplatePart12042;
@@ -731522,6 +732726,10 @@ begin
   InitNew2TemplatePart12077;
   InitNew2TemplatePart12078;
   InitNew2TemplatePart12079;
+end;
+
+procedure InitNew2TemplateGroup302;
+begin
   InitNew2TemplatePart12080;
   InitNew2TemplatePart12081;
   InitNew2TemplatePart12082;
@@ -731562,6 +732770,10 @@ begin
   InitNew2TemplatePart12117;
   InitNew2TemplatePart12118;
   InitNew2TemplatePart12119;
+end;
+
+procedure InitNew2TemplateGroup303;
+begin
   InitNew2TemplatePart12120;
   InitNew2TemplatePart12121;
   InitNew2TemplatePart12122;
@@ -731602,6 +732814,10 @@ begin
   InitNew2TemplatePart12157;
   InitNew2TemplatePart12158;
   InitNew2TemplatePart12159;
+end;
+
+procedure InitNew2TemplateGroup304;
+begin
   InitNew2TemplatePart12160;
   InitNew2TemplatePart12161;
   InitNew2TemplatePart12162;
@@ -731642,6 +732858,10 @@ begin
   InitNew2TemplatePart12197;
   InitNew2TemplatePart12198;
   InitNew2TemplatePart12199;
+end;
+
+procedure InitNew2TemplateGroup305;
+begin
   InitNew2TemplatePart12200;
   InitNew2TemplatePart12201;
   InitNew2TemplatePart12202;
@@ -731682,6 +732902,10 @@ begin
   InitNew2TemplatePart12237;
   InitNew2TemplatePart12238;
   InitNew2TemplatePart12239;
+end;
+
+procedure InitNew2TemplateGroup306;
+begin
   InitNew2TemplatePart12240;
   InitNew2TemplatePart12241;
   InitNew2TemplatePart12242;
@@ -731722,6 +732946,10 @@ begin
   InitNew2TemplatePart12277;
   InitNew2TemplatePart12278;
   InitNew2TemplatePart12279;
+end;
+
+procedure InitNew2TemplateGroup307;
+begin
   InitNew2TemplatePart12280;
   InitNew2TemplatePart12281;
   InitNew2TemplatePart12282;
@@ -731762,6 +732990,10 @@ begin
   InitNew2TemplatePart12317;
   InitNew2TemplatePart12318;
   InitNew2TemplatePart12319;
+end;
+
+procedure InitNew2TemplateGroup308;
+begin
   InitNew2TemplatePart12320;
   InitNew2TemplatePart12321;
   InitNew2TemplatePart12322;
@@ -731802,6 +733034,10 @@ begin
   InitNew2TemplatePart12357;
   InitNew2TemplatePart12358;
   InitNew2TemplatePart12359;
+end;
+
+procedure InitNew2TemplateGroup309;
+begin
   InitNew2TemplatePart12360;
   InitNew2TemplatePart12361;
   InitNew2TemplatePart12362;
@@ -731842,6 +733078,10 @@ begin
   InitNew2TemplatePart12397;
   InitNew2TemplatePart12398;
   InitNew2TemplatePart12399;
+end;
+
+procedure InitNew2TemplateGroup310;
+begin
   InitNew2TemplatePart12400;
   InitNew2TemplatePart12401;
   InitNew2TemplatePart12402;
@@ -731882,6 +733122,10 @@ begin
   InitNew2TemplatePart12437;
   InitNew2TemplatePart12438;
   InitNew2TemplatePart12439;
+end;
+
+procedure InitNew2TemplateGroup311;
+begin
   InitNew2TemplatePart12440;
   InitNew2TemplatePart12441;
   InitNew2TemplatePart12442;
@@ -731922,6 +733166,10 @@ begin
   InitNew2TemplatePart12477;
   InitNew2TemplatePart12478;
   InitNew2TemplatePart12479;
+end;
+
+procedure InitNew2TemplateGroup312;
+begin
   InitNew2TemplatePart12480;
   InitNew2TemplatePart12481;
   InitNew2TemplatePart12482;
@@ -731962,6 +733210,10 @@ begin
   InitNew2TemplatePart12517;
   InitNew2TemplatePart12518;
   InitNew2TemplatePart12519;
+end;
+
+procedure InitNew2TemplateGroup313;
+begin
   InitNew2TemplatePart12520;
   InitNew2TemplatePart12521;
   InitNew2TemplatePart12522;
@@ -732002,6 +733254,10 @@ begin
   InitNew2TemplatePart12557;
   InitNew2TemplatePart12558;
   InitNew2TemplatePart12559;
+end;
+
+procedure InitNew2TemplateGroup314;
+begin
   InitNew2TemplatePart12560;
   InitNew2TemplatePart12561;
   InitNew2TemplatePart12562;
@@ -732042,6 +733298,10 @@ begin
   InitNew2TemplatePart12597;
   InitNew2TemplatePart12598;
   InitNew2TemplatePart12599;
+end;
+
+procedure InitNew2TemplateGroup315;
+begin
   InitNew2TemplatePart12600;
   InitNew2TemplatePart12601;
   InitNew2TemplatePart12602;
@@ -732082,6 +733342,10 @@ begin
   InitNew2TemplatePart12637;
   InitNew2TemplatePart12638;
   InitNew2TemplatePart12639;
+end;
+
+procedure InitNew2TemplateGroup316;
+begin
   InitNew2TemplatePart12640;
   InitNew2TemplatePart12641;
   InitNew2TemplatePart12642;
@@ -732122,6 +733386,10 @@ begin
   InitNew2TemplatePart12677;
   InitNew2TemplatePart12678;
   InitNew2TemplatePart12679;
+end;
+
+procedure InitNew2TemplateGroup317;
+begin
   InitNew2TemplatePart12680;
   InitNew2TemplatePart12681;
   InitNew2TemplatePart12682;
@@ -732162,6 +733430,10 @@ begin
   InitNew2TemplatePart12717;
   InitNew2TemplatePart12718;
   InitNew2TemplatePart12719;
+end;
+
+procedure InitNew2TemplateGroup318;
+begin
   InitNew2TemplatePart12720;
   InitNew2TemplatePart12721;
   InitNew2TemplatePart12722;
@@ -732202,6 +733474,10 @@ begin
   InitNew2TemplatePart12757;
   InitNew2TemplatePart12758;
   InitNew2TemplatePart12759;
+end;
+
+procedure InitNew2TemplateGroup319;
+begin
   InitNew2TemplatePart12760;
   InitNew2TemplatePart12761;
   InitNew2TemplatePart12762;
@@ -732242,6 +733518,10 @@ begin
   InitNew2TemplatePart12797;
   InitNew2TemplatePart12798;
   InitNew2TemplatePart12799;
+end;
+
+procedure InitNew2TemplateGroup320;
+begin
   InitNew2TemplatePart12800;
   InitNew2TemplatePart12801;
   InitNew2TemplatePart12802;
@@ -732282,6 +733562,10 @@ begin
   InitNew2TemplatePart12837;
   InitNew2TemplatePart12838;
   InitNew2TemplatePart12839;
+end;
+
+procedure InitNew2TemplateGroup321;
+begin
   InitNew2TemplatePart12840;
   InitNew2TemplatePart12841;
   InitNew2TemplatePart12842;
@@ -732322,6 +733606,10 @@ begin
   InitNew2TemplatePart12877;
   InitNew2TemplatePart12878;
   InitNew2TemplatePart12879;
+end;
+
+procedure InitNew2TemplateGroup322;
+begin
   InitNew2TemplatePart12880;
   InitNew2TemplatePart12881;
   InitNew2TemplatePart12882;
@@ -732362,6 +733650,10 @@ begin
   InitNew2TemplatePart12917;
   InitNew2TemplatePart12918;
   InitNew2TemplatePart12919;
+end;
+
+procedure InitNew2TemplateGroup323;
+begin
   InitNew2TemplatePart12920;
   InitNew2TemplatePart12921;
   InitNew2TemplatePart12922;
@@ -732402,6 +733694,10 @@ begin
   InitNew2TemplatePart12957;
   InitNew2TemplatePart12958;
   InitNew2TemplatePart12959;
+end;
+
+procedure InitNew2TemplateGroup324;
+begin
   InitNew2TemplatePart12960;
   InitNew2TemplatePart12961;
   InitNew2TemplatePart12962;
@@ -732442,6 +733738,10 @@ begin
   InitNew2TemplatePart12997;
   InitNew2TemplatePart12998;
   InitNew2TemplatePart12999;
+end;
+
+procedure InitNew2TemplateGroup325;
+begin
   InitNew2TemplatePart13000;
   InitNew2TemplatePart13001;
   InitNew2TemplatePart13002;
@@ -732482,6 +733782,10 @@ begin
   InitNew2TemplatePart13037;
   InitNew2TemplatePart13038;
   InitNew2TemplatePart13039;
+end;
+
+procedure InitNew2TemplateGroup326;
+begin
   InitNew2TemplatePart13040;
   InitNew2TemplatePart13041;
   InitNew2TemplatePart13042;
@@ -732522,6 +733826,10 @@ begin
   InitNew2TemplatePart13077;
   InitNew2TemplatePart13078;
   InitNew2TemplatePart13079;
+end;
+
+procedure InitNew2TemplateGroup327;
+begin
   InitNew2TemplatePart13080;
   InitNew2TemplatePart13081;
   InitNew2TemplatePart13082;
@@ -732562,6 +733870,10 @@ begin
   InitNew2TemplatePart13117;
   InitNew2TemplatePart13118;
   InitNew2TemplatePart13119;
+end;
+
+procedure InitNew2TemplateGroup328;
+begin
   InitNew2TemplatePart13120;
   InitNew2TemplatePart13121;
   InitNew2TemplatePart13122;
@@ -732602,6 +733914,10 @@ begin
   InitNew2TemplatePart13157;
   InitNew2TemplatePart13158;
   InitNew2TemplatePart13159;
+end;
+
+procedure InitNew2TemplateGroup329;
+begin
   InitNew2TemplatePart13160;
   InitNew2TemplatePart13161;
   InitNew2TemplatePart13162;
@@ -732642,6 +733958,10 @@ begin
   InitNew2TemplatePart13197;
   InitNew2TemplatePart13198;
   InitNew2TemplatePart13199;
+end;
+
+procedure InitNew2TemplateGroup330;
+begin
   InitNew2TemplatePart13200;
   InitNew2TemplatePart13201;
   InitNew2TemplatePart13202;
@@ -732682,6 +734002,10 @@ begin
   InitNew2TemplatePart13237;
   InitNew2TemplatePart13238;
   InitNew2TemplatePart13239;
+end;
+
+procedure InitNew2TemplateGroup331;
+begin
   InitNew2TemplatePart13240;
   InitNew2TemplatePart13241;
   InitNew2TemplatePart13242;
@@ -732722,6 +734046,10 @@ begin
   InitNew2TemplatePart13277;
   InitNew2TemplatePart13278;
   InitNew2TemplatePart13279;
+end;
+
+procedure InitNew2TemplateGroup332;
+begin
   InitNew2TemplatePart13280;
   InitNew2TemplatePart13281;
   InitNew2TemplatePart13282;
@@ -732762,6 +734090,10 @@ begin
   InitNew2TemplatePart13317;
   InitNew2TemplatePart13318;
   InitNew2TemplatePart13319;
+end;
+
+procedure InitNew2TemplateGroup333;
+begin
   InitNew2TemplatePart13320;
   InitNew2TemplatePart13321;
   InitNew2TemplatePart13322;
@@ -732802,6 +734134,10 @@ begin
   InitNew2TemplatePart13357;
   InitNew2TemplatePart13358;
   InitNew2TemplatePart13359;
+end;
+
+procedure InitNew2TemplateGroup334;
+begin
   InitNew2TemplatePart13360;
   InitNew2TemplatePart13361;
   InitNew2TemplatePart13362;
@@ -732842,6 +734178,10 @@ begin
   InitNew2TemplatePart13397;
   InitNew2TemplatePart13398;
   InitNew2TemplatePart13399;
+end;
+
+procedure InitNew2TemplateGroup335;
+begin
   InitNew2TemplatePart13400;
   InitNew2TemplatePart13401;
   InitNew2TemplatePart13402;
@@ -732882,6 +734222,10 @@ begin
   InitNew2TemplatePart13437;
   InitNew2TemplatePart13438;
   InitNew2TemplatePart13439;
+end;
+
+procedure InitNew2TemplateGroup336;
+begin
   InitNew2TemplatePart13440;
   InitNew2TemplatePart13441;
   InitNew2TemplatePart13442;
@@ -732922,6 +734266,10 @@ begin
   InitNew2TemplatePart13477;
   InitNew2TemplatePart13478;
   InitNew2TemplatePart13479;
+end;
+
+procedure InitNew2TemplateGroup337;
+begin
   InitNew2TemplatePart13480;
   InitNew2TemplatePart13481;
   InitNew2TemplatePart13482;
@@ -732962,6 +734310,10 @@ begin
   InitNew2TemplatePart13517;
   InitNew2TemplatePart13518;
   InitNew2TemplatePart13519;
+end;
+
+procedure InitNew2TemplateGroup338;
+begin
   InitNew2TemplatePart13520;
   InitNew2TemplatePart13521;
   InitNew2TemplatePart13522;
@@ -733002,6 +734354,10 @@ begin
   InitNew2TemplatePart13557;
   InitNew2TemplatePart13558;
   InitNew2TemplatePart13559;
+end;
+
+procedure InitNew2TemplateGroup339;
+begin
   InitNew2TemplatePart13560;
   InitNew2TemplatePart13561;
   InitNew2TemplatePart13562;
@@ -733042,6 +734398,10 @@ begin
   InitNew2TemplatePart13597;
   InitNew2TemplatePart13598;
   InitNew2TemplatePart13599;
+end;
+
+procedure InitNew2TemplateGroup340;
+begin
   InitNew2TemplatePart13600;
   InitNew2TemplatePart13601;
   InitNew2TemplatePart13602;
@@ -733082,6 +734442,10 @@ begin
   InitNew2TemplatePart13637;
   InitNew2TemplatePart13638;
   InitNew2TemplatePart13639;
+end;
+
+procedure InitNew2TemplateGroup341;
+begin
   InitNew2TemplatePart13640;
   InitNew2TemplatePart13641;
   InitNew2TemplatePart13642;
@@ -733122,6 +734486,10 @@ begin
   InitNew2TemplatePart13677;
   InitNew2TemplatePart13678;
   InitNew2TemplatePart13679;
+end;
+
+procedure InitNew2TemplateGroup342;
+begin
   InitNew2TemplatePart13680;
   InitNew2TemplatePart13681;
   InitNew2TemplatePart13682;
@@ -733162,6 +734530,10 @@ begin
   InitNew2TemplatePart13717;
   InitNew2TemplatePart13718;
   InitNew2TemplatePart13719;
+end;
+
+procedure InitNew2TemplateGroup343;
+begin
   InitNew2TemplatePart13720;
   InitNew2TemplatePart13721;
   InitNew2TemplatePart13722;
@@ -733202,6 +734574,10 @@ begin
   InitNew2TemplatePart13757;
   InitNew2TemplatePart13758;
   InitNew2TemplatePart13759;
+end;
+
+procedure InitNew2TemplateGroup344;
+begin
   InitNew2TemplatePart13760;
   InitNew2TemplatePart13761;
   InitNew2TemplatePart13762;
@@ -733242,6 +734618,10 @@ begin
   InitNew2TemplatePart13797;
   InitNew2TemplatePart13798;
   InitNew2TemplatePart13799;
+end;
+
+procedure InitNew2TemplateGroup345;
+begin
   InitNew2TemplatePart13800;
   InitNew2TemplatePart13801;
   InitNew2TemplatePart13802;
@@ -733282,6 +734662,10 @@ begin
   InitNew2TemplatePart13837;
   InitNew2TemplatePart13838;
   InitNew2TemplatePart13839;
+end;
+
+procedure InitNew2TemplateGroup346;
+begin
   InitNew2TemplatePart13840;
   InitNew2TemplatePart13841;
   InitNew2TemplatePart13842;
@@ -733322,6 +734706,10 @@ begin
   InitNew2TemplatePart13877;
   InitNew2TemplatePart13878;
   InitNew2TemplatePart13879;
+end;
+
+procedure InitNew2TemplateGroup347;
+begin
   InitNew2TemplatePart13880;
   InitNew2TemplatePart13881;
   InitNew2TemplatePart13882;
@@ -733362,6 +734750,10 @@ begin
   InitNew2TemplatePart13917;
   InitNew2TemplatePart13918;
   InitNew2TemplatePart13919;
+end;
+
+procedure InitNew2TemplateGroup348;
+begin
   InitNew2TemplatePart13920;
   InitNew2TemplatePart13921;
   InitNew2TemplatePart13922;
@@ -733402,6 +734794,10 @@ begin
   InitNew2TemplatePart13957;
   InitNew2TemplatePart13958;
   InitNew2TemplatePart13959;
+end;
+
+procedure InitNew2TemplateGroup349;
+begin
   InitNew2TemplatePart13960;
   InitNew2TemplatePart13961;
   InitNew2TemplatePart13962;
@@ -733442,6 +734838,10 @@ begin
   InitNew2TemplatePart13997;
   InitNew2TemplatePart13998;
   InitNew2TemplatePart13999;
+end;
+
+procedure InitNew2TemplateGroup350;
+begin
   InitNew2TemplatePart14000;
   InitNew2TemplatePart14001;
   InitNew2TemplatePart14002;
@@ -733482,6 +734882,10 @@ begin
   InitNew2TemplatePart14037;
   InitNew2TemplatePart14038;
   InitNew2TemplatePart14039;
+end;
+
+procedure InitNew2TemplateGroup351;
+begin
   InitNew2TemplatePart14040;
   InitNew2TemplatePart14041;
   InitNew2TemplatePart14042;
@@ -733522,6 +734926,10 @@ begin
   InitNew2TemplatePart14077;
   InitNew2TemplatePart14078;
   InitNew2TemplatePart14079;
+end;
+
+procedure InitNew2TemplateGroup352;
+begin
   InitNew2TemplatePart14080;
   InitNew2TemplatePart14081;
   InitNew2TemplatePart14082;
@@ -733562,6 +734970,10 @@ begin
   InitNew2TemplatePart14117;
   InitNew2TemplatePart14118;
   InitNew2TemplatePart14119;
+end;
+
+procedure InitNew2TemplateGroup353;
+begin
   InitNew2TemplatePart14120;
   InitNew2TemplatePart14121;
   InitNew2TemplatePart14122;
@@ -733602,6 +735014,10 @@ begin
   InitNew2TemplatePart14157;
   InitNew2TemplatePart14158;
   InitNew2TemplatePart14159;
+end;
+
+procedure InitNew2TemplateGroup354;
+begin
   InitNew2TemplatePart14160;
   InitNew2TemplatePart14161;
   InitNew2TemplatePart14162;
@@ -733642,6 +735058,10 @@ begin
   InitNew2TemplatePart14197;
   InitNew2TemplatePart14198;
   InitNew2TemplatePart14199;
+end;
+
+procedure InitNew2TemplateGroup355;
+begin
   InitNew2TemplatePart14200;
   InitNew2TemplatePart14201;
   InitNew2TemplatePart14202;
@@ -733682,6 +735102,10 @@ begin
   InitNew2TemplatePart14237;
   InitNew2TemplatePart14238;
   InitNew2TemplatePart14239;
+end;
+
+procedure InitNew2TemplateGroup356;
+begin
   InitNew2TemplatePart14240;
   InitNew2TemplatePart14241;
   InitNew2TemplatePart14242;
@@ -733722,6 +735146,10 @@ begin
   InitNew2TemplatePart14277;
   InitNew2TemplatePart14278;
   InitNew2TemplatePart14279;
+end;
+
+procedure InitNew2TemplateGroup357;
+begin
   InitNew2TemplatePart14280;
   InitNew2TemplatePart14281;
   InitNew2TemplatePart14282;
@@ -733762,6 +735190,10 @@ begin
   InitNew2TemplatePart14317;
   InitNew2TemplatePart14318;
   InitNew2TemplatePart14319;
+end;
+
+procedure InitNew2TemplateGroup358;
+begin
   InitNew2TemplatePart14320;
   InitNew2TemplatePart14321;
   InitNew2TemplatePart14322;
@@ -733802,6 +735234,10 @@ begin
   InitNew2TemplatePart14357;
   InitNew2TemplatePart14358;
   InitNew2TemplatePart14359;
+end;
+
+procedure InitNew2TemplateGroup359;
+begin
   InitNew2TemplatePart14360;
   InitNew2TemplatePart14361;
   InitNew2TemplatePart14362;
@@ -733842,6 +735278,10 @@ begin
   InitNew2TemplatePart14397;
   InitNew2TemplatePart14398;
   InitNew2TemplatePart14399;
+end;
+
+procedure InitNew2TemplateGroup360;
+begin
   InitNew2TemplatePart14400;
   InitNew2TemplatePart14401;
   InitNew2TemplatePart14402;
@@ -733882,6 +735322,10 @@ begin
   InitNew2TemplatePart14437;
   InitNew2TemplatePart14438;
   InitNew2TemplatePart14439;
+end;
+
+procedure InitNew2TemplateGroup361;
+begin
   InitNew2TemplatePart14440;
   InitNew2TemplatePart14441;
   InitNew2TemplatePart14442;
@@ -733922,6 +735366,10 @@ begin
   InitNew2TemplatePart14477;
   InitNew2TemplatePart14478;
   InitNew2TemplatePart14479;
+end;
+
+procedure InitNew2TemplateGroup362;
+begin
   InitNew2TemplatePart14480;
   InitNew2TemplatePart14481;
   InitNew2TemplatePart14482;
@@ -733962,6 +735410,10 @@ begin
   InitNew2TemplatePart14517;
   InitNew2TemplatePart14518;
   InitNew2TemplatePart14519;
+end;
+
+procedure InitNew2TemplateGroup363;
+begin
   InitNew2TemplatePart14520;
   InitNew2TemplatePart14521;
   InitNew2TemplatePart14522;
@@ -734002,6 +735454,10 @@ begin
   InitNew2TemplatePart14557;
   InitNew2TemplatePart14558;
   InitNew2TemplatePart14559;
+end;
+
+procedure InitNew2TemplateGroup364;
+begin
   InitNew2TemplatePart14560;
   InitNew2TemplatePart14561;
   InitNew2TemplatePart14562;
@@ -734042,6 +735498,10 @@ begin
   InitNew2TemplatePart14597;
   InitNew2TemplatePart14598;
   InitNew2TemplatePart14599;
+end;
+
+procedure InitNew2TemplateGroup365;
+begin
   InitNew2TemplatePart14600;
   InitNew2TemplatePart14601;
   InitNew2TemplatePart14602;
@@ -734082,6 +735542,10 @@ begin
   InitNew2TemplatePart14637;
   InitNew2TemplatePart14638;
   InitNew2TemplatePart14639;
+end;
+
+procedure InitNew2TemplateGroup366;
+begin
   InitNew2TemplatePart14640;
   InitNew2TemplatePart14641;
   InitNew2TemplatePart14642;
@@ -734122,6 +735586,10 @@ begin
   InitNew2TemplatePart14677;
   InitNew2TemplatePart14678;
   InitNew2TemplatePart14679;
+end;
+
+procedure InitNew2TemplateGroup367;
+begin
   InitNew2TemplatePart14680;
   InitNew2TemplatePart14681;
   InitNew2TemplatePart14682;
@@ -734162,6 +735630,10 @@ begin
   InitNew2TemplatePart14717;
   InitNew2TemplatePart14718;
   InitNew2TemplatePart14719;
+end;
+
+procedure InitNew2TemplateGroup368;
+begin
   InitNew2TemplatePart14720;
   InitNew2TemplatePart14721;
   InitNew2TemplatePart14722;
@@ -734202,6 +735674,10 @@ begin
   InitNew2TemplatePart14757;
   InitNew2TemplatePart14758;
   InitNew2TemplatePart14759;
+end;
+
+procedure InitNew2TemplateGroup369;
+begin
   InitNew2TemplatePart14760;
   InitNew2TemplatePart14761;
   InitNew2TemplatePart14762;
@@ -734242,6 +735718,10 @@ begin
   InitNew2TemplatePart14797;
   InitNew2TemplatePart14798;
   InitNew2TemplatePart14799;
+end;
+
+procedure InitNew2TemplateGroup370;
+begin
   InitNew2TemplatePart14800;
   InitNew2TemplatePart14801;
   InitNew2TemplatePart14802;
@@ -734282,6 +735762,10 @@ begin
   InitNew2TemplatePart14837;
   InitNew2TemplatePart14838;
   InitNew2TemplatePart14839;
+end;
+
+procedure InitNew2TemplateGroup371;
+begin
   InitNew2TemplatePart14840;
   InitNew2TemplatePart14841;
   InitNew2TemplatePart14842;
@@ -734322,6 +735806,10 @@ begin
   InitNew2TemplatePart14877;
   InitNew2TemplatePart14878;
   InitNew2TemplatePart14879;
+end;
+
+procedure InitNew2TemplateGroup372;
+begin
   InitNew2TemplatePart14880;
   InitNew2TemplatePart14881;
   InitNew2TemplatePart14882;
@@ -734362,6 +735850,10 @@ begin
   InitNew2TemplatePart14917;
   InitNew2TemplatePart14918;
   InitNew2TemplatePart14919;
+end;
+
+procedure InitNew2TemplateGroup373;
+begin
   InitNew2TemplatePart14920;
   InitNew2TemplatePart14921;
   InitNew2TemplatePart14922;
@@ -734402,6 +735894,10 @@ begin
   InitNew2TemplatePart14957;
   InitNew2TemplatePart14958;
   InitNew2TemplatePart14959;
+end;
+
+procedure InitNew2TemplateGroup374;
+begin
   InitNew2TemplatePart14960;
   InitNew2TemplatePart14961;
   InitNew2TemplatePart14962;
@@ -734442,6 +735938,10 @@ begin
   InitNew2TemplatePart14997;
   InitNew2TemplatePart14998;
   InitNew2TemplatePart14999;
+end;
+
+procedure InitNew2TemplateGroup375;
+begin
   InitNew2TemplatePart15000;
   InitNew2TemplatePart15001;
   InitNew2TemplatePart15002;
@@ -734482,6 +735982,10 @@ begin
   InitNew2TemplatePart15037;
   InitNew2TemplatePart15038;
   InitNew2TemplatePart15039;
+end;
+
+procedure InitNew2TemplateGroup376;
+begin
   InitNew2TemplatePart15040;
   InitNew2TemplatePart15041;
   InitNew2TemplatePart15042;
@@ -734522,6 +736026,10 @@ begin
   InitNew2TemplatePart15077;
   InitNew2TemplatePart15078;
   InitNew2TemplatePart15079;
+end;
+
+procedure InitNew2TemplateGroup377;
+begin
   InitNew2TemplatePart15080;
   InitNew2TemplatePart15081;
   InitNew2TemplatePart15082;
@@ -734562,6 +736070,10 @@ begin
   InitNew2TemplatePart15117;
   InitNew2TemplatePart15118;
   InitNew2TemplatePart15119;
+end;
+
+procedure InitNew2TemplateGroup378;
+begin
   InitNew2TemplatePart15120;
   InitNew2TemplatePart15121;
   InitNew2TemplatePart15122;
@@ -734602,6 +736114,10 @@ begin
   InitNew2TemplatePart15157;
   InitNew2TemplatePart15158;
   InitNew2TemplatePart15159;
+end;
+
+procedure InitNew2TemplateGroup379;
+begin
   InitNew2TemplatePart15160;
   InitNew2TemplatePart15161;
   InitNew2TemplatePart15162;
@@ -734642,6 +736158,10 @@ begin
   InitNew2TemplatePart15197;
   InitNew2TemplatePart15198;
   InitNew2TemplatePart15199;
+end;
+
+procedure InitNew2TemplateGroup380;
+begin
   InitNew2TemplatePart15200;
   InitNew2TemplatePart15201;
   InitNew2TemplatePart15202;
@@ -734682,6 +736202,10 @@ begin
   InitNew2TemplatePart15237;
   InitNew2TemplatePart15238;
   InitNew2TemplatePart15239;
+end;
+
+procedure InitNew2TemplateGroup381;
+begin
   InitNew2TemplatePart15240;
   InitNew2TemplatePart15241;
   InitNew2TemplatePart15242;
@@ -734722,6 +736246,10 @@ begin
   InitNew2TemplatePart15277;
   InitNew2TemplatePart15278;
   InitNew2TemplatePart15279;
+end;
+
+procedure InitNew2TemplateGroup382;
+begin
   InitNew2TemplatePart15280;
   InitNew2TemplatePart15281;
   InitNew2TemplatePart15282;
@@ -734762,6 +736290,10 @@ begin
   InitNew2TemplatePart15317;
   InitNew2TemplatePart15318;
   InitNew2TemplatePart15319;
+end;
+
+procedure InitNew2TemplateGroup383;
+begin
   InitNew2TemplatePart15320;
   InitNew2TemplatePart15321;
   InitNew2TemplatePart15322;
@@ -734802,6 +736334,10 @@ begin
   InitNew2TemplatePart15357;
   InitNew2TemplatePart15358;
   InitNew2TemplatePart15359;
+end;
+
+procedure InitNew2TemplateGroup384;
+begin
   InitNew2TemplatePart15360;
   InitNew2TemplatePart15361;
   InitNew2TemplatePart15362;
@@ -734842,6 +736378,10 @@ begin
   InitNew2TemplatePart15397;
   InitNew2TemplatePart15398;
   InitNew2TemplatePart15399;
+end;
+
+procedure InitNew2TemplateGroup385;
+begin
   InitNew2TemplatePart15400;
   InitNew2TemplatePart15401;
   InitNew2TemplatePart15402;
@@ -734882,6 +736422,10 @@ begin
   InitNew2TemplatePart15437;
   InitNew2TemplatePart15438;
   InitNew2TemplatePart15439;
+end;
+
+procedure InitNew2TemplateGroup386;
+begin
   InitNew2TemplatePart15440;
   InitNew2TemplatePart15441;
   InitNew2TemplatePart15442;
@@ -734922,6 +736466,10 @@ begin
   InitNew2TemplatePart15477;
   InitNew2TemplatePart15478;
   InitNew2TemplatePart15479;
+end;
+
+procedure InitNew2TemplateGroup387;
+begin
   InitNew2TemplatePart15480;
   InitNew2TemplatePart15481;
   InitNew2TemplatePart15482;
@@ -734962,6 +736510,10 @@ begin
   InitNew2TemplatePart15517;
   InitNew2TemplatePart15518;
   InitNew2TemplatePart15519;
+end;
+
+procedure InitNew2TemplateGroup388;
+begin
   InitNew2TemplatePart15520;
   InitNew2TemplatePart15521;
   InitNew2TemplatePart15522;
@@ -735002,6 +736554,10 @@ begin
   InitNew2TemplatePart15557;
   InitNew2TemplatePart15558;
   InitNew2TemplatePart15559;
+end;
+
+procedure InitNew2TemplateGroup389;
+begin
   InitNew2TemplatePart15560;
   InitNew2TemplatePart15561;
   InitNew2TemplatePart15562;
@@ -735042,6 +736598,10 @@ begin
   InitNew2TemplatePart15597;
   InitNew2TemplatePart15598;
   InitNew2TemplatePart15599;
+end;
+
+procedure InitNew2TemplateGroup390;
+begin
   InitNew2TemplatePart15600;
   InitNew2TemplatePart15601;
   InitNew2TemplatePart15602;
@@ -735082,6 +736642,10 @@ begin
   InitNew2TemplatePart15637;
   InitNew2TemplatePart15638;
   InitNew2TemplatePart15639;
+end;
+
+procedure InitNew2TemplateGroup391;
+begin
   InitNew2TemplatePart15640;
   InitNew2TemplatePart15641;
   InitNew2TemplatePart15642;
@@ -735122,6 +736686,10 @@ begin
   InitNew2TemplatePart15677;
   InitNew2TemplatePart15678;
   InitNew2TemplatePart15679;
+end;
+
+procedure InitNew2TemplateGroup392;
+begin
   InitNew2TemplatePart15680;
   InitNew2TemplatePart15681;
   InitNew2TemplatePart15682;
@@ -735162,6 +736730,10 @@ begin
   InitNew2TemplatePart15717;
   InitNew2TemplatePart15718;
   InitNew2TemplatePart15719;
+end;
+
+procedure InitNew2TemplateGroup393;
+begin
   InitNew2TemplatePart15720;
   InitNew2TemplatePart15721;
   InitNew2TemplatePart15722;
@@ -735202,6 +736774,10 @@ begin
   InitNew2TemplatePart15757;
   InitNew2TemplatePart15758;
   InitNew2TemplatePart15759;
+end;
+
+procedure InitNew2TemplateGroup394;
+begin
   InitNew2TemplatePart15760;
   InitNew2TemplatePart15761;
   InitNew2TemplatePart15762;
@@ -735242,6 +736818,10 @@ begin
   InitNew2TemplatePart15797;
   InitNew2TemplatePart15798;
   InitNew2TemplatePart15799;
+end;
+
+procedure InitNew2TemplateGroup395;
+begin
   InitNew2TemplatePart15800;
   InitNew2TemplatePart15801;
   InitNew2TemplatePart15802;
@@ -735282,6 +736862,10 @@ begin
   InitNew2TemplatePart15837;
   InitNew2TemplatePart15838;
   InitNew2TemplatePart15839;
+end;
+
+procedure InitNew2TemplateGroup396;
+begin
   InitNew2TemplatePart15840;
   InitNew2TemplatePart15841;
   InitNew2TemplatePart15842;
@@ -735322,6 +736906,10 @@ begin
   InitNew2TemplatePart15877;
   InitNew2TemplatePart15878;
   InitNew2TemplatePart15879;
+end;
+
+procedure InitNew2TemplateGroup397;
+begin
   InitNew2TemplatePart15880;
   InitNew2TemplatePart15881;
   InitNew2TemplatePart15882;
@@ -735362,6 +736950,10 @@ begin
   InitNew2TemplatePart15917;
   InitNew2TemplatePart15918;
   InitNew2TemplatePart15919;
+end;
+
+procedure InitNew2TemplateGroup398;
+begin
   InitNew2TemplatePart15920;
   InitNew2TemplatePart15921;
   InitNew2TemplatePart15922;
@@ -735402,6 +736994,10 @@ begin
   InitNew2TemplatePart15957;
   InitNew2TemplatePart15958;
   InitNew2TemplatePart15959;
+end;
+
+procedure InitNew2TemplateGroup399;
+begin
   InitNew2TemplatePart15960;
   InitNew2TemplatePart15961;
   InitNew2TemplatePart15962;
@@ -735442,6 +737038,10 @@ begin
   InitNew2TemplatePart15997;
   InitNew2TemplatePart15998;
   InitNew2TemplatePart15999;
+end;
+
+procedure InitNew2TemplateGroup400;
+begin
   InitNew2TemplatePart16000;
   InitNew2TemplatePart16001;
   InitNew2TemplatePart16002;
@@ -735482,6 +737082,10 @@ begin
   InitNew2TemplatePart16037;
   InitNew2TemplatePart16038;
   InitNew2TemplatePart16039;
+end;
+
+procedure InitNew2TemplateGroup401;
+begin
   InitNew2TemplatePart16040;
   InitNew2TemplatePart16041;
   InitNew2TemplatePart16042;
@@ -735522,6 +737126,10 @@ begin
   InitNew2TemplatePart16077;
   InitNew2TemplatePart16078;
   InitNew2TemplatePart16079;
+end;
+
+procedure InitNew2TemplateGroup402;
+begin
   InitNew2TemplatePart16080;
   InitNew2TemplatePart16081;
   InitNew2TemplatePart16082;
@@ -735562,6 +737170,10 @@ begin
   InitNew2TemplatePart16117;
   InitNew2TemplatePart16118;
   InitNew2TemplatePart16119;
+end;
+
+procedure InitNew2TemplateGroup403;
+begin
   InitNew2TemplatePart16120;
   InitNew2TemplatePart16121;
   InitNew2TemplatePart16122;
@@ -735602,6 +737214,10 @@ begin
   InitNew2TemplatePart16157;
   InitNew2TemplatePart16158;
   InitNew2TemplatePart16159;
+end;
+
+procedure InitNew2TemplateGroup404;
+begin
   InitNew2TemplatePart16160;
   InitNew2TemplatePart16161;
   InitNew2TemplatePart16162;
@@ -735642,6 +737258,10 @@ begin
   InitNew2TemplatePart16197;
   InitNew2TemplatePart16198;
   InitNew2TemplatePart16199;
+end;
+
+procedure InitNew2TemplateGroup405;
+begin
   InitNew2TemplatePart16200;
   InitNew2TemplatePart16201;
   InitNew2TemplatePart16202;
@@ -735682,6 +737302,10 @@ begin
   InitNew2TemplatePart16237;
   InitNew2TemplatePart16238;
   InitNew2TemplatePart16239;
+end;
+
+procedure InitNew2TemplateGroup406;
+begin
   InitNew2TemplatePart16240;
   InitNew2TemplatePart16241;
   InitNew2TemplatePart16242;
@@ -735722,6 +737346,10 @@ begin
   InitNew2TemplatePart16277;
   InitNew2TemplatePart16278;
   InitNew2TemplatePart16279;
+end;
+
+procedure InitNew2TemplateGroup407;
+begin
   InitNew2TemplatePart16280;
   InitNew2TemplatePart16281;
   InitNew2TemplatePart16282;
@@ -735762,6 +737390,10 @@ begin
   InitNew2TemplatePart16317;
   InitNew2TemplatePart16318;
   InitNew2TemplatePart16319;
+end;
+
+procedure InitNew2TemplateGroup408;
+begin
   InitNew2TemplatePart16320;
   InitNew2TemplatePart16321;
   InitNew2TemplatePart16322;
@@ -735787,6 +737419,474 @@ begin
   InitNew2TemplatePart16342;
   InitNew2TemplatePart16343;
   InitNew2TemplatePart16344;
+end;
+
+procedure InitNew2TemplateGroup409;
+begin
+  InitNew2TemplateGroup0;
+  InitNew2TemplateGroup1;
+  InitNew2TemplateGroup2;
+  InitNew2TemplateGroup3;
+  InitNew2TemplateGroup4;
+  InitNew2TemplateGroup5;
+  InitNew2TemplateGroup6;
+  InitNew2TemplateGroup7;
+  InitNew2TemplateGroup8;
+  InitNew2TemplateGroup9;
+  InitNew2TemplateGroup10;
+  InitNew2TemplateGroup11;
+  InitNew2TemplateGroup12;
+  InitNew2TemplateGroup13;
+  InitNew2TemplateGroup14;
+  InitNew2TemplateGroup15;
+  InitNew2TemplateGroup16;
+  InitNew2TemplateGroup17;
+  InitNew2TemplateGroup18;
+  InitNew2TemplateGroup19;
+  InitNew2TemplateGroup20;
+  InitNew2TemplateGroup21;
+  InitNew2TemplateGroup22;
+  InitNew2TemplateGroup23;
+  InitNew2TemplateGroup24;
+  InitNew2TemplateGroup25;
+  InitNew2TemplateGroup26;
+  InitNew2TemplateGroup27;
+  InitNew2TemplateGroup28;
+  InitNew2TemplateGroup29;
+  InitNew2TemplateGroup30;
+  InitNew2TemplateGroup31;
+  InitNew2TemplateGroup32;
+  InitNew2TemplateGroup33;
+  InitNew2TemplateGroup34;
+  InitNew2TemplateGroup35;
+  InitNew2TemplateGroup36;
+  InitNew2TemplateGroup37;
+  InitNew2TemplateGroup38;
+  InitNew2TemplateGroup39;
+end;
+
+procedure InitNew2TemplateGroup410;
+begin
+  InitNew2TemplateGroup40;
+  InitNew2TemplateGroup41;
+  InitNew2TemplateGroup42;
+  InitNew2TemplateGroup43;
+  InitNew2TemplateGroup44;
+  InitNew2TemplateGroup45;
+  InitNew2TemplateGroup46;
+  InitNew2TemplateGroup47;
+  InitNew2TemplateGroup48;
+  InitNew2TemplateGroup49;
+  InitNew2TemplateGroup50;
+  InitNew2TemplateGroup51;
+  InitNew2TemplateGroup52;
+  InitNew2TemplateGroup53;
+  InitNew2TemplateGroup54;
+  InitNew2TemplateGroup55;
+  InitNew2TemplateGroup56;
+  InitNew2TemplateGroup57;
+  InitNew2TemplateGroup58;
+  InitNew2TemplateGroup59;
+  InitNew2TemplateGroup60;
+  InitNew2TemplateGroup61;
+  InitNew2TemplateGroup62;
+  InitNew2TemplateGroup63;
+  InitNew2TemplateGroup64;
+  InitNew2TemplateGroup65;
+  InitNew2TemplateGroup66;
+  InitNew2TemplateGroup67;
+  InitNew2TemplateGroup68;
+  InitNew2TemplateGroup69;
+  InitNew2TemplateGroup70;
+  InitNew2TemplateGroup71;
+  InitNew2TemplateGroup72;
+  InitNew2TemplateGroup73;
+  InitNew2TemplateGroup74;
+  InitNew2TemplateGroup75;
+  InitNew2TemplateGroup76;
+  InitNew2TemplateGroup77;
+  InitNew2TemplateGroup78;
+  InitNew2TemplateGroup79;
+end;
+
+procedure InitNew2TemplateGroup411;
+begin
+  InitNew2TemplateGroup80;
+  InitNew2TemplateGroup81;
+  InitNew2TemplateGroup82;
+  InitNew2TemplateGroup83;
+  InitNew2TemplateGroup84;
+  InitNew2TemplateGroup85;
+  InitNew2TemplateGroup86;
+  InitNew2TemplateGroup87;
+  InitNew2TemplateGroup88;
+  InitNew2TemplateGroup89;
+  InitNew2TemplateGroup90;
+  InitNew2TemplateGroup91;
+  InitNew2TemplateGroup92;
+  InitNew2TemplateGroup93;
+  InitNew2TemplateGroup94;
+  InitNew2TemplateGroup95;
+  InitNew2TemplateGroup96;
+  InitNew2TemplateGroup97;
+  InitNew2TemplateGroup98;
+  InitNew2TemplateGroup99;
+  InitNew2TemplateGroup100;
+  InitNew2TemplateGroup101;
+  InitNew2TemplateGroup102;
+  InitNew2TemplateGroup103;
+  InitNew2TemplateGroup104;
+  InitNew2TemplateGroup105;
+  InitNew2TemplateGroup106;
+  InitNew2TemplateGroup107;
+  InitNew2TemplateGroup108;
+  InitNew2TemplateGroup109;
+  InitNew2TemplateGroup110;
+  InitNew2TemplateGroup111;
+  InitNew2TemplateGroup112;
+  InitNew2TemplateGroup113;
+  InitNew2TemplateGroup114;
+  InitNew2TemplateGroup115;
+  InitNew2TemplateGroup116;
+  InitNew2TemplateGroup117;
+  InitNew2TemplateGroup118;
+  InitNew2TemplateGroup119;
+end;
+
+procedure InitNew2TemplateGroup412;
+begin
+  InitNew2TemplateGroup120;
+  InitNew2TemplateGroup121;
+  InitNew2TemplateGroup122;
+  InitNew2TemplateGroup123;
+  InitNew2TemplateGroup124;
+  InitNew2TemplateGroup125;
+  InitNew2TemplateGroup126;
+  InitNew2TemplateGroup127;
+  InitNew2TemplateGroup128;
+  InitNew2TemplateGroup129;
+  InitNew2TemplateGroup130;
+  InitNew2TemplateGroup131;
+  InitNew2TemplateGroup132;
+  InitNew2TemplateGroup133;
+  InitNew2TemplateGroup134;
+  InitNew2TemplateGroup135;
+  InitNew2TemplateGroup136;
+  InitNew2TemplateGroup137;
+  InitNew2TemplateGroup138;
+  InitNew2TemplateGroup139;
+  InitNew2TemplateGroup140;
+  InitNew2TemplateGroup141;
+  InitNew2TemplateGroup142;
+  InitNew2TemplateGroup143;
+  InitNew2TemplateGroup144;
+  InitNew2TemplateGroup145;
+  InitNew2TemplateGroup146;
+  InitNew2TemplateGroup147;
+  InitNew2TemplateGroup148;
+  InitNew2TemplateGroup149;
+  InitNew2TemplateGroup150;
+  InitNew2TemplateGroup151;
+  InitNew2TemplateGroup152;
+  InitNew2TemplateGroup153;
+  InitNew2TemplateGroup154;
+  InitNew2TemplateGroup155;
+  InitNew2TemplateGroup156;
+  InitNew2TemplateGroup157;
+  InitNew2TemplateGroup158;
+  InitNew2TemplateGroup159;
+end;
+
+procedure InitNew2TemplateGroup413;
+begin
+  InitNew2TemplateGroup160;
+  InitNew2TemplateGroup161;
+  InitNew2TemplateGroup162;
+  InitNew2TemplateGroup163;
+  InitNew2TemplateGroup164;
+  InitNew2TemplateGroup165;
+  InitNew2TemplateGroup166;
+  InitNew2TemplateGroup167;
+  InitNew2TemplateGroup168;
+  InitNew2TemplateGroup169;
+  InitNew2TemplateGroup170;
+  InitNew2TemplateGroup171;
+  InitNew2TemplateGroup172;
+  InitNew2TemplateGroup173;
+  InitNew2TemplateGroup174;
+  InitNew2TemplateGroup175;
+  InitNew2TemplateGroup176;
+  InitNew2TemplateGroup177;
+  InitNew2TemplateGroup178;
+  InitNew2TemplateGroup179;
+  InitNew2TemplateGroup180;
+  InitNew2TemplateGroup181;
+  InitNew2TemplateGroup182;
+  InitNew2TemplateGroup183;
+  InitNew2TemplateGroup184;
+  InitNew2TemplateGroup185;
+  InitNew2TemplateGroup186;
+  InitNew2TemplateGroup187;
+  InitNew2TemplateGroup188;
+  InitNew2TemplateGroup189;
+  InitNew2TemplateGroup190;
+  InitNew2TemplateGroup191;
+  InitNew2TemplateGroup192;
+  InitNew2TemplateGroup193;
+  InitNew2TemplateGroup194;
+  InitNew2TemplateGroup195;
+  InitNew2TemplateGroup196;
+  InitNew2TemplateGroup197;
+  InitNew2TemplateGroup198;
+  InitNew2TemplateGroup199;
+end;
+
+procedure InitNew2TemplateGroup414;
+begin
+  InitNew2TemplateGroup200;
+  InitNew2TemplateGroup201;
+  InitNew2TemplateGroup202;
+  InitNew2TemplateGroup203;
+  InitNew2TemplateGroup204;
+  InitNew2TemplateGroup205;
+  InitNew2TemplateGroup206;
+  InitNew2TemplateGroup207;
+  InitNew2TemplateGroup208;
+  InitNew2TemplateGroup209;
+  InitNew2TemplateGroup210;
+  InitNew2TemplateGroup211;
+  InitNew2TemplateGroup212;
+  InitNew2TemplateGroup213;
+  InitNew2TemplateGroup214;
+  InitNew2TemplateGroup215;
+  InitNew2TemplateGroup216;
+  InitNew2TemplateGroup217;
+  InitNew2TemplateGroup218;
+  InitNew2TemplateGroup219;
+  InitNew2TemplateGroup220;
+  InitNew2TemplateGroup221;
+  InitNew2TemplateGroup222;
+  InitNew2TemplateGroup223;
+  InitNew2TemplateGroup224;
+  InitNew2TemplateGroup225;
+  InitNew2TemplateGroup226;
+  InitNew2TemplateGroup227;
+  InitNew2TemplateGroup228;
+  InitNew2TemplateGroup229;
+  InitNew2TemplateGroup230;
+  InitNew2TemplateGroup231;
+  InitNew2TemplateGroup232;
+  InitNew2TemplateGroup233;
+  InitNew2TemplateGroup234;
+  InitNew2TemplateGroup235;
+  InitNew2TemplateGroup236;
+  InitNew2TemplateGroup237;
+  InitNew2TemplateGroup238;
+  InitNew2TemplateGroup239;
+end;
+
+procedure InitNew2TemplateGroup415;
+begin
+  InitNew2TemplateGroup240;
+  InitNew2TemplateGroup241;
+  InitNew2TemplateGroup242;
+  InitNew2TemplateGroup243;
+  InitNew2TemplateGroup244;
+  InitNew2TemplateGroup245;
+  InitNew2TemplateGroup246;
+  InitNew2TemplateGroup247;
+  InitNew2TemplateGroup248;
+  InitNew2TemplateGroup249;
+  InitNew2TemplateGroup250;
+  InitNew2TemplateGroup251;
+  InitNew2TemplateGroup252;
+  InitNew2TemplateGroup253;
+  InitNew2TemplateGroup254;
+  InitNew2TemplateGroup255;
+  InitNew2TemplateGroup256;
+  InitNew2TemplateGroup257;
+  InitNew2TemplateGroup258;
+  InitNew2TemplateGroup259;
+  InitNew2TemplateGroup260;
+  InitNew2TemplateGroup261;
+  InitNew2TemplateGroup262;
+  InitNew2TemplateGroup263;
+  InitNew2TemplateGroup264;
+  InitNew2TemplateGroup265;
+  InitNew2TemplateGroup266;
+  InitNew2TemplateGroup267;
+  InitNew2TemplateGroup268;
+  InitNew2TemplateGroup269;
+  InitNew2TemplateGroup270;
+  InitNew2TemplateGroup271;
+  InitNew2TemplateGroup272;
+  InitNew2TemplateGroup273;
+  InitNew2TemplateGroup274;
+  InitNew2TemplateGroup275;
+  InitNew2TemplateGroup276;
+  InitNew2TemplateGroup277;
+  InitNew2TemplateGroup278;
+  InitNew2TemplateGroup279;
+end;
+
+procedure InitNew2TemplateGroup416;
+begin
+  InitNew2TemplateGroup280;
+  InitNew2TemplateGroup281;
+  InitNew2TemplateGroup282;
+  InitNew2TemplateGroup283;
+  InitNew2TemplateGroup284;
+  InitNew2TemplateGroup285;
+  InitNew2TemplateGroup286;
+  InitNew2TemplateGroup287;
+  InitNew2TemplateGroup288;
+  InitNew2TemplateGroup289;
+  InitNew2TemplateGroup290;
+  InitNew2TemplateGroup291;
+  InitNew2TemplateGroup292;
+  InitNew2TemplateGroup293;
+  InitNew2TemplateGroup294;
+  InitNew2TemplateGroup295;
+  InitNew2TemplateGroup296;
+  InitNew2TemplateGroup297;
+  InitNew2TemplateGroup298;
+  InitNew2TemplateGroup299;
+  InitNew2TemplateGroup300;
+  InitNew2TemplateGroup301;
+  InitNew2TemplateGroup302;
+  InitNew2TemplateGroup303;
+  InitNew2TemplateGroup304;
+  InitNew2TemplateGroup305;
+  InitNew2TemplateGroup306;
+  InitNew2TemplateGroup307;
+  InitNew2TemplateGroup308;
+  InitNew2TemplateGroup309;
+  InitNew2TemplateGroup310;
+  InitNew2TemplateGroup311;
+  InitNew2TemplateGroup312;
+  InitNew2TemplateGroup313;
+  InitNew2TemplateGroup314;
+  InitNew2TemplateGroup315;
+  InitNew2TemplateGroup316;
+  InitNew2TemplateGroup317;
+  InitNew2TemplateGroup318;
+  InitNew2TemplateGroup319;
+end;
+
+procedure InitNew2TemplateGroup417;
+begin
+  InitNew2TemplateGroup320;
+  InitNew2TemplateGroup321;
+  InitNew2TemplateGroup322;
+  InitNew2TemplateGroup323;
+  InitNew2TemplateGroup324;
+  InitNew2TemplateGroup325;
+  InitNew2TemplateGroup326;
+  InitNew2TemplateGroup327;
+  InitNew2TemplateGroup328;
+  InitNew2TemplateGroup329;
+  InitNew2TemplateGroup330;
+  InitNew2TemplateGroup331;
+  InitNew2TemplateGroup332;
+  InitNew2TemplateGroup333;
+  InitNew2TemplateGroup334;
+  InitNew2TemplateGroup335;
+  InitNew2TemplateGroup336;
+  InitNew2TemplateGroup337;
+  InitNew2TemplateGroup338;
+  InitNew2TemplateGroup339;
+  InitNew2TemplateGroup340;
+  InitNew2TemplateGroup341;
+  InitNew2TemplateGroup342;
+  InitNew2TemplateGroup343;
+  InitNew2TemplateGroup344;
+  InitNew2TemplateGroup345;
+  InitNew2TemplateGroup346;
+  InitNew2TemplateGroup347;
+  InitNew2TemplateGroup348;
+  InitNew2TemplateGroup349;
+  InitNew2TemplateGroup350;
+  InitNew2TemplateGroup351;
+  InitNew2TemplateGroup352;
+  InitNew2TemplateGroup353;
+  InitNew2TemplateGroup354;
+  InitNew2TemplateGroup355;
+  InitNew2TemplateGroup356;
+  InitNew2TemplateGroup357;
+  InitNew2TemplateGroup358;
+  InitNew2TemplateGroup359;
+end;
+
+procedure InitNew2TemplateGroup418;
+begin
+  InitNew2TemplateGroup360;
+  InitNew2TemplateGroup361;
+  InitNew2TemplateGroup362;
+  InitNew2TemplateGroup363;
+  InitNew2TemplateGroup364;
+  InitNew2TemplateGroup365;
+  InitNew2TemplateGroup366;
+  InitNew2TemplateGroup367;
+  InitNew2TemplateGroup368;
+  InitNew2TemplateGroup369;
+  InitNew2TemplateGroup370;
+  InitNew2TemplateGroup371;
+  InitNew2TemplateGroup372;
+  InitNew2TemplateGroup373;
+  InitNew2TemplateGroup374;
+  InitNew2TemplateGroup375;
+  InitNew2TemplateGroup376;
+  InitNew2TemplateGroup377;
+  InitNew2TemplateGroup378;
+  InitNew2TemplateGroup379;
+  InitNew2TemplateGroup380;
+  InitNew2TemplateGroup381;
+  InitNew2TemplateGroup382;
+  InitNew2TemplateGroup383;
+  InitNew2TemplateGroup384;
+  InitNew2TemplateGroup385;
+  InitNew2TemplateGroup386;
+  InitNew2TemplateGroup387;
+  InitNew2TemplateGroup388;
+  InitNew2TemplateGroup389;
+  InitNew2TemplateGroup390;
+  InitNew2TemplateGroup391;
+  InitNew2TemplateGroup392;
+  InitNew2TemplateGroup393;
+  InitNew2TemplateGroup394;
+  InitNew2TemplateGroup395;
+  InitNew2TemplateGroup396;
+  InitNew2TemplateGroup397;
+  InitNew2TemplateGroup398;
+  InitNew2TemplateGroup399;
+end;
+
+procedure InitNew2TemplateGroup419;
+begin
+  InitNew2TemplateGroup400;
+  InitNew2TemplateGroup401;
+  InitNew2TemplateGroup402;
+  InitNew2TemplateGroup403;
+  InitNew2TemplateGroup404;
+  InitNew2TemplateGroup405;
+  InitNew2TemplateGroup406;
+  InitNew2TemplateGroup407;
+  InitNew2TemplateGroup408;
+end;
+
+function CreateNew2Template: TX3DRootNode;
+begin
+  InitNew2TemplateGroup409;
+  InitNew2TemplateGroup410;
+  InitNew2TemplateGroup411;
+  InitNew2TemplateGroup412;
+  InitNew2TemplateGroup413;
+  InitNew2TemplateGroup414;
+  InitNew2TemplateGroup415;
+  InitNew2TemplateGroup416;
+  InitNew2TemplateGroup417;
+  InitNew2TemplateGroup418;
+  InitNew2TemplateGroup419;
   Result := X3D0;
 end;
 

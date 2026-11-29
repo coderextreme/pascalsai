@@ -47965,7 +47965,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinSquint: TX3DRootNode;
+procedure InitJinSquintGroup0;
 begin
   InitJinSquintPart0;
   InitJinSquintPart1;
@@ -48007,6 +48007,10 @@ begin
   InitJinSquintPart37;
   InitJinSquintPart38;
   InitJinSquintPart39;
+end;
+
+procedure InitJinSquintGroup1;
+begin
   InitJinSquintPart40;
   InitJinSquintPart41;
   InitJinSquintPart42;
@@ -48047,6 +48051,10 @@ begin
   InitJinSquintPart77;
   InitJinSquintPart78;
   InitJinSquintPart79;
+end;
+
+procedure InitJinSquintGroup2;
+begin
   InitJinSquintPart80;
   InitJinSquintPart81;
   InitJinSquintPart82;
@@ -48087,6 +48095,10 @@ begin
   InitJinSquintPart117;
   InitJinSquintPart118;
   InitJinSquintPart119;
+end;
+
+procedure InitJinSquintGroup3;
+begin
   InitJinSquintPart120;
   InitJinSquintPart121;
   InitJinSquintPart122;
@@ -48127,6 +48139,10 @@ begin
   InitJinSquintPart157;
   InitJinSquintPart158;
   InitJinSquintPart159;
+end;
+
+procedure InitJinSquintGroup4;
+begin
   InitJinSquintPart160;
   InitJinSquintPart161;
   InitJinSquintPart162;
@@ -48167,6 +48183,10 @@ begin
   InitJinSquintPart197;
   InitJinSquintPart198;
   InitJinSquintPart199;
+end;
+
+procedure InitJinSquintGroup5;
+begin
   InitJinSquintPart200;
   InitJinSquintPart201;
   InitJinSquintPart202;
@@ -48207,6 +48227,10 @@ begin
   InitJinSquintPart237;
   InitJinSquintPart238;
   InitJinSquintPart239;
+end;
+
+procedure InitJinSquintGroup6;
+begin
   InitJinSquintPart240;
   InitJinSquintPart241;
   InitJinSquintPart242;
@@ -48247,6 +48271,10 @@ begin
   InitJinSquintPart277;
   InitJinSquintPart278;
   InitJinSquintPart279;
+end;
+
+procedure InitJinSquintGroup7;
+begin
   InitJinSquintPart280;
   InitJinSquintPart281;
   InitJinSquintPart282;
@@ -48287,6 +48315,10 @@ begin
   InitJinSquintPart317;
   InitJinSquintPart318;
   InitJinSquintPart319;
+end;
+
+procedure InitJinSquintGroup8;
+begin
   InitJinSquintPart320;
   InitJinSquintPart321;
   InitJinSquintPart322;
@@ -48327,6 +48359,10 @@ begin
   InitJinSquintPart357;
   InitJinSquintPart358;
   InitJinSquintPart359;
+end;
+
+procedure InitJinSquintGroup9;
+begin
   InitJinSquintPart360;
   InitJinSquintPart361;
   InitJinSquintPart362;
@@ -48367,6 +48403,10 @@ begin
   InitJinSquintPart397;
   InitJinSquintPart398;
   InitJinSquintPart399;
+end;
+
+procedure InitJinSquintGroup10;
+begin
   InitJinSquintPart400;
   InitJinSquintPart401;
   InitJinSquintPart402;
@@ -48407,6 +48447,10 @@ begin
   InitJinSquintPart437;
   InitJinSquintPart438;
   InitJinSquintPart439;
+end;
+
+procedure InitJinSquintGroup11;
+begin
   InitJinSquintPart440;
   InitJinSquintPart441;
   InitJinSquintPart442;
@@ -48447,6 +48491,10 @@ begin
   InitJinSquintPart477;
   InitJinSquintPart478;
   InitJinSquintPart479;
+end;
+
+procedure InitJinSquintGroup12;
+begin
   InitJinSquintPart480;
   InitJinSquintPart481;
   InitJinSquintPart482;
@@ -48487,6 +48535,10 @@ begin
   InitJinSquintPart517;
   InitJinSquintPart518;
   InitJinSquintPart519;
+end;
+
+procedure InitJinSquintGroup13;
+begin
   InitJinSquintPart520;
   InitJinSquintPart521;
   InitJinSquintPart522;
@@ -48527,6 +48579,10 @@ begin
   InitJinSquintPart557;
   InitJinSquintPart558;
   InitJinSquintPart559;
+end;
+
+procedure InitJinSquintGroup14;
+begin
   InitJinSquintPart560;
   InitJinSquintPart561;
   InitJinSquintPart562;
@@ -48567,6 +48623,10 @@ begin
   InitJinSquintPart597;
   InitJinSquintPart598;
   InitJinSquintPart599;
+end;
+
+procedure InitJinSquintGroup15;
+begin
   InitJinSquintPart600;
   InitJinSquintPart601;
   InitJinSquintPart602;
@@ -48607,6 +48667,10 @@ begin
   InitJinSquintPart637;
   InitJinSquintPart638;
   InitJinSquintPart639;
+end;
+
+procedure InitJinSquintGroup16;
+begin
   InitJinSquintPart640;
   InitJinSquintPart641;
   InitJinSquintPart642;
@@ -48647,6 +48711,10 @@ begin
   InitJinSquintPart677;
   InitJinSquintPart678;
   InitJinSquintPart679;
+end;
+
+procedure InitJinSquintGroup17;
+begin
   InitJinSquintPart680;
   InitJinSquintPart681;
   InitJinSquintPart682;
@@ -48687,6 +48755,10 @@ begin
   InitJinSquintPart717;
   InitJinSquintPart718;
   InitJinSquintPart719;
+end;
+
+procedure InitJinSquintGroup18;
+begin
   InitJinSquintPart720;
   InitJinSquintPart721;
   InitJinSquintPart722;
@@ -48727,6 +48799,10 @@ begin
   InitJinSquintPart757;
   InitJinSquintPart758;
   InitJinSquintPart759;
+end;
+
+procedure InitJinSquintGroup19;
+begin
   InitJinSquintPart760;
   InitJinSquintPart761;
   InitJinSquintPart762;
@@ -48767,6 +48843,10 @@ begin
   InitJinSquintPart797;
   InitJinSquintPart798;
   InitJinSquintPart799;
+end;
+
+procedure InitJinSquintGroup20;
+begin
   InitJinSquintPart800;
   InitJinSquintPart801;
   InitJinSquintPart802;
@@ -48807,6 +48887,10 @@ begin
   InitJinSquintPart837;
   InitJinSquintPart838;
   InitJinSquintPart839;
+end;
+
+procedure InitJinSquintGroup21;
+begin
   InitJinSquintPart840;
   InitJinSquintPart841;
   InitJinSquintPart842;
@@ -48847,6 +48931,10 @@ begin
   InitJinSquintPart877;
   InitJinSquintPart878;
   InitJinSquintPart879;
+end;
+
+procedure InitJinSquintGroup22;
+begin
   InitJinSquintPart880;
   InitJinSquintPart881;
   InitJinSquintPart882;
@@ -48887,6 +48975,10 @@ begin
   InitJinSquintPart917;
   InitJinSquintPart918;
   InitJinSquintPart919;
+end;
+
+procedure InitJinSquintGroup23;
+begin
   InitJinSquintPart920;
   InitJinSquintPart921;
   InitJinSquintPart922;
@@ -48927,6 +49019,10 @@ begin
   InitJinSquintPart957;
   InitJinSquintPart958;
   InitJinSquintPart959;
+end;
+
+procedure InitJinSquintGroup24;
+begin
   InitJinSquintPart960;
   InitJinSquintPart961;
   InitJinSquintPart962;
@@ -48967,6 +49063,10 @@ begin
   InitJinSquintPart997;
   InitJinSquintPart998;
   InitJinSquintPart999;
+end;
+
+procedure InitJinSquintGroup25;
+begin
   InitJinSquintPart1000;
   InitJinSquintPart1001;
   InitJinSquintPart1002;
@@ -49007,6 +49107,10 @@ begin
   InitJinSquintPart1037;
   InitJinSquintPart1038;
   InitJinSquintPart1039;
+end;
+
+procedure InitJinSquintGroup26;
+begin
   InitJinSquintPart1040;
   InitJinSquintPart1041;
   InitJinSquintPart1042;
@@ -49047,9 +49151,45 @@ begin
   InitJinSquintPart1077;
   InitJinSquintPart1078;
   InitJinSquintPart1079;
+end;
+
+procedure InitJinSquintGroup27;
+begin
   InitJinSquintPart1080;
   InitJinSquintPart1081;
   InitJinSquintPart1082;
+end;
+
+function CreateJinSquint: TX3DRootNode;
+begin
+  InitJinSquintGroup0;
+  InitJinSquintGroup1;
+  InitJinSquintGroup2;
+  InitJinSquintGroup3;
+  InitJinSquintGroup4;
+  InitJinSquintGroup5;
+  InitJinSquintGroup6;
+  InitJinSquintGroup7;
+  InitJinSquintGroup8;
+  InitJinSquintGroup9;
+  InitJinSquintGroup10;
+  InitJinSquintGroup11;
+  InitJinSquintGroup12;
+  InitJinSquintGroup13;
+  InitJinSquintGroup14;
+  InitJinSquintGroup15;
+  InitJinSquintGroup16;
+  InitJinSquintGroup17;
+  InitJinSquintGroup18;
+  InitJinSquintGroup19;
+  InitJinSquintGroup20;
+  InitJinSquintGroup21;
+  InitJinSquintGroup22;
+  InitJinSquintGroup23;
+  InitJinSquintGroup24;
+  InitJinSquintGroup25;
+  InitJinSquintGroup26;
+  InitJinSquintGroup27;
   Result := X3D0;
 end;
 

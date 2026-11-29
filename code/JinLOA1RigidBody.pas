@@ -20577,7 +20577,7 @@ Group27.AddRoute(RigidBody252.FdOrientation.EventOut, HAnimJoint201.FdRotation.E
 X3D0.AddChildren([Group27]);
 end;
 
-function CreateJinLOA1RigidBody: TX3DRootNode;
+procedure InitJinLOA1RigidBodyGroup0;
 begin
   InitJinLOA1RigidBodyPart0;
   InitJinLOA1RigidBodyPart1;
@@ -20619,6 +20619,10 @@ begin
   InitJinLOA1RigidBodyPart37;
   InitJinLOA1RigidBodyPart38;
   InitJinLOA1RigidBodyPart39;
+end;
+
+procedure InitJinLOA1RigidBodyGroup1;
+begin
   InitJinLOA1RigidBodyPart40;
   InitJinLOA1RigidBodyPart41;
   InitJinLOA1RigidBodyPart42;
@@ -20659,6 +20663,10 @@ begin
   InitJinLOA1RigidBodyPart77;
   InitJinLOA1RigidBodyPart78;
   InitJinLOA1RigidBodyPart79;
+end;
+
+procedure InitJinLOA1RigidBodyGroup2;
+begin
   InitJinLOA1RigidBodyPart80;
   InitJinLOA1RigidBodyPart81;
   InitJinLOA1RigidBodyPart82;
@@ -20699,6 +20707,10 @@ begin
   InitJinLOA1RigidBodyPart117;
   InitJinLOA1RigidBodyPart118;
   InitJinLOA1RigidBodyPart119;
+end;
+
+procedure InitJinLOA1RigidBodyGroup3;
+begin
   InitJinLOA1RigidBodyPart120;
   InitJinLOA1RigidBodyPart121;
   InitJinLOA1RigidBodyPart122;
@@ -20739,6 +20751,10 @@ begin
   InitJinLOA1RigidBodyPart157;
   InitJinLOA1RigidBodyPart158;
   InitJinLOA1RigidBodyPart159;
+end;
+
+procedure InitJinLOA1RigidBodyGroup4;
+begin
   InitJinLOA1RigidBodyPart160;
   InitJinLOA1RigidBodyPart161;
   InitJinLOA1RigidBodyPart162;
@@ -20779,6 +20795,10 @@ begin
   InitJinLOA1RigidBodyPart197;
   InitJinLOA1RigidBodyPart198;
   InitJinLOA1RigidBodyPart199;
+end;
+
+procedure InitJinLOA1RigidBodyGroup5;
+begin
   InitJinLOA1RigidBodyPart200;
   InitJinLOA1RigidBodyPart201;
   InitJinLOA1RigidBodyPart202;
@@ -20819,6 +20839,10 @@ begin
   InitJinLOA1RigidBodyPart237;
   InitJinLOA1RigidBodyPart238;
   InitJinLOA1RigidBodyPart239;
+end;
+
+procedure InitJinLOA1RigidBodyGroup6;
+begin
   InitJinLOA1RigidBodyPart240;
   InitJinLOA1RigidBodyPart241;
   InitJinLOA1RigidBodyPart242;
@@ -20859,6 +20883,10 @@ begin
   InitJinLOA1RigidBodyPart277;
   InitJinLOA1RigidBodyPart278;
   InitJinLOA1RigidBodyPart279;
+end;
+
+procedure InitJinLOA1RigidBodyGroup7;
+begin
   InitJinLOA1RigidBodyPart280;
   InitJinLOA1RigidBodyPart281;
   InitJinLOA1RigidBodyPart282;
@@ -20899,6 +20927,10 @@ begin
   InitJinLOA1RigidBodyPart317;
   InitJinLOA1RigidBodyPart318;
   InitJinLOA1RigidBodyPart319;
+end;
+
+procedure InitJinLOA1RigidBodyGroup8;
+begin
   InitJinLOA1RigidBodyPart320;
   InitJinLOA1RigidBodyPart321;
   InitJinLOA1RigidBodyPart322;
@@ -20939,6 +20971,10 @@ begin
   InitJinLOA1RigidBodyPart357;
   InitJinLOA1RigidBodyPart358;
   InitJinLOA1RigidBodyPart359;
+end;
+
+procedure InitJinLOA1RigidBodyGroup9;
+begin
   InitJinLOA1RigidBodyPart360;
   InitJinLOA1RigidBodyPart361;
   InitJinLOA1RigidBodyPart362;
@@ -20979,6 +21015,10 @@ begin
   InitJinLOA1RigidBodyPart397;
   InitJinLOA1RigidBodyPart398;
   InitJinLOA1RigidBodyPart399;
+end;
+
+procedure InitJinLOA1RigidBodyGroup10;
+begin
   InitJinLOA1RigidBodyPart400;
   InitJinLOA1RigidBodyPart401;
   InitJinLOA1RigidBodyPart402;
@@ -21019,6 +21059,10 @@ begin
   InitJinLOA1RigidBodyPart437;
   InitJinLOA1RigidBodyPart438;
   InitJinLOA1RigidBodyPart439;
+end;
+
+procedure InitJinLOA1RigidBodyGroup11;
+begin
   InitJinLOA1RigidBodyPart440;
   InitJinLOA1RigidBodyPart441;
   InitJinLOA1RigidBodyPart442;
@@ -21039,6 +21083,22 @@ begin
   InitJinLOA1RigidBodyPart457;
   InitJinLOA1RigidBodyPart458;
   InitJinLOA1RigidBodyPart459;
+end;
+
+function CreateJinLOA1RigidBody: TX3DRootNode;
+begin
+  InitJinLOA1RigidBodyGroup0;
+  InitJinLOA1RigidBodyGroup1;
+  InitJinLOA1RigidBodyGroup2;
+  InitJinLOA1RigidBodyGroup3;
+  InitJinLOA1RigidBodyGroup4;
+  InitJinLOA1RigidBodyGroup5;
+  InitJinLOA1RigidBodyGroup6;
+  InitJinLOA1RigidBodyGroup7;
+  InitJinLOA1RigidBodyGroup8;
+  InitJinLOA1RigidBodyGroup9;
+  InitJinLOA1RigidBodyGroup10;
+  InitJinLOA1RigidBodyGroup11;
   Result := X3D0;
 end;
 

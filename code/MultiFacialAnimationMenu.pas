@@ -62602,14 +62602,8 @@ Group9.FdChildren.Add(ProtoInstance3398.Instantiate);
 X3D0.AddChildren([Group9]);
 end;
 
-function CreateMultiFacialAnimationMenu: TX3DRootNode;
-var
-  Binder: TMultiFacialAnimationMenuScriptBinder;
-  _i: Integer;
+procedure InitMultiFacialAnimationMenuGroup0;
 begin
-  for _i := 0 to High(CompiledScript3011List) do
-    FreeAndNil(CompiledScript3011List[_i]);
-  SetLength(CompiledScript3011List, 0);
   InitMultiFacialAnimationMenuPart0;
   InitMultiFacialAnimationMenuPart1;
   InitMultiFacialAnimationMenuPart2;
@@ -62650,6 +62644,10 @@ begin
   InitMultiFacialAnimationMenuPart37;
   InitMultiFacialAnimationMenuPart38;
   InitMultiFacialAnimationMenuPart39;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup1;
+begin
   InitMultiFacialAnimationMenuPart40;
   InitMultiFacialAnimationMenuPart41;
   InitMultiFacialAnimationMenuPart42;
@@ -62690,6 +62688,10 @@ begin
   InitMultiFacialAnimationMenuPart77;
   InitMultiFacialAnimationMenuPart78;
   InitMultiFacialAnimationMenuPart79;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup2;
+begin
   InitMultiFacialAnimationMenuPart80;
   InitMultiFacialAnimationMenuPart81;
   InitMultiFacialAnimationMenuPart82;
@@ -62730,6 +62732,10 @@ begin
   InitMultiFacialAnimationMenuPart117;
   InitMultiFacialAnimationMenuPart118;
   InitMultiFacialAnimationMenuPart119;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup3;
+begin
   InitMultiFacialAnimationMenuPart120;
   InitMultiFacialAnimationMenuPart121;
   InitMultiFacialAnimationMenuPart122;
@@ -62770,6 +62776,10 @@ begin
   InitMultiFacialAnimationMenuPart157;
   InitMultiFacialAnimationMenuPart158;
   InitMultiFacialAnimationMenuPart159;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup4;
+begin
   InitMultiFacialAnimationMenuPart160;
   InitMultiFacialAnimationMenuPart161;
   InitMultiFacialAnimationMenuPart162;
@@ -62810,6 +62820,10 @@ begin
   InitMultiFacialAnimationMenuPart197;
   InitMultiFacialAnimationMenuPart198;
   InitMultiFacialAnimationMenuPart199;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup5;
+begin
   InitMultiFacialAnimationMenuPart200;
   InitMultiFacialAnimationMenuPart201;
   InitMultiFacialAnimationMenuPart202;
@@ -62850,6 +62864,10 @@ begin
   InitMultiFacialAnimationMenuPart237;
   InitMultiFacialAnimationMenuPart238;
   InitMultiFacialAnimationMenuPart239;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup6;
+begin
   InitMultiFacialAnimationMenuPart240;
   InitMultiFacialAnimationMenuPart241;
   InitMultiFacialAnimationMenuPart242;
@@ -62890,6 +62908,10 @@ begin
   InitMultiFacialAnimationMenuPart277;
   InitMultiFacialAnimationMenuPart278;
   InitMultiFacialAnimationMenuPart279;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup7;
+begin
   InitMultiFacialAnimationMenuPart280;
   InitMultiFacialAnimationMenuPart281;
   InitMultiFacialAnimationMenuPart282;
@@ -62930,6 +62952,10 @@ begin
   InitMultiFacialAnimationMenuPart317;
   InitMultiFacialAnimationMenuPart318;
   InitMultiFacialAnimationMenuPart319;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup8;
+begin
   InitMultiFacialAnimationMenuPart320;
   InitMultiFacialAnimationMenuPart321;
   InitMultiFacialAnimationMenuPart322;
@@ -62970,6 +62996,10 @@ begin
   InitMultiFacialAnimationMenuPart357;
   InitMultiFacialAnimationMenuPart358;
   InitMultiFacialAnimationMenuPart359;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup9;
+begin
   InitMultiFacialAnimationMenuPart360;
   InitMultiFacialAnimationMenuPart361;
   InitMultiFacialAnimationMenuPart362;
@@ -63010,6 +63040,10 @@ begin
   InitMultiFacialAnimationMenuPart397;
   InitMultiFacialAnimationMenuPart398;
   InitMultiFacialAnimationMenuPart399;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup10;
+begin
   InitMultiFacialAnimationMenuPart400;
   InitMultiFacialAnimationMenuPart401;
   InitMultiFacialAnimationMenuPart402;
@@ -63050,6 +63084,10 @@ begin
   InitMultiFacialAnimationMenuPart437;
   InitMultiFacialAnimationMenuPart438;
   InitMultiFacialAnimationMenuPart439;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup11;
+begin
   InitMultiFacialAnimationMenuPart440;
   InitMultiFacialAnimationMenuPart441;
   InitMultiFacialAnimationMenuPart442;
@@ -63090,6 +63128,10 @@ begin
   InitMultiFacialAnimationMenuPart477;
   InitMultiFacialAnimationMenuPart478;
   InitMultiFacialAnimationMenuPart479;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup12;
+begin
   InitMultiFacialAnimationMenuPart480;
   InitMultiFacialAnimationMenuPart481;
   InitMultiFacialAnimationMenuPart482;
@@ -63130,6 +63172,10 @@ begin
   InitMultiFacialAnimationMenuPart517;
   InitMultiFacialAnimationMenuPart518;
   InitMultiFacialAnimationMenuPart519;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup13;
+begin
   InitMultiFacialAnimationMenuPart520;
   InitMultiFacialAnimationMenuPart521;
   InitMultiFacialAnimationMenuPart522;
@@ -63170,6 +63216,10 @@ begin
   InitMultiFacialAnimationMenuPart557;
   InitMultiFacialAnimationMenuPart558;
   InitMultiFacialAnimationMenuPart559;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup14;
+begin
   InitMultiFacialAnimationMenuPart560;
   InitMultiFacialAnimationMenuPart561;
   InitMultiFacialAnimationMenuPart562;
@@ -63210,6 +63260,10 @@ begin
   InitMultiFacialAnimationMenuPart597;
   InitMultiFacialAnimationMenuPart598;
   InitMultiFacialAnimationMenuPart599;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup15;
+begin
   InitMultiFacialAnimationMenuPart600;
   InitMultiFacialAnimationMenuPart601;
   InitMultiFacialAnimationMenuPart602;
@@ -63250,6 +63304,10 @@ begin
   InitMultiFacialAnimationMenuPart637;
   InitMultiFacialAnimationMenuPart638;
   InitMultiFacialAnimationMenuPart639;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup16;
+begin
   InitMultiFacialAnimationMenuPart640;
   InitMultiFacialAnimationMenuPart641;
   InitMultiFacialAnimationMenuPart642;
@@ -63290,6 +63348,10 @@ begin
   InitMultiFacialAnimationMenuPart677;
   InitMultiFacialAnimationMenuPart678;
   InitMultiFacialAnimationMenuPart679;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup17;
+begin
   InitMultiFacialAnimationMenuPart680;
   InitMultiFacialAnimationMenuPart681;
   InitMultiFacialAnimationMenuPart682;
@@ -63330,6 +63392,10 @@ begin
   InitMultiFacialAnimationMenuPart717;
   InitMultiFacialAnimationMenuPart718;
   InitMultiFacialAnimationMenuPart719;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup18;
+begin
   InitMultiFacialAnimationMenuPart720;
   InitMultiFacialAnimationMenuPart721;
   InitMultiFacialAnimationMenuPart722;
@@ -63370,6 +63436,10 @@ begin
   InitMultiFacialAnimationMenuPart757;
   InitMultiFacialAnimationMenuPart758;
   InitMultiFacialAnimationMenuPart759;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup19;
+begin
   InitMultiFacialAnimationMenuPart760;
   InitMultiFacialAnimationMenuPart761;
   InitMultiFacialAnimationMenuPart762;
@@ -63410,6 +63480,10 @@ begin
   InitMultiFacialAnimationMenuPart797;
   InitMultiFacialAnimationMenuPart798;
   InitMultiFacialAnimationMenuPart799;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup20;
+begin
   InitMultiFacialAnimationMenuPart800;
   InitMultiFacialAnimationMenuPart801;
   InitMultiFacialAnimationMenuPart802;
@@ -63450,6 +63524,10 @@ begin
   InitMultiFacialAnimationMenuPart837;
   InitMultiFacialAnimationMenuPart838;
   InitMultiFacialAnimationMenuPart839;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup21;
+begin
   InitMultiFacialAnimationMenuPart840;
   InitMultiFacialAnimationMenuPart841;
   InitMultiFacialAnimationMenuPart842;
@@ -63490,6 +63568,10 @@ begin
   InitMultiFacialAnimationMenuPart877;
   InitMultiFacialAnimationMenuPart878;
   InitMultiFacialAnimationMenuPart879;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup22;
+begin
   InitMultiFacialAnimationMenuPart880;
   InitMultiFacialAnimationMenuPart881;
   InitMultiFacialAnimationMenuPart882;
@@ -63530,6 +63612,10 @@ begin
   InitMultiFacialAnimationMenuPart917;
   InitMultiFacialAnimationMenuPart918;
   InitMultiFacialAnimationMenuPart919;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup23;
+begin
   InitMultiFacialAnimationMenuPart920;
   InitMultiFacialAnimationMenuPart921;
   InitMultiFacialAnimationMenuPart922;
@@ -63570,6 +63656,10 @@ begin
   InitMultiFacialAnimationMenuPart957;
   InitMultiFacialAnimationMenuPart958;
   InitMultiFacialAnimationMenuPart959;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup24;
+begin
   InitMultiFacialAnimationMenuPart960;
   InitMultiFacialAnimationMenuPart961;
   InitMultiFacialAnimationMenuPart962;
@@ -63610,6 +63700,10 @@ begin
   InitMultiFacialAnimationMenuPart997;
   InitMultiFacialAnimationMenuPart998;
   InitMultiFacialAnimationMenuPart999;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup25;
+begin
   InitMultiFacialAnimationMenuPart1000;
   InitMultiFacialAnimationMenuPart1001;
   InitMultiFacialAnimationMenuPart1002;
@@ -63650,6 +63744,10 @@ begin
   InitMultiFacialAnimationMenuPart1037;
   InitMultiFacialAnimationMenuPart1038;
   InitMultiFacialAnimationMenuPart1039;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup26;
+begin
   InitMultiFacialAnimationMenuPart1040;
   InitMultiFacialAnimationMenuPart1041;
   InitMultiFacialAnimationMenuPart1042;
@@ -63690,6 +63788,10 @@ begin
   InitMultiFacialAnimationMenuPart1077;
   InitMultiFacialAnimationMenuPart1078;
   InitMultiFacialAnimationMenuPart1079;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup27;
+begin
   InitMultiFacialAnimationMenuPart1080;
   InitMultiFacialAnimationMenuPart1081;
   InitMultiFacialAnimationMenuPart1082;
@@ -63730,6 +63832,10 @@ begin
   InitMultiFacialAnimationMenuPart1117;
   InitMultiFacialAnimationMenuPart1118;
   InitMultiFacialAnimationMenuPart1119;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup28;
+begin
   InitMultiFacialAnimationMenuPart1120;
   InitMultiFacialAnimationMenuPart1121;
   InitMultiFacialAnimationMenuPart1122;
@@ -63770,6 +63876,10 @@ begin
   InitMultiFacialAnimationMenuPart1157;
   InitMultiFacialAnimationMenuPart1158;
   InitMultiFacialAnimationMenuPart1159;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup29;
+begin
   InitMultiFacialAnimationMenuPart1160;
   InitMultiFacialAnimationMenuPart1161;
   InitMultiFacialAnimationMenuPart1162;
@@ -63810,6 +63920,10 @@ begin
   InitMultiFacialAnimationMenuPart1197;
   InitMultiFacialAnimationMenuPart1198;
   InitMultiFacialAnimationMenuPart1199;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup30;
+begin
   InitMultiFacialAnimationMenuPart1200;
   InitMultiFacialAnimationMenuPart1201;
   InitMultiFacialAnimationMenuPart1202;
@@ -63850,6 +63964,10 @@ begin
   InitMultiFacialAnimationMenuPart1237;
   InitMultiFacialAnimationMenuPart1238;
   InitMultiFacialAnimationMenuPart1239;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup31;
+begin
   InitMultiFacialAnimationMenuPart1240;
   InitMultiFacialAnimationMenuPart1241;
   InitMultiFacialAnimationMenuPart1242;
@@ -63890,6 +64008,10 @@ begin
   InitMultiFacialAnimationMenuPart1277;
   InitMultiFacialAnimationMenuPart1278;
   InitMultiFacialAnimationMenuPart1279;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup32;
+begin
   InitMultiFacialAnimationMenuPart1280;
   InitMultiFacialAnimationMenuPart1281;
   InitMultiFacialAnimationMenuPart1282;
@@ -63930,6 +64052,10 @@ begin
   InitMultiFacialAnimationMenuPart1317;
   InitMultiFacialAnimationMenuPart1318;
   InitMultiFacialAnimationMenuPart1319;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup33;
+begin
   InitMultiFacialAnimationMenuPart1320;
   InitMultiFacialAnimationMenuPart1321;
   InitMultiFacialAnimationMenuPart1322;
@@ -63970,6 +64096,10 @@ begin
   InitMultiFacialAnimationMenuPart1357;
   InitMultiFacialAnimationMenuPart1358;
   InitMultiFacialAnimationMenuPart1359;
+end;
+
+procedure InitMultiFacialAnimationMenuGroup34;
+begin
   InitMultiFacialAnimationMenuPart1360;
   InitMultiFacialAnimationMenuPart1361;
   InitMultiFacialAnimationMenuPart1362;
@@ -63988,6 +64118,51 @@ begin
   InitMultiFacialAnimationMenuPart1375;
   InitMultiFacialAnimationMenuPart1376;
   InitMultiFacialAnimationMenuPart1377;
+end;
+
+function CreateMultiFacialAnimationMenu: TX3DRootNode;
+var
+  Binder: TMultiFacialAnimationMenuScriptBinder;
+  _i: Integer;
+begin
+  for _i := 0 to High(CompiledScript3011List) do
+    FreeAndNil(CompiledScript3011List[_i]);
+  SetLength(CompiledScript3011List, 0);
+  InitMultiFacialAnimationMenuGroup0;
+  InitMultiFacialAnimationMenuGroup1;
+  InitMultiFacialAnimationMenuGroup2;
+  InitMultiFacialAnimationMenuGroup3;
+  InitMultiFacialAnimationMenuGroup4;
+  InitMultiFacialAnimationMenuGroup5;
+  InitMultiFacialAnimationMenuGroup6;
+  InitMultiFacialAnimationMenuGroup7;
+  InitMultiFacialAnimationMenuGroup8;
+  InitMultiFacialAnimationMenuGroup9;
+  InitMultiFacialAnimationMenuGroup10;
+  InitMultiFacialAnimationMenuGroup11;
+  InitMultiFacialAnimationMenuGroup12;
+  InitMultiFacialAnimationMenuGroup13;
+  InitMultiFacialAnimationMenuGroup14;
+  InitMultiFacialAnimationMenuGroup15;
+  InitMultiFacialAnimationMenuGroup16;
+  InitMultiFacialAnimationMenuGroup17;
+  InitMultiFacialAnimationMenuGroup18;
+  InitMultiFacialAnimationMenuGroup19;
+  InitMultiFacialAnimationMenuGroup20;
+  InitMultiFacialAnimationMenuGroup21;
+  InitMultiFacialAnimationMenuGroup22;
+  InitMultiFacialAnimationMenuGroup23;
+  InitMultiFacialAnimationMenuGroup24;
+  InitMultiFacialAnimationMenuGroup25;
+  InitMultiFacialAnimationMenuGroup26;
+  InitMultiFacialAnimationMenuGroup27;
+  InitMultiFacialAnimationMenuGroup28;
+  InitMultiFacialAnimationMenuGroup29;
+  InitMultiFacialAnimationMenuGroup30;
+  InitMultiFacialAnimationMenuGroup31;
+  InitMultiFacialAnimationMenuGroup32;
+  InitMultiFacialAnimationMenuGroup33;
+  InitMultiFacialAnimationMenuGroup34;
   Binder := TMultiFacialAnimationMenuScriptBinder.Create;
   try
     X3D0.EnumerateNodes(TScriptNode, {$ifdef FPC}@{$endif}Binder.BindNode, False);

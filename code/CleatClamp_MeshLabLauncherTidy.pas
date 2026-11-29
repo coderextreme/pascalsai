@@ -14459,7 +14459,7 @@ Group7.FdChildren.Add(Shape9);
 X3D0.AddChildren([Group7]);
 end;
 
-function CreateCleatClamp_MeshLabLauncherTidy: TX3DRootNode;
+procedure InitCleatClamp_MeshLabLauncherTidyGroup0;
 begin
   InitCleatClamp_MeshLabLauncherTidyPart0;
   InitCleatClamp_MeshLabLauncherTidyPart1;
@@ -14501,6 +14501,10 @@ begin
   InitCleatClamp_MeshLabLauncherTidyPart37;
   InitCleatClamp_MeshLabLauncherTidyPart38;
   InitCleatClamp_MeshLabLauncherTidyPart39;
+end;
+
+procedure InitCleatClamp_MeshLabLauncherTidyGroup1;
+begin
   InitCleatClamp_MeshLabLauncherTidyPart40;
   InitCleatClamp_MeshLabLauncherTidyPart41;
   InitCleatClamp_MeshLabLauncherTidyPart42;
@@ -14541,6 +14545,10 @@ begin
   InitCleatClamp_MeshLabLauncherTidyPart77;
   InitCleatClamp_MeshLabLauncherTidyPart78;
   InitCleatClamp_MeshLabLauncherTidyPart79;
+end;
+
+procedure InitCleatClamp_MeshLabLauncherTidyGroup2;
+begin
   InitCleatClamp_MeshLabLauncherTidyPart80;
   InitCleatClamp_MeshLabLauncherTidyPart81;
   InitCleatClamp_MeshLabLauncherTidyPart82;
@@ -14581,6 +14589,10 @@ begin
   InitCleatClamp_MeshLabLauncherTidyPart117;
   InitCleatClamp_MeshLabLauncherTidyPart118;
   InitCleatClamp_MeshLabLauncherTidyPart119;
+end;
+
+procedure InitCleatClamp_MeshLabLauncherTidyGroup3;
+begin
   InitCleatClamp_MeshLabLauncherTidyPart120;
   InitCleatClamp_MeshLabLauncherTidyPart121;
   InitCleatClamp_MeshLabLauncherTidyPart122;
@@ -14621,6 +14633,10 @@ begin
   InitCleatClamp_MeshLabLauncherTidyPart157;
   InitCleatClamp_MeshLabLauncherTidyPart158;
   InitCleatClamp_MeshLabLauncherTidyPart159;
+end;
+
+procedure InitCleatClamp_MeshLabLauncherTidyGroup4;
+begin
   InitCleatClamp_MeshLabLauncherTidyPart160;
   InitCleatClamp_MeshLabLauncherTidyPart161;
   InitCleatClamp_MeshLabLauncherTidyPart162;
@@ -14661,6 +14677,10 @@ begin
   InitCleatClamp_MeshLabLauncherTidyPart197;
   InitCleatClamp_MeshLabLauncherTidyPart198;
   InitCleatClamp_MeshLabLauncherTidyPart199;
+end;
+
+procedure InitCleatClamp_MeshLabLauncherTidyGroup5;
+begin
   InitCleatClamp_MeshLabLauncherTidyPart200;
   InitCleatClamp_MeshLabLauncherTidyPart201;
   InitCleatClamp_MeshLabLauncherTidyPart202;
@@ -14701,6 +14721,10 @@ begin
   InitCleatClamp_MeshLabLauncherTidyPart237;
   InitCleatClamp_MeshLabLauncherTidyPart238;
   InitCleatClamp_MeshLabLauncherTidyPart239;
+end;
+
+procedure InitCleatClamp_MeshLabLauncherTidyGroup6;
+begin
   InitCleatClamp_MeshLabLauncherTidyPart240;
   InitCleatClamp_MeshLabLauncherTidyPart241;
   InitCleatClamp_MeshLabLauncherTidyPart242;
@@ -14741,6 +14765,10 @@ begin
   InitCleatClamp_MeshLabLauncherTidyPart277;
   InitCleatClamp_MeshLabLauncherTidyPart278;
   InitCleatClamp_MeshLabLauncherTidyPart279;
+end;
+
+procedure InitCleatClamp_MeshLabLauncherTidyGroup7;
+begin
   InitCleatClamp_MeshLabLauncherTidyPart280;
   InitCleatClamp_MeshLabLauncherTidyPart281;
   InitCleatClamp_MeshLabLauncherTidyPart282;
@@ -14781,6 +14809,10 @@ begin
   InitCleatClamp_MeshLabLauncherTidyPart317;
   InitCleatClamp_MeshLabLauncherTidyPart318;
   InitCleatClamp_MeshLabLauncherTidyPart319;
+end;
+
+procedure InitCleatClamp_MeshLabLauncherTidyGroup8;
+begin
   InitCleatClamp_MeshLabLauncherTidyPart320;
   InitCleatClamp_MeshLabLauncherTidyPart321;
   InitCleatClamp_MeshLabLauncherTidyPart322;
@@ -14790,6 +14822,19 @@ begin
   InitCleatClamp_MeshLabLauncherTidyPart326;
   InitCleatClamp_MeshLabLauncherTidyPart327;
   InitCleatClamp_MeshLabLauncherTidyPart328;
+end;
+
+function CreateCleatClamp_MeshLabLauncherTidy: TX3DRootNode;
+begin
+  InitCleatClamp_MeshLabLauncherTidyGroup0;
+  InitCleatClamp_MeshLabLauncherTidyGroup1;
+  InitCleatClamp_MeshLabLauncherTidyGroup2;
+  InitCleatClamp_MeshLabLauncherTidyGroup3;
+  InitCleatClamp_MeshLabLauncherTidyGroup4;
+  InitCleatClamp_MeshLabLauncherTidyGroup5;
+  InitCleatClamp_MeshLabLauncherTidyGroup6;
+  InitCleatClamp_MeshLabLauncherTidyGroup7;
+  InitCleatClamp_MeshLabLauncherTidyGroup8;
   Result := X3D0;
 end;
 

@@ -10853,7 +10853,7 @@ Group11.FdChildren.Add(HAnimHumanoid43);
 X3D0.AddChildren([Group11]);
 end;
 
-function CreateJohnJoint20: TX3DRootNode;
+procedure InitJohnJoint20Group0;
 begin
   InitJohnJoint20Part0;
   InitJohnJoint20Part1;
@@ -10895,6 +10895,10 @@ begin
   InitJohnJoint20Part37;
   InitJohnJoint20Part38;
   InitJohnJoint20Part39;
+end;
+
+procedure InitJohnJoint20Group1;
+begin
   InitJohnJoint20Part40;
   InitJohnJoint20Part41;
   InitJohnJoint20Part42;
@@ -10935,6 +10939,10 @@ begin
   InitJohnJoint20Part77;
   InitJohnJoint20Part78;
   InitJohnJoint20Part79;
+end;
+
+procedure InitJohnJoint20Group2;
+begin
   InitJohnJoint20Part80;
   InitJohnJoint20Part81;
   InitJohnJoint20Part82;
@@ -10975,6 +10983,10 @@ begin
   InitJohnJoint20Part117;
   InitJohnJoint20Part118;
   InitJohnJoint20Part119;
+end;
+
+procedure InitJohnJoint20Group3;
+begin
   InitJohnJoint20Part120;
   InitJohnJoint20Part121;
   InitJohnJoint20Part122;
@@ -11015,6 +11027,10 @@ begin
   InitJohnJoint20Part157;
   InitJohnJoint20Part158;
   InitJohnJoint20Part159;
+end;
+
+procedure InitJohnJoint20Group4;
+begin
   InitJohnJoint20Part160;
   InitJohnJoint20Part161;
   InitJohnJoint20Part162;
@@ -11055,6 +11071,10 @@ begin
   InitJohnJoint20Part197;
   InitJohnJoint20Part198;
   InitJohnJoint20Part199;
+end;
+
+procedure InitJohnJoint20Group5;
+begin
   InitJohnJoint20Part200;
   InitJohnJoint20Part201;
   InitJohnJoint20Part202;
@@ -11074,6 +11094,16 @@ begin
   InitJohnJoint20Part216;
   InitJohnJoint20Part217;
   InitJohnJoint20Part218;
+end;
+
+function CreateJohnJoint20: TX3DRootNode;
+begin
+  InitJohnJoint20Group0;
+  InitJohnJoint20Group1;
+  InitJohnJoint20Group2;
+  InitJohnJoint20Group3;
+  InitJohnJoint20Group4;
+  InitJohnJoint20Group5;
   Result := X3D0;
 end;
 

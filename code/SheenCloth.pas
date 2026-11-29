@@ -1,4 +1,3 @@
-{$optimization off}
 unit SheenCloth;
 
 interface
@@ -699808,7 +699807,7 @@ Group30.FdChildren.Add(Shape37);
 X3D0.AddChildren([Group30]);
 end;
 
-function CreateSheenCloth: TX3DRootNode;
+procedure InitSheenClothGroup0;
 begin
   InitSheenClothPart0;
   InitSheenClothPart1;
@@ -699850,6 +699849,10 @@ begin
   InitSheenClothPart37;
   InitSheenClothPart38;
   InitSheenClothPart39;
+end;
+
+procedure InitSheenClothGroup1;
+begin
   InitSheenClothPart40;
   InitSheenClothPart41;
   InitSheenClothPart42;
@@ -699890,6 +699893,10 @@ begin
   InitSheenClothPart77;
   InitSheenClothPart78;
   InitSheenClothPart79;
+end;
+
+procedure InitSheenClothGroup2;
+begin
   InitSheenClothPart80;
   InitSheenClothPart81;
   InitSheenClothPart82;
@@ -699930,6 +699937,10 @@ begin
   InitSheenClothPart117;
   InitSheenClothPart118;
   InitSheenClothPart119;
+end;
+
+procedure InitSheenClothGroup3;
+begin
   InitSheenClothPart120;
   InitSheenClothPart121;
   InitSheenClothPart122;
@@ -699970,6 +699981,10 @@ begin
   InitSheenClothPart157;
   InitSheenClothPart158;
   InitSheenClothPart159;
+end;
+
+procedure InitSheenClothGroup4;
+begin
   InitSheenClothPart160;
   InitSheenClothPart161;
   InitSheenClothPart162;
@@ -700010,6 +700025,10 @@ begin
   InitSheenClothPart197;
   InitSheenClothPart198;
   InitSheenClothPart199;
+end;
+
+procedure InitSheenClothGroup5;
+begin
   InitSheenClothPart200;
   InitSheenClothPart201;
   InitSheenClothPart202;
@@ -700050,6 +700069,10 @@ begin
   InitSheenClothPart237;
   InitSheenClothPart238;
   InitSheenClothPart239;
+end;
+
+procedure InitSheenClothGroup6;
+begin
   InitSheenClothPart240;
   InitSheenClothPart241;
   InitSheenClothPart242;
@@ -700090,6 +700113,10 @@ begin
   InitSheenClothPart277;
   InitSheenClothPart278;
   InitSheenClothPart279;
+end;
+
+procedure InitSheenClothGroup7;
+begin
   InitSheenClothPart280;
   InitSheenClothPart281;
   InitSheenClothPart282;
@@ -700130,6 +700157,10 @@ begin
   InitSheenClothPart317;
   InitSheenClothPart318;
   InitSheenClothPart319;
+end;
+
+procedure InitSheenClothGroup8;
+begin
   InitSheenClothPart320;
   InitSheenClothPart321;
   InitSheenClothPart322;
@@ -700170,6 +700201,10 @@ begin
   InitSheenClothPart357;
   InitSheenClothPart358;
   InitSheenClothPart359;
+end;
+
+procedure InitSheenClothGroup9;
+begin
   InitSheenClothPart360;
   InitSheenClothPart361;
   InitSheenClothPart362;
@@ -700210,6 +700245,10 @@ begin
   InitSheenClothPart397;
   InitSheenClothPart398;
   InitSheenClothPart399;
+end;
+
+procedure InitSheenClothGroup10;
+begin
   InitSheenClothPart400;
   InitSheenClothPart401;
   InitSheenClothPart402;
@@ -700250,6 +700289,10 @@ begin
   InitSheenClothPart437;
   InitSheenClothPart438;
   InitSheenClothPart439;
+end;
+
+procedure InitSheenClothGroup11;
+begin
   InitSheenClothPart440;
   InitSheenClothPart441;
   InitSheenClothPart442;
@@ -700290,6 +700333,10 @@ begin
   InitSheenClothPart477;
   InitSheenClothPart478;
   InitSheenClothPart479;
+end;
+
+procedure InitSheenClothGroup12;
+begin
   InitSheenClothPart480;
   InitSheenClothPart481;
   InitSheenClothPart482;
@@ -700330,6 +700377,10 @@ begin
   InitSheenClothPart517;
   InitSheenClothPart518;
   InitSheenClothPart519;
+end;
+
+procedure InitSheenClothGroup13;
+begin
   InitSheenClothPart520;
   InitSheenClothPart521;
   InitSheenClothPart522;
@@ -700370,6 +700421,10 @@ begin
   InitSheenClothPart557;
   InitSheenClothPart558;
   InitSheenClothPart559;
+end;
+
+procedure InitSheenClothGroup14;
+begin
   InitSheenClothPart560;
   InitSheenClothPart561;
   InitSheenClothPart562;
@@ -700410,6 +700465,10 @@ begin
   InitSheenClothPart597;
   InitSheenClothPart598;
   InitSheenClothPart599;
+end;
+
+procedure InitSheenClothGroup15;
+begin
   InitSheenClothPart600;
   InitSheenClothPart601;
   InitSheenClothPart602;
@@ -700450,6 +700509,10 @@ begin
   InitSheenClothPart637;
   InitSheenClothPart638;
   InitSheenClothPart639;
+end;
+
+procedure InitSheenClothGroup16;
+begin
   InitSheenClothPart640;
   InitSheenClothPart641;
   InitSheenClothPart642;
@@ -700490,6 +700553,10 @@ begin
   InitSheenClothPart677;
   InitSheenClothPart678;
   InitSheenClothPart679;
+end;
+
+procedure InitSheenClothGroup17;
+begin
   InitSheenClothPart680;
   InitSheenClothPart681;
   InitSheenClothPart682;
@@ -700530,6 +700597,10 @@ begin
   InitSheenClothPart717;
   InitSheenClothPart718;
   InitSheenClothPart719;
+end;
+
+procedure InitSheenClothGroup18;
+begin
   InitSheenClothPart720;
   InitSheenClothPart721;
   InitSheenClothPart722;
@@ -700570,6 +700641,10 @@ begin
   InitSheenClothPart757;
   InitSheenClothPart758;
   InitSheenClothPart759;
+end;
+
+procedure InitSheenClothGroup19;
+begin
   InitSheenClothPart760;
   InitSheenClothPart761;
   InitSheenClothPart762;
@@ -700610,6 +700685,10 @@ begin
   InitSheenClothPart797;
   InitSheenClothPart798;
   InitSheenClothPart799;
+end;
+
+procedure InitSheenClothGroup20;
+begin
   InitSheenClothPart800;
   InitSheenClothPart801;
   InitSheenClothPart802;
@@ -700650,6 +700729,10 @@ begin
   InitSheenClothPart837;
   InitSheenClothPart838;
   InitSheenClothPart839;
+end;
+
+procedure InitSheenClothGroup21;
+begin
   InitSheenClothPart840;
   InitSheenClothPart841;
   InitSheenClothPart842;
@@ -700690,6 +700773,10 @@ begin
   InitSheenClothPart877;
   InitSheenClothPart878;
   InitSheenClothPart879;
+end;
+
+procedure InitSheenClothGroup22;
+begin
   InitSheenClothPart880;
   InitSheenClothPart881;
   InitSheenClothPart882;
@@ -700730,6 +700817,10 @@ begin
   InitSheenClothPart917;
   InitSheenClothPart918;
   InitSheenClothPart919;
+end;
+
+procedure InitSheenClothGroup23;
+begin
   InitSheenClothPart920;
   InitSheenClothPart921;
   InitSheenClothPart922;
@@ -700770,6 +700861,10 @@ begin
   InitSheenClothPart957;
   InitSheenClothPart958;
   InitSheenClothPart959;
+end;
+
+procedure InitSheenClothGroup24;
+begin
   InitSheenClothPart960;
   InitSheenClothPart961;
   InitSheenClothPart962;
@@ -700810,6 +700905,10 @@ begin
   InitSheenClothPart997;
   InitSheenClothPart998;
   InitSheenClothPart999;
+end;
+
+procedure InitSheenClothGroup25;
+begin
   InitSheenClothPart1000;
   InitSheenClothPart1001;
   InitSheenClothPart1002;
@@ -700850,6 +700949,10 @@ begin
   InitSheenClothPart1037;
   InitSheenClothPart1038;
   InitSheenClothPart1039;
+end;
+
+procedure InitSheenClothGroup26;
+begin
   InitSheenClothPart1040;
   InitSheenClothPart1041;
   InitSheenClothPart1042;
@@ -700890,6 +700993,10 @@ begin
   InitSheenClothPart1077;
   InitSheenClothPart1078;
   InitSheenClothPart1079;
+end;
+
+procedure InitSheenClothGroup27;
+begin
   InitSheenClothPart1080;
   InitSheenClothPart1081;
   InitSheenClothPart1082;
@@ -700930,6 +701037,10 @@ begin
   InitSheenClothPart1117;
   InitSheenClothPart1118;
   InitSheenClothPart1119;
+end;
+
+procedure InitSheenClothGroup28;
+begin
   InitSheenClothPart1120;
   InitSheenClothPart1121;
   InitSheenClothPart1122;
@@ -700970,6 +701081,10 @@ begin
   InitSheenClothPart1157;
   InitSheenClothPart1158;
   InitSheenClothPart1159;
+end;
+
+procedure InitSheenClothGroup29;
+begin
   InitSheenClothPart1160;
   InitSheenClothPart1161;
   InitSheenClothPart1162;
@@ -701010,6 +701125,10 @@ begin
   InitSheenClothPart1197;
   InitSheenClothPart1198;
   InitSheenClothPart1199;
+end;
+
+procedure InitSheenClothGroup30;
+begin
   InitSheenClothPart1200;
   InitSheenClothPart1201;
   InitSheenClothPart1202;
@@ -701050,6 +701169,10 @@ begin
   InitSheenClothPart1237;
   InitSheenClothPart1238;
   InitSheenClothPart1239;
+end;
+
+procedure InitSheenClothGroup31;
+begin
   InitSheenClothPart1240;
   InitSheenClothPart1241;
   InitSheenClothPart1242;
@@ -701090,6 +701213,10 @@ begin
   InitSheenClothPart1277;
   InitSheenClothPart1278;
   InitSheenClothPart1279;
+end;
+
+procedure InitSheenClothGroup32;
+begin
   InitSheenClothPart1280;
   InitSheenClothPart1281;
   InitSheenClothPart1282;
@@ -701130,6 +701257,10 @@ begin
   InitSheenClothPart1317;
   InitSheenClothPart1318;
   InitSheenClothPart1319;
+end;
+
+procedure InitSheenClothGroup33;
+begin
   InitSheenClothPart1320;
   InitSheenClothPart1321;
   InitSheenClothPart1322;
@@ -701170,6 +701301,10 @@ begin
   InitSheenClothPart1357;
   InitSheenClothPart1358;
   InitSheenClothPart1359;
+end;
+
+procedure InitSheenClothGroup34;
+begin
   InitSheenClothPart1360;
   InitSheenClothPart1361;
   InitSheenClothPart1362;
@@ -701210,6 +701345,10 @@ begin
   InitSheenClothPart1397;
   InitSheenClothPart1398;
   InitSheenClothPart1399;
+end;
+
+procedure InitSheenClothGroup35;
+begin
   InitSheenClothPart1400;
   InitSheenClothPart1401;
   InitSheenClothPart1402;
@@ -701250,6 +701389,10 @@ begin
   InitSheenClothPart1437;
   InitSheenClothPart1438;
   InitSheenClothPart1439;
+end;
+
+procedure InitSheenClothGroup36;
+begin
   InitSheenClothPart1440;
   InitSheenClothPart1441;
   InitSheenClothPart1442;
@@ -701290,6 +701433,10 @@ begin
   InitSheenClothPart1477;
   InitSheenClothPart1478;
   InitSheenClothPart1479;
+end;
+
+procedure InitSheenClothGroup37;
+begin
   InitSheenClothPart1480;
   InitSheenClothPart1481;
   InitSheenClothPart1482;
@@ -701330,6 +701477,10 @@ begin
   InitSheenClothPart1517;
   InitSheenClothPart1518;
   InitSheenClothPart1519;
+end;
+
+procedure InitSheenClothGroup38;
+begin
   InitSheenClothPart1520;
   InitSheenClothPart1521;
   InitSheenClothPart1522;
@@ -701370,6 +701521,10 @@ begin
   InitSheenClothPart1557;
   InitSheenClothPart1558;
   InitSheenClothPart1559;
+end;
+
+procedure InitSheenClothGroup39;
+begin
   InitSheenClothPart1560;
   InitSheenClothPart1561;
   InitSheenClothPart1562;
@@ -701410,6 +701565,10 @@ begin
   InitSheenClothPart1597;
   InitSheenClothPart1598;
   InitSheenClothPart1599;
+end;
+
+procedure InitSheenClothGroup40;
+begin
   InitSheenClothPart1600;
   InitSheenClothPart1601;
   InitSheenClothPart1602;
@@ -701450,6 +701609,10 @@ begin
   InitSheenClothPart1637;
   InitSheenClothPart1638;
   InitSheenClothPart1639;
+end;
+
+procedure InitSheenClothGroup41;
+begin
   InitSheenClothPart1640;
   InitSheenClothPart1641;
   InitSheenClothPart1642;
@@ -701490,6 +701653,10 @@ begin
   InitSheenClothPart1677;
   InitSheenClothPart1678;
   InitSheenClothPart1679;
+end;
+
+procedure InitSheenClothGroup42;
+begin
   InitSheenClothPart1680;
   InitSheenClothPart1681;
   InitSheenClothPart1682;
@@ -701530,6 +701697,10 @@ begin
   InitSheenClothPart1717;
   InitSheenClothPart1718;
   InitSheenClothPart1719;
+end;
+
+procedure InitSheenClothGroup43;
+begin
   InitSheenClothPart1720;
   InitSheenClothPart1721;
   InitSheenClothPart1722;
@@ -701570,6 +701741,10 @@ begin
   InitSheenClothPart1757;
   InitSheenClothPart1758;
   InitSheenClothPart1759;
+end;
+
+procedure InitSheenClothGroup44;
+begin
   InitSheenClothPart1760;
   InitSheenClothPart1761;
   InitSheenClothPart1762;
@@ -701610,6 +701785,10 @@ begin
   InitSheenClothPart1797;
   InitSheenClothPart1798;
   InitSheenClothPart1799;
+end;
+
+procedure InitSheenClothGroup45;
+begin
   InitSheenClothPart1800;
   InitSheenClothPart1801;
   InitSheenClothPart1802;
@@ -701650,6 +701829,10 @@ begin
   InitSheenClothPart1837;
   InitSheenClothPart1838;
   InitSheenClothPart1839;
+end;
+
+procedure InitSheenClothGroup46;
+begin
   InitSheenClothPart1840;
   InitSheenClothPart1841;
   InitSheenClothPart1842;
@@ -701690,6 +701873,10 @@ begin
   InitSheenClothPart1877;
   InitSheenClothPart1878;
   InitSheenClothPart1879;
+end;
+
+procedure InitSheenClothGroup47;
+begin
   InitSheenClothPart1880;
   InitSheenClothPart1881;
   InitSheenClothPart1882;
@@ -701730,6 +701917,10 @@ begin
   InitSheenClothPart1917;
   InitSheenClothPart1918;
   InitSheenClothPart1919;
+end;
+
+procedure InitSheenClothGroup48;
+begin
   InitSheenClothPart1920;
   InitSheenClothPart1921;
   InitSheenClothPart1922;
@@ -701770,6 +701961,10 @@ begin
   InitSheenClothPart1957;
   InitSheenClothPart1958;
   InitSheenClothPart1959;
+end;
+
+procedure InitSheenClothGroup49;
+begin
   InitSheenClothPart1960;
   InitSheenClothPart1961;
   InitSheenClothPart1962;
@@ -701810,6 +702005,10 @@ begin
   InitSheenClothPart1997;
   InitSheenClothPart1998;
   InitSheenClothPart1999;
+end;
+
+procedure InitSheenClothGroup50;
+begin
   InitSheenClothPart2000;
   InitSheenClothPart2001;
   InitSheenClothPart2002;
@@ -701850,6 +702049,10 @@ begin
   InitSheenClothPart2037;
   InitSheenClothPart2038;
   InitSheenClothPart2039;
+end;
+
+procedure InitSheenClothGroup51;
+begin
   InitSheenClothPart2040;
   InitSheenClothPart2041;
   InitSheenClothPart2042;
@@ -701890,6 +702093,10 @@ begin
   InitSheenClothPart2077;
   InitSheenClothPart2078;
   InitSheenClothPart2079;
+end;
+
+procedure InitSheenClothGroup52;
+begin
   InitSheenClothPart2080;
   InitSheenClothPart2081;
   InitSheenClothPart2082;
@@ -701930,6 +702137,10 @@ begin
   InitSheenClothPart2117;
   InitSheenClothPart2118;
   InitSheenClothPart2119;
+end;
+
+procedure InitSheenClothGroup53;
+begin
   InitSheenClothPart2120;
   InitSheenClothPart2121;
   InitSheenClothPart2122;
@@ -701970,6 +702181,10 @@ begin
   InitSheenClothPart2157;
   InitSheenClothPart2158;
   InitSheenClothPart2159;
+end;
+
+procedure InitSheenClothGroup54;
+begin
   InitSheenClothPart2160;
   InitSheenClothPart2161;
   InitSheenClothPart2162;
@@ -702010,6 +702225,10 @@ begin
   InitSheenClothPart2197;
   InitSheenClothPart2198;
   InitSheenClothPart2199;
+end;
+
+procedure InitSheenClothGroup55;
+begin
   InitSheenClothPart2200;
   InitSheenClothPart2201;
   InitSheenClothPart2202;
@@ -702050,6 +702269,10 @@ begin
   InitSheenClothPart2237;
   InitSheenClothPart2238;
   InitSheenClothPart2239;
+end;
+
+procedure InitSheenClothGroup56;
+begin
   InitSheenClothPart2240;
   InitSheenClothPart2241;
   InitSheenClothPart2242;
@@ -702090,6 +702313,10 @@ begin
   InitSheenClothPart2277;
   InitSheenClothPart2278;
   InitSheenClothPart2279;
+end;
+
+procedure InitSheenClothGroup57;
+begin
   InitSheenClothPart2280;
   InitSheenClothPart2281;
   InitSheenClothPart2282;
@@ -702130,6 +702357,10 @@ begin
   InitSheenClothPart2317;
   InitSheenClothPart2318;
   InitSheenClothPart2319;
+end;
+
+procedure InitSheenClothGroup58;
+begin
   InitSheenClothPart2320;
   InitSheenClothPart2321;
   InitSheenClothPart2322;
@@ -702170,6 +702401,10 @@ begin
   InitSheenClothPart2357;
   InitSheenClothPart2358;
   InitSheenClothPart2359;
+end;
+
+procedure InitSheenClothGroup59;
+begin
   InitSheenClothPart2360;
   InitSheenClothPart2361;
   InitSheenClothPart2362;
@@ -702210,6 +702445,10 @@ begin
   InitSheenClothPart2397;
   InitSheenClothPart2398;
   InitSheenClothPart2399;
+end;
+
+procedure InitSheenClothGroup60;
+begin
   InitSheenClothPart2400;
   InitSheenClothPart2401;
   InitSheenClothPart2402;
@@ -702250,6 +702489,10 @@ begin
   InitSheenClothPart2437;
   InitSheenClothPart2438;
   InitSheenClothPart2439;
+end;
+
+procedure InitSheenClothGroup61;
+begin
   InitSheenClothPart2440;
   InitSheenClothPart2441;
   InitSheenClothPart2442;
@@ -702290,6 +702533,10 @@ begin
   InitSheenClothPart2477;
   InitSheenClothPart2478;
   InitSheenClothPart2479;
+end;
+
+procedure InitSheenClothGroup62;
+begin
   InitSheenClothPart2480;
   InitSheenClothPart2481;
   InitSheenClothPart2482;
@@ -702330,6 +702577,10 @@ begin
   InitSheenClothPart2517;
   InitSheenClothPart2518;
   InitSheenClothPart2519;
+end;
+
+procedure InitSheenClothGroup63;
+begin
   InitSheenClothPart2520;
   InitSheenClothPart2521;
   InitSheenClothPart2522;
@@ -702370,6 +702621,10 @@ begin
   InitSheenClothPart2557;
   InitSheenClothPart2558;
   InitSheenClothPart2559;
+end;
+
+procedure InitSheenClothGroup64;
+begin
   InitSheenClothPart2560;
   InitSheenClothPart2561;
   InitSheenClothPart2562;
@@ -702410,6 +702665,10 @@ begin
   InitSheenClothPart2597;
   InitSheenClothPart2598;
   InitSheenClothPart2599;
+end;
+
+procedure InitSheenClothGroup65;
+begin
   InitSheenClothPart2600;
   InitSheenClothPart2601;
   InitSheenClothPart2602;
@@ -702450,6 +702709,10 @@ begin
   InitSheenClothPart2637;
   InitSheenClothPart2638;
   InitSheenClothPart2639;
+end;
+
+procedure InitSheenClothGroup66;
+begin
   InitSheenClothPart2640;
   InitSheenClothPart2641;
   InitSheenClothPart2642;
@@ -702490,6 +702753,10 @@ begin
   InitSheenClothPart2677;
   InitSheenClothPart2678;
   InitSheenClothPart2679;
+end;
+
+procedure InitSheenClothGroup67;
+begin
   InitSheenClothPart2680;
   InitSheenClothPart2681;
   InitSheenClothPart2682;
@@ -702530,6 +702797,10 @@ begin
   InitSheenClothPart2717;
   InitSheenClothPart2718;
   InitSheenClothPart2719;
+end;
+
+procedure InitSheenClothGroup68;
+begin
   InitSheenClothPart2720;
   InitSheenClothPart2721;
   InitSheenClothPart2722;
@@ -702570,6 +702841,10 @@ begin
   InitSheenClothPart2757;
   InitSheenClothPart2758;
   InitSheenClothPart2759;
+end;
+
+procedure InitSheenClothGroup69;
+begin
   InitSheenClothPart2760;
   InitSheenClothPart2761;
   InitSheenClothPart2762;
@@ -702610,6 +702885,10 @@ begin
   InitSheenClothPart2797;
   InitSheenClothPart2798;
   InitSheenClothPart2799;
+end;
+
+procedure InitSheenClothGroup70;
+begin
   InitSheenClothPart2800;
   InitSheenClothPart2801;
   InitSheenClothPart2802;
@@ -702650,6 +702929,10 @@ begin
   InitSheenClothPart2837;
   InitSheenClothPart2838;
   InitSheenClothPart2839;
+end;
+
+procedure InitSheenClothGroup71;
+begin
   InitSheenClothPart2840;
   InitSheenClothPart2841;
   InitSheenClothPart2842;
@@ -702690,6 +702973,10 @@ begin
   InitSheenClothPart2877;
   InitSheenClothPart2878;
   InitSheenClothPart2879;
+end;
+
+procedure InitSheenClothGroup72;
+begin
   InitSheenClothPart2880;
   InitSheenClothPart2881;
   InitSheenClothPart2882;
@@ -702730,6 +703017,10 @@ begin
   InitSheenClothPart2917;
   InitSheenClothPart2918;
   InitSheenClothPart2919;
+end;
+
+procedure InitSheenClothGroup73;
+begin
   InitSheenClothPart2920;
   InitSheenClothPart2921;
   InitSheenClothPart2922;
@@ -702770,6 +703061,10 @@ begin
   InitSheenClothPart2957;
   InitSheenClothPart2958;
   InitSheenClothPart2959;
+end;
+
+procedure InitSheenClothGroup74;
+begin
   InitSheenClothPart2960;
   InitSheenClothPart2961;
   InitSheenClothPart2962;
@@ -702810,6 +703105,10 @@ begin
   InitSheenClothPart2997;
   InitSheenClothPart2998;
   InitSheenClothPart2999;
+end;
+
+procedure InitSheenClothGroup75;
+begin
   InitSheenClothPart3000;
   InitSheenClothPart3001;
   InitSheenClothPart3002;
@@ -702850,6 +703149,10 @@ begin
   InitSheenClothPart3037;
   InitSheenClothPart3038;
   InitSheenClothPart3039;
+end;
+
+procedure InitSheenClothGroup76;
+begin
   InitSheenClothPart3040;
   InitSheenClothPart3041;
   InitSheenClothPart3042;
@@ -702890,6 +703193,10 @@ begin
   InitSheenClothPart3077;
   InitSheenClothPart3078;
   InitSheenClothPart3079;
+end;
+
+procedure InitSheenClothGroup77;
+begin
   InitSheenClothPart3080;
   InitSheenClothPart3081;
   InitSheenClothPart3082;
@@ -702930,6 +703237,10 @@ begin
   InitSheenClothPart3117;
   InitSheenClothPart3118;
   InitSheenClothPart3119;
+end;
+
+procedure InitSheenClothGroup78;
+begin
   InitSheenClothPart3120;
   InitSheenClothPart3121;
   InitSheenClothPart3122;
@@ -702970,6 +703281,10 @@ begin
   InitSheenClothPart3157;
   InitSheenClothPart3158;
   InitSheenClothPart3159;
+end;
+
+procedure InitSheenClothGroup79;
+begin
   InitSheenClothPart3160;
   InitSheenClothPart3161;
   InitSheenClothPart3162;
@@ -703010,6 +703325,10 @@ begin
   InitSheenClothPart3197;
   InitSheenClothPart3198;
   InitSheenClothPart3199;
+end;
+
+procedure InitSheenClothGroup80;
+begin
   InitSheenClothPart3200;
   InitSheenClothPart3201;
   InitSheenClothPart3202;
@@ -703050,6 +703369,10 @@ begin
   InitSheenClothPart3237;
   InitSheenClothPart3238;
   InitSheenClothPart3239;
+end;
+
+procedure InitSheenClothGroup81;
+begin
   InitSheenClothPart3240;
   InitSheenClothPart3241;
   InitSheenClothPart3242;
@@ -703090,6 +703413,10 @@ begin
   InitSheenClothPart3277;
   InitSheenClothPart3278;
   InitSheenClothPart3279;
+end;
+
+procedure InitSheenClothGroup82;
+begin
   InitSheenClothPart3280;
   InitSheenClothPart3281;
   InitSheenClothPart3282;
@@ -703130,6 +703457,10 @@ begin
   InitSheenClothPart3317;
   InitSheenClothPart3318;
   InitSheenClothPart3319;
+end;
+
+procedure InitSheenClothGroup83;
+begin
   InitSheenClothPart3320;
   InitSheenClothPart3321;
   InitSheenClothPart3322;
@@ -703170,6 +703501,10 @@ begin
   InitSheenClothPart3357;
   InitSheenClothPart3358;
   InitSheenClothPart3359;
+end;
+
+procedure InitSheenClothGroup84;
+begin
   InitSheenClothPart3360;
   InitSheenClothPart3361;
   InitSheenClothPart3362;
@@ -703210,6 +703545,10 @@ begin
   InitSheenClothPart3397;
   InitSheenClothPart3398;
   InitSheenClothPart3399;
+end;
+
+procedure InitSheenClothGroup85;
+begin
   InitSheenClothPart3400;
   InitSheenClothPart3401;
   InitSheenClothPart3402;
@@ -703250,6 +703589,10 @@ begin
   InitSheenClothPart3437;
   InitSheenClothPart3438;
   InitSheenClothPart3439;
+end;
+
+procedure InitSheenClothGroup86;
+begin
   InitSheenClothPart3440;
   InitSheenClothPart3441;
   InitSheenClothPart3442;
@@ -703290,6 +703633,10 @@ begin
   InitSheenClothPart3477;
   InitSheenClothPart3478;
   InitSheenClothPart3479;
+end;
+
+procedure InitSheenClothGroup87;
+begin
   InitSheenClothPart3480;
   InitSheenClothPart3481;
   InitSheenClothPart3482;
@@ -703330,6 +703677,10 @@ begin
   InitSheenClothPart3517;
   InitSheenClothPart3518;
   InitSheenClothPart3519;
+end;
+
+procedure InitSheenClothGroup88;
+begin
   InitSheenClothPart3520;
   InitSheenClothPart3521;
   InitSheenClothPart3522;
@@ -703370,6 +703721,10 @@ begin
   InitSheenClothPart3557;
   InitSheenClothPart3558;
   InitSheenClothPart3559;
+end;
+
+procedure InitSheenClothGroup89;
+begin
   InitSheenClothPart3560;
   InitSheenClothPart3561;
   InitSheenClothPart3562;
@@ -703410,6 +703765,10 @@ begin
   InitSheenClothPart3597;
   InitSheenClothPart3598;
   InitSheenClothPart3599;
+end;
+
+procedure InitSheenClothGroup90;
+begin
   InitSheenClothPart3600;
   InitSheenClothPart3601;
   InitSheenClothPart3602;
@@ -703450,6 +703809,10 @@ begin
   InitSheenClothPart3637;
   InitSheenClothPart3638;
   InitSheenClothPart3639;
+end;
+
+procedure InitSheenClothGroup91;
+begin
   InitSheenClothPart3640;
   InitSheenClothPart3641;
   InitSheenClothPart3642;
@@ -703490,6 +703853,10 @@ begin
   InitSheenClothPart3677;
   InitSheenClothPart3678;
   InitSheenClothPart3679;
+end;
+
+procedure InitSheenClothGroup92;
+begin
   InitSheenClothPart3680;
   InitSheenClothPart3681;
   InitSheenClothPart3682;
@@ -703530,6 +703897,10 @@ begin
   InitSheenClothPart3717;
   InitSheenClothPart3718;
   InitSheenClothPart3719;
+end;
+
+procedure InitSheenClothGroup93;
+begin
   InitSheenClothPart3720;
   InitSheenClothPart3721;
   InitSheenClothPart3722;
@@ -703570,6 +703941,10 @@ begin
   InitSheenClothPart3757;
   InitSheenClothPart3758;
   InitSheenClothPart3759;
+end;
+
+procedure InitSheenClothGroup94;
+begin
   InitSheenClothPart3760;
   InitSheenClothPart3761;
   InitSheenClothPart3762;
@@ -703610,6 +703985,10 @@ begin
   InitSheenClothPart3797;
   InitSheenClothPart3798;
   InitSheenClothPart3799;
+end;
+
+procedure InitSheenClothGroup95;
+begin
   InitSheenClothPart3800;
   InitSheenClothPart3801;
   InitSheenClothPart3802;
@@ -703650,6 +704029,10 @@ begin
   InitSheenClothPart3837;
   InitSheenClothPart3838;
   InitSheenClothPart3839;
+end;
+
+procedure InitSheenClothGroup96;
+begin
   InitSheenClothPart3840;
   InitSheenClothPart3841;
   InitSheenClothPart3842;
@@ -703690,6 +704073,10 @@ begin
   InitSheenClothPart3877;
   InitSheenClothPart3878;
   InitSheenClothPart3879;
+end;
+
+procedure InitSheenClothGroup97;
+begin
   InitSheenClothPart3880;
   InitSheenClothPart3881;
   InitSheenClothPart3882;
@@ -703730,6 +704117,10 @@ begin
   InitSheenClothPart3917;
   InitSheenClothPart3918;
   InitSheenClothPart3919;
+end;
+
+procedure InitSheenClothGroup98;
+begin
   InitSheenClothPart3920;
   InitSheenClothPart3921;
   InitSheenClothPart3922;
@@ -703770,6 +704161,10 @@ begin
   InitSheenClothPart3957;
   InitSheenClothPart3958;
   InitSheenClothPart3959;
+end;
+
+procedure InitSheenClothGroup99;
+begin
   InitSheenClothPart3960;
   InitSheenClothPart3961;
   InitSheenClothPart3962;
@@ -703810,6 +704205,10 @@ begin
   InitSheenClothPart3997;
   InitSheenClothPart3998;
   InitSheenClothPart3999;
+end;
+
+procedure InitSheenClothGroup100;
+begin
   InitSheenClothPart4000;
   InitSheenClothPart4001;
   InitSheenClothPart4002;
@@ -703850,6 +704249,10 @@ begin
   InitSheenClothPart4037;
   InitSheenClothPart4038;
   InitSheenClothPart4039;
+end;
+
+procedure InitSheenClothGroup101;
+begin
   InitSheenClothPart4040;
   InitSheenClothPart4041;
   InitSheenClothPart4042;
@@ -703890,6 +704293,10 @@ begin
   InitSheenClothPart4077;
   InitSheenClothPart4078;
   InitSheenClothPart4079;
+end;
+
+procedure InitSheenClothGroup102;
+begin
   InitSheenClothPart4080;
   InitSheenClothPart4081;
   InitSheenClothPart4082;
@@ -703930,6 +704337,10 @@ begin
   InitSheenClothPart4117;
   InitSheenClothPart4118;
   InitSheenClothPart4119;
+end;
+
+procedure InitSheenClothGroup103;
+begin
   InitSheenClothPart4120;
   InitSheenClothPart4121;
   InitSheenClothPart4122;
@@ -703970,6 +704381,10 @@ begin
   InitSheenClothPart4157;
   InitSheenClothPart4158;
   InitSheenClothPart4159;
+end;
+
+procedure InitSheenClothGroup104;
+begin
   InitSheenClothPart4160;
   InitSheenClothPart4161;
   InitSheenClothPart4162;
@@ -704010,6 +704425,10 @@ begin
   InitSheenClothPart4197;
   InitSheenClothPart4198;
   InitSheenClothPart4199;
+end;
+
+procedure InitSheenClothGroup105;
+begin
   InitSheenClothPart4200;
   InitSheenClothPart4201;
   InitSheenClothPart4202;
@@ -704050,6 +704469,10 @@ begin
   InitSheenClothPart4237;
   InitSheenClothPart4238;
   InitSheenClothPart4239;
+end;
+
+procedure InitSheenClothGroup106;
+begin
   InitSheenClothPart4240;
   InitSheenClothPart4241;
   InitSheenClothPart4242;
@@ -704090,6 +704513,10 @@ begin
   InitSheenClothPart4277;
   InitSheenClothPart4278;
   InitSheenClothPart4279;
+end;
+
+procedure InitSheenClothGroup107;
+begin
   InitSheenClothPart4280;
   InitSheenClothPart4281;
   InitSheenClothPart4282;
@@ -704130,6 +704557,10 @@ begin
   InitSheenClothPart4317;
   InitSheenClothPart4318;
   InitSheenClothPart4319;
+end;
+
+procedure InitSheenClothGroup108;
+begin
   InitSheenClothPart4320;
   InitSheenClothPart4321;
   InitSheenClothPart4322;
@@ -704170,6 +704601,10 @@ begin
   InitSheenClothPart4357;
   InitSheenClothPart4358;
   InitSheenClothPart4359;
+end;
+
+procedure InitSheenClothGroup109;
+begin
   InitSheenClothPart4360;
   InitSheenClothPart4361;
   InitSheenClothPart4362;
@@ -704210,6 +704645,10 @@ begin
   InitSheenClothPart4397;
   InitSheenClothPart4398;
   InitSheenClothPart4399;
+end;
+
+procedure InitSheenClothGroup110;
+begin
   InitSheenClothPart4400;
   InitSheenClothPart4401;
   InitSheenClothPart4402;
@@ -704250,6 +704689,10 @@ begin
   InitSheenClothPart4437;
   InitSheenClothPart4438;
   InitSheenClothPart4439;
+end;
+
+procedure InitSheenClothGroup111;
+begin
   InitSheenClothPart4440;
   InitSheenClothPart4441;
   InitSheenClothPart4442;
@@ -704290,6 +704733,10 @@ begin
   InitSheenClothPart4477;
   InitSheenClothPart4478;
   InitSheenClothPart4479;
+end;
+
+procedure InitSheenClothGroup112;
+begin
   InitSheenClothPart4480;
   InitSheenClothPart4481;
   InitSheenClothPart4482;
@@ -704330,6 +704777,10 @@ begin
   InitSheenClothPart4517;
   InitSheenClothPart4518;
   InitSheenClothPart4519;
+end;
+
+procedure InitSheenClothGroup113;
+begin
   InitSheenClothPart4520;
   InitSheenClothPart4521;
   InitSheenClothPart4522;
@@ -704370,6 +704821,10 @@ begin
   InitSheenClothPart4557;
   InitSheenClothPart4558;
   InitSheenClothPart4559;
+end;
+
+procedure InitSheenClothGroup114;
+begin
   InitSheenClothPart4560;
   InitSheenClothPart4561;
   InitSheenClothPart4562;
@@ -704410,6 +704865,10 @@ begin
   InitSheenClothPart4597;
   InitSheenClothPart4598;
   InitSheenClothPart4599;
+end;
+
+procedure InitSheenClothGroup115;
+begin
   InitSheenClothPart4600;
   InitSheenClothPart4601;
   InitSheenClothPart4602;
@@ -704450,6 +704909,10 @@ begin
   InitSheenClothPart4637;
   InitSheenClothPart4638;
   InitSheenClothPart4639;
+end;
+
+procedure InitSheenClothGroup116;
+begin
   InitSheenClothPart4640;
   InitSheenClothPart4641;
   InitSheenClothPart4642;
@@ -704490,6 +704953,10 @@ begin
   InitSheenClothPart4677;
   InitSheenClothPart4678;
   InitSheenClothPart4679;
+end;
+
+procedure InitSheenClothGroup117;
+begin
   InitSheenClothPart4680;
   InitSheenClothPart4681;
   InitSheenClothPart4682;
@@ -704530,6 +704997,10 @@ begin
   InitSheenClothPart4717;
   InitSheenClothPart4718;
   InitSheenClothPart4719;
+end;
+
+procedure InitSheenClothGroup118;
+begin
   InitSheenClothPart4720;
   InitSheenClothPart4721;
   InitSheenClothPart4722;
@@ -704570,6 +705041,10 @@ begin
   InitSheenClothPart4757;
   InitSheenClothPart4758;
   InitSheenClothPart4759;
+end;
+
+procedure InitSheenClothGroup119;
+begin
   InitSheenClothPart4760;
   InitSheenClothPart4761;
   InitSheenClothPart4762;
@@ -704610,6 +705085,10 @@ begin
   InitSheenClothPart4797;
   InitSheenClothPart4798;
   InitSheenClothPart4799;
+end;
+
+procedure InitSheenClothGroup120;
+begin
   InitSheenClothPart4800;
   InitSheenClothPart4801;
   InitSheenClothPart4802;
@@ -704650,6 +705129,10 @@ begin
   InitSheenClothPart4837;
   InitSheenClothPart4838;
   InitSheenClothPart4839;
+end;
+
+procedure InitSheenClothGroup121;
+begin
   InitSheenClothPart4840;
   InitSheenClothPart4841;
   InitSheenClothPart4842;
@@ -704690,6 +705173,10 @@ begin
   InitSheenClothPart4877;
   InitSheenClothPart4878;
   InitSheenClothPart4879;
+end;
+
+procedure InitSheenClothGroup122;
+begin
   InitSheenClothPart4880;
   InitSheenClothPart4881;
   InitSheenClothPart4882;
@@ -704730,6 +705217,10 @@ begin
   InitSheenClothPart4917;
   InitSheenClothPart4918;
   InitSheenClothPart4919;
+end;
+
+procedure InitSheenClothGroup123;
+begin
   InitSheenClothPart4920;
   InitSheenClothPart4921;
   InitSheenClothPart4922;
@@ -704770,6 +705261,10 @@ begin
   InitSheenClothPart4957;
   InitSheenClothPart4958;
   InitSheenClothPart4959;
+end;
+
+procedure InitSheenClothGroup124;
+begin
   InitSheenClothPart4960;
   InitSheenClothPart4961;
   InitSheenClothPart4962;
@@ -704810,6 +705305,10 @@ begin
   InitSheenClothPart4997;
   InitSheenClothPart4998;
   InitSheenClothPart4999;
+end;
+
+procedure InitSheenClothGroup125;
+begin
   InitSheenClothPart5000;
   InitSheenClothPart5001;
   InitSheenClothPart5002;
@@ -704850,6 +705349,10 @@ begin
   InitSheenClothPart5037;
   InitSheenClothPart5038;
   InitSheenClothPart5039;
+end;
+
+procedure InitSheenClothGroup126;
+begin
   InitSheenClothPart5040;
   InitSheenClothPart5041;
   InitSheenClothPart5042;
@@ -704890,6 +705393,10 @@ begin
   InitSheenClothPart5077;
   InitSheenClothPart5078;
   InitSheenClothPart5079;
+end;
+
+procedure InitSheenClothGroup127;
+begin
   InitSheenClothPart5080;
   InitSheenClothPart5081;
   InitSheenClothPart5082;
@@ -704930,6 +705437,10 @@ begin
   InitSheenClothPart5117;
   InitSheenClothPart5118;
   InitSheenClothPart5119;
+end;
+
+procedure InitSheenClothGroup128;
+begin
   InitSheenClothPart5120;
   InitSheenClothPart5121;
   InitSheenClothPart5122;
@@ -704970,6 +705481,10 @@ begin
   InitSheenClothPart5157;
   InitSheenClothPart5158;
   InitSheenClothPart5159;
+end;
+
+procedure InitSheenClothGroup129;
+begin
   InitSheenClothPart5160;
   InitSheenClothPart5161;
   InitSheenClothPart5162;
@@ -705010,6 +705525,10 @@ begin
   InitSheenClothPart5197;
   InitSheenClothPart5198;
   InitSheenClothPart5199;
+end;
+
+procedure InitSheenClothGroup130;
+begin
   InitSheenClothPart5200;
   InitSheenClothPart5201;
   InitSheenClothPart5202;
@@ -705050,6 +705569,10 @@ begin
   InitSheenClothPart5237;
   InitSheenClothPart5238;
   InitSheenClothPart5239;
+end;
+
+procedure InitSheenClothGroup131;
+begin
   InitSheenClothPart5240;
   InitSheenClothPart5241;
   InitSheenClothPart5242;
@@ -705090,6 +705613,10 @@ begin
   InitSheenClothPart5277;
   InitSheenClothPart5278;
   InitSheenClothPart5279;
+end;
+
+procedure InitSheenClothGroup132;
+begin
   InitSheenClothPart5280;
   InitSheenClothPart5281;
   InitSheenClothPart5282;
@@ -705130,6 +705657,10 @@ begin
   InitSheenClothPart5317;
   InitSheenClothPart5318;
   InitSheenClothPart5319;
+end;
+
+procedure InitSheenClothGroup133;
+begin
   InitSheenClothPart5320;
   InitSheenClothPart5321;
   InitSheenClothPart5322;
@@ -705170,6 +705701,10 @@ begin
   InitSheenClothPart5357;
   InitSheenClothPart5358;
   InitSheenClothPart5359;
+end;
+
+procedure InitSheenClothGroup134;
+begin
   InitSheenClothPart5360;
   InitSheenClothPart5361;
   InitSheenClothPart5362;
@@ -705210,6 +705745,10 @@ begin
   InitSheenClothPart5397;
   InitSheenClothPart5398;
   InitSheenClothPart5399;
+end;
+
+procedure InitSheenClothGroup135;
+begin
   InitSheenClothPart5400;
   InitSheenClothPart5401;
   InitSheenClothPart5402;
@@ -705250,6 +705789,10 @@ begin
   InitSheenClothPart5437;
   InitSheenClothPart5438;
   InitSheenClothPart5439;
+end;
+
+procedure InitSheenClothGroup136;
+begin
   InitSheenClothPart5440;
   InitSheenClothPart5441;
   InitSheenClothPart5442;
@@ -705290,6 +705833,10 @@ begin
   InitSheenClothPart5477;
   InitSheenClothPart5478;
   InitSheenClothPart5479;
+end;
+
+procedure InitSheenClothGroup137;
+begin
   InitSheenClothPart5480;
   InitSheenClothPart5481;
   InitSheenClothPart5482;
@@ -705330,6 +705877,10 @@ begin
   InitSheenClothPart5517;
   InitSheenClothPart5518;
   InitSheenClothPart5519;
+end;
+
+procedure InitSheenClothGroup138;
+begin
   InitSheenClothPart5520;
   InitSheenClothPart5521;
   InitSheenClothPart5522;
@@ -705370,6 +705921,10 @@ begin
   InitSheenClothPart5557;
   InitSheenClothPart5558;
   InitSheenClothPart5559;
+end;
+
+procedure InitSheenClothGroup139;
+begin
   InitSheenClothPart5560;
   InitSheenClothPart5561;
   InitSheenClothPart5562;
@@ -705410,6 +705965,10 @@ begin
   InitSheenClothPart5597;
   InitSheenClothPart5598;
   InitSheenClothPart5599;
+end;
+
+procedure InitSheenClothGroup140;
+begin
   InitSheenClothPart5600;
   InitSheenClothPart5601;
   InitSheenClothPart5602;
@@ -705450,6 +706009,10 @@ begin
   InitSheenClothPart5637;
   InitSheenClothPart5638;
   InitSheenClothPart5639;
+end;
+
+procedure InitSheenClothGroup141;
+begin
   InitSheenClothPart5640;
   InitSheenClothPart5641;
   InitSheenClothPart5642;
@@ -705490,6 +706053,10 @@ begin
   InitSheenClothPart5677;
   InitSheenClothPart5678;
   InitSheenClothPart5679;
+end;
+
+procedure InitSheenClothGroup142;
+begin
   InitSheenClothPart5680;
   InitSheenClothPart5681;
   InitSheenClothPart5682;
@@ -705530,6 +706097,10 @@ begin
   InitSheenClothPart5717;
   InitSheenClothPart5718;
   InitSheenClothPart5719;
+end;
+
+procedure InitSheenClothGroup143;
+begin
   InitSheenClothPart5720;
   InitSheenClothPart5721;
   InitSheenClothPart5722;
@@ -705570,6 +706141,10 @@ begin
   InitSheenClothPart5757;
   InitSheenClothPart5758;
   InitSheenClothPart5759;
+end;
+
+procedure InitSheenClothGroup144;
+begin
   InitSheenClothPart5760;
   InitSheenClothPart5761;
   InitSheenClothPart5762;
@@ -705610,6 +706185,10 @@ begin
   InitSheenClothPart5797;
   InitSheenClothPart5798;
   InitSheenClothPart5799;
+end;
+
+procedure InitSheenClothGroup145;
+begin
   InitSheenClothPart5800;
   InitSheenClothPart5801;
   InitSheenClothPart5802;
@@ -705650,6 +706229,10 @@ begin
   InitSheenClothPart5837;
   InitSheenClothPart5838;
   InitSheenClothPart5839;
+end;
+
+procedure InitSheenClothGroup146;
+begin
   InitSheenClothPart5840;
   InitSheenClothPart5841;
   InitSheenClothPart5842;
@@ -705690,6 +706273,10 @@ begin
   InitSheenClothPart5877;
   InitSheenClothPart5878;
   InitSheenClothPart5879;
+end;
+
+procedure InitSheenClothGroup147;
+begin
   InitSheenClothPart5880;
   InitSheenClothPart5881;
   InitSheenClothPart5882;
@@ -705730,6 +706317,10 @@ begin
   InitSheenClothPart5917;
   InitSheenClothPart5918;
   InitSheenClothPart5919;
+end;
+
+procedure InitSheenClothGroup148;
+begin
   InitSheenClothPart5920;
   InitSheenClothPart5921;
   InitSheenClothPart5922;
@@ -705770,6 +706361,10 @@ begin
   InitSheenClothPart5957;
   InitSheenClothPart5958;
   InitSheenClothPart5959;
+end;
+
+procedure InitSheenClothGroup149;
+begin
   InitSheenClothPart5960;
   InitSheenClothPart5961;
   InitSheenClothPart5962;
@@ -705810,6 +706405,10 @@ begin
   InitSheenClothPart5997;
   InitSheenClothPart5998;
   InitSheenClothPart5999;
+end;
+
+procedure InitSheenClothGroup150;
+begin
   InitSheenClothPart6000;
   InitSheenClothPart6001;
   InitSheenClothPart6002;
@@ -705850,6 +706449,10 @@ begin
   InitSheenClothPart6037;
   InitSheenClothPart6038;
   InitSheenClothPart6039;
+end;
+
+procedure InitSheenClothGroup151;
+begin
   InitSheenClothPart6040;
   InitSheenClothPart6041;
   InitSheenClothPart6042;
@@ -705890,6 +706493,10 @@ begin
   InitSheenClothPart6077;
   InitSheenClothPart6078;
   InitSheenClothPart6079;
+end;
+
+procedure InitSheenClothGroup152;
+begin
   InitSheenClothPart6080;
   InitSheenClothPart6081;
   InitSheenClothPart6082;
@@ -705930,6 +706537,10 @@ begin
   InitSheenClothPart6117;
   InitSheenClothPart6118;
   InitSheenClothPart6119;
+end;
+
+procedure InitSheenClothGroup153;
+begin
   InitSheenClothPart6120;
   InitSheenClothPart6121;
   InitSheenClothPart6122;
@@ -705970,6 +706581,10 @@ begin
   InitSheenClothPart6157;
   InitSheenClothPart6158;
   InitSheenClothPart6159;
+end;
+
+procedure InitSheenClothGroup154;
+begin
   InitSheenClothPart6160;
   InitSheenClothPart6161;
   InitSheenClothPart6162;
@@ -706010,6 +706625,10 @@ begin
   InitSheenClothPart6197;
   InitSheenClothPart6198;
   InitSheenClothPart6199;
+end;
+
+procedure InitSheenClothGroup155;
+begin
   InitSheenClothPart6200;
   InitSheenClothPart6201;
   InitSheenClothPart6202;
@@ -706050,6 +706669,10 @@ begin
   InitSheenClothPart6237;
   InitSheenClothPart6238;
   InitSheenClothPart6239;
+end;
+
+procedure InitSheenClothGroup156;
+begin
   InitSheenClothPart6240;
   InitSheenClothPart6241;
   InitSheenClothPart6242;
@@ -706090,6 +706713,10 @@ begin
   InitSheenClothPart6277;
   InitSheenClothPart6278;
   InitSheenClothPart6279;
+end;
+
+procedure InitSheenClothGroup157;
+begin
   InitSheenClothPart6280;
   InitSheenClothPart6281;
   InitSheenClothPart6282;
@@ -706130,6 +706757,10 @@ begin
   InitSheenClothPart6317;
   InitSheenClothPart6318;
   InitSheenClothPart6319;
+end;
+
+procedure InitSheenClothGroup158;
+begin
   InitSheenClothPart6320;
   InitSheenClothPart6321;
   InitSheenClothPart6322;
@@ -706170,6 +706801,10 @@ begin
   InitSheenClothPart6357;
   InitSheenClothPart6358;
   InitSheenClothPart6359;
+end;
+
+procedure InitSheenClothGroup159;
+begin
   InitSheenClothPart6360;
   InitSheenClothPart6361;
   InitSheenClothPart6362;
@@ -706210,6 +706845,10 @@ begin
   InitSheenClothPart6397;
   InitSheenClothPart6398;
   InitSheenClothPart6399;
+end;
+
+procedure InitSheenClothGroup160;
+begin
   InitSheenClothPart6400;
   InitSheenClothPart6401;
   InitSheenClothPart6402;
@@ -706250,6 +706889,10 @@ begin
   InitSheenClothPart6437;
   InitSheenClothPart6438;
   InitSheenClothPart6439;
+end;
+
+procedure InitSheenClothGroup161;
+begin
   InitSheenClothPart6440;
   InitSheenClothPart6441;
   InitSheenClothPart6442;
@@ -706290,6 +706933,10 @@ begin
   InitSheenClothPart6477;
   InitSheenClothPart6478;
   InitSheenClothPart6479;
+end;
+
+procedure InitSheenClothGroup162;
+begin
   InitSheenClothPart6480;
   InitSheenClothPart6481;
   InitSheenClothPart6482;
@@ -706330,6 +706977,10 @@ begin
   InitSheenClothPart6517;
   InitSheenClothPart6518;
   InitSheenClothPart6519;
+end;
+
+procedure InitSheenClothGroup163;
+begin
   InitSheenClothPart6520;
   InitSheenClothPart6521;
   InitSheenClothPart6522;
@@ -706370,6 +707021,10 @@ begin
   InitSheenClothPart6557;
   InitSheenClothPart6558;
   InitSheenClothPart6559;
+end;
+
+procedure InitSheenClothGroup164;
+begin
   InitSheenClothPart6560;
   InitSheenClothPart6561;
   InitSheenClothPart6562;
@@ -706410,6 +707065,10 @@ begin
   InitSheenClothPart6597;
   InitSheenClothPart6598;
   InitSheenClothPart6599;
+end;
+
+procedure InitSheenClothGroup165;
+begin
   InitSheenClothPart6600;
   InitSheenClothPart6601;
   InitSheenClothPart6602;
@@ -706450,6 +707109,10 @@ begin
   InitSheenClothPart6637;
   InitSheenClothPart6638;
   InitSheenClothPart6639;
+end;
+
+procedure InitSheenClothGroup166;
+begin
   InitSheenClothPart6640;
   InitSheenClothPart6641;
   InitSheenClothPart6642;
@@ -706490,6 +707153,10 @@ begin
   InitSheenClothPart6677;
   InitSheenClothPart6678;
   InitSheenClothPart6679;
+end;
+
+procedure InitSheenClothGroup167;
+begin
   InitSheenClothPart6680;
   InitSheenClothPart6681;
   InitSheenClothPart6682;
@@ -706530,6 +707197,10 @@ begin
   InitSheenClothPart6717;
   InitSheenClothPart6718;
   InitSheenClothPart6719;
+end;
+
+procedure InitSheenClothGroup168;
+begin
   InitSheenClothPart6720;
   InitSheenClothPart6721;
   InitSheenClothPart6722;
@@ -706570,6 +707241,10 @@ begin
   InitSheenClothPart6757;
   InitSheenClothPart6758;
   InitSheenClothPart6759;
+end;
+
+procedure InitSheenClothGroup169;
+begin
   InitSheenClothPart6760;
   InitSheenClothPart6761;
   InitSheenClothPart6762;
@@ -706610,6 +707285,10 @@ begin
   InitSheenClothPart6797;
   InitSheenClothPart6798;
   InitSheenClothPart6799;
+end;
+
+procedure InitSheenClothGroup170;
+begin
   InitSheenClothPart6800;
   InitSheenClothPart6801;
   InitSheenClothPart6802;
@@ -706650,6 +707329,10 @@ begin
   InitSheenClothPart6837;
   InitSheenClothPart6838;
   InitSheenClothPart6839;
+end;
+
+procedure InitSheenClothGroup171;
+begin
   InitSheenClothPart6840;
   InitSheenClothPart6841;
   InitSheenClothPart6842;
@@ -706690,6 +707373,10 @@ begin
   InitSheenClothPart6877;
   InitSheenClothPart6878;
   InitSheenClothPart6879;
+end;
+
+procedure InitSheenClothGroup172;
+begin
   InitSheenClothPart6880;
   InitSheenClothPart6881;
   InitSheenClothPart6882;
@@ -706730,6 +707417,10 @@ begin
   InitSheenClothPart6917;
   InitSheenClothPart6918;
   InitSheenClothPart6919;
+end;
+
+procedure InitSheenClothGroup173;
+begin
   InitSheenClothPart6920;
   InitSheenClothPart6921;
   InitSheenClothPart6922;
@@ -706770,6 +707461,10 @@ begin
   InitSheenClothPart6957;
   InitSheenClothPart6958;
   InitSheenClothPart6959;
+end;
+
+procedure InitSheenClothGroup174;
+begin
   InitSheenClothPart6960;
   InitSheenClothPart6961;
   InitSheenClothPart6962;
@@ -706810,6 +707505,10 @@ begin
   InitSheenClothPart6997;
   InitSheenClothPart6998;
   InitSheenClothPart6999;
+end;
+
+procedure InitSheenClothGroup175;
+begin
   InitSheenClothPart7000;
   InitSheenClothPart7001;
   InitSheenClothPart7002;
@@ -706850,6 +707549,10 @@ begin
   InitSheenClothPart7037;
   InitSheenClothPart7038;
   InitSheenClothPart7039;
+end;
+
+procedure InitSheenClothGroup176;
+begin
   InitSheenClothPart7040;
   InitSheenClothPart7041;
   InitSheenClothPart7042;
@@ -706890,6 +707593,10 @@ begin
   InitSheenClothPart7077;
   InitSheenClothPart7078;
   InitSheenClothPart7079;
+end;
+
+procedure InitSheenClothGroup177;
+begin
   InitSheenClothPart7080;
   InitSheenClothPart7081;
   InitSheenClothPart7082;
@@ -706930,6 +707637,10 @@ begin
   InitSheenClothPart7117;
   InitSheenClothPart7118;
   InitSheenClothPart7119;
+end;
+
+procedure InitSheenClothGroup178;
+begin
   InitSheenClothPart7120;
   InitSheenClothPart7121;
   InitSheenClothPart7122;
@@ -706970,6 +707681,10 @@ begin
   InitSheenClothPart7157;
   InitSheenClothPart7158;
   InitSheenClothPart7159;
+end;
+
+procedure InitSheenClothGroup179;
+begin
   InitSheenClothPart7160;
   InitSheenClothPart7161;
   InitSheenClothPart7162;
@@ -707010,6 +707725,10 @@ begin
   InitSheenClothPart7197;
   InitSheenClothPart7198;
   InitSheenClothPart7199;
+end;
+
+procedure InitSheenClothGroup180;
+begin
   InitSheenClothPart7200;
   InitSheenClothPart7201;
   InitSheenClothPart7202;
@@ -707050,6 +707769,10 @@ begin
   InitSheenClothPart7237;
   InitSheenClothPart7238;
   InitSheenClothPart7239;
+end;
+
+procedure InitSheenClothGroup181;
+begin
   InitSheenClothPart7240;
   InitSheenClothPart7241;
   InitSheenClothPart7242;
@@ -707090,6 +707813,10 @@ begin
   InitSheenClothPart7277;
   InitSheenClothPart7278;
   InitSheenClothPart7279;
+end;
+
+procedure InitSheenClothGroup182;
+begin
   InitSheenClothPart7280;
   InitSheenClothPart7281;
   InitSheenClothPart7282;
@@ -707130,6 +707857,10 @@ begin
   InitSheenClothPart7317;
   InitSheenClothPart7318;
   InitSheenClothPart7319;
+end;
+
+procedure InitSheenClothGroup183;
+begin
   InitSheenClothPart7320;
   InitSheenClothPart7321;
   InitSheenClothPart7322;
@@ -707170,6 +707901,10 @@ begin
   InitSheenClothPart7357;
   InitSheenClothPart7358;
   InitSheenClothPart7359;
+end;
+
+procedure InitSheenClothGroup184;
+begin
   InitSheenClothPart7360;
   InitSheenClothPart7361;
   InitSheenClothPart7362;
@@ -707210,6 +707945,10 @@ begin
   InitSheenClothPart7397;
   InitSheenClothPart7398;
   InitSheenClothPart7399;
+end;
+
+procedure InitSheenClothGroup185;
+begin
   InitSheenClothPart7400;
   InitSheenClothPart7401;
   InitSheenClothPart7402;
@@ -707250,6 +707989,10 @@ begin
   InitSheenClothPart7437;
   InitSheenClothPart7438;
   InitSheenClothPart7439;
+end;
+
+procedure InitSheenClothGroup186;
+begin
   InitSheenClothPart7440;
   InitSheenClothPart7441;
   InitSheenClothPart7442;
@@ -707290,6 +708033,10 @@ begin
   InitSheenClothPart7477;
   InitSheenClothPart7478;
   InitSheenClothPart7479;
+end;
+
+procedure InitSheenClothGroup187;
+begin
   InitSheenClothPart7480;
   InitSheenClothPart7481;
   InitSheenClothPart7482;
@@ -707330,6 +708077,10 @@ begin
   InitSheenClothPart7517;
   InitSheenClothPart7518;
   InitSheenClothPart7519;
+end;
+
+procedure InitSheenClothGroup188;
+begin
   InitSheenClothPart7520;
   InitSheenClothPart7521;
   InitSheenClothPart7522;
@@ -707370,6 +708121,10 @@ begin
   InitSheenClothPart7557;
   InitSheenClothPart7558;
   InitSheenClothPart7559;
+end;
+
+procedure InitSheenClothGroup189;
+begin
   InitSheenClothPart7560;
   InitSheenClothPart7561;
   InitSheenClothPart7562;
@@ -707410,6 +708165,10 @@ begin
   InitSheenClothPart7597;
   InitSheenClothPart7598;
   InitSheenClothPart7599;
+end;
+
+procedure InitSheenClothGroup190;
+begin
   InitSheenClothPart7600;
   InitSheenClothPart7601;
   InitSheenClothPart7602;
@@ -707450,6 +708209,10 @@ begin
   InitSheenClothPart7637;
   InitSheenClothPart7638;
   InitSheenClothPart7639;
+end;
+
+procedure InitSheenClothGroup191;
+begin
   InitSheenClothPart7640;
   InitSheenClothPart7641;
   InitSheenClothPart7642;
@@ -707490,6 +708253,10 @@ begin
   InitSheenClothPart7677;
   InitSheenClothPart7678;
   InitSheenClothPart7679;
+end;
+
+procedure InitSheenClothGroup192;
+begin
   InitSheenClothPart7680;
   InitSheenClothPart7681;
   InitSheenClothPart7682;
@@ -707530,6 +708297,10 @@ begin
   InitSheenClothPart7717;
   InitSheenClothPart7718;
   InitSheenClothPart7719;
+end;
+
+procedure InitSheenClothGroup193;
+begin
   InitSheenClothPart7720;
   InitSheenClothPart7721;
   InitSheenClothPart7722;
@@ -707570,6 +708341,10 @@ begin
   InitSheenClothPart7757;
   InitSheenClothPart7758;
   InitSheenClothPart7759;
+end;
+
+procedure InitSheenClothGroup194;
+begin
   InitSheenClothPart7760;
   InitSheenClothPart7761;
   InitSheenClothPart7762;
@@ -707610,6 +708385,10 @@ begin
   InitSheenClothPart7797;
   InitSheenClothPart7798;
   InitSheenClothPart7799;
+end;
+
+procedure InitSheenClothGroup195;
+begin
   InitSheenClothPart7800;
   InitSheenClothPart7801;
   InitSheenClothPart7802;
@@ -707650,6 +708429,10 @@ begin
   InitSheenClothPart7837;
   InitSheenClothPart7838;
   InitSheenClothPart7839;
+end;
+
+procedure InitSheenClothGroup196;
+begin
   InitSheenClothPart7840;
   InitSheenClothPart7841;
   InitSheenClothPart7842;
@@ -707690,6 +708473,10 @@ begin
   InitSheenClothPart7877;
   InitSheenClothPart7878;
   InitSheenClothPart7879;
+end;
+
+procedure InitSheenClothGroup197;
+begin
   InitSheenClothPart7880;
   InitSheenClothPart7881;
   InitSheenClothPart7882;
@@ -707730,6 +708517,10 @@ begin
   InitSheenClothPart7917;
   InitSheenClothPart7918;
   InitSheenClothPart7919;
+end;
+
+procedure InitSheenClothGroup198;
+begin
   InitSheenClothPart7920;
   InitSheenClothPart7921;
   InitSheenClothPart7922;
@@ -707770,6 +708561,10 @@ begin
   InitSheenClothPart7957;
   InitSheenClothPart7958;
   InitSheenClothPart7959;
+end;
+
+procedure InitSheenClothGroup199;
+begin
   InitSheenClothPart7960;
   InitSheenClothPart7961;
   InitSheenClothPart7962;
@@ -707810,6 +708605,10 @@ begin
   InitSheenClothPart7997;
   InitSheenClothPart7998;
   InitSheenClothPart7999;
+end;
+
+procedure InitSheenClothGroup200;
+begin
   InitSheenClothPart8000;
   InitSheenClothPart8001;
   InitSheenClothPart8002;
@@ -707850,6 +708649,10 @@ begin
   InitSheenClothPart8037;
   InitSheenClothPart8038;
   InitSheenClothPart8039;
+end;
+
+procedure InitSheenClothGroup201;
+begin
   InitSheenClothPart8040;
   InitSheenClothPart8041;
   InitSheenClothPart8042;
@@ -707890,6 +708693,10 @@ begin
   InitSheenClothPart8077;
   InitSheenClothPart8078;
   InitSheenClothPart8079;
+end;
+
+procedure InitSheenClothGroup202;
+begin
   InitSheenClothPart8080;
   InitSheenClothPart8081;
   InitSheenClothPart8082;
@@ -707930,6 +708737,10 @@ begin
   InitSheenClothPart8117;
   InitSheenClothPart8118;
   InitSheenClothPart8119;
+end;
+
+procedure InitSheenClothGroup203;
+begin
   InitSheenClothPart8120;
   InitSheenClothPart8121;
   InitSheenClothPart8122;
@@ -707970,6 +708781,10 @@ begin
   InitSheenClothPart8157;
   InitSheenClothPart8158;
   InitSheenClothPart8159;
+end;
+
+procedure InitSheenClothGroup204;
+begin
   InitSheenClothPart8160;
   InitSheenClothPart8161;
   InitSheenClothPart8162;
@@ -708010,6 +708825,10 @@ begin
   InitSheenClothPart8197;
   InitSheenClothPart8198;
   InitSheenClothPart8199;
+end;
+
+procedure InitSheenClothGroup205;
+begin
   InitSheenClothPart8200;
   InitSheenClothPart8201;
   InitSheenClothPart8202;
@@ -708050,6 +708869,10 @@ begin
   InitSheenClothPart8237;
   InitSheenClothPart8238;
   InitSheenClothPart8239;
+end;
+
+procedure InitSheenClothGroup206;
+begin
   InitSheenClothPart8240;
   InitSheenClothPart8241;
   InitSheenClothPart8242;
@@ -708090,6 +708913,10 @@ begin
   InitSheenClothPart8277;
   InitSheenClothPart8278;
   InitSheenClothPart8279;
+end;
+
+procedure InitSheenClothGroup207;
+begin
   InitSheenClothPart8280;
   InitSheenClothPart8281;
   InitSheenClothPart8282;
@@ -708130,6 +708957,10 @@ begin
   InitSheenClothPart8317;
   InitSheenClothPart8318;
   InitSheenClothPart8319;
+end;
+
+procedure InitSheenClothGroup208;
+begin
   InitSheenClothPart8320;
   InitSheenClothPart8321;
   InitSheenClothPart8322;
@@ -708170,6 +709001,10 @@ begin
   InitSheenClothPart8357;
   InitSheenClothPart8358;
   InitSheenClothPart8359;
+end;
+
+procedure InitSheenClothGroup209;
+begin
   InitSheenClothPart8360;
   InitSheenClothPart8361;
   InitSheenClothPart8362;
@@ -708210,6 +709045,10 @@ begin
   InitSheenClothPart8397;
   InitSheenClothPart8398;
   InitSheenClothPart8399;
+end;
+
+procedure InitSheenClothGroup210;
+begin
   InitSheenClothPart8400;
   InitSheenClothPart8401;
   InitSheenClothPart8402;
@@ -708250,6 +709089,10 @@ begin
   InitSheenClothPart8437;
   InitSheenClothPart8438;
   InitSheenClothPart8439;
+end;
+
+procedure InitSheenClothGroup211;
+begin
   InitSheenClothPart8440;
   InitSheenClothPart8441;
   InitSheenClothPart8442;
@@ -708290,6 +709133,10 @@ begin
   InitSheenClothPart8477;
   InitSheenClothPart8478;
   InitSheenClothPart8479;
+end;
+
+procedure InitSheenClothGroup212;
+begin
   InitSheenClothPart8480;
   InitSheenClothPart8481;
   InitSheenClothPart8482;
@@ -708330,6 +709177,10 @@ begin
   InitSheenClothPart8517;
   InitSheenClothPart8518;
   InitSheenClothPart8519;
+end;
+
+procedure InitSheenClothGroup213;
+begin
   InitSheenClothPart8520;
   InitSheenClothPart8521;
   InitSheenClothPart8522;
@@ -708370,6 +709221,10 @@ begin
   InitSheenClothPart8557;
   InitSheenClothPart8558;
   InitSheenClothPart8559;
+end;
+
+procedure InitSheenClothGroup214;
+begin
   InitSheenClothPart8560;
   InitSheenClothPart8561;
   InitSheenClothPart8562;
@@ -708410,6 +709265,10 @@ begin
   InitSheenClothPart8597;
   InitSheenClothPart8598;
   InitSheenClothPart8599;
+end;
+
+procedure InitSheenClothGroup215;
+begin
   InitSheenClothPart8600;
   InitSheenClothPart8601;
   InitSheenClothPart8602;
@@ -708450,6 +709309,10 @@ begin
   InitSheenClothPart8637;
   InitSheenClothPart8638;
   InitSheenClothPart8639;
+end;
+
+procedure InitSheenClothGroup216;
+begin
   InitSheenClothPart8640;
   InitSheenClothPart8641;
   InitSheenClothPart8642;
@@ -708490,6 +709353,10 @@ begin
   InitSheenClothPart8677;
   InitSheenClothPart8678;
   InitSheenClothPart8679;
+end;
+
+procedure InitSheenClothGroup217;
+begin
   InitSheenClothPart8680;
   InitSheenClothPart8681;
   InitSheenClothPart8682;
@@ -708530,6 +709397,10 @@ begin
   InitSheenClothPart8717;
   InitSheenClothPart8718;
   InitSheenClothPart8719;
+end;
+
+procedure InitSheenClothGroup218;
+begin
   InitSheenClothPart8720;
   InitSheenClothPart8721;
   InitSheenClothPart8722;
@@ -708570,6 +709441,10 @@ begin
   InitSheenClothPart8757;
   InitSheenClothPart8758;
   InitSheenClothPart8759;
+end;
+
+procedure InitSheenClothGroup219;
+begin
   InitSheenClothPart8760;
   InitSheenClothPart8761;
   InitSheenClothPart8762;
@@ -708610,6 +709485,10 @@ begin
   InitSheenClothPart8797;
   InitSheenClothPart8798;
   InitSheenClothPart8799;
+end;
+
+procedure InitSheenClothGroup220;
+begin
   InitSheenClothPart8800;
   InitSheenClothPart8801;
   InitSheenClothPart8802;
@@ -708650,6 +709529,10 @@ begin
   InitSheenClothPart8837;
   InitSheenClothPart8838;
   InitSheenClothPart8839;
+end;
+
+procedure InitSheenClothGroup221;
+begin
   InitSheenClothPart8840;
   InitSheenClothPart8841;
   InitSheenClothPart8842;
@@ -708690,6 +709573,10 @@ begin
   InitSheenClothPart8877;
   InitSheenClothPart8878;
   InitSheenClothPart8879;
+end;
+
+procedure InitSheenClothGroup222;
+begin
   InitSheenClothPart8880;
   InitSheenClothPart8881;
   InitSheenClothPart8882;
@@ -708730,6 +709617,10 @@ begin
   InitSheenClothPart8917;
   InitSheenClothPart8918;
   InitSheenClothPart8919;
+end;
+
+procedure InitSheenClothGroup223;
+begin
   InitSheenClothPart8920;
   InitSheenClothPart8921;
   InitSheenClothPart8922;
@@ -708770,6 +709661,10 @@ begin
   InitSheenClothPart8957;
   InitSheenClothPart8958;
   InitSheenClothPart8959;
+end;
+
+procedure InitSheenClothGroup224;
+begin
   InitSheenClothPart8960;
   InitSheenClothPart8961;
   InitSheenClothPart8962;
@@ -708810,6 +709705,10 @@ begin
   InitSheenClothPart8997;
   InitSheenClothPart8998;
   InitSheenClothPart8999;
+end;
+
+procedure InitSheenClothGroup225;
+begin
   InitSheenClothPart9000;
   InitSheenClothPart9001;
   InitSheenClothPart9002;
@@ -708850,6 +709749,10 @@ begin
   InitSheenClothPart9037;
   InitSheenClothPart9038;
   InitSheenClothPart9039;
+end;
+
+procedure InitSheenClothGroup226;
+begin
   InitSheenClothPart9040;
   InitSheenClothPart9041;
   InitSheenClothPart9042;
@@ -708890,6 +709793,10 @@ begin
   InitSheenClothPart9077;
   InitSheenClothPart9078;
   InitSheenClothPart9079;
+end;
+
+procedure InitSheenClothGroup227;
+begin
   InitSheenClothPart9080;
   InitSheenClothPart9081;
   InitSheenClothPart9082;
@@ -708930,6 +709837,10 @@ begin
   InitSheenClothPart9117;
   InitSheenClothPart9118;
   InitSheenClothPart9119;
+end;
+
+procedure InitSheenClothGroup228;
+begin
   InitSheenClothPart9120;
   InitSheenClothPart9121;
   InitSheenClothPart9122;
@@ -708970,6 +709881,10 @@ begin
   InitSheenClothPart9157;
   InitSheenClothPart9158;
   InitSheenClothPart9159;
+end;
+
+procedure InitSheenClothGroup229;
+begin
   InitSheenClothPart9160;
   InitSheenClothPart9161;
   InitSheenClothPart9162;
@@ -709010,6 +709925,10 @@ begin
   InitSheenClothPart9197;
   InitSheenClothPart9198;
   InitSheenClothPart9199;
+end;
+
+procedure InitSheenClothGroup230;
+begin
   InitSheenClothPart9200;
   InitSheenClothPart9201;
   InitSheenClothPart9202;
@@ -709050,6 +709969,10 @@ begin
   InitSheenClothPart9237;
   InitSheenClothPart9238;
   InitSheenClothPart9239;
+end;
+
+procedure InitSheenClothGroup231;
+begin
   InitSheenClothPart9240;
   InitSheenClothPart9241;
   InitSheenClothPart9242;
@@ -709090,6 +710013,10 @@ begin
   InitSheenClothPart9277;
   InitSheenClothPart9278;
   InitSheenClothPart9279;
+end;
+
+procedure InitSheenClothGroup232;
+begin
   InitSheenClothPart9280;
   InitSheenClothPart9281;
   InitSheenClothPart9282;
@@ -709130,6 +710057,10 @@ begin
   InitSheenClothPart9317;
   InitSheenClothPart9318;
   InitSheenClothPart9319;
+end;
+
+procedure InitSheenClothGroup233;
+begin
   InitSheenClothPart9320;
   InitSheenClothPart9321;
   InitSheenClothPart9322;
@@ -709170,6 +710101,10 @@ begin
   InitSheenClothPart9357;
   InitSheenClothPart9358;
   InitSheenClothPart9359;
+end;
+
+procedure InitSheenClothGroup234;
+begin
   InitSheenClothPart9360;
   InitSheenClothPart9361;
   InitSheenClothPart9362;
@@ -709210,6 +710145,10 @@ begin
   InitSheenClothPart9397;
   InitSheenClothPart9398;
   InitSheenClothPart9399;
+end;
+
+procedure InitSheenClothGroup235;
+begin
   InitSheenClothPart9400;
   InitSheenClothPart9401;
   InitSheenClothPart9402;
@@ -709250,6 +710189,10 @@ begin
   InitSheenClothPart9437;
   InitSheenClothPart9438;
   InitSheenClothPart9439;
+end;
+
+procedure InitSheenClothGroup236;
+begin
   InitSheenClothPart9440;
   InitSheenClothPart9441;
   InitSheenClothPart9442;
@@ -709290,6 +710233,10 @@ begin
   InitSheenClothPart9477;
   InitSheenClothPart9478;
   InitSheenClothPart9479;
+end;
+
+procedure InitSheenClothGroup237;
+begin
   InitSheenClothPart9480;
   InitSheenClothPart9481;
   InitSheenClothPart9482;
@@ -709330,6 +710277,10 @@ begin
   InitSheenClothPart9517;
   InitSheenClothPart9518;
   InitSheenClothPart9519;
+end;
+
+procedure InitSheenClothGroup238;
+begin
   InitSheenClothPart9520;
   InitSheenClothPart9521;
   InitSheenClothPart9522;
@@ -709370,6 +710321,10 @@ begin
   InitSheenClothPart9557;
   InitSheenClothPart9558;
   InitSheenClothPart9559;
+end;
+
+procedure InitSheenClothGroup239;
+begin
   InitSheenClothPart9560;
   InitSheenClothPart9561;
   InitSheenClothPart9562;
@@ -709410,6 +710365,10 @@ begin
   InitSheenClothPart9597;
   InitSheenClothPart9598;
   InitSheenClothPart9599;
+end;
+
+procedure InitSheenClothGroup240;
+begin
   InitSheenClothPart9600;
   InitSheenClothPart9601;
   InitSheenClothPart9602;
@@ -709450,6 +710409,10 @@ begin
   InitSheenClothPart9637;
   InitSheenClothPart9638;
   InitSheenClothPart9639;
+end;
+
+procedure InitSheenClothGroup241;
+begin
   InitSheenClothPart9640;
   InitSheenClothPart9641;
   InitSheenClothPart9642;
@@ -709490,6 +710453,10 @@ begin
   InitSheenClothPart9677;
   InitSheenClothPart9678;
   InitSheenClothPart9679;
+end;
+
+procedure InitSheenClothGroup242;
+begin
   InitSheenClothPart9680;
   InitSheenClothPart9681;
   InitSheenClothPart9682;
@@ -709530,6 +710497,10 @@ begin
   InitSheenClothPart9717;
   InitSheenClothPart9718;
   InitSheenClothPart9719;
+end;
+
+procedure InitSheenClothGroup243;
+begin
   InitSheenClothPart9720;
   InitSheenClothPart9721;
   InitSheenClothPart9722;
@@ -709570,6 +710541,10 @@ begin
   InitSheenClothPart9757;
   InitSheenClothPart9758;
   InitSheenClothPart9759;
+end;
+
+procedure InitSheenClothGroup244;
+begin
   InitSheenClothPart9760;
   InitSheenClothPart9761;
   InitSheenClothPart9762;
@@ -709610,6 +710585,10 @@ begin
   InitSheenClothPart9797;
   InitSheenClothPart9798;
   InitSheenClothPart9799;
+end;
+
+procedure InitSheenClothGroup245;
+begin
   InitSheenClothPart9800;
   InitSheenClothPart9801;
   InitSheenClothPart9802;
@@ -709650,6 +710629,10 @@ begin
   InitSheenClothPart9837;
   InitSheenClothPart9838;
   InitSheenClothPart9839;
+end;
+
+procedure InitSheenClothGroup246;
+begin
   InitSheenClothPart9840;
   InitSheenClothPart9841;
   InitSheenClothPart9842;
@@ -709690,6 +710673,10 @@ begin
   InitSheenClothPart9877;
   InitSheenClothPart9878;
   InitSheenClothPart9879;
+end;
+
+procedure InitSheenClothGroup247;
+begin
   InitSheenClothPart9880;
   InitSheenClothPart9881;
   InitSheenClothPart9882;
@@ -709730,6 +710717,10 @@ begin
   InitSheenClothPart9917;
   InitSheenClothPart9918;
   InitSheenClothPart9919;
+end;
+
+procedure InitSheenClothGroup248;
+begin
   InitSheenClothPart9920;
   InitSheenClothPart9921;
   InitSheenClothPart9922;
@@ -709770,6 +710761,10 @@ begin
   InitSheenClothPart9957;
   InitSheenClothPart9958;
   InitSheenClothPart9959;
+end;
+
+procedure InitSheenClothGroup249;
+begin
   InitSheenClothPart9960;
   InitSheenClothPart9961;
   InitSheenClothPart9962;
@@ -709810,6 +710805,10 @@ begin
   InitSheenClothPart9997;
   InitSheenClothPart9998;
   InitSheenClothPart9999;
+end;
+
+procedure InitSheenClothGroup250;
+begin
   InitSheenClothPart10000;
   InitSheenClothPart10001;
   InitSheenClothPart10002;
@@ -709850,6 +710849,10 @@ begin
   InitSheenClothPart10037;
   InitSheenClothPart10038;
   InitSheenClothPart10039;
+end;
+
+procedure InitSheenClothGroup251;
+begin
   InitSheenClothPart10040;
   InitSheenClothPart10041;
   InitSheenClothPart10042;
@@ -709890,6 +710893,10 @@ begin
   InitSheenClothPart10077;
   InitSheenClothPart10078;
   InitSheenClothPart10079;
+end;
+
+procedure InitSheenClothGroup252;
+begin
   InitSheenClothPart10080;
   InitSheenClothPart10081;
   InitSheenClothPart10082;
@@ -709930,6 +710937,10 @@ begin
   InitSheenClothPart10117;
   InitSheenClothPart10118;
   InitSheenClothPart10119;
+end;
+
+procedure InitSheenClothGroup253;
+begin
   InitSheenClothPart10120;
   InitSheenClothPart10121;
   InitSheenClothPart10122;
@@ -709970,6 +710981,10 @@ begin
   InitSheenClothPart10157;
   InitSheenClothPart10158;
   InitSheenClothPart10159;
+end;
+
+procedure InitSheenClothGroup254;
+begin
   InitSheenClothPart10160;
   InitSheenClothPart10161;
   InitSheenClothPart10162;
@@ -710010,6 +711025,10 @@ begin
   InitSheenClothPart10197;
   InitSheenClothPart10198;
   InitSheenClothPart10199;
+end;
+
+procedure InitSheenClothGroup255;
+begin
   InitSheenClothPart10200;
   InitSheenClothPart10201;
   InitSheenClothPart10202;
@@ -710050,6 +711069,10 @@ begin
   InitSheenClothPart10237;
   InitSheenClothPart10238;
   InitSheenClothPart10239;
+end;
+
+procedure InitSheenClothGroup256;
+begin
   InitSheenClothPart10240;
   InitSheenClothPart10241;
   InitSheenClothPart10242;
@@ -710090,6 +711113,10 @@ begin
   InitSheenClothPart10277;
   InitSheenClothPart10278;
   InitSheenClothPart10279;
+end;
+
+procedure InitSheenClothGroup257;
+begin
   InitSheenClothPart10280;
   InitSheenClothPart10281;
   InitSheenClothPart10282;
@@ -710130,6 +711157,10 @@ begin
   InitSheenClothPart10317;
   InitSheenClothPart10318;
   InitSheenClothPart10319;
+end;
+
+procedure InitSheenClothGroup258;
+begin
   InitSheenClothPart10320;
   InitSheenClothPart10321;
   InitSheenClothPart10322;
@@ -710170,6 +711201,10 @@ begin
   InitSheenClothPart10357;
   InitSheenClothPart10358;
   InitSheenClothPart10359;
+end;
+
+procedure InitSheenClothGroup259;
+begin
   InitSheenClothPart10360;
   InitSheenClothPart10361;
   InitSheenClothPart10362;
@@ -710210,6 +711245,10 @@ begin
   InitSheenClothPart10397;
   InitSheenClothPart10398;
   InitSheenClothPart10399;
+end;
+
+procedure InitSheenClothGroup260;
+begin
   InitSheenClothPart10400;
   InitSheenClothPart10401;
   InitSheenClothPart10402;
@@ -710250,6 +711289,10 @@ begin
   InitSheenClothPart10437;
   InitSheenClothPart10438;
   InitSheenClothPart10439;
+end;
+
+procedure InitSheenClothGroup261;
+begin
   InitSheenClothPart10440;
   InitSheenClothPart10441;
   InitSheenClothPart10442;
@@ -710290,6 +711333,10 @@ begin
   InitSheenClothPart10477;
   InitSheenClothPart10478;
   InitSheenClothPart10479;
+end;
+
+procedure InitSheenClothGroup262;
+begin
   InitSheenClothPart10480;
   InitSheenClothPart10481;
   InitSheenClothPart10482;
@@ -710330,6 +711377,10 @@ begin
   InitSheenClothPart10517;
   InitSheenClothPart10518;
   InitSheenClothPart10519;
+end;
+
+procedure InitSheenClothGroup263;
+begin
   InitSheenClothPart10520;
   InitSheenClothPart10521;
   InitSheenClothPart10522;
@@ -710370,6 +711421,10 @@ begin
   InitSheenClothPart10557;
   InitSheenClothPart10558;
   InitSheenClothPart10559;
+end;
+
+procedure InitSheenClothGroup264;
+begin
   InitSheenClothPart10560;
   InitSheenClothPart10561;
   InitSheenClothPart10562;
@@ -710410,6 +711465,10 @@ begin
   InitSheenClothPart10597;
   InitSheenClothPart10598;
   InitSheenClothPart10599;
+end;
+
+procedure InitSheenClothGroup265;
+begin
   InitSheenClothPart10600;
   InitSheenClothPart10601;
   InitSheenClothPart10602;
@@ -710450,6 +711509,10 @@ begin
   InitSheenClothPart10637;
   InitSheenClothPart10638;
   InitSheenClothPart10639;
+end;
+
+procedure InitSheenClothGroup266;
+begin
   InitSheenClothPart10640;
   InitSheenClothPart10641;
   InitSheenClothPart10642;
@@ -710490,6 +711553,10 @@ begin
   InitSheenClothPart10677;
   InitSheenClothPart10678;
   InitSheenClothPart10679;
+end;
+
+procedure InitSheenClothGroup267;
+begin
   InitSheenClothPart10680;
   InitSheenClothPart10681;
   InitSheenClothPart10682;
@@ -710530,6 +711597,10 @@ begin
   InitSheenClothPart10717;
   InitSheenClothPart10718;
   InitSheenClothPart10719;
+end;
+
+procedure InitSheenClothGroup268;
+begin
   InitSheenClothPart10720;
   InitSheenClothPart10721;
   InitSheenClothPart10722;
@@ -710570,6 +711641,10 @@ begin
   InitSheenClothPart10757;
   InitSheenClothPart10758;
   InitSheenClothPart10759;
+end;
+
+procedure InitSheenClothGroup269;
+begin
   InitSheenClothPart10760;
   InitSheenClothPart10761;
   InitSheenClothPart10762;
@@ -710610,6 +711685,10 @@ begin
   InitSheenClothPart10797;
   InitSheenClothPart10798;
   InitSheenClothPart10799;
+end;
+
+procedure InitSheenClothGroup270;
+begin
   InitSheenClothPart10800;
   InitSheenClothPart10801;
   InitSheenClothPart10802;
@@ -710650,6 +711729,10 @@ begin
   InitSheenClothPart10837;
   InitSheenClothPart10838;
   InitSheenClothPart10839;
+end;
+
+procedure InitSheenClothGroup271;
+begin
   InitSheenClothPart10840;
   InitSheenClothPart10841;
   InitSheenClothPart10842;
@@ -710690,6 +711773,10 @@ begin
   InitSheenClothPart10877;
   InitSheenClothPart10878;
   InitSheenClothPart10879;
+end;
+
+procedure InitSheenClothGroup272;
+begin
   InitSheenClothPart10880;
   InitSheenClothPart10881;
   InitSheenClothPart10882;
@@ -710730,6 +711817,10 @@ begin
   InitSheenClothPart10917;
   InitSheenClothPart10918;
   InitSheenClothPart10919;
+end;
+
+procedure InitSheenClothGroup273;
+begin
   InitSheenClothPart10920;
   InitSheenClothPart10921;
   InitSheenClothPart10922;
@@ -710770,6 +711861,10 @@ begin
   InitSheenClothPart10957;
   InitSheenClothPart10958;
   InitSheenClothPart10959;
+end;
+
+procedure InitSheenClothGroup274;
+begin
   InitSheenClothPart10960;
   InitSheenClothPart10961;
   InitSheenClothPart10962;
@@ -710810,6 +711905,10 @@ begin
   InitSheenClothPart10997;
   InitSheenClothPart10998;
   InitSheenClothPart10999;
+end;
+
+procedure InitSheenClothGroup275;
+begin
   InitSheenClothPart11000;
   InitSheenClothPart11001;
   InitSheenClothPart11002;
@@ -710850,6 +711949,10 @@ begin
   InitSheenClothPart11037;
   InitSheenClothPart11038;
   InitSheenClothPart11039;
+end;
+
+procedure InitSheenClothGroup276;
+begin
   InitSheenClothPart11040;
   InitSheenClothPart11041;
   InitSheenClothPart11042;
@@ -710890,6 +711993,10 @@ begin
   InitSheenClothPart11077;
   InitSheenClothPart11078;
   InitSheenClothPart11079;
+end;
+
+procedure InitSheenClothGroup277;
+begin
   InitSheenClothPart11080;
   InitSheenClothPart11081;
   InitSheenClothPart11082;
@@ -710930,6 +712037,10 @@ begin
   InitSheenClothPart11117;
   InitSheenClothPart11118;
   InitSheenClothPart11119;
+end;
+
+procedure InitSheenClothGroup278;
+begin
   InitSheenClothPart11120;
   InitSheenClothPart11121;
   InitSheenClothPart11122;
@@ -710970,6 +712081,10 @@ begin
   InitSheenClothPart11157;
   InitSheenClothPart11158;
   InitSheenClothPart11159;
+end;
+
+procedure InitSheenClothGroup279;
+begin
   InitSheenClothPart11160;
   InitSheenClothPart11161;
   InitSheenClothPart11162;
@@ -711010,6 +712125,10 @@ begin
   InitSheenClothPart11197;
   InitSheenClothPart11198;
   InitSheenClothPart11199;
+end;
+
+procedure InitSheenClothGroup280;
+begin
   InitSheenClothPart11200;
   InitSheenClothPart11201;
   InitSheenClothPart11202;
@@ -711050,6 +712169,10 @@ begin
   InitSheenClothPart11237;
   InitSheenClothPart11238;
   InitSheenClothPart11239;
+end;
+
+procedure InitSheenClothGroup281;
+begin
   InitSheenClothPart11240;
   InitSheenClothPart11241;
   InitSheenClothPart11242;
@@ -711090,6 +712213,10 @@ begin
   InitSheenClothPart11277;
   InitSheenClothPart11278;
   InitSheenClothPart11279;
+end;
+
+procedure InitSheenClothGroup282;
+begin
   InitSheenClothPart11280;
   InitSheenClothPart11281;
   InitSheenClothPart11282;
@@ -711130,6 +712257,10 @@ begin
   InitSheenClothPart11317;
   InitSheenClothPart11318;
   InitSheenClothPart11319;
+end;
+
+procedure InitSheenClothGroup283;
+begin
   InitSheenClothPart11320;
   InitSheenClothPart11321;
   InitSheenClothPart11322;
@@ -711170,6 +712301,10 @@ begin
   InitSheenClothPart11357;
   InitSheenClothPart11358;
   InitSheenClothPart11359;
+end;
+
+procedure InitSheenClothGroup284;
+begin
   InitSheenClothPart11360;
   InitSheenClothPart11361;
   InitSheenClothPart11362;
@@ -711210,6 +712345,10 @@ begin
   InitSheenClothPart11397;
   InitSheenClothPart11398;
   InitSheenClothPart11399;
+end;
+
+procedure InitSheenClothGroup285;
+begin
   InitSheenClothPart11400;
   InitSheenClothPart11401;
   InitSheenClothPart11402;
@@ -711250,6 +712389,10 @@ begin
   InitSheenClothPart11437;
   InitSheenClothPart11438;
   InitSheenClothPart11439;
+end;
+
+procedure InitSheenClothGroup286;
+begin
   InitSheenClothPart11440;
   InitSheenClothPart11441;
   InitSheenClothPart11442;
@@ -711290,6 +712433,10 @@ begin
   InitSheenClothPart11477;
   InitSheenClothPart11478;
   InitSheenClothPart11479;
+end;
+
+procedure InitSheenClothGroup287;
+begin
   InitSheenClothPart11480;
   InitSheenClothPart11481;
   InitSheenClothPart11482;
@@ -711330,6 +712477,10 @@ begin
   InitSheenClothPart11517;
   InitSheenClothPart11518;
   InitSheenClothPart11519;
+end;
+
+procedure InitSheenClothGroup288;
+begin
   InitSheenClothPart11520;
   InitSheenClothPart11521;
   InitSheenClothPart11522;
@@ -711370,6 +712521,10 @@ begin
   InitSheenClothPart11557;
   InitSheenClothPart11558;
   InitSheenClothPart11559;
+end;
+
+procedure InitSheenClothGroup289;
+begin
   InitSheenClothPart11560;
   InitSheenClothPart11561;
   InitSheenClothPart11562;
@@ -711410,6 +712565,10 @@ begin
   InitSheenClothPart11597;
   InitSheenClothPart11598;
   InitSheenClothPart11599;
+end;
+
+procedure InitSheenClothGroup290;
+begin
   InitSheenClothPart11600;
   InitSheenClothPart11601;
   InitSheenClothPart11602;
@@ -711450,6 +712609,10 @@ begin
   InitSheenClothPart11637;
   InitSheenClothPart11638;
   InitSheenClothPart11639;
+end;
+
+procedure InitSheenClothGroup291;
+begin
   InitSheenClothPart11640;
   InitSheenClothPart11641;
   InitSheenClothPart11642;
@@ -711490,6 +712653,10 @@ begin
   InitSheenClothPart11677;
   InitSheenClothPart11678;
   InitSheenClothPart11679;
+end;
+
+procedure InitSheenClothGroup292;
+begin
   InitSheenClothPart11680;
   InitSheenClothPart11681;
   InitSheenClothPart11682;
@@ -711530,6 +712697,10 @@ begin
   InitSheenClothPart11717;
   InitSheenClothPart11718;
   InitSheenClothPart11719;
+end;
+
+procedure InitSheenClothGroup293;
+begin
   InitSheenClothPart11720;
   InitSheenClothPart11721;
   InitSheenClothPart11722;
@@ -711570,6 +712741,10 @@ begin
   InitSheenClothPart11757;
   InitSheenClothPart11758;
   InitSheenClothPart11759;
+end;
+
+procedure InitSheenClothGroup294;
+begin
   InitSheenClothPart11760;
   InitSheenClothPart11761;
   InitSheenClothPart11762;
@@ -711610,6 +712785,10 @@ begin
   InitSheenClothPart11797;
   InitSheenClothPart11798;
   InitSheenClothPart11799;
+end;
+
+procedure InitSheenClothGroup295;
+begin
   InitSheenClothPart11800;
   InitSheenClothPart11801;
   InitSheenClothPart11802;
@@ -711650,6 +712829,10 @@ begin
   InitSheenClothPart11837;
   InitSheenClothPart11838;
   InitSheenClothPart11839;
+end;
+
+procedure InitSheenClothGroup296;
+begin
   InitSheenClothPart11840;
   InitSheenClothPart11841;
   InitSheenClothPart11842;
@@ -711690,6 +712873,10 @@ begin
   InitSheenClothPart11877;
   InitSheenClothPart11878;
   InitSheenClothPart11879;
+end;
+
+procedure InitSheenClothGroup297;
+begin
   InitSheenClothPart11880;
   InitSheenClothPart11881;
   InitSheenClothPart11882;
@@ -711730,6 +712917,10 @@ begin
   InitSheenClothPart11917;
   InitSheenClothPart11918;
   InitSheenClothPart11919;
+end;
+
+procedure InitSheenClothGroup298;
+begin
   InitSheenClothPart11920;
   InitSheenClothPart11921;
   InitSheenClothPart11922;
@@ -711770,6 +712961,10 @@ begin
   InitSheenClothPart11957;
   InitSheenClothPart11958;
   InitSheenClothPart11959;
+end;
+
+procedure InitSheenClothGroup299;
+begin
   InitSheenClothPart11960;
   InitSheenClothPart11961;
   InitSheenClothPart11962;
@@ -711810,6 +713005,10 @@ begin
   InitSheenClothPart11997;
   InitSheenClothPart11998;
   InitSheenClothPart11999;
+end;
+
+procedure InitSheenClothGroup300;
+begin
   InitSheenClothPart12000;
   InitSheenClothPart12001;
   InitSheenClothPart12002;
@@ -711850,6 +713049,10 @@ begin
   InitSheenClothPart12037;
   InitSheenClothPart12038;
   InitSheenClothPart12039;
+end;
+
+procedure InitSheenClothGroup301;
+begin
   InitSheenClothPart12040;
   InitSheenClothPart12041;
   InitSheenClothPart12042;
@@ -711890,6 +713093,10 @@ begin
   InitSheenClothPart12077;
   InitSheenClothPart12078;
   InitSheenClothPart12079;
+end;
+
+procedure InitSheenClothGroup302;
+begin
   InitSheenClothPart12080;
   InitSheenClothPart12081;
   InitSheenClothPart12082;
@@ -711930,6 +713137,10 @@ begin
   InitSheenClothPart12117;
   InitSheenClothPart12118;
   InitSheenClothPart12119;
+end;
+
+procedure InitSheenClothGroup303;
+begin
   InitSheenClothPart12120;
   InitSheenClothPart12121;
   InitSheenClothPart12122;
@@ -711970,6 +713181,10 @@ begin
   InitSheenClothPart12157;
   InitSheenClothPart12158;
   InitSheenClothPart12159;
+end;
+
+procedure InitSheenClothGroup304;
+begin
   InitSheenClothPart12160;
   InitSheenClothPart12161;
   InitSheenClothPart12162;
@@ -712010,6 +713225,10 @@ begin
   InitSheenClothPart12197;
   InitSheenClothPart12198;
   InitSheenClothPart12199;
+end;
+
+procedure InitSheenClothGroup305;
+begin
   InitSheenClothPart12200;
   InitSheenClothPart12201;
   InitSheenClothPart12202;
@@ -712050,6 +713269,10 @@ begin
   InitSheenClothPart12237;
   InitSheenClothPart12238;
   InitSheenClothPart12239;
+end;
+
+procedure InitSheenClothGroup306;
+begin
   InitSheenClothPart12240;
   InitSheenClothPart12241;
   InitSheenClothPart12242;
@@ -712090,6 +713313,10 @@ begin
   InitSheenClothPart12277;
   InitSheenClothPart12278;
   InitSheenClothPart12279;
+end;
+
+procedure InitSheenClothGroup307;
+begin
   InitSheenClothPart12280;
   InitSheenClothPart12281;
   InitSheenClothPart12282;
@@ -712130,6 +713357,10 @@ begin
   InitSheenClothPart12317;
   InitSheenClothPart12318;
   InitSheenClothPart12319;
+end;
+
+procedure InitSheenClothGroup308;
+begin
   InitSheenClothPart12320;
   InitSheenClothPart12321;
   InitSheenClothPart12322;
@@ -712170,6 +713401,10 @@ begin
   InitSheenClothPart12357;
   InitSheenClothPart12358;
   InitSheenClothPart12359;
+end;
+
+procedure InitSheenClothGroup309;
+begin
   InitSheenClothPart12360;
   InitSheenClothPart12361;
   InitSheenClothPart12362;
@@ -712210,6 +713445,10 @@ begin
   InitSheenClothPart12397;
   InitSheenClothPart12398;
   InitSheenClothPart12399;
+end;
+
+procedure InitSheenClothGroup310;
+begin
   InitSheenClothPart12400;
   InitSheenClothPart12401;
   InitSheenClothPart12402;
@@ -712250,6 +713489,10 @@ begin
   InitSheenClothPart12437;
   InitSheenClothPart12438;
   InitSheenClothPart12439;
+end;
+
+procedure InitSheenClothGroup311;
+begin
   InitSheenClothPart12440;
   InitSheenClothPart12441;
   InitSheenClothPart12442;
@@ -712290,6 +713533,10 @@ begin
   InitSheenClothPart12477;
   InitSheenClothPart12478;
   InitSheenClothPart12479;
+end;
+
+procedure InitSheenClothGroup312;
+begin
   InitSheenClothPart12480;
   InitSheenClothPart12481;
   InitSheenClothPart12482;
@@ -712330,6 +713577,10 @@ begin
   InitSheenClothPart12517;
   InitSheenClothPart12518;
   InitSheenClothPart12519;
+end;
+
+procedure InitSheenClothGroup313;
+begin
   InitSheenClothPart12520;
   InitSheenClothPart12521;
   InitSheenClothPart12522;
@@ -712370,6 +713621,10 @@ begin
   InitSheenClothPart12557;
   InitSheenClothPart12558;
   InitSheenClothPart12559;
+end;
+
+procedure InitSheenClothGroup314;
+begin
   InitSheenClothPart12560;
   InitSheenClothPart12561;
   InitSheenClothPart12562;
@@ -712410,6 +713665,10 @@ begin
   InitSheenClothPart12597;
   InitSheenClothPart12598;
   InitSheenClothPart12599;
+end;
+
+procedure InitSheenClothGroup315;
+begin
   InitSheenClothPart12600;
   InitSheenClothPart12601;
   InitSheenClothPart12602;
@@ -712450,6 +713709,10 @@ begin
   InitSheenClothPart12637;
   InitSheenClothPart12638;
   InitSheenClothPart12639;
+end;
+
+procedure InitSheenClothGroup316;
+begin
   InitSheenClothPart12640;
   InitSheenClothPart12641;
   InitSheenClothPart12642;
@@ -712490,6 +713753,10 @@ begin
   InitSheenClothPart12677;
   InitSheenClothPart12678;
   InitSheenClothPart12679;
+end;
+
+procedure InitSheenClothGroup317;
+begin
   InitSheenClothPart12680;
   InitSheenClothPart12681;
   InitSheenClothPart12682;
@@ -712530,6 +713797,10 @@ begin
   InitSheenClothPart12717;
   InitSheenClothPart12718;
   InitSheenClothPart12719;
+end;
+
+procedure InitSheenClothGroup318;
+begin
   InitSheenClothPart12720;
   InitSheenClothPart12721;
   InitSheenClothPart12722;
@@ -712570,6 +713841,10 @@ begin
   InitSheenClothPart12757;
   InitSheenClothPart12758;
   InitSheenClothPart12759;
+end;
+
+procedure InitSheenClothGroup319;
+begin
   InitSheenClothPart12760;
   InitSheenClothPart12761;
   InitSheenClothPart12762;
@@ -712610,6 +713885,10 @@ begin
   InitSheenClothPart12797;
   InitSheenClothPart12798;
   InitSheenClothPart12799;
+end;
+
+procedure InitSheenClothGroup320;
+begin
   InitSheenClothPart12800;
   InitSheenClothPart12801;
   InitSheenClothPart12802;
@@ -712650,6 +713929,10 @@ begin
   InitSheenClothPart12837;
   InitSheenClothPart12838;
   InitSheenClothPart12839;
+end;
+
+procedure InitSheenClothGroup321;
+begin
   InitSheenClothPart12840;
   InitSheenClothPart12841;
   InitSheenClothPart12842;
@@ -712690,6 +713973,10 @@ begin
   InitSheenClothPart12877;
   InitSheenClothPart12878;
   InitSheenClothPart12879;
+end;
+
+procedure InitSheenClothGroup322;
+begin
   InitSheenClothPart12880;
   InitSheenClothPart12881;
   InitSheenClothPart12882;
@@ -712730,6 +714017,10 @@ begin
   InitSheenClothPart12917;
   InitSheenClothPart12918;
   InitSheenClothPart12919;
+end;
+
+procedure InitSheenClothGroup323;
+begin
   InitSheenClothPart12920;
   InitSheenClothPart12921;
   InitSheenClothPart12922;
@@ -712770,6 +714061,10 @@ begin
   InitSheenClothPart12957;
   InitSheenClothPart12958;
   InitSheenClothPart12959;
+end;
+
+procedure InitSheenClothGroup324;
+begin
   InitSheenClothPart12960;
   InitSheenClothPart12961;
   InitSheenClothPart12962;
@@ -712810,6 +714105,10 @@ begin
   InitSheenClothPart12997;
   InitSheenClothPart12998;
   InitSheenClothPart12999;
+end;
+
+procedure InitSheenClothGroup325;
+begin
   InitSheenClothPart13000;
   InitSheenClothPart13001;
   InitSheenClothPart13002;
@@ -712850,6 +714149,10 @@ begin
   InitSheenClothPart13037;
   InitSheenClothPart13038;
   InitSheenClothPart13039;
+end;
+
+procedure InitSheenClothGroup326;
+begin
   InitSheenClothPart13040;
   InitSheenClothPart13041;
   InitSheenClothPart13042;
@@ -712890,6 +714193,10 @@ begin
   InitSheenClothPart13077;
   InitSheenClothPart13078;
   InitSheenClothPart13079;
+end;
+
+procedure InitSheenClothGroup327;
+begin
   InitSheenClothPart13080;
   InitSheenClothPart13081;
   InitSheenClothPart13082;
@@ -712930,6 +714237,10 @@ begin
   InitSheenClothPart13117;
   InitSheenClothPart13118;
   InitSheenClothPart13119;
+end;
+
+procedure InitSheenClothGroup328;
+begin
   InitSheenClothPart13120;
   InitSheenClothPart13121;
   InitSheenClothPart13122;
@@ -712970,6 +714281,10 @@ begin
   InitSheenClothPart13157;
   InitSheenClothPart13158;
   InitSheenClothPart13159;
+end;
+
+procedure InitSheenClothGroup329;
+begin
   InitSheenClothPart13160;
   InitSheenClothPart13161;
   InitSheenClothPart13162;
@@ -713010,6 +714325,10 @@ begin
   InitSheenClothPart13197;
   InitSheenClothPart13198;
   InitSheenClothPart13199;
+end;
+
+procedure InitSheenClothGroup330;
+begin
   InitSheenClothPart13200;
   InitSheenClothPart13201;
   InitSheenClothPart13202;
@@ -713050,6 +714369,10 @@ begin
   InitSheenClothPart13237;
   InitSheenClothPart13238;
   InitSheenClothPart13239;
+end;
+
+procedure InitSheenClothGroup331;
+begin
   InitSheenClothPart13240;
   InitSheenClothPart13241;
   InitSheenClothPart13242;
@@ -713090,6 +714413,10 @@ begin
   InitSheenClothPart13277;
   InitSheenClothPart13278;
   InitSheenClothPart13279;
+end;
+
+procedure InitSheenClothGroup332;
+begin
   InitSheenClothPart13280;
   InitSheenClothPart13281;
   InitSheenClothPart13282;
@@ -713130,6 +714457,10 @@ begin
   InitSheenClothPart13317;
   InitSheenClothPart13318;
   InitSheenClothPart13319;
+end;
+
+procedure InitSheenClothGroup333;
+begin
   InitSheenClothPart13320;
   InitSheenClothPart13321;
   InitSheenClothPart13322;
@@ -713170,6 +714501,10 @@ begin
   InitSheenClothPart13357;
   InitSheenClothPart13358;
   InitSheenClothPart13359;
+end;
+
+procedure InitSheenClothGroup334;
+begin
   InitSheenClothPart13360;
   InitSheenClothPart13361;
   InitSheenClothPart13362;
@@ -713210,6 +714545,10 @@ begin
   InitSheenClothPart13397;
   InitSheenClothPart13398;
   InitSheenClothPart13399;
+end;
+
+procedure InitSheenClothGroup335;
+begin
   InitSheenClothPart13400;
   InitSheenClothPart13401;
   InitSheenClothPart13402;
@@ -713250,6 +714589,10 @@ begin
   InitSheenClothPart13437;
   InitSheenClothPart13438;
   InitSheenClothPart13439;
+end;
+
+procedure InitSheenClothGroup336;
+begin
   InitSheenClothPart13440;
   InitSheenClothPart13441;
   InitSheenClothPart13442;
@@ -713290,6 +714633,10 @@ begin
   InitSheenClothPart13477;
   InitSheenClothPart13478;
   InitSheenClothPart13479;
+end;
+
+procedure InitSheenClothGroup337;
+begin
   InitSheenClothPart13480;
   InitSheenClothPart13481;
   InitSheenClothPart13482;
@@ -713330,6 +714677,10 @@ begin
   InitSheenClothPart13517;
   InitSheenClothPart13518;
   InitSheenClothPart13519;
+end;
+
+procedure InitSheenClothGroup338;
+begin
   InitSheenClothPart13520;
   InitSheenClothPart13521;
   InitSheenClothPart13522;
@@ -713370,6 +714721,10 @@ begin
   InitSheenClothPart13557;
   InitSheenClothPart13558;
   InitSheenClothPart13559;
+end;
+
+procedure InitSheenClothGroup339;
+begin
   InitSheenClothPart13560;
   InitSheenClothPart13561;
   InitSheenClothPart13562;
@@ -713410,6 +714765,10 @@ begin
   InitSheenClothPart13597;
   InitSheenClothPart13598;
   InitSheenClothPart13599;
+end;
+
+procedure InitSheenClothGroup340;
+begin
   InitSheenClothPart13600;
   InitSheenClothPart13601;
   InitSheenClothPart13602;
@@ -713450,6 +714809,10 @@ begin
   InitSheenClothPart13637;
   InitSheenClothPart13638;
   InitSheenClothPart13639;
+end;
+
+procedure InitSheenClothGroup341;
+begin
   InitSheenClothPart13640;
   InitSheenClothPart13641;
   InitSheenClothPart13642;
@@ -713490,6 +714853,10 @@ begin
   InitSheenClothPart13677;
   InitSheenClothPart13678;
   InitSheenClothPart13679;
+end;
+
+procedure InitSheenClothGroup342;
+begin
   InitSheenClothPart13680;
   InitSheenClothPart13681;
   InitSheenClothPart13682;
@@ -713530,6 +714897,10 @@ begin
   InitSheenClothPart13717;
   InitSheenClothPart13718;
   InitSheenClothPart13719;
+end;
+
+procedure InitSheenClothGroup343;
+begin
   InitSheenClothPart13720;
   InitSheenClothPart13721;
   InitSheenClothPart13722;
@@ -713570,6 +714941,10 @@ begin
   InitSheenClothPart13757;
   InitSheenClothPart13758;
   InitSheenClothPart13759;
+end;
+
+procedure InitSheenClothGroup344;
+begin
   InitSheenClothPart13760;
   InitSheenClothPart13761;
   InitSheenClothPart13762;
@@ -713610,6 +714985,10 @@ begin
   InitSheenClothPart13797;
   InitSheenClothPart13798;
   InitSheenClothPart13799;
+end;
+
+procedure InitSheenClothGroup345;
+begin
   InitSheenClothPart13800;
   InitSheenClothPart13801;
   InitSheenClothPart13802;
@@ -713650,6 +715029,10 @@ begin
   InitSheenClothPart13837;
   InitSheenClothPart13838;
   InitSheenClothPart13839;
+end;
+
+procedure InitSheenClothGroup346;
+begin
   InitSheenClothPart13840;
   InitSheenClothPart13841;
   InitSheenClothPart13842;
@@ -713690,6 +715073,10 @@ begin
   InitSheenClothPart13877;
   InitSheenClothPart13878;
   InitSheenClothPart13879;
+end;
+
+procedure InitSheenClothGroup347;
+begin
   InitSheenClothPart13880;
   InitSheenClothPart13881;
   InitSheenClothPart13882;
@@ -713730,6 +715117,10 @@ begin
   InitSheenClothPart13917;
   InitSheenClothPart13918;
   InitSheenClothPart13919;
+end;
+
+procedure InitSheenClothGroup348;
+begin
   InitSheenClothPart13920;
   InitSheenClothPart13921;
   InitSheenClothPart13922;
@@ -713770,6 +715161,10 @@ begin
   InitSheenClothPart13957;
   InitSheenClothPart13958;
   InitSheenClothPart13959;
+end;
+
+procedure InitSheenClothGroup349;
+begin
   InitSheenClothPart13960;
   InitSheenClothPart13961;
   InitSheenClothPart13962;
@@ -713810,6 +715205,10 @@ begin
   InitSheenClothPart13997;
   InitSheenClothPart13998;
   InitSheenClothPart13999;
+end;
+
+procedure InitSheenClothGroup350;
+begin
   InitSheenClothPart14000;
   InitSheenClothPart14001;
   InitSheenClothPart14002;
@@ -713850,6 +715249,10 @@ begin
   InitSheenClothPart14037;
   InitSheenClothPart14038;
   InitSheenClothPart14039;
+end;
+
+procedure InitSheenClothGroup351;
+begin
   InitSheenClothPart14040;
   InitSheenClothPart14041;
   InitSheenClothPart14042;
@@ -713890,6 +715293,10 @@ begin
   InitSheenClothPart14077;
   InitSheenClothPart14078;
   InitSheenClothPart14079;
+end;
+
+procedure InitSheenClothGroup352;
+begin
   InitSheenClothPart14080;
   InitSheenClothPart14081;
   InitSheenClothPart14082;
@@ -713930,6 +715337,10 @@ begin
   InitSheenClothPart14117;
   InitSheenClothPart14118;
   InitSheenClothPart14119;
+end;
+
+procedure InitSheenClothGroup353;
+begin
   InitSheenClothPart14120;
   InitSheenClothPart14121;
   InitSheenClothPart14122;
@@ -713970,6 +715381,10 @@ begin
   InitSheenClothPart14157;
   InitSheenClothPart14158;
   InitSheenClothPart14159;
+end;
+
+procedure InitSheenClothGroup354;
+begin
   InitSheenClothPart14160;
   InitSheenClothPart14161;
   InitSheenClothPart14162;
@@ -714010,6 +715425,10 @@ begin
   InitSheenClothPart14197;
   InitSheenClothPart14198;
   InitSheenClothPart14199;
+end;
+
+procedure InitSheenClothGroup355;
+begin
   InitSheenClothPart14200;
   InitSheenClothPart14201;
   InitSheenClothPart14202;
@@ -714050,6 +715469,10 @@ begin
   InitSheenClothPart14237;
   InitSheenClothPart14238;
   InitSheenClothPart14239;
+end;
+
+procedure InitSheenClothGroup356;
+begin
   InitSheenClothPart14240;
   InitSheenClothPart14241;
   InitSheenClothPart14242;
@@ -714090,6 +715513,10 @@ begin
   InitSheenClothPart14277;
   InitSheenClothPart14278;
   InitSheenClothPart14279;
+end;
+
+procedure InitSheenClothGroup357;
+begin
   InitSheenClothPart14280;
   InitSheenClothPart14281;
   InitSheenClothPart14282;
@@ -714130,6 +715557,10 @@ begin
   InitSheenClothPart14317;
   InitSheenClothPart14318;
   InitSheenClothPart14319;
+end;
+
+procedure InitSheenClothGroup358;
+begin
   InitSheenClothPart14320;
   InitSheenClothPart14321;
   InitSheenClothPart14322;
@@ -714170,6 +715601,10 @@ begin
   InitSheenClothPart14357;
   InitSheenClothPart14358;
   InitSheenClothPart14359;
+end;
+
+procedure InitSheenClothGroup359;
+begin
   InitSheenClothPart14360;
   InitSheenClothPart14361;
   InitSheenClothPart14362;
@@ -714210,6 +715645,10 @@ begin
   InitSheenClothPart14397;
   InitSheenClothPart14398;
   InitSheenClothPart14399;
+end;
+
+procedure InitSheenClothGroup360;
+begin
   InitSheenClothPart14400;
   InitSheenClothPart14401;
   InitSheenClothPart14402;
@@ -714250,6 +715689,10 @@ begin
   InitSheenClothPart14437;
   InitSheenClothPart14438;
   InitSheenClothPart14439;
+end;
+
+procedure InitSheenClothGroup361;
+begin
   InitSheenClothPart14440;
   InitSheenClothPart14441;
   InitSheenClothPart14442;
@@ -714290,6 +715733,10 @@ begin
   InitSheenClothPart14477;
   InitSheenClothPart14478;
   InitSheenClothPart14479;
+end;
+
+procedure InitSheenClothGroup362;
+begin
   InitSheenClothPart14480;
   InitSheenClothPart14481;
   InitSheenClothPart14482;
@@ -714330,6 +715777,10 @@ begin
   InitSheenClothPart14517;
   InitSheenClothPart14518;
   InitSheenClothPart14519;
+end;
+
+procedure InitSheenClothGroup363;
+begin
   InitSheenClothPart14520;
   InitSheenClothPart14521;
   InitSheenClothPart14522;
@@ -714370,6 +715821,10 @@ begin
   InitSheenClothPart14557;
   InitSheenClothPart14558;
   InitSheenClothPart14559;
+end;
+
+procedure InitSheenClothGroup364;
+begin
   InitSheenClothPart14560;
   InitSheenClothPart14561;
   InitSheenClothPart14562;
@@ -714410,6 +715865,10 @@ begin
   InitSheenClothPart14597;
   InitSheenClothPart14598;
   InitSheenClothPart14599;
+end;
+
+procedure InitSheenClothGroup365;
+begin
   InitSheenClothPart14600;
   InitSheenClothPart14601;
   InitSheenClothPart14602;
@@ -714450,6 +715909,10 @@ begin
   InitSheenClothPart14637;
   InitSheenClothPart14638;
   InitSheenClothPart14639;
+end;
+
+procedure InitSheenClothGroup366;
+begin
   InitSheenClothPart14640;
   InitSheenClothPart14641;
   InitSheenClothPart14642;
@@ -714490,6 +715953,10 @@ begin
   InitSheenClothPart14677;
   InitSheenClothPart14678;
   InitSheenClothPart14679;
+end;
+
+procedure InitSheenClothGroup367;
+begin
   InitSheenClothPart14680;
   InitSheenClothPart14681;
   InitSheenClothPart14682;
@@ -714530,6 +715997,10 @@ begin
   InitSheenClothPart14717;
   InitSheenClothPart14718;
   InitSheenClothPart14719;
+end;
+
+procedure InitSheenClothGroup368;
+begin
   InitSheenClothPart14720;
   InitSheenClothPart14721;
   InitSheenClothPart14722;
@@ -714570,6 +716041,10 @@ begin
   InitSheenClothPart14757;
   InitSheenClothPart14758;
   InitSheenClothPart14759;
+end;
+
+procedure InitSheenClothGroup369;
+begin
   InitSheenClothPart14760;
   InitSheenClothPart14761;
   InitSheenClothPart14762;
@@ -714610,6 +716085,10 @@ begin
   InitSheenClothPart14797;
   InitSheenClothPart14798;
   InitSheenClothPart14799;
+end;
+
+procedure InitSheenClothGroup370;
+begin
   InitSheenClothPart14800;
   InitSheenClothPart14801;
   InitSheenClothPart14802;
@@ -714650,6 +716129,10 @@ begin
   InitSheenClothPart14837;
   InitSheenClothPart14838;
   InitSheenClothPart14839;
+end;
+
+procedure InitSheenClothGroup371;
+begin
   InitSheenClothPart14840;
   InitSheenClothPart14841;
   InitSheenClothPart14842;
@@ -714690,6 +716173,10 @@ begin
   InitSheenClothPart14877;
   InitSheenClothPart14878;
   InitSheenClothPart14879;
+end;
+
+procedure InitSheenClothGroup372;
+begin
   InitSheenClothPart14880;
   InitSheenClothPart14881;
   InitSheenClothPart14882;
@@ -714730,6 +716217,10 @@ begin
   InitSheenClothPart14917;
   InitSheenClothPart14918;
   InitSheenClothPart14919;
+end;
+
+procedure InitSheenClothGroup373;
+begin
   InitSheenClothPart14920;
   InitSheenClothPart14921;
   InitSheenClothPart14922;
@@ -714770,6 +716261,10 @@ begin
   InitSheenClothPart14957;
   InitSheenClothPart14958;
   InitSheenClothPart14959;
+end;
+
+procedure InitSheenClothGroup374;
+begin
   InitSheenClothPart14960;
   InitSheenClothPart14961;
   InitSheenClothPart14962;
@@ -714810,6 +716305,10 @@ begin
   InitSheenClothPart14997;
   InitSheenClothPart14998;
   InitSheenClothPart14999;
+end;
+
+procedure InitSheenClothGroup375;
+begin
   InitSheenClothPart15000;
   InitSheenClothPart15001;
   InitSheenClothPart15002;
@@ -714850,6 +716349,10 @@ begin
   InitSheenClothPart15037;
   InitSheenClothPart15038;
   InitSheenClothPart15039;
+end;
+
+procedure InitSheenClothGroup376;
+begin
   InitSheenClothPart15040;
   InitSheenClothPart15041;
   InitSheenClothPart15042;
@@ -714890,6 +716393,10 @@ begin
   InitSheenClothPart15077;
   InitSheenClothPart15078;
   InitSheenClothPart15079;
+end;
+
+procedure InitSheenClothGroup377;
+begin
   InitSheenClothPart15080;
   InitSheenClothPart15081;
   InitSheenClothPart15082;
@@ -714930,6 +716437,10 @@ begin
   InitSheenClothPart15117;
   InitSheenClothPart15118;
   InitSheenClothPart15119;
+end;
+
+procedure InitSheenClothGroup378;
+begin
   InitSheenClothPart15120;
   InitSheenClothPart15121;
   InitSheenClothPart15122;
@@ -714970,6 +716481,10 @@ begin
   InitSheenClothPart15157;
   InitSheenClothPart15158;
   InitSheenClothPart15159;
+end;
+
+procedure InitSheenClothGroup379;
+begin
   InitSheenClothPart15160;
   InitSheenClothPart15161;
   InitSheenClothPart15162;
@@ -715010,6 +716525,10 @@ begin
   InitSheenClothPart15197;
   InitSheenClothPart15198;
   InitSheenClothPart15199;
+end;
+
+procedure InitSheenClothGroup380;
+begin
   InitSheenClothPart15200;
   InitSheenClothPart15201;
   InitSheenClothPart15202;
@@ -715050,6 +716569,10 @@ begin
   InitSheenClothPart15237;
   InitSheenClothPart15238;
   InitSheenClothPart15239;
+end;
+
+procedure InitSheenClothGroup381;
+begin
   InitSheenClothPart15240;
   InitSheenClothPart15241;
   InitSheenClothPart15242;
@@ -715090,6 +716613,10 @@ begin
   InitSheenClothPart15277;
   InitSheenClothPart15278;
   InitSheenClothPart15279;
+end;
+
+procedure InitSheenClothGroup382;
+begin
   InitSheenClothPart15280;
   InitSheenClothPart15281;
   InitSheenClothPart15282;
@@ -715130,6 +716657,10 @@ begin
   InitSheenClothPart15317;
   InitSheenClothPart15318;
   InitSheenClothPart15319;
+end;
+
+procedure InitSheenClothGroup383;
+begin
   InitSheenClothPart15320;
   InitSheenClothPart15321;
   InitSheenClothPart15322;
@@ -715170,6 +716701,10 @@ begin
   InitSheenClothPart15357;
   InitSheenClothPart15358;
   InitSheenClothPart15359;
+end;
+
+procedure InitSheenClothGroup384;
+begin
   InitSheenClothPart15360;
   InitSheenClothPart15361;
   InitSheenClothPart15362;
@@ -715210,6 +716745,10 @@ begin
   InitSheenClothPart15397;
   InitSheenClothPart15398;
   InitSheenClothPart15399;
+end;
+
+procedure InitSheenClothGroup385;
+begin
   InitSheenClothPart15400;
   InitSheenClothPart15401;
   InitSheenClothPart15402;
@@ -715250,6 +716789,10 @@ begin
   InitSheenClothPart15437;
   InitSheenClothPart15438;
   InitSheenClothPart15439;
+end;
+
+procedure InitSheenClothGroup386;
+begin
   InitSheenClothPart15440;
   InitSheenClothPart15441;
   InitSheenClothPart15442;
@@ -715290,6 +716833,10 @@ begin
   InitSheenClothPart15477;
   InitSheenClothPart15478;
   InitSheenClothPart15479;
+end;
+
+procedure InitSheenClothGroup387;
+begin
   InitSheenClothPart15480;
   InitSheenClothPart15481;
   InitSheenClothPart15482;
@@ -715330,6 +716877,10 @@ begin
   InitSheenClothPart15517;
   InitSheenClothPart15518;
   InitSheenClothPart15519;
+end;
+
+procedure InitSheenClothGroup388;
+begin
   InitSheenClothPart15520;
   InitSheenClothPart15521;
   InitSheenClothPart15522;
@@ -715370,6 +716921,10 @@ begin
   InitSheenClothPart15557;
   InitSheenClothPart15558;
   InitSheenClothPart15559;
+end;
+
+procedure InitSheenClothGroup389;
+begin
   InitSheenClothPart15560;
   InitSheenClothPart15561;
   InitSheenClothPart15562;
@@ -715410,6 +716965,10 @@ begin
   InitSheenClothPart15597;
   InitSheenClothPart15598;
   InitSheenClothPart15599;
+end;
+
+procedure InitSheenClothGroup390;
+begin
   InitSheenClothPart15600;
   InitSheenClothPart15601;
   InitSheenClothPart15602;
@@ -715450,6 +717009,10 @@ begin
   InitSheenClothPart15637;
   InitSheenClothPart15638;
   InitSheenClothPart15639;
+end;
+
+procedure InitSheenClothGroup391;
+begin
   InitSheenClothPart15640;
   InitSheenClothPart15641;
   InitSheenClothPart15642;
@@ -715490,6 +717053,10 @@ begin
   InitSheenClothPart15677;
   InitSheenClothPart15678;
   InitSheenClothPart15679;
+end;
+
+procedure InitSheenClothGroup392;
+begin
   InitSheenClothPart15680;
   InitSheenClothPart15681;
   InitSheenClothPart15682;
@@ -715530,6 +717097,10 @@ begin
   InitSheenClothPart15717;
   InitSheenClothPart15718;
   InitSheenClothPart15719;
+end;
+
+procedure InitSheenClothGroup393;
+begin
   InitSheenClothPart15720;
   InitSheenClothPart15721;
   InitSheenClothPart15722;
@@ -715570,6 +717141,10 @@ begin
   InitSheenClothPart15757;
   InitSheenClothPart15758;
   InitSheenClothPart15759;
+end;
+
+procedure InitSheenClothGroup394;
+begin
   InitSheenClothPart15760;
   InitSheenClothPart15761;
   InitSheenClothPart15762;
@@ -715610,6 +717185,10 @@ begin
   InitSheenClothPart15797;
   InitSheenClothPart15798;
   InitSheenClothPart15799;
+end;
+
+procedure InitSheenClothGroup395;
+begin
   InitSheenClothPart15800;
   InitSheenClothPart15801;
   InitSheenClothPart15802;
@@ -715650,6 +717229,10 @@ begin
   InitSheenClothPart15837;
   InitSheenClothPart15838;
   InitSheenClothPart15839;
+end;
+
+procedure InitSheenClothGroup396;
+begin
   InitSheenClothPart15840;
   InitSheenClothPart15841;
   InitSheenClothPart15842;
@@ -715690,6 +717273,10 @@ begin
   InitSheenClothPart15877;
   InitSheenClothPart15878;
   InitSheenClothPart15879;
+end;
+
+procedure InitSheenClothGroup397;
+begin
   InitSheenClothPart15880;
   InitSheenClothPart15881;
   InitSheenClothPart15882;
@@ -715714,6 +717301,458 @@ begin
   InitSheenClothPart15901;
   InitSheenClothPart15902;
   InitSheenClothPart15903;
+end;
+
+procedure InitSheenClothGroup398;
+begin
+  InitSheenClothGroup0;
+  InitSheenClothGroup1;
+  InitSheenClothGroup2;
+  InitSheenClothGroup3;
+  InitSheenClothGroup4;
+  InitSheenClothGroup5;
+  InitSheenClothGroup6;
+  InitSheenClothGroup7;
+  InitSheenClothGroup8;
+  InitSheenClothGroup9;
+  InitSheenClothGroup10;
+  InitSheenClothGroup11;
+  InitSheenClothGroup12;
+  InitSheenClothGroup13;
+  InitSheenClothGroup14;
+  InitSheenClothGroup15;
+  InitSheenClothGroup16;
+  InitSheenClothGroup17;
+  InitSheenClothGroup18;
+  InitSheenClothGroup19;
+  InitSheenClothGroup20;
+  InitSheenClothGroup21;
+  InitSheenClothGroup22;
+  InitSheenClothGroup23;
+  InitSheenClothGroup24;
+  InitSheenClothGroup25;
+  InitSheenClothGroup26;
+  InitSheenClothGroup27;
+  InitSheenClothGroup28;
+  InitSheenClothGroup29;
+  InitSheenClothGroup30;
+  InitSheenClothGroup31;
+  InitSheenClothGroup32;
+  InitSheenClothGroup33;
+  InitSheenClothGroup34;
+  InitSheenClothGroup35;
+  InitSheenClothGroup36;
+  InitSheenClothGroup37;
+  InitSheenClothGroup38;
+  InitSheenClothGroup39;
+end;
+
+procedure InitSheenClothGroup399;
+begin
+  InitSheenClothGroup40;
+  InitSheenClothGroup41;
+  InitSheenClothGroup42;
+  InitSheenClothGroup43;
+  InitSheenClothGroup44;
+  InitSheenClothGroup45;
+  InitSheenClothGroup46;
+  InitSheenClothGroup47;
+  InitSheenClothGroup48;
+  InitSheenClothGroup49;
+  InitSheenClothGroup50;
+  InitSheenClothGroup51;
+  InitSheenClothGroup52;
+  InitSheenClothGroup53;
+  InitSheenClothGroup54;
+  InitSheenClothGroup55;
+  InitSheenClothGroup56;
+  InitSheenClothGroup57;
+  InitSheenClothGroup58;
+  InitSheenClothGroup59;
+  InitSheenClothGroup60;
+  InitSheenClothGroup61;
+  InitSheenClothGroup62;
+  InitSheenClothGroup63;
+  InitSheenClothGroup64;
+  InitSheenClothGroup65;
+  InitSheenClothGroup66;
+  InitSheenClothGroup67;
+  InitSheenClothGroup68;
+  InitSheenClothGroup69;
+  InitSheenClothGroup70;
+  InitSheenClothGroup71;
+  InitSheenClothGroup72;
+  InitSheenClothGroup73;
+  InitSheenClothGroup74;
+  InitSheenClothGroup75;
+  InitSheenClothGroup76;
+  InitSheenClothGroup77;
+  InitSheenClothGroup78;
+  InitSheenClothGroup79;
+end;
+
+procedure InitSheenClothGroup400;
+begin
+  InitSheenClothGroup80;
+  InitSheenClothGroup81;
+  InitSheenClothGroup82;
+  InitSheenClothGroup83;
+  InitSheenClothGroup84;
+  InitSheenClothGroup85;
+  InitSheenClothGroup86;
+  InitSheenClothGroup87;
+  InitSheenClothGroup88;
+  InitSheenClothGroup89;
+  InitSheenClothGroup90;
+  InitSheenClothGroup91;
+  InitSheenClothGroup92;
+  InitSheenClothGroup93;
+  InitSheenClothGroup94;
+  InitSheenClothGroup95;
+  InitSheenClothGroup96;
+  InitSheenClothGroup97;
+  InitSheenClothGroup98;
+  InitSheenClothGroup99;
+  InitSheenClothGroup100;
+  InitSheenClothGroup101;
+  InitSheenClothGroup102;
+  InitSheenClothGroup103;
+  InitSheenClothGroup104;
+  InitSheenClothGroup105;
+  InitSheenClothGroup106;
+  InitSheenClothGroup107;
+  InitSheenClothGroup108;
+  InitSheenClothGroup109;
+  InitSheenClothGroup110;
+  InitSheenClothGroup111;
+  InitSheenClothGroup112;
+  InitSheenClothGroup113;
+  InitSheenClothGroup114;
+  InitSheenClothGroup115;
+  InitSheenClothGroup116;
+  InitSheenClothGroup117;
+  InitSheenClothGroup118;
+  InitSheenClothGroup119;
+end;
+
+procedure InitSheenClothGroup401;
+begin
+  InitSheenClothGroup120;
+  InitSheenClothGroup121;
+  InitSheenClothGroup122;
+  InitSheenClothGroup123;
+  InitSheenClothGroup124;
+  InitSheenClothGroup125;
+  InitSheenClothGroup126;
+  InitSheenClothGroup127;
+  InitSheenClothGroup128;
+  InitSheenClothGroup129;
+  InitSheenClothGroup130;
+  InitSheenClothGroup131;
+  InitSheenClothGroup132;
+  InitSheenClothGroup133;
+  InitSheenClothGroup134;
+  InitSheenClothGroup135;
+  InitSheenClothGroup136;
+  InitSheenClothGroup137;
+  InitSheenClothGroup138;
+  InitSheenClothGroup139;
+  InitSheenClothGroup140;
+  InitSheenClothGroup141;
+  InitSheenClothGroup142;
+  InitSheenClothGroup143;
+  InitSheenClothGroup144;
+  InitSheenClothGroup145;
+  InitSheenClothGroup146;
+  InitSheenClothGroup147;
+  InitSheenClothGroup148;
+  InitSheenClothGroup149;
+  InitSheenClothGroup150;
+  InitSheenClothGroup151;
+  InitSheenClothGroup152;
+  InitSheenClothGroup153;
+  InitSheenClothGroup154;
+  InitSheenClothGroup155;
+  InitSheenClothGroup156;
+  InitSheenClothGroup157;
+  InitSheenClothGroup158;
+  InitSheenClothGroup159;
+end;
+
+procedure InitSheenClothGroup402;
+begin
+  InitSheenClothGroup160;
+  InitSheenClothGroup161;
+  InitSheenClothGroup162;
+  InitSheenClothGroup163;
+  InitSheenClothGroup164;
+  InitSheenClothGroup165;
+  InitSheenClothGroup166;
+  InitSheenClothGroup167;
+  InitSheenClothGroup168;
+  InitSheenClothGroup169;
+  InitSheenClothGroup170;
+  InitSheenClothGroup171;
+  InitSheenClothGroup172;
+  InitSheenClothGroup173;
+  InitSheenClothGroup174;
+  InitSheenClothGroup175;
+  InitSheenClothGroup176;
+  InitSheenClothGroup177;
+  InitSheenClothGroup178;
+  InitSheenClothGroup179;
+  InitSheenClothGroup180;
+  InitSheenClothGroup181;
+  InitSheenClothGroup182;
+  InitSheenClothGroup183;
+  InitSheenClothGroup184;
+  InitSheenClothGroup185;
+  InitSheenClothGroup186;
+  InitSheenClothGroup187;
+  InitSheenClothGroup188;
+  InitSheenClothGroup189;
+  InitSheenClothGroup190;
+  InitSheenClothGroup191;
+  InitSheenClothGroup192;
+  InitSheenClothGroup193;
+  InitSheenClothGroup194;
+  InitSheenClothGroup195;
+  InitSheenClothGroup196;
+  InitSheenClothGroup197;
+  InitSheenClothGroup198;
+  InitSheenClothGroup199;
+end;
+
+procedure InitSheenClothGroup403;
+begin
+  InitSheenClothGroup200;
+  InitSheenClothGroup201;
+  InitSheenClothGroup202;
+  InitSheenClothGroup203;
+  InitSheenClothGroup204;
+  InitSheenClothGroup205;
+  InitSheenClothGroup206;
+  InitSheenClothGroup207;
+  InitSheenClothGroup208;
+  InitSheenClothGroup209;
+  InitSheenClothGroup210;
+  InitSheenClothGroup211;
+  InitSheenClothGroup212;
+  InitSheenClothGroup213;
+  InitSheenClothGroup214;
+  InitSheenClothGroup215;
+  InitSheenClothGroup216;
+  InitSheenClothGroup217;
+  InitSheenClothGroup218;
+  InitSheenClothGroup219;
+  InitSheenClothGroup220;
+  InitSheenClothGroup221;
+  InitSheenClothGroup222;
+  InitSheenClothGroup223;
+  InitSheenClothGroup224;
+  InitSheenClothGroup225;
+  InitSheenClothGroup226;
+  InitSheenClothGroup227;
+  InitSheenClothGroup228;
+  InitSheenClothGroup229;
+  InitSheenClothGroup230;
+  InitSheenClothGroup231;
+  InitSheenClothGroup232;
+  InitSheenClothGroup233;
+  InitSheenClothGroup234;
+  InitSheenClothGroup235;
+  InitSheenClothGroup236;
+  InitSheenClothGroup237;
+  InitSheenClothGroup238;
+  InitSheenClothGroup239;
+end;
+
+procedure InitSheenClothGroup404;
+begin
+  InitSheenClothGroup240;
+  InitSheenClothGroup241;
+  InitSheenClothGroup242;
+  InitSheenClothGroup243;
+  InitSheenClothGroup244;
+  InitSheenClothGroup245;
+  InitSheenClothGroup246;
+  InitSheenClothGroup247;
+  InitSheenClothGroup248;
+  InitSheenClothGroup249;
+  InitSheenClothGroup250;
+  InitSheenClothGroup251;
+  InitSheenClothGroup252;
+  InitSheenClothGroup253;
+  InitSheenClothGroup254;
+  InitSheenClothGroup255;
+  InitSheenClothGroup256;
+  InitSheenClothGroup257;
+  InitSheenClothGroup258;
+  InitSheenClothGroup259;
+  InitSheenClothGroup260;
+  InitSheenClothGroup261;
+  InitSheenClothGroup262;
+  InitSheenClothGroup263;
+  InitSheenClothGroup264;
+  InitSheenClothGroup265;
+  InitSheenClothGroup266;
+  InitSheenClothGroup267;
+  InitSheenClothGroup268;
+  InitSheenClothGroup269;
+  InitSheenClothGroup270;
+  InitSheenClothGroup271;
+  InitSheenClothGroup272;
+  InitSheenClothGroup273;
+  InitSheenClothGroup274;
+  InitSheenClothGroup275;
+  InitSheenClothGroup276;
+  InitSheenClothGroup277;
+  InitSheenClothGroup278;
+  InitSheenClothGroup279;
+end;
+
+procedure InitSheenClothGroup405;
+begin
+  InitSheenClothGroup280;
+  InitSheenClothGroup281;
+  InitSheenClothGroup282;
+  InitSheenClothGroup283;
+  InitSheenClothGroup284;
+  InitSheenClothGroup285;
+  InitSheenClothGroup286;
+  InitSheenClothGroup287;
+  InitSheenClothGroup288;
+  InitSheenClothGroup289;
+  InitSheenClothGroup290;
+  InitSheenClothGroup291;
+  InitSheenClothGroup292;
+  InitSheenClothGroup293;
+  InitSheenClothGroup294;
+  InitSheenClothGroup295;
+  InitSheenClothGroup296;
+  InitSheenClothGroup297;
+  InitSheenClothGroup298;
+  InitSheenClothGroup299;
+  InitSheenClothGroup300;
+  InitSheenClothGroup301;
+  InitSheenClothGroup302;
+  InitSheenClothGroup303;
+  InitSheenClothGroup304;
+  InitSheenClothGroup305;
+  InitSheenClothGroup306;
+  InitSheenClothGroup307;
+  InitSheenClothGroup308;
+  InitSheenClothGroup309;
+  InitSheenClothGroup310;
+  InitSheenClothGroup311;
+  InitSheenClothGroup312;
+  InitSheenClothGroup313;
+  InitSheenClothGroup314;
+  InitSheenClothGroup315;
+  InitSheenClothGroup316;
+  InitSheenClothGroup317;
+  InitSheenClothGroup318;
+  InitSheenClothGroup319;
+end;
+
+procedure InitSheenClothGroup406;
+begin
+  InitSheenClothGroup320;
+  InitSheenClothGroup321;
+  InitSheenClothGroup322;
+  InitSheenClothGroup323;
+  InitSheenClothGroup324;
+  InitSheenClothGroup325;
+  InitSheenClothGroup326;
+  InitSheenClothGroup327;
+  InitSheenClothGroup328;
+  InitSheenClothGroup329;
+  InitSheenClothGroup330;
+  InitSheenClothGroup331;
+  InitSheenClothGroup332;
+  InitSheenClothGroup333;
+  InitSheenClothGroup334;
+  InitSheenClothGroup335;
+  InitSheenClothGroup336;
+  InitSheenClothGroup337;
+  InitSheenClothGroup338;
+  InitSheenClothGroup339;
+  InitSheenClothGroup340;
+  InitSheenClothGroup341;
+  InitSheenClothGroup342;
+  InitSheenClothGroup343;
+  InitSheenClothGroup344;
+  InitSheenClothGroup345;
+  InitSheenClothGroup346;
+  InitSheenClothGroup347;
+  InitSheenClothGroup348;
+  InitSheenClothGroup349;
+  InitSheenClothGroup350;
+  InitSheenClothGroup351;
+  InitSheenClothGroup352;
+  InitSheenClothGroup353;
+  InitSheenClothGroup354;
+  InitSheenClothGroup355;
+  InitSheenClothGroup356;
+  InitSheenClothGroup357;
+  InitSheenClothGroup358;
+  InitSheenClothGroup359;
+end;
+
+procedure InitSheenClothGroup407;
+begin
+  InitSheenClothGroup360;
+  InitSheenClothGroup361;
+  InitSheenClothGroup362;
+  InitSheenClothGroup363;
+  InitSheenClothGroup364;
+  InitSheenClothGroup365;
+  InitSheenClothGroup366;
+  InitSheenClothGroup367;
+  InitSheenClothGroup368;
+  InitSheenClothGroup369;
+  InitSheenClothGroup370;
+  InitSheenClothGroup371;
+  InitSheenClothGroup372;
+  InitSheenClothGroup373;
+  InitSheenClothGroup374;
+  InitSheenClothGroup375;
+  InitSheenClothGroup376;
+  InitSheenClothGroup377;
+  InitSheenClothGroup378;
+  InitSheenClothGroup379;
+  InitSheenClothGroup380;
+  InitSheenClothGroup381;
+  InitSheenClothGroup382;
+  InitSheenClothGroup383;
+  InitSheenClothGroup384;
+  InitSheenClothGroup385;
+  InitSheenClothGroup386;
+  InitSheenClothGroup387;
+  InitSheenClothGroup388;
+  InitSheenClothGroup389;
+  InitSheenClothGroup390;
+  InitSheenClothGroup391;
+  InitSheenClothGroup392;
+  InitSheenClothGroup393;
+  InitSheenClothGroup394;
+  InitSheenClothGroup395;
+  InitSheenClothGroup396;
+  InitSheenClothGroup397;
+end;
+
+function CreateSheenCloth: TX3DRootNode;
+begin
+  InitSheenClothGroup398;
+  InitSheenClothGroup399;
+  InitSheenClothGroup400;
+  InitSheenClothGroup401;
+  InitSheenClothGroup402;
+  InitSheenClothGroup403;
+  InitSheenClothGroup404;
+  InitSheenClothGroup405;
+  InitSheenClothGroup406;
+  InitSheenClothGroup407;
   Result := X3D0;
 end;
 

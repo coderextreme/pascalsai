@@ -48147,7 +48147,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinLipPuckerer: TX3DRootNode;
+procedure InitJinLipPuckererGroup0;
 begin
   InitJinLipPuckererPart0;
   InitJinLipPuckererPart1;
@@ -48189,6 +48189,10 @@ begin
   InitJinLipPuckererPart37;
   InitJinLipPuckererPart38;
   InitJinLipPuckererPart39;
+end;
+
+procedure InitJinLipPuckererGroup1;
+begin
   InitJinLipPuckererPart40;
   InitJinLipPuckererPart41;
   InitJinLipPuckererPart42;
@@ -48229,6 +48233,10 @@ begin
   InitJinLipPuckererPart77;
   InitJinLipPuckererPart78;
   InitJinLipPuckererPart79;
+end;
+
+procedure InitJinLipPuckererGroup2;
+begin
   InitJinLipPuckererPart80;
   InitJinLipPuckererPart81;
   InitJinLipPuckererPart82;
@@ -48269,6 +48277,10 @@ begin
   InitJinLipPuckererPart117;
   InitJinLipPuckererPart118;
   InitJinLipPuckererPart119;
+end;
+
+procedure InitJinLipPuckererGroup3;
+begin
   InitJinLipPuckererPart120;
   InitJinLipPuckererPart121;
   InitJinLipPuckererPart122;
@@ -48309,6 +48321,10 @@ begin
   InitJinLipPuckererPart157;
   InitJinLipPuckererPart158;
   InitJinLipPuckererPart159;
+end;
+
+procedure InitJinLipPuckererGroup4;
+begin
   InitJinLipPuckererPart160;
   InitJinLipPuckererPart161;
   InitJinLipPuckererPart162;
@@ -48349,6 +48365,10 @@ begin
   InitJinLipPuckererPart197;
   InitJinLipPuckererPart198;
   InitJinLipPuckererPart199;
+end;
+
+procedure InitJinLipPuckererGroup5;
+begin
   InitJinLipPuckererPart200;
   InitJinLipPuckererPart201;
   InitJinLipPuckererPart202;
@@ -48389,6 +48409,10 @@ begin
   InitJinLipPuckererPart237;
   InitJinLipPuckererPart238;
   InitJinLipPuckererPart239;
+end;
+
+procedure InitJinLipPuckererGroup6;
+begin
   InitJinLipPuckererPart240;
   InitJinLipPuckererPart241;
   InitJinLipPuckererPart242;
@@ -48429,6 +48453,10 @@ begin
   InitJinLipPuckererPart277;
   InitJinLipPuckererPart278;
   InitJinLipPuckererPart279;
+end;
+
+procedure InitJinLipPuckererGroup7;
+begin
   InitJinLipPuckererPart280;
   InitJinLipPuckererPart281;
   InitJinLipPuckererPart282;
@@ -48469,6 +48497,10 @@ begin
   InitJinLipPuckererPart317;
   InitJinLipPuckererPart318;
   InitJinLipPuckererPart319;
+end;
+
+procedure InitJinLipPuckererGroup8;
+begin
   InitJinLipPuckererPart320;
   InitJinLipPuckererPart321;
   InitJinLipPuckererPart322;
@@ -48509,6 +48541,10 @@ begin
   InitJinLipPuckererPart357;
   InitJinLipPuckererPart358;
   InitJinLipPuckererPart359;
+end;
+
+procedure InitJinLipPuckererGroup9;
+begin
   InitJinLipPuckererPart360;
   InitJinLipPuckererPart361;
   InitJinLipPuckererPart362;
@@ -48549,6 +48585,10 @@ begin
   InitJinLipPuckererPart397;
   InitJinLipPuckererPart398;
   InitJinLipPuckererPart399;
+end;
+
+procedure InitJinLipPuckererGroup10;
+begin
   InitJinLipPuckererPart400;
   InitJinLipPuckererPart401;
   InitJinLipPuckererPart402;
@@ -48589,6 +48629,10 @@ begin
   InitJinLipPuckererPart437;
   InitJinLipPuckererPart438;
   InitJinLipPuckererPart439;
+end;
+
+procedure InitJinLipPuckererGroup11;
+begin
   InitJinLipPuckererPart440;
   InitJinLipPuckererPart441;
   InitJinLipPuckererPart442;
@@ -48629,6 +48673,10 @@ begin
   InitJinLipPuckererPart477;
   InitJinLipPuckererPart478;
   InitJinLipPuckererPart479;
+end;
+
+procedure InitJinLipPuckererGroup12;
+begin
   InitJinLipPuckererPart480;
   InitJinLipPuckererPart481;
   InitJinLipPuckererPart482;
@@ -48669,6 +48717,10 @@ begin
   InitJinLipPuckererPart517;
   InitJinLipPuckererPart518;
   InitJinLipPuckererPart519;
+end;
+
+procedure InitJinLipPuckererGroup13;
+begin
   InitJinLipPuckererPart520;
   InitJinLipPuckererPart521;
   InitJinLipPuckererPart522;
@@ -48709,6 +48761,10 @@ begin
   InitJinLipPuckererPart557;
   InitJinLipPuckererPart558;
   InitJinLipPuckererPart559;
+end;
+
+procedure InitJinLipPuckererGroup14;
+begin
   InitJinLipPuckererPart560;
   InitJinLipPuckererPart561;
   InitJinLipPuckererPart562;
@@ -48749,6 +48805,10 @@ begin
   InitJinLipPuckererPart597;
   InitJinLipPuckererPart598;
   InitJinLipPuckererPart599;
+end;
+
+procedure InitJinLipPuckererGroup15;
+begin
   InitJinLipPuckererPart600;
   InitJinLipPuckererPart601;
   InitJinLipPuckererPart602;
@@ -48789,6 +48849,10 @@ begin
   InitJinLipPuckererPart637;
   InitJinLipPuckererPart638;
   InitJinLipPuckererPart639;
+end;
+
+procedure InitJinLipPuckererGroup16;
+begin
   InitJinLipPuckererPart640;
   InitJinLipPuckererPart641;
   InitJinLipPuckererPart642;
@@ -48829,6 +48893,10 @@ begin
   InitJinLipPuckererPart677;
   InitJinLipPuckererPart678;
   InitJinLipPuckererPart679;
+end;
+
+procedure InitJinLipPuckererGroup17;
+begin
   InitJinLipPuckererPart680;
   InitJinLipPuckererPart681;
   InitJinLipPuckererPart682;
@@ -48869,6 +48937,10 @@ begin
   InitJinLipPuckererPart717;
   InitJinLipPuckererPart718;
   InitJinLipPuckererPart719;
+end;
+
+procedure InitJinLipPuckererGroup18;
+begin
   InitJinLipPuckererPart720;
   InitJinLipPuckererPart721;
   InitJinLipPuckererPart722;
@@ -48909,6 +48981,10 @@ begin
   InitJinLipPuckererPart757;
   InitJinLipPuckererPart758;
   InitJinLipPuckererPart759;
+end;
+
+procedure InitJinLipPuckererGroup19;
+begin
   InitJinLipPuckererPart760;
   InitJinLipPuckererPart761;
   InitJinLipPuckererPart762;
@@ -48949,6 +49025,10 @@ begin
   InitJinLipPuckererPart797;
   InitJinLipPuckererPart798;
   InitJinLipPuckererPart799;
+end;
+
+procedure InitJinLipPuckererGroup20;
+begin
   InitJinLipPuckererPart800;
   InitJinLipPuckererPart801;
   InitJinLipPuckererPart802;
@@ -48989,6 +49069,10 @@ begin
   InitJinLipPuckererPart837;
   InitJinLipPuckererPart838;
   InitJinLipPuckererPart839;
+end;
+
+procedure InitJinLipPuckererGroup21;
+begin
   InitJinLipPuckererPart840;
   InitJinLipPuckererPart841;
   InitJinLipPuckererPart842;
@@ -49029,6 +49113,10 @@ begin
   InitJinLipPuckererPart877;
   InitJinLipPuckererPart878;
   InitJinLipPuckererPart879;
+end;
+
+procedure InitJinLipPuckererGroup22;
+begin
   InitJinLipPuckererPart880;
   InitJinLipPuckererPart881;
   InitJinLipPuckererPart882;
@@ -49069,6 +49157,10 @@ begin
   InitJinLipPuckererPart917;
   InitJinLipPuckererPart918;
   InitJinLipPuckererPart919;
+end;
+
+procedure InitJinLipPuckererGroup23;
+begin
   InitJinLipPuckererPart920;
   InitJinLipPuckererPart921;
   InitJinLipPuckererPart922;
@@ -49109,6 +49201,10 @@ begin
   InitJinLipPuckererPart957;
   InitJinLipPuckererPart958;
   InitJinLipPuckererPart959;
+end;
+
+procedure InitJinLipPuckererGroup24;
+begin
   InitJinLipPuckererPart960;
   InitJinLipPuckererPart961;
   InitJinLipPuckererPart962;
@@ -49149,6 +49245,10 @@ begin
   InitJinLipPuckererPart997;
   InitJinLipPuckererPart998;
   InitJinLipPuckererPart999;
+end;
+
+procedure InitJinLipPuckererGroup25;
+begin
   InitJinLipPuckererPart1000;
   InitJinLipPuckererPart1001;
   InitJinLipPuckererPart1002;
@@ -49189,6 +49289,10 @@ begin
   InitJinLipPuckererPart1037;
   InitJinLipPuckererPart1038;
   InitJinLipPuckererPart1039;
+end;
+
+procedure InitJinLipPuckererGroup26;
+begin
   InitJinLipPuckererPart1040;
   InitJinLipPuckererPart1041;
   InitJinLipPuckererPart1042;
@@ -49229,6 +49333,10 @@ begin
   InitJinLipPuckererPart1077;
   InitJinLipPuckererPart1078;
   InitJinLipPuckererPart1079;
+end;
+
+procedure InitJinLipPuckererGroup27;
+begin
   InitJinLipPuckererPart1080;
   InitJinLipPuckererPart1081;
   InitJinLipPuckererPart1082;
@@ -49236,6 +49344,38 @@ begin
   InitJinLipPuckererPart1084;
   InitJinLipPuckererPart1085;
   InitJinLipPuckererPart1086;
+end;
+
+function CreateJinLipPuckerer: TX3DRootNode;
+begin
+  InitJinLipPuckererGroup0;
+  InitJinLipPuckererGroup1;
+  InitJinLipPuckererGroup2;
+  InitJinLipPuckererGroup3;
+  InitJinLipPuckererGroup4;
+  InitJinLipPuckererGroup5;
+  InitJinLipPuckererGroup6;
+  InitJinLipPuckererGroup7;
+  InitJinLipPuckererGroup8;
+  InitJinLipPuckererGroup9;
+  InitJinLipPuckererGroup10;
+  InitJinLipPuckererGroup11;
+  InitJinLipPuckererGroup12;
+  InitJinLipPuckererGroup13;
+  InitJinLipPuckererGroup14;
+  InitJinLipPuckererGroup15;
+  InitJinLipPuckererGroup16;
+  InitJinLipPuckererGroup17;
+  InitJinLipPuckererGroup18;
+  InitJinLipPuckererGroup19;
+  InitJinLipPuckererGroup20;
+  InitJinLipPuckererGroup21;
+  InitJinLipPuckererGroup22;
+  InitJinLipPuckererGroup23;
+  InitJinLipPuckererGroup24;
+  InitJinLipPuckererGroup25;
+  InitJinLipPuckererGroup26;
+  InitJinLipPuckererGroup27;
   Result := X3D0;
 end;
 

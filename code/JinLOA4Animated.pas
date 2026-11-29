@@ -28100,7 +28100,7 @@ Group24.AddRoute(TouchSensor5276.EventTouchTime, TimeSensor4756.FdStopTime.Event
 X3D0.AddChildren([Group24]);
 end;
 
-function CreateJinLOA4Animated: TX3DRootNode;
+procedure InitJinLOA4AnimatedGroup0;
 begin
   InitJinLOA4AnimatedPart0;
   InitJinLOA4AnimatedPart1;
@@ -28142,6 +28142,10 @@ begin
   InitJinLOA4AnimatedPart37;
   InitJinLOA4AnimatedPart38;
   InitJinLOA4AnimatedPart39;
+end;
+
+procedure InitJinLOA4AnimatedGroup1;
+begin
   InitJinLOA4AnimatedPart40;
   InitJinLOA4AnimatedPart41;
   InitJinLOA4AnimatedPart42;
@@ -28182,6 +28186,10 @@ begin
   InitJinLOA4AnimatedPart77;
   InitJinLOA4AnimatedPart78;
   InitJinLOA4AnimatedPart79;
+end;
+
+procedure InitJinLOA4AnimatedGroup2;
+begin
   InitJinLOA4AnimatedPart80;
   InitJinLOA4AnimatedPart81;
   InitJinLOA4AnimatedPart82;
@@ -28222,6 +28230,10 @@ begin
   InitJinLOA4AnimatedPart117;
   InitJinLOA4AnimatedPart118;
   InitJinLOA4AnimatedPart119;
+end;
+
+procedure InitJinLOA4AnimatedGroup3;
+begin
   InitJinLOA4AnimatedPart120;
   InitJinLOA4AnimatedPart121;
   InitJinLOA4AnimatedPart122;
@@ -28262,6 +28274,10 @@ begin
   InitJinLOA4AnimatedPart157;
   InitJinLOA4AnimatedPart158;
   InitJinLOA4AnimatedPart159;
+end;
+
+procedure InitJinLOA4AnimatedGroup4;
+begin
   InitJinLOA4AnimatedPart160;
   InitJinLOA4AnimatedPart161;
   InitJinLOA4AnimatedPart162;
@@ -28302,6 +28318,10 @@ begin
   InitJinLOA4AnimatedPart197;
   InitJinLOA4AnimatedPart198;
   InitJinLOA4AnimatedPart199;
+end;
+
+procedure InitJinLOA4AnimatedGroup5;
+begin
   InitJinLOA4AnimatedPart200;
   InitJinLOA4AnimatedPart201;
   InitJinLOA4AnimatedPart202;
@@ -28342,6 +28362,10 @@ begin
   InitJinLOA4AnimatedPart237;
   InitJinLOA4AnimatedPart238;
   InitJinLOA4AnimatedPart239;
+end;
+
+procedure InitJinLOA4AnimatedGroup6;
+begin
   InitJinLOA4AnimatedPart240;
   InitJinLOA4AnimatedPart241;
   InitJinLOA4AnimatedPart242;
@@ -28382,6 +28406,10 @@ begin
   InitJinLOA4AnimatedPart277;
   InitJinLOA4AnimatedPart278;
   InitJinLOA4AnimatedPart279;
+end;
+
+procedure InitJinLOA4AnimatedGroup7;
+begin
   InitJinLOA4AnimatedPart280;
   InitJinLOA4AnimatedPart281;
   InitJinLOA4AnimatedPart282;
@@ -28422,6 +28450,10 @@ begin
   InitJinLOA4AnimatedPart317;
   InitJinLOA4AnimatedPart318;
   InitJinLOA4AnimatedPart319;
+end;
+
+procedure InitJinLOA4AnimatedGroup8;
+begin
   InitJinLOA4AnimatedPart320;
   InitJinLOA4AnimatedPart321;
   InitJinLOA4AnimatedPart322;
@@ -28462,6 +28494,10 @@ begin
   InitJinLOA4AnimatedPart357;
   InitJinLOA4AnimatedPart358;
   InitJinLOA4AnimatedPart359;
+end;
+
+procedure InitJinLOA4AnimatedGroup9;
+begin
   InitJinLOA4AnimatedPart360;
   InitJinLOA4AnimatedPart361;
   InitJinLOA4AnimatedPart362;
@@ -28502,6 +28538,10 @@ begin
   InitJinLOA4AnimatedPart397;
   InitJinLOA4AnimatedPart398;
   InitJinLOA4AnimatedPart399;
+end;
+
+procedure InitJinLOA4AnimatedGroup10;
+begin
   InitJinLOA4AnimatedPart400;
   InitJinLOA4AnimatedPart401;
   InitJinLOA4AnimatedPart402;
@@ -28542,6 +28582,10 @@ begin
   InitJinLOA4AnimatedPart437;
   InitJinLOA4AnimatedPart438;
   InitJinLOA4AnimatedPart439;
+end;
+
+procedure InitJinLOA4AnimatedGroup11;
+begin
   InitJinLOA4AnimatedPart440;
   InitJinLOA4AnimatedPart441;
   InitJinLOA4AnimatedPart442;
@@ -28582,6 +28626,10 @@ begin
   InitJinLOA4AnimatedPart477;
   InitJinLOA4AnimatedPart478;
   InitJinLOA4AnimatedPart479;
+end;
+
+procedure InitJinLOA4AnimatedGroup12;
+begin
   InitJinLOA4AnimatedPart480;
   InitJinLOA4AnimatedPart481;
   InitJinLOA4AnimatedPart482;
@@ -28622,6 +28670,10 @@ begin
   InitJinLOA4AnimatedPart517;
   InitJinLOA4AnimatedPart518;
   InitJinLOA4AnimatedPart519;
+end;
+
+procedure InitJinLOA4AnimatedGroup13;
+begin
   InitJinLOA4AnimatedPart520;
   InitJinLOA4AnimatedPart521;
   InitJinLOA4AnimatedPart522;
@@ -28662,6 +28714,10 @@ begin
   InitJinLOA4AnimatedPart557;
   InitJinLOA4AnimatedPart558;
   InitJinLOA4AnimatedPart559;
+end;
+
+procedure InitJinLOA4AnimatedGroup14;
+begin
   InitJinLOA4AnimatedPart560;
   InitJinLOA4AnimatedPart561;
   InitJinLOA4AnimatedPart562;
@@ -28689,6 +28745,25 @@ begin
   InitJinLOA4AnimatedPart584;
   InitJinLOA4AnimatedPart585;
   InitJinLOA4AnimatedPart586;
+end;
+
+function CreateJinLOA4Animated: TX3DRootNode;
+begin
+  InitJinLOA4AnimatedGroup0;
+  InitJinLOA4AnimatedGroup1;
+  InitJinLOA4AnimatedGroup2;
+  InitJinLOA4AnimatedGroup3;
+  InitJinLOA4AnimatedGroup4;
+  InitJinLOA4AnimatedGroup5;
+  InitJinLOA4AnimatedGroup6;
+  InitJinLOA4AnimatedGroup7;
+  InitJinLOA4AnimatedGroup8;
+  InitJinLOA4AnimatedGroup9;
+  InitJinLOA4AnimatedGroup10;
+  InitJinLOA4AnimatedGroup11;
+  InitJinLOA4AnimatedGroup12;
+  InitJinLOA4AnimatedGroup13;
+  InitJinLOA4AnimatedGroup14;
   Result := X3D0;
 end;
 

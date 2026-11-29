@@ -47969,7 +47969,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinUpperLidRaiser: TX3DRootNode;
+procedure InitJinUpperLidRaiserGroup0;
 begin
   InitJinUpperLidRaiserPart0;
   InitJinUpperLidRaiserPart1;
@@ -48011,6 +48011,10 @@ begin
   InitJinUpperLidRaiserPart37;
   InitJinUpperLidRaiserPart38;
   InitJinUpperLidRaiserPart39;
+end;
+
+procedure InitJinUpperLidRaiserGroup1;
+begin
   InitJinUpperLidRaiserPart40;
   InitJinUpperLidRaiserPart41;
   InitJinUpperLidRaiserPart42;
@@ -48051,6 +48055,10 @@ begin
   InitJinUpperLidRaiserPart77;
   InitJinUpperLidRaiserPart78;
   InitJinUpperLidRaiserPart79;
+end;
+
+procedure InitJinUpperLidRaiserGroup2;
+begin
   InitJinUpperLidRaiserPart80;
   InitJinUpperLidRaiserPart81;
   InitJinUpperLidRaiserPart82;
@@ -48091,6 +48099,10 @@ begin
   InitJinUpperLidRaiserPart117;
   InitJinUpperLidRaiserPart118;
   InitJinUpperLidRaiserPart119;
+end;
+
+procedure InitJinUpperLidRaiserGroup3;
+begin
   InitJinUpperLidRaiserPart120;
   InitJinUpperLidRaiserPart121;
   InitJinUpperLidRaiserPart122;
@@ -48131,6 +48143,10 @@ begin
   InitJinUpperLidRaiserPart157;
   InitJinUpperLidRaiserPart158;
   InitJinUpperLidRaiserPart159;
+end;
+
+procedure InitJinUpperLidRaiserGroup4;
+begin
   InitJinUpperLidRaiserPart160;
   InitJinUpperLidRaiserPart161;
   InitJinUpperLidRaiserPart162;
@@ -48171,6 +48187,10 @@ begin
   InitJinUpperLidRaiserPart197;
   InitJinUpperLidRaiserPart198;
   InitJinUpperLidRaiserPart199;
+end;
+
+procedure InitJinUpperLidRaiserGroup5;
+begin
   InitJinUpperLidRaiserPart200;
   InitJinUpperLidRaiserPart201;
   InitJinUpperLidRaiserPart202;
@@ -48211,6 +48231,10 @@ begin
   InitJinUpperLidRaiserPart237;
   InitJinUpperLidRaiserPart238;
   InitJinUpperLidRaiserPart239;
+end;
+
+procedure InitJinUpperLidRaiserGroup6;
+begin
   InitJinUpperLidRaiserPart240;
   InitJinUpperLidRaiserPart241;
   InitJinUpperLidRaiserPart242;
@@ -48251,6 +48275,10 @@ begin
   InitJinUpperLidRaiserPart277;
   InitJinUpperLidRaiserPart278;
   InitJinUpperLidRaiserPart279;
+end;
+
+procedure InitJinUpperLidRaiserGroup7;
+begin
   InitJinUpperLidRaiserPart280;
   InitJinUpperLidRaiserPart281;
   InitJinUpperLidRaiserPart282;
@@ -48291,6 +48319,10 @@ begin
   InitJinUpperLidRaiserPart317;
   InitJinUpperLidRaiserPart318;
   InitJinUpperLidRaiserPart319;
+end;
+
+procedure InitJinUpperLidRaiserGroup8;
+begin
   InitJinUpperLidRaiserPart320;
   InitJinUpperLidRaiserPart321;
   InitJinUpperLidRaiserPart322;
@@ -48331,6 +48363,10 @@ begin
   InitJinUpperLidRaiserPart357;
   InitJinUpperLidRaiserPart358;
   InitJinUpperLidRaiserPart359;
+end;
+
+procedure InitJinUpperLidRaiserGroup9;
+begin
   InitJinUpperLidRaiserPart360;
   InitJinUpperLidRaiserPart361;
   InitJinUpperLidRaiserPart362;
@@ -48371,6 +48407,10 @@ begin
   InitJinUpperLidRaiserPart397;
   InitJinUpperLidRaiserPart398;
   InitJinUpperLidRaiserPart399;
+end;
+
+procedure InitJinUpperLidRaiserGroup10;
+begin
   InitJinUpperLidRaiserPart400;
   InitJinUpperLidRaiserPart401;
   InitJinUpperLidRaiserPart402;
@@ -48411,6 +48451,10 @@ begin
   InitJinUpperLidRaiserPart437;
   InitJinUpperLidRaiserPart438;
   InitJinUpperLidRaiserPart439;
+end;
+
+procedure InitJinUpperLidRaiserGroup11;
+begin
   InitJinUpperLidRaiserPart440;
   InitJinUpperLidRaiserPart441;
   InitJinUpperLidRaiserPart442;
@@ -48451,6 +48495,10 @@ begin
   InitJinUpperLidRaiserPart477;
   InitJinUpperLidRaiserPart478;
   InitJinUpperLidRaiserPart479;
+end;
+
+procedure InitJinUpperLidRaiserGroup12;
+begin
   InitJinUpperLidRaiserPart480;
   InitJinUpperLidRaiserPart481;
   InitJinUpperLidRaiserPart482;
@@ -48491,6 +48539,10 @@ begin
   InitJinUpperLidRaiserPart517;
   InitJinUpperLidRaiserPart518;
   InitJinUpperLidRaiserPart519;
+end;
+
+procedure InitJinUpperLidRaiserGroup13;
+begin
   InitJinUpperLidRaiserPart520;
   InitJinUpperLidRaiserPart521;
   InitJinUpperLidRaiserPart522;
@@ -48531,6 +48583,10 @@ begin
   InitJinUpperLidRaiserPart557;
   InitJinUpperLidRaiserPart558;
   InitJinUpperLidRaiserPart559;
+end;
+
+procedure InitJinUpperLidRaiserGroup14;
+begin
   InitJinUpperLidRaiserPart560;
   InitJinUpperLidRaiserPart561;
   InitJinUpperLidRaiserPart562;
@@ -48571,6 +48627,10 @@ begin
   InitJinUpperLidRaiserPart597;
   InitJinUpperLidRaiserPart598;
   InitJinUpperLidRaiserPart599;
+end;
+
+procedure InitJinUpperLidRaiserGroup15;
+begin
   InitJinUpperLidRaiserPart600;
   InitJinUpperLidRaiserPart601;
   InitJinUpperLidRaiserPart602;
@@ -48611,6 +48671,10 @@ begin
   InitJinUpperLidRaiserPart637;
   InitJinUpperLidRaiserPart638;
   InitJinUpperLidRaiserPart639;
+end;
+
+procedure InitJinUpperLidRaiserGroup16;
+begin
   InitJinUpperLidRaiserPart640;
   InitJinUpperLidRaiserPart641;
   InitJinUpperLidRaiserPart642;
@@ -48651,6 +48715,10 @@ begin
   InitJinUpperLidRaiserPart677;
   InitJinUpperLidRaiserPart678;
   InitJinUpperLidRaiserPart679;
+end;
+
+procedure InitJinUpperLidRaiserGroup17;
+begin
   InitJinUpperLidRaiserPart680;
   InitJinUpperLidRaiserPart681;
   InitJinUpperLidRaiserPart682;
@@ -48691,6 +48759,10 @@ begin
   InitJinUpperLidRaiserPart717;
   InitJinUpperLidRaiserPart718;
   InitJinUpperLidRaiserPart719;
+end;
+
+procedure InitJinUpperLidRaiserGroup18;
+begin
   InitJinUpperLidRaiserPart720;
   InitJinUpperLidRaiserPart721;
   InitJinUpperLidRaiserPart722;
@@ -48731,6 +48803,10 @@ begin
   InitJinUpperLidRaiserPart757;
   InitJinUpperLidRaiserPart758;
   InitJinUpperLidRaiserPart759;
+end;
+
+procedure InitJinUpperLidRaiserGroup19;
+begin
   InitJinUpperLidRaiserPart760;
   InitJinUpperLidRaiserPart761;
   InitJinUpperLidRaiserPart762;
@@ -48771,6 +48847,10 @@ begin
   InitJinUpperLidRaiserPart797;
   InitJinUpperLidRaiserPart798;
   InitJinUpperLidRaiserPart799;
+end;
+
+procedure InitJinUpperLidRaiserGroup20;
+begin
   InitJinUpperLidRaiserPart800;
   InitJinUpperLidRaiserPart801;
   InitJinUpperLidRaiserPart802;
@@ -48811,6 +48891,10 @@ begin
   InitJinUpperLidRaiserPart837;
   InitJinUpperLidRaiserPart838;
   InitJinUpperLidRaiserPart839;
+end;
+
+procedure InitJinUpperLidRaiserGroup21;
+begin
   InitJinUpperLidRaiserPart840;
   InitJinUpperLidRaiserPart841;
   InitJinUpperLidRaiserPart842;
@@ -48851,6 +48935,10 @@ begin
   InitJinUpperLidRaiserPart877;
   InitJinUpperLidRaiserPart878;
   InitJinUpperLidRaiserPart879;
+end;
+
+procedure InitJinUpperLidRaiserGroup22;
+begin
   InitJinUpperLidRaiserPart880;
   InitJinUpperLidRaiserPart881;
   InitJinUpperLidRaiserPart882;
@@ -48891,6 +48979,10 @@ begin
   InitJinUpperLidRaiserPart917;
   InitJinUpperLidRaiserPart918;
   InitJinUpperLidRaiserPart919;
+end;
+
+procedure InitJinUpperLidRaiserGroup23;
+begin
   InitJinUpperLidRaiserPart920;
   InitJinUpperLidRaiserPart921;
   InitJinUpperLidRaiserPart922;
@@ -48931,6 +49023,10 @@ begin
   InitJinUpperLidRaiserPart957;
   InitJinUpperLidRaiserPart958;
   InitJinUpperLidRaiserPart959;
+end;
+
+procedure InitJinUpperLidRaiserGroup24;
+begin
   InitJinUpperLidRaiserPart960;
   InitJinUpperLidRaiserPart961;
   InitJinUpperLidRaiserPart962;
@@ -48971,6 +49067,10 @@ begin
   InitJinUpperLidRaiserPart997;
   InitJinUpperLidRaiserPart998;
   InitJinUpperLidRaiserPart999;
+end;
+
+procedure InitJinUpperLidRaiserGroup25;
+begin
   InitJinUpperLidRaiserPart1000;
   InitJinUpperLidRaiserPart1001;
   InitJinUpperLidRaiserPart1002;
@@ -49011,6 +49111,10 @@ begin
   InitJinUpperLidRaiserPart1037;
   InitJinUpperLidRaiserPart1038;
   InitJinUpperLidRaiserPart1039;
+end;
+
+procedure InitJinUpperLidRaiserGroup26;
+begin
   InitJinUpperLidRaiserPart1040;
   InitJinUpperLidRaiserPart1041;
   InitJinUpperLidRaiserPart1042;
@@ -49051,9 +49155,45 @@ begin
   InitJinUpperLidRaiserPart1077;
   InitJinUpperLidRaiserPart1078;
   InitJinUpperLidRaiserPart1079;
+end;
+
+procedure InitJinUpperLidRaiserGroup27;
+begin
   InitJinUpperLidRaiserPart1080;
   InitJinUpperLidRaiserPart1081;
   InitJinUpperLidRaiserPart1082;
+end;
+
+function CreateJinUpperLidRaiser: TX3DRootNode;
+begin
+  InitJinUpperLidRaiserGroup0;
+  InitJinUpperLidRaiserGroup1;
+  InitJinUpperLidRaiserGroup2;
+  InitJinUpperLidRaiserGroup3;
+  InitJinUpperLidRaiserGroup4;
+  InitJinUpperLidRaiserGroup5;
+  InitJinUpperLidRaiserGroup6;
+  InitJinUpperLidRaiserGroup7;
+  InitJinUpperLidRaiserGroup8;
+  InitJinUpperLidRaiserGroup9;
+  InitJinUpperLidRaiserGroup10;
+  InitJinUpperLidRaiserGroup11;
+  InitJinUpperLidRaiserGroup12;
+  InitJinUpperLidRaiserGroup13;
+  InitJinUpperLidRaiserGroup14;
+  InitJinUpperLidRaiserGroup15;
+  InitJinUpperLidRaiserGroup16;
+  InitJinUpperLidRaiserGroup17;
+  InitJinUpperLidRaiserGroup18;
+  InitJinUpperLidRaiserGroup19;
+  InitJinUpperLidRaiserGroup20;
+  InitJinUpperLidRaiserGroup21;
+  InitJinUpperLidRaiserGroup22;
+  InitJinUpperLidRaiserGroup23;
+  InitJinUpperLidRaiserGroup24;
+  InitJinUpperLidRaiserGroup25;
+  InitJinUpperLidRaiserGroup26;
+  InitJinUpperLidRaiserGroup27;
   Result := X3D0;
 end;
 

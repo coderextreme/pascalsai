@@ -720360,7 +720360,7 @@ Group24.AddRoute(BooleanFilter959.EventInputNegate, BooleanSequencer1044.EventNe
 X3D0.AddChildren([Group24]);
 end;
 
-function CreateTufaniAnimated: TX3DRootNode;
+procedure InitTufaniAnimatedGroup0;
 begin
   InitTufaniAnimatedPart0;
   InitTufaniAnimatedPart1;
@@ -720402,6 +720402,10 @@ begin
   InitTufaniAnimatedPart37;
   InitTufaniAnimatedPart38;
   InitTufaniAnimatedPart39;
+end;
+
+procedure InitTufaniAnimatedGroup1;
+begin
   InitTufaniAnimatedPart40;
   InitTufaniAnimatedPart41;
   InitTufaniAnimatedPart42;
@@ -720442,6 +720446,10 @@ begin
   InitTufaniAnimatedPart77;
   InitTufaniAnimatedPart78;
   InitTufaniAnimatedPart79;
+end;
+
+procedure InitTufaniAnimatedGroup2;
+begin
   InitTufaniAnimatedPart80;
   InitTufaniAnimatedPart81;
   InitTufaniAnimatedPart82;
@@ -720482,6 +720490,10 @@ begin
   InitTufaniAnimatedPart117;
   InitTufaniAnimatedPart118;
   InitTufaniAnimatedPart119;
+end;
+
+procedure InitTufaniAnimatedGroup3;
+begin
   InitTufaniAnimatedPart120;
   InitTufaniAnimatedPart121;
   InitTufaniAnimatedPart122;
@@ -720522,6 +720534,10 @@ begin
   InitTufaniAnimatedPart157;
   InitTufaniAnimatedPart158;
   InitTufaniAnimatedPart159;
+end;
+
+procedure InitTufaniAnimatedGroup4;
+begin
   InitTufaniAnimatedPart160;
   InitTufaniAnimatedPart161;
   InitTufaniAnimatedPart162;
@@ -720562,6 +720578,10 @@ begin
   InitTufaniAnimatedPart197;
   InitTufaniAnimatedPart198;
   InitTufaniAnimatedPart199;
+end;
+
+procedure InitTufaniAnimatedGroup5;
+begin
   InitTufaniAnimatedPart200;
   InitTufaniAnimatedPart201;
   InitTufaniAnimatedPart202;
@@ -720602,6 +720622,10 @@ begin
   InitTufaniAnimatedPart237;
   InitTufaniAnimatedPart238;
   InitTufaniAnimatedPart239;
+end;
+
+procedure InitTufaniAnimatedGroup6;
+begin
   InitTufaniAnimatedPart240;
   InitTufaniAnimatedPart241;
   InitTufaniAnimatedPart242;
@@ -720642,6 +720666,10 @@ begin
   InitTufaniAnimatedPart277;
   InitTufaniAnimatedPart278;
   InitTufaniAnimatedPart279;
+end;
+
+procedure InitTufaniAnimatedGroup7;
+begin
   InitTufaniAnimatedPart280;
   InitTufaniAnimatedPart281;
   InitTufaniAnimatedPart282;
@@ -720682,6 +720710,10 @@ begin
   InitTufaniAnimatedPart317;
   InitTufaniAnimatedPart318;
   InitTufaniAnimatedPart319;
+end;
+
+procedure InitTufaniAnimatedGroup8;
+begin
   InitTufaniAnimatedPart320;
   InitTufaniAnimatedPart321;
   InitTufaniAnimatedPart322;
@@ -720722,6 +720754,10 @@ begin
   InitTufaniAnimatedPart357;
   InitTufaniAnimatedPart358;
   InitTufaniAnimatedPart359;
+end;
+
+procedure InitTufaniAnimatedGroup9;
+begin
   InitTufaniAnimatedPart360;
   InitTufaniAnimatedPart361;
   InitTufaniAnimatedPart362;
@@ -720762,6 +720798,10 @@ begin
   InitTufaniAnimatedPart397;
   InitTufaniAnimatedPart398;
   InitTufaniAnimatedPart399;
+end;
+
+procedure InitTufaniAnimatedGroup10;
+begin
   InitTufaniAnimatedPart400;
   InitTufaniAnimatedPart401;
   InitTufaniAnimatedPart402;
@@ -720802,6 +720842,10 @@ begin
   InitTufaniAnimatedPart437;
   InitTufaniAnimatedPart438;
   InitTufaniAnimatedPart439;
+end;
+
+procedure InitTufaniAnimatedGroup11;
+begin
   InitTufaniAnimatedPart440;
   InitTufaniAnimatedPart441;
   InitTufaniAnimatedPart442;
@@ -720842,6 +720886,10 @@ begin
   InitTufaniAnimatedPart477;
   InitTufaniAnimatedPart478;
   InitTufaniAnimatedPart479;
+end;
+
+procedure InitTufaniAnimatedGroup12;
+begin
   InitTufaniAnimatedPart480;
   InitTufaniAnimatedPart481;
   InitTufaniAnimatedPart482;
@@ -720882,6 +720930,10 @@ begin
   InitTufaniAnimatedPart517;
   InitTufaniAnimatedPart518;
   InitTufaniAnimatedPart519;
+end;
+
+procedure InitTufaniAnimatedGroup13;
+begin
   InitTufaniAnimatedPart520;
   InitTufaniAnimatedPart521;
   InitTufaniAnimatedPart522;
@@ -720922,6 +720974,10 @@ begin
   InitTufaniAnimatedPart557;
   InitTufaniAnimatedPart558;
   InitTufaniAnimatedPart559;
+end;
+
+procedure InitTufaniAnimatedGroup14;
+begin
   InitTufaniAnimatedPart560;
   InitTufaniAnimatedPart561;
   InitTufaniAnimatedPart562;
@@ -720962,6 +721018,10 @@ begin
   InitTufaniAnimatedPart597;
   InitTufaniAnimatedPart598;
   InitTufaniAnimatedPart599;
+end;
+
+procedure InitTufaniAnimatedGroup15;
+begin
   InitTufaniAnimatedPart600;
   InitTufaniAnimatedPart601;
   InitTufaniAnimatedPart602;
@@ -721002,6 +721062,10 @@ begin
   InitTufaniAnimatedPart637;
   InitTufaniAnimatedPart638;
   InitTufaniAnimatedPart639;
+end;
+
+procedure InitTufaniAnimatedGroup16;
+begin
   InitTufaniAnimatedPart640;
   InitTufaniAnimatedPart641;
   InitTufaniAnimatedPart642;
@@ -721042,6 +721106,10 @@ begin
   InitTufaniAnimatedPart677;
   InitTufaniAnimatedPart678;
   InitTufaniAnimatedPart679;
+end;
+
+procedure InitTufaniAnimatedGroup17;
+begin
   InitTufaniAnimatedPart680;
   InitTufaniAnimatedPart681;
   InitTufaniAnimatedPart682;
@@ -721082,6 +721150,10 @@ begin
   InitTufaniAnimatedPart717;
   InitTufaniAnimatedPart718;
   InitTufaniAnimatedPart719;
+end;
+
+procedure InitTufaniAnimatedGroup18;
+begin
   InitTufaniAnimatedPart720;
   InitTufaniAnimatedPart721;
   InitTufaniAnimatedPart722;
@@ -721122,6 +721194,10 @@ begin
   InitTufaniAnimatedPart757;
   InitTufaniAnimatedPart758;
   InitTufaniAnimatedPart759;
+end;
+
+procedure InitTufaniAnimatedGroup19;
+begin
   InitTufaniAnimatedPart760;
   InitTufaniAnimatedPart761;
   InitTufaniAnimatedPart762;
@@ -721162,6 +721238,10 @@ begin
   InitTufaniAnimatedPart797;
   InitTufaniAnimatedPart798;
   InitTufaniAnimatedPart799;
+end;
+
+procedure InitTufaniAnimatedGroup20;
+begin
   InitTufaniAnimatedPart800;
   InitTufaniAnimatedPart801;
   InitTufaniAnimatedPart802;
@@ -721202,6 +721282,10 @@ begin
   InitTufaniAnimatedPart837;
   InitTufaniAnimatedPart838;
   InitTufaniAnimatedPart839;
+end;
+
+procedure InitTufaniAnimatedGroup21;
+begin
   InitTufaniAnimatedPart840;
   InitTufaniAnimatedPart841;
   InitTufaniAnimatedPart842;
@@ -721242,6 +721326,10 @@ begin
   InitTufaniAnimatedPart877;
   InitTufaniAnimatedPart878;
   InitTufaniAnimatedPart879;
+end;
+
+procedure InitTufaniAnimatedGroup22;
+begin
   InitTufaniAnimatedPart880;
   InitTufaniAnimatedPart881;
   InitTufaniAnimatedPart882;
@@ -721282,6 +721370,10 @@ begin
   InitTufaniAnimatedPart917;
   InitTufaniAnimatedPart918;
   InitTufaniAnimatedPart919;
+end;
+
+procedure InitTufaniAnimatedGroup23;
+begin
   InitTufaniAnimatedPart920;
   InitTufaniAnimatedPart921;
   InitTufaniAnimatedPart922;
@@ -721322,6 +721414,10 @@ begin
   InitTufaniAnimatedPart957;
   InitTufaniAnimatedPart958;
   InitTufaniAnimatedPart959;
+end;
+
+procedure InitTufaniAnimatedGroup24;
+begin
   InitTufaniAnimatedPart960;
   InitTufaniAnimatedPart961;
   InitTufaniAnimatedPart962;
@@ -721362,6 +721458,10 @@ begin
   InitTufaniAnimatedPart997;
   InitTufaniAnimatedPart998;
   InitTufaniAnimatedPart999;
+end;
+
+procedure InitTufaniAnimatedGroup25;
+begin
   InitTufaniAnimatedPart1000;
   InitTufaniAnimatedPart1001;
   InitTufaniAnimatedPart1002;
@@ -721402,6 +721502,10 @@ begin
   InitTufaniAnimatedPart1037;
   InitTufaniAnimatedPart1038;
   InitTufaniAnimatedPart1039;
+end;
+
+procedure InitTufaniAnimatedGroup26;
+begin
   InitTufaniAnimatedPart1040;
   InitTufaniAnimatedPart1041;
   InitTufaniAnimatedPart1042;
@@ -721442,6 +721546,10 @@ begin
   InitTufaniAnimatedPart1077;
   InitTufaniAnimatedPart1078;
   InitTufaniAnimatedPart1079;
+end;
+
+procedure InitTufaniAnimatedGroup27;
+begin
   InitTufaniAnimatedPart1080;
   InitTufaniAnimatedPart1081;
   InitTufaniAnimatedPart1082;
@@ -721482,6 +721590,10 @@ begin
   InitTufaniAnimatedPart1117;
   InitTufaniAnimatedPart1118;
   InitTufaniAnimatedPart1119;
+end;
+
+procedure InitTufaniAnimatedGroup28;
+begin
   InitTufaniAnimatedPart1120;
   InitTufaniAnimatedPart1121;
   InitTufaniAnimatedPart1122;
@@ -721522,6 +721634,10 @@ begin
   InitTufaniAnimatedPart1157;
   InitTufaniAnimatedPart1158;
   InitTufaniAnimatedPart1159;
+end;
+
+procedure InitTufaniAnimatedGroup29;
+begin
   InitTufaniAnimatedPart1160;
   InitTufaniAnimatedPart1161;
   InitTufaniAnimatedPart1162;
@@ -721562,6 +721678,10 @@ begin
   InitTufaniAnimatedPart1197;
   InitTufaniAnimatedPart1198;
   InitTufaniAnimatedPart1199;
+end;
+
+procedure InitTufaniAnimatedGroup30;
+begin
   InitTufaniAnimatedPart1200;
   InitTufaniAnimatedPart1201;
   InitTufaniAnimatedPart1202;
@@ -721602,6 +721722,10 @@ begin
   InitTufaniAnimatedPart1237;
   InitTufaniAnimatedPart1238;
   InitTufaniAnimatedPart1239;
+end;
+
+procedure InitTufaniAnimatedGroup31;
+begin
   InitTufaniAnimatedPart1240;
   InitTufaniAnimatedPart1241;
   InitTufaniAnimatedPart1242;
@@ -721642,6 +721766,10 @@ begin
   InitTufaniAnimatedPart1277;
   InitTufaniAnimatedPart1278;
   InitTufaniAnimatedPart1279;
+end;
+
+procedure InitTufaniAnimatedGroup32;
+begin
   InitTufaniAnimatedPart1280;
   InitTufaniAnimatedPart1281;
   InitTufaniAnimatedPart1282;
@@ -721682,6 +721810,10 @@ begin
   InitTufaniAnimatedPart1317;
   InitTufaniAnimatedPart1318;
   InitTufaniAnimatedPart1319;
+end;
+
+procedure InitTufaniAnimatedGroup33;
+begin
   InitTufaniAnimatedPart1320;
   InitTufaniAnimatedPart1321;
   InitTufaniAnimatedPart1322;
@@ -721722,6 +721854,10 @@ begin
   InitTufaniAnimatedPart1357;
   InitTufaniAnimatedPart1358;
   InitTufaniAnimatedPart1359;
+end;
+
+procedure InitTufaniAnimatedGroup34;
+begin
   InitTufaniAnimatedPart1360;
   InitTufaniAnimatedPart1361;
   InitTufaniAnimatedPart1362;
@@ -721762,6 +721898,10 @@ begin
   InitTufaniAnimatedPart1397;
   InitTufaniAnimatedPart1398;
   InitTufaniAnimatedPart1399;
+end;
+
+procedure InitTufaniAnimatedGroup35;
+begin
   InitTufaniAnimatedPart1400;
   InitTufaniAnimatedPart1401;
   InitTufaniAnimatedPart1402;
@@ -721802,6 +721942,10 @@ begin
   InitTufaniAnimatedPart1437;
   InitTufaniAnimatedPart1438;
   InitTufaniAnimatedPart1439;
+end;
+
+procedure InitTufaniAnimatedGroup36;
+begin
   InitTufaniAnimatedPart1440;
   InitTufaniAnimatedPart1441;
   InitTufaniAnimatedPart1442;
@@ -721842,6 +721986,10 @@ begin
   InitTufaniAnimatedPart1477;
   InitTufaniAnimatedPart1478;
   InitTufaniAnimatedPart1479;
+end;
+
+procedure InitTufaniAnimatedGroup37;
+begin
   InitTufaniAnimatedPart1480;
   InitTufaniAnimatedPart1481;
   InitTufaniAnimatedPart1482;
@@ -721882,6 +722030,10 @@ begin
   InitTufaniAnimatedPart1517;
   InitTufaniAnimatedPart1518;
   InitTufaniAnimatedPart1519;
+end;
+
+procedure InitTufaniAnimatedGroup38;
+begin
   InitTufaniAnimatedPart1520;
   InitTufaniAnimatedPart1521;
   InitTufaniAnimatedPart1522;
@@ -721922,6 +722074,10 @@ begin
   InitTufaniAnimatedPart1557;
   InitTufaniAnimatedPart1558;
   InitTufaniAnimatedPart1559;
+end;
+
+procedure InitTufaniAnimatedGroup39;
+begin
   InitTufaniAnimatedPart1560;
   InitTufaniAnimatedPart1561;
   InitTufaniAnimatedPart1562;
@@ -721962,6 +722118,10 @@ begin
   InitTufaniAnimatedPart1597;
   InitTufaniAnimatedPart1598;
   InitTufaniAnimatedPart1599;
+end;
+
+procedure InitTufaniAnimatedGroup40;
+begin
   InitTufaniAnimatedPart1600;
   InitTufaniAnimatedPart1601;
   InitTufaniAnimatedPart1602;
@@ -722002,6 +722162,10 @@ begin
   InitTufaniAnimatedPart1637;
   InitTufaniAnimatedPart1638;
   InitTufaniAnimatedPart1639;
+end;
+
+procedure InitTufaniAnimatedGroup41;
+begin
   InitTufaniAnimatedPart1640;
   InitTufaniAnimatedPart1641;
   InitTufaniAnimatedPart1642;
@@ -722042,6 +722206,10 @@ begin
   InitTufaniAnimatedPart1677;
   InitTufaniAnimatedPart1678;
   InitTufaniAnimatedPart1679;
+end;
+
+procedure InitTufaniAnimatedGroup42;
+begin
   InitTufaniAnimatedPart1680;
   InitTufaniAnimatedPart1681;
   InitTufaniAnimatedPart1682;
@@ -722082,6 +722250,10 @@ begin
   InitTufaniAnimatedPart1717;
   InitTufaniAnimatedPart1718;
   InitTufaniAnimatedPart1719;
+end;
+
+procedure InitTufaniAnimatedGroup43;
+begin
   InitTufaniAnimatedPart1720;
   InitTufaniAnimatedPart1721;
   InitTufaniAnimatedPart1722;
@@ -722122,6 +722294,10 @@ begin
   InitTufaniAnimatedPart1757;
   InitTufaniAnimatedPart1758;
   InitTufaniAnimatedPart1759;
+end;
+
+procedure InitTufaniAnimatedGroup44;
+begin
   InitTufaniAnimatedPart1760;
   InitTufaniAnimatedPart1761;
   InitTufaniAnimatedPart1762;
@@ -722162,6 +722338,10 @@ begin
   InitTufaniAnimatedPart1797;
   InitTufaniAnimatedPart1798;
   InitTufaniAnimatedPart1799;
+end;
+
+procedure InitTufaniAnimatedGroup45;
+begin
   InitTufaniAnimatedPart1800;
   InitTufaniAnimatedPart1801;
   InitTufaniAnimatedPart1802;
@@ -722202,6 +722382,10 @@ begin
   InitTufaniAnimatedPart1837;
   InitTufaniAnimatedPart1838;
   InitTufaniAnimatedPart1839;
+end;
+
+procedure InitTufaniAnimatedGroup46;
+begin
   InitTufaniAnimatedPart1840;
   InitTufaniAnimatedPart1841;
   InitTufaniAnimatedPart1842;
@@ -722242,6 +722426,10 @@ begin
   InitTufaniAnimatedPart1877;
   InitTufaniAnimatedPart1878;
   InitTufaniAnimatedPart1879;
+end;
+
+procedure InitTufaniAnimatedGroup47;
+begin
   InitTufaniAnimatedPart1880;
   InitTufaniAnimatedPart1881;
   InitTufaniAnimatedPart1882;
@@ -722282,6 +722470,10 @@ begin
   InitTufaniAnimatedPart1917;
   InitTufaniAnimatedPart1918;
   InitTufaniAnimatedPart1919;
+end;
+
+procedure InitTufaniAnimatedGroup48;
+begin
   InitTufaniAnimatedPart1920;
   InitTufaniAnimatedPart1921;
   InitTufaniAnimatedPart1922;
@@ -722322,6 +722514,10 @@ begin
   InitTufaniAnimatedPart1957;
   InitTufaniAnimatedPart1958;
   InitTufaniAnimatedPart1959;
+end;
+
+procedure InitTufaniAnimatedGroup49;
+begin
   InitTufaniAnimatedPart1960;
   InitTufaniAnimatedPart1961;
   InitTufaniAnimatedPart1962;
@@ -722362,6 +722558,10 @@ begin
   InitTufaniAnimatedPart1997;
   InitTufaniAnimatedPart1998;
   InitTufaniAnimatedPart1999;
+end;
+
+procedure InitTufaniAnimatedGroup50;
+begin
   InitTufaniAnimatedPart2000;
   InitTufaniAnimatedPart2001;
   InitTufaniAnimatedPart2002;
@@ -722402,6 +722602,10 @@ begin
   InitTufaniAnimatedPart2037;
   InitTufaniAnimatedPart2038;
   InitTufaniAnimatedPart2039;
+end;
+
+procedure InitTufaniAnimatedGroup51;
+begin
   InitTufaniAnimatedPart2040;
   InitTufaniAnimatedPart2041;
   InitTufaniAnimatedPart2042;
@@ -722442,6 +722646,10 @@ begin
   InitTufaniAnimatedPart2077;
   InitTufaniAnimatedPart2078;
   InitTufaniAnimatedPart2079;
+end;
+
+procedure InitTufaniAnimatedGroup52;
+begin
   InitTufaniAnimatedPart2080;
   InitTufaniAnimatedPart2081;
   InitTufaniAnimatedPart2082;
@@ -722482,6 +722690,10 @@ begin
   InitTufaniAnimatedPart2117;
   InitTufaniAnimatedPart2118;
   InitTufaniAnimatedPart2119;
+end;
+
+procedure InitTufaniAnimatedGroup53;
+begin
   InitTufaniAnimatedPart2120;
   InitTufaniAnimatedPart2121;
   InitTufaniAnimatedPart2122;
@@ -722522,6 +722734,10 @@ begin
   InitTufaniAnimatedPart2157;
   InitTufaniAnimatedPart2158;
   InitTufaniAnimatedPart2159;
+end;
+
+procedure InitTufaniAnimatedGroup54;
+begin
   InitTufaniAnimatedPart2160;
   InitTufaniAnimatedPart2161;
   InitTufaniAnimatedPart2162;
@@ -722562,6 +722778,10 @@ begin
   InitTufaniAnimatedPart2197;
   InitTufaniAnimatedPart2198;
   InitTufaniAnimatedPart2199;
+end;
+
+procedure InitTufaniAnimatedGroup55;
+begin
   InitTufaniAnimatedPart2200;
   InitTufaniAnimatedPart2201;
   InitTufaniAnimatedPart2202;
@@ -722602,6 +722822,10 @@ begin
   InitTufaniAnimatedPart2237;
   InitTufaniAnimatedPart2238;
   InitTufaniAnimatedPart2239;
+end;
+
+procedure InitTufaniAnimatedGroup56;
+begin
   InitTufaniAnimatedPart2240;
   InitTufaniAnimatedPart2241;
   InitTufaniAnimatedPart2242;
@@ -722642,6 +722866,10 @@ begin
   InitTufaniAnimatedPart2277;
   InitTufaniAnimatedPart2278;
   InitTufaniAnimatedPart2279;
+end;
+
+procedure InitTufaniAnimatedGroup57;
+begin
   InitTufaniAnimatedPart2280;
   InitTufaniAnimatedPart2281;
   InitTufaniAnimatedPart2282;
@@ -722682,6 +722910,10 @@ begin
   InitTufaniAnimatedPart2317;
   InitTufaniAnimatedPart2318;
   InitTufaniAnimatedPart2319;
+end;
+
+procedure InitTufaniAnimatedGroup58;
+begin
   InitTufaniAnimatedPart2320;
   InitTufaniAnimatedPart2321;
   InitTufaniAnimatedPart2322;
@@ -722722,6 +722954,10 @@ begin
   InitTufaniAnimatedPart2357;
   InitTufaniAnimatedPart2358;
   InitTufaniAnimatedPart2359;
+end;
+
+procedure InitTufaniAnimatedGroup59;
+begin
   InitTufaniAnimatedPart2360;
   InitTufaniAnimatedPart2361;
   InitTufaniAnimatedPart2362;
@@ -722762,6 +722998,10 @@ begin
   InitTufaniAnimatedPart2397;
   InitTufaniAnimatedPart2398;
   InitTufaniAnimatedPart2399;
+end;
+
+procedure InitTufaniAnimatedGroup60;
+begin
   InitTufaniAnimatedPart2400;
   InitTufaniAnimatedPart2401;
   InitTufaniAnimatedPart2402;
@@ -722802,6 +723042,10 @@ begin
   InitTufaniAnimatedPart2437;
   InitTufaniAnimatedPart2438;
   InitTufaniAnimatedPart2439;
+end;
+
+procedure InitTufaniAnimatedGroup61;
+begin
   InitTufaniAnimatedPart2440;
   InitTufaniAnimatedPart2441;
   InitTufaniAnimatedPart2442;
@@ -722842,6 +723086,10 @@ begin
   InitTufaniAnimatedPart2477;
   InitTufaniAnimatedPart2478;
   InitTufaniAnimatedPart2479;
+end;
+
+procedure InitTufaniAnimatedGroup62;
+begin
   InitTufaniAnimatedPart2480;
   InitTufaniAnimatedPart2481;
   InitTufaniAnimatedPart2482;
@@ -722882,6 +723130,10 @@ begin
   InitTufaniAnimatedPart2517;
   InitTufaniAnimatedPart2518;
   InitTufaniAnimatedPart2519;
+end;
+
+procedure InitTufaniAnimatedGroup63;
+begin
   InitTufaniAnimatedPart2520;
   InitTufaniAnimatedPart2521;
   InitTufaniAnimatedPart2522;
@@ -722922,6 +723174,10 @@ begin
   InitTufaniAnimatedPart2557;
   InitTufaniAnimatedPart2558;
   InitTufaniAnimatedPart2559;
+end;
+
+procedure InitTufaniAnimatedGroup64;
+begin
   InitTufaniAnimatedPart2560;
   InitTufaniAnimatedPart2561;
   InitTufaniAnimatedPart2562;
@@ -722962,6 +723218,10 @@ begin
   InitTufaniAnimatedPart2597;
   InitTufaniAnimatedPart2598;
   InitTufaniAnimatedPart2599;
+end;
+
+procedure InitTufaniAnimatedGroup65;
+begin
   InitTufaniAnimatedPart2600;
   InitTufaniAnimatedPart2601;
   InitTufaniAnimatedPart2602;
@@ -723002,6 +723262,10 @@ begin
   InitTufaniAnimatedPart2637;
   InitTufaniAnimatedPart2638;
   InitTufaniAnimatedPart2639;
+end;
+
+procedure InitTufaniAnimatedGroup66;
+begin
   InitTufaniAnimatedPart2640;
   InitTufaniAnimatedPart2641;
   InitTufaniAnimatedPart2642;
@@ -723042,6 +723306,10 @@ begin
   InitTufaniAnimatedPart2677;
   InitTufaniAnimatedPart2678;
   InitTufaniAnimatedPart2679;
+end;
+
+procedure InitTufaniAnimatedGroup67;
+begin
   InitTufaniAnimatedPart2680;
   InitTufaniAnimatedPart2681;
   InitTufaniAnimatedPart2682;
@@ -723082,6 +723350,10 @@ begin
   InitTufaniAnimatedPart2717;
   InitTufaniAnimatedPart2718;
   InitTufaniAnimatedPart2719;
+end;
+
+procedure InitTufaniAnimatedGroup68;
+begin
   InitTufaniAnimatedPart2720;
   InitTufaniAnimatedPart2721;
   InitTufaniAnimatedPart2722;
@@ -723122,6 +723394,10 @@ begin
   InitTufaniAnimatedPart2757;
   InitTufaniAnimatedPart2758;
   InitTufaniAnimatedPart2759;
+end;
+
+procedure InitTufaniAnimatedGroup69;
+begin
   InitTufaniAnimatedPart2760;
   InitTufaniAnimatedPart2761;
   InitTufaniAnimatedPart2762;
@@ -723162,6 +723438,10 @@ begin
   InitTufaniAnimatedPart2797;
   InitTufaniAnimatedPart2798;
   InitTufaniAnimatedPart2799;
+end;
+
+procedure InitTufaniAnimatedGroup70;
+begin
   InitTufaniAnimatedPart2800;
   InitTufaniAnimatedPart2801;
   InitTufaniAnimatedPart2802;
@@ -723202,6 +723482,10 @@ begin
   InitTufaniAnimatedPart2837;
   InitTufaniAnimatedPart2838;
   InitTufaniAnimatedPart2839;
+end;
+
+procedure InitTufaniAnimatedGroup71;
+begin
   InitTufaniAnimatedPart2840;
   InitTufaniAnimatedPart2841;
   InitTufaniAnimatedPart2842;
@@ -723242,6 +723526,10 @@ begin
   InitTufaniAnimatedPart2877;
   InitTufaniAnimatedPart2878;
   InitTufaniAnimatedPart2879;
+end;
+
+procedure InitTufaniAnimatedGroup72;
+begin
   InitTufaniAnimatedPart2880;
   InitTufaniAnimatedPart2881;
   InitTufaniAnimatedPart2882;
@@ -723282,6 +723570,10 @@ begin
   InitTufaniAnimatedPart2917;
   InitTufaniAnimatedPart2918;
   InitTufaniAnimatedPart2919;
+end;
+
+procedure InitTufaniAnimatedGroup73;
+begin
   InitTufaniAnimatedPart2920;
   InitTufaniAnimatedPart2921;
   InitTufaniAnimatedPart2922;
@@ -723322,6 +723614,10 @@ begin
   InitTufaniAnimatedPart2957;
   InitTufaniAnimatedPart2958;
   InitTufaniAnimatedPart2959;
+end;
+
+procedure InitTufaniAnimatedGroup74;
+begin
   InitTufaniAnimatedPart2960;
   InitTufaniAnimatedPart2961;
   InitTufaniAnimatedPart2962;
@@ -723362,6 +723658,10 @@ begin
   InitTufaniAnimatedPart2997;
   InitTufaniAnimatedPart2998;
   InitTufaniAnimatedPart2999;
+end;
+
+procedure InitTufaniAnimatedGroup75;
+begin
   InitTufaniAnimatedPart3000;
   InitTufaniAnimatedPart3001;
   InitTufaniAnimatedPart3002;
@@ -723402,6 +723702,10 @@ begin
   InitTufaniAnimatedPart3037;
   InitTufaniAnimatedPart3038;
   InitTufaniAnimatedPart3039;
+end;
+
+procedure InitTufaniAnimatedGroup76;
+begin
   InitTufaniAnimatedPart3040;
   InitTufaniAnimatedPart3041;
   InitTufaniAnimatedPart3042;
@@ -723442,6 +723746,10 @@ begin
   InitTufaniAnimatedPart3077;
   InitTufaniAnimatedPart3078;
   InitTufaniAnimatedPart3079;
+end;
+
+procedure InitTufaniAnimatedGroup77;
+begin
   InitTufaniAnimatedPart3080;
   InitTufaniAnimatedPart3081;
   InitTufaniAnimatedPart3082;
@@ -723482,6 +723790,10 @@ begin
   InitTufaniAnimatedPart3117;
   InitTufaniAnimatedPart3118;
   InitTufaniAnimatedPart3119;
+end;
+
+procedure InitTufaniAnimatedGroup78;
+begin
   InitTufaniAnimatedPart3120;
   InitTufaniAnimatedPart3121;
   InitTufaniAnimatedPart3122;
@@ -723522,6 +723834,10 @@ begin
   InitTufaniAnimatedPart3157;
   InitTufaniAnimatedPart3158;
   InitTufaniAnimatedPart3159;
+end;
+
+procedure InitTufaniAnimatedGroup79;
+begin
   InitTufaniAnimatedPart3160;
   InitTufaniAnimatedPart3161;
   InitTufaniAnimatedPart3162;
@@ -723562,6 +723878,10 @@ begin
   InitTufaniAnimatedPart3197;
   InitTufaniAnimatedPart3198;
   InitTufaniAnimatedPart3199;
+end;
+
+procedure InitTufaniAnimatedGroup80;
+begin
   InitTufaniAnimatedPart3200;
   InitTufaniAnimatedPart3201;
   InitTufaniAnimatedPart3202;
@@ -723602,6 +723922,10 @@ begin
   InitTufaniAnimatedPart3237;
   InitTufaniAnimatedPart3238;
   InitTufaniAnimatedPart3239;
+end;
+
+procedure InitTufaniAnimatedGroup81;
+begin
   InitTufaniAnimatedPart3240;
   InitTufaniAnimatedPart3241;
   InitTufaniAnimatedPart3242;
@@ -723642,6 +723966,10 @@ begin
   InitTufaniAnimatedPart3277;
   InitTufaniAnimatedPart3278;
   InitTufaniAnimatedPart3279;
+end;
+
+procedure InitTufaniAnimatedGroup82;
+begin
   InitTufaniAnimatedPart3280;
   InitTufaniAnimatedPart3281;
   InitTufaniAnimatedPart3282;
@@ -723682,6 +724010,10 @@ begin
   InitTufaniAnimatedPart3317;
   InitTufaniAnimatedPart3318;
   InitTufaniAnimatedPart3319;
+end;
+
+procedure InitTufaniAnimatedGroup83;
+begin
   InitTufaniAnimatedPart3320;
   InitTufaniAnimatedPart3321;
   InitTufaniAnimatedPart3322;
@@ -723722,6 +724054,10 @@ begin
   InitTufaniAnimatedPart3357;
   InitTufaniAnimatedPart3358;
   InitTufaniAnimatedPart3359;
+end;
+
+procedure InitTufaniAnimatedGroup84;
+begin
   InitTufaniAnimatedPart3360;
   InitTufaniAnimatedPart3361;
   InitTufaniAnimatedPart3362;
@@ -723762,6 +724098,10 @@ begin
   InitTufaniAnimatedPart3397;
   InitTufaniAnimatedPart3398;
   InitTufaniAnimatedPart3399;
+end;
+
+procedure InitTufaniAnimatedGroup85;
+begin
   InitTufaniAnimatedPart3400;
   InitTufaniAnimatedPart3401;
   InitTufaniAnimatedPart3402;
@@ -723802,6 +724142,10 @@ begin
   InitTufaniAnimatedPart3437;
   InitTufaniAnimatedPart3438;
   InitTufaniAnimatedPart3439;
+end;
+
+procedure InitTufaniAnimatedGroup86;
+begin
   InitTufaniAnimatedPart3440;
   InitTufaniAnimatedPart3441;
   InitTufaniAnimatedPart3442;
@@ -723842,6 +724186,10 @@ begin
   InitTufaniAnimatedPart3477;
   InitTufaniAnimatedPart3478;
   InitTufaniAnimatedPart3479;
+end;
+
+procedure InitTufaniAnimatedGroup87;
+begin
   InitTufaniAnimatedPart3480;
   InitTufaniAnimatedPart3481;
   InitTufaniAnimatedPart3482;
@@ -723882,6 +724230,10 @@ begin
   InitTufaniAnimatedPart3517;
   InitTufaniAnimatedPart3518;
   InitTufaniAnimatedPart3519;
+end;
+
+procedure InitTufaniAnimatedGroup88;
+begin
   InitTufaniAnimatedPart3520;
   InitTufaniAnimatedPart3521;
   InitTufaniAnimatedPart3522;
@@ -723922,6 +724274,10 @@ begin
   InitTufaniAnimatedPart3557;
   InitTufaniAnimatedPart3558;
   InitTufaniAnimatedPart3559;
+end;
+
+procedure InitTufaniAnimatedGroup89;
+begin
   InitTufaniAnimatedPart3560;
   InitTufaniAnimatedPart3561;
   InitTufaniAnimatedPart3562;
@@ -723962,6 +724318,10 @@ begin
   InitTufaniAnimatedPart3597;
   InitTufaniAnimatedPart3598;
   InitTufaniAnimatedPart3599;
+end;
+
+procedure InitTufaniAnimatedGroup90;
+begin
   InitTufaniAnimatedPart3600;
   InitTufaniAnimatedPart3601;
   InitTufaniAnimatedPart3602;
@@ -724002,6 +724362,10 @@ begin
   InitTufaniAnimatedPart3637;
   InitTufaniAnimatedPart3638;
   InitTufaniAnimatedPart3639;
+end;
+
+procedure InitTufaniAnimatedGroup91;
+begin
   InitTufaniAnimatedPart3640;
   InitTufaniAnimatedPart3641;
   InitTufaniAnimatedPart3642;
@@ -724042,6 +724406,10 @@ begin
   InitTufaniAnimatedPart3677;
   InitTufaniAnimatedPart3678;
   InitTufaniAnimatedPart3679;
+end;
+
+procedure InitTufaniAnimatedGroup92;
+begin
   InitTufaniAnimatedPart3680;
   InitTufaniAnimatedPart3681;
   InitTufaniAnimatedPart3682;
@@ -724082,6 +724450,10 @@ begin
   InitTufaniAnimatedPart3717;
   InitTufaniAnimatedPart3718;
   InitTufaniAnimatedPart3719;
+end;
+
+procedure InitTufaniAnimatedGroup93;
+begin
   InitTufaniAnimatedPart3720;
   InitTufaniAnimatedPart3721;
   InitTufaniAnimatedPart3722;
@@ -724122,6 +724494,10 @@ begin
   InitTufaniAnimatedPart3757;
   InitTufaniAnimatedPart3758;
   InitTufaniAnimatedPart3759;
+end;
+
+procedure InitTufaniAnimatedGroup94;
+begin
   InitTufaniAnimatedPart3760;
   InitTufaniAnimatedPart3761;
   InitTufaniAnimatedPart3762;
@@ -724162,6 +724538,10 @@ begin
   InitTufaniAnimatedPart3797;
   InitTufaniAnimatedPart3798;
   InitTufaniAnimatedPart3799;
+end;
+
+procedure InitTufaniAnimatedGroup95;
+begin
   InitTufaniAnimatedPart3800;
   InitTufaniAnimatedPart3801;
   InitTufaniAnimatedPart3802;
@@ -724202,6 +724582,10 @@ begin
   InitTufaniAnimatedPart3837;
   InitTufaniAnimatedPart3838;
   InitTufaniAnimatedPart3839;
+end;
+
+procedure InitTufaniAnimatedGroup96;
+begin
   InitTufaniAnimatedPart3840;
   InitTufaniAnimatedPart3841;
   InitTufaniAnimatedPart3842;
@@ -724242,6 +724626,10 @@ begin
   InitTufaniAnimatedPart3877;
   InitTufaniAnimatedPart3878;
   InitTufaniAnimatedPart3879;
+end;
+
+procedure InitTufaniAnimatedGroup97;
+begin
   InitTufaniAnimatedPart3880;
   InitTufaniAnimatedPart3881;
   InitTufaniAnimatedPart3882;
@@ -724282,6 +724670,10 @@ begin
   InitTufaniAnimatedPart3917;
   InitTufaniAnimatedPart3918;
   InitTufaniAnimatedPart3919;
+end;
+
+procedure InitTufaniAnimatedGroup98;
+begin
   InitTufaniAnimatedPart3920;
   InitTufaniAnimatedPart3921;
   InitTufaniAnimatedPart3922;
@@ -724322,6 +724714,10 @@ begin
   InitTufaniAnimatedPart3957;
   InitTufaniAnimatedPart3958;
   InitTufaniAnimatedPart3959;
+end;
+
+procedure InitTufaniAnimatedGroup99;
+begin
   InitTufaniAnimatedPart3960;
   InitTufaniAnimatedPart3961;
   InitTufaniAnimatedPart3962;
@@ -724362,6 +724758,10 @@ begin
   InitTufaniAnimatedPart3997;
   InitTufaniAnimatedPart3998;
   InitTufaniAnimatedPart3999;
+end;
+
+procedure InitTufaniAnimatedGroup100;
+begin
   InitTufaniAnimatedPart4000;
   InitTufaniAnimatedPart4001;
   InitTufaniAnimatedPart4002;
@@ -724402,6 +724802,10 @@ begin
   InitTufaniAnimatedPart4037;
   InitTufaniAnimatedPart4038;
   InitTufaniAnimatedPart4039;
+end;
+
+procedure InitTufaniAnimatedGroup101;
+begin
   InitTufaniAnimatedPart4040;
   InitTufaniAnimatedPart4041;
   InitTufaniAnimatedPart4042;
@@ -724442,6 +724846,10 @@ begin
   InitTufaniAnimatedPart4077;
   InitTufaniAnimatedPart4078;
   InitTufaniAnimatedPart4079;
+end;
+
+procedure InitTufaniAnimatedGroup102;
+begin
   InitTufaniAnimatedPart4080;
   InitTufaniAnimatedPart4081;
   InitTufaniAnimatedPart4082;
@@ -724482,6 +724890,10 @@ begin
   InitTufaniAnimatedPart4117;
   InitTufaniAnimatedPart4118;
   InitTufaniAnimatedPart4119;
+end;
+
+procedure InitTufaniAnimatedGroup103;
+begin
   InitTufaniAnimatedPart4120;
   InitTufaniAnimatedPart4121;
   InitTufaniAnimatedPart4122;
@@ -724522,6 +724934,10 @@ begin
   InitTufaniAnimatedPart4157;
   InitTufaniAnimatedPart4158;
   InitTufaniAnimatedPart4159;
+end;
+
+procedure InitTufaniAnimatedGroup104;
+begin
   InitTufaniAnimatedPart4160;
   InitTufaniAnimatedPart4161;
   InitTufaniAnimatedPart4162;
@@ -724562,6 +724978,10 @@ begin
   InitTufaniAnimatedPart4197;
   InitTufaniAnimatedPart4198;
   InitTufaniAnimatedPart4199;
+end;
+
+procedure InitTufaniAnimatedGroup105;
+begin
   InitTufaniAnimatedPart4200;
   InitTufaniAnimatedPart4201;
   InitTufaniAnimatedPart4202;
@@ -724602,6 +725022,10 @@ begin
   InitTufaniAnimatedPart4237;
   InitTufaniAnimatedPart4238;
   InitTufaniAnimatedPart4239;
+end;
+
+procedure InitTufaniAnimatedGroup106;
+begin
   InitTufaniAnimatedPart4240;
   InitTufaniAnimatedPart4241;
   InitTufaniAnimatedPart4242;
@@ -724642,6 +725066,10 @@ begin
   InitTufaniAnimatedPart4277;
   InitTufaniAnimatedPart4278;
   InitTufaniAnimatedPart4279;
+end;
+
+procedure InitTufaniAnimatedGroup107;
+begin
   InitTufaniAnimatedPart4280;
   InitTufaniAnimatedPart4281;
   InitTufaniAnimatedPart4282;
@@ -724682,6 +725110,10 @@ begin
   InitTufaniAnimatedPart4317;
   InitTufaniAnimatedPart4318;
   InitTufaniAnimatedPart4319;
+end;
+
+procedure InitTufaniAnimatedGroup108;
+begin
   InitTufaniAnimatedPart4320;
   InitTufaniAnimatedPart4321;
   InitTufaniAnimatedPart4322;
@@ -724722,6 +725154,10 @@ begin
   InitTufaniAnimatedPart4357;
   InitTufaniAnimatedPart4358;
   InitTufaniAnimatedPart4359;
+end;
+
+procedure InitTufaniAnimatedGroup109;
+begin
   InitTufaniAnimatedPart4360;
   InitTufaniAnimatedPart4361;
   InitTufaniAnimatedPart4362;
@@ -724762,6 +725198,10 @@ begin
   InitTufaniAnimatedPart4397;
   InitTufaniAnimatedPart4398;
   InitTufaniAnimatedPart4399;
+end;
+
+procedure InitTufaniAnimatedGroup110;
+begin
   InitTufaniAnimatedPart4400;
   InitTufaniAnimatedPart4401;
   InitTufaniAnimatedPart4402;
@@ -724802,6 +725242,10 @@ begin
   InitTufaniAnimatedPart4437;
   InitTufaniAnimatedPart4438;
   InitTufaniAnimatedPart4439;
+end;
+
+procedure InitTufaniAnimatedGroup111;
+begin
   InitTufaniAnimatedPart4440;
   InitTufaniAnimatedPart4441;
   InitTufaniAnimatedPart4442;
@@ -724842,6 +725286,10 @@ begin
   InitTufaniAnimatedPart4477;
   InitTufaniAnimatedPart4478;
   InitTufaniAnimatedPart4479;
+end;
+
+procedure InitTufaniAnimatedGroup112;
+begin
   InitTufaniAnimatedPart4480;
   InitTufaniAnimatedPart4481;
   InitTufaniAnimatedPart4482;
@@ -724882,6 +725330,10 @@ begin
   InitTufaniAnimatedPart4517;
   InitTufaniAnimatedPart4518;
   InitTufaniAnimatedPart4519;
+end;
+
+procedure InitTufaniAnimatedGroup113;
+begin
   InitTufaniAnimatedPart4520;
   InitTufaniAnimatedPart4521;
   InitTufaniAnimatedPart4522;
@@ -724922,6 +725374,10 @@ begin
   InitTufaniAnimatedPart4557;
   InitTufaniAnimatedPart4558;
   InitTufaniAnimatedPart4559;
+end;
+
+procedure InitTufaniAnimatedGroup114;
+begin
   InitTufaniAnimatedPart4560;
   InitTufaniAnimatedPart4561;
   InitTufaniAnimatedPart4562;
@@ -724962,6 +725418,10 @@ begin
   InitTufaniAnimatedPart4597;
   InitTufaniAnimatedPart4598;
   InitTufaniAnimatedPart4599;
+end;
+
+procedure InitTufaniAnimatedGroup115;
+begin
   InitTufaniAnimatedPart4600;
   InitTufaniAnimatedPart4601;
   InitTufaniAnimatedPart4602;
@@ -725002,6 +725462,10 @@ begin
   InitTufaniAnimatedPart4637;
   InitTufaniAnimatedPart4638;
   InitTufaniAnimatedPart4639;
+end;
+
+procedure InitTufaniAnimatedGroup116;
+begin
   InitTufaniAnimatedPart4640;
   InitTufaniAnimatedPart4641;
   InitTufaniAnimatedPart4642;
@@ -725042,6 +725506,10 @@ begin
   InitTufaniAnimatedPart4677;
   InitTufaniAnimatedPart4678;
   InitTufaniAnimatedPart4679;
+end;
+
+procedure InitTufaniAnimatedGroup117;
+begin
   InitTufaniAnimatedPart4680;
   InitTufaniAnimatedPart4681;
   InitTufaniAnimatedPart4682;
@@ -725082,6 +725550,10 @@ begin
   InitTufaniAnimatedPart4717;
   InitTufaniAnimatedPart4718;
   InitTufaniAnimatedPart4719;
+end;
+
+procedure InitTufaniAnimatedGroup118;
+begin
   InitTufaniAnimatedPart4720;
   InitTufaniAnimatedPart4721;
   InitTufaniAnimatedPart4722;
@@ -725122,6 +725594,10 @@ begin
   InitTufaniAnimatedPart4757;
   InitTufaniAnimatedPart4758;
   InitTufaniAnimatedPart4759;
+end;
+
+procedure InitTufaniAnimatedGroup119;
+begin
   InitTufaniAnimatedPart4760;
   InitTufaniAnimatedPart4761;
   InitTufaniAnimatedPart4762;
@@ -725162,6 +725638,10 @@ begin
   InitTufaniAnimatedPart4797;
   InitTufaniAnimatedPart4798;
   InitTufaniAnimatedPart4799;
+end;
+
+procedure InitTufaniAnimatedGroup120;
+begin
   InitTufaniAnimatedPart4800;
   InitTufaniAnimatedPart4801;
   InitTufaniAnimatedPart4802;
@@ -725202,6 +725682,10 @@ begin
   InitTufaniAnimatedPart4837;
   InitTufaniAnimatedPart4838;
   InitTufaniAnimatedPart4839;
+end;
+
+procedure InitTufaniAnimatedGroup121;
+begin
   InitTufaniAnimatedPart4840;
   InitTufaniAnimatedPart4841;
   InitTufaniAnimatedPart4842;
@@ -725242,6 +725726,10 @@ begin
   InitTufaniAnimatedPart4877;
   InitTufaniAnimatedPart4878;
   InitTufaniAnimatedPart4879;
+end;
+
+procedure InitTufaniAnimatedGroup122;
+begin
   InitTufaniAnimatedPart4880;
   InitTufaniAnimatedPart4881;
   InitTufaniAnimatedPart4882;
@@ -725282,6 +725770,10 @@ begin
   InitTufaniAnimatedPart4917;
   InitTufaniAnimatedPart4918;
   InitTufaniAnimatedPart4919;
+end;
+
+procedure InitTufaniAnimatedGroup123;
+begin
   InitTufaniAnimatedPart4920;
   InitTufaniAnimatedPart4921;
   InitTufaniAnimatedPart4922;
@@ -725322,6 +725814,10 @@ begin
   InitTufaniAnimatedPart4957;
   InitTufaniAnimatedPart4958;
   InitTufaniAnimatedPart4959;
+end;
+
+procedure InitTufaniAnimatedGroup124;
+begin
   InitTufaniAnimatedPart4960;
   InitTufaniAnimatedPart4961;
   InitTufaniAnimatedPart4962;
@@ -725362,6 +725858,10 @@ begin
   InitTufaniAnimatedPart4997;
   InitTufaniAnimatedPart4998;
   InitTufaniAnimatedPart4999;
+end;
+
+procedure InitTufaniAnimatedGroup125;
+begin
   InitTufaniAnimatedPart5000;
   InitTufaniAnimatedPart5001;
   InitTufaniAnimatedPart5002;
@@ -725402,6 +725902,10 @@ begin
   InitTufaniAnimatedPart5037;
   InitTufaniAnimatedPart5038;
   InitTufaniAnimatedPart5039;
+end;
+
+procedure InitTufaniAnimatedGroup126;
+begin
   InitTufaniAnimatedPart5040;
   InitTufaniAnimatedPart5041;
   InitTufaniAnimatedPart5042;
@@ -725442,6 +725946,10 @@ begin
   InitTufaniAnimatedPart5077;
   InitTufaniAnimatedPart5078;
   InitTufaniAnimatedPart5079;
+end;
+
+procedure InitTufaniAnimatedGroup127;
+begin
   InitTufaniAnimatedPart5080;
   InitTufaniAnimatedPart5081;
   InitTufaniAnimatedPart5082;
@@ -725482,6 +725990,10 @@ begin
   InitTufaniAnimatedPart5117;
   InitTufaniAnimatedPart5118;
   InitTufaniAnimatedPart5119;
+end;
+
+procedure InitTufaniAnimatedGroup128;
+begin
   InitTufaniAnimatedPart5120;
   InitTufaniAnimatedPart5121;
   InitTufaniAnimatedPart5122;
@@ -725522,6 +726034,10 @@ begin
   InitTufaniAnimatedPart5157;
   InitTufaniAnimatedPart5158;
   InitTufaniAnimatedPart5159;
+end;
+
+procedure InitTufaniAnimatedGroup129;
+begin
   InitTufaniAnimatedPart5160;
   InitTufaniAnimatedPart5161;
   InitTufaniAnimatedPart5162;
@@ -725562,6 +726078,10 @@ begin
   InitTufaniAnimatedPart5197;
   InitTufaniAnimatedPart5198;
   InitTufaniAnimatedPart5199;
+end;
+
+procedure InitTufaniAnimatedGroup130;
+begin
   InitTufaniAnimatedPart5200;
   InitTufaniAnimatedPart5201;
   InitTufaniAnimatedPart5202;
@@ -725602,6 +726122,10 @@ begin
   InitTufaniAnimatedPart5237;
   InitTufaniAnimatedPart5238;
   InitTufaniAnimatedPart5239;
+end;
+
+procedure InitTufaniAnimatedGroup131;
+begin
   InitTufaniAnimatedPart5240;
   InitTufaniAnimatedPart5241;
   InitTufaniAnimatedPart5242;
@@ -725642,6 +726166,10 @@ begin
   InitTufaniAnimatedPart5277;
   InitTufaniAnimatedPart5278;
   InitTufaniAnimatedPart5279;
+end;
+
+procedure InitTufaniAnimatedGroup132;
+begin
   InitTufaniAnimatedPart5280;
   InitTufaniAnimatedPart5281;
   InitTufaniAnimatedPart5282;
@@ -725682,6 +726210,10 @@ begin
   InitTufaniAnimatedPart5317;
   InitTufaniAnimatedPart5318;
   InitTufaniAnimatedPart5319;
+end;
+
+procedure InitTufaniAnimatedGroup133;
+begin
   InitTufaniAnimatedPart5320;
   InitTufaniAnimatedPart5321;
   InitTufaniAnimatedPart5322;
@@ -725722,6 +726254,10 @@ begin
   InitTufaniAnimatedPart5357;
   InitTufaniAnimatedPart5358;
   InitTufaniAnimatedPart5359;
+end;
+
+procedure InitTufaniAnimatedGroup134;
+begin
   InitTufaniAnimatedPart5360;
   InitTufaniAnimatedPart5361;
   InitTufaniAnimatedPart5362;
@@ -725762,6 +726298,10 @@ begin
   InitTufaniAnimatedPart5397;
   InitTufaniAnimatedPart5398;
   InitTufaniAnimatedPart5399;
+end;
+
+procedure InitTufaniAnimatedGroup135;
+begin
   InitTufaniAnimatedPart5400;
   InitTufaniAnimatedPart5401;
   InitTufaniAnimatedPart5402;
@@ -725802,6 +726342,10 @@ begin
   InitTufaniAnimatedPart5437;
   InitTufaniAnimatedPart5438;
   InitTufaniAnimatedPart5439;
+end;
+
+procedure InitTufaniAnimatedGroup136;
+begin
   InitTufaniAnimatedPart5440;
   InitTufaniAnimatedPart5441;
   InitTufaniAnimatedPart5442;
@@ -725842,6 +726386,10 @@ begin
   InitTufaniAnimatedPart5477;
   InitTufaniAnimatedPart5478;
   InitTufaniAnimatedPart5479;
+end;
+
+procedure InitTufaniAnimatedGroup137;
+begin
   InitTufaniAnimatedPart5480;
   InitTufaniAnimatedPart5481;
   InitTufaniAnimatedPart5482;
@@ -725882,6 +726430,10 @@ begin
   InitTufaniAnimatedPart5517;
   InitTufaniAnimatedPart5518;
   InitTufaniAnimatedPart5519;
+end;
+
+procedure InitTufaniAnimatedGroup138;
+begin
   InitTufaniAnimatedPart5520;
   InitTufaniAnimatedPart5521;
   InitTufaniAnimatedPart5522;
@@ -725922,6 +726474,10 @@ begin
   InitTufaniAnimatedPart5557;
   InitTufaniAnimatedPart5558;
   InitTufaniAnimatedPart5559;
+end;
+
+procedure InitTufaniAnimatedGroup139;
+begin
   InitTufaniAnimatedPart5560;
   InitTufaniAnimatedPart5561;
   InitTufaniAnimatedPart5562;
@@ -725962,6 +726518,10 @@ begin
   InitTufaniAnimatedPart5597;
   InitTufaniAnimatedPart5598;
   InitTufaniAnimatedPart5599;
+end;
+
+procedure InitTufaniAnimatedGroup140;
+begin
   InitTufaniAnimatedPart5600;
   InitTufaniAnimatedPart5601;
   InitTufaniAnimatedPart5602;
@@ -726002,6 +726562,10 @@ begin
   InitTufaniAnimatedPart5637;
   InitTufaniAnimatedPart5638;
   InitTufaniAnimatedPart5639;
+end;
+
+procedure InitTufaniAnimatedGroup141;
+begin
   InitTufaniAnimatedPart5640;
   InitTufaniAnimatedPart5641;
   InitTufaniAnimatedPart5642;
@@ -726042,6 +726606,10 @@ begin
   InitTufaniAnimatedPart5677;
   InitTufaniAnimatedPart5678;
   InitTufaniAnimatedPart5679;
+end;
+
+procedure InitTufaniAnimatedGroup142;
+begin
   InitTufaniAnimatedPart5680;
   InitTufaniAnimatedPart5681;
   InitTufaniAnimatedPart5682;
@@ -726082,6 +726650,10 @@ begin
   InitTufaniAnimatedPart5717;
   InitTufaniAnimatedPart5718;
   InitTufaniAnimatedPart5719;
+end;
+
+procedure InitTufaniAnimatedGroup143;
+begin
   InitTufaniAnimatedPart5720;
   InitTufaniAnimatedPart5721;
   InitTufaniAnimatedPart5722;
@@ -726122,6 +726694,10 @@ begin
   InitTufaniAnimatedPart5757;
   InitTufaniAnimatedPart5758;
   InitTufaniAnimatedPart5759;
+end;
+
+procedure InitTufaniAnimatedGroup144;
+begin
   InitTufaniAnimatedPart5760;
   InitTufaniAnimatedPart5761;
   InitTufaniAnimatedPart5762;
@@ -726162,6 +726738,10 @@ begin
   InitTufaniAnimatedPart5797;
   InitTufaniAnimatedPart5798;
   InitTufaniAnimatedPart5799;
+end;
+
+procedure InitTufaniAnimatedGroup145;
+begin
   InitTufaniAnimatedPart5800;
   InitTufaniAnimatedPart5801;
   InitTufaniAnimatedPart5802;
@@ -726202,6 +726782,10 @@ begin
   InitTufaniAnimatedPart5837;
   InitTufaniAnimatedPart5838;
   InitTufaniAnimatedPart5839;
+end;
+
+procedure InitTufaniAnimatedGroup146;
+begin
   InitTufaniAnimatedPart5840;
   InitTufaniAnimatedPart5841;
   InitTufaniAnimatedPart5842;
@@ -726242,6 +726826,10 @@ begin
   InitTufaniAnimatedPart5877;
   InitTufaniAnimatedPart5878;
   InitTufaniAnimatedPart5879;
+end;
+
+procedure InitTufaniAnimatedGroup147;
+begin
   InitTufaniAnimatedPart5880;
   InitTufaniAnimatedPart5881;
   InitTufaniAnimatedPart5882;
@@ -726282,6 +726870,10 @@ begin
   InitTufaniAnimatedPart5917;
   InitTufaniAnimatedPart5918;
   InitTufaniAnimatedPart5919;
+end;
+
+procedure InitTufaniAnimatedGroup148;
+begin
   InitTufaniAnimatedPart5920;
   InitTufaniAnimatedPart5921;
   InitTufaniAnimatedPart5922;
@@ -726322,6 +726914,10 @@ begin
   InitTufaniAnimatedPart5957;
   InitTufaniAnimatedPart5958;
   InitTufaniAnimatedPart5959;
+end;
+
+procedure InitTufaniAnimatedGroup149;
+begin
   InitTufaniAnimatedPart5960;
   InitTufaniAnimatedPart5961;
   InitTufaniAnimatedPart5962;
@@ -726362,6 +726958,10 @@ begin
   InitTufaniAnimatedPart5997;
   InitTufaniAnimatedPart5998;
   InitTufaniAnimatedPart5999;
+end;
+
+procedure InitTufaniAnimatedGroup150;
+begin
   InitTufaniAnimatedPart6000;
   InitTufaniAnimatedPart6001;
   InitTufaniAnimatedPart6002;
@@ -726402,6 +727002,10 @@ begin
   InitTufaniAnimatedPart6037;
   InitTufaniAnimatedPart6038;
   InitTufaniAnimatedPart6039;
+end;
+
+procedure InitTufaniAnimatedGroup151;
+begin
   InitTufaniAnimatedPart6040;
   InitTufaniAnimatedPart6041;
   InitTufaniAnimatedPart6042;
@@ -726442,6 +727046,10 @@ begin
   InitTufaniAnimatedPart6077;
   InitTufaniAnimatedPart6078;
   InitTufaniAnimatedPart6079;
+end;
+
+procedure InitTufaniAnimatedGroup152;
+begin
   InitTufaniAnimatedPart6080;
   InitTufaniAnimatedPart6081;
   InitTufaniAnimatedPart6082;
@@ -726482,6 +727090,10 @@ begin
   InitTufaniAnimatedPart6117;
   InitTufaniAnimatedPart6118;
   InitTufaniAnimatedPart6119;
+end;
+
+procedure InitTufaniAnimatedGroup153;
+begin
   InitTufaniAnimatedPart6120;
   InitTufaniAnimatedPart6121;
   InitTufaniAnimatedPart6122;
@@ -726522,6 +727134,10 @@ begin
   InitTufaniAnimatedPart6157;
   InitTufaniAnimatedPart6158;
   InitTufaniAnimatedPart6159;
+end;
+
+procedure InitTufaniAnimatedGroup154;
+begin
   InitTufaniAnimatedPart6160;
   InitTufaniAnimatedPart6161;
   InitTufaniAnimatedPart6162;
@@ -726562,6 +727178,10 @@ begin
   InitTufaniAnimatedPart6197;
   InitTufaniAnimatedPart6198;
   InitTufaniAnimatedPart6199;
+end;
+
+procedure InitTufaniAnimatedGroup155;
+begin
   InitTufaniAnimatedPart6200;
   InitTufaniAnimatedPart6201;
   InitTufaniAnimatedPart6202;
@@ -726602,6 +727222,10 @@ begin
   InitTufaniAnimatedPart6237;
   InitTufaniAnimatedPart6238;
   InitTufaniAnimatedPart6239;
+end;
+
+procedure InitTufaniAnimatedGroup156;
+begin
   InitTufaniAnimatedPart6240;
   InitTufaniAnimatedPart6241;
   InitTufaniAnimatedPart6242;
@@ -726642,6 +727266,10 @@ begin
   InitTufaniAnimatedPart6277;
   InitTufaniAnimatedPart6278;
   InitTufaniAnimatedPart6279;
+end;
+
+procedure InitTufaniAnimatedGroup157;
+begin
   InitTufaniAnimatedPart6280;
   InitTufaniAnimatedPart6281;
   InitTufaniAnimatedPart6282;
@@ -726682,6 +727310,10 @@ begin
   InitTufaniAnimatedPart6317;
   InitTufaniAnimatedPart6318;
   InitTufaniAnimatedPart6319;
+end;
+
+procedure InitTufaniAnimatedGroup158;
+begin
   InitTufaniAnimatedPart6320;
   InitTufaniAnimatedPart6321;
   InitTufaniAnimatedPart6322;
@@ -726722,6 +727354,10 @@ begin
   InitTufaniAnimatedPart6357;
   InitTufaniAnimatedPart6358;
   InitTufaniAnimatedPart6359;
+end;
+
+procedure InitTufaniAnimatedGroup159;
+begin
   InitTufaniAnimatedPart6360;
   InitTufaniAnimatedPart6361;
   InitTufaniAnimatedPart6362;
@@ -726762,6 +727398,10 @@ begin
   InitTufaniAnimatedPart6397;
   InitTufaniAnimatedPart6398;
   InitTufaniAnimatedPart6399;
+end;
+
+procedure InitTufaniAnimatedGroup160;
+begin
   InitTufaniAnimatedPart6400;
   InitTufaniAnimatedPart6401;
   InitTufaniAnimatedPart6402;
@@ -726802,6 +727442,10 @@ begin
   InitTufaniAnimatedPart6437;
   InitTufaniAnimatedPart6438;
   InitTufaniAnimatedPart6439;
+end;
+
+procedure InitTufaniAnimatedGroup161;
+begin
   InitTufaniAnimatedPart6440;
   InitTufaniAnimatedPart6441;
   InitTufaniAnimatedPart6442;
@@ -726842,6 +727486,10 @@ begin
   InitTufaniAnimatedPart6477;
   InitTufaniAnimatedPart6478;
   InitTufaniAnimatedPart6479;
+end;
+
+procedure InitTufaniAnimatedGroup162;
+begin
   InitTufaniAnimatedPart6480;
   InitTufaniAnimatedPart6481;
   InitTufaniAnimatedPart6482;
@@ -726882,6 +727530,10 @@ begin
   InitTufaniAnimatedPart6517;
   InitTufaniAnimatedPart6518;
   InitTufaniAnimatedPart6519;
+end;
+
+procedure InitTufaniAnimatedGroup163;
+begin
   InitTufaniAnimatedPart6520;
   InitTufaniAnimatedPart6521;
   InitTufaniAnimatedPart6522;
@@ -726922,6 +727574,10 @@ begin
   InitTufaniAnimatedPart6557;
   InitTufaniAnimatedPart6558;
   InitTufaniAnimatedPart6559;
+end;
+
+procedure InitTufaniAnimatedGroup164;
+begin
   InitTufaniAnimatedPart6560;
   InitTufaniAnimatedPart6561;
   InitTufaniAnimatedPart6562;
@@ -726962,6 +727618,10 @@ begin
   InitTufaniAnimatedPart6597;
   InitTufaniAnimatedPart6598;
   InitTufaniAnimatedPart6599;
+end;
+
+procedure InitTufaniAnimatedGroup165;
+begin
   InitTufaniAnimatedPart6600;
   InitTufaniAnimatedPart6601;
   InitTufaniAnimatedPart6602;
@@ -727002,6 +727662,10 @@ begin
   InitTufaniAnimatedPart6637;
   InitTufaniAnimatedPart6638;
   InitTufaniAnimatedPart6639;
+end;
+
+procedure InitTufaniAnimatedGroup166;
+begin
   InitTufaniAnimatedPart6640;
   InitTufaniAnimatedPart6641;
   InitTufaniAnimatedPart6642;
@@ -727042,6 +727706,10 @@ begin
   InitTufaniAnimatedPart6677;
   InitTufaniAnimatedPart6678;
   InitTufaniAnimatedPart6679;
+end;
+
+procedure InitTufaniAnimatedGroup167;
+begin
   InitTufaniAnimatedPart6680;
   InitTufaniAnimatedPart6681;
   InitTufaniAnimatedPart6682;
@@ -727082,6 +727750,10 @@ begin
   InitTufaniAnimatedPart6717;
   InitTufaniAnimatedPart6718;
   InitTufaniAnimatedPart6719;
+end;
+
+procedure InitTufaniAnimatedGroup168;
+begin
   InitTufaniAnimatedPart6720;
   InitTufaniAnimatedPart6721;
   InitTufaniAnimatedPart6722;
@@ -727122,6 +727794,10 @@ begin
   InitTufaniAnimatedPart6757;
   InitTufaniAnimatedPart6758;
   InitTufaniAnimatedPart6759;
+end;
+
+procedure InitTufaniAnimatedGroup169;
+begin
   InitTufaniAnimatedPart6760;
   InitTufaniAnimatedPart6761;
   InitTufaniAnimatedPart6762;
@@ -727162,6 +727838,10 @@ begin
   InitTufaniAnimatedPart6797;
   InitTufaniAnimatedPart6798;
   InitTufaniAnimatedPart6799;
+end;
+
+procedure InitTufaniAnimatedGroup170;
+begin
   InitTufaniAnimatedPart6800;
   InitTufaniAnimatedPart6801;
   InitTufaniAnimatedPart6802;
@@ -727202,6 +727882,10 @@ begin
   InitTufaniAnimatedPart6837;
   InitTufaniAnimatedPart6838;
   InitTufaniAnimatedPart6839;
+end;
+
+procedure InitTufaniAnimatedGroup171;
+begin
   InitTufaniAnimatedPart6840;
   InitTufaniAnimatedPart6841;
   InitTufaniAnimatedPart6842;
@@ -727242,6 +727926,10 @@ begin
   InitTufaniAnimatedPart6877;
   InitTufaniAnimatedPart6878;
   InitTufaniAnimatedPart6879;
+end;
+
+procedure InitTufaniAnimatedGroup172;
+begin
   InitTufaniAnimatedPart6880;
   InitTufaniAnimatedPart6881;
   InitTufaniAnimatedPart6882;
@@ -727282,6 +727970,10 @@ begin
   InitTufaniAnimatedPart6917;
   InitTufaniAnimatedPart6918;
   InitTufaniAnimatedPart6919;
+end;
+
+procedure InitTufaniAnimatedGroup173;
+begin
   InitTufaniAnimatedPart6920;
   InitTufaniAnimatedPart6921;
   InitTufaniAnimatedPart6922;
@@ -727322,6 +728014,10 @@ begin
   InitTufaniAnimatedPart6957;
   InitTufaniAnimatedPart6958;
   InitTufaniAnimatedPart6959;
+end;
+
+procedure InitTufaniAnimatedGroup174;
+begin
   InitTufaniAnimatedPart6960;
   InitTufaniAnimatedPart6961;
   InitTufaniAnimatedPart6962;
@@ -727362,6 +728058,10 @@ begin
   InitTufaniAnimatedPart6997;
   InitTufaniAnimatedPart6998;
   InitTufaniAnimatedPart6999;
+end;
+
+procedure InitTufaniAnimatedGroup175;
+begin
   InitTufaniAnimatedPart7000;
   InitTufaniAnimatedPart7001;
   InitTufaniAnimatedPart7002;
@@ -727402,6 +728102,10 @@ begin
   InitTufaniAnimatedPart7037;
   InitTufaniAnimatedPart7038;
   InitTufaniAnimatedPart7039;
+end;
+
+procedure InitTufaniAnimatedGroup176;
+begin
   InitTufaniAnimatedPart7040;
   InitTufaniAnimatedPart7041;
   InitTufaniAnimatedPart7042;
@@ -727442,6 +728146,10 @@ begin
   InitTufaniAnimatedPart7077;
   InitTufaniAnimatedPart7078;
   InitTufaniAnimatedPart7079;
+end;
+
+procedure InitTufaniAnimatedGroup177;
+begin
   InitTufaniAnimatedPart7080;
   InitTufaniAnimatedPart7081;
   InitTufaniAnimatedPart7082;
@@ -727482,6 +728190,10 @@ begin
   InitTufaniAnimatedPart7117;
   InitTufaniAnimatedPart7118;
   InitTufaniAnimatedPart7119;
+end;
+
+procedure InitTufaniAnimatedGroup178;
+begin
   InitTufaniAnimatedPart7120;
   InitTufaniAnimatedPart7121;
   InitTufaniAnimatedPart7122;
@@ -727522,6 +728234,10 @@ begin
   InitTufaniAnimatedPart7157;
   InitTufaniAnimatedPart7158;
   InitTufaniAnimatedPart7159;
+end;
+
+procedure InitTufaniAnimatedGroup179;
+begin
   InitTufaniAnimatedPart7160;
   InitTufaniAnimatedPart7161;
   InitTufaniAnimatedPart7162;
@@ -727562,6 +728278,10 @@ begin
   InitTufaniAnimatedPart7197;
   InitTufaniAnimatedPart7198;
   InitTufaniAnimatedPart7199;
+end;
+
+procedure InitTufaniAnimatedGroup180;
+begin
   InitTufaniAnimatedPart7200;
   InitTufaniAnimatedPart7201;
   InitTufaniAnimatedPart7202;
@@ -727602,6 +728322,10 @@ begin
   InitTufaniAnimatedPart7237;
   InitTufaniAnimatedPart7238;
   InitTufaniAnimatedPart7239;
+end;
+
+procedure InitTufaniAnimatedGroup181;
+begin
   InitTufaniAnimatedPart7240;
   InitTufaniAnimatedPart7241;
   InitTufaniAnimatedPart7242;
@@ -727642,6 +728366,10 @@ begin
   InitTufaniAnimatedPart7277;
   InitTufaniAnimatedPart7278;
   InitTufaniAnimatedPart7279;
+end;
+
+procedure InitTufaniAnimatedGroup182;
+begin
   InitTufaniAnimatedPart7280;
   InitTufaniAnimatedPart7281;
   InitTufaniAnimatedPart7282;
@@ -727682,6 +728410,10 @@ begin
   InitTufaniAnimatedPart7317;
   InitTufaniAnimatedPart7318;
   InitTufaniAnimatedPart7319;
+end;
+
+procedure InitTufaniAnimatedGroup183;
+begin
   InitTufaniAnimatedPart7320;
   InitTufaniAnimatedPart7321;
   InitTufaniAnimatedPart7322;
@@ -727722,6 +728454,10 @@ begin
   InitTufaniAnimatedPart7357;
   InitTufaniAnimatedPart7358;
   InitTufaniAnimatedPart7359;
+end;
+
+procedure InitTufaniAnimatedGroup184;
+begin
   InitTufaniAnimatedPart7360;
   InitTufaniAnimatedPart7361;
   InitTufaniAnimatedPart7362;
@@ -727762,6 +728498,10 @@ begin
   InitTufaniAnimatedPart7397;
   InitTufaniAnimatedPart7398;
   InitTufaniAnimatedPart7399;
+end;
+
+procedure InitTufaniAnimatedGroup185;
+begin
   InitTufaniAnimatedPart7400;
   InitTufaniAnimatedPart7401;
   InitTufaniAnimatedPart7402;
@@ -727802,6 +728542,10 @@ begin
   InitTufaniAnimatedPart7437;
   InitTufaniAnimatedPart7438;
   InitTufaniAnimatedPart7439;
+end;
+
+procedure InitTufaniAnimatedGroup186;
+begin
   InitTufaniAnimatedPart7440;
   InitTufaniAnimatedPart7441;
   InitTufaniAnimatedPart7442;
@@ -727842,6 +728586,10 @@ begin
   InitTufaniAnimatedPart7477;
   InitTufaniAnimatedPart7478;
   InitTufaniAnimatedPart7479;
+end;
+
+procedure InitTufaniAnimatedGroup187;
+begin
   InitTufaniAnimatedPart7480;
   InitTufaniAnimatedPart7481;
   InitTufaniAnimatedPart7482;
@@ -727882,6 +728630,10 @@ begin
   InitTufaniAnimatedPart7517;
   InitTufaniAnimatedPart7518;
   InitTufaniAnimatedPart7519;
+end;
+
+procedure InitTufaniAnimatedGroup188;
+begin
   InitTufaniAnimatedPart7520;
   InitTufaniAnimatedPart7521;
   InitTufaniAnimatedPart7522;
@@ -727922,6 +728674,10 @@ begin
   InitTufaniAnimatedPart7557;
   InitTufaniAnimatedPart7558;
   InitTufaniAnimatedPart7559;
+end;
+
+procedure InitTufaniAnimatedGroup189;
+begin
   InitTufaniAnimatedPart7560;
   InitTufaniAnimatedPart7561;
   InitTufaniAnimatedPart7562;
@@ -727962,6 +728718,10 @@ begin
   InitTufaniAnimatedPart7597;
   InitTufaniAnimatedPart7598;
   InitTufaniAnimatedPart7599;
+end;
+
+procedure InitTufaniAnimatedGroup190;
+begin
   InitTufaniAnimatedPart7600;
   InitTufaniAnimatedPart7601;
   InitTufaniAnimatedPart7602;
@@ -728002,6 +728762,10 @@ begin
   InitTufaniAnimatedPart7637;
   InitTufaniAnimatedPart7638;
   InitTufaniAnimatedPart7639;
+end;
+
+procedure InitTufaniAnimatedGroup191;
+begin
   InitTufaniAnimatedPart7640;
   InitTufaniAnimatedPart7641;
   InitTufaniAnimatedPart7642;
@@ -728042,6 +728806,10 @@ begin
   InitTufaniAnimatedPart7677;
   InitTufaniAnimatedPart7678;
   InitTufaniAnimatedPart7679;
+end;
+
+procedure InitTufaniAnimatedGroup192;
+begin
   InitTufaniAnimatedPart7680;
   InitTufaniAnimatedPart7681;
   InitTufaniAnimatedPart7682;
@@ -728082,6 +728850,10 @@ begin
   InitTufaniAnimatedPart7717;
   InitTufaniAnimatedPart7718;
   InitTufaniAnimatedPart7719;
+end;
+
+procedure InitTufaniAnimatedGroup193;
+begin
   InitTufaniAnimatedPart7720;
   InitTufaniAnimatedPart7721;
   InitTufaniAnimatedPart7722;
@@ -728122,6 +728894,10 @@ begin
   InitTufaniAnimatedPart7757;
   InitTufaniAnimatedPart7758;
   InitTufaniAnimatedPart7759;
+end;
+
+procedure InitTufaniAnimatedGroup194;
+begin
   InitTufaniAnimatedPart7760;
   InitTufaniAnimatedPart7761;
   InitTufaniAnimatedPart7762;
@@ -728162,6 +728938,10 @@ begin
   InitTufaniAnimatedPart7797;
   InitTufaniAnimatedPart7798;
   InitTufaniAnimatedPart7799;
+end;
+
+procedure InitTufaniAnimatedGroup195;
+begin
   InitTufaniAnimatedPart7800;
   InitTufaniAnimatedPart7801;
   InitTufaniAnimatedPart7802;
@@ -728202,6 +728982,10 @@ begin
   InitTufaniAnimatedPart7837;
   InitTufaniAnimatedPart7838;
   InitTufaniAnimatedPart7839;
+end;
+
+procedure InitTufaniAnimatedGroup196;
+begin
   InitTufaniAnimatedPart7840;
   InitTufaniAnimatedPart7841;
   InitTufaniAnimatedPart7842;
@@ -728242,6 +729026,10 @@ begin
   InitTufaniAnimatedPart7877;
   InitTufaniAnimatedPart7878;
   InitTufaniAnimatedPart7879;
+end;
+
+procedure InitTufaniAnimatedGroup197;
+begin
   InitTufaniAnimatedPart7880;
   InitTufaniAnimatedPart7881;
   InitTufaniAnimatedPart7882;
@@ -728282,6 +729070,10 @@ begin
   InitTufaniAnimatedPart7917;
   InitTufaniAnimatedPart7918;
   InitTufaniAnimatedPart7919;
+end;
+
+procedure InitTufaniAnimatedGroup198;
+begin
   InitTufaniAnimatedPart7920;
   InitTufaniAnimatedPart7921;
   InitTufaniAnimatedPart7922;
@@ -728322,6 +729114,10 @@ begin
   InitTufaniAnimatedPart7957;
   InitTufaniAnimatedPart7958;
   InitTufaniAnimatedPart7959;
+end;
+
+procedure InitTufaniAnimatedGroup199;
+begin
   InitTufaniAnimatedPart7960;
   InitTufaniAnimatedPart7961;
   InitTufaniAnimatedPart7962;
@@ -728362,6 +729158,10 @@ begin
   InitTufaniAnimatedPart7997;
   InitTufaniAnimatedPart7998;
   InitTufaniAnimatedPart7999;
+end;
+
+procedure InitTufaniAnimatedGroup200;
+begin
   InitTufaniAnimatedPart8000;
   InitTufaniAnimatedPart8001;
   InitTufaniAnimatedPart8002;
@@ -728402,6 +729202,10 @@ begin
   InitTufaniAnimatedPart8037;
   InitTufaniAnimatedPart8038;
   InitTufaniAnimatedPart8039;
+end;
+
+procedure InitTufaniAnimatedGroup201;
+begin
   InitTufaniAnimatedPart8040;
   InitTufaniAnimatedPart8041;
   InitTufaniAnimatedPart8042;
@@ -728442,6 +729246,10 @@ begin
   InitTufaniAnimatedPart8077;
   InitTufaniAnimatedPart8078;
   InitTufaniAnimatedPart8079;
+end;
+
+procedure InitTufaniAnimatedGroup202;
+begin
   InitTufaniAnimatedPart8080;
   InitTufaniAnimatedPart8081;
   InitTufaniAnimatedPart8082;
@@ -728482,6 +729290,10 @@ begin
   InitTufaniAnimatedPart8117;
   InitTufaniAnimatedPart8118;
   InitTufaniAnimatedPart8119;
+end;
+
+procedure InitTufaniAnimatedGroup203;
+begin
   InitTufaniAnimatedPart8120;
   InitTufaniAnimatedPart8121;
   InitTufaniAnimatedPart8122;
@@ -728522,6 +729334,10 @@ begin
   InitTufaniAnimatedPart8157;
   InitTufaniAnimatedPart8158;
   InitTufaniAnimatedPart8159;
+end;
+
+procedure InitTufaniAnimatedGroup204;
+begin
   InitTufaniAnimatedPart8160;
   InitTufaniAnimatedPart8161;
   InitTufaniAnimatedPart8162;
@@ -728562,6 +729378,10 @@ begin
   InitTufaniAnimatedPart8197;
   InitTufaniAnimatedPart8198;
   InitTufaniAnimatedPart8199;
+end;
+
+procedure InitTufaniAnimatedGroup205;
+begin
   InitTufaniAnimatedPart8200;
   InitTufaniAnimatedPart8201;
   InitTufaniAnimatedPart8202;
@@ -728602,6 +729422,10 @@ begin
   InitTufaniAnimatedPart8237;
   InitTufaniAnimatedPart8238;
   InitTufaniAnimatedPart8239;
+end;
+
+procedure InitTufaniAnimatedGroup206;
+begin
   InitTufaniAnimatedPart8240;
   InitTufaniAnimatedPart8241;
   InitTufaniAnimatedPart8242;
@@ -728642,6 +729466,10 @@ begin
   InitTufaniAnimatedPart8277;
   InitTufaniAnimatedPart8278;
   InitTufaniAnimatedPart8279;
+end;
+
+procedure InitTufaniAnimatedGroup207;
+begin
   InitTufaniAnimatedPart8280;
   InitTufaniAnimatedPart8281;
   InitTufaniAnimatedPart8282;
@@ -728682,6 +729510,10 @@ begin
   InitTufaniAnimatedPart8317;
   InitTufaniAnimatedPart8318;
   InitTufaniAnimatedPart8319;
+end;
+
+procedure InitTufaniAnimatedGroup208;
+begin
   InitTufaniAnimatedPart8320;
   InitTufaniAnimatedPart8321;
   InitTufaniAnimatedPart8322;
@@ -728722,6 +729554,10 @@ begin
   InitTufaniAnimatedPart8357;
   InitTufaniAnimatedPart8358;
   InitTufaniAnimatedPart8359;
+end;
+
+procedure InitTufaniAnimatedGroup209;
+begin
   InitTufaniAnimatedPart8360;
   InitTufaniAnimatedPart8361;
   InitTufaniAnimatedPart8362;
@@ -728762,6 +729598,10 @@ begin
   InitTufaniAnimatedPart8397;
   InitTufaniAnimatedPart8398;
   InitTufaniAnimatedPart8399;
+end;
+
+procedure InitTufaniAnimatedGroup210;
+begin
   InitTufaniAnimatedPart8400;
   InitTufaniAnimatedPart8401;
   InitTufaniAnimatedPart8402;
@@ -728802,6 +729642,10 @@ begin
   InitTufaniAnimatedPart8437;
   InitTufaniAnimatedPart8438;
   InitTufaniAnimatedPart8439;
+end;
+
+procedure InitTufaniAnimatedGroup211;
+begin
   InitTufaniAnimatedPart8440;
   InitTufaniAnimatedPart8441;
   InitTufaniAnimatedPart8442;
@@ -728842,6 +729686,10 @@ begin
   InitTufaniAnimatedPart8477;
   InitTufaniAnimatedPart8478;
   InitTufaniAnimatedPart8479;
+end;
+
+procedure InitTufaniAnimatedGroup212;
+begin
   InitTufaniAnimatedPart8480;
   InitTufaniAnimatedPart8481;
   InitTufaniAnimatedPart8482;
@@ -728882,6 +729730,10 @@ begin
   InitTufaniAnimatedPart8517;
   InitTufaniAnimatedPart8518;
   InitTufaniAnimatedPart8519;
+end;
+
+procedure InitTufaniAnimatedGroup213;
+begin
   InitTufaniAnimatedPart8520;
   InitTufaniAnimatedPart8521;
   InitTufaniAnimatedPart8522;
@@ -728922,6 +729774,10 @@ begin
   InitTufaniAnimatedPart8557;
   InitTufaniAnimatedPart8558;
   InitTufaniAnimatedPart8559;
+end;
+
+procedure InitTufaniAnimatedGroup214;
+begin
   InitTufaniAnimatedPart8560;
   InitTufaniAnimatedPart8561;
   InitTufaniAnimatedPart8562;
@@ -728962,6 +729818,10 @@ begin
   InitTufaniAnimatedPart8597;
   InitTufaniAnimatedPart8598;
   InitTufaniAnimatedPart8599;
+end;
+
+procedure InitTufaniAnimatedGroup215;
+begin
   InitTufaniAnimatedPart8600;
   InitTufaniAnimatedPart8601;
   InitTufaniAnimatedPart8602;
@@ -729002,6 +729862,10 @@ begin
   InitTufaniAnimatedPart8637;
   InitTufaniAnimatedPart8638;
   InitTufaniAnimatedPart8639;
+end;
+
+procedure InitTufaniAnimatedGroup216;
+begin
   InitTufaniAnimatedPart8640;
   InitTufaniAnimatedPart8641;
   InitTufaniAnimatedPart8642;
@@ -729042,6 +729906,10 @@ begin
   InitTufaniAnimatedPart8677;
   InitTufaniAnimatedPart8678;
   InitTufaniAnimatedPart8679;
+end;
+
+procedure InitTufaniAnimatedGroup217;
+begin
   InitTufaniAnimatedPart8680;
   InitTufaniAnimatedPart8681;
   InitTufaniAnimatedPart8682;
@@ -729082,6 +729950,10 @@ begin
   InitTufaniAnimatedPart8717;
   InitTufaniAnimatedPart8718;
   InitTufaniAnimatedPart8719;
+end;
+
+procedure InitTufaniAnimatedGroup218;
+begin
   InitTufaniAnimatedPart8720;
   InitTufaniAnimatedPart8721;
   InitTufaniAnimatedPart8722;
@@ -729122,6 +729994,10 @@ begin
   InitTufaniAnimatedPart8757;
   InitTufaniAnimatedPart8758;
   InitTufaniAnimatedPart8759;
+end;
+
+procedure InitTufaniAnimatedGroup219;
+begin
   InitTufaniAnimatedPart8760;
   InitTufaniAnimatedPart8761;
   InitTufaniAnimatedPart8762;
@@ -729162,6 +730038,10 @@ begin
   InitTufaniAnimatedPart8797;
   InitTufaniAnimatedPart8798;
   InitTufaniAnimatedPart8799;
+end;
+
+procedure InitTufaniAnimatedGroup220;
+begin
   InitTufaniAnimatedPart8800;
   InitTufaniAnimatedPart8801;
   InitTufaniAnimatedPart8802;
@@ -729202,6 +730082,10 @@ begin
   InitTufaniAnimatedPart8837;
   InitTufaniAnimatedPart8838;
   InitTufaniAnimatedPart8839;
+end;
+
+procedure InitTufaniAnimatedGroup221;
+begin
   InitTufaniAnimatedPart8840;
   InitTufaniAnimatedPart8841;
   InitTufaniAnimatedPart8842;
@@ -729242,6 +730126,10 @@ begin
   InitTufaniAnimatedPart8877;
   InitTufaniAnimatedPart8878;
   InitTufaniAnimatedPart8879;
+end;
+
+procedure InitTufaniAnimatedGroup222;
+begin
   InitTufaniAnimatedPart8880;
   InitTufaniAnimatedPart8881;
   InitTufaniAnimatedPart8882;
@@ -729282,6 +730170,10 @@ begin
   InitTufaniAnimatedPart8917;
   InitTufaniAnimatedPart8918;
   InitTufaniAnimatedPart8919;
+end;
+
+procedure InitTufaniAnimatedGroup223;
+begin
   InitTufaniAnimatedPart8920;
   InitTufaniAnimatedPart8921;
   InitTufaniAnimatedPart8922;
@@ -729322,6 +730214,10 @@ begin
   InitTufaniAnimatedPart8957;
   InitTufaniAnimatedPart8958;
   InitTufaniAnimatedPart8959;
+end;
+
+procedure InitTufaniAnimatedGroup224;
+begin
   InitTufaniAnimatedPart8960;
   InitTufaniAnimatedPart8961;
   InitTufaniAnimatedPart8962;
@@ -729362,6 +730258,10 @@ begin
   InitTufaniAnimatedPart8997;
   InitTufaniAnimatedPart8998;
   InitTufaniAnimatedPart8999;
+end;
+
+procedure InitTufaniAnimatedGroup225;
+begin
   InitTufaniAnimatedPart9000;
   InitTufaniAnimatedPart9001;
   InitTufaniAnimatedPart9002;
@@ -729402,6 +730302,10 @@ begin
   InitTufaniAnimatedPart9037;
   InitTufaniAnimatedPart9038;
   InitTufaniAnimatedPart9039;
+end;
+
+procedure InitTufaniAnimatedGroup226;
+begin
   InitTufaniAnimatedPart9040;
   InitTufaniAnimatedPart9041;
   InitTufaniAnimatedPart9042;
@@ -729442,6 +730346,10 @@ begin
   InitTufaniAnimatedPart9077;
   InitTufaniAnimatedPart9078;
   InitTufaniAnimatedPart9079;
+end;
+
+procedure InitTufaniAnimatedGroup227;
+begin
   InitTufaniAnimatedPart9080;
   InitTufaniAnimatedPart9081;
   InitTufaniAnimatedPart9082;
@@ -729482,6 +730390,10 @@ begin
   InitTufaniAnimatedPart9117;
   InitTufaniAnimatedPart9118;
   InitTufaniAnimatedPart9119;
+end;
+
+procedure InitTufaniAnimatedGroup228;
+begin
   InitTufaniAnimatedPart9120;
   InitTufaniAnimatedPart9121;
   InitTufaniAnimatedPart9122;
@@ -729522,6 +730434,10 @@ begin
   InitTufaniAnimatedPart9157;
   InitTufaniAnimatedPart9158;
   InitTufaniAnimatedPart9159;
+end;
+
+procedure InitTufaniAnimatedGroup229;
+begin
   InitTufaniAnimatedPart9160;
   InitTufaniAnimatedPart9161;
   InitTufaniAnimatedPart9162;
@@ -729562,6 +730478,10 @@ begin
   InitTufaniAnimatedPart9197;
   InitTufaniAnimatedPart9198;
   InitTufaniAnimatedPart9199;
+end;
+
+procedure InitTufaniAnimatedGroup230;
+begin
   InitTufaniAnimatedPart9200;
   InitTufaniAnimatedPart9201;
   InitTufaniAnimatedPart9202;
@@ -729602,6 +730522,10 @@ begin
   InitTufaniAnimatedPart9237;
   InitTufaniAnimatedPart9238;
   InitTufaniAnimatedPart9239;
+end;
+
+procedure InitTufaniAnimatedGroup231;
+begin
   InitTufaniAnimatedPart9240;
   InitTufaniAnimatedPart9241;
   InitTufaniAnimatedPart9242;
@@ -729642,6 +730566,10 @@ begin
   InitTufaniAnimatedPart9277;
   InitTufaniAnimatedPart9278;
   InitTufaniAnimatedPart9279;
+end;
+
+procedure InitTufaniAnimatedGroup232;
+begin
   InitTufaniAnimatedPart9280;
   InitTufaniAnimatedPart9281;
   InitTufaniAnimatedPart9282;
@@ -729682,6 +730610,10 @@ begin
   InitTufaniAnimatedPart9317;
   InitTufaniAnimatedPart9318;
   InitTufaniAnimatedPart9319;
+end;
+
+procedure InitTufaniAnimatedGroup233;
+begin
   InitTufaniAnimatedPart9320;
   InitTufaniAnimatedPart9321;
   InitTufaniAnimatedPart9322;
@@ -729722,6 +730654,10 @@ begin
   InitTufaniAnimatedPart9357;
   InitTufaniAnimatedPart9358;
   InitTufaniAnimatedPart9359;
+end;
+
+procedure InitTufaniAnimatedGroup234;
+begin
   InitTufaniAnimatedPart9360;
   InitTufaniAnimatedPart9361;
   InitTufaniAnimatedPart9362;
@@ -729762,6 +730698,10 @@ begin
   InitTufaniAnimatedPart9397;
   InitTufaniAnimatedPart9398;
   InitTufaniAnimatedPart9399;
+end;
+
+procedure InitTufaniAnimatedGroup235;
+begin
   InitTufaniAnimatedPart9400;
   InitTufaniAnimatedPart9401;
   InitTufaniAnimatedPart9402;
@@ -729802,6 +730742,10 @@ begin
   InitTufaniAnimatedPart9437;
   InitTufaniAnimatedPart9438;
   InitTufaniAnimatedPart9439;
+end;
+
+procedure InitTufaniAnimatedGroup236;
+begin
   InitTufaniAnimatedPart9440;
   InitTufaniAnimatedPart9441;
   InitTufaniAnimatedPart9442;
@@ -729842,6 +730786,10 @@ begin
   InitTufaniAnimatedPart9477;
   InitTufaniAnimatedPart9478;
   InitTufaniAnimatedPart9479;
+end;
+
+procedure InitTufaniAnimatedGroup237;
+begin
   InitTufaniAnimatedPart9480;
   InitTufaniAnimatedPart9481;
   InitTufaniAnimatedPart9482;
@@ -729882,6 +730830,10 @@ begin
   InitTufaniAnimatedPart9517;
   InitTufaniAnimatedPart9518;
   InitTufaniAnimatedPart9519;
+end;
+
+procedure InitTufaniAnimatedGroup238;
+begin
   InitTufaniAnimatedPart9520;
   InitTufaniAnimatedPart9521;
   InitTufaniAnimatedPart9522;
@@ -729922,6 +730874,10 @@ begin
   InitTufaniAnimatedPart9557;
   InitTufaniAnimatedPart9558;
   InitTufaniAnimatedPart9559;
+end;
+
+procedure InitTufaniAnimatedGroup239;
+begin
   InitTufaniAnimatedPart9560;
   InitTufaniAnimatedPart9561;
   InitTufaniAnimatedPart9562;
@@ -729962,6 +730918,10 @@ begin
   InitTufaniAnimatedPart9597;
   InitTufaniAnimatedPart9598;
   InitTufaniAnimatedPart9599;
+end;
+
+procedure InitTufaniAnimatedGroup240;
+begin
   InitTufaniAnimatedPart9600;
   InitTufaniAnimatedPart9601;
   InitTufaniAnimatedPart9602;
@@ -730002,6 +730962,10 @@ begin
   InitTufaniAnimatedPart9637;
   InitTufaniAnimatedPart9638;
   InitTufaniAnimatedPart9639;
+end;
+
+procedure InitTufaniAnimatedGroup241;
+begin
   InitTufaniAnimatedPart9640;
   InitTufaniAnimatedPart9641;
   InitTufaniAnimatedPart9642;
@@ -730042,6 +731006,10 @@ begin
   InitTufaniAnimatedPart9677;
   InitTufaniAnimatedPart9678;
   InitTufaniAnimatedPart9679;
+end;
+
+procedure InitTufaniAnimatedGroup242;
+begin
   InitTufaniAnimatedPart9680;
   InitTufaniAnimatedPart9681;
   InitTufaniAnimatedPart9682;
@@ -730082,6 +731050,10 @@ begin
   InitTufaniAnimatedPart9717;
   InitTufaniAnimatedPart9718;
   InitTufaniAnimatedPart9719;
+end;
+
+procedure InitTufaniAnimatedGroup243;
+begin
   InitTufaniAnimatedPart9720;
   InitTufaniAnimatedPart9721;
   InitTufaniAnimatedPart9722;
@@ -730122,6 +731094,10 @@ begin
   InitTufaniAnimatedPart9757;
   InitTufaniAnimatedPart9758;
   InitTufaniAnimatedPart9759;
+end;
+
+procedure InitTufaniAnimatedGroup244;
+begin
   InitTufaniAnimatedPart9760;
   InitTufaniAnimatedPart9761;
   InitTufaniAnimatedPart9762;
@@ -730162,6 +731138,10 @@ begin
   InitTufaniAnimatedPart9797;
   InitTufaniAnimatedPart9798;
   InitTufaniAnimatedPart9799;
+end;
+
+procedure InitTufaniAnimatedGroup245;
+begin
   InitTufaniAnimatedPart9800;
   InitTufaniAnimatedPart9801;
   InitTufaniAnimatedPart9802;
@@ -730202,6 +731182,10 @@ begin
   InitTufaniAnimatedPart9837;
   InitTufaniAnimatedPart9838;
   InitTufaniAnimatedPart9839;
+end;
+
+procedure InitTufaniAnimatedGroup246;
+begin
   InitTufaniAnimatedPart9840;
   InitTufaniAnimatedPart9841;
   InitTufaniAnimatedPart9842;
@@ -730242,6 +731226,10 @@ begin
   InitTufaniAnimatedPart9877;
   InitTufaniAnimatedPart9878;
   InitTufaniAnimatedPart9879;
+end;
+
+procedure InitTufaniAnimatedGroup247;
+begin
   InitTufaniAnimatedPart9880;
   InitTufaniAnimatedPart9881;
   InitTufaniAnimatedPart9882;
@@ -730282,6 +731270,10 @@ begin
   InitTufaniAnimatedPart9917;
   InitTufaniAnimatedPart9918;
   InitTufaniAnimatedPart9919;
+end;
+
+procedure InitTufaniAnimatedGroup248;
+begin
   InitTufaniAnimatedPart9920;
   InitTufaniAnimatedPart9921;
   InitTufaniAnimatedPart9922;
@@ -730322,6 +731314,10 @@ begin
   InitTufaniAnimatedPart9957;
   InitTufaniAnimatedPart9958;
   InitTufaniAnimatedPart9959;
+end;
+
+procedure InitTufaniAnimatedGroup249;
+begin
   InitTufaniAnimatedPart9960;
   InitTufaniAnimatedPart9961;
   InitTufaniAnimatedPart9962;
@@ -730362,6 +731358,10 @@ begin
   InitTufaniAnimatedPart9997;
   InitTufaniAnimatedPart9998;
   InitTufaniAnimatedPart9999;
+end;
+
+procedure InitTufaniAnimatedGroup250;
+begin
   InitTufaniAnimatedPart10000;
   InitTufaniAnimatedPart10001;
   InitTufaniAnimatedPart10002;
@@ -730402,6 +731402,10 @@ begin
   InitTufaniAnimatedPart10037;
   InitTufaniAnimatedPart10038;
   InitTufaniAnimatedPart10039;
+end;
+
+procedure InitTufaniAnimatedGroup251;
+begin
   InitTufaniAnimatedPart10040;
   InitTufaniAnimatedPart10041;
   InitTufaniAnimatedPart10042;
@@ -730442,6 +731446,10 @@ begin
   InitTufaniAnimatedPart10077;
   InitTufaniAnimatedPart10078;
   InitTufaniAnimatedPart10079;
+end;
+
+procedure InitTufaniAnimatedGroup252;
+begin
   InitTufaniAnimatedPart10080;
   InitTufaniAnimatedPart10081;
   InitTufaniAnimatedPart10082;
@@ -730482,6 +731490,10 @@ begin
   InitTufaniAnimatedPart10117;
   InitTufaniAnimatedPart10118;
   InitTufaniAnimatedPart10119;
+end;
+
+procedure InitTufaniAnimatedGroup253;
+begin
   InitTufaniAnimatedPart10120;
   InitTufaniAnimatedPart10121;
   InitTufaniAnimatedPart10122;
@@ -730522,6 +731534,10 @@ begin
   InitTufaniAnimatedPart10157;
   InitTufaniAnimatedPart10158;
   InitTufaniAnimatedPart10159;
+end;
+
+procedure InitTufaniAnimatedGroup254;
+begin
   InitTufaniAnimatedPart10160;
   InitTufaniAnimatedPart10161;
   InitTufaniAnimatedPart10162;
@@ -730562,6 +731578,10 @@ begin
   InitTufaniAnimatedPart10197;
   InitTufaniAnimatedPart10198;
   InitTufaniAnimatedPart10199;
+end;
+
+procedure InitTufaniAnimatedGroup255;
+begin
   InitTufaniAnimatedPart10200;
   InitTufaniAnimatedPart10201;
   InitTufaniAnimatedPart10202;
@@ -730602,6 +731622,10 @@ begin
   InitTufaniAnimatedPart10237;
   InitTufaniAnimatedPart10238;
   InitTufaniAnimatedPart10239;
+end;
+
+procedure InitTufaniAnimatedGroup256;
+begin
   InitTufaniAnimatedPart10240;
   InitTufaniAnimatedPart10241;
   InitTufaniAnimatedPart10242;
@@ -730642,6 +731666,10 @@ begin
   InitTufaniAnimatedPart10277;
   InitTufaniAnimatedPart10278;
   InitTufaniAnimatedPart10279;
+end;
+
+procedure InitTufaniAnimatedGroup257;
+begin
   InitTufaniAnimatedPart10280;
   InitTufaniAnimatedPart10281;
   InitTufaniAnimatedPart10282;
@@ -730682,6 +731710,10 @@ begin
   InitTufaniAnimatedPart10317;
   InitTufaniAnimatedPart10318;
   InitTufaniAnimatedPart10319;
+end;
+
+procedure InitTufaniAnimatedGroup258;
+begin
   InitTufaniAnimatedPart10320;
   InitTufaniAnimatedPart10321;
   InitTufaniAnimatedPart10322;
@@ -730722,6 +731754,10 @@ begin
   InitTufaniAnimatedPart10357;
   InitTufaniAnimatedPart10358;
   InitTufaniAnimatedPart10359;
+end;
+
+procedure InitTufaniAnimatedGroup259;
+begin
   InitTufaniAnimatedPart10360;
   InitTufaniAnimatedPart10361;
   InitTufaniAnimatedPart10362;
@@ -730762,6 +731798,10 @@ begin
   InitTufaniAnimatedPart10397;
   InitTufaniAnimatedPart10398;
   InitTufaniAnimatedPart10399;
+end;
+
+procedure InitTufaniAnimatedGroup260;
+begin
   InitTufaniAnimatedPart10400;
   InitTufaniAnimatedPart10401;
   InitTufaniAnimatedPart10402;
@@ -730802,6 +731842,10 @@ begin
   InitTufaniAnimatedPart10437;
   InitTufaniAnimatedPart10438;
   InitTufaniAnimatedPart10439;
+end;
+
+procedure InitTufaniAnimatedGroup261;
+begin
   InitTufaniAnimatedPart10440;
   InitTufaniAnimatedPart10441;
   InitTufaniAnimatedPart10442;
@@ -730842,6 +731886,10 @@ begin
   InitTufaniAnimatedPart10477;
   InitTufaniAnimatedPart10478;
   InitTufaniAnimatedPart10479;
+end;
+
+procedure InitTufaniAnimatedGroup262;
+begin
   InitTufaniAnimatedPart10480;
   InitTufaniAnimatedPart10481;
   InitTufaniAnimatedPart10482;
@@ -730882,6 +731930,10 @@ begin
   InitTufaniAnimatedPart10517;
   InitTufaniAnimatedPart10518;
   InitTufaniAnimatedPart10519;
+end;
+
+procedure InitTufaniAnimatedGroup263;
+begin
   InitTufaniAnimatedPart10520;
   InitTufaniAnimatedPart10521;
   InitTufaniAnimatedPart10522;
@@ -730922,6 +731974,10 @@ begin
   InitTufaniAnimatedPart10557;
   InitTufaniAnimatedPart10558;
   InitTufaniAnimatedPart10559;
+end;
+
+procedure InitTufaniAnimatedGroup264;
+begin
   InitTufaniAnimatedPart10560;
   InitTufaniAnimatedPart10561;
   InitTufaniAnimatedPart10562;
@@ -730962,6 +732018,10 @@ begin
   InitTufaniAnimatedPart10597;
   InitTufaniAnimatedPart10598;
   InitTufaniAnimatedPart10599;
+end;
+
+procedure InitTufaniAnimatedGroup265;
+begin
   InitTufaniAnimatedPart10600;
   InitTufaniAnimatedPart10601;
   InitTufaniAnimatedPart10602;
@@ -731002,6 +732062,10 @@ begin
   InitTufaniAnimatedPart10637;
   InitTufaniAnimatedPart10638;
   InitTufaniAnimatedPart10639;
+end;
+
+procedure InitTufaniAnimatedGroup266;
+begin
   InitTufaniAnimatedPart10640;
   InitTufaniAnimatedPart10641;
   InitTufaniAnimatedPart10642;
@@ -731042,6 +732106,10 @@ begin
   InitTufaniAnimatedPart10677;
   InitTufaniAnimatedPart10678;
   InitTufaniAnimatedPart10679;
+end;
+
+procedure InitTufaniAnimatedGroup267;
+begin
   InitTufaniAnimatedPart10680;
   InitTufaniAnimatedPart10681;
   InitTufaniAnimatedPart10682;
@@ -731082,6 +732150,10 @@ begin
   InitTufaniAnimatedPart10717;
   InitTufaniAnimatedPart10718;
   InitTufaniAnimatedPart10719;
+end;
+
+procedure InitTufaniAnimatedGroup268;
+begin
   InitTufaniAnimatedPart10720;
   InitTufaniAnimatedPart10721;
   InitTufaniAnimatedPart10722;
@@ -731122,6 +732194,10 @@ begin
   InitTufaniAnimatedPart10757;
   InitTufaniAnimatedPart10758;
   InitTufaniAnimatedPart10759;
+end;
+
+procedure InitTufaniAnimatedGroup269;
+begin
   InitTufaniAnimatedPart10760;
   InitTufaniAnimatedPart10761;
   InitTufaniAnimatedPart10762;
@@ -731162,6 +732238,10 @@ begin
   InitTufaniAnimatedPart10797;
   InitTufaniAnimatedPart10798;
   InitTufaniAnimatedPart10799;
+end;
+
+procedure InitTufaniAnimatedGroup270;
+begin
   InitTufaniAnimatedPart10800;
   InitTufaniAnimatedPart10801;
   InitTufaniAnimatedPart10802;
@@ -731202,6 +732282,10 @@ begin
   InitTufaniAnimatedPart10837;
   InitTufaniAnimatedPart10838;
   InitTufaniAnimatedPart10839;
+end;
+
+procedure InitTufaniAnimatedGroup271;
+begin
   InitTufaniAnimatedPart10840;
   InitTufaniAnimatedPart10841;
   InitTufaniAnimatedPart10842;
@@ -731242,6 +732326,10 @@ begin
   InitTufaniAnimatedPart10877;
   InitTufaniAnimatedPart10878;
   InitTufaniAnimatedPart10879;
+end;
+
+procedure InitTufaniAnimatedGroup272;
+begin
   InitTufaniAnimatedPart10880;
   InitTufaniAnimatedPart10881;
   InitTufaniAnimatedPart10882;
@@ -731282,6 +732370,10 @@ begin
   InitTufaniAnimatedPart10917;
   InitTufaniAnimatedPart10918;
   InitTufaniAnimatedPart10919;
+end;
+
+procedure InitTufaniAnimatedGroup273;
+begin
   InitTufaniAnimatedPart10920;
   InitTufaniAnimatedPart10921;
   InitTufaniAnimatedPart10922;
@@ -731322,6 +732414,10 @@ begin
   InitTufaniAnimatedPart10957;
   InitTufaniAnimatedPart10958;
   InitTufaniAnimatedPart10959;
+end;
+
+procedure InitTufaniAnimatedGroup274;
+begin
   InitTufaniAnimatedPart10960;
   InitTufaniAnimatedPart10961;
   InitTufaniAnimatedPart10962;
@@ -731362,6 +732458,10 @@ begin
   InitTufaniAnimatedPart10997;
   InitTufaniAnimatedPart10998;
   InitTufaniAnimatedPart10999;
+end;
+
+procedure InitTufaniAnimatedGroup275;
+begin
   InitTufaniAnimatedPart11000;
   InitTufaniAnimatedPart11001;
   InitTufaniAnimatedPart11002;
@@ -731402,6 +732502,10 @@ begin
   InitTufaniAnimatedPart11037;
   InitTufaniAnimatedPart11038;
   InitTufaniAnimatedPart11039;
+end;
+
+procedure InitTufaniAnimatedGroup276;
+begin
   InitTufaniAnimatedPart11040;
   InitTufaniAnimatedPart11041;
   InitTufaniAnimatedPart11042;
@@ -731442,6 +732546,10 @@ begin
   InitTufaniAnimatedPart11077;
   InitTufaniAnimatedPart11078;
   InitTufaniAnimatedPart11079;
+end;
+
+procedure InitTufaniAnimatedGroup277;
+begin
   InitTufaniAnimatedPart11080;
   InitTufaniAnimatedPart11081;
   InitTufaniAnimatedPart11082;
@@ -731482,6 +732590,10 @@ begin
   InitTufaniAnimatedPart11117;
   InitTufaniAnimatedPart11118;
   InitTufaniAnimatedPart11119;
+end;
+
+procedure InitTufaniAnimatedGroup278;
+begin
   InitTufaniAnimatedPart11120;
   InitTufaniAnimatedPart11121;
   InitTufaniAnimatedPart11122;
@@ -731522,6 +732634,10 @@ begin
   InitTufaniAnimatedPart11157;
   InitTufaniAnimatedPart11158;
   InitTufaniAnimatedPart11159;
+end;
+
+procedure InitTufaniAnimatedGroup279;
+begin
   InitTufaniAnimatedPart11160;
   InitTufaniAnimatedPart11161;
   InitTufaniAnimatedPart11162;
@@ -731562,6 +732678,10 @@ begin
   InitTufaniAnimatedPart11197;
   InitTufaniAnimatedPart11198;
   InitTufaniAnimatedPart11199;
+end;
+
+procedure InitTufaniAnimatedGroup280;
+begin
   InitTufaniAnimatedPart11200;
   InitTufaniAnimatedPart11201;
   InitTufaniAnimatedPart11202;
@@ -731602,6 +732722,10 @@ begin
   InitTufaniAnimatedPart11237;
   InitTufaniAnimatedPart11238;
   InitTufaniAnimatedPart11239;
+end;
+
+procedure InitTufaniAnimatedGroup281;
+begin
   InitTufaniAnimatedPart11240;
   InitTufaniAnimatedPart11241;
   InitTufaniAnimatedPart11242;
@@ -731642,6 +732766,10 @@ begin
   InitTufaniAnimatedPart11277;
   InitTufaniAnimatedPart11278;
   InitTufaniAnimatedPart11279;
+end;
+
+procedure InitTufaniAnimatedGroup282;
+begin
   InitTufaniAnimatedPart11280;
   InitTufaniAnimatedPart11281;
   InitTufaniAnimatedPart11282;
@@ -731682,6 +732810,10 @@ begin
   InitTufaniAnimatedPart11317;
   InitTufaniAnimatedPart11318;
   InitTufaniAnimatedPart11319;
+end;
+
+procedure InitTufaniAnimatedGroup283;
+begin
   InitTufaniAnimatedPart11320;
   InitTufaniAnimatedPart11321;
   InitTufaniAnimatedPart11322;
@@ -731722,6 +732854,10 @@ begin
   InitTufaniAnimatedPart11357;
   InitTufaniAnimatedPart11358;
   InitTufaniAnimatedPart11359;
+end;
+
+procedure InitTufaniAnimatedGroup284;
+begin
   InitTufaniAnimatedPart11360;
   InitTufaniAnimatedPart11361;
   InitTufaniAnimatedPart11362;
@@ -731762,6 +732898,10 @@ begin
   InitTufaniAnimatedPart11397;
   InitTufaniAnimatedPart11398;
   InitTufaniAnimatedPart11399;
+end;
+
+procedure InitTufaniAnimatedGroup285;
+begin
   InitTufaniAnimatedPart11400;
   InitTufaniAnimatedPart11401;
   InitTufaniAnimatedPart11402;
@@ -731802,6 +732942,10 @@ begin
   InitTufaniAnimatedPart11437;
   InitTufaniAnimatedPart11438;
   InitTufaniAnimatedPart11439;
+end;
+
+procedure InitTufaniAnimatedGroup286;
+begin
   InitTufaniAnimatedPart11440;
   InitTufaniAnimatedPart11441;
   InitTufaniAnimatedPart11442;
@@ -731842,6 +732986,10 @@ begin
   InitTufaniAnimatedPart11477;
   InitTufaniAnimatedPart11478;
   InitTufaniAnimatedPart11479;
+end;
+
+procedure InitTufaniAnimatedGroup287;
+begin
   InitTufaniAnimatedPart11480;
   InitTufaniAnimatedPart11481;
   InitTufaniAnimatedPart11482;
@@ -731882,6 +733030,10 @@ begin
   InitTufaniAnimatedPart11517;
   InitTufaniAnimatedPart11518;
   InitTufaniAnimatedPart11519;
+end;
+
+procedure InitTufaniAnimatedGroup288;
+begin
   InitTufaniAnimatedPart11520;
   InitTufaniAnimatedPart11521;
   InitTufaniAnimatedPart11522;
@@ -731922,6 +733074,10 @@ begin
   InitTufaniAnimatedPart11557;
   InitTufaniAnimatedPart11558;
   InitTufaniAnimatedPart11559;
+end;
+
+procedure InitTufaniAnimatedGroup289;
+begin
   InitTufaniAnimatedPart11560;
   InitTufaniAnimatedPart11561;
   InitTufaniAnimatedPart11562;
@@ -731962,6 +733118,10 @@ begin
   InitTufaniAnimatedPart11597;
   InitTufaniAnimatedPart11598;
   InitTufaniAnimatedPart11599;
+end;
+
+procedure InitTufaniAnimatedGroup290;
+begin
   InitTufaniAnimatedPart11600;
   InitTufaniAnimatedPart11601;
   InitTufaniAnimatedPart11602;
@@ -732002,6 +733162,10 @@ begin
   InitTufaniAnimatedPart11637;
   InitTufaniAnimatedPart11638;
   InitTufaniAnimatedPart11639;
+end;
+
+procedure InitTufaniAnimatedGroup291;
+begin
   InitTufaniAnimatedPart11640;
   InitTufaniAnimatedPart11641;
   InitTufaniAnimatedPart11642;
@@ -732042,6 +733206,10 @@ begin
   InitTufaniAnimatedPart11677;
   InitTufaniAnimatedPart11678;
   InitTufaniAnimatedPart11679;
+end;
+
+procedure InitTufaniAnimatedGroup292;
+begin
   InitTufaniAnimatedPart11680;
   InitTufaniAnimatedPart11681;
   InitTufaniAnimatedPart11682;
@@ -732082,6 +733250,10 @@ begin
   InitTufaniAnimatedPart11717;
   InitTufaniAnimatedPart11718;
   InitTufaniAnimatedPart11719;
+end;
+
+procedure InitTufaniAnimatedGroup293;
+begin
   InitTufaniAnimatedPart11720;
   InitTufaniAnimatedPart11721;
   InitTufaniAnimatedPart11722;
@@ -732122,6 +733294,10 @@ begin
   InitTufaniAnimatedPart11757;
   InitTufaniAnimatedPart11758;
   InitTufaniAnimatedPart11759;
+end;
+
+procedure InitTufaniAnimatedGroup294;
+begin
   InitTufaniAnimatedPart11760;
   InitTufaniAnimatedPart11761;
   InitTufaniAnimatedPart11762;
@@ -732162,6 +733338,10 @@ begin
   InitTufaniAnimatedPart11797;
   InitTufaniAnimatedPart11798;
   InitTufaniAnimatedPart11799;
+end;
+
+procedure InitTufaniAnimatedGroup295;
+begin
   InitTufaniAnimatedPart11800;
   InitTufaniAnimatedPart11801;
   InitTufaniAnimatedPart11802;
@@ -732202,6 +733382,10 @@ begin
   InitTufaniAnimatedPart11837;
   InitTufaniAnimatedPart11838;
   InitTufaniAnimatedPart11839;
+end;
+
+procedure InitTufaniAnimatedGroup296;
+begin
   InitTufaniAnimatedPart11840;
   InitTufaniAnimatedPart11841;
   InitTufaniAnimatedPart11842;
@@ -732242,6 +733426,10 @@ begin
   InitTufaniAnimatedPart11877;
   InitTufaniAnimatedPart11878;
   InitTufaniAnimatedPart11879;
+end;
+
+procedure InitTufaniAnimatedGroup297;
+begin
   InitTufaniAnimatedPart11880;
   InitTufaniAnimatedPart11881;
   InitTufaniAnimatedPart11882;
@@ -732282,6 +733470,10 @@ begin
   InitTufaniAnimatedPart11917;
   InitTufaniAnimatedPart11918;
   InitTufaniAnimatedPart11919;
+end;
+
+procedure InitTufaniAnimatedGroup298;
+begin
   InitTufaniAnimatedPart11920;
   InitTufaniAnimatedPart11921;
   InitTufaniAnimatedPart11922;
@@ -732322,6 +733514,10 @@ begin
   InitTufaniAnimatedPart11957;
   InitTufaniAnimatedPart11958;
   InitTufaniAnimatedPart11959;
+end;
+
+procedure InitTufaniAnimatedGroup299;
+begin
   InitTufaniAnimatedPart11960;
   InitTufaniAnimatedPart11961;
   InitTufaniAnimatedPart11962;
@@ -732362,6 +733558,10 @@ begin
   InitTufaniAnimatedPart11997;
   InitTufaniAnimatedPart11998;
   InitTufaniAnimatedPart11999;
+end;
+
+procedure InitTufaniAnimatedGroup300;
+begin
   InitTufaniAnimatedPart12000;
   InitTufaniAnimatedPart12001;
   InitTufaniAnimatedPart12002;
@@ -732402,6 +733602,10 @@ begin
   InitTufaniAnimatedPart12037;
   InitTufaniAnimatedPart12038;
   InitTufaniAnimatedPart12039;
+end;
+
+procedure InitTufaniAnimatedGroup301;
+begin
   InitTufaniAnimatedPart12040;
   InitTufaniAnimatedPart12041;
   InitTufaniAnimatedPart12042;
@@ -732442,6 +733646,10 @@ begin
   InitTufaniAnimatedPart12077;
   InitTufaniAnimatedPart12078;
   InitTufaniAnimatedPart12079;
+end;
+
+procedure InitTufaniAnimatedGroup302;
+begin
   InitTufaniAnimatedPart12080;
   InitTufaniAnimatedPart12081;
   InitTufaniAnimatedPart12082;
@@ -732482,6 +733690,10 @@ begin
   InitTufaniAnimatedPart12117;
   InitTufaniAnimatedPart12118;
   InitTufaniAnimatedPart12119;
+end;
+
+procedure InitTufaniAnimatedGroup303;
+begin
   InitTufaniAnimatedPart12120;
   InitTufaniAnimatedPart12121;
   InitTufaniAnimatedPart12122;
@@ -732522,6 +733734,10 @@ begin
   InitTufaniAnimatedPart12157;
   InitTufaniAnimatedPart12158;
   InitTufaniAnimatedPart12159;
+end;
+
+procedure InitTufaniAnimatedGroup304;
+begin
   InitTufaniAnimatedPart12160;
   InitTufaniAnimatedPart12161;
   InitTufaniAnimatedPart12162;
@@ -732562,6 +733778,10 @@ begin
   InitTufaniAnimatedPart12197;
   InitTufaniAnimatedPart12198;
   InitTufaniAnimatedPart12199;
+end;
+
+procedure InitTufaniAnimatedGroup305;
+begin
   InitTufaniAnimatedPart12200;
   InitTufaniAnimatedPart12201;
   InitTufaniAnimatedPart12202;
@@ -732602,6 +733822,10 @@ begin
   InitTufaniAnimatedPart12237;
   InitTufaniAnimatedPart12238;
   InitTufaniAnimatedPart12239;
+end;
+
+procedure InitTufaniAnimatedGroup306;
+begin
   InitTufaniAnimatedPart12240;
   InitTufaniAnimatedPart12241;
   InitTufaniAnimatedPart12242;
@@ -732642,6 +733866,10 @@ begin
   InitTufaniAnimatedPart12277;
   InitTufaniAnimatedPart12278;
   InitTufaniAnimatedPart12279;
+end;
+
+procedure InitTufaniAnimatedGroup307;
+begin
   InitTufaniAnimatedPart12280;
   InitTufaniAnimatedPart12281;
   InitTufaniAnimatedPart12282;
@@ -732682,6 +733910,10 @@ begin
   InitTufaniAnimatedPart12317;
   InitTufaniAnimatedPart12318;
   InitTufaniAnimatedPart12319;
+end;
+
+procedure InitTufaniAnimatedGroup308;
+begin
   InitTufaniAnimatedPart12320;
   InitTufaniAnimatedPart12321;
   InitTufaniAnimatedPart12322;
@@ -732722,6 +733954,10 @@ begin
   InitTufaniAnimatedPart12357;
   InitTufaniAnimatedPart12358;
   InitTufaniAnimatedPart12359;
+end;
+
+procedure InitTufaniAnimatedGroup309;
+begin
   InitTufaniAnimatedPart12360;
   InitTufaniAnimatedPart12361;
   InitTufaniAnimatedPart12362;
@@ -732762,6 +733998,10 @@ begin
   InitTufaniAnimatedPart12397;
   InitTufaniAnimatedPart12398;
   InitTufaniAnimatedPart12399;
+end;
+
+procedure InitTufaniAnimatedGroup310;
+begin
   InitTufaniAnimatedPart12400;
   InitTufaniAnimatedPart12401;
   InitTufaniAnimatedPart12402;
@@ -732802,6 +734042,10 @@ begin
   InitTufaniAnimatedPart12437;
   InitTufaniAnimatedPart12438;
   InitTufaniAnimatedPart12439;
+end;
+
+procedure InitTufaniAnimatedGroup311;
+begin
   InitTufaniAnimatedPart12440;
   InitTufaniAnimatedPart12441;
   InitTufaniAnimatedPart12442;
@@ -732842,6 +734086,10 @@ begin
   InitTufaniAnimatedPart12477;
   InitTufaniAnimatedPart12478;
   InitTufaniAnimatedPart12479;
+end;
+
+procedure InitTufaniAnimatedGroup312;
+begin
   InitTufaniAnimatedPart12480;
   InitTufaniAnimatedPart12481;
   InitTufaniAnimatedPart12482;
@@ -732882,6 +734130,10 @@ begin
   InitTufaniAnimatedPart12517;
   InitTufaniAnimatedPart12518;
   InitTufaniAnimatedPart12519;
+end;
+
+procedure InitTufaniAnimatedGroup313;
+begin
   InitTufaniAnimatedPart12520;
   InitTufaniAnimatedPart12521;
   InitTufaniAnimatedPart12522;
@@ -732922,6 +734174,10 @@ begin
   InitTufaniAnimatedPart12557;
   InitTufaniAnimatedPart12558;
   InitTufaniAnimatedPart12559;
+end;
+
+procedure InitTufaniAnimatedGroup314;
+begin
   InitTufaniAnimatedPart12560;
   InitTufaniAnimatedPart12561;
   InitTufaniAnimatedPart12562;
@@ -732962,6 +734218,10 @@ begin
   InitTufaniAnimatedPart12597;
   InitTufaniAnimatedPart12598;
   InitTufaniAnimatedPart12599;
+end;
+
+procedure InitTufaniAnimatedGroup315;
+begin
   InitTufaniAnimatedPart12600;
   InitTufaniAnimatedPart12601;
   InitTufaniAnimatedPart12602;
@@ -733002,6 +734262,10 @@ begin
   InitTufaniAnimatedPart12637;
   InitTufaniAnimatedPart12638;
   InitTufaniAnimatedPart12639;
+end;
+
+procedure InitTufaniAnimatedGroup316;
+begin
   InitTufaniAnimatedPart12640;
   InitTufaniAnimatedPart12641;
   InitTufaniAnimatedPart12642;
@@ -733042,6 +734306,10 @@ begin
   InitTufaniAnimatedPart12677;
   InitTufaniAnimatedPart12678;
   InitTufaniAnimatedPart12679;
+end;
+
+procedure InitTufaniAnimatedGroup317;
+begin
   InitTufaniAnimatedPart12680;
   InitTufaniAnimatedPart12681;
   InitTufaniAnimatedPart12682;
@@ -733082,6 +734350,10 @@ begin
   InitTufaniAnimatedPart12717;
   InitTufaniAnimatedPart12718;
   InitTufaniAnimatedPart12719;
+end;
+
+procedure InitTufaniAnimatedGroup318;
+begin
   InitTufaniAnimatedPart12720;
   InitTufaniAnimatedPart12721;
   InitTufaniAnimatedPart12722;
@@ -733122,6 +734394,10 @@ begin
   InitTufaniAnimatedPart12757;
   InitTufaniAnimatedPart12758;
   InitTufaniAnimatedPart12759;
+end;
+
+procedure InitTufaniAnimatedGroup319;
+begin
   InitTufaniAnimatedPart12760;
   InitTufaniAnimatedPart12761;
   InitTufaniAnimatedPart12762;
@@ -733162,6 +734438,10 @@ begin
   InitTufaniAnimatedPart12797;
   InitTufaniAnimatedPart12798;
   InitTufaniAnimatedPart12799;
+end;
+
+procedure InitTufaniAnimatedGroup320;
+begin
   InitTufaniAnimatedPart12800;
   InitTufaniAnimatedPart12801;
   InitTufaniAnimatedPart12802;
@@ -733202,6 +734482,10 @@ begin
   InitTufaniAnimatedPart12837;
   InitTufaniAnimatedPart12838;
   InitTufaniAnimatedPart12839;
+end;
+
+procedure InitTufaniAnimatedGroup321;
+begin
   InitTufaniAnimatedPart12840;
   InitTufaniAnimatedPart12841;
   InitTufaniAnimatedPart12842;
@@ -733242,6 +734526,10 @@ begin
   InitTufaniAnimatedPart12877;
   InitTufaniAnimatedPart12878;
   InitTufaniAnimatedPart12879;
+end;
+
+procedure InitTufaniAnimatedGroup322;
+begin
   InitTufaniAnimatedPart12880;
   InitTufaniAnimatedPart12881;
   InitTufaniAnimatedPart12882;
@@ -733282,6 +734570,10 @@ begin
   InitTufaniAnimatedPart12917;
   InitTufaniAnimatedPart12918;
   InitTufaniAnimatedPart12919;
+end;
+
+procedure InitTufaniAnimatedGroup323;
+begin
   InitTufaniAnimatedPart12920;
   InitTufaniAnimatedPart12921;
   InitTufaniAnimatedPart12922;
@@ -733322,6 +734614,10 @@ begin
   InitTufaniAnimatedPart12957;
   InitTufaniAnimatedPart12958;
   InitTufaniAnimatedPart12959;
+end;
+
+procedure InitTufaniAnimatedGroup324;
+begin
   InitTufaniAnimatedPart12960;
   InitTufaniAnimatedPart12961;
   InitTufaniAnimatedPart12962;
@@ -733362,6 +734658,10 @@ begin
   InitTufaniAnimatedPart12997;
   InitTufaniAnimatedPart12998;
   InitTufaniAnimatedPart12999;
+end;
+
+procedure InitTufaniAnimatedGroup325;
+begin
   InitTufaniAnimatedPart13000;
   InitTufaniAnimatedPart13001;
   InitTufaniAnimatedPart13002;
@@ -733402,6 +734702,10 @@ begin
   InitTufaniAnimatedPart13037;
   InitTufaniAnimatedPart13038;
   InitTufaniAnimatedPart13039;
+end;
+
+procedure InitTufaniAnimatedGroup326;
+begin
   InitTufaniAnimatedPart13040;
   InitTufaniAnimatedPart13041;
   InitTufaniAnimatedPart13042;
@@ -733442,6 +734746,10 @@ begin
   InitTufaniAnimatedPart13077;
   InitTufaniAnimatedPart13078;
   InitTufaniAnimatedPart13079;
+end;
+
+procedure InitTufaniAnimatedGroup327;
+begin
   InitTufaniAnimatedPart13080;
   InitTufaniAnimatedPart13081;
   InitTufaniAnimatedPart13082;
@@ -733482,6 +734790,10 @@ begin
   InitTufaniAnimatedPart13117;
   InitTufaniAnimatedPart13118;
   InitTufaniAnimatedPart13119;
+end;
+
+procedure InitTufaniAnimatedGroup328;
+begin
   InitTufaniAnimatedPart13120;
   InitTufaniAnimatedPart13121;
   InitTufaniAnimatedPart13122;
@@ -733522,6 +734834,10 @@ begin
   InitTufaniAnimatedPart13157;
   InitTufaniAnimatedPart13158;
   InitTufaniAnimatedPart13159;
+end;
+
+procedure InitTufaniAnimatedGroup329;
+begin
   InitTufaniAnimatedPart13160;
   InitTufaniAnimatedPart13161;
   InitTufaniAnimatedPart13162;
@@ -733562,6 +734878,10 @@ begin
   InitTufaniAnimatedPart13197;
   InitTufaniAnimatedPart13198;
   InitTufaniAnimatedPart13199;
+end;
+
+procedure InitTufaniAnimatedGroup330;
+begin
   InitTufaniAnimatedPart13200;
   InitTufaniAnimatedPart13201;
   InitTufaniAnimatedPart13202;
@@ -733602,6 +734922,10 @@ begin
   InitTufaniAnimatedPart13237;
   InitTufaniAnimatedPart13238;
   InitTufaniAnimatedPart13239;
+end;
+
+procedure InitTufaniAnimatedGroup331;
+begin
   InitTufaniAnimatedPart13240;
   InitTufaniAnimatedPart13241;
   InitTufaniAnimatedPart13242;
@@ -733642,6 +734966,10 @@ begin
   InitTufaniAnimatedPart13277;
   InitTufaniAnimatedPart13278;
   InitTufaniAnimatedPart13279;
+end;
+
+procedure InitTufaniAnimatedGroup332;
+begin
   InitTufaniAnimatedPart13280;
   InitTufaniAnimatedPart13281;
   InitTufaniAnimatedPart13282;
@@ -733682,6 +735010,10 @@ begin
   InitTufaniAnimatedPart13317;
   InitTufaniAnimatedPart13318;
   InitTufaniAnimatedPart13319;
+end;
+
+procedure InitTufaniAnimatedGroup333;
+begin
   InitTufaniAnimatedPart13320;
   InitTufaniAnimatedPart13321;
   InitTufaniAnimatedPart13322;
@@ -733722,6 +735054,10 @@ begin
   InitTufaniAnimatedPart13357;
   InitTufaniAnimatedPart13358;
   InitTufaniAnimatedPart13359;
+end;
+
+procedure InitTufaniAnimatedGroup334;
+begin
   InitTufaniAnimatedPart13360;
   InitTufaniAnimatedPart13361;
   InitTufaniAnimatedPart13362;
@@ -733762,6 +735098,10 @@ begin
   InitTufaniAnimatedPart13397;
   InitTufaniAnimatedPart13398;
   InitTufaniAnimatedPart13399;
+end;
+
+procedure InitTufaniAnimatedGroup335;
+begin
   InitTufaniAnimatedPart13400;
   InitTufaniAnimatedPart13401;
   InitTufaniAnimatedPart13402;
@@ -733802,6 +735142,10 @@ begin
   InitTufaniAnimatedPart13437;
   InitTufaniAnimatedPart13438;
   InitTufaniAnimatedPart13439;
+end;
+
+procedure InitTufaniAnimatedGroup336;
+begin
   InitTufaniAnimatedPart13440;
   InitTufaniAnimatedPart13441;
   InitTufaniAnimatedPart13442;
@@ -733842,6 +735186,10 @@ begin
   InitTufaniAnimatedPart13477;
   InitTufaniAnimatedPart13478;
   InitTufaniAnimatedPart13479;
+end;
+
+procedure InitTufaniAnimatedGroup337;
+begin
   InitTufaniAnimatedPart13480;
   InitTufaniAnimatedPart13481;
   InitTufaniAnimatedPart13482;
@@ -733882,6 +735230,10 @@ begin
   InitTufaniAnimatedPart13517;
   InitTufaniAnimatedPart13518;
   InitTufaniAnimatedPart13519;
+end;
+
+procedure InitTufaniAnimatedGroup338;
+begin
   InitTufaniAnimatedPart13520;
   InitTufaniAnimatedPart13521;
   InitTufaniAnimatedPart13522;
@@ -733922,6 +735274,10 @@ begin
   InitTufaniAnimatedPart13557;
   InitTufaniAnimatedPart13558;
   InitTufaniAnimatedPart13559;
+end;
+
+procedure InitTufaniAnimatedGroup339;
+begin
   InitTufaniAnimatedPart13560;
   InitTufaniAnimatedPart13561;
   InitTufaniAnimatedPart13562;
@@ -733962,6 +735318,10 @@ begin
   InitTufaniAnimatedPart13597;
   InitTufaniAnimatedPart13598;
   InitTufaniAnimatedPart13599;
+end;
+
+procedure InitTufaniAnimatedGroup340;
+begin
   InitTufaniAnimatedPart13600;
   InitTufaniAnimatedPart13601;
   InitTufaniAnimatedPart13602;
@@ -734002,6 +735362,10 @@ begin
   InitTufaniAnimatedPart13637;
   InitTufaniAnimatedPart13638;
   InitTufaniAnimatedPart13639;
+end;
+
+procedure InitTufaniAnimatedGroup341;
+begin
   InitTufaniAnimatedPart13640;
   InitTufaniAnimatedPart13641;
   InitTufaniAnimatedPart13642;
@@ -734042,6 +735406,10 @@ begin
   InitTufaniAnimatedPart13677;
   InitTufaniAnimatedPart13678;
   InitTufaniAnimatedPart13679;
+end;
+
+procedure InitTufaniAnimatedGroup342;
+begin
   InitTufaniAnimatedPart13680;
   InitTufaniAnimatedPart13681;
   InitTufaniAnimatedPart13682;
@@ -734082,6 +735450,10 @@ begin
   InitTufaniAnimatedPart13717;
   InitTufaniAnimatedPart13718;
   InitTufaniAnimatedPart13719;
+end;
+
+procedure InitTufaniAnimatedGroup343;
+begin
   InitTufaniAnimatedPart13720;
   InitTufaniAnimatedPart13721;
   InitTufaniAnimatedPart13722;
@@ -734122,6 +735494,10 @@ begin
   InitTufaniAnimatedPart13757;
   InitTufaniAnimatedPart13758;
   InitTufaniAnimatedPart13759;
+end;
+
+procedure InitTufaniAnimatedGroup344;
+begin
   InitTufaniAnimatedPart13760;
   InitTufaniAnimatedPart13761;
   InitTufaniAnimatedPart13762;
@@ -734162,6 +735538,10 @@ begin
   InitTufaniAnimatedPart13797;
   InitTufaniAnimatedPart13798;
   InitTufaniAnimatedPart13799;
+end;
+
+procedure InitTufaniAnimatedGroup345;
+begin
   InitTufaniAnimatedPart13800;
   InitTufaniAnimatedPart13801;
   InitTufaniAnimatedPart13802;
@@ -734202,6 +735582,10 @@ begin
   InitTufaniAnimatedPart13837;
   InitTufaniAnimatedPart13838;
   InitTufaniAnimatedPart13839;
+end;
+
+procedure InitTufaniAnimatedGroup346;
+begin
   InitTufaniAnimatedPart13840;
   InitTufaniAnimatedPart13841;
   InitTufaniAnimatedPart13842;
@@ -734242,6 +735626,10 @@ begin
   InitTufaniAnimatedPart13877;
   InitTufaniAnimatedPart13878;
   InitTufaniAnimatedPart13879;
+end;
+
+procedure InitTufaniAnimatedGroup347;
+begin
   InitTufaniAnimatedPart13880;
   InitTufaniAnimatedPart13881;
   InitTufaniAnimatedPart13882;
@@ -734282,6 +735670,10 @@ begin
   InitTufaniAnimatedPart13917;
   InitTufaniAnimatedPart13918;
   InitTufaniAnimatedPart13919;
+end;
+
+procedure InitTufaniAnimatedGroup348;
+begin
   InitTufaniAnimatedPart13920;
   InitTufaniAnimatedPart13921;
   InitTufaniAnimatedPart13922;
@@ -734322,6 +735714,10 @@ begin
   InitTufaniAnimatedPart13957;
   InitTufaniAnimatedPart13958;
   InitTufaniAnimatedPart13959;
+end;
+
+procedure InitTufaniAnimatedGroup349;
+begin
   InitTufaniAnimatedPart13960;
   InitTufaniAnimatedPart13961;
   InitTufaniAnimatedPart13962;
@@ -734362,6 +735758,10 @@ begin
   InitTufaniAnimatedPart13997;
   InitTufaniAnimatedPart13998;
   InitTufaniAnimatedPart13999;
+end;
+
+procedure InitTufaniAnimatedGroup350;
+begin
   InitTufaniAnimatedPart14000;
   InitTufaniAnimatedPart14001;
   InitTufaniAnimatedPart14002;
@@ -734402,6 +735802,10 @@ begin
   InitTufaniAnimatedPart14037;
   InitTufaniAnimatedPart14038;
   InitTufaniAnimatedPart14039;
+end;
+
+procedure InitTufaniAnimatedGroup351;
+begin
   InitTufaniAnimatedPart14040;
   InitTufaniAnimatedPart14041;
   InitTufaniAnimatedPart14042;
@@ -734442,6 +735846,10 @@ begin
   InitTufaniAnimatedPart14077;
   InitTufaniAnimatedPart14078;
   InitTufaniAnimatedPart14079;
+end;
+
+procedure InitTufaniAnimatedGroup352;
+begin
   InitTufaniAnimatedPart14080;
   InitTufaniAnimatedPart14081;
   InitTufaniAnimatedPart14082;
@@ -734482,6 +735890,10 @@ begin
   InitTufaniAnimatedPart14117;
   InitTufaniAnimatedPart14118;
   InitTufaniAnimatedPart14119;
+end;
+
+procedure InitTufaniAnimatedGroup353;
+begin
   InitTufaniAnimatedPart14120;
   InitTufaniAnimatedPart14121;
   InitTufaniAnimatedPart14122;
@@ -734522,6 +735934,10 @@ begin
   InitTufaniAnimatedPart14157;
   InitTufaniAnimatedPart14158;
   InitTufaniAnimatedPart14159;
+end;
+
+procedure InitTufaniAnimatedGroup354;
+begin
   InitTufaniAnimatedPart14160;
   InitTufaniAnimatedPart14161;
   InitTufaniAnimatedPart14162;
@@ -734562,6 +735978,10 @@ begin
   InitTufaniAnimatedPart14197;
   InitTufaniAnimatedPart14198;
   InitTufaniAnimatedPart14199;
+end;
+
+procedure InitTufaniAnimatedGroup355;
+begin
   InitTufaniAnimatedPart14200;
   InitTufaniAnimatedPart14201;
   InitTufaniAnimatedPart14202;
@@ -734602,6 +736022,10 @@ begin
   InitTufaniAnimatedPart14237;
   InitTufaniAnimatedPart14238;
   InitTufaniAnimatedPart14239;
+end;
+
+procedure InitTufaniAnimatedGroup356;
+begin
   InitTufaniAnimatedPart14240;
   InitTufaniAnimatedPart14241;
   InitTufaniAnimatedPart14242;
@@ -734642,6 +736066,10 @@ begin
   InitTufaniAnimatedPart14277;
   InitTufaniAnimatedPart14278;
   InitTufaniAnimatedPart14279;
+end;
+
+procedure InitTufaniAnimatedGroup357;
+begin
   InitTufaniAnimatedPart14280;
   InitTufaniAnimatedPart14281;
   InitTufaniAnimatedPart14282;
@@ -734682,6 +736110,10 @@ begin
   InitTufaniAnimatedPart14317;
   InitTufaniAnimatedPart14318;
   InitTufaniAnimatedPart14319;
+end;
+
+procedure InitTufaniAnimatedGroup358;
+begin
   InitTufaniAnimatedPart14320;
   InitTufaniAnimatedPart14321;
   InitTufaniAnimatedPart14322;
@@ -734722,6 +736154,10 @@ begin
   InitTufaniAnimatedPart14357;
   InitTufaniAnimatedPart14358;
   InitTufaniAnimatedPart14359;
+end;
+
+procedure InitTufaniAnimatedGroup359;
+begin
   InitTufaniAnimatedPart14360;
   InitTufaniAnimatedPart14361;
   InitTufaniAnimatedPart14362;
@@ -734762,6 +736198,10 @@ begin
   InitTufaniAnimatedPart14397;
   InitTufaniAnimatedPart14398;
   InitTufaniAnimatedPart14399;
+end;
+
+procedure InitTufaniAnimatedGroup360;
+begin
   InitTufaniAnimatedPart14400;
   InitTufaniAnimatedPart14401;
   InitTufaniAnimatedPart14402;
@@ -734802,6 +736242,10 @@ begin
   InitTufaniAnimatedPart14437;
   InitTufaniAnimatedPart14438;
   InitTufaniAnimatedPart14439;
+end;
+
+procedure InitTufaniAnimatedGroup361;
+begin
   InitTufaniAnimatedPart14440;
   InitTufaniAnimatedPart14441;
   InitTufaniAnimatedPart14442;
@@ -734842,6 +736286,10 @@ begin
   InitTufaniAnimatedPart14477;
   InitTufaniAnimatedPart14478;
   InitTufaniAnimatedPart14479;
+end;
+
+procedure InitTufaniAnimatedGroup362;
+begin
   InitTufaniAnimatedPart14480;
   InitTufaniAnimatedPart14481;
   InitTufaniAnimatedPart14482;
@@ -734882,6 +736330,10 @@ begin
   InitTufaniAnimatedPart14517;
   InitTufaniAnimatedPart14518;
   InitTufaniAnimatedPart14519;
+end;
+
+procedure InitTufaniAnimatedGroup363;
+begin
   InitTufaniAnimatedPart14520;
   InitTufaniAnimatedPart14521;
   InitTufaniAnimatedPart14522;
@@ -734922,6 +736374,10 @@ begin
   InitTufaniAnimatedPart14557;
   InitTufaniAnimatedPart14558;
   InitTufaniAnimatedPart14559;
+end;
+
+procedure InitTufaniAnimatedGroup364;
+begin
   InitTufaniAnimatedPart14560;
   InitTufaniAnimatedPart14561;
   InitTufaniAnimatedPart14562;
@@ -734962,6 +736418,10 @@ begin
   InitTufaniAnimatedPart14597;
   InitTufaniAnimatedPart14598;
   InitTufaniAnimatedPart14599;
+end;
+
+procedure InitTufaniAnimatedGroup365;
+begin
   InitTufaniAnimatedPart14600;
   InitTufaniAnimatedPart14601;
   InitTufaniAnimatedPart14602;
@@ -735002,6 +736462,10 @@ begin
   InitTufaniAnimatedPart14637;
   InitTufaniAnimatedPart14638;
   InitTufaniAnimatedPart14639;
+end;
+
+procedure InitTufaniAnimatedGroup366;
+begin
   InitTufaniAnimatedPart14640;
   InitTufaniAnimatedPart14641;
   InitTufaniAnimatedPart14642;
@@ -735042,6 +736506,10 @@ begin
   InitTufaniAnimatedPart14677;
   InitTufaniAnimatedPart14678;
   InitTufaniAnimatedPart14679;
+end;
+
+procedure InitTufaniAnimatedGroup367;
+begin
   InitTufaniAnimatedPart14680;
   InitTufaniAnimatedPart14681;
   InitTufaniAnimatedPart14682;
@@ -735082,6 +736550,10 @@ begin
   InitTufaniAnimatedPart14717;
   InitTufaniAnimatedPart14718;
   InitTufaniAnimatedPart14719;
+end;
+
+procedure InitTufaniAnimatedGroup368;
+begin
   InitTufaniAnimatedPart14720;
   InitTufaniAnimatedPart14721;
   InitTufaniAnimatedPart14722;
@@ -735122,6 +736594,10 @@ begin
   InitTufaniAnimatedPart14757;
   InitTufaniAnimatedPart14758;
   InitTufaniAnimatedPart14759;
+end;
+
+procedure InitTufaniAnimatedGroup369;
+begin
   InitTufaniAnimatedPart14760;
   InitTufaniAnimatedPart14761;
   InitTufaniAnimatedPart14762;
@@ -735162,6 +736638,10 @@ begin
   InitTufaniAnimatedPart14797;
   InitTufaniAnimatedPart14798;
   InitTufaniAnimatedPart14799;
+end;
+
+procedure InitTufaniAnimatedGroup370;
+begin
   InitTufaniAnimatedPart14800;
   InitTufaniAnimatedPart14801;
   InitTufaniAnimatedPart14802;
@@ -735202,6 +736682,10 @@ begin
   InitTufaniAnimatedPart14837;
   InitTufaniAnimatedPart14838;
   InitTufaniAnimatedPart14839;
+end;
+
+procedure InitTufaniAnimatedGroup371;
+begin
   InitTufaniAnimatedPart14840;
   InitTufaniAnimatedPart14841;
   InitTufaniAnimatedPart14842;
@@ -735242,6 +736726,10 @@ begin
   InitTufaniAnimatedPart14877;
   InitTufaniAnimatedPart14878;
   InitTufaniAnimatedPart14879;
+end;
+
+procedure InitTufaniAnimatedGroup372;
+begin
   InitTufaniAnimatedPart14880;
   InitTufaniAnimatedPart14881;
   InitTufaniAnimatedPart14882;
@@ -735282,6 +736770,10 @@ begin
   InitTufaniAnimatedPart14917;
   InitTufaniAnimatedPart14918;
   InitTufaniAnimatedPart14919;
+end;
+
+procedure InitTufaniAnimatedGroup373;
+begin
   InitTufaniAnimatedPart14920;
   InitTufaniAnimatedPart14921;
   InitTufaniAnimatedPart14922;
@@ -735322,6 +736814,10 @@ begin
   InitTufaniAnimatedPart14957;
   InitTufaniAnimatedPart14958;
   InitTufaniAnimatedPart14959;
+end;
+
+procedure InitTufaniAnimatedGroup374;
+begin
   InitTufaniAnimatedPart14960;
   InitTufaniAnimatedPart14961;
   InitTufaniAnimatedPart14962;
@@ -735362,6 +736858,10 @@ begin
   InitTufaniAnimatedPart14997;
   InitTufaniAnimatedPart14998;
   InitTufaniAnimatedPart14999;
+end;
+
+procedure InitTufaniAnimatedGroup375;
+begin
   InitTufaniAnimatedPart15000;
   InitTufaniAnimatedPart15001;
   InitTufaniAnimatedPart15002;
@@ -735402,6 +736902,10 @@ begin
   InitTufaniAnimatedPart15037;
   InitTufaniAnimatedPart15038;
   InitTufaniAnimatedPart15039;
+end;
+
+procedure InitTufaniAnimatedGroup376;
+begin
   InitTufaniAnimatedPart15040;
   InitTufaniAnimatedPart15041;
   InitTufaniAnimatedPart15042;
@@ -735442,6 +736946,10 @@ begin
   InitTufaniAnimatedPart15077;
   InitTufaniAnimatedPart15078;
   InitTufaniAnimatedPart15079;
+end;
+
+procedure InitTufaniAnimatedGroup377;
+begin
   InitTufaniAnimatedPart15080;
   InitTufaniAnimatedPart15081;
   InitTufaniAnimatedPart15082;
@@ -735482,6 +736990,10 @@ begin
   InitTufaniAnimatedPart15117;
   InitTufaniAnimatedPart15118;
   InitTufaniAnimatedPart15119;
+end;
+
+procedure InitTufaniAnimatedGroup378;
+begin
   InitTufaniAnimatedPart15120;
   InitTufaniAnimatedPart15121;
   InitTufaniAnimatedPart15122;
@@ -735522,6 +737034,10 @@ begin
   InitTufaniAnimatedPart15157;
   InitTufaniAnimatedPart15158;
   InitTufaniAnimatedPart15159;
+end;
+
+procedure InitTufaniAnimatedGroup379;
+begin
   InitTufaniAnimatedPart15160;
   InitTufaniAnimatedPart15161;
   InitTufaniAnimatedPart15162;
@@ -735562,6 +737078,10 @@ begin
   InitTufaniAnimatedPart15197;
   InitTufaniAnimatedPart15198;
   InitTufaniAnimatedPart15199;
+end;
+
+procedure InitTufaniAnimatedGroup380;
+begin
   InitTufaniAnimatedPart15200;
   InitTufaniAnimatedPart15201;
   InitTufaniAnimatedPart15202;
@@ -735602,6 +737122,10 @@ begin
   InitTufaniAnimatedPart15237;
   InitTufaniAnimatedPart15238;
   InitTufaniAnimatedPart15239;
+end;
+
+procedure InitTufaniAnimatedGroup381;
+begin
   InitTufaniAnimatedPart15240;
   InitTufaniAnimatedPart15241;
   InitTufaniAnimatedPart15242;
@@ -735642,6 +737166,10 @@ begin
   InitTufaniAnimatedPart15277;
   InitTufaniAnimatedPart15278;
   InitTufaniAnimatedPart15279;
+end;
+
+procedure InitTufaniAnimatedGroup382;
+begin
   InitTufaniAnimatedPart15280;
   InitTufaniAnimatedPart15281;
   InitTufaniAnimatedPart15282;
@@ -735682,6 +737210,10 @@ begin
   InitTufaniAnimatedPart15317;
   InitTufaniAnimatedPart15318;
   InitTufaniAnimatedPart15319;
+end;
+
+procedure InitTufaniAnimatedGroup383;
+begin
   InitTufaniAnimatedPart15320;
   InitTufaniAnimatedPart15321;
   InitTufaniAnimatedPart15322;
@@ -735722,6 +737254,10 @@ begin
   InitTufaniAnimatedPart15357;
   InitTufaniAnimatedPart15358;
   InitTufaniAnimatedPart15359;
+end;
+
+procedure InitTufaniAnimatedGroup384;
+begin
   InitTufaniAnimatedPart15360;
   InitTufaniAnimatedPart15361;
   InitTufaniAnimatedPart15362;
@@ -735762,6 +737298,10 @@ begin
   InitTufaniAnimatedPart15397;
   InitTufaniAnimatedPart15398;
   InitTufaniAnimatedPart15399;
+end;
+
+procedure InitTufaniAnimatedGroup385;
+begin
   InitTufaniAnimatedPart15400;
   InitTufaniAnimatedPart15401;
   InitTufaniAnimatedPart15402;
@@ -735802,6 +737342,10 @@ begin
   InitTufaniAnimatedPart15437;
   InitTufaniAnimatedPart15438;
   InitTufaniAnimatedPart15439;
+end;
+
+procedure InitTufaniAnimatedGroup386;
+begin
   InitTufaniAnimatedPart15440;
   InitTufaniAnimatedPart15441;
   InitTufaniAnimatedPart15442;
@@ -735842,6 +737386,10 @@ begin
   InitTufaniAnimatedPart15477;
   InitTufaniAnimatedPart15478;
   InitTufaniAnimatedPart15479;
+end;
+
+procedure InitTufaniAnimatedGroup387;
+begin
   InitTufaniAnimatedPart15480;
   InitTufaniAnimatedPart15481;
   InitTufaniAnimatedPart15482;
@@ -735882,6 +737430,10 @@ begin
   InitTufaniAnimatedPart15517;
   InitTufaniAnimatedPart15518;
   InitTufaniAnimatedPart15519;
+end;
+
+procedure InitTufaniAnimatedGroup388;
+begin
   InitTufaniAnimatedPart15520;
   InitTufaniAnimatedPart15521;
   InitTufaniAnimatedPart15522;
@@ -735922,6 +737474,10 @@ begin
   InitTufaniAnimatedPart15557;
   InitTufaniAnimatedPart15558;
   InitTufaniAnimatedPart15559;
+end;
+
+procedure InitTufaniAnimatedGroup389;
+begin
   InitTufaniAnimatedPart15560;
   InitTufaniAnimatedPart15561;
   InitTufaniAnimatedPart15562;
@@ -735962,6 +737518,10 @@ begin
   InitTufaniAnimatedPart15597;
   InitTufaniAnimatedPart15598;
   InitTufaniAnimatedPart15599;
+end;
+
+procedure InitTufaniAnimatedGroup390;
+begin
   InitTufaniAnimatedPart15600;
   InitTufaniAnimatedPart15601;
   InitTufaniAnimatedPart15602;
@@ -736002,6 +737562,10 @@ begin
   InitTufaniAnimatedPart15637;
   InitTufaniAnimatedPart15638;
   InitTufaniAnimatedPart15639;
+end;
+
+procedure InitTufaniAnimatedGroup391;
+begin
   InitTufaniAnimatedPart15640;
   InitTufaniAnimatedPart15641;
   InitTufaniAnimatedPart15642;
@@ -736042,6 +737606,10 @@ begin
   InitTufaniAnimatedPart15677;
   InitTufaniAnimatedPart15678;
   InitTufaniAnimatedPart15679;
+end;
+
+procedure InitTufaniAnimatedGroup392;
+begin
   InitTufaniAnimatedPart15680;
   InitTufaniAnimatedPart15681;
   InitTufaniAnimatedPart15682;
@@ -736082,6 +737650,10 @@ begin
   InitTufaniAnimatedPart15717;
   InitTufaniAnimatedPart15718;
   InitTufaniAnimatedPart15719;
+end;
+
+procedure InitTufaniAnimatedGroup393;
+begin
   InitTufaniAnimatedPart15720;
   InitTufaniAnimatedPart15721;
   InitTufaniAnimatedPart15722;
@@ -736122,6 +737694,10 @@ begin
   InitTufaniAnimatedPart15757;
   InitTufaniAnimatedPart15758;
   InitTufaniAnimatedPart15759;
+end;
+
+procedure InitTufaniAnimatedGroup394;
+begin
   InitTufaniAnimatedPart15760;
   InitTufaniAnimatedPart15761;
   InitTufaniAnimatedPart15762;
@@ -736162,6 +737738,10 @@ begin
   InitTufaniAnimatedPart15797;
   InitTufaniAnimatedPart15798;
   InitTufaniAnimatedPart15799;
+end;
+
+procedure InitTufaniAnimatedGroup395;
+begin
   InitTufaniAnimatedPart15800;
   InitTufaniAnimatedPart15801;
   InitTufaniAnimatedPart15802;
@@ -736202,6 +737782,10 @@ begin
   InitTufaniAnimatedPart15837;
   InitTufaniAnimatedPart15838;
   InitTufaniAnimatedPart15839;
+end;
+
+procedure InitTufaniAnimatedGroup396;
+begin
   InitTufaniAnimatedPart15840;
   InitTufaniAnimatedPart15841;
   InitTufaniAnimatedPart15842;
@@ -736242,6 +737826,10 @@ begin
   InitTufaniAnimatedPart15877;
   InitTufaniAnimatedPart15878;
   InitTufaniAnimatedPart15879;
+end;
+
+procedure InitTufaniAnimatedGroup397;
+begin
   InitTufaniAnimatedPart15880;
   InitTufaniAnimatedPart15881;
   InitTufaniAnimatedPart15882;
@@ -736282,6 +737870,10 @@ begin
   InitTufaniAnimatedPart15917;
   InitTufaniAnimatedPart15918;
   InitTufaniAnimatedPart15919;
+end;
+
+procedure InitTufaniAnimatedGroup398;
+begin
   InitTufaniAnimatedPart15920;
   InitTufaniAnimatedPart15921;
   InitTufaniAnimatedPart15922;
@@ -736322,6 +737914,10 @@ begin
   InitTufaniAnimatedPart15957;
   InitTufaniAnimatedPart15958;
   InitTufaniAnimatedPart15959;
+end;
+
+procedure InitTufaniAnimatedGroup399;
+begin
   InitTufaniAnimatedPart15960;
   InitTufaniAnimatedPart15961;
   InitTufaniAnimatedPart15962;
@@ -736362,6 +737958,10 @@ begin
   InitTufaniAnimatedPart15997;
   InitTufaniAnimatedPart15998;
   InitTufaniAnimatedPart15999;
+end;
+
+procedure InitTufaniAnimatedGroup400;
+begin
   InitTufaniAnimatedPart16000;
   InitTufaniAnimatedPart16001;
   InitTufaniAnimatedPart16002;
@@ -736402,6 +738002,10 @@ begin
   InitTufaniAnimatedPart16037;
   InitTufaniAnimatedPart16038;
   InitTufaniAnimatedPart16039;
+end;
+
+procedure InitTufaniAnimatedGroup401;
+begin
   InitTufaniAnimatedPart16040;
   InitTufaniAnimatedPart16041;
   InitTufaniAnimatedPart16042;
@@ -736442,6 +738046,10 @@ begin
   InitTufaniAnimatedPart16077;
   InitTufaniAnimatedPart16078;
   InitTufaniAnimatedPart16079;
+end;
+
+procedure InitTufaniAnimatedGroup402;
+begin
   InitTufaniAnimatedPart16080;
   InitTufaniAnimatedPart16081;
   InitTufaniAnimatedPart16082;
@@ -736482,6 +738090,10 @@ begin
   InitTufaniAnimatedPart16117;
   InitTufaniAnimatedPart16118;
   InitTufaniAnimatedPart16119;
+end;
+
+procedure InitTufaniAnimatedGroup403;
+begin
   InitTufaniAnimatedPart16120;
   InitTufaniAnimatedPart16121;
   InitTufaniAnimatedPart16122;
@@ -736522,6 +738134,10 @@ begin
   InitTufaniAnimatedPart16157;
   InitTufaniAnimatedPart16158;
   InitTufaniAnimatedPart16159;
+end;
+
+procedure InitTufaniAnimatedGroup404;
+begin
   InitTufaniAnimatedPart16160;
   InitTufaniAnimatedPart16161;
   InitTufaniAnimatedPart16162;
@@ -736562,6 +738178,10 @@ begin
   InitTufaniAnimatedPart16197;
   InitTufaniAnimatedPart16198;
   InitTufaniAnimatedPart16199;
+end;
+
+procedure InitTufaniAnimatedGroup405;
+begin
   InitTufaniAnimatedPart16200;
   InitTufaniAnimatedPart16201;
   InitTufaniAnimatedPart16202;
@@ -736602,6 +738222,10 @@ begin
   InitTufaniAnimatedPart16237;
   InitTufaniAnimatedPart16238;
   InitTufaniAnimatedPart16239;
+end;
+
+procedure InitTufaniAnimatedGroup406;
+begin
   InitTufaniAnimatedPart16240;
   InitTufaniAnimatedPart16241;
   InitTufaniAnimatedPart16242;
@@ -736642,6 +738266,10 @@ begin
   InitTufaniAnimatedPart16277;
   InitTufaniAnimatedPart16278;
   InitTufaniAnimatedPart16279;
+end;
+
+procedure InitTufaniAnimatedGroup407;
+begin
   InitTufaniAnimatedPart16280;
   InitTufaniAnimatedPart16281;
   InitTufaniAnimatedPart16282;
@@ -736682,6 +738310,10 @@ begin
   InitTufaniAnimatedPart16317;
   InitTufaniAnimatedPart16318;
   InitTufaniAnimatedPart16319;
+end;
+
+procedure InitTufaniAnimatedGroup408;
+begin
   InitTufaniAnimatedPart16320;
   InitTufaniAnimatedPart16321;
   InitTufaniAnimatedPart16322;
@@ -736722,6 +738354,474 @@ begin
   InitTufaniAnimatedPart16357;
   InitTufaniAnimatedPart16358;
   InitTufaniAnimatedPart16359;
+end;
+
+procedure InitTufaniAnimatedGroup409;
+begin
+  InitTufaniAnimatedGroup0;
+  InitTufaniAnimatedGroup1;
+  InitTufaniAnimatedGroup2;
+  InitTufaniAnimatedGroup3;
+  InitTufaniAnimatedGroup4;
+  InitTufaniAnimatedGroup5;
+  InitTufaniAnimatedGroup6;
+  InitTufaniAnimatedGroup7;
+  InitTufaniAnimatedGroup8;
+  InitTufaniAnimatedGroup9;
+  InitTufaniAnimatedGroup10;
+  InitTufaniAnimatedGroup11;
+  InitTufaniAnimatedGroup12;
+  InitTufaniAnimatedGroup13;
+  InitTufaniAnimatedGroup14;
+  InitTufaniAnimatedGroup15;
+  InitTufaniAnimatedGroup16;
+  InitTufaniAnimatedGroup17;
+  InitTufaniAnimatedGroup18;
+  InitTufaniAnimatedGroup19;
+  InitTufaniAnimatedGroup20;
+  InitTufaniAnimatedGroup21;
+  InitTufaniAnimatedGroup22;
+  InitTufaniAnimatedGroup23;
+  InitTufaniAnimatedGroup24;
+  InitTufaniAnimatedGroup25;
+  InitTufaniAnimatedGroup26;
+  InitTufaniAnimatedGroup27;
+  InitTufaniAnimatedGroup28;
+  InitTufaniAnimatedGroup29;
+  InitTufaniAnimatedGroup30;
+  InitTufaniAnimatedGroup31;
+  InitTufaniAnimatedGroup32;
+  InitTufaniAnimatedGroup33;
+  InitTufaniAnimatedGroup34;
+  InitTufaniAnimatedGroup35;
+  InitTufaniAnimatedGroup36;
+  InitTufaniAnimatedGroup37;
+  InitTufaniAnimatedGroup38;
+  InitTufaniAnimatedGroup39;
+end;
+
+procedure InitTufaniAnimatedGroup410;
+begin
+  InitTufaniAnimatedGroup40;
+  InitTufaniAnimatedGroup41;
+  InitTufaniAnimatedGroup42;
+  InitTufaniAnimatedGroup43;
+  InitTufaniAnimatedGroup44;
+  InitTufaniAnimatedGroup45;
+  InitTufaniAnimatedGroup46;
+  InitTufaniAnimatedGroup47;
+  InitTufaniAnimatedGroup48;
+  InitTufaniAnimatedGroup49;
+  InitTufaniAnimatedGroup50;
+  InitTufaniAnimatedGroup51;
+  InitTufaniAnimatedGroup52;
+  InitTufaniAnimatedGroup53;
+  InitTufaniAnimatedGroup54;
+  InitTufaniAnimatedGroup55;
+  InitTufaniAnimatedGroup56;
+  InitTufaniAnimatedGroup57;
+  InitTufaniAnimatedGroup58;
+  InitTufaniAnimatedGroup59;
+  InitTufaniAnimatedGroup60;
+  InitTufaniAnimatedGroup61;
+  InitTufaniAnimatedGroup62;
+  InitTufaniAnimatedGroup63;
+  InitTufaniAnimatedGroup64;
+  InitTufaniAnimatedGroup65;
+  InitTufaniAnimatedGroup66;
+  InitTufaniAnimatedGroup67;
+  InitTufaniAnimatedGroup68;
+  InitTufaniAnimatedGroup69;
+  InitTufaniAnimatedGroup70;
+  InitTufaniAnimatedGroup71;
+  InitTufaniAnimatedGroup72;
+  InitTufaniAnimatedGroup73;
+  InitTufaniAnimatedGroup74;
+  InitTufaniAnimatedGroup75;
+  InitTufaniAnimatedGroup76;
+  InitTufaniAnimatedGroup77;
+  InitTufaniAnimatedGroup78;
+  InitTufaniAnimatedGroup79;
+end;
+
+procedure InitTufaniAnimatedGroup411;
+begin
+  InitTufaniAnimatedGroup80;
+  InitTufaniAnimatedGroup81;
+  InitTufaniAnimatedGroup82;
+  InitTufaniAnimatedGroup83;
+  InitTufaniAnimatedGroup84;
+  InitTufaniAnimatedGroup85;
+  InitTufaniAnimatedGroup86;
+  InitTufaniAnimatedGroup87;
+  InitTufaniAnimatedGroup88;
+  InitTufaniAnimatedGroup89;
+  InitTufaniAnimatedGroup90;
+  InitTufaniAnimatedGroup91;
+  InitTufaniAnimatedGroup92;
+  InitTufaniAnimatedGroup93;
+  InitTufaniAnimatedGroup94;
+  InitTufaniAnimatedGroup95;
+  InitTufaniAnimatedGroup96;
+  InitTufaniAnimatedGroup97;
+  InitTufaniAnimatedGroup98;
+  InitTufaniAnimatedGroup99;
+  InitTufaniAnimatedGroup100;
+  InitTufaniAnimatedGroup101;
+  InitTufaniAnimatedGroup102;
+  InitTufaniAnimatedGroup103;
+  InitTufaniAnimatedGroup104;
+  InitTufaniAnimatedGroup105;
+  InitTufaniAnimatedGroup106;
+  InitTufaniAnimatedGroup107;
+  InitTufaniAnimatedGroup108;
+  InitTufaniAnimatedGroup109;
+  InitTufaniAnimatedGroup110;
+  InitTufaniAnimatedGroup111;
+  InitTufaniAnimatedGroup112;
+  InitTufaniAnimatedGroup113;
+  InitTufaniAnimatedGroup114;
+  InitTufaniAnimatedGroup115;
+  InitTufaniAnimatedGroup116;
+  InitTufaniAnimatedGroup117;
+  InitTufaniAnimatedGroup118;
+  InitTufaniAnimatedGroup119;
+end;
+
+procedure InitTufaniAnimatedGroup412;
+begin
+  InitTufaniAnimatedGroup120;
+  InitTufaniAnimatedGroup121;
+  InitTufaniAnimatedGroup122;
+  InitTufaniAnimatedGroup123;
+  InitTufaniAnimatedGroup124;
+  InitTufaniAnimatedGroup125;
+  InitTufaniAnimatedGroup126;
+  InitTufaniAnimatedGroup127;
+  InitTufaniAnimatedGroup128;
+  InitTufaniAnimatedGroup129;
+  InitTufaniAnimatedGroup130;
+  InitTufaniAnimatedGroup131;
+  InitTufaniAnimatedGroup132;
+  InitTufaniAnimatedGroup133;
+  InitTufaniAnimatedGroup134;
+  InitTufaniAnimatedGroup135;
+  InitTufaniAnimatedGroup136;
+  InitTufaniAnimatedGroup137;
+  InitTufaniAnimatedGroup138;
+  InitTufaniAnimatedGroup139;
+  InitTufaniAnimatedGroup140;
+  InitTufaniAnimatedGroup141;
+  InitTufaniAnimatedGroup142;
+  InitTufaniAnimatedGroup143;
+  InitTufaniAnimatedGroup144;
+  InitTufaniAnimatedGroup145;
+  InitTufaniAnimatedGroup146;
+  InitTufaniAnimatedGroup147;
+  InitTufaniAnimatedGroup148;
+  InitTufaniAnimatedGroup149;
+  InitTufaniAnimatedGroup150;
+  InitTufaniAnimatedGroup151;
+  InitTufaniAnimatedGroup152;
+  InitTufaniAnimatedGroup153;
+  InitTufaniAnimatedGroup154;
+  InitTufaniAnimatedGroup155;
+  InitTufaniAnimatedGroup156;
+  InitTufaniAnimatedGroup157;
+  InitTufaniAnimatedGroup158;
+  InitTufaniAnimatedGroup159;
+end;
+
+procedure InitTufaniAnimatedGroup413;
+begin
+  InitTufaniAnimatedGroup160;
+  InitTufaniAnimatedGroup161;
+  InitTufaniAnimatedGroup162;
+  InitTufaniAnimatedGroup163;
+  InitTufaniAnimatedGroup164;
+  InitTufaniAnimatedGroup165;
+  InitTufaniAnimatedGroup166;
+  InitTufaniAnimatedGroup167;
+  InitTufaniAnimatedGroup168;
+  InitTufaniAnimatedGroup169;
+  InitTufaniAnimatedGroup170;
+  InitTufaniAnimatedGroup171;
+  InitTufaniAnimatedGroup172;
+  InitTufaniAnimatedGroup173;
+  InitTufaniAnimatedGroup174;
+  InitTufaniAnimatedGroup175;
+  InitTufaniAnimatedGroup176;
+  InitTufaniAnimatedGroup177;
+  InitTufaniAnimatedGroup178;
+  InitTufaniAnimatedGroup179;
+  InitTufaniAnimatedGroup180;
+  InitTufaniAnimatedGroup181;
+  InitTufaniAnimatedGroup182;
+  InitTufaniAnimatedGroup183;
+  InitTufaniAnimatedGroup184;
+  InitTufaniAnimatedGroup185;
+  InitTufaniAnimatedGroup186;
+  InitTufaniAnimatedGroup187;
+  InitTufaniAnimatedGroup188;
+  InitTufaniAnimatedGroup189;
+  InitTufaniAnimatedGroup190;
+  InitTufaniAnimatedGroup191;
+  InitTufaniAnimatedGroup192;
+  InitTufaniAnimatedGroup193;
+  InitTufaniAnimatedGroup194;
+  InitTufaniAnimatedGroup195;
+  InitTufaniAnimatedGroup196;
+  InitTufaniAnimatedGroup197;
+  InitTufaniAnimatedGroup198;
+  InitTufaniAnimatedGroup199;
+end;
+
+procedure InitTufaniAnimatedGroup414;
+begin
+  InitTufaniAnimatedGroup200;
+  InitTufaniAnimatedGroup201;
+  InitTufaniAnimatedGroup202;
+  InitTufaniAnimatedGroup203;
+  InitTufaniAnimatedGroup204;
+  InitTufaniAnimatedGroup205;
+  InitTufaniAnimatedGroup206;
+  InitTufaniAnimatedGroup207;
+  InitTufaniAnimatedGroup208;
+  InitTufaniAnimatedGroup209;
+  InitTufaniAnimatedGroup210;
+  InitTufaniAnimatedGroup211;
+  InitTufaniAnimatedGroup212;
+  InitTufaniAnimatedGroup213;
+  InitTufaniAnimatedGroup214;
+  InitTufaniAnimatedGroup215;
+  InitTufaniAnimatedGroup216;
+  InitTufaniAnimatedGroup217;
+  InitTufaniAnimatedGroup218;
+  InitTufaniAnimatedGroup219;
+  InitTufaniAnimatedGroup220;
+  InitTufaniAnimatedGroup221;
+  InitTufaniAnimatedGroup222;
+  InitTufaniAnimatedGroup223;
+  InitTufaniAnimatedGroup224;
+  InitTufaniAnimatedGroup225;
+  InitTufaniAnimatedGroup226;
+  InitTufaniAnimatedGroup227;
+  InitTufaniAnimatedGroup228;
+  InitTufaniAnimatedGroup229;
+  InitTufaniAnimatedGroup230;
+  InitTufaniAnimatedGroup231;
+  InitTufaniAnimatedGroup232;
+  InitTufaniAnimatedGroup233;
+  InitTufaniAnimatedGroup234;
+  InitTufaniAnimatedGroup235;
+  InitTufaniAnimatedGroup236;
+  InitTufaniAnimatedGroup237;
+  InitTufaniAnimatedGroup238;
+  InitTufaniAnimatedGroup239;
+end;
+
+procedure InitTufaniAnimatedGroup415;
+begin
+  InitTufaniAnimatedGroup240;
+  InitTufaniAnimatedGroup241;
+  InitTufaniAnimatedGroup242;
+  InitTufaniAnimatedGroup243;
+  InitTufaniAnimatedGroup244;
+  InitTufaniAnimatedGroup245;
+  InitTufaniAnimatedGroup246;
+  InitTufaniAnimatedGroup247;
+  InitTufaniAnimatedGroup248;
+  InitTufaniAnimatedGroup249;
+  InitTufaniAnimatedGroup250;
+  InitTufaniAnimatedGroup251;
+  InitTufaniAnimatedGroup252;
+  InitTufaniAnimatedGroup253;
+  InitTufaniAnimatedGroup254;
+  InitTufaniAnimatedGroup255;
+  InitTufaniAnimatedGroup256;
+  InitTufaniAnimatedGroup257;
+  InitTufaniAnimatedGroup258;
+  InitTufaniAnimatedGroup259;
+  InitTufaniAnimatedGroup260;
+  InitTufaniAnimatedGroup261;
+  InitTufaniAnimatedGroup262;
+  InitTufaniAnimatedGroup263;
+  InitTufaniAnimatedGroup264;
+  InitTufaniAnimatedGroup265;
+  InitTufaniAnimatedGroup266;
+  InitTufaniAnimatedGroup267;
+  InitTufaniAnimatedGroup268;
+  InitTufaniAnimatedGroup269;
+  InitTufaniAnimatedGroup270;
+  InitTufaniAnimatedGroup271;
+  InitTufaniAnimatedGroup272;
+  InitTufaniAnimatedGroup273;
+  InitTufaniAnimatedGroup274;
+  InitTufaniAnimatedGroup275;
+  InitTufaniAnimatedGroup276;
+  InitTufaniAnimatedGroup277;
+  InitTufaniAnimatedGroup278;
+  InitTufaniAnimatedGroup279;
+end;
+
+procedure InitTufaniAnimatedGroup416;
+begin
+  InitTufaniAnimatedGroup280;
+  InitTufaniAnimatedGroup281;
+  InitTufaniAnimatedGroup282;
+  InitTufaniAnimatedGroup283;
+  InitTufaniAnimatedGroup284;
+  InitTufaniAnimatedGroup285;
+  InitTufaniAnimatedGroup286;
+  InitTufaniAnimatedGroup287;
+  InitTufaniAnimatedGroup288;
+  InitTufaniAnimatedGroup289;
+  InitTufaniAnimatedGroup290;
+  InitTufaniAnimatedGroup291;
+  InitTufaniAnimatedGroup292;
+  InitTufaniAnimatedGroup293;
+  InitTufaniAnimatedGroup294;
+  InitTufaniAnimatedGroup295;
+  InitTufaniAnimatedGroup296;
+  InitTufaniAnimatedGroup297;
+  InitTufaniAnimatedGroup298;
+  InitTufaniAnimatedGroup299;
+  InitTufaniAnimatedGroup300;
+  InitTufaniAnimatedGroup301;
+  InitTufaniAnimatedGroup302;
+  InitTufaniAnimatedGroup303;
+  InitTufaniAnimatedGroup304;
+  InitTufaniAnimatedGroup305;
+  InitTufaniAnimatedGroup306;
+  InitTufaniAnimatedGroup307;
+  InitTufaniAnimatedGroup308;
+  InitTufaniAnimatedGroup309;
+  InitTufaniAnimatedGroup310;
+  InitTufaniAnimatedGroup311;
+  InitTufaniAnimatedGroup312;
+  InitTufaniAnimatedGroup313;
+  InitTufaniAnimatedGroup314;
+  InitTufaniAnimatedGroup315;
+  InitTufaniAnimatedGroup316;
+  InitTufaniAnimatedGroup317;
+  InitTufaniAnimatedGroup318;
+  InitTufaniAnimatedGroup319;
+end;
+
+procedure InitTufaniAnimatedGroup417;
+begin
+  InitTufaniAnimatedGroup320;
+  InitTufaniAnimatedGroup321;
+  InitTufaniAnimatedGroup322;
+  InitTufaniAnimatedGroup323;
+  InitTufaniAnimatedGroup324;
+  InitTufaniAnimatedGroup325;
+  InitTufaniAnimatedGroup326;
+  InitTufaniAnimatedGroup327;
+  InitTufaniAnimatedGroup328;
+  InitTufaniAnimatedGroup329;
+  InitTufaniAnimatedGroup330;
+  InitTufaniAnimatedGroup331;
+  InitTufaniAnimatedGroup332;
+  InitTufaniAnimatedGroup333;
+  InitTufaniAnimatedGroup334;
+  InitTufaniAnimatedGroup335;
+  InitTufaniAnimatedGroup336;
+  InitTufaniAnimatedGroup337;
+  InitTufaniAnimatedGroup338;
+  InitTufaniAnimatedGroup339;
+  InitTufaniAnimatedGroup340;
+  InitTufaniAnimatedGroup341;
+  InitTufaniAnimatedGroup342;
+  InitTufaniAnimatedGroup343;
+  InitTufaniAnimatedGroup344;
+  InitTufaniAnimatedGroup345;
+  InitTufaniAnimatedGroup346;
+  InitTufaniAnimatedGroup347;
+  InitTufaniAnimatedGroup348;
+  InitTufaniAnimatedGroup349;
+  InitTufaniAnimatedGroup350;
+  InitTufaniAnimatedGroup351;
+  InitTufaniAnimatedGroup352;
+  InitTufaniAnimatedGroup353;
+  InitTufaniAnimatedGroup354;
+  InitTufaniAnimatedGroup355;
+  InitTufaniAnimatedGroup356;
+  InitTufaniAnimatedGroup357;
+  InitTufaniAnimatedGroup358;
+  InitTufaniAnimatedGroup359;
+end;
+
+procedure InitTufaniAnimatedGroup418;
+begin
+  InitTufaniAnimatedGroup360;
+  InitTufaniAnimatedGroup361;
+  InitTufaniAnimatedGroup362;
+  InitTufaniAnimatedGroup363;
+  InitTufaniAnimatedGroup364;
+  InitTufaniAnimatedGroup365;
+  InitTufaniAnimatedGroup366;
+  InitTufaniAnimatedGroup367;
+  InitTufaniAnimatedGroup368;
+  InitTufaniAnimatedGroup369;
+  InitTufaniAnimatedGroup370;
+  InitTufaniAnimatedGroup371;
+  InitTufaniAnimatedGroup372;
+  InitTufaniAnimatedGroup373;
+  InitTufaniAnimatedGroup374;
+  InitTufaniAnimatedGroup375;
+  InitTufaniAnimatedGroup376;
+  InitTufaniAnimatedGroup377;
+  InitTufaniAnimatedGroup378;
+  InitTufaniAnimatedGroup379;
+  InitTufaniAnimatedGroup380;
+  InitTufaniAnimatedGroup381;
+  InitTufaniAnimatedGroup382;
+  InitTufaniAnimatedGroup383;
+  InitTufaniAnimatedGroup384;
+  InitTufaniAnimatedGroup385;
+  InitTufaniAnimatedGroup386;
+  InitTufaniAnimatedGroup387;
+  InitTufaniAnimatedGroup388;
+  InitTufaniAnimatedGroup389;
+  InitTufaniAnimatedGroup390;
+  InitTufaniAnimatedGroup391;
+  InitTufaniAnimatedGroup392;
+  InitTufaniAnimatedGroup393;
+  InitTufaniAnimatedGroup394;
+  InitTufaniAnimatedGroup395;
+  InitTufaniAnimatedGroup396;
+  InitTufaniAnimatedGroup397;
+  InitTufaniAnimatedGroup398;
+  InitTufaniAnimatedGroup399;
+end;
+
+procedure InitTufaniAnimatedGroup419;
+begin
+  InitTufaniAnimatedGroup400;
+  InitTufaniAnimatedGroup401;
+  InitTufaniAnimatedGroup402;
+  InitTufaniAnimatedGroup403;
+  InitTufaniAnimatedGroup404;
+  InitTufaniAnimatedGroup405;
+  InitTufaniAnimatedGroup406;
+  InitTufaniAnimatedGroup407;
+  InitTufaniAnimatedGroup408;
+end;
+
+function CreateTufaniAnimated: TX3DRootNode;
+begin
+  InitTufaniAnimatedGroup409;
+  InitTufaniAnimatedGroup410;
+  InitTufaniAnimatedGroup411;
+  InitTufaniAnimatedGroup412;
+  InitTufaniAnimatedGroup413;
+  InitTufaniAnimatedGroup414;
+  InitTufaniAnimatedGroup415;
+  InitTufaniAnimatedGroup416;
+  InitTufaniAnimatedGroup417;
+  InitTufaniAnimatedGroup418;
+  InitTufaniAnimatedGroup419;
   Result := X3D0;
 end;
 

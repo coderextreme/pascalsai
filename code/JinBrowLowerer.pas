@@ -47975,7 +47975,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinBrowLowerer: TX3DRootNode;
+procedure InitJinBrowLowererGroup0;
 begin
   InitJinBrowLowererPart0;
   InitJinBrowLowererPart1;
@@ -48017,6 +48017,10 @@ begin
   InitJinBrowLowererPart37;
   InitJinBrowLowererPart38;
   InitJinBrowLowererPart39;
+end;
+
+procedure InitJinBrowLowererGroup1;
+begin
   InitJinBrowLowererPart40;
   InitJinBrowLowererPart41;
   InitJinBrowLowererPart42;
@@ -48057,6 +48061,10 @@ begin
   InitJinBrowLowererPart77;
   InitJinBrowLowererPart78;
   InitJinBrowLowererPart79;
+end;
+
+procedure InitJinBrowLowererGroup2;
+begin
   InitJinBrowLowererPart80;
   InitJinBrowLowererPart81;
   InitJinBrowLowererPart82;
@@ -48097,6 +48105,10 @@ begin
   InitJinBrowLowererPart117;
   InitJinBrowLowererPart118;
   InitJinBrowLowererPart119;
+end;
+
+procedure InitJinBrowLowererGroup3;
+begin
   InitJinBrowLowererPart120;
   InitJinBrowLowererPart121;
   InitJinBrowLowererPart122;
@@ -48137,6 +48149,10 @@ begin
   InitJinBrowLowererPart157;
   InitJinBrowLowererPart158;
   InitJinBrowLowererPart159;
+end;
+
+procedure InitJinBrowLowererGroup4;
+begin
   InitJinBrowLowererPart160;
   InitJinBrowLowererPart161;
   InitJinBrowLowererPart162;
@@ -48177,6 +48193,10 @@ begin
   InitJinBrowLowererPart197;
   InitJinBrowLowererPart198;
   InitJinBrowLowererPart199;
+end;
+
+procedure InitJinBrowLowererGroup5;
+begin
   InitJinBrowLowererPart200;
   InitJinBrowLowererPart201;
   InitJinBrowLowererPart202;
@@ -48217,6 +48237,10 @@ begin
   InitJinBrowLowererPart237;
   InitJinBrowLowererPart238;
   InitJinBrowLowererPart239;
+end;
+
+procedure InitJinBrowLowererGroup6;
+begin
   InitJinBrowLowererPart240;
   InitJinBrowLowererPart241;
   InitJinBrowLowererPart242;
@@ -48257,6 +48281,10 @@ begin
   InitJinBrowLowererPart277;
   InitJinBrowLowererPart278;
   InitJinBrowLowererPart279;
+end;
+
+procedure InitJinBrowLowererGroup7;
+begin
   InitJinBrowLowererPart280;
   InitJinBrowLowererPart281;
   InitJinBrowLowererPart282;
@@ -48297,6 +48325,10 @@ begin
   InitJinBrowLowererPart317;
   InitJinBrowLowererPart318;
   InitJinBrowLowererPart319;
+end;
+
+procedure InitJinBrowLowererGroup8;
+begin
   InitJinBrowLowererPart320;
   InitJinBrowLowererPart321;
   InitJinBrowLowererPart322;
@@ -48337,6 +48369,10 @@ begin
   InitJinBrowLowererPart357;
   InitJinBrowLowererPart358;
   InitJinBrowLowererPart359;
+end;
+
+procedure InitJinBrowLowererGroup9;
+begin
   InitJinBrowLowererPart360;
   InitJinBrowLowererPart361;
   InitJinBrowLowererPart362;
@@ -48377,6 +48413,10 @@ begin
   InitJinBrowLowererPart397;
   InitJinBrowLowererPart398;
   InitJinBrowLowererPart399;
+end;
+
+procedure InitJinBrowLowererGroup10;
+begin
   InitJinBrowLowererPart400;
   InitJinBrowLowererPart401;
   InitJinBrowLowererPart402;
@@ -48417,6 +48457,10 @@ begin
   InitJinBrowLowererPart437;
   InitJinBrowLowererPart438;
   InitJinBrowLowererPart439;
+end;
+
+procedure InitJinBrowLowererGroup11;
+begin
   InitJinBrowLowererPart440;
   InitJinBrowLowererPart441;
   InitJinBrowLowererPart442;
@@ -48457,6 +48501,10 @@ begin
   InitJinBrowLowererPart477;
   InitJinBrowLowererPart478;
   InitJinBrowLowererPart479;
+end;
+
+procedure InitJinBrowLowererGroup12;
+begin
   InitJinBrowLowererPart480;
   InitJinBrowLowererPart481;
   InitJinBrowLowererPart482;
@@ -48497,6 +48545,10 @@ begin
   InitJinBrowLowererPart517;
   InitJinBrowLowererPart518;
   InitJinBrowLowererPart519;
+end;
+
+procedure InitJinBrowLowererGroup13;
+begin
   InitJinBrowLowererPart520;
   InitJinBrowLowererPart521;
   InitJinBrowLowererPart522;
@@ -48537,6 +48589,10 @@ begin
   InitJinBrowLowererPart557;
   InitJinBrowLowererPart558;
   InitJinBrowLowererPart559;
+end;
+
+procedure InitJinBrowLowererGroup14;
+begin
   InitJinBrowLowererPart560;
   InitJinBrowLowererPart561;
   InitJinBrowLowererPart562;
@@ -48577,6 +48633,10 @@ begin
   InitJinBrowLowererPart597;
   InitJinBrowLowererPart598;
   InitJinBrowLowererPart599;
+end;
+
+procedure InitJinBrowLowererGroup15;
+begin
   InitJinBrowLowererPart600;
   InitJinBrowLowererPart601;
   InitJinBrowLowererPart602;
@@ -48617,6 +48677,10 @@ begin
   InitJinBrowLowererPart637;
   InitJinBrowLowererPart638;
   InitJinBrowLowererPart639;
+end;
+
+procedure InitJinBrowLowererGroup16;
+begin
   InitJinBrowLowererPart640;
   InitJinBrowLowererPart641;
   InitJinBrowLowererPart642;
@@ -48657,6 +48721,10 @@ begin
   InitJinBrowLowererPart677;
   InitJinBrowLowererPart678;
   InitJinBrowLowererPart679;
+end;
+
+procedure InitJinBrowLowererGroup17;
+begin
   InitJinBrowLowererPart680;
   InitJinBrowLowererPart681;
   InitJinBrowLowererPart682;
@@ -48697,6 +48765,10 @@ begin
   InitJinBrowLowererPart717;
   InitJinBrowLowererPart718;
   InitJinBrowLowererPart719;
+end;
+
+procedure InitJinBrowLowererGroup18;
+begin
   InitJinBrowLowererPart720;
   InitJinBrowLowererPart721;
   InitJinBrowLowererPart722;
@@ -48737,6 +48809,10 @@ begin
   InitJinBrowLowererPart757;
   InitJinBrowLowererPart758;
   InitJinBrowLowererPart759;
+end;
+
+procedure InitJinBrowLowererGroup19;
+begin
   InitJinBrowLowererPart760;
   InitJinBrowLowererPart761;
   InitJinBrowLowererPart762;
@@ -48777,6 +48853,10 @@ begin
   InitJinBrowLowererPart797;
   InitJinBrowLowererPart798;
   InitJinBrowLowererPart799;
+end;
+
+procedure InitJinBrowLowererGroup20;
+begin
   InitJinBrowLowererPart800;
   InitJinBrowLowererPart801;
   InitJinBrowLowererPart802;
@@ -48817,6 +48897,10 @@ begin
   InitJinBrowLowererPart837;
   InitJinBrowLowererPart838;
   InitJinBrowLowererPart839;
+end;
+
+procedure InitJinBrowLowererGroup21;
+begin
   InitJinBrowLowererPart840;
   InitJinBrowLowererPart841;
   InitJinBrowLowererPart842;
@@ -48857,6 +48941,10 @@ begin
   InitJinBrowLowererPart877;
   InitJinBrowLowererPart878;
   InitJinBrowLowererPart879;
+end;
+
+procedure InitJinBrowLowererGroup22;
+begin
   InitJinBrowLowererPart880;
   InitJinBrowLowererPart881;
   InitJinBrowLowererPart882;
@@ -48897,6 +48985,10 @@ begin
   InitJinBrowLowererPart917;
   InitJinBrowLowererPart918;
   InitJinBrowLowererPart919;
+end;
+
+procedure InitJinBrowLowererGroup23;
+begin
   InitJinBrowLowererPart920;
   InitJinBrowLowererPart921;
   InitJinBrowLowererPart922;
@@ -48937,6 +49029,10 @@ begin
   InitJinBrowLowererPart957;
   InitJinBrowLowererPart958;
   InitJinBrowLowererPart959;
+end;
+
+procedure InitJinBrowLowererGroup24;
+begin
   InitJinBrowLowererPart960;
   InitJinBrowLowererPart961;
   InitJinBrowLowererPart962;
@@ -48977,6 +49073,10 @@ begin
   InitJinBrowLowererPart997;
   InitJinBrowLowererPart998;
   InitJinBrowLowererPart999;
+end;
+
+procedure InitJinBrowLowererGroup25;
+begin
   InitJinBrowLowererPart1000;
   InitJinBrowLowererPart1001;
   InitJinBrowLowererPart1002;
@@ -49017,6 +49117,10 @@ begin
   InitJinBrowLowererPart1037;
   InitJinBrowLowererPart1038;
   InitJinBrowLowererPart1039;
+end;
+
+procedure InitJinBrowLowererGroup26;
+begin
   InitJinBrowLowererPart1040;
   InitJinBrowLowererPart1041;
   InitJinBrowLowererPart1042;
@@ -49057,9 +49161,45 @@ begin
   InitJinBrowLowererPart1077;
   InitJinBrowLowererPart1078;
   InitJinBrowLowererPart1079;
+end;
+
+procedure InitJinBrowLowererGroup27;
+begin
   InitJinBrowLowererPart1080;
   InitJinBrowLowererPart1081;
   InitJinBrowLowererPart1082;
+end;
+
+function CreateJinBrowLowerer: TX3DRootNode;
+begin
+  InitJinBrowLowererGroup0;
+  InitJinBrowLowererGroup1;
+  InitJinBrowLowererGroup2;
+  InitJinBrowLowererGroup3;
+  InitJinBrowLowererGroup4;
+  InitJinBrowLowererGroup5;
+  InitJinBrowLowererGroup6;
+  InitJinBrowLowererGroup7;
+  InitJinBrowLowererGroup8;
+  InitJinBrowLowererGroup9;
+  InitJinBrowLowererGroup10;
+  InitJinBrowLowererGroup11;
+  InitJinBrowLowererGroup12;
+  InitJinBrowLowererGroup13;
+  InitJinBrowLowererGroup14;
+  InitJinBrowLowererGroup15;
+  InitJinBrowLowererGroup16;
+  InitJinBrowLowererGroup17;
+  InitJinBrowLowererGroup18;
+  InitJinBrowLowererGroup19;
+  InitJinBrowLowererGroup20;
+  InitJinBrowLowererGroup21;
+  InitJinBrowLowererGroup22;
+  InitJinBrowLowererGroup23;
+  InitJinBrowLowererGroup24;
+  InitJinBrowLowererGroup25;
+  InitJinBrowLowererGroup26;
+  InitJinBrowLowererGroup27;
   Result := X3D0;
 end;
 

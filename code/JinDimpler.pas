@@ -47981,7 +47981,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinDimpler: TX3DRootNode;
+procedure InitJinDimplerGroup0;
 begin
   InitJinDimplerPart0;
   InitJinDimplerPart1;
@@ -48023,6 +48023,10 @@ begin
   InitJinDimplerPart37;
   InitJinDimplerPart38;
   InitJinDimplerPart39;
+end;
+
+procedure InitJinDimplerGroup1;
+begin
   InitJinDimplerPart40;
   InitJinDimplerPart41;
   InitJinDimplerPart42;
@@ -48063,6 +48067,10 @@ begin
   InitJinDimplerPart77;
   InitJinDimplerPart78;
   InitJinDimplerPart79;
+end;
+
+procedure InitJinDimplerGroup2;
+begin
   InitJinDimplerPart80;
   InitJinDimplerPart81;
   InitJinDimplerPart82;
@@ -48103,6 +48111,10 @@ begin
   InitJinDimplerPart117;
   InitJinDimplerPart118;
   InitJinDimplerPart119;
+end;
+
+procedure InitJinDimplerGroup3;
+begin
   InitJinDimplerPart120;
   InitJinDimplerPart121;
   InitJinDimplerPart122;
@@ -48143,6 +48155,10 @@ begin
   InitJinDimplerPart157;
   InitJinDimplerPart158;
   InitJinDimplerPart159;
+end;
+
+procedure InitJinDimplerGroup4;
+begin
   InitJinDimplerPart160;
   InitJinDimplerPart161;
   InitJinDimplerPart162;
@@ -48183,6 +48199,10 @@ begin
   InitJinDimplerPart197;
   InitJinDimplerPart198;
   InitJinDimplerPart199;
+end;
+
+procedure InitJinDimplerGroup5;
+begin
   InitJinDimplerPart200;
   InitJinDimplerPart201;
   InitJinDimplerPart202;
@@ -48223,6 +48243,10 @@ begin
   InitJinDimplerPart237;
   InitJinDimplerPart238;
   InitJinDimplerPart239;
+end;
+
+procedure InitJinDimplerGroup6;
+begin
   InitJinDimplerPart240;
   InitJinDimplerPart241;
   InitJinDimplerPart242;
@@ -48263,6 +48287,10 @@ begin
   InitJinDimplerPart277;
   InitJinDimplerPart278;
   InitJinDimplerPart279;
+end;
+
+procedure InitJinDimplerGroup7;
+begin
   InitJinDimplerPart280;
   InitJinDimplerPart281;
   InitJinDimplerPart282;
@@ -48303,6 +48331,10 @@ begin
   InitJinDimplerPart317;
   InitJinDimplerPart318;
   InitJinDimplerPart319;
+end;
+
+procedure InitJinDimplerGroup8;
+begin
   InitJinDimplerPart320;
   InitJinDimplerPart321;
   InitJinDimplerPart322;
@@ -48343,6 +48375,10 @@ begin
   InitJinDimplerPart357;
   InitJinDimplerPart358;
   InitJinDimplerPart359;
+end;
+
+procedure InitJinDimplerGroup9;
+begin
   InitJinDimplerPart360;
   InitJinDimplerPart361;
   InitJinDimplerPart362;
@@ -48383,6 +48419,10 @@ begin
   InitJinDimplerPart397;
   InitJinDimplerPart398;
   InitJinDimplerPart399;
+end;
+
+procedure InitJinDimplerGroup10;
+begin
   InitJinDimplerPart400;
   InitJinDimplerPart401;
   InitJinDimplerPart402;
@@ -48423,6 +48463,10 @@ begin
   InitJinDimplerPart437;
   InitJinDimplerPart438;
   InitJinDimplerPart439;
+end;
+
+procedure InitJinDimplerGroup11;
+begin
   InitJinDimplerPart440;
   InitJinDimplerPart441;
   InitJinDimplerPart442;
@@ -48463,6 +48507,10 @@ begin
   InitJinDimplerPart477;
   InitJinDimplerPart478;
   InitJinDimplerPart479;
+end;
+
+procedure InitJinDimplerGroup12;
+begin
   InitJinDimplerPart480;
   InitJinDimplerPart481;
   InitJinDimplerPart482;
@@ -48503,6 +48551,10 @@ begin
   InitJinDimplerPart517;
   InitJinDimplerPart518;
   InitJinDimplerPart519;
+end;
+
+procedure InitJinDimplerGroup13;
+begin
   InitJinDimplerPart520;
   InitJinDimplerPart521;
   InitJinDimplerPart522;
@@ -48543,6 +48595,10 @@ begin
   InitJinDimplerPart557;
   InitJinDimplerPart558;
   InitJinDimplerPart559;
+end;
+
+procedure InitJinDimplerGroup14;
+begin
   InitJinDimplerPart560;
   InitJinDimplerPart561;
   InitJinDimplerPart562;
@@ -48583,6 +48639,10 @@ begin
   InitJinDimplerPart597;
   InitJinDimplerPart598;
   InitJinDimplerPart599;
+end;
+
+procedure InitJinDimplerGroup15;
+begin
   InitJinDimplerPart600;
   InitJinDimplerPart601;
   InitJinDimplerPart602;
@@ -48623,6 +48683,10 @@ begin
   InitJinDimplerPart637;
   InitJinDimplerPart638;
   InitJinDimplerPart639;
+end;
+
+procedure InitJinDimplerGroup16;
+begin
   InitJinDimplerPart640;
   InitJinDimplerPart641;
   InitJinDimplerPart642;
@@ -48663,6 +48727,10 @@ begin
   InitJinDimplerPart677;
   InitJinDimplerPart678;
   InitJinDimplerPart679;
+end;
+
+procedure InitJinDimplerGroup17;
+begin
   InitJinDimplerPart680;
   InitJinDimplerPart681;
   InitJinDimplerPart682;
@@ -48703,6 +48771,10 @@ begin
   InitJinDimplerPart717;
   InitJinDimplerPart718;
   InitJinDimplerPart719;
+end;
+
+procedure InitJinDimplerGroup18;
+begin
   InitJinDimplerPart720;
   InitJinDimplerPart721;
   InitJinDimplerPart722;
@@ -48743,6 +48815,10 @@ begin
   InitJinDimplerPart757;
   InitJinDimplerPart758;
   InitJinDimplerPart759;
+end;
+
+procedure InitJinDimplerGroup19;
+begin
   InitJinDimplerPart760;
   InitJinDimplerPart761;
   InitJinDimplerPart762;
@@ -48783,6 +48859,10 @@ begin
   InitJinDimplerPart797;
   InitJinDimplerPart798;
   InitJinDimplerPart799;
+end;
+
+procedure InitJinDimplerGroup20;
+begin
   InitJinDimplerPart800;
   InitJinDimplerPart801;
   InitJinDimplerPart802;
@@ -48823,6 +48903,10 @@ begin
   InitJinDimplerPart837;
   InitJinDimplerPart838;
   InitJinDimplerPart839;
+end;
+
+procedure InitJinDimplerGroup21;
+begin
   InitJinDimplerPart840;
   InitJinDimplerPart841;
   InitJinDimplerPart842;
@@ -48863,6 +48947,10 @@ begin
   InitJinDimplerPart877;
   InitJinDimplerPart878;
   InitJinDimplerPart879;
+end;
+
+procedure InitJinDimplerGroup22;
+begin
   InitJinDimplerPart880;
   InitJinDimplerPart881;
   InitJinDimplerPart882;
@@ -48903,6 +48991,10 @@ begin
   InitJinDimplerPart917;
   InitJinDimplerPart918;
   InitJinDimplerPart919;
+end;
+
+procedure InitJinDimplerGroup23;
+begin
   InitJinDimplerPart920;
   InitJinDimplerPart921;
   InitJinDimplerPart922;
@@ -48943,6 +49035,10 @@ begin
   InitJinDimplerPart957;
   InitJinDimplerPart958;
   InitJinDimplerPart959;
+end;
+
+procedure InitJinDimplerGroup24;
+begin
   InitJinDimplerPart960;
   InitJinDimplerPart961;
   InitJinDimplerPart962;
@@ -48983,6 +49079,10 @@ begin
   InitJinDimplerPart997;
   InitJinDimplerPart998;
   InitJinDimplerPart999;
+end;
+
+procedure InitJinDimplerGroup25;
+begin
   InitJinDimplerPart1000;
   InitJinDimplerPart1001;
   InitJinDimplerPart1002;
@@ -49023,6 +49123,10 @@ begin
   InitJinDimplerPart1037;
   InitJinDimplerPart1038;
   InitJinDimplerPart1039;
+end;
+
+procedure InitJinDimplerGroup26;
+begin
   InitJinDimplerPart1040;
   InitJinDimplerPart1041;
   InitJinDimplerPart1042;
@@ -49063,9 +49167,45 @@ begin
   InitJinDimplerPart1077;
   InitJinDimplerPart1078;
   InitJinDimplerPart1079;
+end;
+
+procedure InitJinDimplerGroup27;
+begin
   InitJinDimplerPart1080;
   InitJinDimplerPart1081;
   InitJinDimplerPart1082;
+end;
+
+function CreateJinDimpler: TX3DRootNode;
+begin
+  InitJinDimplerGroup0;
+  InitJinDimplerGroup1;
+  InitJinDimplerGroup2;
+  InitJinDimplerGroup3;
+  InitJinDimplerGroup4;
+  InitJinDimplerGroup5;
+  InitJinDimplerGroup6;
+  InitJinDimplerGroup7;
+  InitJinDimplerGroup8;
+  InitJinDimplerGroup9;
+  InitJinDimplerGroup10;
+  InitJinDimplerGroup11;
+  InitJinDimplerGroup12;
+  InitJinDimplerGroup13;
+  InitJinDimplerGroup14;
+  InitJinDimplerGroup15;
+  InitJinDimplerGroup16;
+  InitJinDimplerGroup17;
+  InitJinDimplerGroup18;
+  InitJinDimplerGroup19;
+  InitJinDimplerGroup20;
+  InitJinDimplerGroup21;
+  InitJinDimplerGroup22;
+  InitJinDimplerGroup23;
+  InitJinDimplerGroup24;
+  InitJinDimplerGroup25;
+  InitJinDimplerGroup26;
+  InitJinDimplerGroup27;
   Result := X3D0;
 end;
 

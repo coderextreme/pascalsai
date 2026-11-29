@@ -47963,7 +47963,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinLipsPart: TX3DRootNode;
+procedure InitJinLipsPartGroup0;
 begin
   InitJinLipsPartPart0;
   InitJinLipsPartPart1;
@@ -48005,6 +48005,10 @@ begin
   InitJinLipsPartPart37;
   InitJinLipsPartPart38;
   InitJinLipsPartPart39;
+end;
+
+procedure InitJinLipsPartGroup1;
+begin
   InitJinLipsPartPart40;
   InitJinLipsPartPart41;
   InitJinLipsPartPart42;
@@ -48045,6 +48049,10 @@ begin
   InitJinLipsPartPart77;
   InitJinLipsPartPart78;
   InitJinLipsPartPart79;
+end;
+
+procedure InitJinLipsPartGroup2;
+begin
   InitJinLipsPartPart80;
   InitJinLipsPartPart81;
   InitJinLipsPartPart82;
@@ -48085,6 +48093,10 @@ begin
   InitJinLipsPartPart117;
   InitJinLipsPartPart118;
   InitJinLipsPartPart119;
+end;
+
+procedure InitJinLipsPartGroup3;
+begin
   InitJinLipsPartPart120;
   InitJinLipsPartPart121;
   InitJinLipsPartPart122;
@@ -48125,6 +48137,10 @@ begin
   InitJinLipsPartPart157;
   InitJinLipsPartPart158;
   InitJinLipsPartPart159;
+end;
+
+procedure InitJinLipsPartGroup4;
+begin
   InitJinLipsPartPart160;
   InitJinLipsPartPart161;
   InitJinLipsPartPart162;
@@ -48165,6 +48181,10 @@ begin
   InitJinLipsPartPart197;
   InitJinLipsPartPart198;
   InitJinLipsPartPart199;
+end;
+
+procedure InitJinLipsPartGroup5;
+begin
   InitJinLipsPartPart200;
   InitJinLipsPartPart201;
   InitJinLipsPartPart202;
@@ -48205,6 +48225,10 @@ begin
   InitJinLipsPartPart237;
   InitJinLipsPartPart238;
   InitJinLipsPartPart239;
+end;
+
+procedure InitJinLipsPartGroup6;
+begin
   InitJinLipsPartPart240;
   InitJinLipsPartPart241;
   InitJinLipsPartPart242;
@@ -48245,6 +48269,10 @@ begin
   InitJinLipsPartPart277;
   InitJinLipsPartPart278;
   InitJinLipsPartPart279;
+end;
+
+procedure InitJinLipsPartGroup7;
+begin
   InitJinLipsPartPart280;
   InitJinLipsPartPart281;
   InitJinLipsPartPart282;
@@ -48285,6 +48313,10 @@ begin
   InitJinLipsPartPart317;
   InitJinLipsPartPart318;
   InitJinLipsPartPart319;
+end;
+
+procedure InitJinLipsPartGroup8;
+begin
   InitJinLipsPartPart320;
   InitJinLipsPartPart321;
   InitJinLipsPartPart322;
@@ -48325,6 +48357,10 @@ begin
   InitJinLipsPartPart357;
   InitJinLipsPartPart358;
   InitJinLipsPartPart359;
+end;
+
+procedure InitJinLipsPartGroup9;
+begin
   InitJinLipsPartPart360;
   InitJinLipsPartPart361;
   InitJinLipsPartPart362;
@@ -48365,6 +48401,10 @@ begin
   InitJinLipsPartPart397;
   InitJinLipsPartPart398;
   InitJinLipsPartPart399;
+end;
+
+procedure InitJinLipsPartGroup10;
+begin
   InitJinLipsPartPart400;
   InitJinLipsPartPart401;
   InitJinLipsPartPart402;
@@ -48405,6 +48445,10 @@ begin
   InitJinLipsPartPart437;
   InitJinLipsPartPart438;
   InitJinLipsPartPart439;
+end;
+
+procedure InitJinLipsPartGroup11;
+begin
   InitJinLipsPartPart440;
   InitJinLipsPartPart441;
   InitJinLipsPartPart442;
@@ -48445,6 +48489,10 @@ begin
   InitJinLipsPartPart477;
   InitJinLipsPartPart478;
   InitJinLipsPartPart479;
+end;
+
+procedure InitJinLipsPartGroup12;
+begin
   InitJinLipsPartPart480;
   InitJinLipsPartPart481;
   InitJinLipsPartPart482;
@@ -48485,6 +48533,10 @@ begin
   InitJinLipsPartPart517;
   InitJinLipsPartPart518;
   InitJinLipsPartPart519;
+end;
+
+procedure InitJinLipsPartGroup13;
+begin
   InitJinLipsPartPart520;
   InitJinLipsPartPart521;
   InitJinLipsPartPart522;
@@ -48525,6 +48577,10 @@ begin
   InitJinLipsPartPart557;
   InitJinLipsPartPart558;
   InitJinLipsPartPart559;
+end;
+
+procedure InitJinLipsPartGroup14;
+begin
   InitJinLipsPartPart560;
   InitJinLipsPartPart561;
   InitJinLipsPartPart562;
@@ -48565,6 +48621,10 @@ begin
   InitJinLipsPartPart597;
   InitJinLipsPartPart598;
   InitJinLipsPartPart599;
+end;
+
+procedure InitJinLipsPartGroup15;
+begin
   InitJinLipsPartPart600;
   InitJinLipsPartPart601;
   InitJinLipsPartPart602;
@@ -48605,6 +48665,10 @@ begin
   InitJinLipsPartPart637;
   InitJinLipsPartPart638;
   InitJinLipsPartPart639;
+end;
+
+procedure InitJinLipsPartGroup16;
+begin
   InitJinLipsPartPart640;
   InitJinLipsPartPart641;
   InitJinLipsPartPart642;
@@ -48645,6 +48709,10 @@ begin
   InitJinLipsPartPart677;
   InitJinLipsPartPart678;
   InitJinLipsPartPart679;
+end;
+
+procedure InitJinLipsPartGroup17;
+begin
   InitJinLipsPartPart680;
   InitJinLipsPartPart681;
   InitJinLipsPartPart682;
@@ -48685,6 +48753,10 @@ begin
   InitJinLipsPartPart717;
   InitJinLipsPartPart718;
   InitJinLipsPartPart719;
+end;
+
+procedure InitJinLipsPartGroup18;
+begin
   InitJinLipsPartPart720;
   InitJinLipsPartPart721;
   InitJinLipsPartPart722;
@@ -48725,6 +48797,10 @@ begin
   InitJinLipsPartPart757;
   InitJinLipsPartPart758;
   InitJinLipsPartPart759;
+end;
+
+procedure InitJinLipsPartGroup19;
+begin
   InitJinLipsPartPart760;
   InitJinLipsPartPart761;
   InitJinLipsPartPart762;
@@ -48765,6 +48841,10 @@ begin
   InitJinLipsPartPart797;
   InitJinLipsPartPart798;
   InitJinLipsPartPart799;
+end;
+
+procedure InitJinLipsPartGroup20;
+begin
   InitJinLipsPartPart800;
   InitJinLipsPartPart801;
   InitJinLipsPartPart802;
@@ -48805,6 +48885,10 @@ begin
   InitJinLipsPartPart837;
   InitJinLipsPartPart838;
   InitJinLipsPartPart839;
+end;
+
+procedure InitJinLipsPartGroup21;
+begin
   InitJinLipsPartPart840;
   InitJinLipsPartPart841;
   InitJinLipsPartPart842;
@@ -48845,6 +48929,10 @@ begin
   InitJinLipsPartPart877;
   InitJinLipsPartPart878;
   InitJinLipsPartPart879;
+end;
+
+procedure InitJinLipsPartGroup22;
+begin
   InitJinLipsPartPart880;
   InitJinLipsPartPart881;
   InitJinLipsPartPart882;
@@ -48885,6 +48973,10 @@ begin
   InitJinLipsPartPart917;
   InitJinLipsPartPart918;
   InitJinLipsPartPart919;
+end;
+
+procedure InitJinLipsPartGroup23;
+begin
   InitJinLipsPartPart920;
   InitJinLipsPartPart921;
   InitJinLipsPartPart922;
@@ -48925,6 +49017,10 @@ begin
   InitJinLipsPartPart957;
   InitJinLipsPartPart958;
   InitJinLipsPartPart959;
+end;
+
+procedure InitJinLipsPartGroup24;
+begin
   InitJinLipsPartPart960;
   InitJinLipsPartPart961;
   InitJinLipsPartPart962;
@@ -48965,6 +49061,10 @@ begin
   InitJinLipsPartPart997;
   InitJinLipsPartPart998;
   InitJinLipsPartPart999;
+end;
+
+procedure InitJinLipsPartGroup25;
+begin
   InitJinLipsPartPart1000;
   InitJinLipsPartPart1001;
   InitJinLipsPartPart1002;
@@ -49005,6 +49105,10 @@ begin
   InitJinLipsPartPart1037;
   InitJinLipsPartPart1038;
   InitJinLipsPartPart1039;
+end;
+
+procedure InitJinLipsPartGroup26;
+begin
   InitJinLipsPartPart1040;
   InitJinLipsPartPart1041;
   InitJinLipsPartPart1042;
@@ -49045,9 +49149,45 @@ begin
   InitJinLipsPartPart1077;
   InitJinLipsPartPart1078;
   InitJinLipsPartPart1079;
+end;
+
+procedure InitJinLipsPartGroup27;
+begin
   InitJinLipsPartPart1080;
   InitJinLipsPartPart1081;
   InitJinLipsPartPart1082;
+end;
+
+function CreateJinLipsPart: TX3DRootNode;
+begin
+  InitJinLipsPartGroup0;
+  InitJinLipsPartGroup1;
+  InitJinLipsPartGroup2;
+  InitJinLipsPartGroup3;
+  InitJinLipsPartGroup4;
+  InitJinLipsPartGroup5;
+  InitJinLipsPartGroup6;
+  InitJinLipsPartGroup7;
+  InitJinLipsPartGroup8;
+  InitJinLipsPartGroup9;
+  InitJinLipsPartGroup10;
+  InitJinLipsPartGroup11;
+  InitJinLipsPartGroup12;
+  InitJinLipsPartGroup13;
+  InitJinLipsPartGroup14;
+  InitJinLipsPartGroup15;
+  InitJinLipsPartGroup16;
+  InitJinLipsPartGroup17;
+  InitJinLipsPartGroup18;
+  InitJinLipsPartGroup19;
+  InitJinLipsPartGroup20;
+  InitJinLipsPartGroup21;
+  InitJinLipsPartGroup22;
+  InitJinLipsPartGroup23;
+  InitJinLipsPartGroup24;
+  InitJinLipsPartGroup25;
+  InitJinLipsPartGroup26;
+  InitJinLipsPartGroup27;
   Result := X3D0;
 end;
 

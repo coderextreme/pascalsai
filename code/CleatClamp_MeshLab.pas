@@ -14454,7 +14454,7 @@ begin
 X3D0.AddChildren([Group6]);
 end;
 
-function CreateCleatClamp_MeshLab: TX3DRootNode;
+procedure InitCleatClamp_MeshLabGroup0;
 begin
   InitCleatClamp_MeshLabPart0;
   InitCleatClamp_MeshLabPart1;
@@ -14496,6 +14496,10 @@ begin
   InitCleatClamp_MeshLabPart37;
   InitCleatClamp_MeshLabPart38;
   InitCleatClamp_MeshLabPart39;
+end;
+
+procedure InitCleatClamp_MeshLabGroup1;
+begin
   InitCleatClamp_MeshLabPart40;
   InitCleatClamp_MeshLabPart41;
   InitCleatClamp_MeshLabPart42;
@@ -14536,6 +14540,10 @@ begin
   InitCleatClamp_MeshLabPart77;
   InitCleatClamp_MeshLabPart78;
   InitCleatClamp_MeshLabPart79;
+end;
+
+procedure InitCleatClamp_MeshLabGroup2;
+begin
   InitCleatClamp_MeshLabPart80;
   InitCleatClamp_MeshLabPart81;
   InitCleatClamp_MeshLabPart82;
@@ -14576,6 +14584,10 @@ begin
   InitCleatClamp_MeshLabPart117;
   InitCleatClamp_MeshLabPart118;
   InitCleatClamp_MeshLabPart119;
+end;
+
+procedure InitCleatClamp_MeshLabGroup3;
+begin
   InitCleatClamp_MeshLabPart120;
   InitCleatClamp_MeshLabPart121;
   InitCleatClamp_MeshLabPart122;
@@ -14616,6 +14628,10 @@ begin
   InitCleatClamp_MeshLabPart157;
   InitCleatClamp_MeshLabPart158;
   InitCleatClamp_MeshLabPart159;
+end;
+
+procedure InitCleatClamp_MeshLabGroup4;
+begin
   InitCleatClamp_MeshLabPart160;
   InitCleatClamp_MeshLabPart161;
   InitCleatClamp_MeshLabPart162;
@@ -14656,6 +14672,10 @@ begin
   InitCleatClamp_MeshLabPart197;
   InitCleatClamp_MeshLabPart198;
   InitCleatClamp_MeshLabPart199;
+end;
+
+procedure InitCleatClamp_MeshLabGroup5;
+begin
   InitCleatClamp_MeshLabPart200;
   InitCleatClamp_MeshLabPart201;
   InitCleatClamp_MeshLabPart202;
@@ -14696,6 +14716,10 @@ begin
   InitCleatClamp_MeshLabPart237;
   InitCleatClamp_MeshLabPart238;
   InitCleatClamp_MeshLabPart239;
+end;
+
+procedure InitCleatClamp_MeshLabGroup6;
+begin
   InitCleatClamp_MeshLabPart240;
   InitCleatClamp_MeshLabPart241;
   InitCleatClamp_MeshLabPart242;
@@ -14736,6 +14760,10 @@ begin
   InitCleatClamp_MeshLabPart277;
   InitCleatClamp_MeshLabPart278;
   InitCleatClamp_MeshLabPart279;
+end;
+
+procedure InitCleatClamp_MeshLabGroup7;
+begin
   InitCleatClamp_MeshLabPart280;
   InitCleatClamp_MeshLabPart281;
   InitCleatClamp_MeshLabPart282;
@@ -14776,6 +14804,10 @@ begin
   InitCleatClamp_MeshLabPart317;
   InitCleatClamp_MeshLabPart318;
   InitCleatClamp_MeshLabPart319;
+end;
+
+procedure InitCleatClamp_MeshLabGroup8;
+begin
   InitCleatClamp_MeshLabPart320;
   InitCleatClamp_MeshLabPart321;
   InitCleatClamp_MeshLabPart322;
@@ -14785,6 +14817,19 @@ begin
   InitCleatClamp_MeshLabPart326;
   InitCleatClamp_MeshLabPart327;
   InitCleatClamp_MeshLabPart328;
+end;
+
+function CreateCleatClamp_MeshLab: TX3DRootNode;
+begin
+  InitCleatClamp_MeshLabGroup0;
+  InitCleatClamp_MeshLabGroup1;
+  InitCleatClamp_MeshLabGroup2;
+  InitCleatClamp_MeshLabGroup3;
+  InitCleatClamp_MeshLabGroup4;
+  InitCleatClamp_MeshLabGroup5;
+  InitCleatClamp_MeshLabGroup6;
+  InitCleatClamp_MeshLabGroup7;
+  InitCleatClamp_MeshLabGroup8;
   Result := X3D0;
 end;
 

@@ -23609,7 +23609,7 @@ Group26.FdChildren.Add(Transform31);
 X3D0.AddChildren([Group26]);
 end;
 
-function CreateCatByMuru: TX3DRootNode;
+procedure InitCatByMuruGroup0;
 begin
   InitCatByMuruPart0;
   InitCatByMuruPart1;
@@ -23651,6 +23651,10 @@ begin
   InitCatByMuruPart37;
   InitCatByMuruPart38;
   InitCatByMuruPart39;
+end;
+
+procedure InitCatByMuruGroup1;
+begin
   InitCatByMuruPart40;
   InitCatByMuruPart41;
   InitCatByMuruPart42;
@@ -23691,6 +23695,10 @@ begin
   InitCatByMuruPart77;
   InitCatByMuruPart78;
   InitCatByMuruPart79;
+end;
+
+procedure InitCatByMuruGroup2;
+begin
   InitCatByMuruPart80;
   InitCatByMuruPart81;
   InitCatByMuruPart82;
@@ -23731,6 +23739,10 @@ begin
   InitCatByMuruPart117;
   InitCatByMuruPart118;
   InitCatByMuruPart119;
+end;
+
+procedure InitCatByMuruGroup3;
+begin
   InitCatByMuruPart120;
   InitCatByMuruPart121;
   InitCatByMuruPart122;
@@ -23771,6 +23783,10 @@ begin
   InitCatByMuruPart157;
   InitCatByMuruPart158;
   InitCatByMuruPart159;
+end;
+
+procedure InitCatByMuruGroup4;
+begin
   InitCatByMuruPart160;
   InitCatByMuruPart161;
   InitCatByMuruPart162;
@@ -23811,6 +23827,10 @@ begin
   InitCatByMuruPart197;
   InitCatByMuruPart198;
   InitCatByMuruPart199;
+end;
+
+procedure InitCatByMuruGroup5;
+begin
   InitCatByMuruPart200;
   InitCatByMuruPart201;
   InitCatByMuruPart202;
@@ -23851,6 +23871,10 @@ begin
   InitCatByMuruPart237;
   InitCatByMuruPart238;
   InitCatByMuruPart239;
+end;
+
+procedure InitCatByMuruGroup6;
+begin
   InitCatByMuruPart240;
   InitCatByMuruPart241;
   InitCatByMuruPart242;
@@ -23891,6 +23915,10 @@ begin
   InitCatByMuruPart277;
   InitCatByMuruPart278;
   InitCatByMuruPart279;
+end;
+
+procedure InitCatByMuruGroup7;
+begin
   InitCatByMuruPart280;
   InitCatByMuruPart281;
   InitCatByMuruPart282;
@@ -23931,6 +23959,10 @@ begin
   InitCatByMuruPart317;
   InitCatByMuruPart318;
   InitCatByMuruPart319;
+end;
+
+procedure InitCatByMuruGroup8;
+begin
   InitCatByMuruPart320;
   InitCatByMuruPart321;
   InitCatByMuruPart322;
@@ -23971,6 +24003,10 @@ begin
   InitCatByMuruPart357;
   InitCatByMuruPart358;
   InitCatByMuruPart359;
+end;
+
+procedure InitCatByMuruGroup9;
+begin
   InitCatByMuruPart360;
   InitCatByMuruPart361;
   InitCatByMuruPart362;
@@ -24011,6 +24047,10 @@ begin
   InitCatByMuruPart397;
   InitCatByMuruPart398;
   InitCatByMuruPart399;
+end;
+
+procedure InitCatByMuruGroup10;
+begin
   InitCatByMuruPart400;
   InitCatByMuruPart401;
   InitCatByMuruPart402;
@@ -24051,6 +24091,10 @@ begin
   InitCatByMuruPart437;
   InitCatByMuruPart438;
   InitCatByMuruPart439;
+end;
+
+procedure InitCatByMuruGroup11;
+begin
   InitCatByMuruPart440;
   InitCatByMuruPart441;
   InitCatByMuruPart442;
@@ -24091,6 +24135,10 @@ begin
   InitCatByMuruPart477;
   InitCatByMuruPart478;
   InitCatByMuruPart479;
+end;
+
+procedure InitCatByMuruGroup12;
+begin
   InitCatByMuruPart480;
   InitCatByMuruPart481;
   InitCatByMuruPart482;
@@ -24131,12 +24179,34 @@ begin
   InitCatByMuruPart517;
   InitCatByMuruPart518;
   InitCatByMuruPart519;
+end;
+
+procedure InitCatByMuruGroup13;
+begin
   InitCatByMuruPart520;
   InitCatByMuruPart521;
   InitCatByMuruPart522;
   InitCatByMuruPart523;
   InitCatByMuruPart524;
   InitCatByMuruPart525;
+end;
+
+function CreateCatByMuru: TX3DRootNode;
+begin
+  InitCatByMuruGroup0;
+  InitCatByMuruGroup1;
+  InitCatByMuruGroup2;
+  InitCatByMuruGroup3;
+  InitCatByMuruGroup4;
+  InitCatByMuruGroup5;
+  InitCatByMuruGroup6;
+  InitCatByMuruGroup7;
+  InitCatByMuruGroup8;
+  InitCatByMuruGroup9;
+  InitCatByMuruGroup10;
+  InitCatByMuruGroup11;
+  InitCatByMuruGroup12;
+  InitCatByMuruGroup13;
   Result := X3D0;
 end;
 

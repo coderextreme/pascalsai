@@ -19829,7 +19829,7 @@ X3D0.ExportNode(HAnimHumanoid25, 'KoreanCharacter12Sun');
 X3D0.AddChildren([Group21]);
 end;
 
-function CreateKoreanCharacter12Sun: TX3DRootNode;
+procedure InitKoreanCharacter12SunGroup0;
 begin
   InitKoreanCharacter12SunPart0;
   InitKoreanCharacter12SunPart1;
@@ -19871,6 +19871,10 @@ begin
   InitKoreanCharacter12SunPart37;
   InitKoreanCharacter12SunPart38;
   InitKoreanCharacter12SunPart39;
+end;
+
+procedure InitKoreanCharacter12SunGroup1;
+begin
   InitKoreanCharacter12SunPart40;
   InitKoreanCharacter12SunPart41;
   InitKoreanCharacter12SunPart42;
@@ -19911,6 +19915,10 @@ begin
   InitKoreanCharacter12SunPart77;
   InitKoreanCharacter12SunPart78;
   InitKoreanCharacter12SunPart79;
+end;
+
+procedure InitKoreanCharacter12SunGroup2;
+begin
   InitKoreanCharacter12SunPart80;
   InitKoreanCharacter12SunPart81;
   InitKoreanCharacter12SunPart82;
@@ -19951,6 +19959,10 @@ begin
   InitKoreanCharacter12SunPart117;
   InitKoreanCharacter12SunPart118;
   InitKoreanCharacter12SunPart119;
+end;
+
+procedure InitKoreanCharacter12SunGroup3;
+begin
   InitKoreanCharacter12SunPart120;
   InitKoreanCharacter12SunPart121;
   InitKoreanCharacter12SunPart122;
@@ -19991,6 +20003,10 @@ begin
   InitKoreanCharacter12SunPart157;
   InitKoreanCharacter12SunPart158;
   InitKoreanCharacter12SunPart159;
+end;
+
+procedure InitKoreanCharacter12SunGroup4;
+begin
   InitKoreanCharacter12SunPart160;
   InitKoreanCharacter12SunPart161;
   InitKoreanCharacter12SunPart162;
@@ -20031,6 +20047,10 @@ begin
   InitKoreanCharacter12SunPart197;
   InitKoreanCharacter12SunPart198;
   InitKoreanCharacter12SunPart199;
+end;
+
+procedure InitKoreanCharacter12SunGroup5;
+begin
   InitKoreanCharacter12SunPart200;
   InitKoreanCharacter12SunPart201;
   InitKoreanCharacter12SunPart202;
@@ -20071,6 +20091,10 @@ begin
   InitKoreanCharacter12SunPart237;
   InitKoreanCharacter12SunPart238;
   InitKoreanCharacter12SunPart239;
+end;
+
+procedure InitKoreanCharacter12SunGroup6;
+begin
   InitKoreanCharacter12SunPart240;
   InitKoreanCharacter12SunPart241;
   InitKoreanCharacter12SunPart242;
@@ -20111,6 +20135,10 @@ begin
   InitKoreanCharacter12SunPart277;
   InitKoreanCharacter12SunPart278;
   InitKoreanCharacter12SunPart279;
+end;
+
+procedure InitKoreanCharacter12SunGroup7;
+begin
   InitKoreanCharacter12SunPart280;
   InitKoreanCharacter12SunPart281;
   InitKoreanCharacter12SunPart282;
@@ -20151,6 +20179,10 @@ begin
   InitKoreanCharacter12SunPart317;
   InitKoreanCharacter12SunPart318;
   InitKoreanCharacter12SunPart319;
+end;
+
+procedure InitKoreanCharacter12SunGroup8;
+begin
   InitKoreanCharacter12SunPart320;
   InitKoreanCharacter12SunPart321;
   InitKoreanCharacter12SunPart322;
@@ -20191,6 +20223,10 @@ begin
   InitKoreanCharacter12SunPart357;
   InitKoreanCharacter12SunPart358;
   InitKoreanCharacter12SunPart359;
+end;
+
+procedure InitKoreanCharacter12SunGroup9;
+begin
   InitKoreanCharacter12SunPart360;
   InitKoreanCharacter12SunPart361;
   InitKoreanCharacter12SunPart362;
@@ -20231,6 +20267,10 @@ begin
   InitKoreanCharacter12SunPart397;
   InitKoreanCharacter12SunPart398;
   InitKoreanCharacter12SunPart399;
+end;
+
+procedure InitKoreanCharacter12SunGroup10;
+begin
   InitKoreanCharacter12SunPart400;
   InitKoreanCharacter12SunPart401;
   InitKoreanCharacter12SunPart402;
@@ -20271,6 +20311,10 @@ begin
   InitKoreanCharacter12SunPart437;
   InitKoreanCharacter12SunPart438;
   InitKoreanCharacter12SunPart439;
+end;
+
+procedure InitKoreanCharacter12SunGroup11;
+begin
   InitKoreanCharacter12SunPart440;
   InitKoreanCharacter12SunPart441;
   InitKoreanCharacter12SunPart442;
@@ -20278,6 +20322,22 @@ begin
   InitKoreanCharacter12SunPart444;
   InitKoreanCharacter12SunPart445;
   InitKoreanCharacter12SunPart446;
+end;
+
+function CreateKoreanCharacter12Sun: TX3DRootNode;
+begin
+  InitKoreanCharacter12SunGroup0;
+  InitKoreanCharacter12SunGroup1;
+  InitKoreanCharacter12SunGroup2;
+  InitKoreanCharacter12SunGroup3;
+  InitKoreanCharacter12SunGroup4;
+  InitKoreanCharacter12SunGroup5;
+  InitKoreanCharacter12SunGroup6;
+  InitKoreanCharacter12SunGroup7;
+  InitKoreanCharacter12SunGroup8;
+  InitKoreanCharacter12SunGroup9;
+  InitKoreanCharacter12SunGroup10;
+  InitKoreanCharacter12SunGroup11;
   Result := X3D0;
 end;
 

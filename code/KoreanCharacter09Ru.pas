@@ -19033,7 +19033,7 @@ X3D0.ExportNode(HAnimHumanoid25, 'KoreanCharacter09Ru');
 X3D0.AddChildren([Group21]);
 end;
 
-function CreateKoreanCharacter09Ru: TX3DRootNode;
+procedure InitKoreanCharacter09RuGroup0;
 begin
   InitKoreanCharacter09RuPart0;
   InitKoreanCharacter09RuPart1;
@@ -19075,6 +19075,10 @@ begin
   InitKoreanCharacter09RuPart37;
   InitKoreanCharacter09RuPart38;
   InitKoreanCharacter09RuPart39;
+end;
+
+procedure InitKoreanCharacter09RuGroup1;
+begin
   InitKoreanCharacter09RuPart40;
   InitKoreanCharacter09RuPart41;
   InitKoreanCharacter09RuPart42;
@@ -19115,6 +19119,10 @@ begin
   InitKoreanCharacter09RuPart77;
   InitKoreanCharacter09RuPart78;
   InitKoreanCharacter09RuPart79;
+end;
+
+procedure InitKoreanCharacter09RuGroup2;
+begin
   InitKoreanCharacter09RuPart80;
   InitKoreanCharacter09RuPart81;
   InitKoreanCharacter09RuPart82;
@@ -19155,6 +19163,10 @@ begin
   InitKoreanCharacter09RuPart117;
   InitKoreanCharacter09RuPart118;
   InitKoreanCharacter09RuPart119;
+end;
+
+procedure InitKoreanCharacter09RuGroup3;
+begin
   InitKoreanCharacter09RuPart120;
   InitKoreanCharacter09RuPart121;
   InitKoreanCharacter09RuPart122;
@@ -19195,6 +19207,10 @@ begin
   InitKoreanCharacter09RuPart157;
   InitKoreanCharacter09RuPart158;
   InitKoreanCharacter09RuPart159;
+end;
+
+procedure InitKoreanCharacter09RuGroup4;
+begin
   InitKoreanCharacter09RuPart160;
   InitKoreanCharacter09RuPart161;
   InitKoreanCharacter09RuPart162;
@@ -19235,6 +19251,10 @@ begin
   InitKoreanCharacter09RuPart197;
   InitKoreanCharacter09RuPart198;
   InitKoreanCharacter09RuPart199;
+end;
+
+procedure InitKoreanCharacter09RuGroup5;
+begin
   InitKoreanCharacter09RuPart200;
   InitKoreanCharacter09RuPart201;
   InitKoreanCharacter09RuPart202;
@@ -19275,6 +19295,10 @@ begin
   InitKoreanCharacter09RuPart237;
   InitKoreanCharacter09RuPart238;
   InitKoreanCharacter09RuPart239;
+end;
+
+procedure InitKoreanCharacter09RuGroup6;
+begin
   InitKoreanCharacter09RuPart240;
   InitKoreanCharacter09RuPart241;
   InitKoreanCharacter09RuPart242;
@@ -19315,6 +19339,10 @@ begin
   InitKoreanCharacter09RuPart277;
   InitKoreanCharacter09RuPart278;
   InitKoreanCharacter09RuPart279;
+end;
+
+procedure InitKoreanCharacter09RuGroup7;
+begin
   InitKoreanCharacter09RuPart280;
   InitKoreanCharacter09RuPart281;
   InitKoreanCharacter09RuPart282;
@@ -19355,6 +19383,10 @@ begin
   InitKoreanCharacter09RuPart317;
   InitKoreanCharacter09RuPart318;
   InitKoreanCharacter09RuPart319;
+end;
+
+procedure InitKoreanCharacter09RuGroup8;
+begin
   InitKoreanCharacter09RuPart320;
   InitKoreanCharacter09RuPart321;
   InitKoreanCharacter09RuPart322;
@@ -19395,6 +19427,10 @@ begin
   InitKoreanCharacter09RuPart357;
   InitKoreanCharacter09RuPart358;
   InitKoreanCharacter09RuPart359;
+end;
+
+procedure InitKoreanCharacter09RuGroup9;
+begin
   InitKoreanCharacter09RuPart360;
   InitKoreanCharacter09RuPart361;
   InitKoreanCharacter09RuPart362;
@@ -19435,6 +19471,10 @@ begin
   InitKoreanCharacter09RuPart397;
   InitKoreanCharacter09RuPart398;
   InitKoreanCharacter09RuPart399;
+end;
+
+procedure InitKoreanCharacter09RuGroup10;
+begin
   InitKoreanCharacter09RuPart400;
   InitKoreanCharacter09RuPart401;
   InitKoreanCharacter09RuPart402;
@@ -19464,6 +19504,21 @@ begin
   InitKoreanCharacter09RuPart426;
   InitKoreanCharacter09RuPart427;
   InitKoreanCharacter09RuPart428;
+end;
+
+function CreateKoreanCharacter09Ru: TX3DRootNode;
+begin
+  InitKoreanCharacter09RuGroup0;
+  InitKoreanCharacter09RuGroup1;
+  InitKoreanCharacter09RuGroup2;
+  InitKoreanCharacter09RuGroup3;
+  InitKoreanCharacter09RuGroup4;
+  InitKoreanCharacter09RuGroup5;
+  InitKoreanCharacter09RuGroup6;
+  InitKoreanCharacter09RuGroup7;
+  InitKoreanCharacter09RuGroup8;
+  InitKoreanCharacter09RuGroup9;
+  InitKoreanCharacter09RuGroup10;
   Result := X3D0;
 end;
 

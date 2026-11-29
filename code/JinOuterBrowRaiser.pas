@@ -47959,7 +47959,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinOuterBrowRaiser: TX3DRootNode;
+procedure InitJinOuterBrowRaiserGroup0;
 begin
   InitJinOuterBrowRaiserPart0;
   InitJinOuterBrowRaiserPart1;
@@ -48001,6 +48001,10 @@ begin
   InitJinOuterBrowRaiserPart37;
   InitJinOuterBrowRaiserPart38;
   InitJinOuterBrowRaiserPart39;
+end;
+
+procedure InitJinOuterBrowRaiserGroup1;
+begin
   InitJinOuterBrowRaiserPart40;
   InitJinOuterBrowRaiserPart41;
   InitJinOuterBrowRaiserPart42;
@@ -48041,6 +48045,10 @@ begin
   InitJinOuterBrowRaiserPart77;
   InitJinOuterBrowRaiserPart78;
   InitJinOuterBrowRaiserPart79;
+end;
+
+procedure InitJinOuterBrowRaiserGroup2;
+begin
   InitJinOuterBrowRaiserPart80;
   InitJinOuterBrowRaiserPart81;
   InitJinOuterBrowRaiserPart82;
@@ -48081,6 +48089,10 @@ begin
   InitJinOuterBrowRaiserPart117;
   InitJinOuterBrowRaiserPart118;
   InitJinOuterBrowRaiserPart119;
+end;
+
+procedure InitJinOuterBrowRaiserGroup3;
+begin
   InitJinOuterBrowRaiserPart120;
   InitJinOuterBrowRaiserPart121;
   InitJinOuterBrowRaiserPart122;
@@ -48121,6 +48133,10 @@ begin
   InitJinOuterBrowRaiserPart157;
   InitJinOuterBrowRaiserPart158;
   InitJinOuterBrowRaiserPart159;
+end;
+
+procedure InitJinOuterBrowRaiserGroup4;
+begin
   InitJinOuterBrowRaiserPart160;
   InitJinOuterBrowRaiserPart161;
   InitJinOuterBrowRaiserPart162;
@@ -48161,6 +48177,10 @@ begin
   InitJinOuterBrowRaiserPart197;
   InitJinOuterBrowRaiserPart198;
   InitJinOuterBrowRaiserPart199;
+end;
+
+procedure InitJinOuterBrowRaiserGroup5;
+begin
   InitJinOuterBrowRaiserPart200;
   InitJinOuterBrowRaiserPart201;
   InitJinOuterBrowRaiserPart202;
@@ -48201,6 +48221,10 @@ begin
   InitJinOuterBrowRaiserPart237;
   InitJinOuterBrowRaiserPart238;
   InitJinOuterBrowRaiserPart239;
+end;
+
+procedure InitJinOuterBrowRaiserGroup6;
+begin
   InitJinOuterBrowRaiserPart240;
   InitJinOuterBrowRaiserPart241;
   InitJinOuterBrowRaiserPart242;
@@ -48241,6 +48265,10 @@ begin
   InitJinOuterBrowRaiserPart277;
   InitJinOuterBrowRaiserPart278;
   InitJinOuterBrowRaiserPart279;
+end;
+
+procedure InitJinOuterBrowRaiserGroup7;
+begin
   InitJinOuterBrowRaiserPart280;
   InitJinOuterBrowRaiserPart281;
   InitJinOuterBrowRaiserPart282;
@@ -48281,6 +48309,10 @@ begin
   InitJinOuterBrowRaiserPart317;
   InitJinOuterBrowRaiserPart318;
   InitJinOuterBrowRaiserPart319;
+end;
+
+procedure InitJinOuterBrowRaiserGroup8;
+begin
   InitJinOuterBrowRaiserPart320;
   InitJinOuterBrowRaiserPart321;
   InitJinOuterBrowRaiserPart322;
@@ -48321,6 +48353,10 @@ begin
   InitJinOuterBrowRaiserPart357;
   InitJinOuterBrowRaiserPart358;
   InitJinOuterBrowRaiserPart359;
+end;
+
+procedure InitJinOuterBrowRaiserGroup9;
+begin
   InitJinOuterBrowRaiserPart360;
   InitJinOuterBrowRaiserPart361;
   InitJinOuterBrowRaiserPart362;
@@ -48361,6 +48397,10 @@ begin
   InitJinOuterBrowRaiserPart397;
   InitJinOuterBrowRaiserPart398;
   InitJinOuterBrowRaiserPart399;
+end;
+
+procedure InitJinOuterBrowRaiserGroup10;
+begin
   InitJinOuterBrowRaiserPart400;
   InitJinOuterBrowRaiserPart401;
   InitJinOuterBrowRaiserPart402;
@@ -48401,6 +48441,10 @@ begin
   InitJinOuterBrowRaiserPart437;
   InitJinOuterBrowRaiserPart438;
   InitJinOuterBrowRaiserPart439;
+end;
+
+procedure InitJinOuterBrowRaiserGroup11;
+begin
   InitJinOuterBrowRaiserPart440;
   InitJinOuterBrowRaiserPart441;
   InitJinOuterBrowRaiserPart442;
@@ -48441,6 +48485,10 @@ begin
   InitJinOuterBrowRaiserPart477;
   InitJinOuterBrowRaiserPart478;
   InitJinOuterBrowRaiserPart479;
+end;
+
+procedure InitJinOuterBrowRaiserGroup12;
+begin
   InitJinOuterBrowRaiserPart480;
   InitJinOuterBrowRaiserPart481;
   InitJinOuterBrowRaiserPart482;
@@ -48481,6 +48529,10 @@ begin
   InitJinOuterBrowRaiserPart517;
   InitJinOuterBrowRaiserPart518;
   InitJinOuterBrowRaiserPart519;
+end;
+
+procedure InitJinOuterBrowRaiserGroup13;
+begin
   InitJinOuterBrowRaiserPart520;
   InitJinOuterBrowRaiserPart521;
   InitJinOuterBrowRaiserPart522;
@@ -48521,6 +48573,10 @@ begin
   InitJinOuterBrowRaiserPart557;
   InitJinOuterBrowRaiserPart558;
   InitJinOuterBrowRaiserPart559;
+end;
+
+procedure InitJinOuterBrowRaiserGroup14;
+begin
   InitJinOuterBrowRaiserPart560;
   InitJinOuterBrowRaiserPart561;
   InitJinOuterBrowRaiserPart562;
@@ -48561,6 +48617,10 @@ begin
   InitJinOuterBrowRaiserPart597;
   InitJinOuterBrowRaiserPart598;
   InitJinOuterBrowRaiserPart599;
+end;
+
+procedure InitJinOuterBrowRaiserGroup15;
+begin
   InitJinOuterBrowRaiserPart600;
   InitJinOuterBrowRaiserPart601;
   InitJinOuterBrowRaiserPart602;
@@ -48601,6 +48661,10 @@ begin
   InitJinOuterBrowRaiserPart637;
   InitJinOuterBrowRaiserPart638;
   InitJinOuterBrowRaiserPart639;
+end;
+
+procedure InitJinOuterBrowRaiserGroup16;
+begin
   InitJinOuterBrowRaiserPart640;
   InitJinOuterBrowRaiserPart641;
   InitJinOuterBrowRaiserPart642;
@@ -48641,6 +48705,10 @@ begin
   InitJinOuterBrowRaiserPart677;
   InitJinOuterBrowRaiserPart678;
   InitJinOuterBrowRaiserPart679;
+end;
+
+procedure InitJinOuterBrowRaiserGroup17;
+begin
   InitJinOuterBrowRaiserPart680;
   InitJinOuterBrowRaiserPart681;
   InitJinOuterBrowRaiserPart682;
@@ -48681,6 +48749,10 @@ begin
   InitJinOuterBrowRaiserPart717;
   InitJinOuterBrowRaiserPart718;
   InitJinOuterBrowRaiserPart719;
+end;
+
+procedure InitJinOuterBrowRaiserGroup18;
+begin
   InitJinOuterBrowRaiserPart720;
   InitJinOuterBrowRaiserPart721;
   InitJinOuterBrowRaiserPart722;
@@ -48721,6 +48793,10 @@ begin
   InitJinOuterBrowRaiserPart757;
   InitJinOuterBrowRaiserPart758;
   InitJinOuterBrowRaiserPart759;
+end;
+
+procedure InitJinOuterBrowRaiserGroup19;
+begin
   InitJinOuterBrowRaiserPart760;
   InitJinOuterBrowRaiserPart761;
   InitJinOuterBrowRaiserPart762;
@@ -48761,6 +48837,10 @@ begin
   InitJinOuterBrowRaiserPart797;
   InitJinOuterBrowRaiserPart798;
   InitJinOuterBrowRaiserPart799;
+end;
+
+procedure InitJinOuterBrowRaiserGroup20;
+begin
   InitJinOuterBrowRaiserPart800;
   InitJinOuterBrowRaiserPart801;
   InitJinOuterBrowRaiserPart802;
@@ -48801,6 +48881,10 @@ begin
   InitJinOuterBrowRaiserPart837;
   InitJinOuterBrowRaiserPart838;
   InitJinOuterBrowRaiserPart839;
+end;
+
+procedure InitJinOuterBrowRaiserGroup21;
+begin
   InitJinOuterBrowRaiserPart840;
   InitJinOuterBrowRaiserPart841;
   InitJinOuterBrowRaiserPart842;
@@ -48841,6 +48925,10 @@ begin
   InitJinOuterBrowRaiserPart877;
   InitJinOuterBrowRaiserPart878;
   InitJinOuterBrowRaiserPart879;
+end;
+
+procedure InitJinOuterBrowRaiserGroup22;
+begin
   InitJinOuterBrowRaiserPart880;
   InitJinOuterBrowRaiserPart881;
   InitJinOuterBrowRaiserPart882;
@@ -48881,6 +48969,10 @@ begin
   InitJinOuterBrowRaiserPart917;
   InitJinOuterBrowRaiserPart918;
   InitJinOuterBrowRaiserPart919;
+end;
+
+procedure InitJinOuterBrowRaiserGroup23;
+begin
   InitJinOuterBrowRaiserPart920;
   InitJinOuterBrowRaiserPart921;
   InitJinOuterBrowRaiserPart922;
@@ -48921,6 +49013,10 @@ begin
   InitJinOuterBrowRaiserPart957;
   InitJinOuterBrowRaiserPart958;
   InitJinOuterBrowRaiserPart959;
+end;
+
+procedure InitJinOuterBrowRaiserGroup24;
+begin
   InitJinOuterBrowRaiserPart960;
   InitJinOuterBrowRaiserPart961;
   InitJinOuterBrowRaiserPart962;
@@ -48961,6 +49057,10 @@ begin
   InitJinOuterBrowRaiserPart997;
   InitJinOuterBrowRaiserPart998;
   InitJinOuterBrowRaiserPart999;
+end;
+
+procedure InitJinOuterBrowRaiserGroup25;
+begin
   InitJinOuterBrowRaiserPart1000;
   InitJinOuterBrowRaiserPart1001;
   InitJinOuterBrowRaiserPart1002;
@@ -49001,6 +49101,10 @@ begin
   InitJinOuterBrowRaiserPart1037;
   InitJinOuterBrowRaiserPart1038;
   InitJinOuterBrowRaiserPart1039;
+end;
+
+procedure InitJinOuterBrowRaiserGroup26;
+begin
   InitJinOuterBrowRaiserPart1040;
   InitJinOuterBrowRaiserPart1041;
   InitJinOuterBrowRaiserPart1042;
@@ -49041,9 +49145,45 @@ begin
   InitJinOuterBrowRaiserPart1077;
   InitJinOuterBrowRaiserPart1078;
   InitJinOuterBrowRaiserPart1079;
+end;
+
+procedure InitJinOuterBrowRaiserGroup27;
+begin
   InitJinOuterBrowRaiserPart1080;
   InitJinOuterBrowRaiserPart1081;
   InitJinOuterBrowRaiserPart1082;
+end;
+
+function CreateJinOuterBrowRaiser: TX3DRootNode;
+begin
+  InitJinOuterBrowRaiserGroup0;
+  InitJinOuterBrowRaiserGroup1;
+  InitJinOuterBrowRaiserGroup2;
+  InitJinOuterBrowRaiserGroup3;
+  InitJinOuterBrowRaiserGroup4;
+  InitJinOuterBrowRaiserGroup5;
+  InitJinOuterBrowRaiserGroup6;
+  InitJinOuterBrowRaiserGroup7;
+  InitJinOuterBrowRaiserGroup8;
+  InitJinOuterBrowRaiserGroup9;
+  InitJinOuterBrowRaiserGroup10;
+  InitJinOuterBrowRaiserGroup11;
+  InitJinOuterBrowRaiserGroup12;
+  InitJinOuterBrowRaiserGroup13;
+  InitJinOuterBrowRaiserGroup14;
+  InitJinOuterBrowRaiserGroup15;
+  InitJinOuterBrowRaiserGroup16;
+  InitJinOuterBrowRaiserGroup17;
+  InitJinOuterBrowRaiserGroup18;
+  InitJinOuterBrowRaiserGroup19;
+  InitJinOuterBrowRaiserGroup20;
+  InitJinOuterBrowRaiserGroup21;
+  InitJinOuterBrowRaiserGroup22;
+  InitJinOuterBrowRaiserGroup23;
+  InitJinOuterBrowRaiserGroup24;
+  InitJinOuterBrowRaiserGroup25;
+  InitJinOuterBrowRaiserGroup26;
+  InitJinOuterBrowRaiserGroup27;
   Result := X3D0;
 end;
 

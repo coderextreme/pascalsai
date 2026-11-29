@@ -7013,7 +7013,7 @@ begin
 X3D0.AddChildren([Group21]);
 end;
 
-function CreateKoreanCharacter05Ju: TX3DRootNode;
+procedure InitKoreanCharacter05JuGroup0;
 begin
   InitKoreanCharacter05JuPart0;
   InitKoreanCharacter05JuPart1;
@@ -7055,6 +7055,10 @@ begin
   InitKoreanCharacter05JuPart37;
   InitKoreanCharacter05JuPart38;
   InitKoreanCharacter05JuPart39;
+end;
+
+procedure InitKoreanCharacter05JuGroup1;
+begin
   InitKoreanCharacter05JuPart40;
   InitKoreanCharacter05JuPart41;
   InitKoreanCharacter05JuPart42;
@@ -7095,6 +7099,10 @@ begin
   InitKoreanCharacter05JuPart77;
   InitKoreanCharacter05JuPart78;
   InitKoreanCharacter05JuPart79;
+end;
+
+procedure InitKoreanCharacter05JuGroup2;
+begin
   InitKoreanCharacter05JuPart80;
   InitKoreanCharacter05JuPart81;
   InitKoreanCharacter05JuPart82;
@@ -7135,6 +7143,10 @@ begin
   InitKoreanCharacter05JuPart117;
   InitKoreanCharacter05JuPart118;
   InitKoreanCharacter05JuPart119;
+end;
+
+procedure InitKoreanCharacter05JuGroup3;
+begin
   InitKoreanCharacter05JuPart120;
   InitKoreanCharacter05JuPart121;
   InitKoreanCharacter05JuPart122;
@@ -7171,6 +7183,14 @@ begin
   InitKoreanCharacter05JuPart153;
   InitKoreanCharacter05JuPart154;
   InitKoreanCharacter05JuPart155;
+end;
+
+function CreateKoreanCharacter05Ju: TX3DRootNode;
+begin
+  InitKoreanCharacter05JuGroup0;
+  InitKoreanCharacter05JuGroup1;
+  InitKoreanCharacter05JuGroup2;
+  InitKoreanCharacter05JuGroup3;
   Result := X3D0;
 end;
 

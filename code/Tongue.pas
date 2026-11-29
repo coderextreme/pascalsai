@@ -2459,7 +2459,7 @@ begin
 X3D0.AddChildren([Group20]);
 end;
 
-function CreateTongue: TX3DRootNode;
+procedure InitTongueGroup0;
 begin
   InitTonguePart0;
   InitTonguePart1;
@@ -2501,6 +2501,10 @@ begin
   InitTonguePart37;
   InitTonguePart38;
   InitTonguePart39;
+end;
+
+procedure InitTongueGroup1;
+begin
   InitTonguePart40;
   InitTonguePart41;
   InitTonguePart42;
@@ -2517,6 +2521,12 @@ begin
   InitTonguePart53;
   InitTonguePart54;
   InitTonguePart55;
+end;
+
+function CreateTongue: TX3DRootNode;
+begin
+  InitTongueGroup0;
+  InitTongueGroup1;
   Result := X3D0;
 end;
 

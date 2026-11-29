@@ -2784,7 +2784,7 @@ Group13.FdChildren.Add(Transform20);
 X3D0.AddChildren([Group13]);
 end;
 
-function CreateCameraShape: TX3DRootNode;
+procedure InitCameraShapeGroup0;
 begin
   InitCameraShapePart0;
   InitCameraShapePart1;
@@ -2826,6 +2826,10 @@ begin
   InitCameraShapePart37;
   InitCameraShapePart38;
   InitCameraShapePart39;
+end;
+
+procedure InitCameraShapeGroup1;
+begin
   InitCameraShapePart40;
   InitCameraShapePart41;
   InitCameraShapePart42;
@@ -2849,6 +2853,12 @@ begin
   InitCameraShapePart60;
   InitCameraShapePart61;
   InitCameraShapePart62;
+end;
+
+function CreateCameraShape: TX3DRootNode;
+begin
+  InitCameraShapeGroup0;
+  InitCameraShapeGroup1;
   Result := X3D0;
 end;
 

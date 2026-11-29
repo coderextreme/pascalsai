@@ -15045,7 +15045,7 @@ Group19.FdChildren.Add(HAnimHumanoid23);
 X3D0.AddChildren([Group19]);
 end;
 
-function CreateJinLOA4_1: TX3DRootNode;
+procedure InitJinLOA4_1Group0;
 begin
   InitJinLOA4_1Part0;
   InitJinLOA4_1Part1;
@@ -15087,6 +15087,10 @@ begin
   InitJinLOA4_1Part37;
   InitJinLOA4_1Part38;
   InitJinLOA4_1Part39;
+end;
+
+procedure InitJinLOA4_1Group1;
+begin
   InitJinLOA4_1Part40;
   InitJinLOA4_1Part41;
   InitJinLOA4_1Part42;
@@ -15127,6 +15131,10 @@ begin
   InitJinLOA4_1Part77;
   InitJinLOA4_1Part78;
   InitJinLOA4_1Part79;
+end;
+
+procedure InitJinLOA4_1Group2;
+begin
   InitJinLOA4_1Part80;
   InitJinLOA4_1Part81;
   InitJinLOA4_1Part82;
@@ -15167,6 +15175,10 @@ begin
   InitJinLOA4_1Part117;
   InitJinLOA4_1Part118;
   InitJinLOA4_1Part119;
+end;
+
+procedure InitJinLOA4_1Group3;
+begin
   InitJinLOA4_1Part120;
   InitJinLOA4_1Part121;
   InitJinLOA4_1Part122;
@@ -15207,6 +15219,10 @@ begin
   InitJinLOA4_1Part157;
   InitJinLOA4_1Part158;
   InitJinLOA4_1Part159;
+end;
+
+procedure InitJinLOA4_1Group4;
+begin
   InitJinLOA4_1Part160;
   InitJinLOA4_1Part161;
   InitJinLOA4_1Part162;
@@ -15247,6 +15263,10 @@ begin
   InitJinLOA4_1Part197;
   InitJinLOA4_1Part198;
   InitJinLOA4_1Part199;
+end;
+
+procedure InitJinLOA4_1Group5;
+begin
   InitJinLOA4_1Part200;
   InitJinLOA4_1Part201;
   InitJinLOA4_1Part202;
@@ -15287,6 +15307,10 @@ begin
   InitJinLOA4_1Part237;
   InitJinLOA4_1Part238;
   InitJinLOA4_1Part239;
+end;
+
+procedure InitJinLOA4_1Group6;
+begin
   InitJinLOA4_1Part240;
   InitJinLOA4_1Part241;
   InitJinLOA4_1Part242;
@@ -15327,6 +15351,10 @@ begin
   InitJinLOA4_1Part277;
   InitJinLOA4_1Part278;
   InitJinLOA4_1Part279;
+end;
+
+procedure InitJinLOA4_1Group7;
+begin
   InitJinLOA4_1Part280;
   InitJinLOA4_1Part281;
   InitJinLOA4_1Part282;
@@ -15359,6 +15387,18 @@ begin
   InitJinLOA4_1Part309;
   InitJinLOA4_1Part310;
   InitJinLOA4_1Part311;
+end;
+
+function CreateJinLOA4_1: TX3DRootNode;
+begin
+  InitJinLOA4_1Group0;
+  InitJinLOA4_1Group1;
+  InitJinLOA4_1Group2;
+  InitJinLOA4_1Group3;
+  InitJinLOA4_1Group4;
+  InitJinLOA4_1Group5;
+  InitJinLOA4_1Group6;
+  InitJinLOA4_1Group7;
   Result := X3D0;
 end;
 

@@ -17342,7 +17342,7 @@ Group19.FdChildren.Add(Group1499);
 X3D0.AddChildren([Group19]);
 end;
 
-function CreateJinLOA4_scaled1_Final: TX3DRootNode;
+procedure InitJinLOA4_scaled1_FinalGroup0;
 begin
   InitJinLOA4_scaled1_FinalPart0;
   InitJinLOA4_scaled1_FinalPart1;
@@ -17384,6 +17384,10 @@ begin
   InitJinLOA4_scaled1_FinalPart37;
   InitJinLOA4_scaled1_FinalPart38;
   InitJinLOA4_scaled1_FinalPart39;
+end;
+
+procedure InitJinLOA4_scaled1_FinalGroup1;
+begin
   InitJinLOA4_scaled1_FinalPart40;
   InitJinLOA4_scaled1_FinalPart41;
   InitJinLOA4_scaled1_FinalPart42;
@@ -17424,6 +17428,10 @@ begin
   InitJinLOA4_scaled1_FinalPart77;
   InitJinLOA4_scaled1_FinalPart78;
   InitJinLOA4_scaled1_FinalPart79;
+end;
+
+procedure InitJinLOA4_scaled1_FinalGroup2;
+begin
   InitJinLOA4_scaled1_FinalPart80;
   InitJinLOA4_scaled1_FinalPart81;
   InitJinLOA4_scaled1_FinalPart82;
@@ -17464,6 +17472,10 @@ begin
   InitJinLOA4_scaled1_FinalPart117;
   InitJinLOA4_scaled1_FinalPart118;
   InitJinLOA4_scaled1_FinalPart119;
+end;
+
+procedure InitJinLOA4_scaled1_FinalGroup3;
+begin
   InitJinLOA4_scaled1_FinalPart120;
   InitJinLOA4_scaled1_FinalPart121;
   InitJinLOA4_scaled1_FinalPart122;
@@ -17504,6 +17516,10 @@ begin
   InitJinLOA4_scaled1_FinalPart157;
   InitJinLOA4_scaled1_FinalPart158;
   InitJinLOA4_scaled1_FinalPart159;
+end;
+
+procedure InitJinLOA4_scaled1_FinalGroup4;
+begin
   InitJinLOA4_scaled1_FinalPart160;
   InitJinLOA4_scaled1_FinalPart161;
   InitJinLOA4_scaled1_FinalPart162;
@@ -17544,6 +17560,10 @@ begin
   InitJinLOA4_scaled1_FinalPart197;
   InitJinLOA4_scaled1_FinalPart198;
   InitJinLOA4_scaled1_FinalPart199;
+end;
+
+procedure InitJinLOA4_scaled1_FinalGroup5;
+begin
   InitJinLOA4_scaled1_FinalPart200;
   InitJinLOA4_scaled1_FinalPart201;
   InitJinLOA4_scaled1_FinalPart202;
@@ -17584,6 +17604,10 @@ begin
   InitJinLOA4_scaled1_FinalPart237;
   InitJinLOA4_scaled1_FinalPart238;
   InitJinLOA4_scaled1_FinalPart239;
+end;
+
+procedure InitJinLOA4_scaled1_FinalGroup6;
+begin
   InitJinLOA4_scaled1_FinalPart240;
   InitJinLOA4_scaled1_FinalPart241;
   InitJinLOA4_scaled1_FinalPart242;
@@ -17624,6 +17648,10 @@ begin
   InitJinLOA4_scaled1_FinalPart277;
   InitJinLOA4_scaled1_FinalPart278;
   InitJinLOA4_scaled1_FinalPart279;
+end;
+
+procedure InitJinLOA4_scaled1_FinalGroup7;
+begin
   InitJinLOA4_scaled1_FinalPart280;
   InitJinLOA4_scaled1_FinalPart281;
   InitJinLOA4_scaled1_FinalPart282;
@@ -17664,6 +17692,10 @@ begin
   InitJinLOA4_scaled1_FinalPart317;
   InitJinLOA4_scaled1_FinalPart318;
   InitJinLOA4_scaled1_FinalPart319;
+end;
+
+procedure InitJinLOA4_scaled1_FinalGroup8;
+begin
   InitJinLOA4_scaled1_FinalPart320;
   InitJinLOA4_scaled1_FinalPart321;
   InitJinLOA4_scaled1_FinalPart322;
@@ -17704,6 +17736,10 @@ begin
   InitJinLOA4_scaled1_FinalPart357;
   InitJinLOA4_scaled1_FinalPart358;
   InitJinLOA4_scaled1_FinalPart359;
+end;
+
+procedure InitJinLOA4_scaled1_FinalGroup9;
+begin
   InitJinLOA4_scaled1_FinalPart360;
   InitJinLOA4_scaled1_FinalPart361;
   InitJinLOA4_scaled1_FinalPart362;
@@ -17711,6 +17747,20 @@ begin
   InitJinLOA4_scaled1_FinalPart364;
   InitJinLOA4_scaled1_FinalPart365;
   InitJinLOA4_scaled1_FinalPart366;
+end;
+
+function CreateJinLOA4_scaled1_Final: TX3DRootNode;
+begin
+  InitJinLOA4_scaled1_FinalGroup0;
+  InitJinLOA4_scaled1_FinalGroup1;
+  InitJinLOA4_scaled1_FinalGroup2;
+  InitJinLOA4_scaled1_FinalGroup3;
+  InitJinLOA4_scaled1_FinalGroup4;
+  InitJinLOA4_scaled1_FinalGroup5;
+  InitJinLOA4_scaled1_FinalGroup6;
+  InitJinLOA4_scaled1_FinalGroup7;
+  InitJinLOA4_scaled1_FinalGroup8;
+  InitJinLOA4_scaled1_FinalGroup9;
   Result := X3D0;
 end;
 

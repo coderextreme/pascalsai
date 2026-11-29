@@ -47642,7 +47642,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateCleanedWink: TX3DRootNode;
+procedure InitCleanedWinkGroup0;
 begin
   InitCleanedWinkPart0;
   InitCleanedWinkPart1;
@@ -47684,6 +47684,10 @@ begin
   InitCleanedWinkPart37;
   InitCleanedWinkPart38;
   InitCleanedWinkPart39;
+end;
+
+procedure InitCleanedWinkGroup1;
+begin
   InitCleanedWinkPart40;
   InitCleanedWinkPart41;
   InitCleanedWinkPart42;
@@ -47724,6 +47728,10 @@ begin
   InitCleanedWinkPart77;
   InitCleanedWinkPart78;
   InitCleanedWinkPart79;
+end;
+
+procedure InitCleanedWinkGroup2;
+begin
   InitCleanedWinkPart80;
   InitCleanedWinkPart81;
   InitCleanedWinkPart82;
@@ -47764,6 +47772,10 @@ begin
   InitCleanedWinkPart117;
   InitCleanedWinkPart118;
   InitCleanedWinkPart119;
+end;
+
+procedure InitCleanedWinkGroup3;
+begin
   InitCleanedWinkPart120;
   InitCleanedWinkPart121;
   InitCleanedWinkPart122;
@@ -47804,6 +47816,10 @@ begin
   InitCleanedWinkPart157;
   InitCleanedWinkPart158;
   InitCleanedWinkPart159;
+end;
+
+procedure InitCleanedWinkGroup4;
+begin
   InitCleanedWinkPart160;
   InitCleanedWinkPart161;
   InitCleanedWinkPart162;
@@ -47844,6 +47860,10 @@ begin
   InitCleanedWinkPart197;
   InitCleanedWinkPart198;
   InitCleanedWinkPart199;
+end;
+
+procedure InitCleanedWinkGroup5;
+begin
   InitCleanedWinkPart200;
   InitCleanedWinkPart201;
   InitCleanedWinkPart202;
@@ -47884,6 +47904,10 @@ begin
   InitCleanedWinkPart237;
   InitCleanedWinkPart238;
   InitCleanedWinkPart239;
+end;
+
+procedure InitCleanedWinkGroup6;
+begin
   InitCleanedWinkPart240;
   InitCleanedWinkPart241;
   InitCleanedWinkPart242;
@@ -47924,6 +47948,10 @@ begin
   InitCleanedWinkPart277;
   InitCleanedWinkPart278;
   InitCleanedWinkPart279;
+end;
+
+procedure InitCleanedWinkGroup7;
+begin
   InitCleanedWinkPart280;
   InitCleanedWinkPart281;
   InitCleanedWinkPart282;
@@ -47964,6 +47992,10 @@ begin
   InitCleanedWinkPart317;
   InitCleanedWinkPart318;
   InitCleanedWinkPart319;
+end;
+
+procedure InitCleanedWinkGroup8;
+begin
   InitCleanedWinkPart320;
   InitCleanedWinkPart321;
   InitCleanedWinkPart322;
@@ -48004,6 +48036,10 @@ begin
   InitCleanedWinkPart357;
   InitCleanedWinkPart358;
   InitCleanedWinkPart359;
+end;
+
+procedure InitCleanedWinkGroup9;
+begin
   InitCleanedWinkPart360;
   InitCleanedWinkPart361;
   InitCleanedWinkPart362;
@@ -48044,6 +48080,10 @@ begin
   InitCleanedWinkPart397;
   InitCleanedWinkPart398;
   InitCleanedWinkPart399;
+end;
+
+procedure InitCleanedWinkGroup10;
+begin
   InitCleanedWinkPart400;
   InitCleanedWinkPart401;
   InitCleanedWinkPart402;
@@ -48084,6 +48124,10 @@ begin
   InitCleanedWinkPart437;
   InitCleanedWinkPart438;
   InitCleanedWinkPart439;
+end;
+
+procedure InitCleanedWinkGroup11;
+begin
   InitCleanedWinkPart440;
   InitCleanedWinkPart441;
   InitCleanedWinkPart442;
@@ -48124,6 +48168,10 @@ begin
   InitCleanedWinkPart477;
   InitCleanedWinkPart478;
   InitCleanedWinkPart479;
+end;
+
+procedure InitCleanedWinkGroup12;
+begin
   InitCleanedWinkPart480;
   InitCleanedWinkPart481;
   InitCleanedWinkPart482;
@@ -48164,6 +48212,10 @@ begin
   InitCleanedWinkPart517;
   InitCleanedWinkPart518;
   InitCleanedWinkPart519;
+end;
+
+procedure InitCleanedWinkGroup13;
+begin
   InitCleanedWinkPart520;
   InitCleanedWinkPart521;
   InitCleanedWinkPart522;
@@ -48204,6 +48256,10 @@ begin
   InitCleanedWinkPart557;
   InitCleanedWinkPart558;
   InitCleanedWinkPart559;
+end;
+
+procedure InitCleanedWinkGroup14;
+begin
   InitCleanedWinkPart560;
   InitCleanedWinkPart561;
   InitCleanedWinkPart562;
@@ -48244,6 +48300,10 @@ begin
   InitCleanedWinkPart597;
   InitCleanedWinkPart598;
   InitCleanedWinkPart599;
+end;
+
+procedure InitCleanedWinkGroup15;
+begin
   InitCleanedWinkPart600;
   InitCleanedWinkPart601;
   InitCleanedWinkPart602;
@@ -48284,6 +48344,10 @@ begin
   InitCleanedWinkPart637;
   InitCleanedWinkPart638;
   InitCleanedWinkPart639;
+end;
+
+procedure InitCleanedWinkGroup16;
+begin
   InitCleanedWinkPart640;
   InitCleanedWinkPart641;
   InitCleanedWinkPart642;
@@ -48324,6 +48388,10 @@ begin
   InitCleanedWinkPart677;
   InitCleanedWinkPart678;
   InitCleanedWinkPart679;
+end;
+
+procedure InitCleanedWinkGroup17;
+begin
   InitCleanedWinkPart680;
   InitCleanedWinkPart681;
   InitCleanedWinkPart682;
@@ -48364,6 +48432,10 @@ begin
   InitCleanedWinkPart717;
   InitCleanedWinkPart718;
   InitCleanedWinkPart719;
+end;
+
+procedure InitCleanedWinkGroup18;
+begin
   InitCleanedWinkPart720;
   InitCleanedWinkPart721;
   InitCleanedWinkPart722;
@@ -48404,6 +48476,10 @@ begin
   InitCleanedWinkPart757;
   InitCleanedWinkPart758;
   InitCleanedWinkPart759;
+end;
+
+procedure InitCleanedWinkGroup19;
+begin
   InitCleanedWinkPart760;
   InitCleanedWinkPart761;
   InitCleanedWinkPart762;
@@ -48444,6 +48520,10 @@ begin
   InitCleanedWinkPart797;
   InitCleanedWinkPart798;
   InitCleanedWinkPart799;
+end;
+
+procedure InitCleanedWinkGroup20;
+begin
   InitCleanedWinkPart800;
   InitCleanedWinkPart801;
   InitCleanedWinkPart802;
@@ -48484,6 +48564,10 @@ begin
   InitCleanedWinkPart837;
   InitCleanedWinkPart838;
   InitCleanedWinkPart839;
+end;
+
+procedure InitCleanedWinkGroup21;
+begin
   InitCleanedWinkPart840;
   InitCleanedWinkPart841;
   InitCleanedWinkPart842;
@@ -48524,6 +48608,10 @@ begin
   InitCleanedWinkPart877;
   InitCleanedWinkPart878;
   InitCleanedWinkPart879;
+end;
+
+procedure InitCleanedWinkGroup22;
+begin
   InitCleanedWinkPart880;
   InitCleanedWinkPart881;
   InitCleanedWinkPart882;
@@ -48564,6 +48652,10 @@ begin
   InitCleanedWinkPart917;
   InitCleanedWinkPart918;
   InitCleanedWinkPart919;
+end;
+
+procedure InitCleanedWinkGroup23;
+begin
   InitCleanedWinkPart920;
   InitCleanedWinkPart921;
   InitCleanedWinkPart922;
@@ -48604,6 +48696,10 @@ begin
   InitCleanedWinkPart957;
   InitCleanedWinkPart958;
   InitCleanedWinkPart959;
+end;
+
+procedure InitCleanedWinkGroup24;
+begin
   InitCleanedWinkPart960;
   InitCleanedWinkPart961;
   InitCleanedWinkPart962;
@@ -48644,6 +48740,10 @@ begin
   InitCleanedWinkPart997;
   InitCleanedWinkPart998;
   InitCleanedWinkPart999;
+end;
+
+procedure InitCleanedWinkGroup25;
+begin
   InitCleanedWinkPart1000;
   InitCleanedWinkPart1001;
   InitCleanedWinkPart1002;
@@ -48684,6 +48784,10 @@ begin
   InitCleanedWinkPart1037;
   InitCleanedWinkPart1038;
   InitCleanedWinkPart1039;
+end;
+
+procedure InitCleanedWinkGroup26;
+begin
   InitCleanedWinkPart1040;
   InitCleanedWinkPart1041;
   InitCleanedWinkPart1042;
@@ -48721,6 +48825,37 @@ begin
   InitCleanedWinkPart1074;
   InitCleanedWinkPart1075;
   InitCleanedWinkPart1076;
+end;
+
+function CreateCleanedWink: TX3DRootNode;
+begin
+  InitCleanedWinkGroup0;
+  InitCleanedWinkGroup1;
+  InitCleanedWinkGroup2;
+  InitCleanedWinkGroup3;
+  InitCleanedWinkGroup4;
+  InitCleanedWinkGroup5;
+  InitCleanedWinkGroup6;
+  InitCleanedWinkGroup7;
+  InitCleanedWinkGroup8;
+  InitCleanedWinkGroup9;
+  InitCleanedWinkGroup10;
+  InitCleanedWinkGroup11;
+  InitCleanedWinkGroup12;
+  InitCleanedWinkGroup13;
+  InitCleanedWinkGroup14;
+  InitCleanedWinkGroup15;
+  InitCleanedWinkGroup16;
+  InitCleanedWinkGroup17;
+  InitCleanedWinkGroup18;
+  InitCleanedWinkGroup19;
+  InitCleanedWinkGroup20;
+  InitCleanedWinkGroup21;
+  InitCleanedWinkGroup22;
+  InitCleanedWinkGroup23;
+  InitCleanedWinkGroup24;
+  InitCleanedWinkGroup25;
+  InitCleanedWinkGroup26;
   Result := X3D0;
 end;
 

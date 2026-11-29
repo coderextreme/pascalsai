@@ -18921,7 +18921,7 @@ X3D0.ExportNode(HAnimHumanoid24, 'KoreanCharacter06Ga');
 X3D0.AddChildren([Group20]);
 end;
 
-function CreateKoreanCharacter06Ga: TX3DRootNode;
+procedure InitKoreanCharacter06GaGroup0;
 begin
   InitKoreanCharacter06GaPart0;
   InitKoreanCharacter06GaPart1;
@@ -18963,6 +18963,10 @@ begin
   InitKoreanCharacter06GaPart37;
   InitKoreanCharacter06GaPart38;
   InitKoreanCharacter06GaPart39;
+end;
+
+procedure InitKoreanCharacter06GaGroup1;
+begin
   InitKoreanCharacter06GaPart40;
   InitKoreanCharacter06GaPart41;
   InitKoreanCharacter06GaPart42;
@@ -19003,6 +19007,10 @@ begin
   InitKoreanCharacter06GaPart77;
   InitKoreanCharacter06GaPart78;
   InitKoreanCharacter06GaPart79;
+end;
+
+procedure InitKoreanCharacter06GaGroup2;
+begin
   InitKoreanCharacter06GaPart80;
   InitKoreanCharacter06GaPart81;
   InitKoreanCharacter06GaPart82;
@@ -19043,6 +19051,10 @@ begin
   InitKoreanCharacter06GaPart117;
   InitKoreanCharacter06GaPart118;
   InitKoreanCharacter06GaPart119;
+end;
+
+procedure InitKoreanCharacter06GaGroup3;
+begin
   InitKoreanCharacter06GaPart120;
   InitKoreanCharacter06GaPart121;
   InitKoreanCharacter06GaPart122;
@@ -19083,6 +19095,10 @@ begin
   InitKoreanCharacter06GaPart157;
   InitKoreanCharacter06GaPart158;
   InitKoreanCharacter06GaPart159;
+end;
+
+procedure InitKoreanCharacter06GaGroup4;
+begin
   InitKoreanCharacter06GaPart160;
   InitKoreanCharacter06GaPart161;
   InitKoreanCharacter06GaPart162;
@@ -19123,6 +19139,10 @@ begin
   InitKoreanCharacter06GaPart197;
   InitKoreanCharacter06GaPart198;
   InitKoreanCharacter06GaPart199;
+end;
+
+procedure InitKoreanCharacter06GaGroup5;
+begin
   InitKoreanCharacter06GaPart200;
   InitKoreanCharacter06GaPart201;
   InitKoreanCharacter06GaPart202;
@@ -19163,6 +19183,10 @@ begin
   InitKoreanCharacter06GaPart237;
   InitKoreanCharacter06GaPart238;
   InitKoreanCharacter06GaPart239;
+end;
+
+procedure InitKoreanCharacter06GaGroup6;
+begin
   InitKoreanCharacter06GaPart240;
   InitKoreanCharacter06GaPart241;
   InitKoreanCharacter06GaPart242;
@@ -19203,6 +19227,10 @@ begin
   InitKoreanCharacter06GaPart277;
   InitKoreanCharacter06GaPart278;
   InitKoreanCharacter06GaPart279;
+end;
+
+procedure InitKoreanCharacter06GaGroup7;
+begin
   InitKoreanCharacter06GaPart280;
   InitKoreanCharacter06GaPart281;
   InitKoreanCharacter06GaPart282;
@@ -19243,6 +19271,10 @@ begin
   InitKoreanCharacter06GaPart317;
   InitKoreanCharacter06GaPart318;
   InitKoreanCharacter06GaPart319;
+end;
+
+procedure InitKoreanCharacter06GaGroup8;
+begin
   InitKoreanCharacter06GaPart320;
   InitKoreanCharacter06GaPart321;
   InitKoreanCharacter06GaPart322;
@@ -19283,6 +19315,10 @@ begin
   InitKoreanCharacter06GaPart357;
   InitKoreanCharacter06GaPart358;
   InitKoreanCharacter06GaPart359;
+end;
+
+procedure InitKoreanCharacter06GaGroup9;
+begin
   InitKoreanCharacter06GaPart360;
   InitKoreanCharacter06GaPart361;
   InitKoreanCharacter06GaPart362;
@@ -19323,6 +19359,10 @@ begin
   InitKoreanCharacter06GaPart397;
   InitKoreanCharacter06GaPart398;
   InitKoreanCharacter06GaPart399;
+end;
+
+procedure InitKoreanCharacter06GaGroup10;
+begin
   InitKoreanCharacter06GaPart400;
   InitKoreanCharacter06GaPart401;
   InitKoreanCharacter06GaPart402;
@@ -19349,6 +19389,21 @@ begin
   InitKoreanCharacter06GaPart423;
   InitKoreanCharacter06GaPart424;
   InitKoreanCharacter06GaPart425;
+end;
+
+function CreateKoreanCharacter06Ga: TX3DRootNode;
+begin
+  InitKoreanCharacter06GaGroup0;
+  InitKoreanCharacter06GaGroup1;
+  InitKoreanCharacter06GaGroup2;
+  InitKoreanCharacter06GaGroup3;
+  InitKoreanCharacter06GaGroup4;
+  InitKoreanCharacter06GaGroup5;
+  InitKoreanCharacter06GaGroup6;
+  InitKoreanCharacter06GaGroup7;
+  InitKoreanCharacter06GaGroup8;
+  InitKoreanCharacter06GaGroup9;
+  InitKoreanCharacter06GaGroup10;
   Result := X3D0;
 end;
 

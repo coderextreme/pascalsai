@@ -47953,7 +47953,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinWink: TX3DRootNode;
+procedure InitJinWinkGroup0;
 begin
   InitJinWinkPart0;
   InitJinWinkPart1;
@@ -47995,6 +47995,10 @@ begin
   InitJinWinkPart37;
   InitJinWinkPart38;
   InitJinWinkPart39;
+end;
+
+procedure InitJinWinkGroup1;
+begin
   InitJinWinkPart40;
   InitJinWinkPart41;
   InitJinWinkPart42;
@@ -48035,6 +48039,10 @@ begin
   InitJinWinkPart77;
   InitJinWinkPart78;
   InitJinWinkPart79;
+end;
+
+procedure InitJinWinkGroup2;
+begin
   InitJinWinkPart80;
   InitJinWinkPart81;
   InitJinWinkPart82;
@@ -48075,6 +48083,10 @@ begin
   InitJinWinkPart117;
   InitJinWinkPart118;
   InitJinWinkPart119;
+end;
+
+procedure InitJinWinkGroup3;
+begin
   InitJinWinkPart120;
   InitJinWinkPart121;
   InitJinWinkPart122;
@@ -48115,6 +48127,10 @@ begin
   InitJinWinkPart157;
   InitJinWinkPart158;
   InitJinWinkPart159;
+end;
+
+procedure InitJinWinkGroup4;
+begin
   InitJinWinkPart160;
   InitJinWinkPart161;
   InitJinWinkPart162;
@@ -48155,6 +48171,10 @@ begin
   InitJinWinkPart197;
   InitJinWinkPart198;
   InitJinWinkPart199;
+end;
+
+procedure InitJinWinkGroup5;
+begin
   InitJinWinkPart200;
   InitJinWinkPart201;
   InitJinWinkPart202;
@@ -48195,6 +48215,10 @@ begin
   InitJinWinkPart237;
   InitJinWinkPart238;
   InitJinWinkPart239;
+end;
+
+procedure InitJinWinkGroup6;
+begin
   InitJinWinkPart240;
   InitJinWinkPart241;
   InitJinWinkPart242;
@@ -48235,6 +48259,10 @@ begin
   InitJinWinkPart277;
   InitJinWinkPart278;
   InitJinWinkPart279;
+end;
+
+procedure InitJinWinkGroup7;
+begin
   InitJinWinkPart280;
   InitJinWinkPart281;
   InitJinWinkPart282;
@@ -48275,6 +48303,10 @@ begin
   InitJinWinkPart317;
   InitJinWinkPart318;
   InitJinWinkPart319;
+end;
+
+procedure InitJinWinkGroup8;
+begin
   InitJinWinkPart320;
   InitJinWinkPart321;
   InitJinWinkPart322;
@@ -48315,6 +48347,10 @@ begin
   InitJinWinkPart357;
   InitJinWinkPart358;
   InitJinWinkPart359;
+end;
+
+procedure InitJinWinkGroup9;
+begin
   InitJinWinkPart360;
   InitJinWinkPart361;
   InitJinWinkPart362;
@@ -48355,6 +48391,10 @@ begin
   InitJinWinkPart397;
   InitJinWinkPart398;
   InitJinWinkPart399;
+end;
+
+procedure InitJinWinkGroup10;
+begin
   InitJinWinkPart400;
   InitJinWinkPart401;
   InitJinWinkPart402;
@@ -48395,6 +48435,10 @@ begin
   InitJinWinkPart437;
   InitJinWinkPart438;
   InitJinWinkPart439;
+end;
+
+procedure InitJinWinkGroup11;
+begin
   InitJinWinkPart440;
   InitJinWinkPart441;
   InitJinWinkPart442;
@@ -48435,6 +48479,10 @@ begin
   InitJinWinkPart477;
   InitJinWinkPart478;
   InitJinWinkPart479;
+end;
+
+procedure InitJinWinkGroup12;
+begin
   InitJinWinkPart480;
   InitJinWinkPart481;
   InitJinWinkPart482;
@@ -48475,6 +48523,10 @@ begin
   InitJinWinkPart517;
   InitJinWinkPart518;
   InitJinWinkPart519;
+end;
+
+procedure InitJinWinkGroup13;
+begin
   InitJinWinkPart520;
   InitJinWinkPart521;
   InitJinWinkPart522;
@@ -48515,6 +48567,10 @@ begin
   InitJinWinkPart557;
   InitJinWinkPart558;
   InitJinWinkPart559;
+end;
+
+procedure InitJinWinkGroup14;
+begin
   InitJinWinkPart560;
   InitJinWinkPart561;
   InitJinWinkPart562;
@@ -48555,6 +48611,10 @@ begin
   InitJinWinkPart597;
   InitJinWinkPart598;
   InitJinWinkPart599;
+end;
+
+procedure InitJinWinkGroup15;
+begin
   InitJinWinkPart600;
   InitJinWinkPart601;
   InitJinWinkPart602;
@@ -48595,6 +48655,10 @@ begin
   InitJinWinkPart637;
   InitJinWinkPart638;
   InitJinWinkPart639;
+end;
+
+procedure InitJinWinkGroup16;
+begin
   InitJinWinkPart640;
   InitJinWinkPart641;
   InitJinWinkPart642;
@@ -48635,6 +48699,10 @@ begin
   InitJinWinkPart677;
   InitJinWinkPart678;
   InitJinWinkPart679;
+end;
+
+procedure InitJinWinkGroup17;
+begin
   InitJinWinkPart680;
   InitJinWinkPart681;
   InitJinWinkPart682;
@@ -48675,6 +48743,10 @@ begin
   InitJinWinkPart717;
   InitJinWinkPart718;
   InitJinWinkPart719;
+end;
+
+procedure InitJinWinkGroup18;
+begin
   InitJinWinkPart720;
   InitJinWinkPart721;
   InitJinWinkPart722;
@@ -48715,6 +48787,10 @@ begin
   InitJinWinkPart757;
   InitJinWinkPart758;
   InitJinWinkPart759;
+end;
+
+procedure InitJinWinkGroup19;
+begin
   InitJinWinkPart760;
   InitJinWinkPart761;
   InitJinWinkPart762;
@@ -48755,6 +48831,10 @@ begin
   InitJinWinkPart797;
   InitJinWinkPart798;
   InitJinWinkPart799;
+end;
+
+procedure InitJinWinkGroup20;
+begin
   InitJinWinkPart800;
   InitJinWinkPart801;
   InitJinWinkPart802;
@@ -48795,6 +48875,10 @@ begin
   InitJinWinkPart837;
   InitJinWinkPart838;
   InitJinWinkPart839;
+end;
+
+procedure InitJinWinkGroup21;
+begin
   InitJinWinkPart840;
   InitJinWinkPart841;
   InitJinWinkPart842;
@@ -48835,6 +48919,10 @@ begin
   InitJinWinkPart877;
   InitJinWinkPart878;
   InitJinWinkPart879;
+end;
+
+procedure InitJinWinkGroup22;
+begin
   InitJinWinkPart880;
   InitJinWinkPart881;
   InitJinWinkPart882;
@@ -48875,6 +48963,10 @@ begin
   InitJinWinkPart917;
   InitJinWinkPart918;
   InitJinWinkPart919;
+end;
+
+procedure InitJinWinkGroup23;
+begin
   InitJinWinkPart920;
   InitJinWinkPart921;
   InitJinWinkPart922;
@@ -48915,6 +49007,10 @@ begin
   InitJinWinkPart957;
   InitJinWinkPart958;
   InitJinWinkPart959;
+end;
+
+procedure InitJinWinkGroup24;
+begin
   InitJinWinkPart960;
   InitJinWinkPart961;
   InitJinWinkPart962;
@@ -48955,6 +49051,10 @@ begin
   InitJinWinkPart997;
   InitJinWinkPart998;
   InitJinWinkPart999;
+end;
+
+procedure InitJinWinkGroup25;
+begin
   InitJinWinkPart1000;
   InitJinWinkPart1001;
   InitJinWinkPart1002;
@@ -48995,6 +49095,10 @@ begin
   InitJinWinkPart1037;
   InitJinWinkPart1038;
   InitJinWinkPart1039;
+end;
+
+procedure InitJinWinkGroup26;
+begin
   InitJinWinkPart1040;
   InitJinWinkPart1041;
   InitJinWinkPart1042;
@@ -49035,9 +49139,45 @@ begin
   InitJinWinkPart1077;
   InitJinWinkPart1078;
   InitJinWinkPart1079;
+end;
+
+procedure InitJinWinkGroup27;
+begin
   InitJinWinkPart1080;
   InitJinWinkPart1081;
   InitJinWinkPart1082;
+end;
+
+function CreateJinWink: TX3DRootNode;
+begin
+  InitJinWinkGroup0;
+  InitJinWinkGroup1;
+  InitJinWinkGroup2;
+  InitJinWinkGroup3;
+  InitJinWinkGroup4;
+  InitJinWinkGroup5;
+  InitJinWinkGroup6;
+  InitJinWinkGroup7;
+  InitJinWinkGroup8;
+  InitJinWinkGroup9;
+  InitJinWinkGroup10;
+  InitJinWinkGroup11;
+  InitJinWinkGroup12;
+  InitJinWinkGroup13;
+  InitJinWinkGroup14;
+  InitJinWinkGroup15;
+  InitJinWinkGroup16;
+  InitJinWinkGroup17;
+  InitJinWinkGroup18;
+  InitJinWinkGroup19;
+  InitJinWinkGroup20;
+  InitJinWinkGroup21;
+  InitJinWinkGroup22;
+  InitJinWinkGroup23;
+  InitJinWinkGroup24;
+  InitJinWinkGroup25;
+  InitJinWinkGroup26;
+  InitJinWinkGroup27;
   Result := X3D0;
 end;
 

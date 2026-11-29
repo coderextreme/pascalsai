@@ -47957,7 +47957,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinLipPressor: TX3DRootNode;
+procedure InitJinLipPressorGroup0;
 begin
   InitJinLipPressorPart0;
   InitJinLipPressorPart1;
@@ -47999,6 +47999,10 @@ begin
   InitJinLipPressorPart37;
   InitJinLipPressorPart38;
   InitJinLipPressorPart39;
+end;
+
+procedure InitJinLipPressorGroup1;
+begin
   InitJinLipPressorPart40;
   InitJinLipPressorPart41;
   InitJinLipPressorPart42;
@@ -48039,6 +48043,10 @@ begin
   InitJinLipPressorPart77;
   InitJinLipPressorPart78;
   InitJinLipPressorPart79;
+end;
+
+procedure InitJinLipPressorGroup2;
+begin
   InitJinLipPressorPart80;
   InitJinLipPressorPart81;
   InitJinLipPressorPart82;
@@ -48079,6 +48087,10 @@ begin
   InitJinLipPressorPart117;
   InitJinLipPressorPart118;
   InitJinLipPressorPart119;
+end;
+
+procedure InitJinLipPressorGroup3;
+begin
   InitJinLipPressorPart120;
   InitJinLipPressorPart121;
   InitJinLipPressorPart122;
@@ -48119,6 +48131,10 @@ begin
   InitJinLipPressorPart157;
   InitJinLipPressorPart158;
   InitJinLipPressorPart159;
+end;
+
+procedure InitJinLipPressorGroup4;
+begin
   InitJinLipPressorPart160;
   InitJinLipPressorPart161;
   InitJinLipPressorPart162;
@@ -48159,6 +48175,10 @@ begin
   InitJinLipPressorPart197;
   InitJinLipPressorPart198;
   InitJinLipPressorPart199;
+end;
+
+procedure InitJinLipPressorGroup5;
+begin
   InitJinLipPressorPart200;
   InitJinLipPressorPart201;
   InitJinLipPressorPart202;
@@ -48199,6 +48219,10 @@ begin
   InitJinLipPressorPart237;
   InitJinLipPressorPart238;
   InitJinLipPressorPart239;
+end;
+
+procedure InitJinLipPressorGroup6;
+begin
   InitJinLipPressorPart240;
   InitJinLipPressorPart241;
   InitJinLipPressorPart242;
@@ -48239,6 +48263,10 @@ begin
   InitJinLipPressorPart277;
   InitJinLipPressorPart278;
   InitJinLipPressorPart279;
+end;
+
+procedure InitJinLipPressorGroup7;
+begin
   InitJinLipPressorPart280;
   InitJinLipPressorPart281;
   InitJinLipPressorPart282;
@@ -48279,6 +48307,10 @@ begin
   InitJinLipPressorPart317;
   InitJinLipPressorPart318;
   InitJinLipPressorPart319;
+end;
+
+procedure InitJinLipPressorGroup8;
+begin
   InitJinLipPressorPart320;
   InitJinLipPressorPart321;
   InitJinLipPressorPart322;
@@ -48319,6 +48351,10 @@ begin
   InitJinLipPressorPart357;
   InitJinLipPressorPart358;
   InitJinLipPressorPart359;
+end;
+
+procedure InitJinLipPressorGroup9;
+begin
   InitJinLipPressorPart360;
   InitJinLipPressorPart361;
   InitJinLipPressorPart362;
@@ -48359,6 +48395,10 @@ begin
   InitJinLipPressorPart397;
   InitJinLipPressorPart398;
   InitJinLipPressorPart399;
+end;
+
+procedure InitJinLipPressorGroup10;
+begin
   InitJinLipPressorPart400;
   InitJinLipPressorPart401;
   InitJinLipPressorPart402;
@@ -48399,6 +48439,10 @@ begin
   InitJinLipPressorPart437;
   InitJinLipPressorPart438;
   InitJinLipPressorPart439;
+end;
+
+procedure InitJinLipPressorGroup11;
+begin
   InitJinLipPressorPart440;
   InitJinLipPressorPart441;
   InitJinLipPressorPart442;
@@ -48439,6 +48483,10 @@ begin
   InitJinLipPressorPart477;
   InitJinLipPressorPart478;
   InitJinLipPressorPart479;
+end;
+
+procedure InitJinLipPressorGroup12;
+begin
   InitJinLipPressorPart480;
   InitJinLipPressorPart481;
   InitJinLipPressorPart482;
@@ -48479,6 +48527,10 @@ begin
   InitJinLipPressorPart517;
   InitJinLipPressorPart518;
   InitJinLipPressorPart519;
+end;
+
+procedure InitJinLipPressorGroup13;
+begin
   InitJinLipPressorPart520;
   InitJinLipPressorPart521;
   InitJinLipPressorPart522;
@@ -48519,6 +48571,10 @@ begin
   InitJinLipPressorPart557;
   InitJinLipPressorPart558;
   InitJinLipPressorPart559;
+end;
+
+procedure InitJinLipPressorGroup14;
+begin
   InitJinLipPressorPart560;
   InitJinLipPressorPart561;
   InitJinLipPressorPart562;
@@ -48559,6 +48615,10 @@ begin
   InitJinLipPressorPart597;
   InitJinLipPressorPart598;
   InitJinLipPressorPart599;
+end;
+
+procedure InitJinLipPressorGroup15;
+begin
   InitJinLipPressorPart600;
   InitJinLipPressorPart601;
   InitJinLipPressorPart602;
@@ -48599,6 +48659,10 @@ begin
   InitJinLipPressorPart637;
   InitJinLipPressorPart638;
   InitJinLipPressorPart639;
+end;
+
+procedure InitJinLipPressorGroup16;
+begin
   InitJinLipPressorPart640;
   InitJinLipPressorPart641;
   InitJinLipPressorPart642;
@@ -48639,6 +48703,10 @@ begin
   InitJinLipPressorPart677;
   InitJinLipPressorPart678;
   InitJinLipPressorPart679;
+end;
+
+procedure InitJinLipPressorGroup17;
+begin
   InitJinLipPressorPart680;
   InitJinLipPressorPart681;
   InitJinLipPressorPart682;
@@ -48679,6 +48747,10 @@ begin
   InitJinLipPressorPart717;
   InitJinLipPressorPart718;
   InitJinLipPressorPart719;
+end;
+
+procedure InitJinLipPressorGroup18;
+begin
   InitJinLipPressorPart720;
   InitJinLipPressorPart721;
   InitJinLipPressorPart722;
@@ -48719,6 +48791,10 @@ begin
   InitJinLipPressorPart757;
   InitJinLipPressorPart758;
   InitJinLipPressorPart759;
+end;
+
+procedure InitJinLipPressorGroup19;
+begin
   InitJinLipPressorPart760;
   InitJinLipPressorPart761;
   InitJinLipPressorPart762;
@@ -48759,6 +48835,10 @@ begin
   InitJinLipPressorPart797;
   InitJinLipPressorPart798;
   InitJinLipPressorPart799;
+end;
+
+procedure InitJinLipPressorGroup20;
+begin
   InitJinLipPressorPart800;
   InitJinLipPressorPart801;
   InitJinLipPressorPart802;
@@ -48799,6 +48879,10 @@ begin
   InitJinLipPressorPart837;
   InitJinLipPressorPart838;
   InitJinLipPressorPart839;
+end;
+
+procedure InitJinLipPressorGroup21;
+begin
   InitJinLipPressorPart840;
   InitJinLipPressorPart841;
   InitJinLipPressorPart842;
@@ -48839,6 +48923,10 @@ begin
   InitJinLipPressorPart877;
   InitJinLipPressorPart878;
   InitJinLipPressorPart879;
+end;
+
+procedure InitJinLipPressorGroup22;
+begin
   InitJinLipPressorPart880;
   InitJinLipPressorPart881;
   InitJinLipPressorPart882;
@@ -48879,6 +48967,10 @@ begin
   InitJinLipPressorPart917;
   InitJinLipPressorPart918;
   InitJinLipPressorPart919;
+end;
+
+procedure InitJinLipPressorGroup23;
+begin
   InitJinLipPressorPart920;
   InitJinLipPressorPart921;
   InitJinLipPressorPart922;
@@ -48919,6 +49011,10 @@ begin
   InitJinLipPressorPart957;
   InitJinLipPressorPart958;
   InitJinLipPressorPart959;
+end;
+
+procedure InitJinLipPressorGroup24;
+begin
   InitJinLipPressorPart960;
   InitJinLipPressorPart961;
   InitJinLipPressorPart962;
@@ -48959,6 +49055,10 @@ begin
   InitJinLipPressorPart997;
   InitJinLipPressorPart998;
   InitJinLipPressorPart999;
+end;
+
+procedure InitJinLipPressorGroup25;
+begin
   InitJinLipPressorPart1000;
   InitJinLipPressorPart1001;
   InitJinLipPressorPart1002;
@@ -48999,6 +49099,10 @@ begin
   InitJinLipPressorPart1037;
   InitJinLipPressorPart1038;
   InitJinLipPressorPart1039;
+end;
+
+procedure InitJinLipPressorGroup26;
+begin
   InitJinLipPressorPart1040;
   InitJinLipPressorPart1041;
   InitJinLipPressorPart1042;
@@ -49039,9 +49143,45 @@ begin
   InitJinLipPressorPart1077;
   InitJinLipPressorPart1078;
   InitJinLipPressorPart1079;
+end;
+
+procedure InitJinLipPressorGroup27;
+begin
   InitJinLipPressorPart1080;
   InitJinLipPressorPart1081;
   InitJinLipPressorPart1082;
+end;
+
+function CreateJinLipPressor: TX3DRootNode;
+begin
+  InitJinLipPressorGroup0;
+  InitJinLipPressorGroup1;
+  InitJinLipPressorGroup2;
+  InitJinLipPressorGroup3;
+  InitJinLipPressorGroup4;
+  InitJinLipPressorGroup5;
+  InitJinLipPressorGroup6;
+  InitJinLipPressorGroup7;
+  InitJinLipPressorGroup8;
+  InitJinLipPressorGroup9;
+  InitJinLipPressorGroup10;
+  InitJinLipPressorGroup11;
+  InitJinLipPressorGroup12;
+  InitJinLipPressorGroup13;
+  InitJinLipPressorGroup14;
+  InitJinLipPressorGroup15;
+  InitJinLipPressorGroup16;
+  InitJinLipPressorGroup17;
+  InitJinLipPressorGroup18;
+  InitJinLipPressorGroup19;
+  InitJinLipPressorGroup20;
+  InitJinLipPressorGroup21;
+  InitJinLipPressorGroup22;
+  InitJinLipPressorGroup23;
+  InitJinLipPressorGroup24;
+  InitJinLipPressorGroup25;
+  InitJinLipPressorGroup26;
+  InitJinLipPressorGroup27;
   Result := X3D0;
 end;
 

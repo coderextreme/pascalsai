@@ -9584,7 +9584,7 @@ Group33.AddRoute(OrientationInterpolator1574.AnyEvent('value_changed', True), HA
 X3D0.AddChildren([Group33]);
 end;
 
-function CreateJoeSkeletonSkinSiteSaluteWalk: TX3DRootNode;
+procedure InitJoeSkeletonSkinSiteSaluteWalkGroup0;
 begin
   InitJoeSkeletonSkinSiteSaluteWalkPart0;
   InitJoeSkeletonSkinSiteSaluteWalkPart1;
@@ -9626,6 +9626,10 @@ begin
   InitJoeSkeletonSkinSiteSaluteWalkPart37;
   InitJoeSkeletonSkinSiteSaluteWalkPart38;
   InitJoeSkeletonSkinSiteSaluteWalkPart39;
+end;
+
+procedure InitJoeSkeletonSkinSiteSaluteWalkGroup1;
+begin
   InitJoeSkeletonSkinSiteSaluteWalkPart40;
   InitJoeSkeletonSkinSiteSaluteWalkPart41;
   InitJoeSkeletonSkinSiteSaluteWalkPart42;
@@ -9666,6 +9670,10 @@ begin
   InitJoeSkeletonSkinSiteSaluteWalkPart77;
   InitJoeSkeletonSkinSiteSaluteWalkPart78;
   InitJoeSkeletonSkinSiteSaluteWalkPart79;
+end;
+
+procedure InitJoeSkeletonSkinSiteSaluteWalkGroup2;
+begin
   InitJoeSkeletonSkinSiteSaluteWalkPart80;
   InitJoeSkeletonSkinSiteSaluteWalkPart81;
   InitJoeSkeletonSkinSiteSaluteWalkPart82;
@@ -9706,6 +9714,10 @@ begin
   InitJoeSkeletonSkinSiteSaluteWalkPart117;
   InitJoeSkeletonSkinSiteSaluteWalkPart118;
   InitJoeSkeletonSkinSiteSaluteWalkPart119;
+end;
+
+procedure InitJoeSkeletonSkinSiteSaluteWalkGroup3;
+begin
   InitJoeSkeletonSkinSiteSaluteWalkPart120;
   InitJoeSkeletonSkinSiteSaluteWalkPart121;
   InitJoeSkeletonSkinSiteSaluteWalkPart122;
@@ -9746,6 +9758,10 @@ begin
   InitJoeSkeletonSkinSiteSaluteWalkPart157;
   InitJoeSkeletonSkinSiteSaluteWalkPart158;
   InitJoeSkeletonSkinSiteSaluteWalkPart159;
+end;
+
+procedure InitJoeSkeletonSkinSiteSaluteWalkGroup4;
+begin
   InitJoeSkeletonSkinSiteSaluteWalkPart160;
   InitJoeSkeletonSkinSiteSaluteWalkPart161;
   InitJoeSkeletonSkinSiteSaluteWalkPart162;
@@ -9785,6 +9801,15 @@ begin
   InitJoeSkeletonSkinSiteSaluteWalkPart196;
   InitJoeSkeletonSkinSiteSaluteWalkPart197;
   InitJoeSkeletonSkinSiteSaluteWalkPart198;
+end;
+
+function CreateJoeSkeletonSkinSiteSaluteWalk: TX3DRootNode;
+begin
+  InitJoeSkeletonSkinSiteSaluteWalkGroup0;
+  InitJoeSkeletonSkinSiteSaluteWalkGroup1;
+  InitJoeSkeletonSkinSiteSaluteWalkGroup2;
+  InitJoeSkeletonSkinSiteSaluteWalkGroup3;
+  InitJoeSkeletonSkinSiteSaluteWalkGroup4;
   Result := X3D0;
 end;
 

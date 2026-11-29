@@ -47965,7 +47965,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinLidTightener: TX3DRootNode;
+procedure InitJinLidTightenerGroup0;
 begin
   InitJinLidTightenerPart0;
   InitJinLidTightenerPart1;
@@ -48007,6 +48007,10 @@ begin
   InitJinLidTightenerPart37;
   InitJinLidTightenerPart38;
   InitJinLidTightenerPart39;
+end;
+
+procedure InitJinLidTightenerGroup1;
+begin
   InitJinLidTightenerPart40;
   InitJinLidTightenerPart41;
   InitJinLidTightenerPart42;
@@ -48047,6 +48051,10 @@ begin
   InitJinLidTightenerPart77;
   InitJinLidTightenerPart78;
   InitJinLidTightenerPart79;
+end;
+
+procedure InitJinLidTightenerGroup2;
+begin
   InitJinLidTightenerPart80;
   InitJinLidTightenerPart81;
   InitJinLidTightenerPart82;
@@ -48087,6 +48095,10 @@ begin
   InitJinLidTightenerPart117;
   InitJinLidTightenerPart118;
   InitJinLidTightenerPart119;
+end;
+
+procedure InitJinLidTightenerGroup3;
+begin
   InitJinLidTightenerPart120;
   InitJinLidTightenerPart121;
   InitJinLidTightenerPart122;
@@ -48127,6 +48139,10 @@ begin
   InitJinLidTightenerPart157;
   InitJinLidTightenerPart158;
   InitJinLidTightenerPart159;
+end;
+
+procedure InitJinLidTightenerGroup4;
+begin
   InitJinLidTightenerPart160;
   InitJinLidTightenerPart161;
   InitJinLidTightenerPart162;
@@ -48167,6 +48183,10 @@ begin
   InitJinLidTightenerPart197;
   InitJinLidTightenerPart198;
   InitJinLidTightenerPart199;
+end;
+
+procedure InitJinLidTightenerGroup5;
+begin
   InitJinLidTightenerPart200;
   InitJinLidTightenerPart201;
   InitJinLidTightenerPart202;
@@ -48207,6 +48227,10 @@ begin
   InitJinLidTightenerPart237;
   InitJinLidTightenerPart238;
   InitJinLidTightenerPart239;
+end;
+
+procedure InitJinLidTightenerGroup6;
+begin
   InitJinLidTightenerPart240;
   InitJinLidTightenerPart241;
   InitJinLidTightenerPart242;
@@ -48247,6 +48271,10 @@ begin
   InitJinLidTightenerPart277;
   InitJinLidTightenerPart278;
   InitJinLidTightenerPart279;
+end;
+
+procedure InitJinLidTightenerGroup7;
+begin
   InitJinLidTightenerPart280;
   InitJinLidTightenerPart281;
   InitJinLidTightenerPart282;
@@ -48287,6 +48315,10 @@ begin
   InitJinLidTightenerPart317;
   InitJinLidTightenerPart318;
   InitJinLidTightenerPart319;
+end;
+
+procedure InitJinLidTightenerGroup8;
+begin
   InitJinLidTightenerPart320;
   InitJinLidTightenerPart321;
   InitJinLidTightenerPart322;
@@ -48327,6 +48359,10 @@ begin
   InitJinLidTightenerPart357;
   InitJinLidTightenerPart358;
   InitJinLidTightenerPart359;
+end;
+
+procedure InitJinLidTightenerGroup9;
+begin
   InitJinLidTightenerPart360;
   InitJinLidTightenerPart361;
   InitJinLidTightenerPart362;
@@ -48367,6 +48403,10 @@ begin
   InitJinLidTightenerPart397;
   InitJinLidTightenerPart398;
   InitJinLidTightenerPart399;
+end;
+
+procedure InitJinLidTightenerGroup10;
+begin
   InitJinLidTightenerPart400;
   InitJinLidTightenerPart401;
   InitJinLidTightenerPart402;
@@ -48407,6 +48447,10 @@ begin
   InitJinLidTightenerPart437;
   InitJinLidTightenerPart438;
   InitJinLidTightenerPart439;
+end;
+
+procedure InitJinLidTightenerGroup11;
+begin
   InitJinLidTightenerPart440;
   InitJinLidTightenerPart441;
   InitJinLidTightenerPart442;
@@ -48447,6 +48491,10 @@ begin
   InitJinLidTightenerPart477;
   InitJinLidTightenerPart478;
   InitJinLidTightenerPart479;
+end;
+
+procedure InitJinLidTightenerGroup12;
+begin
   InitJinLidTightenerPart480;
   InitJinLidTightenerPart481;
   InitJinLidTightenerPart482;
@@ -48487,6 +48535,10 @@ begin
   InitJinLidTightenerPart517;
   InitJinLidTightenerPart518;
   InitJinLidTightenerPart519;
+end;
+
+procedure InitJinLidTightenerGroup13;
+begin
   InitJinLidTightenerPart520;
   InitJinLidTightenerPart521;
   InitJinLidTightenerPart522;
@@ -48527,6 +48579,10 @@ begin
   InitJinLidTightenerPart557;
   InitJinLidTightenerPart558;
   InitJinLidTightenerPart559;
+end;
+
+procedure InitJinLidTightenerGroup14;
+begin
   InitJinLidTightenerPart560;
   InitJinLidTightenerPart561;
   InitJinLidTightenerPart562;
@@ -48567,6 +48623,10 @@ begin
   InitJinLidTightenerPart597;
   InitJinLidTightenerPart598;
   InitJinLidTightenerPart599;
+end;
+
+procedure InitJinLidTightenerGroup15;
+begin
   InitJinLidTightenerPart600;
   InitJinLidTightenerPart601;
   InitJinLidTightenerPart602;
@@ -48607,6 +48667,10 @@ begin
   InitJinLidTightenerPart637;
   InitJinLidTightenerPart638;
   InitJinLidTightenerPart639;
+end;
+
+procedure InitJinLidTightenerGroup16;
+begin
   InitJinLidTightenerPart640;
   InitJinLidTightenerPart641;
   InitJinLidTightenerPart642;
@@ -48647,6 +48711,10 @@ begin
   InitJinLidTightenerPart677;
   InitJinLidTightenerPart678;
   InitJinLidTightenerPart679;
+end;
+
+procedure InitJinLidTightenerGroup17;
+begin
   InitJinLidTightenerPart680;
   InitJinLidTightenerPart681;
   InitJinLidTightenerPart682;
@@ -48687,6 +48755,10 @@ begin
   InitJinLidTightenerPart717;
   InitJinLidTightenerPart718;
   InitJinLidTightenerPart719;
+end;
+
+procedure InitJinLidTightenerGroup18;
+begin
   InitJinLidTightenerPart720;
   InitJinLidTightenerPart721;
   InitJinLidTightenerPart722;
@@ -48727,6 +48799,10 @@ begin
   InitJinLidTightenerPart757;
   InitJinLidTightenerPart758;
   InitJinLidTightenerPart759;
+end;
+
+procedure InitJinLidTightenerGroup19;
+begin
   InitJinLidTightenerPart760;
   InitJinLidTightenerPart761;
   InitJinLidTightenerPart762;
@@ -48767,6 +48843,10 @@ begin
   InitJinLidTightenerPart797;
   InitJinLidTightenerPart798;
   InitJinLidTightenerPart799;
+end;
+
+procedure InitJinLidTightenerGroup20;
+begin
   InitJinLidTightenerPart800;
   InitJinLidTightenerPart801;
   InitJinLidTightenerPart802;
@@ -48807,6 +48887,10 @@ begin
   InitJinLidTightenerPart837;
   InitJinLidTightenerPart838;
   InitJinLidTightenerPart839;
+end;
+
+procedure InitJinLidTightenerGroup21;
+begin
   InitJinLidTightenerPart840;
   InitJinLidTightenerPart841;
   InitJinLidTightenerPart842;
@@ -48847,6 +48931,10 @@ begin
   InitJinLidTightenerPart877;
   InitJinLidTightenerPart878;
   InitJinLidTightenerPart879;
+end;
+
+procedure InitJinLidTightenerGroup22;
+begin
   InitJinLidTightenerPart880;
   InitJinLidTightenerPart881;
   InitJinLidTightenerPart882;
@@ -48887,6 +48975,10 @@ begin
   InitJinLidTightenerPart917;
   InitJinLidTightenerPart918;
   InitJinLidTightenerPart919;
+end;
+
+procedure InitJinLidTightenerGroup23;
+begin
   InitJinLidTightenerPart920;
   InitJinLidTightenerPart921;
   InitJinLidTightenerPart922;
@@ -48927,6 +49019,10 @@ begin
   InitJinLidTightenerPart957;
   InitJinLidTightenerPart958;
   InitJinLidTightenerPart959;
+end;
+
+procedure InitJinLidTightenerGroup24;
+begin
   InitJinLidTightenerPart960;
   InitJinLidTightenerPart961;
   InitJinLidTightenerPart962;
@@ -48967,6 +49063,10 @@ begin
   InitJinLidTightenerPart997;
   InitJinLidTightenerPart998;
   InitJinLidTightenerPart999;
+end;
+
+procedure InitJinLidTightenerGroup25;
+begin
   InitJinLidTightenerPart1000;
   InitJinLidTightenerPart1001;
   InitJinLidTightenerPart1002;
@@ -49007,6 +49107,10 @@ begin
   InitJinLidTightenerPart1037;
   InitJinLidTightenerPart1038;
   InitJinLidTightenerPart1039;
+end;
+
+procedure InitJinLidTightenerGroup26;
+begin
   InitJinLidTightenerPart1040;
   InitJinLidTightenerPart1041;
   InitJinLidTightenerPart1042;
@@ -49047,9 +49151,45 @@ begin
   InitJinLidTightenerPart1077;
   InitJinLidTightenerPart1078;
   InitJinLidTightenerPart1079;
+end;
+
+procedure InitJinLidTightenerGroup27;
+begin
   InitJinLidTightenerPart1080;
   InitJinLidTightenerPart1081;
   InitJinLidTightenerPart1082;
+end;
+
+function CreateJinLidTightener: TX3DRootNode;
+begin
+  InitJinLidTightenerGroup0;
+  InitJinLidTightenerGroup1;
+  InitJinLidTightenerGroup2;
+  InitJinLidTightenerGroup3;
+  InitJinLidTightenerGroup4;
+  InitJinLidTightenerGroup5;
+  InitJinLidTightenerGroup6;
+  InitJinLidTightenerGroup7;
+  InitJinLidTightenerGroup8;
+  InitJinLidTightenerGroup9;
+  InitJinLidTightenerGroup10;
+  InitJinLidTightenerGroup11;
+  InitJinLidTightenerGroup12;
+  InitJinLidTightenerGroup13;
+  InitJinLidTightenerGroup14;
+  InitJinLidTightenerGroup15;
+  InitJinLidTightenerGroup16;
+  InitJinLidTightenerGroup17;
+  InitJinLidTightenerGroup18;
+  InitJinLidTightenerGroup19;
+  InitJinLidTightenerGroup20;
+  InitJinLidTightenerGroup21;
+  InitJinLidTightenerGroup22;
+  InitJinLidTightenerGroup23;
+  InitJinLidTightenerGroup24;
+  InitJinLidTightenerGroup25;
+  InitJinLidTightenerGroup26;
+  InitJinLidTightenerGroup27;
   Result := X3D0;
 end;
 

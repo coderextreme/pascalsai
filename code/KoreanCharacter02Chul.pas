@@ -9795,7 +9795,7 @@ X3D0.ExportNode(HAnimHumanoid24, 'KoreanCharacter02Chul');
 X3D0.AddChildren([Group20]);
 end;
 
-function CreateKoreanCharacter02Chul: TX3DRootNode;
+procedure InitKoreanCharacter02ChulGroup0;
 begin
   InitKoreanCharacter02ChulPart0;
   InitKoreanCharacter02ChulPart1;
@@ -9837,6 +9837,10 @@ begin
   InitKoreanCharacter02ChulPart37;
   InitKoreanCharacter02ChulPart38;
   InitKoreanCharacter02ChulPart39;
+end;
+
+procedure InitKoreanCharacter02ChulGroup1;
+begin
   InitKoreanCharacter02ChulPart40;
   InitKoreanCharacter02ChulPart41;
   InitKoreanCharacter02ChulPart42;
@@ -9877,6 +9881,10 @@ begin
   InitKoreanCharacter02ChulPart77;
   InitKoreanCharacter02ChulPart78;
   InitKoreanCharacter02ChulPart79;
+end;
+
+procedure InitKoreanCharacter02ChulGroup2;
+begin
   InitKoreanCharacter02ChulPart80;
   InitKoreanCharacter02ChulPart81;
   InitKoreanCharacter02ChulPart82;
@@ -9917,6 +9925,10 @@ begin
   InitKoreanCharacter02ChulPart117;
   InitKoreanCharacter02ChulPart118;
   InitKoreanCharacter02ChulPart119;
+end;
+
+procedure InitKoreanCharacter02ChulGroup3;
+begin
   InitKoreanCharacter02ChulPart120;
   InitKoreanCharacter02ChulPart121;
   InitKoreanCharacter02ChulPart122;
@@ -9957,6 +9969,10 @@ begin
   InitKoreanCharacter02ChulPart157;
   InitKoreanCharacter02ChulPart158;
   InitKoreanCharacter02ChulPart159;
+end;
+
+procedure InitKoreanCharacter02ChulGroup4;
+begin
   InitKoreanCharacter02ChulPart160;
   InitKoreanCharacter02ChulPart161;
   InitKoreanCharacter02ChulPart162;
@@ -9997,6 +10013,10 @@ begin
   InitKoreanCharacter02ChulPart197;
   InitKoreanCharacter02ChulPart198;
   InitKoreanCharacter02ChulPart199;
+end;
+
+procedure InitKoreanCharacter02ChulGroup5;
+begin
   InitKoreanCharacter02ChulPart200;
   InitKoreanCharacter02ChulPart201;
   InitKoreanCharacter02ChulPart202;
@@ -10016,6 +10036,16 @@ begin
   InitKoreanCharacter02ChulPart216;
   InitKoreanCharacter02ChulPart217;
   InitKoreanCharacter02ChulPart218;
+end;
+
+function CreateKoreanCharacter02Chul: TX3DRootNode;
+begin
+  InitKoreanCharacter02ChulGroup0;
+  InitKoreanCharacter02ChulGroup1;
+  InitKoreanCharacter02ChulGroup2;
+  InitKoreanCharacter02ChulGroup3;
+  InitKoreanCharacter02ChulGroup4;
+  InitKoreanCharacter02ChulGroup5;
   Result := X3D0;
 end;
 

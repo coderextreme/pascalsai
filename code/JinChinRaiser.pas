@@ -48821,7 +48821,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinChinRaiser: TX3DRootNode;
+procedure InitJinChinRaiserGroup0;
 begin
   InitJinChinRaiserPart0;
   InitJinChinRaiserPart1;
@@ -48863,6 +48863,10 @@ begin
   InitJinChinRaiserPart37;
   InitJinChinRaiserPart38;
   InitJinChinRaiserPart39;
+end;
+
+procedure InitJinChinRaiserGroup1;
+begin
   InitJinChinRaiserPart40;
   InitJinChinRaiserPart41;
   InitJinChinRaiserPart42;
@@ -48903,6 +48907,10 @@ begin
   InitJinChinRaiserPart77;
   InitJinChinRaiserPart78;
   InitJinChinRaiserPart79;
+end;
+
+procedure InitJinChinRaiserGroup2;
+begin
   InitJinChinRaiserPart80;
   InitJinChinRaiserPart81;
   InitJinChinRaiserPart82;
@@ -48943,6 +48951,10 @@ begin
   InitJinChinRaiserPart117;
   InitJinChinRaiserPart118;
   InitJinChinRaiserPart119;
+end;
+
+procedure InitJinChinRaiserGroup3;
+begin
   InitJinChinRaiserPart120;
   InitJinChinRaiserPart121;
   InitJinChinRaiserPart122;
@@ -48983,6 +48995,10 @@ begin
   InitJinChinRaiserPart157;
   InitJinChinRaiserPart158;
   InitJinChinRaiserPart159;
+end;
+
+procedure InitJinChinRaiserGroup4;
+begin
   InitJinChinRaiserPart160;
   InitJinChinRaiserPart161;
   InitJinChinRaiserPart162;
@@ -49023,6 +49039,10 @@ begin
   InitJinChinRaiserPart197;
   InitJinChinRaiserPart198;
   InitJinChinRaiserPart199;
+end;
+
+procedure InitJinChinRaiserGroup5;
+begin
   InitJinChinRaiserPart200;
   InitJinChinRaiserPart201;
   InitJinChinRaiserPart202;
@@ -49063,6 +49083,10 @@ begin
   InitJinChinRaiserPart237;
   InitJinChinRaiserPart238;
   InitJinChinRaiserPart239;
+end;
+
+procedure InitJinChinRaiserGroup6;
+begin
   InitJinChinRaiserPart240;
   InitJinChinRaiserPart241;
   InitJinChinRaiserPart242;
@@ -49103,6 +49127,10 @@ begin
   InitJinChinRaiserPart277;
   InitJinChinRaiserPart278;
   InitJinChinRaiserPart279;
+end;
+
+procedure InitJinChinRaiserGroup7;
+begin
   InitJinChinRaiserPart280;
   InitJinChinRaiserPart281;
   InitJinChinRaiserPart282;
@@ -49143,6 +49171,10 @@ begin
   InitJinChinRaiserPart317;
   InitJinChinRaiserPart318;
   InitJinChinRaiserPart319;
+end;
+
+procedure InitJinChinRaiserGroup8;
+begin
   InitJinChinRaiserPart320;
   InitJinChinRaiserPart321;
   InitJinChinRaiserPart322;
@@ -49183,6 +49215,10 @@ begin
   InitJinChinRaiserPart357;
   InitJinChinRaiserPart358;
   InitJinChinRaiserPart359;
+end;
+
+procedure InitJinChinRaiserGroup9;
+begin
   InitJinChinRaiserPart360;
   InitJinChinRaiserPart361;
   InitJinChinRaiserPart362;
@@ -49223,6 +49259,10 @@ begin
   InitJinChinRaiserPart397;
   InitJinChinRaiserPart398;
   InitJinChinRaiserPart399;
+end;
+
+procedure InitJinChinRaiserGroup10;
+begin
   InitJinChinRaiserPart400;
   InitJinChinRaiserPart401;
   InitJinChinRaiserPart402;
@@ -49263,6 +49303,10 @@ begin
   InitJinChinRaiserPart437;
   InitJinChinRaiserPart438;
   InitJinChinRaiserPart439;
+end;
+
+procedure InitJinChinRaiserGroup11;
+begin
   InitJinChinRaiserPart440;
   InitJinChinRaiserPart441;
   InitJinChinRaiserPart442;
@@ -49303,6 +49347,10 @@ begin
   InitJinChinRaiserPart477;
   InitJinChinRaiserPart478;
   InitJinChinRaiserPart479;
+end;
+
+procedure InitJinChinRaiserGroup12;
+begin
   InitJinChinRaiserPart480;
   InitJinChinRaiserPart481;
   InitJinChinRaiserPart482;
@@ -49343,6 +49391,10 @@ begin
   InitJinChinRaiserPart517;
   InitJinChinRaiserPart518;
   InitJinChinRaiserPart519;
+end;
+
+procedure InitJinChinRaiserGroup13;
+begin
   InitJinChinRaiserPart520;
   InitJinChinRaiserPart521;
   InitJinChinRaiserPart522;
@@ -49383,6 +49435,10 @@ begin
   InitJinChinRaiserPart557;
   InitJinChinRaiserPart558;
   InitJinChinRaiserPart559;
+end;
+
+procedure InitJinChinRaiserGroup14;
+begin
   InitJinChinRaiserPart560;
   InitJinChinRaiserPart561;
   InitJinChinRaiserPart562;
@@ -49423,6 +49479,10 @@ begin
   InitJinChinRaiserPart597;
   InitJinChinRaiserPart598;
   InitJinChinRaiserPart599;
+end;
+
+procedure InitJinChinRaiserGroup15;
+begin
   InitJinChinRaiserPart600;
   InitJinChinRaiserPart601;
   InitJinChinRaiserPart602;
@@ -49463,6 +49523,10 @@ begin
   InitJinChinRaiserPart637;
   InitJinChinRaiserPart638;
   InitJinChinRaiserPart639;
+end;
+
+procedure InitJinChinRaiserGroup16;
+begin
   InitJinChinRaiserPart640;
   InitJinChinRaiserPart641;
   InitJinChinRaiserPart642;
@@ -49503,6 +49567,10 @@ begin
   InitJinChinRaiserPart677;
   InitJinChinRaiserPart678;
   InitJinChinRaiserPart679;
+end;
+
+procedure InitJinChinRaiserGroup17;
+begin
   InitJinChinRaiserPart680;
   InitJinChinRaiserPart681;
   InitJinChinRaiserPart682;
@@ -49543,6 +49611,10 @@ begin
   InitJinChinRaiserPart717;
   InitJinChinRaiserPart718;
   InitJinChinRaiserPart719;
+end;
+
+procedure InitJinChinRaiserGroup18;
+begin
   InitJinChinRaiserPart720;
   InitJinChinRaiserPart721;
   InitJinChinRaiserPart722;
@@ -49583,6 +49655,10 @@ begin
   InitJinChinRaiserPart757;
   InitJinChinRaiserPart758;
   InitJinChinRaiserPart759;
+end;
+
+procedure InitJinChinRaiserGroup19;
+begin
   InitJinChinRaiserPart760;
   InitJinChinRaiserPart761;
   InitJinChinRaiserPart762;
@@ -49623,6 +49699,10 @@ begin
   InitJinChinRaiserPart797;
   InitJinChinRaiserPart798;
   InitJinChinRaiserPart799;
+end;
+
+procedure InitJinChinRaiserGroup20;
+begin
   InitJinChinRaiserPart800;
   InitJinChinRaiserPart801;
   InitJinChinRaiserPart802;
@@ -49663,6 +49743,10 @@ begin
   InitJinChinRaiserPart837;
   InitJinChinRaiserPart838;
   InitJinChinRaiserPart839;
+end;
+
+procedure InitJinChinRaiserGroup21;
+begin
   InitJinChinRaiserPart840;
   InitJinChinRaiserPart841;
   InitJinChinRaiserPart842;
@@ -49703,6 +49787,10 @@ begin
   InitJinChinRaiserPart877;
   InitJinChinRaiserPart878;
   InitJinChinRaiserPart879;
+end;
+
+procedure InitJinChinRaiserGroup22;
+begin
   InitJinChinRaiserPart880;
   InitJinChinRaiserPart881;
   InitJinChinRaiserPart882;
@@ -49743,6 +49831,10 @@ begin
   InitJinChinRaiserPart917;
   InitJinChinRaiserPart918;
   InitJinChinRaiserPart919;
+end;
+
+procedure InitJinChinRaiserGroup23;
+begin
   InitJinChinRaiserPart920;
   InitJinChinRaiserPart921;
   InitJinChinRaiserPart922;
@@ -49783,6 +49875,10 @@ begin
   InitJinChinRaiserPart957;
   InitJinChinRaiserPart958;
   InitJinChinRaiserPart959;
+end;
+
+procedure InitJinChinRaiserGroup24;
+begin
   InitJinChinRaiserPart960;
   InitJinChinRaiserPart961;
   InitJinChinRaiserPart962;
@@ -49823,6 +49919,10 @@ begin
   InitJinChinRaiserPart997;
   InitJinChinRaiserPart998;
   InitJinChinRaiserPart999;
+end;
+
+procedure InitJinChinRaiserGroup25;
+begin
   InitJinChinRaiserPart1000;
   InitJinChinRaiserPart1001;
   InitJinChinRaiserPart1002;
@@ -49863,6 +49963,10 @@ begin
   InitJinChinRaiserPart1037;
   InitJinChinRaiserPart1038;
   InitJinChinRaiserPart1039;
+end;
+
+procedure InitJinChinRaiserGroup26;
+begin
   InitJinChinRaiserPart1040;
   InitJinChinRaiserPart1041;
   InitJinChinRaiserPart1042;
@@ -49903,6 +50007,10 @@ begin
   InitJinChinRaiserPart1077;
   InitJinChinRaiserPart1078;
   InitJinChinRaiserPart1079;
+end;
+
+procedure InitJinChinRaiserGroup27;
+begin
   InitJinChinRaiserPart1080;
   InitJinChinRaiserPart1081;
   InitJinChinRaiserPart1082;
@@ -49925,6 +50033,38 @@ begin
   InitJinChinRaiserPart1099;
   InitJinChinRaiserPart1100;
   InitJinChinRaiserPart1101;
+end;
+
+function CreateJinChinRaiser: TX3DRootNode;
+begin
+  InitJinChinRaiserGroup0;
+  InitJinChinRaiserGroup1;
+  InitJinChinRaiserGroup2;
+  InitJinChinRaiserGroup3;
+  InitJinChinRaiserGroup4;
+  InitJinChinRaiserGroup5;
+  InitJinChinRaiserGroup6;
+  InitJinChinRaiserGroup7;
+  InitJinChinRaiserGroup8;
+  InitJinChinRaiserGroup9;
+  InitJinChinRaiserGroup10;
+  InitJinChinRaiserGroup11;
+  InitJinChinRaiserGroup12;
+  InitJinChinRaiserGroup13;
+  InitJinChinRaiserGroup14;
+  InitJinChinRaiserGroup15;
+  InitJinChinRaiserGroup16;
+  InitJinChinRaiserGroup17;
+  InitJinChinRaiserGroup18;
+  InitJinChinRaiserGroup19;
+  InitJinChinRaiserGroup20;
+  InitJinChinRaiserGroup21;
+  InitJinChinRaiserGroup22;
+  InitJinChinRaiserGroup23;
+  InitJinChinRaiserGroup24;
+  InitJinChinRaiserGroup25;
+  InitJinChinRaiserGroup26;
+  InitJinChinRaiserGroup27;
   Result := X3D0;
 end;
 

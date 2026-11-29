@@ -12895,7 +12895,7 @@ Group15.FdChildren.Add(Shape2222);
 X3D0.AddChildren([Group15]);
 end;
 
-function CreatePathway: TX3DRootNode;
+procedure InitPathwayGroup0;
 begin
   InitPathwayPart0;
   InitPathwayPart1;
@@ -12937,6 +12937,10 @@ begin
   InitPathwayPart37;
   InitPathwayPart38;
   InitPathwayPart39;
+end;
+
+procedure InitPathwayGroup1;
+begin
   InitPathwayPart40;
   InitPathwayPart41;
   InitPathwayPart42;
@@ -12977,6 +12981,10 @@ begin
   InitPathwayPart77;
   InitPathwayPart78;
   InitPathwayPart79;
+end;
+
+procedure InitPathwayGroup2;
+begin
   InitPathwayPart80;
   InitPathwayPart81;
   InitPathwayPart82;
@@ -13017,6 +13025,10 @@ begin
   InitPathwayPart117;
   InitPathwayPart118;
   InitPathwayPart119;
+end;
+
+procedure InitPathwayGroup3;
+begin
   InitPathwayPart120;
   InitPathwayPart121;
   InitPathwayPart122;
@@ -13057,6 +13069,10 @@ begin
   InitPathwayPart157;
   InitPathwayPart158;
   InitPathwayPart159;
+end;
+
+procedure InitPathwayGroup4;
+begin
   InitPathwayPart160;
   InitPathwayPart161;
   InitPathwayPart162;
@@ -13097,6 +13113,10 @@ begin
   InitPathwayPart197;
   InitPathwayPart198;
   InitPathwayPart199;
+end;
+
+procedure InitPathwayGroup5;
+begin
   InitPathwayPart200;
   InitPathwayPart201;
   InitPathwayPart202;
@@ -13137,9 +13157,24 @@ begin
   InitPathwayPart237;
   InitPathwayPart238;
   InitPathwayPart239;
+end;
+
+procedure InitPathwayGroup6;
+begin
   InitPathwayPart240;
   InitPathwayPart241;
   InitPathwayPart242;
+end;
+
+function CreatePathway: TX3DRootNode;
+begin
+  InitPathwayGroup0;
+  InitPathwayGroup1;
+  InitPathwayGroup2;
+  InitPathwayGroup3;
+  InitPathwayGroup4;
+  InitPathwayGroup5;
+  InitPathwayGroup6;
   Result := X3D0;
 end;
 

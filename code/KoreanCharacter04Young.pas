@@ -7774,7 +7774,7 @@ X3D0.ExportNode(HAnimHumanoid24, 'KoreanCharacter04Young');
 X3D0.AddChildren([Group20]);
 end;
 
-function CreateKoreanCharacter04Young: TX3DRootNode;
+procedure InitKoreanCharacter04YoungGroup0;
 begin
   InitKoreanCharacter04YoungPart0;
   InitKoreanCharacter04YoungPart1;
@@ -7816,6 +7816,10 @@ begin
   InitKoreanCharacter04YoungPart37;
   InitKoreanCharacter04YoungPart38;
   InitKoreanCharacter04YoungPart39;
+end;
+
+procedure InitKoreanCharacter04YoungGroup1;
+begin
   InitKoreanCharacter04YoungPart40;
   InitKoreanCharacter04YoungPart41;
   InitKoreanCharacter04YoungPart42;
@@ -7856,6 +7860,10 @@ begin
   InitKoreanCharacter04YoungPart77;
   InitKoreanCharacter04YoungPart78;
   InitKoreanCharacter04YoungPart79;
+end;
+
+procedure InitKoreanCharacter04YoungGroup2;
+begin
   InitKoreanCharacter04YoungPart80;
   InitKoreanCharacter04YoungPart81;
   InitKoreanCharacter04YoungPart82;
@@ -7896,6 +7904,10 @@ begin
   InitKoreanCharacter04YoungPart117;
   InitKoreanCharacter04YoungPart118;
   InitKoreanCharacter04YoungPart119;
+end;
+
+procedure InitKoreanCharacter04YoungGroup3;
+begin
   InitKoreanCharacter04YoungPart120;
   InitKoreanCharacter04YoungPart121;
   InitKoreanCharacter04YoungPart122;
@@ -7936,6 +7948,10 @@ begin
   InitKoreanCharacter04YoungPart157;
   InitKoreanCharacter04YoungPart158;
   InitKoreanCharacter04YoungPart159;
+end;
+
+procedure InitKoreanCharacter04YoungGroup4;
+begin
   InitKoreanCharacter04YoungPart160;
   InitKoreanCharacter04YoungPart161;
   InitKoreanCharacter04YoungPart162;
@@ -7949,6 +7965,15 @@ begin
   InitKoreanCharacter04YoungPart170;
   InitKoreanCharacter04YoungPart171;
   InitKoreanCharacter04YoungPart172;
+end;
+
+function CreateKoreanCharacter04Young: TX3DRootNode;
+begin
+  InitKoreanCharacter04YoungGroup0;
+  InitKoreanCharacter04YoungGroup1;
+  InitKoreanCharacter04YoungGroup2;
+  InitKoreanCharacter04YoungGroup3;
+  InitKoreanCharacter04YoungGroup4;
   Result := X3D0;
 end;
 

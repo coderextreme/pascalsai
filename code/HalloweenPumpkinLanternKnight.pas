@@ -111194,7 +111194,7 @@ Group27.FdChildren.Add(Transform32);
 X3D0.AddChildren([Group27]);
 end;
 
-function CreateHalloweenPumpkinLanternKnight: TX3DRootNode;
+procedure InitHalloweenPumpkinLanternKnightGroup0;
 begin
   InitHalloweenPumpkinLanternKnightPart0;
   InitHalloweenPumpkinLanternKnightPart1;
@@ -111236,6 +111236,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart37;
   InitHalloweenPumpkinLanternKnightPart38;
   InitHalloweenPumpkinLanternKnightPart39;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup1;
+begin
   InitHalloweenPumpkinLanternKnightPart40;
   InitHalloweenPumpkinLanternKnightPart41;
   InitHalloweenPumpkinLanternKnightPart42;
@@ -111276,6 +111280,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart77;
   InitHalloweenPumpkinLanternKnightPart78;
   InitHalloweenPumpkinLanternKnightPart79;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup2;
+begin
   InitHalloweenPumpkinLanternKnightPart80;
   InitHalloweenPumpkinLanternKnightPart81;
   InitHalloweenPumpkinLanternKnightPart82;
@@ -111316,6 +111324,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart117;
   InitHalloweenPumpkinLanternKnightPart118;
   InitHalloweenPumpkinLanternKnightPart119;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup3;
+begin
   InitHalloweenPumpkinLanternKnightPart120;
   InitHalloweenPumpkinLanternKnightPart121;
   InitHalloweenPumpkinLanternKnightPart122;
@@ -111356,6 +111368,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart157;
   InitHalloweenPumpkinLanternKnightPart158;
   InitHalloweenPumpkinLanternKnightPart159;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup4;
+begin
   InitHalloweenPumpkinLanternKnightPart160;
   InitHalloweenPumpkinLanternKnightPart161;
   InitHalloweenPumpkinLanternKnightPart162;
@@ -111396,6 +111412,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart197;
   InitHalloweenPumpkinLanternKnightPart198;
   InitHalloweenPumpkinLanternKnightPart199;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup5;
+begin
   InitHalloweenPumpkinLanternKnightPart200;
   InitHalloweenPumpkinLanternKnightPart201;
   InitHalloweenPumpkinLanternKnightPart202;
@@ -111436,6 +111456,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart237;
   InitHalloweenPumpkinLanternKnightPart238;
   InitHalloweenPumpkinLanternKnightPart239;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup6;
+begin
   InitHalloweenPumpkinLanternKnightPart240;
   InitHalloweenPumpkinLanternKnightPart241;
   InitHalloweenPumpkinLanternKnightPart242;
@@ -111476,6 +111500,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart277;
   InitHalloweenPumpkinLanternKnightPart278;
   InitHalloweenPumpkinLanternKnightPart279;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup7;
+begin
   InitHalloweenPumpkinLanternKnightPart280;
   InitHalloweenPumpkinLanternKnightPart281;
   InitHalloweenPumpkinLanternKnightPart282;
@@ -111516,6 +111544,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart317;
   InitHalloweenPumpkinLanternKnightPart318;
   InitHalloweenPumpkinLanternKnightPart319;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup8;
+begin
   InitHalloweenPumpkinLanternKnightPart320;
   InitHalloweenPumpkinLanternKnightPart321;
   InitHalloweenPumpkinLanternKnightPart322;
@@ -111556,6 +111588,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart357;
   InitHalloweenPumpkinLanternKnightPart358;
   InitHalloweenPumpkinLanternKnightPart359;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup9;
+begin
   InitHalloweenPumpkinLanternKnightPart360;
   InitHalloweenPumpkinLanternKnightPart361;
   InitHalloweenPumpkinLanternKnightPart362;
@@ -111596,6 +111632,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart397;
   InitHalloweenPumpkinLanternKnightPart398;
   InitHalloweenPumpkinLanternKnightPart399;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup10;
+begin
   InitHalloweenPumpkinLanternKnightPart400;
   InitHalloweenPumpkinLanternKnightPart401;
   InitHalloweenPumpkinLanternKnightPart402;
@@ -111636,6 +111676,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart437;
   InitHalloweenPumpkinLanternKnightPart438;
   InitHalloweenPumpkinLanternKnightPart439;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup11;
+begin
   InitHalloweenPumpkinLanternKnightPart440;
   InitHalloweenPumpkinLanternKnightPart441;
   InitHalloweenPumpkinLanternKnightPart442;
@@ -111676,6 +111720,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart477;
   InitHalloweenPumpkinLanternKnightPart478;
   InitHalloweenPumpkinLanternKnightPart479;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup12;
+begin
   InitHalloweenPumpkinLanternKnightPart480;
   InitHalloweenPumpkinLanternKnightPart481;
   InitHalloweenPumpkinLanternKnightPart482;
@@ -111716,6 +111764,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart517;
   InitHalloweenPumpkinLanternKnightPart518;
   InitHalloweenPumpkinLanternKnightPart519;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup13;
+begin
   InitHalloweenPumpkinLanternKnightPart520;
   InitHalloweenPumpkinLanternKnightPart521;
   InitHalloweenPumpkinLanternKnightPart522;
@@ -111756,6 +111808,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart557;
   InitHalloweenPumpkinLanternKnightPart558;
   InitHalloweenPumpkinLanternKnightPart559;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup14;
+begin
   InitHalloweenPumpkinLanternKnightPart560;
   InitHalloweenPumpkinLanternKnightPart561;
   InitHalloweenPumpkinLanternKnightPart562;
@@ -111796,6 +111852,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart597;
   InitHalloweenPumpkinLanternKnightPart598;
   InitHalloweenPumpkinLanternKnightPart599;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup15;
+begin
   InitHalloweenPumpkinLanternKnightPart600;
   InitHalloweenPumpkinLanternKnightPart601;
   InitHalloweenPumpkinLanternKnightPart602;
@@ -111836,6 +111896,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart637;
   InitHalloweenPumpkinLanternKnightPart638;
   InitHalloweenPumpkinLanternKnightPart639;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup16;
+begin
   InitHalloweenPumpkinLanternKnightPart640;
   InitHalloweenPumpkinLanternKnightPart641;
   InitHalloweenPumpkinLanternKnightPart642;
@@ -111876,6 +111940,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart677;
   InitHalloweenPumpkinLanternKnightPart678;
   InitHalloweenPumpkinLanternKnightPart679;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup17;
+begin
   InitHalloweenPumpkinLanternKnightPart680;
   InitHalloweenPumpkinLanternKnightPart681;
   InitHalloweenPumpkinLanternKnightPart682;
@@ -111916,6 +111984,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart717;
   InitHalloweenPumpkinLanternKnightPart718;
   InitHalloweenPumpkinLanternKnightPart719;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup18;
+begin
   InitHalloweenPumpkinLanternKnightPart720;
   InitHalloweenPumpkinLanternKnightPart721;
   InitHalloweenPumpkinLanternKnightPart722;
@@ -111956,6 +112028,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart757;
   InitHalloweenPumpkinLanternKnightPart758;
   InitHalloweenPumpkinLanternKnightPart759;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup19;
+begin
   InitHalloweenPumpkinLanternKnightPart760;
   InitHalloweenPumpkinLanternKnightPart761;
   InitHalloweenPumpkinLanternKnightPart762;
@@ -111996,6 +112072,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart797;
   InitHalloweenPumpkinLanternKnightPart798;
   InitHalloweenPumpkinLanternKnightPart799;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup20;
+begin
   InitHalloweenPumpkinLanternKnightPart800;
   InitHalloweenPumpkinLanternKnightPart801;
   InitHalloweenPumpkinLanternKnightPart802;
@@ -112036,6 +112116,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart837;
   InitHalloweenPumpkinLanternKnightPart838;
   InitHalloweenPumpkinLanternKnightPart839;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup21;
+begin
   InitHalloweenPumpkinLanternKnightPart840;
   InitHalloweenPumpkinLanternKnightPart841;
   InitHalloweenPumpkinLanternKnightPart842;
@@ -112076,6 +112160,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart877;
   InitHalloweenPumpkinLanternKnightPart878;
   InitHalloweenPumpkinLanternKnightPart879;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup22;
+begin
   InitHalloweenPumpkinLanternKnightPart880;
   InitHalloweenPumpkinLanternKnightPart881;
   InitHalloweenPumpkinLanternKnightPart882;
@@ -112116,6 +112204,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart917;
   InitHalloweenPumpkinLanternKnightPart918;
   InitHalloweenPumpkinLanternKnightPart919;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup23;
+begin
   InitHalloweenPumpkinLanternKnightPart920;
   InitHalloweenPumpkinLanternKnightPart921;
   InitHalloweenPumpkinLanternKnightPart922;
@@ -112156,6 +112248,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart957;
   InitHalloweenPumpkinLanternKnightPart958;
   InitHalloweenPumpkinLanternKnightPart959;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup24;
+begin
   InitHalloweenPumpkinLanternKnightPart960;
   InitHalloweenPumpkinLanternKnightPart961;
   InitHalloweenPumpkinLanternKnightPart962;
@@ -112196,6 +112292,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart997;
   InitHalloweenPumpkinLanternKnightPart998;
   InitHalloweenPumpkinLanternKnightPart999;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup25;
+begin
   InitHalloweenPumpkinLanternKnightPart1000;
   InitHalloweenPumpkinLanternKnightPart1001;
   InitHalloweenPumpkinLanternKnightPart1002;
@@ -112236,6 +112336,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1037;
   InitHalloweenPumpkinLanternKnightPart1038;
   InitHalloweenPumpkinLanternKnightPart1039;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup26;
+begin
   InitHalloweenPumpkinLanternKnightPart1040;
   InitHalloweenPumpkinLanternKnightPart1041;
   InitHalloweenPumpkinLanternKnightPart1042;
@@ -112276,6 +112380,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1077;
   InitHalloweenPumpkinLanternKnightPart1078;
   InitHalloweenPumpkinLanternKnightPart1079;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup27;
+begin
   InitHalloweenPumpkinLanternKnightPart1080;
   InitHalloweenPumpkinLanternKnightPart1081;
   InitHalloweenPumpkinLanternKnightPart1082;
@@ -112316,6 +112424,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1117;
   InitHalloweenPumpkinLanternKnightPart1118;
   InitHalloweenPumpkinLanternKnightPart1119;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup28;
+begin
   InitHalloweenPumpkinLanternKnightPart1120;
   InitHalloweenPumpkinLanternKnightPart1121;
   InitHalloweenPumpkinLanternKnightPart1122;
@@ -112356,6 +112468,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1157;
   InitHalloweenPumpkinLanternKnightPart1158;
   InitHalloweenPumpkinLanternKnightPart1159;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup29;
+begin
   InitHalloweenPumpkinLanternKnightPart1160;
   InitHalloweenPumpkinLanternKnightPart1161;
   InitHalloweenPumpkinLanternKnightPart1162;
@@ -112396,6 +112512,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1197;
   InitHalloweenPumpkinLanternKnightPart1198;
   InitHalloweenPumpkinLanternKnightPart1199;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup30;
+begin
   InitHalloweenPumpkinLanternKnightPart1200;
   InitHalloweenPumpkinLanternKnightPart1201;
   InitHalloweenPumpkinLanternKnightPart1202;
@@ -112436,6 +112556,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1237;
   InitHalloweenPumpkinLanternKnightPart1238;
   InitHalloweenPumpkinLanternKnightPart1239;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup31;
+begin
   InitHalloweenPumpkinLanternKnightPart1240;
   InitHalloweenPumpkinLanternKnightPart1241;
   InitHalloweenPumpkinLanternKnightPart1242;
@@ -112476,6 +112600,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1277;
   InitHalloweenPumpkinLanternKnightPart1278;
   InitHalloweenPumpkinLanternKnightPart1279;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup32;
+begin
   InitHalloweenPumpkinLanternKnightPart1280;
   InitHalloweenPumpkinLanternKnightPart1281;
   InitHalloweenPumpkinLanternKnightPart1282;
@@ -112516,6 +112644,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1317;
   InitHalloweenPumpkinLanternKnightPart1318;
   InitHalloweenPumpkinLanternKnightPart1319;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup33;
+begin
   InitHalloweenPumpkinLanternKnightPart1320;
   InitHalloweenPumpkinLanternKnightPart1321;
   InitHalloweenPumpkinLanternKnightPart1322;
@@ -112556,6 +112688,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1357;
   InitHalloweenPumpkinLanternKnightPart1358;
   InitHalloweenPumpkinLanternKnightPart1359;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup34;
+begin
   InitHalloweenPumpkinLanternKnightPart1360;
   InitHalloweenPumpkinLanternKnightPart1361;
   InitHalloweenPumpkinLanternKnightPart1362;
@@ -112596,6 +112732,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1397;
   InitHalloweenPumpkinLanternKnightPart1398;
   InitHalloweenPumpkinLanternKnightPart1399;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup35;
+begin
   InitHalloweenPumpkinLanternKnightPart1400;
   InitHalloweenPumpkinLanternKnightPart1401;
   InitHalloweenPumpkinLanternKnightPart1402;
@@ -112636,6 +112776,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1437;
   InitHalloweenPumpkinLanternKnightPart1438;
   InitHalloweenPumpkinLanternKnightPart1439;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup36;
+begin
   InitHalloweenPumpkinLanternKnightPart1440;
   InitHalloweenPumpkinLanternKnightPart1441;
   InitHalloweenPumpkinLanternKnightPart1442;
@@ -112676,6 +112820,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1477;
   InitHalloweenPumpkinLanternKnightPart1478;
   InitHalloweenPumpkinLanternKnightPart1479;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup37;
+begin
   InitHalloweenPumpkinLanternKnightPart1480;
   InitHalloweenPumpkinLanternKnightPart1481;
   InitHalloweenPumpkinLanternKnightPart1482;
@@ -112716,6 +112864,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1517;
   InitHalloweenPumpkinLanternKnightPart1518;
   InitHalloweenPumpkinLanternKnightPart1519;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup38;
+begin
   InitHalloweenPumpkinLanternKnightPart1520;
   InitHalloweenPumpkinLanternKnightPart1521;
   InitHalloweenPumpkinLanternKnightPart1522;
@@ -112756,6 +112908,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1557;
   InitHalloweenPumpkinLanternKnightPart1558;
   InitHalloweenPumpkinLanternKnightPart1559;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup39;
+begin
   InitHalloweenPumpkinLanternKnightPart1560;
   InitHalloweenPumpkinLanternKnightPart1561;
   InitHalloweenPumpkinLanternKnightPart1562;
@@ -112796,6 +112952,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1597;
   InitHalloweenPumpkinLanternKnightPart1598;
   InitHalloweenPumpkinLanternKnightPart1599;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup40;
+begin
   InitHalloweenPumpkinLanternKnightPart1600;
   InitHalloweenPumpkinLanternKnightPart1601;
   InitHalloweenPumpkinLanternKnightPart1602;
@@ -112836,6 +112996,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1637;
   InitHalloweenPumpkinLanternKnightPart1638;
   InitHalloweenPumpkinLanternKnightPart1639;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup41;
+begin
   InitHalloweenPumpkinLanternKnightPart1640;
   InitHalloweenPumpkinLanternKnightPart1641;
   InitHalloweenPumpkinLanternKnightPart1642;
@@ -112876,6 +113040,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1677;
   InitHalloweenPumpkinLanternKnightPart1678;
   InitHalloweenPumpkinLanternKnightPart1679;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup42;
+begin
   InitHalloweenPumpkinLanternKnightPart1680;
   InitHalloweenPumpkinLanternKnightPart1681;
   InitHalloweenPumpkinLanternKnightPart1682;
@@ -112916,6 +113084,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1717;
   InitHalloweenPumpkinLanternKnightPart1718;
   InitHalloweenPumpkinLanternKnightPart1719;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup43;
+begin
   InitHalloweenPumpkinLanternKnightPart1720;
   InitHalloweenPumpkinLanternKnightPart1721;
   InitHalloweenPumpkinLanternKnightPart1722;
@@ -112956,6 +113128,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1757;
   InitHalloweenPumpkinLanternKnightPart1758;
   InitHalloweenPumpkinLanternKnightPart1759;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup44;
+begin
   InitHalloweenPumpkinLanternKnightPart1760;
   InitHalloweenPumpkinLanternKnightPart1761;
   InitHalloweenPumpkinLanternKnightPart1762;
@@ -112996,6 +113172,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1797;
   InitHalloweenPumpkinLanternKnightPart1798;
   InitHalloweenPumpkinLanternKnightPart1799;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup45;
+begin
   InitHalloweenPumpkinLanternKnightPart1800;
   InitHalloweenPumpkinLanternKnightPart1801;
   InitHalloweenPumpkinLanternKnightPart1802;
@@ -113036,6 +113216,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1837;
   InitHalloweenPumpkinLanternKnightPart1838;
   InitHalloweenPumpkinLanternKnightPart1839;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup46;
+begin
   InitHalloweenPumpkinLanternKnightPart1840;
   InitHalloweenPumpkinLanternKnightPart1841;
   InitHalloweenPumpkinLanternKnightPart1842;
@@ -113076,6 +113260,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1877;
   InitHalloweenPumpkinLanternKnightPart1878;
   InitHalloweenPumpkinLanternKnightPart1879;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup47;
+begin
   InitHalloweenPumpkinLanternKnightPart1880;
   InitHalloweenPumpkinLanternKnightPart1881;
   InitHalloweenPumpkinLanternKnightPart1882;
@@ -113116,6 +113304,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1917;
   InitHalloweenPumpkinLanternKnightPart1918;
   InitHalloweenPumpkinLanternKnightPart1919;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup48;
+begin
   InitHalloweenPumpkinLanternKnightPart1920;
   InitHalloweenPumpkinLanternKnightPart1921;
   InitHalloweenPumpkinLanternKnightPart1922;
@@ -113156,6 +113348,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1957;
   InitHalloweenPumpkinLanternKnightPart1958;
   InitHalloweenPumpkinLanternKnightPart1959;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup49;
+begin
   InitHalloweenPumpkinLanternKnightPart1960;
   InitHalloweenPumpkinLanternKnightPart1961;
   InitHalloweenPumpkinLanternKnightPart1962;
@@ -113196,6 +113392,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart1997;
   InitHalloweenPumpkinLanternKnightPart1998;
   InitHalloweenPumpkinLanternKnightPart1999;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup50;
+begin
   InitHalloweenPumpkinLanternKnightPart2000;
   InitHalloweenPumpkinLanternKnightPart2001;
   InitHalloweenPumpkinLanternKnightPart2002;
@@ -113236,6 +113436,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart2037;
   InitHalloweenPumpkinLanternKnightPart2038;
   InitHalloweenPumpkinLanternKnightPart2039;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup51;
+begin
   InitHalloweenPumpkinLanternKnightPart2040;
   InitHalloweenPumpkinLanternKnightPart2041;
   InitHalloweenPumpkinLanternKnightPart2042;
@@ -113276,6 +113480,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart2077;
   InitHalloweenPumpkinLanternKnightPart2078;
   InitHalloweenPumpkinLanternKnightPart2079;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup52;
+begin
   InitHalloweenPumpkinLanternKnightPart2080;
   InitHalloweenPumpkinLanternKnightPart2081;
   InitHalloweenPumpkinLanternKnightPart2082;
@@ -113316,6 +113524,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart2117;
   InitHalloweenPumpkinLanternKnightPart2118;
   InitHalloweenPumpkinLanternKnightPart2119;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup53;
+begin
   InitHalloweenPumpkinLanternKnightPart2120;
   InitHalloweenPumpkinLanternKnightPart2121;
   InitHalloweenPumpkinLanternKnightPart2122;
@@ -113356,6 +113568,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart2157;
   InitHalloweenPumpkinLanternKnightPart2158;
   InitHalloweenPumpkinLanternKnightPart2159;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup54;
+begin
   InitHalloweenPumpkinLanternKnightPart2160;
   InitHalloweenPumpkinLanternKnightPart2161;
   InitHalloweenPumpkinLanternKnightPart2162;
@@ -113396,6 +113612,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart2197;
   InitHalloweenPumpkinLanternKnightPart2198;
   InitHalloweenPumpkinLanternKnightPart2199;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup55;
+begin
   InitHalloweenPumpkinLanternKnightPart2200;
   InitHalloweenPumpkinLanternKnightPart2201;
   InitHalloweenPumpkinLanternKnightPart2202;
@@ -113436,6 +113656,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart2237;
   InitHalloweenPumpkinLanternKnightPart2238;
   InitHalloweenPumpkinLanternKnightPart2239;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup56;
+begin
   InitHalloweenPumpkinLanternKnightPart2240;
   InitHalloweenPumpkinLanternKnightPart2241;
   InitHalloweenPumpkinLanternKnightPart2242;
@@ -113476,6 +113700,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart2277;
   InitHalloweenPumpkinLanternKnightPart2278;
   InitHalloweenPumpkinLanternKnightPart2279;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup57;
+begin
   InitHalloweenPumpkinLanternKnightPart2280;
   InitHalloweenPumpkinLanternKnightPart2281;
   InitHalloweenPumpkinLanternKnightPart2282;
@@ -113516,6 +113744,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart2317;
   InitHalloweenPumpkinLanternKnightPart2318;
   InitHalloweenPumpkinLanternKnightPart2319;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup58;
+begin
   InitHalloweenPumpkinLanternKnightPart2320;
   InitHalloweenPumpkinLanternKnightPart2321;
   InitHalloweenPumpkinLanternKnightPart2322;
@@ -113556,6 +113788,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart2357;
   InitHalloweenPumpkinLanternKnightPart2358;
   InitHalloweenPumpkinLanternKnightPart2359;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup59;
+begin
   InitHalloweenPumpkinLanternKnightPart2360;
   InitHalloweenPumpkinLanternKnightPart2361;
   InitHalloweenPumpkinLanternKnightPart2362;
@@ -113596,6 +113832,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart2397;
   InitHalloweenPumpkinLanternKnightPart2398;
   InitHalloweenPumpkinLanternKnightPart2399;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup60;
+begin
   InitHalloweenPumpkinLanternKnightPart2400;
   InitHalloweenPumpkinLanternKnightPart2401;
   InitHalloweenPumpkinLanternKnightPart2402;
@@ -113636,6 +113876,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart2437;
   InitHalloweenPumpkinLanternKnightPart2438;
   InitHalloweenPumpkinLanternKnightPart2439;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup61;
+begin
   InitHalloweenPumpkinLanternKnightPart2440;
   InitHalloweenPumpkinLanternKnightPart2441;
   InitHalloweenPumpkinLanternKnightPart2442;
@@ -113676,6 +113920,10 @@ begin
   InitHalloweenPumpkinLanternKnightPart2477;
   InitHalloweenPumpkinLanternKnightPart2478;
   InitHalloweenPumpkinLanternKnightPart2479;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup62;
+begin
   InitHalloweenPumpkinLanternKnightPart2480;
   InitHalloweenPumpkinLanternKnightPart2481;
   InitHalloweenPumpkinLanternKnightPart2482;
@@ -113716,10 +113964,92 @@ begin
   InitHalloweenPumpkinLanternKnightPart2517;
   InitHalloweenPumpkinLanternKnightPart2518;
   InitHalloweenPumpkinLanternKnightPart2519;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup63;
+begin
   InitHalloweenPumpkinLanternKnightPart2520;
   InitHalloweenPumpkinLanternKnightPart2521;
   InitHalloweenPumpkinLanternKnightPart2522;
   InitHalloweenPumpkinLanternKnightPart2523;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup64;
+begin
+  InitHalloweenPumpkinLanternKnightGroup0;
+  InitHalloweenPumpkinLanternKnightGroup1;
+  InitHalloweenPumpkinLanternKnightGroup2;
+  InitHalloweenPumpkinLanternKnightGroup3;
+  InitHalloweenPumpkinLanternKnightGroup4;
+  InitHalloweenPumpkinLanternKnightGroup5;
+  InitHalloweenPumpkinLanternKnightGroup6;
+  InitHalloweenPumpkinLanternKnightGroup7;
+  InitHalloweenPumpkinLanternKnightGroup8;
+  InitHalloweenPumpkinLanternKnightGroup9;
+  InitHalloweenPumpkinLanternKnightGroup10;
+  InitHalloweenPumpkinLanternKnightGroup11;
+  InitHalloweenPumpkinLanternKnightGroup12;
+  InitHalloweenPumpkinLanternKnightGroup13;
+  InitHalloweenPumpkinLanternKnightGroup14;
+  InitHalloweenPumpkinLanternKnightGroup15;
+  InitHalloweenPumpkinLanternKnightGroup16;
+  InitHalloweenPumpkinLanternKnightGroup17;
+  InitHalloweenPumpkinLanternKnightGroup18;
+  InitHalloweenPumpkinLanternKnightGroup19;
+  InitHalloweenPumpkinLanternKnightGroup20;
+  InitHalloweenPumpkinLanternKnightGroup21;
+  InitHalloweenPumpkinLanternKnightGroup22;
+  InitHalloweenPumpkinLanternKnightGroup23;
+  InitHalloweenPumpkinLanternKnightGroup24;
+  InitHalloweenPumpkinLanternKnightGroup25;
+  InitHalloweenPumpkinLanternKnightGroup26;
+  InitHalloweenPumpkinLanternKnightGroup27;
+  InitHalloweenPumpkinLanternKnightGroup28;
+  InitHalloweenPumpkinLanternKnightGroup29;
+  InitHalloweenPumpkinLanternKnightGroup30;
+  InitHalloweenPumpkinLanternKnightGroup31;
+  InitHalloweenPumpkinLanternKnightGroup32;
+  InitHalloweenPumpkinLanternKnightGroup33;
+  InitHalloweenPumpkinLanternKnightGroup34;
+  InitHalloweenPumpkinLanternKnightGroup35;
+  InitHalloweenPumpkinLanternKnightGroup36;
+  InitHalloweenPumpkinLanternKnightGroup37;
+  InitHalloweenPumpkinLanternKnightGroup38;
+  InitHalloweenPumpkinLanternKnightGroup39;
+end;
+
+procedure InitHalloweenPumpkinLanternKnightGroup65;
+begin
+  InitHalloweenPumpkinLanternKnightGroup40;
+  InitHalloweenPumpkinLanternKnightGroup41;
+  InitHalloweenPumpkinLanternKnightGroup42;
+  InitHalloweenPumpkinLanternKnightGroup43;
+  InitHalloweenPumpkinLanternKnightGroup44;
+  InitHalloweenPumpkinLanternKnightGroup45;
+  InitHalloweenPumpkinLanternKnightGroup46;
+  InitHalloweenPumpkinLanternKnightGroup47;
+  InitHalloweenPumpkinLanternKnightGroup48;
+  InitHalloweenPumpkinLanternKnightGroup49;
+  InitHalloweenPumpkinLanternKnightGroup50;
+  InitHalloweenPumpkinLanternKnightGroup51;
+  InitHalloweenPumpkinLanternKnightGroup52;
+  InitHalloweenPumpkinLanternKnightGroup53;
+  InitHalloweenPumpkinLanternKnightGroup54;
+  InitHalloweenPumpkinLanternKnightGroup55;
+  InitHalloweenPumpkinLanternKnightGroup56;
+  InitHalloweenPumpkinLanternKnightGroup57;
+  InitHalloweenPumpkinLanternKnightGroup58;
+  InitHalloweenPumpkinLanternKnightGroup59;
+  InitHalloweenPumpkinLanternKnightGroup60;
+  InitHalloweenPumpkinLanternKnightGroup61;
+  InitHalloweenPumpkinLanternKnightGroup62;
+  InitHalloweenPumpkinLanternKnightGroup63;
+end;
+
+function CreateHalloweenPumpkinLanternKnight: TX3DRootNode;
+begin
+  InitHalloweenPumpkinLanternKnightGroup64;
+  InitHalloweenPumpkinLanternKnightGroup65;
   Result := X3D0;
 end;
 

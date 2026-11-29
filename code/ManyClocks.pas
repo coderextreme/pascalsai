@@ -63382,7 +63382,7 @@ Group13.FdChildren.Add(LayerSet14);
 X3D0.AddChildren([Group13]);
 end;
 
-function CreateManyClocks: TX3DRootNode;
+procedure InitManyClocksGroup0;
 begin
   InitManyClocksPart0;
   InitManyClocksPart1;
@@ -63424,6 +63424,10 @@ begin
   InitManyClocksPart37;
   InitManyClocksPart38;
   InitManyClocksPart39;
+end;
+
+procedure InitManyClocksGroup1;
+begin
   InitManyClocksPart40;
   InitManyClocksPart41;
   InitManyClocksPart42;
@@ -63464,6 +63468,10 @@ begin
   InitManyClocksPart77;
   InitManyClocksPart78;
   InitManyClocksPart79;
+end;
+
+procedure InitManyClocksGroup2;
+begin
   InitManyClocksPart80;
   InitManyClocksPart81;
   InitManyClocksPart82;
@@ -63504,6 +63512,10 @@ begin
   InitManyClocksPart117;
   InitManyClocksPart118;
   InitManyClocksPart119;
+end;
+
+procedure InitManyClocksGroup3;
+begin
   InitManyClocksPart120;
   InitManyClocksPart121;
   InitManyClocksPart122;
@@ -63544,6 +63556,10 @@ begin
   InitManyClocksPart157;
   InitManyClocksPart158;
   InitManyClocksPart159;
+end;
+
+procedure InitManyClocksGroup4;
+begin
   InitManyClocksPart160;
   InitManyClocksPart161;
   InitManyClocksPart162;
@@ -63584,6 +63600,10 @@ begin
   InitManyClocksPart197;
   InitManyClocksPart198;
   InitManyClocksPart199;
+end;
+
+procedure InitManyClocksGroup5;
+begin
   InitManyClocksPart200;
   InitManyClocksPart201;
   InitManyClocksPart202;
@@ -63624,6 +63644,10 @@ begin
   InitManyClocksPart237;
   InitManyClocksPart238;
   InitManyClocksPart239;
+end;
+
+procedure InitManyClocksGroup6;
+begin
   InitManyClocksPart240;
   InitManyClocksPart241;
   InitManyClocksPart242;
@@ -63664,6 +63688,10 @@ begin
   InitManyClocksPart277;
   InitManyClocksPart278;
   InitManyClocksPart279;
+end;
+
+procedure InitManyClocksGroup7;
+begin
   InitManyClocksPart280;
   InitManyClocksPart281;
   InitManyClocksPart282;
@@ -63704,6 +63732,10 @@ begin
   InitManyClocksPart317;
   InitManyClocksPart318;
   InitManyClocksPart319;
+end;
+
+procedure InitManyClocksGroup8;
+begin
   InitManyClocksPart320;
   InitManyClocksPart321;
   InitManyClocksPart322;
@@ -63744,6 +63776,10 @@ begin
   InitManyClocksPart357;
   InitManyClocksPart358;
   InitManyClocksPart359;
+end;
+
+procedure InitManyClocksGroup9;
+begin
   InitManyClocksPart360;
   InitManyClocksPart361;
   InitManyClocksPart362;
@@ -63784,6 +63820,10 @@ begin
   InitManyClocksPart397;
   InitManyClocksPart398;
   InitManyClocksPart399;
+end;
+
+procedure InitManyClocksGroup10;
+begin
   InitManyClocksPart400;
   InitManyClocksPart401;
   InitManyClocksPart402;
@@ -63824,6 +63864,10 @@ begin
   InitManyClocksPart437;
   InitManyClocksPart438;
   InitManyClocksPart439;
+end;
+
+procedure InitManyClocksGroup11;
+begin
   InitManyClocksPart440;
   InitManyClocksPart441;
   InitManyClocksPart442;
@@ -63864,6 +63908,10 @@ begin
   InitManyClocksPart477;
   InitManyClocksPart478;
   InitManyClocksPart479;
+end;
+
+procedure InitManyClocksGroup12;
+begin
   InitManyClocksPart480;
   InitManyClocksPart481;
   InitManyClocksPart482;
@@ -63904,6 +63952,10 @@ begin
   InitManyClocksPart517;
   InitManyClocksPart518;
   InitManyClocksPart519;
+end;
+
+procedure InitManyClocksGroup13;
+begin
   InitManyClocksPart520;
   InitManyClocksPart521;
   InitManyClocksPart522;
@@ -63944,6 +63996,10 @@ begin
   InitManyClocksPart557;
   InitManyClocksPart558;
   InitManyClocksPart559;
+end;
+
+procedure InitManyClocksGroup14;
+begin
   InitManyClocksPart560;
   InitManyClocksPart561;
   InitManyClocksPart562;
@@ -63984,6 +64040,10 @@ begin
   InitManyClocksPart597;
   InitManyClocksPart598;
   InitManyClocksPart599;
+end;
+
+procedure InitManyClocksGroup15;
+begin
   InitManyClocksPart600;
   InitManyClocksPart601;
   InitManyClocksPart602;
@@ -64024,6 +64084,10 @@ begin
   InitManyClocksPart637;
   InitManyClocksPart638;
   InitManyClocksPart639;
+end;
+
+procedure InitManyClocksGroup16;
+begin
   InitManyClocksPart640;
   InitManyClocksPart641;
   InitManyClocksPart642;
@@ -64064,6 +64128,10 @@ begin
   InitManyClocksPart677;
   InitManyClocksPart678;
   InitManyClocksPart679;
+end;
+
+procedure InitManyClocksGroup17;
+begin
   InitManyClocksPart680;
   InitManyClocksPart681;
   InitManyClocksPart682;
@@ -64104,6 +64172,10 @@ begin
   InitManyClocksPart717;
   InitManyClocksPart718;
   InitManyClocksPart719;
+end;
+
+procedure InitManyClocksGroup18;
+begin
   InitManyClocksPart720;
   InitManyClocksPart721;
   InitManyClocksPart722;
@@ -64144,6 +64216,10 @@ begin
   InitManyClocksPart757;
   InitManyClocksPart758;
   InitManyClocksPart759;
+end;
+
+procedure InitManyClocksGroup19;
+begin
   InitManyClocksPart760;
   InitManyClocksPart761;
   InitManyClocksPart762;
@@ -64184,6 +64260,10 @@ begin
   InitManyClocksPart797;
   InitManyClocksPart798;
   InitManyClocksPart799;
+end;
+
+procedure InitManyClocksGroup20;
+begin
   InitManyClocksPart800;
   InitManyClocksPart801;
   InitManyClocksPart802;
@@ -64224,6 +64304,10 @@ begin
   InitManyClocksPart837;
   InitManyClocksPart838;
   InitManyClocksPart839;
+end;
+
+procedure InitManyClocksGroup21;
+begin
   InitManyClocksPart840;
   InitManyClocksPart841;
   InitManyClocksPart842;
@@ -64264,6 +64348,10 @@ begin
   InitManyClocksPart877;
   InitManyClocksPart878;
   InitManyClocksPart879;
+end;
+
+procedure InitManyClocksGroup22;
+begin
   InitManyClocksPart880;
   InitManyClocksPart881;
   InitManyClocksPart882;
@@ -64304,6 +64392,10 @@ begin
   InitManyClocksPart917;
   InitManyClocksPart918;
   InitManyClocksPart919;
+end;
+
+procedure InitManyClocksGroup23;
+begin
   InitManyClocksPart920;
   InitManyClocksPart921;
   InitManyClocksPart922;
@@ -64344,6 +64436,10 @@ begin
   InitManyClocksPart957;
   InitManyClocksPart958;
   InitManyClocksPart959;
+end;
+
+procedure InitManyClocksGroup24;
+begin
   InitManyClocksPart960;
   InitManyClocksPart961;
   InitManyClocksPart962;
@@ -64384,6 +64480,10 @@ begin
   InitManyClocksPart997;
   InitManyClocksPart998;
   InitManyClocksPart999;
+end;
+
+procedure InitManyClocksGroup25;
+begin
   InitManyClocksPart1000;
   InitManyClocksPart1001;
   InitManyClocksPart1002;
@@ -64424,6 +64524,10 @@ begin
   InitManyClocksPart1037;
   InitManyClocksPart1038;
   InitManyClocksPart1039;
+end;
+
+procedure InitManyClocksGroup26;
+begin
   InitManyClocksPart1040;
   InitManyClocksPart1041;
   InitManyClocksPart1042;
@@ -64464,6 +64568,10 @@ begin
   InitManyClocksPart1077;
   InitManyClocksPart1078;
   InitManyClocksPart1079;
+end;
+
+procedure InitManyClocksGroup27;
+begin
   InitManyClocksPart1080;
   InitManyClocksPart1081;
   InitManyClocksPart1082;
@@ -64504,6 +64612,10 @@ begin
   InitManyClocksPart1117;
   InitManyClocksPart1118;
   InitManyClocksPart1119;
+end;
+
+procedure InitManyClocksGroup28;
+begin
   InitManyClocksPart1120;
   InitManyClocksPart1121;
   InitManyClocksPart1122;
@@ -64544,6 +64656,10 @@ begin
   InitManyClocksPart1157;
   InitManyClocksPart1158;
   InitManyClocksPart1159;
+end;
+
+procedure InitManyClocksGroup29;
+begin
   InitManyClocksPart1160;
   InitManyClocksPart1161;
   InitManyClocksPart1162;
@@ -64584,6 +64700,10 @@ begin
   InitManyClocksPart1197;
   InitManyClocksPart1198;
   InitManyClocksPart1199;
+end;
+
+procedure InitManyClocksGroup30;
+begin
   InitManyClocksPart1200;
   InitManyClocksPart1201;
   InitManyClocksPart1202;
@@ -64624,6 +64744,10 @@ begin
   InitManyClocksPart1237;
   InitManyClocksPart1238;
   InitManyClocksPart1239;
+end;
+
+procedure InitManyClocksGroup31;
+begin
   InitManyClocksPart1240;
   InitManyClocksPart1241;
   InitManyClocksPart1242;
@@ -64664,6 +64788,10 @@ begin
   InitManyClocksPart1277;
   InitManyClocksPart1278;
   InitManyClocksPart1279;
+end;
+
+procedure InitManyClocksGroup32;
+begin
   InitManyClocksPart1280;
   InitManyClocksPart1281;
   InitManyClocksPart1282;
@@ -64704,6 +64832,10 @@ begin
   InitManyClocksPart1317;
   InitManyClocksPart1318;
   InitManyClocksPart1319;
+end;
+
+procedure InitManyClocksGroup33;
+begin
   InitManyClocksPart1320;
   InitManyClocksPart1321;
   InitManyClocksPart1322;
@@ -64744,6 +64876,10 @@ begin
   InitManyClocksPart1357;
   InitManyClocksPart1358;
   InitManyClocksPart1359;
+end;
+
+procedure InitManyClocksGroup34;
+begin
   InitManyClocksPart1360;
   InitManyClocksPart1361;
   InitManyClocksPart1362;
@@ -64784,7 +64920,51 @@ begin
   InitManyClocksPart1397;
   InitManyClocksPart1398;
   InitManyClocksPart1399;
+end;
+
+procedure InitManyClocksGroup35;
+begin
   InitManyClocksPart1400;
+end;
+
+function CreateManyClocks: TX3DRootNode;
+begin
+  InitManyClocksGroup0;
+  InitManyClocksGroup1;
+  InitManyClocksGroup2;
+  InitManyClocksGroup3;
+  InitManyClocksGroup4;
+  InitManyClocksGroup5;
+  InitManyClocksGroup6;
+  InitManyClocksGroup7;
+  InitManyClocksGroup8;
+  InitManyClocksGroup9;
+  InitManyClocksGroup10;
+  InitManyClocksGroup11;
+  InitManyClocksGroup12;
+  InitManyClocksGroup13;
+  InitManyClocksGroup14;
+  InitManyClocksGroup15;
+  InitManyClocksGroup16;
+  InitManyClocksGroup17;
+  InitManyClocksGroup18;
+  InitManyClocksGroup19;
+  InitManyClocksGroup20;
+  InitManyClocksGroup21;
+  InitManyClocksGroup22;
+  InitManyClocksGroup23;
+  InitManyClocksGroup24;
+  InitManyClocksGroup25;
+  InitManyClocksGroup26;
+  InitManyClocksGroup27;
+  InitManyClocksGroup28;
+  InitManyClocksGroup29;
+  InitManyClocksGroup30;
+  InitManyClocksGroup31;
+  InitManyClocksGroup32;
+  InitManyClocksGroup33;
+  InitManyClocksGroup34;
+  InitManyClocksGroup35;
   Result := X3D0;
 end;
 

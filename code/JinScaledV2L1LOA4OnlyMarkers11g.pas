@@ -33316,7 +33316,7 @@ Group22.FdChildren.Add(Group9080);
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinScaledV2L1LOA4OnlyMarkers11g: TX3DRootNode;
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup0;
 begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart0;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart1;
@@ -33358,6 +33358,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart37;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart38;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart39;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup1;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart40;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart41;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart42;
@@ -33398,6 +33402,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart77;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart78;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart79;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup2;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart80;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart81;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart82;
@@ -33438,6 +33446,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart117;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart118;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart119;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup3;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart120;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart121;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart122;
@@ -33478,6 +33490,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart157;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart158;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart159;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup4;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart160;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart161;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart162;
@@ -33518,6 +33534,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart197;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart198;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart199;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup5;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart200;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart201;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart202;
@@ -33558,6 +33578,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart237;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart238;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart239;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup6;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart240;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart241;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart242;
@@ -33598,6 +33622,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart277;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart278;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart279;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup7;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart280;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart281;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart282;
@@ -33638,6 +33666,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart317;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart318;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart319;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup8;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart320;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart321;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart322;
@@ -33678,6 +33710,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart357;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart358;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart359;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup9;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart360;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart361;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart362;
@@ -33718,6 +33754,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart397;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart398;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart399;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup10;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart400;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart401;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart402;
@@ -33758,6 +33798,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart437;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart438;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart439;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup11;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart440;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart441;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart442;
@@ -33798,6 +33842,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart477;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart478;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart479;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup12;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart480;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart481;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart482;
@@ -33838,6 +33886,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart517;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart518;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart519;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup13;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart520;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart521;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart522;
@@ -33878,6 +33930,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart557;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart558;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart559;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup14;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart560;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart561;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart562;
@@ -33918,6 +33974,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart597;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart598;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart599;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup15;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart600;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart601;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart602;
@@ -33958,6 +34018,10 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart637;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart638;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart639;
+end;
+
+procedure InitJinScaledV2L1LOA4OnlyMarkers11gGroup16;
+begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart640;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart641;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart642;
@@ -33983,6 +34047,27 @@ begin
   InitJinScaledV2L1LOA4OnlyMarkers11gPart662;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart663;
   InitJinScaledV2L1LOA4OnlyMarkers11gPart664;
+end;
+
+function CreateJinScaledV2L1LOA4OnlyMarkers11g: TX3DRootNode;
+begin
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup0;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup1;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup2;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup3;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup4;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup5;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup6;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup7;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup8;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup9;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup10;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup11;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup12;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup13;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup14;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup15;
+  InitJinScaledV2L1LOA4OnlyMarkers11gGroup16;
   Result := X3D0;
 end;
 

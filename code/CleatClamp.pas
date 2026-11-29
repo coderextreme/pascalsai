@@ -28890,7 +28890,7 @@ Group22.FdChildren.Add(Transform26);
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateCleatClamp: TX3DRootNode;
+procedure InitCleatClampGroup0;
 begin
   InitCleatClampPart0;
   InitCleatClampPart1;
@@ -28932,6 +28932,10 @@ begin
   InitCleatClampPart37;
   InitCleatClampPart38;
   InitCleatClampPart39;
+end;
+
+procedure InitCleatClampGroup1;
+begin
   InitCleatClampPart40;
   InitCleatClampPart41;
   InitCleatClampPart42;
@@ -28972,6 +28976,10 @@ begin
   InitCleatClampPart77;
   InitCleatClampPart78;
   InitCleatClampPart79;
+end;
+
+procedure InitCleatClampGroup2;
+begin
   InitCleatClampPart80;
   InitCleatClampPart81;
   InitCleatClampPart82;
@@ -29012,6 +29020,10 @@ begin
   InitCleatClampPart117;
   InitCleatClampPart118;
   InitCleatClampPart119;
+end;
+
+procedure InitCleatClampGroup3;
+begin
   InitCleatClampPart120;
   InitCleatClampPart121;
   InitCleatClampPart122;
@@ -29052,6 +29064,10 @@ begin
   InitCleatClampPart157;
   InitCleatClampPart158;
   InitCleatClampPart159;
+end;
+
+procedure InitCleatClampGroup4;
+begin
   InitCleatClampPart160;
   InitCleatClampPart161;
   InitCleatClampPart162;
@@ -29092,6 +29108,10 @@ begin
   InitCleatClampPart197;
   InitCleatClampPart198;
   InitCleatClampPart199;
+end;
+
+procedure InitCleatClampGroup5;
+begin
   InitCleatClampPart200;
   InitCleatClampPart201;
   InitCleatClampPart202;
@@ -29132,6 +29152,10 @@ begin
   InitCleatClampPart237;
   InitCleatClampPart238;
   InitCleatClampPart239;
+end;
+
+procedure InitCleatClampGroup6;
+begin
   InitCleatClampPart240;
   InitCleatClampPart241;
   InitCleatClampPart242;
@@ -29172,6 +29196,10 @@ begin
   InitCleatClampPart277;
   InitCleatClampPart278;
   InitCleatClampPart279;
+end;
+
+procedure InitCleatClampGroup7;
+begin
   InitCleatClampPart280;
   InitCleatClampPart281;
   InitCleatClampPart282;
@@ -29212,6 +29240,10 @@ begin
   InitCleatClampPart317;
   InitCleatClampPart318;
   InitCleatClampPart319;
+end;
+
+procedure InitCleatClampGroup8;
+begin
   InitCleatClampPart320;
   InitCleatClampPart321;
   InitCleatClampPart322;
@@ -29252,6 +29284,10 @@ begin
   InitCleatClampPart357;
   InitCleatClampPart358;
   InitCleatClampPart359;
+end;
+
+procedure InitCleatClampGroup9;
+begin
   InitCleatClampPart360;
   InitCleatClampPart361;
   InitCleatClampPart362;
@@ -29292,6 +29328,10 @@ begin
   InitCleatClampPart397;
   InitCleatClampPart398;
   InitCleatClampPart399;
+end;
+
+procedure InitCleatClampGroup10;
+begin
   InitCleatClampPart400;
   InitCleatClampPart401;
   InitCleatClampPart402;
@@ -29332,6 +29372,10 @@ begin
   InitCleatClampPart437;
   InitCleatClampPart438;
   InitCleatClampPart439;
+end;
+
+procedure InitCleatClampGroup11;
+begin
   InitCleatClampPart440;
   InitCleatClampPart441;
   InitCleatClampPart442;
@@ -29372,6 +29416,10 @@ begin
   InitCleatClampPart477;
   InitCleatClampPart478;
   InitCleatClampPart479;
+end;
+
+procedure InitCleatClampGroup12;
+begin
   InitCleatClampPart480;
   InitCleatClampPart481;
   InitCleatClampPart482;
@@ -29412,6 +29460,10 @@ begin
   InitCleatClampPart517;
   InitCleatClampPart518;
   InitCleatClampPart519;
+end;
+
+procedure InitCleatClampGroup13;
+begin
   InitCleatClampPart520;
   InitCleatClampPart521;
   InitCleatClampPart522;
@@ -29452,6 +29504,10 @@ begin
   InitCleatClampPart557;
   InitCleatClampPart558;
   InitCleatClampPart559;
+end;
+
+procedure InitCleatClampGroup14;
+begin
   InitCleatClampPart560;
   InitCleatClampPart561;
   InitCleatClampPart562;
@@ -29492,6 +29548,10 @@ begin
   InitCleatClampPart597;
   InitCleatClampPart598;
   InitCleatClampPart599;
+end;
+
+procedure InitCleatClampGroup15;
+begin
   InitCleatClampPart600;
   InitCleatClampPart601;
   InitCleatClampPart602;
@@ -29532,6 +29592,10 @@ begin
   InitCleatClampPart637;
   InitCleatClampPart638;
   InitCleatClampPart639;
+end;
+
+procedure InitCleatClampGroup16;
+begin
   InitCleatClampPart640;
   InitCleatClampPart641;
   InitCleatClampPart642;
@@ -29548,6 +29612,27 @@ begin
   InitCleatClampPart653;
   InitCleatClampPart654;
   InitCleatClampPart655;
+end;
+
+function CreateCleatClamp: TX3DRootNode;
+begin
+  InitCleatClampGroup0;
+  InitCleatClampGroup1;
+  InitCleatClampGroup2;
+  InitCleatClampGroup3;
+  InitCleatClampGroup4;
+  InitCleatClampGroup5;
+  InitCleatClampGroup6;
+  InitCleatClampGroup7;
+  InitCleatClampGroup8;
+  InitCleatClampGroup9;
+  InitCleatClampGroup10;
+  InitCleatClampGroup11;
+  InitCleatClampGroup12;
+  InitCleatClampGroup13;
+  InitCleatClampGroup14;
+  InitCleatClampGroup15;
+  InitCleatClampGroup16;
   Result := X3D0;
 end;
 

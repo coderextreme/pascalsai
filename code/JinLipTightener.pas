@@ -47979,7 +47979,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinLipTightener: TX3DRootNode;
+procedure InitJinLipTightenerGroup0;
 begin
   InitJinLipTightenerPart0;
   InitJinLipTightenerPart1;
@@ -48021,6 +48021,10 @@ begin
   InitJinLipTightenerPart37;
   InitJinLipTightenerPart38;
   InitJinLipTightenerPart39;
+end;
+
+procedure InitJinLipTightenerGroup1;
+begin
   InitJinLipTightenerPart40;
   InitJinLipTightenerPart41;
   InitJinLipTightenerPart42;
@@ -48061,6 +48065,10 @@ begin
   InitJinLipTightenerPart77;
   InitJinLipTightenerPart78;
   InitJinLipTightenerPart79;
+end;
+
+procedure InitJinLipTightenerGroup2;
+begin
   InitJinLipTightenerPart80;
   InitJinLipTightenerPart81;
   InitJinLipTightenerPart82;
@@ -48101,6 +48109,10 @@ begin
   InitJinLipTightenerPart117;
   InitJinLipTightenerPart118;
   InitJinLipTightenerPart119;
+end;
+
+procedure InitJinLipTightenerGroup3;
+begin
   InitJinLipTightenerPart120;
   InitJinLipTightenerPart121;
   InitJinLipTightenerPart122;
@@ -48141,6 +48153,10 @@ begin
   InitJinLipTightenerPart157;
   InitJinLipTightenerPart158;
   InitJinLipTightenerPart159;
+end;
+
+procedure InitJinLipTightenerGroup4;
+begin
   InitJinLipTightenerPart160;
   InitJinLipTightenerPart161;
   InitJinLipTightenerPart162;
@@ -48181,6 +48197,10 @@ begin
   InitJinLipTightenerPart197;
   InitJinLipTightenerPart198;
   InitJinLipTightenerPart199;
+end;
+
+procedure InitJinLipTightenerGroup5;
+begin
   InitJinLipTightenerPart200;
   InitJinLipTightenerPart201;
   InitJinLipTightenerPart202;
@@ -48221,6 +48241,10 @@ begin
   InitJinLipTightenerPart237;
   InitJinLipTightenerPart238;
   InitJinLipTightenerPart239;
+end;
+
+procedure InitJinLipTightenerGroup6;
+begin
   InitJinLipTightenerPart240;
   InitJinLipTightenerPart241;
   InitJinLipTightenerPart242;
@@ -48261,6 +48285,10 @@ begin
   InitJinLipTightenerPart277;
   InitJinLipTightenerPart278;
   InitJinLipTightenerPart279;
+end;
+
+procedure InitJinLipTightenerGroup7;
+begin
   InitJinLipTightenerPart280;
   InitJinLipTightenerPart281;
   InitJinLipTightenerPart282;
@@ -48301,6 +48329,10 @@ begin
   InitJinLipTightenerPart317;
   InitJinLipTightenerPart318;
   InitJinLipTightenerPart319;
+end;
+
+procedure InitJinLipTightenerGroup8;
+begin
   InitJinLipTightenerPart320;
   InitJinLipTightenerPart321;
   InitJinLipTightenerPart322;
@@ -48341,6 +48373,10 @@ begin
   InitJinLipTightenerPart357;
   InitJinLipTightenerPart358;
   InitJinLipTightenerPart359;
+end;
+
+procedure InitJinLipTightenerGroup9;
+begin
   InitJinLipTightenerPart360;
   InitJinLipTightenerPart361;
   InitJinLipTightenerPart362;
@@ -48381,6 +48417,10 @@ begin
   InitJinLipTightenerPart397;
   InitJinLipTightenerPart398;
   InitJinLipTightenerPart399;
+end;
+
+procedure InitJinLipTightenerGroup10;
+begin
   InitJinLipTightenerPart400;
   InitJinLipTightenerPart401;
   InitJinLipTightenerPart402;
@@ -48421,6 +48461,10 @@ begin
   InitJinLipTightenerPart437;
   InitJinLipTightenerPart438;
   InitJinLipTightenerPart439;
+end;
+
+procedure InitJinLipTightenerGroup11;
+begin
   InitJinLipTightenerPart440;
   InitJinLipTightenerPart441;
   InitJinLipTightenerPart442;
@@ -48461,6 +48505,10 @@ begin
   InitJinLipTightenerPart477;
   InitJinLipTightenerPart478;
   InitJinLipTightenerPart479;
+end;
+
+procedure InitJinLipTightenerGroup12;
+begin
   InitJinLipTightenerPart480;
   InitJinLipTightenerPart481;
   InitJinLipTightenerPart482;
@@ -48501,6 +48549,10 @@ begin
   InitJinLipTightenerPart517;
   InitJinLipTightenerPart518;
   InitJinLipTightenerPart519;
+end;
+
+procedure InitJinLipTightenerGroup13;
+begin
   InitJinLipTightenerPart520;
   InitJinLipTightenerPart521;
   InitJinLipTightenerPart522;
@@ -48541,6 +48593,10 @@ begin
   InitJinLipTightenerPart557;
   InitJinLipTightenerPart558;
   InitJinLipTightenerPart559;
+end;
+
+procedure InitJinLipTightenerGroup14;
+begin
   InitJinLipTightenerPart560;
   InitJinLipTightenerPart561;
   InitJinLipTightenerPart562;
@@ -48581,6 +48637,10 @@ begin
   InitJinLipTightenerPart597;
   InitJinLipTightenerPart598;
   InitJinLipTightenerPart599;
+end;
+
+procedure InitJinLipTightenerGroup15;
+begin
   InitJinLipTightenerPart600;
   InitJinLipTightenerPart601;
   InitJinLipTightenerPart602;
@@ -48621,6 +48681,10 @@ begin
   InitJinLipTightenerPart637;
   InitJinLipTightenerPart638;
   InitJinLipTightenerPart639;
+end;
+
+procedure InitJinLipTightenerGroup16;
+begin
   InitJinLipTightenerPart640;
   InitJinLipTightenerPart641;
   InitJinLipTightenerPart642;
@@ -48661,6 +48725,10 @@ begin
   InitJinLipTightenerPart677;
   InitJinLipTightenerPart678;
   InitJinLipTightenerPart679;
+end;
+
+procedure InitJinLipTightenerGroup17;
+begin
   InitJinLipTightenerPart680;
   InitJinLipTightenerPart681;
   InitJinLipTightenerPart682;
@@ -48701,6 +48769,10 @@ begin
   InitJinLipTightenerPart717;
   InitJinLipTightenerPart718;
   InitJinLipTightenerPart719;
+end;
+
+procedure InitJinLipTightenerGroup18;
+begin
   InitJinLipTightenerPart720;
   InitJinLipTightenerPart721;
   InitJinLipTightenerPart722;
@@ -48741,6 +48813,10 @@ begin
   InitJinLipTightenerPart757;
   InitJinLipTightenerPart758;
   InitJinLipTightenerPart759;
+end;
+
+procedure InitJinLipTightenerGroup19;
+begin
   InitJinLipTightenerPart760;
   InitJinLipTightenerPart761;
   InitJinLipTightenerPart762;
@@ -48781,6 +48857,10 @@ begin
   InitJinLipTightenerPart797;
   InitJinLipTightenerPart798;
   InitJinLipTightenerPart799;
+end;
+
+procedure InitJinLipTightenerGroup20;
+begin
   InitJinLipTightenerPart800;
   InitJinLipTightenerPart801;
   InitJinLipTightenerPart802;
@@ -48821,6 +48901,10 @@ begin
   InitJinLipTightenerPart837;
   InitJinLipTightenerPart838;
   InitJinLipTightenerPart839;
+end;
+
+procedure InitJinLipTightenerGroup21;
+begin
   InitJinLipTightenerPart840;
   InitJinLipTightenerPart841;
   InitJinLipTightenerPart842;
@@ -48861,6 +48945,10 @@ begin
   InitJinLipTightenerPart877;
   InitJinLipTightenerPart878;
   InitJinLipTightenerPart879;
+end;
+
+procedure InitJinLipTightenerGroup22;
+begin
   InitJinLipTightenerPart880;
   InitJinLipTightenerPart881;
   InitJinLipTightenerPart882;
@@ -48901,6 +48989,10 @@ begin
   InitJinLipTightenerPart917;
   InitJinLipTightenerPart918;
   InitJinLipTightenerPart919;
+end;
+
+procedure InitJinLipTightenerGroup23;
+begin
   InitJinLipTightenerPart920;
   InitJinLipTightenerPart921;
   InitJinLipTightenerPart922;
@@ -48941,6 +49033,10 @@ begin
   InitJinLipTightenerPart957;
   InitJinLipTightenerPart958;
   InitJinLipTightenerPart959;
+end;
+
+procedure InitJinLipTightenerGroup24;
+begin
   InitJinLipTightenerPart960;
   InitJinLipTightenerPart961;
   InitJinLipTightenerPart962;
@@ -48981,6 +49077,10 @@ begin
   InitJinLipTightenerPart997;
   InitJinLipTightenerPart998;
   InitJinLipTightenerPart999;
+end;
+
+procedure InitJinLipTightenerGroup25;
+begin
   InitJinLipTightenerPart1000;
   InitJinLipTightenerPart1001;
   InitJinLipTightenerPart1002;
@@ -49021,6 +49121,10 @@ begin
   InitJinLipTightenerPart1037;
   InitJinLipTightenerPart1038;
   InitJinLipTightenerPart1039;
+end;
+
+procedure InitJinLipTightenerGroup26;
+begin
   InitJinLipTightenerPart1040;
   InitJinLipTightenerPart1041;
   InitJinLipTightenerPart1042;
@@ -49061,9 +49165,45 @@ begin
   InitJinLipTightenerPart1077;
   InitJinLipTightenerPart1078;
   InitJinLipTightenerPart1079;
+end;
+
+procedure InitJinLipTightenerGroup27;
+begin
   InitJinLipTightenerPart1080;
   InitJinLipTightenerPart1081;
   InitJinLipTightenerPart1082;
+end;
+
+function CreateJinLipTightener: TX3DRootNode;
+begin
+  InitJinLipTightenerGroup0;
+  InitJinLipTightenerGroup1;
+  InitJinLipTightenerGroup2;
+  InitJinLipTightenerGroup3;
+  InitJinLipTightenerGroup4;
+  InitJinLipTightenerGroup5;
+  InitJinLipTightenerGroup6;
+  InitJinLipTightenerGroup7;
+  InitJinLipTightenerGroup8;
+  InitJinLipTightenerGroup9;
+  InitJinLipTightenerGroup10;
+  InitJinLipTightenerGroup11;
+  InitJinLipTightenerGroup12;
+  InitJinLipTightenerGroup13;
+  InitJinLipTightenerGroup14;
+  InitJinLipTightenerGroup15;
+  InitJinLipTightenerGroup16;
+  InitJinLipTightenerGroup17;
+  InitJinLipTightenerGroup18;
+  InitJinLipTightenerGroup19;
+  InitJinLipTightenerGroup20;
+  InitJinLipTightenerGroup21;
+  InitJinLipTightenerGroup22;
+  InitJinLipTightenerGroup23;
+  InitJinLipTightenerGroup24;
+  InitJinLipTightenerGroup25;
+  InitJinLipTightenerGroup26;
+  InitJinLipTightenerGroup27;
   Result := X3D0;
 end;
 

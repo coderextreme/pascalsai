@@ -21039,7 +21039,7 @@ X3D0.ExportNode(HAnimHumanoid25, 'KoreanCharacter10Mi');
 X3D0.AddChildren([Group21]);
 end;
 
-function CreateKoreanCharacter10Mi: TX3DRootNode;
+procedure InitKoreanCharacter10MiGroup0;
 begin
   InitKoreanCharacter10MiPart0;
   InitKoreanCharacter10MiPart1;
@@ -21081,6 +21081,10 @@ begin
   InitKoreanCharacter10MiPart37;
   InitKoreanCharacter10MiPart38;
   InitKoreanCharacter10MiPart39;
+end;
+
+procedure InitKoreanCharacter10MiGroup1;
+begin
   InitKoreanCharacter10MiPart40;
   InitKoreanCharacter10MiPart41;
   InitKoreanCharacter10MiPart42;
@@ -21121,6 +21125,10 @@ begin
   InitKoreanCharacter10MiPart77;
   InitKoreanCharacter10MiPart78;
   InitKoreanCharacter10MiPart79;
+end;
+
+procedure InitKoreanCharacter10MiGroup2;
+begin
   InitKoreanCharacter10MiPart80;
   InitKoreanCharacter10MiPart81;
   InitKoreanCharacter10MiPart82;
@@ -21161,6 +21169,10 @@ begin
   InitKoreanCharacter10MiPart117;
   InitKoreanCharacter10MiPart118;
   InitKoreanCharacter10MiPart119;
+end;
+
+procedure InitKoreanCharacter10MiGroup3;
+begin
   InitKoreanCharacter10MiPart120;
   InitKoreanCharacter10MiPart121;
   InitKoreanCharacter10MiPart122;
@@ -21201,6 +21213,10 @@ begin
   InitKoreanCharacter10MiPart157;
   InitKoreanCharacter10MiPart158;
   InitKoreanCharacter10MiPart159;
+end;
+
+procedure InitKoreanCharacter10MiGroup4;
+begin
   InitKoreanCharacter10MiPart160;
   InitKoreanCharacter10MiPart161;
   InitKoreanCharacter10MiPart162;
@@ -21241,6 +21257,10 @@ begin
   InitKoreanCharacter10MiPart197;
   InitKoreanCharacter10MiPart198;
   InitKoreanCharacter10MiPart199;
+end;
+
+procedure InitKoreanCharacter10MiGroup5;
+begin
   InitKoreanCharacter10MiPart200;
   InitKoreanCharacter10MiPart201;
   InitKoreanCharacter10MiPart202;
@@ -21281,6 +21301,10 @@ begin
   InitKoreanCharacter10MiPart237;
   InitKoreanCharacter10MiPart238;
   InitKoreanCharacter10MiPart239;
+end;
+
+procedure InitKoreanCharacter10MiGroup6;
+begin
   InitKoreanCharacter10MiPart240;
   InitKoreanCharacter10MiPart241;
   InitKoreanCharacter10MiPart242;
@@ -21321,6 +21345,10 @@ begin
   InitKoreanCharacter10MiPart277;
   InitKoreanCharacter10MiPart278;
   InitKoreanCharacter10MiPart279;
+end;
+
+procedure InitKoreanCharacter10MiGroup7;
+begin
   InitKoreanCharacter10MiPart280;
   InitKoreanCharacter10MiPart281;
   InitKoreanCharacter10MiPart282;
@@ -21361,6 +21389,10 @@ begin
   InitKoreanCharacter10MiPart317;
   InitKoreanCharacter10MiPart318;
   InitKoreanCharacter10MiPart319;
+end;
+
+procedure InitKoreanCharacter10MiGroup8;
+begin
   InitKoreanCharacter10MiPart320;
   InitKoreanCharacter10MiPart321;
   InitKoreanCharacter10MiPart322;
@@ -21401,6 +21433,10 @@ begin
   InitKoreanCharacter10MiPart357;
   InitKoreanCharacter10MiPart358;
   InitKoreanCharacter10MiPart359;
+end;
+
+procedure InitKoreanCharacter10MiGroup9;
+begin
   InitKoreanCharacter10MiPart360;
   InitKoreanCharacter10MiPart361;
   InitKoreanCharacter10MiPart362;
@@ -21441,6 +21477,10 @@ begin
   InitKoreanCharacter10MiPart397;
   InitKoreanCharacter10MiPart398;
   InitKoreanCharacter10MiPart399;
+end;
+
+procedure InitKoreanCharacter10MiGroup10;
+begin
   InitKoreanCharacter10MiPart400;
   InitKoreanCharacter10MiPart401;
   InitKoreanCharacter10MiPart402;
@@ -21481,6 +21521,10 @@ begin
   InitKoreanCharacter10MiPart437;
   InitKoreanCharacter10MiPart438;
   InitKoreanCharacter10MiPart439;
+end;
+
+procedure InitKoreanCharacter10MiGroup11;
+begin
   InitKoreanCharacter10MiPart440;
   InitKoreanCharacter10MiPart441;
   InitKoreanCharacter10MiPart442;
@@ -21515,6 +21559,22 @@ begin
   InitKoreanCharacter10MiPart471;
   InitKoreanCharacter10MiPart472;
   InitKoreanCharacter10MiPart473;
+end;
+
+function CreateKoreanCharacter10Mi: TX3DRootNode;
+begin
+  InitKoreanCharacter10MiGroup0;
+  InitKoreanCharacter10MiGroup1;
+  InitKoreanCharacter10MiGroup2;
+  InitKoreanCharacter10MiGroup3;
+  InitKoreanCharacter10MiGroup4;
+  InitKoreanCharacter10MiGroup5;
+  InitKoreanCharacter10MiGroup6;
+  InitKoreanCharacter10MiGroup7;
+  InitKoreanCharacter10MiGroup8;
+  InitKoreanCharacter10MiGroup9;
+  InitKoreanCharacter10MiGroup10;
+  InitKoreanCharacter10MiGroup11;
   Result := X3D0;
 end;
 

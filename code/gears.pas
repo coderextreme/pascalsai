@@ -43051,7 +43051,7 @@ Group16.FdChildren.Add(Group18);
 X3D0.AddChildren([Group16]);
 end;
 
-function Creategears: TX3DRootNode;
+procedure InitgearsGroup0;
 begin
   InitgearsPart0;
   InitgearsPart1;
@@ -43093,6 +43093,10 @@ begin
   InitgearsPart37;
   InitgearsPart38;
   InitgearsPart39;
+end;
+
+procedure InitgearsGroup1;
+begin
   InitgearsPart40;
   InitgearsPart41;
   InitgearsPart42;
@@ -43133,6 +43137,10 @@ begin
   InitgearsPart77;
   InitgearsPart78;
   InitgearsPart79;
+end;
+
+procedure InitgearsGroup2;
+begin
   InitgearsPart80;
   InitgearsPart81;
   InitgearsPart82;
@@ -43173,6 +43181,10 @@ begin
   InitgearsPart117;
   InitgearsPart118;
   InitgearsPart119;
+end;
+
+procedure InitgearsGroup3;
+begin
   InitgearsPart120;
   InitgearsPart121;
   InitgearsPart122;
@@ -43213,6 +43225,10 @@ begin
   InitgearsPart157;
   InitgearsPart158;
   InitgearsPart159;
+end;
+
+procedure InitgearsGroup4;
+begin
   InitgearsPart160;
   InitgearsPart161;
   InitgearsPart162;
@@ -43253,6 +43269,10 @@ begin
   InitgearsPart197;
   InitgearsPart198;
   InitgearsPart199;
+end;
+
+procedure InitgearsGroup5;
+begin
   InitgearsPart200;
   InitgearsPart201;
   InitgearsPart202;
@@ -43293,6 +43313,10 @@ begin
   InitgearsPart237;
   InitgearsPart238;
   InitgearsPart239;
+end;
+
+procedure InitgearsGroup6;
+begin
   InitgearsPart240;
   InitgearsPart241;
   InitgearsPart242;
@@ -43333,6 +43357,10 @@ begin
   InitgearsPart277;
   InitgearsPart278;
   InitgearsPart279;
+end;
+
+procedure InitgearsGroup7;
+begin
   InitgearsPart280;
   InitgearsPart281;
   InitgearsPart282;
@@ -43373,6 +43401,10 @@ begin
   InitgearsPart317;
   InitgearsPart318;
   InitgearsPart319;
+end;
+
+procedure InitgearsGroup8;
+begin
   InitgearsPart320;
   InitgearsPart321;
   InitgearsPart322;
@@ -43413,6 +43445,10 @@ begin
   InitgearsPart357;
   InitgearsPart358;
   InitgearsPart359;
+end;
+
+procedure InitgearsGroup9;
+begin
   InitgearsPart360;
   InitgearsPart361;
   InitgearsPart362;
@@ -43453,6 +43489,10 @@ begin
   InitgearsPart397;
   InitgearsPart398;
   InitgearsPart399;
+end;
+
+procedure InitgearsGroup10;
+begin
   InitgearsPart400;
   InitgearsPart401;
   InitgearsPart402;
@@ -43493,6 +43533,10 @@ begin
   InitgearsPart437;
   InitgearsPart438;
   InitgearsPart439;
+end;
+
+procedure InitgearsGroup11;
+begin
   InitgearsPart440;
   InitgearsPart441;
   InitgearsPart442;
@@ -43533,6 +43577,10 @@ begin
   InitgearsPart477;
   InitgearsPart478;
   InitgearsPart479;
+end;
+
+procedure InitgearsGroup12;
+begin
   InitgearsPart480;
   InitgearsPart481;
   InitgearsPart482;
@@ -43573,6 +43621,10 @@ begin
   InitgearsPart517;
   InitgearsPart518;
   InitgearsPart519;
+end;
+
+procedure InitgearsGroup13;
+begin
   InitgearsPart520;
   InitgearsPart521;
   InitgearsPart522;
@@ -43613,6 +43665,10 @@ begin
   InitgearsPart557;
   InitgearsPart558;
   InitgearsPart559;
+end;
+
+procedure InitgearsGroup14;
+begin
   InitgearsPart560;
   InitgearsPart561;
   InitgearsPart562;
@@ -43653,6 +43709,10 @@ begin
   InitgearsPart597;
   InitgearsPart598;
   InitgearsPart599;
+end;
+
+procedure InitgearsGroup15;
+begin
   InitgearsPart600;
   InitgearsPart601;
   InitgearsPart602;
@@ -43693,6 +43753,10 @@ begin
   InitgearsPart637;
   InitgearsPart638;
   InitgearsPart639;
+end;
+
+procedure InitgearsGroup16;
+begin
   InitgearsPart640;
   InitgearsPart641;
   InitgearsPart642;
@@ -43733,6 +43797,10 @@ begin
   InitgearsPart677;
   InitgearsPart678;
   InitgearsPart679;
+end;
+
+procedure InitgearsGroup17;
+begin
   InitgearsPart680;
   InitgearsPart681;
   InitgearsPart682;
@@ -43773,6 +43841,10 @@ begin
   InitgearsPart717;
   InitgearsPart718;
   InitgearsPart719;
+end;
+
+procedure InitgearsGroup18;
+begin
   InitgearsPart720;
   InitgearsPart721;
   InitgearsPart722;
@@ -43813,6 +43885,10 @@ begin
   InitgearsPart757;
   InitgearsPart758;
   InitgearsPart759;
+end;
+
+procedure InitgearsGroup19;
+begin
   InitgearsPart760;
   InitgearsPart761;
   InitgearsPart762;
@@ -43853,6 +43929,10 @@ begin
   InitgearsPart797;
   InitgearsPart798;
   InitgearsPart799;
+end;
+
+procedure InitgearsGroup20;
+begin
   InitgearsPart800;
   InitgearsPart801;
   InitgearsPart802;
@@ -43893,6 +43973,10 @@ begin
   InitgearsPart837;
   InitgearsPart838;
   InitgearsPart839;
+end;
+
+procedure InitgearsGroup21;
+begin
   InitgearsPart840;
   InitgearsPart841;
   InitgearsPart842;
@@ -43933,6 +44017,10 @@ begin
   InitgearsPart877;
   InitgearsPart878;
   InitgearsPart879;
+end;
+
+procedure InitgearsGroup22;
+begin
   InitgearsPart880;
   InitgearsPart881;
   InitgearsPart882;
@@ -43973,6 +44061,10 @@ begin
   InitgearsPart917;
   InitgearsPart918;
   InitgearsPart919;
+end;
+
+procedure InitgearsGroup23;
+begin
   InitgearsPart920;
   InitgearsPart921;
   InitgearsPart922;
@@ -44013,6 +44105,10 @@ begin
   InitgearsPart957;
   InitgearsPart958;
   InitgearsPart959;
+end;
+
+procedure InitgearsGroup24;
+begin
   InitgearsPart960;
   InitgearsPart961;
   InitgearsPart962;
@@ -44031,6 +44127,35 @@ begin
   InitgearsPart975;
   InitgearsPart976;
   InitgearsPart977;
+end;
+
+function Creategears: TX3DRootNode;
+begin
+  InitgearsGroup0;
+  InitgearsGroup1;
+  InitgearsGroup2;
+  InitgearsGroup3;
+  InitgearsGroup4;
+  InitgearsGroup5;
+  InitgearsGroup6;
+  InitgearsGroup7;
+  InitgearsGroup8;
+  InitgearsGroup9;
+  InitgearsGroup10;
+  InitgearsGroup11;
+  InitgearsGroup12;
+  InitgearsGroup13;
+  InitgearsGroup14;
+  InitgearsGroup15;
+  InitgearsGroup16;
+  InitgearsGroup17;
+  InitgearsGroup18;
+  InitgearsGroup19;
+  InitgearsGroup20;
+  InitgearsGroup21;
+  InitgearsGroup22;
+  InitgearsGroup23;
+  InitgearsGroup24;
   Result := X3D0;
 end;
 

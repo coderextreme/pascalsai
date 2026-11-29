@@ -6636,7 +6636,7 @@ Group8.AddRoute(OrientationInterpolator1497.AnyEvent('value_changed', True), HAn
 X3D0.AddChildren([Group8]);
 end;
 
-function CreateblenderSkeleton: TX3DRootNode;
+procedure InitblenderSkeletonGroup0;
 begin
   InitblenderSkeletonPart0;
   InitblenderSkeletonPart1;
@@ -6678,6 +6678,10 @@ begin
   InitblenderSkeletonPart37;
   InitblenderSkeletonPart38;
   InitblenderSkeletonPart39;
+end;
+
+procedure InitblenderSkeletonGroup1;
+begin
   InitblenderSkeletonPart40;
   InitblenderSkeletonPart41;
   InitblenderSkeletonPart42;
@@ -6718,6 +6722,10 @@ begin
   InitblenderSkeletonPart77;
   InitblenderSkeletonPart78;
   InitblenderSkeletonPart79;
+end;
+
+procedure InitblenderSkeletonGroup2;
+begin
   InitblenderSkeletonPart80;
   InitblenderSkeletonPart81;
   InitblenderSkeletonPart82;
@@ -6758,6 +6766,10 @@ begin
   InitblenderSkeletonPart117;
   InitblenderSkeletonPart118;
   InitblenderSkeletonPart119;
+end;
+
+procedure InitblenderSkeletonGroup3;
+begin
   InitblenderSkeletonPart120;
   InitblenderSkeletonPart121;
   InitblenderSkeletonPart122;
@@ -6765,6 +6777,14 @@ begin
   InitblenderSkeletonPart124;
   InitblenderSkeletonPart125;
   InitblenderSkeletonPart126;
+end;
+
+function CreateblenderSkeleton: TX3DRootNode;
+begin
+  InitblenderSkeletonGroup0;
+  InitblenderSkeletonGroup1;
+  InitblenderSkeletonGroup2;
+  InitblenderSkeletonGroup3;
   Result := X3D0;
 end;
 

@@ -4577,7 +4577,7 @@ Group18.FdChildren.Add(Group29);
 X3D0.AddChildren([Group18]);
 end;
 
-function CreateJoeKick: TX3DRootNode;
+procedure InitJoeKickGroup0;
 begin
   InitJoeKickPart0;
   InitJoeKickPart1;
@@ -4619,6 +4619,10 @@ begin
   InitJoeKickPart37;
   InitJoeKickPart38;
   InitJoeKickPart39;
+end;
+
+procedure InitJoeKickGroup1;
+begin
   InitJoeKickPart40;
   InitJoeKickPart41;
   InitJoeKickPart42;
@@ -4659,6 +4663,10 @@ begin
   InitJoeKickPart77;
   InitJoeKickPart78;
   InitJoeKickPart79;
+end;
+
+procedure InitJoeKickGroup2;
+begin
   InitJoeKickPart80;
   InitJoeKickPart81;
   InitJoeKickPart82;
@@ -4680,6 +4688,13 @@ begin
   InitJoeKickPart98;
   InitJoeKickPart99;
   InitJoeKickPart100;
+end;
+
+function CreateJoeKick: TX3DRootNode;
+begin
+  InitJoeKickGroup0;
+  InitJoeKickGroup1;
+  InitJoeKickGroup2;
   Result := X3D0;
 end;
 

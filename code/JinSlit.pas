@@ -47955,7 +47955,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinSlit: TX3DRootNode;
+procedure InitJinSlitGroup0;
 begin
   InitJinSlitPart0;
   InitJinSlitPart1;
@@ -47997,6 +47997,10 @@ begin
   InitJinSlitPart37;
   InitJinSlitPart38;
   InitJinSlitPart39;
+end;
+
+procedure InitJinSlitGroup1;
+begin
   InitJinSlitPart40;
   InitJinSlitPart41;
   InitJinSlitPart42;
@@ -48037,6 +48041,10 @@ begin
   InitJinSlitPart77;
   InitJinSlitPart78;
   InitJinSlitPart79;
+end;
+
+procedure InitJinSlitGroup2;
+begin
   InitJinSlitPart80;
   InitJinSlitPart81;
   InitJinSlitPart82;
@@ -48077,6 +48085,10 @@ begin
   InitJinSlitPart117;
   InitJinSlitPart118;
   InitJinSlitPart119;
+end;
+
+procedure InitJinSlitGroup3;
+begin
   InitJinSlitPart120;
   InitJinSlitPart121;
   InitJinSlitPart122;
@@ -48117,6 +48129,10 @@ begin
   InitJinSlitPart157;
   InitJinSlitPart158;
   InitJinSlitPart159;
+end;
+
+procedure InitJinSlitGroup4;
+begin
   InitJinSlitPart160;
   InitJinSlitPart161;
   InitJinSlitPart162;
@@ -48157,6 +48173,10 @@ begin
   InitJinSlitPart197;
   InitJinSlitPart198;
   InitJinSlitPart199;
+end;
+
+procedure InitJinSlitGroup5;
+begin
   InitJinSlitPart200;
   InitJinSlitPart201;
   InitJinSlitPart202;
@@ -48197,6 +48217,10 @@ begin
   InitJinSlitPart237;
   InitJinSlitPart238;
   InitJinSlitPart239;
+end;
+
+procedure InitJinSlitGroup6;
+begin
   InitJinSlitPart240;
   InitJinSlitPart241;
   InitJinSlitPart242;
@@ -48237,6 +48261,10 @@ begin
   InitJinSlitPart277;
   InitJinSlitPart278;
   InitJinSlitPart279;
+end;
+
+procedure InitJinSlitGroup7;
+begin
   InitJinSlitPart280;
   InitJinSlitPart281;
   InitJinSlitPart282;
@@ -48277,6 +48305,10 @@ begin
   InitJinSlitPart317;
   InitJinSlitPart318;
   InitJinSlitPart319;
+end;
+
+procedure InitJinSlitGroup8;
+begin
   InitJinSlitPart320;
   InitJinSlitPart321;
   InitJinSlitPart322;
@@ -48317,6 +48349,10 @@ begin
   InitJinSlitPart357;
   InitJinSlitPart358;
   InitJinSlitPart359;
+end;
+
+procedure InitJinSlitGroup9;
+begin
   InitJinSlitPart360;
   InitJinSlitPart361;
   InitJinSlitPart362;
@@ -48357,6 +48393,10 @@ begin
   InitJinSlitPart397;
   InitJinSlitPart398;
   InitJinSlitPart399;
+end;
+
+procedure InitJinSlitGroup10;
+begin
   InitJinSlitPart400;
   InitJinSlitPart401;
   InitJinSlitPart402;
@@ -48397,6 +48437,10 @@ begin
   InitJinSlitPart437;
   InitJinSlitPart438;
   InitJinSlitPart439;
+end;
+
+procedure InitJinSlitGroup11;
+begin
   InitJinSlitPart440;
   InitJinSlitPart441;
   InitJinSlitPart442;
@@ -48437,6 +48481,10 @@ begin
   InitJinSlitPart477;
   InitJinSlitPart478;
   InitJinSlitPart479;
+end;
+
+procedure InitJinSlitGroup12;
+begin
   InitJinSlitPart480;
   InitJinSlitPart481;
   InitJinSlitPart482;
@@ -48477,6 +48525,10 @@ begin
   InitJinSlitPart517;
   InitJinSlitPart518;
   InitJinSlitPart519;
+end;
+
+procedure InitJinSlitGroup13;
+begin
   InitJinSlitPart520;
   InitJinSlitPart521;
   InitJinSlitPart522;
@@ -48517,6 +48569,10 @@ begin
   InitJinSlitPart557;
   InitJinSlitPart558;
   InitJinSlitPart559;
+end;
+
+procedure InitJinSlitGroup14;
+begin
   InitJinSlitPart560;
   InitJinSlitPart561;
   InitJinSlitPart562;
@@ -48557,6 +48613,10 @@ begin
   InitJinSlitPart597;
   InitJinSlitPart598;
   InitJinSlitPart599;
+end;
+
+procedure InitJinSlitGroup15;
+begin
   InitJinSlitPart600;
   InitJinSlitPart601;
   InitJinSlitPart602;
@@ -48597,6 +48657,10 @@ begin
   InitJinSlitPart637;
   InitJinSlitPart638;
   InitJinSlitPart639;
+end;
+
+procedure InitJinSlitGroup16;
+begin
   InitJinSlitPart640;
   InitJinSlitPart641;
   InitJinSlitPart642;
@@ -48637,6 +48701,10 @@ begin
   InitJinSlitPart677;
   InitJinSlitPart678;
   InitJinSlitPart679;
+end;
+
+procedure InitJinSlitGroup17;
+begin
   InitJinSlitPart680;
   InitJinSlitPart681;
   InitJinSlitPart682;
@@ -48677,6 +48745,10 @@ begin
   InitJinSlitPart717;
   InitJinSlitPart718;
   InitJinSlitPart719;
+end;
+
+procedure InitJinSlitGroup18;
+begin
   InitJinSlitPart720;
   InitJinSlitPart721;
   InitJinSlitPart722;
@@ -48717,6 +48789,10 @@ begin
   InitJinSlitPart757;
   InitJinSlitPart758;
   InitJinSlitPart759;
+end;
+
+procedure InitJinSlitGroup19;
+begin
   InitJinSlitPart760;
   InitJinSlitPart761;
   InitJinSlitPart762;
@@ -48757,6 +48833,10 @@ begin
   InitJinSlitPart797;
   InitJinSlitPart798;
   InitJinSlitPart799;
+end;
+
+procedure InitJinSlitGroup20;
+begin
   InitJinSlitPart800;
   InitJinSlitPart801;
   InitJinSlitPart802;
@@ -48797,6 +48877,10 @@ begin
   InitJinSlitPart837;
   InitJinSlitPart838;
   InitJinSlitPart839;
+end;
+
+procedure InitJinSlitGroup21;
+begin
   InitJinSlitPart840;
   InitJinSlitPart841;
   InitJinSlitPart842;
@@ -48837,6 +48921,10 @@ begin
   InitJinSlitPart877;
   InitJinSlitPart878;
   InitJinSlitPart879;
+end;
+
+procedure InitJinSlitGroup22;
+begin
   InitJinSlitPart880;
   InitJinSlitPart881;
   InitJinSlitPart882;
@@ -48877,6 +48965,10 @@ begin
   InitJinSlitPart917;
   InitJinSlitPart918;
   InitJinSlitPart919;
+end;
+
+procedure InitJinSlitGroup23;
+begin
   InitJinSlitPart920;
   InitJinSlitPart921;
   InitJinSlitPart922;
@@ -48917,6 +49009,10 @@ begin
   InitJinSlitPart957;
   InitJinSlitPart958;
   InitJinSlitPart959;
+end;
+
+procedure InitJinSlitGroup24;
+begin
   InitJinSlitPart960;
   InitJinSlitPart961;
   InitJinSlitPart962;
@@ -48957,6 +49053,10 @@ begin
   InitJinSlitPart997;
   InitJinSlitPart998;
   InitJinSlitPart999;
+end;
+
+procedure InitJinSlitGroup25;
+begin
   InitJinSlitPart1000;
   InitJinSlitPart1001;
   InitJinSlitPart1002;
@@ -48997,6 +49097,10 @@ begin
   InitJinSlitPart1037;
   InitJinSlitPart1038;
   InitJinSlitPart1039;
+end;
+
+procedure InitJinSlitGroup26;
+begin
   InitJinSlitPart1040;
   InitJinSlitPart1041;
   InitJinSlitPart1042;
@@ -49037,9 +49141,45 @@ begin
   InitJinSlitPart1077;
   InitJinSlitPart1078;
   InitJinSlitPart1079;
+end;
+
+procedure InitJinSlitGroup27;
+begin
   InitJinSlitPart1080;
   InitJinSlitPart1081;
   InitJinSlitPart1082;
+end;
+
+function CreateJinSlit: TX3DRootNode;
+begin
+  InitJinSlitGroup0;
+  InitJinSlitGroup1;
+  InitJinSlitGroup2;
+  InitJinSlitGroup3;
+  InitJinSlitGroup4;
+  InitJinSlitGroup5;
+  InitJinSlitGroup6;
+  InitJinSlitGroup7;
+  InitJinSlitGroup8;
+  InitJinSlitGroup9;
+  InitJinSlitGroup10;
+  InitJinSlitGroup11;
+  InitJinSlitGroup12;
+  InitJinSlitGroup13;
+  InitJinSlitGroup14;
+  InitJinSlitGroup15;
+  InitJinSlitGroup16;
+  InitJinSlitGroup17;
+  InitJinSlitGroup18;
+  InitJinSlitGroup19;
+  InitJinSlitGroup20;
+  InitJinSlitGroup21;
+  InitJinSlitGroup22;
+  InitJinSlitGroup23;
+  InitJinSlitGroup24;
+  InitJinSlitGroup25;
+  InitJinSlitGroup26;
+  InitJinSlitGroup27;
   Result := X3D0;
 end;
 

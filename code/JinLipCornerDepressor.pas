@@ -47981,7 +47981,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinLipCornerDepressor: TX3DRootNode;
+procedure InitJinLipCornerDepressorGroup0;
 begin
   InitJinLipCornerDepressorPart0;
   InitJinLipCornerDepressorPart1;
@@ -48023,6 +48023,10 @@ begin
   InitJinLipCornerDepressorPart37;
   InitJinLipCornerDepressorPart38;
   InitJinLipCornerDepressorPart39;
+end;
+
+procedure InitJinLipCornerDepressorGroup1;
+begin
   InitJinLipCornerDepressorPart40;
   InitJinLipCornerDepressorPart41;
   InitJinLipCornerDepressorPart42;
@@ -48063,6 +48067,10 @@ begin
   InitJinLipCornerDepressorPart77;
   InitJinLipCornerDepressorPart78;
   InitJinLipCornerDepressorPart79;
+end;
+
+procedure InitJinLipCornerDepressorGroup2;
+begin
   InitJinLipCornerDepressorPart80;
   InitJinLipCornerDepressorPart81;
   InitJinLipCornerDepressorPart82;
@@ -48103,6 +48111,10 @@ begin
   InitJinLipCornerDepressorPart117;
   InitJinLipCornerDepressorPart118;
   InitJinLipCornerDepressorPart119;
+end;
+
+procedure InitJinLipCornerDepressorGroup3;
+begin
   InitJinLipCornerDepressorPart120;
   InitJinLipCornerDepressorPart121;
   InitJinLipCornerDepressorPart122;
@@ -48143,6 +48155,10 @@ begin
   InitJinLipCornerDepressorPart157;
   InitJinLipCornerDepressorPart158;
   InitJinLipCornerDepressorPart159;
+end;
+
+procedure InitJinLipCornerDepressorGroup4;
+begin
   InitJinLipCornerDepressorPart160;
   InitJinLipCornerDepressorPart161;
   InitJinLipCornerDepressorPart162;
@@ -48183,6 +48199,10 @@ begin
   InitJinLipCornerDepressorPart197;
   InitJinLipCornerDepressorPart198;
   InitJinLipCornerDepressorPart199;
+end;
+
+procedure InitJinLipCornerDepressorGroup5;
+begin
   InitJinLipCornerDepressorPart200;
   InitJinLipCornerDepressorPart201;
   InitJinLipCornerDepressorPart202;
@@ -48223,6 +48243,10 @@ begin
   InitJinLipCornerDepressorPart237;
   InitJinLipCornerDepressorPart238;
   InitJinLipCornerDepressorPart239;
+end;
+
+procedure InitJinLipCornerDepressorGroup6;
+begin
   InitJinLipCornerDepressorPart240;
   InitJinLipCornerDepressorPart241;
   InitJinLipCornerDepressorPart242;
@@ -48263,6 +48287,10 @@ begin
   InitJinLipCornerDepressorPart277;
   InitJinLipCornerDepressorPart278;
   InitJinLipCornerDepressorPart279;
+end;
+
+procedure InitJinLipCornerDepressorGroup7;
+begin
   InitJinLipCornerDepressorPart280;
   InitJinLipCornerDepressorPart281;
   InitJinLipCornerDepressorPart282;
@@ -48303,6 +48331,10 @@ begin
   InitJinLipCornerDepressorPart317;
   InitJinLipCornerDepressorPart318;
   InitJinLipCornerDepressorPart319;
+end;
+
+procedure InitJinLipCornerDepressorGroup8;
+begin
   InitJinLipCornerDepressorPart320;
   InitJinLipCornerDepressorPart321;
   InitJinLipCornerDepressorPart322;
@@ -48343,6 +48375,10 @@ begin
   InitJinLipCornerDepressorPart357;
   InitJinLipCornerDepressorPart358;
   InitJinLipCornerDepressorPart359;
+end;
+
+procedure InitJinLipCornerDepressorGroup9;
+begin
   InitJinLipCornerDepressorPart360;
   InitJinLipCornerDepressorPart361;
   InitJinLipCornerDepressorPart362;
@@ -48383,6 +48419,10 @@ begin
   InitJinLipCornerDepressorPart397;
   InitJinLipCornerDepressorPart398;
   InitJinLipCornerDepressorPart399;
+end;
+
+procedure InitJinLipCornerDepressorGroup10;
+begin
   InitJinLipCornerDepressorPart400;
   InitJinLipCornerDepressorPart401;
   InitJinLipCornerDepressorPart402;
@@ -48423,6 +48463,10 @@ begin
   InitJinLipCornerDepressorPart437;
   InitJinLipCornerDepressorPart438;
   InitJinLipCornerDepressorPart439;
+end;
+
+procedure InitJinLipCornerDepressorGroup11;
+begin
   InitJinLipCornerDepressorPart440;
   InitJinLipCornerDepressorPart441;
   InitJinLipCornerDepressorPart442;
@@ -48463,6 +48507,10 @@ begin
   InitJinLipCornerDepressorPart477;
   InitJinLipCornerDepressorPart478;
   InitJinLipCornerDepressorPart479;
+end;
+
+procedure InitJinLipCornerDepressorGroup12;
+begin
   InitJinLipCornerDepressorPart480;
   InitJinLipCornerDepressorPart481;
   InitJinLipCornerDepressorPart482;
@@ -48503,6 +48551,10 @@ begin
   InitJinLipCornerDepressorPart517;
   InitJinLipCornerDepressorPart518;
   InitJinLipCornerDepressorPart519;
+end;
+
+procedure InitJinLipCornerDepressorGroup13;
+begin
   InitJinLipCornerDepressorPart520;
   InitJinLipCornerDepressorPart521;
   InitJinLipCornerDepressorPart522;
@@ -48543,6 +48595,10 @@ begin
   InitJinLipCornerDepressorPart557;
   InitJinLipCornerDepressorPart558;
   InitJinLipCornerDepressorPart559;
+end;
+
+procedure InitJinLipCornerDepressorGroup14;
+begin
   InitJinLipCornerDepressorPart560;
   InitJinLipCornerDepressorPart561;
   InitJinLipCornerDepressorPart562;
@@ -48583,6 +48639,10 @@ begin
   InitJinLipCornerDepressorPart597;
   InitJinLipCornerDepressorPart598;
   InitJinLipCornerDepressorPart599;
+end;
+
+procedure InitJinLipCornerDepressorGroup15;
+begin
   InitJinLipCornerDepressorPart600;
   InitJinLipCornerDepressorPart601;
   InitJinLipCornerDepressorPart602;
@@ -48623,6 +48683,10 @@ begin
   InitJinLipCornerDepressorPart637;
   InitJinLipCornerDepressorPart638;
   InitJinLipCornerDepressorPart639;
+end;
+
+procedure InitJinLipCornerDepressorGroup16;
+begin
   InitJinLipCornerDepressorPart640;
   InitJinLipCornerDepressorPart641;
   InitJinLipCornerDepressorPart642;
@@ -48663,6 +48727,10 @@ begin
   InitJinLipCornerDepressorPart677;
   InitJinLipCornerDepressorPart678;
   InitJinLipCornerDepressorPart679;
+end;
+
+procedure InitJinLipCornerDepressorGroup17;
+begin
   InitJinLipCornerDepressorPart680;
   InitJinLipCornerDepressorPart681;
   InitJinLipCornerDepressorPart682;
@@ -48703,6 +48771,10 @@ begin
   InitJinLipCornerDepressorPart717;
   InitJinLipCornerDepressorPart718;
   InitJinLipCornerDepressorPart719;
+end;
+
+procedure InitJinLipCornerDepressorGroup18;
+begin
   InitJinLipCornerDepressorPart720;
   InitJinLipCornerDepressorPart721;
   InitJinLipCornerDepressorPart722;
@@ -48743,6 +48815,10 @@ begin
   InitJinLipCornerDepressorPart757;
   InitJinLipCornerDepressorPart758;
   InitJinLipCornerDepressorPart759;
+end;
+
+procedure InitJinLipCornerDepressorGroup19;
+begin
   InitJinLipCornerDepressorPart760;
   InitJinLipCornerDepressorPart761;
   InitJinLipCornerDepressorPart762;
@@ -48783,6 +48859,10 @@ begin
   InitJinLipCornerDepressorPart797;
   InitJinLipCornerDepressorPart798;
   InitJinLipCornerDepressorPart799;
+end;
+
+procedure InitJinLipCornerDepressorGroup20;
+begin
   InitJinLipCornerDepressorPart800;
   InitJinLipCornerDepressorPart801;
   InitJinLipCornerDepressorPart802;
@@ -48823,6 +48903,10 @@ begin
   InitJinLipCornerDepressorPart837;
   InitJinLipCornerDepressorPart838;
   InitJinLipCornerDepressorPart839;
+end;
+
+procedure InitJinLipCornerDepressorGroup21;
+begin
   InitJinLipCornerDepressorPart840;
   InitJinLipCornerDepressorPart841;
   InitJinLipCornerDepressorPart842;
@@ -48863,6 +48947,10 @@ begin
   InitJinLipCornerDepressorPart877;
   InitJinLipCornerDepressorPart878;
   InitJinLipCornerDepressorPart879;
+end;
+
+procedure InitJinLipCornerDepressorGroup22;
+begin
   InitJinLipCornerDepressorPart880;
   InitJinLipCornerDepressorPart881;
   InitJinLipCornerDepressorPart882;
@@ -48903,6 +48991,10 @@ begin
   InitJinLipCornerDepressorPart917;
   InitJinLipCornerDepressorPart918;
   InitJinLipCornerDepressorPart919;
+end;
+
+procedure InitJinLipCornerDepressorGroup23;
+begin
   InitJinLipCornerDepressorPart920;
   InitJinLipCornerDepressorPart921;
   InitJinLipCornerDepressorPart922;
@@ -48943,6 +49035,10 @@ begin
   InitJinLipCornerDepressorPart957;
   InitJinLipCornerDepressorPart958;
   InitJinLipCornerDepressorPart959;
+end;
+
+procedure InitJinLipCornerDepressorGroup24;
+begin
   InitJinLipCornerDepressorPart960;
   InitJinLipCornerDepressorPart961;
   InitJinLipCornerDepressorPart962;
@@ -48983,6 +49079,10 @@ begin
   InitJinLipCornerDepressorPart997;
   InitJinLipCornerDepressorPart998;
   InitJinLipCornerDepressorPart999;
+end;
+
+procedure InitJinLipCornerDepressorGroup25;
+begin
   InitJinLipCornerDepressorPart1000;
   InitJinLipCornerDepressorPart1001;
   InitJinLipCornerDepressorPart1002;
@@ -49023,6 +49123,10 @@ begin
   InitJinLipCornerDepressorPart1037;
   InitJinLipCornerDepressorPart1038;
   InitJinLipCornerDepressorPart1039;
+end;
+
+procedure InitJinLipCornerDepressorGroup26;
+begin
   InitJinLipCornerDepressorPart1040;
   InitJinLipCornerDepressorPart1041;
   InitJinLipCornerDepressorPart1042;
@@ -49063,9 +49167,45 @@ begin
   InitJinLipCornerDepressorPart1077;
   InitJinLipCornerDepressorPart1078;
   InitJinLipCornerDepressorPart1079;
+end;
+
+procedure InitJinLipCornerDepressorGroup27;
+begin
   InitJinLipCornerDepressorPart1080;
   InitJinLipCornerDepressorPart1081;
   InitJinLipCornerDepressorPart1082;
+end;
+
+function CreateJinLipCornerDepressor: TX3DRootNode;
+begin
+  InitJinLipCornerDepressorGroup0;
+  InitJinLipCornerDepressorGroup1;
+  InitJinLipCornerDepressorGroup2;
+  InitJinLipCornerDepressorGroup3;
+  InitJinLipCornerDepressorGroup4;
+  InitJinLipCornerDepressorGroup5;
+  InitJinLipCornerDepressorGroup6;
+  InitJinLipCornerDepressorGroup7;
+  InitJinLipCornerDepressorGroup8;
+  InitJinLipCornerDepressorGroup9;
+  InitJinLipCornerDepressorGroup10;
+  InitJinLipCornerDepressorGroup11;
+  InitJinLipCornerDepressorGroup12;
+  InitJinLipCornerDepressorGroup13;
+  InitJinLipCornerDepressorGroup14;
+  InitJinLipCornerDepressorGroup15;
+  InitJinLipCornerDepressorGroup16;
+  InitJinLipCornerDepressorGroup17;
+  InitJinLipCornerDepressorGroup18;
+  InitJinLipCornerDepressorGroup19;
+  InitJinLipCornerDepressorGroup20;
+  InitJinLipCornerDepressorGroup21;
+  InitJinLipCornerDepressorGroup22;
+  InitJinLipCornerDepressorGroup23;
+  InitJinLipCornerDepressorGroup24;
+  InitJinLipCornerDepressorGroup25;
+  InitJinLipCornerDepressorGroup26;
+  InitJinLipCornerDepressorGroup27;
   Result := X3D0;
 end;
 

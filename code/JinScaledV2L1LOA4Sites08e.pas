@@ -23809,7 +23809,7 @@ Group22.AddRoute(TouchSensor3005.EventTouchTime, TimeSensor1867.FdStartTime.Even
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinScaledV2L1LOA4Sites08e: TX3DRootNode;
+procedure InitJinScaledV2L1LOA4Sites08eGroup0;
 begin
   InitJinScaledV2L1LOA4Sites08ePart0;
   InitJinScaledV2L1LOA4Sites08ePart1;
@@ -23851,6 +23851,10 @@ begin
   InitJinScaledV2L1LOA4Sites08ePart37;
   InitJinScaledV2L1LOA4Sites08ePart38;
   InitJinScaledV2L1LOA4Sites08ePart39;
+end;
+
+procedure InitJinScaledV2L1LOA4Sites08eGroup1;
+begin
   InitJinScaledV2L1LOA4Sites08ePart40;
   InitJinScaledV2L1LOA4Sites08ePart41;
   InitJinScaledV2L1LOA4Sites08ePart42;
@@ -23891,6 +23895,10 @@ begin
   InitJinScaledV2L1LOA4Sites08ePart77;
   InitJinScaledV2L1LOA4Sites08ePart78;
   InitJinScaledV2L1LOA4Sites08ePart79;
+end;
+
+procedure InitJinScaledV2L1LOA4Sites08eGroup2;
+begin
   InitJinScaledV2L1LOA4Sites08ePart80;
   InitJinScaledV2L1LOA4Sites08ePart81;
   InitJinScaledV2L1LOA4Sites08ePart82;
@@ -23931,6 +23939,10 @@ begin
   InitJinScaledV2L1LOA4Sites08ePart117;
   InitJinScaledV2L1LOA4Sites08ePart118;
   InitJinScaledV2L1LOA4Sites08ePart119;
+end;
+
+procedure InitJinScaledV2L1LOA4Sites08eGroup3;
+begin
   InitJinScaledV2L1LOA4Sites08ePart120;
   InitJinScaledV2L1LOA4Sites08ePart121;
   InitJinScaledV2L1LOA4Sites08ePart122;
@@ -23971,6 +23983,10 @@ begin
   InitJinScaledV2L1LOA4Sites08ePart157;
   InitJinScaledV2L1LOA4Sites08ePart158;
   InitJinScaledV2L1LOA4Sites08ePart159;
+end;
+
+procedure InitJinScaledV2L1LOA4Sites08eGroup4;
+begin
   InitJinScaledV2L1LOA4Sites08ePart160;
   InitJinScaledV2L1LOA4Sites08ePart161;
   InitJinScaledV2L1LOA4Sites08ePart162;
@@ -24011,6 +24027,10 @@ begin
   InitJinScaledV2L1LOA4Sites08ePart197;
   InitJinScaledV2L1LOA4Sites08ePart198;
   InitJinScaledV2L1LOA4Sites08ePart199;
+end;
+
+procedure InitJinScaledV2L1LOA4Sites08eGroup5;
+begin
   InitJinScaledV2L1LOA4Sites08ePart200;
   InitJinScaledV2L1LOA4Sites08ePart201;
   InitJinScaledV2L1LOA4Sites08ePart202;
@@ -24051,6 +24071,10 @@ begin
   InitJinScaledV2L1LOA4Sites08ePart237;
   InitJinScaledV2L1LOA4Sites08ePart238;
   InitJinScaledV2L1LOA4Sites08ePart239;
+end;
+
+procedure InitJinScaledV2L1LOA4Sites08eGroup6;
+begin
   InitJinScaledV2L1LOA4Sites08ePart240;
   InitJinScaledV2L1LOA4Sites08ePart241;
   InitJinScaledV2L1LOA4Sites08ePart242;
@@ -24091,6 +24115,10 @@ begin
   InitJinScaledV2L1LOA4Sites08ePart277;
   InitJinScaledV2L1LOA4Sites08ePart278;
   InitJinScaledV2L1LOA4Sites08ePart279;
+end;
+
+procedure InitJinScaledV2L1LOA4Sites08eGroup7;
+begin
   InitJinScaledV2L1LOA4Sites08ePart280;
   InitJinScaledV2L1LOA4Sites08ePart281;
   InitJinScaledV2L1LOA4Sites08ePart282;
@@ -24131,6 +24159,10 @@ begin
   InitJinScaledV2L1LOA4Sites08ePart317;
   InitJinScaledV2L1LOA4Sites08ePart318;
   InitJinScaledV2L1LOA4Sites08ePart319;
+end;
+
+procedure InitJinScaledV2L1LOA4Sites08eGroup8;
+begin
   InitJinScaledV2L1LOA4Sites08ePart320;
   InitJinScaledV2L1LOA4Sites08ePart321;
   InitJinScaledV2L1LOA4Sites08ePart322;
@@ -24171,6 +24203,10 @@ begin
   InitJinScaledV2L1LOA4Sites08ePart357;
   InitJinScaledV2L1LOA4Sites08ePart358;
   InitJinScaledV2L1LOA4Sites08ePart359;
+end;
+
+procedure InitJinScaledV2L1LOA4Sites08eGroup9;
+begin
   InitJinScaledV2L1LOA4Sites08ePart360;
   InitJinScaledV2L1LOA4Sites08ePart361;
   InitJinScaledV2L1LOA4Sites08ePart362;
@@ -24211,6 +24247,10 @@ begin
   InitJinScaledV2L1LOA4Sites08ePart397;
   InitJinScaledV2L1LOA4Sites08ePart398;
   InitJinScaledV2L1LOA4Sites08ePart399;
+end;
+
+procedure InitJinScaledV2L1LOA4Sites08eGroup10;
+begin
   InitJinScaledV2L1LOA4Sites08ePart400;
   InitJinScaledV2L1LOA4Sites08ePart401;
   InitJinScaledV2L1LOA4Sites08ePart402;
@@ -24251,6 +24291,10 @@ begin
   InitJinScaledV2L1LOA4Sites08ePart437;
   InitJinScaledV2L1LOA4Sites08ePart438;
   InitJinScaledV2L1LOA4Sites08ePart439;
+end;
+
+procedure InitJinScaledV2L1LOA4Sites08eGroup11;
+begin
   InitJinScaledV2L1LOA4Sites08ePart440;
   InitJinScaledV2L1LOA4Sites08ePart441;
   InitJinScaledV2L1LOA4Sites08ePart442;
@@ -24291,6 +24335,10 @@ begin
   InitJinScaledV2L1LOA4Sites08ePart477;
   InitJinScaledV2L1LOA4Sites08ePart478;
   InitJinScaledV2L1LOA4Sites08ePart479;
+end;
+
+procedure InitJinScaledV2L1LOA4Sites08eGroup12;
+begin
   InitJinScaledV2L1LOA4Sites08ePart480;
   InitJinScaledV2L1LOA4Sites08ePart481;
   InitJinScaledV2L1LOA4Sites08ePart482;
@@ -24309,6 +24357,23 @@ begin
   InitJinScaledV2L1LOA4Sites08ePart495;
   InitJinScaledV2L1LOA4Sites08ePart496;
   InitJinScaledV2L1LOA4Sites08ePart497;
+end;
+
+function CreateJinScaledV2L1LOA4Sites08e: TX3DRootNode;
+begin
+  InitJinScaledV2L1LOA4Sites08eGroup0;
+  InitJinScaledV2L1LOA4Sites08eGroup1;
+  InitJinScaledV2L1LOA4Sites08eGroup2;
+  InitJinScaledV2L1LOA4Sites08eGroup3;
+  InitJinScaledV2L1LOA4Sites08eGroup4;
+  InitJinScaledV2L1LOA4Sites08eGroup5;
+  InitJinScaledV2L1LOA4Sites08eGroup6;
+  InitJinScaledV2L1LOA4Sites08eGroup7;
+  InitJinScaledV2L1LOA4Sites08eGroup8;
+  InitJinScaledV2L1LOA4Sites08eGroup9;
+  InitJinScaledV2L1LOA4Sites08eGroup10;
+  InitJinScaledV2L1LOA4Sites08eGroup11;
+  InitJinScaledV2L1LOA4Sites08eGroup12;
   Result := X3D0;
 end;
 

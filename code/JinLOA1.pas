@@ -10310,7 +10310,7 @@ Group20.FdChildren.Add(HAnimHumanoid24);
 X3D0.AddChildren([Group20]);
 end;
 
-function CreateJinLOA1: TX3DRootNode;
+procedure InitJinLOA1Group0;
 begin
   InitJinLOA1Part0;
   InitJinLOA1Part1;
@@ -10352,6 +10352,10 @@ begin
   InitJinLOA1Part37;
   InitJinLOA1Part38;
   InitJinLOA1Part39;
+end;
+
+procedure InitJinLOA1Group1;
+begin
   InitJinLOA1Part40;
   InitJinLOA1Part41;
   InitJinLOA1Part42;
@@ -10392,6 +10396,10 @@ begin
   InitJinLOA1Part77;
   InitJinLOA1Part78;
   InitJinLOA1Part79;
+end;
+
+procedure InitJinLOA1Group2;
+begin
   InitJinLOA1Part80;
   InitJinLOA1Part81;
   InitJinLOA1Part82;
@@ -10432,6 +10440,10 @@ begin
   InitJinLOA1Part117;
   InitJinLOA1Part118;
   InitJinLOA1Part119;
+end;
+
+procedure InitJinLOA1Group3;
+begin
   InitJinLOA1Part120;
   InitJinLOA1Part121;
   InitJinLOA1Part122;
@@ -10472,6 +10484,10 @@ begin
   InitJinLOA1Part157;
   InitJinLOA1Part158;
   InitJinLOA1Part159;
+end;
+
+procedure InitJinLOA1Group4;
+begin
   InitJinLOA1Part160;
   InitJinLOA1Part161;
   InitJinLOA1Part162;
@@ -10512,6 +10528,10 @@ begin
   InitJinLOA1Part197;
   InitJinLOA1Part198;
   InitJinLOA1Part199;
+end;
+
+procedure InitJinLOA1Group5;
+begin
   InitJinLOA1Part200;
   InitJinLOA1Part201;
   InitJinLOA1Part202;
@@ -10543,6 +10563,16 @@ begin
   InitJinLOA1Part228;
   InitJinLOA1Part229;
   InitJinLOA1Part230;
+end;
+
+function CreateJinLOA1: TX3DRootNode;
+begin
+  InitJinLOA1Group0;
+  InitJinLOA1Group1;
+  InitJinLOA1Group2;
+  InitJinLOA1Group3;
+  InitJinLOA1Group4;
+  InitJinLOA1Group5;
   Result := X3D0;
 end;
 

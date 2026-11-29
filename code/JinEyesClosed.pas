@@ -47959,7 +47959,7 @@ Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpol
 X3D0.AddChildren([Group22]);
 end;
 
-function CreateJinEyesClosed: TX3DRootNode;
+procedure InitJinEyesClosedGroup0;
 begin
   InitJinEyesClosedPart0;
   InitJinEyesClosedPart1;
@@ -48001,6 +48001,10 @@ begin
   InitJinEyesClosedPart37;
   InitJinEyesClosedPart38;
   InitJinEyesClosedPart39;
+end;
+
+procedure InitJinEyesClosedGroup1;
+begin
   InitJinEyesClosedPart40;
   InitJinEyesClosedPart41;
   InitJinEyesClosedPart42;
@@ -48041,6 +48045,10 @@ begin
   InitJinEyesClosedPart77;
   InitJinEyesClosedPart78;
   InitJinEyesClosedPart79;
+end;
+
+procedure InitJinEyesClosedGroup2;
+begin
   InitJinEyesClosedPart80;
   InitJinEyesClosedPart81;
   InitJinEyesClosedPart82;
@@ -48081,6 +48089,10 @@ begin
   InitJinEyesClosedPart117;
   InitJinEyesClosedPart118;
   InitJinEyesClosedPart119;
+end;
+
+procedure InitJinEyesClosedGroup3;
+begin
   InitJinEyesClosedPart120;
   InitJinEyesClosedPart121;
   InitJinEyesClosedPart122;
@@ -48121,6 +48133,10 @@ begin
   InitJinEyesClosedPart157;
   InitJinEyesClosedPart158;
   InitJinEyesClosedPart159;
+end;
+
+procedure InitJinEyesClosedGroup4;
+begin
   InitJinEyesClosedPart160;
   InitJinEyesClosedPart161;
   InitJinEyesClosedPart162;
@@ -48161,6 +48177,10 @@ begin
   InitJinEyesClosedPart197;
   InitJinEyesClosedPart198;
   InitJinEyesClosedPart199;
+end;
+
+procedure InitJinEyesClosedGroup5;
+begin
   InitJinEyesClosedPart200;
   InitJinEyesClosedPart201;
   InitJinEyesClosedPart202;
@@ -48201,6 +48221,10 @@ begin
   InitJinEyesClosedPart237;
   InitJinEyesClosedPart238;
   InitJinEyesClosedPart239;
+end;
+
+procedure InitJinEyesClosedGroup6;
+begin
   InitJinEyesClosedPart240;
   InitJinEyesClosedPart241;
   InitJinEyesClosedPart242;
@@ -48241,6 +48265,10 @@ begin
   InitJinEyesClosedPart277;
   InitJinEyesClosedPart278;
   InitJinEyesClosedPart279;
+end;
+
+procedure InitJinEyesClosedGroup7;
+begin
   InitJinEyesClosedPart280;
   InitJinEyesClosedPart281;
   InitJinEyesClosedPart282;
@@ -48281,6 +48309,10 @@ begin
   InitJinEyesClosedPart317;
   InitJinEyesClosedPart318;
   InitJinEyesClosedPart319;
+end;
+
+procedure InitJinEyesClosedGroup8;
+begin
   InitJinEyesClosedPart320;
   InitJinEyesClosedPart321;
   InitJinEyesClosedPart322;
@@ -48321,6 +48353,10 @@ begin
   InitJinEyesClosedPart357;
   InitJinEyesClosedPart358;
   InitJinEyesClosedPart359;
+end;
+
+procedure InitJinEyesClosedGroup9;
+begin
   InitJinEyesClosedPart360;
   InitJinEyesClosedPart361;
   InitJinEyesClosedPart362;
@@ -48361,6 +48397,10 @@ begin
   InitJinEyesClosedPart397;
   InitJinEyesClosedPart398;
   InitJinEyesClosedPart399;
+end;
+
+procedure InitJinEyesClosedGroup10;
+begin
   InitJinEyesClosedPart400;
   InitJinEyesClosedPart401;
   InitJinEyesClosedPart402;
@@ -48401,6 +48441,10 @@ begin
   InitJinEyesClosedPart437;
   InitJinEyesClosedPart438;
   InitJinEyesClosedPart439;
+end;
+
+procedure InitJinEyesClosedGroup11;
+begin
   InitJinEyesClosedPart440;
   InitJinEyesClosedPart441;
   InitJinEyesClosedPart442;
@@ -48441,6 +48485,10 @@ begin
   InitJinEyesClosedPart477;
   InitJinEyesClosedPart478;
   InitJinEyesClosedPart479;
+end;
+
+procedure InitJinEyesClosedGroup12;
+begin
   InitJinEyesClosedPart480;
   InitJinEyesClosedPart481;
   InitJinEyesClosedPart482;
@@ -48481,6 +48529,10 @@ begin
   InitJinEyesClosedPart517;
   InitJinEyesClosedPart518;
   InitJinEyesClosedPart519;
+end;
+
+procedure InitJinEyesClosedGroup13;
+begin
   InitJinEyesClosedPart520;
   InitJinEyesClosedPart521;
   InitJinEyesClosedPart522;
@@ -48521,6 +48573,10 @@ begin
   InitJinEyesClosedPart557;
   InitJinEyesClosedPart558;
   InitJinEyesClosedPart559;
+end;
+
+procedure InitJinEyesClosedGroup14;
+begin
   InitJinEyesClosedPart560;
   InitJinEyesClosedPart561;
   InitJinEyesClosedPart562;
@@ -48561,6 +48617,10 @@ begin
   InitJinEyesClosedPart597;
   InitJinEyesClosedPart598;
   InitJinEyesClosedPart599;
+end;
+
+procedure InitJinEyesClosedGroup15;
+begin
   InitJinEyesClosedPart600;
   InitJinEyesClosedPart601;
   InitJinEyesClosedPart602;
@@ -48601,6 +48661,10 @@ begin
   InitJinEyesClosedPart637;
   InitJinEyesClosedPart638;
   InitJinEyesClosedPart639;
+end;
+
+procedure InitJinEyesClosedGroup16;
+begin
   InitJinEyesClosedPart640;
   InitJinEyesClosedPart641;
   InitJinEyesClosedPart642;
@@ -48641,6 +48705,10 @@ begin
   InitJinEyesClosedPart677;
   InitJinEyesClosedPart678;
   InitJinEyesClosedPart679;
+end;
+
+procedure InitJinEyesClosedGroup17;
+begin
   InitJinEyesClosedPart680;
   InitJinEyesClosedPart681;
   InitJinEyesClosedPart682;
@@ -48681,6 +48749,10 @@ begin
   InitJinEyesClosedPart717;
   InitJinEyesClosedPart718;
   InitJinEyesClosedPart719;
+end;
+
+procedure InitJinEyesClosedGroup18;
+begin
   InitJinEyesClosedPart720;
   InitJinEyesClosedPart721;
   InitJinEyesClosedPart722;
@@ -48721,6 +48793,10 @@ begin
   InitJinEyesClosedPart757;
   InitJinEyesClosedPart758;
   InitJinEyesClosedPart759;
+end;
+
+procedure InitJinEyesClosedGroup19;
+begin
   InitJinEyesClosedPart760;
   InitJinEyesClosedPart761;
   InitJinEyesClosedPart762;
@@ -48761,6 +48837,10 @@ begin
   InitJinEyesClosedPart797;
   InitJinEyesClosedPart798;
   InitJinEyesClosedPart799;
+end;
+
+procedure InitJinEyesClosedGroup20;
+begin
   InitJinEyesClosedPart800;
   InitJinEyesClosedPart801;
   InitJinEyesClosedPart802;
@@ -48801,6 +48881,10 @@ begin
   InitJinEyesClosedPart837;
   InitJinEyesClosedPart838;
   InitJinEyesClosedPart839;
+end;
+
+procedure InitJinEyesClosedGroup21;
+begin
   InitJinEyesClosedPart840;
   InitJinEyesClosedPart841;
   InitJinEyesClosedPart842;
@@ -48841,6 +48925,10 @@ begin
   InitJinEyesClosedPart877;
   InitJinEyesClosedPart878;
   InitJinEyesClosedPart879;
+end;
+
+procedure InitJinEyesClosedGroup22;
+begin
   InitJinEyesClosedPart880;
   InitJinEyesClosedPart881;
   InitJinEyesClosedPart882;
@@ -48881,6 +48969,10 @@ begin
   InitJinEyesClosedPart917;
   InitJinEyesClosedPart918;
   InitJinEyesClosedPart919;
+end;
+
+procedure InitJinEyesClosedGroup23;
+begin
   InitJinEyesClosedPart920;
   InitJinEyesClosedPart921;
   InitJinEyesClosedPart922;
@@ -48921,6 +49013,10 @@ begin
   InitJinEyesClosedPart957;
   InitJinEyesClosedPart958;
   InitJinEyesClosedPart959;
+end;
+
+procedure InitJinEyesClosedGroup24;
+begin
   InitJinEyesClosedPart960;
   InitJinEyesClosedPart961;
   InitJinEyesClosedPart962;
@@ -48961,6 +49057,10 @@ begin
   InitJinEyesClosedPart997;
   InitJinEyesClosedPart998;
   InitJinEyesClosedPart999;
+end;
+
+procedure InitJinEyesClosedGroup25;
+begin
   InitJinEyesClosedPart1000;
   InitJinEyesClosedPart1001;
   InitJinEyesClosedPart1002;
@@ -49001,6 +49101,10 @@ begin
   InitJinEyesClosedPart1037;
   InitJinEyesClosedPart1038;
   InitJinEyesClosedPart1039;
+end;
+
+procedure InitJinEyesClosedGroup26;
+begin
   InitJinEyesClosedPart1040;
   InitJinEyesClosedPart1041;
   InitJinEyesClosedPart1042;
@@ -49041,9 +49145,45 @@ begin
   InitJinEyesClosedPart1077;
   InitJinEyesClosedPart1078;
   InitJinEyesClosedPart1079;
+end;
+
+procedure InitJinEyesClosedGroup27;
+begin
   InitJinEyesClosedPart1080;
   InitJinEyesClosedPart1081;
   InitJinEyesClosedPart1082;
+end;
+
+function CreateJinEyesClosed: TX3DRootNode;
+begin
+  InitJinEyesClosedGroup0;
+  InitJinEyesClosedGroup1;
+  InitJinEyesClosedGroup2;
+  InitJinEyesClosedGroup3;
+  InitJinEyesClosedGroup4;
+  InitJinEyesClosedGroup5;
+  InitJinEyesClosedGroup6;
+  InitJinEyesClosedGroup7;
+  InitJinEyesClosedGroup8;
+  InitJinEyesClosedGroup9;
+  InitJinEyesClosedGroup10;
+  InitJinEyesClosedGroup11;
+  InitJinEyesClosedGroup12;
+  InitJinEyesClosedGroup13;
+  InitJinEyesClosedGroup14;
+  InitJinEyesClosedGroup15;
+  InitJinEyesClosedGroup16;
+  InitJinEyesClosedGroup17;
+  InitJinEyesClosedGroup18;
+  InitJinEyesClosedGroup19;
+  InitJinEyesClosedGroup20;
+  InitJinEyesClosedGroup21;
+  InitJinEyesClosedGroup22;
+  InitJinEyesClosedGroup23;
+  InitJinEyesClosedGroup24;
+  InitJinEyesClosedGroup25;
+  InitJinEyesClosedGroup26;
+  InitJinEyesClosedGroup27;
   Result := X3D0;
 end;
 

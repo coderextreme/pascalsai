@@ -10459,7 +10459,7 @@ Group21.FdChildren.Add(Group205);
 X3D0.AddChildren([Group21]);
 end;
 
-function CreateKoreanCharacterMotionAnnexB01Jin: TX3DRootNode;
+procedure InitKoreanCharacterMotionAnnexB01JinGroup0;
 begin
   InitKoreanCharacterMotionAnnexB01JinPart0;
   InitKoreanCharacterMotionAnnexB01JinPart1;
@@ -10501,6 +10501,10 @@ begin
   InitKoreanCharacterMotionAnnexB01JinPart37;
   InitKoreanCharacterMotionAnnexB01JinPart38;
   InitKoreanCharacterMotionAnnexB01JinPart39;
+end;
+
+procedure InitKoreanCharacterMotionAnnexB01JinGroup1;
+begin
   InitKoreanCharacterMotionAnnexB01JinPart40;
   InitKoreanCharacterMotionAnnexB01JinPart41;
   InitKoreanCharacterMotionAnnexB01JinPart42;
@@ -10541,6 +10545,10 @@ begin
   InitKoreanCharacterMotionAnnexB01JinPart77;
   InitKoreanCharacterMotionAnnexB01JinPart78;
   InitKoreanCharacterMotionAnnexB01JinPart79;
+end;
+
+procedure InitKoreanCharacterMotionAnnexB01JinGroup2;
+begin
   InitKoreanCharacterMotionAnnexB01JinPart80;
   InitKoreanCharacterMotionAnnexB01JinPart81;
   InitKoreanCharacterMotionAnnexB01JinPart82;
@@ -10581,6 +10589,10 @@ begin
   InitKoreanCharacterMotionAnnexB01JinPart117;
   InitKoreanCharacterMotionAnnexB01JinPart118;
   InitKoreanCharacterMotionAnnexB01JinPart119;
+end;
+
+procedure InitKoreanCharacterMotionAnnexB01JinGroup3;
+begin
   InitKoreanCharacterMotionAnnexB01JinPart120;
   InitKoreanCharacterMotionAnnexB01JinPart121;
   InitKoreanCharacterMotionAnnexB01JinPart122;
@@ -10621,6 +10633,10 @@ begin
   InitKoreanCharacterMotionAnnexB01JinPart157;
   InitKoreanCharacterMotionAnnexB01JinPart158;
   InitKoreanCharacterMotionAnnexB01JinPart159;
+end;
+
+procedure InitKoreanCharacterMotionAnnexB01JinGroup4;
+begin
   InitKoreanCharacterMotionAnnexB01JinPart160;
   InitKoreanCharacterMotionAnnexB01JinPart161;
   InitKoreanCharacterMotionAnnexB01JinPart162;
@@ -10661,6 +10677,10 @@ begin
   InitKoreanCharacterMotionAnnexB01JinPart197;
   InitKoreanCharacterMotionAnnexB01JinPart198;
   InitKoreanCharacterMotionAnnexB01JinPart199;
+end;
+
+procedure InitKoreanCharacterMotionAnnexB01JinGroup5;
+begin
   InitKoreanCharacterMotionAnnexB01JinPart200;
   InitKoreanCharacterMotionAnnexB01JinPart201;
   InitKoreanCharacterMotionAnnexB01JinPart202;
@@ -10695,6 +10715,16 @@ begin
   InitKoreanCharacterMotionAnnexB01JinPart231;
   InitKoreanCharacterMotionAnnexB01JinPart232;
   InitKoreanCharacterMotionAnnexB01JinPart233;
+end;
+
+function CreateKoreanCharacterMotionAnnexB01Jin: TX3DRootNode;
+begin
+  InitKoreanCharacterMotionAnnexB01JinGroup0;
+  InitKoreanCharacterMotionAnnexB01JinGroup1;
+  InitKoreanCharacterMotionAnnexB01JinGroup2;
+  InitKoreanCharacterMotionAnnexB01JinGroup3;
+  InitKoreanCharacterMotionAnnexB01JinGroup4;
+  InitKoreanCharacterMotionAnnexB01JinGroup5;
   Result := X3D0;
 end;
 

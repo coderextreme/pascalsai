@@ -16851,7 +16851,7 @@ Group12.FdChildren.Add(Transform14);
 X3D0.AddChildren([Group12]);
 end;
 
-function CreateMarine: TX3DRootNode;
+procedure InitMarineGroup0;
 begin
   InitMarinePart0;
   InitMarinePart1;
@@ -16893,6 +16893,10 @@ begin
   InitMarinePart37;
   InitMarinePart38;
   InitMarinePart39;
+end;
+
+procedure InitMarineGroup1;
+begin
   InitMarinePart40;
   InitMarinePart41;
   InitMarinePart42;
@@ -16933,6 +16937,10 @@ begin
   InitMarinePart77;
   InitMarinePart78;
   InitMarinePart79;
+end;
+
+procedure InitMarineGroup2;
+begin
   InitMarinePart80;
   InitMarinePart81;
   InitMarinePart82;
@@ -16973,6 +16981,10 @@ begin
   InitMarinePart117;
   InitMarinePart118;
   InitMarinePart119;
+end;
+
+procedure InitMarineGroup3;
+begin
   InitMarinePart120;
   InitMarinePart121;
   InitMarinePart122;
@@ -17013,6 +17025,10 @@ begin
   InitMarinePart157;
   InitMarinePart158;
   InitMarinePart159;
+end;
+
+procedure InitMarineGroup4;
+begin
   InitMarinePart160;
   InitMarinePart161;
   InitMarinePart162;
@@ -17053,6 +17069,10 @@ begin
   InitMarinePart197;
   InitMarinePart198;
   InitMarinePart199;
+end;
+
+procedure InitMarineGroup5;
+begin
   InitMarinePart200;
   InitMarinePart201;
   InitMarinePart202;
@@ -17093,6 +17113,10 @@ begin
   InitMarinePart237;
   InitMarinePart238;
   InitMarinePart239;
+end;
+
+procedure InitMarineGroup6;
+begin
   InitMarinePart240;
   InitMarinePart241;
   InitMarinePart242;
@@ -17133,6 +17157,10 @@ begin
   InitMarinePart277;
   InitMarinePart278;
   InitMarinePart279;
+end;
+
+procedure InitMarineGroup7;
+begin
   InitMarinePart280;
   InitMarinePart281;
   InitMarinePart282;
@@ -17173,6 +17201,10 @@ begin
   InitMarinePart317;
   InitMarinePart318;
   InitMarinePart319;
+end;
+
+procedure InitMarineGroup8;
+begin
   InitMarinePart320;
   InitMarinePart321;
   InitMarinePart322;
@@ -17213,6 +17245,10 @@ begin
   InitMarinePart357;
   InitMarinePart358;
   InitMarinePart359;
+end;
+
+procedure InitMarineGroup9;
+begin
   InitMarinePart360;
   InitMarinePart361;
   InitMarinePart362;
@@ -17235,6 +17271,20 @@ begin
   InitMarinePart379;
   InitMarinePart380;
   InitMarinePart381;
+end;
+
+function CreateMarine: TX3DRootNode;
+begin
+  InitMarineGroup0;
+  InitMarineGroup1;
+  InitMarineGroup2;
+  InitMarineGroup3;
+  InitMarineGroup4;
+  InitMarineGroup5;
+  InitMarineGroup6;
+  InitMarineGroup7;
+  InitMarineGroup8;
+  InitMarineGroup9;
   Result := X3D0;
 end;
 

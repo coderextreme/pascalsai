@@ -3863,7 +3863,7 @@ Group9.AddRoute(TimeSensor22.AnyEvent('fraction_changed', True), ScalarInterpola
 X3D0.AddChildren([Group9]);
 end;
 
-function Createflipp: TX3DRootNode;
+procedure InitflippGroup0;
 begin
   InitflippPart0;
   InitflippPart1;
@@ -3905,6 +3905,10 @@ begin
   InitflippPart37;
   InitflippPart38;
   InitflippPart39;
+end;
+
+procedure InitflippGroup1;
+begin
   InitflippPart40;
   InitflippPart41;
   InitflippPart42;
@@ -3945,6 +3949,10 @@ begin
   InitflippPart77;
   InitflippPart78;
   InitflippPart79;
+end;
+
+procedure InitflippGroup2;
+begin
   InitflippPart80;
   InitflippPart81;
   InitflippPart82;
@@ -3953,6 +3961,13 @@ begin
   InitflippPart85;
   InitflippPart86;
   InitflippPart87;
+end;
+
+function Createflipp: TX3DRootNode;
+begin
+  InitflippGroup0;
+  InitflippGroup1;
+  InitflippGroup2;
   Result := X3D0;
 end;
 
