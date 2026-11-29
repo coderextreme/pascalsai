@@ -331,9 +331,8 @@ ViewFrustumPrototype,
 x3dconnector,
 x3dconnectorProto,
 x3domflowers,
-YehudiMenuJin,
+YehudiMenuJin
 
-BoxPrototype
   {$region 'Castle Initialization Uses'}
   // The content here may be automatically updated by CGE editor.
   ,GameViewPSAI
