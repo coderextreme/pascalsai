@@ -212,7 +212,7 @@ Material36.FieldOrEvent('diffuseColor', True).IsClauseNamesAdd('diffuseColor');
 Appearance35.Material := Material36;
 Shape32.Appearance := Appearance35;
 Transform31.FdChildren.Add(Shape32);
-ProtoDeclare14.Node.AddChildren([Transform31]);
+ProtoDeclare14.Node.FdChildren.Add(Transform31);
 { Subsequent nodes do not render, but still must be a valid X3D subgraph }
 { This embedded Script provides the X3D author with additional visibility and control over prototype inputs and outputs }
 Script37 := TScriptNode.Create;
@@ -272,7 +272,7 @@ begin
 Script37.FieldOrEvent('archFilled', True).IsClauseNamesAdd('archFilled');
 Script37.FieldOrEvent('archHalfFilled', True).IsClauseNamesAdd('archHalfFilled');
 Script37.FieldOrEvent('lintel', True).IsClauseNamesAdd('lintel');
-ProtoDeclare14.Node.AddChildren([Script37]);
+ProtoDeclare14.Node.FdChildren.Add(Script37);
 { ROUTE ArchPrototypeScript.computedScale TO ArchTransform.scale }
 ProtoDeclare14.Node.AddRoute(FieldVal50, Transform31.FdScale.EventIn);
 { ROUTE ArchPrototypeScript.pointOut TO ArchChord.point }

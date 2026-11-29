@@ -49,6 +49,7 @@ type
     FField_velocity: TSFVec3f;
     FBack_velocity: TSFVec3f;
     FDirty_velocity: Boolean;
+    FSFVec3f: Integer;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f);
@@ -124,6 +125,7 @@ begin
   FField_velocity := nil;
   FBack_velocity := TSFVec3f.Create(nil, False, 'velocity', Vector3(0, 0, 0));
   FDirty_velocity := False;
+  FSFVec3f := 0;
   FField_translation := AField_translation;
   if AField_translation <> nil then Ftranslation := AField_translation.Value;
   FField_velocity := AField_velocity;
@@ -397,7 +399,7 @@ Shape22.Appearance := Appearance23;
 Sphere49 := TSphereNode.Create;
 Shape22.Geometry := Sphere49;
 Transform21.FdChildren.Add(Shape22);
-ProtoDeclare19.Node.AddChildren([Transform21]);
+ProtoDeclare19.Node.FdChildren.Add(Transform21);
 Script50 := TScriptNode.Create;
 Script50.X3DName := 'Bounce';
 FieldVal51 := TSFVec3f.Create(Script50, True, 'translation', Vector3(0, 0, 0));
@@ -409,12 +411,12 @@ Script50.AddCustomFieldOrEvent(FieldVal53);
 Script50.SetUrl(['compiled:' + LineEnding +
   'initialize=Script50_initialize' + LineEnding +
   'set_fraction=Script50_set_fraction']);
-ProtoDeclare19.Node.AddChildren([Script50]);
+ProtoDeclare19.Node.FdChildren.Add(Script50);
 TimeSensor54 := TTimeSensorNode.Create;
 TimeSensor54.X3DName := 'TourTime';
 TimeSensor54.CycleInterval := 0.15;
 TimeSensor54.Loop := True;
-ProtoDeclare19.Node.AddChildren([TimeSensor54]);
+ProtoDeclare19.Node.FdChildren.Add(TimeSensor54);
 { ROUTE TourTime.cycleTime TO Bounce.set_fraction }
 ProtoDeclare19.Node.AddRoute(TimeSensor54.EventCycleTime, FieldVal53);
 { ROUTE Bounce.translation_changed TO transform.set_translation }

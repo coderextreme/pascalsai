@@ -19,8 +19,11 @@ type
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
     FtargetMaterial: TX3DNode;
+    FmatNode: TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function GetNodeMFFloat(const Node: TX3DNode; const FieldName: String): TScript41Script_MFFloatArray;
+    procedure SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
+    procedure SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_targetMaterial: TSFNode);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript41Script;
@@ -39,8 +42,10 @@ type
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
     FtargetMaterial: TX3DNode;
+    FmatNode: TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function GetNodeMFFloat(const Node: TX3DNode; const FieldName: String): TScript60Script_MFFloatArray;
+    procedure SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_targetMaterial: TSFNode);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript60Script;
@@ -136,7 +141,9 @@ begin
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
   FtargetMaterial := nil;
+  FmatNode := nil;
   if AField_targetMaterial <> nil then FtargetMaterial := AField_targetMaterial.Value;
+  FmatNode := nil;
 end;
 
 class function TScript41Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript41Script;
@@ -173,6 +180,50 @@ begin
   end;
 end;
 
+procedure TScript41Script.SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
+var
+  FOE: TX3DFieldOrEvent;
+  E: TX3DEvent;
+begin
+  if Node = nil then Exit;
+  FOE := Node.FieldOrEvent(EventName);
+  if (FOE is TX3DField) and TX3DField(FOE).Exposed then
+    E := TX3DField(FOE).EventIn
+  else if FOE is TX3DEvent then
+    E := TX3DEvent(FOE)
+  else
+    Exit;
+  if E is TSFVec3fEvent then
+    TSFVec3fEvent(E).Send(Val, Time)
+  else if E is TSFColorEvent then
+    TSFColorEvent(E).Send(Val, Time);
+end;
+
+procedure TScript41Script.SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
+var
+  FOE: TX3DFieldOrEvent;
+  E: TX3DEvent;
+begin
+  if Node = nil then Exit;
+  FOE := Node.FieldOrEvent(EventName);
+  if (FOE is TX3DField) and TX3DField(FOE).Exposed then
+    E := TX3DField(FOE).EventIn
+  else if FOE is TX3DEvent then
+    E := TX3DEvent(FOE)
+  else
+    Exit;
+  if E is TSFFloatEvent then
+    TSFFloatEvent(E).Send(Val, Time)
+  else if E is TSFDoubleEvent then
+    TSFDoubleEvent(E).Send(Val, Time)
+  else if E is TSFTimeEvent then
+    TSFTimeEvent(E).Send(Val, Time)
+  else if E is TSFInt32Event then
+    TSFInt32Event(E).Send(Round(Val), Time)
+  else if E is TSFBoolEvent then
+    TSFBoolEvent(E).Send(Val <> 0, Time);
+end;
+
 procedure TScript41Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
@@ -181,26 +232,24 @@ begin
 end;
 
 procedure TScript41Script.Initialize(Value: TX3DField; const Time: TX3DTime);
-var
-  matNode: TScript41Script_MFFloatArray;
 begin
   FScriptInitialized := True;
-  matNode := GetNodeMFFloat(FtargetMaterial, 'value');
+  FmatNode := GetNodeMFFloat(FtargetMaterial, 'value');
 end;
 
 procedure TScript41Script.Set_color(Value: TX3DField; const Time: TX3DTime);
 begin
-  if ((matNode) <> 0) then
+  if ((FmatNode) <> nil) then
   begin
-    matNode.baseColor := (Value as TSFColor).Value;
+    SendNodeVec3(FmatNode, 'baseColor', (Value as TSFColor).Value, Time);
   end;
 end;
 
 procedure TScript41Script.Set_roughness(Value: TX3DField; const Time: TX3DTime);
 begin
-  if ((matNode) <> 0) then
+  if ((FmatNode) <> nil) then
   begin
-    matNode.roughness := (Value as TSFFloat).Value;
+    SendNodeFloat(FmatNode, 'roughness', (Value as TSFFloat).Value, Time);
   end;
 end;
 
@@ -210,7 +259,9 @@ begin
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
   FtargetMaterial := nil;
+  FmatNode := nil;
   if AField_targetMaterial <> nil then FtargetMaterial := AField_targetMaterial.Value;
+  FmatNode := nil;
 end;
 
 class function TScript60Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript60Script;
@@ -247,6 +298,31 @@ begin
   end;
 end;
 
+procedure TScript60Script.SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
+var
+  FOE: TX3DFieldOrEvent;
+  E: TX3DEvent;
+begin
+  if Node = nil then Exit;
+  FOE := Node.FieldOrEvent(EventName);
+  if (FOE is TX3DField) and TX3DField(FOE).Exposed then
+    E := TX3DField(FOE).EventIn
+  else if FOE is TX3DEvent then
+    E := TX3DEvent(FOE)
+  else
+    Exit;
+  if E is TSFFloatEvent then
+    TSFFloatEvent(E).Send(Val, Time)
+  else if E is TSFDoubleEvent then
+    TSFDoubleEvent(E).Send(Val, Time)
+  else if E is TSFTimeEvent then
+    TSFTimeEvent(E).Send(Val, Time)
+  else if E is TSFInt32Event then
+    TSFInt32Event(E).Send(Round(Val), Time)
+  else if E is TSFBoolEvent then
+    TSFBoolEvent(E).Send(Val <> 0, Time);
+end;
+
 procedure TScript60Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
@@ -254,18 +330,16 @@ begin
 end;
 
 procedure TScript60Script.Initialize(Value: TX3DField; const Time: TX3DTime);
-var
-  matNode: TScript60Script_MFFloatArray;
 begin
   FScriptInitialized := True;
-  matNode := GetNodeMFFloat(FtargetMaterial, 'value');
+  FmatNode := GetNodeMFFloat(FtargetMaterial, 'value');
 end;
 
 procedure TScript60Script.Set_roughness(Value: TX3DField; const Time: TX3DTime);
 begin
-  if ((matNode) <> 0) then
+  if ((FmatNode) <> nil) then
   begin
-    matNode.roughness := (Value as TSFFloat).Value;
+    SendNodeFloat(FmatNode, 'roughness', (Value as TSFFloat).Value, Time);
   end;
 end;
 
@@ -454,17 +528,17 @@ Script41.SetUrl(['compiled:' + LineEnding +
   'set_roughness=Script41_set_roughness']);
 Group6.FdChildren.Add(Script41);
 { ROUTE C_0.fraction_changed TO PI_0.set_fraction }
-Group6.AddRoute(TimeSensor37.EventFraction_changed, PositionInterpolator38.EventSet_fraction);
+Group6.AddRoute(TimeSensor37.AnyEvent('fraction_changed', True), PositionInterpolator38.EventSet_fraction);
 { ROUTE PI_0.value_changed TO T_0.set_translation }
-Group6.AddRoute(PositionInterpolator38.EventValue_changed, Transform32.FdTranslation.EventIn);
+Group6.AddRoute(PositionInterpolator38.AnyEvent('value_changed', True), Transform32.FdTranslation.EventIn);
 { ROUTE C_0.fraction_changed TO CI_0.set_fraction }
-Group6.AddRoute(TimeSensor37.EventFraction_changed, ColorInterpolator39.EventSet_fraction);
+Group6.AddRoute(TimeSensor37.AnyEvent('fraction_changed', True), ColorInterpolator39.EventSet_fraction);
 { ROUTE CI_0.value_changed TO Animator_0.set_color }
-Group6.AddRoute(ColorInterpolator39.EventValue_changed, FieldVal42);
+Group6.AddRoute(ColorInterpolator39.AnyEvent('value_changed', True), FieldVal42);
 { ROUTE C_0.fraction_changed TO SI_0.set_fraction }
-Group6.AddRoute(TimeSensor37.EventFraction_changed, ScalarInterpolator40.EventSet_fraction);
+Group6.AddRoute(TimeSensor37.AnyEvent('fraction_changed', True), ScalarInterpolator40.EventSet_fraction);
 { ROUTE SI_0.value_changed TO Animator_0.set_roughness }
-Group6.AddRoute(ScalarInterpolator40.EventValue_changed, FieldVal43);
+Group6.AddRoute(ScalarInterpolator40.AnyEvent('value_changed', True), FieldVal43);
 { Example: Metal Sphere with animated roughness (Using initialize()) }
 Transform52 := TTransformNode.Create;
 Transform52.X3DName := 'T_1';
@@ -513,13 +587,13 @@ Script60.SetUrl(['compiled:' + LineEnding +
   'set_roughness=Script60_set_roughness']);
 Group6.FdChildren.Add(Script60);
 { ROUTE C_1.fraction_changed TO PI_1.set_fraction }
-Group6.AddRoute(TimeSensor57.EventFraction_changed, PositionInterpolator58.EventSet_fraction);
+Group6.AddRoute(TimeSensor57.AnyEvent('fraction_changed', True), PositionInterpolator58.EventSet_fraction);
 { ROUTE PI_1.value_changed TO T_1.set_translation }
-Group6.AddRoute(PositionInterpolator58.EventValue_changed, Transform52.FdTranslation.EventIn);
+Group6.AddRoute(PositionInterpolator58.AnyEvent('value_changed', True), Transform52.FdTranslation.EventIn);
 { ROUTE C_1.fraction_changed TO SI_1.set_fraction }
-Group6.AddRoute(TimeSensor57.EventFraction_changed, ScalarInterpolator59.EventSet_fraction);
+Group6.AddRoute(TimeSensor57.AnyEvent('fraction_changed', True), ScalarInterpolator59.EventSet_fraction);
 { ROUTE SI_1.value_changed TO Animator_1.set_roughness }
-Group6.AddRoute(ScalarInterpolator59.EventValue_changed, FieldVal61);
+Group6.AddRoute(ScalarInterpolator59.AnyEvent('value_changed', True), FieldVal61);
 { The extension-based spheres were already correct and need no changes }
 Transform68 := TTransformNode.Create;
 Transform68.X3DName := 'T_2';
@@ -560,13 +634,13 @@ ScalarInterpolator76.SetKey([0, 0.5, 1]);
 ScalarInterpolator76.SetKeyValue([1.4, 1.7, 1.4]);
 Group6.FdChildren.Add(ScalarInterpolator76);
 { ROUTE C_2.fraction_changed TO PI_2.set_fraction }
-Group6.AddRoute(TimeSensor74.EventFraction_changed, PositionInterpolator75.EventSet_fraction);
+Group6.AddRoute(TimeSensor74.AnyEvent('fraction_changed', True), PositionInterpolator75.EventSet_fraction);
 { ROUTE PI_2.value_changed TO T_2.set_translation }
-Group6.AddRoute(PositionInterpolator75.EventValue_changed, Transform68.FdTranslation.EventIn);
+Group6.AddRoute(PositionInterpolator75.AnyEvent('value_changed', True), Transform68.FdTranslation.EventIn);
 { ROUTE C_2.fraction_changed TO SI_2.set_fraction }
-Group6.AddRoute(TimeSensor74.EventFraction_changed, ScalarInterpolator76.EventSet_fraction);
+Group6.AddRoute(TimeSensor74.AnyEvent('fraction_changed', True), ScalarInterpolator76.EventSet_fraction);
 { ROUTE SI_2.value_changed TO IOR_2.set_indexOfRefraction }
-Group6.AddRoute(ScalarInterpolator76.EventValue_changed, IORMaterialExtension72.FdIndexOfRefraction.EventIn);
+Group6.AddRoute(ScalarInterpolator76.AnyEvent('value_changed', True), IORMaterialExtension72.FdIndexOfRefraction.EventIn);
 Transform81 := TTransformNode.Create;
 Transform81.X3DName := 'T_3';
 Transform81.Translation := Vector3(-10.518, 0.2, -7.283);
@@ -609,17 +683,17 @@ ScalarInterpolator89.SetKey([0, 0.5, 1]);
 ScalarInterpolator89.SetKeyValue([100, 700, 100]);
 Group6.FdChildren.Add(ScalarInterpolator89);
 { ROUTE C_3.fraction_changed TO PI_3.set_fraction }
-Group6.AddRoute(TimeSensor87.EventFraction_changed, PositionInterpolator88.EventSet_fraction);
+Group6.AddRoute(TimeSensor87.AnyEvent('fraction_changed', True), PositionInterpolator88.EventSet_fraction);
 { ROUTE PI_3.value_changed TO T_3.set_translation }
-Group6.AddRoute(PositionInterpolator88.EventValue_changed, Transform81.FdTranslation.EventIn);
+Group6.AddRoute(PositionInterpolator88.AnyEvent('value_changed', True), Transform81.FdTranslation.EventIn);
 { ROUTE C_3.fraction_changed TO SI_3.set_fraction }
-Group6.AddRoute(TimeSensor87.EventFraction_changed, ScalarInterpolator89.EventSet_fraction);
+Group6.AddRoute(TimeSensor87.AnyEvent('fraction_changed', True), ScalarInterpolator89.EventSet_fraction);
 end;
 
 procedure InitbobblespheresPart7;
 begin
 { ROUTE SI_3.value_changed TO IRI_3.set_iridescenceThicknessMaximum }
-Group6.AddRoute(ScalarInterpolator89.EventValue_changed, IridescenceMaterialExtension85.FdIridescenceThicknessMaximum.EventIn);
+Group6.AddRoute(ScalarInterpolator89.AnyEvent('value_changed', True), IridescenceMaterialExtension85.FdIridescenceThicknessMaximum.EventIn);
 X3D0.AddChildren([Group6]);
 end;
 

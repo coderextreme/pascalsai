@@ -82,6 +82,7 @@ type
     FField_endB: TSFVec3f;
     FBack_endB: TSFVec3f;
     FDirty_endB: Boolean;
+    FMFVec3f: Integer;
     FLastTime_set_endA: TX3DTime;
     FLastTime_set_endB: TX3DTime;
     procedure FlushOutputs(const Time: TX3DTime);
@@ -308,6 +309,7 @@ begin
   FField_endB := nil;
   FBack_endB := TSFVec3f.Create(nil, False, 'endB', Vector3(0, 0, 0));
   FDirty_endB := False;
+  FMFVec3f := 0;
   FLastTime_set_endA := TX3DTime.Oldest;
   FLastTime_set_endB := TX3DTime.Oldest;
   FField_spine := AField_spine;
@@ -661,7 +663,7 @@ Group14.FdChildren.Add(TimeSensor32);
 { ROUTE nodeClock.cycleTime TO MoveBall.set_cycle }
 Group14.AddRoute(TimeSensor32.EventCycleTime, FieldVal30);
 { ROUTE nodeClock.fraction_changed TO NodePosition.set_fraction }
-Group14.AddRoute(TimeSensor32.EventFraction_changed, PositionInterpolator26.EventSet_fraction);
+Group14.AddRoute(TimeSensor32.AnyEvent('fraction_changed', True), PositionInterpolator26.EventSet_fraction);
 { ROUTE MoveBall.keyValue TO NodePosition.keyValue }
 Group14.AddRoute(FieldVal31, PositionInterpolator26.FdKeyValue.EventIn);
 { ROUTE NodePosition.value_changed TO transform.set_translation }
@@ -669,8 +671,8 @@ end;
 
 procedure InitforcenodePart2;
 begin
-Group14.AddRoute(PositionInterpolator26.EventValue_changed, Transform15.FdTranslation.EventIn);
-ProtoDeclare10.Node.AddChildren([Group14]);
+Group14.AddRoute(PositionInterpolator26.AnyEvent('value_changed', True), Transform15.FdTranslation.EventIn);
+ProtoDeclare10.Node.FdChildren.Add(Group14);
 X3D0.AddPrototype(ProtoDeclare10);
 ProtoDeclare37 := CreateEmptyPrototype('cyl');
 ProtoDeclare37.X3DName := 'cyl';
@@ -720,7 +722,7 @@ begin
 Group42.FdChildren.Add(Script47);
 { ROUTE MoveCylinder.spine TO extrusion.set_spine }
 Group42.AddRoute(FieldVal48.EventOut, Extrusion44.EventSet_spine);
-ProtoDeclare37.Node.AddChildren([Group42]);
+ProtoDeclare37.Node.FdChildren.Add(Group42);
 X3D0.AddPrototype(ProtoDeclare37);
 Transform52 := TTransformNode.Create;
 Transform52.X3DName := 'HoldsContent';

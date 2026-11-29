@@ -49,6 +49,7 @@ type
     FField_pdelta: TSFFloat;
     FBack_pdelta: TSFFloat;
     FDirty_pdelta: Boolean;
+    FSFVec3f: Integer;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f; const AField_a: TSFFloat; const AField_b: TSFFloat; const AField_c: TSFFloat; const AField_d: TSFFloat; const AField_tdelta: TSFFloat; const AField_pdelta: TSFFloat);
@@ -153,6 +154,7 @@ begin
   FField_pdelta := nil;
   FBack_pdelta := TSFFloat.Create(nil, False, 'pdelta', 0.0);
   FDirty_pdelta := False;
+  FSFVec3f := 0;
   FField_translation := AField_translation;
   if AField_translation <> nil then Ftranslation := AField_translation.Value;
   FField_velocity := AField_velocity;
@@ -595,7 +597,7 @@ TimeSensor58.CycleInterval := 5;
 TimeSensor58.Loop := True;
 Transform19.FdChildren.Add(TimeSensor58);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-Transform19.AddRoute(TimeSensor58.EventFraction_changed, FieldVal51);
+Transform19.AddRoute(TimeSensor58.AnyEvent('fraction_changed', True), FieldVal51);
 { ROUTE Animate.a TO shader.a }
 Transform19.AddRoute(FieldVal52.EventOut, FieldVal40.EventIn);
 { ROUTE Animate.b TO shader.b }

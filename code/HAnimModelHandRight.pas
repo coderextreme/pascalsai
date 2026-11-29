@@ -283,7 +283,7 @@ begin
 MetadataString28.X3DName := 'authorName';
 MetadataString28.SetValue(['Kwan-Hee YOO, Don Brutzman and Joe Williams']);
 MetadataSet27.FdValue.Add(MetadataString28);
-HAnimHumanoid26.Metadata := MetadataSet27;
+HAnimHumanoid26.FdMetadata.Value := MetadataSet27;
 HAnimJoint29 := THAnimJointNode.Create;
 HAnimJoint29.X3DName := 'humanoid_root';
 HAnimJoint29.X3DName := 'hanim_humanoid_root';

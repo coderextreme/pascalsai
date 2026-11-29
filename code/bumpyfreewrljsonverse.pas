@@ -111,6 +111,8 @@ type
     FEvent_protoText_changed: TX3DEvent;
     FBack_protoText_changed: TMFString;
     FDirty_protoText_changed: Boolean;
+    Forientation: Single;
+    FL_label: String;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_protoScale: TSFFloat; const AField_protoParameterName: TSFString; const AField_shader: TSFNode; const AEvent_protoValue_changed: TX3DEvent; const AEvent_protoText_changed: TX3DEvent);
@@ -551,6 +553,8 @@ begin
   FEvent_protoText_changed := nil;
   FBack_protoText_changed := TMFString.CreateUndefined(nil, False, 'protoText_changed');
   FDirty_protoText_changed := False;
+  Forientation := 0.0;
+  FL_label := '';
   FField_protoScale := AField_protoScale;
   if AField_protoScale <> nil then FprotoScale := AField_protoScale.Value;
   FField_protoParameterName := AField_protoParameterName;
@@ -559,6 +563,7 @@ begin
   if AField_shader <> nil then Fshader := AField_shader.Value;
   FEvent_protoValue_changed := AEvent_protoValue_changed;
   FEvent_protoText_changed := AEvent_protoText_changed;
+  { Skipped unsupported JS Browser/DOM initializer for newTranslation }
 end;
 
 class function TScript152Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript152Script;
@@ -1150,16 +1155,16 @@ Script152.SetUrl(['compiled:' + LineEnding +
   '']);
 Group140.FdChildren.Add(Script152);
 { ROUTE protoSensor.translation_changed TO protoTransform.set_translation }
-Group140.AddRoute(PlaneSensor143.EventTranslation_changed, Transform142.FdTranslation.EventIn);
+Group140.AddRoute(PlaneSensor143.AnyEvent('translation_changed', True), Transform142.FdTranslation.EventIn);
 { ROUTE protoSensor.translation_changed TO protoValueTransformerScript.newTranslation }
-Group140.AddRoute(PlaneSensor143.EventTranslation_changed, FieldVal156);
+Group140.AddRoute(PlaneSensor143.AnyEvent('translation_changed', True), FieldVal156);
 { ROUTE protoValueTransformerScript.protoText_changed TO protoText.string }
 end;
 
 procedure InitbumpyfreewrljsonversePart11;
 begin
 Group140.AddRoute(FieldVal158, Text148.FdString.EventIn);
-ProtoDeclare130.Node.AddChildren([Group140]);
+ProtoDeclare130.Node.FdChildren.Add(Group140);
 X3D0.AddPrototype(ProtoDeclare130);
 ProtoInstance162 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare130);
 ProtoInstance162.X3DName := 'aPI';
@@ -1235,7 +1240,7 @@ Layout216.SetSizeUnits(['WORLD', 'WORLD']);
 LayoutLayer117.Layout := Layout216;
 Viewport217 := TViewportNode.Create;
 Viewport217.SetClipBoundary([0, 1, 0, 1]);
-LayoutLayer117.Viewport := Viewport217;
+LayoutLayer117.FdViewport.Value := Viewport217;
 LayerSet35.FdLayers.Add(LayoutLayer117);
 Group30.FdChildren.Add(LayerSet35);
 X3D0.AddChildren([Group30]);

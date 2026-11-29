@@ -536,7 +536,7 @@ Group16.AddRoute(FieldVal43, IndexedFaceSet38.EventSet_coordIndex);
 { ROUTE OrbitScript.coordinates TO OrbitCoordinates.set_point }
 Group16.AddRoute(FieldVal42.EventOut, Coordinate39.FdPoint.EventIn);
 { ROUTE Clock.fraction_changed TO OrbitScript.set_fraction }
-Group16.AddRoute(TimeSensor48.EventFraction_changed, FieldVal41);
+Group16.AddRoute(TimeSensor48.AnyEvent('fraction_changed', True), FieldVal41);
 X3D0.AddChildren([Group16]);
 end;
 

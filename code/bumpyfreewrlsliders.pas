@@ -262,6 +262,7 @@ begin
   end;
   FField_protoParameterName := AField_protoParameterName;
   if AField_protoParameterName <> nil then FprotoParameterName := AField_protoParameterName.Value;
+  { Skipped unsupported JS Browser/DOM initializer for newTranslation }
 end;
 
 class function TScript134Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript134Script;
@@ -884,12 +885,12 @@ Script134.SetUrl(['compiled:' + LineEnding +
   '']);
 Group116.FdChildren.Add(Script134);
 { ROUTE protoSensor.translation_changed TO protoTransform.set_translation }
-Group116.AddRoute(PlaneSensor119.EventTranslation_changed, Transform118.FdTranslation.EventIn);
+Group116.AddRoute(PlaneSensor119.AnyEvent('translation_changed', True), Transform118.FdTranslation.EventIn);
 { ROUTE protoSensor.translation_changed TO protoValueTransformerScript.newTranslation }
-Group116.AddRoute(PlaneSensor119.EventTranslation_changed, FieldVal137.EventIn);
+Group116.AddRoute(PlaneSensor119.AnyEvent('translation_changed', True), FieldVal137.EventIn);
 { ROUTE protoValueTransformerScript.protoNumber_changed TO protoNumber.string }
 Group116.AddRoute(FieldVal139.EventOut, Text130.FdString.EventIn);
-ProtoDeclare105.Node.AddChildren([Group116]);
+ProtoDeclare105.Node.FdChildren.Add(Group116);
 X3D0.AddPrototype(ProtoDeclare105);
 ProtoInstance144 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare105);
 ProtoInstance144.X3DName := 'aPI';
@@ -970,7 +971,7 @@ Layout204.SetAlign(['LEFT', 'BOTTOM']);
 Layout204.SetOffset([-0.5, 0]);
 LayoutLayer92.Layout := Layout204;
 Viewport205 := TViewportNode.Create;
-LayoutLayer92.Viewport := Viewport205;
+LayoutLayer92.FdViewport.Value := Viewport205;
 LayerSet18.FdLayers.Add(LayoutLayer92);
 Group17.FdChildren.Add(LayerSet18);
 X3D0.AddChildren([Group17]);

@@ -33,6 +33,7 @@ type
     FField_scalvel: TSFVec3f;
     FBack_scalvel: TSFVec3f;
     FDirty_scalvel: Boolean;
+    FSFVec3f: Integer;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_scale: TSFVec3f; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f; const AField_scalvel: TSFVec3f);
@@ -65,6 +66,7 @@ type
     FField_scalvel: TSFVec3f;
     FBack_scalvel: TSFVec3f;
     FDirty_scalvel: Boolean;
+    FSFVec3f: Integer;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_scale: TSFVec3f; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f; const AField_scalvel: TSFVec3f);
@@ -97,6 +99,7 @@ type
     FField_scalvel: TSFVec3f;
     FBack_scalvel: TSFVec3f;
     FDirty_scalvel: Boolean;
+    FSFVec3f: Integer;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_scale: TSFVec3f; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f; const AField_scalvel: TSFVec3f);
@@ -129,6 +132,7 @@ type
     FField_scalvel: TSFVec3f;
     FBack_scalvel: TSFVec3f;
     FDirty_scalvel: Boolean;
+    FSFVec3f: Integer;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_scale: TSFVec3f; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f; const AField_scalvel: TSFVec3f);
@@ -226,6 +230,7 @@ begin
   FField_scalvel := nil;
   FBack_scalvel := TSFVec3f.Create(nil, False, 'scalvel', Vector3(0, 0, 0));
   FDirty_scalvel := False;
+  FSFVec3f := 0;
   FField_scale := AField_scale;
   if AField_scale <> nil then Fscale := AField_scale.Value;
   FField_translation := AField_translation;
@@ -398,6 +403,7 @@ begin
   FField_scalvel := nil;
   FBack_scalvel := TSFVec3f.Create(nil, False, 'scalvel', Vector3(0, 0, 0));
   FDirty_scalvel := False;
+  FSFVec3f := 0;
   FField_scale := AField_scale;
   if AField_scale <> nil then Fscale := AField_scale.Value;
   FField_translation := AField_translation;
@@ -570,6 +576,7 @@ begin
   FField_scalvel := nil;
   FBack_scalvel := TSFVec3f.Create(nil, False, 'scalvel', Vector3(0, 0, 0));
   FDirty_scalvel := False;
+  FSFVec3f := 0;
   FField_scale := AField_scale;
   if AField_scale <> nil then Fscale := AField_scale.Value;
   FField_translation := AField_translation;
@@ -742,6 +749,7 @@ begin
   FField_scalvel := nil;
   FBack_scalvel := TSFVec3f.Create(nil, False, 'scalvel', Vector3(0, 0, 0));
   FDirty_scalvel := False;
+  FSFVec3f := 0;
   FField_scale := AField_scale;
   if AField_scale <> nil then Fscale := AField_scale.Value;
   FField_translation := AField_translation;
@@ -1019,7 +1027,7 @@ Transform11.AddRoute(FieldVal18.EventOut, Transform11.FdTranslation.EventIn);
 { ROUTE DECLBubble_bubbleA_bounce.scale_changed TO DECLBubble_transformA.set_scale }
 Transform11.AddRoute(FieldVal17.EventOut, Transform11.FdScale.EventIn);
 { ROUTE DECLBubble_bubbleA_bubbleClock.fraction_changed TO DECLBubble_bubbleA_bounce.set_fraction }
-Transform11.AddRoute(TimeSensor22.EventFraction_changed, FieldVal21);
+Transform11.AddRoute(TimeSensor22.AnyEvent('fraction_changed', True), FieldVal21);
 Group7.FdChildren.Add(Transform11);
 Transform26 := TTransformNode.Create;
 Transform26.X3DName := 'DECLBubble_transformB';
@@ -1064,7 +1072,7 @@ Transform26.AddRoute(FieldVal33.EventOut, Transform26.FdTranslation.EventIn);
 { ROUTE DECLBubble_bubbleB_bounce.scale_changed TO DECLBubble_transformB.set_scale }
 Transform26.AddRoute(FieldVal32.EventOut, Transform26.FdScale.EventIn);
 { ROUTE DECLBubble_bubbleB_bubbleClock.fraction_changed TO DECLBubble_bubbleB_bounce.set_fraction }
-Transform26.AddRoute(TimeSensor37.EventFraction_changed, FieldVal36);
+Transform26.AddRoute(TimeSensor37.AnyEvent('fraction_changed', True), FieldVal36);
 Group7.FdChildren.Add(Transform26);
 Transform41 := TTransformNode.Create;
 Transform41.X3DName := 'DECLBubble_transformC';
@@ -1109,7 +1117,7 @@ Transform41.AddRoute(FieldVal48.EventOut, Transform41.FdTranslation.EventIn);
 { ROUTE DECLBubble_bubbleC_bounce.scale_changed TO DECLBubble_transformC.set_scale }
 Transform41.AddRoute(FieldVal47.EventOut, Transform41.FdScale.EventIn);
 { ROUTE DECLBubble_bubbleC_bubbleClock.fraction_changed TO DECLBubble_bubbleC_bounce.set_fraction }
-Transform41.AddRoute(TimeSensor52.EventFraction_changed, FieldVal51);
+Transform41.AddRoute(TimeSensor52.AnyEvent('fraction_changed', True), FieldVal51);
 Group7.FdChildren.Add(Transform41);
 Transform56 := TTransformNode.Create;
 Transform56.X3DName := 'DECLBubble_transformD';
@@ -1154,7 +1162,7 @@ Transform56.AddRoute(FieldVal63.EventOut, Transform56.FdTranslation.EventIn);
 { ROUTE DECLBubble_bubbleD_bounce.scale_changed TO DECLBubble_transformD.set_scale }
 Transform56.AddRoute(FieldVal62.EventOut, Transform56.FdScale.EventIn);
 { ROUTE DECLBubble_bubbleD_bubbleClock.fraction_changed TO DECLBubble_bubbleD_bounce.set_fraction }
-Transform56.AddRoute(TimeSensor67.EventFraction_changed, FieldVal66);
+Transform56.AddRoute(TimeSensor67.AnyEvent('fraction_changed', True), FieldVal66);
 Group7.FdChildren.Add(Transform56);
 X3D0.AddChildren([Group7]);
 end;

@@ -73,6 +73,7 @@ type
     FEvent_pdelta: TX3DEvent;
     FBack_pdelta: TSFFloat;
     FDirty_pdelta: Boolean;
+    FSFVec3f: Integer;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AEvent_velocity: TX3DEvent; const AEvent_a: TX3DEvent; const AEvent_b: TX3DEvent; const AEvent_c: TX3DEvent; const AEvent_d: TX3DEvent; const AEvent_tdelta: TX3DEvent; const AEvent_pdelta: TX3DEvent);
@@ -175,6 +176,7 @@ begin
   FEvent_pdelta := nil;
   FBack_pdelta := TSFFloat.Create(nil, False, 'pdelta', 0.0);
   FDirty_pdelta := False;
+  FSFVec3f := 0;
   FField_translation := AField_translation;
   if AField_translation <> nil then Ftranslation := AField_translation.Value;
   FEvent_velocity := AEvent_velocity;
@@ -568,7 +570,7 @@ TimeSensor59.CycleInterval := 5;
 TimeSensor59.Loop := True;
 Transform22.FdChildren.Add(TimeSensor59);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-Transform22.AddRoute(TimeSensor59.EventFraction_changed, FieldVal52);
+Transform22.AddRoute(TimeSensor59.AnyEvent('fraction_changed', True), FieldVal52);
 { ROUTE Animate.translation_changed TO transform.set_translation }
 Transform22.AddRoute(FieldVal50.EventOut, Transform22.FdTranslation.EventIn);
 { ROUTE Animate.a TO shader.a }
@@ -583,7 +585,7 @@ Transform22.AddRoute(FieldVal56, FieldVal43);
 Transform22.AddRoute(FieldVal57, FieldVal44);
 { ROUTE Animate.pdelta TO shader.pdelta }
 Transform22.AddRoute(FieldVal58, FieldVal45);
-ProtoDeclare17.Node.AddChildren([Transform22]);
+ProtoDeclare17.Node.FdChildren.Add(Transform22);
 X3D0.AddPrototype(ProtoDeclare17);
 X3D0.AddChildren([Group16]);
 end;

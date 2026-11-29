@@ -144,6 +144,7 @@ type
     FLastTime_set_protoText: TX3DTime;
     procedure FlushOutputs(const Time: TX3DTime);
     function FieldToMFString(const Field: TX3DField): TScript107Script_MFStringArray;
+    procedure SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_protoScale: TSFFloat; const AField_protoParameterName: TSFString; const AField_protoScript: TSFNode; const AField_protoValue: TSFFloat; const AField_protoText: TMFString);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript107Script;
@@ -943,6 +944,31 @@ begin
   end;
 end;
 
+procedure TScript107Script.SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
+var
+  FOE: TX3DFieldOrEvent;
+  E: TX3DEvent;
+begin
+  if Node = nil then Exit;
+  FOE := Node.FieldOrEvent(EventName);
+  if (FOE is TX3DField) and TX3DField(FOE).Exposed then
+    E := TX3DField(FOE).EventIn
+  else if FOE is TX3DEvent then
+    E := TX3DEvent(FOE)
+  else
+    Exit;
+  if E is TSFFloatEvent then
+    TSFFloatEvent(E).Send(Val, Time)
+  else if E is TSFDoubleEvent then
+    TSFDoubleEvent(E).Send(Val, Time)
+  else if E is TSFTimeEvent then
+    TSFTimeEvent(E).Send(Val, Time)
+  else if E is TSFInt32Event then
+    TSFInt32Event(E).Send(Round(Val), Time)
+  else if E is TSFBoolEvent then
+    TSFBoolEvent(E).Send(Val <> 0, Time);
+end;
+
 procedure TScript107Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_protoScale', {$ifdef FPC}@{$endif}Set_protoScale);
@@ -1035,9 +1061,7 @@ procedure TScript107Script.NewTranslation(Value: TX3DField; const Time: TX3DTime
 begin
   Set_protoValue(nil, Time);
   Set_protoText(nil, Time);
-  if (FprotoParameterName) >= Length(FprotoScript) then SetLength(FprotoScript, (FprotoParameterName) + 1);
-  FprotoScript[FprotoParameterName] := FprotoValue;
-  FDirty_protoScript := True;
+  SendNodeFloat(FprotoScript, FprotoParameterName, FprotoValue, Time);
   FlushOutputs(Time);
 end;
 
@@ -1312,7 +1336,7 @@ Layout73.SetSize([0.4, 0.6]);
 LayoutLayer72.Layout := Layout73;
 Viewport74 := TViewportNode.Create;
 Viewport74.SetClipBoundary([0, 1, 0, 1]);
-LayoutLayer72.Viewport := Viewport74;
+LayoutLayer72.FdViewport.Value := Viewport74;
 Transform75 := TTransformNode.Create;
 Transform75.Translation := Vector3(0, 0, -3);
 Shape76 := TShapeNode.Create;
@@ -1457,12 +1481,12 @@ Script107.SetUrl(['compiled:' + LineEnding +
   'newTranslation=Script107_newTranslation']);
 Group95.FdChildren.Add(Script107);
 { ROUTE protoSensor.translation_changed TO protoTransform.set_translation }
-Group95.AddRoute(PlaneSensor98.EventTranslation_changed, Transform97.FdTranslation.EventIn);
+Group95.AddRoute(PlaneSensor98.AnyEvent('translation_changed', True), Transform97.FdTranslation.EventIn);
 { ROUTE protoSensor.translation_changed TO protoValueTransformerScript.newTranslation }
-Group95.AddRoute(PlaneSensor98.EventTranslation_changed, FieldVal110);
+Group95.AddRoute(PlaneSensor98.AnyEvent('translation_changed', True), FieldVal110);
 { ROUTE protoValueTransformerScript.protoText TO protoText.string }
 Group95.AddRoute(FieldVal113.EventOut, Text103.FdString.EventIn);
-ProtoDeclare87.Node.AddChildren([Group95]);
+ProtoDeclare87.Node.FdChildren.Add(Group95);
 X3D0.AddPrototype(ProtoDeclare87);
 ProtoInstance117 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance117.X3DName := 'aPI';

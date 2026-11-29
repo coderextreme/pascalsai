@@ -82,6 +82,7 @@ type
     FField_endB: TSFVec3f;
     FBack_endB: TSFVec3f;
     FDirty_endB: Boolean;
+    FMFVec3f: Integer;
     FLastTime_set_endA: TX3DTime;
     FLastTime_set_endB: TX3DTime;
     procedure FlushOutputs(const Time: TX3DTime);
@@ -308,6 +309,7 @@ begin
   FField_endB := nil;
   FBack_endB := TSFVec3f.Create(nil, False, 'endB', Vector3(0, 0, 0));
   FDirty_endB := False;
+  FMFVec3f := 0;
   FLastTime_set_endA := TX3DTime.Oldest;
   FLastTime_set_endB := TX3DTime.Oldest;
   FField_spine := AField_spine;
@@ -663,7 +665,7 @@ Group16.FdChildren.Add(TimeSensor34);
 { ROUTE nodeClock.cycleTime TO MoveBall.set_cycle }
 Group16.AddRoute(TimeSensor34.EventCycleTime, FieldVal32);
 { ROUTE nodeClock.fraction_changed TO NodePosition.set_fraction }
-Group16.AddRoute(TimeSensor34.EventFraction_changed, PositionInterpolator28.EventSet_fraction);
+Group16.AddRoute(TimeSensor34.AnyEvent('fraction_changed', True), PositionInterpolator28.EventSet_fraction);
 { ROUTE MoveBall.keyValue TO NodePosition.set_keyValue }
 end;
 
@@ -671,8 +673,8 @@ procedure Initforce_tidyPart2;
 begin
 Group16.AddRoute(FieldVal33, PositionInterpolator28.FdKeyValue.EventIn);
 { ROUTE NodePosition.value_changed TO transform.set_translation }
-Group16.AddRoute(PositionInterpolator28.EventValue_changed, Transform17.FdTranslation.EventIn);
-ProtoDeclare12.Node.AddChildren([Group16]);
+Group16.AddRoute(PositionInterpolator28.AnyEvent('value_changed', True), Transform17.FdTranslation.EventIn);
+ProtoDeclare12.Node.FdChildren.Add(Group16);
 X3D0.AddPrototype(ProtoDeclare12);
 ProtoDeclare39 := CreateEmptyPrototype('cyl');
 ProtoDeclare39.X3DName := 'cyl';
@@ -722,7 +724,7 @@ Script49.SetUrl(['compiled:' + LineEnding +
 Group44.FdChildren.Add(Script49);
 { ROUTE MoveCylinder.spine_changed TO extrusion.set_spine }
 Group44.AddRoute(FieldVal50.EventOut, Extrusion48.EventSet_spine);
-ProtoDeclare39.Node.AddChildren([Group44]);
+ProtoDeclare39.Node.FdChildren.Add(Group44);
 X3D0.AddPrototype(ProtoDeclare39);
 Transform54 := TTransformNode.Create;
 Transform54.X3DName := 'HoldsContent';

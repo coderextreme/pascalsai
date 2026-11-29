@@ -82,6 +82,7 @@ type
     FField_endB: TSFVec3f;
     FBack_endB: TSFVec3f;
     FDirty_endB: Boolean;
+    FMFVec3f: Integer;
     FLastTime_set_endA: TX3DTime;
     FLastTime_set_endB: TX3DTime;
     procedure FlushOutputs(const Time: TX3DTime);
@@ -299,6 +300,7 @@ begin
   FField_endB := nil;
   FBack_endB := TSFVec3f.Create(nil, False, 'endB', Vector3(0, 0, 0));
   FDirty_endB := False;
+  FMFVec3f := 0;
   FLastTime_set_endA := TX3DTime.Oldest;
   FLastTime_set_endB := TX3DTime.Oldest;
   FField_spine := AField_spine;
@@ -638,7 +640,7 @@ Group15.FdChildren.Add(TimeSensor33);
 { ROUTE nodeClock.cycleTime TO MoveBall.set_cycle }
 Group15.AddRoute(TimeSensor33.EventCycleTime, FieldVal31);
 { ROUTE nodeClock.fraction_changed TO NodePosition.set_fraction }
-Group15.AddRoute(TimeSensor33.EventFraction_changed, PositionInterpolator27.EventSet_fraction);
+Group15.AddRoute(TimeSensor33.AnyEvent('fraction_changed', True), PositionInterpolator27.EventSet_fraction);
 { ROUTE MoveBall.keyValue TO NodePosition.keyValue }
 Group15.AddRoute(FieldVal32, PositionInterpolator27.FdKeyValue.EventIn);
 end;
@@ -646,8 +648,8 @@ end;
 procedure InitforsPart2;
 begin
 { ROUTE NodePosition.value_changed TO transform.set_translation }
-Group15.AddRoute(PositionInterpolator27.EventValue_changed, Transform16.FdTranslation.EventIn);
-ProtoDeclare11.Node.AddChildren([Group15]);
+Group15.AddRoute(PositionInterpolator27.AnyEvent('value_changed', True), Transform16.FdTranslation.EventIn);
+ProtoDeclare11.Node.FdChildren.Add(Group15);
 X3D0.AddPrototype(ProtoDeclare11);
 ProtoDeclare38 := CreateEmptyPrototype('cyl');
 ProtoDeclare38.X3DName := 'cyl';
@@ -697,7 +699,7 @@ Script48.SetUrl(['compiled:' + LineEnding +
 Group43.FdChildren.Add(Script48);
 { ROUTE MoveCylinder.spine TO extrusion.set_spine }
 Group43.AddRoute(FieldVal49.EventOut, Extrusion45.EventSet_spine);
-ProtoDeclare38.Node.AddChildren([Group43]);
+ProtoDeclare38.Node.FdChildren.Add(Group43);
 X3D0.AddPrototype(ProtoDeclare38);
 Transform53 := TTransformNode.Create;
 Transform53.X3DName := 'HoldsContent';

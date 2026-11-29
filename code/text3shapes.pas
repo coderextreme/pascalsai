@@ -19,6 +19,7 @@ type
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
     FfrontUrls: TScript25Script_MFStringArray;
+    Fme: String;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_frontUrls: TMFString);
@@ -65,12 +66,14 @@ begin
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
   FfrontUrls := nil;
+  Fme := '';
   if AField_frontUrls <> nil then
   begin
     SetLength(FfrontUrls, AField_frontUrls.Items.Count);
     for _i := 0 to AField_frontUrls.Items.Count - 1 do
       FfrontUrls[_i] := AField_frontUrls.Items[_i];
   end;
+  Fme := '"1" ""2" "'#10'3"';
 end;
 
 class function TScript25Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript25Script;

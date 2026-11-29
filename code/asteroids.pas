@@ -70,7 +70,7 @@ Shape11.Geometry := Sphere12;
 FieldVal10.Add(Shape11);
 Transform14 := TTransformNode.Create;
 Transform14.FieldOrEvent('children', True).IsClauseNamesAdd('myShape');
-ProtoDeclare8.Node.AddChildren([Transform14]);
+ProtoDeclare8.Node.FdChildren.Add(Transform14);
 X3D0.AddPrototype(ProtoDeclare8);
 ProtoInstance15 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
 Group7.FdChildren.Add(ProtoInstance15.Instantiate);

@@ -115,13 +115,13 @@ OrientationInterpolator21.SetKey([0, 0.25, 0.5, 0.75, 1]);
 OrientationInterpolator21.SetKeyValue([Vector4(1, 0, 0, -0.523599), Vector4(0.99999, 0.003554, 0.002727, -1.309007), Vector4(0, -0.965926, -0.258819, -3.141593), Vector4(0.002282, -0.793351, -0.60876, -3.135645), Vector4(1, -0.000001, 0, -0.523599)]);
 Group14.FdChildren.Add(OrientationInterpolator21);
 { ROUTE TIMER.fraction_changed TO Camera001-POS-INTERP.set_fraction }
-Group14.AddRoute(TimeSensor19.EventFraction_changed, PositionInterpolator20.EventSet_fraction);
+Group14.AddRoute(TimeSensor19.AnyEvent('fraction_changed', True), PositionInterpolator20.EventSet_fraction);
 { ROUTE Camera001-POS-INTERP.value_changed TO Camera001.set_position }
-Group14.AddRoute(PositionInterpolator20.EventValue_changed, Viewpoint18.FdPosition.EventIn);
+Group14.AddRoute(PositionInterpolator20.AnyEvent('value_changed', True), Viewpoint18.FdPosition.EventIn);
 { ROUTE TIMER.fraction_changed TO Camera001-ROT-INTERP.set_fraction }
-Group14.AddRoute(TimeSensor19.EventFraction_changed, OrientationInterpolator21.EventSet_fraction);
+Group14.AddRoute(TimeSensor19.AnyEvent('fraction_changed', True), OrientationInterpolator21.EventSet_fraction);
 { ROUTE Camera001-ROT-INTERP.value_changed TO Camera001.set_orientation }
-Group14.AddRoute(OrientationInterpolator21.EventValue_changed, Viewpoint18.FdOrientation.EventIn);
+Group14.AddRoute(OrientationInterpolator21.AnyEvent('value_changed', True), Viewpoint18.FdOrientation.EventIn);
 Transform26 := TTransformNode.Create;
 Transform26.X3DName := 'Floor';
 Transform26.Translation := Vector3(1.241, 0, 0.358);

@@ -129,7 +129,7 @@ end;
 procedure InitrubikOnFirePart1;
 begin
 Transform16.FdChildren.Add(Shape17);
-ProtoDeclare10.Node.AddChildren([Transform16]);
+ProtoDeclare10.Node.FdChildren.Add(Transform16);
 X3D0.AddPrototype(ProtoDeclare10);
 ProtoDeclare20 := CreateEmptyPrototype('three');
 ProtoDeclare20.X3DName := 'three';
@@ -159,7 +159,7 @@ ProtoInstance31 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10)
 (ProtoInstance31.Field('xtranslation') as TSFVec3f).Value := Vector3(-2, 0, 0);
 ProtoInstance31.FieldOrEvent('myShape', True).IsClauseNamesAdd('myShape');
 Transform26.FdChildren.Add(ProtoInstance31.Instantiate);
-ProtoDeclare20.Node.AddChildren([Transform26]);
+ProtoDeclare20.Node.FdChildren.Add(Transform26);
 X3D0.AddPrototype(ProtoDeclare20);
 ProtoDeclare33 := CreateEmptyPrototype('nine');
 ProtoDeclare33.X3DName := 'nine';
@@ -193,7 +193,7 @@ ProtoInstance44 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare20)
 (ProtoInstance44.Field('ytranslation') as TSFVec3f).Value := Vector3(0, -2, 0);
 ProtoInstance44.FieldOrEvent('myShape', True).IsClauseNamesAdd('myShape');
 Transform39.FdChildren.Add(ProtoInstance44.Instantiate);
-ProtoDeclare33.Node.AddChildren([Transform39]);
+ProtoDeclare33.Node.FdChildren.Add(Transform39);
 X3D0.AddPrototype(ProtoDeclare33);
 ProtoDeclare46 := CreateEmptyPrototype('twentyseven');
 ProtoDeclare46.X3DName := 'twentyseven';
@@ -227,7 +227,7 @@ ProtoInstance57 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare33)
 (ProtoInstance57.Field('ztranslation') as TSFVec3f).Value := Vector3(0, 0, -2);
 ProtoInstance57.FieldOrEvent('myShape', True).IsClauseNamesAdd('myShape');
 Transform52.FdChildren.Add(ProtoInstance57.Instantiate);
-ProtoDeclare46.Node.AddChildren([Transform52]);
+ProtoDeclare46.Node.FdChildren.Add(Transform52);
 X3D0.AddPrototype(ProtoDeclare46);
 ProtoInstance59 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare46);
 (ProtoInstance59.Field('ttranslation') as TSFVec3f).Value := Vector3(0, 0, 0);

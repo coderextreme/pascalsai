@@ -27,6 +27,13 @@ type
     FEvent_coordIndexes: TX3DEvent;
     FBack_coordIndexes: TMFInt32;
     FDirty_coordIndexes: Boolean;
+    Fe: Integer;
+    Ff: Integer;
+    Fg: Integer;
+    Fh: Integer;
+    Fresolution: Integer;
+    Ft: Single;
+    Fp: Single;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AEvent_coordinates: TX3DEvent; const AEvent_coordIndexes: TX3DEvent);
@@ -78,8 +85,22 @@ begin
   FEvent_coordIndexes := nil;
   FBack_coordIndexes := TMFInt32.CreateUndefined(nil, False, 'coordIndexes');
   FDirty_coordIndexes := False;
+  Fe := 0;
+  Ff := 0;
+  Fg := 0;
+  Fh := 0;
+  Fresolution := 0;
+  Ft := 0.0;
+  Fp := 0.0;
   FEvent_coordinates := AEvent_coordinates;
   FEvent_coordIndexes := AEvent_coordIndexes;
+  Fe := 5;
+  Ff := 5;
+  Fg := 5;
+  Fh := 5;
+  Fresolution := 100;
+  Ft := 0;
+  Fp := 0;
 end;
 
 class function TScript18Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript18Script;
@@ -140,24 +161,24 @@ var
   j: Integer;
 begin
   FScriptInitialized := True;
-  GenerateCoordinates(resolution, Time);
+  GenerateCoordinates(Fresolution, Time);
   localci := [];
   arrIndex := 0;
-  for i := 0 to (resolution - 1) - 1 do
+  for i := 0 to (Fresolution - 1) - 1 do
   begin
-    for j := 0 to (resolution - 1) - 1 do
+    for j := 0 to (Fresolution - 1) - 1 do
     begin
       if (arrIndex) >= Length(localci) then SetLength(localci, (arrIndex) + 1);
-      localci[arrIndex] := i * resolution + j;
+      localci[arrIndex] := i * Fresolution + j;
       arrIndex := arrIndex + 1;
       if (arrIndex) >= Length(localci) then SetLength(localci, (arrIndex) + 1);
-      localci[arrIndex] := i * resolution + j + 1;
+      localci[arrIndex] := i * Fresolution + j + 1;
       arrIndex := arrIndex + 1;
       if (arrIndex) >= Length(localci) then SetLength(localci, (arrIndex) + 1);
-      localci[arrIndex] := (i + 1) * resolution + j + 1;
+      localci[arrIndex] := (i + 1) * Fresolution + j + 1;
       arrIndex := arrIndex + 1;
       if (arrIndex) >= Length(localci) then SetLength(localci, (arrIndex) + 1);
-      localci[arrIndex] := (i + 1) * resolution + j;
+      localci[arrIndex] := (i + 1) * Fresolution + j;
       arrIndex := arrIndex + 1;
       if (arrIndex) >= Length(localci) then SetLength(localci, (arrIndex) + 1);
       localci[arrIndex] := -1;
@@ -182,14 +203,14 @@ var
 begin
   theta := 0.0;
   phi := 0.0;
-  delta := 2 * 3.141592653 / (resolution - 1);
+  delta := 2 * 3.141592653 / (Fresolution - 1);
   localc := [];
   arrIndex := 0;
-  for i := 0 to (resolution) - 1 do
+  for i := 0 to (Fresolution) - 1 do
   begin
-    for j := 0 to (resolution) - 1 do
+    for j := 0 to (Fresolution) - 1 do
     begin
-      rho := e + f * Cos(g * theta) * Cos(h * phi);
+      rho := Fe + Ff * Cos(Fg * theta) * Cos(Fh * phi);
       if (arrIndex) >= Length(localc) then SetLength(localc, (arrIndex) + 1);
       localc[arrIndex] := Vector3(rho * Cos(phi) * Cos(theta), rho * Cos(phi) * Sin(theta), rho * Sin(phi));
       arrIndex := arrIndex + 1;
@@ -204,44 +225,41 @@ end;
 procedure TScript18Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
 var
   choice: Integer;
-  f: Integer;
-  g: Integer;
-  h: Integer;
 begin
-  t := t + (0.5);
-  p := p + (0.5);
+  Ft := Ft + (0.5);
+  Fp := Fp + (0.5);
   choice := Floor(Random * 4);
   case choice of
     0:
     begin
-      e := e + (Floor(Random * 2) * 2 - 1);
+      Fe := Fe + (Floor(Random * 2) * 2 - 1);
     end;
     1:
     begin
-      f := f + (Floor(Random * 2) * 2 - 1);
+      Ff := Ff + (Floor(Random * 2) * 2 - 1);
     end;
     2:
     begin
-      g := g + (Floor(Random * 2) * 2 - 1);
+      Fg := Fg + (Floor(Random * 2) * 2 - 1);
     end;
     3:
     begin
-      h := h + (Floor(Random * 2) * 2 - 1);
+      Fh := Fh + (Floor(Random * 2) * 2 - 1);
     end;
   end;
-  if f < 1 then
+  if Ff < 1 then
   begin
-    f := 10;
+    Ff := 10;
   end;
-  if g < 1 then
+  if Fg < 1 then
   begin
-    g := 4;
+    Fg := 4;
   end;
-  if h < 1 then
+  if Fh < 1 then
   begin
-    h := 4;
+    Fh := 4;
   end;
-  GenerateCoordinates(resolution, Time);
+  GenerateCoordinates(Fresolution, Time);
   FlushOutputs(Time);
 end;
 
@@ -344,7 +362,7 @@ Group7.AddRoute(FieldVal21, IndexedFaceSet16.EventSet_coordIndex);
 { ROUTE OrbitScript.coordinates TO OrbitCoordinates.point }
 Group7.AddRoute(FieldVal20, Coordinate17.FdPoint.EventIn);
 { ROUTE Clock.fraction_changed TO OrbitScript.set_fraction }
-Group7.AddRoute(TimeSensor22.EventFraction_changed, FieldVal19);
+Group7.AddRoute(TimeSensor22.AnyEvent('fraction_changed', True), FieldVal19);
 X3D0.AddChildren([Group7]);
 end;
 

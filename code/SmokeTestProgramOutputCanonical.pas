@@ -509,7 +509,7 @@ MetadataString34 := TMetadataStringNode.Create;
 MetadataString34.X3DName := 'test';
 MetadataString34.X3DName := 'scene.addChildMetadata';
 MetadataString34.SetValue(['Top-level root Metadata node beneath Scene needs to be one of ''-children'' in JSON encoding']);
-Group26.Metadata := MetadataString34;
+Group26.FdMetadata.Value := MetadataString34;
 LayerSet35 := TLayerSetNode.Create;
 LayerSet35.X3DName := 'scene.addChildLayerSetTest';
 Group26.FdChildren.Add(LayerSet35);
@@ -568,9 +568,9 @@ TimeSensor49.CycleInterval := 8;
 TimeSensor49.Loop := True;
 Group26.FdChildren.Add(TimeSensor49);
 { ROUTE OrbitClock.fraction_changed TO BoxPathAnimator.set_fraction }
-Group26.AddRoute(TimeSensor49.EventFraction_changed, PositionInterpolator48.EventSet_fraction);
+Group26.AddRoute(TimeSensor49.AnyEvent('fraction_changed', True), PositionInterpolator48.EventSet_fraction);
 { ROUTE BoxPathAnimator.value_changed TO LogoGeometryTransform.set_translation }
-Group26.AddRoute(PositionInterpolator48.EventValue_changed, Transform36.FdTranslation.EventIn);
+Group26.AddRoute(PositionInterpolator48.AnyEvent('value_changed', True), Transform36.FdTranslation.EventIn);
 Transform52 := TTransformNode.Create;
 Transform52.X3DName := 'TextTransform';
 Transform52.Translation := Vector3(0, -1.5, 0);
@@ -596,7 +596,7 @@ MetadataString59 := TMetadataStringNode.Create;
 MetadataString59.X3DName := 'extraChildTest';
 MetadataString59.SetValue(['checks MetadataSetObject addValue() method']);
 MetadataSet57.FdValue.Add(MetadataString59);
-Text56.Metadata := MetadataSet57;
+Text56.FdMetadata.Value := MetadataSet57;
 FontStyle60 := TFontStyleNode.Create;
 FontStyle60.Justify := fjMiddle;
 FontStyle60.JustifyMinor := fjMiddle;
@@ -636,9 +636,9 @@ TimeSensor65.CycleInterval := 5;
 TimeSensor65.Loop := True;
 Group26.FdChildren.Add(TimeSensor65);
 { ROUTE SpinClock.fraction_changed TO SpinInterpolator.set_fraction }
-Group26.AddRoute(TimeSensor65.EventFraction_changed, OrientationInterpolator64.EventSet_fraction);
+Group26.AddRoute(TimeSensor65.AnyEvent('fraction_changed', True), OrientationInterpolator64.EventSet_fraction);
 { ROUTE SpinInterpolator.value_changed TO TextTransform.rotation }
-Group26.AddRoute(OrientationInterpolator64.EventValue_changed, Transform52.FdRotation.EventIn);
+Group26.AddRoute(OrientationInterpolator64.AnyEvent('value_changed', True), Transform52.FdRotation.EventIn);
 Group68 := TGroupNode.Create;
 Group68.X3DName := 'BackgroundGroup';
 Background69 := TBackgroundNode.Create;
@@ -671,9 +671,9 @@ begin
 { ROUTE colorTypeConversionScript.colorsOutput TO GradualBackground.skyColor }
 Group68.AddRoute(FieldVal72, Background69.FdSkyColor.EventIn);
 { ROUTE ColorAnimator.value_changed TO colorTypeConversionScript.colorInput }
-Group68.AddRoute(ColorInterpolator73.EventValue_changed, FieldVal71);
+Group68.AddRoute(ColorInterpolator73.AnyEvent('value_changed', True), FieldVal71);
 { ROUTE ColorClock.fraction_changed TO ColorAnimator.set_fraction }
-Group68.AddRoute(TimeSensor74.EventFraction_changed, ColorInterpolator73.EventSet_fraction);
+Group68.AddRoute(TimeSensor74.AnyEvent('fraction_changed', True), ColorInterpolator73.EventSet_fraction);
 Group26.FdChildren.Add(Group68);
 ProtoDeclare78 := CreateEmptyPrototype('ArtDeco01Material');
 ProtoDeclare78.X3DName := 'ArtDeco01Material';
@@ -693,14 +693,14 @@ Material83.AmbientIntensity := 0.25;
 Material83.DiffuseColor := Vector3(0.282435, 0.085159, 0.134462);
 Material83.Shininess := 0.127273;
 Material83.SpecularColor := Vector3(0.276305, 0.11431, 0.139857);
-ProtoDeclare78.Node.AddChildren([Material83]);
+ProtoDeclare78.Node.FdChildren.Add(Material83);
 { [HelloWorldProgram diagnostic] should be connected to scene graph: artDeco01ProtoDeclare.getNodeType()="Material" }
 { presence of follow-on TouchSensor shows that additional nodes are allowed in ProtoBody after initial node, regardless of node types }
 TouchSensor84 := TTouchSensorNode.Create;
 TouchSensor84.Description := 'within ProtoBody';
 TouchSensor84.FieldOrEvent('description', True).IsClauseNamesAdd('description');
 TouchSensor84.FieldOrEvent('enabled', True).IsClauseNamesAdd('enabled');
-ProtoDeclare78.Node.AddChildren([TouchSensor84]);
+ProtoDeclare78.Node.FdChildren.Add(TouchSensor84);
 X3D0.AddPrototype(ProtoDeclare78);
 X3DExternalPrototype85 := TX3DExternalPrototype.Create;
 X3DExternalPrototype85.X3DName := 'ArtDeco02Material';
@@ -725,7 +725,7 @@ Appearance88.X3DName := 'TestAppearance1';
 ProtoInstance89 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare78);
 { [HelloWorldProgram diagnostic] ArtDeco01ProtoInstance.getNodeType()="Material" }
 (ProtoInstance89.Field('description') as TSFString).Value := 'ArtDeco01Material can substitute for a Material node';
-Appearance88.Material := ProtoInstance89.Instantiate;
+Appearance88.FdMaterial.Value := ProtoInstance89.Instantiate;
 Shape87.Appearance := Appearance88;
 Sphere91 := TSphereNode.Create;
 Sphere91.Radius := 0.001;
@@ -740,7 +740,7 @@ ProtoInstance94 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalProt
 ProtoInstance94.X3DName := 'ArtDeco02MaterialDEF';
 { [HelloWorldProgram diagnostic] ArtDeco02ProtoInstance.getNodeType()="ERROR_UNKNOWN_EXTERNPROTODECLARE_NODE_TYPE: ExternProtoDeclare name='ArtDeco02Material' type cannot be remotely accessed at run time. TODO X3DJSAIL needs to add further capability that retrieves the ExternProtoDeclare file." }
 (ProtoInstance94.Field('description') as TSFString).Value := 'ArtDeco02Material can substitute for another Material node';
-Appearance93.Material := ProtoInstance94.Instantiate;
+Appearance93.FdMaterial.Value := ProtoInstance94.Instantiate;
 Shape92.Appearance := Appearance93;
 Cone96 := TConeNode.Create;
 Cone96.BottomRadius := 0.001;
@@ -756,7 +756,7 @@ end;
 
 procedure InitSmokeTestProgramOutputCanonicalPart7;
 begin
-Appearance98.Material := ProtoInstance94;
+Appearance98.FdMaterial.Value := ProtoInstance94;
 Shape97.Appearance := Appearance98;
 Cylinder100 := TCylinderNode.Create;
 Cylinder100.Height := 0.001;
@@ -822,7 +822,7 @@ Material114.FieldOrEvent('specularColor', True).IsClauseNamesAdd('specularColor'
 Material114.FieldOrEvent('transparency', True).IsClauseNamesAdd('transparency');
 Material114.FieldOrEvent('shininess', True).IsClauseNamesAdd('shininess');
 Material114.FieldOrEvent('ambientIntensity', True).IsClauseNamesAdd('ambientIntensity');
-ProtoDeclare104.Node.AddChildren([Material114]);
+ProtoDeclare104.Node.FdChildren.Add(Material114);
 { Only first node (the node type) is renderable, others are along for the ride }
 Script115 := TScriptNode.Create;
 Script115.X3DName := 'MaterialModulatorScript';
@@ -841,7 +841,7 @@ Script115.SetUrl(['compiled:' + LineEnding +
   'set_enabled=Script115_set_enabled' + LineEnding +
   'enabled=Script115_enabled' + LineEnding +
   'clockTrigger=Script115_clockTrigger']);
-ProtoDeclare104.Node.AddChildren([Script115]);
+ProtoDeclare104.Node.FdChildren.Add(Script115);
 X3D0.AddPrototype(ProtoDeclare104);
 { Test success: declarative statement createDeclarativeShapeTests() }
 end;
@@ -855,13 +855,13 @@ MetadataString122 := TMetadataStringNode.Create;
 MetadataString122.X3DName := 'findThisNameValue';
 MetadataString122.X3DName := 'FindableMetadataStringTest';
 MetadataString122.SetValue(['test case']);
-Shape121.Metadata := MetadataString122;
+Shape121.FdMetadata.Value := MetadataString122;
 Appearance123 := TAppearanceNode.Create;
 Appearance123.X3DName := 'DeclarativeAppearanceExample';
 { DeclarativeMaterialExample gets overridden by subsequently added MaterialModulator ProtoInstance }
 ProtoInstance124 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare104);
 ProtoInstance124.X3DName := 'MyMaterialModulator';
-Appearance123.Material := ProtoInstance124.Instantiate;
+Appearance123.FdMaterial.Value := ProtoInstance124.Instantiate;
 Shape121.Appearance := Appearance123;
 Cone125 := TConeNode.Create;
 Cone125.Bottom := False;
@@ -945,7 +945,7 @@ FieldDecl138.FieldOrEvent := FieldVal138;
 FieldVal138.ParentInterfaceDeclaration := FieldDecl138;
 ProtoDeclare136.InterfaceDeclarations.Add(FieldDecl138);
 WorldInfo140 := TWorldInfoNode.Create;
-ProtoDeclare136.Node.AddChildren([WorldInfo140]);
+ProtoDeclare136.Node.FdChildren.Add(WorldInfo140);
 X3D0.AddPrototype(ProtoDeclare136);
 ProtoInstance141 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare136);
 ProtoInstance141.X3DName := 'Proto1';
@@ -967,7 +967,7 @@ Group26.FdChildren.Add(Group135);
 ProtoDeclare146 := CreateEmptyPrototype('ShaderProto');
 ProtoDeclare146.X3DName := 'ShaderProto';
 ProgramShader148 := TProgramShaderNode.Create;
-ProtoDeclare146.Node.AddChildren([ProgramShader148]);
+ProtoDeclare146.Node.FdChildren.Add(ProgramShader148);
 X3D0.AddPrototype(ProtoDeclare146);
 Shape149 := TShapeNode.Create;
 Appearance150 := TAppearanceNode.Create;
@@ -981,7 +981,7 @@ end;
 procedure InitSmokeTestProgramOutputCanonicalPart12;
 begin
 ShaderProgram152.X3DName := 'TestShader2';
-ProgramShader151.Programs := ShaderProgram152;
+ProgramShader151.FdPrograms.Add(ShaderProgram152);
 Appearance150.FdShaders.Add(ProgramShader151);
 ProtoInstance153 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare146);
 ProtoInstance153.X3DName := 'TestShader3';

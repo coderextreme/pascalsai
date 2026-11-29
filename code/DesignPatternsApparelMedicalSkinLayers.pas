@@ -104,7 +104,7 @@ MetadataString22 := TMetadataStringNode.Create;
 MetadataString22.X3DName := 'HAnimArchitecture';
 MetadataString22.Reference := 'https://www.web3d.org/documents/specifications/19774/V2.0/Architecture/Guidelines.html#MultipleHumanoidsPerFile';
 MetadataString22.SetValue(['E.4 Multiple humanoids per file']);
-Group21.Metadata := MetadataString22;
+Group21.FdMetadata.Value := MetadataString22;
 { ============================== }
 HAnimHumanoid23 := THAnimHumanoidNode.Create;
 HAnimHumanoid23.X3DName := 'SimpleSkeleton';

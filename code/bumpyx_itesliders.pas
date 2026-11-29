@@ -783,7 +783,7 @@ Layout96.SetSize([0.4, 0.6]);
 LayoutLayer95.Layout := Layout96;
 Viewport97 := TViewportNode.Create;
 Viewport97.SetClipBoundary([0, 1, 0, 1]);
-LayoutLayer95.Viewport := Viewport97;
+LayoutLayer95.FdViewport.Value := Viewport97;
 Transform98 := TTransformNode.Create;
 Transform98.Translation := Vector3(0, 0, -3);
 Shape99 := TShapeNode.Create;
@@ -939,12 +939,12 @@ end;
 
 procedure Initbumpyx_iteslidersPart10;
 begin
-Group121.AddRoute(PlaneSensor124.EventTranslation_changed, Transform123.FdTranslation.EventIn);
+Group121.AddRoute(PlaneSensor124.AnyEvent('translation_changed', True), Transform123.FdTranslation.EventIn);
 { ROUTE protoSensor.translation_changed TO protoValueTransformerScript.newTranslation }
-Group121.AddRoute(PlaneSensor124.EventTranslation_changed, FieldVal138);
+Group121.AddRoute(PlaneSensor124.AnyEvent('translation_changed', True), FieldVal138);
 { ROUTE protoValueTransformerScript.protoText_changed TO protoText.string }
 Group121.AddRoute(FieldVal140, Text129.FdString.EventIn);
-ProtoDeclare110.Node.AddChildren([Group121]);
+ProtoDeclare110.Node.FdChildren.Add(Group121);
 X3D0.AddPrototype(ProtoDeclare110);
 ProtoInstance144 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare110);
 ProtoInstance144.X3DName := 'aPI';

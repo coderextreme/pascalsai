@@ -58,7 +58,7 @@ MetadataSet16 := TMetadataSetNode.Create;
 MetadataString17 := TMetadataStringNode.Create;
 MetadataString17.SetValue(['Metadata String']);
 MetadataSet16.FdValue.Add(MetadataString17);
-Group10.Metadata := MetadataSet16;
+Group10.FdMetadata.Value := MetadataSet16;
 Transform18 := TTransformNode.Create;
 Transform18.Translation := Vector3(0, -1.5, 0);
 Shape19 := TShapeNode.Create;

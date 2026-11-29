@@ -401,7 +401,7 @@ TimeSensor49.CycleInterval := 45;
 TimeSensor49.Loop := True;
 Transform19.FdChildren.Add(TimeSensor49);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-Transform19.AddRoute(TimeSensor49.EventFraction_changed, FieldVal44);
+Transform19.AddRoute(TimeSensor49.AnyEvent('fraction_changed', True), FieldVal44);
 { ROUTE Animate.values TO x_ite.x3d_ParticleValues }
 Transform19.AddRoute(FieldVal45.EventOut, FieldVal40.EventIn);
 Group14.FdChildren.Add(Transform19);

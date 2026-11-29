@@ -8,7 +8,29 @@ function CreateindexedfacesetPixeltexture_entire: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleImages;
+
+function MakeRGBAImage(const W, H: Cardinal; const Pixels: array of LongInt): TRGBAlphaImage;
+var
+  I, Limit: Integer;
+  P: PByte;
+  V: LongWord;
+begin
+  Result := TRGBAlphaImage.Create(W, H);
+  if (W = 0) or (H = 0) then Exit;
+  P := PByte(Result.RawPixels);
+  Limit := Integer(W * H) - 1;
+  if High(Pixels) < Limit then Limit := High(Pixels);
+  for I := 0 to Limit do
+  begin
+    V := LongWord(Pixels[I]);          { X3D packs pixels as 0xRRGGBBAA }
+    P[0] := (V shr 24) and $FF;        { R }
+    P[1] := (V shr 16) and $FF;        { G }
+    P[2] := (V shr 8)  and $FF;        { B }
+    P[3] := V and $FF;                 { A }
+    Inc(P, 4);
+  end;
+end;
 
 var
   X3D0: TX3DRootNode;

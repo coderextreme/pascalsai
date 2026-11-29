@@ -77,6 +77,7 @@ type
     FField_pdelta: TSFFloat;
     FBack_pdelta: TSFFloat;
     FDirty_pdelta: Boolean;
+    FSFVec3f: Integer;
     FLastTime_set_fraction: TX3DTime;
     procedure FlushOutputs(const Time: TX3DTime);
   public
@@ -189,6 +190,7 @@ begin
   FField_pdelta := nil;
   FBack_pdelta := TSFFloat.Create(nil, False, 'pdelta', 0.0);
   FDirty_pdelta := False;
+  FSFVec3f := 0;
   FLastTime_set_fraction := TX3DTime.Oldest;
   FField_translation := AField_translation;
   if AField_translation <> nil then Ftranslation := AField_translation.Value;
@@ -667,7 +669,7 @@ TimeSensor61.CycleInterval := 5;
 TimeSensor61.Loop := True;
 Transform25.FdChildren.Add(TimeSensor61);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-Transform25.AddRoute(TimeSensor61.EventFraction_changed, FieldVal54.EventIn);
+Transform25.AddRoute(TimeSensor61.AnyEvent('fraction_changed', True), FieldVal54.EventIn);
 { ROUTE Animate.translation_changed TO transform.set_translation }
 Transform25.AddRoute(FieldVal52.EventOut, Transform25.FdTranslation.EventIn);
 { ROUTE Animate.a TO shader.a }
@@ -686,7 +688,7 @@ end;
 
 procedure InitflowerprotofreewrlPart4;
 begin
-ProtoDeclare20.Node.AddChildren([Transform25]);
+ProtoDeclare20.Node.FdChildren.Add(Transform25);
 X3D0.AddPrototype(ProtoDeclare20);
 ProtoInstance70 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare20);
 (ProtoInstance70.Field('vertex') as TMFString).Send(['../shaders/freewrl_flowers_chromatic.vs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/freewrl_flowers_chromatic.vs']);

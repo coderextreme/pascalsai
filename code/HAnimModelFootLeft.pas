@@ -298,7 +298,7 @@ end;
 procedure InitHAnimModelFootLeftPart1;
 begin
 MetadataSet25.FdValue.Add(MetadataString26);
-HAnimHumanoid24.Metadata := MetadataSet25;
+HAnimHumanoid24.FdMetadata.Value := MetadataSet25;
 HAnimJoint27 := THAnimJointNode.Create;
 HAnimJoint27.X3DName := 'humanoid_root';
 HAnimJoint27.X3DName := 'hanim_humanoid_root';

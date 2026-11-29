@@ -73,6 +73,7 @@ type
     FEvent_pdelta: TX3DEvent;
     FBack_pdelta: TSFFloat;
     FDirty_pdelta: Boolean;
+    FSFVec3f: Integer;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AEvent_velocity: TX3DEvent; const AEvent_a: TX3DEvent; const AEvent_b: TX3DEvent; const AEvent_c: TX3DEvent; const AEvent_d: TX3DEvent; const AEvent_tdelta: TX3DEvent; const AEvent_pdelta: TX3DEvent);
@@ -197,6 +198,7 @@ begin
   FEvent_pdelta := nil;
   FBack_pdelta := TSFFloat.Create(nil, False, 'pdelta', 0.0);
   FDirty_pdelta := False;
+  FSFVec3f := 0;
   FField_translation := AField_translation;
   if AField_translation <> nil then Ftranslation := AField_translation.Value;
   FEvent_velocity := AEvent_velocity;
@@ -585,9 +587,9 @@ TimeSensor56.X3DName := 'TourTime';
 TimeSensor56.CycleInterval := 5;
 TimeSensor56.Loop := True;
 Transform20.FdChildren.Add(TimeSensor56);
-ProtoDeclare15.Node.AddChildren([Transform20]);
+ProtoDeclare15.Node.FdChildren.Add(Transform20);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-ProtoDeclare15.Node.AddRoute(TimeSensor56.EventFraction_changed, FieldVal49);
+ProtoDeclare15.Node.AddRoute(TimeSensor56.AnyEvent('fraction_changed', True), FieldVal49);
 { ROUTE Animate.translation_changed TO transform.set_translation }
 ProtoDeclare15.Node.AddRoute(FieldVal47.EventOut, Transform20.FdTranslation.EventIn);
 { ROUTE Animate.a TO shader.a }

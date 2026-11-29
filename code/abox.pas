@@ -79,7 +79,7 @@ Shape11.Geometry := Sphere12;
 FieldVal10.Add(Shape11);
 Transform14 := TTransformNode.Create;
 Transform14.FieldOrEvent('children', True).IsClauseNamesAdd('myShape');
-ProtoDeclare8.Node.AddChildren([Transform14]);
+ProtoDeclare8.Node.FdChildren.Add(Transform14);
 X3D0.AddPrototype(ProtoDeclare8);
 ProtoDeclare15 := CreateEmptyPrototype('one');
 ProtoDeclare15.X3DName := 'one';
@@ -100,7 +100,7 @@ end;
 
 procedure InitaboxPart1;
 begin
-ProtoDeclare15.Node.AddChildren([Transform21]);
+ProtoDeclare15.Node.FdChildren.Add(Transform21);
 X3D0.AddPrototype(ProtoDeclare15);
 ProtoInstance23 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
 Shape25 := TShapeNode.Create;

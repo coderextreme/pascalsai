@@ -4154,7 +4154,7 @@ Viewpoint43.FieldOrEvent('fieldOfView', True).IsClauseNamesAdd('fieldOfView');
 Viewpoint43.FieldOrEvent('set_bind', True).IsClauseNamesAdd('set_bind');
 Viewpoint43.FieldOrEvent('bindTime', True).IsClauseNamesAdd('bindTime');
 Viewpoint43.FieldOrEvent('isBound', True).IsClauseNamesAdd('isBound');
-ProtoDeclare17.Node.AddChildren([Viewpoint43]);
+ProtoDeclare17.Node.FdChildren.Add(Viewpoint43);
 { NavInfo EXAMINE used since some browsers (InstantReality) try to lock view to vertical when flying to avoid disorientation }
 NavigationInfo44 := TNavigationInfoNode.Create;
 NavigationInfo44.X3DName := 'CameraNavInfo';
@@ -4162,7 +4162,7 @@ NavigationInfo44.SetType(['EXAMINE', 'FLY', 'ANY']);
 NavigationInfo44.FieldOrEvent('set_bind', True).IsClauseNamesAdd('set_bind');
 NavigationInfo44.FieldOrEvent('headlight', True).IsClauseNamesAdd('headlight');
 NavigationInfo44.FieldOrEvent('visibilityLimit', True).IsClauseNamesAdd('farClipPlane');
-ProtoDeclare17.Node.AddChildren([NavigationInfo44]);
+ProtoDeclare17.Node.FdChildren.Add(NavigationInfo44);
 { this DirectionalLight replaces NavigationInfo headlight in order to add color capability }
 DirectionalLight45 := TDirectionalLightNode.Create;
 DirectionalLight45.X3DName := 'CameraDirectionalLight';
@@ -4175,23 +4175,23 @@ begin
 DirectionalLight45.FieldOrEvent('on', True).IsClauseNamesAdd('headlight');
 DirectionalLight45.FieldOrEvent('color', True).IsClauseNamesAdd('headlightColor');
 DirectionalLight45.FieldOrEvent('intensity', True).IsClauseNamesAdd('headlightIntensity');
-ProtoDeclare17.Node.AddChildren([DirectionalLight45]);
+ProtoDeclare17.Node.FdChildren.Add(DirectionalLight45);
 PositionInterpolator46 := TPositionInterpolatorNode.Create;
 PositionInterpolator46.X3DName := 'CameraPositionInterpolator';
 PositionInterpolator46.SetKey([0, 1]);
 PositionInterpolator46.SetKeyValue([Vector3(0, 0, 0), Vector3(0, 0, 0)]);
 PositionInterpolator46.FieldOrEvent('set_fraction', True).IsClauseNamesAdd('set_fraction');
-ProtoDeclare17.Node.AddChildren([PositionInterpolator46]);
+ProtoDeclare17.Node.FdChildren.Add(PositionInterpolator46);
 OrientationInterpolator47 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator47.X3DName := 'CameraOrientationInterpolator';
 OrientationInterpolator47.SetKey([0, 1]);
 OrientationInterpolator47.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0)]);
 OrientationInterpolator47.FieldOrEvent('set_fraction', True).IsClauseNamesAdd('set_fraction');
-ProtoDeclare17.Node.AddChildren([OrientationInterpolator47]);
+ProtoDeclare17.Node.FdChildren.Add(OrientationInterpolator47);
 { ROUTE CameraPositionInterpolator.value_changed TO CameraViewpoint.position }
-ProtoDeclare17.Node.AddRoute(PositionInterpolator46.EventValue_changed, Viewpoint43.FdPosition.EventIn);
+ProtoDeclare17.Node.AddRoute(PositionInterpolator46.AnyEvent('value_changed', True), Viewpoint43.FdPosition.EventIn);
 { ROUTE CameraOrientationInterpolator.value_changed TO CameraViewpoint.orientation }
-ProtoDeclare17.Node.AddRoute(OrientationInterpolator47.EventValue_changed, Viewpoint43.FdOrientation.EventIn);
+ProtoDeclare17.Node.AddRoute(OrientationInterpolator47.AnyEvent('value_changed', True), Viewpoint43.FdOrientation.EventIn);
 Script50 := TScriptNode.Create;
 Script50.X3DName := 'CameraScript';
 Script50.DirectOutput := True;
@@ -4329,7 +4329,7 @@ Script50.SetUrl(['compiled:' + LineEnding +
   'keyValueOrientation=Script50_keyValueOrientation' + LineEnding +
   'set_animated=Script50_set_animated' + LineEnding +
   'animated=Script50_animated']);
-ProtoDeclare17.Node.AddChildren([Script50]);
+ProtoDeclare17.Node.FdChildren.Add(Script50);
 { ROUTE CameraScript.position TO CameraViewpoint.position }
 ProtoDeclare17.Node.AddRoute(FieldVal52.EventOut, Viewpoint43.FdPosition.EventIn);
 { ROUTE CameraScript.orientation TO CameraViewpoint.orientation }
@@ -4488,7 +4488,7 @@ Script107.SetUrl(['compiled:' + LineEnding +
   'keyValuePosition=Script107_keyValuePosition' + LineEnding +
   'set_keyValueOrientation=Script107_set_keyValueOrientation' + LineEnding +
   'keyValueOrientation=Script107_keyValueOrientation']);
-ProtoDeclare92.Node.AddChildren([Script107]);
+ProtoDeclare92.Node.FdChildren.Add(Script107);
 { Add any ROUTEs here, going from Script to other nodes within ProtoBody }
 X3D0.AddPrototype(ProtoDeclare92);
 { =============== CameraMovement ============== }
@@ -4631,7 +4631,7 @@ Script138.SetUrl(['compiled:' + LineEnding +
   'goalFStop=Script138_goalFStop' + LineEnding +
   'set_goalFocusDistance=Script138_set_goalFocusDistance' + LineEnding +
   'goalFocusDistance=Script138_goalFocusDistance']);
-ProtoDeclare123.Node.AddChildren([Script138]);
+ProtoDeclare123.Node.FdChildren.Add(Script138);
 { Add any ROUTEs here, going from Script to other nodes within ProtoBody }
 X3D0.AddPrototype(ProtoDeclare123);
 { =============== OfflineRender ============== }
@@ -4755,7 +4755,7 @@ Script165.SetUrl(['compiled:' + LineEnding +
   'set_pixelAspectRatio=Script165_set_pixelAspectRatio' + LineEnding +
   'pixelAspectRatio=Script165_pixelAspectRatio' + LineEnding +
   'set_startTime=Script165_set_startTime']);
-ProtoDeclare151.Node.AddChildren([Script165]);
+ProtoDeclare151.Node.FdChildren.Add(Script165);
 { Add any ROUTEs here, going from Script to other nodes within ProtoBody }
 X3D0.AddPrototype(ProtoDeclare151);
 { =============== Launch Prototype Example ============== }

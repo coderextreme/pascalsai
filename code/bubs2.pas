@@ -57,6 +57,7 @@ type
     FField_scalvel: TSFVec3f;
     FBack_scalvel: TSFVec3f;
     FDirty_scalvel: Boolean;
+    FSFVec3f: Integer;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_scale: TSFVec3f; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f; const AField_scalvel: TSFVec3f);
@@ -120,6 +121,7 @@ begin
   FField_scalvel := nil;
   FBack_scalvel := TSFVec3f.Create(nil, False, 'scalvel', Vector3(0, 0, 0));
   FDirty_scalvel := False;
+  FSFVec3f := 0;
   FField_scale := AField_scale;
   if AField_scale <> nil then Fscale := AField_scale.Value;
   FField_translation := AField_translation;
@@ -369,8 +371,8 @@ Transform16.AddRoute(FieldVal23.EventOut, Transform16.FdTranslation.EventIn);
 { ROUTE bounce.scale_changed TO body_trans.set_scale }
 Transform16.AddRoute(FieldVal22.EventOut, Transform16.FdScale.EventIn);
 { ROUTE bubbleClock.fraction_changed TO bounce.set_fraction }
-Transform16.AddRoute(TimeSensor27.EventFraction_changed, FieldVal26);
-ProtoDeclare14.Node.AddChildren([Transform16]);
+Transform16.AddRoute(TimeSensor27.AnyEvent('fraction_changed', True), FieldVal26);
+ProtoDeclare14.Node.FdChildren.Add(Transform16);
 X3D0.AddPrototype(ProtoDeclare14);
 ProtoInstance31 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
 ProtoInstance31.X3DName := 'bubbleA';

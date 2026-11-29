@@ -430,45 +430,45 @@ end;
 procedure InitLOA1_StandAnimationPart7;
 begin
 Group49.FdChildren.Add(OrientationInterpolator69);
-ProtoDeclare20.Node.AddChildren([Group49]);
+ProtoDeclare20.Node.FdChildren.Add(Group49);
 { ROUTE TIMER.fraction_changed TO HUMANOIDROOT_POSITION_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, PositionInterpolator51.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), PositionInterpolator51.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO HUMANOIDROOT_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator52.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator52.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO SACROILIAC_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator53.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator53.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO L_HIP_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator54.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator54.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO L_KNEE_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator55.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator55.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO L_ANKLE_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator56.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator56.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO L_MIDTARSAL_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator57.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator57.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO R_HIP_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator58.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator58.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO R_KNEE_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator59.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator59.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO R_ANKLE_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator60.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator60.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO R_MIDTARSAL_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator61.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator61.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO VL5_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator62.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator62.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO SKULLBASE_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator63.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator63.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO L_SHOULDER_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator64.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator64.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO L_ELBOW_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator65.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator65.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO L_WRIST_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator66.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator66.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO R_SHOULDER_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator67.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator67.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO R_ELBOW_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator68.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator68.EventSet_fraction);
 { ROUTE TIMER.fraction_changed TO R_WRIST_ANIMATOR.set_fraction }
-ProtoDeclare20.Node.AddRoute(TimeSensor50.EventFraction_changed, OrientationInterpolator69.EventSet_fraction);
+ProtoDeclare20.Node.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), OrientationInterpolator69.EventSet_fraction);
 end;
 
 procedure InitLOA1_StandAnimationPart8;

@@ -46,6 +46,7 @@ type
     FEvent_rightlines: TX3DEvent;
     FBack_rightlines: TMFString;
     FDirty_rightlines: Boolean;
+    FMFString: Integer;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AEvent_rightlines: TX3DEvent);
@@ -67,6 +68,7 @@ type
     FEvent_uplines: TX3DEvent;
     FBack_uplines: TMFString;
     FDirty_uplines: Boolean;
+    FMFString: Integer;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AEvent_uplines: TX3DEvent);
@@ -88,6 +90,7 @@ type
     FEvent_centerlines: TX3DEvent;
     FBack_centerlines: TMFString;
     FDirty_centerlines: Boolean;
+    FMFString: Integer;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AEvent_centerlines: TX3DEvent);
@@ -184,6 +187,7 @@ begin
   FEvent_rightlines := nil;
   FBack_rightlines := TMFString.CreateUndefined(nil, False, 'rightlines');
   FDirty_rightlines := False;
+  FMFString := 0;
   FEvent_rightlines := AEvent_rightlines;
 end;
 
@@ -249,6 +253,7 @@ begin
   FEvent_uplines := nil;
   FBack_uplines := TMFString.CreateUndefined(nil, False, 'uplines');
   FDirty_uplines := False;
+  FMFString := 0;
   FEvent_uplines := AEvent_uplines;
 end;
 
@@ -314,6 +319,7 @@ begin
   FEvent_centerlines := nil;
   FBack_centerlines := TMFString.CreateUndefined(nil, False, 'centerlines');
   FDirty_centerlines := False;
+  FMFString := 0;
   FEvent_centerlines := AEvent_centerlines;
 end;
 
@@ -593,7 +599,7 @@ end;
 procedure Initpp3Part4;
 begin
 Group13.FdChildren.Add(Transform48);
-ProtoDeclare11.Node.AddChildren([Group13]);
+ProtoDeclare11.Node.FdChildren.Add(Group13);
 Script60 := TScriptNode.Create;
 Script60.X3DName := 'RightSingleToMultiString';
 FieldVal61 := TSFString.CreateEvent(Script60, 'set_rightstring', True);
@@ -603,7 +609,7 @@ Script60.AddCustomFieldOrEvent(FieldVal62);
 Script60.SetUrl(['compiled:' + LineEnding +
   'initialize=Script60_initialize' + LineEnding +
   'set_rightstring=Script60_set_rightstring']);
-ProtoDeclare11.Node.AddChildren([Script60]);
+ProtoDeclare11.Node.FdChildren.Add(Script60);
 Script63 := TScriptNode.Create;
 Script63.X3DName := 'UpSingleToMultiString';
 FieldVal64 := TSFString.CreateEvent(Script63, 'set_upstring', True);
@@ -613,7 +619,7 @@ Script63.AddCustomFieldOrEvent(FieldVal65);
 Script63.SetUrl(['compiled:' + LineEnding +
   'initialize=Script63_initialize' + LineEnding +
   'set_upstring=Script63_set_upstring']);
-ProtoDeclare11.Node.AddChildren([Script63]);
+ProtoDeclare11.Node.FdChildren.Add(Script63);
 Script66 := TScriptNode.Create;
 Script66.X3DName := 'CenterSingleToMultiString';
 FieldVal67 := TSFString.CreateEvent(Script66, 'set_centerstring', True);
@@ -623,7 +629,7 @@ Script66.AddCustomFieldOrEvent(FieldVal68);
 Script66.SetUrl(['compiled:' + LineEnding +
   'initialize=Script66_initialize' + LineEnding +
   'set_centerstring=Script66_set_centerstring']);
-ProtoDeclare11.Node.AddChildren([Script66]);
+ProtoDeclare11.Node.FdChildren.Add(Script66);
 { ROUTE CenterSensor.enteredText TO CenterSingleToMultiString.set_centerstring }
 ProtoDeclare11.Node.AddRoute(StringSensor58.EventEnteredText, FieldVal67);
 { ROUTE CenterSingleToMultiString.centerlines TO CenterString.set_string }

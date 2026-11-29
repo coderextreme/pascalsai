@@ -125,7 +125,7 @@ Transform26 := TTransformNode.Create;
 Transform26.Scale := Vector3(0.5, 0.5, 0.5);
 Transform26.FdChildren.Add(Shape15);
 Group13.FdChildren.Add(Transform26);
-ProtoDeclare11.Node.AddChildren([Group13]);
+ProtoDeclare11.Node.FdChildren.Add(Group13);
 X3D0.AddPrototype(ProtoDeclare11);
 Viewpoint28 := TViewpointNode.Create;
 Viewpoint28.Description := 'Process pipes';

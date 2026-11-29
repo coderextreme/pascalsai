@@ -69,6 +69,12 @@ type
     procedure Set_location(Value: TX3DField; const Time: TX3DTime);
   end;
 
+  TScript52Script_RecomputeResult = record
+    Valid: Boolean;
+    scale: TVector3;
+    translation: TVector3;
+    rotation: TVector4;
+  end;
   TScript52Script = class
   private
     FScriptHandlerPrefix: String;
@@ -78,6 +84,7 @@ type
     FtransC1: TX3DNode;
     FrotscaleC1: TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
+    function RotationBetweenVectors(const V1, V2: TVector3): TVector4;
     procedure SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
     procedure SendNodeVec4(const Node: TX3DNode; const EventName: String; const Val: TVector4; const Time: TX3DTime);
     function GetNodeVec3(const Node: TX3DNode; const FieldName: String): TVector3;
@@ -88,7 +95,7 @@ type
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
-    function Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): Single;
+    function Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): TScript52Script_RecomputeResult;
     procedure Recompute_and_route(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime);
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure Set_startpoint(Value: TX3DField; const Time: TX3DTime);
@@ -411,6 +418,30 @@ procedure TScript52Script.FlushOutputs(const Time: TX3DTime);
 begin
 end;
 
+function TScript52Script.RotationBetweenVectors(const V1, V2: TVector3): TVector4;
+var
+  N1, N2, Axis: TVector3;
+  D, Angle: Single;
+begin
+  if V1.IsZero or V2.IsZero then
+  begin
+    Result := Vector4(0, 0, 1, 0);
+    Exit;
+  end;
+  N1 := V1.Normalize;
+  N2 := V2.Normalize;
+  D := Min(1.0, Max(-1.0, TVector3.DotProduct(N1, N2)));
+  Angle := ArcCos(D);
+  Axis := TVector3.CrossProduct(N1, N2);
+  if Axis.IsZero then
+  begin
+    if Abs(N1.X) < 0.9 then Axis := TVector3.CrossProduct(N1, Vector3(1, 0, 0))
+    else Axis := TVector3.CrossProduct(N1, Vector3(0, 1, 0));
+  end;
+  Axis := Axis.Normalize;
+  Result := Vector4(Axis, Angle);
+end;
+
 procedure TScript52Script.SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
@@ -469,7 +500,7 @@ begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_endpoint', {$ifdef FPC}@{$endif}Set_endpoint);
 end;
 
-function TScript52Script.Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): Single;
+function TScript52Script.Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): TScript52Script_RecomputeResult;
 var
   dif: TVector3;
   dist: Single;
@@ -477,18 +508,22 @@ var
   norm: TVector3;
   transl: TVector3;
 begin
+  Result := Default(TScript52Script_RecomputeResult);
   dif := (endpoint - startpoint);
   dist := dif.Length * 0.5;
   dif2 := (dif * 0.5);
   norm := dif.Normalize;
   transl := (startpoint + dif2);
-  Result := 0;
+  Result.Valid := True;
+  Result.scale := Vector3(1.0, dist, 1.0);
+  Result.translation := transl;
+  Result.rotation := RotationBetweenVectors(Vector3(0.0, 1.0, 0.0), norm);
   Exit;
 end;
 
 procedure TScript52Script.Recompute_and_route(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime);
 var
-  trafo: Single;
+  trafo: TScript52Script_RecomputeResult;
 begin
   trafo := Recompute(startpoint, endpoint, Time);
   SendNodeVec3(FtransC1, 'translation', trafo.translation, Time);
@@ -618,11 +653,11 @@ Transform11.FdChildren.Add(TimeSensor22);
 { ROUTE DECLpoint_INSTANCE_CL1.cycleTime TO DECLpoint_INSTANCE_MB1.set_location }
 Transform11.AddRoute(TimeSensor22.EventCycleTime, FieldVal20);
 { ROUTE DECLpoint_INSTANCE_CL1.fraction_changed TO DECLpoint_INSTANCE_PI1.set_fraction }
-Transform11.AddRoute(TimeSensor22.EventFraction_changed, PositionInterpolator16.EventSet_fraction);
+Transform11.AddRoute(TimeSensor22.AnyEvent('fraction_changed', True), PositionInterpolator16.EventSet_fraction);
 { ROUTE DECLpoint_INSTANCE_MB1.keyValue TO DECLpoint_INSTANCE_PI1.keyValue }
 Transform11.AddRoute(FieldVal21.EventOut, PositionInterpolator16.FdKeyValue.EventIn);
 { ROUTE DECLpoint_INSTANCE_PI1.value_changed TO DECLpoint_INSTANCE_node.set_translation }
-Transform11.AddRoute(PositionInterpolator16.EventValue_changed, Transform11.FdTranslation.EventIn);
+Transform11.AddRoute(PositionInterpolator16.AnyEvent('value_changed', True), Transform11.FdTranslation.EventIn);
 { ROUTE DECLpoint_INSTANCE_MB1.translation_changed TO DECLpoint_INSTANCE_node.set_translation }
 Transform11.AddRoute(FieldVal18.EventOut, Transform11.FdTranslation.EventIn);
 Transform10.FdChildren.Add(Transform11);
@@ -671,11 +706,11 @@ Transform29.FdChildren.Add(TimeSensor40);
 { ROUTE DECLpoint_INSTANCE1000_CL1.cycleTime TO DECLpoint_INSTANCE1000_MB1.set_location }
 Transform29.AddRoute(TimeSensor40.EventCycleTime, FieldVal38);
 { ROUTE DECLpoint_INSTANCE1000_CL1.fraction_changed TO DECLpoint_INSTANCE1000_PI1.set_fraction }
-Transform29.AddRoute(TimeSensor40.EventFraction_changed, PositionInterpolator34.EventSet_fraction);
+Transform29.AddRoute(TimeSensor40.AnyEvent('fraction_changed', True), PositionInterpolator34.EventSet_fraction);
 { ROUTE DECLpoint_INSTANCE1000_MB1.keyValue TO DECLpoint_INSTANCE1000_PI1.keyValue }
 Transform29.AddRoute(FieldVal39.EventOut, PositionInterpolator34.FdKeyValue.EventIn);
 { ROUTE DECLpoint_INSTANCE1000_PI1.value_changed TO DECLpoint_INSTANCE1000_node.set_translation }
-Transform29.AddRoute(PositionInterpolator34.EventValue_changed, Transform29.FdTranslation.EventIn);
+Transform29.AddRoute(PositionInterpolator34.AnyEvent('value_changed', True), Transform29.FdTranslation.EventIn);
 { ROUTE DECLpoint_INSTANCE1000_MB1.translation_changed TO DECLpoint_INSTANCE1000_node.set_translation }
 Transform29.AddRoute(FieldVal36.EventOut, Transform29.FdTranslation.EventIn);
 Transform28.FdChildren.Add(Transform29);
@@ -725,9 +760,9 @@ Script52.SetUrl(['compiled:' + LineEnding +
   'set_endpoint=Script52_set_endpoint']);
 Group7.FdChildren.Add(Script52);
 { ROUTE G1.translation_changed TO DECLx3dconnector_connector1_S1.set_startpoint }
-Group7.AddRoute(Transform10.EventTranslation_changed, FieldVal61);
+Group7.AddRoute(Transform10.AnyEvent('translation_changed', True), FieldVal61);
 { ROUTE G2.translation_changed TO DECLx3dconnector_connector1_S1.set_endpoint }
-Group7.AddRoute(Transform28.EventTranslation_changed, FieldVal62);
+Group7.AddRoute(Transform28.AnyEvent('translation_changed', True), FieldVal62);
 X3D0.AddChildren([Group7]);
 end;
 

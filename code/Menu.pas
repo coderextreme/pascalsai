@@ -474,10 +474,10 @@ Script55.SetUrl(['compiled:' + LineEnding +
 Group11.FdChildren.Add(Script55);
 { ROUTEs to connect everything }
 { ROUTE MenuTouchSensor.hitPoint_changed TO MenuScript.touchPoint }
-Group11.AddRoute(TouchSensor13.EventHitPoint_changed, FieldVal58);
+Group11.AddRoute(TouchSensor13.AnyEvent('hitPoint_changed', True), FieldVal58);
 { ROUTE MenuScript.selection TO SceneSwitcher.whichChoice }
 Group11.AddRoute(FieldVal57, Switch24.FdWhichChoice.EventIn);
-ProtoDeclare7.Node.AddChildren([Group11]);
+ProtoDeclare7.Node.FdChildren.Add(Group11);
 X3D0.AddPrototype(ProtoDeclare7);
 ProtoInstance65 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare7);
 ProtoInstance65.X3DName := 'MainMenu';

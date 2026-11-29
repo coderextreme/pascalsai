@@ -169,7 +169,7 @@ Group21.AddImport(Import23);
 LoadSensor24 := TLoadSensorNode.Create;
 LoadSensor24.X3DName := 'HumanoidInlineLoadSensor';
 LoadSensor24.TimeOut := 2;
-LoadSensor24.FdChildren.Add(Inline22);
+LoadSensor24.FdWatchList.Add(Inline22);
 Group21.FdChildren.Add(LoadSensor24);
 Group17.FdChildren.Add(Group21);
 Viewpoint26 := TViewpointNode.Create;
@@ -186,7 +186,7 @@ HAnimPose27.TransitionDuration := 1.3;
 MetadataString28 := TMetadataStringNode.Create;
 MetadataString28.X3DName := 'metadataTest';
 MetadataString28.SetValue(['hello HAnimPose metadata']);
-HAnimPose27.Metadata := MetadataString28;
+HAnimPose27.FdMetadata.Value := MetadataString28;
 { test case for illegal child triggers validation reports without problem: HAnimSegment DEF='TestCase' description='confirm type checking' name='specialTestCase'/ }
 HAnimJoint29 := THAnimJointNode.Create;
 HAnimJoint29.X3DName := 'l_shoulder';
@@ -587,9 +587,9 @@ Transform125.FdChildren.Add(ScalarInterpolator136);
 { ROUTE AnimatePosesTouchSensor.touchTime TO AnimatePosesClock.startTime }
 Transform125.AddRoute(TouchSensor134.EventTouchTime, TimeSensor135.FdStartTime.EventIn);
 { ROUTE AnimatePosesClock.fraction_changed TO AnimatePosesLoopInterpolator.set_fraction }
-Transform125.AddRoute(TimeSensor135.EventFraction_changed, ScalarInterpolator136.EventSet_fraction);
+Transform125.AddRoute(TimeSensor135.AnyEvent('fraction_changed', True), ScalarInterpolator136.EventSet_fraction);
 { ROUTE AnimatePosesLoopInterpolator.value_changed TO I_Pose.set_fraction }
-Transform125.AddRoute(ScalarInterpolator136.EventValue_changed, HAnimPose51.EventSet_fraction);
+Transform125.AddRoute(ScalarInterpolator136.AnyEvent('value_changed', True), HAnimPose51.EventSet_fraction);
 Group57.FdChildren.Add(Transform125);
 Transform140 := TTransformNode.Create;
 Transform140.X3DName := 'ResetDefaultPoseInterface';

@@ -103,7 +103,7 @@ procedure InitplainflowersPart1;
 begin
 (ProtoInstance17.Field('fragment') as TMFString).Send(['../shaders/plain.fs']);
 Group16.FdChildren.Add(ProtoInstance17.Instantiate);
-ProtoDeclare14.Node.AddChildren([Group16]);
+ProtoDeclare14.Node.FdChildren.Add(Group16);
 X3D0.AddPrototype(ProtoDeclare14);
 ProtoInstance20 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
 Group10.FdChildren.Add(ProtoInstance20.Instantiate);

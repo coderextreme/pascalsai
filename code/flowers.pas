@@ -73,6 +73,7 @@ type
     FField_pdelta: TSFFloat;
     FBack_pdelta: TSFFloat;
     FDirty_pdelta: Boolean;
+    FSFVec3f: Integer;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f; const AField_a: TSFFloat; const AField_b: TSFFloat; const AField_c: TSFFloat; const AField_d: TSFFloat; const AField_tdelta: TSFFloat; const AField_pdelta: TSFFloat);
@@ -176,6 +177,7 @@ begin
   FField_pdelta := nil;
   FBack_pdelta := TSFFloat.Create(nil, False, 'pdelta', 0.0);
   FDirty_pdelta := False;
+  FSFVec3f := 0;
   FField_translation := AField_translation;
   if AField_translation <> nil then Ftranslation := AField_translation.Value;
   FField_velocity := AField_velocity;
@@ -587,7 +589,7 @@ Shape22.Appearance := Appearance23;
 Sphere47 := TSphereNode.Create;
 Shape22.Geometry := Sphere47;
 Transform21.FdChildren.Add(Shape22);
-ProtoDeclare19.Node.AddChildren([Transform21]);
+ProtoDeclare19.Node.FdChildren.Add(Transform21);
 Script48 := TScriptNode.Create;
 end;
 
@@ -615,14 +617,14 @@ Script48.AddCustomFieldOrEvent(FieldVal57);
 Script48.SetUrl(['compiled:' + LineEnding +
   'initialize=Script48_initialize' + LineEnding +
   'set_fraction=Script48_set_fraction']);
-ProtoDeclare19.Node.AddChildren([Script48]);
+ProtoDeclare19.Node.FdChildren.Add(Script48);
 TimeSensor58 := TTimeSensorNode.Create;
 TimeSensor58.X3DName := 'TourTime';
 TimeSensor58.CycleInterval := 5;
 TimeSensor58.Loop := True;
-ProtoDeclare19.Node.AddChildren([TimeSensor58]);
+ProtoDeclare19.Node.FdChildren.Add(TimeSensor58);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-ProtoDeclare19.Node.AddRoute(TimeSensor58.EventFraction_changed, FieldVal51);
+ProtoDeclare19.Node.AddRoute(TimeSensor58.AnyEvent('fraction_changed', True), FieldVal51);
 { ROUTE Animate.translation_changed TO animate_transform.set_translation }
 ProtoDeclare19.Node.AddRoute(FieldVal49.EventOut, Transform21.FdTranslation.EventIn);
 { ROUTE Animate.a TO x_ite.a }

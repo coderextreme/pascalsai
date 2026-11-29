@@ -170,17 +170,83 @@ IndexedLineSet37 := TIndexedLineSetNode.Create;
 IndexedLineSet37.X3DName := 'Orbit1';
 IndexedLineSet37.SetCoordIndex([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, -1]);
 Coordinate38 := TCoordinateNode.Create;
-Coordinate38.SetPoint([Vector3(1, 0, 0), Vector3(0.995000005, 0, -0.104999997), Vector3(0.978999972, 0, -0.208000004), Vector3(0.950999975, 0, -0.308999985), Vector3(0.913999975, 0, -0.407000005), Vector3(0.865999997, 0, -0.5), Vector3(0.809000015, 0, -0.588), Vector3(0.742999971, 0, -0.66900003), Vector3(0.66900003, 0, -0.742999971), Vector3(0.588, 0, -0.809000015), Vector3(0.5, 0, -0.865999997), Vector3(0.407000005, 0, -0.913999975), Vector3(0.308999985, 0, -0.950999975), Vector3(0.208000004, 0, -0.977999985), Vector3(0.104999997, 0, -0.995000005), Vector3(0, 0, -1), Vector3(-0.104999997, 0, -0.994521976), Vector3(-0.208000004, 0, -0.977999985), Vector3(-0.308999985, 0, -0.950999975), Vector3(-0.407000005, 0, -0.913999975), Vector3(-0.5, 0, -0.865999997), Vector3(-0.588, 0, -0.809000015), Vector3(-0.66900003, 0, -0.742999971), Vector3(-0.742999971, 0, -0.66900003), Vector3(-0.809000015, 0, -0.588), Vector3(-0.865999997, 0, -0.5), Vector3(-0.913999975, 0, -0.407000005), Vector3(-0.950999975, 0, -0.308999985), Vector3(-0.977999985, 0, -0.208000004), Vector3(-0.995000005, 0, -0.104999997), Vector3(-1, 0, 0), Vector3(-0.995000005, 0, 0.104999997), Vector3(-0.977999985, 0, 0.208000004), Vector3(-0.950999975, 0, 0.308999985), Vector3(-0.913999975, 0, 0.407000005), Vector3(-0.865999997, 0, 0.5), Vector3(-0.809000015, 0, 0.588), Vector3(-0.742999971, 0, 0.66900003), Vector3(-0.66900003, 0, 0.742999971), Vector3(-0.588, 0, 0.809000015), Vector3(-0.5, 0, 0.865999997), Vector3(-0.407000005, 0, 0.913999975), Vector3(-0.308999985, 0, 0.950999975), Vector3(-0.208000004, 0, 0.977999985), Vector3(-0.104999997, 0, 0.995000005), Vector3(0, 0, 1), Vector3(0.104999997, 0, 0.995000005), Vector3(0.208000004, 0, 0.977999985), Vector3(0.308999985, 0, 0.950999975), Vector3(0.407000005, 0, 0.913999975), Vector3(0.5, 0, 0.865999997), Vector3(0.588, 0, 0.809000015), Vector3(0.66900003, 0, 0.742999971), Vector3(0.742999971, 0, 0.66900003), Vector3(0.809000015, 0, 0.588), Vector3(0.865999997, 0, 0.5), Vector3(0.913999975, 0, 0.407000005), Vector3(0.950999975, 0, 0.308999985), Vector3(0.977999985, 0, 0.208000004), Vector3(0.995000005, 0, 0.104000002), Vector3(1, 0, 0)]);
+Coordinate38.FdPoint.Items.Clear;
+Coordinate38.FdPoint.Items.Capacity := 61;
+Coordinate38.FdPoint.Items.Add(Vector3(1, 0, 0));
+Coordinate38.FdPoint.Items.Add(Vector3(0.995000005, 0, -0.104999997));
+Coordinate38.FdPoint.Items.Add(Vector3(0.978999972, 0, -0.208000004));
+Coordinate38.FdPoint.Items.Add(Vector3(0.950999975, 0, -0.308999985));
+Coordinate38.FdPoint.Items.Add(Vector3(0.913999975, 0, -0.407000005));
+end;
+
+procedure InitMainStagePart3;
+begin
+Coordinate38.FdPoint.Items.Add(Vector3(0.865999997, 0, -0.5));
+Coordinate38.FdPoint.Items.Add(Vector3(0.809000015, 0, -0.588));
+Coordinate38.FdPoint.Items.Add(Vector3(0.742999971, 0, -0.66900003));
+Coordinate38.FdPoint.Items.Add(Vector3(0.66900003, 0, -0.742999971));
+Coordinate38.FdPoint.Items.Add(Vector3(0.588, 0, -0.809000015));
+Coordinate38.FdPoint.Items.Add(Vector3(0.5, 0, -0.865999997));
+Coordinate38.FdPoint.Items.Add(Vector3(0.407000005, 0, -0.913999975));
+Coordinate38.FdPoint.Items.Add(Vector3(0.308999985, 0, -0.950999975));
+Coordinate38.FdPoint.Items.Add(Vector3(0.208000004, 0, -0.977999985));
+Coordinate38.FdPoint.Items.Add(Vector3(0.104999997, 0, -0.995000005));
+Coordinate38.FdPoint.Items.Add(Vector3(0, 0, -1));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.104999997, 0, -0.994521976));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.208000004, 0, -0.977999985));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.308999985, 0, -0.950999975));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.407000005, 0, -0.913999975));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.5, 0, -0.865999997));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.588, 0, -0.809000015));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.66900003, 0, -0.742999971));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.742999971, 0, -0.66900003));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.809000015, 0, -0.588));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.865999997, 0, -0.5));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.913999975, 0, -0.407000005));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.950999975, 0, -0.308999985));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.977999985, 0, -0.208000004));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.995000005, 0, -0.104999997));
+Coordinate38.FdPoint.Items.Add(Vector3(-1, 0, 0));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.995000005, 0, 0.104999997));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.977999985, 0, 0.208000004));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.950999975, 0, 0.308999985));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.913999975, 0, 0.407000005));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.865999997, 0, 0.5));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.809000015, 0, 0.588));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.742999971, 0, 0.66900003));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.66900003, 0, 0.742999971));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.588, 0, 0.809000015));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.5, 0, 0.865999997));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.407000005, 0, 0.913999975));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.308999985, 0, 0.950999975));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.208000004, 0, 0.977999985));
+Coordinate38.FdPoint.Items.Add(Vector3(-0.104999997, 0, 0.995000005));
+end;
+
+procedure InitMainStagePart4;
+begin
+Coordinate38.FdPoint.Items.Add(Vector3(0, 0, 1));
+Coordinate38.FdPoint.Items.Add(Vector3(0.104999997, 0, 0.995000005));
+Coordinate38.FdPoint.Items.Add(Vector3(0.208000004, 0, 0.977999985));
+Coordinate38.FdPoint.Items.Add(Vector3(0.308999985, 0, 0.950999975));
+Coordinate38.FdPoint.Items.Add(Vector3(0.407000005, 0, 0.913999975));
+Coordinate38.FdPoint.Items.Add(Vector3(0.5, 0, 0.865999997));
+Coordinate38.FdPoint.Items.Add(Vector3(0.588, 0, 0.809000015));
+Coordinate38.FdPoint.Items.Add(Vector3(0.66900003, 0, 0.742999971));
+Coordinate38.FdPoint.Items.Add(Vector3(0.742999971, 0, 0.66900003));
+Coordinate38.FdPoint.Items.Add(Vector3(0.809000015, 0, 0.588));
+Coordinate38.FdPoint.Items.Add(Vector3(0.865999997, 0, 0.5));
+Coordinate38.FdPoint.Items.Add(Vector3(0.913999975, 0, 0.407000005));
+Coordinate38.FdPoint.Items.Add(Vector3(0.950999975, 0, 0.308999985));
+Coordinate38.FdPoint.Items.Add(Vector3(0.977999985, 0, 0.208000004));
+Coordinate38.FdPoint.Items.Add(Vector3(0.995000005, 0, 0.104000002));
+Coordinate38.FdPoint.Items.Add(Vector3(1, 0, 0));
 IndexedLineSet37.Coord := Coordinate38;
 Shape34.Geometry := IndexedLineSet37;
 Transform33.FdChildren.Add(Shape34);
 Transform28.FdChildren.Add(Transform33);
 Transform39 := TTransformNode.Create;
 Transform39.X3DName := 'Circle1';
-end;
-
-procedure InitMainStagePart3;
-begin
 Transform39.Scale := Vector3(0.5, 1, 0.5);
 Shape40 := TShapeNode.Create;
 Shape40.Appearance := Appearance35;
@@ -199,6 +265,10 @@ Transform47 := TTransformNode.Create;
 Transform47.X3DName := 'Circle3';
 Transform47.Scale := Vector3(2, 1, 2);
 Shape48 := TShapeNode.Create;
+end;
+
+procedure InitMainStagePart5;
+begin
 Shape48.Appearance := Appearance35;
 Shape48.Geometry := IndexedLineSet37;
 Transform47.FdChildren.Add(Shape48);
@@ -222,6 +292,8 @@ begin
   InitMainStagePart1;
   InitMainStagePart2;
   InitMainStagePart3;
+  InitMainStagePart4;
+  InitMainStagePart5;
   Result := X3D0;
 end;
 

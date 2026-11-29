@@ -766,7 +766,7 @@ IndexedFaceSet16.X3DName := 'Geometry';
 IndexedFaceSet16.FieldOrEvent('solid', True).IsClauseNamesAdd('solid');
 Coordinate17 := TCoordinateNode.Create;
 IndexedFaceSet16.Coord := Coordinate17;
-ProtoDeclare10.Node.AddChildren([IndexedFaceSet16]);
+ProtoDeclare10.Node.FdChildren.Add(IndexedFaceSet16);
 Script18 := TScriptNode.Create;
 Script18.X3DName := 'RoundedRectangle2D';
 Script18.DirectOutput := True;
@@ -787,7 +787,7 @@ Script18.FieldOrEvent('cornerRadius', True).IsClauseNamesAdd('cornerRadius');
 Script18.FieldOrEvent('size', True).IsClauseNamesAdd('size');
 Script18.SetUrl(['compiled:' + LineEnding +
   'initialize=Script18_initialize']);
-ProtoDeclare10.Node.AddChildren([Script18]);
+ProtoDeclare10.Node.FdChildren.Add(Script18);
 X3D0.AddPrototype(ProtoDeclare10);
 ProtoDeclare24 := CreateEmptyPrototype('Widget');
 ProtoDeclare24.X3DName := 'Widget';
@@ -841,7 +841,7 @@ Material39.FieldOrEvent('emissiveColor', True).IsClauseNamesAdd('lineColor');
 Appearance36.Material := Material39;
 Shape35.Appearance := Appearance36;
 Transform31.FdChildren.Add(Shape35);
-ProtoDeclare24.Node.AddChildren([Transform31]);
+ProtoDeclare24.Node.FdChildren.Add(Transform31);
 X3D0.AddPrototype(ProtoDeclare24);
 ProtoDeclare40 := CreateEmptyPrototype('Node');
 ProtoDeclare40.X3DName := 'Node';
@@ -887,7 +887,7 @@ ProtoInstance58 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare24)
 Transform57.FdChildren.Add(ProtoInstance58.Instantiate);
 Transform46.FdChildren.Add(Transform57);
 Group44.FdChildren.Add(Transform46);
-ProtoDeclare40.Node.AddChildren([Group44]);
+ProtoDeclare40.Node.FdChildren.Add(Group44);
 Script62 := TScriptNode.Create;
 Script62.DirectOutput := True;
 FieldVal63 := TSFVec3f.CreateUndefined(Script62, True, 'translation');
@@ -901,9 +901,9 @@ FieldVal66.Value := Script62;
 Script62.FieldOrEvent('translation', True).IsClauseNamesAdd('translation');
 Script62.SetUrl(['compiled:' + LineEnding +
   'initialize=Script62_initialize']);
-ProtoDeclare40.Node.AddChildren([Script62]);
+ProtoDeclare40.Node.FdChildren.Add(Script62);
 { ROUTE PlaneSensor.translation_changed TO Node.set_translation }
-ProtoDeclare40.Node.AddRoute(PlaneSensor45.EventTranslation_changed, FieldVal42.EventIn);
+ProtoDeclare40.Node.AddRoute(PlaneSensor45.AnyEvent('translation_changed', True), FieldVal42.EventIn);
 X3D0.AddPrototype(ProtoDeclare40);
 ProtoDeclare69 := CreateEmptyPrototype('Route');
 end;
@@ -948,7 +948,7 @@ Coordinate81 := TCoordinateNode.Create;
 Coordinate81.SetPoint([Vector3(-1, 0, 0), Vector3(1, 0, 0)]);
 LineSet80.Coord := Coordinate81;
 Shape76.Geometry := LineSet80;
-ProtoDeclare69.Node.AddChildren([Shape76]);
+ProtoDeclare69.Node.FdChildren.Add(Shape76);
 Script82 := TScriptNode.Create;
 end;
 
@@ -975,7 +975,7 @@ Script82.FieldOrEvent('input', True).IsClauseNamesAdd('input');
 Script82.SetUrl(['compiled:' + LineEnding +
   'initialize=Script82_initialize' + LineEnding +
   'set_translation=Script82_set_translation']);
-ProtoDeclare69.Node.AddChildren([Script82]);
+ProtoDeclare69.Node.FdChildren.Add(Script82);
 X3D0.AddPrototype(ProtoDeclare69);
 NavigationInfo91 := TNavigationInfoNode.Create;
 NavigationInfo91.SetType(['FLY', 'ANY']);

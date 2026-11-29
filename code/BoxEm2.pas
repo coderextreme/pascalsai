@@ -116,7 +116,7 @@ end;
 procedure InitBoxEm2Part1;
 begin
 Transform19.FieldOrEvent('children', True).IsClauseNamesAdd('myShape');
-ProtoDeclare10.Node.AddChildren([Transform19]);
+ProtoDeclare10.Node.FdChildren.Add(Transform19);
 X3D0.AddPrototype(ProtoDeclare10);
 ProtoDeclare20 := CreateEmptyPrototype('three');
 ProtoDeclare20.X3DName := 'three';
@@ -153,7 +153,7 @@ ProtoInstance34 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10)
 (ProtoInstance34.Field('xtranslation') as TSFVec3f).Value := Vector3(-2, 0, 0);
 ProtoInstance34.FieldOrEvent('myShape', True).IsClauseNamesAdd('myShape');
 Transform29.FdChildren.Add(ProtoInstance34.Instantiate);
-ProtoDeclare20.Node.AddChildren([Transform29]);
+ProtoDeclare20.Node.FdChildren.Add(Transform29);
 X3D0.AddPrototype(ProtoDeclare20);
 end;
 

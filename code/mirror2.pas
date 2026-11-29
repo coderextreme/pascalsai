@@ -542,7 +542,7 @@ TimeSensor61.CycleInterval := 45;
 TimeSensor61.Loop := True;
 Transform18.FdChildren.Add(TimeSensor61);
 { ROUTE Clock.fraction_changed TO UrlSelector.set_fraction }
-Transform18.AddRoute(TimeSensor61.EventFraction_changed, FieldVal59);
+Transform18.AddRoute(TimeSensor61.AnyEvent('fraction_changed', True), FieldVal59);
 { ROUTE UrlSelector.front_changed TO cube.frontUrl }
 Transform18.AddRoute(FieldVal53, Background17.FdFrontUrl.EventIn);
 { ROUTE UrlSelector.back_changed TO cube.backUrl }

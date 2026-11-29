@@ -29,6 +29,7 @@ type
     FField_velocity: TSFVec3f;
     FBack_velocity: TSFVec3f;
     FDirty_velocity: Boolean;
+    FSFVec3f: Integer;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AEvent_translation_changed: TX3DEvent; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f);
@@ -82,6 +83,7 @@ begin
   FField_velocity := nil;
   FBack_velocity := TSFVec3f.Create(nil, False, 'velocity', Vector3(0, 0, 0));
   FDirty_velocity := False;
+  FSFVec3f := 0;
   FEvent_translation_changed := AEvent_translation_changed;
   FField_translation := AField_translation;
   if AField_translation <> nil then Ftranslation := AField_translation.Value;

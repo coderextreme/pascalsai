@@ -582,12 +582,12 @@ Group23.AddRoute(FieldVal35.EventOut, IndexedFaceSet30.EventSet_coordIndex);
 { ROUTE OrbitScript.coordinates TO OrbitCoordinates.point }
 Group23.AddRoute(FieldVal34.EventOut, Coordinate31.FdPoint.EventIn);
 { ROUTE Clock.fraction_changed TO OrbitScript.set_fraction }
-Group23.AddRoute(TimeSensor24.EventFraction_changed, FieldVal33);
+Group23.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), FieldVal33);
 { ROUTE OrbitPath.value_changed TO OrbitTransform.rotation }
-Group23.AddRoute(OrientationInterpolator25.EventValue_changed, Transform26.FdRotation.EventIn);
+Group23.AddRoute(OrientationInterpolator25.AnyEvent('value_changed', True), Transform26.FdRotation.EventIn);
 { ROUTE Clock.fraction_changed TO OrbitPath.set_fraction }
-Group23.AddRoute(TimeSensor24.EventFraction_changed, OrientationInterpolator25.EventSet_fraction);
-ProtoDeclare16.Node.AddChildren([Group23]);
+Group23.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), OrientationInterpolator25.EventSet_fraction);
+ProtoDeclare16.Node.FdChildren.Add(Group23);
 X3D0.AddPrototype(ProtoDeclare16);
 ProtoInstance46 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare16);
 (ProtoInstance46.Field('translation') as TSFVec3f).Value := Vector3(-8, 0, 0);

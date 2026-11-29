@@ -309,9 +309,9 @@ Group8.AddRoute(TimeSensor16.EventCycleTime, FieldVal19);
 { ROUTE RandomTourTime.position TO TourPosition.keyValue }
 Group8.AddRoute(FieldVal22.EventOut, GeoPositionInterpolator17.FdKeyValue.EventIn);
 { ROUTE TourTime.fraction_changed TO TourPosition.set_fraction }
-Group8.AddRoute(TimeSensor16.EventFraction_changed, GeoPositionInterpolator17.EventSet_fraction);
+Group8.AddRoute(TimeSensor16.AnyEvent('fraction_changed', True), GeoPositionInterpolator17.EventSet_fraction);
 { ROUTE TourPosition.geovalue_changed TO Tour.set_position }
-Group8.AddRoute(GeoPositionInterpolator17.EventGeovalue_changed, GeoViewpoint9.FdPosition.EventIn);
+Group8.AddRoute(GeoPositionInterpolator17.AnyEvent('geovalue_changed', True), GeoViewpoint9.FdPosition.EventIn);
 X3D0.AddChildren([Group8]);
 end;
 

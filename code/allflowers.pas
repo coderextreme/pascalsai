@@ -73,6 +73,7 @@ type
     FEvent_pdelta: TX3DEvent;
     FBack_pdelta: TSFFloat;
     FDirty_pdelta: Boolean;
+    FSFVec3f: Integer;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AEvent_velocity: TX3DEvent; const AEvent_a: TX3DEvent; const AEvent_b: TX3DEvent; const AEvent_c: TX3DEvent; const AEvent_d: TX3DEvent; const AEvent_tdelta: TX3DEvent; const AEvent_pdelta: TX3DEvent);
@@ -209,6 +210,7 @@ begin
   FEvent_pdelta := nil;
   FBack_pdelta := TSFFloat.Create(nil, False, 'pdelta', 0.0);
   FDirty_pdelta := False;
+  FSFVec3f := 0;
   FField_translation := AField_translation;
   if AField_translation <> nil then Ftranslation := AField_translation.Value;
   FEvent_velocity := AEvent_velocity;
@@ -672,9 +674,9 @@ TimeSensor68.X3DName := 'TourTime';
 TimeSensor68.CycleInterval := 5;
 TimeSensor68.Loop := True;
 Transform20.FdChildren.Add(TimeSensor68);
-ProtoDeclare15.Node.AddChildren([Transform20]);
+ProtoDeclare15.Node.FdChildren.Add(Transform20);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-ProtoDeclare15.Node.AddRoute(TimeSensor68.EventFraction_changed, FieldVal61);
+ProtoDeclare15.Node.AddRoute(TimeSensor68.AnyEvent('fraction_changed', True), FieldVal61);
 { ROUTE Animate.translation_changed TO xform.set_translation }
 ProtoDeclare15.Node.AddRoute(FieldVal59.EventOut, Transform20.FdTranslation.EventIn);
 { ROUTE Animate.a TO shader.a }
@@ -694,7 +696,7 @@ ProtoDeclare15.Node.AddRoute(FieldVal66, FieldVal41);
 { ROUTE Animate.pdelta TO shader.pdelta }
 ProtoDeclare15.Node.AddRoute(FieldVal67, FieldVal42);
 { ROUTE TourTime.fraction_changed TO AnimateCastle.set_fraction }
-ProtoDeclare15.Node.AddRoute(TimeSensor68.EventFraction_changed, FieldVal51);
+ProtoDeclare15.Node.AddRoute(TimeSensor68.AnyEvent('fraction_changed', True), FieldVal51);
 { ROUTE AnimateCastle.translation_changed TO xform.set_translation }
 ProtoDeclare15.Node.AddRoute(FieldVal47.EventOut, Transform20.FdTranslation.EventIn);
 { ROUTE AnimateCastle.a TO shader.a }

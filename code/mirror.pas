@@ -570,7 +570,7 @@ TimeSensor67.CycleInterval := 45;
 TimeSensor67.Loop := True;
 Transform24.FdChildren.Add(TimeSensor67);
 { ROUTE Clock.fraction_changed TO UrlSelector.set_fraction }
-Transform24.AddRoute(TimeSensor67.EventFraction_changed, FieldVal65);
+Transform24.AddRoute(TimeSensor67.AnyEvent('fraction_changed', True), FieldVal65);
 { ROUTE UrlSelector.front_changed TO frontBackgroundTexture.url }
 Transform24.AddRoute(FieldVal59, ImageTexture20.FdUrl.EventIn);
 { ROUTE UrlSelector.back_changed TO backBackgroundTexture.url }

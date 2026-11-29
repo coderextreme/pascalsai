@@ -234,7 +234,7 @@ Shape40.Appearance := Appearance38;
 Transform30.FdChildren.Add(Shape40);
 Transform29.FdChildren.Add(Transform30);
 Switch28.FdChildren.Add(Transform29);
-ProtoDeclare17.Node.AddChildren([Switch28]);
+ProtoDeclare17.Node.FdChildren.Add(Switch28);
 Script43 := TScriptNode.Create;
 Script43.X3DName := 'GeometryComputationScript';
 Script43.DirectOutput := True;
@@ -278,7 +278,7 @@ Script43.FieldOrEvent('ViewpointNode', True).IsClauseNamesAdd('ViewpointNode');
 Script43.FieldOrEvent('NavigationInfoNode', True).IsClauseNamesAdd('NavigationInfoNode');
 Script43.FieldOrEvent('aspectRatio', True).IsClauseNamesAdd('aspectRatio');
 Script43.FieldOrEvent('trace', True).IsClauseNamesAdd('trace');
-ProtoDeclare17.Node.AddChildren([Script43]);
+ProtoDeclare17.Node.FdChildren.Add(Script43);
 { ROUTE GeometryComputationScript.visibilitySwitchSelection TO VisibilitySwitch.whichChoice }
 ProtoDeclare17.Node.AddRoute(FieldVal45, Switch28.FdWhichChoice.EventIn);
 { ROUTE GeometryComputationScript.position_changed TO PositionTransform.translation }

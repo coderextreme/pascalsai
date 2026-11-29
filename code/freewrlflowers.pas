@@ -108,7 +108,7 @@ ProtoInstance18 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalProt
 (ProtoInstance18.Field('vertex') as TMFString).Send(['../shaders/freewrl_flowers_chromatic.vs']);
 (ProtoInstance18.Field('fragment') as TMFString).Send(['../shaders/freewrl.fs']);
 Group17.FdChildren.Add(ProtoInstance18.Instantiate);
-ProtoDeclare15.Node.AddChildren([Group17]);
+ProtoDeclare15.Node.FdChildren.Add(Group17);
 X3D0.AddPrototype(ProtoDeclare15);
 ProtoInstance21 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
 Group11.FdChildren.Add(ProtoInstance21.Instantiate);

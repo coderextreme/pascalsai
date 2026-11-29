@@ -964,7 +964,7 @@ TimeSensor85.CycleInterval := 5;
 TimeSensor85.Loop := True;
 Group16.FdChildren.Add(TimeSensor85);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-Group16.AddRoute(TimeSensor85.EventFraction_changed, FieldVal78);
+Group16.AddRoute(TimeSensor85.AnyEvent('fraction_changed', True), FieldVal78);
 { ROUTE Animate.a TO x_ite.a }
 Group16.AddRoute(FieldVal79.EventOut, FieldVal53);
 { ROUTE Animate.b TO x_ite.b }

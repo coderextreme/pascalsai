@@ -746,7 +746,7 @@ var
 begin
   TrebuchetHeight := 45;
   Height := 25;
-  x := 2 * FMassCounterWeight / FMassProjectileWeight * Height * (Value as TSFFloat).Value - .5 * TrebuchetHeight;
+  x := 2 * FMassCounterWeight / FMassProjectileWeight * Height * (Value as TSFFloat).Value - 0.5 * TrebuchetHeight;
   y := FMassCounterWeight / FMassProjectileWeight * Height * Sin((Value as TSFFloat).Value * 3.14);
   z := 0;
   Ftransparent := Vector3(1, 1, 1);
@@ -756,7 +756,7 @@ begin
     begin
       x := x - 10;
       y := y + 1;
-      Ftransparent := Vector3(.01, .01, .01);
+      Ftransparent := Vector3(0.01, 0.01, 0.01);
       FDirty_transparent := True;
     end;
   Fvalue_changed := Vector3(x, y, z);
@@ -1921,9 +1921,9 @@ PositionInterpolator357.SetKey([0, 0.2, 0.98, 0.99]);
 PositionInterpolator357.SetKeyValue([Vector3(1, 1, 1), Vector3(0.01, 0.01, 0.01), Vector3(0.01, 0.01, 0.01), Vector3(1, 1, 1)]);
 Group17.FdChildren.Add(PositionInterpolator357);
 { ROUTE clock.fraction_changed TO invisiable.set_fraction }
-Group17.AddRoute(TimeSensor352.EventFraction_changed, PositionInterpolator357.EventSet_fraction);
+Group17.AddRoute(TimeSensor352.AnyEvent('fraction_changed', True), PositionInterpolator357.EventSet_fraction);
 { ROUTE invisiable.value_changed TO projectiletransform.set_scale }
-Group17.AddRoute(PositionInterpolator357.EventValue_changed, Transform208.FdScale.EventIn);
+Group17.AddRoute(PositionInterpolator357.AnyEvent('value_changed', True), Transform208.FdScale.EventIn);
 { ROUTE WeightScript.CounterWeight TO Mover.set_MassCounterWeight }
 Group17.AddRoute(FieldVal336, FieldVal346);
 end;
@@ -1933,7 +1933,7 @@ begin
 { ROUTE LauncheeScript.ProjectileWeight TO Mover.set_MassProjectileWeight }
 Group17.AddRoute(FieldVal340, FieldVal347);
 { ROUTE clock.fraction_changed TO Mover.set_fraction }
-Group17.AddRoute(TimeSensor352.EventFraction_changed, FieldVal345);
+Group17.AddRoute(TimeSensor352.AnyEvent('fraction_changed', True), FieldVal345);
 { ROUTE Mover.value_changed TO ProjectileTransform.set_translation }
 Group17.AddRoute(FieldVal351, Transform323.FdTranslation.EventIn);
 { ROUTE Mover.transparent TO ProjectileTransform.set_scale }
@@ -1965,21 +1965,21 @@ Group17.AddRoute(TouchSensor50.EventIsActive, FieldVal334);
 { ROUTE WeightScript.whichchoice TO Weight.whichChoice }
 Group17.AddRoute(FieldVal335, Switch33.FdWhichChoice.EventIn);
 { ROUTE clock.fraction_changed TO flingerangles.set_fraction }
-Group17.AddRoute(TimeSensor352.EventFraction_changed, OrientationInterpolator354.EventSet_fraction);
+Group17.AddRoute(TimeSensor352.AnyEvent('fraction_changed', True), OrientationInterpolator354.EventSet_fraction);
 { ROUTE flingerangles.value_changed TO flinger.set_rotation }
-Group17.AddRoute(OrientationInterpolator354.EventValue_changed, Transform129.FdRotation.EventIn);
+Group17.AddRoute(OrientationInterpolator354.AnyEvent('value_changed', True), Transform129.FdRotation.EventIn);
 { ROUTE clock.fraction_changed TO verticalweightpath.set_fraction }
-Group17.AddRoute(TimeSensor352.EventFraction_changed, PositionInterpolator353.EventSet_fraction);
+Group17.AddRoute(TimeSensor352.AnyEvent('fraction_changed', True), PositionInterpolator353.EventSet_fraction);
 end;
 
 procedure InitTrebuchetPart26;
 begin
 { ROUTE verticalweightpath.value_changed TO verticalweight.set_translation }
-Group17.AddRoute(PositionInterpolator353.EventValue_changed, Transform227.FdTranslation.EventIn);
+Group17.AddRoute(PositionInterpolator353.AnyEvent('value_changed', True), Transform227.FdTranslation.EventIn);
 { ROUTE clock.fraction_changed TO pinpath.set_fraction }
-Group17.AddRoute(TimeSensor352.EventFraction_changed, PositionInterpolator355.EventSet_fraction);
+Group17.AddRoute(TimeSensor352.AnyEvent('fraction_changed', True), PositionInterpolator355.EventSet_fraction);
 { ROUTE pinpath.value_changed TO Pin.set_translation }
-Group17.AddRoute(PositionInterpolator355.EventValue_changed, Transform256.FdTranslation.EventIn);
+Group17.AddRoute(PositionInterpolator355.AnyEvent('value_changed', True), Transform256.FdTranslation.EventIn);
 X3D0.AddChildren([Group17]);
 end;
 

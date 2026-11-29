@@ -294,9 +294,9 @@ TimeSensor58.X3DName := 'TourTime';
 TimeSensor58.CycleInterval := 5;
 TimeSensor58.Loop := True;
 Transform20.FdChildren.Add(TimeSensor58);
-ProtoDeclare15.Node.AddChildren([Transform20]);
+ProtoDeclare15.Node.FdChildren.Add(Transform20);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-ProtoDeclare15.Node.AddRoute(TimeSensor58.EventFraction_changed, FieldVal51);
+ProtoDeclare15.Node.AddRoute(TimeSensor58.AnyEvent('fraction_changed', True), FieldVal51);
 { ROUTE Animate.translation_changed TO transform.set_translation }
 ProtoDeclare15.Node.AddRoute(FieldVal47.EventOut, Transform20.FdTranslation.EventIn);
 { ROUTE Animate.a TO shader.a }

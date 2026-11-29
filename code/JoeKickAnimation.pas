@@ -374,7 +374,7 @@ MetadataString32.X3DName := 'SymmetricalLeftRight';
 MetadataString32.Reference := 'correction options: ignore, warn, average, left, right, largest, smallest';
 MetadataString32.SetValue(['ignore']);
 MetadataSet31.FdValue.Add(MetadataString32);
-HAnimHumanoid30.Metadata := MetadataSet31;
+HAnimHumanoid30.FdMetadata.Value := MetadataSet31;
 HAnimJoint33 := THAnimJointNode.Create;
 HAnimJoint33.X3DName := 'humanoid_root';
 HAnimJoint33.X3DName := 'Joe_humanoid_root';
@@ -1107,19 +1107,3499 @@ begin
 Shape136.Appearance := Appearance137;
 IndexedFaceSet141 := TIndexedFaceSetNode.Create;
 IndexedFaceSet141.X3DName := 'Joe_skin_IndexedFaceSet';
+IndexedFaceSet141.FdCoordIndex.Items.Clear;
+IndexedFaceSet141.FdCoordIndex.Items.Capacity := 2780;
+IndexedFaceSet141.FdCoordIndex.Items.Add(0);
+IndexedFaceSet141.FdCoordIndex.Items.Add(9);
+IndexedFaceSet141.FdCoordIndex.Items.Add(5);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(0);
+IndexedFaceSet141.FdCoordIndex.Items.Add(7);
+IndexedFaceSet141.FdCoordIndex.Items.Add(9);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(0);
+IndexedFaceSet141.FdCoordIndex.Items.Add(5);
+IndexedFaceSet141.FdCoordIndex.Items.Add(1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(5);
+IndexedFaceSet141.FdCoordIndex.Items.Add(2);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(3);
+IndexedFaceSet141.FdCoordIndex.Items.Add(7);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(2);
+IndexedFaceSet141.FdCoordIndex.Items.Add(4);
+IndexedFaceSet141.FdCoordIndex.Items.Add(3);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(0);
+IndexedFaceSet141.FdCoordIndex.Items.Add(1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(7);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(2);
+IndexedFaceSet141.FdCoordIndex.Items.Add(3);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(5);
+IndexedFaceSet141.FdCoordIndex.Items.Add(6);
+IndexedFaceSet141.FdCoordIndex.Items.Add(2);
 end;
 
 procedure InitJoeKickAnimationPart20;
 begin
-IndexedFaceSet141.SetCoordIndex([0, 9, 5, -1, 0, 7, 9, -1, 0, 5, 1, -1, 1, 5, 2, -1, 1, 3, 7, -1, 2, 4, 3, -1, 0, 1, 7, -1, 1, 2, 3, -1, 5, 6, 2, -1, 7, 3, 8, -1, 6, 4, 2, -1, 3, 4, 8, -1, 9, 6, 5, -1, 9, 7, 8, -1, 4, 6, 10, -1, 4, 10, 12, -1, 4, 12, 8, -1, 10, 11, 12, -1, 9, 75, 24, -1, 9, 24, 74, -1, 9, 8, 75, -1, 9, 74, 6, -1, 10, 6, 74, -1, 12, 75, 8, -1, 74, 24, 29, -1, 24, 77, 29, -1, 10, 74, 29, -1, 77, 32, 29, -1, 32, 78, 29, -1, 78, 30, 29, -1, 30, 10, 29, -1, 41, 24, 75, -1, 41, 75, 12, -1, 41, 12, 42, -1, 41, 42, 80, -1, 41, 80, 44, -1, 41, 44, 79, -1, 41, 79, 24, -1, 81, 24, 79, -1, 81, 77, 24, -1, 81, 25, 77, -1, 81, 79, 25, -1, 25, 79, 44, -1, 25, 32, 77, -1, 25, 83, 32, -1, 25, 26, 83, -1, 25, 27, 26, -1, 25, 84, 27, -1, 25, 44, 84, -1, 11, 10, 30, -1, 11, 30, 13, -1, 11, 13, 15, -1, 11, 15, 14, -1, 11, 14, 42, -1, 11, 42, 12, -1, 15, 13, 16, -1, 15, 18, 14, -1, 15, 16, 76, -1, 15, 76, 18, -1, 76, 16, 17, -1, 76, 17, 82, -1, 76, 82, 19, -1, 76, 19, 18, -1, 22, 18, 19, -1, 22, 87, 18, -1, 22, 27, 84, -1, 22, 84, 87, -1, 87, 84, 85, -1, 85, 84, 44, -1, 85, 42, 14, -1, 87, 14, 18, -1, 87, 85, 14, -1, 20, 83, 26, -1, 20, 17, 16, -1, 20, 16, 88, -1, 20, 88, 83, -1, 88, 16, 13, -1, 88, 13, 86, -1, 88, 86, 83, -1, 86, 13, 30, -1, 86, 32, 83, -1, 23, 89, 22, -1, 89, 27, 22, -1, 89, 91, 27, -1, 91, 26, 27, -1, 91, 20, 26, -1, 21, 20, 91, -1, 21, 17, 20, -1, 21, 92, 17, -1, 82, 17, 92, -1, 82, 90, 19, -1, 23, 22, 19, -1, 23, 19, 90, -1, 82, 92, 101, -1, 82, 101, 99, -1, 82, 99, 93, -1, 82, 93, 95, -1, 82, 95, 97, -1, 82, 97, 90, -1, 23, 90, 97, -1, 23, 97, 94, -1, 23, 94, 89, -1, 89, 94, 96, -1, 89, 96, 95, -1, 89, 95, 93, -1, 89, 93, 91, -1, 91, 93, 99, -1, 91, 99, 100, -1, 91, 100, 98, -1, 21, 91, 98, -1, 21, 98, 101, -1, 21, 101, 92, -1, 85, 105, 42, -1, 85, 103, 105, -1, 85, 44, 103, -1, 103, 44, 104, -1, 80, 42, 105, -1, 80, 105, 102, -1, 80, 102, 104, -1, 80, 104, 44, -1, 105, 109, 102, -1, 102, 109, 47, -1, 47, 104, 102, -1, 104, 47, 45, -1, 104, 45, 103, -1, 103, 45, 46, -1, 103, 46, 109, -1, 103, 109, 105, -1, 109, 112, 110, -1, 109, 110, 47, -1, 47, 110, 111, -1, 47, 111, 45, -1, 45, 111, 113, -1, 113, 46, 45, -1, 46, 113, 112, -1, 112, 109, 46, -1, 112, 118, 110, -1, 110, 118, 115, -1, 110, 115, 111, -1, 111, 115, 117, -1, 111, 117, 113, -1, 113, 117, 116, -1, 113, 116, 112, -1, 112, 116, 118, -1, 115, 118, 119, -1, 119, 118, 122, -1, 118, 116, 122, -1, 122, 116, 120, -1, 116, 117, 120, -1, 120, 117, 121, -1, 117, 115, 121, -1, 115, 119, 121, -1, 119, 127, 123, -1, 119, 122, 127, -1, 122, 126, 127, -1, 122, 128, 126, -1, 122, 120, 128, -1, 120, 124, 128, -1, 120, 121, 124, -1, 121, 125, 124, -1, 121, 119, 125, -1, 119, 123, 125, -1, 127, 129, 123, -1, 127, 126, 129, -1, 129, 126, 141, -1, 141, 126, 143, -1, 126, 142, 143, -1, 126, 128, 142, -1, 128, 124, 130, -1, 142, 128, 130, -1, 124, 132, 130, -1, 124, 134, 132, -1, 125, 134, 124, -1, 125, 136, 134, -1, 125, 137, 136, -1, 125, 135, 137, -1, 125, 133, 135, -1, 125, 123, 133, -1, 123, 131, 133, -1, 123, 129, 131, -1, 131, 129, 138, -1, 129, 141, 138, -1, 138, 141, 144, -1, 141, 143, 144, -1, 143, 146, 144, -1, 142, 146, 143, -1, 142, 145, 146, -1, 139, 145, 142, -1, 130, 139, 142, -1, 139, 130, 132, -1, 139, 132, 154, -1, 132, 157, 154, -1, 132, 159, 157, -1, 132, 134, 159, -1, 134, 136, 159, -1, 136, 161, 159, -1, 136, 137, 161, -1, 137, 162, 161, -1, 160, 162, 137, -1, 135, 160, 137, -1, 133, 160, 135, -1, 133, 158, 160, -1, 131, 158, 133, -1, 156, 158, 131, -1, 153, 156, 131, -1, 131, 138, 153, -1, 138, 155, 153, -1, 140, 155, 138, -1, 138, 144, 140, -1, 144, 147, 140, -1, 140, 147, 145, -1, 140, 145, 139, -1, 139, 155, 140, -1, 154, 155, 139, -1, 146, 149, 144, -1, 146, 151, 149, -1, 145, 151, 146, -1, 150, 151, 145, -1, 145, 152, 150, -1, 147, 152, 145, -1, 147, 149, 152, -1, 147, 144, 149, -1, 148, 149, 151, -1, 148, 152, 149, -1, 148, 150, 152, -1, 148, 151, 150, -1, 160, 207, 162, -1, 160, 205, 207, -1, 165, 208, 205, -1, 160, 165, 205, -1, 158, 165, 160, -1, 161, 162, 207, -1, 161, 207, 206, -1, 165, 206, 208, -1, 206, 165, 161, -1, 161, 165, 159, -1, 207, 209, 211, -1, 205, 209, 207, -1, 205, 212, 209, -1, 205, 208, 212, -1, 206, 212, 208, -1, 206, 210, 212, -1, 206, 207, 210, -1, 207, 211, 210, -1, 209, 212, 213, -1, 212, 216, 213, -1, 212, 214, 216, -1, 210, 214, 212, -1, 210, 215, 214, -1, 210, 211, 215, -1, 209, 215, 211, -1, 209, 213, 215, -1, 217, 213, 216, -1, 217, 215, 213, -1, 217, 214, 215, -1, 217, 216, 214, -1, 158, 194, 165, -1, 192, 194, 158, -1, 164, 195, 192, -1, 158, 164, 192, -1, 156, 164, 158, -1, 159, 194, 165, -1, 159, 194, 193, -1, 159, 193, 195, -1, 159, 195, 164, -1, 159, 164, 157, -1, 157, 164, 180, -1, 192, 198, 194, -1, 192, 196, 198, -1, 192, 195, 196, -1, 195, 199, 196, -1, 196, 199, 200, -1, 199, 203, 200, -1, 193, 199, 195, -1, 193, 197, 199, -1, 193, 198, 197, -1, 193, 194, 198, -1, 199, 201, 203, -1, 197, 201, 199, -1, 197, 198, 201, -1, 198, 202, 201, -1, 196, 202, 198, -1, 200, 202, 196, -1, 204, 202, 200, -1, 204, 201, 202, -1, 204, 203, 201, -1, 204, 200, 203, -1, 156, 181, 164, -1, 156, 179, 181, -1, 156, 182, 179, -1, 156, 163, 182, -1, 163, 180, 182, -1, 157, 180, 163, -1, 164, 181, 180, -1, 179, 182, 183, -1, 182, 186, 183, -1, 182, 184, 186, -1, 180, 184, 182, -1, 180, 181, 184, -1, 181, 185, 184, -1, 179, 185, 181, -1, 183, 185, 179, -1, 183, 186, 187, -1, 186, 190, 187, -1, 184, 190, 186, -1, 184, 188, 190, -1, 184, 185, 188, -1, 185, 189, 188, -1, 185, 183, 189, -1, 183, 187, 189, -1, 191, 189, 187, -1, 191, 188, 189, -1, 191, 190, 188, -1, 191, 187, 190, -1, 153, 163, 156, -1, 153, 168, 163, -1, 153, 166, 168, -1, 153, 169, 166, -1, 155, 169, 153, -1, 155, 167, 169, -1, 154, 167, 155, -1, 154, 163, 167, -1, 154, 157, 163, -1, 163, 168, 167, -1, 166, 169, 170, -1, 169, 173, 170, -1, 169, 171, 173, -1, 169, 167, 171, -1, 167, 168, 171, -1, 168, 172, 171, -1, 168, 170, 172, -1, 170, 168, 166, -1, 170, 173, 174, -1, 173, 177, 174, -1, 173, 175, 177, -1, 173, 171, 175, -1, 171, 172, 175, -1, 172, 176, 175, -1, 172, 174, 176, -1, 170, 174, 172, -1, 178, 176, 174, -1, 178, 175, 176, -1, 178, 177, 175, -1, 178, 174, 177, -1, 86, 30, 221, -1, 86, 221, 219, -1, 86, 219, 32, -1, 32, 219, 220, -1, 78, 32, 220, -1, 78, 220, 218, -1, 78, 218, 221, -1, 78, 221, 30, -1, 221, 225, 219, -1, 219, 225, 35, -1, 35, 33, 219, -1, 33, 220, 219, -1, 33, 34, 220, -1, 220, 34, 218, -1, 221, 218, 34, -1, 34, 225, 221, -1, 225, 226, 228, -1, 225, 228, 35, -1, 35, 228, 229, -1, 35, 229, 33, -1, 33, 229, 227, -1, 33, 227, 34, -1, 34, 227, 226, -1, 34, 226, 225, -1, 226, 234, 228, -1, 228, 234, 232, -1, 232, 229, 228, -1, 232, 233, 229, -1, 229, 233, 227, -1, 227, 233, 231, -1, 227, 231, 226, -1, 226, 231, 234, -1, 231, 235, 234, -1, 235, 238, 234, -1, 234, 238, 232, -1, 238, 236, 232, -1, 232, 236, 233, -1, 236, 237, 233, -1, 233, 237, 231, -1, 231, 237, 235, -1, 235, 239, 243, -1, 235, 243, 238, -1, 238, 243, 242, -1, 238, 242, 244, -1, 238, 244, 236, -1, 236, 244, 240, -1, 236, 240, 237, -1, 237, 240, 241, -1, 237, 241, 235, -1, 235, 241, 239, -1, 243, 239, 245, -1, 243, 245, 242, -1, 245, 257, 242, -1, 257, 259, 242, -1, 242, 259, 258, -1, 242, 258, 244, -1, 244, 246, 240, -1, 258, 246, 244, -1, 240, 246, 248, -1, 240, 248, 250, -1, 241, 240, 250, -1, 241, 250, 252, -1, 241, 252, 253, -1, 241, 253, 251, -1, 241, 251, 249, -1, 241, 249, 239, -1, 239, 249, 247, -1, 239, 247, 245, -1, 247, 254, 245, -1, 245, 254, 257, -1, 254, 260, 257, -1, 257, 260, 259, -1, 259, 260, 262, -1, 258, 259, 262, -1, 258, 262, 261, -1, 255, 258, 261, -1, 246, 258, 255, -1, 255, 248, 246, -1, 255, 270, 248, -1, 248, 270, 273, -1, 248, 273, 275, -1, 248, 275, 250, -1, 250, 275, 252, -1, 252, 275, 277, -1, 252, 277, 253, -1, 253, 277, 278, -1, 276, 253, 278, -1, 251, 253, 276, -1, 249, 251, 276, -1, 249, 276, 274, -1, 247, 249, 274, -1, 272, 247, 274, -1, 269, 247, 272, -1, 247, 269, 254, -1, 254, 269, 271, -1, 256, 254, 271, -1, 254, 256, 260, -1, 260, 256, 263, -1, 256, 261, 263, -1, 256, 255, 261, -1, 255, 256, 271, -1, 270, 255, 271, -1, 262, 260, 265, -1, 262, 265, 267, -1, 261, 262, 267, -1, 266, 261, 267, -1, 261, 266, 268, -1, 263, 261, 268, -1, 263, 268, 265, -1, 263, 265, 260, -1, 264, 267, 265, -1, 264, 265, 268, -1, 264, 268, 266, -1, 264, 266, 267, -1, 276, 278, 323, -1, 276, 323, 321, -1, 281, 321, 324, -1, 276, 321, 281, -1, 274, 276, 281, -1, 277, 323, 278, -1, 277, 322, 323, -1, 281, 324, 322, -1, 322, 277, 281, -1, 277, 275, 281, -1, 323, 327, 325, -1, 321, 323, 325, -1, 321, 325, 328, -1, 321, 328, 324, -1, 322, 324, 328, -1, 322, 328, 326, -1, 322, 326, 323, -1, 323, 326, 327, -1, 325, 329, 328, -1, 328, 329, 332, -1, 328, 332, 330, -1, 326, 328, 330, -1, 326, 330, 331, -1, 326, 331, 327, -1, 325, 327, 331, -1, 325, 331, 329, -1, 333, 332, 329, -1, 333, 329, 331, -1, 333, 331, 330, -1, 333, 330, 332, -1, 274, 281, 310, -1, 308, 274, 310, -1, 280, 308, 311, -1, 274, 308, 280, -1, 272, 274, 280, -1, 275, 310, 281, -1, 275, 309, 310, -1, 275, 311, 309, -1, 275, 280, 311, -1, 275, 273, 280, -1, 273, 296, 280, -1, 308, 310, 314, -1, 308, 314, 312, -1, 308, 312, 311, -1, 311, 312, 315, -1, 312, 316, 315, -1, 315, 316, 319, -1, 309, 311, 315, -1, 309, 315, 313, -1, 309, 313, 314, -1, 309, 314, 310, -1, 315, 319, 317, -1, 313, 315, 317, -1, 313, 317, 314, -1, 314, 317, 318, -1, 312, 314, 318, -1, 316, 312, 318, -1, 320, 316, 318, -1, 320, 318, 317, -1, 320, 317, 319, -1, 320, 319, 316, -1, 272, 280, 297, -1, 272, 297, 295, -1, 272, 295, 298, -1, 272, 298, 279, -1, 279, 298, 296, -1, 273, 279, 296, -1, 280, 296, 297, -1, 295, 299, 298, -1, 298, 299, 302, -1, 298, 302, 300, -1, 296, 298, 300, -1, 296, 300, 297, -1, 297, 300, 301, -1, 295, 297, 301, -1, 299, 295, 301, -1, 299, 303, 302, -1, 302, 303, 306, -1, 300, 302, 306, -1, 300, 306, 304, -1, 300, 304, 301, -1, 301, 304, 305, -1, 301, 305, 299, -1, 299, 305, 303, -1, 307, 303, 305, -1, 307, 305, 304, -1, 307, 304, 306, -1, 307, 306, 303, -1, 269, 272, 279, -1, 269, 279, 284, -1, 269, 284, 282, -1, 269, 282, 285, -1, 271, 269, 285, -1, 271, 285, 283, -1, 270, 271, 283, -1, 270, 283, 279, -1, 270, 279, 273, -1, 279, 283, 284, -1, 282, 286, 285, -1, 285, 286, 289, -1, 285, 289, 287, -1, 285, 287, 283, -1, 283, 287, 284, -1, 284, 287, 288, -1, 284, 288, 286, -1, 286, 282, 284, -1, 286, 290, 289, -1, 289, 290, 293, -1, 289, 293, 291, -1, 289, 291, 287, -1, 287, 291, 288, -1, 288, 291, 292, -1, 288, 292, 290, -1, 286, 288, 290, -1, 294, 290, 292, -1, 294, 292, 291, -1, 294, 291, 293, -1, 294, 293, 290, -1, 97, 334, 336, -1, 97, 336, 94, -1, 94, 336, 96, -1, 336, 335, 96, -1, 96, 335, 95, -1, 95, 335, 337, -1, 95, 337, 334, -1, 95, 334, 97, -1, 334, 341, 336, -1, 336, 341, 338, -1, 336, 338, 335, -1, 335, 338, 340, -1, 335, 340, 337, -1, 337, 340, 339, -1, 337, 339, 334, -1, 334, 339, 341, -1, 341, 345, 342, -1, 341, 342, 338, -1, 338, 342, 340, -1, 340, 342, 344, -1, 340, 344, 339, -1, 339, 344, 343, -1, 339, 343, 345, -1, 339, 345, 341, -1, 345, 349, 342, -1, 342, 349, 351, -1, 342, 351, 346, -1, 342, 346, 344, -1, 71, 346, 348, -1, 71, 344, 346, -1, 71, 348, 347, -1, 71, 347, 344, -1, 344, 347, 343, -1, 343, 347, 352, -1, 343, 352, 349, -1, 343, 349, 345, -1, 349, 352, 356, -1, 349, 356, 353, -1, 349, 353, 355, -1, 349, 355, 351, -1, 354, 356, 352, -1, 354, 352, 350, -1, 354, 350, 351, -1, 354, 351, 355, -1, 353, 356, 357, -1, 353, 357, 358, -1, 353, 358, 359, -1, 353, 359, 360, -1, 353, 360, 361, -1, 353, 361, 355, -1, 354, 357, 356, -1, 350, 346, 351, -1, 348, 346, 347, -1, 350, 347, 346, -1, 350, 352, 347, -1, 354, 358, 357, -1, 354, 359, 358, -1, 354, 360, 359, -1, 354, 361, 360, -1, 354, 355, 361, -1, 101, 362, 365, -1, 101, 365, 99, -1, 99, 365, 100, -1, 100, 365, 363, -1, 100, 363, 98, -1, 98, 363, 364, -1, 98, 364, 101, -1, 101, 364, 362, -1, 362, 369, 367, -1, 362, 367, 365, -1, 365, 367, 363, -1, 363, 367, 368, -1, 363, 367, 368, -1, 363, 368, 366, -1, 363, 366, 364, -1, 364, 366, 362, -1, 362, 366, 369, -1, 369, 373, 371, -1, 369, 371, 367, -1, 367, 371, 368, -1, 368, 371, 372, -1, 368, 372, 366, -1, 366, 372, 370, -1, 366, 370, 369, -1, 369, 370, 373, -1, 373, 377, 380, -1, 373, 380, 375, -1, 373, 375, 371, -1, 371, 375, 372, -1, 372, 375, 376, -1, 372, 376, 374, -1, 372, 374, 370, -1, 370, 374, 379, -1, 373, 370, 379, -1, 373, 379, 377, -1, 377, 379, 383, -1, 377, 383, 381, -1, 377, 381, 384, -1, 377, 384, 380, -1, 381, 383, 389, -1, 381, 389, 388, -1, 381, 388, 387, -1, 381, 387, 386, -1, 381, 386, 385, -1, 381, 385, 384, -1, 376, 375, 374, -1, 378, 379, 374, -1, 378, 374, 375, -1, 378, 375, 380, -1, 382, 386, 387, -1, 382, 387, 388, -1, 382, 388, 389, -1, 382, 389, 383, -1, 382, 383, 379, -1, 382, 379, 378, -1, 382, 378, 380, -1, 382, 380, 384, -1, 382, 384, 385, -1, 382, 385, 386, -1]);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(7);
+IndexedFaceSet141.FdCoordIndex.Items.Add(3);
+IndexedFaceSet141.FdCoordIndex.Items.Add(8);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(6);
+IndexedFaceSet141.FdCoordIndex.Items.Add(4);
+IndexedFaceSet141.FdCoordIndex.Items.Add(2);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(3);
+IndexedFaceSet141.FdCoordIndex.Items.Add(4);
+IndexedFaceSet141.FdCoordIndex.Items.Add(8);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(9);
+IndexedFaceSet141.FdCoordIndex.Items.Add(6);
+IndexedFaceSet141.FdCoordIndex.Items.Add(5);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(9);
+IndexedFaceSet141.FdCoordIndex.Items.Add(7);
+IndexedFaceSet141.FdCoordIndex.Items.Add(8);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(4);
+IndexedFaceSet141.FdCoordIndex.Items.Add(6);
+IndexedFaceSet141.FdCoordIndex.Items.Add(10);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(4);
+IndexedFaceSet141.FdCoordIndex.Items.Add(10);
+IndexedFaceSet141.FdCoordIndex.Items.Add(12);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(4);
+IndexedFaceSet141.FdCoordIndex.Items.Add(12);
+IndexedFaceSet141.FdCoordIndex.Items.Add(8);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(10);
+IndexedFaceSet141.FdCoordIndex.Items.Add(11);
+IndexedFaceSet141.FdCoordIndex.Items.Add(12);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(9);
+IndexedFaceSet141.FdCoordIndex.Items.Add(75);
+IndexedFaceSet141.FdCoordIndex.Items.Add(24);
 end;
 
 procedure InitJoeKickAnimationPart21;
 begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(9);
+IndexedFaceSet141.FdCoordIndex.Items.Add(24);
+IndexedFaceSet141.FdCoordIndex.Items.Add(74);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(9);
+IndexedFaceSet141.FdCoordIndex.Items.Add(8);
+IndexedFaceSet141.FdCoordIndex.Items.Add(75);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(9);
+IndexedFaceSet141.FdCoordIndex.Items.Add(74);
+IndexedFaceSet141.FdCoordIndex.Items.Add(6);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(10);
+IndexedFaceSet141.FdCoordIndex.Items.Add(6);
+IndexedFaceSet141.FdCoordIndex.Items.Add(74);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(12);
+IndexedFaceSet141.FdCoordIndex.Items.Add(75);
+IndexedFaceSet141.FdCoordIndex.Items.Add(8);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(74);
+IndexedFaceSet141.FdCoordIndex.Items.Add(24);
+IndexedFaceSet141.FdCoordIndex.Items.Add(29);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(24);
+IndexedFaceSet141.FdCoordIndex.Items.Add(77);
+IndexedFaceSet141.FdCoordIndex.Items.Add(29);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(10);
+IndexedFaceSet141.FdCoordIndex.Items.Add(74);
+IndexedFaceSet141.FdCoordIndex.Items.Add(29);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(77);
+IndexedFaceSet141.FdCoordIndex.Items.Add(32);
+IndexedFaceSet141.FdCoordIndex.Items.Add(29);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(32);
+IndexedFaceSet141.FdCoordIndex.Items.Add(78);
+IndexedFaceSet141.FdCoordIndex.Items.Add(29);
+end;
+
+procedure InitJoeKickAnimationPart22;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(78);
+IndexedFaceSet141.FdCoordIndex.Items.Add(30);
+IndexedFaceSet141.FdCoordIndex.Items.Add(29);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(30);
+IndexedFaceSet141.FdCoordIndex.Items.Add(10);
+IndexedFaceSet141.FdCoordIndex.Items.Add(29);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(41);
+IndexedFaceSet141.FdCoordIndex.Items.Add(24);
+IndexedFaceSet141.FdCoordIndex.Items.Add(75);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(41);
+IndexedFaceSet141.FdCoordIndex.Items.Add(75);
+IndexedFaceSet141.FdCoordIndex.Items.Add(12);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(41);
+IndexedFaceSet141.FdCoordIndex.Items.Add(12);
+IndexedFaceSet141.FdCoordIndex.Items.Add(42);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(41);
+IndexedFaceSet141.FdCoordIndex.Items.Add(42);
+IndexedFaceSet141.FdCoordIndex.Items.Add(80);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(41);
+IndexedFaceSet141.FdCoordIndex.Items.Add(80);
+IndexedFaceSet141.FdCoordIndex.Items.Add(44);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(41);
+IndexedFaceSet141.FdCoordIndex.Items.Add(44);
+IndexedFaceSet141.FdCoordIndex.Items.Add(79);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(41);
+IndexedFaceSet141.FdCoordIndex.Items.Add(79);
+IndexedFaceSet141.FdCoordIndex.Items.Add(24);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(81);
+IndexedFaceSet141.FdCoordIndex.Items.Add(24);
+IndexedFaceSet141.FdCoordIndex.Items.Add(79);
+end;
+
+procedure InitJoeKickAnimationPart23;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(81);
+IndexedFaceSet141.FdCoordIndex.Items.Add(77);
+IndexedFaceSet141.FdCoordIndex.Items.Add(24);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(81);
+IndexedFaceSet141.FdCoordIndex.Items.Add(25);
+IndexedFaceSet141.FdCoordIndex.Items.Add(77);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(81);
+IndexedFaceSet141.FdCoordIndex.Items.Add(79);
+IndexedFaceSet141.FdCoordIndex.Items.Add(25);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(25);
+IndexedFaceSet141.FdCoordIndex.Items.Add(79);
+IndexedFaceSet141.FdCoordIndex.Items.Add(44);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(25);
+IndexedFaceSet141.FdCoordIndex.Items.Add(32);
+IndexedFaceSet141.FdCoordIndex.Items.Add(77);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(25);
+IndexedFaceSet141.FdCoordIndex.Items.Add(83);
+IndexedFaceSet141.FdCoordIndex.Items.Add(32);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(25);
+IndexedFaceSet141.FdCoordIndex.Items.Add(26);
+IndexedFaceSet141.FdCoordIndex.Items.Add(83);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(25);
+IndexedFaceSet141.FdCoordIndex.Items.Add(27);
+IndexedFaceSet141.FdCoordIndex.Items.Add(26);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(25);
+IndexedFaceSet141.FdCoordIndex.Items.Add(84);
+IndexedFaceSet141.FdCoordIndex.Items.Add(27);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(25);
+IndexedFaceSet141.FdCoordIndex.Items.Add(44);
+IndexedFaceSet141.FdCoordIndex.Items.Add(84);
+end;
+
+procedure InitJoeKickAnimationPart24;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(11);
+IndexedFaceSet141.FdCoordIndex.Items.Add(10);
+IndexedFaceSet141.FdCoordIndex.Items.Add(30);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(11);
+IndexedFaceSet141.FdCoordIndex.Items.Add(30);
+IndexedFaceSet141.FdCoordIndex.Items.Add(13);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(11);
+IndexedFaceSet141.FdCoordIndex.Items.Add(13);
+IndexedFaceSet141.FdCoordIndex.Items.Add(15);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(11);
+IndexedFaceSet141.FdCoordIndex.Items.Add(15);
+IndexedFaceSet141.FdCoordIndex.Items.Add(14);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(11);
+IndexedFaceSet141.FdCoordIndex.Items.Add(14);
+IndexedFaceSet141.FdCoordIndex.Items.Add(42);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(11);
+IndexedFaceSet141.FdCoordIndex.Items.Add(42);
+IndexedFaceSet141.FdCoordIndex.Items.Add(12);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(15);
+IndexedFaceSet141.FdCoordIndex.Items.Add(13);
+IndexedFaceSet141.FdCoordIndex.Items.Add(16);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(15);
+IndexedFaceSet141.FdCoordIndex.Items.Add(18);
+IndexedFaceSet141.FdCoordIndex.Items.Add(14);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(15);
+IndexedFaceSet141.FdCoordIndex.Items.Add(16);
+IndexedFaceSet141.FdCoordIndex.Items.Add(76);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(15);
+IndexedFaceSet141.FdCoordIndex.Items.Add(76);
+IndexedFaceSet141.FdCoordIndex.Items.Add(18);
+end;
+
+procedure InitJoeKickAnimationPart25;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(76);
+IndexedFaceSet141.FdCoordIndex.Items.Add(16);
+IndexedFaceSet141.FdCoordIndex.Items.Add(17);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(76);
+IndexedFaceSet141.FdCoordIndex.Items.Add(17);
+IndexedFaceSet141.FdCoordIndex.Items.Add(82);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(76);
+IndexedFaceSet141.FdCoordIndex.Items.Add(82);
+IndexedFaceSet141.FdCoordIndex.Items.Add(19);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(76);
+IndexedFaceSet141.FdCoordIndex.Items.Add(19);
+IndexedFaceSet141.FdCoordIndex.Items.Add(18);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(22);
+IndexedFaceSet141.FdCoordIndex.Items.Add(18);
+IndexedFaceSet141.FdCoordIndex.Items.Add(19);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(22);
+IndexedFaceSet141.FdCoordIndex.Items.Add(87);
+IndexedFaceSet141.FdCoordIndex.Items.Add(18);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(22);
+IndexedFaceSet141.FdCoordIndex.Items.Add(27);
+IndexedFaceSet141.FdCoordIndex.Items.Add(84);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(22);
+IndexedFaceSet141.FdCoordIndex.Items.Add(84);
+IndexedFaceSet141.FdCoordIndex.Items.Add(87);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(87);
+IndexedFaceSet141.FdCoordIndex.Items.Add(84);
+IndexedFaceSet141.FdCoordIndex.Items.Add(85);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(85);
+IndexedFaceSet141.FdCoordIndex.Items.Add(84);
+IndexedFaceSet141.FdCoordIndex.Items.Add(44);
+end;
+
+procedure InitJoeKickAnimationPart26;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(85);
+IndexedFaceSet141.FdCoordIndex.Items.Add(42);
+IndexedFaceSet141.FdCoordIndex.Items.Add(14);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(87);
+IndexedFaceSet141.FdCoordIndex.Items.Add(14);
+IndexedFaceSet141.FdCoordIndex.Items.Add(18);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(87);
+IndexedFaceSet141.FdCoordIndex.Items.Add(85);
+IndexedFaceSet141.FdCoordIndex.Items.Add(14);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(20);
+IndexedFaceSet141.FdCoordIndex.Items.Add(83);
+IndexedFaceSet141.FdCoordIndex.Items.Add(26);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(20);
+IndexedFaceSet141.FdCoordIndex.Items.Add(17);
+IndexedFaceSet141.FdCoordIndex.Items.Add(16);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(20);
+IndexedFaceSet141.FdCoordIndex.Items.Add(16);
+IndexedFaceSet141.FdCoordIndex.Items.Add(88);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(20);
+IndexedFaceSet141.FdCoordIndex.Items.Add(88);
+IndexedFaceSet141.FdCoordIndex.Items.Add(83);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(88);
+IndexedFaceSet141.FdCoordIndex.Items.Add(16);
+IndexedFaceSet141.FdCoordIndex.Items.Add(13);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(88);
+IndexedFaceSet141.FdCoordIndex.Items.Add(13);
+IndexedFaceSet141.FdCoordIndex.Items.Add(86);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(88);
+IndexedFaceSet141.FdCoordIndex.Items.Add(86);
+IndexedFaceSet141.FdCoordIndex.Items.Add(83);
+end;
+
+procedure InitJoeKickAnimationPart27;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(86);
+IndexedFaceSet141.FdCoordIndex.Items.Add(13);
+IndexedFaceSet141.FdCoordIndex.Items.Add(30);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(86);
+IndexedFaceSet141.FdCoordIndex.Items.Add(32);
+IndexedFaceSet141.FdCoordIndex.Items.Add(83);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(23);
+IndexedFaceSet141.FdCoordIndex.Items.Add(89);
+IndexedFaceSet141.FdCoordIndex.Items.Add(22);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(89);
+IndexedFaceSet141.FdCoordIndex.Items.Add(27);
+IndexedFaceSet141.FdCoordIndex.Items.Add(22);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(89);
+IndexedFaceSet141.FdCoordIndex.Items.Add(91);
+IndexedFaceSet141.FdCoordIndex.Items.Add(27);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(91);
+IndexedFaceSet141.FdCoordIndex.Items.Add(26);
+IndexedFaceSet141.FdCoordIndex.Items.Add(27);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(91);
+IndexedFaceSet141.FdCoordIndex.Items.Add(20);
+IndexedFaceSet141.FdCoordIndex.Items.Add(26);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(21);
+IndexedFaceSet141.FdCoordIndex.Items.Add(20);
+IndexedFaceSet141.FdCoordIndex.Items.Add(91);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(21);
+IndexedFaceSet141.FdCoordIndex.Items.Add(17);
+IndexedFaceSet141.FdCoordIndex.Items.Add(20);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(21);
+IndexedFaceSet141.FdCoordIndex.Items.Add(92);
+IndexedFaceSet141.FdCoordIndex.Items.Add(17);
+end;
+
+procedure InitJoeKickAnimationPart28;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(82);
+IndexedFaceSet141.FdCoordIndex.Items.Add(17);
+IndexedFaceSet141.FdCoordIndex.Items.Add(92);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(82);
+IndexedFaceSet141.FdCoordIndex.Items.Add(90);
+IndexedFaceSet141.FdCoordIndex.Items.Add(19);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(23);
+IndexedFaceSet141.FdCoordIndex.Items.Add(22);
+IndexedFaceSet141.FdCoordIndex.Items.Add(19);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(23);
+IndexedFaceSet141.FdCoordIndex.Items.Add(19);
+IndexedFaceSet141.FdCoordIndex.Items.Add(90);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(82);
+IndexedFaceSet141.FdCoordIndex.Items.Add(92);
+IndexedFaceSet141.FdCoordIndex.Items.Add(101);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(82);
+IndexedFaceSet141.FdCoordIndex.Items.Add(101);
+IndexedFaceSet141.FdCoordIndex.Items.Add(99);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(82);
+IndexedFaceSet141.FdCoordIndex.Items.Add(99);
+IndexedFaceSet141.FdCoordIndex.Items.Add(93);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(82);
+IndexedFaceSet141.FdCoordIndex.Items.Add(93);
+IndexedFaceSet141.FdCoordIndex.Items.Add(95);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(82);
+IndexedFaceSet141.FdCoordIndex.Items.Add(95);
+IndexedFaceSet141.FdCoordIndex.Items.Add(97);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(82);
+IndexedFaceSet141.FdCoordIndex.Items.Add(97);
+IndexedFaceSet141.FdCoordIndex.Items.Add(90);
+end;
+
+procedure InitJoeKickAnimationPart29;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(23);
+IndexedFaceSet141.FdCoordIndex.Items.Add(90);
+IndexedFaceSet141.FdCoordIndex.Items.Add(97);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(23);
+IndexedFaceSet141.FdCoordIndex.Items.Add(97);
+IndexedFaceSet141.FdCoordIndex.Items.Add(94);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(23);
+IndexedFaceSet141.FdCoordIndex.Items.Add(94);
+IndexedFaceSet141.FdCoordIndex.Items.Add(89);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(89);
+IndexedFaceSet141.FdCoordIndex.Items.Add(94);
+IndexedFaceSet141.FdCoordIndex.Items.Add(96);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(89);
+IndexedFaceSet141.FdCoordIndex.Items.Add(96);
+IndexedFaceSet141.FdCoordIndex.Items.Add(95);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(89);
+IndexedFaceSet141.FdCoordIndex.Items.Add(95);
+IndexedFaceSet141.FdCoordIndex.Items.Add(93);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(89);
+IndexedFaceSet141.FdCoordIndex.Items.Add(93);
+IndexedFaceSet141.FdCoordIndex.Items.Add(91);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(91);
+IndexedFaceSet141.FdCoordIndex.Items.Add(93);
+IndexedFaceSet141.FdCoordIndex.Items.Add(99);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(91);
+IndexedFaceSet141.FdCoordIndex.Items.Add(99);
+IndexedFaceSet141.FdCoordIndex.Items.Add(100);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(91);
+IndexedFaceSet141.FdCoordIndex.Items.Add(100);
+IndexedFaceSet141.FdCoordIndex.Items.Add(98);
+end;
+
+procedure InitJoeKickAnimationPart30;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(21);
+IndexedFaceSet141.FdCoordIndex.Items.Add(91);
+IndexedFaceSet141.FdCoordIndex.Items.Add(98);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(21);
+IndexedFaceSet141.FdCoordIndex.Items.Add(98);
+IndexedFaceSet141.FdCoordIndex.Items.Add(101);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(21);
+IndexedFaceSet141.FdCoordIndex.Items.Add(101);
+IndexedFaceSet141.FdCoordIndex.Items.Add(92);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(85);
+IndexedFaceSet141.FdCoordIndex.Items.Add(105);
+IndexedFaceSet141.FdCoordIndex.Items.Add(42);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(85);
+IndexedFaceSet141.FdCoordIndex.Items.Add(103);
+IndexedFaceSet141.FdCoordIndex.Items.Add(105);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(85);
+IndexedFaceSet141.FdCoordIndex.Items.Add(44);
+IndexedFaceSet141.FdCoordIndex.Items.Add(103);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(103);
+IndexedFaceSet141.FdCoordIndex.Items.Add(44);
+IndexedFaceSet141.FdCoordIndex.Items.Add(104);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(80);
+IndexedFaceSet141.FdCoordIndex.Items.Add(42);
+IndexedFaceSet141.FdCoordIndex.Items.Add(105);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(80);
+IndexedFaceSet141.FdCoordIndex.Items.Add(105);
+IndexedFaceSet141.FdCoordIndex.Items.Add(102);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(80);
+IndexedFaceSet141.FdCoordIndex.Items.Add(102);
+IndexedFaceSet141.FdCoordIndex.Items.Add(104);
+end;
+
+procedure InitJoeKickAnimationPart31;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(80);
+IndexedFaceSet141.FdCoordIndex.Items.Add(104);
+IndexedFaceSet141.FdCoordIndex.Items.Add(44);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(105);
+IndexedFaceSet141.FdCoordIndex.Items.Add(109);
+IndexedFaceSet141.FdCoordIndex.Items.Add(102);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(102);
+IndexedFaceSet141.FdCoordIndex.Items.Add(109);
+IndexedFaceSet141.FdCoordIndex.Items.Add(47);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(47);
+IndexedFaceSet141.FdCoordIndex.Items.Add(104);
+IndexedFaceSet141.FdCoordIndex.Items.Add(102);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(104);
+IndexedFaceSet141.FdCoordIndex.Items.Add(47);
+IndexedFaceSet141.FdCoordIndex.Items.Add(45);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(104);
+IndexedFaceSet141.FdCoordIndex.Items.Add(45);
+IndexedFaceSet141.FdCoordIndex.Items.Add(103);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(103);
+IndexedFaceSet141.FdCoordIndex.Items.Add(45);
+IndexedFaceSet141.FdCoordIndex.Items.Add(46);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(103);
+IndexedFaceSet141.FdCoordIndex.Items.Add(46);
+IndexedFaceSet141.FdCoordIndex.Items.Add(109);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(103);
+IndexedFaceSet141.FdCoordIndex.Items.Add(109);
+IndexedFaceSet141.FdCoordIndex.Items.Add(105);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(109);
+IndexedFaceSet141.FdCoordIndex.Items.Add(112);
+IndexedFaceSet141.FdCoordIndex.Items.Add(110);
+end;
+
+procedure InitJoeKickAnimationPart32;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(109);
+IndexedFaceSet141.FdCoordIndex.Items.Add(110);
+IndexedFaceSet141.FdCoordIndex.Items.Add(47);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(47);
+IndexedFaceSet141.FdCoordIndex.Items.Add(110);
+IndexedFaceSet141.FdCoordIndex.Items.Add(111);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(47);
+IndexedFaceSet141.FdCoordIndex.Items.Add(111);
+IndexedFaceSet141.FdCoordIndex.Items.Add(45);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(45);
+IndexedFaceSet141.FdCoordIndex.Items.Add(111);
+IndexedFaceSet141.FdCoordIndex.Items.Add(113);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(113);
+IndexedFaceSet141.FdCoordIndex.Items.Add(46);
+IndexedFaceSet141.FdCoordIndex.Items.Add(45);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(46);
+IndexedFaceSet141.FdCoordIndex.Items.Add(113);
+IndexedFaceSet141.FdCoordIndex.Items.Add(112);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(112);
+IndexedFaceSet141.FdCoordIndex.Items.Add(109);
+IndexedFaceSet141.FdCoordIndex.Items.Add(46);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(112);
+IndexedFaceSet141.FdCoordIndex.Items.Add(118);
+IndexedFaceSet141.FdCoordIndex.Items.Add(110);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(110);
+IndexedFaceSet141.FdCoordIndex.Items.Add(118);
+IndexedFaceSet141.FdCoordIndex.Items.Add(115);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(110);
+IndexedFaceSet141.FdCoordIndex.Items.Add(115);
+IndexedFaceSet141.FdCoordIndex.Items.Add(111);
+end;
+
+procedure InitJoeKickAnimationPart33;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(111);
+IndexedFaceSet141.FdCoordIndex.Items.Add(115);
+IndexedFaceSet141.FdCoordIndex.Items.Add(117);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(111);
+IndexedFaceSet141.FdCoordIndex.Items.Add(117);
+IndexedFaceSet141.FdCoordIndex.Items.Add(113);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(113);
+IndexedFaceSet141.FdCoordIndex.Items.Add(117);
+IndexedFaceSet141.FdCoordIndex.Items.Add(116);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(113);
+IndexedFaceSet141.FdCoordIndex.Items.Add(116);
+IndexedFaceSet141.FdCoordIndex.Items.Add(112);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(112);
+IndexedFaceSet141.FdCoordIndex.Items.Add(116);
+IndexedFaceSet141.FdCoordIndex.Items.Add(118);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(115);
+IndexedFaceSet141.FdCoordIndex.Items.Add(118);
+IndexedFaceSet141.FdCoordIndex.Items.Add(119);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(119);
+IndexedFaceSet141.FdCoordIndex.Items.Add(118);
+IndexedFaceSet141.FdCoordIndex.Items.Add(122);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(118);
+IndexedFaceSet141.FdCoordIndex.Items.Add(116);
+IndexedFaceSet141.FdCoordIndex.Items.Add(122);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(122);
+IndexedFaceSet141.FdCoordIndex.Items.Add(116);
+IndexedFaceSet141.FdCoordIndex.Items.Add(120);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(116);
+IndexedFaceSet141.FdCoordIndex.Items.Add(117);
+IndexedFaceSet141.FdCoordIndex.Items.Add(120);
+end;
+
+procedure InitJoeKickAnimationPart34;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(120);
+IndexedFaceSet141.FdCoordIndex.Items.Add(117);
+IndexedFaceSet141.FdCoordIndex.Items.Add(121);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(117);
+IndexedFaceSet141.FdCoordIndex.Items.Add(115);
+IndexedFaceSet141.FdCoordIndex.Items.Add(121);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(115);
+IndexedFaceSet141.FdCoordIndex.Items.Add(119);
+IndexedFaceSet141.FdCoordIndex.Items.Add(121);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(119);
+IndexedFaceSet141.FdCoordIndex.Items.Add(127);
+IndexedFaceSet141.FdCoordIndex.Items.Add(123);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(119);
+IndexedFaceSet141.FdCoordIndex.Items.Add(122);
+IndexedFaceSet141.FdCoordIndex.Items.Add(127);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(122);
+IndexedFaceSet141.FdCoordIndex.Items.Add(126);
+IndexedFaceSet141.FdCoordIndex.Items.Add(127);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(122);
+IndexedFaceSet141.FdCoordIndex.Items.Add(128);
+IndexedFaceSet141.FdCoordIndex.Items.Add(126);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(122);
+IndexedFaceSet141.FdCoordIndex.Items.Add(120);
+IndexedFaceSet141.FdCoordIndex.Items.Add(128);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(120);
+IndexedFaceSet141.FdCoordIndex.Items.Add(124);
+IndexedFaceSet141.FdCoordIndex.Items.Add(128);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(120);
+IndexedFaceSet141.FdCoordIndex.Items.Add(121);
+IndexedFaceSet141.FdCoordIndex.Items.Add(124);
+end;
+
+procedure InitJoeKickAnimationPart35;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(121);
+IndexedFaceSet141.FdCoordIndex.Items.Add(125);
+IndexedFaceSet141.FdCoordIndex.Items.Add(124);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(121);
+IndexedFaceSet141.FdCoordIndex.Items.Add(119);
+IndexedFaceSet141.FdCoordIndex.Items.Add(125);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(119);
+IndexedFaceSet141.FdCoordIndex.Items.Add(123);
+IndexedFaceSet141.FdCoordIndex.Items.Add(125);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(127);
+IndexedFaceSet141.FdCoordIndex.Items.Add(129);
+IndexedFaceSet141.FdCoordIndex.Items.Add(123);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(127);
+IndexedFaceSet141.FdCoordIndex.Items.Add(126);
+IndexedFaceSet141.FdCoordIndex.Items.Add(129);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(129);
+IndexedFaceSet141.FdCoordIndex.Items.Add(126);
+IndexedFaceSet141.FdCoordIndex.Items.Add(141);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(141);
+IndexedFaceSet141.FdCoordIndex.Items.Add(126);
+IndexedFaceSet141.FdCoordIndex.Items.Add(143);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(126);
+IndexedFaceSet141.FdCoordIndex.Items.Add(142);
+IndexedFaceSet141.FdCoordIndex.Items.Add(143);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(126);
+IndexedFaceSet141.FdCoordIndex.Items.Add(128);
+IndexedFaceSet141.FdCoordIndex.Items.Add(142);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(128);
+IndexedFaceSet141.FdCoordIndex.Items.Add(124);
+IndexedFaceSet141.FdCoordIndex.Items.Add(130);
+end;
+
+procedure InitJoeKickAnimationPart36;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(142);
+IndexedFaceSet141.FdCoordIndex.Items.Add(128);
+IndexedFaceSet141.FdCoordIndex.Items.Add(130);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(124);
+IndexedFaceSet141.FdCoordIndex.Items.Add(132);
+IndexedFaceSet141.FdCoordIndex.Items.Add(130);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(124);
+IndexedFaceSet141.FdCoordIndex.Items.Add(134);
+IndexedFaceSet141.FdCoordIndex.Items.Add(132);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(125);
+IndexedFaceSet141.FdCoordIndex.Items.Add(134);
+IndexedFaceSet141.FdCoordIndex.Items.Add(124);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(125);
+IndexedFaceSet141.FdCoordIndex.Items.Add(136);
+IndexedFaceSet141.FdCoordIndex.Items.Add(134);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(125);
+IndexedFaceSet141.FdCoordIndex.Items.Add(137);
+IndexedFaceSet141.FdCoordIndex.Items.Add(136);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(125);
+IndexedFaceSet141.FdCoordIndex.Items.Add(135);
+IndexedFaceSet141.FdCoordIndex.Items.Add(137);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(125);
+IndexedFaceSet141.FdCoordIndex.Items.Add(133);
+IndexedFaceSet141.FdCoordIndex.Items.Add(135);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(125);
+IndexedFaceSet141.FdCoordIndex.Items.Add(123);
+IndexedFaceSet141.FdCoordIndex.Items.Add(133);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(123);
+IndexedFaceSet141.FdCoordIndex.Items.Add(131);
+IndexedFaceSet141.FdCoordIndex.Items.Add(133);
+end;
+
+procedure InitJoeKickAnimationPart37;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(123);
+IndexedFaceSet141.FdCoordIndex.Items.Add(129);
+IndexedFaceSet141.FdCoordIndex.Items.Add(131);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(131);
+IndexedFaceSet141.FdCoordIndex.Items.Add(129);
+IndexedFaceSet141.FdCoordIndex.Items.Add(138);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(129);
+IndexedFaceSet141.FdCoordIndex.Items.Add(141);
+IndexedFaceSet141.FdCoordIndex.Items.Add(138);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(138);
+IndexedFaceSet141.FdCoordIndex.Items.Add(141);
+IndexedFaceSet141.FdCoordIndex.Items.Add(144);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(141);
+IndexedFaceSet141.FdCoordIndex.Items.Add(143);
+IndexedFaceSet141.FdCoordIndex.Items.Add(144);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(143);
+IndexedFaceSet141.FdCoordIndex.Items.Add(146);
+IndexedFaceSet141.FdCoordIndex.Items.Add(144);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(142);
+IndexedFaceSet141.FdCoordIndex.Items.Add(146);
+IndexedFaceSet141.FdCoordIndex.Items.Add(143);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(142);
+IndexedFaceSet141.FdCoordIndex.Items.Add(145);
+IndexedFaceSet141.FdCoordIndex.Items.Add(146);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(139);
+IndexedFaceSet141.FdCoordIndex.Items.Add(145);
+IndexedFaceSet141.FdCoordIndex.Items.Add(142);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(130);
+IndexedFaceSet141.FdCoordIndex.Items.Add(139);
+IndexedFaceSet141.FdCoordIndex.Items.Add(142);
+end;
+
+procedure InitJoeKickAnimationPart38;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(139);
+IndexedFaceSet141.FdCoordIndex.Items.Add(130);
+IndexedFaceSet141.FdCoordIndex.Items.Add(132);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(139);
+IndexedFaceSet141.FdCoordIndex.Items.Add(132);
+IndexedFaceSet141.FdCoordIndex.Items.Add(154);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(132);
+IndexedFaceSet141.FdCoordIndex.Items.Add(157);
+IndexedFaceSet141.FdCoordIndex.Items.Add(154);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(132);
+IndexedFaceSet141.FdCoordIndex.Items.Add(159);
+IndexedFaceSet141.FdCoordIndex.Items.Add(157);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(132);
+IndexedFaceSet141.FdCoordIndex.Items.Add(134);
+IndexedFaceSet141.FdCoordIndex.Items.Add(159);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(134);
+IndexedFaceSet141.FdCoordIndex.Items.Add(136);
+IndexedFaceSet141.FdCoordIndex.Items.Add(159);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(136);
+IndexedFaceSet141.FdCoordIndex.Items.Add(161);
+IndexedFaceSet141.FdCoordIndex.Items.Add(159);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(136);
+IndexedFaceSet141.FdCoordIndex.Items.Add(137);
+IndexedFaceSet141.FdCoordIndex.Items.Add(161);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(137);
+IndexedFaceSet141.FdCoordIndex.Items.Add(162);
+IndexedFaceSet141.FdCoordIndex.Items.Add(161);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(160);
+IndexedFaceSet141.FdCoordIndex.Items.Add(162);
+IndexedFaceSet141.FdCoordIndex.Items.Add(137);
+end;
+
+procedure InitJoeKickAnimationPart39;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(135);
+IndexedFaceSet141.FdCoordIndex.Items.Add(160);
+IndexedFaceSet141.FdCoordIndex.Items.Add(137);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(133);
+IndexedFaceSet141.FdCoordIndex.Items.Add(160);
+IndexedFaceSet141.FdCoordIndex.Items.Add(135);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(133);
+IndexedFaceSet141.FdCoordIndex.Items.Add(158);
+IndexedFaceSet141.FdCoordIndex.Items.Add(160);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(131);
+IndexedFaceSet141.FdCoordIndex.Items.Add(158);
+IndexedFaceSet141.FdCoordIndex.Items.Add(133);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(156);
+IndexedFaceSet141.FdCoordIndex.Items.Add(158);
+IndexedFaceSet141.FdCoordIndex.Items.Add(131);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(153);
+IndexedFaceSet141.FdCoordIndex.Items.Add(156);
+IndexedFaceSet141.FdCoordIndex.Items.Add(131);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(131);
+IndexedFaceSet141.FdCoordIndex.Items.Add(138);
+IndexedFaceSet141.FdCoordIndex.Items.Add(153);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(138);
+IndexedFaceSet141.FdCoordIndex.Items.Add(155);
+IndexedFaceSet141.FdCoordIndex.Items.Add(153);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(140);
+IndexedFaceSet141.FdCoordIndex.Items.Add(155);
+IndexedFaceSet141.FdCoordIndex.Items.Add(138);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(138);
+IndexedFaceSet141.FdCoordIndex.Items.Add(144);
+IndexedFaceSet141.FdCoordIndex.Items.Add(140);
+end;
+
+procedure InitJoeKickAnimationPart40;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(144);
+IndexedFaceSet141.FdCoordIndex.Items.Add(147);
+IndexedFaceSet141.FdCoordIndex.Items.Add(140);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(140);
+IndexedFaceSet141.FdCoordIndex.Items.Add(147);
+IndexedFaceSet141.FdCoordIndex.Items.Add(145);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(140);
+IndexedFaceSet141.FdCoordIndex.Items.Add(145);
+IndexedFaceSet141.FdCoordIndex.Items.Add(139);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(139);
+IndexedFaceSet141.FdCoordIndex.Items.Add(155);
+IndexedFaceSet141.FdCoordIndex.Items.Add(140);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(154);
+IndexedFaceSet141.FdCoordIndex.Items.Add(155);
+IndexedFaceSet141.FdCoordIndex.Items.Add(139);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(146);
+IndexedFaceSet141.FdCoordIndex.Items.Add(149);
+IndexedFaceSet141.FdCoordIndex.Items.Add(144);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(146);
+IndexedFaceSet141.FdCoordIndex.Items.Add(151);
+IndexedFaceSet141.FdCoordIndex.Items.Add(149);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(145);
+IndexedFaceSet141.FdCoordIndex.Items.Add(151);
+IndexedFaceSet141.FdCoordIndex.Items.Add(146);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(150);
+IndexedFaceSet141.FdCoordIndex.Items.Add(151);
+IndexedFaceSet141.FdCoordIndex.Items.Add(145);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(145);
+IndexedFaceSet141.FdCoordIndex.Items.Add(152);
+IndexedFaceSet141.FdCoordIndex.Items.Add(150);
+end;
+
+procedure InitJoeKickAnimationPart41;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(147);
+IndexedFaceSet141.FdCoordIndex.Items.Add(152);
+IndexedFaceSet141.FdCoordIndex.Items.Add(145);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(147);
+IndexedFaceSet141.FdCoordIndex.Items.Add(149);
+IndexedFaceSet141.FdCoordIndex.Items.Add(152);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(147);
+IndexedFaceSet141.FdCoordIndex.Items.Add(144);
+IndexedFaceSet141.FdCoordIndex.Items.Add(149);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(148);
+IndexedFaceSet141.FdCoordIndex.Items.Add(149);
+IndexedFaceSet141.FdCoordIndex.Items.Add(151);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(148);
+IndexedFaceSet141.FdCoordIndex.Items.Add(152);
+IndexedFaceSet141.FdCoordIndex.Items.Add(149);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(148);
+IndexedFaceSet141.FdCoordIndex.Items.Add(150);
+IndexedFaceSet141.FdCoordIndex.Items.Add(152);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(148);
+IndexedFaceSet141.FdCoordIndex.Items.Add(151);
+IndexedFaceSet141.FdCoordIndex.Items.Add(150);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(160);
+IndexedFaceSet141.FdCoordIndex.Items.Add(207);
+IndexedFaceSet141.FdCoordIndex.Items.Add(162);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(160);
+IndexedFaceSet141.FdCoordIndex.Items.Add(205);
+IndexedFaceSet141.FdCoordIndex.Items.Add(207);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(165);
+IndexedFaceSet141.FdCoordIndex.Items.Add(208);
+IndexedFaceSet141.FdCoordIndex.Items.Add(205);
+end;
+
+procedure InitJoeKickAnimationPart42;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(160);
+IndexedFaceSet141.FdCoordIndex.Items.Add(165);
+IndexedFaceSet141.FdCoordIndex.Items.Add(205);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(158);
+IndexedFaceSet141.FdCoordIndex.Items.Add(165);
+IndexedFaceSet141.FdCoordIndex.Items.Add(160);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(161);
+IndexedFaceSet141.FdCoordIndex.Items.Add(162);
+IndexedFaceSet141.FdCoordIndex.Items.Add(207);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(161);
+IndexedFaceSet141.FdCoordIndex.Items.Add(207);
+IndexedFaceSet141.FdCoordIndex.Items.Add(206);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(165);
+IndexedFaceSet141.FdCoordIndex.Items.Add(206);
+IndexedFaceSet141.FdCoordIndex.Items.Add(208);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(206);
+IndexedFaceSet141.FdCoordIndex.Items.Add(165);
+IndexedFaceSet141.FdCoordIndex.Items.Add(161);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(161);
+IndexedFaceSet141.FdCoordIndex.Items.Add(165);
+IndexedFaceSet141.FdCoordIndex.Items.Add(159);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(207);
+IndexedFaceSet141.FdCoordIndex.Items.Add(209);
+IndexedFaceSet141.FdCoordIndex.Items.Add(211);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(205);
+IndexedFaceSet141.FdCoordIndex.Items.Add(209);
+IndexedFaceSet141.FdCoordIndex.Items.Add(207);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(205);
+IndexedFaceSet141.FdCoordIndex.Items.Add(212);
+IndexedFaceSet141.FdCoordIndex.Items.Add(209);
+end;
+
+procedure InitJoeKickAnimationPart43;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(205);
+IndexedFaceSet141.FdCoordIndex.Items.Add(208);
+IndexedFaceSet141.FdCoordIndex.Items.Add(212);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(206);
+IndexedFaceSet141.FdCoordIndex.Items.Add(212);
+IndexedFaceSet141.FdCoordIndex.Items.Add(208);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(206);
+IndexedFaceSet141.FdCoordIndex.Items.Add(210);
+IndexedFaceSet141.FdCoordIndex.Items.Add(212);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(206);
+IndexedFaceSet141.FdCoordIndex.Items.Add(207);
+IndexedFaceSet141.FdCoordIndex.Items.Add(210);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(207);
+IndexedFaceSet141.FdCoordIndex.Items.Add(211);
+IndexedFaceSet141.FdCoordIndex.Items.Add(210);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(209);
+IndexedFaceSet141.FdCoordIndex.Items.Add(212);
+IndexedFaceSet141.FdCoordIndex.Items.Add(213);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(212);
+IndexedFaceSet141.FdCoordIndex.Items.Add(216);
+IndexedFaceSet141.FdCoordIndex.Items.Add(213);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(212);
+IndexedFaceSet141.FdCoordIndex.Items.Add(214);
+IndexedFaceSet141.FdCoordIndex.Items.Add(216);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(210);
+IndexedFaceSet141.FdCoordIndex.Items.Add(214);
+IndexedFaceSet141.FdCoordIndex.Items.Add(212);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(210);
+IndexedFaceSet141.FdCoordIndex.Items.Add(215);
+IndexedFaceSet141.FdCoordIndex.Items.Add(214);
+end;
+
+procedure InitJoeKickAnimationPart44;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(210);
+IndexedFaceSet141.FdCoordIndex.Items.Add(211);
+IndexedFaceSet141.FdCoordIndex.Items.Add(215);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(209);
+IndexedFaceSet141.FdCoordIndex.Items.Add(215);
+IndexedFaceSet141.FdCoordIndex.Items.Add(211);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(209);
+IndexedFaceSet141.FdCoordIndex.Items.Add(213);
+IndexedFaceSet141.FdCoordIndex.Items.Add(215);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(217);
+IndexedFaceSet141.FdCoordIndex.Items.Add(213);
+IndexedFaceSet141.FdCoordIndex.Items.Add(216);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(217);
+IndexedFaceSet141.FdCoordIndex.Items.Add(215);
+IndexedFaceSet141.FdCoordIndex.Items.Add(213);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(217);
+IndexedFaceSet141.FdCoordIndex.Items.Add(214);
+IndexedFaceSet141.FdCoordIndex.Items.Add(215);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(217);
+IndexedFaceSet141.FdCoordIndex.Items.Add(216);
+IndexedFaceSet141.FdCoordIndex.Items.Add(214);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(158);
+IndexedFaceSet141.FdCoordIndex.Items.Add(194);
+IndexedFaceSet141.FdCoordIndex.Items.Add(165);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(192);
+IndexedFaceSet141.FdCoordIndex.Items.Add(194);
+IndexedFaceSet141.FdCoordIndex.Items.Add(158);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(164);
+IndexedFaceSet141.FdCoordIndex.Items.Add(195);
+IndexedFaceSet141.FdCoordIndex.Items.Add(192);
+end;
+
+procedure InitJoeKickAnimationPart45;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(158);
+IndexedFaceSet141.FdCoordIndex.Items.Add(164);
+IndexedFaceSet141.FdCoordIndex.Items.Add(192);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(156);
+IndexedFaceSet141.FdCoordIndex.Items.Add(164);
+IndexedFaceSet141.FdCoordIndex.Items.Add(158);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(159);
+IndexedFaceSet141.FdCoordIndex.Items.Add(194);
+IndexedFaceSet141.FdCoordIndex.Items.Add(165);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(159);
+IndexedFaceSet141.FdCoordIndex.Items.Add(194);
+IndexedFaceSet141.FdCoordIndex.Items.Add(193);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(159);
+IndexedFaceSet141.FdCoordIndex.Items.Add(193);
+IndexedFaceSet141.FdCoordIndex.Items.Add(195);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(159);
+IndexedFaceSet141.FdCoordIndex.Items.Add(195);
+IndexedFaceSet141.FdCoordIndex.Items.Add(164);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(159);
+IndexedFaceSet141.FdCoordIndex.Items.Add(164);
+IndexedFaceSet141.FdCoordIndex.Items.Add(157);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(157);
+IndexedFaceSet141.FdCoordIndex.Items.Add(164);
+IndexedFaceSet141.FdCoordIndex.Items.Add(180);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(192);
+IndexedFaceSet141.FdCoordIndex.Items.Add(198);
+IndexedFaceSet141.FdCoordIndex.Items.Add(194);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(192);
+IndexedFaceSet141.FdCoordIndex.Items.Add(196);
+IndexedFaceSet141.FdCoordIndex.Items.Add(198);
+end;
+
+procedure InitJoeKickAnimationPart46;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(192);
+IndexedFaceSet141.FdCoordIndex.Items.Add(195);
+IndexedFaceSet141.FdCoordIndex.Items.Add(196);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(195);
+IndexedFaceSet141.FdCoordIndex.Items.Add(199);
+IndexedFaceSet141.FdCoordIndex.Items.Add(196);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(196);
+IndexedFaceSet141.FdCoordIndex.Items.Add(199);
+IndexedFaceSet141.FdCoordIndex.Items.Add(200);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(199);
+IndexedFaceSet141.FdCoordIndex.Items.Add(203);
+IndexedFaceSet141.FdCoordIndex.Items.Add(200);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(193);
+IndexedFaceSet141.FdCoordIndex.Items.Add(199);
+IndexedFaceSet141.FdCoordIndex.Items.Add(195);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(193);
+IndexedFaceSet141.FdCoordIndex.Items.Add(197);
+IndexedFaceSet141.FdCoordIndex.Items.Add(199);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(193);
+IndexedFaceSet141.FdCoordIndex.Items.Add(198);
+IndexedFaceSet141.FdCoordIndex.Items.Add(197);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(193);
+IndexedFaceSet141.FdCoordIndex.Items.Add(194);
+IndexedFaceSet141.FdCoordIndex.Items.Add(198);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(199);
+IndexedFaceSet141.FdCoordIndex.Items.Add(201);
+IndexedFaceSet141.FdCoordIndex.Items.Add(203);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(197);
+IndexedFaceSet141.FdCoordIndex.Items.Add(201);
+IndexedFaceSet141.FdCoordIndex.Items.Add(199);
+end;
+
+procedure InitJoeKickAnimationPart47;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(197);
+IndexedFaceSet141.FdCoordIndex.Items.Add(198);
+IndexedFaceSet141.FdCoordIndex.Items.Add(201);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(198);
+IndexedFaceSet141.FdCoordIndex.Items.Add(202);
+IndexedFaceSet141.FdCoordIndex.Items.Add(201);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(196);
+IndexedFaceSet141.FdCoordIndex.Items.Add(202);
+IndexedFaceSet141.FdCoordIndex.Items.Add(198);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(200);
+IndexedFaceSet141.FdCoordIndex.Items.Add(202);
+IndexedFaceSet141.FdCoordIndex.Items.Add(196);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(204);
+IndexedFaceSet141.FdCoordIndex.Items.Add(202);
+IndexedFaceSet141.FdCoordIndex.Items.Add(200);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(204);
+IndexedFaceSet141.FdCoordIndex.Items.Add(201);
+IndexedFaceSet141.FdCoordIndex.Items.Add(202);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(204);
+IndexedFaceSet141.FdCoordIndex.Items.Add(203);
+IndexedFaceSet141.FdCoordIndex.Items.Add(201);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(204);
+IndexedFaceSet141.FdCoordIndex.Items.Add(200);
+IndexedFaceSet141.FdCoordIndex.Items.Add(203);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(156);
+IndexedFaceSet141.FdCoordIndex.Items.Add(181);
+IndexedFaceSet141.FdCoordIndex.Items.Add(164);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(156);
+IndexedFaceSet141.FdCoordIndex.Items.Add(179);
+IndexedFaceSet141.FdCoordIndex.Items.Add(181);
+end;
+
+procedure InitJoeKickAnimationPart48;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(156);
+IndexedFaceSet141.FdCoordIndex.Items.Add(182);
+IndexedFaceSet141.FdCoordIndex.Items.Add(179);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(156);
+IndexedFaceSet141.FdCoordIndex.Items.Add(163);
+IndexedFaceSet141.FdCoordIndex.Items.Add(182);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(163);
+IndexedFaceSet141.FdCoordIndex.Items.Add(180);
+IndexedFaceSet141.FdCoordIndex.Items.Add(182);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(157);
+IndexedFaceSet141.FdCoordIndex.Items.Add(180);
+IndexedFaceSet141.FdCoordIndex.Items.Add(163);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(164);
+IndexedFaceSet141.FdCoordIndex.Items.Add(181);
+IndexedFaceSet141.FdCoordIndex.Items.Add(180);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(179);
+IndexedFaceSet141.FdCoordIndex.Items.Add(182);
+IndexedFaceSet141.FdCoordIndex.Items.Add(183);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(182);
+IndexedFaceSet141.FdCoordIndex.Items.Add(186);
+IndexedFaceSet141.FdCoordIndex.Items.Add(183);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(182);
+IndexedFaceSet141.FdCoordIndex.Items.Add(184);
+IndexedFaceSet141.FdCoordIndex.Items.Add(186);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(180);
+IndexedFaceSet141.FdCoordIndex.Items.Add(184);
+IndexedFaceSet141.FdCoordIndex.Items.Add(182);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(180);
+IndexedFaceSet141.FdCoordIndex.Items.Add(181);
+IndexedFaceSet141.FdCoordIndex.Items.Add(184);
+end;
+
+procedure InitJoeKickAnimationPart49;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(181);
+IndexedFaceSet141.FdCoordIndex.Items.Add(185);
+IndexedFaceSet141.FdCoordIndex.Items.Add(184);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(179);
+IndexedFaceSet141.FdCoordIndex.Items.Add(185);
+IndexedFaceSet141.FdCoordIndex.Items.Add(181);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(183);
+IndexedFaceSet141.FdCoordIndex.Items.Add(185);
+IndexedFaceSet141.FdCoordIndex.Items.Add(179);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(183);
+IndexedFaceSet141.FdCoordIndex.Items.Add(186);
+IndexedFaceSet141.FdCoordIndex.Items.Add(187);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(186);
+IndexedFaceSet141.FdCoordIndex.Items.Add(190);
+IndexedFaceSet141.FdCoordIndex.Items.Add(187);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(184);
+IndexedFaceSet141.FdCoordIndex.Items.Add(190);
+IndexedFaceSet141.FdCoordIndex.Items.Add(186);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(184);
+IndexedFaceSet141.FdCoordIndex.Items.Add(188);
+IndexedFaceSet141.FdCoordIndex.Items.Add(190);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(184);
+IndexedFaceSet141.FdCoordIndex.Items.Add(185);
+IndexedFaceSet141.FdCoordIndex.Items.Add(188);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(185);
+IndexedFaceSet141.FdCoordIndex.Items.Add(189);
+IndexedFaceSet141.FdCoordIndex.Items.Add(188);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(185);
+IndexedFaceSet141.FdCoordIndex.Items.Add(183);
+IndexedFaceSet141.FdCoordIndex.Items.Add(189);
+end;
+
+procedure InitJoeKickAnimationPart50;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(183);
+IndexedFaceSet141.FdCoordIndex.Items.Add(187);
+IndexedFaceSet141.FdCoordIndex.Items.Add(189);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(191);
+IndexedFaceSet141.FdCoordIndex.Items.Add(189);
+IndexedFaceSet141.FdCoordIndex.Items.Add(187);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(191);
+IndexedFaceSet141.FdCoordIndex.Items.Add(188);
+IndexedFaceSet141.FdCoordIndex.Items.Add(189);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(191);
+IndexedFaceSet141.FdCoordIndex.Items.Add(190);
+IndexedFaceSet141.FdCoordIndex.Items.Add(188);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(191);
+IndexedFaceSet141.FdCoordIndex.Items.Add(187);
+IndexedFaceSet141.FdCoordIndex.Items.Add(190);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(153);
+IndexedFaceSet141.FdCoordIndex.Items.Add(163);
+IndexedFaceSet141.FdCoordIndex.Items.Add(156);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(153);
+IndexedFaceSet141.FdCoordIndex.Items.Add(168);
+IndexedFaceSet141.FdCoordIndex.Items.Add(163);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(153);
+IndexedFaceSet141.FdCoordIndex.Items.Add(166);
+IndexedFaceSet141.FdCoordIndex.Items.Add(168);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(153);
+IndexedFaceSet141.FdCoordIndex.Items.Add(169);
+IndexedFaceSet141.FdCoordIndex.Items.Add(166);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(155);
+IndexedFaceSet141.FdCoordIndex.Items.Add(169);
+IndexedFaceSet141.FdCoordIndex.Items.Add(153);
+end;
+
+procedure InitJoeKickAnimationPart51;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(155);
+IndexedFaceSet141.FdCoordIndex.Items.Add(167);
+IndexedFaceSet141.FdCoordIndex.Items.Add(169);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(154);
+IndexedFaceSet141.FdCoordIndex.Items.Add(167);
+IndexedFaceSet141.FdCoordIndex.Items.Add(155);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(154);
+IndexedFaceSet141.FdCoordIndex.Items.Add(163);
+IndexedFaceSet141.FdCoordIndex.Items.Add(167);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(154);
+IndexedFaceSet141.FdCoordIndex.Items.Add(157);
+IndexedFaceSet141.FdCoordIndex.Items.Add(163);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(163);
+IndexedFaceSet141.FdCoordIndex.Items.Add(168);
+IndexedFaceSet141.FdCoordIndex.Items.Add(167);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(166);
+IndexedFaceSet141.FdCoordIndex.Items.Add(169);
+IndexedFaceSet141.FdCoordIndex.Items.Add(170);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(169);
+IndexedFaceSet141.FdCoordIndex.Items.Add(173);
+IndexedFaceSet141.FdCoordIndex.Items.Add(170);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(169);
+IndexedFaceSet141.FdCoordIndex.Items.Add(171);
+IndexedFaceSet141.FdCoordIndex.Items.Add(173);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(169);
+IndexedFaceSet141.FdCoordIndex.Items.Add(167);
+IndexedFaceSet141.FdCoordIndex.Items.Add(171);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(167);
+IndexedFaceSet141.FdCoordIndex.Items.Add(168);
+IndexedFaceSet141.FdCoordIndex.Items.Add(171);
+end;
+
+procedure InitJoeKickAnimationPart52;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(168);
+IndexedFaceSet141.FdCoordIndex.Items.Add(172);
+IndexedFaceSet141.FdCoordIndex.Items.Add(171);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(168);
+IndexedFaceSet141.FdCoordIndex.Items.Add(170);
+IndexedFaceSet141.FdCoordIndex.Items.Add(172);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(170);
+IndexedFaceSet141.FdCoordIndex.Items.Add(168);
+IndexedFaceSet141.FdCoordIndex.Items.Add(166);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(170);
+IndexedFaceSet141.FdCoordIndex.Items.Add(173);
+IndexedFaceSet141.FdCoordIndex.Items.Add(174);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(173);
+IndexedFaceSet141.FdCoordIndex.Items.Add(177);
+IndexedFaceSet141.FdCoordIndex.Items.Add(174);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(173);
+IndexedFaceSet141.FdCoordIndex.Items.Add(175);
+IndexedFaceSet141.FdCoordIndex.Items.Add(177);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(173);
+IndexedFaceSet141.FdCoordIndex.Items.Add(171);
+IndexedFaceSet141.FdCoordIndex.Items.Add(175);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(171);
+IndexedFaceSet141.FdCoordIndex.Items.Add(172);
+IndexedFaceSet141.FdCoordIndex.Items.Add(175);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(172);
+IndexedFaceSet141.FdCoordIndex.Items.Add(176);
+IndexedFaceSet141.FdCoordIndex.Items.Add(175);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(172);
+IndexedFaceSet141.FdCoordIndex.Items.Add(174);
+IndexedFaceSet141.FdCoordIndex.Items.Add(176);
+end;
+
+procedure InitJoeKickAnimationPart53;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(170);
+IndexedFaceSet141.FdCoordIndex.Items.Add(174);
+IndexedFaceSet141.FdCoordIndex.Items.Add(172);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(178);
+IndexedFaceSet141.FdCoordIndex.Items.Add(176);
+IndexedFaceSet141.FdCoordIndex.Items.Add(174);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(178);
+IndexedFaceSet141.FdCoordIndex.Items.Add(175);
+IndexedFaceSet141.FdCoordIndex.Items.Add(176);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(178);
+IndexedFaceSet141.FdCoordIndex.Items.Add(177);
+IndexedFaceSet141.FdCoordIndex.Items.Add(175);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(178);
+IndexedFaceSet141.FdCoordIndex.Items.Add(174);
+IndexedFaceSet141.FdCoordIndex.Items.Add(177);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(86);
+IndexedFaceSet141.FdCoordIndex.Items.Add(30);
+IndexedFaceSet141.FdCoordIndex.Items.Add(221);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(86);
+IndexedFaceSet141.FdCoordIndex.Items.Add(221);
+IndexedFaceSet141.FdCoordIndex.Items.Add(219);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(86);
+IndexedFaceSet141.FdCoordIndex.Items.Add(219);
+IndexedFaceSet141.FdCoordIndex.Items.Add(32);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(32);
+IndexedFaceSet141.FdCoordIndex.Items.Add(219);
+IndexedFaceSet141.FdCoordIndex.Items.Add(220);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(78);
+IndexedFaceSet141.FdCoordIndex.Items.Add(32);
+IndexedFaceSet141.FdCoordIndex.Items.Add(220);
+end;
+
+procedure InitJoeKickAnimationPart54;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(78);
+IndexedFaceSet141.FdCoordIndex.Items.Add(220);
+IndexedFaceSet141.FdCoordIndex.Items.Add(218);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(78);
+IndexedFaceSet141.FdCoordIndex.Items.Add(218);
+IndexedFaceSet141.FdCoordIndex.Items.Add(221);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(78);
+IndexedFaceSet141.FdCoordIndex.Items.Add(221);
+IndexedFaceSet141.FdCoordIndex.Items.Add(30);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(221);
+IndexedFaceSet141.FdCoordIndex.Items.Add(225);
+IndexedFaceSet141.FdCoordIndex.Items.Add(219);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(219);
+IndexedFaceSet141.FdCoordIndex.Items.Add(225);
+IndexedFaceSet141.FdCoordIndex.Items.Add(35);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(35);
+IndexedFaceSet141.FdCoordIndex.Items.Add(33);
+IndexedFaceSet141.FdCoordIndex.Items.Add(219);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(33);
+IndexedFaceSet141.FdCoordIndex.Items.Add(220);
+IndexedFaceSet141.FdCoordIndex.Items.Add(219);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(33);
+IndexedFaceSet141.FdCoordIndex.Items.Add(34);
+IndexedFaceSet141.FdCoordIndex.Items.Add(220);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(220);
+IndexedFaceSet141.FdCoordIndex.Items.Add(34);
+IndexedFaceSet141.FdCoordIndex.Items.Add(218);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(221);
+IndexedFaceSet141.FdCoordIndex.Items.Add(218);
+IndexedFaceSet141.FdCoordIndex.Items.Add(34);
+end;
+
+procedure InitJoeKickAnimationPart55;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(34);
+IndexedFaceSet141.FdCoordIndex.Items.Add(225);
+IndexedFaceSet141.FdCoordIndex.Items.Add(221);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(225);
+IndexedFaceSet141.FdCoordIndex.Items.Add(226);
+IndexedFaceSet141.FdCoordIndex.Items.Add(228);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(225);
+IndexedFaceSet141.FdCoordIndex.Items.Add(228);
+IndexedFaceSet141.FdCoordIndex.Items.Add(35);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(35);
+IndexedFaceSet141.FdCoordIndex.Items.Add(228);
+IndexedFaceSet141.FdCoordIndex.Items.Add(229);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(35);
+IndexedFaceSet141.FdCoordIndex.Items.Add(229);
+IndexedFaceSet141.FdCoordIndex.Items.Add(33);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(33);
+IndexedFaceSet141.FdCoordIndex.Items.Add(229);
+IndexedFaceSet141.FdCoordIndex.Items.Add(227);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(33);
+IndexedFaceSet141.FdCoordIndex.Items.Add(227);
+IndexedFaceSet141.FdCoordIndex.Items.Add(34);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(34);
+IndexedFaceSet141.FdCoordIndex.Items.Add(227);
+IndexedFaceSet141.FdCoordIndex.Items.Add(226);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(34);
+IndexedFaceSet141.FdCoordIndex.Items.Add(226);
+IndexedFaceSet141.FdCoordIndex.Items.Add(225);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(226);
+IndexedFaceSet141.FdCoordIndex.Items.Add(234);
+IndexedFaceSet141.FdCoordIndex.Items.Add(228);
+end;
+
+procedure InitJoeKickAnimationPart56;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(228);
+IndexedFaceSet141.FdCoordIndex.Items.Add(234);
+IndexedFaceSet141.FdCoordIndex.Items.Add(232);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(232);
+IndexedFaceSet141.FdCoordIndex.Items.Add(229);
+IndexedFaceSet141.FdCoordIndex.Items.Add(228);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(232);
+IndexedFaceSet141.FdCoordIndex.Items.Add(233);
+IndexedFaceSet141.FdCoordIndex.Items.Add(229);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(229);
+IndexedFaceSet141.FdCoordIndex.Items.Add(233);
+IndexedFaceSet141.FdCoordIndex.Items.Add(227);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(227);
+IndexedFaceSet141.FdCoordIndex.Items.Add(233);
+IndexedFaceSet141.FdCoordIndex.Items.Add(231);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(227);
+IndexedFaceSet141.FdCoordIndex.Items.Add(231);
+IndexedFaceSet141.FdCoordIndex.Items.Add(226);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(226);
+IndexedFaceSet141.FdCoordIndex.Items.Add(231);
+IndexedFaceSet141.FdCoordIndex.Items.Add(234);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(231);
+IndexedFaceSet141.FdCoordIndex.Items.Add(235);
+IndexedFaceSet141.FdCoordIndex.Items.Add(234);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(235);
+IndexedFaceSet141.FdCoordIndex.Items.Add(238);
+IndexedFaceSet141.FdCoordIndex.Items.Add(234);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(234);
+IndexedFaceSet141.FdCoordIndex.Items.Add(238);
+IndexedFaceSet141.FdCoordIndex.Items.Add(232);
+end;
+
+procedure InitJoeKickAnimationPart57;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(238);
+IndexedFaceSet141.FdCoordIndex.Items.Add(236);
+IndexedFaceSet141.FdCoordIndex.Items.Add(232);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(232);
+IndexedFaceSet141.FdCoordIndex.Items.Add(236);
+IndexedFaceSet141.FdCoordIndex.Items.Add(233);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(236);
+IndexedFaceSet141.FdCoordIndex.Items.Add(237);
+IndexedFaceSet141.FdCoordIndex.Items.Add(233);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(233);
+IndexedFaceSet141.FdCoordIndex.Items.Add(237);
+IndexedFaceSet141.FdCoordIndex.Items.Add(231);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(231);
+IndexedFaceSet141.FdCoordIndex.Items.Add(237);
+IndexedFaceSet141.FdCoordIndex.Items.Add(235);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(235);
+IndexedFaceSet141.FdCoordIndex.Items.Add(239);
+IndexedFaceSet141.FdCoordIndex.Items.Add(243);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(235);
+IndexedFaceSet141.FdCoordIndex.Items.Add(243);
+IndexedFaceSet141.FdCoordIndex.Items.Add(238);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(238);
+IndexedFaceSet141.FdCoordIndex.Items.Add(243);
+IndexedFaceSet141.FdCoordIndex.Items.Add(242);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(238);
+IndexedFaceSet141.FdCoordIndex.Items.Add(242);
+IndexedFaceSet141.FdCoordIndex.Items.Add(244);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(238);
+IndexedFaceSet141.FdCoordIndex.Items.Add(244);
+IndexedFaceSet141.FdCoordIndex.Items.Add(236);
+end;
+
+procedure InitJoeKickAnimationPart58;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(236);
+IndexedFaceSet141.FdCoordIndex.Items.Add(244);
+IndexedFaceSet141.FdCoordIndex.Items.Add(240);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(236);
+IndexedFaceSet141.FdCoordIndex.Items.Add(240);
+IndexedFaceSet141.FdCoordIndex.Items.Add(237);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(237);
+IndexedFaceSet141.FdCoordIndex.Items.Add(240);
+IndexedFaceSet141.FdCoordIndex.Items.Add(241);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(237);
+IndexedFaceSet141.FdCoordIndex.Items.Add(241);
+IndexedFaceSet141.FdCoordIndex.Items.Add(235);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(235);
+IndexedFaceSet141.FdCoordIndex.Items.Add(241);
+IndexedFaceSet141.FdCoordIndex.Items.Add(239);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(243);
+IndexedFaceSet141.FdCoordIndex.Items.Add(239);
+IndexedFaceSet141.FdCoordIndex.Items.Add(245);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(243);
+IndexedFaceSet141.FdCoordIndex.Items.Add(245);
+IndexedFaceSet141.FdCoordIndex.Items.Add(242);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(245);
+IndexedFaceSet141.FdCoordIndex.Items.Add(257);
+IndexedFaceSet141.FdCoordIndex.Items.Add(242);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(257);
+IndexedFaceSet141.FdCoordIndex.Items.Add(259);
+IndexedFaceSet141.FdCoordIndex.Items.Add(242);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(242);
+IndexedFaceSet141.FdCoordIndex.Items.Add(259);
+IndexedFaceSet141.FdCoordIndex.Items.Add(258);
+end;
+
+procedure InitJoeKickAnimationPart59;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(242);
+IndexedFaceSet141.FdCoordIndex.Items.Add(258);
+IndexedFaceSet141.FdCoordIndex.Items.Add(244);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(244);
+IndexedFaceSet141.FdCoordIndex.Items.Add(246);
+IndexedFaceSet141.FdCoordIndex.Items.Add(240);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(258);
+IndexedFaceSet141.FdCoordIndex.Items.Add(246);
+IndexedFaceSet141.FdCoordIndex.Items.Add(244);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(240);
+IndexedFaceSet141.FdCoordIndex.Items.Add(246);
+IndexedFaceSet141.FdCoordIndex.Items.Add(248);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(240);
+IndexedFaceSet141.FdCoordIndex.Items.Add(248);
+IndexedFaceSet141.FdCoordIndex.Items.Add(250);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(241);
+IndexedFaceSet141.FdCoordIndex.Items.Add(240);
+IndexedFaceSet141.FdCoordIndex.Items.Add(250);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(241);
+IndexedFaceSet141.FdCoordIndex.Items.Add(250);
+IndexedFaceSet141.FdCoordIndex.Items.Add(252);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(241);
+IndexedFaceSet141.FdCoordIndex.Items.Add(252);
+IndexedFaceSet141.FdCoordIndex.Items.Add(253);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(241);
+IndexedFaceSet141.FdCoordIndex.Items.Add(253);
+IndexedFaceSet141.FdCoordIndex.Items.Add(251);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(241);
+IndexedFaceSet141.FdCoordIndex.Items.Add(251);
+IndexedFaceSet141.FdCoordIndex.Items.Add(249);
+end;
+
+procedure InitJoeKickAnimationPart60;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(241);
+IndexedFaceSet141.FdCoordIndex.Items.Add(249);
+IndexedFaceSet141.FdCoordIndex.Items.Add(239);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(239);
+IndexedFaceSet141.FdCoordIndex.Items.Add(249);
+IndexedFaceSet141.FdCoordIndex.Items.Add(247);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(239);
+IndexedFaceSet141.FdCoordIndex.Items.Add(247);
+IndexedFaceSet141.FdCoordIndex.Items.Add(245);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(247);
+IndexedFaceSet141.FdCoordIndex.Items.Add(254);
+IndexedFaceSet141.FdCoordIndex.Items.Add(245);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(245);
+IndexedFaceSet141.FdCoordIndex.Items.Add(254);
+IndexedFaceSet141.FdCoordIndex.Items.Add(257);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(254);
+IndexedFaceSet141.FdCoordIndex.Items.Add(260);
+IndexedFaceSet141.FdCoordIndex.Items.Add(257);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(257);
+IndexedFaceSet141.FdCoordIndex.Items.Add(260);
+IndexedFaceSet141.FdCoordIndex.Items.Add(259);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(259);
+IndexedFaceSet141.FdCoordIndex.Items.Add(260);
+IndexedFaceSet141.FdCoordIndex.Items.Add(262);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(258);
+IndexedFaceSet141.FdCoordIndex.Items.Add(259);
+IndexedFaceSet141.FdCoordIndex.Items.Add(262);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(258);
+IndexedFaceSet141.FdCoordIndex.Items.Add(262);
+IndexedFaceSet141.FdCoordIndex.Items.Add(261);
+end;
+
+procedure InitJoeKickAnimationPart61;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(255);
+IndexedFaceSet141.FdCoordIndex.Items.Add(258);
+IndexedFaceSet141.FdCoordIndex.Items.Add(261);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(246);
+IndexedFaceSet141.FdCoordIndex.Items.Add(258);
+IndexedFaceSet141.FdCoordIndex.Items.Add(255);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(255);
+IndexedFaceSet141.FdCoordIndex.Items.Add(248);
+IndexedFaceSet141.FdCoordIndex.Items.Add(246);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(255);
+IndexedFaceSet141.FdCoordIndex.Items.Add(270);
+IndexedFaceSet141.FdCoordIndex.Items.Add(248);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(248);
+IndexedFaceSet141.FdCoordIndex.Items.Add(270);
+IndexedFaceSet141.FdCoordIndex.Items.Add(273);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(248);
+IndexedFaceSet141.FdCoordIndex.Items.Add(273);
+IndexedFaceSet141.FdCoordIndex.Items.Add(275);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(248);
+IndexedFaceSet141.FdCoordIndex.Items.Add(275);
+IndexedFaceSet141.FdCoordIndex.Items.Add(250);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(250);
+IndexedFaceSet141.FdCoordIndex.Items.Add(275);
+IndexedFaceSet141.FdCoordIndex.Items.Add(252);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(252);
+IndexedFaceSet141.FdCoordIndex.Items.Add(275);
+IndexedFaceSet141.FdCoordIndex.Items.Add(277);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(252);
+IndexedFaceSet141.FdCoordIndex.Items.Add(277);
+IndexedFaceSet141.FdCoordIndex.Items.Add(253);
+end;
+
+procedure InitJoeKickAnimationPart62;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(253);
+IndexedFaceSet141.FdCoordIndex.Items.Add(277);
+IndexedFaceSet141.FdCoordIndex.Items.Add(278);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(276);
+IndexedFaceSet141.FdCoordIndex.Items.Add(253);
+IndexedFaceSet141.FdCoordIndex.Items.Add(278);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(251);
+IndexedFaceSet141.FdCoordIndex.Items.Add(253);
+IndexedFaceSet141.FdCoordIndex.Items.Add(276);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(249);
+IndexedFaceSet141.FdCoordIndex.Items.Add(251);
+IndexedFaceSet141.FdCoordIndex.Items.Add(276);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(249);
+IndexedFaceSet141.FdCoordIndex.Items.Add(276);
+IndexedFaceSet141.FdCoordIndex.Items.Add(274);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(247);
+IndexedFaceSet141.FdCoordIndex.Items.Add(249);
+IndexedFaceSet141.FdCoordIndex.Items.Add(274);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(272);
+IndexedFaceSet141.FdCoordIndex.Items.Add(247);
+IndexedFaceSet141.FdCoordIndex.Items.Add(274);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(269);
+IndexedFaceSet141.FdCoordIndex.Items.Add(247);
+IndexedFaceSet141.FdCoordIndex.Items.Add(272);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(247);
+IndexedFaceSet141.FdCoordIndex.Items.Add(269);
+IndexedFaceSet141.FdCoordIndex.Items.Add(254);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(254);
+IndexedFaceSet141.FdCoordIndex.Items.Add(269);
+IndexedFaceSet141.FdCoordIndex.Items.Add(271);
+end;
+
+procedure InitJoeKickAnimationPart63;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(256);
+IndexedFaceSet141.FdCoordIndex.Items.Add(254);
+IndexedFaceSet141.FdCoordIndex.Items.Add(271);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(254);
+IndexedFaceSet141.FdCoordIndex.Items.Add(256);
+IndexedFaceSet141.FdCoordIndex.Items.Add(260);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(260);
+IndexedFaceSet141.FdCoordIndex.Items.Add(256);
+IndexedFaceSet141.FdCoordIndex.Items.Add(263);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(256);
+IndexedFaceSet141.FdCoordIndex.Items.Add(261);
+IndexedFaceSet141.FdCoordIndex.Items.Add(263);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(256);
+IndexedFaceSet141.FdCoordIndex.Items.Add(255);
+IndexedFaceSet141.FdCoordIndex.Items.Add(261);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(255);
+IndexedFaceSet141.FdCoordIndex.Items.Add(256);
+IndexedFaceSet141.FdCoordIndex.Items.Add(271);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(270);
+IndexedFaceSet141.FdCoordIndex.Items.Add(255);
+IndexedFaceSet141.FdCoordIndex.Items.Add(271);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(262);
+IndexedFaceSet141.FdCoordIndex.Items.Add(260);
+IndexedFaceSet141.FdCoordIndex.Items.Add(265);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(262);
+IndexedFaceSet141.FdCoordIndex.Items.Add(265);
+IndexedFaceSet141.FdCoordIndex.Items.Add(267);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(261);
+IndexedFaceSet141.FdCoordIndex.Items.Add(262);
+IndexedFaceSet141.FdCoordIndex.Items.Add(267);
+end;
+
+procedure InitJoeKickAnimationPart64;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(266);
+IndexedFaceSet141.FdCoordIndex.Items.Add(261);
+IndexedFaceSet141.FdCoordIndex.Items.Add(267);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(261);
+IndexedFaceSet141.FdCoordIndex.Items.Add(266);
+IndexedFaceSet141.FdCoordIndex.Items.Add(268);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(263);
+IndexedFaceSet141.FdCoordIndex.Items.Add(261);
+IndexedFaceSet141.FdCoordIndex.Items.Add(268);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(263);
+IndexedFaceSet141.FdCoordIndex.Items.Add(268);
+IndexedFaceSet141.FdCoordIndex.Items.Add(265);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(263);
+IndexedFaceSet141.FdCoordIndex.Items.Add(265);
+IndexedFaceSet141.FdCoordIndex.Items.Add(260);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(264);
+IndexedFaceSet141.FdCoordIndex.Items.Add(267);
+IndexedFaceSet141.FdCoordIndex.Items.Add(265);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(264);
+IndexedFaceSet141.FdCoordIndex.Items.Add(265);
+IndexedFaceSet141.FdCoordIndex.Items.Add(268);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(264);
+IndexedFaceSet141.FdCoordIndex.Items.Add(268);
+IndexedFaceSet141.FdCoordIndex.Items.Add(266);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(264);
+IndexedFaceSet141.FdCoordIndex.Items.Add(266);
+IndexedFaceSet141.FdCoordIndex.Items.Add(267);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(276);
+IndexedFaceSet141.FdCoordIndex.Items.Add(278);
+IndexedFaceSet141.FdCoordIndex.Items.Add(323);
+end;
+
+procedure InitJoeKickAnimationPart65;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(276);
+IndexedFaceSet141.FdCoordIndex.Items.Add(323);
+IndexedFaceSet141.FdCoordIndex.Items.Add(321);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(281);
+IndexedFaceSet141.FdCoordIndex.Items.Add(321);
+IndexedFaceSet141.FdCoordIndex.Items.Add(324);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(276);
+IndexedFaceSet141.FdCoordIndex.Items.Add(321);
+IndexedFaceSet141.FdCoordIndex.Items.Add(281);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(274);
+IndexedFaceSet141.FdCoordIndex.Items.Add(276);
+IndexedFaceSet141.FdCoordIndex.Items.Add(281);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(277);
+IndexedFaceSet141.FdCoordIndex.Items.Add(323);
+IndexedFaceSet141.FdCoordIndex.Items.Add(278);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(277);
+IndexedFaceSet141.FdCoordIndex.Items.Add(322);
+IndexedFaceSet141.FdCoordIndex.Items.Add(323);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(281);
+IndexedFaceSet141.FdCoordIndex.Items.Add(324);
+IndexedFaceSet141.FdCoordIndex.Items.Add(322);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(322);
+IndexedFaceSet141.FdCoordIndex.Items.Add(277);
+IndexedFaceSet141.FdCoordIndex.Items.Add(281);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(277);
+IndexedFaceSet141.FdCoordIndex.Items.Add(275);
+IndexedFaceSet141.FdCoordIndex.Items.Add(281);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(323);
+IndexedFaceSet141.FdCoordIndex.Items.Add(327);
+IndexedFaceSet141.FdCoordIndex.Items.Add(325);
+end;
+
+procedure InitJoeKickAnimationPart66;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(321);
+IndexedFaceSet141.FdCoordIndex.Items.Add(323);
+IndexedFaceSet141.FdCoordIndex.Items.Add(325);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(321);
+IndexedFaceSet141.FdCoordIndex.Items.Add(325);
+IndexedFaceSet141.FdCoordIndex.Items.Add(328);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(321);
+IndexedFaceSet141.FdCoordIndex.Items.Add(328);
+IndexedFaceSet141.FdCoordIndex.Items.Add(324);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(322);
+IndexedFaceSet141.FdCoordIndex.Items.Add(324);
+IndexedFaceSet141.FdCoordIndex.Items.Add(328);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(322);
+IndexedFaceSet141.FdCoordIndex.Items.Add(328);
+IndexedFaceSet141.FdCoordIndex.Items.Add(326);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(322);
+IndexedFaceSet141.FdCoordIndex.Items.Add(326);
+IndexedFaceSet141.FdCoordIndex.Items.Add(323);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(323);
+IndexedFaceSet141.FdCoordIndex.Items.Add(326);
+IndexedFaceSet141.FdCoordIndex.Items.Add(327);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(325);
+IndexedFaceSet141.FdCoordIndex.Items.Add(329);
+IndexedFaceSet141.FdCoordIndex.Items.Add(328);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(328);
+IndexedFaceSet141.FdCoordIndex.Items.Add(329);
+IndexedFaceSet141.FdCoordIndex.Items.Add(332);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(328);
+IndexedFaceSet141.FdCoordIndex.Items.Add(332);
+IndexedFaceSet141.FdCoordIndex.Items.Add(330);
+end;
+
+procedure InitJoeKickAnimationPart67;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(326);
+IndexedFaceSet141.FdCoordIndex.Items.Add(328);
+IndexedFaceSet141.FdCoordIndex.Items.Add(330);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(326);
+IndexedFaceSet141.FdCoordIndex.Items.Add(330);
+IndexedFaceSet141.FdCoordIndex.Items.Add(331);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(326);
+IndexedFaceSet141.FdCoordIndex.Items.Add(331);
+IndexedFaceSet141.FdCoordIndex.Items.Add(327);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(325);
+IndexedFaceSet141.FdCoordIndex.Items.Add(327);
+IndexedFaceSet141.FdCoordIndex.Items.Add(331);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(325);
+IndexedFaceSet141.FdCoordIndex.Items.Add(331);
+IndexedFaceSet141.FdCoordIndex.Items.Add(329);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(333);
+IndexedFaceSet141.FdCoordIndex.Items.Add(332);
+IndexedFaceSet141.FdCoordIndex.Items.Add(329);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(333);
+IndexedFaceSet141.FdCoordIndex.Items.Add(329);
+IndexedFaceSet141.FdCoordIndex.Items.Add(331);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(333);
+IndexedFaceSet141.FdCoordIndex.Items.Add(331);
+IndexedFaceSet141.FdCoordIndex.Items.Add(330);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(333);
+IndexedFaceSet141.FdCoordIndex.Items.Add(330);
+IndexedFaceSet141.FdCoordIndex.Items.Add(332);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(274);
+IndexedFaceSet141.FdCoordIndex.Items.Add(281);
+IndexedFaceSet141.FdCoordIndex.Items.Add(310);
+end;
+
+procedure InitJoeKickAnimationPart68;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(308);
+IndexedFaceSet141.FdCoordIndex.Items.Add(274);
+IndexedFaceSet141.FdCoordIndex.Items.Add(310);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(280);
+IndexedFaceSet141.FdCoordIndex.Items.Add(308);
+IndexedFaceSet141.FdCoordIndex.Items.Add(311);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(274);
+IndexedFaceSet141.FdCoordIndex.Items.Add(308);
+IndexedFaceSet141.FdCoordIndex.Items.Add(280);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(272);
+IndexedFaceSet141.FdCoordIndex.Items.Add(274);
+IndexedFaceSet141.FdCoordIndex.Items.Add(280);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(275);
+IndexedFaceSet141.FdCoordIndex.Items.Add(310);
+IndexedFaceSet141.FdCoordIndex.Items.Add(281);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(275);
+IndexedFaceSet141.FdCoordIndex.Items.Add(309);
+IndexedFaceSet141.FdCoordIndex.Items.Add(310);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(275);
+IndexedFaceSet141.FdCoordIndex.Items.Add(311);
+IndexedFaceSet141.FdCoordIndex.Items.Add(309);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(275);
+IndexedFaceSet141.FdCoordIndex.Items.Add(280);
+IndexedFaceSet141.FdCoordIndex.Items.Add(311);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(275);
+IndexedFaceSet141.FdCoordIndex.Items.Add(273);
+IndexedFaceSet141.FdCoordIndex.Items.Add(280);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(273);
+IndexedFaceSet141.FdCoordIndex.Items.Add(296);
+IndexedFaceSet141.FdCoordIndex.Items.Add(280);
+end;
+
+procedure InitJoeKickAnimationPart69;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(308);
+IndexedFaceSet141.FdCoordIndex.Items.Add(310);
+IndexedFaceSet141.FdCoordIndex.Items.Add(314);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(308);
+IndexedFaceSet141.FdCoordIndex.Items.Add(314);
+IndexedFaceSet141.FdCoordIndex.Items.Add(312);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(308);
+IndexedFaceSet141.FdCoordIndex.Items.Add(312);
+IndexedFaceSet141.FdCoordIndex.Items.Add(311);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(311);
+IndexedFaceSet141.FdCoordIndex.Items.Add(312);
+IndexedFaceSet141.FdCoordIndex.Items.Add(315);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(312);
+IndexedFaceSet141.FdCoordIndex.Items.Add(316);
+IndexedFaceSet141.FdCoordIndex.Items.Add(315);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(315);
+IndexedFaceSet141.FdCoordIndex.Items.Add(316);
+IndexedFaceSet141.FdCoordIndex.Items.Add(319);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(309);
+IndexedFaceSet141.FdCoordIndex.Items.Add(311);
+IndexedFaceSet141.FdCoordIndex.Items.Add(315);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(309);
+IndexedFaceSet141.FdCoordIndex.Items.Add(315);
+IndexedFaceSet141.FdCoordIndex.Items.Add(313);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(309);
+IndexedFaceSet141.FdCoordIndex.Items.Add(313);
+IndexedFaceSet141.FdCoordIndex.Items.Add(314);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(309);
+IndexedFaceSet141.FdCoordIndex.Items.Add(314);
+IndexedFaceSet141.FdCoordIndex.Items.Add(310);
+end;
+
+procedure InitJoeKickAnimationPart70;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(315);
+IndexedFaceSet141.FdCoordIndex.Items.Add(319);
+IndexedFaceSet141.FdCoordIndex.Items.Add(317);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(313);
+IndexedFaceSet141.FdCoordIndex.Items.Add(315);
+IndexedFaceSet141.FdCoordIndex.Items.Add(317);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(313);
+IndexedFaceSet141.FdCoordIndex.Items.Add(317);
+IndexedFaceSet141.FdCoordIndex.Items.Add(314);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(314);
+IndexedFaceSet141.FdCoordIndex.Items.Add(317);
+IndexedFaceSet141.FdCoordIndex.Items.Add(318);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(312);
+IndexedFaceSet141.FdCoordIndex.Items.Add(314);
+IndexedFaceSet141.FdCoordIndex.Items.Add(318);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(316);
+IndexedFaceSet141.FdCoordIndex.Items.Add(312);
+IndexedFaceSet141.FdCoordIndex.Items.Add(318);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(320);
+IndexedFaceSet141.FdCoordIndex.Items.Add(316);
+IndexedFaceSet141.FdCoordIndex.Items.Add(318);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(320);
+IndexedFaceSet141.FdCoordIndex.Items.Add(318);
+IndexedFaceSet141.FdCoordIndex.Items.Add(317);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(320);
+IndexedFaceSet141.FdCoordIndex.Items.Add(317);
+IndexedFaceSet141.FdCoordIndex.Items.Add(319);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(320);
+IndexedFaceSet141.FdCoordIndex.Items.Add(319);
+IndexedFaceSet141.FdCoordIndex.Items.Add(316);
+end;
+
+procedure InitJoeKickAnimationPart71;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(272);
+IndexedFaceSet141.FdCoordIndex.Items.Add(280);
+IndexedFaceSet141.FdCoordIndex.Items.Add(297);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(272);
+IndexedFaceSet141.FdCoordIndex.Items.Add(297);
+IndexedFaceSet141.FdCoordIndex.Items.Add(295);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(272);
+IndexedFaceSet141.FdCoordIndex.Items.Add(295);
+IndexedFaceSet141.FdCoordIndex.Items.Add(298);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(272);
+IndexedFaceSet141.FdCoordIndex.Items.Add(298);
+IndexedFaceSet141.FdCoordIndex.Items.Add(279);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(279);
+IndexedFaceSet141.FdCoordIndex.Items.Add(298);
+IndexedFaceSet141.FdCoordIndex.Items.Add(296);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(273);
+IndexedFaceSet141.FdCoordIndex.Items.Add(279);
+IndexedFaceSet141.FdCoordIndex.Items.Add(296);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(280);
+IndexedFaceSet141.FdCoordIndex.Items.Add(296);
+IndexedFaceSet141.FdCoordIndex.Items.Add(297);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(295);
+IndexedFaceSet141.FdCoordIndex.Items.Add(299);
+IndexedFaceSet141.FdCoordIndex.Items.Add(298);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(298);
+IndexedFaceSet141.FdCoordIndex.Items.Add(299);
+IndexedFaceSet141.FdCoordIndex.Items.Add(302);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(298);
+IndexedFaceSet141.FdCoordIndex.Items.Add(302);
+IndexedFaceSet141.FdCoordIndex.Items.Add(300);
+end;
+
+procedure InitJoeKickAnimationPart72;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(296);
+IndexedFaceSet141.FdCoordIndex.Items.Add(298);
+IndexedFaceSet141.FdCoordIndex.Items.Add(300);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(296);
+IndexedFaceSet141.FdCoordIndex.Items.Add(300);
+IndexedFaceSet141.FdCoordIndex.Items.Add(297);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(297);
+IndexedFaceSet141.FdCoordIndex.Items.Add(300);
+IndexedFaceSet141.FdCoordIndex.Items.Add(301);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(295);
+IndexedFaceSet141.FdCoordIndex.Items.Add(297);
+IndexedFaceSet141.FdCoordIndex.Items.Add(301);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(299);
+IndexedFaceSet141.FdCoordIndex.Items.Add(295);
+IndexedFaceSet141.FdCoordIndex.Items.Add(301);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(299);
+IndexedFaceSet141.FdCoordIndex.Items.Add(303);
+IndexedFaceSet141.FdCoordIndex.Items.Add(302);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(302);
+IndexedFaceSet141.FdCoordIndex.Items.Add(303);
+IndexedFaceSet141.FdCoordIndex.Items.Add(306);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(300);
+IndexedFaceSet141.FdCoordIndex.Items.Add(302);
+IndexedFaceSet141.FdCoordIndex.Items.Add(306);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(300);
+IndexedFaceSet141.FdCoordIndex.Items.Add(306);
+IndexedFaceSet141.FdCoordIndex.Items.Add(304);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(300);
+IndexedFaceSet141.FdCoordIndex.Items.Add(304);
+IndexedFaceSet141.FdCoordIndex.Items.Add(301);
+end;
+
+procedure InitJoeKickAnimationPart73;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(301);
+IndexedFaceSet141.FdCoordIndex.Items.Add(304);
+IndexedFaceSet141.FdCoordIndex.Items.Add(305);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(301);
+IndexedFaceSet141.FdCoordIndex.Items.Add(305);
+IndexedFaceSet141.FdCoordIndex.Items.Add(299);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(299);
+IndexedFaceSet141.FdCoordIndex.Items.Add(305);
+IndexedFaceSet141.FdCoordIndex.Items.Add(303);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(307);
+IndexedFaceSet141.FdCoordIndex.Items.Add(303);
+IndexedFaceSet141.FdCoordIndex.Items.Add(305);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(307);
+IndexedFaceSet141.FdCoordIndex.Items.Add(305);
+IndexedFaceSet141.FdCoordIndex.Items.Add(304);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(307);
+IndexedFaceSet141.FdCoordIndex.Items.Add(304);
+IndexedFaceSet141.FdCoordIndex.Items.Add(306);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(307);
+IndexedFaceSet141.FdCoordIndex.Items.Add(306);
+IndexedFaceSet141.FdCoordIndex.Items.Add(303);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(269);
+IndexedFaceSet141.FdCoordIndex.Items.Add(272);
+IndexedFaceSet141.FdCoordIndex.Items.Add(279);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(269);
+IndexedFaceSet141.FdCoordIndex.Items.Add(279);
+IndexedFaceSet141.FdCoordIndex.Items.Add(284);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(269);
+IndexedFaceSet141.FdCoordIndex.Items.Add(284);
+IndexedFaceSet141.FdCoordIndex.Items.Add(282);
+end;
+
+procedure InitJoeKickAnimationPart74;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(269);
+IndexedFaceSet141.FdCoordIndex.Items.Add(282);
+IndexedFaceSet141.FdCoordIndex.Items.Add(285);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(271);
+IndexedFaceSet141.FdCoordIndex.Items.Add(269);
+IndexedFaceSet141.FdCoordIndex.Items.Add(285);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(271);
+IndexedFaceSet141.FdCoordIndex.Items.Add(285);
+IndexedFaceSet141.FdCoordIndex.Items.Add(283);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(270);
+IndexedFaceSet141.FdCoordIndex.Items.Add(271);
+IndexedFaceSet141.FdCoordIndex.Items.Add(283);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(270);
+IndexedFaceSet141.FdCoordIndex.Items.Add(283);
+IndexedFaceSet141.FdCoordIndex.Items.Add(279);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(270);
+IndexedFaceSet141.FdCoordIndex.Items.Add(279);
+IndexedFaceSet141.FdCoordIndex.Items.Add(273);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(279);
+IndexedFaceSet141.FdCoordIndex.Items.Add(283);
+IndexedFaceSet141.FdCoordIndex.Items.Add(284);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(282);
+IndexedFaceSet141.FdCoordIndex.Items.Add(286);
+IndexedFaceSet141.FdCoordIndex.Items.Add(285);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(285);
+IndexedFaceSet141.FdCoordIndex.Items.Add(286);
+IndexedFaceSet141.FdCoordIndex.Items.Add(289);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(285);
+IndexedFaceSet141.FdCoordIndex.Items.Add(289);
+IndexedFaceSet141.FdCoordIndex.Items.Add(287);
+end;
+
+procedure InitJoeKickAnimationPart75;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(285);
+IndexedFaceSet141.FdCoordIndex.Items.Add(287);
+IndexedFaceSet141.FdCoordIndex.Items.Add(283);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(283);
+IndexedFaceSet141.FdCoordIndex.Items.Add(287);
+IndexedFaceSet141.FdCoordIndex.Items.Add(284);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(284);
+IndexedFaceSet141.FdCoordIndex.Items.Add(287);
+IndexedFaceSet141.FdCoordIndex.Items.Add(288);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(284);
+IndexedFaceSet141.FdCoordIndex.Items.Add(288);
+IndexedFaceSet141.FdCoordIndex.Items.Add(286);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(286);
+IndexedFaceSet141.FdCoordIndex.Items.Add(282);
+IndexedFaceSet141.FdCoordIndex.Items.Add(284);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(286);
+IndexedFaceSet141.FdCoordIndex.Items.Add(290);
+IndexedFaceSet141.FdCoordIndex.Items.Add(289);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(289);
+IndexedFaceSet141.FdCoordIndex.Items.Add(290);
+IndexedFaceSet141.FdCoordIndex.Items.Add(293);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(289);
+IndexedFaceSet141.FdCoordIndex.Items.Add(293);
+IndexedFaceSet141.FdCoordIndex.Items.Add(291);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(289);
+IndexedFaceSet141.FdCoordIndex.Items.Add(291);
+IndexedFaceSet141.FdCoordIndex.Items.Add(287);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(287);
+IndexedFaceSet141.FdCoordIndex.Items.Add(291);
+IndexedFaceSet141.FdCoordIndex.Items.Add(288);
+end;
+
+procedure InitJoeKickAnimationPart76;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(288);
+IndexedFaceSet141.FdCoordIndex.Items.Add(291);
+IndexedFaceSet141.FdCoordIndex.Items.Add(292);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(288);
+IndexedFaceSet141.FdCoordIndex.Items.Add(292);
+IndexedFaceSet141.FdCoordIndex.Items.Add(290);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(286);
+IndexedFaceSet141.FdCoordIndex.Items.Add(288);
+IndexedFaceSet141.FdCoordIndex.Items.Add(290);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(294);
+IndexedFaceSet141.FdCoordIndex.Items.Add(290);
+IndexedFaceSet141.FdCoordIndex.Items.Add(292);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(294);
+IndexedFaceSet141.FdCoordIndex.Items.Add(292);
+IndexedFaceSet141.FdCoordIndex.Items.Add(291);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(294);
+IndexedFaceSet141.FdCoordIndex.Items.Add(291);
+IndexedFaceSet141.FdCoordIndex.Items.Add(293);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(294);
+IndexedFaceSet141.FdCoordIndex.Items.Add(293);
+IndexedFaceSet141.FdCoordIndex.Items.Add(290);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(97);
+IndexedFaceSet141.FdCoordIndex.Items.Add(334);
+IndexedFaceSet141.FdCoordIndex.Items.Add(336);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(97);
+IndexedFaceSet141.FdCoordIndex.Items.Add(336);
+IndexedFaceSet141.FdCoordIndex.Items.Add(94);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(94);
+IndexedFaceSet141.FdCoordIndex.Items.Add(336);
+IndexedFaceSet141.FdCoordIndex.Items.Add(96);
+end;
+
+procedure InitJoeKickAnimationPart77;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(336);
+IndexedFaceSet141.FdCoordIndex.Items.Add(335);
+IndexedFaceSet141.FdCoordIndex.Items.Add(96);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(96);
+IndexedFaceSet141.FdCoordIndex.Items.Add(335);
+IndexedFaceSet141.FdCoordIndex.Items.Add(95);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(95);
+IndexedFaceSet141.FdCoordIndex.Items.Add(335);
+IndexedFaceSet141.FdCoordIndex.Items.Add(337);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(95);
+IndexedFaceSet141.FdCoordIndex.Items.Add(337);
+IndexedFaceSet141.FdCoordIndex.Items.Add(334);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(95);
+IndexedFaceSet141.FdCoordIndex.Items.Add(334);
+IndexedFaceSet141.FdCoordIndex.Items.Add(97);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(334);
+IndexedFaceSet141.FdCoordIndex.Items.Add(341);
+IndexedFaceSet141.FdCoordIndex.Items.Add(336);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(336);
+IndexedFaceSet141.FdCoordIndex.Items.Add(341);
+IndexedFaceSet141.FdCoordIndex.Items.Add(338);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(336);
+IndexedFaceSet141.FdCoordIndex.Items.Add(338);
+IndexedFaceSet141.FdCoordIndex.Items.Add(335);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(335);
+IndexedFaceSet141.FdCoordIndex.Items.Add(338);
+IndexedFaceSet141.FdCoordIndex.Items.Add(340);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(335);
+IndexedFaceSet141.FdCoordIndex.Items.Add(340);
+IndexedFaceSet141.FdCoordIndex.Items.Add(337);
+end;
+
+procedure InitJoeKickAnimationPart78;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(337);
+IndexedFaceSet141.FdCoordIndex.Items.Add(340);
+IndexedFaceSet141.FdCoordIndex.Items.Add(339);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(337);
+IndexedFaceSet141.FdCoordIndex.Items.Add(339);
+IndexedFaceSet141.FdCoordIndex.Items.Add(334);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(334);
+IndexedFaceSet141.FdCoordIndex.Items.Add(339);
+IndexedFaceSet141.FdCoordIndex.Items.Add(341);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(341);
+IndexedFaceSet141.FdCoordIndex.Items.Add(345);
+IndexedFaceSet141.FdCoordIndex.Items.Add(342);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(341);
+IndexedFaceSet141.FdCoordIndex.Items.Add(342);
+IndexedFaceSet141.FdCoordIndex.Items.Add(338);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(338);
+IndexedFaceSet141.FdCoordIndex.Items.Add(342);
+IndexedFaceSet141.FdCoordIndex.Items.Add(340);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(340);
+IndexedFaceSet141.FdCoordIndex.Items.Add(342);
+IndexedFaceSet141.FdCoordIndex.Items.Add(344);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(340);
+IndexedFaceSet141.FdCoordIndex.Items.Add(344);
+IndexedFaceSet141.FdCoordIndex.Items.Add(339);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(339);
+IndexedFaceSet141.FdCoordIndex.Items.Add(344);
+IndexedFaceSet141.FdCoordIndex.Items.Add(343);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(339);
+IndexedFaceSet141.FdCoordIndex.Items.Add(343);
+IndexedFaceSet141.FdCoordIndex.Items.Add(345);
+end;
+
+procedure InitJoeKickAnimationPart79;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(339);
+IndexedFaceSet141.FdCoordIndex.Items.Add(345);
+IndexedFaceSet141.FdCoordIndex.Items.Add(341);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(345);
+IndexedFaceSet141.FdCoordIndex.Items.Add(349);
+IndexedFaceSet141.FdCoordIndex.Items.Add(342);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(342);
+IndexedFaceSet141.FdCoordIndex.Items.Add(349);
+IndexedFaceSet141.FdCoordIndex.Items.Add(351);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(342);
+IndexedFaceSet141.FdCoordIndex.Items.Add(351);
+IndexedFaceSet141.FdCoordIndex.Items.Add(346);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(342);
+IndexedFaceSet141.FdCoordIndex.Items.Add(346);
+IndexedFaceSet141.FdCoordIndex.Items.Add(344);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(71);
+IndexedFaceSet141.FdCoordIndex.Items.Add(346);
+IndexedFaceSet141.FdCoordIndex.Items.Add(348);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(71);
+IndexedFaceSet141.FdCoordIndex.Items.Add(344);
+IndexedFaceSet141.FdCoordIndex.Items.Add(346);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(71);
+IndexedFaceSet141.FdCoordIndex.Items.Add(348);
+IndexedFaceSet141.FdCoordIndex.Items.Add(347);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(71);
+IndexedFaceSet141.FdCoordIndex.Items.Add(347);
+IndexedFaceSet141.FdCoordIndex.Items.Add(344);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(344);
+IndexedFaceSet141.FdCoordIndex.Items.Add(347);
+IndexedFaceSet141.FdCoordIndex.Items.Add(343);
+end;
+
+procedure InitJoeKickAnimationPart80;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(343);
+IndexedFaceSet141.FdCoordIndex.Items.Add(347);
+IndexedFaceSet141.FdCoordIndex.Items.Add(352);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(343);
+IndexedFaceSet141.FdCoordIndex.Items.Add(352);
+IndexedFaceSet141.FdCoordIndex.Items.Add(349);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(343);
+IndexedFaceSet141.FdCoordIndex.Items.Add(349);
+IndexedFaceSet141.FdCoordIndex.Items.Add(345);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(349);
+IndexedFaceSet141.FdCoordIndex.Items.Add(352);
+IndexedFaceSet141.FdCoordIndex.Items.Add(356);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(349);
+IndexedFaceSet141.FdCoordIndex.Items.Add(356);
+IndexedFaceSet141.FdCoordIndex.Items.Add(353);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(349);
+IndexedFaceSet141.FdCoordIndex.Items.Add(353);
+IndexedFaceSet141.FdCoordIndex.Items.Add(355);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(349);
+IndexedFaceSet141.FdCoordIndex.Items.Add(355);
+IndexedFaceSet141.FdCoordIndex.Items.Add(351);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(354);
+IndexedFaceSet141.FdCoordIndex.Items.Add(356);
+IndexedFaceSet141.FdCoordIndex.Items.Add(352);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(354);
+IndexedFaceSet141.FdCoordIndex.Items.Add(352);
+IndexedFaceSet141.FdCoordIndex.Items.Add(350);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(354);
+IndexedFaceSet141.FdCoordIndex.Items.Add(350);
+IndexedFaceSet141.FdCoordIndex.Items.Add(351);
+end;
+
+procedure InitJoeKickAnimationPart81;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(354);
+IndexedFaceSet141.FdCoordIndex.Items.Add(351);
+IndexedFaceSet141.FdCoordIndex.Items.Add(355);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(353);
+IndexedFaceSet141.FdCoordIndex.Items.Add(356);
+IndexedFaceSet141.FdCoordIndex.Items.Add(357);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(353);
+IndexedFaceSet141.FdCoordIndex.Items.Add(357);
+IndexedFaceSet141.FdCoordIndex.Items.Add(358);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(353);
+IndexedFaceSet141.FdCoordIndex.Items.Add(358);
+IndexedFaceSet141.FdCoordIndex.Items.Add(359);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(353);
+IndexedFaceSet141.FdCoordIndex.Items.Add(359);
+IndexedFaceSet141.FdCoordIndex.Items.Add(360);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(353);
+IndexedFaceSet141.FdCoordIndex.Items.Add(360);
+IndexedFaceSet141.FdCoordIndex.Items.Add(361);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(353);
+IndexedFaceSet141.FdCoordIndex.Items.Add(361);
+IndexedFaceSet141.FdCoordIndex.Items.Add(355);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(354);
+IndexedFaceSet141.FdCoordIndex.Items.Add(357);
+IndexedFaceSet141.FdCoordIndex.Items.Add(356);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(350);
+IndexedFaceSet141.FdCoordIndex.Items.Add(346);
+IndexedFaceSet141.FdCoordIndex.Items.Add(351);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(348);
+IndexedFaceSet141.FdCoordIndex.Items.Add(346);
+IndexedFaceSet141.FdCoordIndex.Items.Add(347);
+end;
+
+procedure InitJoeKickAnimationPart82;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(350);
+IndexedFaceSet141.FdCoordIndex.Items.Add(347);
+IndexedFaceSet141.FdCoordIndex.Items.Add(346);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(350);
+IndexedFaceSet141.FdCoordIndex.Items.Add(352);
+IndexedFaceSet141.FdCoordIndex.Items.Add(347);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(354);
+IndexedFaceSet141.FdCoordIndex.Items.Add(358);
+IndexedFaceSet141.FdCoordIndex.Items.Add(357);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(354);
+IndexedFaceSet141.FdCoordIndex.Items.Add(359);
+IndexedFaceSet141.FdCoordIndex.Items.Add(358);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(354);
+IndexedFaceSet141.FdCoordIndex.Items.Add(360);
+IndexedFaceSet141.FdCoordIndex.Items.Add(359);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(354);
+IndexedFaceSet141.FdCoordIndex.Items.Add(361);
+IndexedFaceSet141.FdCoordIndex.Items.Add(360);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(354);
+IndexedFaceSet141.FdCoordIndex.Items.Add(355);
+IndexedFaceSet141.FdCoordIndex.Items.Add(361);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(101);
+IndexedFaceSet141.FdCoordIndex.Items.Add(362);
+IndexedFaceSet141.FdCoordIndex.Items.Add(365);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(101);
+IndexedFaceSet141.FdCoordIndex.Items.Add(365);
+IndexedFaceSet141.FdCoordIndex.Items.Add(99);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(99);
+IndexedFaceSet141.FdCoordIndex.Items.Add(365);
+IndexedFaceSet141.FdCoordIndex.Items.Add(100);
+end;
+
+procedure InitJoeKickAnimationPart83;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(100);
+IndexedFaceSet141.FdCoordIndex.Items.Add(365);
+IndexedFaceSet141.FdCoordIndex.Items.Add(363);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(100);
+IndexedFaceSet141.FdCoordIndex.Items.Add(363);
+IndexedFaceSet141.FdCoordIndex.Items.Add(98);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(98);
+IndexedFaceSet141.FdCoordIndex.Items.Add(363);
+IndexedFaceSet141.FdCoordIndex.Items.Add(364);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(98);
+IndexedFaceSet141.FdCoordIndex.Items.Add(364);
+IndexedFaceSet141.FdCoordIndex.Items.Add(101);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(101);
+IndexedFaceSet141.FdCoordIndex.Items.Add(364);
+IndexedFaceSet141.FdCoordIndex.Items.Add(362);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(362);
+IndexedFaceSet141.FdCoordIndex.Items.Add(369);
+IndexedFaceSet141.FdCoordIndex.Items.Add(367);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(362);
+IndexedFaceSet141.FdCoordIndex.Items.Add(367);
+IndexedFaceSet141.FdCoordIndex.Items.Add(365);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(365);
+IndexedFaceSet141.FdCoordIndex.Items.Add(367);
+IndexedFaceSet141.FdCoordIndex.Items.Add(363);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(363);
+IndexedFaceSet141.FdCoordIndex.Items.Add(367);
+IndexedFaceSet141.FdCoordIndex.Items.Add(368);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(363);
+IndexedFaceSet141.FdCoordIndex.Items.Add(367);
+IndexedFaceSet141.FdCoordIndex.Items.Add(368);
+end;
+
+procedure InitJoeKickAnimationPart84;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(363);
+IndexedFaceSet141.FdCoordIndex.Items.Add(368);
+IndexedFaceSet141.FdCoordIndex.Items.Add(366);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(363);
+IndexedFaceSet141.FdCoordIndex.Items.Add(366);
+IndexedFaceSet141.FdCoordIndex.Items.Add(364);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(364);
+IndexedFaceSet141.FdCoordIndex.Items.Add(366);
+IndexedFaceSet141.FdCoordIndex.Items.Add(362);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(362);
+IndexedFaceSet141.FdCoordIndex.Items.Add(366);
+IndexedFaceSet141.FdCoordIndex.Items.Add(369);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(369);
+IndexedFaceSet141.FdCoordIndex.Items.Add(373);
+IndexedFaceSet141.FdCoordIndex.Items.Add(371);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(369);
+IndexedFaceSet141.FdCoordIndex.Items.Add(371);
+IndexedFaceSet141.FdCoordIndex.Items.Add(367);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(367);
+IndexedFaceSet141.FdCoordIndex.Items.Add(371);
+IndexedFaceSet141.FdCoordIndex.Items.Add(368);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(368);
+IndexedFaceSet141.FdCoordIndex.Items.Add(371);
+IndexedFaceSet141.FdCoordIndex.Items.Add(372);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(368);
+IndexedFaceSet141.FdCoordIndex.Items.Add(372);
+IndexedFaceSet141.FdCoordIndex.Items.Add(366);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(366);
+IndexedFaceSet141.FdCoordIndex.Items.Add(372);
+IndexedFaceSet141.FdCoordIndex.Items.Add(370);
+end;
+
+procedure InitJoeKickAnimationPart85;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(366);
+IndexedFaceSet141.FdCoordIndex.Items.Add(370);
+IndexedFaceSet141.FdCoordIndex.Items.Add(369);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(369);
+IndexedFaceSet141.FdCoordIndex.Items.Add(370);
+IndexedFaceSet141.FdCoordIndex.Items.Add(373);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(373);
+IndexedFaceSet141.FdCoordIndex.Items.Add(377);
+IndexedFaceSet141.FdCoordIndex.Items.Add(380);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(373);
+IndexedFaceSet141.FdCoordIndex.Items.Add(380);
+IndexedFaceSet141.FdCoordIndex.Items.Add(375);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(373);
+IndexedFaceSet141.FdCoordIndex.Items.Add(375);
+IndexedFaceSet141.FdCoordIndex.Items.Add(371);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(371);
+IndexedFaceSet141.FdCoordIndex.Items.Add(375);
+IndexedFaceSet141.FdCoordIndex.Items.Add(372);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(372);
+IndexedFaceSet141.FdCoordIndex.Items.Add(375);
+IndexedFaceSet141.FdCoordIndex.Items.Add(376);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(372);
+IndexedFaceSet141.FdCoordIndex.Items.Add(376);
+IndexedFaceSet141.FdCoordIndex.Items.Add(374);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(372);
+IndexedFaceSet141.FdCoordIndex.Items.Add(374);
+IndexedFaceSet141.FdCoordIndex.Items.Add(370);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(370);
+IndexedFaceSet141.FdCoordIndex.Items.Add(374);
+IndexedFaceSet141.FdCoordIndex.Items.Add(379);
+end;
+
+procedure InitJoeKickAnimationPart86;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(373);
+IndexedFaceSet141.FdCoordIndex.Items.Add(370);
+IndexedFaceSet141.FdCoordIndex.Items.Add(379);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(373);
+IndexedFaceSet141.FdCoordIndex.Items.Add(379);
+IndexedFaceSet141.FdCoordIndex.Items.Add(377);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(377);
+IndexedFaceSet141.FdCoordIndex.Items.Add(379);
+IndexedFaceSet141.FdCoordIndex.Items.Add(383);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(377);
+IndexedFaceSet141.FdCoordIndex.Items.Add(383);
+IndexedFaceSet141.FdCoordIndex.Items.Add(381);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(377);
+IndexedFaceSet141.FdCoordIndex.Items.Add(381);
+IndexedFaceSet141.FdCoordIndex.Items.Add(384);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(377);
+IndexedFaceSet141.FdCoordIndex.Items.Add(384);
+IndexedFaceSet141.FdCoordIndex.Items.Add(380);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(381);
+IndexedFaceSet141.FdCoordIndex.Items.Add(383);
+IndexedFaceSet141.FdCoordIndex.Items.Add(389);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(381);
+IndexedFaceSet141.FdCoordIndex.Items.Add(389);
+IndexedFaceSet141.FdCoordIndex.Items.Add(388);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(381);
+IndexedFaceSet141.FdCoordIndex.Items.Add(388);
+IndexedFaceSet141.FdCoordIndex.Items.Add(387);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(381);
+IndexedFaceSet141.FdCoordIndex.Items.Add(387);
+IndexedFaceSet141.FdCoordIndex.Items.Add(386);
+end;
+
+procedure InitJoeKickAnimationPart87;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(381);
+IndexedFaceSet141.FdCoordIndex.Items.Add(386);
+IndexedFaceSet141.FdCoordIndex.Items.Add(385);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(381);
+IndexedFaceSet141.FdCoordIndex.Items.Add(385);
+IndexedFaceSet141.FdCoordIndex.Items.Add(384);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(376);
+IndexedFaceSet141.FdCoordIndex.Items.Add(375);
+IndexedFaceSet141.FdCoordIndex.Items.Add(374);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(378);
+IndexedFaceSet141.FdCoordIndex.Items.Add(379);
+IndexedFaceSet141.FdCoordIndex.Items.Add(374);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(378);
+IndexedFaceSet141.FdCoordIndex.Items.Add(374);
+IndexedFaceSet141.FdCoordIndex.Items.Add(375);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(378);
+IndexedFaceSet141.FdCoordIndex.Items.Add(375);
+IndexedFaceSet141.FdCoordIndex.Items.Add(380);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(382);
+IndexedFaceSet141.FdCoordIndex.Items.Add(386);
+IndexedFaceSet141.FdCoordIndex.Items.Add(387);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(382);
+IndexedFaceSet141.FdCoordIndex.Items.Add(387);
+IndexedFaceSet141.FdCoordIndex.Items.Add(388);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(382);
+IndexedFaceSet141.FdCoordIndex.Items.Add(388);
+IndexedFaceSet141.FdCoordIndex.Items.Add(389);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(382);
+IndexedFaceSet141.FdCoordIndex.Items.Add(389);
+IndexedFaceSet141.FdCoordIndex.Items.Add(383);
+end;
+
+procedure InitJoeKickAnimationPart88;
+begin
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(382);
+IndexedFaceSet141.FdCoordIndex.Items.Add(383);
+IndexedFaceSet141.FdCoordIndex.Items.Add(379);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(382);
+IndexedFaceSet141.FdCoordIndex.Items.Add(379);
+IndexedFaceSet141.FdCoordIndex.Items.Add(378);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(382);
+IndexedFaceSet141.FdCoordIndex.Items.Add(378);
+IndexedFaceSet141.FdCoordIndex.Items.Add(380);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(382);
+IndexedFaceSet141.FdCoordIndex.Items.Add(380);
+IndexedFaceSet141.FdCoordIndex.Items.Add(384);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(382);
+IndexedFaceSet141.FdCoordIndex.Items.Add(384);
+IndexedFaceSet141.FdCoordIndex.Items.Add(385);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet141.FdCoordIndex.Items.Add(382);
+IndexedFaceSet141.FdCoordIndex.Items.Add(385);
+IndexedFaceSet141.FdCoordIndex.Items.Add(386);
+IndexedFaceSet141.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet141.CreaseAngle := 3.14;
 Coordinate142 := TCoordinateNode.Create;
 Coordinate142.X3DName := 'Joe_SkinCoord';
-Coordinate142.SetPoint([Vector3(0, 1.77, 0), Vector3(0, 1.665, 0.09), Vector3(-0.033, 1.62, 0.087), Vector3(0.033, 1.62, 0.087), Vector3(0, 1.55, 0.097), Vector3(-0.077, 1.64, -0.01), Vector3(-0.0527, 1.58, 0.015), Vector3(0.077, 1.64, -0.01), Vector3(0.0527, 1.58, 0.015), Vector3(0, 1.625, -0.0925), Vector3(-0.03, 1.46, 0.035), Vector3(0, 1.44, 0.03), Vector3(0.03, 1.46, 0.035), Vector3(-0.1135, 1.318, 0.095), Vector3(0.1135, 1.318, 0.095), Vector3(0, 1.25, 0.113), Vector3(-0.087, 1.19, 0.09), Vector3(-0.0935, 1.03, 0.075), Vector3(0.087, 1.19, 0.09), Vector3(0.0935, 1.03, 0.075), Vector3(-0.1425, 1.065, 0.0033), Vector3(-0.15, 0.9, -0.01), Vector3(0.1425, 1.065, 0.0033), Vector3(0.15, 0.9, -0.01), Vector3(0, 1.53, -0.084), Vector3(0.0049, 1.1908, -0.1113), Vector3(-0.0773, 1.019, -0.12), Vector3(0.0773, 1.019, -0.12), Vector3(0.005, 1.0915, -0.1091), Vector3(-0.178, 1.4825, -0.0625), Vector3(-0.17, 1.38, 0.007), Vector3(-0.1884, 0.8676, -0.036), Vector3(-0.16, 1.38, -0.127), Vector3(-0.2, 1.1388, -0.08), Vector3(-0.244, 1.1388, -0.04), Vector3(-0.165, 1.1388, -0.04), Vector3(-0.23, 1.133, -0.055), Vector3(-0.1977, 0.8169, -0.0177), Vector3(-0.1941, 0.6772, -0.0423), Vector3(-0.2117, 0.8562, -0.0584), Vector3(-0.1929, 0.789, -0.1064), Vector3(0.175, 1.4825, -0.06), Vector3(0.17, 1.38, 0.007), Vector3(0.1901, 0.8645, -0.0415), Vector3(0.16, 1.38, -0.125), Vector3(0.2, 1.1388, -0.08), Vector3(0.165, 1.1388, -0.04), Vector3(0.244, 1.1388, -0.04), Vector3(0.23, 1.133, -0.055), Vector3(0.2009, 0.8139, -0.0237), Vector3(0.2056, 0.6743, -0.0482), Vector3(0.2142, 0.8529, -0.0648), Vector3(0.1929, 0.786, -0.1122), Vector3(-0.1, 0.4913, -0.03), Vector3(-0.17, 0.466, 0), Vector3(-0.05, 0.466, 0), Vector3(-0.165, 0.01, 0.12), Vector3(-0.15, 0.07, 0), Vector3(-0.085, 0.086, 0.0125), Vector3(-0.09, 0.056, 0.0125), Vector3(-0.115, 0.02, 0.122), Vector3(-0.115, 0.04, -0.055), Vector3(-0.11, 0.011, 0.19), Vector3(0.0993, 0.4881, -0.0309), Vector3(0.17, 0.466, 0), Vector3(0.05, 0.4867, 0), Vector3(0.165, 0.01, 0.12), Vector3(0.15, 0.07, 0), Vector3(0.085, 0.086, 0.0125), Vector3(0.09, 0.056, 0.0125), Vector3(0.115, 0.02, 0.122), Vector3(0.115, 0.04, -0.055), Vector3(0.11, 0.011, 0.19), Vector3(0, 0.875, 0), Vector3(-0.0646, 1.5149, -0.038), Vector3(0.0646, 1.5149, -0.038), Vector3(0, 1.0723, 0.09), Vector3(-0.11, 1.427, -0.1375), Vector3(-0.235, 1.42, -0.0625), Vector3(0.11, 1.427, -0.1375), Vector3(0.235, 1.42, -0.0625), Vector3(0, 1.41, -0.145), Vector3(0, 0.925, 0.08), Vector3(-0.087, 1.19, -0.09), Vector3(0.087, 1.19, -0.09), Vector3(0.172, 1.32, -0.03), Vector3(-0.172, 1.32, -0.03), Vector3(0.15, 1.23, -0.015), Vector3(-0.15, 1.23, -0.015), Vector3(0.079, 0.92, -0.14), Vector3(0.1, 0.9, 0.077), Vector3(-0.079, 0.92, -0.14), Vector3(-0.1, 0.9, 0.075), Vector3(0, 0.87, 0), Vector3(0.171, 0.65, 0), Vector3(0.02, 0.65, 0), Vector3(0.1, 0.65, -0.08), Vector3(0.1, 0.65, 0.07), Vector3(-0.171, 0.65, 0), Vector3(-0.02, 0.65, 0), Vector3(-0.1, 0.65, -0.08), Vector3(-0.1, 0.65, 0.07), Vector3(0.25, 1.27, -0.04), Vector3(0.17, 1.27, -0.04), Vector3(0.2, 1.27, -0.09), Vector3(0.2, 1.27, 0.02), Vector3(0.244, 1.1388, -0.04), Vector3(0.165, 1.1388, -0.04), Vector3(0.2, 1.1388, -0.08), Vector3(0.2, 1.1388, -0.013), Vector3(0.225, 1, -0.01), Vector3(0.225, 1, -0.07), Vector3(0.185, 1, -0.01), Vector3(0.185, 1, -0.07), Vector3(0.2, 1.1388, -0.04), Vector3(0.225, 0.92, -0.04), Vector3(0.175, 0.92, -0.04), Vector3(0.2, 0.92, -0.065), Vector3(0.2, 0.92, -0.015), Vector3(0.225, 0.89, -0.04), Vector3(0.175, 0.89, -0.04), Vector3(0.2, 0.89, -0.065), Vector3(0.2, 0.89, -0.015), Vector3(0.218, 0.86, -0.04), Vector3(0.184, 0.86, -0.04), Vector3(0.2, 0.87, -0.07), Vector3(0.2, 0.87, 0), Vector3(0.21, 0.85, 0), Vector3(0.1854, 0.85, 0), Vector3(0.212, 0.84, -0.015), Vector3(0.183, 0.84, -0.015), Vector3(0.213, 0.835, -0.04), Vector3(0.19, 0.835, -0.04), Vector3(0.211, 0.835, -0.065), Vector3(0.192, 0.835, -0.065), Vector3(0.208, 0.84, -0.085), Vector3(0.19, 0.84, -0.085), Vector3(0.2, 0.84, -0.095), Vector3(0.215, 0.82, 0), Vector3(0.193, 0.815, 0.005), Vector3(0.198, 0.8, 0.012), Vector3(0.21, 0.82, 0.03), Vector3(0.19, 0.82, 0.03), Vector3(0.2, 0.835, 0.039), Vector3(0.212, 0.8, 0.05), Vector3(0.188, 0.8, 0.05), Vector3(0.2, 0.807, 0.057), Vector3(0.2, 0.793, 0.035), Vector3(0.2, 0.774, 0.076), Vector3(0.212, 0.78, 0.07), Vector3(0.188, 0.78, 0.07), Vector3(0.2, 0.785, 0.075), Vector3(0.2, 0.77, 0.062), Vector3(0.215, 0.793, -0.015), Vector3(0.187, 0.793, -0.015), Vector3(0.2, 0.793, -0.005), Vector3(0.215, 0.788, -0.04), Vector3(0.187, 0.788, -0.04), Vector3(0.215, 0.793, -0.065), Vector3(0.187, 0.793, -0.065), Vector3(0.21, 0.79, -0.085), Vector3(0.19, 0.79, -0.085), Vector3(0.2, 0.79, -0.095), Vector3(0.19, 0.77, -0.0275), Vector3(0.19, 0.77, -0.0525), Vector3(0.19, 0.78, -0.0775), Vector3(0.212, 0.745, -0.015), Vector3(0.188, 0.745, -0.02), Vector3(0.2, 0.745, -0.0255), Vector3(0.2, 0.745, -0.0045), Vector3(0.211, 0.72, -0.015), Vector3(0.189, 0.72, -0.015), Vector3(0.2, 0.72, -0.0252), Vector3(0.2, 0.72, -0.0048), Vector3(0.21, 0.695, -0.015), Vector3(0.19, 0.695, -0.015), Vector3(0.2, 0.695, -0.025), Vector3(0.2, 0.695, -0.005), Vector3(0.2, 0.685, -0.015), Vector3(0.215, 0.74, -0.04), Vector3(0.185, 0.74, -0.04), Vector3(0.2, 0.74, -0.055), Vector3(0.2, 0.74, -0.025), Vector3(0.21, 0.7142, -0.04), Vector3(0.19, 0.7142, -0.04), Vector3(0.2, 0.7142, -0.053), Vector3(0.2, 0.7142, -0.027), Vector3(0.21, 0.68, -0.04), Vector3(0.19, 0.68, -0.04), Vector3(0.2, 0.68, -0.05), Vector3(0.2, 0.68, -0.03), Vector3(0.2, 0.67, -0.04), Vector3(0.212, 0.74, -0.065), Vector3(0.188, 0.74, -0.065), Vector3(0.2, 0.74, -0.0756), Vector3(0.2, 0.74, -0.0542), Vector3(0.21, 0.7177, -0.065), Vector3(0.19, 0.7177, -0.065), Vector3(0.2, 0.7177, -0.0751), Vector3(0.2, 0.7177, -0.0549), Vector3(0.21, 0.695, -0.065), Vector3(0.19, 0.695, -0.065), Vector3(0.2, 0.695, -0.075), Vector3(0.2, 0.695, -0.055), Vector3(0.2, 0.685, -0.065), Vector3(0.211, 0.755, -0.085), Vector3(0.189, 0.755, -0.085), Vector3(0.2, 0.755, -0.0952), Vector3(0.2, 0.755, -0.0748), Vector3(0.21, 0.735, -0.085), Vector3(0.19, 0.735, -0.085), Vector3(0.2, 0.735, -0.0951), Vector3(0.2, 0.735, -0.0749), Vector3(0.21, 0.72, -0.085), Vector3(0.19, 0.72, -0.085), Vector3(0.2, 0.72, -0.095), Vector3(0.2, 0.72, -0.075), Vector3(0.2, 0.71, -0.085), Vector3(-0.23, 1.23, -0.04), Vector3(-0.16, 1.23, -0.04), Vector3(-0.2, 1.235, -0.105), Vector3(-0.2, 1.255, 0.02), Vector3(-0.244, 1.1388, -0.04), Vector3(-0.165, 1.1388, -0.04), Vector3(-0.2, 1.1388, -0.08), Vector3(-0.2, 1.1388, 0.013), Vector3(-0.225, 1, -0.01), Vector3(-0.225, 1, -0.07), Vector3(-0.185, 1, -0.01), Vector3(-0.185, 1, -0.07), Vector3(-0.2, 1.1388, -0.04), Vector3(-0.225, 0.92, -0.04), Vector3(-0.175, 0.92, -0.04), Vector3(-0.2, 0.92, -0.065), Vector3(-0.2, 0.92, -0.015), Vector3(-0.225, 0.89, -0.04), Vector3(-0.175, 0.89, -0.04), Vector3(-0.2, 0.89, -0.065), Vector3(-0.2, 0.89, -0.015), Vector3(-0.218, 0.86, -0.04), Vector3(-0.184, 0.86, -0.04), Vector3(-0.2, 0.87, -0.07), Vector3(-0.2, 0.87, 0), Vector3(-0.21, 0.85, 0), Vector3(-0.1854, 0.85, 0), Vector3(-0.212, 0.84, -0.015), Vector3(-0.183, 0.84, -0.015), Vector3(-0.213, 0.835, -0.04), Vector3(-0.19, 0.835, -0.04), Vector3(-0.211, 0.835, -0.065), Vector3(-0.192, 0.835, -0.065), Vector3(-0.208, 0.84, -0.085), Vector3(-0.19, 0.84, -0.085), Vector3(-0.2, 0.84, -0.095), Vector3(-0.215, 0.82, 0), Vector3(-0.193, 0.815, 0.005), Vector3(-0.198, 0.8, 0.012), Vector3(-0.21, 0.82, 0.03), Vector3(-0.19, 0.82, 0.03), Vector3(-0.2, 0.835, 0.039), Vector3(-0.212, 0.8, 0.05), Vector3(-0.188, 0.8, 0.05), Vector3(-0.2, 0.807, 0.057), Vector3(-0.2, 0.793, 0.035), Vector3(-0.2, 0.774, 0.076), Vector3(-0.212, 0.78, 0.07), Vector3(-0.188, 0.78, 0.07), Vector3(-0.2, 0.785, 0.075), Vector3(-0.2, 0.77, 0.062), Vector3(-0.215, 0.793, -0.015), Vector3(-0.187, 0.793, -0.015), Vector3(-0.2, 0.793, -0.005), Vector3(-0.215, 0.788, -0.04), Vector3(-0.187, 0.788, -0.04), Vector3(-0.215, 0.793, -0.065), Vector3(-0.187, 0.793, -0.065), Vector3(-0.21, 0.79, -0.085), Vector3(-0.19, 0.79, -0.085), Vector3(-0.2, 0.79, -0.095), Vector3(-0.19, 0.77, -0.0275), Vector3(-0.19, 0.77, -0.0525), Vector3(-0.19, 0.78, -0.0775), Vector3(-0.212, 0.745, -0.015), Vector3(-0.188, 0.745, -0.02), Vector3(-0.2, 0.745, -0.0255), Vector3(-0.2, 0.745, -0.0045), Vector3(-0.211, 0.72, -0.015), Vector3(-0.189, 0.72, -0.015), Vector3(-0.2, 0.72, -0.0252), Vector3(-0.2, 0.72, -0.0048), Vector3(-0.21, 0.695, -0.015), Vector3(-0.19, 0.695, -0.015), Vector3(-0.2, 0.695, -0.025), Vector3(-0.2, 0.695, -0.005), Vector3(-0.2, 0.685, -0.015), Vector3(-0.215, 0.74, -0.04), Vector3(-0.185, 0.74, -0.04), Vector3(-0.2, 0.74, -0.055), Vector3(-0.2, 0.74, -0.025), Vector3(-0.21, 0.7142, -0.04), Vector3(-0.19, 0.7142, -0.04), Vector3(-0.2, 0.7142, -0.053), Vector3(-0.2, 0.7142, -0.027), Vector3(-0.21, 0.68, -0.04), Vector3(-0.19, 0.68, -0.04), Vector3(-0.2, 0.68, -0.05), Vector3(-0.2, 0.68, -0.03), Vector3(-0.2, 0.67, -0.04), Vector3(-0.212, 0.74, -0.065), Vector3(-0.188, 0.74, -0.065), Vector3(-0.2, 0.74, -0.0756), Vector3(-0.2, 0.74, -0.0542), Vector3(-0.21, 0.7177, -0.065), Vector3(-0.19, 0.7177, -0.065), Vector3(-0.2, 0.7177, -0.0751), Vector3(-0.2, 0.7177, -0.0549), Vector3(-0.21, 0.695, -0.065), Vector3(-0.19, 0.695, -0.065), Vector3(-0.2, 0.695, -0.075), Vector3(-0.2, 0.695, -0.055), Vector3(-0.2, 0.685, -0.065), Vector3(-0.211, 0.755, -0.085), Vector3(-0.189, 0.755, -0.085), Vector3(-0.2, 0.755, -0.0952), Vector3(-0.2, 0.755, -0.0748), Vector3(-0.21, 0.735, -0.085), Vector3(-0.19, 0.735, -0.085), Vector3(-0.2, 0.735, -0.0951), Vector3(-0.2, 0.735, -0.0749), Vector3(-0.21, 0.72, -0.085), Vector3(-0.19, 0.72, -0.085), Vector3(-0.2, 0.72, -0.095), Vector3(-0.2, 0.72, -0.075), Vector3(-0.2, 0.71, -0.085), Vector3(0.115, 0.466, 0.06), Vector3(0.115, 0.466, -0.055), Vector3(0.15, 0.466, 0), Vector3(0.05, 0.466, 0), Vector3(0.17, 0.3, 0), Vector3(0.06, 0.3, 0), Vector3(0.1, 0.3, -0.05), Vector3(0.1, 0.3, 0.05), Vector3(0.15, 0.07, 0), Vector3(0.085, 0.086, 0.0125), Vector3(0.115, 0.069, -0.045), Vector3(0.117, 0.0975, 0.0615), Vector3(0.1375, 0.006, -0.03), Vector3(0.095, 0.006, -0.03), Vector3(0.115, 0.015, -0.045), Vector3(0.115, 0.06, 0.1), Vector3(0.115, 0, 0.07), Vector3(0.165, 0, 0.07), Vector3(0.095, 0, 0.07), Vector3(0.115, 0.04, 0.13), Vector3(0.125, 0, 0.12), Vector3(0.165, 0, 0.12), Vector3(0.087, 0, 0.122), Vector3(0.09, 0.012, 0.188), Vector3(0.11, 0.011, 0.19), Vector3(0.128, 0.011, 0.185), Vector3(0.142, 0.011, 0.178), Vector3(0.154, 0.01, 0.168), Vector3(-0.115, 0.466, 0.06), Vector3(-0.115, 0.466, -0.055), Vector3(-0.17, 0.466, 0), Vector3(-0.05, 0.466, 0), Vector3(-0.17, 0.3, 0), Vector3(-0.06, 0.3, 0), Vector3(-0.1, 0.3, -0.05), Vector3(-0.1, 0.3, 0.05), Vector3(-0.15, 0.07, 0), Vector3(-0.085, 0.086, 0.0125), Vector3(-0.115, 0.069, -0.045), Vector3(-0.117, 0.0975, 0.0615), Vector3(-0.1375, 0.006, -0.03), Vector3(-0.095, 0.006, -0.03), Vector3(-0.095, 0.006, -0.03), Vector3(-0.115, 0.06, 0.1), Vector3(-0.115, 0, 0.07), Vector3(-0.165, 0, 0.07), Vector3(-0.095, 0, 0.07), Vector3(-0.115, 0.04, 0.13), Vector3(-0.125, 0, 0.12), Vector3(-0.165, 0, 0.12), Vector3(-0.087, 0, 0.122), Vector3(-0.09, 0.012, 0.188), Vector3(-0.11, 0.011, 0.19), Vector3(-0.128, 0.011, 0.185), Vector3(-0.142, 0.011, 0.178), Vector3(-0.154, 0.01, 0.168)]);
+Coordinate142.FdPoint.Items.Clear;
+Coordinate142.FdPoint.Items.Capacity := 390;
+Coordinate142.FdPoint.Items.Add(Vector3(0, 1.77, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0, 1.665, 0.09));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.033, 1.62, 0.087));
+Coordinate142.FdPoint.Items.Add(Vector3(0.033, 1.62, 0.087));
+Coordinate142.FdPoint.Items.Add(Vector3(0, 1.55, 0.097));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.077, 1.64, -0.01));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.0527, 1.58, 0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(0.077, 1.64, -0.01));
+Coordinate142.FdPoint.Items.Add(Vector3(0.0527, 1.58, 0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(0, 1.625, -0.0925));
+end;
+
+procedure InitJoeKickAnimationPart89;
+begin
+Coordinate142.FdPoint.Items.Add(Vector3(-0.03, 1.46, 0.035));
+Coordinate142.FdPoint.Items.Add(Vector3(0, 1.44, 0.03));
+Coordinate142.FdPoint.Items.Add(Vector3(0.03, 1.46, 0.035));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.1135, 1.318, 0.095));
+Coordinate142.FdPoint.Items.Add(Vector3(0.1135, 1.318, 0.095));
+Coordinate142.FdPoint.Items.Add(Vector3(0, 1.25, 0.113));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.087, 1.19, 0.09));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.0935, 1.03, 0.075));
+Coordinate142.FdPoint.Items.Add(Vector3(0.087, 1.19, 0.09));
+Coordinate142.FdPoint.Items.Add(Vector3(0.0935, 1.03, 0.075));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.1425, 1.065, 0.0033));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.15, 0.9, -0.01));
+Coordinate142.FdPoint.Items.Add(Vector3(0.1425, 1.065, 0.0033));
+Coordinate142.FdPoint.Items.Add(Vector3(0.15, 0.9, -0.01));
+Coordinate142.FdPoint.Items.Add(Vector3(0, 1.53, -0.084));
+Coordinate142.FdPoint.Items.Add(Vector3(0.0049, 1.1908, -0.1113));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.0773, 1.019, -0.12));
+Coordinate142.FdPoint.Items.Add(Vector3(0.0773, 1.019, -0.12));
+Coordinate142.FdPoint.Items.Add(Vector3(0.005, 1.0915, -0.1091));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.178, 1.4825, -0.0625));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.17, 1.38, 0.007));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.1884, 0.8676, -0.036));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.16, 1.38, -0.127));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 1.1388, -0.08));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.244, 1.1388, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.165, 1.1388, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.23, 1.133, -0.055));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.1977, 0.8169, -0.0177));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.1941, 0.6772, -0.0423));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2117, 0.8562, -0.0584));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.1929, 0.789, -0.1064));
+Coordinate142.FdPoint.Items.Add(Vector3(0.175, 1.4825, -0.06));
+Coordinate142.FdPoint.Items.Add(Vector3(0.17, 1.38, 0.007));
+Coordinate142.FdPoint.Items.Add(Vector3(0.1901, 0.8645, -0.0415));
+Coordinate142.FdPoint.Items.Add(Vector3(0.16, 1.38, -0.125));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 1.1388, -0.08));
+Coordinate142.FdPoint.Items.Add(Vector3(0.165, 1.1388, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.244, 1.1388, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.23, 1.133, -0.055));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2009, 0.8139, -0.0237));
+end;
+
+procedure InitJoeKickAnimationPart90;
+begin
+Coordinate142.FdPoint.Items.Add(Vector3(0.2056, 0.6743, -0.0482));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2142, 0.8529, -0.0648));
+Coordinate142.FdPoint.Items.Add(Vector3(0.1929, 0.786, -0.1122));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.1, 0.4913, -0.03));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.17, 0.466, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.05, 0.466, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.165, 0.01, 0.12));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.15, 0.07, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.085, 0.086, 0.0125));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.09, 0.056, 0.0125));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.115, 0.02, 0.122));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.115, 0.04, -0.055));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.11, 0.011, 0.19));
+Coordinate142.FdPoint.Items.Add(Vector3(0.0993, 0.4881, -0.0309));
+Coordinate142.FdPoint.Items.Add(Vector3(0.17, 0.466, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0.05, 0.4867, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0.165, 0.01, 0.12));
+Coordinate142.FdPoint.Items.Add(Vector3(0.15, 0.07, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0.085, 0.086, 0.0125));
+Coordinate142.FdPoint.Items.Add(Vector3(0.09, 0.056, 0.0125));
+Coordinate142.FdPoint.Items.Add(Vector3(0.115, 0.02, 0.122));
+Coordinate142.FdPoint.Items.Add(Vector3(0.115, 0.04, -0.055));
+Coordinate142.FdPoint.Items.Add(Vector3(0.11, 0.011, 0.19));
+Coordinate142.FdPoint.Items.Add(Vector3(0, 0.875, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.0646, 1.5149, -0.038));
+Coordinate142.FdPoint.Items.Add(Vector3(0.0646, 1.5149, -0.038));
+Coordinate142.FdPoint.Items.Add(Vector3(0, 1.0723, 0.09));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.11, 1.427, -0.1375));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.235, 1.42, -0.0625));
+Coordinate142.FdPoint.Items.Add(Vector3(0.11, 1.427, -0.1375));
+Coordinate142.FdPoint.Items.Add(Vector3(0.235, 1.42, -0.0625));
+Coordinate142.FdPoint.Items.Add(Vector3(0, 1.41, -0.145));
+Coordinate142.FdPoint.Items.Add(Vector3(0, 0.925, 0.08));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.087, 1.19, -0.09));
+Coordinate142.FdPoint.Items.Add(Vector3(0.087, 1.19, -0.09));
+Coordinate142.FdPoint.Items.Add(Vector3(0.172, 1.32, -0.03));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.172, 1.32, -0.03));
+Coordinate142.FdPoint.Items.Add(Vector3(0.15, 1.23, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.15, 1.23, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(0.079, 0.92, -0.14));
+end;
+
+procedure InitJoeKickAnimationPart91;
+begin
+Coordinate142.FdPoint.Items.Add(Vector3(0.1, 0.9, 0.077));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.079, 0.92, -0.14));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.1, 0.9, 0.075));
+Coordinate142.FdPoint.Items.Add(Vector3(0, 0.87, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0.171, 0.65, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0.02, 0.65, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0.1, 0.65, -0.08));
+Coordinate142.FdPoint.Items.Add(Vector3(0.1, 0.65, 0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.171, 0.65, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.02, 0.65, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.1, 0.65, -0.08));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.1, 0.65, 0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(0.25, 1.27, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.17, 1.27, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 1.27, -0.09));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 1.27, 0.02));
+Coordinate142.FdPoint.Items.Add(Vector3(0.244, 1.1388, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.165, 1.1388, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 1.1388, -0.08));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 1.1388, -0.013));
+Coordinate142.FdPoint.Items.Add(Vector3(0.225, 1, -0.01));
+Coordinate142.FdPoint.Items.Add(Vector3(0.225, 1, -0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(0.185, 1, -0.01));
+Coordinate142.FdPoint.Items.Add(Vector3(0.185, 1, -0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 1.1388, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.225, 0.92, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.175, 0.92, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.92, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.92, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(0.225, 0.89, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.175, 0.89, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.89, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.89, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(0.218, 0.86, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.184, 0.86, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.87, -0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.87, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0.21, 0.85, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0.1854, 0.85, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0.212, 0.84, -0.015));
+end;
+
+procedure InitJoeKickAnimationPart92;
+begin
+Coordinate142.FdPoint.Items.Add(Vector3(0.183, 0.84, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(0.213, 0.835, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.19, 0.835, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.211, 0.835, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(0.192, 0.835, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(0.208, 0.84, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(0.19, 0.84, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.84, -0.095));
+Coordinate142.FdPoint.Items.Add(Vector3(0.215, 0.82, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0.193, 0.815, 0.005));
+Coordinate142.FdPoint.Items.Add(Vector3(0.198, 0.8, 0.012));
+Coordinate142.FdPoint.Items.Add(Vector3(0.21, 0.82, 0.03));
+Coordinate142.FdPoint.Items.Add(Vector3(0.19, 0.82, 0.03));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.835, 0.039));
+Coordinate142.FdPoint.Items.Add(Vector3(0.212, 0.8, 0.05));
+Coordinate142.FdPoint.Items.Add(Vector3(0.188, 0.8, 0.05));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.807, 0.057));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.793, 0.035));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.774, 0.076));
+Coordinate142.FdPoint.Items.Add(Vector3(0.212, 0.78, 0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(0.188, 0.78, 0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.785, 0.075));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.77, 0.062));
+Coordinate142.FdPoint.Items.Add(Vector3(0.215, 0.793, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(0.187, 0.793, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.793, -0.005));
+Coordinate142.FdPoint.Items.Add(Vector3(0.215, 0.788, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.187, 0.788, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.215, 0.793, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(0.187, 0.793, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(0.21, 0.79, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(0.19, 0.79, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.79, -0.095));
+Coordinate142.FdPoint.Items.Add(Vector3(0.19, 0.77, -0.0275));
+Coordinate142.FdPoint.Items.Add(Vector3(0.19, 0.77, -0.0525));
+Coordinate142.FdPoint.Items.Add(Vector3(0.19, 0.78, -0.0775));
+Coordinate142.FdPoint.Items.Add(Vector3(0.212, 0.745, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(0.188, 0.745, -0.02));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.745, -0.0255));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.745, -0.0045));
+end;
+
+procedure InitJoeKickAnimationPart93;
+begin
+Coordinate142.FdPoint.Items.Add(Vector3(0.211, 0.72, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(0.189, 0.72, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.72, -0.0252));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.72, -0.0048));
+Coordinate142.FdPoint.Items.Add(Vector3(0.21, 0.695, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(0.19, 0.695, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.695, -0.025));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.695, -0.005));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.685, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(0.215, 0.74, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.185, 0.74, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.74, -0.055));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.74, -0.025));
+Coordinate142.FdPoint.Items.Add(Vector3(0.21, 0.7142, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.19, 0.7142, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.7142, -0.053));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.7142, -0.027));
+Coordinate142.FdPoint.Items.Add(Vector3(0.21, 0.68, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.19, 0.68, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.68, -0.05));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.68, -0.03));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.67, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(0.212, 0.74, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(0.188, 0.74, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.74, -0.0756));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.74, -0.0542));
+Coordinate142.FdPoint.Items.Add(Vector3(0.21, 0.7177, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(0.19, 0.7177, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.7177, -0.0751));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.7177, -0.0549));
+Coordinate142.FdPoint.Items.Add(Vector3(0.21, 0.695, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(0.19, 0.695, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.695, -0.075));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.695, -0.055));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.685, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(0.211, 0.755, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(0.189, 0.755, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.755, -0.0952));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.755, -0.0748));
+Coordinate142.FdPoint.Items.Add(Vector3(0.21, 0.735, -0.085));
+end;
+
+procedure InitJoeKickAnimationPart94;
+begin
+Coordinate142.FdPoint.Items.Add(Vector3(0.19, 0.735, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.735, -0.0951));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.735, -0.0749));
+Coordinate142.FdPoint.Items.Add(Vector3(0.21, 0.72, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(0.19, 0.72, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.72, -0.095));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.72, -0.075));
+Coordinate142.FdPoint.Items.Add(Vector3(0.2, 0.71, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.23, 1.23, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.16, 1.23, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 1.235, -0.105));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 1.255, 0.02));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.244, 1.1388, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.165, 1.1388, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 1.1388, -0.08));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 1.1388, 0.013));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.225, 1, -0.01));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.225, 1, -0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.185, 1, -0.01));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.185, 1, -0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 1.1388, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.225, 0.92, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.175, 0.92, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.92, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.92, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.225, 0.89, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.175, 0.89, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.89, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.89, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.218, 0.86, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.184, 0.86, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.87, -0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.87, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.21, 0.85, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.1854, 0.85, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.212, 0.84, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.183, 0.84, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.213, 0.835, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.19, 0.835, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.211, 0.835, -0.065));
+end;
+
+procedure InitJoeKickAnimationPart95;
+begin
+Coordinate142.FdPoint.Items.Add(Vector3(-0.192, 0.835, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.208, 0.84, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.19, 0.84, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.84, -0.095));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.215, 0.82, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.193, 0.815, 0.005));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.198, 0.8, 0.012));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.21, 0.82, 0.03));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.19, 0.82, 0.03));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.835, 0.039));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.212, 0.8, 0.05));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.188, 0.8, 0.05));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.807, 0.057));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.793, 0.035));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.774, 0.076));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.212, 0.78, 0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.188, 0.78, 0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.785, 0.075));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.77, 0.062));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.215, 0.793, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.187, 0.793, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.793, -0.005));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.215, 0.788, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.187, 0.788, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.215, 0.793, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.187, 0.793, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.21, 0.79, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.19, 0.79, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.79, -0.095));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.19, 0.77, -0.0275));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.19, 0.77, -0.0525));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.19, 0.78, -0.0775));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.212, 0.745, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.188, 0.745, -0.02));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.745, -0.0255));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.745, -0.0045));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.211, 0.72, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.189, 0.72, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.72, -0.0252));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.72, -0.0048));
+end;
+
+procedure InitJoeKickAnimationPart96;
+begin
+Coordinate142.FdPoint.Items.Add(Vector3(-0.21, 0.695, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.19, 0.695, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.695, -0.025));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.695, -0.005));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.685, -0.015));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.215, 0.74, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.185, 0.74, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.74, -0.055));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.74, -0.025));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.21, 0.7142, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.19, 0.7142, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.7142, -0.053));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.7142, -0.027));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.21, 0.68, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.19, 0.68, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.68, -0.05));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.68, -0.03));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.67, -0.04));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.212, 0.74, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.188, 0.74, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.74, -0.0756));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.74, -0.0542));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.21, 0.7177, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.19, 0.7177, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.7177, -0.0751));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.7177, -0.0549));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.21, 0.695, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.19, 0.695, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.695, -0.075));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.695, -0.055));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.685, -0.065));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.211, 0.755, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.189, 0.755, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.755, -0.0952));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.755, -0.0748));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.21, 0.735, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.19, 0.735, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.735, -0.0951));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.735, -0.0749));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.21, 0.72, -0.085));
+end;
+
+procedure InitJoeKickAnimationPart97;
+begin
+Coordinate142.FdPoint.Items.Add(Vector3(-0.19, 0.72, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.72, -0.095));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.72, -0.075));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.2, 0.71, -0.085));
+Coordinate142.FdPoint.Items.Add(Vector3(0.115, 0.466, 0.06));
+Coordinate142.FdPoint.Items.Add(Vector3(0.115, 0.466, -0.055));
+Coordinate142.FdPoint.Items.Add(Vector3(0.15, 0.466, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0.05, 0.466, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0.17, 0.3, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0.06, 0.3, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0.1, 0.3, -0.05));
+Coordinate142.FdPoint.Items.Add(Vector3(0.1, 0.3, 0.05));
+Coordinate142.FdPoint.Items.Add(Vector3(0.15, 0.07, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(0.085, 0.086, 0.0125));
+Coordinate142.FdPoint.Items.Add(Vector3(0.115, 0.069, -0.045));
+Coordinate142.FdPoint.Items.Add(Vector3(0.117, 0.0975, 0.0615));
+Coordinate142.FdPoint.Items.Add(Vector3(0.1375, 0.006, -0.03));
+Coordinate142.FdPoint.Items.Add(Vector3(0.095, 0.006, -0.03));
+Coordinate142.FdPoint.Items.Add(Vector3(0.115, 0.015, -0.045));
+Coordinate142.FdPoint.Items.Add(Vector3(0.115, 0.06, 0.1));
+Coordinate142.FdPoint.Items.Add(Vector3(0.115, 0, 0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(0.165, 0, 0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(0.095, 0, 0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(0.115, 0.04, 0.13));
+Coordinate142.FdPoint.Items.Add(Vector3(0.125, 0, 0.12));
+Coordinate142.FdPoint.Items.Add(Vector3(0.165, 0, 0.12));
+Coordinate142.FdPoint.Items.Add(Vector3(0.087, 0, 0.122));
+Coordinate142.FdPoint.Items.Add(Vector3(0.09, 0.012, 0.188));
+Coordinate142.FdPoint.Items.Add(Vector3(0.11, 0.011, 0.19));
+Coordinate142.FdPoint.Items.Add(Vector3(0.128, 0.011, 0.185));
+Coordinate142.FdPoint.Items.Add(Vector3(0.142, 0.011, 0.178));
+Coordinate142.FdPoint.Items.Add(Vector3(0.154, 0.01, 0.168));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.115, 0.466, 0.06));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.115, 0.466, -0.055));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.17, 0.466, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.05, 0.466, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.17, 0.3, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.06, 0.3, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.1, 0.3, -0.05));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.1, 0.3, 0.05));
+end;
+
+procedure InitJoeKickAnimationPart98;
+begin
+Coordinate142.FdPoint.Items.Add(Vector3(-0.15, 0.07, 0));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.085, 0.086, 0.0125));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.115, 0.069, -0.045));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.117, 0.0975, 0.0615));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.1375, 0.006, -0.03));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.095, 0.006, -0.03));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.095, 0.006, -0.03));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.115, 0.06, 0.1));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.115, 0, 0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.165, 0, 0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.095, 0, 0.07));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.115, 0.04, 0.13));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.125, 0, 0.12));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.165, 0, 0.12));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.087, 0, 0.122));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.09, 0.012, 0.188));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.11, 0.011, 0.19));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.128, 0.011, 0.185));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.142, 0.011, 0.178));
+Coordinate142.FdPoint.Items.Add(Vector3(-0.154, 0.01, 0.168));
 IndexedFaceSet141.Coord := Coordinate142;
 TextureCoordinate143 := TTextureCoordinateNode.Create;
 TextureCoordinate143.SetPoint([Vector2(0, 0), Vector2(0.5, 0.5), Vector2(0.5, 0), Vector2(0, 0.5)]);
@@ -1129,10 +4609,6 @@ HAnimHumanoid30.FdSkin.Add(Shape136);
 HAnimHumanoid30.FdSkinCoord.Value := Coordinate142;
 HAnimHumanoid30.FdJoints.Add(HAnimJoint33);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint42);
-end;
-
-procedure InitJoeKickAnimationPart22;
-begin
 HAnimHumanoid30.FdJoints.Add(HAnimJoint79);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint87);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint78);
@@ -1144,6 +4620,10 @@ HAnimHumanoid30.FdJoints.Add(HAnimJoint73);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint72);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint59);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint58);
+end;
+
+procedure InitJoeKickAnimationPart99;
+begin
 HAnimHumanoid30.FdJoints.Add(HAnimJoint57);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint56);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint55);
@@ -1173,10 +4653,6 @@ HAnimHumanoid30.FdJoints.Add(HAnimJoint95);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint119);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint98);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint122);
-end;
-
-procedure InitJoeKickAnimationPart23;
-begin
 HAnimHumanoid30.FdJoints.Add(HAnimJoint102);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint126);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint106);
@@ -1188,6 +4664,10 @@ HAnimHumanoid30.FdJoints.Add(HAnimJoint117);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint96);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint120);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint100);
+end;
+
+procedure InitJoeKickAnimationPart100;
+begin
 HAnimHumanoid30.FdJoints.Add(HAnimJoint124);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint104);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint128);
@@ -1217,10 +4697,6 @@ HAnimHumanoid30.FdJoints.Add(HAnimJoint109);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint133);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint47);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint53);
-end;
-
-procedure InitJoeKickAnimationPart24;
-begin
 HAnimHumanoid30.FdJoints.Add(HAnimJoint92);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint116);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint90);
@@ -1232,6 +4708,10 @@ HAnimHumanoid30.FdJoints.Add(HAnimJoint51);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint48);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint54);
 HAnimHumanoid30.FdJoints.Add(HAnimJoint46);
+end;
+
+procedure InitJoeKickAnimationPart101;
+begin
 HAnimHumanoid30.FdJoints.Add(HAnimJoint52);
 HAnimHumanoid30.FdSegments.Add(HAnimSegment34);
 HAnimHumanoid30.FdSites.Add(HAnimSite35);
@@ -1261,10 +4741,6 @@ OrientationInterpolator245.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)
 Group241.FdChildren.Add(OrientationInterpolator245);
 OrientationInterpolator246 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator246.X3DName := 'l_hip_RotationInterpolator';
-end;
-
-procedure InitJoeKickAnimationPart25;
-begin
 OrientationInterpolator246.SetKey([0, 0.1, 0.3, 0.45, 1]);
 OrientationInterpolator246.SetKeyValue([Vector4(-1, 0, 0, 1.5), Vector4(-1, 0, 0, 1), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 1)]);
 Group241.FdChildren.Add(OrientationInterpolator246);
@@ -1276,6 +4752,10 @@ Group241.FdChildren.Add(OrientationInterpolator247);
 OrientationInterpolator248 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator248.X3DName := 'l_ankle_RotationInterpolator';
 OrientationInterpolator248.SetKey([0, 0.25, 1]);
+end;
+
+procedure InitJoeKickAnimationPart102;
+begin
 OrientationInterpolator248.SetKeyValue([Vector4(-1, 0, 0, 1), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1)]);
 Group241.FdChildren.Add(OrientationInterpolator248);
 OrientationInterpolator249 := TOrientationInterpolatorNode.Create;
@@ -1305,10 +4785,6 @@ OrientationInterpolator253.SetKeyValue([Vector4(1, 0, 0, 0.1), Vector4(0, 0, 1, 
 Group241.FdChildren.Add(OrientationInterpolator253);
 OrientationInterpolator254 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator254.X3DName := 'r_ankle_RotationInterpolator';
-end;
-
-procedure InitJoeKickAnimationPart26;
-begin
 OrientationInterpolator254.SetKey([0, 0.25, 0.5, 0.75, 1]);
 OrientationInterpolator254.SetKeyValue([Vector4(-1, 0, 0, 1), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1), Vector4(1, 0, 0, 1), Vector4(1, 0, 0, 0.5)]);
 Group241.FdChildren.Add(OrientationInterpolator254);
@@ -1320,6 +4796,10 @@ Group241.FdChildren.Add(OrientationInterpolator255);
 OrientationInterpolator256 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator256.X3DName := 'r_midtarsal_RotationInterpolator';
 OrientationInterpolator256.SetKey([0, 0.5, 1]);
+end;
+
+procedure InitJoeKickAnimationPart103;
+begin
 OrientationInterpolator256.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator256);
 OrientationInterpolator257 := TOrientationInterpolatorNode.Create;
@@ -1349,10 +4829,6 @@ OrientationInterpolator261.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)
 Group241.FdChildren.Add(OrientationInterpolator261);
 OrientationInterpolator262 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator262.X3DName := 'vl1_RotationInterpolator';
-end;
-
-procedure InitJoeKickAnimationPart27;
-begin
 OrientationInterpolator262.SetKey([0, 0.5, 1]);
 OrientationInterpolator262.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator262);
@@ -1364,6 +4840,10 @@ Group241.FdChildren.Add(OrientationInterpolator263);
 OrientationInterpolator264 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator264.X3DName := 'vt11_RotationInterpolator';
 OrientationInterpolator264.SetKey([0, 0.5, 1]);
+end;
+
+procedure InitJoeKickAnimationPart104;
+begin
 OrientationInterpolator264.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator264);
 OrientationInterpolator265 := TOrientationInterpolatorNode.Create;
@@ -1393,10 +4873,6 @@ OrientationInterpolator269.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)
 Group241.FdChildren.Add(OrientationInterpolator269);
 OrientationInterpolator270 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator270.X3DName := 'vt5_RotationInterpolator';
-end;
-
-procedure InitJoeKickAnimationPart28;
-begin
 OrientationInterpolator270.SetKey([0, 0.5, 1]);
 OrientationInterpolator270.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator270);
@@ -1408,6 +4884,10 @@ Group241.FdChildren.Add(OrientationInterpolator271);
 OrientationInterpolator272 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator272.X3DName := 'vt3_RotationInterpolator';
 OrientationInterpolator272.SetKey([0, 0.5, 1]);
+end;
+
+procedure InitJoeKickAnimationPart105;
+begin
 OrientationInterpolator272.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator272);
 OrientationInterpolator273 := TOrientationInterpolatorNode.Create;
@@ -1437,10 +4917,6 @@ OrientationInterpolator277.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)
 Group241.FdChildren.Add(OrientationInterpolator277);
 OrientationInterpolator278 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator278.X3DName := 'vc4_RotationInterpolator';
-end;
-
-procedure InitJoeKickAnimationPart29;
-begin
 OrientationInterpolator278.SetKey([0, 0.3, 0.4, 1]);
 OrientationInterpolator278.SetKeyValue([Vector4(1, 0, 1, 0.25), Vector4(-1, 0, -1, 0.35), Vector4(1, 0, 0, 0.75), Vector4(1, 0, 1, 0.5)]);
 Group241.FdChildren.Add(OrientationInterpolator278);
@@ -1452,6 +4928,10 @@ Group241.FdChildren.Add(OrientationInterpolator279);
 OrientationInterpolator280 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator280.X3DName := 'vc2_RotationInterpolator';
 OrientationInterpolator280.SetKey([0, 0.5, 1]);
+end;
+
+procedure InitJoeKickAnimationPart106;
+begin
 OrientationInterpolator280.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator280);
 OrientationInterpolator281 := TOrientationInterpolatorNode.Create;
@@ -1481,10 +4961,6 @@ OrientationInterpolator285.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)
 Group241.FdChildren.Add(OrientationInterpolator285);
 OrientationInterpolator286 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator286.X3DName := 'r_eyelid_joint_RotationInterpolator';
-end;
-
-procedure InitJoeKickAnimationPart30;
-begin
 OrientationInterpolator286.SetKey([0, 0.5, 1]);
 OrientationInterpolator286.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator286);
@@ -1496,6 +4972,10 @@ Group241.FdChildren.Add(OrientationInterpolator287);
 OrientationInterpolator288 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator288.X3DName := 'r_eyebrow_joint_RotationInterpolator';
 OrientationInterpolator288.SetKey([0, 0.5, 1]);
+end;
+
+procedure InitJoeKickAnimationPart107;
+begin
 OrientationInterpolator288.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator288);
 OrientationInterpolator289 := TOrientationInterpolatorNode.Create;
@@ -1525,10 +5005,6 @@ OrientationInterpolator293.SetKeyValue([Vector4(-1, 0, 0, 3), Vector4(-1, 0, 0, 
 Group241.FdChildren.Add(OrientationInterpolator293);
 OrientationInterpolator294 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator294.X3DName := 'l_wrist_RotationInterpolator';
-end;
-
-procedure InitJoeKickAnimationPart31;
-begin
 OrientationInterpolator294.SetKey([0, 0.4, 0.8, 1]);
 OrientationInterpolator294.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 1.3), Vector4(0, -0.5, 1, 1.3), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator294);
@@ -1540,6 +5016,10 @@ Group241.FdChildren.Add(OrientationInterpolator295);
 OrientationInterpolator296 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator296.X3DName := 'l_thumb2_RotationInterpolator';
 OrientationInterpolator296.SetKey([0, 0.5, 1]);
+end;
+
+procedure InitJoeKickAnimationPart108;
+begin
 OrientationInterpolator296.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator296);
 OrientationInterpolator297 := TOrientationInterpolatorNode.Create;
@@ -1569,10 +5049,6 @@ OrientationInterpolator301.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)
 Group241.FdChildren.Add(OrientationInterpolator301);
 OrientationInterpolator302 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator302.X3DName := 'l_middle0_RotationInterpolator';
-end;
-
-procedure InitJoeKickAnimationPart32;
-begin
 OrientationInterpolator302.SetKey([0, 0.5, 1]);
 OrientationInterpolator302.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator302);
@@ -1584,6 +5060,10 @@ Group241.FdChildren.Add(OrientationInterpolator303);
 OrientationInterpolator304 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator304.X3DName := 'l_middle2_RotationInterpolator';
 OrientationInterpolator304.SetKey([0, 0.5, 1]);
+end;
+
+procedure InitJoeKickAnimationPart109;
+begin
 OrientationInterpolator304.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator304);
 OrientationInterpolator305 := TOrientationInterpolatorNode.Create;
@@ -1613,10 +5093,6 @@ OrientationInterpolator309.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)
 Group241.FdChildren.Add(OrientationInterpolator309);
 OrientationInterpolator310 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator310.X3DName := 'l_pinky0_RotationInterpolator';
-end;
-
-procedure InitJoeKickAnimationPart33;
-begin
 OrientationInterpolator310.SetKey([0, 0.5, 1]);
 OrientationInterpolator310.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator310);
@@ -1628,6 +5104,10 @@ Group241.FdChildren.Add(OrientationInterpolator311);
 OrientationInterpolator312 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator312.X3DName := 'l_pinky2_RotationInterpolator';
 OrientationInterpolator312.SetKey([0, 0.5, 1]);
+end;
+
+procedure InitJoeKickAnimationPart110;
+begin
 OrientationInterpolator312.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator312);
 OrientationInterpolator313 := TOrientationInterpolatorNode.Create;
@@ -1657,10 +5137,6 @@ OrientationInterpolator317.SetKeyValue([Vector4(-1, 0, 0, 3), Vector4(-1, 0, 0, 
 Group241.FdChildren.Add(OrientationInterpolator317);
 OrientationInterpolator318 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator318.X3DName := 'r_wrist_RotationInterpolator';
-end;
-
-procedure InitJoeKickAnimationPart34;
-begin
 OrientationInterpolator318.SetKey([0, 0.5, 0.7, 1]);
 OrientationInterpolator318.SetKeyValue([Vector4(0, 1, 0, 0.3), Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 1), Vector4(0, -1, 0, 0.3)]);
 Group241.FdChildren.Add(OrientationInterpolator318);
@@ -1672,6 +5148,10 @@ Group241.FdChildren.Add(OrientationInterpolator319);
 OrientationInterpolator320 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator320.X3DName := 'r_thumb2_RotationInterpolator';
 OrientationInterpolator320.SetKey([0, 0.5, 1]);
+end;
+
+procedure InitJoeKickAnimationPart111;
+begin
 OrientationInterpolator320.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator320);
 OrientationInterpolator321 := TOrientationInterpolatorNode.Create;
@@ -1701,10 +5181,6 @@ OrientationInterpolator325.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)
 Group241.FdChildren.Add(OrientationInterpolator325);
 OrientationInterpolator326 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator326.X3DName := 'r_middle0_RotationInterpolator';
-end;
-
-procedure InitJoeKickAnimationPart35;
-begin
 OrientationInterpolator326.SetKey([0, 0.5, 0.75, 1]);
 OrientationInterpolator326.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator326);
@@ -1716,6 +5192,10 @@ Group241.FdChildren.Add(OrientationInterpolator327);
 OrientationInterpolator328 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator328.X3DName := 'r_middle2_RotationInterpolator';
 OrientationInterpolator328.SetKey([0, 0.5, 0.75, 1]);
+end;
+
+procedure InitJoeKickAnimationPart112;
+begin
 OrientationInterpolator328.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator328);
 OrientationInterpolator329 := TOrientationInterpolatorNode.Create;
@@ -1745,10 +5225,6 @@ OrientationInterpolator333.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)
 Group241.FdChildren.Add(OrientationInterpolator333);
 OrientationInterpolator334 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator334.X3DName := 'r_pinky0_RotationInterpolator';
-end;
-
-procedure InitJoeKickAnimationPart36;
-begin
 OrientationInterpolator334.SetKey([0, 0.5, 0.75, 1]);
 OrientationInterpolator334.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator334);
@@ -1760,6 +5236,10 @@ Group241.FdChildren.Add(OrientationInterpolator335);
 OrientationInterpolator336 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator336.X3DName := 'r_pinky2_RotationInterpolator';
 OrientationInterpolator336.SetKey([0, 0.5, 0.75, 1]);
+end;
+
+procedure InitJoeKickAnimationPart113;
+begin
 OrientationInterpolator336.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0)]);
 Group241.FdChildren.Add(OrientationInterpolator336);
 OrientationInterpolator337 := TOrientationInterpolatorNode.Create;
@@ -1770,426 +5250,422 @@ Group241.FdChildren.Add(OrientationInterpolator337);
 Group18.FdChildren.Add(Group241);
 { TimeSensor to Interpolators }
 { ROUTE KickTimer.fraction_changed TO HumanoidRoot_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator243.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator243.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO HumanoidRoot_TranslationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, PositionInterpolator244.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), PositionInterpolator244.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO sacroiliac_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator245.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator245.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_hip_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator246.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator246.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_knee_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator247.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator247.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_ankle_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator248.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator248.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_subtalar_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator249.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator249.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_midtarsal_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator250.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator250.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_metatarsal_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator251.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator251.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_hip_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator252.EventSet_fraction);
-end;
-
-procedure InitJoeKickAnimationPart37;
-begin
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator252.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_knee_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator253.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator253.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_ankle_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator254.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator254.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_subtalar_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator255.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator255.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_midtarsal_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator256.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator256.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_metatarsal_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator257.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator257.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vl5_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator258.EventSet_fraction);
+end;
+
+procedure InitJoeKickAnimationPart114;
+begin
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator258.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vl4_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator259.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator259.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vl3_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator260.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator260.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vl2_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator261.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator261.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vl1_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator262.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator262.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vt12_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator263.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator263.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vt11_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator264.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator264.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vt10_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator265.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator265.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vt9_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator266.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator266.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vt8_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator267.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator267.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vt7_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator268.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator268.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vt6_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator269.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator269.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vt5_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator270.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator270.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vt4_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator271.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator271.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vt3_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator272.EventSet_fraction);
-end;
-
-procedure InitJoeKickAnimationPart38;
-begin
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator272.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vt2_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator273.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator273.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vt1_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator274.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator274.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vc7_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator275.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator275.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vc6_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator276.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator276.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vc5_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator277.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator277.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vc4_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator278.EventSet_fraction);
+end;
+
+procedure InitJoeKickAnimationPart115;
+begin
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator278.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vc3_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator279.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator279.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vc2_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator280.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator280.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO vc1_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator281.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator281.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO skullbase_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator282.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator282.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_eyelid_joint_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator283.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator283.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_eyeball_joint_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator284.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator284.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator285.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator285.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_eyelid_joint_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator286.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator286.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_eyeball_joint_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator287.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator287.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_eyebrow_joint_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator288.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator288.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO temporomandibular_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator289.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator289.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_sternoclavicular_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator290.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator290.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_acromioclavicular_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator291.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator291.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_shoulder_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator292.EventSet_fraction);
-end;
-
-procedure InitJoeKickAnimationPart39;
-begin
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator292.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_elbow_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator293.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator293.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_wrist_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator294.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator294.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_thumb1_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator295.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator295.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_thumb2_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator296.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator296.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_thumb3_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator297.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator297.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_index0_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator298.EventSet_fraction);
+end;
+
+procedure InitJoeKickAnimationPart116;
+begin
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator298.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_index1_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator299.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator299.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_index2_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator300.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator300.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_index3_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator301.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator301.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_middle0_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator302.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator302.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_middle1_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator303.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator303.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_middle2_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator304.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator304.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_middle3_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator305.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator305.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_ring0_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator306.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator306.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_ring1_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator307.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator307.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_ring2_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator308.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator308.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_ring3_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator309.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator309.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_pinky0_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator310.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator310.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_pinky1_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator311.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator311.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_pinky2_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator312.EventSet_fraction);
-end;
-
-procedure InitJoeKickAnimationPart40;
-begin
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator312.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO l_pinky3_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator313.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator313.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_sternoclavicular_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator314.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator314.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_acromioclavicular_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator315.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator315.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_shoulder_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator316.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator316.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_elbow_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator317.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator317.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_wrist_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator318.EventSet_fraction);
+end;
+
+procedure InitJoeKickAnimationPart117;
+begin
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator318.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_thumb1_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator319.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator319.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_thumb2_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator320.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator320.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_thumb3_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator321.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator321.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_index0_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator322.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator322.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_index1_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator323.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator323.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_index2_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator324.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator324.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_index3_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator325.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator325.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_middle0_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator326.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator326.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_middle1_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator327.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator327.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_middle2_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator328.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator328.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_middle3_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator329.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator329.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_ring0_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator330.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator330.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_ring1_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator331.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator331.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_ring2_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator332.EventSet_fraction);
-end;
-
-procedure InitJoeKickAnimationPart41;
-begin
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator332.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_ring3_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator333.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator333.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_pinky0_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator334.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator334.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_pinky1_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator335.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator335.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_pinky2_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator336.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator336.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO r_pinky3_RotationInterpolator.set_fraction }
-Group18.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator337.EventSet_fraction);
+Group18.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator337.EventSet_fraction);
 { Routes from Interpolators to Joe_ model Joints }
+end;
+
+procedure InitJoeKickAnimationPart118;
+begin
 { ROUTE HumanoidRoot_RotationInterpolator.value_changed TO Joe_humanoid_root.set_rotation }
-Group18.AddRoute(OrientationInterpolator243.EventValue_changed, HAnimJoint33.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator243.AnyEvent('value_changed', True), HAnimJoint33.FdRotation.EventIn);
 { ROUTE HumanoidRoot_TranslationInterpolator.value_changed TO Joe_humanoid_root.set_translation }
-Group18.AddRoute(PositionInterpolator244.EventValue_changed, HAnimJoint33.FdTranslation.EventIn);
+Group18.AddRoute(PositionInterpolator244.AnyEvent('value_changed', True), HAnimJoint33.FdTranslation.EventIn);
 { ROUTE sacroiliac_RotationInterpolator.value_changed TO Joe_sacroiliac.set_rotation }
-Group18.AddRoute(OrientationInterpolator245.EventValue_changed, HAnimJoint42.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator245.AnyEvent('value_changed', True), HAnimJoint42.FdRotation.EventIn);
 { ROUTE l_hip_RotationInterpolator.value_changed TO Joe_l_hip.set_rotation }
-Group18.AddRoute(OrientationInterpolator246.EventValue_changed, HAnimJoint43.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator246.AnyEvent('value_changed', True), HAnimJoint43.FdRotation.EventIn);
 { ROUTE l_knee_RotationInterpolator.value_changed TO Joe_l_knee.set_rotation }
-Group18.AddRoute(OrientationInterpolator247.EventValue_changed, HAnimJoint44.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator247.AnyEvent('value_changed', True), HAnimJoint44.FdRotation.EventIn);
 { ROUTE l_ankle_RotationInterpolator.value_changed TO Joe_l_talocrural.set_rotation }
-Group18.AddRoute(OrientationInterpolator248.EventValue_changed, HAnimJoint45.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator248.AnyEvent('value_changed', True), HAnimJoint45.FdRotation.EventIn);
 { ROUTE l_subtalar_RotationInterpolator.value_changed TO Joe_l_tarsometatarsal_2.set_rotation }
-Group18.AddRoute(OrientationInterpolator249.EventValue_changed, HAnimJoint46.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator249.AnyEvent('value_changed', True), HAnimJoint46.FdRotation.EventIn);
 { ROUTE l_midtarsal_RotationInterpolator.value_changed TO Joe_l_metatarsophalangeal_2.set_rotation }
-Group18.AddRoute(OrientationInterpolator250.EventValue_changed, HAnimJoint47.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator250.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
 { ROUTE l_metatarsal_RotationInterpolator.value_changed TO Joe_l_tarsal_distal_interphalangeal_2.set_rotation }
-Group18.AddRoute(OrientationInterpolator251.EventValue_changed, HAnimJoint48.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator251.AnyEvent('value_changed', True), HAnimJoint48.FdRotation.EventIn);
 { ROUTE r_hip_RotationInterpolator.value_changed TO Joe_r_hip.set_rotation }
-Group18.AddRoute(OrientationInterpolator252.EventValue_changed, HAnimJoint49.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator252.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
 { ROUTE r_knee_RotationInterpolator.value_changed TO Joe_r_knee.set_rotation }
-Group18.AddRoute(OrientationInterpolator253.EventValue_changed, HAnimJoint50.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator253.AnyEvent('value_changed', True), HAnimJoint50.FdRotation.EventIn);
 { ROUTE r_ankle_RotationInterpolator.value_changed TO Joe_r_talocrural.set_rotation }
-Group18.AddRoute(OrientationInterpolator254.EventValue_changed, HAnimJoint51.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator254.AnyEvent('value_changed', True), HAnimJoint51.FdRotation.EventIn);
 { ROUTE r_subtalar_RotationInterpolator.value_changed TO Joe_r_tarsometatarsal_2.set_rotation }
-Group18.AddRoute(OrientationInterpolator255.EventValue_changed, HAnimJoint52.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator255.AnyEvent('value_changed', True), HAnimJoint52.FdRotation.EventIn);
 { ROUTE r_midtarsal_RotationInterpolator.value_changed TO Joe_r_metatarsophalangeal_2.set_rotation }
-Group18.AddRoute(OrientationInterpolator256.EventValue_changed, HAnimJoint53.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator256.AnyEvent('value_changed', True), HAnimJoint53.FdRotation.EventIn);
 { ROUTE r_metatarsal_RotationInterpolator.value_changed TO Joe_r_tarsal_distal_interphalangeal_2.set_rotation }
-end;
-
-procedure InitJoeKickAnimationPart42;
-begin
-Group18.AddRoute(OrientationInterpolator257.EventValue_changed, HAnimJoint54.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator257.AnyEvent('value_changed', True), HAnimJoint54.FdRotation.EventIn);
 { ROUTE vl5_RotationInterpolator.value_changed TO Joe_vl5.set_rotation }
-Group18.AddRoute(OrientationInterpolator258.EventValue_changed, HAnimJoint55.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator258.AnyEvent('value_changed', True), HAnimJoint55.FdRotation.EventIn);
 { ROUTE vl4_RotationInterpolator.value_changed TO Joe_vl4.set_rotation }
-Group18.AddRoute(OrientationInterpolator259.EventValue_changed, HAnimJoint56.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator259.AnyEvent('value_changed', True), HAnimJoint56.FdRotation.EventIn);
 { ROUTE vl3_RotationInterpolator.value_changed TO Joe_vl3.set_rotation }
-Group18.AddRoute(OrientationInterpolator260.EventValue_changed, HAnimJoint57.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator260.AnyEvent('value_changed', True), HAnimJoint57.FdRotation.EventIn);
 { ROUTE vl2_RotationInterpolator.value_changed TO Joe_vl2.set_rotation }
-Group18.AddRoute(OrientationInterpolator261.EventValue_changed, HAnimJoint58.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator261.AnyEvent('value_changed', True), HAnimJoint58.FdRotation.EventIn);
 { ROUTE vl1_RotationInterpolator.value_changed TO Joe_vl1.set_rotation }
-Group18.AddRoute(OrientationInterpolator262.EventValue_changed, HAnimJoint59.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator262.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
+end;
+
+procedure InitJoeKickAnimationPart119;
+begin
 { ROUTE vt12_RotationInterpolator.value_changed TO Joe_vt12.set_rotation }
-Group18.AddRoute(OrientationInterpolator263.EventValue_changed, HAnimJoint60.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator263.AnyEvent('value_changed', True), HAnimJoint60.FdRotation.EventIn);
 { ROUTE vt11_RotationInterpolator.value_changed TO Joe_vt11.set_rotation }
-Group18.AddRoute(OrientationInterpolator264.EventValue_changed, HAnimJoint61.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator264.AnyEvent('value_changed', True), HAnimJoint61.FdRotation.EventIn);
 { ROUTE vt10_RotationInterpolator.value_changed TO Joe_vt10.set_rotation }
-Group18.AddRoute(OrientationInterpolator265.EventValue_changed, HAnimJoint62.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator265.AnyEvent('value_changed', True), HAnimJoint62.FdRotation.EventIn);
 { ROUTE vt9_RotationInterpolator.value_changed TO Joe_vt9.set_rotation }
-Group18.AddRoute(OrientationInterpolator266.EventValue_changed, HAnimJoint63.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator266.AnyEvent('value_changed', True), HAnimJoint63.FdRotation.EventIn);
 { ROUTE vt8_RotationInterpolator.value_changed TO Joe_vt8.set_rotation }
-Group18.AddRoute(OrientationInterpolator267.EventValue_changed, HAnimJoint64.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator267.AnyEvent('value_changed', True), HAnimJoint64.FdRotation.EventIn);
 { ROUTE vt7_RotationInterpolator.value_changed TO Joe_vt7.set_rotation }
-Group18.AddRoute(OrientationInterpolator268.EventValue_changed, HAnimJoint65.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator268.AnyEvent('value_changed', True), HAnimJoint65.FdRotation.EventIn);
 { ROUTE vt6_RotationInterpolator.value_changed TO Joe_vt6.set_rotation }
-Group18.AddRoute(OrientationInterpolator269.EventValue_changed, HAnimJoint66.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator269.AnyEvent('value_changed', True), HAnimJoint66.FdRotation.EventIn);
 { ROUTE vt5_RotationInterpolator.value_changed TO Joe_vt5.set_rotation }
-Group18.AddRoute(OrientationInterpolator270.EventValue_changed, HAnimJoint67.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator270.AnyEvent('value_changed', True), HAnimJoint67.FdRotation.EventIn);
 { ROUTE vt4_RotationInterpolator.value_changed TO Joe_vt4.set_rotation }
-Group18.AddRoute(OrientationInterpolator271.EventValue_changed, HAnimJoint68.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator271.AnyEvent('value_changed', True), HAnimJoint68.FdRotation.EventIn);
 { ROUTE vt3_RotationInterpolator.value_changed TO Joe_vt3.set_rotation }
-Group18.AddRoute(OrientationInterpolator272.EventValue_changed, HAnimJoint69.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator272.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
 { ROUTE vt2_RotationInterpolator.value_changed TO Joe_vt2.set_rotation }
-Group18.AddRoute(OrientationInterpolator273.EventValue_changed, HAnimJoint70.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator273.AnyEvent('value_changed', True), HAnimJoint70.FdRotation.EventIn);
 { ROUTE vt1_RotationInterpolator.value_changed TO Joe_vt1.set_rotation }
-Group18.AddRoute(OrientationInterpolator274.EventValue_changed, HAnimJoint71.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator274.AnyEvent('value_changed', True), HAnimJoint71.FdRotation.EventIn);
 { ROUTE vc7_RotationInterpolator.value_changed TO Joe_vc7.set_rotation }
-Group18.AddRoute(OrientationInterpolator275.EventValue_changed, HAnimJoint72.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator275.AnyEvent('value_changed', True), HAnimJoint72.FdRotation.EventIn);
 { ROUTE vc6_RotationInterpolator.value_changed TO Joe_vc6.set_rotation }
-Group18.AddRoute(OrientationInterpolator276.EventValue_changed, HAnimJoint73.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator276.AnyEvent('value_changed', True), HAnimJoint73.FdRotation.EventIn);
 { ROUTE vc5_RotationInterpolator.value_changed TO Joe_vc5.set_rotation }
-end;
-
-procedure InitJoeKickAnimationPart43;
-begin
-Group18.AddRoute(OrientationInterpolator277.EventValue_changed, HAnimJoint74.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator277.AnyEvent('value_changed', True), HAnimJoint74.FdRotation.EventIn);
 { ROUTE vc4_RotationInterpolator.value_changed TO Joe_vc4.set_rotation }
-Group18.AddRoute(OrientationInterpolator278.EventValue_changed, HAnimJoint75.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator278.AnyEvent('value_changed', True), HAnimJoint75.FdRotation.EventIn);
 { ROUTE vc3_RotationInterpolator.value_changed TO Joe_vc3.set_rotation }
-Group18.AddRoute(OrientationInterpolator279.EventValue_changed, HAnimJoint76.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator279.AnyEvent('value_changed', True), HAnimJoint76.FdRotation.EventIn);
 { ROUTE vc2_RotationInterpolator.value_changed TO Joe_vc2.set_rotation }
-Group18.AddRoute(OrientationInterpolator280.EventValue_changed, HAnimJoint77.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator280.AnyEvent('value_changed', True), HAnimJoint77.FdRotation.EventIn);
 { ROUTE vc1_RotationInterpolator.value_changed TO Joe_vc1.set_rotation }
-Group18.AddRoute(OrientationInterpolator281.EventValue_changed, HAnimJoint78.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator281.AnyEvent('value_changed', True), HAnimJoint78.FdRotation.EventIn);
 { ROUTE skullbase_RotationInterpolator.value_changed TO Joe_skullbase.set_rotation }
-Group18.AddRoute(OrientationInterpolator282.EventValue_changed, HAnimJoint79.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator282.AnyEvent('value_changed', True), HAnimJoint79.FdRotation.EventIn);
+end;
+
+procedure InitJoeKickAnimationPart120;
+begin
 { ROUTE l_eyelid_joint_RotationInterpolator.value_changed TO Joe_l_eyelid_joint.set_rotation }
-Group18.AddRoute(OrientationInterpolator283.EventValue_changed, HAnimJoint81.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator283.AnyEvent('value_changed', True), HAnimJoint81.FdRotation.EventIn);
 { ROUTE l_eyeball_joint_RotationInterpolator.value_changed TO Joe_l_eyeball_joint.set_rotation }
-Group18.AddRoute(OrientationInterpolator284.EventValue_changed, HAnimJoint82.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator284.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
 { ROUTE l_eyebrow_joint_RotationInterpolator.value_changed TO Joe_l_eyebrow_joint.set_rotation }
-Group18.AddRoute(OrientationInterpolator285.EventValue_changed, HAnimJoint83.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator285.AnyEvent('value_changed', True), HAnimJoint83.FdRotation.EventIn);
 { ROUTE r_eyelid_joint_RotationInterpolator.value_changed TO Joe_r_eyelid_joint.set_rotation }
-Group18.AddRoute(OrientationInterpolator286.EventValue_changed, HAnimJoint84.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator286.AnyEvent('value_changed', True), HAnimJoint84.FdRotation.EventIn);
 { ROUTE r_eyeball_joint_RotationInterpolator.value_changed TO Joe_r_eyeball_joint.set_rotation }
-Group18.AddRoute(OrientationInterpolator287.EventValue_changed, HAnimJoint85.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator287.AnyEvent('value_changed', True), HAnimJoint85.FdRotation.EventIn);
 { ROUTE r_eyebrow_joint_RotationInterpolator.value_changed TO Joe_r_eyebrow_joint.set_rotation }
-Group18.AddRoute(OrientationInterpolator288.EventValue_changed, HAnimJoint86.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator288.AnyEvent('value_changed', True), HAnimJoint86.FdRotation.EventIn);
 { ROUTE temporomandibular_RotationInterpolator.value_changed TO Joe_temporomandibular.set_rotation }
-Group18.AddRoute(OrientationInterpolator289.EventValue_changed, HAnimJoint87.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator289.AnyEvent('value_changed', True), HAnimJoint87.FdRotation.EventIn);
 { ROUTE l_sternoclavicular_RotationInterpolator.value_changed TO Joe_l_sternoclavicular.set_rotation }
-Group18.AddRoute(OrientationInterpolator290.EventValue_changed, HAnimJoint89.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator290.AnyEvent('value_changed', True), HAnimJoint89.FdRotation.EventIn);
 { ROUTE l_acromioclavicular_RotationInterpolator.value_changed TO Joe_l_acromioclavicular.set_rotation }
-Group18.AddRoute(OrientationInterpolator291.EventValue_changed, HAnimJoint88.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator291.AnyEvent('value_changed', True), HAnimJoint88.FdRotation.EventIn);
 { ROUTE l_shoulder_RotationInterpolator.value_changed TO Joe_l_shoulder.set_rotation }
-Group18.AddRoute(OrientationInterpolator292.EventValue_changed, HAnimJoint90.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator292.AnyEvent('value_changed', True), HAnimJoint90.FdRotation.EventIn);
 { ROUTE l_elbow_RotationInterpolator.value_changed TO Joe_l_elbow.set_rotation }
-Group18.AddRoute(OrientationInterpolator293.EventValue_changed, HAnimJoint91.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator293.AnyEvent('value_changed', True), HAnimJoint91.FdRotation.EventIn);
 { ROUTE l_wrist_RotationInterpolator.value_changed TO Joe_l_radiocarpal.set_rotation }
-Group18.AddRoute(OrientationInterpolator294.EventValue_changed, HAnimJoint92.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator294.AnyEvent('value_changed', True), HAnimJoint92.FdRotation.EventIn);
 { ROUTE l_thumb1_RotationInterpolator.value_changed TO Joe_l_carpometacarpal_1.set_rotation }
-Group18.AddRoute(OrientationInterpolator295.EventValue_changed, HAnimJoint93.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator295.AnyEvent('value_changed', True), HAnimJoint93.FdRotation.EventIn);
 { ROUTE l_thumb2_RotationInterpolator.value_changed TO Joe_l_metacarpophalangeal_1.set_rotation }
-Group18.AddRoute(OrientationInterpolator296.EventValue_changed, HAnimJoint94.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator296.AnyEvent('value_changed', True), HAnimJoint94.FdRotation.EventIn);
 { ROUTE l_thumb3_RotationInterpolator.value_changed TO Joe_l_carpal_interphalangeal_1.set_rotation }
-end;
-
-procedure InitJoeKickAnimationPart44;
-begin
-Group18.AddRoute(OrientationInterpolator297.EventValue_changed, HAnimJoint95.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator297.AnyEvent('value_changed', True), HAnimJoint95.FdRotation.EventIn);
 { ROUTE l_index0_RotationInterpolator.value_changed TO Joe_l_carpometacarpal_2.set_rotation }
-Group18.AddRoute(OrientationInterpolator298.EventValue_changed, HAnimJoint96.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator298.AnyEvent('value_changed', True), HAnimJoint96.FdRotation.EventIn);
 { ROUTE l_index1_RotationInterpolator.value_changed TO Joe_l_metacarpophalangeal_2.set_rotation }
-Group18.AddRoute(OrientationInterpolator299.EventValue_changed, HAnimJoint97.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator299.AnyEvent('value_changed', True), HAnimJoint97.FdRotation.EventIn);
 { ROUTE l_index2_RotationInterpolator.value_changed TO Joe_l_carpal_proximal_interphalangeal_2.set_rotation }
-Group18.AddRoute(OrientationInterpolator300.EventValue_changed, HAnimJoint98.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator300.AnyEvent('value_changed', True), HAnimJoint98.FdRotation.EventIn);
 { ROUTE l_index3_RotationInterpolator.value_changed TO Joe_l_carpal_distal_interphalangeal_2.set_rotation }
-Group18.AddRoute(OrientationInterpolator301.EventValue_changed, HAnimJoint99.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator301.AnyEvent('value_changed', True), HAnimJoint99.FdRotation.EventIn);
 { ROUTE l_middle0_RotationInterpolator.value_changed TO Joe_l_carpometacarpal_3.set_rotation }
-Group18.AddRoute(OrientationInterpolator302.EventValue_changed, HAnimJoint100.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator302.AnyEvent('value_changed', True), HAnimJoint100.FdRotation.EventIn);
+end;
+
+procedure InitJoeKickAnimationPart121;
+begin
 { ROUTE l_middle1_RotationInterpolator.value_changed TO Joe_l_metacarpophalangeal_3.set_rotation }
-Group18.AddRoute(OrientationInterpolator303.EventValue_changed, HAnimJoint101.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator303.AnyEvent('value_changed', True), HAnimJoint101.FdRotation.EventIn);
 { ROUTE l_middle2_RotationInterpolator.value_changed TO Joe_l_carpal_proximal_interphalangeal_3.set_rotation }
-Group18.AddRoute(OrientationInterpolator304.EventValue_changed, HAnimJoint102.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator304.AnyEvent('value_changed', True), HAnimJoint102.FdRotation.EventIn);
 { ROUTE l_middle3_RotationInterpolator.value_changed TO Joe_l_carpal_distal_interphalangeal_3.set_rotation }
-Group18.AddRoute(OrientationInterpolator305.EventValue_changed, HAnimJoint103.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator305.AnyEvent('value_changed', True), HAnimJoint103.FdRotation.EventIn);
 { ROUTE l_ring0_RotationInterpolator.value_changed TO Joe_l_carpometacarpal_4.set_rotation }
-Group18.AddRoute(OrientationInterpolator306.EventValue_changed, HAnimJoint104.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator306.AnyEvent('value_changed', True), HAnimJoint104.FdRotation.EventIn);
 { ROUTE l_ring1_RotationInterpolator.value_changed TO Joe_l_metacarpophalangeal_4.set_rotation }
-Group18.AddRoute(OrientationInterpolator307.EventValue_changed, HAnimJoint105.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator307.AnyEvent('value_changed', True), HAnimJoint105.FdRotation.EventIn);
 { ROUTE l_ring2_RotationInterpolator.value_changed TO Joe_l_carpal_proximal_interphalangeal_4.set_rotation }
-Group18.AddRoute(OrientationInterpolator308.EventValue_changed, HAnimJoint106.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator308.AnyEvent('value_changed', True), HAnimJoint106.FdRotation.EventIn);
 { ROUTE l_ring3_RotationInterpolator.value_changed TO Joe_l_carpal_distal_interphalangeal_4.set_rotation }
-Group18.AddRoute(OrientationInterpolator309.EventValue_changed, HAnimJoint107.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator309.AnyEvent('value_changed', True), HAnimJoint107.FdRotation.EventIn);
 { ROUTE l_pinky0_RotationInterpolator.value_changed TO Joe_l_carpometacarpal_5.set_rotation }
-Group18.AddRoute(OrientationInterpolator310.EventValue_changed, HAnimJoint108.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator310.AnyEvent('value_changed', True), HAnimJoint108.FdRotation.EventIn);
 { ROUTE l_pinky1_RotationInterpolator.value_changed TO Joe_l_metacarpophalangeal_5.set_rotation }
-Group18.AddRoute(OrientationInterpolator311.EventValue_changed, HAnimJoint109.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator311.AnyEvent('value_changed', True), HAnimJoint109.FdRotation.EventIn);
 { ROUTE l_pinky2_RotationInterpolator.value_changed TO Joe_l_carpal_proximal_interphalangeal_5.set_rotation }
-Group18.AddRoute(OrientationInterpolator312.EventValue_changed, HAnimJoint110.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator312.AnyEvent('value_changed', True), HAnimJoint110.FdRotation.EventIn);
 { ROUTE l_pinky3_RotationInterpolator.value_changed TO Joe_l_carpal_distal_interphalangeal_5.set_rotation }
-Group18.AddRoute(OrientationInterpolator313.EventValue_changed, HAnimJoint111.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator313.AnyEvent('value_changed', True), HAnimJoint111.FdRotation.EventIn);
 { ROUTE r_sternoclavicular_RotationInterpolator.value_changed TO Joe_r_sternoclavicular.set_rotation }
-Group18.AddRoute(OrientationInterpolator314.EventValue_changed, HAnimJoint112.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator314.AnyEvent('value_changed', True), HAnimJoint112.FdRotation.EventIn);
 { ROUTE r_acromioclavicular_RotationInterpolator.value_changed TO Joe_r_acromioclavicular.set_rotation }
-Group18.AddRoute(OrientationInterpolator315.EventValue_changed, HAnimJoint113.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator315.AnyEvent('value_changed', True), HAnimJoint113.FdRotation.EventIn);
 { ROUTE r_shoulder_RotationInterpolator.value_changed TO Joe_r_shoulder.set_rotation }
-Group18.AddRoute(OrientationInterpolator316.EventValue_changed, HAnimJoint114.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator316.AnyEvent('value_changed', True), HAnimJoint114.FdRotation.EventIn);
 { ROUTE r_elbow_RotationInterpolator.value_changed TO Joe_r_elbow.set_rotation }
-end;
-
-procedure InitJoeKickAnimationPart45;
-begin
-Group18.AddRoute(OrientationInterpolator317.EventValue_changed, HAnimJoint115.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator317.AnyEvent('value_changed', True), HAnimJoint115.FdRotation.EventIn);
 { ROUTE r_wrist_RotationInterpolator.value_changed TO Joe_r_radiocarpal.set_rotation }
-Group18.AddRoute(OrientationInterpolator318.EventValue_changed, HAnimJoint116.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator318.AnyEvent('value_changed', True), HAnimJoint116.FdRotation.EventIn);
 { ROUTE r_thumb1_RotationInterpolator.value_changed TO Joe_r_carpometacarpal_1.set_rotation }
-Group18.AddRoute(OrientationInterpolator319.EventValue_changed, HAnimJoint117.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator319.AnyEvent('value_changed', True), HAnimJoint117.FdRotation.EventIn);
 { ROUTE r_thumb2_RotationInterpolator.value_changed TO Joe_r_metacarpophalangeal_1.set_rotation }
-Group18.AddRoute(OrientationInterpolator320.EventValue_changed, HAnimJoint118.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator320.AnyEvent('value_changed', True), HAnimJoint118.FdRotation.EventIn);
 { ROUTE r_thumb3_RotationInterpolator.value_changed TO Joe_r_carpal_interphalangeal_1.set_rotation }
-Group18.AddRoute(OrientationInterpolator321.EventValue_changed, HAnimJoint119.FdRotation.EventIn);
+Group18.AddRoute(OrientationInterpolator321.AnyEvent('value_changed', True), HAnimJoint119.FdRotation.EventIn);
 { ROUTE r_index0_RotationInterpolator.value_changed TO Joe_r_carpometacarpal_2.set_rotation }
-Group18.AddRoute(OrientationInterpolator322.EventValue_changed, HAnimJoint120.FdRotation.EventIn);
-{ ROUTE r_index1_RotationInterpolator.value_changed TO Joe_r_metacarpophalangeal_2.set_rotation }
-Group18.AddRoute(OrientationInterpolator323.EventValue_changed, HAnimJoint121.FdRotation.EventIn);
-{ ROUTE r_index2_RotationInterpolator.value_changed TO Joe_r_carpal_proximal_interphalangeal_2.set_rotation }
-Group18.AddRoute(OrientationInterpolator324.EventValue_changed, HAnimJoint122.FdRotation.EventIn);
-{ ROUTE r_index3_RotationInterpolator.value_changed TO Joe_r_carpal_distal_interphalangeal_2.set_rotation }
-Group18.AddRoute(OrientationInterpolator325.EventValue_changed, HAnimJoint123.FdRotation.EventIn);
-{ ROUTE r_middle0_RotationInterpolator.value_changed TO Joe_r_carpometacarpal_3.set_rotation }
-Group18.AddRoute(OrientationInterpolator326.EventValue_changed, HAnimJoint124.FdRotation.EventIn);
-{ ROUTE r_middle1_RotationInterpolator.value_changed TO Joe_r_metacarpophalangeal_3.set_rotation }
-Group18.AddRoute(OrientationInterpolator327.EventValue_changed, HAnimJoint125.FdRotation.EventIn);
-{ ROUTE r_middle2_RotationInterpolator.value_changed TO Joe_r_carpal_proximal_interphalangeal_3.set_rotation }
-Group18.AddRoute(OrientationInterpolator328.EventValue_changed, HAnimJoint126.FdRotation.EventIn);
-{ ROUTE r_middle3_RotationInterpolator.value_changed TO Joe_r_carpal_distal_interphalangeal_3.set_rotation }
-Group18.AddRoute(OrientationInterpolator329.EventValue_changed, HAnimJoint127.FdRotation.EventIn);
-{ ROUTE r_ring0_RotationInterpolator.value_changed TO Joe_r_carpometacarpal_4.set_rotation }
-Group18.AddRoute(OrientationInterpolator330.EventValue_changed, HAnimJoint128.FdRotation.EventIn);
-{ ROUTE r_ring1_RotationInterpolator.value_changed TO Joe_r_metacarpophalangeal_4.set_rotation }
-Group18.AddRoute(OrientationInterpolator331.EventValue_changed, HAnimJoint129.FdRotation.EventIn);
-{ ROUTE r_ring2_RotationInterpolator.value_changed TO Joe_r_carpal_proximal_interphalangeal_4.set_rotation }
-Group18.AddRoute(OrientationInterpolator332.EventValue_changed, HAnimJoint130.FdRotation.EventIn);
-{ ROUTE r_ring3_RotationInterpolator.value_changed TO Joe_r_carpal_distal_interphalangeal_4.set_rotation }
-Group18.AddRoute(OrientationInterpolator333.EventValue_changed, HAnimJoint131.FdRotation.EventIn);
-{ ROUTE r_pinky0_RotationInterpolator.value_changed TO Joe_r_carpometacarpal_5.set_rotation }
-Group18.AddRoute(OrientationInterpolator334.EventValue_changed, HAnimJoint132.FdRotation.EventIn);
-{ ROUTE r_pinky1_RotationInterpolator.value_changed TO Joe_r_metacarpophalangeal_5.set_rotation }
-Group18.AddRoute(OrientationInterpolator335.EventValue_changed, HAnimJoint133.FdRotation.EventIn);
-{ ROUTE r_pinky2_RotationInterpolator.value_changed TO Joe_r_carpal_proximal_interphalangeal_5.set_rotation }
-Group18.AddRoute(OrientationInterpolator336.EventValue_changed, HAnimJoint134.FdRotation.EventIn);
-{ ROUTE r_pinky3_RotationInterpolator.value_changed TO Joe_r_carpal_distal_interphalangeal_5.set_rotation }
+Group18.AddRoute(OrientationInterpolator322.AnyEvent('value_changed', True), HAnimJoint120.FdRotation.EventIn);
 end;
 
-procedure InitJoeKickAnimationPart46;
+procedure InitJoeKickAnimationPart122;
 begin
-Group18.AddRoute(OrientationInterpolator337.EventValue_changed, HAnimJoint135.FdRotation.EventIn);
+{ ROUTE r_index1_RotationInterpolator.value_changed TO Joe_r_metacarpophalangeal_2.set_rotation }
+Group18.AddRoute(OrientationInterpolator323.AnyEvent('value_changed', True), HAnimJoint121.FdRotation.EventIn);
+{ ROUTE r_index2_RotationInterpolator.value_changed TO Joe_r_carpal_proximal_interphalangeal_2.set_rotation }
+Group18.AddRoute(OrientationInterpolator324.AnyEvent('value_changed', True), HAnimJoint122.FdRotation.EventIn);
+{ ROUTE r_index3_RotationInterpolator.value_changed TO Joe_r_carpal_distal_interphalangeal_2.set_rotation }
+Group18.AddRoute(OrientationInterpolator325.AnyEvent('value_changed', True), HAnimJoint123.FdRotation.EventIn);
+{ ROUTE r_middle0_RotationInterpolator.value_changed TO Joe_r_carpometacarpal_3.set_rotation }
+Group18.AddRoute(OrientationInterpolator326.AnyEvent('value_changed', True), HAnimJoint124.FdRotation.EventIn);
+{ ROUTE r_middle1_RotationInterpolator.value_changed TO Joe_r_metacarpophalangeal_3.set_rotation }
+Group18.AddRoute(OrientationInterpolator327.AnyEvent('value_changed', True), HAnimJoint125.FdRotation.EventIn);
+{ ROUTE r_middle2_RotationInterpolator.value_changed TO Joe_r_carpal_proximal_interphalangeal_3.set_rotation }
+Group18.AddRoute(OrientationInterpolator328.AnyEvent('value_changed', True), HAnimJoint126.FdRotation.EventIn);
+{ ROUTE r_middle3_RotationInterpolator.value_changed TO Joe_r_carpal_distal_interphalangeal_3.set_rotation }
+Group18.AddRoute(OrientationInterpolator329.AnyEvent('value_changed', True), HAnimJoint127.FdRotation.EventIn);
+{ ROUTE r_ring0_RotationInterpolator.value_changed TO Joe_r_carpometacarpal_4.set_rotation }
+Group18.AddRoute(OrientationInterpolator330.AnyEvent('value_changed', True), HAnimJoint128.FdRotation.EventIn);
+{ ROUTE r_ring1_RotationInterpolator.value_changed TO Joe_r_metacarpophalangeal_4.set_rotation }
+Group18.AddRoute(OrientationInterpolator331.AnyEvent('value_changed', True), HAnimJoint129.FdRotation.EventIn);
+{ ROUTE r_ring2_RotationInterpolator.value_changed TO Joe_r_carpal_proximal_interphalangeal_4.set_rotation }
+Group18.AddRoute(OrientationInterpolator332.AnyEvent('value_changed', True), HAnimJoint130.FdRotation.EventIn);
+{ ROUTE r_ring3_RotationInterpolator.value_changed TO Joe_r_carpal_distal_interphalangeal_4.set_rotation }
+Group18.AddRoute(OrientationInterpolator333.AnyEvent('value_changed', True), HAnimJoint131.FdRotation.EventIn);
+{ ROUTE r_pinky0_RotationInterpolator.value_changed TO Joe_r_carpometacarpal_5.set_rotation }
+Group18.AddRoute(OrientationInterpolator334.AnyEvent('value_changed', True), HAnimJoint132.FdRotation.EventIn);
+{ ROUTE r_pinky1_RotationInterpolator.value_changed TO Joe_r_metacarpophalangeal_5.set_rotation }
+Group18.AddRoute(OrientationInterpolator335.AnyEvent('value_changed', True), HAnimJoint133.FdRotation.EventIn);
+{ ROUTE r_pinky2_RotationInterpolator.value_changed TO Joe_r_carpal_proximal_interphalangeal_5.set_rotation }
+Group18.AddRoute(OrientationInterpolator336.AnyEvent('value_changed', True), HAnimJoint134.FdRotation.EventIn);
+{ ROUTE r_pinky3_RotationInterpolator.value_changed TO Joe_r_carpal_distal_interphalangeal_5.set_rotation }
+Group18.AddRoute(OrientationInterpolator337.AnyEvent('value_changed', True), HAnimJoint135.FdRotation.EventIn);
 Group528 := TGroupNode.Create;
 Group528.X3DName := 'DisplacersAnimationGroup';
 ScalarInterpolator529 := TScalarInterpolatorNode.Create;
@@ -2198,9 +5674,13 @@ ScalarInterpolator529.SetKey([0, 0.1, 0.2, 0.35, 0.6, 0.7, 0.85, 0.88, 0.94, 0.9
 ScalarInterpolator529.SetKeyValue([0, 0, 0, 0, 0.2, 0.4, 1, 0, 1, 0.4, 0]);
 Group528.FdChildren.Add(ScalarInterpolator529);
 { ROUTE KickTimer.fraction_changed TO skull_tipInterpolator.set_fraction }
-Group528.AddRoute(TimeSensor242.EventFraction_changed, ScalarInterpolator529.EventSet_fraction);
+Group528.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), ScalarInterpolator529.EventSet_fraction);
 { ROUTE skull_tipInterpolator.value_changed TO Joe_skull_tip_raiser_action.weight }
-Group528.AddRoute(ScalarInterpolator529.EventValue_changed, HAnimDisplacer80.FdWeight.EventIn);
+end;
+
+procedure InitJoeKickAnimationPart123;
+begin
+Group528.AddRoute(ScalarInterpolator529.AnyEvent('value_changed', True), HAnimDisplacer80.FdWeight.EventIn);
 Group18.FdChildren.Add(Group528);
 Group532 := TGroupNode.Create;
 Group532.X3DName := 'SkinTextureTransformAnimationGroup';
@@ -2210,9 +5690,9 @@ ScalarInterpolator533.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.8, 1]);
 ScalarInterpolator533.SetKeyValue([0, 0, 0, 0, 0, 1, 2, 0]);
 Group532.FdChildren.Add(ScalarInterpolator533);
 { ROUTE KickTimer.fraction_changed TO SkinInterpolator.set_fraction }
-Group532.AddRoute(TimeSensor242.EventFraction_changed, ScalarInterpolator533.EventSet_fraction);
+Group532.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), ScalarInterpolator533.EventSet_fraction);
 { ROUTE SkinInterpolator.value_changed TO KickTextureTransform.rotation }
-Group532.AddRoute(ScalarInterpolator533.EventValue_changed, TextureTransform140.FdRotation.EventIn);
+Group532.AddRoute(ScalarInterpolator533.AnyEvent('value_changed', True), TextureTransform140.FdRotation.EventIn);
 Group18.FdChildren.Add(Group532);
 Group536 := TGroupNode.Create;
 Transform537 := TTransformNode.Create;
@@ -2229,10 +5709,6 @@ Material540.X3DName := 'ball_Material';
 Material540.DiffuseColor := Vector3(0.3, 0.3, 1);
 Material540.EmissiveColor := Vector3(0.3, 0.3, 0.33);
 Appearance539.Material := Material540;
-end;
-
-procedure InitJoeKickAnimationPart47;
-begin
 Appearance539.Texture := ImageTexture139;
 Shape538.Appearance := Appearance539;
 IndexedFaceSet542 := TIndexedFaceSetNode.Create;
@@ -2244,6 +5720,10 @@ Coordinate543.SetPoint([Vector3(0, 0.4675, 0), Vector3(0, 0.4049, -0.2338), Vect
 IndexedFaceSet542.Coord := Coordinate543;
 Shape538.Geometry := IndexedFaceSet542;
 Transform537.FdChildren.Add(Shape538);
+end;
+
+procedure InitJoeKickAnimationPart124;
+begin
 Viewpoint544 := TViewpointNode.Create;
 Viewpoint544.X3DName := 'ballView_1';
 Viewpoint544.Description := 'Ball View';
@@ -2262,21 +5742,17 @@ OrientationInterpolator546.SetKeyValue([Vector4(1, 0, 1, 0.25), Vector4(-1, 0, -
 Group536.FdChildren.Add(OrientationInterpolator546);
 { Ball Animation Routes }
 { ROUTE KickTimer.fraction_changed TO ball_TranslationInterpolator.set_fraction }
-Group536.AddRoute(TimeSensor242.EventFraction_changed, PositionInterpolator545.EventSet_fraction);
+Group536.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), PositionInterpolator545.EventSet_fraction);
 { ROUTE ball_TranslationInterpolator.value_changed TO SBall.set_translation }
-Group536.AddRoute(PositionInterpolator545.EventValue_changed, Transform537.FdTranslation.EventIn);
+Group536.AddRoute(PositionInterpolator545.AnyEvent('value_changed', True), Transform537.FdTranslation.EventIn);
 { ROUTE KickTimer.fraction_changed TO ball_RotationInterpolator.set_fraction }
-Group536.AddRoute(TimeSensor242.EventFraction_changed, OrientationInterpolator546.EventSet_fraction);
+Group536.AddRoute(TimeSensor242.AnyEvent('fraction_changed', True), OrientationInterpolator546.EventSet_fraction);
 { ROUTE ball_RotationInterpolator.value_changed TO SBall.set_rotation }
-Group536.AddRoute(OrientationInterpolator546.EventValue_changed, Transform537.FdRotation.EventIn);
+Group536.AddRoute(OrientationInterpolator546.AnyEvent('value_changed', True), Transform537.FdRotation.EventIn);
 Group18.FdChildren.Add(Group536);
 Group551 := TGroupNode.Create;
 Transform552 := TTransformNode.Create;
 Transform552.Scale := Vector3(0.2, 0.2, 0.2);
-end;
-
-procedure InitJoeKickAnimationPart48;
-begin
 Transform552.FdChildren.Add(Shape38);
 Group551.FdChildren.Add(Transform552);
 Transform554 := TTransformNode.Create;
@@ -2288,6 +5764,10 @@ Appearance556 := TAppearanceNode.Create;
 Appearance556.X3DName := 'circle0_Appearance';
 Material557 := TMaterialNode.Create;
 Material557.X3DName := 'circle0_Material';
+end;
+
+procedure InitJoeKickAnimationPart125;
+begin
 Material557.AmbientIntensity := 0.9;
 Material557.DiffuseColor := Vector3(0.9, 0, 0.7);
 Material557.EmissiveColor := Vector3(0.425, 0.486, 1);
@@ -2317,10 +5797,6 @@ Material563.EmissiveColor := Vector3(0.425, 0.484, 1);
 Appearance562.Material := Material563;
 Shape561.Appearance := Appearance562;
 Shape561.Geometry := IndexedLineSet558;
-end;
-
-procedure InitJoeKickAnimationPart49;
-begin
 Transform560.FdChildren.Add(Shape561);
 Group551.FdChildren.Add(Transform560);
 Transform565 := TTransformNode.Create;
@@ -2332,6 +5808,10 @@ Appearance567 := TAppearanceNode.Create;
 Appearance567.X3DName := 'circle2_Appearance';
 Material568 := TMaterialNode.Create;
 Material568.X3DName := 'circle2_Material';
+end;
+
+procedure InitJoeKickAnimationPart126;
+begin
 Material568.DiffuseColor := Vector3(0.9, 0, 0.7);
 Material568.EmissiveColor := Vector3(0.425, 0.484, 1);
 Appearance567.Material := Material568;
@@ -2395,6 +5875,83 @@ begin
   InitJoeKickAnimationPart47;
   InitJoeKickAnimationPart48;
   InitJoeKickAnimationPart49;
+  InitJoeKickAnimationPart50;
+  InitJoeKickAnimationPart51;
+  InitJoeKickAnimationPart52;
+  InitJoeKickAnimationPart53;
+  InitJoeKickAnimationPart54;
+  InitJoeKickAnimationPart55;
+  InitJoeKickAnimationPart56;
+  InitJoeKickAnimationPart57;
+  InitJoeKickAnimationPart58;
+  InitJoeKickAnimationPart59;
+  InitJoeKickAnimationPart60;
+  InitJoeKickAnimationPart61;
+  InitJoeKickAnimationPart62;
+  InitJoeKickAnimationPart63;
+  InitJoeKickAnimationPart64;
+  InitJoeKickAnimationPart65;
+  InitJoeKickAnimationPart66;
+  InitJoeKickAnimationPart67;
+  InitJoeKickAnimationPart68;
+  InitJoeKickAnimationPart69;
+  InitJoeKickAnimationPart70;
+  InitJoeKickAnimationPart71;
+  InitJoeKickAnimationPart72;
+  InitJoeKickAnimationPart73;
+  InitJoeKickAnimationPart74;
+  InitJoeKickAnimationPart75;
+  InitJoeKickAnimationPart76;
+  InitJoeKickAnimationPart77;
+  InitJoeKickAnimationPart78;
+  InitJoeKickAnimationPart79;
+  InitJoeKickAnimationPart80;
+  InitJoeKickAnimationPart81;
+  InitJoeKickAnimationPart82;
+  InitJoeKickAnimationPart83;
+  InitJoeKickAnimationPart84;
+  InitJoeKickAnimationPart85;
+  InitJoeKickAnimationPart86;
+  InitJoeKickAnimationPart87;
+  InitJoeKickAnimationPart88;
+  InitJoeKickAnimationPart89;
+  InitJoeKickAnimationPart90;
+  InitJoeKickAnimationPart91;
+  InitJoeKickAnimationPart92;
+  InitJoeKickAnimationPart93;
+  InitJoeKickAnimationPart94;
+  InitJoeKickAnimationPart95;
+  InitJoeKickAnimationPart96;
+  InitJoeKickAnimationPart97;
+  InitJoeKickAnimationPart98;
+  InitJoeKickAnimationPart99;
+  InitJoeKickAnimationPart100;
+  InitJoeKickAnimationPart101;
+  InitJoeKickAnimationPart102;
+  InitJoeKickAnimationPart103;
+  InitJoeKickAnimationPart104;
+  InitJoeKickAnimationPart105;
+  InitJoeKickAnimationPart106;
+  InitJoeKickAnimationPart107;
+  InitJoeKickAnimationPart108;
+  InitJoeKickAnimationPart109;
+  InitJoeKickAnimationPart110;
+  InitJoeKickAnimationPart111;
+  InitJoeKickAnimationPart112;
+  InitJoeKickAnimationPart113;
+  InitJoeKickAnimationPart114;
+  InitJoeKickAnimationPart115;
+  InitJoeKickAnimationPart116;
+  InitJoeKickAnimationPart117;
+  InitJoeKickAnimationPart118;
+  InitJoeKickAnimationPart119;
+  InitJoeKickAnimationPart120;
+  InitJoeKickAnimationPart121;
+  InitJoeKickAnimationPart122;
+  InitJoeKickAnimationPart123;
+  InitJoeKickAnimationPart124;
+  InitJoeKickAnimationPart125;
+  InitJoeKickAnimationPart126;
   Result := X3D0;
 end;
 

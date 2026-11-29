@@ -141,7 +141,7 @@ Sphere39 := TSphereNode.Create;
 Sphere39.Radius := 1.75;
 Shape28.Geometry := Sphere39;
 Transform27.FdChildren.Add(Shape28);
-ProtoDeclare23.Node.AddChildren([Transform27]);
+ProtoDeclare23.Node.FdChildren.Add(Transform27);
 X3D0.AddPrototype(ProtoDeclare23);
 WorldInfo40 := TWorldInfoNode.Create;
 WorldInfo40.Title := 'SimpleShader';
@@ -202,7 +202,7 @@ begin
 MetadataDouble49.SetValue([-0.808320198626341, -0.358072370409949, 0.22817191560906]);
 MetadataSet46.FdValue.Add(MetadataDouble49);
 MetadataSet41.FdValue.Add(MetadataSet46);
-WorldInfo40.Metadata := MetadataSet41;
+WorldInfo40.FdMetadata.Value := MetadataSet41;
 Group22.FdChildren.Add(WorldInfo40);
 ProtoInstance50 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare23);
 Group22.FdChildren.Add(ProtoInstance50.Instantiate);
