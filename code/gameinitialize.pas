@@ -330,8 +330,7 @@ ViewFrustumExample,
 ViewFrustumPrototype,
 x3dconnector,
 x3dconnectorProto,
-x3domflowers,
-YehudiMenuJin
+x3domflowers
 
   {$region 'Castle Initialization Uses'}
   // The content here may be automatically updated by CGE editor.
@@ -614,7 +613,6 @@ begin
   AddEntry('ThreeInARow', @CreateThreeInARow);
   AddEntry('TransformKids', @CreateTransformKids);
   AddEntry('variationalflowers', @Createvariationalflowers, @RegistervariationalflowersScripts, @DetachvariationalflowersScripts);
-  AddEntry('YehudiMenuJin', @CreateYehudiMenuJin, @RegisterYehudiMenuJinScripts, @DetachYehudiMenuJinScripts);
 end;
 
 procedure TSceneSlideshow.ShowIndex(const Index: Integer);
