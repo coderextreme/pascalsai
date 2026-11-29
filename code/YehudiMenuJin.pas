@@ -1,3 +1,4 @@
+{$optimization off}
 unit YehudiMenuJin;
 
 interface
