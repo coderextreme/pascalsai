@@ -119,6 +119,8 @@ type
   end;
 
   TforsScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -173,8 +175,11 @@ var
   Transform53: TTransformNode;
   PlaneSensor54: TPlaneSensorNode;
   ProtoInstance55: TX3DPrototypeNode;
+  ProtoInstance55Inst: TX3DNode;
   ProtoInstance57: TX3DPrototypeNode;
+  ProtoInstance57Inst: TX3DNode;
   ProtoInstance59: TX3DPrototypeNode;
+  ProtoInstance59Inst: TX3DNode;
   Script60: TScriptNode;
   FieldVal61: TSFInt32;
   FieldVal62: TX3DEvent;
@@ -500,6 +505,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script28_', UrlText) > 0 then
@@ -712,15 +721,18 @@ PlaneSensor54.Description := 'click on background to add nodes, click on nodes t
 Transform53.FdChildren.Add(PlaneSensor54);
 ProtoInstance55 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
 ProtoInstance55.X3DName := 'nodeA';
-(ProtoInstance55.Field('position') as TSFVec3f).Value := Vector3(0, 0, 0);
-Transform53.FdChildren.Add(ProtoInstance55.Instantiate);
+if ProtoInstance55.Field('position') <> nil then (ProtoInstance55.Field('position') as TSFVec3f).Value := Vector3(0, 0, 0);
+ProtoInstance55Inst := ProtoInstance55.Instantiate;
+Transform53.FdChildren.Add(ProtoInstance55Inst);
 ProtoInstance57 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
 ProtoInstance57.X3DName := 'nodeB';
-(ProtoInstance57.Field('position') as TSFVec3f).Value := Vector3(50, 50, 50);
-Transform53.FdChildren.Add(ProtoInstance57.Instantiate);
+if ProtoInstance57.Field('position') <> nil then (ProtoInstance57.Field('position') as TSFVec3f).Value := Vector3(50, 50, 50);
+ProtoInstance57Inst := ProtoInstance57.Instantiate;
+Transform53.FdChildren.Add(ProtoInstance57Inst);
 ProtoInstance59 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare38);
 ProtoInstance59.X3DName := 'linkA';
-Transform53.FdChildren.Add(ProtoInstance59.Instantiate);
+ProtoInstance59Inst := ProtoInstance59.Instantiate;
+Transform53.FdChildren.Add(ProtoInstance59Inst);
 Group10.FdChildren.Add(Transform53);
 Script60 := TScriptNode.Create;
 Script60.X3DName := 'clickHandler';
@@ -732,14 +744,14 @@ Script60.AddCustomFieldOrEvent(FieldVal62);
 { <field name="ModifiableNode" type="SFNode" accessType="inputOutput"> }
 { <Transform USE="HoldsContent"/> }
 { </field> }
-Script60.SetUrl(['compiled:' + LineEnding +
-  'add_node=Script60_add_node']);
-Group10.FdChildren.Add(Script60);
-{ ROUTE clickGenerator.isActive TO clickHandler.add_node }
 end;
 
 procedure InitforsPart4;
 begin
+Script60.SetUrl(['compiled:' + LineEnding +
+  'add_node=Script60_add_node']);
+Group10.FdChildren.Add(Script60);
+{ ROUTE clickGenerator.isActive TO clickHandler.add_node }
 Group10.AddRoute(PlaneSensor54.EventIsActive, FieldVal62);
 { ROUTE nodeA.position TO linkA.set_positionA }
 Group10.AddRoute(ProtoInstance55.FieldOrEvent('position'), ProtoInstance59.FieldOrEvent('set_positionA'));

@@ -71,6 +71,8 @@ type
   end;
 
   Tbubs2ScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -96,9 +98,13 @@ var
   CompiledScript21List: array of TScript21Script;
   TimeSensor27: TTimeSensorNode;
   ProtoInstance31: TX3DPrototypeNode;
+  ProtoInstance31Inst: TX3DNode;
   ProtoInstance32: TX3DPrototypeNode;
+  ProtoInstance32Inst: TX3DNode;
   ProtoInstance33: TX3DPrototypeNode;
+  ProtoInstance33Inst: TX3DNode;
   ProtoInstance34: TX3DPrototypeNode;
+  ProtoInstance34Inst: TX3DNode;
 
 constructor TScript21Script.Create(const AHandlerPrefix: String; const AField_scale: TSFVec3f; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f; const AField_scalvel: TSFVec3f);
 begin
@@ -280,6 +286,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script21_', UrlText) > 0 then
@@ -376,20 +386,24 @@ ProtoDeclare14.Node.FdChildren.Add(Transform16);
 X3D0.AddPrototype(ProtoDeclare14);
 ProtoInstance31 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
 ProtoInstance31.X3DName := 'bubbleA';
-Group10.FdChildren.Add(ProtoInstance31.Instantiate);
+ProtoInstance31Inst := ProtoInstance31.Instantiate;
+Group10.FdChildren.Add(ProtoInstance31Inst);
 ProtoInstance32 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
 ProtoInstance32.X3DName := 'bubbleB';
-Group10.FdChildren.Add(ProtoInstance32.Instantiate);
+ProtoInstance32Inst := ProtoInstance32.Instantiate;
+Group10.FdChildren.Add(ProtoInstance32Inst);
 ProtoInstance33 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
-ProtoInstance33.X3DName := 'bubbleC';
-Group10.FdChildren.Add(ProtoInstance33.Instantiate);
 end;
 
 procedure Initbubs2Part2;
 begin
+ProtoInstance33.X3DName := 'bubbleC';
+ProtoInstance33Inst := ProtoInstance33.Instantiate;
+Group10.FdChildren.Add(ProtoInstance33Inst);
 ProtoInstance34 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
 ProtoInstance34.X3DName := 'bubbleD';
-Group10.FdChildren.Add(ProtoInstance34.Instantiate);
+ProtoInstance34Inst := ProtoInstance34.Instantiate;
+Group10.FdChildren.Add(ProtoInstance34Inst);
 X3D0.AddChildren([Group10]);
 end;
 

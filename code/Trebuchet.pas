@@ -108,6 +108,8 @@ type
   end;
 
   TTrebuchetScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -761,7 +763,7 @@ begin
     end;
   Fvalue_changed := Vector3(x, y, z);
   FDirty_value_changed := True;
-  WriteLn('x=' + FloatToStr(Fvalue_changed[0]) + ' y=' + FloatToStr(Fvalue_changed[1]) + ' z=' + FloatToStr(Fvalue_changed[2]));
+  WriteLn('x=' + FloatToStr(Fvalue_changed.X) + ' y=' + FloatToStr(Fvalue_changed.Y) + ' z=' + FloatToStr(Fvalue_changed.Z));
   FlushOutputs(Time);
 end;
 
@@ -772,6 +774,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script333_', UrlText) > 0 then

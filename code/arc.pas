@@ -65,8 +65,7 @@ type
     procedure Set_location(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript44Script_RecomputeResult = record
-    Valid: Boolean;
+  TScript44Script_Rec0 = record
     scale: TVector3;
     translation: TVector3;
     rotation: TVector4;
@@ -86,9 +85,11 @@ type
     FBack_rotscale: TSFNode;
     FDirty_rotscale: Boolean;
     procedure FlushOutputs(const Time: TX3DTime);
+    function RotationBetweenVectors(const V1, V2: TVector3): TVector4;
     procedure SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
     procedure SendNodeVec4(const Node: TX3DNode; const EventName: String; const Val: TVector4; const Time: TX3DTime);
     function GetNodeVec3(const Node: TX3DNode; const FieldName: String): TVector3;
+    function MakeRec0(const A_scale: TVector3; const A_translation: TVector3; const A_rotation: TVector4): TScript44Script_Rec0;
   public
     constructor Create(const AHandlerPrefix: String; const AField_startnode: TSFNode; const AField_endnode: TSFNode; const AField_position: TSFNode; const AField_rotscale: TSFNode);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript44Script;
@@ -96,7 +97,7 @@ type
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
-    function Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): TScript44Script_RecomputeResult;
+    function Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): TScript44Script_Rec0;
     procedure Recompute_and_route(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime);
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure Set_startpoint(Value: TX3DField; const Time: TX3DTime);
@@ -104,6 +105,8 @@ type
   end;
 
   TarcScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -154,12 +157,19 @@ var
   FieldVal52: TX3DEvent;
   CompiledScript44List: array of TScript44Script;
   ProtoInstance53: TX3DPrototypeNode;
+  ProtoInstance53Inst: TX3DNode;
   ProtoInstance54: TX3DPrototypeNode;
+  ProtoInstance54Inst: TX3DNode;
   ProtoInstance55: TX3DPrototypeNode;
+  ProtoInstance55Inst: TX3DNode;
   ProtoInstance56: TX3DPrototypeNode;
+  ProtoInstance56Inst: TX3DNode;
   ProtoInstance57: TX3DPrototypeNode;
+  ProtoInstance57Inst: TX3DNode;
   ProtoInstance64: TX3DPrototypeNode;
+  ProtoInstance64Inst: TX3DNode;
   ProtoInstance71: TX3DPrototypeNode;
+  ProtoInstance71Inst: TX3DNode;
 
 constructor TScript20Script.Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AField_old: TSFVec3f; const AField_keyValue: TMFVec3f);
 var
@@ -271,7 +281,7 @@ begin
   FDirty_old := True;
   Ftranslation := Vector3(Random * 10 - 5, Random * 10 - 5, Random * 10 - 5);
   FDirty_translation := True;
-  FkeyValue := [[Fold, Ftranslation]];
+  FkeyValue := [Fold, Ftranslation];
   FDirty_keyValue := True;
   FlushOutputs(Time);
 end;
@@ -345,6 +355,30 @@ begin
   end;
 end;
 
+function TScript44Script.RotationBetweenVectors(const V1, V2: TVector3): TVector4;
+var
+  N1, N2, Axis: TVector3;
+  D, Angle: Single;
+begin
+  if V1.IsZero or V2.IsZero then
+  begin
+    Result := Vector4(0, 0, 1, 0);
+    Exit;
+  end;
+  N1 := V1.Normalize;
+  N2 := V2.Normalize;
+  D := Min(1.0, Max(-1.0, TVector3.DotProduct(N1, N2)));
+  Angle := ArcCos(D);
+  Axis := TVector3.CrossProduct(N1, N2);
+  if Axis.IsZero then
+  begin
+    if Abs(N1.X) < 0.9 then Axis := TVector3.CrossProduct(N1, Vector3(1, 0, 0))
+    else Axis := TVector3.CrossProduct(N1, Vector3(0, 1, 0));
+  end;
+  Axis := Axis.Normalize;
+  Result := Vector4(Axis, Angle);
+end;
+
 procedure TScript44Script.SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
@@ -396,6 +430,13 @@ begin
   else if FOE is TSFColor then Result := TSFColor(FOE).Value;
 end;
 
+function TScript44Script.MakeRec0(const A_scale: TVector3; const A_translation: TVector3; const A_rotation: TVector4): TScript44Script_Rec0;
+begin
+  Result.scale := A_scale;
+  Result.translation := A_translation;
+  Result.rotation := A_rotation;
+end;
+
 procedure TScript44Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
@@ -403,7 +444,7 @@ begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_endpoint', {$ifdef FPC}@{$endif}Set_endpoint);
 end;
 
-function TScript44Script.Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): TScript44Script_RecomputeResult;
+function TScript44Script.Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): TScript44Script_Rec0;
 var
   dif: TVector3;
   dist: Single;
@@ -411,29 +452,23 @@ var
   norm: TVector3;
   transl: TVector3;
 begin
-  Result := Default(TScript44Script_RecomputeResult);
   dif := (endpoint - startpoint);
   dist := dif.Length * 0.5;
   dif2 := (dif * 0.5);
   norm := dif.Normalize;
   transl := (startpoint + dif2);
-  Result.Valid := True;
-  Result.scale := Vector3(1.0, dist, 1.0);
-  Result.translation := transl;
+  Result := MakeRec0(Vector3(1.0, dist, 1.0), transl, RotationBetweenVectors(Vector3(0.0, 1.0, 0.0), norm));
   Exit;
 end;
 
 procedure TScript44Script.Recompute_and_route(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime);
 var
-  trafo: TScript44Script_RecomputeResult;
+  trafo: TScript44Script_Rec0;
 begin
   trafo := Recompute(startpoint, endpoint, Time);
-  if (trafo).Valid then
-  begin
-    SendNodeVec3(Fposition, 'translation', trafo.translation, Time);
-    SendNodeVec4(Frotscale, 'rotation', trafo.rotation, Time);
-    SendNodeVec3(Frotscale, 'scale', trafo.scale, Time);
-  end;
+  SendNodeVec3(Fposition, 'translation', trafo.translation, Time);
+  SendNodeVec4(Frotscale, 'rotation', trafo.rotation, Time);
+  SendNodeVec3(Frotscale, 'scale', trafo.scale, Time);
 end;
 
 procedure TScript44Script.Initialize(Value: TX3DField; const Time: TX3DTime);
@@ -462,6 +497,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script20_', UrlText) > 0 then
@@ -641,35 +680,42 @@ ProtoDeclare30.Node.FdChildren.Add(Group37);
 X3D0.AddPrototype(ProtoDeclare30);
 ProtoInstance53 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10);
 ProtoInstance53.X3DName := 'G1';
-Group7.FdChildren.Add(ProtoInstance53.Instantiate);
+ProtoInstance53Inst := ProtoInstance53.Instantiate;
+Group7.FdChildren.Add(ProtoInstance53Inst);
 ProtoInstance54 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10);
 ProtoInstance54.X3DName := 'G2';
-Group7.FdChildren.Add(ProtoInstance54.Instantiate);
+ProtoInstance54Inst := ProtoInstance54.Instantiate;
+Group7.FdChildren.Add(ProtoInstance54Inst);
 ProtoInstance55 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10);
 ProtoInstance55.X3DName := 'G3';
-Group7.FdChildren.Add(ProtoInstance55.Instantiate);
+ProtoInstance55Inst := ProtoInstance55.Instantiate;
+Group7.FdChildren.Add(ProtoInstance55Inst);
 ProtoInstance56 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10);
 ProtoInstance56.X3DName := 'G4';
-Group7.FdChildren.Add(ProtoInstance56.Instantiate);
+ProtoInstance56Inst := ProtoInstance56.Instantiate;
+Group7.FdChildren.Add(ProtoInstance56Inst);
 ProtoInstance57 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare30);
 ProtoInstance57.X3DName := 'connector1';
-(ProtoInstance57.Field('startnode') as TSFNode).Value := ProtoInstance53;
-(ProtoInstance57.Field('endnode') as TSFNode).Value := ProtoInstance54;
-Group7.FdChildren.Add(ProtoInstance57.Instantiate);
+if ProtoInstance57.Field('startnode') <> nil then (ProtoInstance57.Field('startnode') as TSFNode).Value := ProtoInstance53Inst;
+if ProtoInstance57.Field('endnode') <> nil then (ProtoInstance57.Field('endnode') as TSFNode).Value := ProtoInstance54Inst;
+ProtoInstance57Inst := ProtoInstance57.Instantiate;
+Group7.FdChildren.Add(ProtoInstance57Inst);
 ProtoInstance64 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare30);
 ProtoInstance64.X3DName := 'connector2';
-(ProtoInstance64.Field('startnode') as TSFNode).Value := ProtoInstance53;
-(ProtoInstance64.Field('endnode') as TSFNode).Value := ProtoInstance55;
-Group7.FdChildren.Add(ProtoInstance64.Instantiate);
-ProtoInstance71 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare30);
-ProtoInstance71.X3DName := 'connector3';
-(ProtoInstance71.Field('startnode') as TSFNode).Value := ProtoInstance53;
-(ProtoInstance71.Field('endnode') as TSFNode).Value := ProtoInstance56;
-Group7.FdChildren.Add(ProtoInstance71.Instantiate);
+if ProtoInstance64.Field('startnode') <> nil then (ProtoInstance64.Field('startnode') as TSFNode).Value := ProtoInstance53Inst;
+if ProtoInstance64.Field('endnode') <> nil then (ProtoInstance64.Field('endnode') as TSFNode).Value := ProtoInstance55Inst;
+ProtoInstance64Inst := ProtoInstance64.Instantiate;
 end;
 
 procedure InitarcPart4;
 begin
+Group7.FdChildren.Add(ProtoInstance64Inst);
+ProtoInstance71 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare30);
+ProtoInstance71.X3DName := 'connector3';
+if ProtoInstance71.Field('startnode') <> nil then (ProtoInstance71.Field('startnode') as TSFNode).Value := ProtoInstance53Inst;
+if ProtoInstance71.Field('endnode') <> nil then (ProtoInstance71.Field('endnode') as TSFNode).Value := ProtoInstance56Inst;
+ProtoInstance71Inst := ProtoInstance71.Instantiate;
+Group7.FdChildren.Add(ProtoInstance71Inst);
 { ROUTE G1.translation TO connector1.set_startpoint }
 Group7.AddRoute(ProtoInstance53.FieldOrEvent('translation'), ProtoInstance57.FieldOrEvent('set_startpoint'));
 { ROUTE G2.translation TO connector1.set_endpoint }

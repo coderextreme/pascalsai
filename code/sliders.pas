@@ -166,6 +166,8 @@ type
   end;
 
   TslidersScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -268,11 +270,17 @@ var
   FieldVal113: TMFString;
   CompiledScript107List: array of TScript107Script;
   ProtoInstance117: TX3DPrototypeNode;
+  ProtoInstance117Inst: TX3DNode;
   ProtoInstance124: TX3DPrototypeNode;
+  ProtoInstance124Inst: TX3DNode;
   ProtoInstance131: TX3DPrototypeNode;
+  ProtoInstance131Inst: TX3DNode;
   ProtoInstance138: TX3DPrototypeNode;
+  ProtoInstance138Inst: TX3DNode;
   ProtoInstance145: TX3DPrototypeNode;
+  ProtoInstance145Inst: TX3DNode;
   ProtoInstance152: TX3DPrototypeNode;
+  ProtoInstance152Inst: TX3DNode;
   Layer159: TLayerNode;
   Viewpoint160: TViewpointNode;
 
@@ -589,28 +597,28 @@ begin
   FScriptInitialized := True;
   GenerateCoordinates(Time);
   arrIndex := 0;
-  for i := 0 to (Fresolution - 1) - 1 do
+  for i := 0 to (Trunc(Fresolution - 1)) - 1 do
   begin
-    for j := 0 to (Fresolution - 1) - 1 do
+    for j := 0 to (Trunc(Fresolution - 1)) - 1 do
     begin
-      if (arrIndex) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (arrIndex) + 1);
-      FcoordIndexes[arrIndex] := i * Fresolution + j;
+      if (Trunc(arrIndex)) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (Trunc(arrIndex)) + 1);
+      FcoordIndexes[Trunc(arrIndex)] := i * Fresolution + j;
       arrIndex := arrIndex + 1;
       FDirty_coordIndexes := True;
-      if (arrIndex) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (arrIndex) + 1);
-      FcoordIndexes[arrIndex] := i * Fresolution + j + 1;
+      if (Trunc(arrIndex)) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (Trunc(arrIndex)) + 1);
+      FcoordIndexes[Trunc(arrIndex)] := i * Fresolution + j + 1;
       arrIndex := arrIndex + 1;
       FDirty_coordIndexes := True;
-      if (arrIndex) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (arrIndex) + 1);
-      FcoordIndexes[arrIndex] := (i + 1) * Fresolution + j + 1;
+      if (Trunc(arrIndex)) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (Trunc(arrIndex)) + 1);
+      FcoordIndexes[Trunc(arrIndex)] := (i + 1) * Fresolution + j + 1;
       arrIndex := arrIndex + 1;
       FDirty_coordIndexes := True;
-      if (arrIndex) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (arrIndex) + 1);
-      FcoordIndexes[arrIndex] := (i + 1) * Fresolution + j;
+      if (Trunc(arrIndex)) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (Trunc(arrIndex)) + 1);
+      FcoordIndexes[Trunc(arrIndex)] := (i + 1) * Fresolution + j;
       arrIndex := arrIndex + 1;
       FDirty_coordIndexes := True;
-      if (arrIndex) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (arrIndex) + 1);
-      FcoordIndexes[arrIndex] := -1;
+      if (Trunc(arrIndex)) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (Trunc(arrIndex)) + 1);
+      FcoordIndexes[Trunc(arrIndex)] := -1;
       arrIndex := arrIndex + 1;
       FDirty_coordIndexes := True;
     end;
@@ -742,8 +750,8 @@ begin
     for j := 0 to (Fresolution) - 1 do
     begin
       rho := Fa + Fb * Cos(Fc * theta + Ftdelta) * Cos(Fd * phi + Fpdelta);
-      if (arrIndex) >= Length(Fcoordinates) then SetLength(Fcoordinates, (arrIndex) + 1);
-      Fcoordinates[arrIndex] := Vector3(rho * Cos(phi) * Cos(theta), rho * Cos(phi) * Sin(theta), rho * Sin(phi));
+      if (Trunc(arrIndex)) >= Length(Fcoordinates) then SetLength(Fcoordinates, (Trunc(arrIndex)) + 1);
+      Fcoordinates[Trunc(arrIndex)] := Vector3(rho * Cos(phi) * Cos(theta), rho * Cos(phi) * Sin(theta), rho * Sin(phi));
       arrIndex := arrIndex + 1;
       FDirty_coordinates := True;
       theta := theta + (delta);
@@ -1072,6 +1080,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script60_', UrlText) > 0 then
@@ -1490,60 +1502,66 @@ ProtoDeclare87.Node.FdChildren.Add(Group95);
 X3D0.AddPrototype(ProtoDeclare87);
 ProtoInstance117 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance117.X3DName := 'aPI';
-(ProtoInstance117.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.7, 0);
-(ProtoInstance117.Field('textString') as TMFString).Send(['a=']);
-(ProtoInstance117.Field('parameterScale') as TSFFloat).Value := 30;
-(ProtoInstance117.Field('parameterName') as TSFString).Value := 'a';
-(ProtoInstance117.Field('orbScript') as TSFNode).Value := Script60;
-LayoutLayer72.FdChildren.Add(ProtoInstance117.Instantiate);
+if ProtoInstance117.Field('sliderTranslation') <> nil then (ProtoInstance117.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.7, 0);
+if ProtoInstance117.Field('textString') <> nil then (ProtoInstance117.Field('textString') as TMFString).Send(['a=']);
+if ProtoInstance117.Field('parameterScale') <> nil then (ProtoInstance117.Field('parameterScale') as TSFFloat).Value := 30;
+if ProtoInstance117.Field('parameterName') <> nil then (ProtoInstance117.Field('parameterName') as TSFString).Value := 'a';
+if ProtoInstance117.Field('orbScript') <> nil then (ProtoInstance117.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance117Inst := ProtoInstance117.Instantiate;
 end;
 
 procedure InitslidersPart8;
 begin
+LayoutLayer72.FdChildren.Add(ProtoInstance117Inst);
 ProtoInstance124 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance124.X3DName := 'bPI';
-(ProtoInstance124.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.4, 0);
-(ProtoInstance124.Field('textString') as TMFString).Send(['b=']);
-(ProtoInstance124.Field('parameterScale') as TSFFloat).Value := 30;
-(ProtoInstance124.Field('parameterName') as TSFString).Value := 'b';
-(ProtoInstance124.Field('orbScript') as TSFNode).Value := Script60;
-LayoutLayer72.FdChildren.Add(ProtoInstance124.Instantiate);
+if ProtoInstance124.Field('sliderTranslation') <> nil then (ProtoInstance124.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.4, 0);
+if ProtoInstance124.Field('textString') <> nil then (ProtoInstance124.Field('textString') as TMFString).Send(['b=']);
+if ProtoInstance124.Field('parameterScale') <> nil then (ProtoInstance124.Field('parameterScale') as TSFFloat).Value := 30;
+if ProtoInstance124.Field('parameterName') <> nil then (ProtoInstance124.Field('parameterName') as TSFString).Value := 'b';
+if ProtoInstance124.Field('orbScript') <> nil then (ProtoInstance124.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance124Inst := ProtoInstance124.Instantiate;
+LayoutLayer72.FdChildren.Add(ProtoInstance124Inst);
 ProtoInstance131 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance131.X3DName := 'cPI';
-(ProtoInstance131.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.1, 0);
-(ProtoInstance131.Field('textString') as TMFString).Send(['c=']);
-(ProtoInstance131.Field('parameterScale') as TSFFloat).Value := 20;
-(ProtoInstance131.Field('parameterName') as TSFString).Value := 'c';
-(ProtoInstance131.Field('orbScript') as TSFNode).Value := Script60;
-LayoutLayer72.FdChildren.Add(ProtoInstance131.Instantiate);
+if ProtoInstance131.Field('sliderTranslation') <> nil then (ProtoInstance131.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.1, 0);
+if ProtoInstance131.Field('textString') <> nil then (ProtoInstance131.Field('textString') as TMFString).Send(['c=']);
+if ProtoInstance131.Field('parameterScale') <> nil then (ProtoInstance131.Field('parameterScale') as TSFFloat).Value := 20;
+if ProtoInstance131.Field('parameterName') <> nil then (ProtoInstance131.Field('parameterName') as TSFString).Value := 'c';
+if ProtoInstance131.Field('orbScript') <> nil then (ProtoInstance131.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance131Inst := ProtoInstance131.Instantiate;
+LayoutLayer72.FdChildren.Add(ProtoInstance131Inst);
 ProtoInstance138 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance138.X3DName := 'dPI';
-(ProtoInstance138.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.2, 0);
-(ProtoInstance138.Field('textString') as TMFString).Send(['d=']);
-(ProtoInstance138.Field('parameterScale') as TSFFloat).Value := 20;
-(ProtoInstance138.Field('parameterName') as TSFString).Value := 'd';
-(ProtoInstance138.Field('orbScript') as TSFNode).Value := Script60;
-LayoutLayer72.FdChildren.Add(ProtoInstance138.Instantiate);
+if ProtoInstance138.Field('sliderTranslation') <> nil then (ProtoInstance138.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.2, 0);
+if ProtoInstance138.Field('textString') <> nil then (ProtoInstance138.Field('textString') as TMFString).Send(['d=']);
+if ProtoInstance138.Field('parameterScale') <> nil then (ProtoInstance138.Field('parameterScale') as TSFFloat).Value := 20;
+if ProtoInstance138.Field('parameterName') <> nil then (ProtoInstance138.Field('parameterName') as TSFString).Value := 'd';
+if ProtoInstance138.Field('orbScript') <> nil then (ProtoInstance138.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance138Inst := ProtoInstance138.Instantiate;
+LayoutLayer72.FdChildren.Add(ProtoInstance138Inst);
 ProtoInstance145 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance145.X3DName := 'tdeltaPI';
-(ProtoInstance145.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.5, 0);
-(ProtoInstance145.Field('textString') as TMFString).Send(['tdelta=']);
-(ProtoInstance145.Field('parameterScale') as TSFFloat).Value := 6.28;
-(ProtoInstance145.Field('parameterName') as TSFString).Value := 'tdelta';
-(ProtoInstance145.Field('orbScript') as TSFNode).Value := Script60;
-LayoutLayer72.FdChildren.Add(ProtoInstance145.Instantiate);
+if ProtoInstance145.Field('sliderTranslation') <> nil then (ProtoInstance145.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.5, 0);
+if ProtoInstance145.Field('textString') <> nil then (ProtoInstance145.Field('textString') as TMFString).Send(['tdelta=']);
+if ProtoInstance145.Field('parameterScale') <> nil then (ProtoInstance145.Field('parameterScale') as TSFFloat).Value := 6.28;
+if ProtoInstance145.Field('parameterName') <> nil then (ProtoInstance145.Field('parameterName') as TSFString).Value := 'tdelta';
+if ProtoInstance145.Field('orbScript') <> nil then (ProtoInstance145.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance145Inst := ProtoInstance145.Instantiate;
+LayoutLayer72.FdChildren.Add(ProtoInstance145Inst);
 ProtoInstance152 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance152.X3DName := 'pdeltaPI';
-(ProtoInstance152.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.8, 0);
-(ProtoInstance152.Field('textString') as TMFString).Send(['pdelta=']);
-(ProtoInstance152.Field('parameterScale') as TSFFloat).Value := 6.28;
-(ProtoInstance152.Field('parameterName') as TSFString).Value := 'pdelta';
-(ProtoInstance152.Field('orbScript') as TSFNode).Value := Script60;
-LayoutLayer72.FdChildren.Add(ProtoInstance152.Instantiate);
+if ProtoInstance152.Field('sliderTranslation') <> nil then (ProtoInstance152.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.8, 0);
 end;
 
 procedure InitslidersPart9;
 begin
+if ProtoInstance152.Field('textString') <> nil then (ProtoInstance152.Field('textString') as TMFString).Send(['pdelta=']);
+if ProtoInstance152.Field('parameterScale') <> nil then (ProtoInstance152.Field('parameterScale') as TSFFloat).Value := 6.28;
+if ProtoInstance152.Field('parameterName') <> nil then (ProtoInstance152.Field('parameterName') as TSFString).Value := 'pdelta';
+if ProtoInstance152.Field('orbScript') <> nil then (ProtoInstance152.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance152Inst := ProtoInstance152.Instantiate;
+LayoutLayer72.FdChildren.Add(ProtoInstance152Inst);
 LayerSet16.FdLayers.Add(LayoutLayer72);
 Layer159 := TLayerNode.Create;
 Layer159.Pickable := True;

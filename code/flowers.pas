@@ -88,6 +88,8 @@ type
   end;
 
   TflowersScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -137,8 +139,11 @@ var
   CompiledScript48List: array of TScript48Script;
   TimeSensor58: TTimeSensorNode;
   ProtoInstance67: TX3DPrototypeNode;
+  ProtoInstance67Inst: TX3DNode;
   ProtoInstance68: TX3DPrototypeNode;
+  ProtoInstance68Inst: TX3DNode;
   ProtoInstance69: TX3DPrototypeNode;
+  ProtoInstance69Inst: TX3DNode;
 
 constructor TScript48Script.Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f; const AField_a: TSFFloat; const AField_b: TSFFloat; const AField_c: TSFFloat; const AField_d: TSFFloat; const AField_tdelta: TSFFloat; const AField_pdelta: TSFFloat);
 begin
@@ -446,6 +451,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script48_', UrlText) > 0 then
@@ -651,11 +660,14 @@ ProtoDeclare19.Node.AddRoute(FieldVal56.EventOut, FieldVal43);
 { <ROUTE fromNode='Animate' fromField='tdelta' toNode='x3dom' toField='tdelta'/> }
 X3D0.AddPrototype(ProtoDeclare19);
 ProtoInstance67 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare19);
-Group16.FdChildren.Add(ProtoInstance67.Instantiate);
+ProtoInstance67Inst := ProtoInstance67.Instantiate;
+Group16.FdChildren.Add(ProtoInstance67Inst);
 ProtoInstance68 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare19);
-Group16.FdChildren.Add(ProtoInstance68.Instantiate);
+ProtoInstance68Inst := ProtoInstance68.Instantiate;
+Group16.FdChildren.Add(ProtoInstance68Inst);
 ProtoInstance69 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare19);
-Group16.FdChildren.Add(ProtoInstance69.Instantiate);
+ProtoInstance69Inst := ProtoInstance69.Instantiate;
+Group16.FdChildren.Add(ProtoInstance69Inst);
 X3D0.AddChildren([Group16]);
 end;
 

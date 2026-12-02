@@ -57,6 +57,8 @@ type
   end;
 
   Tflowers4ScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -271,26 +273,26 @@ begin
   FScriptInitialized := True;
   resolution := 100;
   UpdateCoordinates(resolution, Time);
-  localci := [];
+  localci := nil;
   arrIndex := 0;
   for i := 0 to (resolution - 1) - 1 do
   begin
     for j := 0 to (resolution - 1) - 1 do
     begin
-      if (arrIndex) >= Length(localci) then SetLength(localci, (arrIndex) + 1);
-      localci[arrIndex] := i * resolution + j;
+      if (Trunc(arrIndex)) >= Length(localci) then SetLength(localci, (Trunc(arrIndex)) + 1);
+      localci[Trunc(arrIndex)] := i * resolution + j;
       arrIndex := arrIndex + 1;
-      if (arrIndex) >= Length(localci) then SetLength(localci, (arrIndex) + 1);
-      localci[arrIndex] := i * resolution + j + 1;
+      if (Trunc(arrIndex)) >= Length(localci) then SetLength(localci, (Trunc(arrIndex)) + 1);
+      localci[Trunc(arrIndex)] := i * resolution + j + 1;
       arrIndex := arrIndex + 1;
-      if (arrIndex) >= Length(localci) then SetLength(localci, (arrIndex) + 1);
-      localci[arrIndex] := (i + 1) * resolution + j + 1;
+      if (Trunc(arrIndex)) >= Length(localci) then SetLength(localci, (Trunc(arrIndex)) + 1);
+      localci[Trunc(arrIndex)] := (i + 1) * resolution + j + 1;
       arrIndex := arrIndex + 1;
-      if (arrIndex) >= Length(localci) then SetLength(localci, (arrIndex) + 1);
-      localci[arrIndex] := (i + 1) * resolution + j;
+      if (Trunc(arrIndex)) >= Length(localci) then SetLength(localci, (Trunc(arrIndex)) + 1);
+      localci[Trunc(arrIndex)] := (i + 1) * resolution + j;
       arrIndex := arrIndex + 1;
-      if (arrIndex) >= Length(localci) then SetLength(localci, (arrIndex) + 1);
-      localci[arrIndex] := -1;
+      if (Trunc(arrIndex)) >= Length(localci) then SetLength(localci, (Trunc(arrIndex)) + 1);
+      localci[Trunc(arrIndex)] := -1;
       arrIndex := arrIndex + 1;
     end;
   end;
@@ -313,15 +315,15 @@ begin
   theta := 0.0;
   phi := 0.0;
   delta := 2 * 3.141592653 / (resolution - 1);
-  localc := [];
+  localc := nil;
   arrIndex := 0;
   for i := 0 to (resolution) - 1 do
   begin
     for j := 0 to (resolution) - 1 do
     begin
       rho := Fe + Ff * Cos(Fg * theta) * Cos(Fh * phi);
-      if (arrIndex) >= Length(localc) then SetLength(localc, (arrIndex) + 1);
-      localc[arrIndex] := Vector3(rho * Cos(phi) * Cos(theta), rho * Cos(phi) * Sin(theta), rho * Sin(phi));
+      if (Trunc(arrIndex)) >= Length(localc) then SetLength(localc, (Trunc(arrIndex)) + 1);
+      localc[Trunc(arrIndex)] := Vector3(rho * Cos(phi) * Cos(theta), rho * Cos(phi) * Sin(theta), rho * Sin(phi));
       arrIndex := arrIndex + 1;
       theta := theta + (delta);
     end;
@@ -391,6 +393,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script40_', UrlText) > 0 then

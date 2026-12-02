@@ -13,6 +13,7 @@ implementation
 uses SysUtils, CastleVectors, Math, X3DTime, CastleProjection;
 
 type
+  TScript18Script_MFVec3DoubleArray = array of TVector3Double;
   TScript18Script = class
   private
     FScriptHandlerPrefix: String;
@@ -21,11 +22,11 @@ type
     FField_val: TSFFloat;
     FBack_val: TSFFloat;
     FDirty_val: Boolean;
-    Fpositions: Single;
+    Fpositions: TScript18Script_MFVec3DoubleArray;
     FField_positions: TMFVec3d;
     FBack_positions: TMFVec3d;
     FDirty_positions: Boolean;
-    Fposition: Single;
+    Fposition: TScript18Script_MFVec3DoubleArray;
     FField_position: TMFVec3d;
     FBack_position: TMFVec3d;
     FDirty_position: Boolean;
@@ -41,6 +42,8 @@ type
   end;
 
   TgeobubblesScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -200,17 +203,17 @@ begin
     Fval := Floor(Random * 2);
     FDirty_val := True;
     vc := Fval;
-    if (vc) >= Length(Fpositions) then SetLength(Fpositions, (vc) + 1);
-    Fpositions[vc] := Vector3Double(Round(Random * 2) * 0.0015708 * cartesianMult, Round(Random * 2) * 0.0015708 * cartesianMult, 4);
+    if (Trunc(vc)) >= Length(Fpositions) then SetLength(Fpositions, (Trunc(vc)) + 1);
+    Fpositions[Trunc(vc)] := Vector3Double(Round(Random * 2) * 0.0015708 * cartesianMult, Round(Random * 2) * 0.0015708 * cartesianMult, 4);
     FDirty_positions := True;
-  until not (((Fpositions[ov][0] = Fpositions[vc][0]) and (Fpositions[ov][1] = Fpositions[vc][1])) and (Fpositions[ov][2] = Fpositions[vc][2]));
-  Fposition := [];
+  until not (((Fpositions[Trunc(ov)].X = Fpositions[Trunc(vc)].X) and (Fpositions[Trunc(ov)].Y = Fpositions[Trunc(vc)].Y)) and (Fpositions[Trunc(ov)].Z = Fpositions[Trunc(vc)].Z));
+  Fposition := nil;
   FDirty_position := True;
   if (0) >= Length(Fposition) then SetLength(Fposition, (0) + 1);
-  Fposition[0] := Vector3Double(Fpositions[ov][0], Fpositions[ov][1], Fpositions[ov][2]);
+  Fposition[0] := Vector3Double(Fpositions[Trunc(ov)].X, Fpositions[Trunc(ov)].Y, Fpositions[Trunc(ov)].Z);
   FDirty_position := True;
   if (1) >= Length(Fposition) then SetLength(Fposition, (1) + 1);
-  Fposition[1] := Vector3Double(Fpositions[vc][0], Fpositions[vc][1], Fpositions[vc][2]);
+  Fposition[1] := Vector3Double(Fpositions[Trunc(vc)].X, Fpositions[Trunc(vc)].Y, Fpositions[Trunc(vc)].Z);
   FDirty_position := True;
   FlushOutputs(Time);
 end;
@@ -222,6 +225,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script18_', UrlText) > 0 then
@@ -289,7 +296,7 @@ Group8.FdChildren.Add(TimeSensor16);
 GeoPositionInterpolator17 := TGeoPositionInterpolatorNode.Create;
 GeoPositionInterpolator17.X3DName := 'TourPosition';
 GeoPositionInterpolator17.SetKey([0, 1]);
-GeoPositionInterpolator17.SetKeyValue(0.0015708, 0, 4, 0, 0.0015708, 4);
+GeoPositionInterpolator17.SetKeyValue([Vector3Double(0.0015708, 0, 4), Vector3Double(0, 0.0015708, 4)]);
 Group8.FdChildren.Add(GeoPositionInterpolator17);
 Script18 := TScriptNode.Create;
 Script18.X3DName := 'RandomTourTime';
@@ -297,9 +304,9 @@ FieldVal19 := TSFTime.CreateEvent(Script18, 'set_cycle', True);
 Script18.AddCustomFieldOrEvent(FieldVal19);
 FieldVal20 := TSFFloat.Create(Script18, True, 'val', 0);
 Script18.AddCustomFieldOrEvent(FieldVal20);
-FieldVal21 := TMFVec3d.Create(Script18, True, 'positions', 0.0015708, 0, 4, 0, 0.0015708, 4);
+FieldVal21 := TMFVec3d.Create(Script18, True, 'positions', [Vector3Double(0.0015708, 0, 4), Vector3Double(0, 0.0015708, 4)]);
 Script18.AddCustomFieldOrEvent(FieldVal21);
-FieldVal22 := TMFVec3d.Create(Script18, True, 'position', 0.0015708, 0, 4, 0, 0.0015708, 4);
+FieldVal22 := TMFVec3d.Create(Script18, True, 'position', [Vector3Double(0.0015708, 0, 4), Vector3Double(0, 0.0015708, 4)]);
 Script18.AddCustomFieldOrEvent(FieldVal22);
 Script18.SetUrl(['compiled:' + LineEnding +
   'set_cycle=Script18_set_cycle']);

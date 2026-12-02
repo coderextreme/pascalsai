@@ -94,6 +94,8 @@ type
   end;
 
   TflowerprotofreewrlScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -148,6 +150,7 @@ var
   CompiledScript51List: array of TScript51Script;
   TimeSensor61: TTimeSensorNode;
   ProtoInstance70: TX3DPrototypeNode;
+  ProtoInstance70Inst: TX3DNode;
 
 constructor TScript51Script.Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f; const AField_set_fraction: TSFFloat; const AField_a: TSFFloat; const AField_b: TSFFloat; const AField_c: TSFFloat; const AField_d: TSFFloat; const AField_tdelta: TSFFloat; const AField_pdelta: TSFFloat);
 begin
@@ -491,6 +494,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script51_', UrlText) > 0 then
@@ -691,9 +698,10 @@ begin
 ProtoDeclare20.Node.FdChildren.Add(Transform25);
 X3D0.AddPrototype(ProtoDeclare20);
 ProtoInstance70 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare20);
-(ProtoInstance70.Field('vertex') as TMFString).Send(['../shaders/freewrl_flowers_chromatic.vs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/freewrl_flowers_chromatic.vs']);
-(ProtoInstance70.Field('fragment') as TMFString).Send(['../shaders/freewrl.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/freewrl.fs']);
-Group16.FdChildren.Add(ProtoInstance70.Instantiate);
+if ProtoInstance70.Field('vertex') <> nil then (ProtoInstance70.Field('vertex') as TMFString).Send(['../shaders/freewrl_flowers_chromatic.vs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/freewrl_flowers_chromatic.vs']);
+if ProtoInstance70.Field('fragment') <> nil then (ProtoInstance70.Field('fragment') as TMFString).Send(['../shaders/freewrl.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/freewrl.fs']);
+ProtoInstance70Inst := ProtoInstance70.Instantiate;
+Group16.FdChildren.Add(ProtoInstance70Inst);
 X3D0.AddChildren([Group16]);
 end;
 

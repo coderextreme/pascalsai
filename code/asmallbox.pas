@@ -50,9 +50,11 @@ var
   Cylinder19: TCylinderNode;
   Transform21: TTransformNode;
   ProtoInstance22: TX3DPrototypeNode;
+  ProtoInstance22Inst: TX3DNode;
   ProtoInstance23: TX3DPrototypeNode;
   Shape25: TShapeNode;
   Box26: TBoxNode;
+  ProtoInstance23Inst: TX3DNode;
 
 procedure InitasmallboxPart0;
 begin
@@ -95,20 +97,22 @@ FieldVal17.Add(Shape18);
 Transform21 := TTransformNode.Create;
 ProtoInstance22 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
 ProtoInstance22.FieldOrEvent('myShape', True).IsClauseNamesAdd('myShape');
-Transform21.FdChildren.Add(ProtoInstance22.Instantiate);
+ProtoInstance22Inst := ProtoInstance22.Instantiate;
 end;
 
 procedure InitasmallboxPart1;
 begin
+Transform21.FdChildren.Add(ProtoInstance22Inst);
 ProtoDeclare15.Node.FdChildren.Add(Transform21);
 X3D0.AddPrototype(ProtoDeclare15);
 ProtoInstance23 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
 Shape25 := TShapeNode.Create;
 Box26 := TBoxNode.Create;
 Shape25.Geometry := Box26;
-(ProtoInstance23.Field('myShape') as TMFNode).Clear;
-(ProtoInstance23.Field('myShape') as TMFNode).Add(Shape25);
-Group7.FdChildren.Add(ProtoInstance23.Instantiate);
+if ProtoInstance23.Field('myShape') <> nil then (ProtoInstance23.Field('myShape') as TMFNode).Clear;
+if ProtoInstance23.Field('myShape') <> nil then (ProtoInstance23.Field('myShape') as TMFNode).Add(Shape25);
+ProtoInstance23Inst := ProtoInstance23.Instantiate;
+Group7.FdChildren.Add(ProtoInstance23Inst);
 X3D0.AddChildren([Group7]);
 end;
 

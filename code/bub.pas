@@ -63,6 +63,8 @@ type
   end;
 
   TbubScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -109,8 +111,11 @@ var
   CompiledScript50List: array of TScript50Script;
   TimeSensor54: TTimeSensorNode;
   ProtoInstance57: TX3DPrototypeNode;
+  ProtoInstance57Inst: TX3DNode;
   ProtoInstance58: TX3DPrototypeNode;
+  ProtoInstance58Inst: TX3DNode;
   ProtoInstance59: TX3DPrototypeNode;
+  ProtoInstance59Inst: TX3DNode;
 
 constructor TScript50Script.Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f);
 begin
@@ -229,6 +234,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script50_', UrlText) > 0 then
@@ -427,11 +436,14 @@ begin
 ProtoDeclare19.Node.AddRoute(FieldVal51.EventOut, Transform21.FdTranslation.EventIn);
 X3D0.AddPrototype(ProtoDeclare19);
 ProtoInstance57 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare19);
-Group15.FdChildren.Add(ProtoInstance57.Instantiate);
+ProtoInstance57Inst := ProtoInstance57.Instantiate;
+Group15.FdChildren.Add(ProtoInstance57Inst);
 ProtoInstance58 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare19);
-Group15.FdChildren.Add(ProtoInstance58.Instantiate);
+ProtoInstance58Inst := ProtoInstance58.Instantiate;
+Group15.FdChildren.Add(ProtoInstance58Inst);
 ProtoInstance59 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare19);
-Group15.FdChildren.Add(ProtoInstance59.Instantiate);
+ProtoInstance59Inst := ProtoInstance59.Instantiate;
+Group15.FdChildren.Add(ProtoInstance59Inst);
 X3D0.AddChildren([Group15]);
 end;
 

@@ -104,6 +104,8 @@ type
   end;
 
   Tpp3ScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -173,10 +175,13 @@ var
   Viewpoint79: TViewpointNode;
   Transform80: TTransformNode;
   ProtoInstance81: TX3DPrototypeNode;
+  ProtoInstance81Inst: TX3DNode;
   Transform82: TTransformNode;
   ProtoInstance83: TX3DPrototypeNode;
+  ProtoInstance83Inst: TX3DNode;
   Transform84: TTransformNode;
   ProtoInstance85: TX3DPrototypeNode;
+  ProtoInstance85Inst: TX3DNode;
 
 constructor TScript60Script.Create(const AHandlerPrefix: String; const AEvent_rightlines: TX3DEvent);
 begin
@@ -383,6 +388,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script60_', UrlText) > 0 then
@@ -663,16 +672,19 @@ Group10.FdChildren.Add(Viewpoint79);
 Transform80 := TTransformNode.Create;
 Transform80.Translation := Vector3(0, -2.5, 0);
 ProtoInstance81 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
-Transform80.FdChildren.Add(ProtoInstance81.Instantiate);
+ProtoInstance81Inst := ProtoInstance81.Instantiate;
+Transform80.FdChildren.Add(ProtoInstance81Inst);
 Group10.FdChildren.Add(Transform80);
 Transform82 := TTransformNode.Create;
 ProtoInstance83 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
-Transform82.FdChildren.Add(ProtoInstance83.Instantiate);
+ProtoInstance83Inst := ProtoInstance83.Instantiate;
+Transform82.FdChildren.Add(ProtoInstance83Inst);
 Group10.FdChildren.Add(Transform82);
 Transform84 := TTransformNode.Create;
 Transform84.Translation := Vector3(0, 2.5, 0);
 ProtoInstance85 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
-Transform84.FdChildren.Add(ProtoInstance85.Instantiate);
+ProtoInstance85Inst := ProtoInstance85.Instantiate;
+Transform84.FdChildren.Add(ProtoInstance85Inst);
 Group10.FdChildren.Add(Transform84);
 X3D0.AddChildren([Group10]);
 end;

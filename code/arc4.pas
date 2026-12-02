@@ -69,8 +69,7 @@ type
     procedure Set_location(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript49Script_RecomputeResult = record
-    Valid: Boolean;
+  TScript49Script_Rec0 = record
     scale: TVector3;
     translation: TVector3;
     rotation: TVector4;
@@ -90,9 +89,11 @@ type
     FBack_rotscale: TSFNode;
     FDirty_rotscale: Boolean;
     procedure FlushOutputs(const Time: TX3DTime);
+    function RotationBetweenVectors(const V1, V2: TVector3): TVector4;
     procedure SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
     procedure SendNodeVec4(const Node: TX3DNode; const EventName: String; const Val: TVector4; const Time: TX3DTime);
     function GetNodeVec3(const Node: TX3DNode; const FieldName: String): TVector3;
+    function MakeRec0(const A_scale: TVector3; const A_translation: TVector3; const A_rotation: TVector4): TScript49Script_Rec0;
   public
     constructor Create(const AHandlerPrefix: String; const AField_startnode: TSFNode; const AField_endnode: TSFNode; const AField_position: TSFNode; const AField_rotscale: TSFNode);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript49Script;
@@ -100,7 +101,7 @@ type
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
-    function Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): TScript49Script_RecomputeResult;
+    function Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): TScript49Script_Rec0;
     procedure Recompute_and_route(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime);
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure Set_startpoint(Value: TX3DField; const Time: TX3DTime);
@@ -108,6 +109,8 @@ type
   end;
 
   Tarc4ScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -269,7 +272,7 @@ begin
   FDirty_old := True;
   Ftranslation := Vector3(Random * 10 - 5, Random * 10 - 5, Random * 10 - 5);
   FDirty_translation := True;
-  FkeyValue := [[Fold, Ftranslation]];
+  FkeyValue := [Fold, Ftranslation];
   FDirty_keyValue := True;
   FlushOutputs(Time);
 end;
@@ -384,7 +387,7 @@ begin
   FDirty_old := True;
   Ftranslation := Vector3(Random * 10 - 5, Random * 10 - 5, Random * 10 - 5);
   FDirty_translation := True;
-  FkeyValue := [[Fold, Ftranslation]];
+  FkeyValue := [Fold, Ftranslation];
   FDirty_keyValue := True;
   FlushOutputs(Time);
 end;
@@ -458,6 +461,30 @@ begin
   end;
 end;
 
+function TScript49Script.RotationBetweenVectors(const V1, V2: TVector3): TVector4;
+var
+  N1, N2, Axis: TVector3;
+  D, Angle: Single;
+begin
+  if V1.IsZero or V2.IsZero then
+  begin
+    Result := Vector4(0, 0, 1, 0);
+    Exit;
+  end;
+  N1 := V1.Normalize;
+  N2 := V2.Normalize;
+  D := Min(1.0, Max(-1.0, TVector3.DotProduct(N1, N2)));
+  Angle := ArcCos(D);
+  Axis := TVector3.CrossProduct(N1, N2);
+  if Axis.IsZero then
+  begin
+    if Abs(N1.X) < 0.9 then Axis := TVector3.CrossProduct(N1, Vector3(1, 0, 0))
+    else Axis := TVector3.CrossProduct(N1, Vector3(0, 1, 0));
+  end;
+  Axis := Axis.Normalize;
+  Result := Vector4(Axis, Angle);
+end;
+
 procedure TScript49Script.SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
@@ -509,6 +536,13 @@ begin
   else if FOE is TSFColor then Result := TSFColor(FOE).Value;
 end;
 
+function TScript49Script.MakeRec0(const A_scale: TVector3; const A_translation: TVector3; const A_rotation: TVector4): TScript49Script_Rec0;
+begin
+  Result.scale := A_scale;
+  Result.translation := A_translation;
+  Result.rotation := A_rotation;
+end;
+
 procedure TScript49Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
@@ -516,7 +550,7 @@ begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_endpoint', {$ifdef FPC}@{$endif}Set_endpoint);
 end;
 
-function TScript49Script.Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): TScript49Script_RecomputeResult;
+function TScript49Script.Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): TScript49Script_Rec0;
 var
   dif: TVector3;
   dist: Single;
@@ -524,21 +558,18 @@ var
   norm: TVector3;
   transl: TVector3;
 begin
-  Result := Default(TScript49Script_RecomputeResult);
   dif := (endpoint - startpoint);
   dist := dif.Length * 0.5;
   dif2 := (dif * 0.5);
   norm := dif.Normalize;
   transl := (startpoint + dif2);
-  Result.Valid := True;
-  Result.scale := Vector3(1.0, dist, 1.0);
-  Result.translation := transl;
+  Result := MakeRec0(Vector3(1.0, dist, 1.0), transl, RotationBetweenVectors(Vector3(0.0, 1.0, 0.0), norm));
   Exit;
 end;
 
 procedure TScript49Script.Recompute_and_route(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime);
 var
-  trafo: TScript49Script_RecomputeResult;
+  trafo: TScript49Script_Rec0;
 begin
   trafo := Recompute(startpoint, endpoint, Time);
   SendNodeVec3(Fposition, 'translation', trafo.translation, Time);
@@ -572,6 +603,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script16_', UrlText) > 0 then

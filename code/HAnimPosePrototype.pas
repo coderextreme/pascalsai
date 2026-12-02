@@ -2,7 +2,7 @@ unit HAnimPosePrototype;
 
 interface
 
-uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
+uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported, HAnimPoseSupport;
 
 function CreateHAnimPosePrototype: TX3DRootNode;
 
@@ -100,9 +100,11 @@ var
   ProtoInstance91: TX3DPrototypeNode;
   HAnimJoint99: THAnimJointNode;
   HAnimJoint100: THAnimJointNode;
+  ProtoInstance91Inst: TX3DNode;
   ProtoInstance102: TX3DPrototypeNode;
   HAnimJoint110: THAnimJointNode;
   HAnimJoint111: THAnimJointNode;
+  ProtoInstance102Inst: TX3DNode;
   ProtoInstance114: TX3DPrototypeNode;
   HAnimJoint122: THAnimJointNode;
   HAnimJoint123: THAnimJointNode;
@@ -120,12 +122,17 @@ var
   HAnimJoint135: THAnimJointNode;
   HAnimJoint136: THAnimJointNode;
   HAnimJoint137: THAnimJointNode;
+  ProtoInstance114Inst: TX3DNode;
   ProtoInstance140: TX3DPrototypeNode;
+  ProtoInstance140Inst: TX3DNode;
   ProtoInstance150: TX3DPrototypeNode;
+  ProtoInstance150Inst: TX3DNode;
   ProtoInstance156: TX3DPrototypeNode;
   HAnimJoint164: THAnimJointNode;
+  ProtoInstance156Inst: TX3DNode;
   ProtoInstance167: TX3DPrototypeNode;
   HAnimJoint175: THAnimJointNode;
+  ProtoInstance167Inst: TX3DNode;
   Group178: TGroupNode;
   Transform179: TTransformNode;
   Shape180: TShapeNode;
@@ -455,11 +462,11 @@ Group42.FdChildren.Add(Viewpoint90);
 { no longer required: including full model <HAnimHumanoid DEF='hanim_JinLOA1' loa='2' name='JinLOA1' scale='0.0225 0.0225 0.0225'> etc... }
 ProtoInstance91 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare51);
 ProtoInstance91.X3DName := 'T_Pose';
-(ProtoInstance91.Field('name') as TSFString).Value := 'T';
-(ProtoInstance91.Field('enabled') as TSFBool).Value := True;
-(ProtoInstance91.Field('parentHAnimHumanoid') as TSFNode).Value := HAnimHumanoid95;
-(ProtoInstance91.Field('loa') as TSFInt32).Value := 1;
-(ProtoInstance91.Field('description') as TSFString).Value := 'arms stretched outward and level similar to letter T';
+if ProtoInstance91.Field('name') <> nil then (ProtoInstance91.Field('name') as TSFString).Value := 'T';
+if ProtoInstance91.Field('enabled') <> nil then (ProtoInstance91.Field('enabled') as TSFBool).Value := True;
+if ProtoInstance91.Field('parentHAnimHumanoid') <> nil then (ProtoInstance91.Field('parentHAnimHumanoid') as TSFNode).Value := HAnimHumanoid95;
+if ProtoInstance91.Field('loa') <> nil then (ProtoInstance91.Field('loa') as TSFInt32).Value := 1;
+if ProtoInstance91.Field('description') <> nil then (ProtoInstance91.Field('description') as TSFString).Value := 'arms stretched outward and level similar to letter T';
 end;
 
 procedure InitHAnimPosePrototypePart6;
@@ -469,182 +476,189 @@ HAnimJoint99.X3DName := 'l_shoulder';
 HAnimJoint99.X3DName := 'PoseJoint_l_shoulder_1';
 HAnimJoint99.Description := 'left shoulder';
 HAnimJoint99.Rotation := Vector4(0, 0, 1, 1.57);
-(ProtoInstance91.Field('children') as TMFNode).Clear;
-(ProtoInstance91.Field('children') as TMFNode).Add(HAnimJoint99);
+if ProtoInstance91.Field('children') <> nil then (ProtoInstance91.Field('children') as TMFNode).Clear;
+if ProtoInstance91.Field('children') <> nil then (ProtoInstance91.Field('children') as TMFNode).Add(HAnimJoint99);
 HAnimJoint100 := THAnimJointNode.Create;
 HAnimJoint100.X3DName := 'r_shoulder';
 HAnimJoint100.X3DName := 'PoseJoint_r_shoulder_1';
 HAnimJoint100.Description := 'right shoulder';
 HAnimJoint100.Rotation := Vector4(0, 0, -1, 1.57);
-(ProtoInstance91.Field('children') as TMFNode).Add(HAnimJoint100);
-(ProtoInstance91.Field('transitionDuration') as TSFTime).Value := 1.3;
-Group42.FdChildren.Add(ProtoInstance91.Instantiate);
+if ProtoInstance91.Field('children') <> nil then (ProtoInstance91.Field('children') as TMFNode).Add(HAnimJoint100);
+if ProtoInstance91.Field('transitionDuration') <> nil then (ProtoInstance91.Field('transitionDuration') as TSFTime).Value := 1.3;
+ProtoInstance91Inst := ProtoInstance91.Instantiate;
+Group42.FdChildren.Add(ProtoInstance91Inst);
 ProtoInstance102 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare51);
 ProtoInstance102.X3DName := 'A_Pose';
-(ProtoInstance102.Field('name') as TSFString).Value := 'A';
-(ProtoInstance102.Field('enabled') as TSFBool).Value := True;
-(ProtoInstance102.Field('parentHAnimHumanoid') as TSFNode).Value := HAnimHumanoid106;
-(ProtoInstance102.Field('loa') as TSFInt32).Value := 1;
-(ProtoInstance102.Field('description') as TSFString).Value := 'arms stretched outward and downward similar to letter A';
+if ProtoInstance102.Field('name') <> nil then (ProtoInstance102.Field('name') as TSFString).Value := 'A';
+if ProtoInstance102.Field('enabled') <> nil then (ProtoInstance102.Field('enabled') as TSFBool).Value := True;
+if ProtoInstance102.Field('parentHAnimHumanoid') <> nil then (ProtoInstance102.Field('parentHAnimHumanoid') as TSFNode).Value := HAnimHumanoid106;
+if ProtoInstance102.Field('loa') <> nil then (ProtoInstance102.Field('loa') as TSFInt32).Value := 1;
+if ProtoInstance102.Field('description') <> nil then (ProtoInstance102.Field('description') as TSFString).Value := 'arms stretched outward and downward similar to letter A';
 HAnimJoint110 := THAnimJointNode.Create;
 HAnimJoint110.X3DName := 'l_shoulder';
 HAnimJoint110.X3DName := 'PoseJoint_l_shoulder';
 HAnimJoint110.Description := 'left shoulder';
 HAnimJoint110.Rotation := Vector4(0, 0, 1, 0.5);
-(ProtoInstance102.Field('children') as TMFNode).Clear;
-(ProtoInstance102.Field('children') as TMFNode).Add(HAnimJoint110);
+if ProtoInstance102.Field('children') <> nil then (ProtoInstance102.Field('children') as TMFNode).Clear;
+if ProtoInstance102.Field('children') <> nil then (ProtoInstance102.Field('children') as TMFNode).Add(HAnimJoint110);
 HAnimJoint111 := THAnimJointNode.Create;
 HAnimJoint111.X3DName := 'r_shoulder';
 HAnimJoint111.X3DName := 'PoseJoint_r_shoulder';
 HAnimJoint111.Description := 'right shoulder';
 HAnimJoint111.Rotation := Vector4(0, 0, -1, 0.5);
-(ProtoInstance102.Field('children') as TMFNode).Add(HAnimJoint111);
-(ProtoInstance102.Field('transitionDuration') as TSFTime).Value := 1.2;
-(ProtoInstance102.Field('traceEnabled') as TSFBool).Value := True;
-Group42.FdChildren.Add(ProtoInstance102.Instantiate);
-ProtoInstance114 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare51);
-ProtoInstance114.X3DName := 'TouchDown_Pose';
+if ProtoInstance102.Field('children') <> nil then (ProtoInstance102.Field('children') as TMFNode).Add(HAnimJoint111);
+if ProtoInstance102.Field('transitionDuration') <> nil then (ProtoInstance102.Field('transitionDuration') as TSFTime).Value := 1.2;
+if ProtoInstance102.Field('traceEnabled') <> nil then (ProtoInstance102.Field('traceEnabled') as TSFBool).Value := True;
+ProtoInstance102Inst := ProtoInstance102.Instantiate;
+Group42.FdChildren.Add(ProtoInstance102Inst);
 end;
 
 procedure InitHAnimPosePrototypePart7;
 begin
+ProtoInstance114 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare51);
+ProtoInstance114.X3DName := 'TouchDown_Pose';
 { thanks Joe }
-(ProtoInstance114.Field('name') as TSFString).Value := 'TouchDown';
-(ProtoInstance114.Field('enabled') as TSFBool).Value := True;
-(ProtoInstance114.Field('parentHAnimHumanoid') as TSFNode).Value := HAnimHumanoid118;
-(ProtoInstance114.Field('loa') as TSFInt32).Value := 1;
-(ProtoInstance114.Field('description') as TSFString).Value := 'arms and legs stretched outward providing a TouchDown gesture';
+if ProtoInstance114.Field('name') <> nil then (ProtoInstance114.Field('name') as TSFString).Value := 'TouchDown';
+if ProtoInstance114.Field('enabled') <> nil then (ProtoInstance114.Field('enabled') as TSFBool).Value := True;
+if ProtoInstance114.Field('parentHAnimHumanoid') <> nil then (ProtoInstance114.Field('parentHAnimHumanoid') as TSFNode).Value := HAnimHumanoid118;
+if ProtoInstance114.Field('loa') <> nil then (ProtoInstance114.Field('loa') as TSFInt32).Value := 1;
+if ProtoInstance114.Field('description') <> nil then (ProtoInstance114.Field('description') as TSFString).Value := 'arms and legs stretched outward providing a TouchDown gesture';
 HAnimJoint122 := THAnimJointNode.Create;
 HAnimJoint122.X3DName := 'humanoid_root';
 HAnimJoint122.Rotation := Vector4(0, 1, 0, -0.698132);
-(ProtoInstance114.Field('children') as TMFNode).Clear;
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint122);
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Clear;
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint122);
 HAnimJoint123 := THAnimJointNode.Create;
 HAnimJoint123.X3DName := 'l_hip';
 HAnimJoint123.Rotation := Vector4(-1, 1, 1, 1);
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint123);
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint123);
 HAnimJoint124 := THAnimJointNode.Create;
 HAnimJoint124.X3DName := 'l_knee';
 HAnimJoint124.Rotation := Vector4(1, 0, 0, 1);
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint124);
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint124);
 HAnimJoint125 := THAnimJointNode.Create;
 HAnimJoint125.X3DName := 'l_talocrural';
 HAnimJoint125.Rotation := Vector4(-0.2, 0, 0.1, 0.225);
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint125);
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint125);
 HAnimJoint126 := THAnimJointNode.Create;
 HAnimJoint126.X3DName := 'r_hip';
 HAnimJoint126.Rotation := Vector4(-1, -1, -1, 1);
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint126);
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint126);
 HAnimJoint127 := THAnimJointNode.Create;
 HAnimJoint127.X3DName := 'r_knee';
 HAnimJoint127.Rotation := Vector4(1, 0, 0, 1);
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint127);
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint127);
 HAnimJoint128 := THAnimJointNode.Create;
 HAnimJoint128.X3DName := 'r_talocrural';
 HAnimJoint128.Rotation := Vector4(-0.2, 0, 0.1, 0.25);
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint128);
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint128);
 HAnimJoint129 := THAnimJointNode.Create;
 HAnimJoint129.X3DName := 'vl5';
 HAnimJoint129.Rotation := Vector4(0, 0, 0.01, 0.2);
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint129);
-HAnimJoint130 := THAnimJointNode.Create;
 end;
 
 procedure InitHAnimPosePrototypePart8;
 begin
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint129);
+HAnimJoint130 := THAnimJointNode.Create;
 HAnimJoint130.X3DName := 'vt10';
 HAnimJoint130.Rotation := Vector4(0, 0, 0.01, 0.1);
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint130);
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint130);
 HAnimJoint131 := THAnimJointNode.Create;
 HAnimJoint131.X3DName := 'vc4';
 HAnimJoint131.Rotation := Vector4(0, 0, -0.01, 0.15);
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint131);
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint131);
 HAnimJoint132 := THAnimJointNode.Create;
 HAnimJoint132.X3DName := 'l_shoulder';
 HAnimJoint132.Rotation := Vector4(-1, 0.5, 1, 2);
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint132);
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint132);
 HAnimJoint133 := THAnimJointNode.Create;
 HAnimJoint133.X3DName := 'l_elbow';
 HAnimJoint133.Rotation := Vector4(-1, 0, 0, 1);
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint133);
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint133);
 HAnimJoint134 := THAnimJointNode.Create;
 HAnimJoint134.X3DName := 'l_radiocarpal';
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint134);
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint134);
 HAnimJoint135 := THAnimJointNode.Create;
 HAnimJoint135.X3DName := 'r_shoulder';
 HAnimJoint135.Rotation := Vector4(-1, -0.5, -1, 2.6);
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint135);
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint135);
 HAnimJoint136 := THAnimJointNode.Create;
 HAnimJoint136.X3DName := 'r_elbow';
 HAnimJoint136.Rotation := Vector4(-1, 0, 0, 1);
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint136);
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint136);
 HAnimJoint137 := THAnimJointNode.Create;
 HAnimJoint137.X3DName := 'r_radiocarpal';
-(ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint137);
-(ProtoInstance114.Field('transitionDuration') as TSFTime).Value := 1.2;
-(ProtoInstance114.Field('traceEnabled') as TSFBool).Value := True;
-Group42.FdChildren.Add(ProtoInstance114.Instantiate);
+if ProtoInstance114.Field('children') <> nil then (ProtoInstance114.Field('children') as TMFNode).Add(HAnimJoint137);
+if ProtoInstance114.Field('transitionDuration') <> nil then (ProtoInstance114.Field('transitionDuration') as TSFTime).Value := 1.2;
+if ProtoInstance114.Field('traceEnabled') <> nil then (ProtoInstance114.Field('traceEnabled') as TSFBool).Value := True;
+ProtoInstance114Inst := ProtoInstance114.Instantiate;
+Group42.FdChildren.Add(ProtoInstance114Inst);
 ProtoInstance140 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare51);
 ProtoInstance140.X3DName := 'I_Pose';
-(ProtoInstance140.Field('name') as TSFString).Value := 'I';
-(ProtoInstance140.Field('enabled') as TSFBool).Value := True;
-(ProtoInstance140.Field('parentHAnimHumanoid') as TSFNode).Value := HAnimHumanoid144;
-(ProtoInstance140.Field('loa') as TSFInt32).Value := 1;
-(ProtoInstance140.Field('description') as TSFString).Value := 'arms and legs straight down default binding pose for baseline Humanoid';
-(ProtoInstance140.Field('transitionDuration') as TSFTime).Value := 1.5;
+if ProtoInstance140.Field('name') <> nil then (ProtoInstance140.Field('name') as TSFString).Value := 'I';
+if ProtoInstance140.Field('enabled') <> nil then (ProtoInstance140.Field('enabled') as TSFBool).Value := True;
+if ProtoInstance140.Field('parentHAnimHumanoid') <> nil then (ProtoInstance140.Field('parentHAnimHumanoid') as TSFNode).Value := HAnimHumanoid144;
 end;
 
 procedure InitHAnimPosePrototypePart9;
 begin
-(ProtoInstance140.Field('traceEnabled') as TSFBool).Value := True;
-Group42.FdChildren.Add(ProtoInstance140.Instantiate);
+if ProtoInstance140.Field('loa') <> nil then (ProtoInstance140.Field('loa') as TSFInt32).Value := 1;
+if ProtoInstance140.Field('description') <> nil then (ProtoInstance140.Field('description') as TSFString).Value := 'arms and legs straight down default binding pose for baseline Humanoid';
+if ProtoInstance140.Field('transitionDuration') <> nil then (ProtoInstance140.Field('transitionDuration') as TSFTime).Value := 1.5;
+if ProtoInstance140.Field('traceEnabled') <> nil then (ProtoInstance140.Field('traceEnabled') as TSFBool).Value := True;
+ProtoInstance140Inst := ProtoInstance140.Instantiate;
+Group42.FdChildren.Add(ProtoInstance140Inst);
 ProtoInstance150 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare51);
 ProtoInstance150.X3DName := 'H_Pose';
-(ProtoInstance150.Field('name') as TSFString).Value := 'H';
-(ProtoInstance150.Field('enabled') as TSFBool).Value := False;
-(ProtoInstance150.Field('description') as TSFString).Value := 'TODO experimental pose not yet implemented';
-(ProtoInstance150.Field('transitionDuration') as TSFTime).Value := 1.4;
-(ProtoInstance150.Field('traceEnabled') as TSFBool).Value := True;
+if ProtoInstance150.Field('name') <> nil then (ProtoInstance150.Field('name') as TSFString).Value := 'H';
+if ProtoInstance150.Field('enabled') <> nil then (ProtoInstance150.Field('enabled') as TSFBool).Value := False;
+if ProtoInstance150.Field('description') <> nil then (ProtoInstance150.Field('description') as TSFString).Value := 'TODO experimental pose not yet implemented';
+if ProtoInstance150.Field('transitionDuration') <> nil then (ProtoInstance150.Field('transitionDuration') as TSFTime).Value := 1.4;
+if ProtoInstance150.Field('traceEnabled') <> nil then (ProtoInstance150.Field('traceEnabled') as TSFBool).Value := True;
 { <fieldValue name='loa' value='1'/> }
-Group42.FdChildren.Add(ProtoInstance150.Instantiate);
+ProtoInstance150Inst := ProtoInstance150.Instantiate;
+Group42.FdChildren.Add(ProtoInstance150Inst);
 ProtoInstance156 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare51);
 ProtoInstance156.X3DName := 'FaceLeft_Pose';
-(ProtoInstance156.Field('name') as TSFString).Value := 'FaceLeft';
-(ProtoInstance156.Field('enabled') as TSFBool).Value := True;
-(ProtoInstance156.Field('parentHAnimHumanoid') as TSFNode).Value := HAnimHumanoid160;
-(ProtoInstance156.Field('loa') as TSFInt32).Value := 0;
-(ProtoInstance156.Field('description') as TSFString).Value := 'Only modify humanoid_root Joint node to face left';
+if ProtoInstance156.Field('name') <> nil then (ProtoInstance156.Field('name') as TSFString).Value := 'FaceLeft';
+if ProtoInstance156.Field('enabled') <> nil then (ProtoInstance156.Field('enabled') as TSFBool).Value := True;
+if ProtoInstance156.Field('parentHAnimHumanoid') <> nil then (ProtoInstance156.Field('parentHAnimHumanoid') as TSFNode).Value := HAnimHumanoid160;
+if ProtoInstance156.Field('loa') <> nil then (ProtoInstance156.Field('loa') as TSFInt32).Value := 0;
+if ProtoInstance156.Field('description') <> nil then (ProtoInstance156.Field('description') as TSFString).Value := 'Only modify humanoid_root Joint node to face left';
 HAnimJoint164 := THAnimJointNode.Create;
 HAnimJoint164.X3DName := 'humanoid_root';
 HAnimJoint164.X3DName := 'FaceLeft_humanoid_root';
 HAnimJoint164.Description := 'Only rotate the model';
 HAnimJoint164.Rotation := Vector4(0, 1, 0, 1.570796);
-(ProtoInstance156.Field('children') as TMFNode).Clear;
-(ProtoInstance156.Field('children') as TMFNode).Add(HAnimJoint164);
-(ProtoInstance156.Field('transitionDuration') as TSFTime).Value := 1.1;
-(ProtoInstance156.Field('traceEnabled') as TSFBool).Value := True;
-Group42.FdChildren.Add(ProtoInstance156.Instantiate);
+if ProtoInstance156.Field('children') <> nil then (ProtoInstance156.Field('children') as TMFNode).Clear;
+if ProtoInstance156.Field('children') <> nil then (ProtoInstance156.Field('children') as TMFNode).Add(HAnimJoint164);
+if ProtoInstance156.Field('transitionDuration') <> nil then (ProtoInstance156.Field('transitionDuration') as TSFTime).Value := 1.1;
+if ProtoInstance156.Field('traceEnabled') <> nil then (ProtoInstance156.Field('traceEnabled') as TSFBool).Value := True;
+ProtoInstance156Inst := ProtoInstance156.Instantiate;
+Group42.FdChildren.Add(ProtoInstance156Inst);
 ProtoInstance167 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare51);
 ProtoInstance167.X3DName := 'FaceRight_Pose';
-(ProtoInstance167.Field('name') as TSFString).Value := 'FaceRight';
-(ProtoInstance167.Field('enabled') as TSFBool).Value := True;
-(ProtoInstance167.Field('parentHAnimHumanoid') as TSFNode).Value := HAnimHumanoid171;
-(ProtoInstance167.Field('loa') as TSFInt32).Value := 0;
-(ProtoInstance167.Field('description') as TSFString).Value := 'Only modify humanoid_root Joint node to face right';
+if ProtoInstance167.Field('name') <> nil then (ProtoInstance167.Field('name') as TSFString).Value := 'FaceRight';
+if ProtoInstance167.Field('enabled') <> nil then (ProtoInstance167.Field('enabled') as TSFBool).Value := True;
+if ProtoInstance167.Field('parentHAnimHumanoid') <> nil then (ProtoInstance167.Field('parentHAnimHumanoid') as TSFNode).Value := HAnimHumanoid171;
+if ProtoInstance167.Field('loa') <> nil then (ProtoInstance167.Field('loa') as TSFInt32).Value := 0;
+end;
+
+procedure InitHAnimPosePrototypePart10;
+begin
+if ProtoInstance167.Field('description') <> nil then (ProtoInstance167.Field('description') as TSFString).Value := 'Only modify humanoid_root Joint node to face right';
 HAnimJoint175 := THAnimJointNode.Create;
 HAnimJoint175.X3DName := 'humanoid_root';
 HAnimJoint175.X3DName := 'FaceRight_humanoid_root';
 HAnimJoint175.Description := 'Only rotate the model';
 HAnimJoint175.Rotation := Vector4(0, 1, 0, -1.570796);
-end;
-
-procedure InitHAnimPosePrototypePart10;
-begin
-(ProtoInstance167.Field('children') as TMFNode).Clear;
-(ProtoInstance167.Field('children') as TMFNode).Add(HAnimJoint175);
-(ProtoInstance167.Field('transitionDuration') as TSFTime).Value := 1.1;
-(ProtoInstance167.Field('traceEnabled') as TSFBool).Value := True;
-Group42.FdChildren.Add(ProtoInstance167.Instantiate);
+if ProtoInstance167.Field('children') <> nil then (ProtoInstance167.Field('children') as TMFNode).Clear;
+if ProtoInstance167.Field('children') <> nil then (ProtoInstance167.Field('children') as TMFNode).Add(HAnimJoint175);
+if ProtoInstance167.Field('transitionDuration') <> nil then (ProtoInstance167.Field('transitionDuration') as TSFTime).Value := 1.1;
+if ProtoInstance167.Field('traceEnabled') <> nil then (ProtoInstance167.Field('traceEnabled') as TSFBool).Value := True;
+ProtoInstance167Inst := ProtoInstance167.Instantiate;
+Group42.FdChildren.Add(ProtoInstance167Inst);
 Group178 := TGroupNode.Create;
 Group178.X3DName := 'InterfaceButtonsGroup';
 Transform179 := TTransformNode.Create;
@@ -673,6 +687,10 @@ Group178.FdChildren.Add(Transform179);
 Transform185 := TTransformNode.Create;
 Transform185.X3DName := 'T_PoseInterface';
 Transform185.Translation := Vector3(-1.5, 1.5, 0);
+end;
+
+procedure InitHAnimPosePrototypePart11;
+begin
 Shape186 := TShapeNode.Create;
 Text187 := TTextNode.Create;
 Text187.SetText(['"T" Pose']);
@@ -680,10 +698,6 @@ FontStyle188 := TFontStyleNode.Create;
 FontStyle188.X3DName := 'SharedFont';
 FontStyle188.Family := ffSans;
 FontStyle188.Justify := fjMiddle;
-end;
-
-procedure InitHAnimPosePrototypePart11;
-begin
 FontStyle188.JustifyMinor := fjMiddle;
 FontStyle188.Size := 0.1;
 FontStyle188.Style := fsBold;
@@ -717,6 +731,10 @@ Text198 := TTextNode.Create;
 Text198.SetText(['"A" Pose']);
 Text198.FontStyle := FontStyle188;
 Shape197.Geometry := Text198;
+end;
+
+procedure InitHAnimPosePrototypePart12;
+begin
 Shape197.Appearance := Appearance183;
 Transform196.FdChildren.Add(Shape197);
 Shape201 := TShapeNode.Create;
@@ -724,10 +742,6 @@ Shape201 := TShapeNode.Create;
 Shape201.Appearance := Appearance191;
 Box203 := TBoxNode.Create;
 Box203.Size := Vector3(0.45, 0.2, 0.001);
-end;
-
-procedure InitHAnimPosePrototypePart12;
-begin
 Shape201.Geometry := Box203;
 Transform196.FdChildren.Add(Shape201);
 TouchSensor204 := TTouchSensorNode.Create;
@@ -761,6 +775,10 @@ Transform206.FdChildren.Add(TouchSensor214);
 { ROUTE TouchDown_PoseTouchSensor.isActive TO TouchDown_Pose.commencePose }
 Transform206.AddRoute(TouchSensor214.EventIsActive, ProtoInstance114.FieldOrEvent('commencePose'));
 Group178.FdChildren.Add(Transform206);
+end;
+
+procedure InitHAnimPosePrototypePart13;
+begin
 Transform216 := TTransformNode.Create;
 Transform216.X3DName := 'I_PoseInterface';
 Transform216.Translation := Vector3(-1.5, 0, 0);
@@ -768,10 +786,6 @@ Shape217 := TShapeNode.Create;
 Text218 := TTextNode.Create;
 Text218.SetText(['"I" Pose']);
 Text218.FontStyle := FontStyle188;
-end;
-
-procedure InitHAnimPosePrototypePart13;
-begin
 Shape217.Geometry := Text218;
 Shape217.Appearance := Appearance183;
 Transform216.FdChildren.Add(Shape217);
@@ -805,6 +819,10 @@ Box233 := TBoxNode.Create;
 Box233.Size := Vector3(0.9, 0.2, 0.001);
 Shape231.Geometry := Box233;
 Transform226.FdChildren.Add(Shape231);
+end;
+
+procedure InitHAnimPosePrototypePart14;
+begin
 TouchSensor234 := TTouchSensorNode.Create;
 TouchSensor234.X3DName := 'FaceLeftTouchSensor';
 TouchSensor234.Description := 'select to rotate body and Face Left, leave other joints unchanged';
@@ -812,10 +830,6 @@ Transform226.FdChildren.Add(TouchSensor234);
 { ROUTE FaceLeftTouchSensor.isActive TO FaceLeft_Pose.commencePose }
 Transform226.AddRoute(TouchSensor234.EventIsActive, ProtoInstance156.FieldOrEvent('commencePose'));
 Group178.FdChildren.Add(Transform226);
-end;
-
-procedure InitHAnimPosePrototypePart14;
-begin
 Transform236 := TTransformNode.Create;
 Transform236.X3DName := 'FaceRightPoseInterface';
 Transform236.Translation := Vector3(1.5, 1, 0);
@@ -849,6 +863,10 @@ Text248.SetText(['Direct animation', 'to, from "I" Pose']);
 Text248.FontStyle := FontStyle188;
 Shape247.Geometry := Text248;
 Appearance250 := TAppearanceNode.Create;
+end;
+
+procedure InitHAnimPosePrototypePart15;
+begin
 Appearance250.X3DName := 'AnimationTextAppearance';
 Material251 := TMaterialNode.Create;
 Material251.DiffuseColor := Vector3(0.1, 0.2, 0.3);
@@ -856,10 +874,6 @@ Appearance250.Material := Material251;
 Shape247.Appearance := Appearance250;
 Transform246.FdChildren.Add(Shape247);
 Shape252 := TShapeNode.Create;
-end;
-
-procedure InitHAnimPosePrototypePart15;
-begin
 { Selectable Text transparent Box for easy user selection }
 Shape252.Appearance := Appearance191;
 Box254 := TBoxNode.Create;
@@ -893,6 +907,10 @@ Transform261.X3DName := 'ResetDefaultPoseInterface';
 Transform261.Translation := Vector3(1.5, 0, 0);
 Shape262 := TShapeNode.Create;
 Text263 := TTextNode.Create;
+end;
+
+procedure InitHAnimPosePrototypePart16;
+begin
 Text263.SetText(['Reset All Joints', 'to Default "I" Pose']);
 Text263.FontStyle := FontStyle188;
 Shape262.Geometry := Text263;
@@ -900,10 +918,6 @@ Shape262.Appearance := Appearance250;
 Transform261.FdChildren.Add(Shape262);
 Shape266 := TShapeNode.Create;
 { Selectable Text transparent Box for easy user selection }
-end;
-
-procedure InitHAnimPosePrototypePart16;
-begin
 Shape266.Appearance := Appearance191;
 Box268 := TBoxNode.Create;
 Box268.Size := Vector3(0.9, 0.25, 0.001);
@@ -937,6 +951,10 @@ Group42.FdChildren.Add(Group271);
 Transform279 := TTransformNode.Create;
 Transform279.X3DName := 'CoordinateAxesAdjustedScale';
 Transform279.Scale := Vector3(0.05, 0.05, 0.05);
+end;
+
+procedure InitHAnimPosePrototypePart17;
+begin
 Inline280 := TInlineNode.Create;
 Inline280.X3DName := 'CoordinateAxes';
 Inline280.SetUrl(['../../X3dForWebAuthors/Chapter03Grouping/CoordinateAxes.x3d', '../../../Savage/Tools/Authoring/CoordinateAxes.x3d', 'https://www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter03Grouping/CoordinateAxes.x3d', 'https://www.web3d.org/x3d/content/examples/Savage/Tools/Authoring/CoordinateAxes.x3d', '../../X3dForWebAuthors/Chapter03Grouping/CoordinateAxes.wrl', '../../../Savage/Tools/Authoring/CoordinateAxes.wrl', 'https://www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter03Grouping/CoordinateAxes.wrl', 'https://www.web3d.org/x3d/content/examples/Savage/Tools/Authoring/CoordinateAxes.wrl']);
@@ -944,10 +962,6 @@ Transform279.FdChildren.Add(Inline280);
 Group42.FdChildren.Add(Transform279);
 Transform281 := TTransformNode.Create;
 Transform281.Translation := Vector3(0, -0.15, 0);
-end;
-
-procedure InitHAnimPosePrototypePart17;
-begin
 Shape282 := TShapeNode.Create;
 Shape282.X3DName := 'TextShape';
 Text283 := TTextNode.Create;

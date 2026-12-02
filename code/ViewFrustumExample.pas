@@ -8,7 +8,7 @@ function CreateViewFrustumExample: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleDownload;
 
 var
   X3D0: TX3DRootNode;
@@ -39,6 +39,7 @@ var
   ProtoInstance33: TX3DPrototypeNode;
   Viewpoint35: TViewpointNode;
   NavigationInfo37: TNavigationInfoNode;
+  ProtoInstance33Inst: TX3DNode;
   Inline43: TInlineNode;
   Transform44: TTransformNode;
   Inline45: TInlineNode;
@@ -139,21 +140,24 @@ FieldDecl32 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl32.FieldOrEvent := FieldVal32;
 FieldVal32.ParentInterfaceDeclaration := FieldDecl32;
 X3DExternalPrototype24.InterfaceDeclarations.Add(FieldDecl32);
+if X3D0.BaseUrl <> '' then X3DExternalPrototype24.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype24.BaseUrl := 'castle-data:/';
+X3DExternalPrototype24.LoadReferenced(X3D0.ForceVersion);
 X3D0.AddPrototype(X3DExternalPrototype24);
 { Example use }
 ProtoInstance33 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype24);
 Viewpoint35 := TViewpointNode.Create;
 Viewpoint35.Description := 'ViewFrustum ViewpointNode';
-(ProtoInstance33.Field('ViewpointNode') as TSFNode).Value := Viewpoint35;
+if ProtoInstance33.Field('ViewpointNode') <> nil then (ProtoInstance33.Field('ViewpointNode') as TSFNode).Value := Viewpoint35;
 NavigationInfo37 := TNavigationInfoNode.Create;
 NavigationInfo37.VisibilityLimit := 15;
-(ProtoInstance33.Field('NavigationInfoNode') as TSFNode).Value := NavigationInfo37;
-(ProtoInstance33.Field('visible') as TSFBool).Value := True;
-(ProtoInstance33.Field('lineColor') as TSFColor).Value := Vector3(0.9, 0.9, 0.9);
-(ProtoInstance33.Field('frustumColor') as TSFColor).Value := Vector3(0.8, 0.8, 0.8);
-(ProtoInstance33.Field('transparency') as TSFFloat).Value := 0.75;
-(ProtoInstance33.Field('trace') as TSFBool).Value := True;
-Group17.FdChildren.Add(ProtoInstance33.Instantiate);
+if ProtoInstance33.Field('NavigationInfoNode') <> nil then (ProtoInstance33.Field('NavigationInfoNode') as TSFNode).Value := NavigationInfo37;
+if ProtoInstance33.Field('visible') <> nil then (ProtoInstance33.Field('visible') as TSFBool).Value := True;
+if ProtoInstance33.Field('lineColor') <> nil then (ProtoInstance33.Field('lineColor') as TSFColor).Value := Vector3(0.9, 0.9, 0.9);
+if ProtoInstance33.Field('frustumColor') <> nil then (ProtoInstance33.Field('frustumColor') as TSFColor).Value := Vector3(0.8, 0.8, 0.8);
+if ProtoInstance33.Field('transparency') <> nil then (ProtoInstance33.Field('transparency') as TSFFloat).Value := 0.75;
+if ProtoInstance33.Field('trace') <> nil then (ProtoInstance33.Field('trace') as TSFBool).Value := True;
+ProtoInstance33Inst := ProtoInstance33.Instantiate;
+Group17.FdChildren.Add(ProtoInstance33Inst);
 { Visualization assists }
 Inline43 := TInlineNode.Create;
 Inline43.X3DName := 'GridXZ';
@@ -171,6 +175,7 @@ end;
 
 function CreateViewFrustumExample: TX3DRootNode;
 begin
+  EnableBlockingDownloads := True;
   InitViewFrustumExamplePart0;
   InitViewFrustumExamplePart1;
   InitViewFrustumExamplePart2;

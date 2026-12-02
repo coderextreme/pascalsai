@@ -89,14 +89,15 @@ var
   FieldVal51: TX3DEvent;
   FieldVal52: TX3DEvent;
   ProtoInstance56: TX3DPrototypeNode;
+  ProtoInstance56Inst: TX3DNode;
   Inline65: TInlineNode;
 
 procedure InitArchPrototypePart0;
 begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
-X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 0;
+X3D0.ForceVersion.Major := 3;
+X3D0.ForceVersion.Minor := 3;
 X3D0.Meta['title'] := 'ArchPrototype.x3d';
 X3D0.Meta['description'] := 'Create an arch. Can modify general parameters: clearSpanWidth, riseHeight, depth, topAbutmentHeight, pierWidth, pierHeight. See the reference file ArchModelingDiagrams.pdf to find further information. See also ArchPrototypeScript_more_readable.js.';
 X3D0.Meta['description'] := 'Possibility to create shapes related to arch: ArchHalf; IntradosOnly; ArchFilled; ArchHalfFilled; Lintel. See the reference file ArchModelingDiagrams.pdf to find further information.';
@@ -217,7 +218,7 @@ ProtoDeclare14.Node.FdChildren.Add(Transform31);
 { This embedded Script provides the X3D author with additional visibility and control over prototype inputs and outputs }
 Script37 := TScriptNode.Create;
 Script37.X3DName := 'ArchPrototypeScript';
-Script37.SetUrl(['../node/ArchPrototypeScript.js', 'https://coderextreme.net/X3DJSONLD/src/main/node/ArchPrototypeScript.js']);
+Script37.SetUrl(['../node/ArchPrototypeScript.js']);
 { INPUT PARAMETERS }
 { General parameters }
 { Parameters to create to create shapes related to arch: put true to apply }
@@ -282,15 +283,16 @@ ProtoDeclare14.Node.AddRoute(FieldVal52, IndexedFaceSet33.EventSet_coordIndex);
 X3D0.AddPrototype(ProtoDeclare14);
 ProtoInstance56 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
 ProtoInstance56.X3DName := 'ArchInstance';
-(ProtoInstance56.Field('diffuseColor') as TSFColor).Value := Vector3(0.5, 0.3, 0.6);
-(ProtoInstance56.Field('emissiveColor') as TSFColor).Value := Vector3(0.5, 0.3, 0.6);
-(ProtoInstance56.Field('clearSpanWidth') as TSFFloat).Value := 5;
-(ProtoInstance56.Field('riseHeight') as TSFFloat).Value := 2.5;
-(ProtoInstance56.Field('depth') as TSFFloat).Value := 2;
-(ProtoInstance56.Field('topAbutmentHeight') as TSFFloat).Value := 0.6;
-(ProtoInstance56.Field('pierWidth') as TSFFloat).Value := 1;
-(ProtoInstance56.Field('pierHeight') as TSFFloat).Value := 2;
-Group13.FdChildren.Add(ProtoInstance56.Instantiate);
+if ProtoInstance56.Field('diffuseColor') <> nil then (ProtoInstance56.Field('diffuseColor') as TSFColor).Value := Vector3(0.5, 0.3, 0.6);
+if ProtoInstance56.Field('emissiveColor') <> nil then (ProtoInstance56.Field('emissiveColor') as TSFColor).Value := Vector3(0.5, 0.3, 0.6);
+if ProtoInstance56.Field('clearSpanWidth') <> nil then (ProtoInstance56.Field('clearSpanWidth') as TSFFloat).Value := 5;
+if ProtoInstance56.Field('riseHeight') <> nil then (ProtoInstance56.Field('riseHeight') as TSFFloat).Value := 2.5;
+if ProtoInstance56.Field('depth') <> nil then (ProtoInstance56.Field('depth') as TSFFloat).Value := 2;
+if ProtoInstance56.Field('topAbutmentHeight') <> nil then (ProtoInstance56.Field('topAbutmentHeight') as TSFFloat).Value := 0.6;
+if ProtoInstance56.Field('pierWidth') <> nil then (ProtoInstance56.Field('pierWidth') as TSFFloat).Value := 1;
+if ProtoInstance56.Field('pierHeight') <> nil then (ProtoInstance56.Field('pierHeight') as TSFFloat).Value := 2;
+ProtoInstance56Inst := ProtoInstance56.Instantiate;
+Group13.FdChildren.Add(ProtoInstance56Inst);
 { Add any ROUTEs here that connect ProtoInstance to/from prior nodes in Scene (and outside of ProtoDeclare) }
 Inline65 := TInlineNode.Create;
 Inline65.X3DName := 'CoordinateAxes';

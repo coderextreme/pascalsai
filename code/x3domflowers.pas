@@ -8,7 +8,7 @@ function Createx3domflowers: TX3DRootNode;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors;
+uses Classes, SysUtils, X3DLoad, CastleVectors, flowerproto;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -34,26 +34,51 @@ begin
   end;
 end;
 
+function CopyLinkedPrototype(const SourceRoot: TX3DRootNode; const AName: String): TX3DPrototype;
+var
+  I: Integer;
+  CopyState: TX3DNodeDeepCopyState;
+begin
+  Result := nil;
+  for I := 0 to SourceRoot.PrototypesCount - 1 do
+    if (SourceRoot.Prototypes[I] is TX3DPrototype) and (SourceRoot.Prototypes[I].X3DName = AName) then
+    begin
+      CopyState := TX3DNodeDeepCopyState.Create;
+      try
+        Result := SourceRoot.Prototypes[I].DeepCopy(CopyState) as TX3DPrototype;
+      finally
+        FreeAndNil(CopyState);
+      end;
+      Break;
+    end;
+  if Result = nil then
+    raise Exception.CreateFmt('Linked prototype "%s" not found', [AName]);
+end;
+
 var
   X3D0: TX3DRootNode;
   Group15: TGroupNode;
   NavigationInfo16: TNavigationInfoNode;
   Background17: TBackgroundNode;
   Group18: TGroupNode;
-  X3DExternalPrototype19: TX3DExternalPrototype;
-  FieldDecl20: TX3DInterfaceDeclaration;
-  FieldVal20: TMFString;
-  FieldDecl21: TX3DInterfaceDeclaration;
-  FieldVal21: TMFString;
-  ProtoDeclare22: TX3DPrototype;
-  Group24: TGroupNode;
-  ProtoInstance25: TX3DPrototypeNode;
+  LinkedRootflowerproto: TX3DRootNode;
+  ProtoDeclare19: TX3DPrototype;
+  ProtoDeclare20: TX3DPrototype;
+  Group22: TGroupNode;
+  ProtoInstance23: TX3DPrototypeNode;
+  ProtoInstance23Inst: TX3DNode;
+  ProtoInstance26: TX3DPrototypeNode;
+  ProtoInstance26Inst: TX3DNode;
+  ProtoInstance27: TX3DPrototypeNode;
+  ProtoInstance27Inst: TX3DNode;
   ProtoInstance28: TX3DPrototypeNode;
+  ProtoInstance28Inst: TX3DNode;
   ProtoInstance29: TX3DPrototypeNode;
+  ProtoInstance29Inst: TX3DNode;
   ProtoInstance30: TX3DPrototypeNode;
+  ProtoInstance30Inst: TX3DNode;
   ProtoInstance31: TX3DPrototypeNode;
-  ProtoInstance32: TX3DPrototypeNode;
-  ProtoInstance33: TX3DPrototypeNode;
+  ProtoInstance31Inst: TX3DNode;
 
 procedure Initx3domflowersPart0;
 begin
@@ -87,45 +112,41 @@ Background17.SetRightUrl(['../resources/images/all_probes/stpeters_cross/stpeter
 Background17.SetTopUrl(['../resources/images/all_probes/stpeters_cross/stpeters_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_top.png']);
 Group15.FdChildren.Add(Background17);
 Group18 := TGroupNode.Create;
-X3DExternalPrototype19 := TX3DExternalPrototype.Create;
-X3DExternalPrototype19.X3DName := 'FlowerProto';
-X3DExternalPrototype19.UrlList.Send(['../data/flowerproto.x3dj#FlowerProto', '../data/flowerproto.json#FlowerProto']);
-FieldVal20 := TMFString.CreateUndefined(nil, True, 'vertex');
-FieldDecl20 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl20.FieldOrEvent := FieldVal20;
-FieldVal20.ParentInterfaceDeclaration := FieldDecl20;
-X3DExternalPrototype19.InterfaceDeclarations.Add(FieldDecl20);
-FieldVal21 := TMFString.CreateUndefined(nil, True, 'fragment');
-FieldDecl21 := TX3DInterfaceDeclaration.Create(nil);
+LinkedRootflowerproto := Createflowerproto;
+ProtoDeclare19 := CopyLinkedPrototype(LinkedRootflowerproto, 'FlowerProto');
+X3D0.AddPrototype(ProtoDeclare19);
+ProtoDeclare20 := CreateEmptyPrototype('flower');
+ProtoDeclare20.X3DName := 'flower';
+Group22 := TGroupNode.Create;
+ProtoInstance23 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare19);
+if ProtoInstance23.Field('vertex') <> nil then (ProtoInstance23.Field('vertex') as TMFString).Send(['../shaders/x3dom_flowers_chromatic.vs']);
+if ProtoInstance23.Field('fragment') <> nil then (ProtoInstance23.Field('fragment') as TMFString).Send(['../shaders/common.fs']);
+ProtoInstance23Inst := ProtoInstance23.Instantiate;
 end;
 
 procedure Initx3domflowersPart1;
 begin
-FieldDecl21.FieldOrEvent := FieldVal21;
-FieldVal21.ParentInterfaceDeclaration := FieldDecl21;
-X3DExternalPrototype19.InterfaceDeclarations.Add(FieldDecl21);
-X3D0.AddPrototype(X3DExternalPrototype19);
-ProtoDeclare22 := CreateEmptyPrototype('flower');
-ProtoDeclare22.X3DName := 'flower';
-Group24 := TGroupNode.Create;
-ProtoInstance25 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype19);
-(ProtoInstance25.Field('vertex') as TMFString).Send(['../shaders/x3dom_flowers_chromatic.vs']);
-(ProtoInstance25.Field('fragment') as TMFString).Send(['../shaders/common.fs']);
-Group24.FdChildren.Add(ProtoInstance25.Instantiate);
-ProtoDeclare22.Node.FdChildren.Add(Group24);
-X3D0.AddPrototype(ProtoDeclare22);
-ProtoInstance28 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare22);
-Group18.FdChildren.Add(ProtoInstance28.Instantiate);
-ProtoInstance29 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare22);
-Group18.FdChildren.Add(ProtoInstance29.Instantiate);
-ProtoInstance30 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare22);
-Group18.FdChildren.Add(ProtoInstance30.Instantiate);
-ProtoInstance31 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare22);
-Group18.FdChildren.Add(ProtoInstance31.Instantiate);
-ProtoInstance32 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare22);
-Group18.FdChildren.Add(ProtoInstance32.Instantiate);
-ProtoInstance33 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare22);
-Group18.FdChildren.Add(ProtoInstance33.Instantiate);
+Group22.FdChildren.Add(ProtoInstance23Inst);
+ProtoDeclare20.Node.FdChildren.Add(Group22);
+X3D0.AddPrototype(ProtoDeclare20);
+ProtoInstance26 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare20);
+ProtoInstance26Inst := ProtoInstance26.Instantiate;
+Group18.FdChildren.Add(ProtoInstance26Inst);
+ProtoInstance27 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare20);
+ProtoInstance27Inst := ProtoInstance27.Instantiate;
+Group18.FdChildren.Add(ProtoInstance27Inst);
+ProtoInstance28 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare20);
+ProtoInstance28Inst := ProtoInstance28.Instantiate;
+Group18.FdChildren.Add(ProtoInstance28Inst);
+ProtoInstance29 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare20);
+ProtoInstance29Inst := ProtoInstance29.Instantiate;
+Group18.FdChildren.Add(ProtoInstance29Inst);
+ProtoInstance30 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare20);
+ProtoInstance30Inst := ProtoInstance30.Instantiate;
+Group18.FdChildren.Add(ProtoInstance30Inst);
+ProtoInstance31 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare20);
+ProtoInstance31Inst := ProtoInstance31.Instantiate;
+Group18.FdChildren.Add(ProtoInstance31Inst);
 Group15.FdChildren.Add(Group18);
 X3D0.AddChildren([Group15]);
 end;
@@ -134,6 +155,7 @@ function Createx3domflowers: TX3DRootNode;
 begin
   Initx3domflowersPart0;
   Initx3domflowersPart1;
+  FreeAndNil(LinkedRootflowerproto);
   Result := X3D0;
 end;
 

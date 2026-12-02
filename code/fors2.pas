@@ -100,6 +100,8 @@ type
   end;
 
   Tfors2ScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -147,8 +149,11 @@ var
   CompiledScript42List: array of TScript42Script;
   Transform47: TTransformNode;
   ProtoInstance48: TX3DPrototypeNode;
+  ProtoInstance48Inst: TX3DNode;
   ProtoInstance50: TX3DPrototypeNode;
+  ProtoInstance50Inst: TX3DNode;
   ProtoInstance52: TX3DPrototypeNode;
+  ProtoInstance52Inst: TX3DNode;
   Compiledfors2ExtrusionHelper: Tfors2ExtrusionHelper;
 
 constructor TScript22Script.Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AField_old: TSFVec3f; const AEvent_keyValue: TX3DEvent);
@@ -410,6 +415,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script22_', UrlText) > 0 then
@@ -588,19 +597,22 @@ Transform47 := TTransformNode.Create;
 Transform47.Scale := Vector3(0.1, 0.1, 0.1);
 ProtoInstance48 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
 ProtoInstance48.X3DName := 'nodeA';
-(ProtoInstance48.Field('position') as TSFVec3f).Value := Vector3(-50, -50, -50);
-Transform47.FdChildren.Add(ProtoInstance48.Instantiate);
-ProtoInstance50 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
+if ProtoInstance48.Field('position') <> nil then (ProtoInstance48.Field('position') as TSFVec3f).Value := Vector3(-50, -50, -50);
+ProtoInstance48Inst := ProtoInstance48.Instantiate;
+Transform47.FdChildren.Add(ProtoInstance48Inst);
 end;
 
 procedure Initfors2Part3;
 begin
+ProtoInstance50 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
 ProtoInstance50.X3DName := 'nodeB';
-(ProtoInstance50.Field('position') as TSFVec3f).Value := Vector3(50, 50, 50);
-Transform47.FdChildren.Add(ProtoInstance50.Instantiate);
+if ProtoInstance50.Field('position') <> nil then (ProtoInstance50.Field('position') as TSFVec3f).Value := Vector3(50, 50, 50);
+ProtoInstance50Inst := ProtoInstance50.Instantiate;
+Transform47.FdChildren.Add(ProtoInstance50Inst);
 ProtoInstance52 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare32);
 ProtoInstance52.X3DName := 'linkA';
-Transform47.FdChildren.Add(ProtoInstance52.Instantiate);
+ProtoInstance52Inst := ProtoInstance52.Instantiate;
+Transform47.FdChildren.Add(ProtoInstance52Inst);
 Group10.FdChildren.Add(Transform47);
 { ROUTE nodeA.position TO linkA.positionA }
 Group10.AddRoute(ProtoInstance48.FieldOrEvent('position'), ProtoInstance52.FieldOrEvent('positionA'));

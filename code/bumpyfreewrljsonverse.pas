@@ -124,6 +124,8 @@ type
   end;
 
   TbumpyfreewrljsonverseScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -256,11 +258,17 @@ var
   FieldVal158: TX3DEvent;
   CompiledScript152List: array of TScript152Script;
   ProtoInstance162: TX3DPrototypeNode;
+  ProtoInstance162Inst: TX3DNode;
   ProtoInstance171: TX3DPrototypeNode;
+  ProtoInstance171Inst: TX3DNode;
   ProtoInstance180: TX3DPrototypeNode;
+  ProtoInstance180Inst: TX3DNode;
   ProtoInstance189: TX3DPrototypeNode;
+  ProtoInstance189Inst: TX3DNode;
   ProtoInstance198: TX3DPrototypeNode;
+  ProtoInstance198Inst: TX3DNode;
   ProtoInstance207: TX3DPrototypeNode;
+  ProtoInstance207Inst: TX3DNode;
   Layout216: TLayoutNode;
   Viewport217: TViewportNode;
 
@@ -484,7 +492,7 @@ begin
   theta := 0.0;
   phi := 0.0;
   delta := 2 * 3.141592653 / (resolution - 1);
-  crds := [];
+  crds := nil;
   vecCount := 0;
   for i := 0 to (resolution) - 1 do
   begin
@@ -500,26 +508,26 @@ begin
   end;
   Fcoordinates := crds;
   FDirty_coordinates := True;
-  cis := [];
+  cis := nil;
   intCount := 0;
   for i := 0 to (resolution - 1) - 1 do
   begin
     for j := 0 to (resolution - 1) - 1 do
     begin
-      if (intCount) >= Length(cis) then SetLength(cis, (intCount) + 1);
-      cis[intCount] := i * resolution + j;
+      if (Trunc(intCount)) >= Length(cis) then SetLength(cis, (Trunc(intCount)) + 1);
+      cis[Trunc(intCount)] := i * resolution + j;
       intCount := intCount + 1;
-      if (intCount) >= Length(cis) then SetLength(cis, (intCount) + 1);
-      cis[intCount] := i * resolution + j + 1;
+      if (Trunc(intCount)) >= Length(cis) then SetLength(cis, (Trunc(intCount)) + 1);
+      cis[Trunc(intCount)] := i * resolution + j + 1;
       intCount := intCount + 1;
-      if (intCount) >= Length(cis) then SetLength(cis, (intCount) + 1);
-      cis[intCount] := (i + 1) * resolution + j + 1;
+      if (Trunc(intCount)) >= Length(cis) then SetLength(cis, (Trunc(intCount)) + 1);
+      cis[Trunc(intCount)] := (i + 1) * resolution + j + 1;
       intCount := intCount + 1;
-      if (intCount) >= Length(cis) then SetLength(cis, (intCount) + 1);
-      cis[intCount] := (i + 1) * resolution + j;
+      if (Trunc(intCount)) >= Length(cis) then SetLength(cis, (Trunc(intCount)) + 1);
+      cis[Trunc(intCount)] := (i + 1) * resolution + j;
       intCount := intCount + 1;
-      if (intCount) >= Length(cis) then SetLength(cis, (intCount) + 1);
-      cis[intCount] := -1;
+      if (Trunc(intCount)) >= Length(cis) then SetLength(cis, (Trunc(intCount)) + 1);
+      cis[Trunc(intCount)] := -1;
       intCount := intCount + 1;
     end;
   end;
@@ -661,6 +669,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script97_', UrlText) > 0 then
@@ -1168,68 +1180,74 @@ ProtoDeclare130.Node.FdChildren.Add(Group140);
 X3D0.AddPrototype(ProtoDeclare130);
 ProtoInstance162 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare130);
 ProtoInstance162.X3DName := 'aPI';
-(ProtoInstance162.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.7, 0);
-(ProtoInstance162.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
-(ProtoInstance162.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance162.Field('textString') as TMFString).Send(['a=']);
-(ProtoInstance162.Field('parameterScale') as TSFFloat).Value := 30;
-(ProtoInstance162.Field('parameterName') as TSFString).Value := 'a';
-(ProtoInstance162.Field('shaderNode') as TSFNode).Value := ComposedShader83;
-LayoutLayer117.FdChildren.Add(ProtoInstance162.Instantiate);
+if ProtoInstance162.Field('sliderTranslation') <> nil then (ProtoInstance162.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.7, 0);
+if ProtoInstance162.Field('transformTranslation') <> nil then (ProtoInstance162.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
+if ProtoInstance162.Field('sensorTranslation') <> nil then (ProtoInstance162.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance162.Field('textString') <> nil then (ProtoInstance162.Field('textString') as TMFString).Send(['a=']);
+if ProtoInstance162.Field('parameterScale') <> nil then (ProtoInstance162.Field('parameterScale') as TSFFloat).Value := 30;
+if ProtoInstance162.Field('parameterName') <> nil then (ProtoInstance162.Field('parameterName') as TSFString).Value := 'a';
+if ProtoInstance162.Field('shaderNode') <> nil then (ProtoInstance162.Field('shaderNode') as TSFNode).Value := ComposedShader83;
+ProtoInstance162Inst := ProtoInstance162.Instantiate;
+LayoutLayer117.FdChildren.Add(ProtoInstance162Inst);
 ProtoInstance171 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare130);
 ProtoInstance171.X3DName := 'bPI';
-(ProtoInstance171.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.4, 0);
-(ProtoInstance171.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
-(ProtoInstance171.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance171.Field('textString') as TMFString).Send(['b=']);
-(ProtoInstance171.Field('parameterScale') as TSFFloat).Value := 30;
-(ProtoInstance171.Field('parameterName') as TSFString).Value := 'b';
-(ProtoInstance171.Field('shaderNode') as TSFNode).Value := ComposedShader83;
-LayoutLayer117.FdChildren.Add(ProtoInstance171.Instantiate);
+if ProtoInstance171.Field('sliderTranslation') <> nil then (ProtoInstance171.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.4, 0);
+if ProtoInstance171.Field('transformTranslation') <> nil then (ProtoInstance171.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
+if ProtoInstance171.Field('sensorTranslation') <> nil then (ProtoInstance171.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance171.Field('textString') <> nil then (ProtoInstance171.Field('textString') as TMFString).Send(['b=']);
+if ProtoInstance171.Field('parameterScale') <> nil then (ProtoInstance171.Field('parameterScale') as TSFFloat).Value := 30;
+if ProtoInstance171.Field('parameterName') <> nil then (ProtoInstance171.Field('parameterName') as TSFString).Value := 'b';
+if ProtoInstance171.Field('shaderNode') <> nil then (ProtoInstance171.Field('shaderNode') as TSFNode).Value := ComposedShader83;
+ProtoInstance171Inst := ProtoInstance171.Instantiate;
+LayoutLayer117.FdChildren.Add(ProtoInstance171Inst);
 ProtoInstance180 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare130);
 ProtoInstance180.X3DName := 'cPI';
-(ProtoInstance180.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.1, 0);
-(ProtoInstance180.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
-(ProtoInstance180.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance180.Field('textString') as TMFString).Send(['c=']);
-(ProtoInstance180.Field('parameterScale') as TSFFloat).Value := 20;
-(ProtoInstance180.Field('parameterName') as TSFString).Value := 'c';
-(ProtoInstance180.Field('shaderNode') as TSFNode).Value := ComposedShader83;
-LayoutLayer117.FdChildren.Add(ProtoInstance180.Instantiate);
+if ProtoInstance180.Field('sliderTranslation') <> nil then (ProtoInstance180.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.1, 0);
+if ProtoInstance180.Field('transformTranslation') <> nil then (ProtoInstance180.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
+if ProtoInstance180.Field('sensorTranslation') <> nil then (ProtoInstance180.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance180.Field('textString') <> nil then (ProtoInstance180.Field('textString') as TMFString).Send(['c=']);
+if ProtoInstance180.Field('parameterScale') <> nil then (ProtoInstance180.Field('parameterScale') as TSFFloat).Value := 20;
+if ProtoInstance180.Field('parameterName') <> nil then (ProtoInstance180.Field('parameterName') as TSFString).Value := 'c';
+if ProtoInstance180.Field('shaderNode') <> nil then (ProtoInstance180.Field('shaderNode') as TSFNode).Value := ComposedShader83;
+ProtoInstance180Inst := ProtoInstance180.Instantiate;
+LayoutLayer117.FdChildren.Add(ProtoInstance180Inst);
 ProtoInstance189 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare130);
 ProtoInstance189.X3DName := 'dPI';
-(ProtoInstance189.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.2, 0);
-(ProtoInstance189.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
-(ProtoInstance189.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance189.Field('textString') as TMFString).Send(['d=']);
-(ProtoInstance189.Field('parameterScale') as TSFFloat).Value := 20;
+if ProtoInstance189.Field('sliderTranslation') <> nil then (ProtoInstance189.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.2, 0);
+if ProtoInstance189.Field('transformTranslation') <> nil then (ProtoInstance189.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
 end;
 
 procedure InitbumpyfreewrljsonversePart12;
 begin
-(ProtoInstance189.Field('parameterName') as TSFString).Value := 'd';
-(ProtoInstance189.Field('shaderNode') as TSFNode).Value := ComposedShader83;
-LayoutLayer117.FdChildren.Add(ProtoInstance189.Instantiate);
+if ProtoInstance189.Field('sensorTranslation') <> nil then (ProtoInstance189.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance189.Field('textString') <> nil then (ProtoInstance189.Field('textString') as TMFString).Send(['d=']);
+if ProtoInstance189.Field('parameterScale') <> nil then (ProtoInstance189.Field('parameterScale') as TSFFloat).Value := 20;
+if ProtoInstance189.Field('parameterName') <> nil then (ProtoInstance189.Field('parameterName') as TSFString).Value := 'd';
+if ProtoInstance189.Field('shaderNode') <> nil then (ProtoInstance189.Field('shaderNode') as TSFNode).Value := ComposedShader83;
+ProtoInstance189Inst := ProtoInstance189.Instantiate;
+LayoutLayer117.FdChildren.Add(ProtoInstance189Inst);
 ProtoInstance198 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare130);
 ProtoInstance198.X3DName := 'tdeltaPI';
-(ProtoInstance198.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.5, 0);
-(ProtoInstance198.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
-(ProtoInstance198.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance198.Field('textString') as TMFString).Send(['tdelta=']);
-(ProtoInstance198.Field('parameterScale') as TSFFloat).Value := 6.28;
-(ProtoInstance198.Field('parameterName') as TSFString).Value := 'tdelta';
-(ProtoInstance198.Field('shaderNode') as TSFNode).Value := ComposedShader83;
-LayoutLayer117.FdChildren.Add(ProtoInstance198.Instantiate);
+if ProtoInstance198.Field('sliderTranslation') <> nil then (ProtoInstance198.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.5, 0);
+if ProtoInstance198.Field('transformTranslation') <> nil then (ProtoInstance198.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
+if ProtoInstance198.Field('sensorTranslation') <> nil then (ProtoInstance198.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance198.Field('textString') <> nil then (ProtoInstance198.Field('textString') as TMFString).Send(['tdelta=']);
+if ProtoInstance198.Field('parameterScale') <> nil then (ProtoInstance198.Field('parameterScale') as TSFFloat).Value := 6.28;
+if ProtoInstance198.Field('parameterName') <> nil then (ProtoInstance198.Field('parameterName') as TSFString).Value := 'tdelta';
+if ProtoInstance198.Field('shaderNode') <> nil then (ProtoInstance198.Field('shaderNode') as TSFNode).Value := ComposedShader83;
+ProtoInstance198Inst := ProtoInstance198.Instantiate;
+LayoutLayer117.FdChildren.Add(ProtoInstance198Inst);
 ProtoInstance207 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare130);
 ProtoInstance207.X3DName := 'pdeltaPI';
-(ProtoInstance207.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.8, 0);
-(ProtoInstance207.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
-(ProtoInstance207.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance207.Field('textString') as TMFString).Send(['pdelta=']);
-(ProtoInstance207.Field('parameterScale') as TSFFloat).Value := 6.28;
-(ProtoInstance207.Field('parameterName') as TSFString).Value := 'pdelta';
-(ProtoInstance207.Field('shaderNode') as TSFNode).Value := ComposedShader83;
-LayoutLayer117.FdChildren.Add(ProtoInstance207.Instantiate);
+if ProtoInstance207.Field('sliderTranslation') <> nil then (ProtoInstance207.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.8, 0);
+if ProtoInstance207.Field('transformTranslation') <> nil then (ProtoInstance207.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
+if ProtoInstance207.Field('sensorTranslation') <> nil then (ProtoInstance207.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance207.Field('textString') <> nil then (ProtoInstance207.Field('textString') as TMFString).Send(['pdelta=']);
+if ProtoInstance207.Field('parameterScale') <> nil then (ProtoInstance207.Field('parameterScale') as TSFFloat).Value := 6.28;
+if ProtoInstance207.Field('parameterName') <> nil then (ProtoInstance207.Field('parameterName') as TSFString).Value := 'pdelta';
+if ProtoInstance207.Field('shaderNode') <> nil then (ProtoInstance207.Field('shaderNode') as TSFNode).Value := ComposedShader83;
+ProtoInstance207Inst := ProtoInstance207.Instantiate;
+LayoutLayer117.FdChildren.Add(ProtoInstance207Inst);
 Layout216 := TLayoutNode.Create;
 Layout216.SetAlign(['LEFT', 'BOTTOM']);
 Layout216.SetOffset([-0.2, 0.19]);
@@ -1241,6 +1259,10 @@ LayoutLayer117.Layout := Layout216;
 Viewport217 := TViewportNode.Create;
 Viewport217.SetClipBoundary([0, 1, 0, 1]);
 LayoutLayer117.FdViewport.Value := Viewport217;
+end;
+
+procedure InitbumpyfreewrljsonversePart13;
+begin
 LayerSet35.FdLayers.Add(LayoutLayer117);
 Group30.FdChildren.Add(LayerSet35);
 X3D0.AddChildren([Group30]);
@@ -1270,6 +1292,7 @@ begin
   InitbumpyfreewrljsonversePart10;
   InitbumpyfreewrljsonversePart11;
   InitbumpyfreewrljsonversePart12;
+  InitbumpyfreewrljsonversePart13;
   Binder := TbumpyfreewrljsonverseScriptBinder.Create;
   try
     X3D0.EnumerateNodes(TScriptNode, {$ifdef FPC}@{$endif}Binder.BindNode, False);

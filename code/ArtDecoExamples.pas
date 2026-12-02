@@ -8,47 +8,93 @@ function CreateArtDecoExamples: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses Classes, SysUtils, X3DLoad, CastleVectors, ArtDecoPrototypes;
+
+function CreateEmptyPrototype(const AName: String): TX3DPrototype;
+var
+  Stream: TStringStream;
+  TempRoot: TX3DRootNode;
+  CopyState: TX3DNodeDeepCopyState;
+begin
+  Stream := TStringStream.Create('#X3D V4.0 utf8' + LineEnding + 'PROFILE Full' + LineEnding + 'PROTO ' + AName + ' [] {}');
+  try
+    TempRoot := LoadNode(Stream, '', 'model/x3d+vrml');
+    try
+      CopyState := TX3DNodeDeepCopyState.Create;
+      try
+        Result := TempRoot.Prototypes[0].DeepCopy(CopyState) as TX3DPrototype;
+      finally
+        FreeAndNil(CopyState);
+      end;
+    finally
+      FreeAndNil(TempRoot);
+    end;
+  finally
+    FreeAndNil(Stream);
+  end;
+end;
+
+function CopyLinkedPrototype(const SourceRoot: TX3DRootNode; const AName: String): TX3DPrototype;
+var
+  I: Integer;
+  CopyState: TX3DNodeDeepCopyState;
+begin
+  Result := nil;
+  for I := 0 to SourceRoot.PrototypesCount - 1 do
+    if (SourceRoot.Prototypes[I] is TX3DPrototype) and (SourceRoot.Prototypes[I].X3DName = AName) then
+    begin
+      CopyState := TX3DNodeDeepCopyState.Create;
+      try
+        Result := SourceRoot.Prototypes[I].DeepCopy(CopyState) as TX3DPrototype;
+      finally
+        FreeAndNil(CopyState);
+      end;
+      Break;
+    end;
+  if Result = nil then
+    raise Exception.CreateFmt('Linked prototype "%s" not found', [AName]);
+end;
 
 var
   X3D0: TX3DRootNode;
   Group13: TGroupNode;
   WorldInfo14: TWorldInfoNode;
-  X3DExternalPrototype15: TX3DExternalPrototype;
-  X3DExternalPrototype16: TX3DExternalPrototype;
-  X3DExternalPrototype17: TX3DExternalPrototype;
-  X3DExternalPrototype18: TX3DExternalPrototype;
-  X3DExternalPrototype19: TX3DExternalPrototype;
-  X3DExternalPrototype20: TX3DExternalPrototype;
-  X3DExternalPrototype21: TX3DExternalPrototype;
-  X3DExternalPrototype22: TX3DExternalPrototype;
-  X3DExternalPrototype23: TX3DExternalPrototype;
-  X3DExternalPrototype24: TX3DExternalPrototype;
-  X3DExternalPrototype25: TX3DExternalPrototype;
-  X3DExternalPrototype26: TX3DExternalPrototype;
-  X3DExternalPrototype27: TX3DExternalPrototype;
-  X3DExternalPrototype28: TX3DExternalPrototype;
-  X3DExternalPrototype29: TX3DExternalPrototype;
-  X3DExternalPrototype30: TX3DExternalPrototype;
-  X3DExternalPrototype31: TX3DExternalPrototype;
-  X3DExternalPrototype32: TX3DExternalPrototype;
-  X3DExternalPrototype33: TX3DExternalPrototype;
-  X3DExternalPrototype34: TX3DExternalPrototype;
-  X3DExternalPrototype35: TX3DExternalPrototype;
-  X3DExternalPrototype36: TX3DExternalPrototype;
-  X3DExternalPrototype37: TX3DExternalPrototype;
-  X3DExternalPrototype38: TX3DExternalPrototype;
-  X3DExternalPrototype39: TX3DExternalPrototype;
-  X3DExternalPrototype40: TX3DExternalPrototype;
-  X3DExternalPrototype41: TX3DExternalPrototype;
-  X3DExternalPrototype42: TX3DExternalPrototype;
-  X3DExternalPrototype43: TX3DExternalPrototype;
-  X3DExternalPrototype44: TX3DExternalPrototype;
-  X3DExternalPrototype45: TX3DExternalPrototype;
-  X3DExternalPrototype46: TX3DExternalPrototype;
-  X3DExternalPrototype47: TX3DExternalPrototype;
-  X3DExternalPrototype48: TX3DExternalPrototype;
-  X3DExternalPrototype49: TX3DExternalPrototype;
+  LinkedRootArtDecoPrototypes: TX3DRootNode;
+  ProtoDeclare15: TX3DPrototype;
+  ProtoDeclare16: TX3DPrototype;
+  ProtoDeclare17: TX3DPrototype;
+  ProtoDeclare18: TX3DPrototype;
+  ProtoDeclare19: TX3DPrototype;
+  ProtoDeclare20: TX3DPrototype;
+  ProtoDeclare21: TX3DPrototype;
+  ProtoDeclare22: TX3DPrototype;
+  ProtoDeclare23: TX3DPrototype;
+  ProtoDeclare24: TX3DPrototype;
+  ProtoDeclare25: TX3DPrototype;
+  ProtoDeclare26: TX3DPrototype;
+  ProtoDeclare27: TX3DPrototype;
+  ProtoDeclare28: TX3DPrototype;
+  ProtoDeclare29: TX3DPrototype;
+  ProtoDeclare30: TX3DPrototype;
+  ProtoDeclare31: TX3DPrototype;
+  ProtoDeclare32: TX3DPrototype;
+  ProtoDeclare33: TX3DPrototype;
+  ProtoDeclare34: TX3DPrototype;
+  ProtoDeclare35: TX3DPrototype;
+  ProtoDeclare36: TX3DPrototype;
+  ProtoDeclare37: TX3DPrototype;
+  ProtoDeclare38: TX3DPrototype;
+  ProtoDeclare39: TX3DPrototype;
+  ProtoDeclare40: TX3DPrototype;
+  ProtoDeclare41: TX3DPrototype;
+  ProtoDeclare42: TX3DPrototype;
+  ProtoDeclare43: TX3DPrototype;
+  ProtoDeclare44: TX3DPrototype;
+  ProtoDeclare45: TX3DPrototype;
+  ProtoDeclare46: TX3DPrototype;
+  ProtoDeclare47: TX3DPrototype;
+  ProtoDeclare48: TX3DPrototype;
+  ProtoDeclare49: TX3DPrototype;
   Group50: TGroupNode;
   NavigationInfo51: TNavigationInfoNode;
   Viewpoint52: TViewpointNode;
@@ -70,6 +116,7 @@ var
   Shape68: TShapeNode;
   Appearance69: TAppearanceNode;
   ProtoInstance70: TX3DPrototypeNode;
+  ProtoInstance70Inst: TX3DNode;
   Sphere71: TSphereNode;
   Transform72: TTransformNode;
   Anchor73: TAnchorNode;
@@ -84,6 +131,7 @@ var
   Shape82: TShapeNode;
   Appearance83: TAppearanceNode;
   ProtoInstance84: TX3DPrototypeNode;
+  ProtoInstance84Inst: TX3DNode;
   Transform86: TTransformNode;
   Anchor87: TAnchorNode;
   Shape88: TShapeNode;
@@ -95,6 +143,7 @@ var
   Shape96: TShapeNode;
   Appearance97: TAppearanceNode;
   ProtoInstance98: TX3DPrototypeNode;
+  ProtoInstance98Inst: TX3DNode;
   Transform100: TTransformNode;
   Anchor101: TAnchorNode;
   Shape102: TShapeNode;
@@ -106,6 +155,7 @@ var
   Shape110: TShapeNode;
   Appearance111: TAppearanceNode;
   ProtoInstance112: TX3DPrototypeNode;
+  ProtoInstance112Inst: TX3DNode;
   Transform114: TTransformNode;
   Anchor115: TAnchorNode;
   Shape116: TShapeNode;
@@ -117,6 +167,7 @@ var
   Shape124: TShapeNode;
   Appearance125: TAppearanceNode;
   ProtoInstance126: TX3DPrototypeNode;
+  ProtoInstance126Inst: TX3DNode;
   Transform128: TTransformNode;
   Anchor129: TAnchorNode;
   Shape130: TShapeNode;
@@ -128,6 +179,7 @@ var
   Shape138: TShapeNode;
   Appearance139: TAppearanceNode;
   ProtoInstance140: TX3DPrototypeNode;
+  ProtoInstance140Inst: TX3DNode;
   Transform142: TTransformNode;
   Anchor143: TAnchorNode;
   Shape144: TShapeNode;
@@ -139,6 +191,7 @@ var
   Shape152: TShapeNode;
   Appearance153: TAppearanceNode;
   ProtoInstance154: TX3DPrototypeNode;
+  ProtoInstance154Inst: TX3DNode;
   Transform156: TTransformNode;
   Anchor157: TAnchorNode;
   Shape158: TShapeNode;
@@ -150,6 +203,7 @@ var
   Shape166: TShapeNode;
   Appearance167: TAppearanceNode;
   ProtoInstance168: TX3DPrototypeNode;
+  ProtoInstance168Inst: TX3DNode;
   Transform170: TTransformNode;
   Anchor171: TAnchorNode;
   Shape172: TShapeNode;
@@ -161,6 +215,7 @@ var
   Shape180: TShapeNode;
   Appearance181: TAppearanceNode;
   ProtoInstance182: TX3DPrototypeNode;
+  ProtoInstance182Inst: TX3DNode;
   Transform184: TTransformNode;
   Anchor185: TAnchorNode;
   Shape186: TShapeNode;
@@ -172,6 +227,7 @@ var
   Shape194: TShapeNode;
   Appearance195: TAppearanceNode;
   ProtoInstance196: TX3DPrototypeNode;
+  ProtoInstance196Inst: TX3DNode;
   Transform198: TTransformNode;
   Anchor199: TAnchorNode;
   Shape200: TShapeNode;
@@ -183,6 +239,7 @@ var
   Shape208: TShapeNode;
   Appearance209: TAppearanceNode;
   ProtoInstance210: TX3DPrototypeNode;
+  ProtoInstance210Inst: TX3DNode;
   Transform212: TTransformNode;
   Anchor213: TAnchorNode;
   Shape214: TShapeNode;
@@ -194,6 +251,7 @@ var
   Shape222: TShapeNode;
   Appearance223: TAppearanceNode;
   ProtoInstance224: TX3DPrototypeNode;
+  ProtoInstance224Inst: TX3DNode;
   Transform226: TTransformNode;
   Anchor227: TAnchorNode;
   Shape228: TShapeNode;
@@ -205,6 +263,7 @@ var
   Shape236: TShapeNode;
   Appearance237: TAppearanceNode;
   ProtoInstance238: TX3DPrototypeNode;
+  ProtoInstance238Inst: TX3DNode;
   Transform240: TTransformNode;
   Anchor241: TAnchorNode;
   Shape242: TShapeNode;
@@ -216,6 +275,7 @@ var
   Shape250: TShapeNode;
   Appearance251: TAppearanceNode;
   ProtoInstance252: TX3DPrototypeNode;
+  ProtoInstance252Inst: TX3DNode;
   Transform254: TTransformNode;
   Anchor255: TAnchorNode;
   Shape256: TShapeNode;
@@ -227,6 +287,7 @@ var
   Shape264: TShapeNode;
   Appearance265: TAppearanceNode;
   ProtoInstance266: TX3DPrototypeNode;
+  ProtoInstance266Inst: TX3DNode;
   Transform268: TTransformNode;
   Anchor269: TAnchorNode;
   Shape270: TShapeNode;
@@ -238,6 +299,7 @@ var
   Shape278: TShapeNode;
   Appearance279: TAppearanceNode;
   ProtoInstance280: TX3DPrototypeNode;
+  ProtoInstance280Inst: TX3DNode;
   Transform282: TTransformNode;
   Anchor283: TAnchorNode;
   Shape284: TShapeNode;
@@ -249,6 +311,7 @@ var
   Shape292: TShapeNode;
   Appearance293: TAppearanceNode;
   ProtoInstance294: TX3DPrototypeNode;
+  ProtoInstance294Inst: TX3DNode;
   Transform296: TTransformNode;
   Anchor297: TAnchorNode;
   Shape298: TShapeNode;
@@ -260,6 +323,7 @@ var
   Shape306: TShapeNode;
   Appearance307: TAppearanceNode;
   ProtoInstance308: TX3DPrototypeNode;
+  ProtoInstance308Inst: TX3DNode;
   Transform310: TTransformNode;
   Anchor311: TAnchorNode;
   Shape312: TShapeNode;
@@ -271,6 +335,7 @@ var
   Shape320: TShapeNode;
   Appearance321: TAppearanceNode;
   ProtoInstance322: TX3DPrototypeNode;
+  ProtoInstance322Inst: TX3DNode;
   Transform324: TTransformNode;
   Anchor325: TAnchorNode;
   Shape326: TShapeNode;
@@ -282,6 +347,7 @@ var
   Shape334: TShapeNode;
   Appearance335: TAppearanceNode;
   ProtoInstance336: TX3DPrototypeNode;
+  ProtoInstance336Inst: TX3DNode;
   Transform338: TTransformNode;
   Anchor339: TAnchorNode;
   Shape340: TShapeNode;
@@ -293,6 +359,7 @@ var
   Shape348: TShapeNode;
   Appearance349: TAppearanceNode;
   ProtoInstance350: TX3DPrototypeNode;
+  ProtoInstance350Inst: TX3DNode;
   Transform352: TTransformNode;
   Anchor353: TAnchorNode;
   Shape354: TShapeNode;
@@ -304,6 +371,7 @@ var
   Shape362: TShapeNode;
   Appearance363: TAppearanceNode;
   ProtoInstance364: TX3DPrototypeNode;
+  ProtoInstance364Inst: TX3DNode;
   Transform366: TTransformNode;
   Anchor367: TAnchorNode;
   Shape368: TShapeNode;
@@ -315,6 +383,7 @@ var
   Shape376: TShapeNode;
   Appearance377: TAppearanceNode;
   ProtoInstance378: TX3DPrototypeNode;
+  ProtoInstance378Inst: TX3DNode;
   Transform380: TTransformNode;
   Anchor381: TAnchorNode;
   Shape382: TShapeNode;
@@ -326,6 +395,7 @@ var
   Shape390: TShapeNode;
   Appearance391: TAppearanceNode;
   ProtoInstance392: TX3DPrototypeNode;
+  ProtoInstance392Inst: TX3DNode;
   Transform394: TTransformNode;
   Anchor395: TAnchorNode;
   Shape396: TShapeNode;
@@ -337,6 +407,7 @@ var
   Shape404: TShapeNode;
   Appearance405: TAppearanceNode;
   ProtoInstance406: TX3DPrototypeNode;
+  ProtoInstance406Inst: TX3DNode;
   Transform408: TTransformNode;
   Anchor409: TAnchorNode;
   Shape410: TShapeNode;
@@ -348,6 +419,7 @@ var
   Shape418: TShapeNode;
   Appearance419: TAppearanceNode;
   ProtoInstance420: TX3DPrototypeNode;
+  ProtoInstance420Inst: TX3DNode;
   Transform422: TTransformNode;
   Anchor423: TAnchorNode;
   Shape424: TShapeNode;
@@ -359,6 +431,7 @@ var
   Shape432: TShapeNode;
   Appearance433: TAppearanceNode;
   ProtoInstance434: TX3DPrototypeNode;
+  ProtoInstance434Inst: TX3DNode;
   Transform436: TTransformNode;
   Anchor437: TAnchorNode;
   Shape438: TShapeNode;
@@ -370,6 +443,7 @@ var
   Shape446: TShapeNode;
   Appearance447: TAppearanceNode;
   ProtoInstance448: TX3DPrototypeNode;
+  ProtoInstance448Inst: TX3DNode;
   Transform450: TTransformNode;
   Anchor451: TAnchorNode;
   Shape452: TShapeNode;
@@ -381,6 +455,7 @@ var
   Shape460: TShapeNode;
   Appearance461: TAppearanceNode;
   ProtoInstance462: TX3DPrototypeNode;
+  ProtoInstance462Inst: TX3DNode;
   Transform464: TTransformNode;
   Anchor465: TAnchorNode;
   Shape466: TShapeNode;
@@ -392,6 +467,7 @@ var
   Shape474: TShapeNode;
   Appearance475: TAppearanceNode;
   ProtoInstance476: TX3DPrototypeNode;
+  ProtoInstance476Inst: TX3DNode;
   Transform478: TTransformNode;
   Anchor479: TAnchorNode;
   Shape480: TShapeNode;
@@ -403,6 +479,7 @@ var
   Shape488: TShapeNode;
   Appearance489: TAppearanceNode;
   ProtoInstance490: TX3DPrototypeNode;
+  ProtoInstance490Inst: TX3DNode;
   Transform492: TTransformNode;
   Anchor493: TAnchorNode;
   Shape494: TShapeNode;
@@ -414,6 +491,7 @@ var
   Shape502: TShapeNode;
   Appearance503: TAppearanceNode;
   ProtoInstance504: TX3DPrototypeNode;
+  ProtoInstance504Inst: TX3DNode;
   Transform506: TTransformNode;
   Anchor507: TAnchorNode;
   Shape508: TShapeNode;
@@ -425,6 +503,7 @@ var
   Shape516: TShapeNode;
   Appearance517: TAppearanceNode;
   ProtoInstance518: TX3DPrototypeNode;
+  ProtoInstance518Inst: TX3DNode;
   Transform520: TTransformNode;
   Anchor521: TAnchorNode;
   Shape522: TShapeNode;
@@ -436,6 +515,7 @@ var
   Shape530: TShapeNode;
   Appearance531: TAppearanceNode;
   ProtoInstance532: TX3DPrototypeNode;
+  ProtoInstance532Inst: TX3DNode;
   Transform534: TTransformNode;
   Anchor535: TAnchorNode;
   Shape536: TShapeNode;
@@ -447,6 +527,7 @@ var
   Shape544: TShapeNode;
   Appearance545: TAppearanceNode;
   ProtoInstance546: TX3DPrototypeNode;
+  ProtoInstance546Inst: TX3DNode;
   Transform548: TTransformNode;
   Anchor549: TAnchorNode;
   Shape550: TShapeNode;
@@ -474,163 +555,86 @@ Group13 := TGroupNode.Create;
 WorldInfo14 := TWorldInfoNode.Create;
 WorldInfo14.Title := 'ArtDecoExamples.x3d';
 Group13.FdChildren.Add(WorldInfo14);
-X3DExternalPrototype15 := TX3DExternalPrototype.Create;
-X3DExternalPrototype15.X3DName := 'ArtDeco00';
-X3DExternalPrototype15.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco00', '../data/ArtDecoPrototypes.json#ArtDeco00', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco00', 'ArtDecoPrototypes.wrl#ArtDeco00', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco00']);
-X3D0.AddPrototype(X3DExternalPrototype15);
-X3DExternalPrototype16 := TX3DExternalPrototype.Create;
-X3DExternalPrototype16.X3DName := 'ArtDeco01';
-X3DExternalPrototype16.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco01', '../data/ArtDecoPrototypes.json#ArtDeco01', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco01', 'ArtDecoPrototypes.wrl#ArtDeco01', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco01']);
-X3D0.AddPrototype(X3DExternalPrototype16);
-X3DExternalPrototype17 := TX3DExternalPrototype.Create;
-X3DExternalPrototype17.X3DName := 'ArtDeco02';
-X3DExternalPrototype17.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco02', '../data/ArtDecoPrototypes.json#ArtDeco02', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco02', 'ArtDecoPrototypes.wrl#ArtDeco02', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco02']);
-X3D0.AddPrototype(X3DExternalPrototype17);
-X3DExternalPrototype18 := TX3DExternalPrototype.Create;
-X3DExternalPrototype18.X3DName := 'ArtDeco03';
-X3DExternalPrototype18.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco03', '../data/ArtDecoPrototypes.json#ArtDeco03', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco03', 'ArtDecoPrototypes.wrl#ArtDeco03', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco03']);
-X3D0.AddPrototype(X3DExternalPrototype18);
-X3DExternalPrototype19 := TX3DExternalPrototype.Create;
-X3DExternalPrototype19.X3DName := 'ArtDeco04';
-X3DExternalPrototype19.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco04', '../data/ArtDecoPrototypes.json#ArtDeco04', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco04', 'ArtDecoPrototypes.wrl#ArtDeco04', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco04']);
-X3D0.AddPrototype(X3DExternalPrototype19);
-X3DExternalPrototype20 := TX3DExternalPrototype.Create;
+LinkedRootArtDecoPrototypes := CreateArtDecoPrototypes;
+ProtoDeclare15 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco00');
+X3D0.AddPrototype(ProtoDeclare15);
+ProtoDeclare16 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco01');
+X3D0.AddPrototype(ProtoDeclare16);
+ProtoDeclare17 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco02');
+X3D0.AddPrototype(ProtoDeclare17);
+ProtoDeclare18 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco03');
+X3D0.AddPrototype(ProtoDeclare18);
+ProtoDeclare19 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco04');
+X3D0.AddPrototype(ProtoDeclare19);
+ProtoDeclare20 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco05');
+X3D0.AddPrototype(ProtoDeclare20);
+ProtoDeclare21 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco06');
+X3D0.AddPrototype(ProtoDeclare21);
+ProtoDeclare22 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco07');
+X3D0.AddPrototype(ProtoDeclare22);
+ProtoDeclare23 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco08');
+X3D0.AddPrototype(ProtoDeclare23);
+ProtoDeclare24 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco09');
+X3D0.AddPrototype(ProtoDeclare24);
 end;
 
 procedure InitArtDecoExamplesPart1;
 begin
-X3DExternalPrototype20.X3DName := 'ArtDeco05';
-X3DExternalPrototype20.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco05', '../data/ArtDecoPrototypes.json#ArtDeco05', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco05', 'ArtDecoPrototypes.wrl#ArtDeco05', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco05']);
-X3D0.AddPrototype(X3DExternalPrototype20);
-X3DExternalPrototype21 := TX3DExternalPrototype.Create;
-X3DExternalPrototype21.X3DName := 'ArtDeco06';
-X3DExternalPrototype21.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco06', '../data/ArtDecoPrototypes.json#ArtDeco06', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco06', 'ArtDecoPrototypes.wrl#ArtDeco06', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco06']);
-X3D0.AddPrototype(X3DExternalPrototype21);
-X3DExternalPrototype22 := TX3DExternalPrototype.Create;
-X3DExternalPrototype22.X3DName := 'ArtDeco07';
-X3DExternalPrototype22.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco07', '../data/ArtDecoPrototypes.json#ArtDeco07', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco07', 'ArtDecoPrototypes.wrl#ArtDeco07', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco07']);
-X3D0.AddPrototype(X3DExternalPrototype22);
-X3DExternalPrototype23 := TX3DExternalPrototype.Create;
-X3DExternalPrototype23.X3DName := 'ArtDeco08';
-X3DExternalPrototype23.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco08', '../data/ArtDecoPrototypes.json#ArtDeco08', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco08', 'ArtDecoPrototypes.wrl#ArtDeco08', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco08']);
-X3D0.AddPrototype(X3DExternalPrototype23);
-X3DExternalPrototype24 := TX3DExternalPrototype.Create;
-X3DExternalPrototype24.X3DName := 'ArtDeco09';
-X3DExternalPrototype24.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco09', '../data/ArtDecoPrototypes.json#ArtDeco09', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco09', 'ArtDecoPrototypes.wrl#ArtDeco09', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco09']);
-X3D0.AddPrototype(X3DExternalPrototype24);
-X3DExternalPrototype25 := TX3DExternalPrototype.Create;
-X3DExternalPrototype25.X3DName := 'ArtDeco10';
-X3DExternalPrototype25.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco10', '../data/ArtDecoPrototypes.json#ArtDeco10', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco10', 'ArtDecoPrototypes.wrl#ArtDeco10', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco10']);
-X3D0.AddPrototype(X3DExternalPrototype25);
-X3DExternalPrototype26 := TX3DExternalPrototype.Create;
-X3DExternalPrototype26.X3DName := 'ArtDeco11';
-X3DExternalPrototype26.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco11', '../data/ArtDecoPrototypes.json#ArtDeco11', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco11', 'ArtDecoPrototypes.wrl#ArtDeco11', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco11']);
-X3D0.AddPrototype(X3DExternalPrototype26);
-X3DExternalPrototype27 := TX3DExternalPrototype.Create;
-X3DExternalPrototype27.X3DName := 'ArtDeco12';
-X3DExternalPrototype27.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco12', '../data/ArtDecoPrototypes.json#ArtDeco12', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco12', 'ArtDecoPrototypes.wrl#ArtDeco12', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco12']);
-X3D0.AddPrototype(X3DExternalPrototype27);
-X3DExternalPrototype28 := TX3DExternalPrototype.Create;
-X3DExternalPrototype28.X3DName := 'ArtDeco13';
-X3DExternalPrototype28.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco13', '../data/ArtDecoPrototypes.json#ArtDeco13', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco13', 'ArtDecoPrototypes.wrl#ArtDeco13', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco13']);
-X3D0.AddPrototype(X3DExternalPrototype28);
-X3DExternalPrototype29 := TX3DExternalPrototype.Create;
-X3DExternalPrototype29.X3DName := 'ArtDeco14';
-X3DExternalPrototype29.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco14', '../data/ArtDecoPrototypes.json#ArtDeco14', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco14', 'ArtDecoPrototypes.wrl#ArtDeco14', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco14']);
-X3D0.AddPrototype(X3DExternalPrototype29);
-X3DExternalPrototype30 := TX3DExternalPrototype.Create;
+ProtoDeclare25 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco10');
+X3D0.AddPrototype(ProtoDeclare25);
+ProtoDeclare26 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco11');
+X3D0.AddPrototype(ProtoDeclare26);
+ProtoDeclare27 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco12');
+X3D0.AddPrototype(ProtoDeclare27);
+ProtoDeclare28 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco13');
+X3D0.AddPrototype(ProtoDeclare28);
+ProtoDeclare29 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco14');
+X3D0.AddPrototype(ProtoDeclare29);
+ProtoDeclare30 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco15');
+X3D0.AddPrototype(ProtoDeclare30);
+ProtoDeclare31 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco16');
+X3D0.AddPrototype(ProtoDeclare31);
+ProtoDeclare32 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco17');
+X3D0.AddPrototype(ProtoDeclare32);
+ProtoDeclare33 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco18');
+X3D0.AddPrototype(ProtoDeclare33);
+ProtoDeclare34 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco19');
+X3D0.AddPrototype(ProtoDeclare34);
+ProtoDeclare35 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco20');
+X3D0.AddPrototype(ProtoDeclare35);
+ProtoDeclare36 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco21');
+X3D0.AddPrototype(ProtoDeclare36);
+ProtoDeclare37 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco22');
+X3D0.AddPrototype(ProtoDeclare37);
+ProtoDeclare38 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco23');
+X3D0.AddPrototype(ProtoDeclare38);
+ProtoDeclare39 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco24');
+X3D0.AddPrototype(ProtoDeclare39);
+ProtoDeclare40 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco25');
+X3D0.AddPrototype(ProtoDeclare40);
+ProtoDeclare41 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco26');
+X3D0.AddPrototype(ProtoDeclare41);
+ProtoDeclare42 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco27');
+X3D0.AddPrototype(ProtoDeclare42);
+ProtoDeclare43 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco28');
+X3D0.AddPrototype(ProtoDeclare43);
+ProtoDeclare44 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco29');
+X3D0.AddPrototype(ProtoDeclare44);
 end;
 
 procedure InitArtDecoExamplesPart2;
 begin
-X3DExternalPrototype30.X3DName := 'ArtDeco15';
-X3DExternalPrototype30.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco15', '../data/ArtDecoPrototypes.json#ArtDeco15', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco15', 'ArtDecoPrototypes.wrl#ArtDeco15', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco15']);
-X3D0.AddPrototype(X3DExternalPrototype30);
-X3DExternalPrototype31 := TX3DExternalPrototype.Create;
-X3DExternalPrototype31.X3DName := 'ArtDeco16';
-X3DExternalPrototype31.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco16', '../data/ArtDecoPrototypes.json#ArtDeco16', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco16', 'ArtDecoPrototypes.wrl#ArtDeco16', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco16']);
-X3D0.AddPrototype(X3DExternalPrototype31);
-X3DExternalPrototype32 := TX3DExternalPrototype.Create;
-X3DExternalPrototype32.X3DName := 'ArtDeco17';
-X3DExternalPrototype32.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco17', '../data/ArtDecoPrototypes.json#ArtDeco17', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco17', 'ArtDecoPrototypes.wrl#ArtDeco17', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco17']);
-X3D0.AddPrototype(X3DExternalPrototype32);
-X3DExternalPrototype33 := TX3DExternalPrototype.Create;
-X3DExternalPrototype33.X3DName := 'ArtDeco18';
-X3DExternalPrototype33.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco18', '../data/ArtDecoPrototypes.json#ArtDeco18', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco18', 'ArtDecoPrototypes.wrl#ArtDeco18', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco18']);
-X3D0.AddPrototype(X3DExternalPrototype33);
-X3DExternalPrototype34 := TX3DExternalPrototype.Create;
-X3DExternalPrototype34.X3DName := 'ArtDeco19';
-X3DExternalPrototype34.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco19', '../data/ArtDecoPrototypes.json#ArtDeco19', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco19', 'ArtDecoPrototypes.wrl#ArtDeco19', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco19']);
-X3D0.AddPrototype(X3DExternalPrototype34);
-X3DExternalPrototype35 := TX3DExternalPrototype.Create;
-X3DExternalPrototype35.X3DName := 'ArtDeco20';
-X3DExternalPrototype35.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco20', '../data/ArtDecoPrototypes.json#ArtDeco20', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco20', 'ArtDecoPrototypes.wrl#ArtDeco20', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco20']);
-X3D0.AddPrototype(X3DExternalPrototype35);
-X3DExternalPrototype36 := TX3DExternalPrototype.Create;
-X3DExternalPrototype36.X3DName := 'ArtDeco21';
-X3DExternalPrototype36.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco21', '../data/ArtDecoPrototypes.json#ArtDeco21', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco21', 'ArtDecoPrototypes.wrl#ArtDeco21', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco21']);
-X3D0.AddPrototype(X3DExternalPrototype36);
-X3DExternalPrototype37 := TX3DExternalPrototype.Create;
-X3DExternalPrototype37.X3DName := 'ArtDeco22';
-X3DExternalPrototype37.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco22', '../data/ArtDecoPrototypes.json#ArtDeco22', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco22', 'ArtDecoPrototypes.wrl#ArtDeco22', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco22']);
-X3D0.AddPrototype(X3DExternalPrototype37);
-X3DExternalPrototype38 := TX3DExternalPrototype.Create;
-X3DExternalPrototype38.X3DName := 'ArtDeco23';
-X3DExternalPrototype38.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco23', '../data/ArtDecoPrototypes.json#ArtDeco23', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco23', 'ArtDecoPrototypes.wrl#ArtDeco23', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco23']);
-X3D0.AddPrototype(X3DExternalPrototype38);
-X3DExternalPrototype39 := TX3DExternalPrototype.Create;
-X3DExternalPrototype39.X3DName := 'ArtDeco24';
-X3DExternalPrototype39.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco24', '../data/ArtDecoPrototypes.json#ArtDeco24', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco24', 'ArtDecoPrototypes.wrl#ArtDeco24', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco24']);
-X3D0.AddPrototype(X3DExternalPrototype39);
-X3DExternalPrototype40 := TX3DExternalPrototype.Create;
-end;
-
-procedure InitArtDecoExamplesPart3;
-begin
-X3DExternalPrototype40.X3DName := 'ArtDeco25';
-X3DExternalPrototype40.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco25', '../data/ArtDecoPrototypes.json#ArtDeco25', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco25', 'ArtDecoPrototypes.wrl#ArtDeco25', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco25']);
-X3D0.AddPrototype(X3DExternalPrototype40);
-X3DExternalPrototype41 := TX3DExternalPrototype.Create;
-X3DExternalPrototype41.X3DName := 'ArtDeco26';
-X3DExternalPrototype41.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco26', '../data/ArtDecoPrototypes.json#ArtDeco26', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco26', 'ArtDecoPrototypes.wrl#ArtDeco26', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco26']);
-X3D0.AddPrototype(X3DExternalPrototype41);
-X3DExternalPrototype42 := TX3DExternalPrototype.Create;
-X3DExternalPrototype42.X3DName := 'ArtDeco27';
-X3DExternalPrototype42.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco27', '../data/ArtDecoPrototypes.json#ArtDeco27', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco27', 'ArtDecoPrototypes.wrl#ArtDeco27', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco27']);
-X3D0.AddPrototype(X3DExternalPrototype42);
-X3DExternalPrototype43 := TX3DExternalPrototype.Create;
-X3DExternalPrototype43.X3DName := 'ArtDeco28';
-X3DExternalPrototype43.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco28', '../data/ArtDecoPrototypes.json#ArtDeco28', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco28', 'ArtDecoPrototypes.wrl#ArtDeco28', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco28']);
-X3D0.AddPrototype(X3DExternalPrototype43);
-X3DExternalPrototype44 := TX3DExternalPrototype.Create;
-X3DExternalPrototype44.X3DName := 'ArtDeco29';
-X3DExternalPrototype44.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco29', '../data/ArtDecoPrototypes.json#ArtDeco29', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco29', 'ArtDecoPrototypes.wrl#ArtDeco29', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco29']);
-X3D0.AddPrototype(X3DExternalPrototype44);
-X3DExternalPrototype45 := TX3DExternalPrototype.Create;
-X3DExternalPrototype45.X3DName := 'ArtDeco30';
-X3DExternalPrototype45.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco30', '../data/ArtDecoPrototypes.json#ArtDeco30', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco30', 'ArtDecoPrototypes.wrl#ArtDeco30', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco30']);
-X3D0.AddPrototype(X3DExternalPrototype45);
-X3DExternalPrototype46 := TX3DExternalPrototype.Create;
-X3DExternalPrototype46.X3DName := 'ArtDeco31';
-X3DExternalPrototype46.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco31', '../data/ArtDecoPrototypes.json#ArtDeco31', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco31', 'ArtDecoPrototypes.wrl#ArtDeco31', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco31']);
-X3D0.AddPrototype(X3DExternalPrototype46);
-X3DExternalPrototype47 := TX3DExternalPrototype.Create;
-X3DExternalPrototype47.X3DName := 'ArtDeco32';
-X3DExternalPrototype47.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco32', '../data/ArtDecoPrototypes.json#ArtDeco32', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco32', 'ArtDecoPrototypes.wrl#ArtDeco32', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco32']);
-X3D0.AddPrototype(X3DExternalPrototype47);
-X3DExternalPrototype48 := TX3DExternalPrototype.Create;
-X3DExternalPrototype48.X3DName := 'ArtDeco33';
-X3DExternalPrototype48.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco33', '../data/ArtDecoPrototypes.json#ArtDeco33', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco33', 'ArtDecoPrototypes.wrl#ArtDeco33', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco33']);
-X3D0.AddPrototype(X3DExternalPrototype48);
-X3DExternalPrototype49 := TX3DExternalPrototype.Create;
-X3DExternalPrototype49.X3DName := 'ArtDeco34';
-X3DExternalPrototype49.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco34', '../data/ArtDecoPrototypes.json#ArtDeco34', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco34', 'ArtDecoPrototypes.wrl#ArtDeco34', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco34']);
-X3D0.AddPrototype(X3DExternalPrototype49);
+ProtoDeclare45 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco30');
+X3D0.AddPrototype(ProtoDeclare45);
+ProtoDeclare46 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco31');
+X3D0.AddPrototype(ProtoDeclare46);
+ProtoDeclare47 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco32');
+X3D0.AddPrototype(ProtoDeclare47);
+ProtoDeclare48 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco33');
+X3D0.AddPrototype(ProtoDeclare48);
+ProtoDeclare49 := CopyLinkedPrototype(LinkedRootArtDecoPrototypes, 'ArtDeco34');
+X3D0.AddPrototype(ProtoDeclare49);
 Group50 := TGroupNode.Create;
-end;
-
-procedure InitArtDecoExamplesPart4;
-begin
 NavigationInfo51 := TNavigationInfoNode.Create;
 NavigationInfo51.Headlight := False;
 Group50.FdChildren.Add(NavigationInfo51);
@@ -660,6 +664,10 @@ Group50.FdChildren.Add(Viewpoint55);
 Transform56 := TTransformNode.Create;
 Transform56.X3DName := 'Close_travel';
 PositionInterpolator57 := TPositionInterpolatorNode.Create;
+end;
+
+procedure InitArtDecoExamplesPart3;
+begin
 PositionInterpolator57.X3DName := 'Close_Mover';
 PositionInterpolator57.SetKey([0, 0.25, 0.5, 0.75, 1]);
 PositionInterpolator57.SetKeyValue([Vector3(0, 2.5, 0), Vector3(0, 0, 0), Vector3(0, -2.5, 0), Vector3(0, 0, 0), Vector3(0, 2.5, 0)]);
@@ -671,10 +679,6 @@ TimeSensor58.Loop := True;
 Transform56.FdChildren.Add(TimeSensor58);
 Viewpoint59 := TViewpointNode.Create;
 Viewpoint59.X3DName := 'Close';
-end;
-
-procedure InitArtDecoExamplesPart5;
-begin
 Viewpoint59.Description := 'Close Front';
 Viewpoint59.Position := Vector3(0, 0, 6);
 Transform56.FdChildren.Add(Viewpoint59);
@@ -704,21 +708,22 @@ Group50.FdChildren.Add(Viewpoint65);
 Transform66 := TTransformNode.Create;
 Transform66.Translation := Vector3(-3.75, 3.75, 0);
 Anchor67 := TAnchorNode.Create;
+end;
+
+procedure InitArtDecoExamplesPart4;
+begin
 Anchor67.Description := 'ArtDeco00 view';
 Anchor67.SetUrl(['#View00']);
 Shape68 := TShapeNode.Create;
 Appearance69 := TAppearanceNode.Create;
-ProtoInstance70 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype15);
-Appearance69.FdMaterial.Value := ProtoInstance70.Instantiate;
+ProtoInstance70 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
+ProtoInstance70Inst := ProtoInstance70.Instantiate;
+Appearance69.FdMaterial.Value := ProtoInstance70Inst;
 Shape68.Appearance := Appearance69;
 Sphere71 := TSphereNode.Create;
 Sphere71.X3DName := 'Ball';
 Sphere71.Radius := 0.5;
 Shape68.Geometry := Sphere71;
-end;
-
-procedure InitArtDecoExamplesPart6;
-begin
 Anchor67.FdChildren.Add(Shape68);
 Transform66.FdChildren.Add(Anchor67);
 Transform72 := TTransformNode.Create;
@@ -747,6 +752,10 @@ Text77.FontStyle := FontStyle78;
 Shape74.Geometry := Text77;
 Anchor73.FdChildren.Add(Shape74);
 Transform72.FdChildren.Add(Anchor73);
+end;
+
+procedure InitArtDecoExamplesPart5;
+begin
 Transform66.FdChildren.Add(Transform72);
 Group50.FdChildren.Add(Transform66);
 Viewpoint79 := TViewpointNode.Create;
@@ -759,14 +768,11 @@ Transform80.Translation := Vector3(-2.25, 3.75, 0);
 Anchor81 := TAnchorNode.Create;
 Anchor81.Description := 'ArtDeco01 view';
 Anchor81.SetUrl(['#View01']);
-end;
-
-procedure InitArtDecoExamplesPart7;
-begin
 Shape82 := TShapeNode.Create;
 Appearance83 := TAppearanceNode.Create;
-ProtoInstance84 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype16);
-Appearance83.FdMaterial.Value := ProtoInstance84.Instantiate;
+ProtoInstance84 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare16);
+ProtoInstance84Inst := ProtoInstance84.Instantiate;
+Appearance83.FdMaterial.Value := ProtoInstance84Inst;
 Shape82.Appearance := Appearance83;
 Shape82.Geometry := Sphere71;
 Anchor81.FdChildren.Add(Shape82);
@@ -790,6 +796,10 @@ Transform86.FdChildren.Add(Anchor87);
 Transform80.FdChildren.Add(Transform86);
 Group50.FdChildren.Add(Transform80);
 Viewpoint93 := TViewpointNode.Create;
+end;
+
+procedure InitArtDecoExamplesPart6;
+begin
 Viewpoint93.X3DName := 'View02';
 Viewpoint93.Description := 'ArtDeco02';
 Viewpoint93.Position := Vector3(-0.75, 3.75, 3);
@@ -801,12 +811,9 @@ Anchor95.Description := 'ArtDeco02 view';
 Anchor95.SetUrl(['#View02']);
 Shape96 := TShapeNode.Create;
 Appearance97 := TAppearanceNode.Create;
-ProtoInstance98 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype17);
-Appearance97.FdMaterial.Value := ProtoInstance98.Instantiate;
-end;
-
-procedure InitArtDecoExamplesPart8;
-begin
+ProtoInstance98 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare17);
+ProtoInstance98Inst := ProtoInstance98.Instantiate;
+Appearance97.FdMaterial.Value := ProtoInstance98Inst;
 Shape96.Appearance := Appearance97;
 Shape96.Geometry := Sphere71;
 Anchor95.FdChildren.Add(Shape96);
@@ -833,6 +840,10 @@ Viewpoint107 := TViewpointNode.Create;
 Viewpoint107.X3DName := 'View03';
 Viewpoint107.Description := 'ArtDeco03';
 Viewpoint107.Position := Vector3(0.75, 3.75, 3);
+end;
+
+procedure InitArtDecoExamplesPart7;
+begin
 Group50.FdChildren.Add(Viewpoint107);
 Transform108 := TTransformNode.Create;
 Transform108.Translation := Vector3(0.75, 3.75, 0);
@@ -841,16 +852,13 @@ Anchor109.Description := 'ArtDeco03 view';
 Anchor109.SetUrl(['#View03']);
 Shape110 := TShapeNode.Create;
 Appearance111 := TAppearanceNode.Create;
-ProtoInstance112 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype18);
-Appearance111.FdMaterial.Value := ProtoInstance112.Instantiate;
+ProtoInstance112 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare18);
+ProtoInstance112Inst := ProtoInstance112.Instantiate;
+Appearance111.FdMaterial.Value := ProtoInstance112Inst;
 Shape110.Appearance := Appearance111;
 Shape110.Geometry := Sphere71;
 Anchor109.FdChildren.Add(Shape110);
 Transform108.FdChildren.Add(Anchor109);
-end;
-
-procedure InitArtDecoExamplesPart9;
-begin
 Transform114 := TTransformNode.Create;
 Transform114.Translation := Vector3(0, 0.3, 0.5);
 Anchor115 := TAnchorNode.Create;
@@ -876,13 +884,18 @@ Viewpoint121.Position := Vector3(2.25, 3.75, 3);
 Group50.FdChildren.Add(Viewpoint121);
 Transform122 := TTransformNode.Create;
 Transform122.Translation := Vector3(2.25, 3.75, 0);
+end;
+
+procedure InitArtDecoExamplesPart8;
+begin
 Anchor123 := TAnchorNode.Create;
 Anchor123.Description := 'ArtDeco04 view';
 Anchor123.SetUrl(['#View04']);
 Shape124 := TShapeNode.Create;
 Appearance125 := TAppearanceNode.Create;
-ProtoInstance126 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype19);
-Appearance125.FdMaterial.Value := ProtoInstance126.Instantiate;
+ProtoInstance126 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare19);
+ProtoInstance126Inst := ProtoInstance126.Instantiate;
+Appearance125.FdMaterial.Value := ProtoInstance126Inst;
 Shape124.Appearance := Appearance125;
 Shape124.Geometry := Sphere71;
 Anchor123.FdChildren.Add(Shape124);
@@ -891,10 +904,6 @@ Transform128 := TTransformNode.Create;
 Transform128.Translation := Vector3(0, 0.3, 0.5);
 Anchor129 := TAnchorNode.Create;
 Anchor129.Description := 'ArtDeco04 view source documentation';
-end;
-
-procedure InitArtDecoExamplesPart10;
-begin
 Anchor129.SetParameter(['target=_source']);
 Anchor129.SetUrl(['../html/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco04', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco04']);
 Shape130 := TShapeNode.Create;
@@ -919,10 +928,15 @@ Transform136.Translation := Vector3(3.75, 3.75, 0);
 Anchor137 := TAnchorNode.Create;
 Anchor137.Description := 'ArtDeco05 view';
 Anchor137.SetUrl(['#View05']);
+end;
+
+procedure InitArtDecoExamplesPart9;
+begin
 Shape138 := TShapeNode.Create;
 Appearance139 := TAppearanceNode.Create;
-ProtoInstance140 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype20);
-Appearance139.FdMaterial.Value := ProtoInstance140.Instantiate;
+ProtoInstance140 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare20);
+ProtoInstance140Inst := ProtoInstance140.Instantiate;
+Appearance139.FdMaterial.Value := ProtoInstance140Inst;
 Shape138.Appearance := Appearance139;
 Shape138.Geometry := Sphere71;
 Anchor137.FdChildren.Add(Shape138);
@@ -935,10 +949,6 @@ Anchor143.SetParameter(['target=_source']);
 Anchor143.SetUrl(['../html/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco05', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco05']);
 Shape144 := TShapeNode.Create;
 Appearance145 := TAppearanceNode.Create;
-end;
-
-procedure InitArtDecoExamplesPart11;
-begin
 Appearance145.Material := Material76;
 Shape144.Appearance := Appearance145;
 Text147 := TTextNode.Create;
@@ -961,8 +971,13 @@ Anchor151.Description := 'ArtDeco06 view';
 Anchor151.SetUrl(['#View06']);
 Shape152 := TShapeNode.Create;
 Appearance153 := TAppearanceNode.Create;
-ProtoInstance154 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype21);
-Appearance153.FdMaterial.Value := ProtoInstance154.Instantiate;
+ProtoInstance154 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare21);
+end;
+
+procedure InitArtDecoExamplesPart10;
+begin
+ProtoInstance154Inst := ProtoInstance154.Instantiate;
+Appearance153.FdMaterial.Value := ProtoInstance154Inst;
 Shape152.Appearance := Appearance153;
 Shape152.Geometry := Sphere71;
 Anchor151.FdChildren.Add(Shape152);
@@ -979,10 +994,6 @@ Appearance159.Material := Material76;
 Shape158.Appearance := Appearance159;
 Text161 := TTextNode.Create;
 Text161.SetText(['ArtDeco06']);
-end;
-
-procedure InitArtDecoExamplesPart12;
-begin
 Text161.FontStyle := FontStyle78;
 Shape158.Geometry := Text161;
 Anchor157.FdChildren.Add(Shape158);
@@ -1001,9 +1012,14 @@ Anchor165.Description := 'ArtDeco07 view';
 Anchor165.SetUrl(['#View07']);
 Shape166 := TShapeNode.Create;
 Appearance167 := TAppearanceNode.Create;
-ProtoInstance168 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype22);
-Appearance167.FdMaterial.Value := ProtoInstance168.Instantiate;
+ProtoInstance168 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare22);
+ProtoInstance168Inst := ProtoInstance168.Instantiate;
+Appearance167.FdMaterial.Value := ProtoInstance168Inst;
 Shape166.Appearance := Appearance167;
+end;
+
+procedure InitArtDecoExamplesPart11;
+begin
 Shape166.Geometry := Sphere71;
 Anchor165.FdChildren.Add(Shape166);
 Transform164.FdChildren.Add(Anchor165);
@@ -1023,10 +1039,6 @@ Text175.FontStyle := FontStyle78;
 Shape172.Geometry := Text175;
 Anchor171.FdChildren.Add(Shape172);
 Transform170.FdChildren.Add(Anchor171);
-end;
-
-procedure InitArtDecoExamplesPart13;
-begin
 Transform164.FdChildren.Add(Transform170);
 Group50.FdChildren.Add(Transform164);
 Viewpoint177 := TViewpointNode.Create;
@@ -1041,12 +1053,17 @@ Anchor179.Description := 'ArtDeco08 view';
 Anchor179.SetUrl(['#View08']);
 Shape180 := TShapeNode.Create;
 Appearance181 := TAppearanceNode.Create;
-ProtoInstance182 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype23);
-Appearance181.FdMaterial.Value := ProtoInstance182.Instantiate;
+ProtoInstance182 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare23);
+ProtoInstance182Inst := ProtoInstance182.Instantiate;
+Appearance181.FdMaterial.Value := ProtoInstance182Inst;
 Shape180.Appearance := Appearance181;
 Shape180.Geometry := Sphere71;
 Anchor179.FdChildren.Add(Shape180);
 Transform178.FdChildren.Add(Anchor179);
+end;
+
+procedure InitArtDecoExamplesPart12;
+begin
 Transform184 := TTransformNode.Create;
 Transform184.Translation := Vector3(0, 0.3, 0.5);
 Anchor185 := TAnchorNode.Create;
@@ -1067,10 +1084,6 @@ Transform178.FdChildren.Add(Transform184);
 Group50.FdChildren.Add(Transform178);
 Viewpoint191 := TViewpointNode.Create;
 Viewpoint191.X3DName := 'View09';
-end;
-
-procedure InitArtDecoExamplesPart14;
-begin
 Viewpoint191.Description := 'ArtDeco09';
 Viewpoint191.Position := Vector3(0.75, 2.25, 3);
 Group50.FdChildren.Add(Viewpoint191);
@@ -1081,8 +1094,9 @@ Anchor193.Description := 'ArtDeco09 view';
 Anchor193.SetUrl(['#View09']);
 Shape194 := TShapeNode.Create;
 Appearance195 := TAppearanceNode.Create;
-ProtoInstance196 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype24);
-Appearance195.FdMaterial.Value := ProtoInstance196.Instantiate;
+ProtoInstance196 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare24);
+ProtoInstance196Inst := ProtoInstance196.Instantiate;
+Appearance195.FdMaterial.Value := ProtoInstance196Inst;
 Shape194.Appearance := Appearance195;
 Shape194.Geometry := Sphere71;
 Anchor193.FdChildren.Add(Shape194);
@@ -1090,6 +1104,10 @@ Transform192.FdChildren.Add(Anchor193);
 Transform198 := TTransformNode.Create;
 Transform198.Translation := Vector3(0, 0.3, 0.5);
 Anchor199 := TAnchorNode.Create;
+end;
+
+procedure InitArtDecoExamplesPart13;
+begin
 Anchor199.Description := 'ArtDeco09 view source documentation';
 Anchor199.SetParameter(['target=_source']);
 Anchor199.SetUrl(['../html/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco09', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco09']);
@@ -1111,18 +1129,15 @@ Viewpoint205.Description := 'ArtDeco10';
 Viewpoint205.Position := Vector3(2.25, 2.25, 3);
 Group50.FdChildren.Add(Viewpoint205);
 Transform206 := TTransformNode.Create;
-end;
-
-procedure InitArtDecoExamplesPart15;
-begin
 Transform206.Translation := Vector3(2.25, 2.25, 0);
 Anchor207 := TAnchorNode.Create;
 Anchor207.Description := 'ArtDeco10 view';
 Anchor207.SetUrl(['#View10']);
 Shape208 := TShapeNode.Create;
 Appearance209 := TAppearanceNode.Create;
-ProtoInstance210 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype25);
-Appearance209.FdMaterial.Value := ProtoInstance210.Instantiate;
+ProtoInstance210 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare25);
+ProtoInstance210Inst := ProtoInstance210.Instantiate;
+Appearance209.FdMaterial.Value := ProtoInstance210Inst;
 Shape208.Appearance := Appearance209;
 Shape208.Geometry := Sphere71;
 Anchor207.FdChildren.Add(Shape208);
@@ -1133,6 +1148,10 @@ Anchor213 := TAnchorNode.Create;
 Anchor213.Description := 'ArtDeco10 view source documentation';
 Anchor213.SetParameter(['target=_source']);
 Anchor213.SetUrl(['../html/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco10', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco10']);
+end;
+
+procedure InitArtDecoExamplesPart14;
+begin
 Shape214 := TShapeNode.Create;
 Appearance215 := TAppearanceNode.Create;
 Appearance215.Material := Material76;
@@ -1155,14 +1174,11 @@ Transform220.Translation := Vector3(3.75, 2.25, 0);
 Anchor221 := TAnchorNode.Create;
 Anchor221.Description := 'ArtDeco11 view';
 Anchor221.SetUrl(['#View11']);
-end;
-
-procedure InitArtDecoExamplesPart16;
-begin
 Shape222 := TShapeNode.Create;
 Appearance223 := TAppearanceNode.Create;
-ProtoInstance224 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype26);
-Appearance223.FdMaterial.Value := ProtoInstance224.Instantiate;
+ProtoInstance224 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare26);
+ProtoInstance224Inst := ProtoInstance224.Instantiate;
+Appearance223.FdMaterial.Value := ProtoInstance224Inst;
 Shape222.Appearance := Appearance223;
 Shape222.Geometry := Sphere71;
 Anchor221.FdChildren.Add(Shape222);
@@ -1176,6 +1192,10 @@ Anchor227.SetUrl(['../html/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco11', 'http
 Shape228 := TShapeNode.Create;
 Appearance229 := TAppearanceNode.Create;
 Appearance229.Material := Material76;
+end;
+
+procedure InitArtDecoExamplesPart15;
+begin
 Shape228.Appearance := Appearance229;
 Text231 := TTextNode.Create;
 Text231.SetText(['ArtDeco11']);
@@ -1197,12 +1217,9 @@ Anchor235.Description := 'ArtDeco12 view';
 Anchor235.SetUrl(['#View12']);
 Shape236 := TShapeNode.Create;
 Appearance237 := TAppearanceNode.Create;
-ProtoInstance238 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype27);
-Appearance237.FdMaterial.Value := ProtoInstance238.Instantiate;
-end;
-
-procedure InitArtDecoExamplesPart17;
-begin
+ProtoInstance238 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare27);
+ProtoInstance238Inst := ProtoInstance238.Instantiate;
+Appearance237.FdMaterial.Value := ProtoInstance238Inst;
 Shape236.Appearance := Appearance237;
 Shape236.Geometry := Sphere71;
 Anchor235.FdChildren.Add(Shape236);
@@ -1219,6 +1236,10 @@ Appearance243.Material := Material76;
 Shape242.Appearance := Appearance243;
 Text245 := TTextNode.Create;
 Text245.SetText(['ArtDeco12']);
+end;
+
+procedure InitArtDecoExamplesPart16;
+begin
 Text245.FontStyle := FontStyle78;
 Shape242.Geometry := Text245;
 Anchor241.FdChildren.Add(Shape242);
@@ -1237,16 +1258,13 @@ Anchor249.Description := 'ArtDeco13 view';
 Anchor249.SetUrl(['#View13']);
 Shape250 := TShapeNode.Create;
 Appearance251 := TAppearanceNode.Create;
-ProtoInstance252 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype28);
-Appearance251.FdMaterial.Value := ProtoInstance252.Instantiate;
+ProtoInstance252 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare28);
+ProtoInstance252Inst := ProtoInstance252.Instantiate;
+Appearance251.FdMaterial.Value := ProtoInstance252Inst;
 Shape250.Appearance := Appearance251;
 Shape250.Geometry := Sphere71;
 Anchor249.FdChildren.Add(Shape250);
 Transform248.FdChildren.Add(Anchor249);
-end;
-
-procedure InitArtDecoExamplesPart18;
-begin
 Transform254 := TTransformNode.Create;
 Transform254.Translation := Vector3(0, 0.3, 0.5);
 Anchor255 := TAnchorNode.Create;
@@ -1262,6 +1280,10 @@ Text259.SetText(['ArtDeco13']);
 Text259.FontStyle := FontStyle78;
 Shape256.Geometry := Text259;
 Anchor255.FdChildren.Add(Shape256);
+end;
+
+procedure InitArtDecoExamplesPart17;
+begin
 Transform254.FdChildren.Add(Anchor255);
 Transform248.FdChildren.Add(Transform254);
 Group50.FdChildren.Add(Transform248);
@@ -1277,8 +1299,9 @@ Anchor263.Description := 'ArtDeco14 view';
 Anchor263.SetUrl(['#View14']);
 Shape264 := TShapeNode.Create;
 Appearance265 := TAppearanceNode.Create;
-ProtoInstance266 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype29);
-Appearance265.FdMaterial.Value := ProtoInstance266.Instantiate;
+ProtoInstance266 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare29);
+ProtoInstance266Inst := ProtoInstance266.Instantiate;
+Appearance265.FdMaterial.Value := ProtoInstance266Inst;
 Shape264.Appearance := Appearance265;
 Shape264.Geometry := Sphere71;
 Anchor263.FdChildren.Add(Shape264);
@@ -1287,10 +1310,6 @@ Transform268 := TTransformNode.Create;
 Transform268.Translation := Vector3(0, 0.3, 0.5);
 Anchor269 := TAnchorNode.Create;
 Anchor269.Description := 'ArtDeco14 view source documentation';
-end;
-
-procedure InitArtDecoExamplesPart19;
-begin
 Anchor269.SetParameter(['target=_source']);
 Anchor269.SetUrl(['../html/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco4', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco14']);
 Shape270 := TShapeNode.Create;
@@ -1305,6 +1324,10 @@ Anchor269.FdChildren.Add(Shape270);
 Transform268.FdChildren.Add(Anchor269);
 Transform262.FdChildren.Add(Transform268);
 Group50.FdChildren.Add(Transform262);
+end;
+
+procedure InitArtDecoExamplesPart18;
+begin
 Viewpoint275 := TViewpointNode.Create;
 Viewpoint275.X3DName := 'View15';
 Viewpoint275.Description := 'ArtDeco15';
@@ -1317,8 +1340,9 @@ Anchor277.Description := 'ArtDeco15 view';
 Anchor277.SetUrl(['#View15']);
 Shape278 := TShapeNode.Create;
 Appearance279 := TAppearanceNode.Create;
-ProtoInstance280 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype30);
-Appearance279.FdMaterial.Value := ProtoInstance280.Instantiate;
+ProtoInstance280 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare30);
+ProtoInstance280Inst := ProtoInstance280.Instantiate;
+Appearance279.FdMaterial.Value := ProtoInstance280Inst;
 Shape278.Appearance := Appearance279;
 Shape278.Geometry := Sphere71;
 Anchor277.FdChildren.Add(Shape278);
@@ -1331,10 +1355,6 @@ Anchor283.SetParameter(['target=_source']);
 Anchor283.SetUrl(['../html/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco5', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco15']);
 Shape284 := TShapeNode.Create;
 Appearance285 := TAppearanceNode.Create;
-end;
-
-procedure InitArtDecoExamplesPart20;
-begin
 Appearance285.Material := Material76;
 Shape284.Appearance := Appearance285;
 Text287 := TTextNode.Create;
@@ -1348,6 +1368,10 @@ Group50.FdChildren.Add(Transform276);
 Viewpoint289 := TViewpointNode.Create;
 Viewpoint289.X3DName := 'View16';
 Viewpoint289.Description := 'ArtDeco16';
+end;
+
+procedure InitArtDecoExamplesPart19;
+begin
 Viewpoint289.Position := Vector3(2.25, 0.75, 3);
 Group50.FdChildren.Add(Viewpoint289);
 Transform290 := TTransformNode.Create;
@@ -1357,8 +1381,9 @@ Anchor291.Description := 'ArtDeco16 view';
 Anchor291.SetUrl(['#View16']);
 Shape292 := TShapeNode.Create;
 Appearance293 := TAppearanceNode.Create;
-ProtoInstance294 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype31);
-Appearance293.FdMaterial.Value := ProtoInstance294.Instantiate;
+ProtoInstance294 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare31);
+ProtoInstance294Inst := ProtoInstance294.Instantiate;
+Appearance293.FdMaterial.Value := ProtoInstance294Inst;
 Shape292.Appearance := Appearance293;
 Shape292.Geometry := Sphere71;
 Anchor291.FdChildren.Add(Shape292);
@@ -1375,10 +1400,6 @@ Appearance299.Material := Material76;
 Shape298.Appearance := Appearance299;
 Text301 := TTextNode.Create;
 Text301.SetText(['ArtDeco16']);
-end;
-
-procedure InitArtDecoExamplesPart21;
-begin
 Text301.FontStyle := FontStyle78;
 Shape298.Geometry := Text301;
 Anchor297.FdChildren.Add(Shape298);
@@ -1391,14 +1412,19 @@ Viewpoint303.Description := 'ArtDeco17';
 Viewpoint303.Position := Vector3(3.75, 0.75, 3);
 Group50.FdChildren.Add(Viewpoint303);
 Transform304 := TTransformNode.Create;
+end;
+
+procedure InitArtDecoExamplesPart20;
+begin
 Transform304.Translation := Vector3(3.75, 0.75, 0);
 Anchor305 := TAnchorNode.Create;
 Anchor305.Description := 'ArtDeco17 view';
 Anchor305.SetUrl(['#View17']);
 Shape306 := TShapeNode.Create;
 Appearance307 := TAppearanceNode.Create;
-ProtoInstance308 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype32);
-Appearance307.FdMaterial.Value := ProtoInstance308.Instantiate;
+ProtoInstance308 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare32);
+ProtoInstance308Inst := ProtoInstance308.Instantiate;
+Appearance307.FdMaterial.Value := ProtoInstance308Inst;
 Shape306.Appearance := Appearance307;
 Shape306.Geometry := Sphere71;
 Anchor305.FdChildren.Add(Shape306);
@@ -1419,10 +1445,6 @@ Text315.FontStyle := FontStyle78;
 Shape312.Geometry := Text315;
 Anchor311.FdChildren.Add(Shape312);
 Transform310.FdChildren.Add(Anchor311);
-end;
-
-procedure InitArtDecoExamplesPart22;
-begin
 Transform304.FdChildren.Add(Transform310);
 Group50.FdChildren.Add(Transform304);
 Viewpoint317 := TViewpointNode.Create;
@@ -1434,11 +1456,16 @@ Transform318 := TTransformNode.Create;
 Transform318.Translation := Vector3(-3.75, -0.75, 0);
 Anchor319 := TAnchorNode.Create;
 Anchor319.Description := 'ArtDeco18 view';
+end;
+
+procedure InitArtDecoExamplesPart21;
+begin
 Anchor319.SetUrl(['#View18']);
 Shape320 := TShapeNode.Create;
 Appearance321 := TAppearanceNode.Create;
-ProtoInstance322 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype33);
-Appearance321.FdMaterial.Value := ProtoInstance322.Instantiate;
+ProtoInstance322 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare33);
+ProtoInstance322Inst := ProtoInstance322.Instantiate;
+Appearance321.FdMaterial.Value := ProtoInstance322Inst;
 Shape320.Appearance := Appearance321;
 Shape320.Geometry := Sphere71;
 Anchor319.FdChildren.Add(Shape320);
@@ -1463,10 +1490,6 @@ Transform318.FdChildren.Add(Transform324);
 Group50.FdChildren.Add(Transform318);
 Viewpoint331 := TViewpointNode.Create;
 Viewpoint331.X3DName := 'View19';
-end;
-
-procedure InitArtDecoExamplesPart23;
-begin
 Viewpoint331.Description := 'ArtDeco19';
 Viewpoint331.Position := Vector3(-2.25, -0.75, 3);
 Group50.FdChildren.Add(Viewpoint331);
@@ -1477,8 +1500,13 @@ Anchor333.Description := 'ArtDeco19 view';
 Anchor333.SetUrl(['#View19']);
 Shape334 := TShapeNode.Create;
 Appearance335 := TAppearanceNode.Create;
-ProtoInstance336 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype34);
-Appearance335.FdMaterial.Value := ProtoInstance336.Instantiate;
+end;
+
+procedure InitArtDecoExamplesPart22;
+begin
+ProtoInstance336 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare34);
+ProtoInstance336Inst := ProtoInstance336.Instantiate;
+Appearance335.FdMaterial.Value := ProtoInstance336Inst;
 Shape334.Appearance := Appearance335;
 Shape334.Geometry := Sphere71;
 Anchor333.FdChildren.Add(Shape334);
@@ -1507,18 +1535,19 @@ Viewpoint345.Description := 'ArtDeco20';
 Viewpoint345.Position := Vector3(-0.75, -0.75, 3);
 Group50.FdChildren.Add(Viewpoint345);
 Transform346 := TTransformNode.Create;
-end;
-
-procedure InitArtDecoExamplesPart24;
-begin
 Transform346.Translation := Vector3(-0.75, -0.75, 0);
 Anchor347 := TAnchorNode.Create;
 Anchor347.Description := 'ArtDeco20 view';
 Anchor347.SetUrl(['#View20']);
 Shape348 := TShapeNode.Create;
 Appearance349 := TAppearanceNode.Create;
-ProtoInstance350 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype35);
-Appearance349.FdMaterial.Value := ProtoInstance350.Instantiate;
+ProtoInstance350 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare35);
+ProtoInstance350Inst := ProtoInstance350.Instantiate;
+Appearance349.FdMaterial.Value := ProtoInstance350Inst;
+end;
+
+procedure InitArtDecoExamplesPart23;
+begin
 Shape348.Appearance := Appearance349;
 Shape348.Geometry := Sphere71;
 Anchor347.FdChildren.Add(Shape348);
@@ -1551,17 +1580,18 @@ Transform360.Translation := Vector3(0.75, -0.75, 0);
 Anchor361 := TAnchorNode.Create;
 Anchor361.Description := 'ArtDeco21 view';
 Anchor361.SetUrl(['#View21']);
-end;
-
-procedure InitArtDecoExamplesPart25;
-begin
 Shape362 := TShapeNode.Create;
 Appearance363 := TAppearanceNode.Create;
-ProtoInstance364 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype36);
-Appearance363.FdMaterial.Value := ProtoInstance364.Instantiate;
+ProtoInstance364 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare36);
+ProtoInstance364Inst := ProtoInstance364.Instantiate;
+Appearance363.FdMaterial.Value := ProtoInstance364Inst;
 Shape362.Appearance := Appearance363;
 Shape362.Geometry := Sphere71;
 Anchor361.FdChildren.Add(Shape362);
+end;
+
+procedure InitArtDecoExamplesPart24;
+begin
 Transform360.FdChildren.Add(Anchor361);
 Transform366 := TTransformNode.Create;
 Transform366.Translation := Vector3(0, 0.3, 0.5);
@@ -1593,18 +1623,19 @@ Anchor375.Description := 'ArtDeco22 view';
 Anchor375.SetUrl(['#View22']);
 Shape376 := TShapeNode.Create;
 Appearance377 := TAppearanceNode.Create;
-ProtoInstance378 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype37);
-Appearance377.FdMaterial.Value := ProtoInstance378.Instantiate;
-end;
-
-procedure InitArtDecoExamplesPart26;
-begin
+ProtoInstance378 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare37);
+ProtoInstance378Inst := ProtoInstance378.Instantiate;
+Appearance377.FdMaterial.Value := ProtoInstance378Inst;
 Shape376.Appearance := Appearance377;
 Shape376.Geometry := Sphere71;
 Anchor375.FdChildren.Add(Shape376);
 Transform374.FdChildren.Add(Anchor375);
 Transform380 := TTransformNode.Create;
 Transform380.Translation := Vector3(0, 0.3, 0.5);
+end;
+
+procedure InitArtDecoExamplesPart25;
+begin
 Anchor381 := TAnchorNode.Create;
 Anchor381.Description := 'ArtDeco22 view source documentation';
 Anchor381.SetParameter(['target=_source']);
@@ -1633,21 +1664,22 @@ Anchor389.Description := 'ArtDeco23 view';
 Anchor389.SetUrl(['#View23']);
 Shape390 := TShapeNode.Create;
 Appearance391 := TAppearanceNode.Create;
-ProtoInstance392 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype38);
-Appearance391.FdMaterial.Value := ProtoInstance392.Instantiate;
+ProtoInstance392 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare38);
+ProtoInstance392Inst := ProtoInstance392.Instantiate;
+Appearance391.FdMaterial.Value := ProtoInstance392Inst;
 Shape390.Appearance := Appearance391;
 Shape390.Geometry := Sphere71;
 Anchor389.FdChildren.Add(Shape390);
 Transform388.FdChildren.Add(Anchor389);
-end;
-
-procedure InitArtDecoExamplesPart27;
-begin
 Transform394 := TTransformNode.Create;
 Transform394.Translation := Vector3(0, 0.3, 0.5);
 Anchor395 := TAnchorNode.Create;
 Anchor395.Description := 'ArtDeco23 view source documentation';
 Anchor395.SetParameter(['target=_source']);
+end;
+
+procedure InitArtDecoExamplesPart26;
+begin
 Anchor395.SetUrl(['../html/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco23', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco23']);
 Shape396 := TShapeNode.Create;
 Appearance397 := TAppearanceNode.Create;
@@ -1673,8 +1705,9 @@ Anchor403.Description := 'ArtDeco24 view';
 Anchor403.SetUrl(['#View24']);
 Shape404 := TShapeNode.Create;
 Appearance405 := TAppearanceNode.Create;
-ProtoInstance406 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype39);
-Appearance405.FdMaterial.Value := ProtoInstance406.Instantiate;
+ProtoInstance406 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare39);
+ProtoInstance406Inst := ProtoInstance406.Instantiate;
+Appearance405.FdMaterial.Value := ProtoInstance406Inst;
 Shape404.Appearance := Appearance405;
 Shape404.Geometry := Sphere71;
 Anchor403.FdChildren.Add(Shape404);
@@ -1683,14 +1716,14 @@ Transform408 := TTransformNode.Create;
 Transform408.Translation := Vector3(0, 0.3, 0.5);
 Anchor409 := TAnchorNode.Create;
 Anchor409.Description := 'ArtDeco24 view source documentation';
-end;
-
-procedure InitArtDecoExamplesPart28;
-begin
 Anchor409.SetParameter(['target=_source']);
 Anchor409.SetUrl(['../html/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco24', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco24']);
 Shape410 := TShapeNode.Create;
 Appearance411 := TAppearanceNode.Create;
+end;
+
+procedure InitArtDecoExamplesPart27;
+begin
 Appearance411.Material := Material76;
 Shape410.Appearance := Appearance411;
 Text413 := TTextNode.Create;
@@ -1713,8 +1746,9 @@ Anchor417.Description := 'ArtDeco25 view';
 Anchor417.SetUrl(['#View25']);
 Shape418 := TShapeNode.Create;
 Appearance419 := TAppearanceNode.Create;
-ProtoInstance420 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype40);
-Appearance419.FdMaterial.Value := ProtoInstance420.Instantiate;
+ProtoInstance420 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare40);
+ProtoInstance420Inst := ProtoInstance420.Instantiate;
+Appearance419.FdMaterial.Value := ProtoInstance420Inst;
 Shape418.Appearance := Appearance419;
 Shape418.Geometry := Sphere71;
 Anchor417.FdChildren.Add(Shape418);
@@ -1727,13 +1761,13 @@ Anchor423.SetParameter(['target=_source']);
 Anchor423.SetUrl(['../html/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco25', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco25']);
 Shape424 := TShapeNode.Create;
 Appearance425 := TAppearanceNode.Create;
-end;
-
-procedure InitArtDecoExamplesPart29;
-begin
 Appearance425.Material := Material76;
 Shape424.Appearance := Appearance425;
 Text427 := TTextNode.Create;
+end;
+
+procedure InitArtDecoExamplesPart28;
+begin
 Text427.SetText(['ArtDeco25']);
 Text427.FontStyle := FontStyle78;
 Shape424.Geometry := Text427;
@@ -1753,8 +1787,9 @@ Anchor431.Description := 'ArtDeco26 view';
 Anchor431.SetUrl(['#View26']);
 Shape432 := TShapeNode.Create;
 Appearance433 := TAppearanceNode.Create;
-ProtoInstance434 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype41);
-Appearance433.FdMaterial.Value := ProtoInstance434.Instantiate;
+ProtoInstance434 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare41);
+ProtoInstance434Inst := ProtoInstance434.Instantiate;
+Appearance433.FdMaterial.Value := ProtoInstance434Inst;
 Shape432.Appearance := Appearance433;
 Shape432.Geometry := Sphere71;
 Anchor431.FdChildren.Add(Shape432);
@@ -1771,12 +1806,12 @@ Appearance439.Material := Material76;
 Shape438.Appearance := Appearance439;
 Text441 := TTextNode.Create;
 Text441.SetText(['ArtDeco26']);
-end;
-
-procedure InitArtDecoExamplesPart30;
-begin
 Text441.FontStyle := FontStyle78;
 Shape438.Geometry := Text441;
+end;
+
+procedure InitArtDecoExamplesPart29;
+begin
 Anchor437.FdChildren.Add(Shape438);
 Transform436.FdChildren.Add(Anchor437);
 Transform430.FdChildren.Add(Transform436);
@@ -1793,8 +1828,9 @@ Anchor445.Description := 'ArtDeco27 view';
 Anchor445.SetUrl(['#View27']);
 Shape446 := TShapeNode.Create;
 Appearance447 := TAppearanceNode.Create;
-ProtoInstance448 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype42);
-Appearance447.FdMaterial.Value := ProtoInstance448.Instantiate;
+ProtoInstance448 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare42);
+ProtoInstance448Inst := ProtoInstance448.Instantiate;
+Appearance447.FdMaterial.Value := ProtoInstance448Inst;
 Shape446.Appearance := Appearance447;
 Shape446.Geometry := Sphere71;
 Anchor445.FdChildren.Add(Shape446);
@@ -1815,11 +1851,11 @@ Text455.FontStyle := FontStyle78;
 Shape452.Geometry := Text455;
 Anchor451.FdChildren.Add(Shape452);
 Transform450.FdChildren.Add(Anchor451);
+Transform444.FdChildren.Add(Transform450);
 end;
 
-procedure InitArtDecoExamplesPart31;
+procedure InitArtDecoExamplesPart30;
 begin
-Transform444.FdChildren.Add(Transform450);
 Group50.FdChildren.Add(Transform444);
 Viewpoint457 := TViewpointNode.Create;
 Viewpoint457.X3DName := 'View28';
@@ -1833,8 +1869,9 @@ Anchor459.Description := 'ArtDeco28 view';
 Anchor459.SetUrl(['#View28']);
 Shape460 := TShapeNode.Create;
 Appearance461 := TAppearanceNode.Create;
-ProtoInstance462 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype43);
-Appearance461.FdMaterial.Value := ProtoInstance462.Instantiate;
+ProtoInstance462 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare43);
+ProtoInstance462Inst := ProtoInstance462.Instantiate;
+Appearance461.FdMaterial.Value := ProtoInstance462Inst;
 Shape460.Appearance := Appearance461;
 Shape460.Geometry := Sphere71;
 Anchor459.FdChildren.Add(Shape460);
@@ -1861,7 +1898,7 @@ Viewpoint471 := TViewpointNode.Create;
 Viewpoint471.X3DName := 'View29';
 end;
 
-procedure InitArtDecoExamplesPart32;
+procedure InitArtDecoExamplesPart31;
 begin
 Viewpoint471.Description := 'ArtDeco29';
 Viewpoint471.Position := Vector3(3.75, -2.25, 3);
@@ -1873,8 +1910,9 @@ Anchor473.Description := 'ArtDeco29 view';
 Anchor473.SetUrl(['#View29']);
 Shape474 := TShapeNode.Create;
 Appearance475 := TAppearanceNode.Create;
-ProtoInstance476 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype44);
-Appearance475.FdMaterial.Value := ProtoInstance476.Instantiate;
+ProtoInstance476 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare44);
+ProtoInstance476Inst := ProtoInstance476.Instantiate;
+Appearance475.FdMaterial.Value := ProtoInstance476Inst;
 Shape474.Appearance := Appearance475;
 Shape474.Geometry := Sphere71;
 Anchor473.FdChildren.Add(Shape474);
@@ -1902,19 +1940,20 @@ Viewpoint485.X3DName := 'View30';
 Viewpoint485.Description := 'ArtDeco30';
 Viewpoint485.Position := Vector3(-3.75, -3.75, 3);
 Group50.FdChildren.Add(Viewpoint485);
-Transform486 := TTransformNode.Create;
 end;
 
-procedure InitArtDecoExamplesPart33;
+procedure InitArtDecoExamplesPart32;
 begin
+Transform486 := TTransformNode.Create;
 Transform486.Translation := Vector3(-3.75, -3.75, 0);
 Anchor487 := TAnchorNode.Create;
 Anchor487.Description := 'ArtDeco30 view';
 Anchor487.SetUrl(['#View30']);
 Shape488 := TShapeNode.Create;
 Appearance489 := TAppearanceNode.Create;
-ProtoInstance490 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype45);
-Appearance489.FdMaterial.Value := ProtoInstance490.Instantiate;
+ProtoInstance490 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare45);
+ProtoInstance490Inst := ProtoInstance490.Instantiate;
+Appearance489.FdMaterial.Value := ProtoInstance490Inst;
 Shape488.Appearance := Appearance489;
 Shape488.Geometry := Sphere71;
 Anchor487.FdChildren.Add(Shape488);
@@ -1945,16 +1984,17 @@ Group50.FdChildren.Add(Viewpoint499);
 Transform500 := TTransformNode.Create;
 Transform500.Translation := Vector3(-2.25, -3.75, 0);
 Anchor501 := TAnchorNode.Create;
-Anchor501.Description := 'ArtDeco31 view';
-Anchor501.SetUrl(['#View31']);
 end;
 
-procedure InitArtDecoExamplesPart34;
+procedure InitArtDecoExamplesPart33;
 begin
+Anchor501.Description := 'ArtDeco31 view';
+Anchor501.SetUrl(['#View31']);
 Shape502 := TShapeNode.Create;
 Appearance503 := TAppearanceNode.Create;
-ProtoInstance504 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype46);
-Appearance503.FdMaterial.Value := ProtoInstance504.Instantiate;
+ProtoInstance504 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare46);
+ProtoInstance504Inst := ProtoInstance504.Instantiate;
+Appearance503.FdMaterial.Value := ProtoInstance504Inst;
 Shape502.Appearance := Appearance503;
 Shape502.Geometry := Sphere71;
 Anchor501.FdChildren.Add(Shape502);
@@ -1988,13 +2028,14 @@ Anchor515 := TAnchorNode.Create;
 Anchor515.Description := 'ArtDeco32 view';
 Anchor515.SetUrl(['#View32']);
 Shape516 := TShapeNode.Create;
-Appearance517 := TAppearanceNode.Create;
-ProtoInstance518 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype47);
-Appearance517.FdMaterial.Value := ProtoInstance518.Instantiate;
 end;
 
-procedure InitArtDecoExamplesPart35;
+procedure InitArtDecoExamplesPart34;
 begin
+Appearance517 := TAppearanceNode.Create;
+ProtoInstance518 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare47);
+ProtoInstance518Inst := ProtoInstance518.Instantiate;
+Appearance517.FdMaterial.Value := ProtoInstance518Inst;
 Shape516.Appearance := Appearance517;
 Shape516.Geometry := Sphere71;
 Anchor515.FdChildren.Add(Shape516);
@@ -2029,16 +2070,17 @@ Anchor529.Description := 'ArtDeco33 view';
 Anchor529.SetUrl(['#View33']);
 Shape530 := TShapeNode.Create;
 Appearance531 := TAppearanceNode.Create;
-ProtoInstance532 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype48);
-Appearance531.FdMaterial.Value := ProtoInstance532.Instantiate;
+ProtoInstance532 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare48);
+ProtoInstance532Inst := ProtoInstance532.Instantiate;
+end;
+
+procedure InitArtDecoExamplesPart35;
+begin
+Appearance531.FdMaterial.Value := ProtoInstance532Inst;
 Shape530.Appearance := Appearance531;
 Shape530.Geometry := Sphere71;
 Anchor529.FdChildren.Add(Shape530);
 Transform528.FdChildren.Add(Anchor529);
-end;
-
-procedure InitArtDecoExamplesPart36;
-begin
 Transform534 := TTransformNode.Create;
 Transform534.Translation := Vector3(0, 0.3, 0.5);
 Anchor535 := TAnchorNode.Create;
@@ -2069,20 +2111,21 @@ Anchor543.Description := 'ArtDeco34 view';
 Anchor543.SetUrl(['#View34']);
 Shape544 := TShapeNode.Create;
 Appearance545 := TAppearanceNode.Create;
-ProtoInstance546 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype49);
-Appearance545.FdMaterial.Value := ProtoInstance546.Instantiate;
+ProtoInstance546 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare49);
+ProtoInstance546Inst := ProtoInstance546.Instantiate;
+Appearance545.FdMaterial.Value := ProtoInstance546Inst;
 Shape544.Appearance := Appearance545;
 Shape544.Geometry := Sphere71;
+end;
+
+procedure InitArtDecoExamplesPart36;
+begin
 Anchor543.FdChildren.Add(Shape544);
 Transform542.FdChildren.Add(Anchor543);
 Transform548 := TTransformNode.Create;
 Transform548.Translation := Vector3(0, 0.3, 0.5);
 Anchor549 := TAnchorNode.Create;
 Anchor549.Description := 'ArtDeco34 view source documentation';
-end;
-
-procedure InitArtDecoExamplesPart37;
-begin
 Anchor549.SetParameter(['target=_source']);
 Anchor549.SetUrl(['../html/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco34', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.html#ProtoDeclare_ArtDeco34']);
 Shape550 := TShapeNode.Create;
@@ -2144,7 +2187,7 @@ begin
   InitArtDecoExamplesPart34;
   InitArtDecoExamplesPart35;
   InitArtDecoExamplesPart36;
-  InitArtDecoExamplesPart37;
+  FreeAndNil(LinkedRootArtDecoPrototypes);
   Result := X3D0;
 end;
 

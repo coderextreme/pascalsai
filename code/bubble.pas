@@ -71,6 +71,8 @@ type
   end;
 
   TbubbleScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -95,6 +97,7 @@ var
   CompiledScript17List: array of TScript17Script;
   TimeSensor23: TTimeSensorNode;
   ProtoInstance27: TX3DPrototypeNode;
+  ProtoInstance27Inst: TX3DNode;
 
 constructor TScript17Script.Create(const AHandlerPrefix: String; const AField_scale: TSFVec3f; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f; const AField_scalvel: TSFVec3f);
 begin
@@ -276,6 +279,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script17_', UrlText) > 0 then
@@ -361,7 +368,8 @@ ProtoDeclare10.Node.FdChildren.Add(Transform12);
 X3D0.AddPrototype(ProtoDeclare10);
 ProtoInstance27 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10);
 ProtoInstance27.X3DName := 'bubbleA';
-Group7.FdChildren.Add(ProtoInstance27.Instantiate);
+ProtoInstance27Inst := ProtoInstance27.Instantiate;
+Group7.FdChildren.Add(ProtoInstance27Inst);
 X3D0.AddChildren([Group7]);
 end;
 

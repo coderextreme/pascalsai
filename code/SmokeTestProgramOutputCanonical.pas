@@ -10,7 +10,7 @@ procedure DetachSmokeTestProgramOutputCanonicalScripts;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleRenderOptions;
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleRenderOptions, CastleDownload;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -89,6 +89,8 @@ type
   end;
 
   TSmokeTestProgramOutputCanonicalScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -151,10 +153,12 @@ var
   Shape87: TShapeNode;
   Appearance88: TAppearanceNode;
   ProtoInstance89: TX3DPrototypeNode;
+  ProtoInstance89Inst: TX3DNode;
   Sphere91: TSphereNode;
   Shape92: TShapeNode;
   Appearance93: TAppearanceNode;
   ProtoInstance94: TX3DPrototypeNode;
+  ProtoInstance94Inst: TX3DNode;
   Cone96: TConeNode;
   Shape97: TShapeNode;
   Appearance98: TAppearanceNode;
@@ -188,6 +192,7 @@ var
   MetadataString122: TMetadataStringNode;
   Appearance123: TAppearanceNode;
   ProtoInstance124: TX3DPrototypeNode;
+  ProtoInstance124Inst: TX3DNode;
   Cone125: TConeNode;
   Group126: TGroupNode;
   Sound127: TSoundNode;
@@ -204,8 +209,10 @@ var
   FieldVal138: TSFString;
   WorldInfo140: TWorldInfoNode;
   ProtoInstance141: TX3DPrototypeNode;
+  ProtoInstance141Inst: TX3DNode;
   Group143: TGroupNode;
   ProtoInstance144: TX3DPrototypeNode;
+  ProtoInstance144Inst: TX3DNode;
   Transform145: TTransformNode;
   ProtoDeclare146: TX3DPrototype;
   ProgramShader148: TProgramShaderNode;
@@ -214,6 +221,7 @@ var
   ProgramShader151: TProgramShaderNode;
   ShaderProgram152: TShaderProgramNode;
   ProtoInstance153: TX3DPrototypeNode;
+  ProtoInstance153Inst: TX3DNode;
   ComposedShader154: TComposedShaderNode;
   ShaderPart155: TShaderPartNode;
 
@@ -418,6 +426,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script70_', UrlText) > 0 then
@@ -715,6 +727,8 @@ begin
 FieldDecl86.FieldOrEvent := FieldVal86;
 FieldVal86.ParentInterfaceDeclaration := FieldDecl86;
 X3DExternalPrototype85.InterfaceDeclarations.Add(FieldDecl86);
+if X3D0.BaseUrl <> '' then X3DExternalPrototype85.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype85.BaseUrl := 'castle-data:/';
+X3DExternalPrototype85.LoadReferenced(X3D0.ForceVersion);
 X3D0.AddPrototype(X3DExternalPrototype85);
 { Tested ArtDeco01ProtoInstance, ArtDeco02ProtoInstance for improper node type when ProtoInstance is added in wrong place }
 Shape87 := TShapeNode.Create;
@@ -724,8 +738,9 @@ Appearance88.X3DName := 'TestAppearance1';
 { ArtDeco01Material prototype goes here... TODO ensure setContainerField is handled in exported Java }
 ProtoInstance89 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare78);
 { [HelloWorldProgram diagnostic] ArtDeco01ProtoInstance.getNodeType()="Material" }
-(ProtoInstance89.Field('description') as TSFString).Value := 'ArtDeco01Material can substitute for a Material node';
-Appearance88.FdMaterial.Value := ProtoInstance89.Instantiate;
+if ProtoInstance89.Field('description') <> nil then (ProtoInstance89.Field('description') as TSFString).Value := 'ArtDeco01Material can substitute for a Material node';
+ProtoInstance89Inst := ProtoInstance89.Instantiate;
+Appearance88.FdMaterial.Value := ProtoInstance89Inst;
 Shape87.Appearance := Appearance88;
 Sphere91 := TSphereNode.Create;
 Sphere91.Radius := 0.001;
@@ -739,8 +754,9 @@ Appearance93.X3DName := 'TestAppearance2';
 ProtoInstance94 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype85);
 ProtoInstance94.X3DName := 'ArtDeco02MaterialDEF';
 { [HelloWorldProgram diagnostic] ArtDeco02ProtoInstance.getNodeType()="ERROR_UNKNOWN_EXTERNPROTODECLARE_NODE_TYPE: ExternProtoDeclare name='ArtDeco02Material' type cannot be remotely accessed at run time. TODO X3DJSAIL needs to add further capability that retrieves the ExternProtoDeclare file." }
-(ProtoInstance94.Field('description') as TSFString).Value := 'ArtDeco02Material can substitute for another Material node';
-Appearance93.FdMaterial.Value := ProtoInstance94.Instantiate;
+if ProtoInstance94.Field('description') <> nil then (ProtoInstance94.Field('description') as TSFString).Value := 'ArtDeco02Material can substitute for another Material node';
+ProtoInstance94Inst := ProtoInstance94.Instantiate;
+Appearance93.FdMaterial.Value := ProtoInstance94Inst;
 Shape92.Appearance := Appearance93;
 Cone96 := TConeNode.Create;
 Cone96.BottomRadius := 0.001;
@@ -748,15 +764,15 @@ Cone96.Height := 0.001;
 Shape92.Geometry := Cone96;
 Group26.FdChildren.Add(Shape92);
 Shape97 := TShapeNode.Create;
-Shape97.X3DName := 'TestShape3';
-Appearance98 := TAppearanceNode.Create;
-Appearance98.X3DName := 'TestAppearance3';
-{ ArtDeco02Material ProtoInstance USE goes here. Note that name field is NOT defined as part of ProtoInstance USE. }
 end;
 
 procedure InitSmokeTestProgramOutputCanonicalPart7;
 begin
-Appearance98.FdMaterial.Value := ProtoInstance94;
+Shape97.X3DName := 'TestShape3';
+Appearance98 := TAppearanceNode.Create;
+Appearance98.X3DName := 'TestAppearance3';
+{ ArtDeco02Material ProtoInstance USE goes here. Note that name field is NOT defined as part of ProtoInstance USE. }
+Appearance98.FdMaterial.Value := ProtoInstance94Inst;
 Shape97.Appearance := Appearance98;
 Cylinder100 := TCylinderNode.Create;
 Cylinder100.Height := 0.001;
@@ -792,14 +808,14 @@ FieldVal108.ParentInterfaceDeclaration := FieldDecl108;
 ProtoDeclare104.InterfaceDeclarations.Add(FieldDecl108);
 FieldVal109 := TSFColor.Create(nil, True, 'specularColor', Vector3(0, 0, 0));
 FieldDecl109 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl109.FieldOrEvent := FieldVal109;
-FieldVal109.ParentInterfaceDeclaration := FieldDecl109;
-ProtoDeclare104.InterfaceDeclarations.Add(FieldDecl109);
-FieldVal110 := TSFFloat.Create(nil, True, 'transparency', 0);
 end;
 
 procedure InitSmokeTestProgramOutputCanonicalPart8;
 begin
+FieldDecl109.FieldOrEvent := FieldVal109;
+FieldVal109.ParentInterfaceDeclaration := FieldDecl109;
+ProtoDeclare104.InterfaceDeclarations.Add(FieldDecl109);
+FieldVal110 := TSFFloat.Create(nil, True, 'transparency', 0);
 FieldDecl110 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl110.FieldOrEvent := FieldVal110;
 FieldVal110.ParentInterfaceDeclaration := FieldDecl110;
@@ -836,6 +852,10 @@ FieldVal119 := TSFTime.CreateEvent(Script115, 'clockTrigger', True);
 Script115.AddCustomFieldOrEvent(FieldVal119);
 Script115.FieldOrEvent('enabled', True).IsClauseNamesAdd('enabled');
 Script115.FieldOrEvent('diffuseColor', True).IsClauseNamesAdd('diffuseColor');
+end;
+
+procedure InitSmokeTestProgramOutputCanonicalPart9;
+begin
 Script115.SetUrl(['compiled:' + LineEnding +
   'initialize=Script115_initialize' + LineEnding +
   'set_enabled=Script115_set_enabled' + LineEnding +
@@ -844,10 +864,6 @@ Script115.SetUrl(['compiled:' + LineEnding +
 ProtoDeclare104.Node.FdChildren.Add(Script115);
 X3D0.AddPrototype(ProtoDeclare104);
 { Test success: declarative statement createDeclarativeShapeTests() }
-end;
-
-procedure InitSmokeTestProgramOutputCanonicalPart9;
-begin
 Group120 := TGroupNode.Create;
 Group120.X3DName := 'DeclarativeGroupExample';
 Shape121 := TShapeNode.Create;
@@ -861,7 +877,8 @@ Appearance123.X3DName := 'DeclarativeAppearanceExample';
 { DeclarativeMaterialExample gets overridden by subsequently added MaterialModulator ProtoInstance }
 ProtoInstance124 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare104);
 ProtoInstance124.X3DName := 'MyMaterialModulator';
-Appearance123.FdMaterial.Value := ProtoInstance124.Instantiate;
+ProtoInstance124Inst := ProtoInstance124.Instantiate;
+Appearance123.FdMaterial.Value := ProtoInstance124Inst;
 Shape121.Appearance := Appearance123;
 Cone125 := TConeNode.Create;
 Cone125.Bottom := False;
@@ -883,15 +900,15 @@ Group126.X3DName := 'TestFieldObjectsGroup';
 { SFBool default=true, true=true, false=false, negate()=true }
 { MFBool default=, initial=true false true, negate()=false true false }
 { SFFloat default=0.0, initial=1.0, setValue(2)=2.0, setValue(3.0f)=3.0, setValue(4.0)=4.0 }
+end;
+
+procedure InitSmokeTestProgramOutputCanonicalPart10;
+begin
 { MFFloat default=, initial=1 2 3, append(5)=1 2 3 5, inserts(3,4)(0,0)=0 1 2 3 4 5, append(6)=0 1 2 3 4 5 6, size()=7 }
 { ... get1Value[3]=3.0, remove[1]=0 2 3 4 5 6, set1Value(0,10)=10 2 3 4 5 6, multiply(2)=20 4 6 8 10 12, clear= }
 { SFVec3f default=0 0 0, initial=1 2 3, setValue=4 5 6, multiply(2)=8 10 12, normalize()=0.45584232 0.5698029 0.68376344, regex matches()=true }
 { regex test SFVec3f().matches("1 2 3")=true, regex test SFVec3f().matches("1 2 3 4")=false, regex test (SFRotationObject.matches("0 0 0 0")=true, failure detecting illegal (zero axis) rotation value }
 Group26.FdChildren.Add(Group126);
-end;
-
-procedure InitSmokeTestProgramOutputCanonicalPart10;
-begin
 Sound127 := TSoundNode.Create;
 Sound127.Location := Vector3(0, 1.6, 0);
 { set sound-ellipsoid location height at 1.6m to match typical avatar height }
@@ -927,15 +944,15 @@ Material133 := TMaterialNode.Create;
 Material133.Transparency := 1;
 Appearance132.Material := Material133;
 Shape131.Appearance := Appearance132;
+end;
+
+procedure InitSmokeTestProgramOutputCanonicalPart11;
+begin
 Extrusion134 := TExtrusionNode.Create;
 Extrusion134.X3DName := 'ExampleExtrusion';
 Shape131.Geometry := Extrusion134;
 Group26.FdChildren.Add(Shape131);
 Group135 := TGroupNode.Create;
-end;
-
-procedure InitSmokeTestProgramOutputCanonicalPart11;
-begin
 { Test MFNode children array as an ordered list consisting of comments, statements, ProtoInstance and nodes }
 ProtoDeclare136 := CreateEmptyPrototype('NewWorldInfo');
 ProtoDeclare136.X3DName := 'NewWorldInfo';
@@ -949,15 +966,17 @@ ProtoDeclare136.Node.FdChildren.Add(WorldInfo140);
 X3D0.AddPrototype(ProtoDeclare136);
 ProtoInstance141 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare136);
 ProtoInstance141.X3DName := 'Proto1';
-(ProtoInstance141.Field('description') as TSFString).Value := 'testing 1 2 3';
-Group135.FdChildren.Add(ProtoInstance141.Instantiate);
+if ProtoInstance141.Field('description') <> nil then (ProtoInstance141.Field('description') as TSFString).Value := 'testing 1 2 3';
+ProtoInstance141Inst := ProtoInstance141.Instantiate;
+Group135.FdChildren.Add(ProtoInstance141Inst);
 Group143 := TGroupNode.Create;
 Group143.X3DName := 'Node2';
 { intentionally empty }
 Group135.FdChildren.Add(Group143);
 ProtoInstance144 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare136);
 ProtoInstance144.X3DName := 'Proto3';
-Group135.FdChildren.Add(ProtoInstance144.Instantiate);
+ProtoInstance144Inst := ProtoInstance144.Instantiate;
+Group135.FdChildren.Add(ProtoInstance144Inst);
 Transform145 := TTransformNode.Create;
 Transform145.X3DName := 'Node4';
 { intentionally empty }
@@ -969,6 +988,10 @@ ProtoDeclare146.X3DName := 'ShaderProto';
 ProgramShader148 := TProgramShaderNode.Create;
 ProtoDeclare146.Node.FdChildren.Add(ProgramShader148);
 X3D0.AddPrototype(ProtoDeclare146);
+end;
+
+procedure InitSmokeTestProgramOutputCanonicalPart12;
+begin
 Shape149 := TShapeNode.Create;
 Appearance150 := TAppearanceNode.Create;
 { Test MFNode shaders array as an ordered list consisting of comments, ProtoInstance and nodes }
@@ -976,16 +999,13 @@ Appearance150 := TAppearanceNode.Create;
 ProgramShader151 := TProgramShaderNode.Create;
 ProgramShader151.X3DName := 'TestShader1';
 ShaderProgram152 := TShaderProgramNode.Create;
-end;
-
-procedure InitSmokeTestProgramOutputCanonicalPart12;
-begin
 ShaderProgram152.X3DName := 'TestShader2';
 ProgramShader151.FdPrograms.Add(ShaderProgram152);
 Appearance150.FdShaders.Add(ProgramShader151);
 ProtoInstance153 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare146);
 ProtoInstance153.X3DName := 'TestShader3';
-Appearance150.FdShaders.Add(ProtoInstance153.Instantiate);
+ProtoInstance153Inst := ProtoInstance153.Instantiate;
+Appearance150.FdShaders.Add(ProtoInstance153Inst);
 ComposedShader154 := TComposedShaderNode.Create;
 ComposedShader154.X3DName := 'TestShader4';
 ShaderPart155 := TShaderPartNode.Create;
@@ -1003,6 +1023,7 @@ var
   Binder: TSmokeTestProgramOutputCanonicalScriptBinder;
   _i: Integer;
 begin
+  EnableBlockingDownloads := True;
   for _i := 0 to High(CompiledScript70List) do
     FreeAndNil(CompiledScript70List[_i]);
   SetLength(CompiledScript70List, 0);

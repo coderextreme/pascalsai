@@ -2,7 +2,7 @@ unit HAnimPoseExample;
 
 interface
 
-uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
+uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported, HAnimPoseSupport;
 
 function CreateHAnimPoseExample: TX3DRootNode;
 

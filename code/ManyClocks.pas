@@ -1728,43 +1728,81 @@ var
   IntegerSequencer3100: TIntegerSequencerNode;
   ProximitySensor3109: TProximitySensorNode;
   ProtoInstance3110: TX3DPrototypeNode;
+  ProtoInstance3110Inst: TX3DNode;
   ProtoInstance3122: TX3DPrototypeNode;
+  ProtoInstance3122Inst: TX3DNode;
   ProtoInstance3134: TX3DPrototypeNode;
+  ProtoInstance3134Inst: TX3DNode;
   ProtoInstance3146: TX3DPrototypeNode;
+  ProtoInstance3146Inst: TX3DNode;
   ProtoInstance3158: TX3DPrototypeNode;
+  ProtoInstance3158Inst: TX3DNode;
   ProtoInstance3170: TX3DPrototypeNode;
+  ProtoInstance3170Inst: TX3DNode;
   ProtoInstance3182: TX3DPrototypeNode;
+  ProtoInstance3182Inst: TX3DNode;
   ProtoInstance3194: TX3DPrototypeNode;
+  ProtoInstance3194Inst: TX3DNode;
   ProtoInstance3206: TX3DPrototypeNode;
+  ProtoInstance3206Inst: TX3DNode;
   ProtoInstance3218: TX3DPrototypeNode;
+  ProtoInstance3218Inst: TX3DNode;
   ProtoInstance3230: TX3DPrototypeNode;
+  ProtoInstance3230Inst: TX3DNode;
   ProtoInstance3242: TX3DPrototypeNode;
+  ProtoInstance3242Inst: TX3DNode;
   ProtoInstance3254: TX3DPrototypeNode;
+  ProtoInstance3254Inst: TX3DNode;
   ProtoInstance3266: TX3DPrototypeNode;
+  ProtoInstance3266Inst: TX3DNode;
   ProtoInstance3278: TX3DPrototypeNode;
+  ProtoInstance3278Inst: TX3DNode;
   ProtoInstance3290: TX3DPrototypeNode;
+  ProtoInstance3290Inst: TX3DNode;
   ProtoInstance3302: TX3DPrototypeNode;
+  ProtoInstance3302Inst: TX3DNode;
   ProtoInstance3314: TX3DPrototypeNode;
+  ProtoInstance3314Inst: TX3DNode;
   ProtoInstance3326: TX3DPrototypeNode;
+  ProtoInstance3326Inst: TX3DNode;
   ProtoInstance3338: TX3DPrototypeNode;
+  ProtoInstance3338Inst: TX3DNode;
   ProtoInstance3350: TX3DPrototypeNode;
+  ProtoInstance3350Inst: TX3DNode;
   ProtoInstance3362: TX3DPrototypeNode;
+  ProtoInstance3362Inst: TX3DNode;
   ProtoInstance3374: TX3DPrototypeNode;
+  ProtoInstance3374Inst: TX3DNode;
   ProtoInstance3386: TX3DPrototypeNode;
+  ProtoInstance3386Inst: TX3DNode;
   ProtoInstance3398: TX3DPrototypeNode;
+  ProtoInstance3398Inst: TX3DNode;
   ProtoInstance3410: TX3DPrototypeNode;
+  ProtoInstance3410Inst: TX3DNode;
   ProtoInstance3422: TX3DPrototypeNode;
+  ProtoInstance3422Inst: TX3DNode;
   ProtoInstance3434: TX3DPrototypeNode;
+  ProtoInstance3434Inst: TX3DNode;
   ProtoInstance3446: TX3DPrototypeNode;
+  ProtoInstance3446Inst: TX3DNode;
   ProtoInstance3458: TX3DPrototypeNode;
+  ProtoInstance3458Inst: TX3DNode;
   ProtoInstance3470: TX3DPrototypeNode;
+  ProtoInstance3470Inst: TX3DNode;
   ProtoInstance3483: TX3DPrototypeNode;
+  ProtoInstance3483Inst: TX3DNode;
   ProtoInstance3497: TX3DPrototypeNode;
+  ProtoInstance3497Inst: TX3DNode;
   ProtoInstance3512: TX3DPrototypeNode;
+  ProtoInstance3512Inst: TX3DNode;
   ProtoInstance3530: TX3DPrototypeNode;
+  ProtoInstance3530Inst: TX3DNode;
   ProtoInstance3545: TX3DPrototypeNode;
+  ProtoInstance3545Inst: TX3DNode;
   ProtoInstance3559: TX3DPrototypeNode;
+  ProtoInstance3559Inst: TX3DNode;
   ProtoInstance3572: TX3DPrototypeNode;
+  ProtoInstance3572Inst: TX3DNode;
 
 procedure InitManyClocksPart0;
 begin
@@ -62303,18 +62341,19 @@ ProximitySensor3109.Size := Vector3(50, 50, 50);
 Layer3059.FdChildren.Add(ProximitySensor3109);
 ProtoInstance3110 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3110.X3DName := 'AUJinBlink';
-(ProtoInstance3110.Field('translation') as TSFVec3f).Value := Vector3(65, 63.4, 0);
-(ProtoInstance3110.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3110.Field('description') as TSFString).Value := 'Jin Blink';
-(ProtoInstance3110.Field('menuItemString') as TMFString).Send(['JinBlink']);
-(ProtoInstance3110.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3110.Field('translation') <> nil then (ProtoInstance3110.Field('translation') as TSFVec3f).Value := Vector3(65, 63.4, 0);
+if ProtoInstance3110.Field('textTranslation') <> nil then (ProtoInstance3110.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3110.Field('description') <> nil then (ProtoInstance3110.Field('description') as TSFString).Value := 'Jin Blink';
+if ProtoInstance3110.Field('menuItemString') <> nil then (ProtoInstance3110.Field('menuItemString') as TMFString).Send(['JinBlink']);
+if ProtoInstance3110.Field('size') <> nil then (ProtoInstance3110.Field('size') as TSFVec2f).Value := Vector2(40, 3);
 end;
 
 procedure InitManyClocksPart1376;
 begin
-(ProtoInstance3110.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3110.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3110.Instantiate);
+if ProtoInstance3110.Field('fontSize') <> nil then (ProtoInstance3110.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3110.Field('spacing') <> nil then (ProtoInstance3110.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3110Inst := ProtoInstance3110.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3110Inst);
 { ROUTE JinBlink_Clock.fraction_changed TO AnimationAdapter_JinBlink.set_fraction }
 Layer3059.AddRoute(TimeSensor54.AnyEvent('fraction_changed', True), ScalarInterpolator55.EventSet_fraction);
 { ROUTE AUJinBlink.startTime TO JinBlink_Clock.startTime }
@@ -62325,14 +62364,15 @@ Layer3059.AddRoute(ProtoInstance3110.FieldOrEvent('stopTime'), TimeSensor54.FdSt
 Layer3059.AddRoute(ProtoInstance3110.FieldOrEvent('enabled'), TimeSensor54.FdEnabled.EventIn);
 ProtoInstance3122 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3122.X3DName := 'AUJinBrowLowerer';
-(ProtoInstance3122.Field('translation') as TSFVec3f).Value := Vector3(65, 60.4, 0);
-(ProtoInstance3122.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3122.Field('description') as TSFString).Value := 'Jin Brow Lowerer';
-(ProtoInstance3122.Field('menuItemString') as TMFString).Send(['JinBrowLowerer']);
-(ProtoInstance3122.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3122.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3122.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3122.Instantiate);
+if ProtoInstance3122.Field('translation') <> nil then (ProtoInstance3122.Field('translation') as TSFVec3f).Value := Vector3(65, 60.4, 0);
+if ProtoInstance3122.Field('textTranslation') <> nil then (ProtoInstance3122.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3122.Field('description') <> nil then (ProtoInstance3122.Field('description') as TSFString).Value := 'Jin Brow Lowerer';
+if ProtoInstance3122.Field('menuItemString') <> nil then (ProtoInstance3122.Field('menuItemString') as TMFString).Send(['JinBrowLowerer']);
+if ProtoInstance3122.Field('size') <> nil then (ProtoInstance3122.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3122.Field('fontSize') <> nil then (ProtoInstance3122.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3122.Field('spacing') <> nil then (ProtoInstance3122.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3122Inst := ProtoInstance3122.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3122Inst);
 { ROUTE JinBrowLowerer_Clock.fraction_changed TO AnimationAdapter_JinBrowLowerer.set_fraction }
 Layer3059.AddRoute(TimeSensor53.AnyEvent('fraction_changed', True), ScalarInterpolator56.EventSet_fraction);
 { ROUTE AUJinBrowLowerer.startTime TO JinBrowLowerer_Clock.startTime }
@@ -62343,19 +62383,20 @@ Layer3059.AddRoute(ProtoInstance3122.FieldOrEvent('stopTime'), TimeSensor53.FdSt
 Layer3059.AddRoute(ProtoInstance3122.FieldOrEvent('enabled'), TimeSensor53.FdEnabled.EventIn);
 ProtoInstance3134 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3134.X3DName := 'AUJinCheekPuffer';
-(ProtoInstance3134.Field('translation') as TSFVec3f).Value := Vector3(65, 57.39999999999999, 0);
-(ProtoInstance3134.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3134.Field('description') as TSFString).Value := 'Jin Cheek Puffer';
-(ProtoInstance3134.Field('menuItemString') as TMFString).Send(['JinCheekPuffer']);
-(ProtoInstance3134.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3134.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3134.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3134.Instantiate);
-{ ROUTE JinCheekPuffer_Clock.fraction_changed TO AnimationAdapter_JinCheekPuffer.set_fraction }
+if ProtoInstance3134.Field('translation') <> nil then (ProtoInstance3134.Field('translation') as TSFVec3f).Value := Vector3(65, 57.39999999999999, 0);
+if ProtoInstance3134.Field('textTranslation') <> nil then (ProtoInstance3134.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3134.Field('description') <> nil then (ProtoInstance3134.Field('description') as TSFString).Value := 'Jin Cheek Puffer';
+if ProtoInstance3134.Field('menuItemString') <> nil then (ProtoInstance3134.Field('menuItemString') as TMFString).Send(['JinCheekPuffer']);
+if ProtoInstance3134.Field('size') <> nil then (ProtoInstance3134.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3134.Field('fontSize') <> nil then (ProtoInstance3134.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3134.Field('spacing') <> nil then (ProtoInstance3134.Field('spacing') as TSFFloat).Value := 1.2;
 end;
 
 procedure InitManyClocksPart1377;
 begin
+ProtoInstance3134Inst := ProtoInstance3134.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3134Inst);
+{ ROUTE JinCheekPuffer_Clock.fraction_changed TO AnimationAdapter_JinCheekPuffer.set_fraction }
 Layer3059.AddRoute(TimeSensor52.AnyEvent('fraction_changed', True), ScalarInterpolator57.EventSet_fraction);
 { ROUTE AUJinCheekPuffer.startTime TO JinCheekPuffer_Clock.startTime }
 Layer3059.AddRoute(ProtoInstance3134.FieldOrEvent('startTime'), TimeSensor52.FdStartTime.EventIn);
@@ -62365,14 +62406,15 @@ Layer3059.AddRoute(ProtoInstance3134.FieldOrEvent('stopTime'), TimeSensor52.FdSt
 Layer3059.AddRoute(ProtoInstance3134.FieldOrEvent('enabled'), TimeSensor52.FdEnabled.EventIn);
 ProtoInstance3146 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3146.X3DName := 'AUJinCheekRaiser';
-(ProtoInstance3146.Field('translation') as TSFVec3f).Value := Vector3(65, 54.39999999999999, 0);
-(ProtoInstance3146.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3146.Field('description') as TSFString).Value := 'Jin Cheek Raiser';
-(ProtoInstance3146.Field('menuItemString') as TMFString).Send(['JinCheekRaiser']);
-(ProtoInstance3146.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3146.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3146.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3146.Instantiate);
+if ProtoInstance3146.Field('translation') <> nil then (ProtoInstance3146.Field('translation') as TSFVec3f).Value := Vector3(65, 54.39999999999999, 0);
+if ProtoInstance3146.Field('textTranslation') <> nil then (ProtoInstance3146.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3146.Field('description') <> nil then (ProtoInstance3146.Field('description') as TSFString).Value := 'Jin Cheek Raiser';
+if ProtoInstance3146.Field('menuItemString') <> nil then (ProtoInstance3146.Field('menuItemString') as TMFString).Send(['JinCheekRaiser']);
+if ProtoInstance3146.Field('size') <> nil then (ProtoInstance3146.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3146.Field('fontSize') <> nil then (ProtoInstance3146.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3146.Field('spacing') <> nil then (ProtoInstance3146.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3146Inst := ProtoInstance3146.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3146Inst);
 { ROUTE JinCheekRaiser_Clock.fraction_changed TO AnimationAdapter_JinCheekRaiser.set_fraction }
 Layer3059.AddRoute(TimeSensor51.AnyEvent('fraction_changed', True), ScalarInterpolator58.EventSet_fraction);
 { ROUTE AUJinCheekRaiser.startTime TO JinCheekRaiser_Clock.startTime }
@@ -62383,36 +62425,38 @@ Layer3059.AddRoute(ProtoInstance3146.FieldOrEvent('stopTime'), TimeSensor51.FdSt
 Layer3059.AddRoute(ProtoInstance3146.FieldOrEvent('enabled'), TimeSensor51.FdEnabled.EventIn);
 ProtoInstance3158 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3158.X3DName := 'AUJinChinRaiser';
-(ProtoInstance3158.Field('translation') as TSFVec3f).Value := Vector3(65, 51.39999999999999, 0);
-(ProtoInstance3158.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3158.Field('description') as TSFString).Value := 'Jin Chin Raiser';
-(ProtoInstance3158.Field('menuItemString') as TMFString).Send(['JinChinRaiser']);
-(ProtoInstance3158.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3158.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3158.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3158.Instantiate);
+if ProtoInstance3158.Field('translation') <> nil then (ProtoInstance3158.Field('translation') as TSFVec3f).Value := Vector3(65, 51.39999999999999, 0);
+if ProtoInstance3158.Field('textTranslation') <> nil then (ProtoInstance3158.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3158.Field('description') <> nil then (ProtoInstance3158.Field('description') as TSFString).Value := 'Jin Chin Raiser';
+if ProtoInstance3158.Field('menuItemString') <> nil then (ProtoInstance3158.Field('menuItemString') as TMFString).Send(['JinChinRaiser']);
+if ProtoInstance3158.Field('size') <> nil then (ProtoInstance3158.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3158.Field('fontSize') <> nil then (ProtoInstance3158.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3158.Field('spacing') <> nil then (ProtoInstance3158.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3158Inst := ProtoInstance3158.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3158Inst);
+end;
+
+procedure InitManyClocksPart1378;
+begin
 { ROUTE JinChinRaiser_Clock.fraction_changed TO AnimationAdapter_JinChinRaiser.set_fraction }
 Layer3059.AddRoute(TimeSensor50.AnyEvent('fraction_changed', True), ScalarInterpolator59.EventSet_fraction);
 { ROUTE AUJinChinRaiser.startTime TO JinChinRaiser_Clock.startTime }
 Layer3059.AddRoute(ProtoInstance3158.FieldOrEvent('startTime'), TimeSensor50.FdStartTime.EventIn);
 { ROUTE AUJinChinRaiser.stopTime TO JinChinRaiser_Clock.stopTime }
-end;
-
-procedure InitManyClocksPart1378;
-begin
 Layer3059.AddRoute(ProtoInstance3158.FieldOrEvent('stopTime'), TimeSensor50.FdStopTime.EventIn);
 { ROUTE AUJinChinRaiser.enabled TO JinChinRaiser_Clock.enabled }
 Layer3059.AddRoute(ProtoInstance3158.FieldOrEvent('enabled'), TimeSensor50.FdEnabled.EventIn);
 ProtoInstance3170 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3170.X3DName := 'AUJinDimpler';
-(ProtoInstance3170.Field('translation') as TSFVec3f).Value := Vector3(65, 48.39999999999999, 0);
-(ProtoInstance3170.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3170.Field('description') as TSFString).Value := 'Jin Dimpler';
-(ProtoInstance3170.Field('menuItemString') as TMFString).Send(['JinDimpler']);
-(ProtoInstance3170.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3170.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3170.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3170.Instantiate);
+if ProtoInstance3170.Field('translation') <> nil then (ProtoInstance3170.Field('translation') as TSFVec3f).Value := Vector3(65, 48.39999999999999, 0);
+if ProtoInstance3170.Field('textTranslation') <> nil then (ProtoInstance3170.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3170.Field('description') <> nil then (ProtoInstance3170.Field('description') as TSFString).Value := 'Jin Dimpler';
+if ProtoInstance3170.Field('menuItemString') <> nil then (ProtoInstance3170.Field('menuItemString') as TMFString).Send(['JinDimpler']);
+if ProtoInstance3170.Field('size') <> nil then (ProtoInstance3170.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3170.Field('fontSize') <> nil then (ProtoInstance3170.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3170.Field('spacing') <> nil then (ProtoInstance3170.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3170Inst := ProtoInstance3170.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3170Inst);
 { ROUTE JinDimpler_Clock.fraction_changed TO AnimationAdapter_JinDimpler.set_fraction }
 Layer3059.AddRoute(TimeSensor49.AnyEvent('fraction_changed', True), ScalarInterpolator60.EventSet_fraction);
 { ROUTE AUJinDimpler.startTime TO JinDimpler_Clock.startTime }
@@ -62423,16 +62467,21 @@ Layer3059.AddRoute(ProtoInstance3170.FieldOrEvent('stopTime'), TimeSensor49.FdSt
 Layer3059.AddRoute(ProtoInstance3170.FieldOrEvent('enabled'), TimeSensor49.FdEnabled.EventIn);
 ProtoInstance3182 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3182.X3DName := 'AUJinEyesClosed';
-(ProtoInstance3182.Field('translation') as TSFVec3f).Value := Vector3(65, 45.39999999999999, 0);
-(ProtoInstance3182.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3182.Field('description') as TSFString).Value := 'Jin Eyes Closed';
-(ProtoInstance3182.Field('menuItemString') as TMFString).Send(['JinEyesClosed']);
-(ProtoInstance3182.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3182.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3182.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3182.Instantiate);
+if ProtoInstance3182.Field('translation') <> nil then (ProtoInstance3182.Field('translation') as TSFVec3f).Value := Vector3(65, 45.39999999999999, 0);
+if ProtoInstance3182.Field('textTranslation') <> nil then (ProtoInstance3182.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3182.Field('description') <> nil then (ProtoInstance3182.Field('description') as TSFString).Value := 'Jin Eyes Closed';
+if ProtoInstance3182.Field('menuItemString') <> nil then (ProtoInstance3182.Field('menuItemString') as TMFString).Send(['JinEyesClosed']);
+if ProtoInstance3182.Field('size') <> nil then (ProtoInstance3182.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3182.Field('fontSize') <> nil then (ProtoInstance3182.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3182.Field('spacing') <> nil then (ProtoInstance3182.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3182Inst := ProtoInstance3182.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3182Inst);
 { ROUTE JinEyesClosed_Clock.fraction_changed TO AnimationAdapter_JinEyesClosed.set_fraction }
 Layer3059.AddRoute(TimeSensor48.AnyEvent('fraction_changed', True), ScalarInterpolator61.EventSet_fraction);
+end;
+
+procedure InitManyClocksPart1379;
+begin
 { ROUTE AUJinEyesClosed.startTime TO JinEyesClosed_Clock.startTime }
 Layer3059.AddRoute(ProtoInstance3182.FieldOrEvent('startTime'), TimeSensor48.FdStartTime.EventIn);
 { ROUTE AUJinEyesClosed.stopTime TO JinEyesClosed_Clock.stopTime }
@@ -62440,19 +62489,16 @@ Layer3059.AddRoute(ProtoInstance3182.FieldOrEvent('stopTime'), TimeSensor48.FdSt
 { ROUTE AUJinEyesClosed.enabled TO JinEyesClosed_Clock.enabled }
 Layer3059.AddRoute(ProtoInstance3182.FieldOrEvent('enabled'), TimeSensor48.FdEnabled.EventIn);
 ProtoInstance3194 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
-end;
-
-procedure InitManyClocksPart1379;
-begin
 ProtoInstance3194.X3DName := 'AUJinInnerBrowRaiser';
-(ProtoInstance3194.Field('translation') as TSFVec3f).Value := Vector3(65, 42.39999999999999, 0);
-(ProtoInstance3194.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3194.Field('description') as TSFString).Value := 'Jin Inner Brow Raiser';
-(ProtoInstance3194.Field('menuItemString') as TMFString).Send(['JinInnerBrowRaiser']);
-(ProtoInstance3194.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3194.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3194.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3194.Instantiate);
+if ProtoInstance3194.Field('translation') <> nil then (ProtoInstance3194.Field('translation') as TSFVec3f).Value := Vector3(65, 42.39999999999999, 0);
+if ProtoInstance3194.Field('textTranslation') <> nil then (ProtoInstance3194.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3194.Field('description') <> nil then (ProtoInstance3194.Field('description') as TSFString).Value := 'Jin Inner Brow Raiser';
+if ProtoInstance3194.Field('menuItemString') <> nil then (ProtoInstance3194.Field('menuItemString') as TMFString).Send(['JinInnerBrowRaiser']);
+if ProtoInstance3194.Field('size') <> nil then (ProtoInstance3194.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3194.Field('fontSize') <> nil then (ProtoInstance3194.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3194.Field('spacing') <> nil then (ProtoInstance3194.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3194Inst := ProtoInstance3194.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3194Inst);
 { ROUTE JinInnerBrowRaiser_Clock.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
 Layer3059.AddRoute(TimeSensor47.AnyEvent('fraction_changed', True), ScalarInterpolator62.EventSet_fraction);
 { ROUTE AUJinInnerBrowRaiser.startTime TO JinInnerBrowRaiser_Clock.startTime }
@@ -62463,36 +62509,38 @@ Layer3059.AddRoute(ProtoInstance3194.FieldOrEvent('stopTime'), TimeSensor47.FdSt
 Layer3059.AddRoute(ProtoInstance3194.FieldOrEvent('enabled'), TimeSensor47.FdEnabled.EventIn);
 ProtoInstance3206 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3206.X3DName := 'AUJinJawDrop';
-(ProtoInstance3206.Field('translation') as TSFVec3f).Value := Vector3(65, 39.39999999999999, 0);
-(ProtoInstance3206.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3206.Field('description') as TSFString).Value := 'Jin Jaw Drop';
-(ProtoInstance3206.Field('menuItemString') as TMFString).Send(['JinJawDrop']);
-(ProtoInstance3206.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3206.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3206.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3206.Instantiate);
+if ProtoInstance3206.Field('translation') <> nil then (ProtoInstance3206.Field('translation') as TSFVec3f).Value := Vector3(65, 39.39999999999999, 0);
+if ProtoInstance3206.Field('textTranslation') <> nil then (ProtoInstance3206.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3206.Field('description') <> nil then (ProtoInstance3206.Field('description') as TSFString).Value := 'Jin Jaw Drop';
+if ProtoInstance3206.Field('menuItemString') <> nil then (ProtoInstance3206.Field('menuItemString') as TMFString).Send(['JinJawDrop']);
+if ProtoInstance3206.Field('size') <> nil then (ProtoInstance3206.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3206.Field('fontSize') <> nil then (ProtoInstance3206.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3206.Field('spacing') <> nil then (ProtoInstance3206.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3206Inst := ProtoInstance3206.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3206Inst);
 { ROUTE JinJawDrop_Clock.fraction_changed TO AnimationAdapter_JinJawDrop.set_fraction }
 Layer3059.AddRoute(TimeSensor46.AnyEvent('fraction_changed', True), ScalarInterpolator63.EventSet_fraction);
 { ROUTE AUJinJawDrop.startTime TO JinJawDrop_Clock.startTime }
 Layer3059.AddRoute(ProtoInstance3206.FieldOrEvent('startTime'), TimeSensor46.FdStartTime.EventIn);
+end;
+
+procedure InitManyClocksPart1380;
+begin
 { ROUTE AUJinJawDrop.stopTime TO JinJawDrop_Clock.stopTime }
 Layer3059.AddRoute(ProtoInstance3206.FieldOrEvent('stopTime'), TimeSensor46.FdStopTime.EventIn);
 { ROUTE AUJinJawDrop.enabled TO JinJawDrop_Clock.enabled }
 Layer3059.AddRoute(ProtoInstance3206.FieldOrEvent('enabled'), TimeSensor46.FdEnabled.EventIn);
 ProtoInstance3218 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3218.X3DName := 'AUJinLidDroop';
-(ProtoInstance3218.Field('translation') as TSFVec3f).Value := Vector3(65, 36.39999999999999, 0);
-(ProtoInstance3218.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3218.Field('description') as TSFString).Value := 'Jin Lid Droop';
-end;
-
-procedure InitManyClocksPart1380;
-begin
-(ProtoInstance3218.Field('menuItemString') as TMFString).Send(['JinLidDroop']);
-(ProtoInstance3218.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3218.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3218.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3218.Instantiate);
+if ProtoInstance3218.Field('translation') <> nil then (ProtoInstance3218.Field('translation') as TSFVec3f).Value := Vector3(65, 36.39999999999999, 0);
+if ProtoInstance3218.Field('textTranslation') <> nil then (ProtoInstance3218.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3218.Field('description') <> nil then (ProtoInstance3218.Field('description') as TSFString).Value := 'Jin Lid Droop';
+if ProtoInstance3218.Field('menuItemString') <> nil then (ProtoInstance3218.Field('menuItemString') as TMFString).Send(['JinLidDroop']);
+if ProtoInstance3218.Field('size') <> nil then (ProtoInstance3218.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3218.Field('fontSize') <> nil then (ProtoInstance3218.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3218.Field('spacing') <> nil then (ProtoInstance3218.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3218Inst := ProtoInstance3218.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3218Inst);
 { ROUTE JinLidDroop_Clock.fraction_changed TO AnimationAdapter_JinLidDroop.set_fraction }
 Layer3059.AddRoute(TimeSensor45.AnyEvent('fraction_changed', True), ScalarInterpolator64.EventSet_fraction);
 { ROUTE AUJinLidDroop.startTime TO JinLidDroop_Clock.startTime }
@@ -62503,36 +62551,38 @@ Layer3059.AddRoute(ProtoInstance3218.FieldOrEvent('stopTime'), TimeSensor45.FdSt
 Layer3059.AddRoute(ProtoInstance3218.FieldOrEvent('enabled'), TimeSensor45.FdEnabled.EventIn);
 ProtoInstance3230 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3230.X3DName := 'AUJinLidTightener';
-(ProtoInstance3230.Field('translation') as TSFVec3f).Value := Vector3(65, 33.39999999999999, 0);
-(ProtoInstance3230.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3230.Field('description') as TSFString).Value := 'Jin Lid Tightener';
-(ProtoInstance3230.Field('menuItemString') as TMFString).Send(['JinLidTightener']);
-(ProtoInstance3230.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3230.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3230.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3230.Instantiate);
+if ProtoInstance3230.Field('translation') <> nil then (ProtoInstance3230.Field('translation') as TSFVec3f).Value := Vector3(65, 33.39999999999999, 0);
+if ProtoInstance3230.Field('textTranslation') <> nil then (ProtoInstance3230.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3230.Field('description') <> nil then (ProtoInstance3230.Field('description') as TSFString).Value := 'Jin Lid Tightener';
+if ProtoInstance3230.Field('menuItemString') <> nil then (ProtoInstance3230.Field('menuItemString') as TMFString).Send(['JinLidTightener']);
+if ProtoInstance3230.Field('size') <> nil then (ProtoInstance3230.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3230.Field('fontSize') <> nil then (ProtoInstance3230.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3230.Field('spacing') <> nil then (ProtoInstance3230.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3230Inst := ProtoInstance3230.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3230Inst);
 { ROUTE JinLidTightener_Clock.fraction_changed TO AnimationAdapter_JinLidTightener.set_fraction }
 Layer3059.AddRoute(TimeSensor44.AnyEvent('fraction_changed', True), ScalarInterpolator65.EventSet_fraction);
 { ROUTE AUJinLidTightener.startTime TO JinLidTightener_Clock.startTime }
 Layer3059.AddRoute(ProtoInstance3230.FieldOrEvent('startTime'), TimeSensor44.FdStartTime.EventIn);
 { ROUTE AUJinLidTightener.stopTime TO JinLidTightener_Clock.stopTime }
 Layer3059.AddRoute(ProtoInstance3230.FieldOrEvent('stopTime'), TimeSensor44.FdStopTime.EventIn);
-{ ROUTE AUJinLidTightener.enabled TO JinLidTightener_Clock.enabled }
-Layer3059.AddRoute(ProtoInstance3230.FieldOrEvent('enabled'), TimeSensor44.FdEnabled.EventIn);
-ProtoInstance3242 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
-ProtoInstance3242.X3DName := 'AUJinLipCornerDepressor';
-(ProtoInstance3242.Field('translation') as TSFVec3f).Value := Vector3(65, 30.399999999999995, 0);
-(ProtoInstance3242.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3242.Field('description') as TSFString).Value := 'Jin Lip Corner Depressor';
-(ProtoInstance3242.Field('menuItemString') as TMFString).Send(['JinLipCornerDepressor']);
-(ProtoInstance3242.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3242.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3242.Field('spacing') as TSFFloat).Value := 1.2;
 end;
 
 procedure InitManyClocksPart1381;
 begin
-Layer3059.FdChildren.Add(ProtoInstance3242.Instantiate);
+{ ROUTE AUJinLidTightener.enabled TO JinLidTightener_Clock.enabled }
+Layer3059.AddRoute(ProtoInstance3230.FieldOrEvent('enabled'), TimeSensor44.FdEnabled.EventIn);
+ProtoInstance3242 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
+ProtoInstance3242.X3DName := 'AUJinLipCornerDepressor';
+if ProtoInstance3242.Field('translation') <> nil then (ProtoInstance3242.Field('translation') as TSFVec3f).Value := Vector3(65, 30.399999999999995, 0);
+if ProtoInstance3242.Field('textTranslation') <> nil then (ProtoInstance3242.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3242.Field('description') <> nil then (ProtoInstance3242.Field('description') as TSFString).Value := 'Jin Lip Corner Depressor';
+if ProtoInstance3242.Field('menuItemString') <> nil then (ProtoInstance3242.Field('menuItemString') as TMFString).Send(['JinLipCornerDepressor']);
+if ProtoInstance3242.Field('size') <> nil then (ProtoInstance3242.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3242.Field('fontSize') <> nil then (ProtoInstance3242.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3242.Field('spacing') <> nil then (ProtoInstance3242.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3242Inst := ProtoInstance3242.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3242Inst);
 { ROUTE JinLipCornerDepressor_Clock.fraction_changed TO AnimationAdapter_JinLipCornerDepressor.set_fraction }
 Layer3059.AddRoute(TimeSensor43.AnyEvent('fraction_changed', True), ScalarInterpolator66.EventSet_fraction);
 { ROUTE AUJinLipCornerDepressor.startTime TO JinLipCornerDepressor_Clock.startTime }
@@ -62543,14 +62593,15 @@ Layer3059.AddRoute(ProtoInstance3242.FieldOrEvent('stopTime'), TimeSensor43.FdSt
 Layer3059.AddRoute(ProtoInstance3242.FieldOrEvent('enabled'), TimeSensor43.FdEnabled.EventIn);
 ProtoInstance3254 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3254.X3DName := 'AUJinLipCornerPuller';
-(ProtoInstance3254.Field('translation') as TSFVec3f).Value := Vector3(65, 27.399999999999995, 0);
-(ProtoInstance3254.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3254.Field('description') as TSFString).Value := 'Jin Lip Corner Puller';
-(ProtoInstance3254.Field('menuItemString') as TMFString).Send(['JinLipCornerPuller']);
-(ProtoInstance3254.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3254.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3254.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3254.Instantiate);
+if ProtoInstance3254.Field('translation') <> nil then (ProtoInstance3254.Field('translation') as TSFVec3f).Value := Vector3(65, 27.399999999999995, 0);
+if ProtoInstance3254.Field('textTranslation') <> nil then (ProtoInstance3254.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3254.Field('description') <> nil then (ProtoInstance3254.Field('description') as TSFString).Value := 'Jin Lip Corner Puller';
+if ProtoInstance3254.Field('menuItemString') <> nil then (ProtoInstance3254.Field('menuItemString') as TMFString).Send(['JinLipCornerPuller']);
+if ProtoInstance3254.Field('size') <> nil then (ProtoInstance3254.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3254.Field('fontSize') <> nil then (ProtoInstance3254.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3254.Field('spacing') <> nil then (ProtoInstance3254.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3254Inst := ProtoInstance3254.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3254Inst);
 { ROUTE JinLipCornerPuller_Clock.fraction_changed TO AnimationAdapter_JinLipCornerPuller.set_fraction }
 Layer3059.AddRoute(TimeSensor42.AnyEvent('fraction_changed', True), ScalarInterpolator67.EventSet_fraction);
 { ROUTE AUJinLipCornerPuller.startTime TO JinLipCornerPuller_Clock.startTime }
@@ -62559,23 +62610,24 @@ Layer3059.AddRoute(ProtoInstance3254.FieldOrEvent('startTime'), TimeSensor42.FdS
 Layer3059.AddRoute(ProtoInstance3254.FieldOrEvent('stopTime'), TimeSensor42.FdStopTime.EventIn);
 { ROUTE AUJinLipCornerPuller.enabled TO JinLipCornerPuller_Clock.enabled }
 Layer3059.AddRoute(ProtoInstance3254.FieldOrEvent('enabled'), TimeSensor42.FdEnabled.EventIn);
-ProtoInstance3266 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
-ProtoInstance3266.X3DName := 'AUJinLipFunneler';
-(ProtoInstance3266.Field('translation') as TSFVec3f).Value := Vector3(65, 24.399999999999995, 0);
-(ProtoInstance3266.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3266.Field('description') as TSFString).Value := 'Jin Lip Funneler';
-(ProtoInstance3266.Field('menuItemString') as TMFString).Send(['JinLipFunneler']);
-(ProtoInstance3266.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3266.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3266.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3266.Instantiate);
-{ ROUTE JinLipFunneler_Clock.fraction_changed TO AnimationAdapter_JinLipFunneler.set_fraction }
-Layer3059.AddRoute(TimeSensor41.AnyEvent('fraction_changed', True), ScalarInterpolator68.EventSet_fraction);
-{ ROUTE AUJinLipFunneler.startTime TO JinLipFunneler_Clock.startTime }
 end;
 
 procedure InitManyClocksPart1382;
 begin
+ProtoInstance3266 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
+ProtoInstance3266.X3DName := 'AUJinLipFunneler';
+if ProtoInstance3266.Field('translation') <> nil then (ProtoInstance3266.Field('translation') as TSFVec3f).Value := Vector3(65, 24.399999999999995, 0);
+if ProtoInstance3266.Field('textTranslation') <> nil then (ProtoInstance3266.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3266.Field('description') <> nil then (ProtoInstance3266.Field('description') as TSFString).Value := 'Jin Lip Funneler';
+if ProtoInstance3266.Field('menuItemString') <> nil then (ProtoInstance3266.Field('menuItemString') as TMFString).Send(['JinLipFunneler']);
+if ProtoInstance3266.Field('size') <> nil then (ProtoInstance3266.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3266.Field('fontSize') <> nil then (ProtoInstance3266.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3266.Field('spacing') <> nil then (ProtoInstance3266.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3266Inst := ProtoInstance3266.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3266Inst);
+{ ROUTE JinLipFunneler_Clock.fraction_changed TO AnimationAdapter_JinLipFunneler.set_fraction }
+Layer3059.AddRoute(TimeSensor41.AnyEvent('fraction_changed', True), ScalarInterpolator68.EventSet_fraction);
+{ ROUTE AUJinLipFunneler.startTime TO JinLipFunneler_Clock.startTime }
 Layer3059.AddRoute(ProtoInstance3266.FieldOrEvent('startTime'), TimeSensor41.FdStartTime.EventIn);
 { ROUTE AUJinLipFunneler.stopTime TO JinLipFunneler_Clock.stopTime }
 Layer3059.AddRoute(ProtoInstance3266.FieldOrEvent('stopTime'), TimeSensor41.FdStopTime.EventIn);
@@ -62583,14 +62635,15 @@ Layer3059.AddRoute(ProtoInstance3266.FieldOrEvent('stopTime'), TimeSensor41.FdSt
 Layer3059.AddRoute(ProtoInstance3266.FieldOrEvent('enabled'), TimeSensor41.FdEnabled.EventIn);
 ProtoInstance3278 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3278.X3DName := 'AUJinLipPressor';
-(ProtoInstance3278.Field('translation') as TSFVec3f).Value := Vector3(65, 21.399999999999995, 0);
-(ProtoInstance3278.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3278.Field('description') as TSFString).Value := 'Jin Lip Pressor';
-(ProtoInstance3278.Field('menuItemString') as TMFString).Send(['JinLipPressor']);
-(ProtoInstance3278.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3278.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3278.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3278.Instantiate);
+if ProtoInstance3278.Field('translation') <> nil then (ProtoInstance3278.Field('translation') as TSFVec3f).Value := Vector3(65, 21.399999999999995, 0);
+if ProtoInstance3278.Field('textTranslation') <> nil then (ProtoInstance3278.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3278.Field('description') <> nil then (ProtoInstance3278.Field('description') as TSFString).Value := 'Jin Lip Pressor';
+if ProtoInstance3278.Field('menuItemString') <> nil then (ProtoInstance3278.Field('menuItemString') as TMFString).Send(['JinLipPressor']);
+if ProtoInstance3278.Field('size') <> nil then (ProtoInstance3278.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3278.Field('fontSize') <> nil then (ProtoInstance3278.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3278.Field('spacing') <> nil then (ProtoInstance3278.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3278Inst := ProtoInstance3278.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3278Inst);
 { ROUTE JinLipPressor_Clock.fraction_changed TO AnimationAdapter_JinLipPressor.set_fraction }
 Layer3059.AddRoute(TimeSensor40.AnyEvent('fraction_changed', True), ScalarInterpolator69.EventSet_fraction);
 { ROUTE AUJinLipPressor.startTime TO JinLipPressor_Clock.startTime }
@@ -62601,14 +62654,19 @@ Layer3059.AddRoute(ProtoInstance3278.FieldOrEvent('stopTime'), TimeSensor40.FdSt
 Layer3059.AddRoute(ProtoInstance3278.FieldOrEvent('enabled'), TimeSensor40.FdEnabled.EventIn);
 ProtoInstance3290 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3290.X3DName := 'AUJinLipPuckerer';
-(ProtoInstance3290.Field('translation') as TSFVec3f).Value := Vector3(65, 18.4, 0);
-(ProtoInstance3290.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3290.Field('description') as TSFString).Value := 'Jin Lip Puckerer';
-(ProtoInstance3290.Field('menuItemString') as TMFString).Send(['JinLipPuckerer']);
-(ProtoInstance3290.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3290.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3290.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3290.Instantiate);
+end;
+
+procedure InitManyClocksPart1383;
+begin
+if ProtoInstance3290.Field('translation') <> nil then (ProtoInstance3290.Field('translation') as TSFVec3f).Value := Vector3(65, 18.4, 0);
+if ProtoInstance3290.Field('textTranslation') <> nil then (ProtoInstance3290.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3290.Field('description') <> nil then (ProtoInstance3290.Field('description') as TSFString).Value := 'Jin Lip Puckerer';
+if ProtoInstance3290.Field('menuItemString') <> nil then (ProtoInstance3290.Field('menuItemString') as TMFString).Send(['JinLipPuckerer']);
+if ProtoInstance3290.Field('size') <> nil then (ProtoInstance3290.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3290.Field('fontSize') <> nil then (ProtoInstance3290.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3290.Field('spacing') <> nil then (ProtoInstance3290.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3290Inst := ProtoInstance3290.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3290Inst);
 { ROUTE JinLipPuckerer_Clock.fraction_changed TO AnimationAdapter_JinLipPuckerer.set_fraction }
 Layer3059.AddRoute(TimeSensor39.AnyEvent('fraction_changed', True), ScalarInterpolator70.EventSet_fraction);
 { ROUTE AUJinLipPuckerer.startTime TO JinLipPuckerer_Clock.startTime }
@@ -62616,21 +62674,18 @@ Layer3059.AddRoute(ProtoInstance3290.FieldOrEvent('startTime'), TimeSensor39.FdS
 { ROUTE AUJinLipPuckerer.stopTime TO JinLipPuckerer_Clock.stopTime }
 Layer3059.AddRoute(ProtoInstance3290.FieldOrEvent('stopTime'), TimeSensor39.FdStopTime.EventIn);
 { ROUTE AUJinLipPuckerer.enabled TO JinLipPuckerer_Clock.enabled }
-end;
-
-procedure InitManyClocksPart1383;
-begin
 Layer3059.AddRoute(ProtoInstance3290.FieldOrEvent('enabled'), TimeSensor39.FdEnabled.EventIn);
 ProtoInstance3302 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3302.X3DName := 'AUJinLipsPart';
-(ProtoInstance3302.Field('translation') as TSFVec3f).Value := Vector3(65, 15.399999999999997, 0);
-(ProtoInstance3302.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3302.Field('description') as TSFString).Value := 'Jin Lips Part';
-(ProtoInstance3302.Field('menuItemString') as TMFString).Send(['JinLipsPart']);
-(ProtoInstance3302.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3302.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3302.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3302.Instantiate);
+if ProtoInstance3302.Field('translation') <> nil then (ProtoInstance3302.Field('translation') as TSFVec3f).Value := Vector3(65, 15.399999999999997, 0);
+if ProtoInstance3302.Field('textTranslation') <> nil then (ProtoInstance3302.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3302.Field('description') <> nil then (ProtoInstance3302.Field('description') as TSFString).Value := 'Jin Lips Part';
+if ProtoInstance3302.Field('menuItemString') <> nil then (ProtoInstance3302.Field('menuItemString') as TMFString).Send(['JinLipsPart']);
+if ProtoInstance3302.Field('size') <> nil then (ProtoInstance3302.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3302.Field('fontSize') <> nil then (ProtoInstance3302.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3302.Field('spacing') <> nil then (ProtoInstance3302.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3302Inst := ProtoInstance3302.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3302Inst);
 { ROUTE JinLipsPart_Clock.fraction_changed TO AnimationAdapter_JinLipsPart.set_fraction }
 Layer3059.AddRoute(TimeSensor38.AnyEvent('fraction_changed', True), ScalarInterpolator71.EventSet_fraction);
 { ROUTE AUJinLipsPart.startTime TO JinLipsPart_Clock.startTime }
@@ -62641,14 +62696,19 @@ Layer3059.AddRoute(ProtoInstance3302.FieldOrEvent('stopTime'), TimeSensor38.FdSt
 Layer3059.AddRoute(ProtoInstance3302.FieldOrEvent('enabled'), TimeSensor38.FdEnabled.EventIn);
 ProtoInstance3314 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3314.X3DName := 'AUJinLipStretcher';
-(ProtoInstance3314.Field('translation') as TSFVec3f).Value := Vector3(65, 12.399999999999999, 0);
-(ProtoInstance3314.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3314.Field('description') as TSFString).Value := 'Jin Lip Stretcher';
-(ProtoInstance3314.Field('menuItemString') as TMFString).Send(['JinLipStretcher']);
-(ProtoInstance3314.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3314.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3314.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3314.Instantiate);
+if ProtoInstance3314.Field('translation') <> nil then (ProtoInstance3314.Field('translation') as TSFVec3f).Value := Vector3(65, 12.399999999999999, 0);
+if ProtoInstance3314.Field('textTranslation') <> nil then (ProtoInstance3314.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+end;
+
+procedure InitManyClocksPart1384;
+begin
+if ProtoInstance3314.Field('description') <> nil then (ProtoInstance3314.Field('description') as TSFString).Value := 'Jin Lip Stretcher';
+if ProtoInstance3314.Field('menuItemString') <> nil then (ProtoInstance3314.Field('menuItemString') as TMFString).Send(['JinLipStretcher']);
+if ProtoInstance3314.Field('size') <> nil then (ProtoInstance3314.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3314.Field('fontSize') <> nil then (ProtoInstance3314.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3314.Field('spacing') <> nil then (ProtoInstance3314.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3314Inst := ProtoInstance3314.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3314Inst);
 { ROUTE JinLipStretcher_Clock.fraction_changed TO AnimationAdapter_JinLipStretcher.set_fraction }
 Layer3059.AddRoute(TimeSensor37.AnyEvent('fraction_changed', True), ScalarInterpolator72.EventSet_fraction);
 { ROUTE AUJinLipStretcher.startTime TO JinLipStretcher_Clock.startTime }
@@ -62659,18 +62719,15 @@ Layer3059.AddRoute(ProtoInstance3314.FieldOrEvent('stopTime'), TimeSensor37.FdSt
 Layer3059.AddRoute(ProtoInstance3314.FieldOrEvent('enabled'), TimeSensor37.FdEnabled.EventIn);
 ProtoInstance3326 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3326.X3DName := 'AUJinLipSuck';
-(ProtoInstance3326.Field('translation') as TSFVec3f).Value := Vector3(65, 9.399999999999999, 0);
-end;
-
-procedure InitManyClocksPart1384;
-begin
-(ProtoInstance3326.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3326.Field('description') as TSFString).Value := 'Jin Lip Suck';
-(ProtoInstance3326.Field('menuItemString') as TMFString).Send(['JinLipSuck']);
-(ProtoInstance3326.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3326.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3326.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3326.Instantiate);
+if ProtoInstance3326.Field('translation') <> nil then (ProtoInstance3326.Field('translation') as TSFVec3f).Value := Vector3(65, 9.399999999999999, 0);
+if ProtoInstance3326.Field('textTranslation') <> nil then (ProtoInstance3326.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3326.Field('description') <> nil then (ProtoInstance3326.Field('description') as TSFString).Value := 'Jin Lip Suck';
+if ProtoInstance3326.Field('menuItemString') <> nil then (ProtoInstance3326.Field('menuItemString') as TMFString).Send(['JinLipSuck']);
+if ProtoInstance3326.Field('size') <> nil then (ProtoInstance3326.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3326.Field('fontSize') <> nil then (ProtoInstance3326.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3326.Field('spacing') <> nil then (ProtoInstance3326.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3326Inst := ProtoInstance3326.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3326Inst);
 { ROUTE JinLipSuck_Clock.fraction_changed TO AnimationAdapter_JinLipSuck.set_fraction }
 Layer3059.AddRoute(TimeSensor36.AnyEvent('fraction_changed', True), ScalarInterpolator73.EventSet_fraction);
 { ROUTE AUJinLipSuck.startTime TO JinLipSuck_Clock.startTime }
@@ -62681,14 +62738,19 @@ Layer3059.AddRoute(ProtoInstance3326.FieldOrEvent('stopTime'), TimeSensor36.FdSt
 Layer3059.AddRoute(ProtoInstance3326.FieldOrEvent('enabled'), TimeSensor36.FdEnabled.EventIn);
 ProtoInstance3338 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3338.X3DName := 'AUJinLipTightener';
-(ProtoInstance3338.Field('translation') as TSFVec3f).Value := Vector3(65, 6.399999999999999, 0);
-(ProtoInstance3338.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3338.Field('description') as TSFString).Value := 'Jin Lip Tightener';
-(ProtoInstance3338.Field('menuItemString') as TMFString).Send(['JinLipTightener']);
-(ProtoInstance3338.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3338.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3338.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3338.Instantiate);
+if ProtoInstance3338.Field('translation') <> nil then (ProtoInstance3338.Field('translation') as TSFVec3f).Value := Vector3(65, 6.399999999999999, 0);
+if ProtoInstance3338.Field('textTranslation') <> nil then (ProtoInstance3338.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3338.Field('description') <> nil then (ProtoInstance3338.Field('description') as TSFString).Value := 'Jin Lip Tightener';
+if ProtoInstance3338.Field('menuItemString') <> nil then (ProtoInstance3338.Field('menuItemString') as TMFString).Send(['JinLipTightener']);
+end;
+
+procedure InitManyClocksPart1385;
+begin
+if ProtoInstance3338.Field('size') <> nil then (ProtoInstance3338.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3338.Field('fontSize') <> nil then (ProtoInstance3338.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3338.Field('spacing') <> nil then (ProtoInstance3338.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3338Inst := ProtoInstance3338.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3338Inst);
 { ROUTE JinLipTightener_Clock.fraction_changed TO AnimationAdapter_JinLipTightener.set_fraction }
 Layer3059.AddRoute(TimeSensor35.AnyEvent('fraction_changed', True), ScalarInterpolator74.EventSet_fraction);
 { ROUTE AUJinLipTightener.startTime TO JinLipTightener_Clock.startTime }
@@ -62699,18 +62761,15 @@ Layer3059.AddRoute(ProtoInstance3338.FieldOrEvent('stopTime'), TimeSensor35.FdSt
 Layer3059.AddRoute(ProtoInstance3338.FieldOrEvent('enabled'), TimeSensor35.FdEnabled.EventIn);
 ProtoInstance3350 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3350.X3DName := 'AUJinLowerLipDepressor';
-(ProtoInstance3350.Field('translation') as TSFVec3f).Value := Vector3(65, 3.399999999999995, 0);
-(ProtoInstance3350.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3350.Field('description') as TSFString).Value := 'Jin Lower Lip Depressor';
-(ProtoInstance3350.Field('menuItemString') as TMFString).Send(['JinLowerLipDepressor']);
-(ProtoInstance3350.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-end;
-
-procedure InitManyClocksPart1385;
-begin
-(ProtoInstance3350.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3350.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3350.Instantiate);
+if ProtoInstance3350.Field('translation') <> nil then (ProtoInstance3350.Field('translation') as TSFVec3f).Value := Vector3(65, 3.399999999999995, 0);
+if ProtoInstance3350.Field('textTranslation') <> nil then (ProtoInstance3350.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3350.Field('description') <> nil then (ProtoInstance3350.Field('description') as TSFString).Value := 'Jin Lower Lip Depressor';
+if ProtoInstance3350.Field('menuItemString') <> nil then (ProtoInstance3350.Field('menuItemString') as TMFString).Send(['JinLowerLipDepressor']);
+if ProtoInstance3350.Field('size') <> nil then (ProtoInstance3350.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3350.Field('fontSize') <> nil then (ProtoInstance3350.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3350.Field('spacing') <> nil then (ProtoInstance3350.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3350Inst := ProtoInstance3350.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3350Inst);
 { ROUTE JinLowerLipDepressor_Clock.fraction_changed TO AnimationAdapter_JinLowerLipDepressor.set_fraction }
 Layer3059.AddRoute(TimeSensor34.AnyEvent('fraction_changed', True), ScalarInterpolator75.EventSet_fraction);
 { ROUTE AUJinLowerLipDepressor.startTime TO JinLowerLipDepressor_Clock.startTime }
@@ -62721,14 +62780,19 @@ Layer3059.AddRoute(ProtoInstance3350.FieldOrEvent('stopTime'), TimeSensor34.FdSt
 Layer3059.AddRoute(ProtoInstance3350.FieldOrEvent('enabled'), TimeSensor34.FdEnabled.EventIn);
 ProtoInstance3362 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3362.X3DName := 'AUJinMouthStretch';
-(ProtoInstance3362.Field('translation') as TSFVec3f).Value := Vector3(65, 0.399999999999995, 0);
-(ProtoInstance3362.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3362.Field('description') as TSFString).Value := 'Jin Mouth Stretch';
-(ProtoInstance3362.Field('menuItemString') as TMFString).Send(['JinMouthStretch']);
-(ProtoInstance3362.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3362.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3362.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3362.Instantiate);
+if ProtoInstance3362.Field('translation') <> nil then (ProtoInstance3362.Field('translation') as TSFVec3f).Value := Vector3(65, 0.399999999999995, 0);
+if ProtoInstance3362.Field('textTranslation') <> nil then (ProtoInstance3362.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3362.Field('description') <> nil then (ProtoInstance3362.Field('description') as TSFString).Value := 'Jin Mouth Stretch';
+if ProtoInstance3362.Field('menuItemString') <> nil then (ProtoInstance3362.Field('menuItemString') as TMFString).Send(['JinMouthStretch']);
+if ProtoInstance3362.Field('size') <> nil then (ProtoInstance3362.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3362.Field('fontSize') <> nil then (ProtoInstance3362.Field('fontSize') as TSFFloat).Value := 2.4;
+end;
+
+procedure InitManyClocksPart1386;
+begin
+if ProtoInstance3362.Field('spacing') <> nil then (ProtoInstance3362.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3362Inst := ProtoInstance3362.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3362Inst);
 { ROUTE JinMouthStretch_Clock.fraction_changed TO AnimationAdapter_JinMouthStretch.set_fraction }
 Layer3059.AddRoute(TimeSensor33.AnyEvent('fraction_changed', True), ScalarInterpolator76.EventSet_fraction);
 { ROUTE AUJinMouthStretch.startTime TO JinMouthStretch_Clock.startTime }
@@ -62739,19 +62803,16 @@ Layer3059.AddRoute(ProtoInstance3362.FieldOrEvent('stopTime'), TimeSensor33.FdSt
 Layer3059.AddRoute(ProtoInstance3362.FieldOrEvent('enabled'), TimeSensor33.FdEnabled.EventIn);
 ProtoInstance3374 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3374.X3DName := 'AUJinNasolabialDeepener';
-(ProtoInstance3374.Field('translation') as TSFVec3f).Value := Vector3(65, -2.6000000000000085, 0);
-(ProtoInstance3374.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3374.Field('description') as TSFString).Value := 'Jin Nasolabial Deepener';
-(ProtoInstance3374.Field('menuItemString') as TMFString).Send(['JinNasolabialDeepener']);
-(ProtoInstance3374.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3374.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3374.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3374.Instantiate);
+if ProtoInstance3374.Field('translation') <> nil then (ProtoInstance3374.Field('translation') as TSFVec3f).Value := Vector3(65, -2.6000000000000085, 0);
+if ProtoInstance3374.Field('textTranslation') <> nil then (ProtoInstance3374.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3374.Field('description') <> nil then (ProtoInstance3374.Field('description') as TSFString).Value := 'Jin Nasolabial Deepener';
+if ProtoInstance3374.Field('menuItemString') <> nil then (ProtoInstance3374.Field('menuItemString') as TMFString).Send(['JinNasolabialDeepener']);
+if ProtoInstance3374.Field('size') <> nil then (ProtoInstance3374.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3374.Field('fontSize') <> nil then (ProtoInstance3374.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3374.Field('spacing') <> nil then (ProtoInstance3374.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3374Inst := ProtoInstance3374.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3374Inst);
 { ROUTE JinNasolabialDeepener_Clock.fraction_changed TO AnimationAdapter_JinNasolabialDeepener.set_fraction }
-end;
-
-procedure InitManyClocksPart1386;
-begin
 Layer3059.AddRoute(TimeSensor32.AnyEvent('fraction_changed', True), ScalarInterpolator77.EventSet_fraction);
 { ROUTE AUJinNasolabialDeepener.startTime TO JinNasolabialDeepener_Clock.startTime }
 Layer3059.AddRoute(ProtoInstance3374.FieldOrEvent('startTime'), TimeSensor32.FdStartTime.EventIn);
@@ -62761,14 +62822,19 @@ Layer3059.AddRoute(ProtoInstance3374.FieldOrEvent('stopTime'), TimeSensor32.FdSt
 Layer3059.AddRoute(ProtoInstance3374.FieldOrEvent('enabled'), TimeSensor32.FdEnabled.EventIn);
 ProtoInstance3386 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3386.X3DName := 'AUJinNoseWrinkler';
-(ProtoInstance3386.Field('translation') as TSFVec3f).Value := Vector3(65, -5.6000000000000085, 0);
-(ProtoInstance3386.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3386.Field('description') as TSFString).Value := 'Jin Nose Wrinkler';
-(ProtoInstance3386.Field('menuItemString') as TMFString).Send(['JinNoseWrinkler']);
-(ProtoInstance3386.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3386.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3386.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3386.Instantiate);
+if ProtoInstance3386.Field('translation') <> nil then (ProtoInstance3386.Field('translation') as TSFVec3f).Value := Vector3(65, -5.6000000000000085, 0);
+if ProtoInstance3386.Field('textTranslation') <> nil then (ProtoInstance3386.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3386.Field('description') <> nil then (ProtoInstance3386.Field('description') as TSFString).Value := 'Jin Nose Wrinkler';
+if ProtoInstance3386.Field('menuItemString') <> nil then (ProtoInstance3386.Field('menuItemString') as TMFString).Send(['JinNoseWrinkler']);
+if ProtoInstance3386.Field('size') <> nil then (ProtoInstance3386.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3386.Field('fontSize') <> nil then (ProtoInstance3386.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3386.Field('spacing') <> nil then (ProtoInstance3386.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3386Inst := ProtoInstance3386.Instantiate;
+end;
+
+procedure InitManyClocksPart1387;
+begin
+Layer3059.FdChildren.Add(ProtoInstance3386Inst);
 { ROUTE JinNoseWrinkler_Clock.fraction_changed TO AnimationAdapter_JinNoseWrinkler.set_fraction }
 Layer3059.AddRoute(TimeSensor31.AnyEvent('fraction_changed', True), ScalarInterpolator78.EventSet_fraction);
 { ROUTE AUJinNoseWrinkler.startTime TO JinNoseWrinkler_Clock.startTime }
@@ -62779,37 +62845,39 @@ Layer3059.AddRoute(ProtoInstance3386.FieldOrEvent('stopTime'), TimeSensor31.FdSt
 Layer3059.AddRoute(ProtoInstance3386.FieldOrEvent('enabled'), TimeSensor31.FdEnabled.EventIn);
 ProtoInstance3398 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3398.X3DName := 'AUJinOuterBrowRaiser';
-(ProtoInstance3398.Field('translation') as TSFVec3f).Value := Vector3(65, -8.600000000000009, 0);
-(ProtoInstance3398.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3398.Field('description') as TSFString).Value := 'Jin Outer Brow Raiser';
-(ProtoInstance3398.Field('menuItemString') as TMFString).Send(['JinOuterBrowRaiser']);
-(ProtoInstance3398.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3398.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3398.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3398.Instantiate);
+if ProtoInstance3398.Field('translation') <> nil then (ProtoInstance3398.Field('translation') as TSFVec3f).Value := Vector3(65, -8.600000000000009, 0);
+if ProtoInstance3398.Field('textTranslation') <> nil then (ProtoInstance3398.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3398.Field('description') <> nil then (ProtoInstance3398.Field('description') as TSFString).Value := 'Jin Outer Brow Raiser';
+if ProtoInstance3398.Field('menuItemString') <> nil then (ProtoInstance3398.Field('menuItemString') as TMFString).Send(['JinOuterBrowRaiser']);
+if ProtoInstance3398.Field('size') <> nil then (ProtoInstance3398.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3398.Field('fontSize') <> nil then (ProtoInstance3398.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3398.Field('spacing') <> nil then (ProtoInstance3398.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3398Inst := ProtoInstance3398.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3398Inst);
 { ROUTE JinOuterBrowRaiser_Clock.fraction_changed TO AnimationAdapter_JinOuterBrowRaiser.set_fraction }
 Layer3059.AddRoute(TimeSensor30.AnyEvent('fraction_changed', True), ScalarInterpolator79.EventSet_fraction);
 { ROUTE AUJinOuterBrowRaiser.startTime TO JinOuterBrowRaiser_Clock.startTime }
 Layer3059.AddRoute(ProtoInstance3398.FieldOrEvent('startTime'), TimeSensor30.FdStartTime.EventIn);
 { ROUTE AUJinOuterBrowRaiser.stopTime TO JinOuterBrowRaiser_Clock.stopTime }
-end;
-
-procedure InitManyClocksPart1387;
-begin
 Layer3059.AddRoute(ProtoInstance3398.FieldOrEvent('stopTime'), TimeSensor30.FdStopTime.EventIn);
 { ROUTE AUJinOuterBrowRaiser.enabled TO JinOuterBrowRaiser_Clock.enabled }
 Layer3059.AddRoute(ProtoInstance3398.FieldOrEvent('enabled'), TimeSensor30.FdEnabled.EventIn);
 ProtoInstance3410 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3410.X3DName := 'AUJinSlit';
-(ProtoInstance3410.Field('translation') as TSFVec3f).Value := Vector3(65, -11.600000000000009, 0);
-(ProtoInstance3410.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3410.Field('description') as TSFString).Value := 'Jin Slit';
-(ProtoInstance3410.Field('menuItemString') as TMFString).Send(['JinSlit']);
-(ProtoInstance3410.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3410.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3410.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3410.Instantiate);
+if ProtoInstance3410.Field('translation') <> nil then (ProtoInstance3410.Field('translation') as TSFVec3f).Value := Vector3(65, -11.600000000000009, 0);
+if ProtoInstance3410.Field('textTranslation') <> nil then (ProtoInstance3410.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3410.Field('description') <> nil then (ProtoInstance3410.Field('description') as TSFString).Value := 'Jin Slit';
+if ProtoInstance3410.Field('menuItemString') <> nil then (ProtoInstance3410.Field('menuItemString') as TMFString).Send(['JinSlit']);
+if ProtoInstance3410.Field('size') <> nil then (ProtoInstance3410.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3410.Field('fontSize') <> nil then (ProtoInstance3410.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3410.Field('spacing') <> nil then (ProtoInstance3410.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3410Inst := ProtoInstance3410.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3410Inst);
 { ROUTE JinSlit_Clock.fraction_changed TO AnimationAdapter_JinSlit.set_fraction }
+end;
+
+procedure InitManyClocksPart1388;
+begin
 Layer3059.AddRoute(TimeSensor29.AnyEvent('fraction_changed', True), ScalarInterpolator80.EventSet_fraction);
 { ROUTE AUJinSlit.startTime TO JinSlit_Clock.startTime }
 Layer3059.AddRoute(ProtoInstance3410.FieldOrEvent('startTime'), TimeSensor29.FdStartTime.EventIn);
@@ -62819,14 +62887,15 @@ Layer3059.AddRoute(ProtoInstance3410.FieldOrEvent('stopTime'), TimeSensor29.FdSt
 Layer3059.AddRoute(ProtoInstance3410.FieldOrEvent('enabled'), TimeSensor29.FdEnabled.EventIn);
 ProtoInstance3422 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3422.X3DName := 'AUJinSquint';
-(ProtoInstance3422.Field('translation') as TSFVec3f).Value := Vector3(65, -14.600000000000001, 0);
-(ProtoInstance3422.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3422.Field('description') as TSFString).Value := 'Jin Squint';
-(ProtoInstance3422.Field('menuItemString') as TMFString).Send(['JinSquint']);
-(ProtoInstance3422.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3422.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3422.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3422.Instantiate);
+if ProtoInstance3422.Field('translation') <> nil then (ProtoInstance3422.Field('translation') as TSFVec3f).Value := Vector3(65, -14.600000000000001, 0);
+if ProtoInstance3422.Field('textTranslation') <> nil then (ProtoInstance3422.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3422.Field('description') <> nil then (ProtoInstance3422.Field('description') as TSFString).Value := 'Jin Squint';
+if ProtoInstance3422.Field('menuItemString') <> nil then (ProtoInstance3422.Field('menuItemString') as TMFString).Send(['JinSquint']);
+if ProtoInstance3422.Field('size') <> nil then (ProtoInstance3422.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3422.Field('fontSize') <> nil then (ProtoInstance3422.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3422.Field('spacing') <> nil then (ProtoInstance3422.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3422Inst := ProtoInstance3422.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3422Inst);
 { ROUTE JinSquint_Clock.fraction_changed TO AnimationAdapter_JinSquint.set_fraction }
 Layer3059.AddRoute(TimeSensor28.AnyEvent('fraction_changed', True), ScalarInterpolator81.EventSet_fraction);
 { ROUTE AUJinSquint.startTime TO JinSquint_Clock.startTime }
@@ -62836,22 +62905,23 @@ Layer3059.AddRoute(ProtoInstance3422.FieldOrEvent('stopTime'), TimeSensor28.FdSt
 { ROUTE AUJinSquint.enabled TO JinSquint_Clock.enabled }
 Layer3059.AddRoute(ProtoInstance3422.FieldOrEvent('enabled'), TimeSensor28.FdEnabled.EventIn);
 ProtoInstance3434 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
-end;
-
-procedure InitManyClocksPart1388;
-begin
 ProtoInstance3434.X3DName := 'AUJinUpperLidRaiser';
-(ProtoInstance3434.Field('translation') as TSFVec3f).Value := Vector3(65, -17.6, 0);
-(ProtoInstance3434.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3434.Field('description') as TSFString).Value := 'Jin Upper Lid Raiser';
-(ProtoInstance3434.Field('menuItemString') as TMFString).Send(['JinUpperLidRaiser']);
-(ProtoInstance3434.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3434.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3434.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3434.Instantiate);
+if ProtoInstance3434.Field('translation') <> nil then (ProtoInstance3434.Field('translation') as TSFVec3f).Value := Vector3(65, -17.6, 0);
+if ProtoInstance3434.Field('textTranslation') <> nil then (ProtoInstance3434.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3434.Field('description') <> nil then (ProtoInstance3434.Field('description') as TSFString).Value := 'Jin Upper Lid Raiser';
+if ProtoInstance3434.Field('menuItemString') <> nil then (ProtoInstance3434.Field('menuItemString') as TMFString).Send(['JinUpperLidRaiser']);
+if ProtoInstance3434.Field('size') <> nil then (ProtoInstance3434.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3434.Field('fontSize') <> nil then (ProtoInstance3434.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3434.Field('spacing') <> nil then (ProtoInstance3434.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3434Inst := ProtoInstance3434.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3434Inst);
 { ROUTE JinUpperLidRaiser_Clock.fraction_changed TO AnimationAdapter_JinUpperLidRaiser.set_fraction }
 Layer3059.AddRoute(TimeSensor27.AnyEvent('fraction_changed', True), ScalarInterpolator82.EventSet_fraction);
 { ROUTE AUJinUpperLidRaiser.startTime TO JinUpperLidRaiser_Clock.startTime }
+end;
+
+procedure InitManyClocksPart1389;
+begin
 Layer3059.AddRoute(ProtoInstance3434.FieldOrEvent('startTime'), TimeSensor27.FdStartTime.EventIn);
 { ROUTE AUJinUpperLidRaiser.stopTime TO JinUpperLidRaiser_Clock.stopTime }
 Layer3059.AddRoute(ProtoInstance3434.FieldOrEvent('stopTime'), TimeSensor27.FdStopTime.EventIn);
@@ -62859,14 +62929,15 @@ Layer3059.AddRoute(ProtoInstance3434.FieldOrEvent('stopTime'), TimeSensor27.FdSt
 Layer3059.AddRoute(ProtoInstance3434.FieldOrEvent('enabled'), TimeSensor27.FdEnabled.EventIn);
 ProtoInstance3446 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3446.X3DName := 'AUJinUpperLipRaiser';
-(ProtoInstance3446.Field('translation') as TSFVec3f).Value := Vector3(65, -20.6, 0);
-(ProtoInstance3446.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3446.Field('description') as TSFString).Value := 'Jin Upper Lip Raiser';
-(ProtoInstance3446.Field('menuItemString') as TMFString).Send(['JinUpperLipRaiser']);
-(ProtoInstance3446.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3446.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3446.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3446.Instantiate);
+if ProtoInstance3446.Field('translation') <> nil then (ProtoInstance3446.Field('translation') as TSFVec3f).Value := Vector3(65, -20.6, 0);
+if ProtoInstance3446.Field('textTranslation') <> nil then (ProtoInstance3446.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3446.Field('description') <> nil then (ProtoInstance3446.Field('description') as TSFString).Value := 'Jin Upper Lip Raiser';
+if ProtoInstance3446.Field('menuItemString') <> nil then (ProtoInstance3446.Field('menuItemString') as TMFString).Send(['JinUpperLipRaiser']);
+if ProtoInstance3446.Field('size') <> nil then (ProtoInstance3446.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3446.Field('fontSize') <> nil then (ProtoInstance3446.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3446.Field('spacing') <> nil then (ProtoInstance3446.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3446Inst := ProtoInstance3446.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3446Inst);
 { ROUTE JinUpperLipRaiser_Clock.fraction_changed TO AnimationAdapter_JinUpperLipRaiser.set_fraction }
 Layer3059.AddRoute(TimeSensor26.AnyEvent('fraction_changed', True), ScalarInterpolator83.EventSet_fraction);
 { ROUTE AUJinUpperLipRaiser.startTime TO JinUpperLipRaiser_Clock.startTime }
@@ -62877,36 +62948,38 @@ Layer3059.AddRoute(ProtoInstance3446.FieldOrEvent('stopTime'), TimeSensor26.FdSt
 Layer3059.AddRoute(ProtoInstance3446.FieldOrEvent('enabled'), TimeSensor26.FdEnabled.EventIn);
 ProtoInstance3458 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3458.X3DName := 'AUJinWink';
-(ProtoInstance3458.Field('translation') as TSFVec3f).Value := Vector3(65, -23.599999999999994, 0);
-(ProtoInstance3458.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3458.Field('description') as TSFString).Value := 'Jin Wink';
-end;
-
-procedure InitManyClocksPart1389;
-begin
-(ProtoInstance3458.Field('menuItemString') as TMFString).Send(['JinWink']);
-(ProtoInstance3458.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3458.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3458.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3458.Instantiate);
+if ProtoInstance3458.Field('translation') <> nil then (ProtoInstance3458.Field('translation') as TSFVec3f).Value := Vector3(65, -23.599999999999994, 0);
+if ProtoInstance3458.Field('textTranslation') <> nil then (ProtoInstance3458.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3458.Field('description') <> nil then (ProtoInstance3458.Field('description') as TSFString).Value := 'Jin Wink';
+if ProtoInstance3458.Field('menuItemString') <> nil then (ProtoInstance3458.Field('menuItemString') as TMFString).Send(['JinWink']);
+if ProtoInstance3458.Field('size') <> nil then (ProtoInstance3458.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3458.Field('fontSize') <> nil then (ProtoInstance3458.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3458.Field('spacing') <> nil then (ProtoInstance3458.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3458Inst := ProtoInstance3458.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3458Inst);
 { ROUTE JinWink_Clock.fraction_changed TO AnimationAdapter_JinWink.set_fraction }
 Layer3059.AddRoute(TimeSensor25.AnyEvent('fraction_changed', True), ScalarInterpolator84.EventSet_fraction);
 { ROUTE AUJinWink.startTime TO JinWink_Clock.startTime }
 Layer3059.AddRoute(ProtoInstance3458.FieldOrEvent('startTime'), TimeSensor25.FdStartTime.EventIn);
 { ROUTE AUJinWink.stopTime TO JinWink_Clock.stopTime }
+end;
+
+procedure InitManyClocksPart1390;
+begin
 Layer3059.AddRoute(ProtoInstance3458.FieldOrEvent('stopTime'), TimeSensor25.FdStopTime.EventIn);
 { ROUTE AUJinWink.enabled TO JinWink_Clock.enabled }
 Layer3059.AddRoute(ProtoInstance3458.FieldOrEvent('enabled'), TimeSensor25.FdEnabled.EventIn);
 ProtoInstance3470 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3470.X3DName := 'HappinessJoy';
-(ProtoInstance3470.Field('translation') as TSFVec3f).Value := Vector3(24, 63.4, 0);
-(ProtoInstance3470.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3470.Field('description') as TSFString).Value := 'HappinessJoy';
-(ProtoInstance3470.Field('menuItemString') as TMFString).Send(['HappinessJoy']);
-(ProtoInstance3470.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3470.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3470.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3470.Instantiate);
+if ProtoInstance3470.Field('translation') <> nil then (ProtoInstance3470.Field('translation') as TSFVec3f).Value := Vector3(24, 63.4, 0);
+if ProtoInstance3470.Field('textTranslation') <> nil then (ProtoInstance3470.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3470.Field('description') <> nil then (ProtoInstance3470.Field('description') as TSFString).Value := 'HappinessJoy';
+if ProtoInstance3470.Field('menuItemString') <> nil then (ProtoInstance3470.Field('menuItemString') as TMFString).Send(['HappinessJoy']);
+if ProtoInstance3470.Field('size') <> nil then (ProtoInstance3470.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3470.Field('fontSize') <> nil then (ProtoInstance3470.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3470.Field('spacing') <> nil then (ProtoInstance3470.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3470Inst := ProtoInstance3470.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3470Inst);
 { ROUTE HappinessJoy_Clock.fraction_changed TO AnimationAdapter_JinCheekRaiser.set_fraction }
 Layer3059.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpolator58.EventSet_fraction);
 { ROUTE HappinessJoy_Clock.fraction_changed TO AnimationAdapter_JinLipCornerPuller.set_fraction }
@@ -62919,23 +62992,24 @@ Layer3059.AddRoute(ProtoInstance3470.FieldOrEvent('stopTime'), TimeSensor24.FdSt
 Layer3059.AddRoute(ProtoInstance3470.FieldOrEvent('enabled'), TimeSensor24.FdEnabled.EventIn);
 ProtoInstance3483 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3483.X3DName := 'Sadness';
-(ProtoInstance3483.Field('translation') as TSFVec3f).Value := Vector3(24, 60.61666666666666, 0);
-(ProtoInstance3483.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3483.Field('description') as TSFString).Value := 'Sadness';
-(ProtoInstance3483.Field('menuItemString') as TMFString).Send(['Sadness']);
-(ProtoInstance3483.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-end;
-
-procedure InitManyClocksPart1390;
-begin
-(ProtoInstance3483.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3483.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3483.Instantiate);
+if ProtoInstance3483.Field('translation') <> nil then (ProtoInstance3483.Field('translation') as TSFVec3f).Value := Vector3(24, 60.61666666666666, 0);
+if ProtoInstance3483.Field('textTranslation') <> nil then (ProtoInstance3483.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3483.Field('description') <> nil then (ProtoInstance3483.Field('description') as TSFString).Value := 'Sadness';
+if ProtoInstance3483.Field('menuItemString') <> nil then (ProtoInstance3483.Field('menuItemString') as TMFString).Send(['Sadness']);
+if ProtoInstance3483.Field('size') <> nil then (ProtoInstance3483.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3483.Field('fontSize') <> nil then (ProtoInstance3483.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3483.Field('spacing') <> nil then (ProtoInstance3483.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3483Inst := ProtoInstance3483.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3483Inst);
 { ROUTE Sadness_Clock.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
 Layer3059.AddRoute(TimeSensor23.AnyEvent('fraction_changed', True), ScalarInterpolator62.EventSet_fraction);
 { ROUTE Sadness_Clock.fraction_changed TO AnimationAdapter_JinBrowLowerer.set_fraction }
 Layer3059.AddRoute(TimeSensor23.AnyEvent('fraction_changed', True), ScalarInterpolator56.EventSet_fraction);
 { ROUTE Sadness_Clock.fraction_changed TO AnimationAdapter_JinLipCornerDepressor.set_fraction }
+end;
+
+procedure InitManyClocksPart1391;
+begin
 Layer3059.AddRoute(TimeSensor23.AnyEvent('fraction_changed', True), ScalarInterpolator66.EventSet_fraction);
 { ROUTE Sadness.startTime TO Sadness_Clock.startTime }
 Layer3059.AddRoute(ProtoInstance3483.FieldOrEvent('startTime'), TimeSensor23.FdStartTime.EventIn);
@@ -62945,14 +63019,15 @@ Layer3059.AddRoute(ProtoInstance3483.FieldOrEvent('stopTime'), TimeSensor23.FdSt
 Layer3059.AddRoute(ProtoInstance3483.FieldOrEvent('enabled'), TimeSensor23.FdEnabled.EventIn);
 ProtoInstance3497 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3497.X3DName := 'Surprise';
-(ProtoInstance3497.Field('translation') as TSFVec3f).Value := Vector3(24, 57.83333333333333, 0);
-(ProtoInstance3497.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3497.Field('description') as TSFString).Value := 'Surprise';
-(ProtoInstance3497.Field('menuItemString') as TMFString).Send(['Surprise']);
-(ProtoInstance3497.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3497.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3497.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3497.Instantiate);
+if ProtoInstance3497.Field('translation') <> nil then (ProtoInstance3497.Field('translation') as TSFVec3f).Value := Vector3(24, 57.83333333333333, 0);
+if ProtoInstance3497.Field('textTranslation') <> nil then (ProtoInstance3497.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3497.Field('description') <> nil then (ProtoInstance3497.Field('description') as TSFString).Value := 'Surprise';
+if ProtoInstance3497.Field('menuItemString') <> nil then (ProtoInstance3497.Field('menuItemString') as TMFString).Send(['Surprise']);
+if ProtoInstance3497.Field('size') <> nil then (ProtoInstance3497.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3497.Field('fontSize') <> nil then (ProtoInstance3497.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3497.Field('spacing') <> nil then (ProtoInstance3497.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3497Inst := ProtoInstance3497.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3497Inst);
 { ROUTE Surprise_Clock.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
 Layer3059.AddRoute(TimeSensor22.AnyEvent('fraction_changed', True), ScalarInterpolator62.EventSet_fraction);
 { ROUTE Surprise_Clock.fraction_changed TO AnimationAdapter_JinOuterBrowRaiser.set_fraction }
@@ -62968,19 +63043,20 @@ Layer3059.AddRoute(ProtoInstance3497.FieldOrEvent('stopTime'), TimeSensor22.FdSt
 { ROUTE Surprise.enabled TO Surprise_Clock.enabled }
 Layer3059.AddRoute(ProtoInstance3497.FieldOrEvent('enabled'), TimeSensor22.FdEnabled.EventIn);
 ProtoInstance3512 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
+ProtoInstance3512.X3DName := 'Fear';
+if ProtoInstance3512.Field('translation') <> nil then (ProtoInstance3512.Field('translation') as TSFVec3f).Value := Vector3(24, 55.05, 0);
+if ProtoInstance3512.Field('textTranslation') <> nil then (ProtoInstance3512.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3512.Field('description') <> nil then (ProtoInstance3512.Field('description') as TSFString).Value := 'Fear';
+if ProtoInstance3512.Field('menuItemString') <> nil then (ProtoInstance3512.Field('menuItemString') as TMFString).Send(['Fear']);
+if ProtoInstance3512.Field('size') <> nil then (ProtoInstance3512.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3512.Field('fontSize') <> nil then (ProtoInstance3512.Field('fontSize') as TSFFloat).Value := 2.4;
 end;
 
-procedure InitManyClocksPart1391;
+procedure InitManyClocksPart1392;
 begin
-ProtoInstance3512.X3DName := 'Fear';
-(ProtoInstance3512.Field('translation') as TSFVec3f).Value := Vector3(24, 55.05, 0);
-(ProtoInstance3512.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3512.Field('description') as TSFString).Value := 'Fear';
-(ProtoInstance3512.Field('menuItemString') as TMFString).Send(['Fear']);
-(ProtoInstance3512.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3512.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3512.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3512.Instantiate);
+if ProtoInstance3512.Field('spacing') <> nil then (ProtoInstance3512.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3512Inst := ProtoInstance3512.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3512Inst);
 { ROUTE Fear_Clock.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
 Layer3059.AddRoute(TimeSensor21.AnyEvent('fraction_changed', True), ScalarInterpolator62.EventSet_fraction);
 { ROUTE Fear_Clock.fraction_changed TO AnimationAdapter_JinOuterBrowRaiser.set_fraction }
@@ -63003,24 +63079,25 @@ Layer3059.AddRoute(ProtoInstance3512.FieldOrEvent('stopTime'), TimeSensor21.FdSt
 Layer3059.AddRoute(ProtoInstance3512.FieldOrEvent('enabled'), TimeSensor21.FdEnabled.EventIn);
 ProtoInstance3530 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3530.X3DName := 'Anger';
-(ProtoInstance3530.Field('translation') as TSFVec3f).Value := Vector3(24, 52.266666666666666, 0);
-(ProtoInstance3530.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3530.Field('description') as TSFString).Value := 'Anger';
-(ProtoInstance3530.Field('menuItemString') as TMFString).Send(['Anger']);
-(ProtoInstance3530.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3530.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3530.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3530.Instantiate);
+if ProtoInstance3530.Field('translation') <> nil then (ProtoInstance3530.Field('translation') as TSFVec3f).Value := Vector3(24, 52.266666666666666, 0);
+if ProtoInstance3530.Field('textTranslation') <> nil then (ProtoInstance3530.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3530.Field('description') <> nil then (ProtoInstance3530.Field('description') as TSFString).Value := 'Anger';
+if ProtoInstance3530.Field('menuItemString') <> nil then (ProtoInstance3530.Field('menuItemString') as TMFString).Send(['Anger']);
+if ProtoInstance3530.Field('size') <> nil then (ProtoInstance3530.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3530.Field('fontSize') <> nil then (ProtoInstance3530.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3530.Field('spacing') <> nil then (ProtoInstance3530.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3530Inst := ProtoInstance3530.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3530Inst);
 { ROUTE Anger_Clock.fraction_changed TO AnimationAdapter_JinBrowLowerer.set_fraction }
-end;
-
-procedure InitManyClocksPart1392;
-begin
 Layer3059.AddRoute(TimeSensor20.AnyEvent('fraction_changed', True), ScalarInterpolator56.EventSet_fraction);
 { ROUTE Anger_Clock.fraction_changed TO AnimationAdapter_JinUpperLidRaiser.set_fraction }
 Layer3059.AddRoute(TimeSensor20.AnyEvent('fraction_changed', True), ScalarInterpolator82.EventSet_fraction);
 { ROUTE Anger_Clock.fraction_changed TO AnimationAdapter_JinLidTightener.set_fraction }
 Layer3059.AddRoute(TimeSensor20.AnyEvent('fraction_changed', True), ScalarInterpolator65.EventSet_fraction);
+end;
+
+procedure InitManyClocksPart1393;
+begin
 { ROUTE Anger_Clock.fraction_changed TO AnimationAdapter_JinLipTightener.set_fraction }
 Layer3059.AddRoute(TimeSensor20.AnyEvent('fraction_changed', True), ScalarInterpolator74.EventSet_fraction);
 { ROUTE Anger.startTime TO Anger_Clock.startTime }
@@ -63031,14 +63108,15 @@ Layer3059.AddRoute(ProtoInstance3530.FieldOrEvent('stopTime'), TimeSensor20.FdSt
 Layer3059.AddRoute(ProtoInstance3530.FieldOrEvent('enabled'), TimeSensor20.FdEnabled.EventIn);
 ProtoInstance3545 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3545.X3DName := 'Disgust';
-(ProtoInstance3545.Field('translation') as TSFVec3f).Value := Vector3(24, 49.48333333333333, 0);
-(ProtoInstance3545.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3545.Field('description') as TSFString).Value := 'Disgust';
-(ProtoInstance3545.Field('menuItemString') as TMFString).Send(['Disgust']);
-(ProtoInstance3545.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3545.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3545.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3545.Instantiate);
+if ProtoInstance3545.Field('translation') <> nil then (ProtoInstance3545.Field('translation') as TSFVec3f).Value := Vector3(24, 49.48333333333333, 0);
+if ProtoInstance3545.Field('textTranslation') <> nil then (ProtoInstance3545.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3545.Field('description') <> nil then (ProtoInstance3545.Field('description') as TSFString).Value := 'Disgust';
+if ProtoInstance3545.Field('menuItemString') <> nil then (ProtoInstance3545.Field('menuItemString') as TMFString).Send(['Disgust']);
+if ProtoInstance3545.Field('size') <> nil then (ProtoInstance3545.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3545.Field('fontSize') <> nil then (ProtoInstance3545.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3545.Field('spacing') <> nil then (ProtoInstance3545.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3545Inst := ProtoInstance3545.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3545Inst);
 { ROUTE Disgust_Clock.fraction_changed TO AnimationAdapter_JinNoseWrinkler.set_fraction }
 Layer3059.AddRoute(TimeSensor19.AnyEvent('fraction_changed', True), ScalarInterpolator78.EventSet_fraction);
 { ROUTE Disgust_Clock.fraction_changed TO AnimationAdapter_JinLipCornerDepressor.set_fraction }
@@ -63053,18 +63131,19 @@ Layer3059.AddRoute(ProtoInstance3545.FieldOrEvent('stopTime'), TimeSensor19.FdSt
 Layer3059.AddRoute(ProtoInstance3545.FieldOrEvent('enabled'), TimeSensor19.FdEnabled.EventIn);
 ProtoInstance3559 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3559.X3DName := 'Contempt';
-(ProtoInstance3559.Field('translation') as TSFVec3f).Value := Vector3(24, 46.69999999999999, 0);
-(ProtoInstance3559.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3559.Field('description') as TSFString).Value := 'Contempt';
+if ProtoInstance3559.Field('translation') <> nil then (ProtoInstance3559.Field('translation') as TSFVec3f).Value := Vector3(24, 46.69999999999999, 0);
+if ProtoInstance3559.Field('textTranslation') <> nil then (ProtoInstance3559.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3559.Field('description') <> nil then (ProtoInstance3559.Field('description') as TSFString).Value := 'Contempt';
+if ProtoInstance3559.Field('menuItemString') <> nil then (ProtoInstance3559.Field('menuItemString') as TMFString).Send(['Contempt']);
+if ProtoInstance3559.Field('size') <> nil then (ProtoInstance3559.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3559.Field('fontSize') <> nil then (ProtoInstance3559.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3559.Field('spacing') <> nil then (ProtoInstance3559.Field('spacing') as TSFFloat).Value := 1.2;
 end;
 
-procedure InitManyClocksPart1393;
+procedure InitManyClocksPart1394;
 begin
-(ProtoInstance3559.Field('menuItemString') as TMFString).Send(['Contempt']);
-(ProtoInstance3559.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3559.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3559.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3559.Instantiate);
+ProtoInstance3559Inst := ProtoInstance3559.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3559Inst);
 { ROUTE Contempt_Clock.fraction_changed TO AnimationAdapter_JinLipCornerPuller.set_fraction }
 Layer3059.AddRoute(TimeSensor18.AnyEvent('fraction_changed', True), ScalarInterpolator67.EventSet_fraction);
 { ROUTE Contempt_Clock.fraction_changed TO AnimationAdapter_JinDimpler.set_fraction }
@@ -63077,14 +63156,15 @@ Layer3059.AddRoute(ProtoInstance3559.FieldOrEvent('stopTime'), TimeSensor18.FdSt
 Layer3059.AddRoute(ProtoInstance3559.FieldOrEvent('enabled'), TimeSensor18.FdEnabled.EventIn);
 ProtoInstance3572 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare3061);
 ProtoInstance3572.X3DName := 'Reset';
-(ProtoInstance3572.Field('translation') as TSFVec3f).Value := Vector3(24, 41.133333333333326, 0);
-(ProtoInstance3572.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-(ProtoInstance3572.Field('description') as TSFString).Value := 'Reset';
-(ProtoInstance3572.Field('menuItemString') as TMFString).Send(['Reset']);
-(ProtoInstance3572.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-(ProtoInstance3572.Field('fontSize') as TSFFloat).Value := 2.4;
-(ProtoInstance3572.Field('spacing') as TSFFloat).Value := 1.2;
-Layer3059.FdChildren.Add(ProtoInstance3572.Instantiate);
+if ProtoInstance3572.Field('translation') <> nil then (ProtoInstance3572.Field('translation') as TSFVec3f).Value := Vector3(24, 41.133333333333326, 0);
+if ProtoInstance3572.Field('textTranslation') <> nil then (ProtoInstance3572.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance3572.Field('description') <> nil then (ProtoInstance3572.Field('description') as TSFString).Value := 'Reset';
+if ProtoInstance3572.Field('menuItemString') <> nil then (ProtoInstance3572.Field('menuItemString') as TMFString).Send(['Reset']);
+if ProtoInstance3572.Field('size') <> nil then (ProtoInstance3572.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if ProtoInstance3572.Field('fontSize') <> nil then (ProtoInstance3572.Field('fontSize') as TSFFloat).Value := 2.4;
+if ProtoInstance3572.Field('spacing') <> nil then (ProtoInstance3572.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance3572Inst := ProtoInstance3572.Instantiate;
+Layer3059.FdChildren.Add(ProtoInstance3572Inst);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinCheekRaiser.set_fraction }
 Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterpolator58.EventSet_fraction);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipCornerPuller.set_fraction }
@@ -63100,12 +63180,12 @@ Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterp
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipCornerDepressor.set_fraction }
 Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterpolator66.EventSet_fraction);
 { ROUTE Reset.enabled TO Sadness.untoggle }
-end;
-
-procedure InitManyClocksPart1394;
-begin
 Layer3059.AddRoute(ProtoInstance3572.FieldOrEvent('enabled'), ProtoInstance3483.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime TO Sadness_Clock.stopTime }
+end;
+
+procedure InitManyClocksPart1395;
+begin
 Layer3059.AddRoute(TimeSensor17.FdStartTime.EventOut, TimeSensor23.FdStopTime.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
 Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterpolator62.EventSet_fraction);
@@ -63144,12 +63224,12 @@ Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterp
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLidTightener.set_fraction }
 Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterpolator65.EventSet_fraction);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipTightener.set_fraction }
-end;
-
-procedure InitManyClocksPart1395;
-begin
 Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterpolator74.EventSet_fraction);
 { ROUTE Reset.enabled TO Anger.untoggle }
+end;
+
+procedure InitManyClocksPart1396;
+begin
 Layer3059.AddRoute(ProtoInstance3572.FieldOrEvent('enabled'), ProtoInstance3530.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime TO Anger_Clock.stopTime }
 Layer3059.AddRoute(TimeSensor17.FdStartTime.EventOut, TimeSensor20.FdStopTime.EventIn);
@@ -63188,12 +63268,12 @@ Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterp
 { ROUTE Reset_Clock.startTime TO JinBrowLowerer_Clock.stopTime }
 Layer3059.AddRoute(TimeSensor17.FdStartTime.EventOut, TimeSensor53.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinBrowLowerer.untoggle }
-end;
-
-procedure InitManyClocksPart1396;
-begin
 Layer3059.AddRoute(ProtoInstance3572.FieldOrEvent('enabled'), ProtoInstance3122.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinCheekPuffer.set_fraction }
+end;
+
+procedure InitManyClocksPart1397;
+begin
 Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterpolator57.EventSet_fraction);
 { ROUTE Reset_Clock.startTime TO JinCheekPuffer_Clock.stopTime }
 Layer3059.AddRoute(TimeSensor17.FdStartTime.EventOut, TimeSensor52.FdStopTime.EventIn);
@@ -63232,12 +63312,12 @@ Layer3059.AddRoute(ProtoInstance3572.FieldOrEvent('enabled'), ProtoInstance3194.
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinJawDrop.set_fraction }
 Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterpolator63.EventSet_fraction);
 { ROUTE Reset_Clock.startTime TO JinJawDrop_Clock.stopTime }
-end;
-
-procedure InitManyClocksPart1397;
-begin
 Layer3059.AddRoute(TimeSensor17.FdStartTime.EventOut, TimeSensor46.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinJawDrop.untoggle }
+end;
+
+procedure InitManyClocksPart1398;
+begin
 Layer3059.AddRoute(ProtoInstance3572.FieldOrEvent('enabled'), ProtoInstance3206.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLidDroop.set_fraction }
 Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterpolator64.EventSet_fraction);
@@ -63276,12 +63356,12 @@ Layer3059.AddRoute(TimeSensor17.FdStartTime.EventOut, TimeSensor40.FdStopTime.Ev
 { ROUTE Reset.enabled TO AUJinLipPressor.untoggle }
 Layer3059.AddRoute(ProtoInstance3572.FieldOrEvent('enabled'), ProtoInstance3278.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipPuckerer.set_fraction }
-end;
-
-procedure InitManyClocksPart1398;
-begin
 Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterpolator70.EventSet_fraction);
 { ROUTE Reset_Clock.startTime TO JinLipPuckerer_Clock.stopTime }
+end;
+
+procedure InitManyClocksPart1399;
+begin
 Layer3059.AddRoute(TimeSensor17.FdStartTime.EventOut, TimeSensor39.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipPuckerer.untoggle }
 Layer3059.AddRoute(ProtoInstance3572.FieldOrEvent('enabled'), ProtoInstance3290.FieldOrEvent('untoggle'));
@@ -63320,12 +63400,12 @@ Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterp
 { ROUTE Reset_Clock.startTime TO JinMouthStretch_Clock.stopTime }
 Layer3059.AddRoute(TimeSensor17.FdStartTime.EventOut, TimeSensor33.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinMouthStretch.untoggle }
-end;
-
-procedure InitManyClocksPart1399;
-begin
 Layer3059.AddRoute(ProtoInstance3572.FieldOrEvent('enabled'), ProtoInstance3362.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinNasolabialDeepener.set_fraction }
+end;
+
+procedure InitManyClocksPart1400;
+begin
 Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterpolator77.EventSet_fraction);
 { ROUTE Reset_Clock.startTime TO JinNasolabialDeepener_Clock.stopTime }
 Layer3059.AddRoute(TimeSensor17.FdStartTime.EventOut, TimeSensor32.FdStopTime.EventIn);
@@ -63364,12 +63444,12 @@ Layer3059.AddRoute(ProtoInstance3572.FieldOrEvent('enabled'), ProtoInstance3434.
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinUpperLipRaiser.set_fraction }
 Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterpolator83.EventSet_fraction);
 { ROUTE Reset_Clock.startTime TO JinUpperLipRaiser_Clock.stopTime }
-end;
-
-procedure InitManyClocksPart1400;
-begin
 Layer3059.AddRoute(TimeSensor17.FdStartTime.EventOut, TimeSensor26.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinUpperLipRaiser.untoggle }
+end;
+
+procedure InitManyClocksPart1401;
+begin
 Layer3059.AddRoute(ProtoInstance3572.FieldOrEvent('enabled'), ProtoInstance3446.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinWink.set_fraction }
 Layer3059.AddRoute(TimeSensor17.AnyEvent('fraction_changed', True), ScalarInterpolator84.EventSet_fraction);
@@ -64925,6 +65005,7 @@ end;
 procedure InitManyClocksGroup35;
 begin
   InitManyClocksPart1400;
+  InitManyClocksPart1401;
 end;
 
 function CreateManyClocks: TX3DRootNode;

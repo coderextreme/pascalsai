@@ -64,6 +64,7 @@ var
   MetadataDouble48: TMetadataDoubleNode;
   MetadataDouble49: TMetadataDoubleNode;
   ProtoInstance50: TX3DPrototypeNode;
+  ProtoInstance50Inst: TX3DNode;
 
 procedure InitSimpleShaderPart0;
 begin
@@ -205,7 +206,8 @@ MetadataSet41.FdValue.Add(MetadataSet46);
 WorldInfo40.FdMetadata.Value := MetadataSet41;
 Group22.FdChildren.Add(WorldInfo40);
 ProtoInstance50 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare23);
-Group22.FdChildren.Add(ProtoInstance50.Instantiate);
+ProtoInstance50Inst := ProtoInstance50.Instantiate;
+Group22.FdChildren.Add(ProtoInstance50Inst);
 X3D0.AddChildren([Group22]);
 end;
 

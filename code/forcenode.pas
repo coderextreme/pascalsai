@@ -123,6 +123,8 @@ type
   end;
 
   TforcenodeScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -177,12 +179,19 @@ var
   Transform52: TTransformNode;
   PlaneSensor53: TPlaneSensorNode;
   ProtoInstance54: TX3DPrototypeNode;
+  ProtoInstance54Inst: TX3DNode;
   ProtoInstance56: TX3DPrototypeNode;
+  ProtoInstance56Inst: TX3DNode;
   ProtoInstance58: TX3DPrototypeNode;
+  ProtoInstance58Inst: TX3DNode;
   ProtoInstance60: TX3DPrototypeNode;
+  ProtoInstance60Inst: TX3DNode;
   ProtoInstance62: TX3DPrototypeNode;
+  ProtoInstance62Inst: TX3DNode;
   ProtoInstance63: TX3DPrototypeNode;
+  ProtoInstance63Inst: TX3DNode;
   ProtoInstance64: TX3DPrototypeNode;
+  ProtoInstance64Inst: TX3DNode;
   Script65: TScriptNode;
   FieldVal66: TSFInt32;
   FieldVal67: TX3DEvent;
@@ -524,6 +533,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script27_', UrlText) > 0 then
@@ -735,34 +748,41 @@ PlaneSensor53.Description := 'click on background to add nodes, click on nodes t
 Transform52.FdChildren.Add(PlaneSensor53);
 ProtoInstance54 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10);
 ProtoInstance54.X3DName := 'nodeA';
-(ProtoInstance54.Field('position') as TSFVec3f).Value := Vector3(0, 0, 0);
-Transform52.FdChildren.Add(ProtoInstance54.Instantiate);
+if ProtoInstance54.Field('position') <> nil then (ProtoInstance54.Field('position') as TSFVec3f).Value := Vector3(0, 0, 0);
+ProtoInstance54Inst := ProtoInstance54.Instantiate;
+Transform52.FdChildren.Add(ProtoInstance54Inst);
 ProtoInstance56 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10);
 ProtoInstance56.X3DName := 'nodeB';
-(ProtoInstance56.Field('position') as TSFVec3f).Value := Vector3(50, 50, 50);
-Transform52.FdChildren.Add(ProtoInstance56.Instantiate);
+if ProtoInstance56.Field('position') <> nil then (ProtoInstance56.Field('position') as TSFVec3f).Value := Vector3(50, 50, 50);
+ProtoInstance56Inst := ProtoInstance56.Instantiate;
+Transform52.FdChildren.Add(ProtoInstance56Inst);
 ProtoInstance58 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10);
 ProtoInstance58.X3DName := 'nodeC';
-(ProtoInstance58.Field('position') as TSFVec3f).Value := Vector3(-50, -50, -50);
-Transform52.FdChildren.Add(ProtoInstance58.Instantiate);
+if ProtoInstance58.Field('position') <> nil then (ProtoInstance58.Field('position') as TSFVec3f).Value := Vector3(-50, -50, -50);
+ProtoInstance58Inst := ProtoInstance58.Instantiate;
+Transform52.FdChildren.Add(ProtoInstance58Inst);
 ProtoInstance60 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10);
 ProtoInstance60.X3DName := 'nodeD';
-(ProtoInstance60.Field('position') as TSFVec3f).Value := Vector3(50, 50, -50);
-Transform52.FdChildren.Add(ProtoInstance60.Instantiate);
+if ProtoInstance60.Field('position') <> nil then (ProtoInstance60.Field('position') as TSFVec3f).Value := Vector3(50, 50, -50);
+ProtoInstance60Inst := ProtoInstance60.Instantiate;
+Transform52.FdChildren.Add(ProtoInstance60Inst);
 ProtoInstance62 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare37);
 ProtoInstance62.X3DName := 'linkA';
-Transform52.FdChildren.Add(ProtoInstance62.Instantiate);
+ProtoInstance62Inst := ProtoInstance62.Instantiate;
+Transform52.FdChildren.Add(ProtoInstance62Inst);
 ProtoInstance63 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare37);
 ProtoInstance63.X3DName := 'linkB';
-Transform52.FdChildren.Add(ProtoInstance63.Instantiate);
-ProtoInstance64 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare37);
-ProtoInstance64.X3DName := 'linkC';
-Transform52.FdChildren.Add(ProtoInstance64.Instantiate);
-Group9.FdChildren.Add(Transform52);
 end;
 
 procedure InitforcenodePart4;
 begin
+ProtoInstance63Inst := ProtoInstance63.Instantiate;
+Transform52.FdChildren.Add(ProtoInstance63Inst);
+ProtoInstance64 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare37);
+ProtoInstance64.X3DName := 'linkC';
+ProtoInstance64Inst := ProtoInstance64.Instantiate;
+Transform52.FdChildren.Add(ProtoInstance64Inst);
+Group9.FdChildren.Add(Transform52);
 Script65 := TScriptNode.Create;
 Script65.X3DName := 'clickHandler';
 FieldVal66 := TSFInt32.Create(Script65, True, 'counter', 0);

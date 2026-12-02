@@ -37,8 +37,7 @@ begin
 end;
 
 type
-  TScript39Script_RecomputeResult = record
-    Valid: Boolean;
+  TScript39Script_Rec0 = record
     scale: TVector3;
     translation: TVector3;
     rotation: TVector4;
@@ -56,6 +55,7 @@ type
     procedure SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
     procedure SendNodeVec4(const Node: TX3DNode; const EventName: String; const Val: TVector4; const Time: TX3DTime);
     function GetNodeVec3(const Node: TX3DNode; const FieldName: String): TVector3;
+    function MakeRec0(const A_scale: TVector3; const A_translation: TVector3; const A_rotation: TVector4): TScript39Script_Rec0;
   public
     constructor Create(const AHandlerPrefix: String; const AField_startnode: TSFNode; const AField_endnode: TSFNode; const AField_transnode: TSFNode; const AField_rotscalenode: TSFNode);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript39Script;
@@ -63,7 +63,7 @@ type
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
-    function Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): TScript39Script_RecomputeResult;
+    function Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): TScript39Script_Rec0;
     procedure Recompute_and_route(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime);
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure Set_startpoint(Value: TX3DField; const Time: TX3DTime);
@@ -71,6 +71,8 @@ type
   end;
 
   Tx3dconnectorScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -120,6 +122,7 @@ var
   FieldVal45: TX3DEvent;
   CompiledScript39List: array of TScript39Script;
   ProtoInstance46: TX3DPrototypeNode;
+  ProtoInstance46Inst: TX3DNode;
 
 constructor TScript39Script.Create(const AHandlerPrefix: String; const AField_startnode: TSFNode; const AField_endnode: TSFNode; const AField_transnode: TSFNode; const AField_rotscalenode: TSFNode);
 begin
@@ -229,6 +232,13 @@ begin
   else if FOE is TSFColor then Result := TSFColor(FOE).Value;
 end;
 
+function TScript39Script.MakeRec0(const A_scale: TVector3; const A_translation: TVector3; const A_rotation: TVector4): TScript39Script_Rec0;
+begin
+  Result.scale := A_scale;
+  Result.translation := A_translation;
+  Result.rotation := A_rotation;
+end;
+
 procedure TScript39Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
@@ -236,7 +246,7 @@ begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_endpoint', {$ifdef FPC}@{$endif}Set_endpoint);
 end;
 
-function TScript39Script.Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): TScript39Script_RecomputeResult;
+function TScript39Script.Recompute(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime): TScript39Script_Rec0;
 var
   dif: TVector3;
   dist: Single;
@@ -244,30 +254,23 @@ var
   norm: TVector3;
   transl: TVector3;
 begin
-  Result := Default(TScript39Script_RecomputeResult);
   dif := (endpoint - startpoint);
   dist := dif.Length * 0.5;
   dif2 := (dif * 0.5);
   norm := dif.Normalize;
   transl := (startpoint + dif2);
-  Result.Valid := True;
-  Result.scale := Vector3(1.0, dist, 1.0);
-  Result.translation := transl;
-  Result.rotation := RotationBetweenVectors(Vector3(0.0, 1.0, 0.0), norm);
+  Result := MakeRec0(Vector3(1.0, dist, 1.0), transl, RotationBetweenVectors(Vector3(0.0, 1.0, 0.0), norm));
   Exit;
 end;
 
 procedure TScript39Script.Recompute_and_route(const startpoint: TVector3; const endpoint: TVector3; const Time: TX3DTime);
 var
-  trafo: TScript39Script_RecomputeResult;
+  trafo: TScript39Script_Rec0;
 begin
   trafo := Recompute(startpoint, endpoint, Time);
-  if (trafo).Valid then
-  begin
-    SendNodeVec3(Ftransnode, 'translation', trafo.translation, Time);
-    SendNodeVec4(Frotscalenode, 'rotation', trafo.rotation, Time);
-    SendNodeVec3(Frotscalenode, 'scale', trafo.scale, Time);
-  end;
+  SendNodeVec3(Ftransnode, 'translation', trafo.translation, Time);
+  SendNodeVec4(Frotscalenode, 'rotation', trafo.rotation, Time);
+  SendNodeVec3(Frotscalenode, 'scale', trafo.scale, Time);
 end;
 
 procedure TScript39Script.Initialize(Value: TX3DField; const Time: TX3DTime);
@@ -293,6 +296,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script39_', UrlText) > 0 then
@@ -457,15 +464,16 @@ ProtoDeclare30.Node.FdChildren.Add(Script39);
 X3D0.AddPrototype(ProtoDeclare30);
 ProtoInstance46 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare30);
 ProtoInstance46.X3DName := 'connector1';
-(ProtoInstance46.Field('startnode') as TSFNode).Value := Transform10;
-(ProtoInstance46.Field('endnode') as TSFNode).Value := Transform17;
-(ProtoInstance46.Field('transnode') as TSFNode).Value := Transform24;
-(ProtoInstance46.Field('rotscalenode') as TSFNode).Value := Transform25;
+if ProtoInstance46.Field('startnode') <> nil then (ProtoInstance46.Field('startnode') as TSFNode).Value := Transform10;
+if ProtoInstance46.Field('endnode') <> nil then (ProtoInstance46.Field('endnode') as TSFNode).Value := Transform17;
+if ProtoInstance46.Field('transnode') <> nil then (ProtoInstance46.Field('transnode') as TSFNode).Value := Transform24;
+if ProtoInstance46.Field('rotscalenode') <> nil then (ProtoInstance46.Field('rotscalenode') as TSFNode).Value := Transform25;
 { <fieldValue name='set_startpoint'> }
 { </fieldValue> }
 { <fieldValue name='set_endpoint'> }
 { </fieldValue> }
-Group7.FdChildren.Add(ProtoInstance46.Instantiate);
+ProtoInstance46Inst := ProtoInstance46.Instantiate;
+Group7.FdChildren.Add(ProtoInstance46Inst);
 { ROUTE G1.translation_changed TO connector1.set_startpoint }
 Group7.AddRoute(Transform10.AnyEvent('translation_changed', True), ProtoInstance46.FieldOrEvent('set_startpoint'));
 { ROUTE G2.translation_changed TO connector1.set_endpoint }

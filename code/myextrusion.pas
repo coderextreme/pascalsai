@@ -34,6 +34,8 @@ type
   end;
 
   TmyextrusionScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -132,7 +134,7 @@ begin
   WriteLn((Value as TSFTime).Value);
   endA := Vector3(Fspine[0].X * Random * 2, Fspine[0].Y * Random * 2, Fspine[0].Z * Random * 2);
   endB := Vector3(Fspine[1].X * Random * 2, Fspine[1].Y * Random * 2, Fspine[1].Z * Random * 2);
-  tmpspine := [];
+  tmpspine := nil;
   if (0) >= Length(tmpspine) then SetLength(tmpspine, (0) + 1);
   tmpspine[0] := endA;
   if (1) >= Length(tmpspine) then SetLength(tmpspine, (1) + 1);
@@ -149,6 +151,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script16_', UrlText) > 0 then

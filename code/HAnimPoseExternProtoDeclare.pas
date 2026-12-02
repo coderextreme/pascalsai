@@ -2,13 +2,13 @@ unit HAnimPoseExternProtoDeclare;
 
 interface
 
-uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
+uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported, HAnimPoseSupport;
 
 function CreateHAnimPoseExternProtoDeclare: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleDownload;
 
 var
   X3D0: TX3DRootNode;
@@ -187,6 +187,8 @@ FieldDecl39 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl39.FieldOrEvent := FieldVal39;
 FieldVal39.ParentInterfaceDeclaration := FieldDecl39;
 X3DExternalPrototype24.InterfaceDeclarations.Add(FieldDecl39);
+if X3D0.BaseUrl <> '' then X3DExternalPrototype24.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype24.BaseUrl := 'castle-data:/';
+X3DExternalPrototype24.LoadReferenced(X3D0.ForceVersion);
 X3D0.AddPrototype(X3DExternalPrototype24);
 Viewpoint40 := TViewpointNode.Create;
 Viewpoint40.Description := 'HAnimPoseExternProtoDeclare description';
@@ -194,12 +196,12 @@ Viewpoint40.Position := Vector3(0, 1, 4);
 Group20.FdChildren.Add(Viewpoint40);
 Transform41 := TTransformNode.Create;
 Transform41.X3DName := 'DisplayHeader1';
-Transform41.Translation := Vector3(0, 1.5, 0);
-Anchor42 := TAnchorNode.Create;
 end;
 
 procedure InitHAnimPoseExternProtoDeclarePart3;
 begin
+Transform41.Translation := Vector3(0, 1.5, 0);
+Anchor42 := TAnchorNode.Create;
 Anchor42.Description := 'go to HAnimPoseExternProtoDeclareIndex page';
 Anchor42.SetParameter(['target=_blank']);
 Anchor42.SetUrl(['https://www.web3d.org/x3d/content/examples/HumanoidAnimation/Poses/HAnimPoseExternProtoDeclareIndex.html']);
@@ -238,12 +240,12 @@ Group20.FdChildren.Add(Transform41);
 Transform52 := TTransformNode.Create;
 Transform52.X3DName := 'DisplayHeader2';
 Transform52.Translation := Vector3(0, 0.5, 0);
-Anchor53 := TAnchorNode.Create;
-Anchor53.Description := 'go to HAnimPosePrototypeIndex page';
 end;
 
 procedure InitHAnimPoseExternProtoDeclarePart4;
 begin
+Anchor53 := TAnchorNode.Create;
+Anchor53.Description := 'go to HAnimPosePrototypeIndex page';
 Anchor53.SetParameter(['target=_blank']);
 Anchor53.SetUrl(['https://www.web3d.org/x3d/content/examples/HumanoidAnimation/Poses/HAnimPosePrototypeIndex.html']);
 Shape54 := TShapeNode.Create;
@@ -266,6 +268,7 @@ end;
 
 function CreateHAnimPoseExternProtoDeclare: TX3DRootNode;
 begin
+  EnableBlockingDownloads := True;
   InitHAnimPoseExternProtoDeclarePart0;
   InitHAnimPoseExternProtoDeclarePart1;
   InitHAnimPoseExternProtoDeclarePart2;

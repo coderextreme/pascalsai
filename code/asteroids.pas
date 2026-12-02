@@ -44,6 +44,7 @@ var
   Sphere12: TSphereNode;
   Transform14: TTransformNode;
   ProtoInstance15: TX3DPrototypeNode;
+  ProtoInstance15Inst: TX3DNode;
 
 procedure InitasteroidsPart0;
 begin
@@ -73,7 +74,8 @@ Transform14.FieldOrEvent('children', True).IsClauseNamesAdd('myShape');
 ProtoDeclare8.Node.FdChildren.Add(Transform14);
 X3D0.AddPrototype(ProtoDeclare8);
 ProtoInstance15 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-Group7.FdChildren.Add(ProtoInstance15.Instantiate);
+ProtoInstance15Inst := ProtoInstance15.Instantiate;
+Group7.FdChildren.Add(ProtoInstance15Inst);
 X3D0.AddChildren([Group7]);
 end;
 

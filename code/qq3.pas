@@ -54,10 +54,13 @@ var
   Viewpoint28: TViewpointNode;
   Transform29: TTransformNode;
   ProtoInstance30: TX3DPrototypeNode;
+  ProtoInstance30Inst: TX3DNode;
   Transform31: TTransformNode;
   ProtoInstance32: TX3DPrototypeNode;
+  ProtoInstance32Inst: TX3DNode;
   Transform33: TTransformNode;
   ProtoInstance34: TX3DPrototypeNode;
+  ProtoInstance34Inst: TX3DNode;
 
 procedure Initqq3Part0;
 begin
@@ -135,20 +138,23 @@ Group10.FdChildren.Add(Viewpoint28);
 Transform29 := TTransformNode.Create;
 Transform29.Translation := Vector3(0, -2.5, 0);
 ProtoInstance30 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
-Transform29.FdChildren.Add(ProtoInstance30.Instantiate);
+ProtoInstance30Inst := ProtoInstance30.Instantiate;
+Transform29.FdChildren.Add(ProtoInstance30Inst);
 Group10.FdChildren.Add(Transform29);
 Transform31 := TTransformNode.Create;
 ProtoInstance32 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
-Transform31.FdChildren.Add(ProtoInstance32.Instantiate);
+ProtoInstance32Inst := ProtoInstance32.Instantiate;
+Transform31.FdChildren.Add(ProtoInstance32Inst);
 Group10.FdChildren.Add(Transform31);
 Transform33 := TTransformNode.Create;
 Transform33.Translation := Vector3(0, 2.5, 0);
-ProtoInstance34 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
-Transform33.FdChildren.Add(ProtoInstance34.Instantiate);
 end;
 
 procedure Initqq3Part2;
 begin
+ProtoInstance34 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
+ProtoInstance34Inst := ProtoInstance34.Instantiate;
+Transform33.FdChildren.Add(ProtoInstance34Inst);
 Group10.FdChildren.Add(Transform33);
 X3D0.AddChildren([Group10]);
 end;

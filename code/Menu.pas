@@ -64,6 +64,8 @@ type
   end;
 
   TMenuScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -129,6 +131,7 @@ var
   FieldVal62: TSFFloat;
   CompiledScript55List: array of TScript55Script;
   ProtoInstance65: TX3DPrototypeNode;
+  ProtoInstance65Inst: TX3DNode;
 
 constructor TScript55Script.Create(const AHandlerPrefix: String; const AField_menuItems: TMFString; const AEvent_selection: TX3DEvent; const AField_spacing: TSFFloat; const AField_size: TSFFloat; const AField_menuCenterY: TSFFloat; const AField_itemHeight: TSFFloat);
 var
@@ -218,7 +221,7 @@ begin
   FDirty_selection := True;
   if (Fselection >= 0) and (Fselection < Length(FmenuItems)) then
   begin
-    WriteLn('Selected ' + (Value as TSFVec3f).Value.ToString + ' ' + IntToStr(Fselection) + ' ' + FmenuItems[Fselection] + #10);
+    WriteLn('Selected ' + (Value as TSFVec3f).Value.ToString + ' ' + IntToStr(Fselection) + ' ' + FmenuItems[Trunc(Fselection)] + #10);
   end;
   FlushOutputs(Time);
 end;
@@ -230,6 +233,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script55_', UrlText) > 0 then
@@ -481,8 +488,9 @@ ProtoDeclare7.Node.FdChildren.Add(Group11);
 X3D0.AddPrototype(ProtoDeclare7);
 ProtoInstance65 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare7);
 ProtoInstance65.X3DName := 'MainMenu';
-(ProtoInstance65.Field('menuItems') as TMFString).Send(['JinInnerBrowRaiser.x3d', 'JinOuterBrowRaiser.x3d', 'JinBrowLowerer.x3d', 'JinUpperLidRaiser.x3d', 'JinCheekRaiser.x3d', 'JinLidTightener.x3d', 'JinNoseWrinkler.x3d', 'JinUpperLipRaiser.x3d', 'JinNasolabialDeepener.x3d', 'JinLipCornerPuller.x3d', 'JinCheekPuffer.x3d', 'JinDimpler.x3d', 'JinLipCornerDepressor.x3d', 'JinLowerLipDepressor.x3d', 'JinChinRaiser.x3d', 'JinLipPuckerer.x3d', 'JinLipStretcher.x3d', 'JinLipFunneler.x3d', 'JinLipTightener.x3d', 'JinLipPressor.x3d', 'JinLipsPart.x3d', 'JinJawDrop.x3d', 'JinMouthStretch.x3d', 'JinLipSuck.x3d', 'JinLidDroop.x3d', 'JinSlit.x3d', 'JinEyesClosed.x3d', 'JinSquint.x3d', 'JinBlink.x3d', 'JinWink.x3d']);
-Group5.FdChildren.Add(ProtoInstance65.Instantiate);
+if ProtoInstance65.Field('menuItems') <> nil then (ProtoInstance65.Field('menuItems') as TMFString).Send(['JinInnerBrowRaiser.x3d', 'JinOuterBrowRaiser.x3d', 'JinBrowLowerer.x3d', 'JinUpperLidRaiser.x3d', 'JinCheekRaiser.x3d', 'JinLidTightener.x3d', 'JinNoseWrinkler.x3d', 'JinUpperLipRaiser.x3d', 'JinNasolabialDeepener.x3d', 'JinLipCornerPuller.x3d', 'JinCheekPuffer.x3d', 'JinDimpler.x3d', 'JinLipCornerDepressor.x3d', 'JinLowerLipDepressor.x3d', 'JinChinRaiser.x3d', 'JinLipPuckerer.x3d', 'JinLipStretcher.x3d', 'JinLipFunneler.x3d', 'JinLipTightener.x3d', 'JinLipPressor.x3d', 'JinLipsPart.x3d', 'JinJawDrop.x3d', 'JinMouthStretch.x3d', 'JinLipSuck.x3d', 'JinLidDroop.x3d', 'JinSlit.x3d', 'JinEyesClosed.x3d', 'JinSquint.x3d', 'JinBlink.x3d', 'JinWink.x3d']);
+ProtoInstance65Inst := ProtoInstance65.Instantiate;
+Group5.FdChildren.Add(ProtoInstance65Inst);
 X3D0.AddChildren([Group5]);
 end;
 

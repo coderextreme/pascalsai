@@ -85,6 +85,8 @@ type
   end;
 
   Tflowers2ScriptBinder = class
+  private
+    FBound: array of TScriptNode;
   public
     procedure BindNode(Node: TX3DNode);
   end;
@@ -125,7 +127,9 @@ var
   FieldVal40: TSFInt32;
   CompiledScript32List: array of TScript32Script;
   ProtoInstance46: TX3DPrototypeNode;
+  ProtoInstance46Inst: TX3DNode;
   ProtoInstance51: TX3DPrototypeNode;
+  ProtoInstance51Inst: TX3DNode;
 
 constructor TScript32Script.Create(const AHandlerPrefix: String; const AField_coordinates: TMFVec3f; const AField_coordIndexes: TMFInt32; const AField_e: TSFFloat; const AField_f: TSFFloat; const AField_g: TSFFloat; const AField_h: TSFFloat; const AField_resolution: TSFInt32);
 var
@@ -331,28 +335,28 @@ begin
   FScriptInitialized := True;
   GenerateCoordinates(Time);
   arrIndex := 0;
-  for i := 0 to (Fresolution - 1) - 1 do
+  for i := 0 to (Trunc(Fresolution - 1)) - 1 do
   begin
-    for j := 0 to (Fresolution - 1) - 1 do
+    for j := 0 to (Trunc(Fresolution - 1)) - 1 do
     begin
-      if (arrIndex) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (arrIndex) + 1);
-      FcoordIndexes[arrIndex] := i * Fresolution + j;
+      if (Trunc(arrIndex)) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (Trunc(arrIndex)) + 1);
+      FcoordIndexes[Trunc(arrIndex)] := i * Fresolution + j;
       arrIndex := arrIndex + 1;
       FDirty_coordIndexes := True;
-      if (arrIndex) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (arrIndex) + 1);
-      FcoordIndexes[arrIndex] := i * Fresolution + j + 1;
+      if (Trunc(arrIndex)) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (Trunc(arrIndex)) + 1);
+      FcoordIndexes[Trunc(arrIndex)] := i * Fresolution + j + 1;
       arrIndex := arrIndex + 1;
       FDirty_coordIndexes := True;
-      if (arrIndex) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (arrIndex) + 1);
-      FcoordIndexes[arrIndex] := (i + 1) * Fresolution + j + 1;
+      if (Trunc(arrIndex)) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (Trunc(arrIndex)) + 1);
+      FcoordIndexes[Trunc(arrIndex)] := (i + 1) * Fresolution + j + 1;
       arrIndex := arrIndex + 1;
       FDirty_coordIndexes := True;
-      if (arrIndex) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (arrIndex) + 1);
-      FcoordIndexes[arrIndex] := (i + 1) * Fresolution + j;
+      if (Trunc(arrIndex)) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (Trunc(arrIndex)) + 1);
+      FcoordIndexes[Trunc(arrIndex)] := (i + 1) * Fresolution + j;
       arrIndex := arrIndex + 1;
       FDirty_coordIndexes := True;
-      if (arrIndex) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (arrIndex) + 1);
-      FcoordIndexes[arrIndex] := -1;
+      if (Trunc(arrIndex)) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (Trunc(arrIndex)) + 1);
+      FcoordIndexes[Trunc(arrIndex)] := -1;
       arrIndex := arrIndex + 1;
       FDirty_coordIndexes := True;
     end;
@@ -379,8 +383,8 @@ begin
     for j := 0 to (Fresolution) - 1 do
     begin
       rho := Fe + Ff * Cos(Fg * theta) * Cos(Fh * phi);
-      if (arrIndex) >= Length(Fcoordinates) then SetLength(Fcoordinates, (arrIndex) + 1);
-      Fcoordinates[arrIndex] := Vector3(rho * Cos(phi) * Cos(theta), rho * Cos(phi) * Sin(theta), rho * Sin(phi));
+      if (Trunc(arrIndex)) >= Length(Fcoordinates) then SetLength(Fcoordinates, (Trunc(arrIndex)) + 1);
+      Fcoordinates[Trunc(arrIndex)] := Vector3(rho * Cos(phi) * Cos(theta), rho * Cos(phi) * Sin(theta), rho * Sin(phi));
       arrIndex := arrIndex + 1;
       FDirty_coordinates := True;
       theta := theta + (delta);
@@ -447,6 +451,10 @@ var
   Idx: Integer;
 begin
   S := Node as TScriptNode;
+  for Idx := 0 to High(FBound) do
+    if FBound[Idx] = S then Exit;
+  SetLength(FBound, Length(FBound) + 1);
+  FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
   if Pos('=Script32_', UrlText) > 0 then
@@ -590,21 +598,23 @@ Group23.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), OrientationInt
 ProtoDeclare16.Node.FdChildren.Add(Group23);
 X3D0.AddPrototype(ProtoDeclare16);
 ProtoInstance46 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare16);
-(ProtoInstance46.Field('translation') as TSFVec3f).Value := Vector3(-8, 0, 0);
-(ProtoInstance46.Field('diffuseColor') as TSFColor).Value := Vector3(1, 0.5, 0);
-(ProtoInstance46.Field('specularColor') as TSFColor).Value := Vector3(1, 0.5, 0);
-(ProtoInstance46.Field('transparency') as TSFFloat).Value := 0.75;
+if ProtoInstance46.Field('translation') <> nil then (ProtoInstance46.Field('translation') as TSFVec3f).Value := Vector3(-8, 0, 0);
+if ProtoInstance46.Field('diffuseColor') <> nil then (ProtoInstance46.Field('diffuseColor') as TSFColor).Value := Vector3(1, 0.5, 0);
+if ProtoInstance46.Field('specularColor') <> nil then (ProtoInstance46.Field('specularColor') as TSFColor).Value := Vector3(1, 0.5, 0);
+if ProtoInstance46.Field('transparency') <> nil then (ProtoInstance46.Field('transparency') as TSFFloat).Value := 0.75;
 end;
 
 procedure Initflowers2Part3;
 begin
-Group14.FdChildren.Add(ProtoInstance46.Instantiate);
+ProtoInstance46Inst := ProtoInstance46.Instantiate;
+Group14.FdChildren.Add(ProtoInstance46Inst);
 ProtoInstance51 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare16);
-(ProtoInstance51.Field('translation') as TSFVec3f).Value := Vector3(8, 0, 0);
-(ProtoInstance51.Field('diffuseColor') as TSFColor).Value := Vector3(0, 0.5, 1);
-(ProtoInstance51.Field('specularColor') as TSFColor).Value := Vector3(0, 0.5, 1);
-(ProtoInstance51.Field('transparency') as TSFFloat).Value := 0.5;
-Group14.FdChildren.Add(ProtoInstance51.Instantiate);
+if ProtoInstance51.Field('translation') <> nil then (ProtoInstance51.Field('translation') as TSFVec3f).Value := Vector3(8, 0, 0);
+if ProtoInstance51.Field('diffuseColor') <> nil then (ProtoInstance51.Field('diffuseColor') as TSFColor).Value := Vector3(0, 0.5, 1);
+if ProtoInstance51.Field('specularColor') <> nil then (ProtoInstance51.Field('specularColor') as TSFColor).Value := Vector3(0, 0.5, 1);
+if ProtoInstance51.Field('transparency') <> nil then (ProtoInstance51.Field('transparency') as TSFFloat).Value := 0.5;
+ProtoInstance51Inst := ProtoInstance51.Instantiate;
+Group14.FdChildren.Add(ProtoInstance51Inst);
 Group11.FdChildren.Add(Group14);
 X3D0.AddChildren([Group11]);
 end;

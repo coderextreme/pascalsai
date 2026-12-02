@@ -1432,8 +1432,10 @@ var
   FieldVal1013: TSFInt32;
   FieldVal1014: TSFBool;
   ProtoInstance1015: TX3DPrototypeNode;
+  ProtoInstance1015Inst: TX3DNode;
   ProtoInstance1020: TX3DPrototypeNode;
   HAnimHumanoid1022: THAnimHumanoidNode;
+  ProtoInstance1020Inst: TX3DNode;
 
 procedure InitHAnimBehaviorPrototypesPart0;
 begin
@@ -6480,28 +6482,30 @@ ProtoInstance1015 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare2
 ProtoInstance1015.X3DName := 'BehaviorTest1';
 { only one PositionInterpolator key/keyValue definition for entire humanoid - optional }
 { must have paired overrides of each key/keyValue array being defined }
-(ProtoInstance1015.Field('HumanoidRoot_translation_key') as TMFFloat).Send([0, 0.25, 0.5, 0.75, 1]);
-(ProtoInstance1015.Field('HumanoidRoot_translation_keyValue') as TMFVec3f).Send([Vector3(0, 0, 0), Vector3(0, 0, 10), Vector3(0, 0, 20), Vector3(0, 0, 30), Vector3(0, 0, 40), Vector3(0, 0, 50)]);
-(ProtoInstance1015.Field('r_ankle_key') as TMFFloat).Send([0, 0.5, 1]);
-(ProtoInstance1015.Field('r_ankle_keyValue') as TMFRotation).Send([Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0.2), Vector4(0, 1, 0, 0.4)]);
-Group18.FdChildren.Add(ProtoInstance1015.Instantiate);
+if ProtoInstance1015.Field('HumanoidRoot_translation_key') <> nil then (ProtoInstance1015.Field('HumanoidRoot_translation_key') as TMFFloat).Send([0, 0.25, 0.5, 0.75, 1]);
+if ProtoInstance1015.Field('HumanoidRoot_translation_keyValue') <> nil then (ProtoInstance1015.Field('HumanoidRoot_translation_keyValue') as TMFVec3f).Send([Vector3(0, 0, 0), Vector3(0, 0, 10), Vector3(0, 0, 20), Vector3(0, 0, 30), Vector3(0, 0, 40), Vector3(0, 0, 50)]);
+if ProtoInstance1015.Field('r_ankle_key') <> nil then (ProtoInstance1015.Field('r_ankle_key') as TMFFloat).Send([0, 0.5, 1]);
+if ProtoInstance1015.Field('r_ankle_keyValue') <> nil then (ProtoInstance1015.Field('r_ankle_keyValue') as TMFRotation).Send([Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0.2), Vector4(0, 1, 0, 0.4)]);
+ProtoInstance1015Inst := ProtoInstance1015.Instantiate;
+Group18.FdChildren.Add(ProtoInstance1015Inst);
 ProtoInstance1020 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare984);
 ProtoInstance1020.X3DName := 'ChooserTest';
 HAnimHumanoid1022 := THAnimHumanoidNode.Create;
 HAnimHumanoid1022.X3DName := 'DiamondManLOA-1';
 HAnimHumanoid1022.X3DName := 'hanim_DiamondManLOA-1';
 HAnimHumanoid1022.Version := '2.0';
-(ProtoInstance1020.Field('HumanoidArray') as TMFNode).Clear;
-(ProtoInstance1020.Field('HumanoidArray') as TMFNode).Add(HAnimHumanoid1022);
+if ProtoInstance1020.Field('HumanoidArray') <> nil then (ProtoInstance1020.Field('HumanoidArray') as TMFNode).Clear;
 end;
 
 procedure InitHAnimBehaviorPrototypesPart115;
 begin
-(ProtoInstance1020.Field('whichBody') as TSFInt32).Value := 0;
-(ProtoInstance1020.Field('hAnimBehaviorNodes') as TMFNode).Clear;
-(ProtoInstance1020.Field('hAnimBehaviorNodes') as TMFNode).Add(ProtoInstance1015);
-(ProtoInstance1020.Field('enabledBehaviorsArray') as TMFBool).Send([True]);
-Group18.FdChildren.Add(ProtoInstance1020.Instantiate);
+if ProtoInstance1020.Field('HumanoidArray') <> nil then (ProtoInstance1020.Field('HumanoidArray') as TMFNode).Add(HAnimHumanoid1022);
+if ProtoInstance1020.Field('whichBody') <> nil then (ProtoInstance1020.Field('whichBody') as TSFInt32).Value := 0;
+if ProtoInstance1020.Field('hAnimBehaviorNodes') <> nil then (ProtoInstance1020.Field('hAnimBehaviorNodes') as TMFNode).Clear;
+if ProtoInstance1020.Field('hAnimBehaviorNodes') <> nil then (ProtoInstance1020.Field('hAnimBehaviorNodes') as TMFNode).Add(ProtoInstance1015Inst);
+if ProtoInstance1020.Field('enabledBehaviorsArray') <> nil then (ProtoInstance1020.Field('enabledBehaviorsArray') as TMFBool).Send([True]);
+ProtoInstance1020Inst := ProtoInstance1020.Instantiate;
+Group18.FdChildren.Add(ProtoInstance1020Inst);
 X3D0.AddChildren([Group18]);
 end;
 

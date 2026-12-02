@@ -108,7 +108,7 @@ Shape24.Appearance := Appearance25;
 Text27 := TTextNode.Create;
 Text27.SetText(['Layer 1', 'Overlay Text']);
 FontStyle28 := TFontStyleNode.Create;
-FontStyle28.Family := ffArial;
+FontStyle28.Family := ffSans;
 FontStyle28.Spacing := 0.95;
 FontStyle28.Justify := fjMiddle;
 FontStyle28.JustifyMinor := fjMiddle;
