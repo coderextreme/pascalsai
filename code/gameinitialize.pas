@@ -117,6 +117,8 @@ uses Classes, SysUtils,
  HAnimModelFootRight,
  HAnimModelHandLeft,
  HAnimModelHandRight,
+ HAnimGimbalJointController22,
+ HAnimGimbalJointController23,
  {
  HAnimPoseExample,
  HAnimPoseExternProtoDeclare,
@@ -460,9 +462,8 @@ begin
   AddEntry('gridBack', @CreategridBack);
   AddEntry('GridXZ_20x20Fixed', @CreateGridXZ_20x20Fixed);
   AddEntry('HalloweenPumpkinLanternKnight', @CreateHalloweenPumpkinLanternKnight);
-  {
   AddEntry('HAnimGimbalJointController22', @CreateHAnimGimbalJointController22);
-  }
+  AddEntry('HAnimGimbalJointController23', @CreateHAnimGimbalJointController23);
   AddEntry('HAnimModelFootLeft', @CreateHAnimModelFootLeft);
   AddEntry('HAnimModelFootRight', @CreateHAnimModelFootRight);
   AddEntry('HAnimModelHandLeft', @CreateHAnimModelHandLeft);
