@@ -13,7 +13,7 @@ implementation
 uses SysUtils, CastleVectors, Math, X3DTime;
 
 type
-  TScript4Script = class
+  TScript3Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -25,7 +25,7 @@ type
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AEvent_vaultUnlocked: TX3DEvent; const AField_unlocked: TSFBool);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript4Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
@@ -43,22 +43,22 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group3: TGroupNode;
-  Script4: TScriptNode;
+  Group2: TGroupNode;
+  Script3: TScriptNode;
+  FieldVal4: TX3DEvent;
   FieldVal5: TX3DEvent;
   FieldVal6: TX3DEvent;
-  FieldVal7: TX3DEvent;
-  FieldVal8: TSFBool;
-  CompiledScript4List: array of TScript4Script;
-  Shape9: TShapeNode;
-  Appearance10: TAppearanceNode;
-  Material11: TMaterialNode;
-  Sphere12: TSphereNode;
-  Sound13: TSoundNode;
-  AudioClip14: TAudioClipNode;
-  TouchSensor15: TTouchSensorNode;
+  FieldVal7: TSFBool;
+  CompiledScript3List: array of TScript3Script;
+  Shape8: TShapeNode;
+  Appearance9: TAppearanceNode;
+  Material10: TMaterialNode;
+  Sphere11: TSphereNode;
+  Sound12: TSoundNode;
+  AudioClip13: TAudioClipNode;
+  TouchSensor14: TTouchSensorNode;
 
-constructor TScript4Script.Create(const AHandlerPrefix: String; const AEvent_vaultUnlocked: TX3DEvent; const AField_unlocked: TSFBool);
+constructor TScript3Script.Create(const AHandlerPrefix: String; const AEvent_vaultUnlocked: TX3DEvent; const AField_unlocked: TSFBool);
 begin
   inherited Create;
   FScriptHandlerPrefix := AHandlerPrefix;
@@ -72,22 +72,22 @@ begin
   if AField_unlocked <> nil then Funlocked := AField_unlocked.Value;
 end;
 
-class function TScript4Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript4Script;
+class function TScript3Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3Script;
 begin
-  Result := TScript4Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('vaultUnlocked'), AScriptNode.FieldOrEvent('unlocked') as TSFBool);
+  Result := TScript3Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('vaultUnlocked'), AScriptNode.FieldOrEvent('unlocked') as TSFBool);
 end;
 
-destructor TScript4Script.Destroy;
+destructor TScript3Script.Destroy;
 begin
   FreeAndNil(FBack_vaultUnlocked);
   inherited Destroy;
 end;
 
-procedure TScript4Script.Detach;
+procedure TScript3Script.Detach;
 begin
 end;
 
-procedure TScript4Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript3Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_vaultUnlocked then
   begin
@@ -100,19 +100,19 @@ begin
   end;
 end;
 
-procedure TScript4Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript3Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'combinationEntered', {$ifdef FPC}@{$endif}CombinationEntered);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'openVault', {$ifdef FPC}@{$endif}OpenVault);
 end;
 
-procedure TScript4Script.CombinationEntered(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3Script.CombinationEntered(Value: TX3DField; const Time: TX3DTime);
 begin
   Funlocked := (Value as TSFBool).Value;
   FlushOutputs(Time);
 end;
 
-procedure TScript4Script.OpenVault(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3Script.OpenVault(Value: TX3DField; const Time: TX3DTime);
 begin
   if Funlocked then
     FvaultUnlocked := (Value as TSFTime).Value;
@@ -133,15 +133,15 @@ begin
   FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script4_', UrlText) > 0 then
+  if Pos('=Script3_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript4List);
-    Prefix := 'Script4_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript3List);
+    Prefix := 'Script3_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'combinationEntered=' + Prefix + 'combinationEntered' + LineEnding +
       'openVault=' + Prefix + 'openVault']);
-    SetLength(CompiledScript4List, Idx + 1);
-    CompiledScript4List[Idx] := TScript4Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript3List, Idx + 1);
+    CompiledScript3List[Idx] := TScript3Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -151,58 +151,57 @@ begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 0;
-X3D0.Meta['title'] := 'Scripting.x3d';
-Group3 := TGroupNode.Create;
-Script4 := TScriptNode.Create;
-Script4.X3DName := 'OpenVault';
-FieldVal5 := TSFTime.CreateEvent(Script4, 'openVault', True);
-Script4.AddCustomFieldOrEvent(FieldVal5);
-FieldVal6 := TSFBool.CreateEvent(Script4, 'combinationEntered', True);
-Script4.AddCustomFieldOrEvent(FieldVal6);
-FieldVal7 := TSFTime.CreateEvent(Script4, 'vaultUnlocked', False);
-Script4.AddCustomFieldOrEvent(FieldVal7);
-FieldVal8 := TSFBool.Create(Script4, False, 'unlocked', False);
-Script4.AddCustomFieldOrEvent(FieldVal8);
-Script4.SetUrl(['compiled:' + LineEnding +
-  'combinationEntered=Script4_combinationEntered' + LineEnding +
-  'openVault=Script4_openVault']);
-Group3.FdChildren.Add(Script4);
-Shape9 := TShapeNode.Create;
-Appearance10 := TAppearanceNode.Create;
-Material11 := TMaterialNode.Create;
-Material11.DiffuseColor := Vector3(1, 0, 0);
-Appearance10.Material := Material11;
-Shape9.Appearance := Appearance10;
-Sphere12 := TSphereNode.Create;
-Shape9.Geometry := Sphere12;
-Group3.FdChildren.Add(Shape9);
-Sound13 := TSoundNode.Create;
-Sound13.MaxBack := 1000;
-Sound13.MaxFront := 1000;
-Sound13.MinBack := 1000;
-Sound13.MinFront := 1000;
-AudioClip14 := TAudioClipNode.Create;
-AudioClip14.X3DName := 'Click';
-AudioClip14.StopTime := 1;
-AudioClip14.Description := 'clicking sound';
-AudioClip14.SetUrl(['../resources/chandubabamusic1.wav']);
-Sound13.Source := AudioClip14;
-Group3.FdChildren.Add(Sound13);
-TouchSensor15 := TTouchSensorNode.Create;
+X3D0.ForceVersion.Minor := 1;
+Group2 := TGroupNode.Create;
+Script3 := TScriptNode.Create;
+Script3.X3DName := 'OpenVault';
+FieldVal4 := TSFTime.CreateEvent(Script3, 'openVault', True);
+Script3.AddCustomFieldOrEvent(FieldVal4);
+FieldVal5 := TSFBool.CreateEvent(Script3, 'combinationEntered', True);
+Script3.AddCustomFieldOrEvent(FieldVal5);
+FieldVal6 := TSFTime.CreateEvent(Script3, 'vaultUnlocked', False);
+Script3.AddCustomFieldOrEvent(FieldVal6);
+FieldVal7 := TSFBool.CreateUndefined(Script3, False, 'unlocked');
+Script3.AddCustomFieldOrEvent(FieldVal7);
+Script3.SetUrl(['compiled:' + LineEnding +
+  'combinationEntered=Script3_combinationEntered' + LineEnding +
+  'openVault=Script3_openVault']);
+Group2.FdChildren.Add(Script3);
+Shape8 := TShapeNode.Create;
+Appearance9 := TAppearanceNode.Create;
+Material10 := TMaterialNode.Create;
+Material10.DiffuseColor := Vector3(1, 0, 0);
+Appearance9.Material := Material10;
+Shape8.Appearance := Appearance9;
+Sphere11 := TSphereNode.Create;
+Shape8.Geometry := Sphere11;
+Group2.FdChildren.Add(Shape8);
+Sound12 := TSoundNode.Create;
+Sound12.MinBack := 1000;
+Sound12.MinFront := 1000;
+Sound12.MaxBack := 1000;
+Sound12.MaxFront := 1000;
+AudioClip13 := TAudioClipNode.Create;
+AudioClip13.X3DName := 'Click';
+AudioClip13.Description := 'clicking sound';
+AudioClip13.SetUrl(['../resources/chandubabamusic1.wav']);
+AudioClip13.StopTime := 1;
+Sound12.Source := AudioClip13;
+Group2.FdChildren.Add(Sound12);
+TouchSensor14 := TTouchSensorNode.Create;
+TouchSensor14.X3DName := 'TS';
 end;
 
 procedure InitJoeExamplePart1;
 begin
-TouchSensor15.X3DName := 'TS';
-Group3.FdChildren.Add(TouchSensor15);
+Group2.FdChildren.Add(TouchSensor14);
 { ROUTE TS.isOver TO OpenVault.combinationEntered }
-Group3.AddRoute(TouchSensor15.EventIsOver, FieldVal6);
+Group2.AddRoute(TouchSensor14.EventIsOver, FieldVal5);
 { ROUTE TS.touchTime TO OpenVault.openVault }
-Group3.AddRoute(TouchSensor15.EventTouchTime, FieldVal5);
-{ ROUTE OpenVault.vaultUnlocked TO Click.startTime }
-Group3.AddRoute(FieldVal7, AudioClip14.FdStartTime.EventIn);
-X3D0.AddChildren([Group3]);
+Group2.AddRoute(TouchSensor14.EventTouchTime, FieldVal4);
+{ ROUTE OpenVault.vaultUnlocked TO Click.set_startTime }
+Group2.AddRoute(FieldVal6, AudioClip13.FdStartTime.EventIn);
+X3D0.AddChildren([Group2]);
 end;
 
 function CreateJoeExample: TX3DRootNode;
@@ -210,9 +209,9 @@ var
   Binder: TJoeExampleScriptBinder;
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript4List) do
-    FreeAndNil(CompiledScript4List[_i]);
-  SetLength(CompiledScript4List, 0);
+  for _i := 0 to High(CompiledScript3List) do
+    FreeAndNil(CompiledScript3List[_i]);
+  SetLength(CompiledScript3List, 0);
   InitJoeExamplePart0;
   InitJoeExamplePart1;
   Binder := TJoeExampleScriptBinder.Create;
@@ -229,9 +228,9 @@ var
   _i: Integer;
 begin
   Randomize;
-  for _i := 0 to High(CompiledScript4List) do
+  for _i := 0 to High(CompiledScript3List) do
   begin
-    CompiledScript4List[_i].RegisterHandlers(Scene);
+    CompiledScript3List[_i].RegisterHandlers(Scene);
   end;
 end;
 
@@ -239,18 +238,18 @@ procedure DetachJoeExampleScripts;
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript4List) do
+  for _i := 0 to High(CompiledScript3List) do
   begin
-    CompiledScript4List[_i].Detach;
-    FreeAndNil(CompiledScript4List[_i]);
+    CompiledScript3List[_i].Detach;
+    FreeAndNil(CompiledScript3List[_i]);
   end;
-  SetLength(CompiledScript4List, 0);
+  SetLength(CompiledScript3List, 0);
 end;
 
 finalization
-  while Length(CompiledScript4List) > 0 do
+  while Length(CompiledScript3List) > 0 do
   begin
-    FreeAndNil(CompiledScript4List[High(CompiledScript4List)]);
-    SetLength(CompiledScript4List, Length(CompiledScript4List) - 1);
+    FreeAndNil(CompiledScript3List[High(CompiledScript3List)]);
+    SetLength(CompiledScript3List, Length(CompiledScript3List) - 1);
   end;
 end.

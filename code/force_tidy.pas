@@ -37,8 +37,8 @@ begin
 end;
 
 type
-  TScript29Script_MFVec3Array = array of TVector3;
-  TScript29Script = class
+  TScript26Script_MFVec3Array = array of TVector3;
+  TScript26Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -50,14 +50,14 @@ type
     FField_old: TSFVec3f;
     FBack_old: TSFVec3f;
     FDirty_old: Boolean;
-    FkeyValue: TScript29Script_MFVec3Array;
+    FkeyValue: TScript26Script_MFVec3Array;
     FEvent_keyValue: TX3DEvent;
     FBack_keyValue: TMFVec3f;
     FDirty_keyValue: Boolean;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AField_old: TSFVec3f; const AEvent_keyValue: TX3DEvent);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript29Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript26Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
@@ -65,12 +65,12 @@ type
     procedure Set_cycle(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript49Script_MFVec3Array = array of TVector3;
-  TScript49Script = class
+  TScript46Script_MFVec3Array = array of TVector3;
+  TScript46Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
-    Fspine: TScript49Script_MFVec3Array;
+    Fspine: TScript46Script_MFVec3Array;
     FField_spine: TMFVec3f;
     FBack_spine: TMFVec3f;
     FDirty_spine: Boolean;
@@ -88,7 +88,7 @@ type
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_spine: TMFVec3f; const AField_endA: TSFVec3f; const AField_endB: TSFVec3f);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript49Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript46Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
@@ -99,7 +99,7 @@ type
     procedure OnNotif_set_endB(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript67Script = class
+  TScript70Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -114,7 +114,7 @@ type
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_counter: TSFInt32; const AEvent_node_changed: TX3DEvent);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript67Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript70Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
@@ -137,69 +137,69 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group11: TGroupNode;
-  ProtoDeclare12: TX3DPrototype;
-  FieldDecl14: TX3DInterfaceDeclaration;
-  FieldVal14: TSFVec3f;
-  Group16: TGroupNode;
-  Transform17: TTransformNode;
-  Shape18: TShapeNode;
-  Sphere19: TSphereNode;
-  Appearance20: TAppearanceNode;
-  Material21: TMaterialNode;
-  Transform22: TTransformNode;
-  Shape23: TShapeNode;
-  Appearance24: TAppearanceNode;
-  Material25: TMaterialNode;
-  Text26: TTextNode;
-  FontStyle27: TFontStyleNode;
-  PositionInterpolator28: TPositionInterpolatorNode;
-  Script29: TScriptNode;
-  FieldVal30: TSFVec3f;
-  FieldVal31: TSFVec3f;
-  FieldVal32: TX3DEvent;
-  FieldVal33: TX3DEvent;
-  CompiledScript29List: array of TScript29Script;
-  TimeSensor34: TTimeSensorNode;
-  ProtoDeclare39: TX3DPrototype;
-  FieldDecl41: TX3DInterfaceDeclaration;
-  FieldVal41: TSFVec3f;
-  FieldDecl42: TX3DInterfaceDeclaration;
-  FieldVal42: TSFVec3f;
-  Group44: TGroupNode;
-  Shape45: TShapeNode;
-  Appearance46: TAppearanceNode;
-  Material47: TMaterialNode;
-  Extrusion48: TExtrusionNode;
-  Script49: TScriptNode;
-  FieldVal50: TMFVec3f;
-  FieldVal51: TSFVec3f;
-  FieldVal52: TSFVec3f;
-  CompiledScript49List: array of TScript49Script;
-  Transform54: TTransformNode;
-  PlaneSensor55: TPlaneSensorNode;
-  ProtoInstance56: TX3DPrototypeNode;
-  ProtoInstance56Inst: TX3DNode;
-  ProtoInstance58: TX3DPrototypeNode;
-  ProtoInstance58Inst: TX3DNode;
-  ProtoInstance60: TX3DPrototypeNode;
-  ProtoInstance60Inst: TX3DNode;
-  ProtoInstance62: TX3DPrototypeNode;
-  ProtoInstance62Inst: TX3DNode;
+  Group8: TGroupNode;
+  ProtoDeclare9: TX3DPrototype;
+  FieldDecl11: TX3DInterfaceDeclaration;
+  FieldVal11: TSFVec3f;
+  Group13: TGroupNode;
+  Transform14: TTransformNode;
+  Shape15: TShapeNode;
+  Appearance16: TAppearanceNode;
+  Material17: TMaterialNode;
+  Sphere18: TSphereNode;
+  Transform19: TTransformNode;
+  Shape20: TShapeNode;
+  Appearance21: TAppearanceNode;
+  Material22: TMaterialNode;
+  Text23: TTextNode;
+  FontStyle24: TFontStyleNode;
+  PositionInterpolator25: TPositionInterpolatorNode;
+  Script26: TScriptNode;
+  FieldVal27: TSFVec3f;
+  FieldVal28: TSFVec3f;
+  FieldVal29: TX3DEvent;
+  FieldVal30: TX3DEvent;
+  CompiledScript26List: array of TScript26Script;
+  TimeSensor31: TTimeSensorNode;
+  ProtoDeclare36: TX3DPrototype;
+  FieldDecl38: TX3DInterfaceDeclaration;
+  FieldVal38: TSFVec3f;
+  FieldDecl39: TX3DInterfaceDeclaration;
+  FieldVal39: TSFVec3f;
+  Group41: TGroupNode;
+  Shape42: TShapeNode;
+  Appearance43: TAppearanceNode;
+  Material44: TMaterialNode;
+  Extrusion45: TExtrusionNode;
+  Script46: TScriptNode;
+  FieldVal47: TMFVec3f;
+  FieldVal48: TSFVec3f;
+  FieldVal49: TSFVec3f;
+  CompiledScript46List: array of TScript46Script;
+  Transform51: TTransformNode;
+  PlaneSensor52: TPlaneSensorNode;
+  ProtoInstance53: TX3DPrototypeNode;
+  ProtoInstance53Inst: TX3DNode;
+  ProtoInstance55: TX3DPrototypeNode;
+  ProtoInstance55Inst: TX3DNode;
+  ProtoInstance57: TX3DPrototypeNode;
+  ProtoInstance57Inst: TX3DNode;
+  ProtoInstance59: TX3DPrototypeNode;
+  ProtoInstance59Inst: TX3DNode;
+  ProtoInstance61: TX3DPrototypeNode;
+  ProtoInstance61Inst: TX3DNode;
   ProtoInstance64: TX3DPrototypeNode;
   ProtoInstance64Inst: TX3DNode;
-  ProtoInstance65: TX3DPrototypeNode;
-  ProtoInstance65Inst: TX3DNode;
-  ProtoInstance66: TX3DPrototypeNode;
-  ProtoInstance66Inst: TX3DNode;
-  Script67: TScriptNode;
-  FieldVal68: TSFInt32;
-  FieldVal69: TX3DEvent;
-  FieldVal70: TX3DEvent;
-  CompiledScript67List: array of TScript67Script;
+  ProtoInstance67: TX3DPrototypeNode;
+  ProtoInstance67Inst: TX3DNode;
+  Script70: TScriptNode;
+  FieldVal71: TSFInt32;
+  FieldVal72: TX3DEvent;
+  FieldVal73: TX3DEvent;
+  CompiledScript70List: array of TScript70Script;
   Compiledforce_tidyExtrusionHelper: Tforce_tidyExtrusionHelper;
 
-constructor TScript29Script.Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AField_old: TSFVec3f; const AEvent_keyValue: TX3DEvent);
+constructor TScript26Script.Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AField_old: TSFVec3f; const AEvent_keyValue: TX3DEvent);
 begin
   inherited Create;
   FScriptHandlerPrefix := AHandlerPrefix;
@@ -223,12 +223,12 @@ begin
   FEvent_keyValue := AEvent_keyValue;
 end;
 
-class function TScript29Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript29Script;
+class function TScript26Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript26Script;
 begin
-  Result := TScript29Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('old') as TSFVec3f, AScriptNode.AnyEvent('keyValue'));
+  Result := TScript26Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('old') as TSFVec3f, AScriptNode.AnyEvent('keyValue'));
 end;
 
-destructor TScript29Script.Destroy;
+destructor TScript26Script.Destroy;
 begin
   FreeAndNil(FBack_translation);
   FreeAndNil(FBack_old);
@@ -236,11 +236,11 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript29Script.Detach;
+procedure TScript26Script.Detach;
 begin
 end;
 
-procedure TScript29Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript26Script.FlushOutputs(const Time: TX3DTime);
 var
   _i: Integer;
 begin
@@ -283,12 +283,12 @@ begin
   end;
 end;
 
-procedure TScript29Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript26Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_cycle', {$ifdef FPC}@{$endif}Set_cycle);
 end;
 
-procedure TScript29Script.Set_cycle(Value: TX3DField; const Time: TX3DTime);
+procedure TScript26Script.Set_cycle(Value: TX3DField; const Time: TX3DTime);
 begin
   Fold := Ftranslation;
   FDirty_old := True;
@@ -299,7 +299,7 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript49Script.Create(const AHandlerPrefix: String; const AField_spine: TMFVec3f; const AField_endA: TSFVec3f; const AField_endB: TSFVec3f);
+constructor TScript46Script.Create(const AHandlerPrefix: String; const AField_spine: TMFVec3f; const AField_endA: TSFVec3f; const AField_endB: TSFVec3f);
 var
   _i: Integer;
 begin
@@ -338,12 +338,12 @@ begin
     FField_endB.EventIn.AddNotification({$ifdef FPC}@{$endif}OnNotif_set_endB);
 end;
 
-class function TScript49Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript49Script;
+class function TScript46Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript46Script;
 begin
-  Result := TScript49Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('spine') as TMFVec3f, AScriptNode.FieldOrEvent('endA') as TSFVec3f, AScriptNode.FieldOrEvent('endB') as TSFVec3f);
+  Result := TScript46Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('spine') as TMFVec3f, AScriptNode.FieldOrEvent('endA') as TSFVec3f, AScriptNode.FieldOrEvent('endB') as TSFVec3f);
 end;
 
-destructor TScript49Script.Destroy;
+destructor TScript46Script.Destroy;
 begin
   FreeAndNil(FBack_spine);
   FreeAndNil(FBack_endA);
@@ -351,7 +351,7 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript49Script.Detach;
+procedure TScript46Script.Detach;
 begin
   if FField_endA <> nil then
   begin
@@ -365,7 +365,7 @@ begin
   end;
 end;
 
-procedure TScript49Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript46Script.FlushOutputs(const Time: TX3DTime);
 var
   _i: Integer;
 begin
@@ -415,7 +415,7 @@ begin
   end;
 end;
 
-procedure TScript49Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript46Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_endA', {$ifdef FPC}@{$endif}Set_endA);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'endA', {$ifdef FPC}@{$endif}Set_endA);
@@ -423,12 +423,12 @@ begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'endB', {$ifdef FPC}@{$endif}Set_endB);
 end;
 
-procedure TScript49Script.OnNotif_set_endA(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript46Script.OnNotif_set_endA(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_endA(Value, Time);
 end;
 
-procedure TScript49Script.Set_endA(Value: TX3DField; const Time: TX3DTime);
+procedure TScript46Script.Set_endA(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_endA.Seconds) and (Time.PlusTicks = FLastTime_set_endA.PlusTicks) then Exit;
   FLastTime_set_endA := Time;
@@ -437,12 +437,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript49Script.OnNotif_set_endB(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript46Script.OnNotif_set_endB(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_endB(Value, Time);
 end;
 
-procedure TScript49Script.Set_endB(Value: TX3DField; const Time: TX3DTime);
+procedure TScript46Script.Set_endB(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_endB.Seconds) and (Time.PlusTicks = FLastTime_set_endB.PlusTicks) then Exit;
   FLastTime_set_endB := Time;
@@ -451,7 +451,7 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript67Script.Create(const AHandlerPrefix: String; const AField_counter: TSFInt32; const AEvent_node_changed: TX3DEvent);
+constructor TScript70Script.Create(const AHandlerPrefix: String; const AField_counter: TSFInt32; const AEvent_node_changed: TX3DEvent);
 begin
   inherited Create;
   FScriptHandlerPrefix := AHandlerPrefix;
@@ -469,23 +469,23 @@ begin
   FEvent_node_changed := AEvent_node_changed;
 end;
 
-class function TScript67Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript67Script;
+class function TScript70Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript70Script;
 begin
-  Result := TScript67Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('counter') as TSFInt32, AScriptNode.AnyEvent('node_changed'));
+  Result := TScript70Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('counter') as TSFInt32, AScriptNode.AnyEvent('node_changed'));
 end;
 
-destructor TScript67Script.Destroy;
+destructor TScript70Script.Destroy;
 begin
   FreeAndNil(FBack_counter);
   FreeAndNil(FBack_node_changed);
   inherited Destroy;
 end;
 
-procedure TScript67Script.Detach;
+procedure TScript70Script.Detach;
 begin
 end;
 
-procedure TScript67Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript70Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_counter then
   begin
@@ -511,12 +511,12 @@ begin
   end;
 end;
 
-procedure TScript67Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript70Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'add_node', {$ifdef FPC}@{$endif}Add_node);
 end;
 
-procedure TScript67Script.Add_node(Value: TX3DField; const Time: TX3DTime);
+procedure TScript70Script.Add_node(Value: TX3DField; const Time: TX3DTime);
 begin
   Fcounter := Fcounter;
   Fcounter := Fcounter + 1;
@@ -539,37 +539,37 @@ begin
   FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script29_', UrlText) > 0 then
+  if Pos('=Script26_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript29List);
-    Prefix := 'Script29_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript26List);
+    Prefix := 'Script26_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'set_cycle=' + Prefix + 'set_cycle']);
-    SetLength(CompiledScript29List, Idx + 1);
-    CompiledScript29List[Idx] := TScript29Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript26List, Idx + 1);
+    CompiledScript26List[Idx] := TScript26Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script49_', UrlText) > 0 then
+  if Pos('=Script46_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript49List);
-    Prefix := 'Script49_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript46List);
+    Prefix := 'Script46_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'set_endA=' + Prefix + 'set_endA' + LineEnding +
       'endA=' + Prefix + 'endA' + LineEnding +
       'set_endB=' + Prefix + 'set_endB' + LineEnding +
       'endB=' + Prefix + 'endB']);
-    SetLength(CompiledScript49List, Idx + 1);
-    CompiledScript49List[Idx] := TScript49Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript46List, Idx + 1);
+    CompiledScript46List[Idx] := TScript46Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script67_', UrlText) > 0 then
+  if Pos('=Script70_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript67List);
-    Prefix := 'Script67_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript70List);
+    Prefix := 'Script70_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'add_node=' + Prefix + 'add_node']);
-    SetLength(CompiledScript67List, Idx + 1);
-    CompiledScript67List[Idx] := TScript67Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript70List, Idx + 1);
+    CompiledScript70List[Idx] := TScript70Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -598,219 +598,222 @@ begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 0;
+X3D0.ForceVersion.Minor := 1;
 X3D0.Components['Scripting'] := 1;
 X3D0.Meta['creator'] := 'John W Carlson';
 X3D0.Meta['created'] := 'December 13 2015';
-X3D0.Meta['modified'] := 'July 14 2025';
+X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:55:21 GMT';
 X3D0.Meta['title'] := 'force.x3d';
 X3D0.Meta['identifier'] := 'https://coderextreme.net/X3DJSONLD/src/main/data/force.x3d';
-X3D0.Meta['description'] := 'beginnings of a force directed graph in 3D';
-X3D0.Meta['generator'] := 'Vim, X3D-Edit, https://savage.nps.edu/X3D-Edit';
-X3D0.Meta['generator'] := 'x3d-tidy V1.0.175, https://www.npmjs.com/package/x3d-tidy';
-Group11 := TGroupNode.Create;
-ProtoDeclare12 := CreateEmptyPrototype('node');
-ProtoDeclare12.X3DName := 'node';
-FieldVal14 := TSFVec3f.CreateUndefined(nil, True, 'position');
-FieldDecl14 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl14.FieldOrEvent := FieldVal14;
-FieldVal14.ParentInterfaceDeclaration := FieldDecl14;
-ProtoDeclare12.InterfaceDeclarations.Add(FieldDecl14);
-Group16 := TGroupNode.Create;
-Transform17 := TTransformNode.Create;
-Transform17.X3DName := 'transform';
-Transform17.FieldOrEvent('translation', True).IsClauseNamesAdd('position');
-Shape18 := TShapeNode.Create;
-Sphere19 := TSphereNode.Create;
-Shape18.Geometry := Sphere19;
-Appearance20 := TAppearanceNode.Create;
-Material21 := TMaterialNode.Create;
-Material21.DiffuseColor := Vector3(1, 0, 0);
-Appearance20.Material := Material21;
-Shape18.Appearance := Appearance20;
-Transform17.FdChildren.Add(Shape18);
-Transform22 := TTransformNode.Create;
-Transform22.Translation := Vector3(1, 0, 0);
-Shape23 := TShapeNode.Create;
-Appearance24 := TAppearanceNode.Create;
-Material25 := TMaterialNode.Create;
-Material25.DiffuseColor := Vector3(0, 0, 1);
+Group8 := TGroupNode.Create;
+ProtoDeclare9 := CreateEmptyPrototype('node');
+ProtoDeclare9.X3DName := 'node';
+FieldVal11 := TSFVec3f.CreateUndefined(nil, True, 'position');
+FieldDecl11 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl11.FieldOrEvent := FieldVal11;
+FieldVal11.ParentInterfaceDeclaration := FieldDecl11;
+ProtoDeclare9.InterfaceDeclarations.Add(FieldDecl11);
+Group13 := TGroupNode.Create;
+Transform14 := TTransformNode.Create;
+Transform14.X3DName := 'transform';
+Shape15 := TShapeNode.Create;
+Appearance16 := TAppearanceNode.Create;
+Material17 := TMaterialNode.Create;
+Material17.DiffuseColor := Vector3(1, 0, 0);
+Appearance16.Material := Material17;
+Shape15.Appearance := Appearance16;
+Sphere18 := TSphereNode.Create;
+Shape15.Geometry := Sphere18;
+Transform14.FdChildren.Add(Shape15);
+Transform19 := TTransformNode.Create;
+Transform19.Translation := Vector3(1, 0, 0);
+Shape20 := TShapeNode.Create;
+Appearance21 := TAppearanceNode.Create;
+Material22 := TMaterialNode.Create;
+Material22.DiffuseColor := Vector3(0, 0, 1);
+Appearance21.Material := Material22;
+Shape20.Appearance := Appearance21;
+Text23 := TTextNode.Create;
+Text23.SetText(['Node']);
 end;
 
 procedure Initforce_tidyPart1;
 begin
-Appearance24.Material := Material25;
-Shape23.Appearance := Appearance24;
-Text26 := TTextNode.Create;
-Text26.SetText(['Node']);
-FontStyle27 := TFontStyleNode.Create;
-FontStyle27.Size := 5;
-FontStyle27.Justify := fjMiddle;
-FontStyle27.JustifyMinor := fjMiddle;
-Text26.FontStyle := FontStyle27;
-Shape23.Geometry := Text26;
-Transform22.FdChildren.Add(Shape23);
-Transform17.FdChildren.Add(Transform22);
-Group16.FdChildren.Add(Transform17);
-PositionInterpolator28 := TPositionInterpolatorNode.Create;
-PositionInterpolator28.X3DName := 'NodePosition';
-PositionInterpolator28.SetKey([0, 1]);
-PositionInterpolator28.SetKeyValue([Vector3(0, 0, 0), Vector3(0, 5, 0)]);
-Group16.FdChildren.Add(PositionInterpolator28);
-Script29 := TScriptNode.Create;
-Script29.X3DName := 'MoveBall';
-FieldVal30 := TSFVec3f.Create(Script29, True, 'translation', Vector3(50, 50, 0));
-Script29.AddCustomFieldOrEvent(FieldVal30);
-FieldVal31 := TSFVec3f.CreateUndefined(Script29, True, 'old');
-Script29.AddCustomFieldOrEvent(FieldVal31);
-FieldVal32 := TSFTime.CreateEvent(Script29, 'set_cycle', True);
-Script29.AddCustomFieldOrEvent(FieldVal32);
-FieldVal33 := TMFVec3f.CreateEvent(Script29, 'keyValue', False);
-Script29.AddCustomFieldOrEvent(FieldVal33);
-Script29.SetUrl(['compiled:' + LineEnding +
-  'set_cycle=Script29_set_cycle']);
-Group16.FdChildren.Add(Script29);
-TimeSensor34 := TTimeSensorNode.Create;
-TimeSensor34.X3DName := 'nodeClock';
-TimeSensor34.CycleInterval := 3;
-TimeSensor34.Loop := True;
-Group16.FdChildren.Add(TimeSensor34);
+FontStyle24 := TFontStyleNode.Create;
+FontStyle24.Size := 5;
+FontStyle24.Justify := fjMiddle;
+FontStyle24.JustifyMinor := fjMiddle;
+Text23.FontStyle := FontStyle24;
+Shape20.Geometry := Text23;
+Transform19.FdChildren.Add(Shape20);
+Transform14.FdChildren.Add(Transform19);
+Transform14.FieldOrEvent('translation', True).IsClauseNamesAdd('position');
+Group13.FdChildren.Add(Transform14);
+PositionInterpolator25 := TPositionInterpolatorNode.Create;
+PositionInterpolator25.X3DName := 'NodePosition';
+PositionInterpolator25.SetKey([0, 1]);
+PositionInterpolator25.SetKeyValue([Vector3(0, 0, 0), Vector3(0, 5, 0)]);
+Group13.FdChildren.Add(PositionInterpolator25);
+Script26 := TScriptNode.Create;
+Script26.X3DName := 'MoveBall';
+FieldVal27 := TSFVec3f.Create(Script26, True, 'translation', Vector3(50, 50, 0));
+Script26.AddCustomFieldOrEvent(FieldVal27);
+FieldVal28 := TSFVec3f.CreateUndefined(Script26, True, 'old');
+Script26.AddCustomFieldOrEvent(FieldVal28);
+FieldVal29 := TSFTime.CreateEvent(Script26, 'set_cycle', True);
+Script26.AddCustomFieldOrEvent(FieldVal29);
+FieldVal30 := TMFVec3f.CreateEvent(Script26, 'keyValue', False);
+Script26.AddCustomFieldOrEvent(FieldVal30);
+Script26.SetUrl(['compiled:' + LineEnding +
+  'set_cycle=Script26_set_cycle']);
+Group13.FdChildren.Add(Script26);
+TimeSensor31 := TTimeSensorNode.Create;
+TimeSensor31.X3DName := 'nodeClock';
+TimeSensor31.CycleInterval := 3;
+TimeSensor31.Loop := True;
+Group13.FdChildren.Add(TimeSensor31);
+ProtoDeclare9.Node.FdChildren.Add(Group13);
 { ROUTE nodeClock.cycleTime TO MoveBall.set_cycle }
-Group16.AddRoute(TimeSensor34.EventCycleTime, FieldVal32);
+ProtoDeclare9.Node.AddRoute(TimeSensor31.EventCycleTime, FieldVal29);
 { ROUTE nodeClock.fraction_changed TO NodePosition.set_fraction }
-Group16.AddRoute(TimeSensor34.AnyEvent('fraction_changed', True), PositionInterpolator28.EventSet_fraction);
+ProtoDeclare9.Node.AddRoute(TimeSensor31.AnyEvent('fraction_changed', True), PositionInterpolator25.EventSet_fraction);
 { ROUTE MoveBall.keyValue TO NodePosition.set_keyValue }
+ProtoDeclare9.Node.AddRoute(FieldVal30, PositionInterpolator25.FdKeyValue.EventIn);
+{ ROUTE NodePosition.value_changed TO transform.set_translation }
 end;
 
 procedure Initforce_tidyPart2;
 begin
-Group16.AddRoute(FieldVal33, PositionInterpolator28.FdKeyValue.EventIn);
-{ ROUTE NodePosition.value_changed TO transform.set_translation }
-Group16.AddRoute(PositionInterpolator28.AnyEvent('value_changed', True), Transform17.FdTranslation.EventIn);
-ProtoDeclare12.Node.FdChildren.Add(Group16);
-X3D0.AddPrototype(ProtoDeclare12);
-ProtoDeclare39 := CreateEmptyPrototype('cyl');
-ProtoDeclare39.X3DName := 'cyl';
-FieldVal41 := TSFVec3f.CreateUndefined(nil, True, 'set_positionA');
-FieldDecl41 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl41.FieldOrEvent := FieldVal41;
-FieldVal41.ParentInterfaceDeclaration := FieldDecl41;
-ProtoDeclare39.InterfaceDeclarations.Add(FieldDecl41);
-FieldVal42 := TSFVec3f.CreateUndefined(nil, True, 'set_positionB');
-FieldDecl42 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl42.FieldOrEvent := FieldVal42;
-FieldVal42.ParentInterfaceDeclaration := FieldDecl42;
-ProtoDeclare39.InterfaceDeclarations.Add(FieldDecl42);
-Group44 := TGroupNode.Create;
-Shape45 := TShapeNode.Create;
-Appearance46 := TAppearanceNode.Create;
-Material47 := TMaterialNode.Create;
-Material47.DiffuseColor := Vector3(0, 1, 0);
-Appearance46.Material := Material47;
-Shape45.Appearance := Appearance46;
-Extrusion48 := TExtrusionNode.Create;
-Extrusion48.X3DName := 'extrusion';
-Extrusion48.CreaseAngle := 0.785;
-Extrusion48.SetCrossSection([Vector2(1, 0), Vector2(0.92, -0.38), Vector2(0.71, -0.71), Vector2(0.38, -0.92), Vector2(0, -1), Vector2(-0.38, -0.92), Vector2(-0.71, -0.71), Vector2(-0.92, -0.38), Vector2(-1, 0), Vector2(-0.92, 0.38), Vector2(-0.71, 0.71), Vector2(-0.38, 0.92), Vector2(0, 1), Vector2(0.38, 0.92), Vector2(0.71, 0.71), Vector2(0.92, 0.38), Vector2(1, 0)]);
-Extrusion48.SetSpine([Vector3(0, -50, 0), Vector3(0, 0, 0), Vector3(0, 50, 0)]);
-Shape45.Geometry := Extrusion48;
-Group44.FdChildren.Add(Shape45);
-Script49 := TScriptNode.Create;
-Script49.X3DName := 'MoveCylinder';
-FieldVal50 := TMFVec3f.Create(Script49, True, 'spine', [Vector3(0, -50, 0), Vector3(0, 0, 0), Vector3(0, 50, 0)]);
-Script49.AddCustomFieldOrEvent(FieldVal50);
-FieldVal51 := TSFVec3f.CreateUndefined(Script49, True, 'endA');
-Script49.AddCustomFieldOrEvent(FieldVal51);
-FieldVal52 := TSFVec3f.CreateUndefined(Script49, True, 'endB');
-Script49.AddCustomFieldOrEvent(FieldVal52);
-Script49.FieldOrEvent('endA', True).IsClauseNamesAdd('set_positionA');
+ProtoDeclare9.Node.AddRoute(PositionInterpolator25.AnyEvent('value_changed', True), Transform14.FdTranslation.EventIn);
+X3D0.AddPrototype(ProtoDeclare9);
+ProtoDeclare36 := CreateEmptyPrototype('cyl');
+ProtoDeclare36.X3DName := 'cyl';
+FieldVal38 := TSFVec3f.CreateUndefined(nil, True, 'set_positionA');
+FieldDecl38 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl38.FieldOrEvent := FieldVal38;
+FieldVal38.ParentInterfaceDeclaration := FieldDecl38;
+ProtoDeclare36.InterfaceDeclarations.Add(FieldDecl38);
+FieldVal39 := TSFVec3f.CreateUndefined(nil, True, 'set_positionB');
+FieldDecl39 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl39.FieldOrEvent := FieldVal39;
+FieldVal39.ParentInterfaceDeclaration := FieldDecl39;
+ProtoDeclare36.InterfaceDeclarations.Add(FieldDecl39);
+Group41 := TGroupNode.Create;
+Shape42 := TShapeNode.Create;
+Appearance43 := TAppearanceNode.Create;
+Material44 := TMaterialNode.Create;
+Material44.DiffuseColor := Vector3(0, 1, 0);
+Appearance43.Material := Material44;
+Shape42.Appearance := Appearance43;
+Extrusion45 := TExtrusionNode.Create;
+Extrusion45.X3DName := 'extrusion';
+Extrusion45.CreaseAngle := 0.785;
+Extrusion45.SetCrossSection([Vector2(1, 0), Vector2(0.92, -0.38), Vector2(0.71, -0.71), Vector2(0.38, -0.92), Vector2(0, -1), Vector2(-0.38, -0.92), Vector2(-0.71, -0.71), Vector2(-0.92, -0.38), Vector2(-1, 0), Vector2(-0.92, 0.38), Vector2(-0.71, 0.71), Vector2(-0.38, 0.92), Vector2(0, 1), Vector2(0.38, 0.92), Vector2(0.71, 0.71), Vector2(0.92, 0.38), Vector2(1, 0)]);
+Extrusion45.SetSpine([Vector3(0, -50, 0), Vector3(0, 0, 0), Vector3(0, 50, 0)]);
+Shape42.Geometry := Extrusion45;
+Group41.FdChildren.Add(Shape42);
+Script46 := TScriptNode.Create;
+Script46.X3DName := 'MoveCylinder';
+FieldVal47 := TMFVec3f.Create(Script46, True, 'spine', [Vector3(0, -50, 0), Vector3(0, 0, 0), Vector3(0, 50, 0)]);
+Script46.AddCustomFieldOrEvent(FieldVal47);
+FieldVal48 := TSFVec3f.CreateUndefined(Script46, True, 'endA');
+Script46.AddCustomFieldOrEvent(FieldVal48);
+FieldVal49 := TSFVec3f.CreateUndefined(Script46, True, 'endB');
+Script46.AddCustomFieldOrEvent(FieldVal49);
+Script46.FieldOrEvent('endA', True).IsClauseNamesAdd('set_positionA');
+Script46.FieldOrEvent('endB', True).IsClauseNamesAdd('set_positionB');
+Script46.SetUrl(['compiled:' + LineEnding +
+  'set_endA=Script46_set_endA' + LineEnding +
+  'endA=Script46_endA' + LineEnding +
+  'set_endB=Script46_set_endB' + LineEnding +
+  'endB=Script46_endB']);
+Group41.FdChildren.Add(Script46);
 end;
 
 procedure Initforce_tidyPart3;
 begin
-Script49.FieldOrEvent('endB', True).IsClauseNamesAdd('set_positionB');
-Script49.SetUrl(['compiled:' + LineEnding +
-  'set_endA=Script49_set_endA' + LineEnding +
-  'endA=Script49_endA' + LineEnding +
-  'set_endB=Script49_set_endB' + LineEnding +
-  'endB=Script49_endB']);
-Group44.FdChildren.Add(Script49);
+ProtoDeclare36.Node.FdChildren.Add(Group41);
 { ROUTE MoveCylinder.spine_changed TO extrusion.set_spine }
-Group44.AddRoute(FieldVal50.EventOut, Extrusion48.EventSet_spine);
-ProtoDeclare39.Node.FdChildren.Add(Group44);
-X3D0.AddPrototype(ProtoDeclare39);
-Transform54 := TTransformNode.Create;
-Transform54.X3DName := 'HoldsContent';
-Transform54.Scale := Vector3(0.1, 0.1, 0.1);
-PlaneSensor55 := TPlaneSensorNode.Create;
-PlaneSensor55.X3DName := 'clickGenerator';
-PlaneSensor55.Description := 'click on background to add nodes, click on nodes to add links';
-PlaneSensor55.MinPosition := Vector2(-50, -50);
-PlaneSensor55.MaxPosition := Vector2(50, 50);
-Transform54.FdChildren.Add(PlaneSensor55);
-ProtoInstance56 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance56.X3DName := 'nodeA';
-if ProtoInstance56.Field('position') <> nil then (ProtoInstance56.Field('position') as TSFVec3f).Value := Vector3(0, 1.388333, 0);
-ProtoInstance56Inst := ProtoInstance56.Instantiate;
-Transform54.FdChildren.Add(ProtoInstance56Inst);
-ProtoInstance58 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance58.X3DName := 'nodeB';
-if ProtoInstance58.Field('position') <> nil then (ProtoInstance58.Field('position') as TSFVec3f).Value := Vector3(0, 1.388333, 0);
-ProtoInstance58Inst := ProtoInstance58.Instantiate;
-Transform54.FdChildren.Add(ProtoInstance58Inst);
-ProtoInstance60 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance60.X3DName := 'nodeC';
-if ProtoInstance60.Field('position') <> nil then (ProtoInstance60.Field('position') as TSFVec3f).Value := Vector3(0, 1.388333, 0);
-ProtoInstance60Inst := ProtoInstance60.Instantiate;
-Transform54.FdChildren.Add(ProtoInstance60Inst);
-ProtoInstance62 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance62.X3DName := 'nodeD';
-if ProtoInstance62.Field('position') <> nil then (ProtoInstance62.Field('position') as TSFVec3f).Value := Vector3(0, 1.388333, 0);
-ProtoInstance62Inst := ProtoInstance62.Instantiate;
-Transform54.FdChildren.Add(ProtoInstance62Inst);
-ProtoInstance64 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare39);
-ProtoInstance64.X3DName := 'linkA';
-ProtoInstance64Inst := ProtoInstance64.Instantiate;
-Transform54.FdChildren.Add(ProtoInstance64Inst);
+ProtoDeclare36.Node.AddRoute(FieldVal47.EventOut, Extrusion45.EventSet_spine);
+X3D0.AddPrototype(ProtoDeclare36);
+Transform51 := TTransformNode.Create;
+Transform51.X3DName := 'HoldsContent';
+Transform51.Scale := Vector3(0.1, 0.1, 0.1);
+PlaneSensor52 := TPlaneSensorNode.Create;
+PlaneSensor52.X3DName := 'clickGenerator';
+PlaneSensor52.Description := 'click on background to add nodes, click on nodes to add links';
+PlaneSensor52.MinPosition := Vector2(-50, -50);
+PlaneSensor52.MaxPosition := Vector2(50, 50);
+Transform51.FdChildren.Add(PlaneSensor52);
+ProtoInstance53 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare9);
+ProtoInstance53.X3DName := 'nodeA';
+if ProtoInstance53.Field('position') <> nil then (ProtoInstance53.Field('position') as TSFVec3f).Value := Vector3(0, 1.466667, 0);
+ProtoInstance53Inst := ProtoInstance53.Instantiate;
+Transform51.FdChildren.Add(ProtoInstance53Inst);
+ProtoInstance55 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare9);
+ProtoInstance55.X3DName := 'nodeB';
+if ProtoInstance55.Field('position') <> nil then (ProtoInstance55.Field('position') as TSFVec3f).Value := Vector3(0, 1.466667, 0);
+ProtoInstance55Inst := ProtoInstance55.Instantiate;
+Transform51.FdChildren.Add(ProtoInstance55Inst);
+ProtoInstance57 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare9);
+ProtoInstance57.X3DName := 'nodeC';
+if ProtoInstance57.Field('position') <> nil then (ProtoInstance57.Field('position') as TSFVec3f).Value := Vector3(0, 1.466667, 0);
+ProtoInstance57Inst := ProtoInstance57.Instantiate;
+Transform51.FdChildren.Add(ProtoInstance57Inst);
+ProtoInstance59 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare9);
+ProtoInstance59.X3DName := 'nodeD';
+if ProtoInstance59.Field('position') <> nil then (ProtoInstance59.Field('position') as TSFVec3f).Value := Vector3(0, 1.466667, 0);
+ProtoInstance59Inst := ProtoInstance59.Instantiate;
+Transform51.FdChildren.Add(ProtoInstance59Inst);
+ProtoInstance61 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare36);
+ProtoInstance61.X3DName := 'linkA';
+if ProtoInstance61.Field('set_positionA') <> nil then (ProtoInstance61.Field('set_positionA') as TSFVec3f).Value := Vector3(0, 1.466667, 0);
+if ProtoInstance61.Field('set_positionB') <> nil then (ProtoInstance61.Field('set_positionB') as TSFVec3f).Value := Vector3(0, 1.466667, 0);
+ProtoInstance61Inst := ProtoInstance61.Instantiate;
+Transform51.FdChildren.Add(ProtoInstance61Inst);
+ProtoInstance64 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare36);
 end;
 
 procedure Initforce_tidyPart4;
 begin
-ProtoInstance65 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare39);
-ProtoInstance65.X3DName := 'linkB';
-ProtoInstance65Inst := ProtoInstance65.Instantiate;
-Transform54.FdChildren.Add(ProtoInstance65Inst);
-ProtoInstance66 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare39);
-ProtoInstance66.X3DName := 'linkC';
-ProtoInstance66Inst := ProtoInstance66.Instantiate;
-Transform54.FdChildren.Add(ProtoInstance66Inst);
-Group11.FdChildren.Add(Transform54);
-Script67 := TScriptNode.Create;
-Script67.X3DName := 'clickHandler';
-FieldVal68 := TSFInt32.CreateUndefined(Script67, True, 'counter');
-Script67.AddCustomFieldOrEvent(FieldVal68);
-FieldVal69 := TSFNode.CreateEvent(Script67, 'node_changed', False);
-Script67.AddCustomFieldOrEvent(FieldVal69);
-FieldVal70 := TSFBool.CreateEvent(Script67, 'add_node', True);
-Script67.AddCustomFieldOrEvent(FieldVal70);
-Script67.SetUrl(['compiled:' + LineEnding +
-  'add_node=Script67_add_node']);
-Group11.FdChildren.Add(Script67);
+ProtoInstance64.X3DName := 'linkB';
+if ProtoInstance64.Field('set_positionA') <> nil then (ProtoInstance64.Field('set_positionA') as TSFVec3f).Value := Vector3(0, 1.466667, 0);
+if ProtoInstance64.Field('set_positionB') <> nil then (ProtoInstance64.Field('set_positionB') as TSFVec3f).Value := Vector3(0, 1.466667, 0);
+ProtoInstance64Inst := ProtoInstance64.Instantiate;
+Transform51.FdChildren.Add(ProtoInstance64Inst);
+ProtoInstance67 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare36);
+ProtoInstance67.X3DName := 'linkC';
+if ProtoInstance67.Field('set_positionA') <> nil then (ProtoInstance67.Field('set_positionA') as TSFVec3f).Value := Vector3(0, 1.466667, 0);
+if ProtoInstance67.Field('set_positionB') <> nil then (ProtoInstance67.Field('set_positionB') as TSFVec3f).Value := Vector3(0, 1.466667, 0);
+ProtoInstance67Inst := ProtoInstance67.Instantiate;
+Transform51.FdChildren.Add(ProtoInstance67Inst);
+Group8.FdChildren.Add(Transform51);
+Script70 := TScriptNode.Create;
+Script70.X3DName := 'clickHandler';
+FieldVal71 := TSFInt32.CreateUndefined(Script70, True, 'counter');
+Script70.AddCustomFieldOrEvent(FieldVal71);
+FieldVal72 := TSFNode.CreateEvent(Script70, 'node_changed', False);
+Script70.AddCustomFieldOrEvent(FieldVal72);
+FieldVal73 := TSFBool.CreateEvent(Script70, 'add_node', True);
+Script70.AddCustomFieldOrEvent(FieldVal73);
+Script70.SetUrl(['compiled:' + LineEnding +
+  'add_node=Script70_add_node']);
+Group8.FdChildren.Add(Script70);
 { ROUTE clickGenerator.isActive TO clickHandler.add_node }
-Group11.AddRoute(PlaneSensor55.EventIsActive, FieldVal70);
-{ ROUTE nodeA.position_changed TO linkA.set_positionA }
-Group11.AddRoute(ProtoInstance56.FieldOrEvent('position_changed'), ProtoInstance64.FieldOrEvent('set_positionA'));
-{ ROUTE nodeB.position_changed TO linkA.set_positionB }
-Group11.AddRoute(ProtoInstance58.FieldOrEvent('position_changed'), ProtoInstance64.FieldOrEvent('set_positionB'));
-{ ROUTE nodeA.position_changed TO linkB.set_positionA }
-Group11.AddRoute(ProtoInstance56.FieldOrEvent('position_changed'), ProtoInstance65.FieldOrEvent('set_positionA'));
-{ ROUTE nodeC.position_changed TO linkB.set_positionB }
-Group11.AddRoute(ProtoInstance60.FieldOrEvent('position_changed'), ProtoInstance65.FieldOrEvent('set_positionB'));
-{ ROUTE nodeA.position_changed TO linkC.set_positionA }
-Group11.AddRoute(ProtoInstance56.FieldOrEvent('position_changed'), ProtoInstance66.FieldOrEvent('set_positionA'));
-{ ROUTE nodeD.position_changed TO linkC.set_positionB }
-Group11.AddRoute(ProtoInstance62.FieldOrEvent('position_changed'), ProtoInstance66.FieldOrEvent('set_positionB'));
-X3D0.AddChildren([Group11]);
+Group8.AddRoute(PlaneSensor52.EventIsActive, FieldVal73);
+{ ROUTE nodeA.position_changed TO linkA.set_set_positionA }
+Group8.AddRoute(ProtoInstance53.FieldOrEvent('position_changed'), ProtoInstance61.FieldOrEvent('set_set_positionA'));
+{ ROUTE nodeB.position_changed TO linkA.set_set_positionB }
+Group8.AddRoute(ProtoInstance55.FieldOrEvent('position_changed'), ProtoInstance61.FieldOrEvent('set_set_positionB'));
+{ ROUTE nodeA.position_changed TO linkB.set_set_positionA }
+Group8.AddRoute(ProtoInstance53.FieldOrEvent('position_changed'), ProtoInstance64.FieldOrEvent('set_set_positionA'));
+{ ROUTE nodeC.position_changed TO linkB.set_set_positionB }
+Group8.AddRoute(ProtoInstance57.FieldOrEvent('position_changed'), ProtoInstance64.FieldOrEvent('set_set_positionB'));
+{ ROUTE nodeA.position_changed TO linkC.set_set_positionA }
+Group8.AddRoute(ProtoInstance53.FieldOrEvent('position_changed'), ProtoInstance67.FieldOrEvent('set_set_positionA'));
+{ ROUTE nodeD.position_changed TO linkC.set_set_positionB }
+Group8.AddRoute(ProtoInstance59.FieldOrEvent('position_changed'), ProtoInstance67.FieldOrEvent('set_set_positionB'));
+X3D0.AddChildren([Group8]);
 end;
 
 function Createforce_tidy: TX3DRootNode;
@@ -818,15 +821,15 @@ var
   Binder: Tforce_tidyScriptBinder;
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript29List) do
-    FreeAndNil(CompiledScript29List[_i]);
-  SetLength(CompiledScript29List, 0);
-  for _i := 0 to High(CompiledScript49List) do
-    FreeAndNil(CompiledScript49List[_i]);
-  SetLength(CompiledScript49List, 0);
-  for _i := 0 to High(CompiledScript67List) do
-    FreeAndNil(CompiledScript67List[_i]);
-  SetLength(CompiledScript67List, 0);
+  for _i := 0 to High(CompiledScript26List) do
+    FreeAndNil(CompiledScript26List[_i]);
+  SetLength(CompiledScript26List, 0);
+  for _i := 0 to High(CompiledScript46List) do
+    FreeAndNil(CompiledScript46List[_i]);
+  SetLength(CompiledScript46List, 0);
+  for _i := 0 to High(CompiledScript70List) do
+    FreeAndNil(CompiledScript70List[_i]);
+  SetLength(CompiledScript70List, 0);
   Initforce_tidyPart0;
   Initforce_tidyPart1;
   Initforce_tidyPart2;
@@ -849,17 +852,17 @@ var
   _i: Integer;
 begin
   Randomize;
-  for _i := 0 to High(CompiledScript29List) do
+  for _i := 0 to High(CompiledScript26List) do
   begin
-    CompiledScript29List[_i].RegisterHandlers(Scene);
+    CompiledScript26List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript49List) do
+  for _i := 0 to High(CompiledScript46List) do
   begin
-    CompiledScript49List[_i].RegisterHandlers(Scene);
+    CompiledScript46List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript67List) do
+  for _i := 0 to High(CompiledScript70List) do
   begin
-    CompiledScript67List[_i].RegisterHandlers(Scene);
+    CompiledScript70List[_i].RegisterHandlers(Scene);
   end;
 end;
 
@@ -867,41 +870,41 @@ procedure Detachforce_tidyScripts;
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript29List) do
+  for _i := 0 to High(CompiledScript26List) do
   begin
-    CompiledScript29List[_i].Detach;
-    FreeAndNil(CompiledScript29List[_i]);
+    CompiledScript26List[_i].Detach;
+    FreeAndNil(CompiledScript26List[_i]);
   end;
-  SetLength(CompiledScript29List, 0);
-  for _i := 0 to High(CompiledScript49List) do
+  SetLength(CompiledScript26List, 0);
+  for _i := 0 to High(CompiledScript46List) do
   begin
-    CompiledScript49List[_i].Detach;
-    FreeAndNil(CompiledScript49List[_i]);
+    CompiledScript46List[_i].Detach;
+    FreeAndNil(CompiledScript46List[_i]);
   end;
-  SetLength(CompiledScript49List, 0);
-  for _i := 0 to High(CompiledScript67List) do
+  SetLength(CompiledScript46List, 0);
+  for _i := 0 to High(CompiledScript70List) do
   begin
-    CompiledScript67List[_i].Detach;
-    FreeAndNil(CompiledScript67List[_i]);
+    CompiledScript70List[_i].Detach;
+    FreeAndNil(CompiledScript70List[_i]);
   end;
-  SetLength(CompiledScript67List, 0);
+  SetLength(CompiledScript70List, 0);
 end;
 
 finalization
-  while Length(CompiledScript29List) > 0 do
+  while Length(CompiledScript26List) > 0 do
   begin
-    FreeAndNil(CompiledScript29List[High(CompiledScript29List)]);
-    SetLength(CompiledScript29List, Length(CompiledScript29List) - 1);
+    FreeAndNil(CompiledScript26List[High(CompiledScript26List)]);
+    SetLength(CompiledScript26List, Length(CompiledScript26List) - 1);
   end;
-  while Length(CompiledScript49List) > 0 do
+  while Length(CompiledScript46List) > 0 do
   begin
-    FreeAndNil(CompiledScript49List[High(CompiledScript49List)]);
-    SetLength(CompiledScript49List, Length(CompiledScript49List) - 1);
+    FreeAndNil(CompiledScript46List[High(CompiledScript46List)]);
+    SetLength(CompiledScript46List, Length(CompiledScript46List) - 1);
   end;
-  while Length(CompiledScript67List) > 0 do
+  while Length(CompiledScript70List) > 0 do
   begin
-    FreeAndNil(CompiledScript67List[High(CompiledScript67List)]);
-    SetLength(CompiledScript67List, Length(CompiledScript67List) - 1);
+    FreeAndNil(CompiledScript70List[High(CompiledScript70List)]);
+    SetLength(CompiledScript70List, Length(CompiledScript70List) - 1);
   end;
   FreeAndNil(Compiledforce_tidyExtrusionHelper);
 end.

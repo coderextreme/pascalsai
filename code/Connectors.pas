@@ -37,9 +37,9 @@ begin
 end;
 
 type
-  TScript18Script_MFVec3Array = array of TVector3;
-  TScript18Script_MFInt32Array = array of Int32;
-  TScript18Script = class
+  TScript16Script_MFVec3Array = array of TVector3;
+  TScript16Script_MFInt32Array = array of Int32;
+  TScript16Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -55,7 +55,7 @@ type
     procedure SendNodeMFVec3(const Node: TX3DNode; const EventName: String; const Val: array of TVector3; const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_cornerDimension: TSFFloat; const AField_cornerRadius: TSFFloat; const AField_size: TSFVec2f; const AField_geometry: TSFNode);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript18Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript16Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
@@ -63,7 +63,7 @@ type
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript62Script = class
+  TScript60Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -77,7 +77,7 @@ type
     procedure SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AField_sensor: TSFNode; const AField_transform: TSFNode);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript62Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript60Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
@@ -85,7 +85,7 @@ type
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript82Script = class
+  TScript80Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -101,7 +101,7 @@ type
     procedure SetNodeMFVec3Item(const Node: TX3DNode; const FieldName: String; const Idx: Integer; const Val: TVector3; const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_routeDimension: TSFInt32; const AField_output: TSFNode; const AField_input: TSFNode; const AField_geometry: TSFNode; const AField_self: TSFNode);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript82Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript80Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
@@ -119,128 +119,128 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group9: TGroupNode;
-  ProtoDeclare10: TX3DPrototype;
+  Group7: TGroupNode;
+  ProtoDeclare8: TX3DPrototype;
+  FieldDecl10: TX3DInterfaceDeclaration;
+  FieldVal10: TSFFloat;
+  FieldDecl11: TX3DInterfaceDeclaration;
+  FieldVal11: TSFVec2f;
   FieldDecl12: TX3DInterfaceDeclaration;
-  FieldVal12: TSFFloat;
-  FieldDecl13: TX3DInterfaceDeclaration;
-  FieldVal13: TSFVec2f;
-  FieldDecl14: TX3DInterfaceDeclaration;
-  FieldVal14: TSFBool;
-  IndexedFaceSet16: TIndexedFaceSetNode;
-  Coordinate17: TCoordinateNode;
-  Script18: TScriptNode;
-  FieldVal19: TSFFloat;
-  FieldVal20: TSFFloat;
-  FieldVal21: TSFVec2f;
-  FieldVal22: TSFNode;
-  CompiledScript18List: array of TScript18Script;
-  ProtoDeclare24: TX3DPrototype;
+  FieldVal12: TSFBool;
+  IndexedFaceSet14: TIndexedFaceSetNode;
+  Coordinate15: TCoordinateNode;
+  Script16: TScriptNode;
+  FieldVal17: TSFFloat;
+  FieldVal18: TSFFloat;
+  FieldVal19: TSFVec2f;
+  FieldVal20: TSFNode;
+  CompiledScript16List: array of TScript16Script;
+  ProtoDeclare22: TX3DPrototype;
+  FieldDecl24: TX3DInterfaceDeclaration;
+  FieldVal24: TSFColor;
+  FieldDecl25: TX3DInterfaceDeclaration;
+  FieldVal25: TSFColor;
   FieldDecl26: TX3DInterfaceDeclaration;
-  FieldVal26: TSFColor;
+  FieldVal26: TSFFloat;
   FieldDecl27: TX3DInterfaceDeclaration;
-  FieldVal27: TSFColor;
-  FieldDecl28: TX3DInterfaceDeclaration;
-  FieldVal28: TSFFloat;
-  FieldDecl29: TX3DInterfaceDeclaration;
-  FieldVal29: TSFNode;
-  Transform31: TTransformNode;
-  Shape32: TShapeNode;
-  Appearance33: TAppearanceNode;
-  Material34: TMaterialNode;
-  Shape35: TShapeNode;
-  Appearance36: TAppearanceNode;
-  FillProperties37: TFillPropertiesNode;
-  LineProperties38: TLinePropertiesNode;
-  Material39: TMaterialNode;
-  ProtoDeclare40: TX3DPrototype;
-  FieldDecl42: TX3DInterfaceDeclaration;
-  FieldVal42: TSFVec3f;
-  Group44: TGroupNode;
-  PlaneSensor45: TPlaneSensorNode;
-  Transform46: TTransformNode;
+  FieldVal27: TSFNode;
+  Transform29: TTransformNode;
+  Shape30: TShapeNode;
+  Appearance31: TAppearanceNode;
+  Material32: TMaterialNode;
+  Shape33: TShapeNode;
+  Appearance34: TAppearanceNode;
+  LineProperties35: TLinePropertiesNode;
+  FillProperties36: TFillPropertiesNode;
+  Material37: TMaterialNode;
+  ProtoDeclare38: TX3DPrototype;
+  FieldDecl40: TX3DInterfaceDeclaration;
+  FieldVal40: TSFVec3f;
+  Group42: TGroupNode;
+  PlaneSensor43: TPlaneSensorNode;
+  Transform44: TTransformNode;
+  ProtoInstance45: TX3DPrototypeNode;
   ProtoInstance47: TX3DPrototypeNode;
-  ProtoInstance49: TX3DPrototypeNode;
-  ProtoInstance49Inst: TX3DNode;
   ProtoInstance47Inst: TX3DNode;
-  Transform52: TTransformNode;
-  ProtoInstance53: TX3DPrototypeNode;
-  Disk2D56: TDisk2DNode;
-  ProtoInstance53Inst: TX3DNode;
-  Transform57: TTransformNode;
-  ProtoInstance58: TX3DPrototypeNode;
-  ProtoInstance58Inst: TX3DNode;
-  Script62: TScriptNode;
-  FieldVal63: TSFVec3f;
+  ProtoInstance45Inst: TX3DNode;
+  Transform50: TTransformNode;
+  ProtoInstance51: TX3DPrototypeNode;
+  Disk2D54: TDisk2DNode;
+  ProtoInstance51Inst: TX3DNode;
+  Transform55: TTransformNode;
+  ProtoInstance56: TX3DPrototypeNode;
+  ProtoInstance56Inst: TX3DNode;
+  Script60: TScriptNode;
+  FieldVal61: TSFVec3f;
+  FieldVal62: TSFNode;
   FieldVal64: TSFNode;
-  FieldVal66: TSFNode;
-  CompiledScript62List: array of TScript62Script;
-  ProtoDeclare69: TX3DPrototype;
+  CompiledScript60List: array of TScript60Script;
+  ProtoDeclare67: TX3DPrototype;
+  FieldDecl69: TX3DInterfaceDeclaration;
+  FieldVal69: TSFColor;
+  FieldDecl70: TX3DInterfaceDeclaration;
+  FieldVal70: TSFFloat;
   FieldDecl71: TX3DInterfaceDeclaration;
-  FieldVal71: TSFColor;
+  FieldVal71: TSFNode;
   FieldDecl72: TX3DInterfaceDeclaration;
-  FieldVal72: TSFFloat;
-  FieldDecl73: TX3DInterfaceDeclaration;
-  FieldVal73: TSFNode;
-  FieldDecl74: TX3DInterfaceDeclaration;
-  FieldVal74: TSFNode;
-  Shape76: TShapeNode;
-  Appearance77: TAppearanceNode;
-  LineProperties78: TLinePropertiesNode;
-  Material79: TMaterialNode;
-  LineSet80: TLineSetNode;
-  Coordinate81: TCoordinateNode;
-  Script82: TScriptNode;
-  FieldVal83: TX3DEvent;
-  FieldVal84: TSFInt32;
+  FieldVal72: TSFNode;
+  Shape74: TShapeNode;
+  Appearance75: TAppearanceNode;
+  LineProperties76: TLinePropertiesNode;
+  Material77: TMaterialNode;
+  LineSet78: TLineSetNode;
+  Coordinate79: TCoordinateNode;
+  Script80: TScriptNode;
+  FieldVal81: TX3DEvent;
+  FieldVal82: TSFInt32;
+  FieldVal83: TSFNode;
+  FieldVal84: TSFNode;
   FieldVal85: TSFNode;
-  FieldVal86: TSFNode;
   FieldVal87: TSFNode;
-  FieldVal89: TSFNode;
-  CompiledScript82List: array of TScript82Script;
-  NavigationInfo91: TNavigationInfoNode;
-  Background92: TBackgroundNode;
-  OrthoViewpoint93: TOrthoViewpointNode;
-  Viewpoint94: TViewpointNode;
-  Transform95: TTransformNode;
+  CompiledScript80List: array of TScript80Script;
+  NavigationInfo89: TNavigationInfoNode;
+  Background90: TBackgroundNode;
+  OrthoViewpoint91: TOrthoViewpointNode;
+  Viewpoint92: TViewpointNode;
+  Transform93: TTransformNode;
+  ProtoInstance94: TX3DPrototypeNode;
   ProtoInstance96: TX3DPrototypeNode;
-  ProtoInstance98: TX3DPrototypeNode;
-  ProtoInstance98Inst: TX3DNode;
-  ProtoInstance101: TX3DPrototypeNode;
-  ProtoInstance101Inst: TX3DNode;
   ProtoInstance96Inst: TX3DNode;
-  ProtoInstance103: TX3DPrototypeNode;
+  ProtoInstance99: TX3DPrototypeNode;
+  ProtoInstance99Inst: TX3DNode;
+  ProtoInstance94Inst: TX3DNode;
+  ProtoInstance101: TX3DPrototypeNode;
+  ProtoInstance105: TX3DPrototypeNode;
+  ProtoInstance105Inst: TX3DNode;
+  ProtoInstance101Inst: TX3DNode;
   ProtoInstance107: TX3DPrototypeNode;
+  ProtoInstance111: TX3DPrototypeNode;
+  ProtoInstance111Inst: TX3DNode;
   ProtoInstance107Inst: TX3DNode;
-  ProtoInstance103Inst: TX3DNode;
-  ProtoInstance109: TX3DPrototypeNode;
   ProtoInstance113: TX3DPrototypeNode;
+  ProtoInstance117: TX3DPrototypeNode;
+  ProtoInstance117Inst: TX3DNode;
   ProtoInstance113Inst: TX3DNode;
-  ProtoInstance109Inst: TX3DNode;
-  ProtoInstance115: TX3DPrototypeNode;
   ProtoInstance119: TX3DPrototypeNode;
+  ProtoInstance123: TX3DPrototypeNode;
+  ProtoInstance123Inst: TX3DNode;
   ProtoInstance119Inst: TX3DNode;
-  ProtoInstance115Inst: TX3DNode;
-  ProtoInstance121: TX3DPrototypeNode;
   ProtoInstance125: TX3DPrototypeNode;
   ProtoInstance125Inst: TX3DNode;
-  ProtoInstance121Inst: TX3DNode;
-  ProtoInstance127: TX3DPrototypeNode;
-  ProtoInstance127Inst: TX3DNode;
-  ProtoInstance132: TX3DPrototypeNode;
+  ProtoInstance130: TX3DPrototypeNode;
+  ProtoInstance134: TX3DPrototypeNode;
+  ProtoInstance134Inst: TX3DNode;
+  ProtoInstance130Inst: TX3DNode;
   ProtoInstance136: TX3DPrototypeNode;
   ProtoInstance136Inst: TX3DNode;
-  ProtoInstance132Inst: TX3DNode;
-  ProtoInstance138: TX3DPrototypeNode;
-  ProtoInstance138Inst: TX3DNode;
-  ProtoInstance143: TX3DPrototypeNode;
+  ProtoInstance141: TX3DPrototypeNode;
+  ProtoInstance145: TX3DPrototypeNode;
+  ProtoInstance145Inst: TX3DNode;
+  ProtoInstance141Inst: TX3DNode;
   ProtoInstance147: TX3DPrototypeNode;
   ProtoInstance147Inst: TX3DNode;
-  ProtoInstance143Inst: TX3DNode;
-  ProtoInstance149: TX3DPrototypeNode;
-  ProtoInstance149Inst: TX3DNode;
 
-constructor TScript18Script.Create(const AHandlerPrefix: String; const AField_cornerDimension: TSFFloat; const AField_cornerRadius: TSFFloat; const AField_size: TSFVec2f; const AField_geometry: TSFNode);
+constructor TScript16Script.Create(const AHandlerPrefix: String; const AField_cornerDimension: TSFFloat; const AField_cornerRadius: TSFFloat; const AField_size: TSFVec2f; const AField_geometry: TSFNode);
 begin
   inherited Create;
   FScriptHandlerPrefix := AHandlerPrefix;
@@ -255,25 +255,25 @@ begin
   if AField_geometry <> nil then Fgeometry := AField_geometry.Value;
 end;
 
-class function TScript18Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript18Script;
+class function TScript16Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript16Script;
 begin
-  Result := TScript18Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('cornerDimension') as TSFFloat, AScriptNode.FieldOrEvent('cornerRadius') as TSFFloat, AScriptNode.FieldOrEvent('size') as TSFVec2f, AScriptNode.FieldOrEvent('geometry') as TSFNode);
+  Result := TScript16Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('cornerDimension') as TSFFloat, AScriptNode.FieldOrEvent('cornerRadius') as TSFFloat, AScriptNode.FieldOrEvent('size') as TSFVec2f, AScriptNode.FieldOrEvent('geometry') as TSFNode);
 end;
 
-destructor TScript18Script.Destroy;
+destructor TScript16Script.Destroy;
 begin
   inherited Destroy;
 end;
 
-procedure TScript18Script.Detach;
+procedure TScript16Script.Detach;
 begin
 end;
 
-procedure TScript18Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript16Script.FlushOutputs(const Time: TX3DTime);
 begin
 end;
 
-procedure TScript18Script.SendNodeMFInt32(const Node: TX3DNode; const EventName: String; const Val: array of Int32; const Time: TX3DTime);
+procedure TScript16Script.SendNodeMFInt32(const Node: TX3DNode; const EventName: String; const Val: array of Int32; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   E: TX3DEvent;
@@ -305,7 +305,7 @@ begin
   end;
 end;
 
-function TScript18Script.SlerpRotation(const R1, R2: TVector4; const T: Single): TVector4;
+function TScript16Script.SlerpRotation(const R1, R2: TVector4; const T: Single): TVector4;
 var
   A1, A2: TVector3;
   S1, C1, S2, C2: Single;
@@ -361,7 +361,7 @@ begin
     Result := Vector4(RX / Den, RY / Den, RZ / Den, 2.0 * ArcCos(Min(1.0, Max(-1.0, RW))));
 end;
 
-function TScript18Script.RotateVec3(const R: TVector4; const V: TVector3): TVector3;
+function TScript16Script.RotateVec3(const R: TVector4; const V: TVector3): TVector3;
 var
   Axis: TVector3;
   C, S: Single;
@@ -378,7 +378,7 @@ begin
   Result := V * C + TVector3.CrossProduct(Axis, V) * S + Axis * (TVector3.DotProduct(Axis, V) * (1.0 - C));
 end;
 
-function TScript18Script.GetNodeSFNode(const Node: TX3DNode; const FieldName: String): TX3DNode;
+function TScript16Script.GetNodeSFNode(const Node: TX3DNode; const FieldName: String): TX3DNode;
 var
   FOE: TX3DFieldOrEvent;
 begin
@@ -389,7 +389,7 @@ begin
     Result := TSFNode(FOE).Value;
 end;
 
-procedure TScript18Script.SendNodeMFVec3(const Node: TX3DNode; const EventName: String; const Val: array of TVector3; const Time: TX3DTime);
+procedure TScript16Script.SendNodeMFVec3(const Node: TX3DNode; const EventName: String; const Val: array of TVector3; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   E: TX3DEvent;
@@ -421,19 +421,19 @@ begin
   end;
 end;
 
-procedure TScript18Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript16Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
 end;
 
-procedure TScript18Script.Initialize(Value: TX3DField; const Time: TX3DTime);
+procedure TScript16Script.Initialize(Value: TX3DField; const Time: TX3DTime);
 var
   point: TVector3;
   startRotation: TVector4;
   endRotation: TVector4;
-  corner: TScript18Script_MFVec3Array;
-  coordIndex: TScript18Script_MFInt32Array;
-  points: TScript18Script_MFVec3Array;
+  corner: TScript16Script_MFVec3Array;
+  coordIndex: TScript16Script_MFInt32Array;
+  points: TScript16Script_MFVec3Array;
   i: Integer;
   translation: TVector3;
   rotation: TVector4;
@@ -486,7 +486,7 @@ begin
   SendNodeMFVec3(GetNodeSFNode(Fgeometry, 'coord'), 'point', points, Time);
 end;
 
-constructor TScript62Script.Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AField_sensor: TSFNode; const AField_transform: TSFNode);
+constructor TScript60Script.Create(const AHandlerPrefix: String; const AField_translation: TSFVec3f; const AField_sensor: TSFNode; const AField_transform: TSFNode);
 begin
   inherited Create;
   FScriptHandlerPrefix := AHandlerPrefix;
@@ -503,22 +503,22 @@ begin
   if AField_transform <> nil then Ftransform := AField_transform.Value;
 end;
 
-class function TScript62Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript62Script;
+class function TScript60Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript60Script;
 begin
-  Result := TScript62Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('sensor') as TSFNode, AScriptNode.FieldOrEvent('transform') as TSFNode);
+  Result := TScript60Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('sensor') as TSFNode, AScriptNode.FieldOrEvent('transform') as TSFNode);
 end;
 
-destructor TScript62Script.Destroy;
+destructor TScript60Script.Destroy;
 begin
   FreeAndNil(FBack_translation);
   inherited Destroy;
 end;
 
-procedure TScript62Script.Detach;
+procedure TScript60Script.Detach;
 begin
 end;
 
-procedure TScript62Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript60Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_translation then
   begin
@@ -535,7 +535,7 @@ begin
   end;
 end;
 
-procedure TScript62Script.SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
+procedure TScript60Script.SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   E: TX3DEvent;
@@ -554,19 +554,19 @@ begin
     TSFColorEvent(E).Send(Val, Time);
 end;
 
-procedure TScript62Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript60Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
 end;
 
-procedure TScript62Script.Initialize(Value: TX3DField; const Time: TX3DTime);
+procedure TScript60Script.Initialize(Value: TX3DField; const Time: TX3DTime);
 begin
   FScriptInitialized := True;
   SendNodeVec3(Fsensor, 'offset', Ftranslation, Time);
   FlushOutputs(Time);
 end;
 
-constructor TScript82Script.Create(const AHandlerPrefix: String; const AField_routeDimension: TSFInt32; const AField_output: TSFNode; const AField_input: TSFNode; const AField_geometry: TSFNode; const AField_self: TSFNode);
+constructor TScript80Script.Create(const AHandlerPrefix: String; const AField_routeDimension: TSFInt32; const AField_output: TSFNode; const AField_input: TSFNode; const AField_geometry: TSFNode; const AField_self: TSFNode);
 begin
   inherited Create;
   FScriptHandlerPrefix := AHandlerPrefix;
@@ -583,25 +583,25 @@ begin
   if AField_self <> nil then Fself := AField_self.Value;
 end;
 
-class function TScript82Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript82Script;
+class function TScript80Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript80Script;
 begin
-  Result := TScript82Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('routeDimension') as TSFInt32, AScriptNode.FieldOrEvent('output') as TSFNode, AScriptNode.FieldOrEvent('input') as TSFNode, AScriptNode.FieldOrEvent('geometry') as TSFNode, AScriptNode.FieldOrEvent('self') as TSFNode);
+  Result := TScript80Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('routeDimension') as TSFInt32, AScriptNode.FieldOrEvent('output') as TSFNode, AScriptNode.FieldOrEvent('input') as TSFNode, AScriptNode.FieldOrEvent('geometry') as TSFNode, AScriptNode.FieldOrEvent('self') as TSFNode);
 end;
 
-destructor TScript82Script.Destroy;
+destructor TScript80Script.Destroy;
 begin
   inherited Destroy;
 end;
 
-procedure TScript82Script.Detach;
+procedure TScript80Script.Detach;
 begin
 end;
 
-procedure TScript82Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript80Script.FlushOutputs(const Time: TX3DTime);
 begin
 end;
 
-procedure TScript82Script.SetNodeMFInt32Item(const Node: TX3DNode; const FieldName: String; const Idx: Integer; const Val: Int32; const Time: TX3DTime);
+procedure TScript80Script.SetNodeMFInt32Item(const Node: TX3DNode; const FieldName: String; const Idx: Integer; const Val: Int32; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   F, Tmp: TMFInt32;
@@ -627,7 +627,7 @@ begin
     F.Changed;
 end;
 
-function TScript82Script.GetNodeVec3(const Node: TX3DNode; const FieldName: String): TVector3;
+function TScript80Script.GetNodeVec3(const Node: TX3DNode; const FieldName: String): TVector3;
 var
   FOE: TX3DFieldOrEvent;
 begin
@@ -638,7 +638,7 @@ begin
   else if FOE is TSFColor then Result := TSFColor(FOE).Value;
 end;
 
-function TScript82Script.GetNodeSFNode(const Node: TX3DNode; const FieldName: String): TX3DNode;
+function TScript80Script.GetNodeSFNode(const Node: TX3DNode; const FieldName: String): TX3DNode;
 var
   FOE: TX3DFieldOrEvent;
 begin
@@ -649,7 +649,7 @@ begin
     Result := TSFNode(FOE).Value;
 end;
 
-procedure TScript82Script.SetNodeMFVec3Item(const Node: TX3DNode; const FieldName: String; const Idx: Integer; const Val: TVector3; const Time: TX3DTime);
+procedure TScript80Script.SetNodeMFVec3Item(const Node: TX3DNode; const FieldName: String; const Idx: Integer; const Val: TVector3; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   F, Tmp: TMFVec3f;
@@ -675,13 +675,13 @@ begin
     F.Changed;
 end;
 
-procedure TScript82Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript80Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_translation', {$ifdef FPC}@{$endif}Set_translation);
 end;
 
-procedure TScript82Script.Initialize(Value: TX3DField; const Time: TX3DTime);
+procedure TScript80Script.Initialize(Value: TX3DField; const Time: TX3DTime);
 begin
   FScriptInitialized := True;
   { Skipped unsupported JS Browser/DOM statement }
@@ -689,7 +689,7 @@ begin
   Set_translation(nil, Time);
 end;
 
-procedure TScript82Script.Set_translation(Value: TX3DField; const Time: TX3DTime);
+procedure TScript80Script.Set_translation(Value: TX3DField; const Time: TX3DTime);
 var
   outPoint: TVector3;
   inPoint: TVector3;
@@ -725,35 +725,35 @@ begin
   FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script18_', UrlText) > 0 then
+  if Pos('=Script16_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript18List);
-    Prefix := 'Script18_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript16List);
+    Prefix := 'Script16_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'initialize=' + Prefix + 'initialize']);
-    SetLength(CompiledScript18List, Idx + 1);
-    CompiledScript18List[Idx] := TScript18Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript16List, Idx + 1);
+    CompiledScript16List[Idx] := TScript16Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script62_', UrlText) > 0 then
+  if Pos('=Script60_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript62List);
-    Prefix := 'Script62_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript60List);
+    Prefix := 'Script60_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'initialize=' + Prefix + 'initialize']);
-    SetLength(CompiledScript62List, Idx + 1);
-    CompiledScript62List[Idx] := TScript62Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript60List, Idx + 1);
+    CompiledScript60List[Idx] := TScript60Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script82_', UrlText) > 0 then
+  if Pos('=Script80_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript82List);
-    Prefix := 'Script82_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript80List);
+    Prefix := 'Script80_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'initialize=' + Prefix + 'initialize' + LineEnding +
       'set_translation=' + Prefix + 'set_translation']);
-    SetLength(CompiledScript82List, Idx + 1);
-    CompiledScript82List[Idx] := TScript82Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript80List, Idx + 1);
+    CompiledScript80List[Idx] := TScript80Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -763,374 +763,372 @@ begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Full';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 0;
+X3D0.ForceVersion.Minor := 1;
 X3D0.Meta['comment'] := 'World of Titania';
 X3D0.Meta['created'] := 'Fri, 04 Sep 2015 10:19:01 GMT';
 X3D0.Meta['creator'] := 'Holger Seelig';
+X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';
 X3D0.Meta['generator'] := 'Titania V3.0.4, https://titania.create3000.de';
-X3D0.Meta['identifier'] := 'file:///home/holger/Projekte/Cobweb/excite/tests/Components/Shape/Connectors.x3d';
-X3D0.Meta['modified'] := 'Tue, 25 Jul 2017 09:42:17 GMT';
-X3D0.Meta['title'] := 'Connectors';
-Group9 := TGroupNode.Create;
-ProtoDeclare10 := CreateEmptyPrototype('RoundedRectangle2D');
-ProtoDeclare10.X3DName := 'RoundedRectangle2D';
-FieldVal12 := TSFFloat.Create(nil, False, 'cornerRadius', 1);
+Group7 := TGroupNode.Create;
+ProtoDeclare8 := CreateEmptyPrototype('RoundedRectangle2D');
+ProtoDeclare8.X3DName := 'RoundedRectangle2D';
+FieldVal10 := TSFFloat.Create(nil, False, 'cornerRadius', 1);
+FieldDecl10 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl10.FieldOrEvent := FieldVal10;
+FieldVal10.ParentInterfaceDeclaration := FieldDecl10;
+ProtoDeclare8.InterfaceDeclarations.Add(FieldDecl10);
+FieldVal11 := TSFVec2f.Create(nil, False, 'size', Vector2(2, 2));
+FieldDecl11 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl11.FieldOrEvent := FieldVal11;
+FieldVal11.ParentInterfaceDeclaration := FieldDecl11;
+ProtoDeclare8.InterfaceDeclarations.Add(FieldDecl11);
+FieldVal12 := TSFBool.Create(nil, False, 'solid', True);
 FieldDecl12 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl12.FieldOrEvent := FieldVal12;
 FieldVal12.ParentInterfaceDeclaration := FieldDecl12;
-ProtoDeclare10.InterfaceDeclarations.Add(FieldDecl12);
-FieldVal13 := TSFVec2f.Create(nil, False, 'size', Vector2(2, 2));
-FieldDecl13 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl13.FieldOrEvent := FieldVal13;
-FieldVal13.ParentInterfaceDeclaration := FieldDecl13;
-ProtoDeclare10.InterfaceDeclarations.Add(FieldDecl13);
-FieldVal14 := TSFBool.Create(nil, False, 'solid', True);
-FieldDecl14 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl14.FieldOrEvent := FieldVal14;
-FieldVal14.ParentInterfaceDeclaration := FieldDecl14;
-ProtoDeclare10.InterfaceDeclarations.Add(FieldDecl14);
-IndexedFaceSet16 := TIndexedFaceSetNode.Create;
-IndexedFaceSet16.X3DName := 'Geometry';
-IndexedFaceSet16.FieldOrEvent('solid', True).IsClauseNamesAdd('solid');
-Coordinate17 := TCoordinateNode.Create;
-IndexedFaceSet16.Coord := Coordinate17;
-ProtoDeclare10.Node.FdChildren.Add(IndexedFaceSet16);
-Script18 := TScriptNode.Create;
-Script18.X3DName := 'RoundedRectangle2D';
-Script18.DirectOutput := True;
-FieldVal19 := TSFFloat.Create(Script18, False, 'cornerDimension', 10);
-Script18.AddCustomFieldOrEvent(FieldVal19);
+ProtoDeclare8.InterfaceDeclarations.Add(FieldDecl12);
+IndexedFaceSet14 := TIndexedFaceSetNode.Create;
+IndexedFaceSet14.X3DName := 'Geometry';
+Coordinate15 := TCoordinateNode.Create;
+IndexedFaceSet14.Coord := Coordinate15;
+IndexedFaceSet14.FieldOrEvent('solid', True).IsClauseNamesAdd('solid');
+ProtoDeclare8.Node.FdChildren.Add(IndexedFaceSet14);
+Script16 := TScriptNode.Create;
+Script16.X3DName := 'RoundedRectangle2D';
+Script16.DirectOutput := True;
+FieldVal17 := TSFFloat.Create(Script16, False, 'cornerDimension', 10);
+Script16.AddCustomFieldOrEvent(FieldVal17);
+FieldVal18 := TSFFloat.CreateUndefined(Script16, False, 'cornerRadius');
+Script16.AddCustomFieldOrEvent(FieldVal18);
 end;
 
 procedure InitConnectorsPart1;
 begin
-FieldVal20 := TSFFloat.CreateUndefined(Script18, False, 'cornerRadius');
-Script18.AddCustomFieldOrEvent(FieldVal20);
-FieldVal21 := TSFVec2f.CreateUndefined(Script18, False, 'size');
-Script18.AddCustomFieldOrEvent(FieldVal21);
-FieldVal22 := TSFNode.CreateUndefined(Script18, False, 'geometry');
-Script18.AddCustomFieldOrEvent(FieldVal22);
-FieldVal22.Value := IndexedFaceSet16;
-Script18.FieldOrEvent('cornerRadius', True).IsClauseNamesAdd('cornerRadius');
-Script18.FieldOrEvent('size', True).IsClauseNamesAdd('size');
-Script18.SetUrl(['compiled:' + LineEnding +
-  'initialize=Script18_initialize']);
-ProtoDeclare10.Node.FdChildren.Add(Script18);
-X3D0.AddPrototype(ProtoDeclare10);
-ProtoDeclare24 := CreateEmptyPrototype('Widget');
-ProtoDeclare24.X3DName := 'Widget';
-FieldVal26 := TSFColor.Create(nil, True, 'fillColor', Vector3(0.1, 0.1, 0.1));
+FieldVal19 := TSFVec2f.CreateUndefined(Script16, False, 'size');
+Script16.AddCustomFieldOrEvent(FieldVal19);
+FieldVal20 := TSFNode.CreateUndefined(Script16, False, 'geometry');
+Script16.AddCustomFieldOrEvent(FieldVal20);
+FieldVal20.Value := IndexedFaceSet14;
+Script16.FieldOrEvent('cornerRadius', True).IsClauseNamesAdd('cornerRadius');
+Script16.FieldOrEvent('size', True).IsClauseNamesAdd('size');
+Script16.SetUrl(['compiled:' + LineEnding +
+  'initialize=Script16_initialize']);
+ProtoDeclare8.Node.FdChildren.Add(Script16);
+X3D0.AddPrototype(ProtoDeclare8);
+ProtoDeclare22 := CreateEmptyPrototype('Widget');
+ProtoDeclare22.X3DName := 'Widget';
+FieldVal24 := TSFColor.Create(nil, True, 'fillColor', Vector3(0.1, 0.1, 0.1));
+FieldDecl24 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl24.FieldOrEvent := FieldVal24;
+FieldVal24.ParentInterfaceDeclaration := FieldDecl24;
+ProtoDeclare22.InterfaceDeclarations.Add(FieldDecl24);
+FieldVal25 := TSFColor.Create(nil, True, 'lineColor', Vector3(0.4, 0.4, 0.4));
+FieldDecl25 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl25.FieldOrEvent := FieldVal25;
+FieldVal25.ParentInterfaceDeclaration := FieldDecl25;
+ProtoDeclare22.InterfaceDeclarations.Add(FieldDecl25);
+FieldVal26 := TSFFloat.Create(nil, True, 'linewidthScaleFactor', 1);
 FieldDecl26 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl26.FieldOrEvent := FieldVal26;
 FieldVal26.ParentInterfaceDeclaration := FieldDecl26;
-ProtoDeclare24.InterfaceDeclarations.Add(FieldDecl26);
-FieldVal27 := TSFColor.Create(nil, True, 'lineColor', Vector3(0.4, 0.4, 0.4));
+ProtoDeclare22.InterfaceDeclarations.Add(FieldDecl26);
+FieldVal27 := TSFNode.CreateUndefined(nil, True, 'geometry');
 FieldDecl27 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl27.FieldOrEvent := FieldVal27;
 FieldVal27.ParentInterfaceDeclaration := FieldDecl27;
-ProtoDeclare24.InterfaceDeclarations.Add(FieldDecl27);
-FieldVal28 := TSFFloat.Create(nil, True, 'linewidthScaleFactor', 1);
-FieldDecl28 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl28.FieldOrEvent := FieldVal28;
-FieldVal28.ParentInterfaceDeclaration := FieldDecl28;
-ProtoDeclare24.InterfaceDeclarations.Add(FieldDecl28);
-FieldVal29 := TSFNode.CreateUndefined(nil, True, 'geometry');
-FieldDecl29 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl29.FieldOrEvent := FieldVal29;
-FieldVal29.ParentInterfaceDeclaration := FieldDecl29;
-ProtoDeclare24.InterfaceDeclarations.Add(FieldDecl29);
-Transform31 := TTransformNode.Create;
-Transform31.X3DName := 'Shape';
-Shape32 := TShapeNode.Create;
-Shape32.FieldOrEvent('geometry', True).IsClauseNamesAdd('geometry');
-Appearance33 := TAppearanceNode.Create;
-Material34 := TMaterialNode.Create;
+ProtoDeclare22.InterfaceDeclarations.Add(FieldDecl27);
+Transform29 := TTransformNode.Create;
+Transform29.X3DName := 'Shape';
+Shape30 := TShapeNode.Create;
+Appearance31 := TAppearanceNode.Create;
+Material32 := TMaterialNode.Create;
+Material32.FieldOrEvent('diffuseColor', True).IsClauseNamesAdd('fillColor');
+Appearance31.Material := Material32;
+Shape30.Appearance := Appearance31;
 end;
 
 procedure InitConnectorsPart2;
 begin
-Material34.FieldOrEvent('diffuseColor', True).IsClauseNamesAdd('fillColor');
-Appearance33.Material := Material34;
-Shape32.Appearance := Appearance33;
-Transform31.FdChildren.Add(Shape32);
-Shape35 := TShapeNode.Create;
-Shape35.FieldOrEvent('geometry', True).IsClauseNamesAdd('geometry');
-Appearance36 := TAppearanceNode.Create;
-FillProperties37 := TFillPropertiesNode.Create;
-FillProperties37.Filled := False;
-FillProperties37.Hatched := False;
-Appearance36.FillProperties := FillProperties37;
-LineProperties38 := TLinePropertiesNode.Create;
-LineProperties38.FieldOrEvent('linewidthScaleFactor', True).IsClauseNamesAdd('linewidthScaleFactor');
-Appearance36.LineProperties := LineProperties38;
-Material39 := TMaterialNode.Create;
-Material39.DiffuseColor := Vector3(0, 0, 0);
-Material39.FieldOrEvent('emissiveColor', True).IsClauseNamesAdd('lineColor');
-Appearance36.Material := Material39;
-Shape35.Appearance := Appearance36;
-Transform31.FdChildren.Add(Shape35);
-ProtoDeclare24.Node.FdChildren.Add(Transform31);
-X3D0.AddPrototype(ProtoDeclare24);
-ProtoDeclare40 := CreateEmptyPrototype('Node');
-ProtoDeclare40.X3DName := 'Node';
-FieldVal42 := TSFVec3f.CreateUndefined(nil, True, 'translation');
-FieldDecl42 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl42.FieldOrEvent := FieldVal42;
-FieldVal42.ParentInterfaceDeclaration := FieldDecl42;
-ProtoDeclare40.InterfaceDeclarations.Add(FieldDecl42);
-Group44 := TGroupNode.Create;
-PlaneSensor45 := TPlaneSensorNode.Create;
-PlaneSensor45.X3DName := 'PlaneSensor';
-Group44.FdChildren.Add(PlaneSensor45);
-Transform46 := TTransformNode.Create;
-Transform46.X3DName := 'Node';
-Transform46.FieldOrEvent('translation', True).IsClauseNamesAdd('translation');
-ProtoInstance47 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare24);
-ProtoInstance49 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10);
-if ProtoInstance49.Field('cornerRadius') <> nil then (ProtoInstance49.Field('cornerRadius') as TSFFloat).Value := 0.12;
-if ProtoInstance49.Field('size') <> nil then (ProtoInstance49.Field('size') as TSFVec2f).Value := Vector2(2, 1);
+Shape30.FieldOrEvent('geometry', True).IsClauseNamesAdd('geometry');
+Transform29.FdChildren.Add(Shape30);
+Shape33 := TShapeNode.Create;
+Appearance34 := TAppearanceNode.Create;
+LineProperties35 := TLinePropertiesNode.Create;
+LineProperties35.FieldOrEvent('linewidthScaleFactor', True).IsClauseNamesAdd('linewidthScaleFactor');
+Appearance34.LineProperties := LineProperties35;
+FillProperties36 := TFillPropertiesNode.Create;
+FillProperties36.Filled := False;
+FillProperties36.Hatched := False;
+Appearance34.FillProperties := FillProperties36;
+Material37 := TMaterialNode.Create;
+Material37.DiffuseColor := Vector3(0, 0, 0);
+Material37.FieldOrEvent('emissiveColor', True).IsClauseNamesAdd('lineColor');
+Appearance34.Material := Material37;
+Shape33.Appearance := Appearance34;
+Shape33.FieldOrEvent('geometry', True).IsClauseNamesAdd('geometry');
+Transform29.FdChildren.Add(Shape33);
+ProtoDeclare22.Node.FdChildren.Add(Transform29);
+X3D0.AddPrototype(ProtoDeclare22);
+ProtoDeclare38 := CreateEmptyPrototype('Node');
+ProtoDeclare38.X3DName := 'Node';
+FieldVal40 := TSFVec3f.CreateUndefined(nil, True, 'translation');
+FieldDecl40 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl40.FieldOrEvent := FieldVal40;
+FieldVal40.ParentInterfaceDeclaration := FieldDecl40;
+ProtoDeclare38.InterfaceDeclarations.Add(FieldDecl40);
+Group42 := TGroupNode.Create;
+PlaneSensor43 := TPlaneSensorNode.Create;
+PlaneSensor43.X3DName := 'PlaneSensor';
+Group42.FdChildren.Add(PlaneSensor43);
+Transform44 := TTransformNode.Create;
+Transform44.X3DName := 'Node';
+ProtoInstance45 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare22);
+ProtoInstance47 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance47.Field('cornerRadius') <> nil then (ProtoInstance47.Field('cornerRadius') as TSFFloat).Value := 0.12;
+if ProtoInstance47.Field('size') <> nil then (ProtoInstance47.Field('size') as TSFVec2f).Value := Vector2(2, 1);
+ProtoInstance47Inst := ProtoInstance47.Instantiate;
+if ProtoInstance45.Field('geometry') <> nil then (ProtoInstance45.Field('geometry') as TSFNode).Value := ProtoInstance47Inst;
+ProtoInstance45Inst := ProtoInstance45.Instantiate;
 end;
 
 procedure InitConnectorsPart3;
 begin
-ProtoInstance49Inst := ProtoInstance49.Instantiate;
-if ProtoInstance47.Field('geometry') <> nil then (ProtoInstance47.Field('geometry') as TSFNode).Value := ProtoInstance49Inst;
-ProtoInstance47Inst := ProtoInstance47.Instantiate;
-Transform46.FdChildren.Add(ProtoInstance47Inst);
-Transform52 := TTransformNode.Create;
-Transform52.X3DName := 'Input';
-Transform52.Translation := Vector3(-1, 0, 0);
-ProtoInstance53 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare24);
-if ProtoInstance53.Field('lineColor') <> nil then (ProtoInstance53.Field('lineColor') as TSFColor).Value := Vector3(0.72, 0.14, 0.23);
-Disk2D56 := TDisk2DNode.Create;
-Disk2D56.X3DName := 'Connector';
-Disk2D56.OuterRadius := 0.2;
-if ProtoInstance53.Field('geometry') <> nil then (ProtoInstance53.Field('geometry') as TSFNode).Value := Disk2D56;
-ProtoInstance53Inst := ProtoInstance53.Instantiate;
-Transform52.FdChildren.Add(ProtoInstance53Inst);
-Transform46.FdChildren.Add(Transform52);
-Transform57 := TTransformNode.Create;
-Transform57.X3DName := 'Output';
-Transform57.Translation := Vector3(1, 0, 0);
-ProtoInstance58 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare24);
-if ProtoInstance58.Field('lineColor') <> nil then (ProtoInstance58.Field('lineColor') as TSFColor).Value := Vector3(0.44, 0.5, 0.72);
-if ProtoInstance58.Field('geometry') <> nil then (ProtoInstance58.Field('geometry') as TSFNode).Value := Disk2D56;
-ProtoInstance58Inst := ProtoInstance58.Instantiate;
-Transform57.FdChildren.Add(ProtoInstance58Inst);
-Transform46.FdChildren.Add(Transform57);
-Group44.FdChildren.Add(Transform46);
-ProtoDeclare40.Node.FdChildren.Add(Group44);
-Script62 := TScriptNode.Create;
-Script62.DirectOutput := True;
-FieldVal63 := TSFVec3f.CreateUndefined(Script62, True, 'translation');
-Script62.AddCustomFieldOrEvent(FieldVal63);
-FieldVal64 := TSFNode.CreateUndefined(Script62, False, 'sensor');
-Script62.AddCustomFieldOrEvent(FieldVal64);
-FieldVal64.Value := PlaneSensor45;
-FieldVal66 := TSFNode.CreateUndefined(Script62, False, 'transform');
-Script62.AddCustomFieldOrEvent(FieldVal66);
-FieldVal66.Value := Transform46;
-Script62.FieldOrEvent('translation', True).IsClauseNamesAdd('translation');
-Script62.SetUrl(['compiled:' + LineEnding +
-  'initialize=Script62_initialize']);
-ProtoDeclare40.Node.FdChildren.Add(Script62);
+Transform44.FdChildren.Add(ProtoInstance45Inst);
+Transform50 := TTransformNode.Create;
+Transform50.X3DName := 'Input';
+Transform50.Translation := Vector3(-1, 0, 0);
+ProtoInstance51 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare22);
+if ProtoInstance51.Field('lineColor') <> nil then (ProtoInstance51.Field('lineColor') as TSFColor).Value := Vector3(0.72, 0.14, 0.23);
+Disk2D54 := TDisk2DNode.Create;
+Disk2D54.X3DName := 'Connector';
+Disk2D54.OuterRadius := 0.2;
+if ProtoInstance51.Field('geometry') <> nil then (ProtoInstance51.Field('geometry') as TSFNode).Value := Disk2D54;
+ProtoInstance51Inst := ProtoInstance51.Instantiate;
+Transform50.FdChildren.Add(ProtoInstance51Inst);
+Transform44.FdChildren.Add(Transform50);
+Transform55 := TTransformNode.Create;
+Transform55.X3DName := 'Output';
+Transform55.Translation := Vector3(1, 0, 0);
+ProtoInstance56 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare22);
+if ProtoInstance56.Field('lineColor') <> nil then (ProtoInstance56.Field('lineColor') as TSFColor).Value := Vector3(0.44, 0.5, 0.72);
+if ProtoInstance56.Field('geometry') <> nil then (ProtoInstance56.Field('geometry') as TSFNode).Value := Disk2D54;
+ProtoInstance56Inst := ProtoInstance56.Instantiate;
+Transform55.FdChildren.Add(ProtoInstance56Inst);
+Transform44.FdChildren.Add(Transform55);
+Transform44.FieldOrEvent('translation', True).IsClauseNamesAdd('translation');
+Group42.FdChildren.Add(Transform44);
+ProtoDeclare38.Node.FdChildren.Add(Group42);
+Script60 := TScriptNode.Create;
+Script60.DirectOutput := True;
+FieldVal61 := TSFVec3f.CreateUndefined(Script60, True, 'translation');
+Script60.AddCustomFieldOrEvent(FieldVal61);
+FieldVal62 := TSFNode.CreateUndefined(Script60, False, 'sensor');
+Script60.AddCustomFieldOrEvent(FieldVal62);
+FieldVal62.Value := PlaneSensor43;
+FieldVal64 := TSFNode.CreateUndefined(Script60, False, 'transform');
+Script60.AddCustomFieldOrEvent(FieldVal64);
+FieldVal64.Value := Transform44;
+Script60.FieldOrEvent('translation', True).IsClauseNamesAdd('translation');
+Script60.SetUrl(['compiled:' + LineEnding +
+  'initialize=Script60_initialize']);
+ProtoDeclare38.Node.FdChildren.Add(Script60);
+{ ROUTE PlaneSensor.translation_changed TO Node.set_translation }
+ProtoDeclare38.Node.AddRoute(PlaneSensor43.AnyEvent('translation_changed', True), Transform44.FdTranslation.EventIn);
 end;
 
 procedure InitConnectorsPart4;
 begin
-{ ROUTE PlaneSensor.translation_changed TO Node.set_translation }
-ProtoDeclare40.Node.AddRoute(PlaneSensor45.AnyEvent('translation_changed', True), Transform46.FdTranslation.EventIn);
-X3D0.AddPrototype(ProtoDeclare40);
-ProtoDeclare69 := CreateEmptyPrototype('Route');
-ProtoDeclare69.X3DName := 'Route';
-FieldVal71 := TSFColor.Create(nil, True, 'lineColor', Vector3(0.43, 0.43, 0.98));
+X3D0.AddPrototype(ProtoDeclare38);
+ProtoDeclare67 := CreateEmptyPrototype('Route');
+ProtoDeclare67.X3DName := 'Route';
+FieldVal69 := TSFColor.Create(nil, True, 'lineColor', Vector3(0.43, 0.43, 0.98));
+FieldDecl69 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl69.FieldOrEvent := FieldVal69;
+FieldVal69.ParentInterfaceDeclaration := FieldDecl69;
+ProtoDeclare67.InterfaceDeclarations.Add(FieldDecl69);
+FieldVal70 := TSFFloat.Create(nil, True, 'linewidthScaleFactor', 2);
+FieldDecl70 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl70.FieldOrEvent := FieldVal70;
+FieldVal70.ParentInterfaceDeclaration := FieldDecl70;
+ProtoDeclare67.InterfaceDeclarations.Add(FieldDecl70);
+FieldVal71 := TSFNode.CreateUndefined(nil, False, 'output');
 FieldDecl71 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl71.FieldOrEvent := FieldVal71;
 FieldVal71.ParentInterfaceDeclaration := FieldDecl71;
-ProtoDeclare69.InterfaceDeclarations.Add(FieldDecl71);
-FieldVal72 := TSFFloat.Create(nil, True, 'linewidthScaleFactor', 2);
+ProtoDeclare67.InterfaceDeclarations.Add(FieldDecl71);
+FieldVal72 := TSFNode.CreateUndefined(nil, False, 'input');
 FieldDecl72 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl72.FieldOrEvent := FieldVal72;
 FieldVal72.ParentInterfaceDeclaration := FieldDecl72;
-ProtoDeclare69.InterfaceDeclarations.Add(FieldDecl72);
-FieldVal73 := TSFNode.CreateUndefined(nil, False, 'output');
-FieldDecl73 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl73.FieldOrEvent := FieldVal73;
-FieldVal73.ParentInterfaceDeclaration := FieldDecl73;
-ProtoDeclare69.InterfaceDeclarations.Add(FieldDecl73);
-FieldVal74 := TSFNode.CreateUndefined(nil, False, 'input');
-FieldDecl74 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl74.FieldOrEvent := FieldVal74;
-FieldVal74.ParentInterfaceDeclaration := FieldDecl74;
-ProtoDeclare69.InterfaceDeclarations.Add(FieldDecl74);
-Shape76 := TShapeNode.Create;
-Appearance77 := TAppearanceNode.Create;
-LineProperties78 := TLinePropertiesNode.Create;
-LineProperties78.FieldOrEvent('linewidthScaleFactor', True).IsClauseNamesAdd('linewidthScaleFactor');
-Appearance77.LineProperties := LineProperties78;
-Material79 := TMaterialNode.Create;
-Material79.DiffuseColor := Vector3(0, 0, 0);
-Material79.FieldOrEvent('emissiveColor', True).IsClauseNamesAdd('lineColor');
-Appearance77.Material := Material79;
-Shape76.Appearance := Appearance77;
-LineSet80 := TLineSetNode.Create;
-LineSet80.X3DName := 'Geometry_1';
-LineSet80.SetVertexCount([2]);
-Coordinate81 := TCoordinateNode.Create;
-Coordinate81.SetPoint([Vector3(-1, 0, 0), Vector3(1, 0, 0)]);
+ProtoDeclare67.InterfaceDeclarations.Add(FieldDecl72);
+Shape74 := TShapeNode.Create;
+Appearance75 := TAppearanceNode.Create;
+LineProperties76 := TLinePropertiesNode.Create;
+LineProperties76.FieldOrEvent('linewidthScaleFactor', True).IsClauseNamesAdd('linewidthScaleFactor');
+Appearance75.LineProperties := LineProperties76;
+Material77 := TMaterialNode.Create;
+Material77.DiffuseColor := Vector3(0, 0, 0);
+Material77.FieldOrEvent('emissiveColor', True).IsClauseNamesAdd('lineColor');
+Appearance75.Material := Material77;
+Shape74.Appearance := Appearance75;
+LineSet78 := TLineSetNode.Create;
+LineSet78.X3DName := 'Geometry_1';
+LineSet78.SetVertexCount([2]);
+Coordinate79 := TCoordinateNode.Create;
+Coordinate79.SetPoint([Vector3(-1, 0, 0), Vector3(1, 0, 0)]);
+LineSet78.Coord := Coordinate79;
+Shape74.Geometry := LineSet78;
 end;
 
 procedure InitConnectorsPart5;
 begin
-LineSet80.Coord := Coordinate81;
-Shape76.Geometry := LineSet80;
-ProtoDeclare69.Node.FdChildren.Add(Shape76);
-Script82 := TScriptNode.Create;
-Script82.X3DName := 'Route';
-Script82.DirectOutput := True;
-FieldVal83 := TSFVec3f.CreateEvent(Script82, 'set_translation', True);
-Script82.AddCustomFieldOrEvent(FieldVal83);
-FieldVal84 := TSFInt32.Create(Script82, False, 'routeDimension', 21);
-Script82.AddCustomFieldOrEvent(FieldVal84);
-FieldVal85 := TSFNode.CreateUndefined(Script82, False, 'output');
-Script82.AddCustomFieldOrEvent(FieldVal85);
-FieldVal86 := TSFNode.CreateUndefined(Script82, False, 'input');
-Script82.AddCustomFieldOrEvent(FieldVal86);
-FieldVal87 := TSFNode.CreateUndefined(Script82, False, 'geometry');
-Script82.AddCustomFieldOrEvent(FieldVal87);
-FieldVal87.Value := LineSet80;
-FieldVal89 := TSFNode.CreateUndefined(Script82, False, 'self');
-Script82.AddCustomFieldOrEvent(FieldVal89);
-FieldVal89.WeakLink := True;
-FieldVal89.Value := Script82;
-Script82.FieldOrEvent('output', True).IsClauseNamesAdd('output');
-Script82.FieldOrEvent('input', True).IsClauseNamesAdd('input');
-Script82.SetUrl(['compiled:' + LineEnding +
-  'initialize=Script82_initialize' + LineEnding +
-  'set_translation=Script82_set_translation']);
-ProtoDeclare69.Node.FdChildren.Add(Script82);
-X3D0.AddPrototype(ProtoDeclare69);
-NavigationInfo91 := TNavigationInfoNode.Create;
-NavigationInfo91.SetType(['FLY', 'ANY']);
-Group9.FdChildren.Add(NavigationInfo91);
-Background92 := TBackgroundNode.Create;
-Background92.SetSkyColor([Vector3(0.2, 0.2, 0.2)]);
-Group9.FdChildren.Add(Background92);
-OrthoViewpoint93 := TOrthoViewpointNode.Create;
-OrthoViewpoint93.Description := 'OthoViewpoint';
-OrthoViewpoint93.Position := Vector3(-3.13496, -4.19776, 10);
-OrthoViewpoint93.CenterOfRotation := Vector3(-3.13496, -4.19776, 0);
-OrthoViewpoint93.SetFieldOfView([0, 0, 10, 10]);
-Group9.FdChildren.Add(OrthoViewpoint93);
-Viewpoint94 := TViewpointNode.Create;
-Viewpoint94.Description := 'Viewpoint';
+ProtoDeclare67.Node.FdChildren.Add(Shape74);
+Script80 := TScriptNode.Create;
+Script80.X3DName := 'Route';
+Script80.DirectOutput := True;
+FieldVal81 := TSFVec3f.CreateEvent(Script80, 'set_translation', True);
+Script80.AddCustomFieldOrEvent(FieldVal81);
+FieldVal82 := TSFInt32.Create(Script80, False, 'routeDimension', 21);
+Script80.AddCustomFieldOrEvent(FieldVal82);
+FieldVal83 := TSFNode.CreateUndefined(Script80, False, 'output');
+Script80.AddCustomFieldOrEvent(FieldVal83);
+FieldVal84 := TSFNode.CreateUndefined(Script80, False, 'input');
+Script80.AddCustomFieldOrEvent(FieldVal84);
+FieldVal85 := TSFNode.CreateUndefined(Script80, False, 'geometry');
+Script80.AddCustomFieldOrEvent(FieldVal85);
+FieldVal85.Value := LineSet78;
+FieldVal87 := TSFNode.CreateUndefined(Script80, False, 'self');
+Script80.AddCustomFieldOrEvent(FieldVal87);
+FieldVal87.WeakLink := True;
+FieldVal87.Value := Script80;
+Script80.FieldOrEvent('output', True).IsClauseNamesAdd('output');
+Script80.FieldOrEvent('input', True).IsClauseNamesAdd('input');
+Script80.SetUrl(['compiled:' + LineEnding +
+  'initialize=Script80_initialize' + LineEnding +
+  'set_translation=Script80_set_translation']);
+ProtoDeclare67.Node.FdChildren.Add(Script80);
+X3D0.AddPrototype(ProtoDeclare67);
+NavigationInfo89 := TNavigationInfoNode.Create;
+NavigationInfo89.SetType(['FLY', 'ANY']);
+Group7.FdChildren.Add(NavigationInfo89);
+Background90 := TBackgroundNode.Create;
+Background90.SetSkyColor([Vector3(0.2, 0.2, 0.2)]);
+Group7.FdChildren.Add(Background90);
+OrthoViewpoint91 := TOrthoViewpointNode.Create;
+OrthoViewpoint91.Description := 'OthoViewpoint';
+OrthoViewpoint91.Position := Vector3(-3.13496, -4.19776, 10);
+OrthoViewpoint91.CenterOfRotation := Vector3(-3.13496, -4.19776, 0);
+OrthoViewpoint91.SetFieldOfView([0, 0, 10, 10]);
+Group7.FdChildren.Add(OrthoViewpoint91);
+Viewpoint92 := TViewpointNode.Create;
+Viewpoint92.Description := 'Viewpoint';
+Group7.FdChildren.Add(Viewpoint92);
+Transform93 := TTransformNode.Create;
 end;
 
 procedure InitConnectorsPart6;
 begin
-Group9.FdChildren.Add(Viewpoint94);
-Transform95 := TTransformNode.Create;
-Transform95.X3DName := 'Connectors';
-ProtoInstance96 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare69);
-ProtoInstance98 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare40);
-ProtoInstance98.X3DName := 'N1';
-if ProtoInstance98.Field('translation') <> nil then (ProtoInstance98.Field('translation') as TSFVec3f).Value := Vector3(-3.98323, 2.88948, 0);
-ProtoInstance98Inst := ProtoInstance98.Instantiate;
-if ProtoInstance96.Field('output') <> nil then (ProtoInstance96.Field('output') as TSFNode).Value := ProtoInstance98Inst;
-ProtoInstance101 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare40);
-ProtoInstance101.X3DName := 'N2';
-if ProtoInstance101.Field('translation') <> nil then (ProtoInstance101.Field('translation') as TSFVec3f).Value := Vector3(-0.0890862, 2.96049, 0);
-ProtoInstance101Inst := ProtoInstance101.Instantiate;
-if ProtoInstance96.Field('input') <> nil then (ProtoInstance96.Field('input') as TSFNode).Value := ProtoInstance101Inst;
+Transform93.X3DName := 'Connectors';
+ProtoInstance94 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare67);
+ProtoInstance96 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare38);
+ProtoInstance96.X3DName := 'N1';
+if ProtoInstance96.Field('translation') <> nil then (ProtoInstance96.Field('translation') as TSFVec3f).Value := Vector3(-3.98323, 2.88948, 0);
 ProtoInstance96Inst := ProtoInstance96.Instantiate;
-Transform95.FdChildren.Add(ProtoInstance96Inst);
-ProtoInstance103 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare69);
-if ProtoInstance103.Field('output') <> nil then (ProtoInstance103.Field('output') as TSFNode).Value := ProtoInstance98Inst;
-ProtoInstance107 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare40);
-ProtoInstance107.X3DName := 'N3';
-if ProtoInstance107.Field('translation') <> nil then (ProtoInstance107.Field('translation') as TSFVec3f).Value := Vector3(-0.104169, 1.16371, 0);
+if ProtoInstance94.Field('output') <> nil then (ProtoInstance94.Field('output') as TSFNode).Value := ProtoInstance96Inst;
+ProtoInstance99 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare38);
+ProtoInstance99.X3DName := 'N2';
+if ProtoInstance99.Field('translation') <> nil then (ProtoInstance99.Field('translation') as TSFVec3f).Value := Vector3(-0.0890862, 2.96049, 0);
+ProtoInstance99Inst := ProtoInstance99.Instantiate;
+if ProtoInstance94.Field('input') <> nil then (ProtoInstance94.Field('input') as TSFNode).Value := ProtoInstance99Inst;
+ProtoInstance94Inst := ProtoInstance94.Instantiate;
+Transform93.FdChildren.Add(ProtoInstance94Inst);
+ProtoInstance101 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare67);
+if ProtoInstance101.Field('output') <> nil then (ProtoInstance101.Field('output') as TSFNode).Value := ProtoInstance96Inst;
+ProtoInstance105 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare38);
+ProtoInstance105.X3DName := 'N3';
+if ProtoInstance105.Field('translation') <> nil then (ProtoInstance105.Field('translation') as TSFVec3f).Value := Vector3(-0.104169, 1.16371, 0);
+ProtoInstance105Inst := ProtoInstance105.Instantiate;
+if ProtoInstance101.Field('input') <> nil then (ProtoInstance101.Field('input') as TSFNode).Value := ProtoInstance105Inst;
+ProtoInstance101Inst := ProtoInstance101.Instantiate;
+Transform93.FdChildren.Add(ProtoInstance101Inst);
+ProtoInstance107 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare67);
+if ProtoInstance107.Field('output') <> nil then (ProtoInstance107.Field('output') as TSFNode).Value := ProtoInstance96Inst;
+ProtoInstance111 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare38);
+ProtoInstance111.X3DName := 'N4';
+if ProtoInstance111.Field('translation') <> nil then (ProtoInstance111.Field('translation') as TSFVec3f).Value := Vector3(-0.0998688, -0.40172, 0);
+ProtoInstance111Inst := ProtoInstance111.Instantiate;
+if ProtoInstance107.Field('input') <> nil then (ProtoInstance107.Field('input') as TSFNode).Value := ProtoInstance111Inst;
 ProtoInstance107Inst := ProtoInstance107.Instantiate;
-if ProtoInstance103.Field('input') <> nil then (ProtoInstance103.Field('input') as TSFNode).Value := ProtoInstance107Inst;
-ProtoInstance103Inst := ProtoInstance103.Instantiate;
-Transform95.FdChildren.Add(ProtoInstance103Inst);
-ProtoInstance109 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare69);
-if ProtoInstance109.Field('output') <> nil then (ProtoInstance109.Field('output') as TSFNode).Value := ProtoInstance98Inst;
-ProtoInstance113 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare40);
-ProtoInstance113.X3DName := 'N4';
-if ProtoInstance113.Field('translation') <> nil then (ProtoInstance113.Field('translation') as TSFVec3f).Value := Vector3(-0.0998688, -0.40172, 0);
+Transform93.FdChildren.Add(ProtoInstance107Inst);
+ProtoInstance113 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare67);
+if ProtoInstance113.Field('output') <> nil then (ProtoInstance113.Field('output') as TSFNode).Value := ProtoInstance96Inst;
+ProtoInstance117 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare38);
+ProtoInstance117.X3DName := 'N5';
+if ProtoInstance117.Field('translation') <> nil then (ProtoInstance117.Field('translation') as TSFVec3f).Value := Vector3(-0.0998687, -2.14742, 0);
+ProtoInstance117Inst := ProtoInstance117.Instantiate;
+if ProtoInstance113.Field('input') <> nil then (ProtoInstance113.Field('input') as TSFNode).Value := ProtoInstance117Inst;
 ProtoInstance113Inst := ProtoInstance113.Instantiate;
-if ProtoInstance109.Field('input') <> nil then (ProtoInstance109.Field('input') as TSFNode).Value := ProtoInstance113Inst;
-ProtoInstance109Inst := ProtoInstance109.Instantiate;
-Transform95.FdChildren.Add(ProtoInstance109Inst);
-ProtoInstance115 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare69);
-if ProtoInstance115.Field('output') <> nil then (ProtoInstance115.Field('output') as TSFNode).Value := ProtoInstance98Inst;
-ProtoInstance119 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare40);
-ProtoInstance119.X3DName := 'N5';
-if ProtoInstance119.Field('translation') <> nil then (ProtoInstance119.Field('translation') as TSFVec3f).Value := Vector3(-0.0998687, -2.14742, 0);
-ProtoInstance119Inst := ProtoInstance119.Instantiate;
 end;
 
 procedure InitConnectorsPart7;
 begin
-if ProtoInstance115.Field('input') <> nil then (ProtoInstance115.Field('input') as TSFNode).Value := ProtoInstance119Inst;
-ProtoInstance115Inst := ProtoInstance115.Instantiate;
-Transform95.FdChildren.Add(ProtoInstance115Inst);
-ProtoInstance121 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare69);
-if ProtoInstance121.Field('output') <> nil then (ProtoInstance121.Field('output') as TSFNode).Value := ProtoInstance101Inst;
-ProtoInstance125 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare40);
-ProtoInstance125.X3DName := 'N6';
-if ProtoInstance125.Field('translation') <> nil then (ProtoInstance125.Field('translation') as TSFVec3f).Value := Vector3(3.55694, 2.4116, 0);
+Transform93.FdChildren.Add(ProtoInstance113Inst);
+ProtoInstance119 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare67);
+if ProtoInstance119.Field('output') <> nil then (ProtoInstance119.Field('output') as TSFNode).Value := ProtoInstance99Inst;
+ProtoInstance123 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare38);
+ProtoInstance123.X3DName := 'N6';
+if ProtoInstance123.Field('translation') <> nil then (ProtoInstance123.Field('translation') as TSFVec3f).Value := Vector3(3.55694, 2.4116, 0);
+ProtoInstance123Inst := ProtoInstance123.Instantiate;
+if ProtoInstance119.Field('input') <> nil then (ProtoInstance119.Field('input') as TSFNode).Value := ProtoInstance123Inst;
+ProtoInstance119Inst := ProtoInstance119.Instantiate;
+Transform93.FdChildren.Add(ProtoInstance119Inst);
+ProtoInstance125 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare67);
+if ProtoInstance125.Field('output') <> nil then (ProtoInstance125.Field('output') as TSFNode).Value := ProtoInstance105Inst;
+if ProtoInstance125.Field('input') <> nil then (ProtoInstance125.Field('input') as TSFNode).Value := ProtoInstance123Inst;
 ProtoInstance125Inst := ProtoInstance125.Instantiate;
-if ProtoInstance121.Field('input') <> nil then (ProtoInstance121.Field('input') as TSFNode).Value := ProtoInstance125Inst;
-ProtoInstance121Inst := ProtoInstance121.Instantiate;
-Transform95.FdChildren.Add(ProtoInstance121Inst);
-ProtoInstance127 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare69);
-if ProtoInstance127.Field('output') <> nil then (ProtoInstance127.Field('output') as TSFNode).Value := ProtoInstance107Inst;
-if ProtoInstance127.Field('input') <> nil then (ProtoInstance127.Field('input') as TSFNode).Value := ProtoInstance125Inst;
-ProtoInstance127Inst := ProtoInstance127.Instantiate;
-Transform95.FdChildren.Add(ProtoInstance127Inst);
-ProtoInstance132 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare69);
-if ProtoInstance132.Field('output') <> nil then (ProtoInstance132.Field('output') as TSFNode).Value := ProtoInstance113Inst;
-ProtoInstance136 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare40);
-ProtoInstance136.X3DName := 'N7';
-if ProtoInstance136.Field('translation') <> nil then (ProtoInstance136.Field('translation') as TSFVec3f).Value := Vector3(3.75106, -0.0794556, 0);
+Transform93.FdChildren.Add(ProtoInstance125Inst);
+ProtoInstance130 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare67);
+if ProtoInstance130.Field('output') <> nil then (ProtoInstance130.Field('output') as TSFNode).Value := ProtoInstance111Inst;
+ProtoInstance134 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare38);
+ProtoInstance134.X3DName := 'N7';
+if ProtoInstance134.Field('translation') <> nil then (ProtoInstance134.Field('translation') as TSFVec3f).Value := Vector3(3.75106, -0.0794556, 0);
+ProtoInstance134Inst := ProtoInstance134.Instantiate;
+if ProtoInstance130.Field('input') <> nil then (ProtoInstance130.Field('input') as TSFNode).Value := ProtoInstance134Inst;
+ProtoInstance130Inst := ProtoInstance130.Instantiate;
+Transform93.FdChildren.Add(ProtoInstance130Inst);
+ProtoInstance136 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare67);
+if ProtoInstance136.Field('output') <> nil then (ProtoInstance136.Field('output') as TSFNode).Value := ProtoInstance117Inst;
+if ProtoInstance136.Field('input') <> nil then (ProtoInstance136.Field('input') as TSFNode).Value := ProtoInstance134Inst;
 ProtoInstance136Inst := ProtoInstance136.Instantiate;
-if ProtoInstance132.Field('input') <> nil then (ProtoInstance132.Field('input') as TSFNode).Value := ProtoInstance136Inst;
-ProtoInstance132Inst := ProtoInstance132.Instantiate;
-Transform95.FdChildren.Add(ProtoInstance132Inst);
-ProtoInstance138 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare69);
-if ProtoInstance138.Field('output') <> nil then (ProtoInstance138.Field('output') as TSFNode).Value := ProtoInstance119Inst;
-if ProtoInstance138.Field('input') <> nil then (ProtoInstance138.Field('input') as TSFNode).Value := ProtoInstance136Inst;
-ProtoInstance138Inst := ProtoInstance138.Instantiate;
-Transform95.FdChildren.Add(ProtoInstance138Inst);
-ProtoInstance143 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare69);
-if ProtoInstance143.Field('output') <> nil then (ProtoInstance143.Field('output') as TSFNode).Value := ProtoInstance125Inst;
-ProtoInstance147 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare40);
-ProtoInstance147.X3DName := 'N8';
-if ProtoInstance147.Field('translation') <> nil then (ProtoInstance147.Field('translation') as TSFVec3f).Value := Vector3(7.68077, 1.21228, 0);
-ProtoInstance147Inst := ProtoInstance147.Instantiate;
-if ProtoInstance143.Field('input') <> nil then (ProtoInstance143.Field('input') as TSFNode).Value := ProtoInstance147Inst;
-ProtoInstance143Inst := ProtoInstance143.Instantiate;
-Transform95.FdChildren.Add(ProtoInstance143Inst);
+Transform93.FdChildren.Add(ProtoInstance136Inst);
+ProtoInstance141 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare67);
+if ProtoInstance141.Field('output') <> nil then (ProtoInstance141.Field('output') as TSFNode).Value := ProtoInstance123Inst;
+ProtoInstance145 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare38);
+ProtoInstance145.X3DName := 'N8';
+if ProtoInstance145.Field('translation') <> nil then (ProtoInstance145.Field('translation') as TSFVec3f).Value := Vector3(7.68077, 1.21228, 0);
+ProtoInstance145Inst := ProtoInstance145.Instantiate;
+if ProtoInstance141.Field('input') <> nil then (ProtoInstance141.Field('input') as TSFNode).Value := ProtoInstance145Inst;
+ProtoInstance141Inst := ProtoInstance141.Instantiate;
+Transform93.FdChildren.Add(ProtoInstance141Inst);
+ProtoInstance147 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare67);
+if ProtoInstance147.Field('output') <> nil then (ProtoInstance147.Field('output') as TSFNode).Value := ProtoInstance134Inst;
 end;
 
 procedure InitConnectorsPart8;
 begin
-ProtoInstance149 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare69);
-if ProtoInstance149.Field('output') <> nil then (ProtoInstance149.Field('output') as TSFNode).Value := ProtoInstance136Inst;
-if ProtoInstance149.Field('input') <> nil then (ProtoInstance149.Field('input') as TSFNode).Value := ProtoInstance147Inst;
-ProtoInstance149Inst := ProtoInstance149.Instantiate;
-Transform95.FdChildren.Add(ProtoInstance149Inst);
-Transform95.FdChildren.Add(ProtoInstance98Inst);
-Transform95.FdChildren.Add(ProtoInstance101Inst);
-Transform95.FdChildren.Add(ProtoInstance107Inst);
-Transform95.FdChildren.Add(ProtoInstance113Inst);
-Transform95.FdChildren.Add(ProtoInstance119Inst);
-Transform95.FdChildren.Add(ProtoInstance125Inst);
-Transform95.FdChildren.Add(ProtoInstance136Inst);
-Transform95.FdChildren.Add(ProtoInstance147Inst);
-Group9.FdChildren.Add(Transform95);
-X3D0.AddChildren([Group9]);
+if ProtoInstance147.Field('input') <> nil then (ProtoInstance147.Field('input') as TSFNode).Value := ProtoInstance145Inst;
+ProtoInstance147Inst := ProtoInstance147.Instantiate;
+Transform93.FdChildren.Add(ProtoInstance147Inst);
+Transform93.FdChildren.Add(ProtoInstance96Inst);
+Transform93.FdChildren.Add(ProtoInstance99Inst);
+Transform93.FdChildren.Add(ProtoInstance105Inst);
+Transform93.FdChildren.Add(ProtoInstance111Inst);
+Transform93.FdChildren.Add(ProtoInstance117Inst);
+Transform93.FdChildren.Add(ProtoInstance123Inst);
+Transform93.FdChildren.Add(ProtoInstance134Inst);
+Transform93.FdChildren.Add(ProtoInstance145Inst);
+Group7.FdChildren.Add(Transform93);
+X3D0.AddChildren([Group7]);
 end;
 
 function CreateConnectors: TX3DRootNode;
@@ -1138,15 +1136,15 @@ var
   Binder: TConnectorsScriptBinder;
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript18List) do
-    FreeAndNil(CompiledScript18List[_i]);
-  SetLength(CompiledScript18List, 0);
-  for _i := 0 to High(CompiledScript62List) do
-    FreeAndNil(CompiledScript62List[_i]);
-  SetLength(CompiledScript62List, 0);
-  for _i := 0 to High(CompiledScript82List) do
-    FreeAndNil(CompiledScript82List[_i]);
-  SetLength(CompiledScript82List, 0);
+  for _i := 0 to High(CompiledScript16List) do
+    FreeAndNil(CompiledScript16List[_i]);
+  SetLength(CompiledScript16List, 0);
+  for _i := 0 to High(CompiledScript60List) do
+    FreeAndNil(CompiledScript60List[_i]);
+  SetLength(CompiledScript60List, 0);
+  for _i := 0 to High(CompiledScript80List) do
+    FreeAndNil(CompiledScript80List[_i]);
+  SetLength(CompiledScript80List, 0);
   InitConnectorsPart0;
   InitConnectorsPart1;
   InitConnectorsPart2;
@@ -1170,23 +1168,23 @@ var
   _i: Integer;
 begin
   Randomize;
-  for _i := 0 to High(CompiledScript18List) do
+  for _i := 0 to High(CompiledScript16List) do
   begin
-    CompiledScript18List[_i].RegisterHandlers(Scene);
-    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript18List[_i].Initialized) then
-      CompiledScript18List[_i].Initialize(nil, Scene.NextEventTime);
+    CompiledScript16List[_i].RegisterHandlers(Scene);
+    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript16List[_i].Initialized) then
+      CompiledScript16List[_i].Initialize(nil, Scene.NextEventTime);
   end;
-  for _i := 0 to High(CompiledScript62List) do
+  for _i := 0 to High(CompiledScript60List) do
   begin
-    CompiledScript62List[_i].RegisterHandlers(Scene);
-    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript62List[_i].Initialized) then
-      CompiledScript62List[_i].Initialize(nil, Scene.NextEventTime);
+    CompiledScript60List[_i].RegisterHandlers(Scene);
+    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript60List[_i].Initialized) then
+      CompiledScript60List[_i].Initialize(nil, Scene.NextEventTime);
   end;
-  for _i := 0 to High(CompiledScript82List) do
+  for _i := 0 to High(CompiledScript80List) do
   begin
-    CompiledScript82List[_i].RegisterHandlers(Scene);
-    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript82List[_i].Initialized) then
-      CompiledScript82List[_i].Initialize(nil, Scene.NextEventTime);
+    CompiledScript80List[_i].RegisterHandlers(Scene);
+    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript80List[_i].Initialized) then
+      CompiledScript80List[_i].Initialize(nil, Scene.NextEventTime);
   end;
 end;
 
@@ -1194,40 +1192,40 @@ procedure DetachConnectorsScripts;
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript18List) do
+  for _i := 0 to High(CompiledScript16List) do
   begin
-    CompiledScript18List[_i].Detach;
-    FreeAndNil(CompiledScript18List[_i]);
+    CompiledScript16List[_i].Detach;
+    FreeAndNil(CompiledScript16List[_i]);
   end;
-  SetLength(CompiledScript18List, 0);
-  for _i := 0 to High(CompiledScript62List) do
+  SetLength(CompiledScript16List, 0);
+  for _i := 0 to High(CompiledScript60List) do
   begin
-    CompiledScript62List[_i].Detach;
-    FreeAndNil(CompiledScript62List[_i]);
+    CompiledScript60List[_i].Detach;
+    FreeAndNil(CompiledScript60List[_i]);
   end;
-  SetLength(CompiledScript62List, 0);
-  for _i := 0 to High(CompiledScript82List) do
+  SetLength(CompiledScript60List, 0);
+  for _i := 0 to High(CompiledScript80List) do
   begin
-    CompiledScript82List[_i].Detach;
-    FreeAndNil(CompiledScript82List[_i]);
+    CompiledScript80List[_i].Detach;
+    FreeAndNil(CompiledScript80List[_i]);
   end;
-  SetLength(CompiledScript82List, 0);
+  SetLength(CompiledScript80List, 0);
 end;
 
 finalization
-  while Length(CompiledScript18List) > 0 do
+  while Length(CompiledScript16List) > 0 do
   begin
-    FreeAndNil(CompiledScript18List[High(CompiledScript18List)]);
-    SetLength(CompiledScript18List, Length(CompiledScript18List) - 1);
+    FreeAndNil(CompiledScript16List[High(CompiledScript16List)]);
+    SetLength(CompiledScript16List, Length(CompiledScript16List) - 1);
   end;
-  while Length(CompiledScript62List) > 0 do
+  while Length(CompiledScript60List) > 0 do
   begin
-    FreeAndNil(CompiledScript62List[High(CompiledScript62List)]);
-    SetLength(CompiledScript62List, Length(CompiledScript62List) - 1);
+    FreeAndNil(CompiledScript60List[High(CompiledScript60List)]);
+    SetLength(CompiledScript60List, Length(CompiledScript60List) - 1);
   end;
-  while Length(CompiledScript82List) > 0 do
+  while Length(CompiledScript80List) > 0 do
   begin
-    FreeAndNil(CompiledScript82List[High(CompiledScript82List)]);
-    SetLength(CompiledScript82List, Length(CompiledScript82List) - 1);
+    FreeAndNil(CompiledScript80List[High(CompiledScript80List)]);
+    SetLength(CompiledScript80List, Length(CompiledScript80List) - 1);
   end;
 end.

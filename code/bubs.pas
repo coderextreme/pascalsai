@@ -37,7 +37,7 @@ begin
 end;
 
 type
-  TScript19Script = class
+  TScript16Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -61,7 +61,7 @@ type
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_scale: TSFVec3f; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f; const AField_scalvel: TSFVec3f);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript19Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript16Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
@@ -79,24 +79,24 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group8: TGroupNode;
-  NavigationInfo9: TNavigationInfoNode;
-  Viewpoint10: TViewpointNode;
-  Background11: TBackgroundNode;
-  ProtoDeclare12: TX3DPrototype;
-  Transform14: TTransformNode;
-  Shape15: TShapeNode;
-  Sphere16: TSphereNode;
-  Appearance17: TAppearanceNode;
-  Material18: TMaterialNode;
-  Script19: TScriptNode;
+  Group7: TGroupNode;
+  ProtoDeclare8: TX3DPrototype;
+  Transform11: TTransformNode;
+  Shape12: TShapeNode;
+  Appearance13: TAppearanceNode;
+  Material14: TMaterialNode;
+  Sphere15: TSphereNode;
+  Script16: TScriptNode;
+  FieldVal17: TSFVec3f;
+  FieldVal18: TSFVec3f;
+  FieldVal19: TSFVec3f;
   FieldVal20: TSFVec3f;
-  FieldVal21: TSFVec3f;
-  FieldVal22: TSFVec3f;
-  FieldVal23: TSFVec3f;
-  FieldVal24: TX3DEvent;
-  CompiledScript19List: array of TScript19Script;
-  TimeSensor25: TTimeSensorNode;
+  FieldVal21: TX3DEvent;
+  CompiledScript16List: array of TScript16Script;
+  TimeSensor22: TTimeSensorNode;
+  NavigationInfo26: TNavigationInfoNode;
+  Viewpoint27: TViewpointNode;
+  Background28: TBackgroundNode;
   ProtoInstance29: TX3DPrototypeNode;
   ProtoInstance29Inst: TX3DNode;
   ProtoInstance30: TX3DPrototypeNode;
@@ -106,7 +106,7 @@ var
   ProtoInstance32: TX3DPrototypeNode;
   ProtoInstance32Inst: TX3DNode;
 
-constructor TScript19Script.Create(const AHandlerPrefix: String; const AField_scale: TSFVec3f; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f; const AField_scalvel: TSFVec3f);
+constructor TScript16Script.Create(const AHandlerPrefix: String; const AField_scale: TSFVec3f; const AField_translation: TSFVec3f; const AField_velocity: TSFVec3f; const AField_scalvel: TSFVec3f);
 begin
   inherited Create;
   FScriptHandlerPrefix := AHandlerPrefix;
@@ -138,12 +138,12 @@ begin
   if AField_scalvel <> nil then Fscalvel := AField_scalvel.Value;
 end;
 
-class function TScript19Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript19Script;
+class function TScript16Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript16Script;
 begin
-  Result := TScript19Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('scale') as TSFVec3f, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('velocity') as TSFVec3f, AScriptNode.FieldOrEvent('scalvel') as TSFVec3f);
+  Result := TScript16Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('scale') as TSFVec3f, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('velocity') as TSFVec3f, AScriptNode.FieldOrEvent('scalvel') as TSFVec3f);
 end;
 
-destructor TScript19Script.Destroy;
+destructor TScript16Script.Destroy;
 begin
   FreeAndNil(FBack_scale);
   FreeAndNil(FBack_translation);
@@ -152,11 +152,11 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript19Script.Detach;
+procedure TScript16Script.Detach;
 begin
 end;
 
-procedure TScript19Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript16Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_scale then
   begin
@@ -212,13 +212,13 @@ begin
   end;
 end;
 
-procedure TScript19Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript16Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_fraction', {$ifdef FPC}@{$endif}Set_fraction);
 end;
 
-procedure TScript19Script.Initialize(Value: TX3DField; const Time: TX3DTime);
+procedure TScript16Script.Initialize(Value: TX3DField; const Time: TX3DTime);
 begin
   FScriptInitialized := True;
   Fvelocity := Vector3(Random * 0.25 - 0.125, Random * 0.25 - 0.125, Random * 0.25 - 0.125);
@@ -228,7 +228,7 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript19Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
+procedure TScript16Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
 begin
   Ftranslation := Vector3(Ftranslation.X + Fvelocity.X, Ftranslation.Y + Fvelocity.Y, Ftranslation.Z + Fvelocity.Z);
   FDirty_translation := True;
@@ -292,15 +292,15 @@ begin
   FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script19_', UrlText) > 0 then
+  if Pos('=Script16_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript19List);
-    Prefix := 'Script19_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript16List);
+    Prefix := 'Script16_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'initialize=' + Prefix + 'initialize' + LineEnding +
       'set_fraction=' + Prefix + 'set_fraction']);
-    SetLength(CompiledScript19List, Idx + 1);
-    CompiledScript19List[Idx] := TScript19Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript16List, Idx + 1);
+    CompiledScript16List[Idx] := TScript16Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -310,99 +310,97 @@ begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 0;
+X3D0.ForceVersion.Minor := 1;
 X3D0.Components['Scripting'] := 1;
 X3D0.Meta['title'] := 'bubs.x3d';
 X3D0.Meta['creator'] := 'John Carlson';
 X3D0.Meta['description'] := 'Tour around a prismatic sphere';
-X3D0.Meta['generator'] := 'X3D-Edit, https://savage.nps.edu/X3D-Edit';
-X3D0.Meta['identifier'] := 'https://coderextreme.net/X3DJSONLD/src/main/data/bubs.x3d';
-Group8 := TGroupNode.Create;
-NavigationInfo9 := TNavigationInfoNode.Create;
-NavigationInfo9.SetType(['EXAMINE']);
-Group8.FdChildren.Add(NavigationInfo9);
-Viewpoint10 := TViewpointNode.Create;
-Viewpoint10.Position := Vector3(0, 0, 4);
-Viewpoint10.Orientation := Vector4(1, 0, 0, 0);
-Viewpoint10.Description := 'Bubbles in action';
-Group8.FdChildren.Add(Viewpoint10);
-Background11 := TBackgroundNode.Create;
-Background11.SetBackUrl(['../resources/images/BK.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/BK.png']);
-Background11.SetBottomUrl(['../resources/images/BT.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/BT.png']);
-Background11.SetFrontUrl(['../resources/images/FR.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/FR.png']);
-Background11.SetLeftUrl(['../resources/images/LF.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/LF.png']);
-Background11.SetRightUrl(['../resources/images/RT.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/RT.png']);
-Background11.SetTopUrl(['../resources/images/TP.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/TP.png']);
-Group8.FdChildren.Add(Background11);
-ProtoDeclare12 := CreateEmptyPrototype('Bubble');
-ProtoDeclare12.X3DName := 'Bubble';
-Transform14 := TTransformNode.Create;
-Transform14.X3DName := 'body_trans';
-Shape15 := TShapeNode.Create;
-Sphere16 := TSphereNode.Create;
-Sphere16.Radius := 0.25;
-Shape15.Geometry := Sphere16;
-Appearance17 := TAppearanceNode.Create;
-Material18 := TMaterialNode.Create;
-Material18.DiffuseColor := Vector3(1, 0, 0);
-Material18.Transparency := 0.2;
-Appearance17.Material := Material18;
+X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';
+Group7 := TGroupNode.Create;
+ProtoDeclare8 := CreateEmptyPrototype('Bubble');
+ProtoDeclare8.X3DName := 'Bubble';
+Transform11 := TTransformNode.Create;
+Transform11.X3DName := 'body_trans';
+Shape12 := TShapeNode.Create;
+Appearance13 := TAppearanceNode.Create;
+Material14 := TMaterialNode.Create;
+Material14.DiffuseColor := Vector3(1, 0, 0);
+Material14.Transparency := 0.2;
+Appearance13.Material := Material14;
+Shape12.Appearance := Appearance13;
+Sphere15 := TSphereNode.Create;
+Sphere15.Radius := 0.25;
+Shape12.Geometry := Sphere15;
+Transform11.FdChildren.Add(Shape12);
+Script16 := TScriptNode.Create;
+Script16.X3DName := 'bounce1';
+FieldVal17 := TSFVec3f.Create(Script16, True, 'scale', Vector3(1, 1, 1));
+Script16.AddCustomFieldOrEvent(FieldVal17);
+FieldVal18 := TSFVec3f.CreateUndefined(Script16, True, 'translation');
+Script16.AddCustomFieldOrEvent(FieldVal18);
+FieldVal19 := TSFVec3f.CreateUndefined(Script16, True, 'velocity');
+Script16.AddCustomFieldOrEvent(FieldVal19);
+FieldVal20 := TSFVec3f.CreateUndefined(Script16, True, 'scalvel');
+Script16.AddCustomFieldOrEvent(FieldVal20);
+FieldVal21 := TSFFloat.CreateEvent(Script16, 'set_fraction', True);
+Script16.AddCustomFieldOrEvent(FieldVal21);
+Script16.SetUrl(['compiled:' + LineEnding +
+  'initialize=Script16_initialize' + LineEnding +
+  'set_fraction=Script16_set_fraction']);
+Transform11.FdChildren.Add(Script16);
+TimeSensor22 := TTimeSensorNode.Create;
 end;
 
 procedure InitbubsPart1;
 begin
-Shape15.Appearance := Appearance17;
-Transform14.FdChildren.Add(Shape15);
-Script19 := TScriptNode.Create;
-Script19.X3DName := 'bounce1';
-FieldVal20 := TSFVec3f.Create(Script19, True, 'scale', Vector3(1, 1, 1));
-Script19.AddCustomFieldOrEvent(FieldVal20);
-FieldVal21 := TSFVec3f.Create(Script19, True, 'translation', Vector3(0, 0, 0));
-Script19.AddCustomFieldOrEvent(FieldVal21);
-FieldVal22 := TSFVec3f.Create(Script19, True, 'velocity', Vector3(0, 0, 0));
-Script19.AddCustomFieldOrEvent(FieldVal22);
-FieldVal23 := TSFVec3f.Create(Script19, True, 'scalvel', Vector3(0, 0, 0));
-Script19.AddCustomFieldOrEvent(FieldVal23);
-FieldVal24 := TSFFloat.CreateEvent(Script19, 'set_fraction', True);
-Script19.AddCustomFieldOrEvent(FieldVal24);
-Script19.SetUrl(['compiled:' + LineEnding +
-  'initialize=Script19_initialize' + LineEnding +
-  'set_fraction=Script19_set_fraction']);
-Transform14.FdChildren.Add(Script19);
-TimeSensor25 := TTimeSensorNode.Create;
-TimeSensor25.X3DName := 'bubbleClock';
-TimeSensor25.CycleInterval := 10;
-TimeSensor25.Loop := True;
-Transform14.FdChildren.Add(TimeSensor25);
+TimeSensor22.X3DName := 'bubbleClock';
+TimeSensor22.CycleInterval := 10;
+TimeSensor22.Loop := True;
+Transform11.FdChildren.Add(TimeSensor22);
+ProtoDeclare8.Node.FdChildren.Add(Transform11);
 { ROUTE bounce1.translation_changed TO body_trans.set_translation }
-Transform14.AddRoute(FieldVal21.EventOut, Transform14.FdTranslation.EventIn);
+ProtoDeclare8.Node.AddRoute(FieldVal18.EventOut, Transform11.FdTranslation.EventIn);
 { ROUTE bounce1.scale_changed TO body_trans.set_scale }
-Transform14.AddRoute(FieldVal20.EventOut, Transform14.FdScale.EventIn);
+ProtoDeclare8.Node.AddRoute(FieldVal17.EventOut, Transform11.FdScale.EventIn);
 { ROUTE bubbleClock.fraction_changed TO bounce1.set_fraction }
-Transform14.AddRoute(TimeSensor25.AnyEvent('fraction_changed', True), FieldVal24);
-ProtoDeclare12.Node.FdChildren.Add(Transform14);
-X3D0.AddPrototype(ProtoDeclare12);
-ProtoInstance29 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoDeclare8.Node.AddRoute(TimeSensor22.AnyEvent('fraction_changed', True), FieldVal21);
+X3D0.AddPrototype(ProtoDeclare8);
+NavigationInfo26 := TNavigationInfoNode.Create;
+NavigationInfo26.SetType(['EXAMINE']);
+Group7.FdChildren.Add(NavigationInfo26);
+Viewpoint27 := TViewpointNode.Create;
+Viewpoint27.Description := 'Bubbles in action';
+Viewpoint27.Position := Vector3(0, 0, 4);
+Group7.FdChildren.Add(Viewpoint27);
+Background28 := TBackgroundNode.Create;
+Background28.SetFrontUrl(['../resources/images/FR.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/FR.png']);
+Background28.SetBackUrl(['../resources/images/BK.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/BK.png']);
+Background28.SetLeftUrl(['../resources/images/LF.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/LF.png']);
+Background28.SetRightUrl(['../resources/images/RT.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/RT.png']);
+Background28.SetTopUrl(['../resources/images/TP.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/TP.png']);
+Background28.SetBottomUrl(['../resources/images/BT.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/BT.png']);
+Group7.FdChildren.Add(Background28);
+ProtoInstance29 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
 ProtoInstance29.X3DName := 'bubbleA';
 ProtoInstance29Inst := ProtoInstance29.Instantiate;
-Group8.FdChildren.Add(ProtoInstance29Inst);
-ProtoInstance30 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+Group7.FdChildren.Add(ProtoInstance29Inst);
+ProtoInstance30 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
 ProtoInstance30.X3DName := 'bubbleB';
 ProtoInstance30Inst := ProtoInstance30.Instantiate;
-Group8.FdChildren.Add(ProtoInstance30Inst);
-ProtoInstance31 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+Group7.FdChildren.Add(ProtoInstance30Inst);
+ProtoInstance31 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
 ProtoInstance31.X3DName := 'bubbleC';
 ProtoInstance31Inst := ProtoInstance31.Instantiate;
+Group7.FdChildren.Add(ProtoInstance31Inst);
+ProtoInstance32 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
 end;
 
 procedure InitbubsPart2;
 begin
-Group8.FdChildren.Add(ProtoInstance31Inst);
-ProtoInstance32 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
 ProtoInstance32.X3DName := 'bubbleD';
 ProtoInstance32Inst := ProtoInstance32.Instantiate;
-Group8.FdChildren.Add(ProtoInstance32Inst);
-X3D0.AddChildren([Group8]);
+Group7.FdChildren.Add(ProtoInstance32Inst);
+X3D0.AddChildren([Group7]);
 end;
 
 function Createbubs: TX3DRootNode;
@@ -410,9 +408,9 @@ var
   Binder: TbubsScriptBinder;
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript19List) do
-    FreeAndNil(CompiledScript19List[_i]);
-  SetLength(CompiledScript19List, 0);
+  for _i := 0 to High(CompiledScript16List) do
+    FreeAndNil(CompiledScript16List[_i]);
+  SetLength(CompiledScript16List, 0);
   InitbubsPart0;
   InitbubsPart1;
   InitbubsPart2;
@@ -430,11 +428,11 @@ var
   _i: Integer;
 begin
   Randomize;
-  for _i := 0 to High(CompiledScript19List) do
+  for _i := 0 to High(CompiledScript16List) do
   begin
-    CompiledScript19List[_i].RegisterHandlers(Scene);
-    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript19List[_i].Initialized) then
-      CompiledScript19List[_i].Initialize(nil, Scene.NextEventTime);
+    CompiledScript16List[_i].RegisterHandlers(Scene);
+    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript16List[_i].Initialized) then
+      CompiledScript16List[_i].Initialize(nil, Scene.NextEventTime);
   end;
 end;
 
@@ -442,18 +440,18 @@ procedure DetachbubsScripts;
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript19List) do
+  for _i := 0 to High(CompiledScript16List) do
   begin
-    CompiledScript19List[_i].Detach;
-    FreeAndNil(CompiledScript19List[_i]);
+    CompiledScript16List[_i].Detach;
+    FreeAndNil(CompiledScript16List[_i]);
   end;
-  SetLength(CompiledScript19List, 0);
+  SetLength(CompiledScript16List, 0);
 end;
 
 finalization
-  while Length(CompiledScript19List) > 0 do
+  while Length(CompiledScript16List) > 0 do
   begin
-    FreeAndNil(CompiledScript19List[High(CompiledScript19List)]);
-    SetLength(CompiledScript19List, Length(CompiledScript19List) - 1);
+    FreeAndNil(CompiledScript16List[High(CompiledScript16List)]);
+    SetLength(CompiledScript16List, Length(CompiledScript16List) - 1);
   end;
 end.

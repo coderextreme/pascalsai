@@ -12,38 +12,38 @@ uses CastleVectors, CastleRenderOptions;
 
 var
   X3D0: TX3DRootNode;
-  Group14: TGroupNode;
-  WorldInfo15: TWorldInfoNode;
-  NavigationInfo16: TNavigationInfoNode;
-  Viewpoint17: TViewpointNode;
-  Background18: TBackgroundNode;
-  Transform19: TTransformNode;
-  Shape20: TShapeNode;
-  Sphere21: TSphereNode;
-  Appearance22: TAppearanceNode;
-  Material23: TMaterialNode;
-  ComposedCubeMapTexture24: TComposedCubeMapTextureNode;
+  Group13: TGroupNode;
+  WorldInfo14: TWorldInfoNode;
+  NavigationInfo15: TNavigationInfoNode;
+  Viewpoint16: TViewpointNode;
+  Background17: TBackgroundNode;
+  Transform18: TTransformNode;
+  Shape19: TShapeNode;
+  Appearance20: TAppearanceNode;
+  Material21: TMaterialNode;
+  ComposedCubeMapTexture22: TComposedCubeMapTextureNode;
+  ImageTexture23: TImageTextureNode;
+  ImageTexture24: TImageTextureNode;
   ImageTexture25: TImageTextureNode;
   ImageTexture26: TImageTextureNode;
   ImageTexture27: TImageTextureNode;
   ImageTexture28: TImageTextureNode;
-  ImageTexture29: TImageTextureNode;
-  ImageTexture30: TImageTextureNode;
-  ComposedShader31: TComposedShaderNode;
+  ComposedShader29: TComposedShaderNode;
+  ShaderPart30: TShaderPartNode;
+  ShaderPart31: TShaderPartNode;
   FieldVal32: TSFVec3f;
   FieldVal33: TSFNode;
   FieldVal35: TSFFloat;
   FieldVal36: TSFFloat;
   FieldVal37: TSFFloat;
-  ShaderPart38: TShaderPartNode;
-  ShaderPart39: TShaderPartNode;
+  Sphere38: TSphereNode;
 
 procedure InitballPart0;
 begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 0;
+X3D0.ForceVersion.Minor := 1;
 X3D0.Components['EnvironmentalEffects'] := 3;
 X3D0.Components['Shaders'] := 1;
 X3D0.Components['CubeMapTexturing'] := 1;
@@ -53,160 +53,91 @@ X3D0.Components['Grouping'] := 3;
 X3D0.Components['Core'] := 1;
 X3D0.Meta['title'] := 'ball.x3d';
 X3D0.Meta['creator'] := 'John Carlson';
+X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';
 X3D0.Meta['generator'] := 'manual';
-X3D0.Meta['identifier'] := 'https://coderextreme.net/X3DJSONLD/src/main/data/ball.x3d';
-X3D0.Meta['description'] := 'a prismatic sphere';
-Group14 := TGroupNode.Create;
-WorldInfo15 := TWorldInfoNode.Create;
-WorldInfo15.Title := 'ball.x3d';
-Group14.FdChildren.Add(WorldInfo15);
-NavigationInfo16 := TNavigationInfoNode.Create;
-NavigationInfo16.SetType(['ANY', 'EXAMINE', 'FLY', 'LOOKAT']);
-Group14.FdChildren.Add(NavigationInfo16);
-Viewpoint17 := TViewpointNode.Create;
-Viewpoint17.Description := 'Tour Views';
-Viewpoint17.Position := Vector3(0, 0, 12);
-Group14.FdChildren.Add(Viewpoint17);
-Background18 := TBackgroundNode.Create;
-Background18.SetBackUrl(['../resources/images/all_probes/stpeters_cross/stpeters_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_back.png']);
-Background18.SetBottomUrl(['../resources/images/all_probes/stpeters_cross/stpeters_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_bottom.png']);
-Background18.SetFrontUrl(['../resources/images/all_probes/stpeters_cross/stpeters_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_front.png']);
-Background18.SetLeftUrl(['../resources/images/all_probes/stpeters_cross/stpeters_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_left.png']);
-Background18.SetRightUrl(['../resources/images/all_probes/stpeters_cross/stpeters_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_right.png']);
-Background18.SetTopUrl(['../resources/images/all_probes/stpeters_cross/stpeters_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_top.png']);
-Group14.FdChildren.Add(Background18);
-Transform19 := TTransformNode.Create;
-Shape20 := TShapeNode.Create;
-Sphere21 := TSphereNode.Create;
-Shape20.Geometry := Sphere21;
-Appearance22 := TAppearanceNode.Create;
+Group13 := TGroupNode.Create;
+WorldInfo14 := TWorldInfoNode.Create;
+WorldInfo14.Title := 'ball.x3d';
+Group13.FdChildren.Add(WorldInfo14);
+NavigationInfo15 := TNavigationInfoNode.Create;
+NavigationInfo15.SetType(['ANY', 'EXAMINE', 'FLY', 'LOOKAT']);
+Group13.FdChildren.Add(NavigationInfo15);
+Viewpoint16 := TViewpointNode.Create;
+Viewpoint16.Description := 'Tour Views';
+Viewpoint16.Position := Vector3(0, 0, 12);
+Group13.FdChildren.Add(Viewpoint16);
+Background17 := TBackgroundNode.Create;
+Background17.SetFrontUrl(['../resources/images/all_probes/stpeters_cross/stpeters_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_front.png']);
+Background17.SetBackUrl(['../resources/images/all_probes/stpeters_cross/stpeters_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_back.png']);
+Background17.SetLeftUrl(['../resources/images/all_probes/stpeters_cross/stpeters_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_left.png']);
+Background17.SetRightUrl(['../resources/images/all_probes/stpeters_cross/stpeters_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_right.png']);
+Background17.SetTopUrl(['../resources/images/all_probes/stpeters_cross/stpeters_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_top.png']);
+Background17.SetBottomUrl(['../resources/images/all_probes/stpeters_cross/stpeters_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_bottom.png']);
+Group13.FdChildren.Add(Background17);
+Transform18 := TTransformNode.Create;
+Shape19 := TShapeNode.Create;
+Appearance20 := TAppearanceNode.Create;
+Material21 := TMaterialNode.Create;
+Material21.DiffuseColor := Vector3(0.7, 0.7, 0.7);
+Material21.SpecularColor := Vector3(0.5, 0.5, 0.5);
 end;
 
 procedure InitballPart1;
 begin
-Material23 := TMaterialNode.Create;
-Material23.DiffuseColor := Vector3(0.7, 0.7, 0.7);
-Material23.SpecularColor := Vector3(0.5, 0.5, 0.5);
-Appearance22.Material := Material23;
-ComposedCubeMapTexture24 := TComposedCubeMapTextureNode.Create;
-ComposedCubeMapTexture24.X3DName := 'texture';
+Appearance20.Material := Material21;
+ComposedCubeMapTexture22 := TComposedCubeMapTextureNode.Create;
+ComposedCubeMapTexture22.X3DName := 'texture';
+ImageTexture23 := TImageTextureNode.Create;
+ImageTexture23.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_front.png']);
+ComposedCubeMapTexture22.Front := ImageTexture23;
+ImageTexture24 := TImageTextureNode.Create;
+ImageTexture24.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_back.png']);
+ComposedCubeMapTexture22.Back := ImageTexture24;
 ImageTexture25 := TImageTextureNode.Create;
-ImageTexture25.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_back.png']);
-ComposedCubeMapTexture24.Back := ImageTexture25;
+ImageTexture25.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_left.png']);
+ComposedCubeMapTexture22.Left := ImageTexture25;
 ImageTexture26 := TImageTextureNode.Create;
-ImageTexture26.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_bottom.png']);
-ComposedCubeMapTexture24.Bottom := ImageTexture26;
+ImageTexture26.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_right.png']);
+ComposedCubeMapTexture22.Right := ImageTexture26;
 ImageTexture27 := TImageTextureNode.Create;
-ImageTexture27.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_front.png']);
-ComposedCubeMapTexture24.Front := ImageTexture27;
+ImageTexture27.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_top.png']);
+ComposedCubeMapTexture22.Top := ImageTexture27;
 ImageTexture28 := TImageTextureNode.Create;
-ImageTexture28.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_left.png']);
-ComposedCubeMapTexture24.Left := ImageTexture28;
-ImageTexture29 := TImageTextureNode.Create;
-ImageTexture29.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_right.png']);
-ComposedCubeMapTexture24.Right := ImageTexture29;
-ImageTexture30 := TImageTextureNode.Create;
-ImageTexture30.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_top.png']);
-ComposedCubeMapTexture24.Top := ImageTexture30;
-Appearance22.Texture := ComposedCubeMapTexture24;
-{ <ProgramShader DEF='ProgramShader' containerField='shaders' language='GLSL'> }
-{ <ShaderProgram url='"https://coderextreme.net/X3DJSONLD/src/main/shaders/freewrl.vs"' containerField='programs'> }
-{ <field name='chromaticDispertion' accessType='initializeOnly' type='SFVec3f' value='0.98 1 1.033'/> }
-{ <field name='bias' accessType='initializeOnly' type='SFFloat' value='0.5'/> }
-{ <field name='scale' accessType='initializeOnly' type='SFFloat' value='0.5'/> }
-{ <field name='power' accessType='initializeOnly' type='SFFloat' value='2'/> }
-{ </ShaderProgram> }
-{ <ShaderProgram url='"https://coderextreme.net/X3DJSONLD/src/main/shaders/freewrl.fs"' containerField='programs' type='FRAGMENT'/> }
-{ </ProgramShader> }
-{ <ComposedShader language='GLSL'> }
-{ <field name='chromaticDispertion' accessType='inputOutput' type='SFVec3f' value='0.98 1 1.033'></field> }
-{ <field name='cube' type='SFNode' accessType="inputOutput"> }
-{ <ComposedCubeMapTexture USE="texture"></ComposedCubeMapTexture> }
-{ </field> }
-{ <field name='bias' accessType='inputOutput' type='SFFloat' value='0.5'></field> }
+ImageTexture28.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_bottom.png']);
+ComposedCubeMapTexture22.Bottom := ImageTexture28;
+Appearance20.Texture := ComposedCubeMapTexture22;
+ComposedShader29 := TComposedShaderNode.Create;
+ComposedShader29.Language := slGLSL;
+ShaderPart30 := TShaderPartNode.Create;
+ShaderPart30.SetUrl(['https://coderextreme.net/X3DJSONLD/src/main/shaders/x_ite.vs']);
+ComposedShader29.FdParts.Add(ShaderPart30);
+ShaderPart31 := TShaderPartNode.Create;
+ShaderPart31.X3DName := 'commonfs';
+ShaderPart31.ShaderType := stFragment;
+ShaderPart31.SetUrl(['https://coderextreme.net/X3DJSONLD/src/main/shaders/commonnew.fs']);
+ComposedShader29.FdParts.Add(ShaderPart31);
+FieldVal32 := TSFVec3f.Create(ComposedShader29, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+ComposedShader29.AddCustomFieldOrEvent(FieldVal32);
+FieldVal33 := TSFNode.CreateUndefined(ComposedShader29, False, 'cube');
+ComposedShader29.AddCustomFieldOrEvent(FieldVal33);
+FieldVal33.Value := ComposedCubeMapTexture22;
+FieldVal35 := TSFFloat.Create(ComposedShader29, False, 'bias', 0.5);
+ComposedShader29.AddCustomFieldOrEvent(FieldVal35);
+FieldVal36 := TSFFloat.Create(ComposedShader29, False, 'scale', 0.5);
 end;
 
 procedure InitballPart2;
 begin
-{ <field name='scale' accessType='inputOutput' type='SFFloat' value='0.5'></field> }
-{ <field name='power' accessType='inputOutput' type='SFFloat' value='2'></field> }
-{ <ShaderPart url='"../shaders/castle.vs" "https://coderextreme.net/X3DJSONLD/src/main/shaders/castle.vs"'></ShaderPart> }
-{ <ShaderPart DEF='commonfs' url='"../shaders/common.fs" "https://coderextreme.net/X3DJSONLD/src/main/shaders/common.fs"' type='FRAGMENT'></ShaderPart> }
-{ </ComposedShader> }
-{ <ComposedShader language='GLSL'> }
-{ <field name='chromaticDispertion' accessType='initializeOnly' type='SFVec3f' value='0.98 1 1.033'></field> }
-{ <field name='fw_Texture_unit0' type='SFNode' accessType="initializeOnly"> }
-{ <ComposedCubeMapTexture USE="texture"></ComposedCubeMapTexture> }
-{ </field> }
-{ <field name='bias' accessType='initializeOnly' type='SFFloat' value='0.5'></field> }
-{ <field name='scale' accessType='initializeOnly' type='SFFloat' value='0.5'></field> }
-{ <field name='power' accessType='initializeOnly' type='SFFloat' value='2'></field> }
-{ <ShaderPart url='"https://coderextreme.net/X3DJSONLD/src/main/shaders/contact.vs"'></ShaderPart> }
-{ <ShaderPart USE='commonfs'></ShaderPart> }
-{ </ComposedShader> }
-{ <ComposedShader language='GLSL'> }
-{ <field name='chromaticDispertion' accessType='inputOutput' type='SFVec3f' value='0.98 1 1.033'></field> }
-{ <field name='cube' type='SFNode' accessType="inputOutput"> }
-{ <ComposedCubeMapTexture USE="texture"></ComposedCubeMapTexture> }
-{ </field> }
-{ <field name='bias' accessType='inputOutput' type='SFFloat' value='0.5'></field> }
-{ <field name='scale' accessType='inputOutput' type='SFFloat' value='0.5'></field> }
-{ <field name='power' accessType='inputOutput' type='SFFloat' value='2'></field> }
-{ <ShaderPart url='"https://coderextreme.net/X3DJSONLD/src/main/shaders/octaga.vs"'></ShaderPart> }
-{ <ShaderPart USE='commonfs'></ShaderPart> }
-{ </ComposedShader> }
-{ <ComposedShader language='GLSL'> }
-{ <field name='chromaticDispertion' accessType='initializeOnly' type='SFVec3f' value='0.98 1 1.033'></field> }
-{ <field name='cube' accessType='initializeOnly' type='SFInt32' value='0'></field> }
-{ <field name='bias' accessType='initializeOnly' type='SFFloat' value='0.5'></field> }
-{ <field name='scale' accessType='initializeOnly' type='SFFloat' value='0.5'></field> }
-{ <field name='power' accessType='initializeOnly' type='SFFloat' value='2'></field> }
-{ <ShaderPart url='"https://coderextreme.net/X3DJSONLD/src/main/shaders/instant.vs"'></ShaderPart> }
-{ <ShaderPart USE='commonfs'></ShaderPart> }
-{ </ComposedShader> }
-{ <ComposedShader language='GLSL'> }
-{ <field name='chromaticDispertion' accessType='inputOutput' type='SFVec3f' value='0.98 1 1.033'></field> }
-{ <field name='cube' type='SFNode' accessType="inputOutput"> }
-{ <ComposedCubeMapTexture USE="texture"></ComposedCubeMapTexture> }
-end;
-
-procedure InitballPart3;
-begin
-{ </field> }
-{ <field name='bias' accessType='inputOutput' type='SFFloat' value='0.5'></field> }
-{ <field name='scale' accessType='inputOutput' type='SFFloat' value='0.5'></field> }
-{ <field name='power' accessType='inputOutput' type='SFFloat' value='2'></field> }
-{ <ShaderPart url='"https://coderextreme.net/X3DJSONLD/src/main/shaders/x3dom.vs"'></ShaderPart> }
-{ <ShaderPart USE="commonfs"></ShaderPart> }
-{ </ComposedShader> }
-ComposedShader31 := TComposedShaderNode.Create;
-ComposedShader31.Language := slGLSL;
-FieldVal32 := TSFVec3f.Create(ComposedShader31, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
-ComposedShader31.AddCustomFieldOrEvent(FieldVal32);
-FieldVal33 := TSFNode.CreateUndefined(ComposedShader31, False, 'cube');
-ComposedShader31.AddCustomFieldOrEvent(FieldVal33);
-FieldVal33.Value := ComposedCubeMapTexture24;
-FieldVal35 := TSFFloat.Create(ComposedShader31, False, 'bias', 0.5);
-ComposedShader31.AddCustomFieldOrEvent(FieldVal35);
-FieldVal36 := TSFFloat.Create(ComposedShader31, False, 'scale', 0.5);
-ComposedShader31.AddCustomFieldOrEvent(FieldVal36);
-FieldVal37 := TSFFloat.Create(ComposedShader31, False, 'power', 2);
-ComposedShader31.AddCustomFieldOrEvent(FieldVal37);
-ShaderPart38 := TShaderPartNode.Create;
-ShaderPart38.SetUrl(['https://coderextreme.net/X3DJSONLD/src/main/shaders/x_ite.vs']);
-ShaderPart38.ShaderType := stVertex;
-ComposedShader31.FdParts.Add(ShaderPart38);
-ShaderPart39 := TShaderPartNode.Create;
-ShaderPart39.X3DName := 'commonfs';
-ShaderPart39.SetUrl(['https://coderextreme.net/X3DJSONLD/src/main/shaders/commonnew.fs']);
-ShaderPart39.ShaderType := stFragment;
-ComposedShader31.FdParts.Add(ShaderPart39);
-{ <ShaderPart USE="commonfs"></ShaderPart> }
-Appearance22.FdShaders.Add(ComposedShader31);
-Shape20.Appearance := Appearance22;
-Transform19.FdChildren.Add(Shape20);
-Group14.FdChildren.Add(Transform19);
-X3D0.AddChildren([Group14]);
+ComposedShader29.AddCustomFieldOrEvent(FieldVal36);
+FieldVal37 := TSFFloat.Create(ComposedShader29, False, 'power', 2);
+ComposedShader29.AddCustomFieldOrEvent(FieldVal37);
+Appearance20.FdShaders.Add(ComposedShader29);
+Shape19.Appearance := Appearance20;
+Sphere38 := TSphereNode.Create;
+Shape19.Geometry := Sphere38;
+Transform18.FdChildren.Add(Shape19);
+Group13.FdChildren.Add(Transform18);
+X3D0.AddChildren([Group13]);
 end;
 
 function Createball: TX3DRootNode;
@@ -214,7 +145,6 @@ begin
   InitballPart0;
   InitballPart1;
   InitballPart2;
-  InitballPart3;
   Result := X3D0;
 end;
 

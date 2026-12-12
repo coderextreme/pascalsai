@@ -13,8 +13,8 @@ implementation
 uses SysUtils, CastleVectors, Math, X3DTime, CastleProjection;
 
 type
-  TScript18Script_MFVec3DoubleArray = array of TVector3Double;
-  TScript18Script = class
+  TScript17Script_MFVec3DoubleArray = array of TVector3Double;
+  TScript17Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -22,18 +22,18 @@ type
     FField_val: TSFFloat;
     FBack_val: TSFFloat;
     FDirty_val: Boolean;
-    Fpositions: TScript18Script_MFVec3DoubleArray;
+    Fpositions: TScript17Script_MFVec3DoubleArray;
     FField_positions: TMFVec3d;
     FBack_positions: TMFVec3d;
     FDirty_positions: Boolean;
-    Fposition: TScript18Script_MFVec3DoubleArray;
+    Fposition: TScript17Script_MFVec3DoubleArray;
     FField_position: TMFVec3d;
     FBack_position: TMFVec3d;
     FDirty_position: Boolean;
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AField_val: TSFFloat; const AField_positions: TMFVec3d; const AField_position: TMFVec3d);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript18Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript17Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
@@ -55,29 +55,29 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group8: TGroupNode;
-  GeoViewpoint9: TGeoViewpointNode;
-  Background10: TBackgroundNode;
-  Transform11: TTransformNode;
-  Shape12: TShapeNode;
-  Sphere13: TSphereNode;
-  Appearance14: TAppearanceNode;
-  Material15: TMaterialNode;
-  TimeSensor16: TTimeSensorNode;
-  GeoPositionInterpolator17: TGeoPositionInterpolatorNode;
-  Script18: TScriptNode;
-  FieldVal19: TX3DEvent;
-  FieldVal20: TSFFloat;
+  Group7: TGroupNode;
+  GeoViewpoint8: TGeoViewpointNode;
+  Background9: TBackgroundNode;
+  Transform10: TTransformNode;
+  Shape11: TShapeNode;
+  Appearance12: TAppearanceNode;
+  Material13: TMaterialNode;
+  Sphere14: TSphereNode;
+  TimeSensor15: TTimeSensorNode;
+  GeoPositionInterpolator16: TGeoPositionInterpolatorNode;
+  Script17: TScriptNode;
+  FieldVal18: TX3DEvent;
+  FieldVal19: TSFFloat;
+  FieldVal20: TMFVec3d;
   FieldVal21: TMFVec3d;
-  FieldVal22: TMFVec3d;
-  CompiledScript18List: array of TScript18Script;
+  CompiledScript17List: array of TScript17Script;
 
 class function TSafeGeoViewpointNode.ProjectionType: TProjectionType;
 begin
   Result := ptPerspective;
 end;
 
-constructor TScript18Script.Create(const AHandlerPrefix: String; const AField_val: TSFFloat; const AField_positions: TMFVec3d; const AField_position: TMFVec3d);
+constructor TScript17Script.Create(const AHandlerPrefix: String; const AField_val: TSFFloat; const AField_positions: TMFVec3d; const AField_position: TMFVec3d);
 var
   _i: Integer;
 begin
@@ -114,12 +114,12 @@ begin
   end;
 end;
 
-class function TScript18Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript18Script;
+class function TScript17Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript17Script;
 begin
-  Result := TScript18Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('val') as TSFFloat, AScriptNode.FieldOrEvent('positions') as TMFVec3d, AScriptNode.FieldOrEvent('position') as TMFVec3d);
+  Result := TScript17Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('val') as TSFFloat, AScriptNode.FieldOrEvent('positions') as TMFVec3d, AScriptNode.FieldOrEvent('position') as TMFVec3d);
 end;
 
-destructor TScript18Script.Destroy;
+destructor TScript17Script.Destroy;
 begin
   FreeAndNil(FBack_val);
   FreeAndNil(FBack_positions);
@@ -127,11 +127,11 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript18Script.Detach;
+procedure TScript17Script.Detach;
 begin
 end;
 
-procedure TScript18Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript17Script.FlushOutputs(const Time: TX3DTime);
 var
   _i: Integer;
 begin
@@ -186,12 +186,12 @@ begin
   end;
 end;
 
-procedure TScript18Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript17Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_cycle', {$ifdef FPC}@{$endif}Set_cycle);
 end;
 
-procedure TScript18Script.Set_cycle(Value: TX3DField; const Time: TX3DTime);
+procedure TScript17Script.Set_cycle(Value: TX3DField; const Time: TX3DTime);
 var
   cartesianMult: Integer;
   ov: Single;
@@ -231,14 +231,14 @@ begin
   FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script18_', UrlText) > 0 then
+  if Pos('=Script17_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript18List);
-    Prefix := 'Script18_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript17List);
+    Prefix := 'Script17_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'set_cycle=' + Prefix + 'set_cycle']);
-    SetLength(CompiledScript18List, Idx + 1);
-    CompiledScript18List[Idx] := TScript18Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript17List, Idx + 1);
+    CompiledScript17List[Idx] := TScript17Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -248,78 +248,74 @@ begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 0;
+X3D0.ForceVersion.Minor := 1;
 X3D0.Components['Geospatial'] := 1;
 X3D0.Meta['title'] := 'geobubbles.x3d';
 X3D0.Meta['creator'] := 'John Carlson';
+X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';
 X3D0.Meta['generator'] := 'manual';
-X3D0.Meta['identifier'] := 'https://coderextreme.net/X3DJSONLD/src/main/data/geobubbles.x3d';
-X3D0.Meta['description'] := 'geo bubbles';
-Group8 := TGroupNode.Create;
-{ Viewpoint DEF='Tour' position='0 0 4' orientation='1 0 0 0' description='Tour Views'/ }
-{ PositionInterpolator DEF='TourPosition' key='0 1' keyValue='-0.5 -0.5 4 -0.5 0.5 4'/ }
-GeoViewpoint9 := TSafeGeoViewpointNode.Create;
-GeoViewpoint9.X3DName := 'Tour';
-GeoViewpoint9.Position := Vector3(0, 0, 4);
-GeoViewpoint9.Orientation := Vector4(1, 0, 0, 0);
-GeoViewpoint9.Description := 'Tour Views';
-Group8.FdChildren.Add(GeoViewpoint9);
-Background10 := TBackgroundNode.Create;
-Background10.SetBackUrl(['../resources/images/BK.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/BK.png']);
-Background10.SetBottomUrl(['../resources/images/BT.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/BT.png']);
-Background10.SetFrontUrl(['../resources/images/FR.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/FR.png']);
-Background10.SetLeftUrl(['../resources/images/LF.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/LF.png']);
-Background10.SetRightUrl(['../resources/images/RT.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/RT.png']);
-Background10.SetTopUrl(['../resources/images/TP.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/TP.png']);
-Group8.FdChildren.Add(Background10);
-Transform11 := TTransformNode.Create;
-Shape12 := TShapeNode.Create;
-Sphere13 := TSphereNode.Create;
-Shape12.Geometry := Sphere13;
-Appearance14 := TAppearanceNode.Create;
-Material15 := TMaterialNode.Create;
-Material15.DiffuseColor := Vector3(0.7, 0.7, 0.7);
-Material15.SpecularColor := Vector3(0.5, 0.5, 0.5);
-Appearance14.Material := Material15;
-Shape12.Appearance := Appearance14;
-Transform11.FdChildren.Add(Shape12);
-Group8.FdChildren.Add(Transform11);
-TimeSensor16 := TTimeSensorNode.Create;
+Group7 := TGroupNode.Create;
+GeoViewpoint8 := TSafeGeoViewpointNode.Create;
+GeoViewpoint8.X3DName := 'Tour';
+GeoViewpoint8.Description := 'Tour Views';
+GeoViewpoint8.Position := Vector3(0.000660992687557563, 0.000909807312646859, 3.99999611545354);
+Group7.FdChildren.Add(GeoViewpoint8);
+Background9 := TBackgroundNode.Create;
+Background9.SetFrontUrl(['../resources/images/FR.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/FR.png']);
+Background9.SetBackUrl(['../resources/images/BK.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/BK.png']);
+Background9.SetLeftUrl(['../resources/images/LF.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/LF.png']);
+Background9.SetRightUrl(['../resources/images/RT.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/RT.png']);
+Background9.SetTopUrl(['../resources/images/TP.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/TP.png']);
+Background9.SetBottomUrl(['../resources/images/BT.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/BT.png']);
+Group7.FdChildren.Add(Background9);
+Transform10 := TTransformNode.Create;
+Shape11 := TShapeNode.Create;
+Appearance12 := TAppearanceNode.Create;
+Material13 := TMaterialNode.Create;
+Material13.DiffuseColor := Vector3(0.7, 0.7, 0.7);
+Material13.SpecularColor := Vector3(0.5, 0.5, 0.5);
+Appearance12.Material := Material13;
+Shape11.Appearance := Appearance12;
+Sphere14 := TSphereNode.Create;
+Shape11.Geometry := Sphere14;
+Transform10.FdChildren.Add(Shape11);
+Group7.FdChildren.Add(Transform10);
+TimeSensor15 := TTimeSensorNode.Create;
+TimeSensor15.X3DName := 'TourTime';
+TimeSensor15.CycleInterval := 5;
+TimeSensor15.Loop := True;
+Group7.FdChildren.Add(TimeSensor15);
 end;
 
 procedure InitgeobubblesPart1;
 begin
-TimeSensor16.X3DName := 'TourTime';
-TimeSensor16.CycleInterval := 5;
-TimeSensor16.Loop := True;
-Group8.FdChildren.Add(TimeSensor16);
-GeoPositionInterpolator17 := TGeoPositionInterpolatorNode.Create;
-GeoPositionInterpolator17.X3DName := 'TourPosition';
-GeoPositionInterpolator17.SetKey([0, 1]);
-GeoPositionInterpolator17.SetKeyValue([Vector3Double(0.0015708, 0, 4), Vector3Double(0, 0.0015708, 4)]);
-Group8.FdChildren.Add(GeoPositionInterpolator17);
-Script18 := TScriptNode.Create;
-Script18.X3DName := 'RandomTourTime';
-FieldVal19 := TSFTime.CreateEvent(Script18, 'set_cycle', True);
-Script18.AddCustomFieldOrEvent(FieldVal19);
-FieldVal20 := TSFFloat.Create(Script18, True, 'val', 0);
-Script18.AddCustomFieldOrEvent(FieldVal20);
-FieldVal21 := TMFVec3d.Create(Script18, True, 'positions', [Vector3Double(0.0015708, 0, 4), Vector3Double(0, 0.0015708, 4)]);
-Script18.AddCustomFieldOrEvent(FieldVal21);
-FieldVal22 := TMFVec3d.Create(Script18, True, 'position', [Vector3Double(0.0015708, 0, 4), Vector3Double(0, 0.0015708, 4)]);
-Script18.AddCustomFieldOrEvent(FieldVal22);
-Script18.SetUrl(['compiled:' + LineEnding +
-  'set_cycle=Script18_set_cycle']);
-Group8.FdChildren.Add(Script18);
+GeoPositionInterpolator16 := TGeoPositionInterpolatorNode.Create;
+GeoPositionInterpolator16.X3DName := 'TourPosition';
+GeoPositionInterpolator16.SetKey([0, 1]);
+GeoPositionInterpolator16.SetKeyValue([Vector3Double(0.0015708, 0, 4), Vector3Double(0, 0.0015708, 4)]);
+Group7.FdChildren.Add(GeoPositionInterpolator16);
+Script17 := TScriptNode.Create;
+Script17.X3DName := 'RandomTourTime';
+FieldVal18 := TSFTime.CreateEvent(Script17, 'set_cycle', True);
+Script17.AddCustomFieldOrEvent(FieldVal18);
+FieldVal19 := TSFFloat.CreateUndefined(Script17, True, 'val');
+Script17.AddCustomFieldOrEvent(FieldVal19);
+FieldVal20 := TMFVec3d.Create(Script17, True, 'positions', [Vector3Double(0.0015708, 0, 4), Vector3Double(0, 0.0015708, 4)]);
+Script17.AddCustomFieldOrEvent(FieldVal20);
+FieldVal21 := TMFVec3d.Create(Script17, True, 'position', [Vector3Double(0.0015708, 0, 4), Vector3Double(0, 0.0015708, 4)]);
+Script17.AddCustomFieldOrEvent(FieldVal21);
+Script17.SetUrl(['compiled:' + LineEnding +
+  'set_cycle=Script17_set_cycle']);
+Group7.FdChildren.Add(Script17);
 { ROUTE TourTime.cycleTime TO RandomTourTime.set_cycle }
-Group8.AddRoute(TimeSensor16.EventCycleTime, FieldVal19);
-{ ROUTE RandomTourTime.position TO TourPosition.keyValue }
-Group8.AddRoute(FieldVal22.EventOut, GeoPositionInterpolator17.FdKeyValue.EventIn);
+Group7.AddRoute(TimeSensor15.EventCycleTime, FieldVal18);
+{ ROUTE RandomTourTime.position_changed TO TourPosition.set_keyValue }
+Group7.AddRoute(FieldVal21.EventOut, GeoPositionInterpolator16.FdKeyValue.EventIn);
 { ROUTE TourTime.fraction_changed TO TourPosition.set_fraction }
-Group8.AddRoute(TimeSensor16.AnyEvent('fraction_changed', True), GeoPositionInterpolator17.EventSet_fraction);
+Group7.AddRoute(TimeSensor15.AnyEvent('fraction_changed', True), GeoPositionInterpolator16.EventSet_fraction);
 { ROUTE TourPosition.geovalue_changed TO Tour.set_position }
-Group8.AddRoute(GeoPositionInterpolator17.AnyEvent('geovalue_changed', True), GeoViewpoint9.FdPosition.EventIn);
-X3D0.AddChildren([Group8]);
+Group7.AddRoute(GeoPositionInterpolator16.AnyEvent('geovalue_changed', True), GeoViewpoint8.FdPosition.EventIn);
+X3D0.AddChildren([Group7]);
 end;
 
 function Creategeobubbles: TX3DRootNode;
@@ -327,9 +323,9 @@ var
   Binder: TgeobubblesScriptBinder;
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript18List) do
-    FreeAndNil(CompiledScript18List[_i]);
-  SetLength(CompiledScript18List, 0);
+  for _i := 0 to High(CompiledScript17List) do
+    FreeAndNil(CompiledScript17List[_i]);
+  SetLength(CompiledScript17List, 0);
   InitgeobubblesPart0;
   InitgeobubblesPart1;
   Binder := TgeobubblesScriptBinder.Create;
@@ -346,9 +342,9 @@ var
   _i: Integer;
 begin
   Randomize;
-  for _i := 0 to High(CompiledScript18List) do
+  for _i := 0 to High(CompiledScript17List) do
   begin
-    CompiledScript18List[_i].RegisterHandlers(Scene);
+    CompiledScript17List[_i].RegisterHandlers(Scene);
   end;
 end;
 
@@ -356,18 +352,18 @@ procedure DetachgeobubblesScripts;
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript18List) do
+  for _i := 0 to High(CompiledScript17List) do
   begin
-    CompiledScript18List[_i].Detach;
-    FreeAndNil(CompiledScript18List[_i]);
+    CompiledScript17List[_i].Detach;
+    FreeAndNil(CompiledScript17List[_i]);
   end;
-  SetLength(CompiledScript18List, 0);
+  SetLength(CompiledScript17List, 0);
 end;
 
 finalization
-  while Length(CompiledScript18List) > 0 do
+  while Length(CompiledScript17List) > 0 do
   begin
-    FreeAndNil(CompiledScript18List[High(CompiledScript18List)]);
-    SetLength(CompiledScript18List, Length(CompiledScript18List) - 1);
+    FreeAndNil(CompiledScript17List[High(CompiledScript17List)]);
+    SetLength(CompiledScript17List, Length(CompiledScript17List) - 1);
   end;
 end.

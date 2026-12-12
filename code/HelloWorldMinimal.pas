@@ -12,24 +12,22 @@ uses CastleVectors;
 
 var
   X3D0: TX3DRootNode;
-  Group17: TGroupNode;
-  WorldInfo18: TWorldInfoNode;
-  Shape19: TShapeNode;
-  Text20: TTextNode;
+  Group15: TGroupNode;
+  WorldInfo16: TWorldInfoNode;
+  Shape17: TShapeNode;
+  Text18: TTextNode;
 
 procedure InitHelloWorldMinimalPart0;
 begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 0;
-{ All head/meta tags are optional, WorldInfo is also optional }
-{ Text node not supported by X3D Interchange profile, use Immersive profile or Text component level 1 }
+X3D0.ForceVersion.Minor := 1;
 X3D0.Meta['title'] := 'HelloWorldMinimal.x3d';
 X3D0.Meta['description'] := 'Hello World minimal example scene.';
 X3D0.Meta['creator'] := 'Don Brutzman';
 X3D0.Meta['created'] := '19 January 2020';
-X3D0.Meta['modified'] := '24 January 2020';
+X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:55:45 GMT';
 X3D0.Meta['reference'] := 'https://helloworldcollection.de';
 X3D0.Meta['reference'] := 'https://en.wiktionary.org/wiki/Hello_World';
 X3D0.Meta['reference'] := 'https://en.wikipedia.org/wiki/%22Hello,%20World!%22_program';
@@ -38,18 +36,16 @@ X3D0.Meta['reference'] := 'https://en.wikibooks.org/w/index.php?title=Computer_P
 X3D0.Meta['reference'] := 'https://x3dgraphics.com/examples/X3dForAdvancedModeling/HelloWorldScenes';
 X3D0.Meta['reference'] := 'https://x3dgraphics.com/examples/X3dForAdvancedModeling/HelloWorldScenes/HelloWorldMinimalIndex.html';
 X3D0.Meta['identifier'] := 'https://x3dgraphics.com/examples/X3dForAdvancedModeling/HelloWorldScenes/HelloWorldMinimal.x3d';
-X3D0.Meta['generator'] := 'X3D-Edit 3.3, https://savage.nps.edu/X3D-Edit';
-X3D0.Meta['license'] := '../license.html';
-Group17 := TGroupNode.Create;
-WorldInfo18 := TWorldInfoNode.Create;
-WorldInfo18.Title := 'HelloWorldMinimal.x3d';
-Group17.FdChildren.Add(WorldInfo18);
-Shape19 := TShapeNode.Create;
-Text20 := TTextNode.Create;
-Text20.SetText(['hello, world']);
-Shape19.Geometry := Text20;
-Group17.FdChildren.Add(Shape19);
-X3D0.AddChildren([Group17]);
+Group15 := TGroupNode.Create;
+WorldInfo16 := TWorldInfoNode.Create;
+WorldInfo16.Title := 'HelloWorldMinimal.x3d';
+Group15.FdChildren.Add(WorldInfo16);
+Shape17 := TShapeNode.Create;
+Text18 := TTextNode.Create;
+Text18.SetText(['hello, world']);
+Shape17.Geometry := Text18;
+Group15.FdChildren.Add(Shape17);
+X3D0.AddChildren([Group15]);
 end;
 
 function CreateHelloWorldMinimal: TX3DRootNode;

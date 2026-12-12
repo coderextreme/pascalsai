@@ -13,17 +13,17 @@ implementation
 uses SysUtils, CastleVectors, Math, X3DTime;
 
 type
-  TScript18Script_MFVec3Array = array of TVector3;
-  TScript18Script_MFInt32Array = array of Int32;
-  TScript18Script = class
+  TScript17Script_MFVec3Array = array of TVector3;
+  TScript17Script_MFInt32Array = array of Int32;
+  TScript17Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
-    Fcoordinates: TScript18Script_MFVec3Array;
+    Fcoordinates: TScript17Script_MFVec3Array;
     FEvent_coordinates: TX3DEvent;
     FBack_coordinates: TMFVec3f;
     FDirty_coordinates: Boolean;
-    FcoordIndexes: TScript18Script_MFInt32Array;
+    FcoordIndexes: TScript17Script_MFInt32Array;
     FEvent_coordIndexes: TX3DEvent;
     FBack_coordIndexes: TMFInt32;
     FDirty_coordIndexes: Boolean;
@@ -37,7 +37,7 @@ type
     procedure FlushOutputs(const Time: TX3DTime);
   public
     constructor Create(const AHandlerPrefix: String; const AEvent_coordinates: TX3DEvent; const AEvent_coordIndexes: TX3DEvent);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript18Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript17Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
@@ -56,25 +56,25 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group7: TGroupNode;
-  NavigationInfo8: TNavigationInfoNode;
-  DirectionalLight9: TDirectionalLightNode;
-  Background10: TBackgroundNode;
-  Viewpoint11: TViewpointNode;
-  Transform12: TTransformNode;
-  Shape13: TShapeNode;
-  Appearance14: TAppearanceNode;
-  Material15: TMaterialNode;
-  IndexedFaceSet16: TIndexedFaceSetNode;
-  Coordinate17: TCoordinateNode;
-  Script18: TScriptNode;
+  Group6: TGroupNode;
+  NavigationInfo7: TNavigationInfoNode;
+  DirectionalLight8: TDirectionalLightNode;
+  Background9: TBackgroundNode;
+  Viewpoint10: TViewpointNode;
+  Transform11: TTransformNode;
+  Shape12: TShapeNode;
+  Appearance13: TAppearanceNode;
+  Material14: TMaterialNode;
+  IndexedFaceSet15: TIndexedFaceSetNode;
+  Coordinate16: TCoordinateNode;
+  Script17: TScriptNode;
+  FieldVal18: TX3DEvent;
   FieldVal19: TX3DEvent;
   FieldVal20: TX3DEvent;
-  FieldVal21: TX3DEvent;
-  CompiledScript18List: array of TScript18Script;
-  TimeSensor22: TTimeSensorNode;
+  CompiledScript17List: array of TScript17Script;
+  TimeSensor21: TTimeSensorNode;
 
-constructor TScript18Script.Create(const AHandlerPrefix: String; const AEvent_coordinates: TX3DEvent; const AEvent_coordIndexes: TX3DEvent);
+constructor TScript17Script.Create(const AHandlerPrefix: String; const AEvent_coordinates: TX3DEvent; const AEvent_coordIndexes: TX3DEvent);
 begin
   inherited Create;
   FScriptHandlerPrefix := AHandlerPrefix;
@@ -105,23 +105,23 @@ begin
   Fp := 0;
 end;
 
-class function TScript18Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript18Script;
+class function TScript17Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript17Script;
 begin
-  Result := TScript18Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('coordinates'), AScriptNode.AnyEvent('coordIndexes'));
+  Result := TScript17Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('coordinates'), AScriptNode.AnyEvent('coordIndexes'));
 end;
 
-destructor TScript18Script.Destroy;
+destructor TScript17Script.Destroy;
 begin
   FreeAndNil(FBack_coordinates);
   FreeAndNil(FBack_coordIndexes);
   inherited Destroy;
 end;
 
-procedure TScript18Script.Detach;
+procedure TScript17Script.Detach;
 begin
 end;
 
-procedure TScript18Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript17Script.FlushOutputs(const Time: TX3DTime);
 var
   _i: Integer;
 begin
@@ -149,15 +149,15 @@ begin
   end;
 end;
 
-procedure TScript18Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript17Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_fraction', {$ifdef FPC}@{$endif}Set_fraction);
 end;
 
-procedure TScript18Script.Initialize(Value: TX3DField; const Time: TX3DTime);
+procedure TScript17Script.Initialize(Value: TX3DField; const Time: TX3DTime);
 var
-  localci: TScript18Script_MFInt32Array;
+  localci: TScript17Script_MFInt32Array;
   arrIndex: Integer;
   i: Integer;
   j: Integer;
@@ -192,12 +192,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript18Script.GenerateCoordinates(const resolution: Integer; const Time: TX3DTime);
+procedure TScript17Script.GenerateCoordinates(const resolution: Integer; const Time: TX3DTime);
 var
   theta: Single;
   phi: Single;
   delta: Single;
-  localc: TScript18Script_MFVec3Array;
+  localc: TScript17Script_MFVec3Array;
   arrIndex: Integer;
   i: Integer;
   j: Integer;
@@ -224,7 +224,7 @@ begin
   FDirty_coordinates := True;
 end;
 
-procedure TScript18Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
+procedure TScript17Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
 var
   choice: Integer;
 begin
@@ -278,15 +278,15 @@ begin
   FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script18_', UrlText) > 0 then
+  if Pos('=Script17_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript18List);
-    Prefix := 'Script18_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript17List);
+    Prefix := 'Script17_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'initialize=' + Prefix + 'initialize' + LineEnding +
       'set_fraction=' + Prefix + 'set_fraction']);
-    SetLength(CompiledScript18List, Idx + 1);
-    CompiledScript18List[Idx] := TScript18Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript17List, Idx + 1);
+    CompiledScript17List[Idx] := TScript17Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -296,86 +296,78 @@ begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 0;
+X3D0.ForceVersion.Minor := 1;
 X3D0.Meta['title'] := 'flower.x3d';
 X3D0.Meta['creator'] := 'John Carlson';
+X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';
 X3D0.Meta['generator'] := 'manual';
-X3D0.Meta['identifier'] := 'https://coderextreme.net/X3DJSONLD/src/main/data/flower.x3d';
-X3D0.Meta['description'] := 'a flower';
-Group7 := TGroupNode.Create;
-NavigationInfo8 := TNavigationInfoNode.Create;
-Group7.FdChildren.Add(NavigationInfo8);
-DirectionalLight9 := TDirectionalLightNode.Create;
-DirectionalLight9.Direction := Vector3(0, -0.8, -0.2);
-DirectionalLight9.Intensity := 0.5;
-Group7.FdChildren.Add(DirectionalLight9);
-Background10 := TBackgroundNode.Create;
-Background10.SetSkyColor([Vector3(1, 1, 1)]);
-Group7.FdChildren.Add(Background10);
-Viewpoint11 := TViewpointNode.Create;
-Viewpoint11.Description := 'One mathematical orbital';
-Viewpoint11.Position := Vector3(0, 0, 50);
-Group7.FdChildren.Add(Viewpoint11);
-Transform12 := TTransformNode.Create;
-Transform12.Translation := Vector3(0, -1, 1);
-Transform12.Rotation := Vector4(0, 1, 0, 3.1415926);
-Transform12.Scale := Vector3(1.5, 1.5, 1.5);
-Shape13 := TShapeNode.Create;
-Appearance14 := TAppearanceNode.Create;
-Material15 := TMaterialNode.Create;
-Material15.Transparency := 0.1;
-Material15.DiffuseColor := Vector3(0.9, 0.3, 0.3);
-Material15.SpecularColor := Vector3(0.8, 0.8, 0.8);
-Material15.Shininess := 0.145;
-Appearance14.Material := Material15;
-Shape13.Appearance := Appearance14;
-IndexedFaceSet16 := TIndexedFaceSetNode.Create;
-IndexedFaceSet16.Ccw := False;
-IndexedFaceSet16.Convex := False;
-IndexedFaceSet16.SetCoordIndex([0, 1, 2, -1]);
+Group6 := TGroupNode.Create;
+NavigationInfo7 := TNavigationInfoNode.Create;
+Group6.FdChildren.Add(NavigationInfo7);
+DirectionalLight8 := TDirectionalLightNode.Create;
+DirectionalLight8.Intensity := 0.5;
+DirectionalLight8.Direction := Vector3(0, -0.8, -0.2);
+Group6.FdChildren.Add(DirectionalLight8);
+Background9 := TBackgroundNode.Create;
+Background9.SetSkyColor([Vector3(1, 1, 1)]);
+Group6.FdChildren.Add(Background9);
+Viewpoint10 := TViewpointNode.Create;
+Viewpoint10.Description := 'One mathematical orbital';
+Viewpoint10.Position := Vector3(0, 0, 50);
+Group6.FdChildren.Add(Viewpoint10);
+Transform11 := TTransformNode.Create;
+Transform11.Translation := Vector3(0, -1, 1);
+Transform11.Rotation := Vector4(0, 1, 0, 3.1415926);
+Transform11.Scale := Vector3(1.5, 1.5, 1.5);
+Shape12 := TShapeNode.Create;
+Appearance13 := TAppearanceNode.Create;
+Material14 := TMaterialNode.Create;
+Material14.DiffuseColor := Vector3(0.9, 0.3, 0.3);
+Material14.SpecularColor := Vector3(0.8, 0.8, 0.8);
+Material14.Shininess := 0.145;
+Material14.Transparency := 0.1;
+Appearance13.Material := Material14;
+Shape12.Appearance := Appearance13;
+IndexedFaceSet15 := TIndexedFaceSetNode.Create;
+IndexedFaceSet15.X3DName := 'Orbit';
+IndexedFaceSet15.Ccw := False;
+IndexedFaceSet15.Convex := False;
+IndexedFaceSet15.SetCoordIndex([0, 1, 2, -1]);
 end;
 
 procedure InitflowerPart1;
 begin
-IndexedFaceSet16.X3DName := 'Orbit';
-Coordinate17 := TCoordinateNode.Create;
-Coordinate17.X3DName := 'OrbitCoordinates';
-Coordinate17.SetPoint([Vector3(0, 0, 1), Vector3(0, 1, 0), Vector3(1, 0, 0)]);
-IndexedFaceSet16.Coord := Coordinate17;
-Shape13.Geometry := IndexedFaceSet16;
-Transform12.FdChildren.Add(Shape13);
-Group7.FdChildren.Add(Transform12);
-Script18 := TScriptNode.Create;
-Script18.X3DName := 'OrbitScript';
-FieldVal19 := TSFFloat.CreateEvent(Script18, 'set_fraction', True);
-Script18.AddCustomFieldOrEvent(FieldVal19);
-FieldVal20 := TMFVec3f.CreateEvent(Script18, 'coordinates', False);
-Script18.AddCustomFieldOrEvent(FieldVal20);
-FieldVal21 := TMFInt32.CreateEvent(Script18, 'coordIndexes', False);
-Script18.AddCustomFieldOrEvent(FieldVal21);
-{ <field accessType="inputOutput" name="e" type="SFFloat" value="5"/> }
-{ <field accessType="inputOutput" name="f" type="SFFloat" value="5"/> }
-{ <field accessType="inputOutput" name="g" type="SFFloat" value="5"/> }
-{ <field accessType="inputOutput" name="h" type="SFFloat" value="5"/> }
-{ <field accessType="inputOutput" name="t" type="SFFloat" value="0"/> }
-{ <field accessType="inputOutput" name="p" type="SFFloat" value="0"/> }
-{ <field accessType="inputOutput" name="resolution" type="SFInt32" value="150"/> }
-Script18.SetUrl(['compiled:' + LineEnding +
-  'initialize=Script18_initialize' + LineEnding +
-  'set_fraction=Script18_set_fraction']);
-Group7.FdChildren.Add(Script18);
-TimeSensor22 := TTimeSensorNode.Create;
-TimeSensor22.X3DName := 'Clock';
-TimeSensor22.CycleInterval := 16;
-TimeSensor22.Loop := True;
-Group7.FdChildren.Add(TimeSensor22);
+Coordinate16 := TCoordinateNode.Create;
+Coordinate16.X3DName := 'OrbitCoordinates';
+Coordinate16.SetPoint([Vector3(0, 0, 1), Vector3(0, 1, 0), Vector3(1, 0, 0)]);
+IndexedFaceSet15.Coord := Coordinate16;
+Shape12.Geometry := IndexedFaceSet15;
+Transform11.FdChildren.Add(Shape12);
+Group6.FdChildren.Add(Transform11);
+Script17 := TScriptNode.Create;
+Script17.X3DName := 'OrbitScript';
+FieldVal18 := TSFFloat.CreateEvent(Script17, 'set_fraction', True);
+Script17.AddCustomFieldOrEvent(FieldVal18);
+FieldVal19 := TMFVec3f.CreateEvent(Script17, 'coordinates', False);
+Script17.AddCustomFieldOrEvent(FieldVal19);
+FieldVal20 := TMFInt32.CreateEvent(Script17, 'coordIndexes', False);
+Script17.AddCustomFieldOrEvent(FieldVal20);
+Script17.SetUrl(['compiled:' + LineEnding +
+  'initialize=Script17_initialize' + LineEnding +
+  'set_fraction=Script17_set_fraction']);
+Group6.FdChildren.Add(Script17);
+TimeSensor21 := TTimeSensorNode.Create;
+TimeSensor21.X3DName := 'Clock';
+TimeSensor21.CycleInterval := 16;
+TimeSensor21.Loop := True;
+Group6.FdChildren.Add(TimeSensor21);
 { ROUTE OrbitScript.coordIndexes TO Orbit.set_coordIndex }
-Group7.AddRoute(FieldVal21, IndexedFaceSet16.EventSet_coordIndex);
-{ ROUTE OrbitScript.coordinates TO OrbitCoordinates.point }
-Group7.AddRoute(FieldVal20, Coordinate17.FdPoint.EventIn);
+Group6.AddRoute(FieldVal20, IndexedFaceSet15.EventSet_coordIndex);
+{ ROUTE OrbitScript.coordinates TO OrbitCoordinates.set_point }
+Group6.AddRoute(FieldVal19, Coordinate16.FdPoint.EventIn);
 { ROUTE Clock.fraction_changed TO OrbitScript.set_fraction }
-Group7.AddRoute(TimeSensor22.AnyEvent('fraction_changed', True), FieldVal19);
-X3D0.AddChildren([Group7]);
+Group6.AddRoute(TimeSensor21.AnyEvent('fraction_changed', True), FieldVal18);
+X3D0.AddChildren([Group6]);
 end;
 
 function Createflower: TX3DRootNode;
@@ -383,9 +375,9 @@ var
   Binder: TflowerScriptBinder;
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript18List) do
-    FreeAndNil(CompiledScript18List[_i]);
-  SetLength(CompiledScript18List, 0);
+  for _i := 0 to High(CompiledScript17List) do
+    FreeAndNil(CompiledScript17List[_i]);
+  SetLength(CompiledScript17List, 0);
   InitflowerPart0;
   InitflowerPart1;
   Binder := TflowerScriptBinder.Create;
@@ -402,11 +394,11 @@ var
   _i: Integer;
 begin
   Randomize;
-  for _i := 0 to High(CompiledScript18List) do
+  for _i := 0 to High(CompiledScript17List) do
   begin
-    CompiledScript18List[_i].RegisterHandlers(Scene);
-    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript18List[_i].Initialized) then
-      CompiledScript18List[_i].Initialize(nil, Scene.NextEventTime);
+    CompiledScript17List[_i].RegisterHandlers(Scene);
+    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript17List[_i].Initialized) then
+      CompiledScript17List[_i].Initialize(nil, Scene.NextEventTime);
   end;
 end;
 
@@ -414,18 +406,18 @@ procedure DetachflowerScripts;
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript18List) do
+  for _i := 0 to High(CompiledScript17List) do
   begin
-    CompiledScript18List[_i].Detach;
-    FreeAndNil(CompiledScript18List[_i]);
+    CompiledScript17List[_i].Detach;
+    FreeAndNil(CompiledScript17List[_i]);
   end;
-  SetLength(CompiledScript18List, 0);
+  SetLength(CompiledScript17List, 0);
 end;
 
 finalization
-  while Length(CompiledScript18List) > 0 do
+  while Length(CompiledScript17List) > 0 do
   begin
-    FreeAndNil(CompiledScript18List[High(CompiledScript18List)]);
-    SetLength(CompiledScript18List, Length(CompiledScript18List) - 1);
+    FreeAndNil(CompiledScript17List[High(CompiledScript17List)]);
+    SetLength(CompiledScript17List, Length(CompiledScript17List) - 1);
   end;
 end.
