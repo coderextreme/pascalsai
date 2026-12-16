@@ -415,12 +415,21 @@ end;
 
 procedure TSceneSlideshow.BuildPlaylist;
 begin
+  AddEntry('HAnimGimbalJointController23', @CreateHAnimGimbalJointController23, @RegisterHAnimGimbalJointController23Scripts, @DetachHAnimGimbalJointController23Scripts);
+  AddEntry('HAnimGimbalJointController22', @CreateHAnimGimbalJointController22, @RegisterHAnimGimbalJointController22Scripts, @DetachHAnimGimbalJointController22Scripts);
+  AddEntry('CleanedYouClocks', @CreateCleanedYouClocks);
   AddEntry('ballcge', @Createballcge);
   AddEntry('bubs2', @Createbubs2, @Registerbubs2Scripts, @Detachbubs2Scripts);
+  AddEntry('flowers2', @Createflowers2, @Registerflowers2Scripts, @Detachflowers2Scripts);
+  AddEntry('force', @Createforce, @RegisterforceScripts, @DetachforceScripts);
+  AddEntry('pp3', @Createpp3, @Registerpp3Scripts, @Detachpp3Scripts);
+  AddEntry('rubikFurnace', @CreaterubikFurnace);
+  AddEntry('cgeflowers', @Createcgeflowers);
+  AddEntry('allflowers', @Createallflowers, @RegisterallflowersScripts, @DetachallflowersScripts);
+  AddEntry('variationalflowers', @Createvariationalflowers, @RegistervariationalflowersScripts, @DetachvariationalflowersScripts);
   AddEntry('abox', @Createabox);
   AddEntry('AllenBox', @CreateAllenBox);
   AddEntry('AllenDutton', @CreateAllenDutton);
-  AddEntry('allflowers', @Createallflowers, @RegisterallflowersScripts, @DetachallflowersScripts);
   AddEntry('app', @Createapp);
   AddEntry('ArchHalf', @CreateArchHalf);
   AddEntry('asmallbox', @Createasmallbox);
@@ -439,11 +448,9 @@ begin
   AddEntry('CameraShape', @CreateCameraShape);
   AddEntry('Cane', @CreateCane);
   AddEntry('CanonicalFacialAnimationComparisonScripts', @CreateCanonicalFacialAnimationComparisonScripts, @RegisterCanonicalFacialAnimationComparisonScriptsScripts, @DetachCanonicalFacialAnimationComparisonScriptsScripts);
-  AddEntry('cgeflowers', @Createcgeflowers);
   AddEntry('cgeparticleflowers', @Createcgeparticleflowers, @RegistercgeparticleflowersScripts, @DetachcgeparticleflowersScripts);
   AddEntry('CleanedMultiFacialAnimationMenu', @CreateCleanedMultiFacialAnimationMenu, @RegisterCleanedMultiFacialAnimationMenuScripts, @DetachCleanedMultiFacialAnimationMenuScripts);
   AddEntry('CleanedWink', @CreateCleanedWink);
-  AddEntry('CleanedYouClocks', @CreateCleanedYouClocks);
   AddEntry('CleatClamp', @CreateCleatClamp);
   AddEntry('CleatClamp_MeshLab', @CreateCleatClamp_MeshLab);
   AddEntry('CleatClamp_MeshLabLauncherTidy', @CreateCleatClamp_MeshLabLauncherTidy);
@@ -458,10 +465,8 @@ begin
   AddEntry('flowerproto', @Createflowerproto, @RegisterflowerprotoScripts, @DetachflowerprotoScripts);
   AddEntry('flowerprotofreewrl', @Createflowerprotofreewrl, @RegisterflowerprotofreewrlScripts, @DetachflowerprotofreewrlScripts);
   AddEntry('flowers', @Createflowers, @RegisterflowersScripts, @DetachflowersScripts);
-  AddEntry('flowers2', @Createflowers2, @Registerflowers2Scripts, @Detachflowers2Scripts);
   AddEntry('flowers4', @Createflowers4, @Registerflowers4Scripts, @Detachflowers4Scripts);
   AddEntry('flowers7', @Createflowers7, @Registerflowers7Scripts, @Detachflowers7Scripts);
-  AddEntry('force', @Createforce, @RegisterforceScripts, @DetachforceScripts);
   AddEntry('fors', @Createfors, @RegisterforsScripts, @DetachforsScripts);
   AddEntry('fors2', @Createfors2, @Registerfors2Scripts, @Detachfors2Scripts);
   AddEntry('gears', @Creategears);
@@ -469,8 +474,6 @@ begin
   AddEntry('gridBack', @CreategridBack);
   AddEntry('GridXZ_20x20Fixed', @CreateGridXZ_20x20Fixed);
   AddEntry('HalloweenPumpkinLanternKnight', @CreateHalloweenPumpkinLanternKnight);
-  AddEntry('HAnimGimbalJointController23', @CreateHAnimGimbalJointController23, @RegisterHAnimGimbalJointController23Scripts, @DetachHAnimGimbalJointController23Scripts);
-  AddEntry('HAnimGimbalJointController22', @CreateHAnimGimbalJointController22, @RegisterHAnimGimbalJointController22Scripts, @DetachHAnimGimbalJointController22Scripts);
   AddEntry('HAnimModelFootLeft', @CreateHAnimModelFootLeft);
   AddEntry('HAnimModelFootRight', @CreateHAnimModelFootRight);
   AddEntry('HAnimModelHandLeft', @CreateHAnimModelHandLeft);
@@ -584,12 +587,10 @@ begin
   AddEntry('particleballs', @Createparticleballs);
   AddEntry('Pathway', @CreatePathway);
   AddEntry('personal', @Createpersonal);
-  AddEntry('pp3', @Createpp3, @Registerpp3Scripts, @Detachpp3Scripts);
   AddEntry('qq3', @Createqq3);
   AddEntry('RotationTests', @CreateRotationTests);
   AddEntry('RouteJin', @CreateRouteJin, @RegisterRouteJinScripts, @DetachRouteJinScripts);
   AddEntry('rubik', @Createrubik);
-  AddEntry('rubikFurnace', @CreaterubikFurnace);
   AddEntry('rubikOnFire', @CreaterubikOnFire);
   AddEntry('rubikPly', @CreaterubikPly);
   AddEntry('ScubaTank', @CreateScubaTank);
@@ -605,7 +606,6 @@ begin
   AddEntry('ThreeInARow', @CreateThreeInARow);
   AddEntry('TouchMe', @CreateTouchMe);
   AddEntry('TransformKids', @CreateTransformKids);
-  AddEntry('variationalflowers', @Createvariationalflowers, @RegistervariationalflowersScripts, @DetachvariationalflowersScripts);
 end;
 
 procedure TSceneSlideshow.ShowIndex(const Index: Integer);
