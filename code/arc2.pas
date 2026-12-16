@@ -47,6 +47,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ftranslation: TVector3;
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
@@ -130,6 +131,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ftranslation: TVector3;
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
@@ -217,6 +219,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fstartnode: TX3DNode;
     Fendnode: TX3DNode;
     FtransC1: TX3DNode;
@@ -335,6 +338,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ftranslation := Vector3(0, 0, 0);
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
@@ -363,6 +367,7 @@ end;
 class function TScript16Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript16Script;
 begin
   Result := TScript16Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('old') as TSFVec3f, AScriptNode.FieldOrEvent('keyValue') as TMFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript16Script.Destroy;
@@ -379,6 +384,7 @@ end;
 
 procedure TScript16Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -877,6 +883,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ftranslation := Vector3(0, 0, 0);
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
@@ -905,6 +912,7 @@ end;
 class function TScript29Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript29Script;
 begin
   Result := TScript29Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('old') as TSFVec3f, AScriptNode.FieldOrEvent('keyValue') as TMFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript29Script.Destroy;
@@ -921,6 +929,7 @@ end;
 
 procedure TScript29Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1417,6 +1426,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fstartnode := nil;
   Fendnode := nil;
   FtransC1 := nil;
@@ -1430,6 +1440,7 @@ end;
 class function TScript41Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript41Script;
 begin
   Result := TScript41Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('startnode') as TSFNode, AScriptNode.FieldOrEvent('endnode') as TSFNode, AScriptNode.FieldOrEvent('transC1') as TSFNode, AScriptNode.FieldOrEvent('rotscaleC1') as TSFNode);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript41Script.Destroy;
@@ -1443,6 +1454,7 @@ end;
 
 procedure TScript41Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -2061,7 +2073,7 @@ Transform9 := TTransformNode.Create;
 Transform9.X3DName := 'G1';
 Transform10 := TTransformNode.Create;
 Transform10.X3DName := 'DECLpoint_INSTANCE_node';
-Transform10.Translation := Vector3(0, 4.703333, 0);
+Transform10.Translation := Vector3(0, 3.026667, 0);
 Shape11 := TShapeNode.Create;
 Appearance12 := TAppearanceNode.Create;
 Material13 := TMaterialNode.Create;
@@ -2105,7 +2117,7 @@ Transform22 := TTransformNode.Create;
 Transform22.X3DName := 'G2';
 Transform23 := TTransformNode.Create;
 Transform23.X3DName := 'DECLpoint_INSTANCE1000_node';
-Transform23.Translation := Vector3(0, 4.703333, 0);
+Transform23.Translation := Vector3(0, 3.026667, 0);
 Shape24 := TShapeNode.Create;
 Appearance25 := TAppearanceNode.Create;
 Material26 := TMaterialNode.Create;

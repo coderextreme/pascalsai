@@ -70,6 +70,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ftranslation: TVector3;
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
@@ -255,6 +256,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ftranslation := Vector3(0, 0, 0);
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
@@ -301,6 +303,7 @@ end;
 class function TScript56Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript56Script;
 begin
   Result := TScript56Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.AnyEvent('velocity'), AScriptNode.AnyEvent('a'), AScriptNode.AnyEvent('b'), AScriptNode.AnyEvent('c'), AScriptNode.AnyEvent('d'), AScriptNode.AnyEvent('tdelta'), AScriptNode.AnyEvent('pdelta'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript56Script.Destroy;
@@ -322,6 +325,7 @@ end;
 
 procedure TScript56Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

@@ -70,6 +70,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fenabled: Boolean;
     FField_enabled: TSFBool;
     FBack_enabled: TSFBool;
@@ -158,6 +159,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FcolorsOutput: TScript96Script_MFVec3Array;
     FEvent_colorsOutput: TX3DEvent;
     FBack_colorsOutput: TMFColor;
@@ -347,6 +349,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fenabled := False;
   FField_enabled := nil;
   FBack_enabled := TSFBool.Create(nil, False, 'enabled', False);
@@ -372,6 +375,7 @@ end;
 class function TScript43Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript43Script;
 begin
   Result := TScript43Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('enabled') as TSFBool, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.AnyEvent('newColor'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript43Script.Destroy;
@@ -388,6 +392,7 @@ end;
 
 procedure TScript43Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_enabled <> nil then
   begin
     FField_enabled.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_enabled);
@@ -918,6 +923,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FcolorsOutput := nil;
   FEvent_colorsOutput := nil;
   FBack_colorsOutput := TMFColor.CreateUndefined(nil, False, 'colorsOutput');
@@ -928,6 +934,7 @@ end;
 class function TScript96Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript96Script;
 begin
   Result := TScript96Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('colorsOutput'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript96Script.Destroy;
@@ -942,6 +949,7 @@ end;
 
 procedure TScript96Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

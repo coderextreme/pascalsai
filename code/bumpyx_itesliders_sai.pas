@@ -71,6 +71,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FprotoScale: Single;
     FField_protoScale: TSFFloat;
     FBack_protoScale: TSFFloat;
@@ -169,6 +170,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fcoordinates: TScript116Script_MFVec3Array;
     FField_coordinates: TMFVec3f;
     FBack_coordinates: TMFVec3f;
@@ -275,6 +277,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FMasterGain: Single;
     FTimers: TScript185Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -501,6 +504,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FprotoScale := 0.0;
   FField_protoScale := nil;
   FBack_protoScale := TSFFloat.Create(nil, False, 'protoScale', 0.0);
@@ -545,6 +549,7 @@ end;
 class function TScript39Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript39Script;
 begin
   Result := TScript39Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('protoScale') as TSFFloat, AScriptNode.FieldOrEvent('petNames') as TMFString, AScriptNode.FieldOrEvent('protoParameterName') as TSFString, AScriptNode.FieldOrEvent('shader') as TSFNode, AScriptNode.AnyEvent('protoValue_changed'), AScriptNode.AnyEvent('protoText_changed'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript39Script.Destroy;
@@ -564,6 +569,7 @@ end;
 
 procedure TScript39Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1132,6 +1138,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fcoordinates := nil;
   FField_coordinates := nil;
   FBack_coordinates := TMFVec3f.CreateUndefined(nil, False, 'coordinates');
@@ -1189,6 +1196,7 @@ end;
 class function TScript116Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript116Script;
 begin
   Result := TScript116Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('coordinates') as TMFVec3f, AScriptNode.AnyEvent('coordIndexes'), AScriptNode.FieldOrEvent('a') as TSFFloat, AScriptNode.FieldOrEvent('b') as TSFFloat, AScriptNode.FieldOrEvent('c') as TSFFloat, AScriptNode.FieldOrEvent('d') as TSFFloat, AScriptNode.FieldOrEvent('pdelta') as TSFFloat, AScriptNode.FieldOrEvent('tdelta') as TSFFloat);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript116Script.Destroy;
@@ -1210,6 +1218,7 @@ end;
 
 procedure TScript116Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1805,11 +1814,14 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
+  FScene := nil;
 end;
 
 class function TScript185Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript185Script;
 begin
   Result := TScript185Script.Create(AHandlerPrefix);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript185Script.Destroy;
@@ -1824,6 +1836,8 @@ end;
 
 procedure TScript185Script.Detach;
 begin
+  FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 

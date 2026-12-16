@@ -1725,86 +1725,86 @@ var
   CoordinateInterpolator1736: TCoordinateInterpolatorNode;
   CoordinateInterpolator1737: TCoordinateInterpolatorNode;
   CoordinateInterpolator1738: TCoordinateInterpolatorNode;
-  WorldInfo1741: TWorldInfoNode;
-  Layer1742: TLayerNode;
-  Viewpoint1743: TViewpointNode;
-  ProximitySensor1744: TProximitySensorNode;
-  ProtoInstance1745: TX3DPrototypeNode;
-  ProtoInstance1745Inst: TX3DNode;
-  ProtoInstance1749: TX3DPrototypeNode;
-  ProtoInstance1749Inst: TX3DNode;
-  ProtoInstance1753: TX3DPrototypeNode;
-  ProtoInstance1753Inst: TX3DNode;
-  ProtoInstance1757: TX3DPrototypeNode;
-  ProtoInstance1757Inst: TX3DNode;
-  ProtoInstance1761: TX3DPrototypeNode;
-  ProtoInstance1761Inst: TX3DNode;
-  ProtoInstance1765: TX3DPrototypeNode;
-  ProtoInstance1765Inst: TX3DNode;
-  ProtoInstance1769: TX3DPrototypeNode;
-  ProtoInstance1769Inst: TX3DNode;
-  ProtoInstance1773: TX3DPrototypeNode;
-  ProtoInstance1773Inst: TX3DNode;
-  ProtoInstance1777: TX3DPrototypeNode;
-  ProtoInstance1777Inst: TX3DNode;
-  ProtoInstance1781: TX3DPrototypeNode;
-  ProtoInstance1781Inst: TX3DNode;
-  ProtoInstance1785: TX3DPrototypeNode;
-  ProtoInstance1785Inst: TX3DNode;
-  ProtoInstance1789: TX3DPrototypeNode;
-  ProtoInstance1789Inst: TX3DNode;
-  ProtoInstance1793: TX3DPrototypeNode;
-  ProtoInstance1793Inst: TX3DNode;
-  ProtoInstance1797: TX3DPrototypeNode;
-  ProtoInstance1797Inst: TX3DNode;
-  ProtoInstance1801: TX3DPrototypeNode;
-  ProtoInstance1801Inst: TX3DNode;
-  ProtoInstance1805: TX3DPrototypeNode;
-  ProtoInstance1805Inst: TX3DNode;
-  ProtoInstance1809: TX3DPrototypeNode;
-  ProtoInstance1809Inst: TX3DNode;
-  ProtoInstance1813: TX3DPrototypeNode;
-  ProtoInstance1813Inst: TX3DNode;
-  ProtoInstance1817: TX3DPrototypeNode;
-  ProtoInstance1817Inst: TX3DNode;
-  ProtoInstance1821: TX3DPrototypeNode;
-  ProtoInstance1821Inst: TX3DNode;
-  ProtoInstance1825: TX3DPrototypeNode;
-  ProtoInstance1825Inst: TX3DNode;
-  ProtoInstance1829: TX3DPrototypeNode;
-  ProtoInstance1829Inst: TX3DNode;
-  ProtoInstance1833: TX3DPrototypeNode;
-  ProtoInstance1833Inst: TX3DNode;
-  ProtoInstance1837: TX3DPrototypeNode;
-  ProtoInstance1837Inst: TX3DNode;
-  ProtoInstance1841: TX3DPrototypeNode;
-  ProtoInstance1841Inst: TX3DNode;
-  ProtoInstance1845: TX3DPrototypeNode;
-  ProtoInstance1845Inst: TX3DNode;
-  ProtoInstance1849: TX3DPrototypeNode;
-  ProtoInstance1849Inst: TX3DNode;
-  ProtoInstance1853: TX3DPrototypeNode;
-  ProtoInstance1853Inst: TX3DNode;
-  ProtoInstance1857: TX3DPrototypeNode;
-  ProtoInstance1857Inst: TX3DNode;
-  ProtoInstance1861: TX3DPrototypeNode;
-  ProtoInstance1861Inst: TX3DNode;
-  ProtoInstance1865: TX3DPrototypeNode;
-  ProtoInstance1865Inst: TX3DNode;
-  ProtoInstance1869: TX3DPrototypeNode;
-  ProtoInstance1869Inst: TX3DNode;
-  ProtoInstance1873: TX3DPrototypeNode;
-  ProtoInstance1873Inst: TX3DNode;
-  ProtoInstance1877: TX3DPrototypeNode;
-  ProtoInstance1877Inst: TX3DNode;
-  ProtoInstance1881: TX3DPrototypeNode;
-  ProtoInstance1881Inst: TX3DNode;
-  ProtoInstance1885: TX3DPrototypeNode;
-  ProtoInstance1885Inst: TX3DNode;
-  ProtoInstance1889: TX3DPrototypeNode;
-  ProtoInstance1889Inst: TX3DNode;
-  ProtoInstance1893: TX3DPrototypeNode;
-  ProtoInstance1893Inst: TX3DNode;
+  WorldInfo1739: TWorldInfoNode;
+  Layer1740: TLayerNode;
+  Viewpoint1741: TViewpointNode;
+  ProximitySensor1742: TProximitySensorNode;
+  ProtoInstance1743: TX3DPrototypeNode;
+  ProtoInstance1743Inst: TX3DNode;
+  ProtoInstance1747: TX3DPrototypeNode;
+  ProtoInstance1747Inst: TX3DNode;
+  ProtoInstance1751: TX3DPrototypeNode;
+  ProtoInstance1751Inst: TX3DNode;
+  ProtoInstance1755: TX3DPrototypeNode;
+  ProtoInstance1755Inst: TX3DNode;
+  ProtoInstance1759: TX3DPrototypeNode;
+  ProtoInstance1759Inst: TX3DNode;
+  ProtoInstance1763: TX3DPrototypeNode;
+  ProtoInstance1763Inst: TX3DNode;
+  ProtoInstance1767: TX3DPrototypeNode;
+  ProtoInstance1767Inst: TX3DNode;
+  ProtoInstance1771: TX3DPrototypeNode;
+  ProtoInstance1771Inst: TX3DNode;
+  ProtoInstance1775: TX3DPrototypeNode;
+  ProtoInstance1775Inst: TX3DNode;
+  ProtoInstance1779: TX3DPrototypeNode;
+  ProtoInstance1779Inst: TX3DNode;
+  ProtoInstance1783: TX3DPrototypeNode;
+  ProtoInstance1783Inst: TX3DNode;
+  ProtoInstance1787: TX3DPrototypeNode;
+  ProtoInstance1787Inst: TX3DNode;
+  ProtoInstance1791: TX3DPrototypeNode;
+  ProtoInstance1791Inst: TX3DNode;
+  ProtoInstance1795: TX3DPrototypeNode;
+  ProtoInstance1795Inst: TX3DNode;
+  ProtoInstance1799: TX3DPrototypeNode;
+  ProtoInstance1799Inst: TX3DNode;
+  ProtoInstance1803: TX3DPrototypeNode;
+  ProtoInstance1803Inst: TX3DNode;
+  ProtoInstance1807: TX3DPrototypeNode;
+  ProtoInstance1807Inst: TX3DNode;
+  ProtoInstance1811: TX3DPrototypeNode;
+  ProtoInstance1811Inst: TX3DNode;
+  ProtoInstance1815: TX3DPrototypeNode;
+  ProtoInstance1815Inst: TX3DNode;
+  ProtoInstance1819: TX3DPrototypeNode;
+  ProtoInstance1819Inst: TX3DNode;
+  ProtoInstance1823: TX3DPrototypeNode;
+  ProtoInstance1823Inst: TX3DNode;
+  ProtoInstance1827: TX3DPrototypeNode;
+  ProtoInstance1827Inst: TX3DNode;
+  ProtoInstance1831: TX3DPrototypeNode;
+  ProtoInstance1831Inst: TX3DNode;
+  ProtoInstance1835: TX3DPrototypeNode;
+  ProtoInstance1835Inst: TX3DNode;
+  ProtoInstance1839: TX3DPrototypeNode;
+  ProtoInstance1839Inst: TX3DNode;
+  ProtoInstance1843: TX3DPrototypeNode;
+  ProtoInstance1843Inst: TX3DNode;
+  ProtoInstance1847: TX3DPrototypeNode;
+  ProtoInstance1847Inst: TX3DNode;
+  ProtoInstance1851: TX3DPrototypeNode;
+  ProtoInstance1851Inst: TX3DNode;
+  ProtoInstance1855: TX3DPrototypeNode;
+  ProtoInstance1855Inst: TX3DNode;
+  ProtoInstance1859: TX3DPrototypeNode;
+  ProtoInstance1859Inst: TX3DNode;
+  ProtoInstance1863: TX3DPrototypeNode;
+  ProtoInstance1863Inst: TX3DNode;
+  ProtoInstance1867: TX3DPrototypeNode;
+  ProtoInstance1867Inst: TX3DNode;
+  ProtoInstance1871: TX3DPrototypeNode;
+  ProtoInstance1871Inst: TX3DNode;
+  ProtoInstance1875: TX3DPrototypeNode;
+  ProtoInstance1875Inst: TX3DNode;
+  ProtoInstance1879: TX3DPrototypeNode;
+  ProtoInstance1879Inst: TX3DNode;
+  ProtoInstance1883: TX3DPrototypeNode;
+  ProtoInstance1883Inst: TX3DNode;
+  ProtoInstance1887: TX3DPrototypeNode;
+  ProtoInstance1887Inst: TX3DNode;
+  ProtoInstance1891: TX3DPrototypeNode;
+  ProtoInstance1891Inst: TX3DNode;
 
 procedure InitBackToCoordinatePart0;
 begin
@@ -59453,318 +59453,316 @@ HAnimSegment1702.FdChildren.Add(CoordinateInterpolator1738);
 HAnimJoint135.FdChildren.Add(HAnimSegment1702);
 HAnimJoint133.FdChildren.Add(HAnimJoint135);
 HAnimHumanoid132.FdSkeleton.Add(HAnimJoint133);
-HAnimHumanoid132.FdJoints.Add(HAnimJoint133);
-HAnimHumanoid132.FdJoints.Add(HAnimJoint135);
 Transform131.FdChildren.Add(HAnimHumanoid132);
 Layer61.FdChildren.Add(Transform131);
-WorldInfo1741 := TWorldInfoNode.Create;
-WorldInfo1741.Title := 'BackToCoordinate.x3d';
-Layer61.FdChildren.Add(WorldInfo1741);
+WorldInfo1739 := TWorldInfoNode.Create;
+WorldInfo1739.Title := 'BackToCoordinate.x3d';
+Layer61.FdChildren.Add(WorldInfo1739);
 LayerSet60.FdLayers.Add(Layer61);
-Layer1742 := TLayerNode.Create;
-Layer1742.X3DName := 'Menu';
-Viewpoint1743 := TViewpointNode.Create;
-Viewpoint1743.Position := Vector3(0, 20, 110);
-Layer1742.FdChildren.Add(Viewpoint1743);
-ProximitySensor1744 := TProximitySensorNode.Create;
-ProximitySensor1744.X3DName := 'HudProx';
-ProximitySensor1744.Size := Vector3(50, 50, 50);
-Layer1742.FdChildren.Add(ProximitySensor1744);
-ProtoInstance1745 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1745.X3DName := 'AUJinBlink';
-if ProtoInstance1745.Field('translation') <> nil then (ProtoInstance1745.Field('translation') as TSFVec3f).Value := Vector3(65, 63.4, 0);
-if ProtoInstance1745.Field('description') <> nil then (ProtoInstance1745.Field('description') as TSFString).Value := 'Jin Blink';
-if ProtoInstance1745.Field('menuItemString') <> nil then (ProtoInstance1745.Field('menuItemString') as TMFString).Send(['JinBlink']);
-ProtoInstance1745Inst := ProtoInstance1745.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1745Inst);
-ProtoInstance1749 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1749.X3DName := 'AUJinBrowLowerer';
-if ProtoInstance1749.Field('translation') <> nil then (ProtoInstance1749.Field('translation') as TSFVec3f).Value := Vector3(65, 60.4, 0);
-if ProtoInstance1749.Field('description') <> nil then (ProtoInstance1749.Field('description') as TSFString).Value := 'Jin Brow Lowerer';
-if ProtoInstance1749.Field('menuItemString') <> nil then (ProtoInstance1749.Field('menuItemString') as TMFString).Send(['JinBrowLowerer']);
-ProtoInstance1749Inst := ProtoInstance1749.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1749Inst);
-ProtoInstance1753 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1753.X3DName := 'AUJinCheekPuffer';
-if ProtoInstance1753.Field('translation') <> nil then (ProtoInstance1753.Field('translation') as TSFVec3f).Value := Vector3(65, 57.4, 0);
-if ProtoInstance1753.Field('description') <> nil then (ProtoInstance1753.Field('description') as TSFString).Value := 'Jin Cheek Puffer';
+Layer1740 := TLayerNode.Create;
+Layer1740.X3DName := 'Menu';
+Viewpoint1741 := TViewpointNode.Create;
+Viewpoint1741.Position := Vector3(0, 20, 110);
+Layer1740.FdChildren.Add(Viewpoint1741);
+ProximitySensor1742 := TProximitySensorNode.Create;
+ProximitySensor1742.X3DName := 'HudProx';
+ProximitySensor1742.Size := Vector3(50, 50, 50);
+Layer1740.FdChildren.Add(ProximitySensor1742);
+ProtoInstance1743 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1743.X3DName := 'AUJinBlink';
+if ProtoInstance1743.Field('translation') <> nil then (ProtoInstance1743.Field('translation') as TSFVec3f).Value := Vector3(65, 63.4, 0);
+if ProtoInstance1743.Field('description') <> nil then (ProtoInstance1743.Field('description') as TSFString).Value := 'Jin Blink';
+if ProtoInstance1743.Field('menuItemString') <> nil then (ProtoInstance1743.Field('menuItemString') as TMFString).Send(['JinBlink']);
+ProtoInstance1743Inst := ProtoInstance1743.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1743Inst);
+ProtoInstance1747 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1747.X3DName := 'AUJinBrowLowerer';
+if ProtoInstance1747.Field('translation') <> nil then (ProtoInstance1747.Field('translation') as TSFVec3f).Value := Vector3(65, 60.4, 0);
+if ProtoInstance1747.Field('description') <> nil then (ProtoInstance1747.Field('description') as TSFString).Value := 'Jin Brow Lowerer';
+if ProtoInstance1747.Field('menuItemString') <> nil then (ProtoInstance1747.Field('menuItemString') as TMFString).Send(['JinBrowLowerer']);
+ProtoInstance1747Inst := ProtoInstance1747.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1747Inst);
+ProtoInstance1751 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1751.X3DName := 'AUJinCheekPuffer';
+if ProtoInstance1751.Field('translation') <> nil then (ProtoInstance1751.Field('translation') as TSFVec3f).Value := Vector3(65, 57.4, 0);
+if ProtoInstance1751.Field('description') <> nil then (ProtoInstance1751.Field('description') as TSFString).Value := 'Jin Cheek Puffer';
+if ProtoInstance1751.Field('menuItemString') <> nil then (ProtoInstance1751.Field('menuItemString') as TMFString).Send(['JinCheekPuffer']);
+ProtoInstance1751Inst := ProtoInstance1751.Instantiate;
 end;
 
 procedure InitBackToCoordinatePart1311;
 begin
-if ProtoInstance1753.Field('menuItemString') <> nil then (ProtoInstance1753.Field('menuItemString') as TMFString).Send(['JinCheekPuffer']);
-ProtoInstance1753Inst := ProtoInstance1753.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1753Inst);
-ProtoInstance1757 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1757.X3DName := 'AUJinCheekRaiser';
-if ProtoInstance1757.Field('translation') <> nil then (ProtoInstance1757.Field('translation') as TSFVec3f).Value := Vector3(65, 54.4, 0);
-if ProtoInstance1757.Field('description') <> nil then (ProtoInstance1757.Field('description') as TSFString).Value := 'Jin Cheek Raiser';
-if ProtoInstance1757.Field('menuItemString') <> nil then (ProtoInstance1757.Field('menuItemString') as TMFString).Send(['JinCheekRaiser']);
-ProtoInstance1757Inst := ProtoInstance1757.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1757Inst);
-ProtoInstance1761 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1761.X3DName := 'AUJinChinRaiser';
-if ProtoInstance1761.Field('translation') <> nil then (ProtoInstance1761.Field('translation') as TSFVec3f).Value := Vector3(65, 51.4, 0);
-if ProtoInstance1761.Field('description') <> nil then (ProtoInstance1761.Field('description') as TSFString).Value := 'Jin Chin Raiser';
-if ProtoInstance1761.Field('menuItemString') <> nil then (ProtoInstance1761.Field('menuItemString') as TMFString).Send(['JinChinRaiser']);
-ProtoInstance1761Inst := ProtoInstance1761.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1761Inst);
-ProtoInstance1765 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1765.X3DName := 'AUJinDimpler';
-if ProtoInstance1765.Field('translation') <> nil then (ProtoInstance1765.Field('translation') as TSFVec3f).Value := Vector3(65, 48.4, 0);
-if ProtoInstance1765.Field('description') <> nil then (ProtoInstance1765.Field('description') as TSFString).Value := 'Jin Dimpler';
-if ProtoInstance1765.Field('menuItemString') <> nil then (ProtoInstance1765.Field('menuItemString') as TMFString).Send(['JinDimpler']);
-ProtoInstance1765Inst := ProtoInstance1765.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1765Inst);
-ProtoInstance1769 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1769.X3DName := 'AUJinEyesClosed';
-if ProtoInstance1769.Field('translation') <> nil then (ProtoInstance1769.Field('translation') as TSFVec3f).Value := Vector3(65, 45.4, 0);
-if ProtoInstance1769.Field('description') <> nil then (ProtoInstance1769.Field('description') as TSFString).Value := 'Jin Eyes Closed';
-if ProtoInstance1769.Field('menuItemString') <> nil then (ProtoInstance1769.Field('menuItemString') as TMFString).Send(['JinEyesClosed']);
-ProtoInstance1769Inst := ProtoInstance1769.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1769Inst);
-ProtoInstance1773 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1773.X3DName := 'AUJinInnerBrowRaiser';
-if ProtoInstance1773.Field('translation') <> nil then (ProtoInstance1773.Field('translation') as TSFVec3f).Value := Vector3(65, 42.4, 0);
-if ProtoInstance1773.Field('description') <> nil then (ProtoInstance1773.Field('description') as TSFString).Value := 'Jin Inner Brow Raiser';
-if ProtoInstance1773.Field('menuItemString') <> nil then (ProtoInstance1773.Field('menuItemString') as TMFString).Send(['JinInnerBrowRaiser']);
-ProtoInstance1773Inst := ProtoInstance1773.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1773Inst);
-ProtoInstance1777 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1777.X3DName := 'AUJinJawDrop';
+Layer1740.FdChildren.Add(ProtoInstance1751Inst);
+ProtoInstance1755 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1755.X3DName := 'AUJinCheekRaiser';
+if ProtoInstance1755.Field('translation') <> nil then (ProtoInstance1755.Field('translation') as TSFVec3f).Value := Vector3(65, 54.4, 0);
+if ProtoInstance1755.Field('description') <> nil then (ProtoInstance1755.Field('description') as TSFString).Value := 'Jin Cheek Raiser';
+if ProtoInstance1755.Field('menuItemString') <> nil then (ProtoInstance1755.Field('menuItemString') as TMFString).Send(['JinCheekRaiser']);
+ProtoInstance1755Inst := ProtoInstance1755.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1755Inst);
+ProtoInstance1759 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1759.X3DName := 'AUJinChinRaiser';
+if ProtoInstance1759.Field('translation') <> nil then (ProtoInstance1759.Field('translation') as TSFVec3f).Value := Vector3(65, 51.4, 0);
+if ProtoInstance1759.Field('description') <> nil then (ProtoInstance1759.Field('description') as TSFString).Value := 'Jin Chin Raiser';
+if ProtoInstance1759.Field('menuItemString') <> nil then (ProtoInstance1759.Field('menuItemString') as TMFString).Send(['JinChinRaiser']);
+ProtoInstance1759Inst := ProtoInstance1759.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1759Inst);
+ProtoInstance1763 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1763.X3DName := 'AUJinDimpler';
+if ProtoInstance1763.Field('translation') <> nil then (ProtoInstance1763.Field('translation') as TSFVec3f).Value := Vector3(65, 48.4, 0);
+if ProtoInstance1763.Field('description') <> nil then (ProtoInstance1763.Field('description') as TSFString).Value := 'Jin Dimpler';
+if ProtoInstance1763.Field('menuItemString') <> nil then (ProtoInstance1763.Field('menuItemString') as TMFString).Send(['JinDimpler']);
+ProtoInstance1763Inst := ProtoInstance1763.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1763Inst);
+ProtoInstance1767 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1767.X3DName := 'AUJinEyesClosed';
+if ProtoInstance1767.Field('translation') <> nil then (ProtoInstance1767.Field('translation') as TSFVec3f).Value := Vector3(65, 45.4, 0);
+if ProtoInstance1767.Field('description') <> nil then (ProtoInstance1767.Field('description') as TSFString).Value := 'Jin Eyes Closed';
+if ProtoInstance1767.Field('menuItemString') <> nil then (ProtoInstance1767.Field('menuItemString') as TMFString).Send(['JinEyesClosed']);
+ProtoInstance1767Inst := ProtoInstance1767.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1767Inst);
+ProtoInstance1771 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1771.X3DName := 'AUJinInnerBrowRaiser';
+if ProtoInstance1771.Field('translation') <> nil then (ProtoInstance1771.Field('translation') as TSFVec3f).Value := Vector3(65, 42.4, 0);
+if ProtoInstance1771.Field('description') <> nil then (ProtoInstance1771.Field('description') as TSFString).Value := 'Jin Inner Brow Raiser';
+if ProtoInstance1771.Field('menuItemString') <> nil then (ProtoInstance1771.Field('menuItemString') as TMFString).Send(['JinInnerBrowRaiser']);
+ProtoInstance1771Inst := ProtoInstance1771.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1771Inst);
+ProtoInstance1775 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1775.X3DName := 'AUJinJawDrop';
+if ProtoInstance1775.Field('translation') <> nil then (ProtoInstance1775.Field('translation') as TSFVec3f).Value := Vector3(65, 39.4, 0);
+if ProtoInstance1775.Field('description') <> nil then (ProtoInstance1775.Field('description') as TSFString).Value := 'Jin Jaw Drop';
 end;
 
 procedure InitBackToCoordinatePart1312;
 begin
-if ProtoInstance1777.Field('translation') <> nil then (ProtoInstance1777.Field('translation') as TSFVec3f).Value := Vector3(65, 39.4, 0);
-if ProtoInstance1777.Field('description') <> nil then (ProtoInstance1777.Field('description') as TSFString).Value := 'Jin Jaw Drop';
-if ProtoInstance1777.Field('menuItemString') <> nil then (ProtoInstance1777.Field('menuItemString') as TMFString).Send(['JinJawDrop']);
-ProtoInstance1777Inst := ProtoInstance1777.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1777Inst);
-ProtoInstance1781 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1781.X3DName := 'AUJinLidDroop';
-if ProtoInstance1781.Field('translation') <> nil then (ProtoInstance1781.Field('translation') as TSFVec3f).Value := Vector3(65, 36.4, 0);
-if ProtoInstance1781.Field('description') <> nil then (ProtoInstance1781.Field('description') as TSFString).Value := 'Jin Lid Droop';
-if ProtoInstance1781.Field('menuItemString') <> nil then (ProtoInstance1781.Field('menuItemString') as TMFString).Send(['JinLidDroop']);
-ProtoInstance1781Inst := ProtoInstance1781.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1781Inst);
-ProtoInstance1785 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1785.X3DName := 'AUJinLidTightener';
-if ProtoInstance1785.Field('translation') <> nil then (ProtoInstance1785.Field('translation') as TSFVec3f).Value := Vector3(65, 33.4, 0);
-if ProtoInstance1785.Field('description') <> nil then (ProtoInstance1785.Field('description') as TSFString).Value := 'Jin Lid Tightener';
-if ProtoInstance1785.Field('menuItemString') <> nil then (ProtoInstance1785.Field('menuItemString') as TMFString).Send(['JinLidTightener']);
-ProtoInstance1785Inst := ProtoInstance1785.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1785Inst);
-ProtoInstance1789 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1789.X3DName := 'AUJinLipCornerDepressor';
-if ProtoInstance1789.Field('translation') <> nil then (ProtoInstance1789.Field('translation') as TSFVec3f).Value := Vector3(65, 30.4, 0);
-if ProtoInstance1789.Field('description') <> nil then (ProtoInstance1789.Field('description') as TSFString).Value := 'Jin Lip Corner Depressor';
-if ProtoInstance1789.Field('menuItemString') <> nil then (ProtoInstance1789.Field('menuItemString') as TMFString).Send(['JinLipCornerDepressor']);
-ProtoInstance1789Inst := ProtoInstance1789.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1789Inst);
-ProtoInstance1793 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1793.X3DName := 'AUJinLipCornerPuller';
-if ProtoInstance1793.Field('translation') <> nil then (ProtoInstance1793.Field('translation') as TSFVec3f).Value := Vector3(65, 27.4, 0);
-if ProtoInstance1793.Field('description') <> nil then (ProtoInstance1793.Field('description') as TSFString).Value := 'Jin Lip Corner Puller';
-if ProtoInstance1793.Field('menuItemString') <> nil then (ProtoInstance1793.Field('menuItemString') as TMFString).Send(['JinLipCornerPuller']);
-ProtoInstance1793Inst := ProtoInstance1793.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1793Inst);
-ProtoInstance1797 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1797.X3DName := 'AUJinLipFunneler';
-if ProtoInstance1797.Field('translation') <> nil then (ProtoInstance1797.Field('translation') as TSFVec3f).Value := Vector3(65, 24.4, 0);
-if ProtoInstance1797.Field('description') <> nil then (ProtoInstance1797.Field('description') as TSFString).Value := 'Jin Lip Funneler';
-if ProtoInstance1797.Field('menuItemString') <> nil then (ProtoInstance1797.Field('menuItemString') as TMFString).Send(['JinLipFunneler']);
-ProtoInstance1797Inst := ProtoInstance1797.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1797Inst);
+if ProtoInstance1775.Field('menuItemString') <> nil then (ProtoInstance1775.Field('menuItemString') as TMFString).Send(['JinJawDrop']);
+ProtoInstance1775Inst := ProtoInstance1775.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1775Inst);
+ProtoInstance1779 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1779.X3DName := 'AUJinLidDroop';
+if ProtoInstance1779.Field('translation') <> nil then (ProtoInstance1779.Field('translation') as TSFVec3f).Value := Vector3(65, 36.4, 0);
+if ProtoInstance1779.Field('description') <> nil then (ProtoInstance1779.Field('description') as TSFString).Value := 'Jin Lid Droop';
+if ProtoInstance1779.Field('menuItemString') <> nil then (ProtoInstance1779.Field('menuItemString') as TMFString).Send(['JinLidDroop']);
+ProtoInstance1779Inst := ProtoInstance1779.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1779Inst);
+ProtoInstance1783 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1783.X3DName := 'AUJinLidTightener';
+if ProtoInstance1783.Field('translation') <> nil then (ProtoInstance1783.Field('translation') as TSFVec3f).Value := Vector3(65, 33.4, 0);
+if ProtoInstance1783.Field('description') <> nil then (ProtoInstance1783.Field('description') as TSFString).Value := 'Jin Lid Tightener';
+if ProtoInstance1783.Field('menuItemString') <> nil then (ProtoInstance1783.Field('menuItemString') as TMFString).Send(['JinLidTightener']);
+ProtoInstance1783Inst := ProtoInstance1783.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1783Inst);
+ProtoInstance1787 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1787.X3DName := 'AUJinLipCornerDepressor';
+if ProtoInstance1787.Field('translation') <> nil then (ProtoInstance1787.Field('translation') as TSFVec3f).Value := Vector3(65, 30.4, 0);
+if ProtoInstance1787.Field('description') <> nil then (ProtoInstance1787.Field('description') as TSFString).Value := 'Jin Lip Corner Depressor';
+if ProtoInstance1787.Field('menuItemString') <> nil then (ProtoInstance1787.Field('menuItemString') as TMFString).Send(['JinLipCornerDepressor']);
+ProtoInstance1787Inst := ProtoInstance1787.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1787Inst);
+ProtoInstance1791 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1791.X3DName := 'AUJinLipCornerPuller';
+if ProtoInstance1791.Field('translation') <> nil then (ProtoInstance1791.Field('translation') as TSFVec3f).Value := Vector3(65, 27.4, 0);
+if ProtoInstance1791.Field('description') <> nil then (ProtoInstance1791.Field('description') as TSFString).Value := 'Jin Lip Corner Puller';
+if ProtoInstance1791.Field('menuItemString') <> nil then (ProtoInstance1791.Field('menuItemString') as TMFString).Send(['JinLipCornerPuller']);
+ProtoInstance1791Inst := ProtoInstance1791.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1791Inst);
+ProtoInstance1795 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1795.X3DName := 'AUJinLipFunneler';
+if ProtoInstance1795.Field('translation') <> nil then (ProtoInstance1795.Field('translation') as TSFVec3f).Value := Vector3(65, 24.4, 0);
+if ProtoInstance1795.Field('description') <> nil then (ProtoInstance1795.Field('description') as TSFString).Value := 'Jin Lip Funneler';
+if ProtoInstance1795.Field('menuItemString') <> nil then (ProtoInstance1795.Field('menuItemString') as TMFString).Send(['JinLipFunneler']);
+ProtoInstance1795Inst := ProtoInstance1795.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1795Inst);
+ProtoInstance1799 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1799.X3DName := 'AUJinLipPressor';
 end;
 
 procedure InitBackToCoordinatePart1313;
 begin
-ProtoInstance1801 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1801.X3DName := 'AUJinLipPressor';
-if ProtoInstance1801.Field('translation') <> nil then (ProtoInstance1801.Field('translation') as TSFVec3f).Value := Vector3(65, 21.4, 0);
-if ProtoInstance1801.Field('description') <> nil then (ProtoInstance1801.Field('description') as TSFString).Value := 'Jin Lip Pressor';
-if ProtoInstance1801.Field('menuItemString') <> nil then (ProtoInstance1801.Field('menuItemString') as TMFString).Send(['JinLipPressor']);
-ProtoInstance1801Inst := ProtoInstance1801.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1801Inst);
-ProtoInstance1805 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1805.X3DName := 'AUJinLipPuckerer';
-if ProtoInstance1805.Field('translation') <> nil then (ProtoInstance1805.Field('translation') as TSFVec3f).Value := Vector3(65, 18.4, 0);
-if ProtoInstance1805.Field('description') <> nil then (ProtoInstance1805.Field('description') as TSFString).Value := 'Jin Lip Puckerer';
-if ProtoInstance1805.Field('menuItemString') <> nil then (ProtoInstance1805.Field('menuItemString') as TMFString).Send(['JinLipPuckerer']);
-ProtoInstance1805Inst := ProtoInstance1805.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1805Inst);
-ProtoInstance1809 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1809.X3DName := 'AUJinLipsPart';
-if ProtoInstance1809.Field('translation') <> nil then (ProtoInstance1809.Field('translation') as TSFVec3f).Value := Vector3(65, 15.4, 0);
-if ProtoInstance1809.Field('description') <> nil then (ProtoInstance1809.Field('description') as TSFString).Value := 'Jin Lips Part';
-if ProtoInstance1809.Field('menuItemString') <> nil then (ProtoInstance1809.Field('menuItemString') as TMFString).Send(['JinLipsPart']);
-ProtoInstance1809Inst := ProtoInstance1809.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1809Inst);
-ProtoInstance1813 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1813.X3DName := 'AUJinLipStretcher';
-if ProtoInstance1813.Field('translation') <> nil then (ProtoInstance1813.Field('translation') as TSFVec3f).Value := Vector3(65, 12.4, 0);
-if ProtoInstance1813.Field('description') <> nil then (ProtoInstance1813.Field('description') as TSFString).Value := 'Jin Lip Stretcher';
-if ProtoInstance1813.Field('menuItemString') <> nil then (ProtoInstance1813.Field('menuItemString') as TMFString).Send(['JinLipStretcher']);
-ProtoInstance1813Inst := ProtoInstance1813.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1813Inst);
-ProtoInstance1817 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1817.X3DName := 'AUJinLipSuck';
-if ProtoInstance1817.Field('translation') <> nil then (ProtoInstance1817.Field('translation') as TSFVec3f).Value := Vector3(65, 9.4, 0);
-if ProtoInstance1817.Field('description') <> nil then (ProtoInstance1817.Field('description') as TSFString).Value := 'Jin Lip Suck';
-if ProtoInstance1817.Field('menuItemString') <> nil then (ProtoInstance1817.Field('menuItemString') as TMFString).Send(['JinLipSuck']);
-ProtoInstance1817Inst := ProtoInstance1817.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1817Inst);
-ProtoInstance1821 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1821.X3DName := 'AUJinLipTightener';
-if ProtoInstance1821.Field('translation') <> nil then (ProtoInstance1821.Field('translation') as TSFVec3f).Value := Vector3(65, 6.4, 0);
-if ProtoInstance1821.Field('description') <> nil then (ProtoInstance1821.Field('description') as TSFString).Value := 'Jin Lip Tightener';
-if ProtoInstance1821.Field('menuItemString') <> nil then (ProtoInstance1821.Field('menuItemString') as TMFString).Send(['JinLipTightener']);
+if ProtoInstance1799.Field('translation') <> nil then (ProtoInstance1799.Field('translation') as TSFVec3f).Value := Vector3(65, 21.4, 0);
+if ProtoInstance1799.Field('description') <> nil then (ProtoInstance1799.Field('description') as TSFString).Value := 'Jin Lip Pressor';
+if ProtoInstance1799.Field('menuItemString') <> nil then (ProtoInstance1799.Field('menuItemString') as TMFString).Send(['JinLipPressor']);
+ProtoInstance1799Inst := ProtoInstance1799.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1799Inst);
+ProtoInstance1803 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1803.X3DName := 'AUJinLipPuckerer';
+if ProtoInstance1803.Field('translation') <> nil then (ProtoInstance1803.Field('translation') as TSFVec3f).Value := Vector3(65, 18.4, 0);
+if ProtoInstance1803.Field('description') <> nil then (ProtoInstance1803.Field('description') as TSFString).Value := 'Jin Lip Puckerer';
+if ProtoInstance1803.Field('menuItemString') <> nil then (ProtoInstance1803.Field('menuItemString') as TMFString).Send(['JinLipPuckerer']);
+ProtoInstance1803Inst := ProtoInstance1803.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1803Inst);
+ProtoInstance1807 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1807.X3DName := 'AUJinLipsPart';
+if ProtoInstance1807.Field('translation') <> nil then (ProtoInstance1807.Field('translation') as TSFVec3f).Value := Vector3(65, 15.4, 0);
+if ProtoInstance1807.Field('description') <> nil then (ProtoInstance1807.Field('description') as TSFString).Value := 'Jin Lips Part';
+if ProtoInstance1807.Field('menuItemString') <> nil then (ProtoInstance1807.Field('menuItemString') as TMFString).Send(['JinLipsPart']);
+ProtoInstance1807Inst := ProtoInstance1807.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1807Inst);
+ProtoInstance1811 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1811.X3DName := 'AUJinLipStretcher';
+if ProtoInstance1811.Field('translation') <> nil then (ProtoInstance1811.Field('translation') as TSFVec3f).Value := Vector3(65, 12.4, 0);
+if ProtoInstance1811.Field('description') <> nil then (ProtoInstance1811.Field('description') as TSFString).Value := 'Jin Lip Stretcher';
+if ProtoInstance1811.Field('menuItemString') <> nil then (ProtoInstance1811.Field('menuItemString') as TMFString).Send(['JinLipStretcher']);
+ProtoInstance1811Inst := ProtoInstance1811.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1811Inst);
+ProtoInstance1815 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1815.X3DName := 'AUJinLipSuck';
+if ProtoInstance1815.Field('translation') <> nil then (ProtoInstance1815.Field('translation') as TSFVec3f).Value := Vector3(65, 9.4, 0);
+if ProtoInstance1815.Field('description') <> nil then (ProtoInstance1815.Field('description') as TSFString).Value := 'Jin Lip Suck';
+if ProtoInstance1815.Field('menuItemString') <> nil then (ProtoInstance1815.Field('menuItemString') as TMFString).Send(['JinLipSuck']);
+ProtoInstance1815Inst := ProtoInstance1815.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1815Inst);
+ProtoInstance1819 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1819.X3DName := 'AUJinLipTightener';
+if ProtoInstance1819.Field('translation') <> nil then (ProtoInstance1819.Field('translation') as TSFVec3f).Value := Vector3(65, 6.4, 0);
+if ProtoInstance1819.Field('description') <> nil then (ProtoInstance1819.Field('description') as TSFString).Value := 'Jin Lip Tightener';
+if ProtoInstance1819.Field('menuItemString') <> nil then (ProtoInstance1819.Field('menuItemString') as TMFString).Send(['JinLipTightener']);
+ProtoInstance1819Inst := ProtoInstance1819.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1819Inst);
 end;
 
 procedure InitBackToCoordinatePart1314;
 begin
-ProtoInstance1821Inst := ProtoInstance1821.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1821Inst);
-ProtoInstance1825 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1825.X3DName := 'AUJinLowerLipDepressor';
-if ProtoInstance1825.Field('translation') <> nil then (ProtoInstance1825.Field('translation') as TSFVec3f).Value := Vector3(65, 3.4, 0);
-if ProtoInstance1825.Field('description') <> nil then (ProtoInstance1825.Field('description') as TSFString).Value := 'Jin Lower Lip Depressor';
-if ProtoInstance1825.Field('menuItemString') <> nil then (ProtoInstance1825.Field('menuItemString') as TMFString).Send(['JinLowerLipDepressor']);
-ProtoInstance1825Inst := ProtoInstance1825.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1825Inst);
-ProtoInstance1829 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1829.X3DName := 'AUJinMouthStretch';
-if ProtoInstance1829.Field('translation') <> nil then (ProtoInstance1829.Field('translation') as TSFVec3f).Value := Vector3(65, 0.4, 0);
-if ProtoInstance1829.Field('description') <> nil then (ProtoInstance1829.Field('description') as TSFString).Value := 'Jin Mouth Stretch';
-if ProtoInstance1829.Field('menuItemString') <> nil then (ProtoInstance1829.Field('menuItemString') as TMFString).Send(['JinMouthStretch']);
-ProtoInstance1829Inst := ProtoInstance1829.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1829Inst);
-ProtoInstance1833 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1833.X3DName := 'AUJinNasolabialDeepener';
-if ProtoInstance1833.Field('translation') <> nil then (ProtoInstance1833.Field('translation') as TSFVec3f).Value := Vector3(65, -2.6, 0);
-if ProtoInstance1833.Field('description') <> nil then (ProtoInstance1833.Field('description') as TSFString).Value := 'Jin Nasolabial Deepener';
-if ProtoInstance1833.Field('menuItemString') <> nil then (ProtoInstance1833.Field('menuItemString') as TMFString).Send(['JinNasolabialDeepener']);
-ProtoInstance1833Inst := ProtoInstance1833.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1833Inst);
-ProtoInstance1837 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1837.X3DName := 'AUJinNoseWrinkler';
-if ProtoInstance1837.Field('translation') <> nil then (ProtoInstance1837.Field('translation') as TSFVec3f).Value := Vector3(65, -5.6, 0);
-if ProtoInstance1837.Field('description') <> nil then (ProtoInstance1837.Field('description') as TSFString).Value := 'Jin Nose Wrinkler';
-if ProtoInstance1837.Field('menuItemString') <> nil then (ProtoInstance1837.Field('menuItemString') as TMFString).Send(['JinNoseWrinkler']);
-ProtoInstance1837Inst := ProtoInstance1837.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1837Inst);
-ProtoInstance1841 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1841.X3DName := 'AUJinOuterBrowRaiser';
-if ProtoInstance1841.Field('translation') <> nil then (ProtoInstance1841.Field('translation') as TSFVec3f).Value := Vector3(65, -8.6, 0);
-if ProtoInstance1841.Field('description') <> nil then (ProtoInstance1841.Field('description') as TSFString).Value := 'Jin Outer Brow Raiser';
-if ProtoInstance1841.Field('menuItemString') <> nil then (ProtoInstance1841.Field('menuItemString') as TMFString).Send(['JinOuterBrowRaiser']);
-ProtoInstance1841Inst := ProtoInstance1841.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1841Inst);
-ProtoInstance1845 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1845.X3DName := 'AUJinSlit';
-if ProtoInstance1845.Field('translation') <> nil then (ProtoInstance1845.Field('translation') as TSFVec3f).Value := Vector3(65, -11.6, 0);
+ProtoInstance1823 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1823.X3DName := 'AUJinLowerLipDepressor';
+if ProtoInstance1823.Field('translation') <> nil then (ProtoInstance1823.Field('translation') as TSFVec3f).Value := Vector3(65, 3.4, 0);
+if ProtoInstance1823.Field('description') <> nil then (ProtoInstance1823.Field('description') as TSFString).Value := 'Jin Lower Lip Depressor';
+if ProtoInstance1823.Field('menuItemString') <> nil then (ProtoInstance1823.Field('menuItemString') as TMFString).Send(['JinLowerLipDepressor']);
+ProtoInstance1823Inst := ProtoInstance1823.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1823Inst);
+ProtoInstance1827 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1827.X3DName := 'AUJinMouthStretch';
+if ProtoInstance1827.Field('translation') <> nil then (ProtoInstance1827.Field('translation') as TSFVec3f).Value := Vector3(65, 0.4, 0);
+if ProtoInstance1827.Field('description') <> nil then (ProtoInstance1827.Field('description') as TSFString).Value := 'Jin Mouth Stretch';
+if ProtoInstance1827.Field('menuItemString') <> nil then (ProtoInstance1827.Field('menuItemString') as TMFString).Send(['JinMouthStretch']);
+ProtoInstance1827Inst := ProtoInstance1827.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1827Inst);
+ProtoInstance1831 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1831.X3DName := 'AUJinNasolabialDeepener';
+if ProtoInstance1831.Field('translation') <> nil then (ProtoInstance1831.Field('translation') as TSFVec3f).Value := Vector3(65, -2.6, 0);
+if ProtoInstance1831.Field('description') <> nil then (ProtoInstance1831.Field('description') as TSFString).Value := 'Jin Nasolabial Deepener';
+if ProtoInstance1831.Field('menuItemString') <> nil then (ProtoInstance1831.Field('menuItemString') as TMFString).Send(['JinNasolabialDeepener']);
+ProtoInstance1831Inst := ProtoInstance1831.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1831Inst);
+ProtoInstance1835 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1835.X3DName := 'AUJinNoseWrinkler';
+if ProtoInstance1835.Field('translation') <> nil then (ProtoInstance1835.Field('translation') as TSFVec3f).Value := Vector3(65, -5.6, 0);
+if ProtoInstance1835.Field('description') <> nil then (ProtoInstance1835.Field('description') as TSFString).Value := 'Jin Nose Wrinkler';
+if ProtoInstance1835.Field('menuItemString') <> nil then (ProtoInstance1835.Field('menuItemString') as TMFString).Send(['JinNoseWrinkler']);
+ProtoInstance1835Inst := ProtoInstance1835.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1835Inst);
+ProtoInstance1839 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1839.X3DName := 'AUJinOuterBrowRaiser';
+if ProtoInstance1839.Field('translation') <> nil then (ProtoInstance1839.Field('translation') as TSFVec3f).Value := Vector3(65, -8.6, 0);
+if ProtoInstance1839.Field('description') <> nil then (ProtoInstance1839.Field('description') as TSFString).Value := 'Jin Outer Brow Raiser';
+if ProtoInstance1839.Field('menuItemString') <> nil then (ProtoInstance1839.Field('menuItemString') as TMFString).Send(['JinOuterBrowRaiser']);
+ProtoInstance1839Inst := ProtoInstance1839.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1839Inst);
+ProtoInstance1843 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1843.X3DName := 'AUJinSlit';
+if ProtoInstance1843.Field('translation') <> nil then (ProtoInstance1843.Field('translation') as TSFVec3f).Value := Vector3(65, -11.6, 0);
+if ProtoInstance1843.Field('description') <> nil then (ProtoInstance1843.Field('description') as TSFString).Value := 'Jin Slit';
+if ProtoInstance1843.Field('menuItemString') <> nil then (ProtoInstance1843.Field('menuItemString') as TMFString).Send(['JinSlit']);
 end;
 
 procedure InitBackToCoordinatePart1315;
 begin
-if ProtoInstance1845.Field('description') <> nil then (ProtoInstance1845.Field('description') as TSFString).Value := 'Jin Slit';
-if ProtoInstance1845.Field('menuItemString') <> nil then (ProtoInstance1845.Field('menuItemString') as TMFString).Send(['JinSlit']);
-ProtoInstance1845Inst := ProtoInstance1845.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1845Inst);
-ProtoInstance1849 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1849.X3DName := 'AUJinSquint';
-if ProtoInstance1849.Field('translation') <> nil then (ProtoInstance1849.Field('translation') as TSFVec3f).Value := Vector3(65, -14.6, 0);
-if ProtoInstance1849.Field('description') <> nil then (ProtoInstance1849.Field('description') as TSFString).Value := 'Jin Squint';
-if ProtoInstance1849.Field('menuItemString') <> nil then (ProtoInstance1849.Field('menuItemString') as TMFString).Send(['JinSquint']);
-ProtoInstance1849Inst := ProtoInstance1849.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1849Inst);
-ProtoInstance1853 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1853.X3DName := 'AUJinUpperLidRaiser';
-if ProtoInstance1853.Field('translation') <> nil then (ProtoInstance1853.Field('translation') as TSFVec3f).Value := Vector3(65, -17.6, 0);
-if ProtoInstance1853.Field('description') <> nil then (ProtoInstance1853.Field('description') as TSFString).Value := 'Jin Upper Lid Raiser';
-if ProtoInstance1853.Field('menuItemString') <> nil then (ProtoInstance1853.Field('menuItemString') as TMFString).Send(['JinUpperLidRaiser']);
-ProtoInstance1853Inst := ProtoInstance1853.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1853Inst);
-ProtoInstance1857 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1857.X3DName := 'AUJinUpperLipRaiser';
-if ProtoInstance1857.Field('translation') <> nil then (ProtoInstance1857.Field('translation') as TSFVec3f).Value := Vector3(65, -20.6, 0);
-if ProtoInstance1857.Field('description') <> nil then (ProtoInstance1857.Field('description') as TSFString).Value := 'Jin Upper Lip Raiser';
-if ProtoInstance1857.Field('menuItemString') <> nil then (ProtoInstance1857.Field('menuItemString') as TMFString).Send(['JinUpperLipRaiser']);
-ProtoInstance1857Inst := ProtoInstance1857.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1857Inst);
-ProtoInstance1861 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1861.X3DName := 'AUJinWink';
-if ProtoInstance1861.Field('translation') <> nil then (ProtoInstance1861.Field('translation') as TSFVec3f).Value := Vector3(65, -23.6, 0);
-if ProtoInstance1861.Field('description') <> nil then (ProtoInstance1861.Field('description') as TSFString).Value := 'Jin Wink';
-if ProtoInstance1861.Field('menuItemString') <> nil then (ProtoInstance1861.Field('menuItemString') as TMFString).Send(['JinWink']);
-ProtoInstance1861Inst := ProtoInstance1861.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1861Inst);
-ProtoInstance1865 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1865.X3DName := 'HappinessJoy';
-if ProtoInstance1865.Field('translation') <> nil then (ProtoInstance1865.Field('translation') as TSFVec3f).Value := Vector3(24, 63.4, 0);
-if ProtoInstance1865.Field('description') <> nil then (ProtoInstance1865.Field('description') as TSFString).Value := 'HappinessJoy';
-if ProtoInstance1865.Field('menuItemString') <> nil then (ProtoInstance1865.Field('menuItemString') as TMFString).Send(['HappinessJoy']);
-ProtoInstance1865Inst := ProtoInstance1865.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1865Inst);
-ProtoInstance1869 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1843Inst := ProtoInstance1843.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1843Inst);
+ProtoInstance1847 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1847.X3DName := 'AUJinSquint';
+if ProtoInstance1847.Field('translation') <> nil then (ProtoInstance1847.Field('translation') as TSFVec3f).Value := Vector3(65, -14.6, 0);
+if ProtoInstance1847.Field('description') <> nil then (ProtoInstance1847.Field('description') as TSFString).Value := 'Jin Squint';
+if ProtoInstance1847.Field('menuItemString') <> nil then (ProtoInstance1847.Field('menuItemString') as TMFString).Send(['JinSquint']);
+ProtoInstance1847Inst := ProtoInstance1847.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1847Inst);
+ProtoInstance1851 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1851.X3DName := 'AUJinUpperLidRaiser';
+if ProtoInstance1851.Field('translation') <> nil then (ProtoInstance1851.Field('translation') as TSFVec3f).Value := Vector3(65, -17.6, 0);
+if ProtoInstance1851.Field('description') <> nil then (ProtoInstance1851.Field('description') as TSFString).Value := 'Jin Upper Lid Raiser';
+if ProtoInstance1851.Field('menuItemString') <> nil then (ProtoInstance1851.Field('menuItemString') as TMFString).Send(['JinUpperLidRaiser']);
+ProtoInstance1851Inst := ProtoInstance1851.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1851Inst);
+ProtoInstance1855 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1855.X3DName := 'AUJinUpperLipRaiser';
+if ProtoInstance1855.Field('translation') <> nil then (ProtoInstance1855.Field('translation') as TSFVec3f).Value := Vector3(65, -20.6, 0);
+if ProtoInstance1855.Field('description') <> nil then (ProtoInstance1855.Field('description') as TSFString).Value := 'Jin Upper Lip Raiser';
+if ProtoInstance1855.Field('menuItemString') <> nil then (ProtoInstance1855.Field('menuItemString') as TMFString).Send(['JinUpperLipRaiser']);
+ProtoInstance1855Inst := ProtoInstance1855.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1855Inst);
+ProtoInstance1859 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1859.X3DName := 'AUJinWink';
+if ProtoInstance1859.Field('translation') <> nil then (ProtoInstance1859.Field('translation') as TSFVec3f).Value := Vector3(65, -23.6, 0);
+if ProtoInstance1859.Field('description') <> nil then (ProtoInstance1859.Field('description') as TSFString).Value := 'Jin Wink';
+if ProtoInstance1859.Field('menuItemString') <> nil then (ProtoInstance1859.Field('menuItemString') as TMFString).Send(['JinWink']);
+ProtoInstance1859Inst := ProtoInstance1859.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1859Inst);
+ProtoInstance1863 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1863.X3DName := 'HappinessJoy';
+if ProtoInstance1863.Field('translation') <> nil then (ProtoInstance1863.Field('translation') as TSFVec3f).Value := Vector3(24, 63.4, 0);
+if ProtoInstance1863.Field('description') <> nil then (ProtoInstance1863.Field('description') as TSFString).Value := 'HappinessJoy';
+if ProtoInstance1863.Field('menuItemString') <> nil then (ProtoInstance1863.Field('menuItemString') as TMFString).Send(['HappinessJoy']);
+ProtoInstance1863Inst := ProtoInstance1863.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1863Inst);
+ProtoInstance1867 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1867.X3DName := 'Sadness';
+if ProtoInstance1867.Field('translation') <> nil then (ProtoInstance1867.Field('translation') as TSFVec3f).Value := Vector3(24, 60.61667, 0);
 end;
 
 procedure InitBackToCoordinatePart1316;
 begin
-ProtoInstance1869.X3DName := 'Sadness';
-if ProtoInstance1869.Field('translation') <> nil then (ProtoInstance1869.Field('translation') as TSFVec3f).Value := Vector3(24, 60.61667, 0);
-if ProtoInstance1869.Field('description') <> nil then (ProtoInstance1869.Field('description') as TSFString).Value := 'Sadness';
-if ProtoInstance1869.Field('menuItemString') <> nil then (ProtoInstance1869.Field('menuItemString') as TMFString).Send(['Sadness']);
-ProtoInstance1869Inst := ProtoInstance1869.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1869Inst);
-ProtoInstance1873 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1873.X3DName := 'Surprise';
-if ProtoInstance1873.Field('translation') <> nil then (ProtoInstance1873.Field('translation') as TSFVec3f).Value := Vector3(24, 57.83333, 0);
-if ProtoInstance1873.Field('description') <> nil then (ProtoInstance1873.Field('description') as TSFString).Value := 'Surprise';
-if ProtoInstance1873.Field('menuItemString') <> nil then (ProtoInstance1873.Field('menuItemString') as TMFString).Send(['Surprise']);
-ProtoInstance1873Inst := ProtoInstance1873.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1873Inst);
-ProtoInstance1877 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1877.X3DName := 'Fear';
-if ProtoInstance1877.Field('translation') <> nil then (ProtoInstance1877.Field('translation') as TSFVec3f).Value := Vector3(24, 55.05, 0);
-if ProtoInstance1877.Field('description') <> nil then (ProtoInstance1877.Field('description') as TSFString).Value := 'Fear';
-if ProtoInstance1877.Field('menuItemString') <> nil then (ProtoInstance1877.Field('menuItemString') as TMFString).Send(['Fear']);
-ProtoInstance1877Inst := ProtoInstance1877.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1877Inst);
-ProtoInstance1881 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1881.X3DName := 'Anger';
-if ProtoInstance1881.Field('translation') <> nil then (ProtoInstance1881.Field('translation') as TSFVec3f).Value := Vector3(24, 52.26667, 0);
-if ProtoInstance1881.Field('description') <> nil then (ProtoInstance1881.Field('description') as TSFString).Value := 'Anger';
-if ProtoInstance1881.Field('menuItemString') <> nil then (ProtoInstance1881.Field('menuItemString') as TMFString).Send(['Anger']);
-ProtoInstance1881Inst := ProtoInstance1881.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1881Inst);
-ProtoInstance1885 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1885.X3DName := 'Disgust';
-if ProtoInstance1885.Field('translation') <> nil then (ProtoInstance1885.Field('translation') as TSFVec3f).Value := Vector3(24, 49.48333, 0);
-if ProtoInstance1885.Field('description') <> nil then (ProtoInstance1885.Field('description') as TSFString).Value := 'Disgust';
-if ProtoInstance1885.Field('menuItemString') <> nil then (ProtoInstance1885.Field('menuItemString') as TMFString).Send(['Disgust']);
-ProtoInstance1885Inst := ProtoInstance1885.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1885Inst);
-ProtoInstance1889 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1889.X3DName := 'Contempt';
-if ProtoInstance1889.Field('translation') <> nil then (ProtoInstance1889.Field('translation') as TSFVec3f).Value := Vector3(24, 46.7, 0);
-if ProtoInstance1889.Field('description') <> nil then (ProtoInstance1889.Field('description') as TSFString).Value := 'Contempt';
-if ProtoInstance1889.Field('menuItemString') <> nil then (ProtoInstance1889.Field('menuItemString') as TMFString).Send(['Contempt']);
-ProtoInstance1889Inst := ProtoInstance1889.Instantiate;
+if ProtoInstance1867.Field('description') <> nil then (ProtoInstance1867.Field('description') as TSFString).Value := 'Sadness';
+if ProtoInstance1867.Field('menuItemString') <> nil then (ProtoInstance1867.Field('menuItemString') as TMFString).Send(['Sadness']);
+ProtoInstance1867Inst := ProtoInstance1867.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1867Inst);
+ProtoInstance1871 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1871.X3DName := 'Surprise';
+if ProtoInstance1871.Field('translation') <> nil then (ProtoInstance1871.Field('translation') as TSFVec3f).Value := Vector3(24, 57.83333, 0);
+if ProtoInstance1871.Field('description') <> nil then (ProtoInstance1871.Field('description') as TSFString).Value := 'Surprise';
+if ProtoInstance1871.Field('menuItemString') <> nil then (ProtoInstance1871.Field('menuItemString') as TMFString).Send(['Surprise']);
+ProtoInstance1871Inst := ProtoInstance1871.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1871Inst);
+ProtoInstance1875 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1875.X3DName := 'Fear';
+if ProtoInstance1875.Field('translation') <> nil then (ProtoInstance1875.Field('translation') as TSFVec3f).Value := Vector3(24, 55.05, 0);
+if ProtoInstance1875.Field('description') <> nil then (ProtoInstance1875.Field('description') as TSFString).Value := 'Fear';
+if ProtoInstance1875.Field('menuItemString') <> nil then (ProtoInstance1875.Field('menuItemString') as TMFString).Send(['Fear']);
+ProtoInstance1875Inst := ProtoInstance1875.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1875Inst);
+ProtoInstance1879 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1879.X3DName := 'Anger';
+if ProtoInstance1879.Field('translation') <> nil then (ProtoInstance1879.Field('translation') as TSFVec3f).Value := Vector3(24, 52.26667, 0);
+if ProtoInstance1879.Field('description') <> nil then (ProtoInstance1879.Field('description') as TSFString).Value := 'Anger';
+if ProtoInstance1879.Field('menuItemString') <> nil then (ProtoInstance1879.Field('menuItemString') as TMFString).Send(['Anger']);
+ProtoInstance1879Inst := ProtoInstance1879.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1879Inst);
+ProtoInstance1883 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1883.X3DName := 'Disgust';
+if ProtoInstance1883.Field('translation') <> nil then (ProtoInstance1883.Field('translation') as TSFVec3f).Value := Vector3(24, 49.48333, 0);
+if ProtoInstance1883.Field('description') <> nil then (ProtoInstance1883.Field('description') as TSFString).Value := 'Disgust';
+if ProtoInstance1883.Field('menuItemString') <> nil then (ProtoInstance1883.Field('menuItemString') as TMFString).Send(['Disgust']);
+ProtoInstance1883Inst := ProtoInstance1883.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1883Inst);
+ProtoInstance1887 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance1887.X3DName := 'Contempt';
+if ProtoInstance1887.Field('translation') <> nil then (ProtoInstance1887.Field('translation') as TSFVec3f).Value := Vector3(24, 46.7, 0);
+if ProtoInstance1887.Field('description') <> nil then (ProtoInstance1887.Field('description') as TSFString).Value := 'Contempt';
+if ProtoInstance1887.Field('menuItemString') <> nil then (ProtoInstance1887.Field('menuItemString') as TMFString).Send(['Contempt']);
+ProtoInstance1887Inst := ProtoInstance1887.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1887Inst);
+ProtoInstance1891 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
 end;
 
 procedure InitBackToCoordinatePart1317;
 begin
-Layer1742.FdChildren.Add(ProtoInstance1889Inst);
-ProtoInstance1893 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance1893.X3DName := 'Reset';
-if ProtoInstance1893.Field('translation') <> nil then (ProtoInstance1893.Field('translation') as TSFVec3f).Value := Vector3(24, 41.13333, 0);
-if ProtoInstance1893.Field('description') <> nil then (ProtoInstance1893.Field('description') as TSFString).Value := 'Reset';
-if ProtoInstance1893.Field('menuItemString') <> nil then (ProtoInstance1893.Field('menuItemString') as TMFString).Send(['Reset']);
-ProtoInstance1893Inst := ProtoInstance1893.Instantiate;
-Layer1742.FdChildren.Add(ProtoInstance1893Inst);
-LayerSet60.FdLayers.Add(Layer1742);
+ProtoInstance1891.X3DName := 'Reset';
+if ProtoInstance1891.Field('translation') <> nil then (ProtoInstance1891.Field('translation') as TSFVec3f).Value := Vector3(24, 41.13333, 0);
+if ProtoInstance1891.Field('description') <> nil then (ProtoInstance1891.Field('description') as TSFString).Value := 'Reset';
+if ProtoInstance1891.Field('menuItemString') <> nil then (ProtoInstance1891.Field('menuItemString') as TMFString).Send(['Reset']);
+ProtoInstance1891Inst := ProtoInstance1891.Instantiate;
+Layer1740.FdChildren.Add(ProtoInstance1891Inst);
+LayerSet60.FdLayers.Add(Layer1740);
 Group11.FdChildren.Add(LayerSet60);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Lower_teeth_MorphInterpolator_JinBlink.set_fraction }
 Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), CoordinateInterpolator149.EventSet_fraction);
@@ -59796,12 +59794,12 @@ Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), CoordinateInterpolator454.EventSet_fraction);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinBlink.set_fraction }
 Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), CoordinateInterpolator306.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinBlink.value_changed TO Left_temple_MorphInterpolator_JinBlink.set_fraction }
+Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), CoordinateInterpolator713.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1318;
 begin
-{ ROUTE AnimationAdapter_JinBlink.value_changed TO Left_temple_MorphInterpolator_JinBlink.set_fraction }
-Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), CoordinateInterpolator713.EventSet_fraction);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Mid_nasal_dorsum_MorphInterpolator_JinBlink.set_fraction }
 Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), CoordinateInterpolator900.EventSet_fraction);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Nasal_tip_MorphInterpolator_JinBlink.set_fraction }
@@ -59840,12 +59838,12 @@ Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), CoordinateInterpolator1122.EventSet_fraction);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Right_lower_eyelid_MorphInterpolator_JinBlink.set_fraction }
 Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), CoordinateInterpolator1344.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinBlink.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinBlink.set_fraction }
+Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), CoordinateInterpolator1414.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1319;
 begin
-{ ROUTE AnimationAdapter_JinBlink.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinBlink.set_fraction }
-Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), CoordinateInterpolator1414.EventSet_fraction);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Right_nostril_MorphInterpolator_JinBlink.set_fraction }
 Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), CoordinateInterpolator1451.EventSet_fraction);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Right_pupil_MorphInterpolator_JinBlink.set_fraction }
@@ -59884,12 +59882,12 @@ Group11.AddRoute(ScalarInterpolator102.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator102.AnyEvent('value_changed', True), CoordinateInterpolator270.EventSet_fraction);
 { ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Chin_MorphInterpolator_JinBrowLowerer.set_fraction }
 Group11.AddRoute(ScalarInterpolator102.AnyEvent('value_changed', True), CoordinateInterpolator233.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinBrowLowerer.set_fraction }
+Group11.AddRoute(ScalarInterpolator102.AnyEvent('value_changed', True), CoordinateInterpolator566.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1320;
 begin
-{ ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinBrowLowerer.set_fraction }
-Group11.AddRoute(ScalarInterpolator102.AnyEvent('value_changed', True), CoordinateInterpolator566.EventSet_fraction);
 { ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinBrowLowerer.set_fraction }
 Group11.AddRoute(ScalarInterpolator102.AnyEvent('value_changed', True), CoordinateInterpolator196.EventSet_fraction);
 { ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Left_eyebrow_MorphInterpolator_JinBrowLowerer.set_fraction }
@@ -59928,12 +59926,12 @@ Group11.AddRoute(ScalarInterpolator102.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator102.AnyEvent('value_changed', True), CoordinateInterpolator677.EventSet_fraction);
 { ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Right_ear_MorphInterpolator_JinBrowLowerer.set_fraction }
 Group11.AddRoute(ScalarInterpolator102.AnyEvent('value_changed', True), CoordinateInterpolator1234.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Right_cheek_MorphInterpolator_JinBrowLowerer.set_fraction }
+Group11.AddRoute(ScalarInterpolator102.AnyEvent('value_changed', True), CoordinateInterpolator1160.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1321;
 begin
-{ ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Right_cheek_MorphInterpolator_JinBrowLowerer.set_fraction }
-Group11.AddRoute(ScalarInterpolator102.AnyEvent('value_changed', True), CoordinateInterpolator1160.EventSet_fraction);
 { ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Right_dorsum_MorphInterpolator_JinBrowLowerer.set_fraction }
 Group11.AddRoute(ScalarInterpolator102.AnyEvent('value_changed', True), CoordinateInterpolator1197.EventSet_fraction);
 { ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinBrowLowerer.set_fraction }
@@ -59972,12 +59970,12 @@ Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), CoordinateInterpolator1050.EventSet_fraction);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Left_ear_MorphInterpolator_JinCheekPuffer.set_fraction }
 Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), CoordinateInterpolator419.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Mid_forehead_MorphInterpolator_JinCheekPuffer.set_fraction }
+Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), CoordinateInterpolator865.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1322;
 begin
-{ ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Mid_forehead_MorphInterpolator_JinCheekPuffer.set_fraction }
-Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), CoordinateInterpolator865.EventSet_fraction);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Left_forehead_MorphInterpolator_JinCheekPuffer.set_fraction }
 Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), CoordinateInterpolator493.EventSet_fraction);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Glabella_MorphInterpolator_JinCheekPuffer.set_fraction }
@@ -60016,12 +60014,12 @@ Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), CoordinateInterpolator1309.EventSet_fraction);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Right_eyebrow_MorphInterpolator_JinCheekPuffer.set_fraction }
 Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), CoordinateInterpolator1272.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Left_upper_eyelid_MorphInterpolator_JinCheekPuffer.set_fraction }
+Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), CoordinateInterpolator789.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1323;
 begin
-{ ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Left_upper_eyelid_MorphInterpolator_JinCheekPuffer.set_fraction }
-Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), CoordinateInterpolator789.EventSet_fraction);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Left_lower_eyelid_MorphInterpolator_JinCheekPuffer.set_fraction }
 Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), CoordinateInterpolator530.EventSet_fraction);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Left_pupil_MorphInterpolator_JinCheekPuffer.set_fraction }
@@ -60060,12 +60058,12 @@ Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), CoordinateInterpolator1675.EventSet_fraction);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Upper_teeth_MorphInterpolator_JinCheekRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), CoordinateInterpolator1712.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinCheekRaiser.set_fraction }
+Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), CoordinateInterpolator940.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1324;
 begin
-{ ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinCheekRaiser.set_fraction }
-Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), CoordinateInterpolator940.EventSet_fraction);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Neck_MorphInterpolator_JinCheekRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), CoordinateInterpolator1014.EventSet_fraction);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Occipital_scalp_MorphInterpolator_JinCheekRaiser.set_fraction }
@@ -60104,12 +60102,12 @@ Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), CoordinateInterpolator346.EventSet_fraction);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinCheekRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), CoordinateInterpolator827.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinCheekRaiser.set_fraction }
+Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), CoordinateInterpolator753.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1325;
 begin
-{ ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinCheekRaiser.set_fraction }
-Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), CoordinateInterpolator753.EventSet_fraction);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Philtrum_MorphInterpolator_JinCheekRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), CoordinateInterpolator1088.EventSet_fraction);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Right_forehead_MorphInterpolator_JinCheekRaiser.set_fraction }
@@ -60148,12 +60146,12 @@ Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), CoordinateInterpolator1639.EventSet_fraction);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO __0_MorphInterpolator_JinCheekRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), CoordinateInterpolator182.EventSet_fraction);
+{ ROUTE JinCheekRaiser_Clock.fraction_changed TO AnimationAdapter_JinCheekRaiser.set_fraction }
+Group11.AddRoute(TimeSensor97.AnyEvent('fraction_changed', True), ScalarInterpolator104.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1326;
 begin
-{ ROUTE JinCheekRaiser_Clock.fraction_changed TO AnimationAdapter_JinCheekRaiser.set_fraction }
-Group11.AddRoute(TimeSensor97.AnyEvent('fraction_changed', True), ScalarInterpolator104.EventSet_fraction);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Lower_teeth_MorphInterpolator_JinChinRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), CoordinateInterpolator153.EventSet_fraction);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Tongue_MorphInterpolator_JinChinRaiser.set_fraction }
@@ -60192,12 +60190,12 @@ Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), CoordinateInterpolator978.EventSet_fraction);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Left_nostril_MorphInterpolator_JinChinRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), CoordinateInterpolator643.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Left_dorsum_MorphInterpolator_JinChinRaiser.set_fraction }
+Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), CoordinateInterpolator384.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1327;
 begin
-{ ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Left_dorsum_MorphInterpolator_JinChinRaiser.set_fraction }
-Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), CoordinateInterpolator384.EventSet_fraction);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinChinRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), CoordinateInterpolator606.EventSet_fraction);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Left_cheek_MorphInterpolator_JinChinRaiser.set_fraction }
@@ -60236,12 +60234,12 @@ Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), CoordinateInterpolator1492.EventSet_fraction);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Right_temple_MorphInterpolator_JinChinRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), CoordinateInterpolator1529.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinChinRaiser.set_fraction }
+Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), CoordinateInterpolator1566.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1328;
 begin
-{ ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinChinRaiser.set_fraction }
-Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), CoordinateInterpolator1566.EventSet_fraction);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Right_upper_eyelid_MorphInterpolator_JinChinRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), CoordinateInterpolator1603.EventSet_fraction);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinChinRaiser.set_fraction }
@@ -60280,12 +60278,12 @@ Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), CoordinateInterpolator459.EventSet_fraction);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinDimpler.set_fraction }
 Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), CoordinateInterpolator311.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinDimpler.value_changed TO Left_temple_MorphInterpolator_JinDimpler.set_fraction }
+Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), CoordinateInterpolator718.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1329;
 begin
-{ ROUTE AnimationAdapter_JinDimpler.value_changed TO Left_temple_MorphInterpolator_JinDimpler.set_fraction }
-Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), CoordinateInterpolator718.EventSet_fraction);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Mid_nasal_dorsum_MorphInterpolator_JinDimpler.set_fraction }
 Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), CoordinateInterpolator905.EventSet_fraction);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Nasal_tip_MorphInterpolator_JinDimpler.set_fraction }
@@ -60324,12 +60322,12 @@ Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), CoordinateInterpolator1127.EventSet_fraction);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Right_lower_eyelid_MorphInterpolator_JinDimpler.set_fraction }
 Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), CoordinateInterpolator1349.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinDimpler.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinDimpler.set_fraction }
+Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), CoordinateInterpolator1419.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1330;
 begin
-{ ROUTE AnimationAdapter_JinDimpler.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinDimpler.set_fraction }
-Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), CoordinateInterpolator1419.EventSet_fraction);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Right_nostril_MorphInterpolator_JinDimpler.set_fraction }
 Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), CoordinateInterpolator1456.EventSet_fraction);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Right_pupil_MorphInterpolator_JinDimpler.set_fraction }
@@ -60368,12 +60366,12 @@ Group11.AddRoute(ScalarInterpolator107.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator107.AnyEvent('value_changed', True), CoordinateInterpolator275.EventSet_fraction);
 { ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Chin_MorphInterpolator_JinEyesClosed.set_fraction }
 Group11.AddRoute(ScalarInterpolator107.AnyEvent('value_changed', True), CoordinateInterpolator238.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinEyesClosed.set_fraction }
+Group11.AddRoute(ScalarInterpolator107.AnyEvent('value_changed', True), CoordinateInterpolator571.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1331;
 begin
-{ ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinEyesClosed.set_fraction }
-Group11.AddRoute(ScalarInterpolator107.AnyEvent('value_changed', True), CoordinateInterpolator571.EventSet_fraction);
 { ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinEyesClosed.set_fraction }
 Group11.AddRoute(ScalarInterpolator107.AnyEvent('value_changed', True), CoordinateInterpolator201.EventSet_fraction);
 { ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Left_eyebrow_MorphInterpolator_JinEyesClosed.set_fraction }
@@ -60412,12 +60410,12 @@ Group11.AddRoute(ScalarInterpolator107.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator107.AnyEvent('value_changed', True), CoordinateInterpolator682.EventSet_fraction);
 { ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Right_ear_MorphInterpolator_JinEyesClosed.set_fraction }
 Group11.AddRoute(ScalarInterpolator107.AnyEvent('value_changed', True), CoordinateInterpolator1239.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Right_cheek_MorphInterpolator_JinEyesClosed.set_fraction }
+Group11.AddRoute(ScalarInterpolator107.AnyEvent('value_changed', True), CoordinateInterpolator1165.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1332;
 begin
-{ ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Right_cheek_MorphInterpolator_JinEyesClosed.set_fraction }
-Group11.AddRoute(ScalarInterpolator107.AnyEvent('value_changed', True), CoordinateInterpolator1165.EventSet_fraction);
 { ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Right_dorsum_MorphInterpolator_JinEyesClosed.set_fraction }
 Group11.AddRoute(ScalarInterpolator107.AnyEvent('value_changed', True), CoordinateInterpolator1202.EventSet_fraction);
 { ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinEyesClosed.set_fraction }
@@ -60456,12 +60454,12 @@ Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), CoordinateInterpolator1055.EventSet_fraction);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Left_ear_MorphInterpolator_JinInnerBrowRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), CoordinateInterpolator424.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Mid_forehead_MorphInterpolator_JinInnerBrowRaiser.set_fraction }
+Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), CoordinateInterpolator870.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1333;
 begin
-{ ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Mid_forehead_MorphInterpolator_JinInnerBrowRaiser.set_fraction }
-Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), CoordinateInterpolator870.EventSet_fraction);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Left_forehead_MorphInterpolator_JinInnerBrowRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), CoordinateInterpolator498.EventSet_fraction);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Glabella_MorphInterpolator_JinInnerBrowRaiser.set_fraction }
@@ -60500,12 +60498,12 @@ Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), CoordinateInterpolator1314.EventSet_fraction);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Right_eyebrow_MorphInterpolator_JinInnerBrowRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), CoordinateInterpolator1277.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Left_upper_eyelid_MorphInterpolator_JinInnerBrowRaiser.set_fraction }
+Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), CoordinateInterpolator794.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1334;
 begin
-{ ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Left_upper_eyelid_MorphInterpolator_JinInnerBrowRaiser.set_fraction }
-Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), CoordinateInterpolator794.EventSet_fraction);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Left_lower_eyelid_MorphInterpolator_JinInnerBrowRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), CoordinateInterpolator535.EventSet_fraction);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Left_pupil_MorphInterpolator_JinInnerBrowRaiser.set_fraction }
@@ -60544,12 +60542,12 @@ Group11.AddRoute(ScalarInterpolator109.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator109.AnyEvent('value_changed', True), CoordinateInterpolator1680.EventSet_fraction);
 { ROUTE AnimationAdapter_JinJawDrop.value_changed TO Upper_teeth_MorphInterpolator_JinJawDrop.set_fraction }
 Group11.AddRoute(ScalarInterpolator109.AnyEvent('value_changed', True), CoordinateInterpolator1717.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinJawDrop.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinJawDrop.set_fraction }
+Group11.AddRoute(ScalarInterpolator109.AnyEvent('value_changed', True), CoordinateInterpolator945.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1335;
 begin
-{ ROUTE AnimationAdapter_JinJawDrop.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinJawDrop.set_fraction }
-Group11.AddRoute(ScalarInterpolator109.AnyEvent('value_changed', True), CoordinateInterpolator945.EventSet_fraction);
 { ROUTE AnimationAdapter_JinJawDrop.value_changed TO Neck_MorphInterpolator_JinJawDrop.set_fraction }
 Group11.AddRoute(ScalarInterpolator109.AnyEvent('value_changed', True), CoordinateInterpolator1019.EventSet_fraction);
 { ROUTE AnimationAdapter_JinJawDrop.value_changed TO Occipital_scalp_MorphInterpolator_JinJawDrop.set_fraction }
@@ -60588,12 +60586,12 @@ Group11.AddRoute(ScalarInterpolator109.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator109.AnyEvent('value_changed', True), CoordinateInterpolator351.EventSet_fraction);
 { ROUTE AnimationAdapter_JinJawDrop.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinJawDrop.set_fraction }
 Group11.AddRoute(ScalarInterpolator109.AnyEvent('value_changed', True), CoordinateInterpolator832.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinJawDrop.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinJawDrop.set_fraction }
+Group11.AddRoute(ScalarInterpolator109.AnyEvent('value_changed', True), CoordinateInterpolator758.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1336;
 begin
-{ ROUTE AnimationAdapter_JinJawDrop.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinJawDrop.set_fraction }
-Group11.AddRoute(ScalarInterpolator109.AnyEvent('value_changed', True), CoordinateInterpolator758.EventSet_fraction);
 { ROUTE AnimationAdapter_JinJawDrop.value_changed TO Philtrum_MorphInterpolator_JinJawDrop.set_fraction }
 Group11.AddRoute(ScalarInterpolator109.AnyEvent('value_changed', True), CoordinateInterpolator1093.EventSet_fraction);
 { ROUTE AnimationAdapter_JinJawDrop.value_changed TO Right_forehead_MorphInterpolator_JinJawDrop.set_fraction }
@@ -60632,12 +60630,12 @@ Group11.AddRoute(ScalarInterpolator109.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator109.AnyEvent('value_changed', True), CoordinateInterpolator1644.EventSet_fraction);
 { ROUTE AnimationAdapter_JinJawDrop.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinJawDrop.set_fraction }
 Group11.AddRoute(ScalarInterpolator109.AnyEvent('value_changed', True), CoordinateInterpolator1388.EventSet_fraction);
+{ ROUTE JinJawDrop_Clock.fraction_changed TO AnimationAdapter_JinJawDrop.set_fraction }
+Group11.AddRoute(TimeSensor92.AnyEvent('fraction_changed', True), ScalarInterpolator109.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1337;
 begin
-{ ROUTE JinJawDrop_Clock.fraction_changed TO AnimationAdapter_JinJawDrop.set_fraction }
-Group11.AddRoute(TimeSensor92.AnyEvent('fraction_changed', True), ScalarInterpolator109.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLidDroop.value_changed TO Lower_teeth_MorphInterpolator_JinLidDroop.set_fraction }
 Group11.AddRoute(ScalarInterpolator110.AnyEvent('value_changed', True), CoordinateInterpolator158.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLidDroop.value_changed TO Tongue_MorphInterpolator_JinLidDroop.set_fraction }
@@ -60676,12 +60674,12 @@ Group11.AddRoute(ScalarInterpolator110.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator110.AnyEvent('value_changed', True), CoordinateInterpolator983.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLidDroop.value_changed TO Left_nostril_MorphInterpolator_JinLidDroop.set_fraction }
 Group11.AddRoute(ScalarInterpolator110.AnyEvent('value_changed', True), CoordinateInterpolator648.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLidDroop.value_changed TO Left_dorsum_MorphInterpolator_JinLidDroop.set_fraction }
+Group11.AddRoute(ScalarInterpolator110.AnyEvent('value_changed', True), CoordinateInterpolator389.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1338;
 begin
-{ ROUTE AnimationAdapter_JinLidDroop.value_changed TO Left_dorsum_MorphInterpolator_JinLidDroop.set_fraction }
-Group11.AddRoute(ScalarInterpolator110.AnyEvent('value_changed', True), CoordinateInterpolator389.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLidDroop.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinLidDroop.set_fraction }
 Group11.AddRoute(ScalarInterpolator110.AnyEvent('value_changed', True), CoordinateInterpolator611.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLidDroop.value_changed TO Left_cheek_MorphInterpolator_JinLidDroop.set_fraction }
@@ -60720,12 +60718,12 @@ Group11.AddRoute(ScalarInterpolator110.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator110.AnyEvent('value_changed', True), CoordinateInterpolator1497.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLidDroop.value_changed TO Right_temple_MorphInterpolator_JinLidDroop.set_fraction }
 Group11.AddRoute(ScalarInterpolator110.AnyEvent('value_changed', True), CoordinateInterpolator1534.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLidDroop.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinLidDroop.set_fraction }
+Group11.AddRoute(ScalarInterpolator110.AnyEvent('value_changed', True), CoordinateInterpolator1571.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1339;
 begin
-{ ROUTE AnimationAdapter_JinLidDroop.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinLidDroop.set_fraction }
-Group11.AddRoute(ScalarInterpolator110.AnyEvent('value_changed', True), CoordinateInterpolator1571.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLidDroop.value_changed TO Right_upper_eyelid_MorphInterpolator_JinLidDroop.set_fraction }
 Group11.AddRoute(ScalarInterpolator110.AnyEvent('value_changed', True), CoordinateInterpolator1608.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLidDroop.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinLidDroop.set_fraction }
@@ -60764,12 +60762,12 @@ Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), CoordinateInterpolator464.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinLidTightener.set_fraction }
 Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), CoordinateInterpolator316.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLidTightener.value_changed TO Left_temple_MorphInterpolator_JinLidTightener.set_fraction }
+Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), CoordinateInterpolator723.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1340;
 begin
-{ ROUTE AnimationAdapter_JinLidTightener.value_changed TO Left_temple_MorphInterpolator_JinLidTightener.set_fraction }
-Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), CoordinateInterpolator723.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Mid_nasal_dorsum_MorphInterpolator_JinLidTightener.set_fraction }
 Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), CoordinateInterpolator910.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Nasal_tip_MorphInterpolator_JinLidTightener.set_fraction }
@@ -60808,12 +60806,12 @@ Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), CoordinateInterpolator1132.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Right_lower_eyelid_MorphInterpolator_JinLidTightener.set_fraction }
 Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), CoordinateInterpolator1354.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLidTightener.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLidTightener.set_fraction }
+Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), CoordinateInterpolator1424.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1341;
 begin
-{ ROUTE AnimationAdapter_JinLidTightener.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLidTightener.set_fraction }
-Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), CoordinateInterpolator1424.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Right_nostril_MorphInterpolator_JinLidTightener.set_fraction }
 Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), CoordinateInterpolator1461.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Right_pupil_MorphInterpolator_JinLidTightener.set_fraction }
@@ -60852,12 +60850,12 @@ Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), CoordinateInterpolator280.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Chin_MorphInterpolator_JinLipCornerDepressor.set_fraction }
 Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), CoordinateInterpolator243.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.set_fraction }
+Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), CoordinateInterpolator576.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1342;
 begin
-{ ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.set_fraction }
-Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), CoordinateInterpolator576.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.set_fraction }
 Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), CoordinateInterpolator206.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_eyebrow_MorphInterpolator_JinLipCornerDepressor.set_fraction }
@@ -60896,12 +60894,12 @@ Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), CoordinateInterpolator687.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_ear_MorphInterpolator_JinLipCornerDepressor.set_fraction }
 Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), CoordinateInterpolator1244.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_cheek_MorphInterpolator_JinLipCornerDepressor.set_fraction }
+Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), CoordinateInterpolator1170.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1343;
 begin
-{ ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_cheek_MorphInterpolator_JinLipCornerDepressor.set_fraction }
-Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), CoordinateInterpolator1170.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_dorsum_MorphInterpolator_JinLipCornerDepressor.set_fraction }
 Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), CoordinateInterpolator1207.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinLipCornerDepressor.set_fraction }
@@ -60940,12 +60938,12 @@ Group11.AddRoute(ScalarInterpolator113.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator113.AnyEvent('value_changed', True), CoordinateInterpolator1060.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Left_ear_MorphInterpolator_JinLipCornerPuller.set_fraction }
 Group11.AddRoute(ScalarInterpolator113.AnyEvent('value_changed', True), CoordinateInterpolator429.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Left_forehead_MorphInterpolator_JinLipCornerPuller.set_fraction }
+Group11.AddRoute(ScalarInterpolator113.AnyEvent('value_changed', True), CoordinateInterpolator503.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1344;
 begin
-{ ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Left_forehead_MorphInterpolator_JinLipCornerPuller.set_fraction }
-Group11.AddRoute(ScalarInterpolator113.AnyEvent('value_changed', True), CoordinateInterpolator503.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Mid_forehead_MorphInterpolator_JinLipCornerPuller.set_fraction }
 Group11.AddRoute(ScalarInterpolator113.AnyEvent('value_changed', True), CoordinateInterpolator875.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Glabella_MorphInterpolator_JinLipCornerPuller.set_fraction }
@@ -60984,12 +60982,12 @@ Group11.AddRoute(ScalarInterpolator113.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator113.AnyEvent('value_changed', True), CoordinateInterpolator1208.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Right_forehead_MorphInterpolator_JinLipCornerPuller.set_fraction }
 Group11.AddRoute(ScalarInterpolator113.AnyEvent('value_changed', True), CoordinateInterpolator1319.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Right_lower_eyelid_MorphInterpolator_JinLipCornerPuller.set_fraction }
+Group11.AddRoute(ScalarInterpolator113.AnyEvent('value_changed', True), CoordinateInterpolator1356.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1345;
 begin
-{ ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Right_lower_eyelid_MorphInterpolator_JinLipCornerPuller.set_fraction }
-Group11.AddRoute(ScalarInterpolator113.AnyEvent('value_changed', True), CoordinateInterpolator1356.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Right_nostril_MorphInterpolator_JinLipCornerPuller.set_fraction }
 Group11.AddRoute(ScalarInterpolator113.AnyEvent('value_changed', True), CoordinateInterpolator1463.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Right_pupil_MorphInterpolator_JinLipCornerPuller.set_fraction }
@@ -61028,12 +61026,12 @@ Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), CoordinateInterpolator1685.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Upper_teeth_MorphInterpolator_JinLipFunneler.set_fraction }
 Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), CoordinateInterpolator1722.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinLipFunneler.set_fraction }
+Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), CoordinateInterpolator950.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1346;
 begin
-{ ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinLipFunneler.set_fraction }
-Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), CoordinateInterpolator950.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Neck_MorphInterpolator_JinLipFunneler.set_fraction }
 Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), CoordinateInterpolator1024.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Occipital_scalp_MorphInterpolator_JinLipFunneler.set_fraction }
@@ -61072,12 +61070,12 @@ Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), CoordinateInterpolator356.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinLipFunneler.set_fraction }
 Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), CoordinateInterpolator837.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinLipFunneler.set_fraction }
+Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), CoordinateInterpolator763.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1347;
 begin
-{ ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinLipFunneler.set_fraction }
-Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), CoordinateInterpolator763.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Philtrum_MorphInterpolator_JinLipFunneler.set_fraction }
 Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), CoordinateInterpolator1098.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Right_forehead_MorphInterpolator_JinLipFunneler.set_fraction }
@@ -61116,12 +61114,12 @@ Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), CoordinateInterpolator1648.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinLipFunneler.set_fraction }
 Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), CoordinateInterpolator1393.EventSet_fraction);
+{ ROUTE JinLipFunneler_Clock.fraction_changed TO AnimationAdapter_JinLipFunneler.set_fraction }
+Group11.AddRoute(TimeSensor87.AnyEvent('fraction_changed', True), ScalarInterpolator114.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1348;
 begin
-{ ROUTE JinLipFunneler_Clock.fraction_changed TO AnimationAdapter_JinLipFunneler.set_fraction }
-Group11.AddRoute(TimeSensor87.AnyEvent('fraction_changed', True), ScalarInterpolator114.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipPressor.value_changed TO Lower_teeth_MorphInterpolator_JinLipPressor.set_fraction }
 Group11.AddRoute(ScalarInterpolator115.AnyEvent('value_changed', True), CoordinateInterpolator163.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipPressor.value_changed TO Tongue_MorphInterpolator_JinLipPressor.set_fraction }
@@ -61160,12 +61158,12 @@ Group11.AddRoute(ScalarInterpolator115.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator115.AnyEvent('value_changed', True), CoordinateInterpolator988.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipPressor.value_changed TO Left_nostril_MorphInterpolator_JinLipPressor.set_fraction }
 Group11.AddRoute(ScalarInterpolator115.AnyEvent('value_changed', True), CoordinateInterpolator653.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipPressor.value_changed TO Left_dorsum_MorphInterpolator_JinLipPressor.set_fraction }
+Group11.AddRoute(ScalarInterpolator115.AnyEvent('value_changed', True), CoordinateInterpolator394.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1349;
 begin
-{ ROUTE AnimationAdapter_JinLipPressor.value_changed TO Left_dorsum_MorphInterpolator_JinLipPressor.set_fraction }
-Group11.AddRoute(ScalarInterpolator115.AnyEvent('value_changed', True), CoordinateInterpolator394.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipPressor.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinLipPressor.set_fraction }
 Group11.AddRoute(ScalarInterpolator115.AnyEvent('value_changed', True), CoordinateInterpolator616.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipPressor.value_changed TO Left_cheek_MorphInterpolator_JinLipPressor.set_fraction }
@@ -61204,12 +61202,12 @@ Group11.AddRoute(ScalarInterpolator115.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator115.AnyEvent('value_changed', True), CoordinateInterpolator1502.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipPressor.value_changed TO Right_temple_MorphInterpolator_JinLipPressor.set_fraction }
 Group11.AddRoute(ScalarInterpolator115.AnyEvent('value_changed', True), CoordinateInterpolator1539.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipPressor.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinLipPressor.set_fraction }
+Group11.AddRoute(ScalarInterpolator115.AnyEvent('value_changed', True), CoordinateInterpolator1576.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1350;
 begin
-{ ROUTE AnimationAdapter_JinLipPressor.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinLipPressor.set_fraction }
-Group11.AddRoute(ScalarInterpolator115.AnyEvent('value_changed', True), CoordinateInterpolator1576.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipPressor.value_changed TO Right_upper_eyelid_MorphInterpolator_JinLipPressor.set_fraction }
 Group11.AddRoute(ScalarInterpolator115.AnyEvent('value_changed', True), CoordinateInterpolator1613.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipPressor.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinLipPressor.set_fraction }
@@ -61248,12 +61246,12 @@ Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), CoordinateInterpolator469.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinLipPuckerer.set_fraction }
 Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), CoordinateInterpolator321.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_temple_MorphInterpolator_JinLipPuckerer.set_fraction }
+Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), CoordinateInterpolator728.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1351;
 begin
-{ ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_temple_MorphInterpolator_JinLipPuckerer.set_fraction }
-Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), CoordinateInterpolator728.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Mid_nasal_dorsum_MorphInterpolator_JinLipPuckerer.set_fraction }
 Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), CoordinateInterpolator915.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Nasal_tip_MorphInterpolator_JinLipPuckerer.set_fraction }
@@ -61292,12 +61290,12 @@ Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), CoordinateInterpolator1137.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Right_lower_eyelid_MorphInterpolator_JinLipPuckerer.set_fraction }
 Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), CoordinateInterpolator1359.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLipPuckerer.set_fraction }
+Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), CoordinateInterpolator1429.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1352;
 begin
-{ ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLipPuckerer.set_fraction }
-Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), CoordinateInterpolator1429.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Right_nostril_MorphInterpolator_JinLipPuckerer.set_fraction }
 Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), CoordinateInterpolator1466.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Right_pupil_MorphInterpolator_JinLipPuckerer.set_fraction }
@@ -61336,12 +61334,12 @@ Group11.AddRoute(ScalarInterpolator117.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator117.AnyEvent('value_changed', True), CoordinateInterpolator285.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipsPart.value_changed TO Chin_MorphInterpolator_JinLipsPart.set_fraction }
 Group11.AddRoute(ScalarInterpolator117.AnyEvent('value_changed', True), CoordinateInterpolator248.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipsPart.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinLipsPart.set_fraction }
+Group11.AddRoute(ScalarInterpolator117.AnyEvent('value_changed', True), CoordinateInterpolator581.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1353;
 begin
-{ ROUTE AnimationAdapter_JinLipsPart.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinLipsPart.set_fraction }
-Group11.AddRoute(ScalarInterpolator117.AnyEvent('value_changed', True), CoordinateInterpolator581.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipsPart.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinLipsPart.set_fraction }
 Group11.AddRoute(ScalarInterpolator117.AnyEvent('value_changed', True), CoordinateInterpolator211.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipsPart.value_changed TO Left_eyebrow_MorphInterpolator_JinLipsPart.set_fraction }
@@ -61380,12 +61378,12 @@ Group11.AddRoute(ScalarInterpolator117.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator117.AnyEvent('value_changed', True), CoordinateInterpolator692.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipsPart.value_changed TO Right_ear_MorphInterpolator_JinLipsPart.set_fraction }
 Group11.AddRoute(ScalarInterpolator117.AnyEvent('value_changed', True), CoordinateInterpolator1249.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipsPart.value_changed TO Right_cheek_MorphInterpolator_JinLipsPart.set_fraction }
+Group11.AddRoute(ScalarInterpolator117.AnyEvent('value_changed', True), CoordinateInterpolator1175.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1354;
 begin
-{ ROUTE AnimationAdapter_JinLipsPart.value_changed TO Right_cheek_MorphInterpolator_JinLipsPart.set_fraction }
-Group11.AddRoute(ScalarInterpolator117.AnyEvent('value_changed', True), CoordinateInterpolator1175.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipsPart.value_changed TO Right_dorsum_MorphInterpolator_JinLipsPart.set_fraction }
 Group11.AddRoute(ScalarInterpolator117.AnyEvent('value_changed', True), CoordinateInterpolator1212.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipsPart.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinLipsPart.set_fraction }
@@ -61424,12 +61422,12 @@ Group11.AddRoute(ScalarInterpolator118.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator118.AnyEvent('value_changed', True), CoordinateInterpolator1065.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Left_ear_MorphInterpolator_JinLipStretcher.set_fraction }
 Group11.AddRoute(ScalarInterpolator118.AnyEvent('value_changed', True), CoordinateInterpolator434.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Mid_forehead_MorphInterpolator_JinLipStretcher.set_fraction }
+Group11.AddRoute(ScalarInterpolator118.AnyEvent('value_changed', True), CoordinateInterpolator880.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1355;
 begin
-{ ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Mid_forehead_MorphInterpolator_JinLipStretcher.set_fraction }
-Group11.AddRoute(ScalarInterpolator118.AnyEvent('value_changed', True), CoordinateInterpolator880.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Left_forehead_MorphInterpolator_JinLipStretcher.set_fraction }
 Group11.AddRoute(ScalarInterpolator118.AnyEvent('value_changed', True), CoordinateInterpolator508.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Glabella_MorphInterpolator_JinLipStretcher.set_fraction }
@@ -61468,12 +61466,12 @@ Group11.AddRoute(ScalarInterpolator118.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator118.AnyEvent('value_changed', True), CoordinateInterpolator1324.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Right_eyebrow_MorphInterpolator_JinLipStretcher.set_fraction }
 Group11.AddRoute(ScalarInterpolator118.AnyEvent('value_changed', True), CoordinateInterpolator1287.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Left_upper_eyelid_MorphInterpolator_JinLipStretcher.set_fraction }
+Group11.AddRoute(ScalarInterpolator118.AnyEvent('value_changed', True), CoordinateInterpolator804.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1356;
 begin
-{ ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Left_upper_eyelid_MorphInterpolator_JinLipStretcher.set_fraction }
-Group11.AddRoute(ScalarInterpolator118.AnyEvent('value_changed', True), CoordinateInterpolator804.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Left_lower_eyelid_MorphInterpolator_JinLipStretcher.set_fraction }
 Group11.AddRoute(ScalarInterpolator118.AnyEvent('value_changed', True), CoordinateInterpolator545.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Left_pupil_MorphInterpolator_JinLipStretcher.set_fraction }
@@ -61512,12 +61510,12 @@ Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), CoordinateInterpolator1690.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Upper_teeth_MorphInterpolator_JinLipSuck.set_fraction }
 Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), CoordinateInterpolator1727.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipSuck.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinLipSuck.set_fraction }
+Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), CoordinateInterpolator955.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1357;
 begin
-{ ROUTE AnimationAdapter_JinLipSuck.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinLipSuck.set_fraction }
-Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), CoordinateInterpolator955.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Neck_MorphInterpolator_JinLipSuck.set_fraction }
 Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), CoordinateInterpolator1029.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Occipital_scalp_MorphInterpolator_JinLipSuck.set_fraction }
@@ -61556,12 +61554,12 @@ Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), CoordinateInterpolator361.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinLipSuck.set_fraction }
 Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), CoordinateInterpolator842.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipSuck.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinLipSuck.set_fraction }
+Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), CoordinateInterpolator768.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1358;
 begin
-{ ROUTE AnimationAdapter_JinLipSuck.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinLipSuck.set_fraction }
-Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), CoordinateInterpolator768.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Philtrum_MorphInterpolator_JinLipSuck.set_fraction }
 Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), CoordinateInterpolator1103.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Right_forehead_MorphInterpolator_JinLipSuck.set_fraction }
@@ -61600,12 +61598,12 @@ Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), CoordinateInterpolator1653.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinLipSuck.set_fraction }
 Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), CoordinateInterpolator1397.EventSet_fraction);
+{ ROUTE JinLipSuck_Clock.fraction_changed TO AnimationAdapter_JinLipSuck.set_fraction }
+Group11.AddRoute(TimeSensor82.AnyEvent('fraction_changed', True), ScalarInterpolator119.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1359;
 begin
-{ ROUTE JinLipSuck_Clock.fraction_changed TO AnimationAdapter_JinLipSuck.set_fraction }
-Group11.AddRoute(TimeSensor82.AnyEvent('fraction_changed', True), ScalarInterpolator119.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Lower_teeth_MorphInterpolator_JinLipTightener.set_fraction }
 Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), CoordinateInterpolator168.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Tongue_MorphInterpolator_JinLipTightener.set_fraction }
@@ -61644,12 +61642,12 @@ Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), CoordinateInterpolator993.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Left_nostril_MorphInterpolator_JinLipTightener.set_fraction }
 Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), CoordinateInterpolator658.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipTightener.value_changed TO Left_dorsum_MorphInterpolator_JinLipTightener.set_fraction }
+Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), CoordinateInterpolator399.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1360;
 begin
-{ ROUTE AnimationAdapter_JinLipTightener.value_changed TO Left_dorsum_MorphInterpolator_JinLipTightener.set_fraction }
-Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), CoordinateInterpolator399.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinLipTightener.set_fraction }
 Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), CoordinateInterpolator621.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Left_cheek_MorphInterpolator_JinLipTightener.set_fraction }
@@ -61688,12 +61686,12 @@ Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), CoordinateInterpolator1507.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Right_temple_MorphInterpolator_JinLipTightener.set_fraction }
 Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), CoordinateInterpolator1544.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLipTightener.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinLipTightener.set_fraction }
+Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), CoordinateInterpolator1581.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1361;
 begin
-{ ROUTE AnimationAdapter_JinLipTightener.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinLipTightener.set_fraction }
-Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), CoordinateInterpolator1581.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Right_upper_eyelid_MorphInterpolator_JinLipTightener.set_fraction }
 Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), CoordinateInterpolator1618.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinLipTightener.set_fraction }
@@ -61732,12 +61730,12 @@ Group11.AddRoute(ScalarInterpolator121.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator121.AnyEvent('value_changed', True), CoordinateInterpolator474.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinLowerLipDepressor.set_fraction }
 Group11.AddRoute(ScalarInterpolator121.AnyEvent('value_changed', True), CoordinateInterpolator326.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Left_temple_MorphInterpolator_JinLowerLipDepressor.set_fraction }
+Group11.AddRoute(ScalarInterpolator121.AnyEvent('value_changed', True), CoordinateInterpolator733.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1362;
 begin
-{ ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Left_temple_MorphInterpolator_JinLowerLipDepressor.set_fraction }
-Group11.AddRoute(ScalarInterpolator121.AnyEvent('value_changed', True), CoordinateInterpolator733.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Mid_nasal_dorsum_MorphInterpolator_JinLowerLipDepressor.set_fraction }
 Group11.AddRoute(ScalarInterpolator121.AnyEvent('value_changed', True), CoordinateInterpolator920.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Nasal_tip_MorphInterpolator_JinLowerLipDepressor.set_fraction }
@@ -61776,12 +61774,12 @@ Group11.AddRoute(ScalarInterpolator121.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator121.AnyEvent('value_changed', True), CoordinateInterpolator1142.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Right_lower_eyelid_MorphInterpolator_JinLowerLipDepressor.set_fraction }
 Group11.AddRoute(ScalarInterpolator121.AnyEvent('value_changed', True), CoordinateInterpolator1364.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLowerLipDepressor.set_fraction }
+Group11.AddRoute(ScalarInterpolator121.AnyEvent('value_changed', True), CoordinateInterpolator1434.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1363;
 begin
-{ ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLowerLipDepressor.set_fraction }
-Group11.AddRoute(ScalarInterpolator121.AnyEvent('value_changed', True), CoordinateInterpolator1434.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Right_nostril_MorphInterpolator_JinLowerLipDepressor.set_fraction }
 Group11.AddRoute(ScalarInterpolator121.AnyEvent('value_changed', True), CoordinateInterpolator1471.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Right_pupil_MorphInterpolator_JinLowerLipDepressor.set_fraction }
@@ -61820,12 +61818,12 @@ Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), CoordinateInterpolator290.EventSet_fraction);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Chin_MorphInterpolator_JinMouthStretch.set_fraction }
 Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), CoordinateInterpolator253.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinMouthStretch.set_fraction }
+Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), CoordinateInterpolator586.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1364;
 begin
-{ ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinMouthStretch.set_fraction }
-Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), CoordinateInterpolator586.EventSet_fraction);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinMouthStretch.set_fraction }
 Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), CoordinateInterpolator216.EventSet_fraction);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Left_eyebrow_MorphInterpolator_JinMouthStretch.set_fraction }
@@ -61864,12 +61862,12 @@ Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), CoordinateInterpolator697.EventSet_fraction);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Right_ear_MorphInterpolator_JinMouthStretch.set_fraction }
 Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), CoordinateInterpolator1254.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Right_cheek_MorphInterpolator_JinMouthStretch.set_fraction }
+Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), CoordinateInterpolator1180.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1365;
 begin
-{ ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Right_cheek_MorphInterpolator_JinMouthStretch.set_fraction }
-Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), CoordinateInterpolator1180.EventSet_fraction);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Right_dorsum_MorphInterpolator_JinMouthStretch.set_fraction }
 Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), CoordinateInterpolator1217.EventSet_fraction);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinMouthStretch.set_fraction }
@@ -61908,12 +61906,12 @@ Group11.AddRoute(ScalarInterpolator123.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator123.AnyEvent('value_changed', True), CoordinateInterpolator1070.EventSet_fraction);
 { ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Left_ear_MorphInterpolator_JinNasolabialDeepener.set_fraction }
 Group11.AddRoute(ScalarInterpolator123.AnyEvent('value_changed', True), CoordinateInterpolator439.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Mid_forehead_MorphInterpolator_JinNasolabialDeepener.set_fraction }
+Group11.AddRoute(ScalarInterpolator123.AnyEvent('value_changed', True), CoordinateInterpolator885.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1366;
 begin
-{ ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Mid_forehead_MorphInterpolator_JinNasolabialDeepener.set_fraction }
-Group11.AddRoute(ScalarInterpolator123.AnyEvent('value_changed', True), CoordinateInterpolator885.EventSet_fraction);
 { ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Left_forehead_MorphInterpolator_JinNasolabialDeepener.set_fraction }
 Group11.AddRoute(ScalarInterpolator123.AnyEvent('value_changed', True), CoordinateInterpolator513.EventSet_fraction);
 { ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Glabella_MorphInterpolator_JinNasolabialDeepener.set_fraction }
@@ -61952,12 +61950,12 @@ Group11.AddRoute(ScalarInterpolator123.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator123.AnyEvent('value_changed', True), CoordinateInterpolator1329.EventSet_fraction);
 { ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Right_eyebrow_MorphInterpolator_JinNasolabialDeepener.set_fraction }
 Group11.AddRoute(ScalarInterpolator123.AnyEvent('value_changed', True), CoordinateInterpolator1292.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Left_upper_eyelid_MorphInterpolator_JinNasolabialDeepener.set_fraction }
+Group11.AddRoute(ScalarInterpolator123.AnyEvent('value_changed', True), CoordinateInterpolator809.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1367;
 begin
-{ ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Left_upper_eyelid_MorphInterpolator_JinNasolabialDeepener.set_fraction }
-Group11.AddRoute(ScalarInterpolator123.AnyEvent('value_changed', True), CoordinateInterpolator809.EventSet_fraction);
 { ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Left_lower_eyelid_MorphInterpolator_JinNasolabialDeepener.set_fraction }
 Group11.AddRoute(ScalarInterpolator123.AnyEvent('value_changed', True), CoordinateInterpolator550.EventSet_fraction);
 { ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Left_pupil_MorphInterpolator_JinNasolabialDeepener.set_fraction }
@@ -61996,12 +61994,12 @@ Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), CoordinateInterpolator1695.EventSet_fraction);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Upper_teeth_MorphInterpolator_JinNoseWrinkler.set_fraction }
 Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), CoordinateInterpolator1732.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinNoseWrinkler.set_fraction }
+Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), CoordinateInterpolator960.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1368;
 begin
-{ ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinNoseWrinkler.set_fraction }
-Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), CoordinateInterpolator960.EventSet_fraction);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Neck_MorphInterpolator_JinNoseWrinkler.set_fraction }
 Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), CoordinateInterpolator1034.EventSet_fraction);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Occipital_scalp_MorphInterpolator_JinNoseWrinkler.set_fraction }
@@ -62040,12 +62038,12 @@ Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), CoordinateInterpolator366.EventSet_fraction);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinNoseWrinkler.set_fraction }
 Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), CoordinateInterpolator847.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinNoseWrinkler.set_fraction }
+Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), CoordinateInterpolator773.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1369;
 begin
-{ ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinNoseWrinkler.set_fraction }
-Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), CoordinateInterpolator773.EventSet_fraction);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Philtrum_MorphInterpolator_JinNoseWrinkler.set_fraction }
 Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), CoordinateInterpolator1108.EventSet_fraction);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Right_forehead_MorphInterpolator_JinNoseWrinkler.set_fraction }
@@ -62084,12 +62082,12 @@ Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), CoordinateInterpolator1658.EventSet_fraction);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinNoseWrinkler.set_fraction }
 Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), CoordinateInterpolator1402.EventSet_fraction);
+{ ROUTE JinNoseWrinkler_Clock.fraction_changed TO AnimationAdapter_JinNoseWrinkler.set_fraction }
+Group11.AddRoute(TimeSensor77.AnyEvent('fraction_changed', True), ScalarInterpolator124.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1370;
 begin
-{ ROUTE JinNoseWrinkler_Clock.fraction_changed TO AnimationAdapter_JinNoseWrinkler.set_fraction }
-Group11.AddRoute(TimeSensor77.AnyEvent('fraction_changed', True), ScalarInterpolator124.EventSet_fraction);
 { ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Lower_teeth_MorphInterpolator_JinOuterBrowRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator125.AnyEvent('value_changed', True), CoordinateInterpolator173.EventSet_fraction);
 { ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Tongue_MorphInterpolator_JinOuterBrowRaiser.set_fraction }
@@ -62128,12 +62126,12 @@ Group11.AddRoute(ScalarInterpolator125.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator125.AnyEvent('value_changed', True), CoordinateInterpolator998.EventSet_fraction);
 { ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Left_nostril_MorphInterpolator_JinOuterBrowRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator125.AnyEvent('value_changed', True), CoordinateInterpolator663.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Left_dorsum_MorphInterpolator_JinOuterBrowRaiser.set_fraction }
+Group11.AddRoute(ScalarInterpolator125.AnyEvent('value_changed', True), CoordinateInterpolator404.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1371;
 begin
-{ ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Left_dorsum_MorphInterpolator_JinOuterBrowRaiser.set_fraction }
-Group11.AddRoute(ScalarInterpolator125.AnyEvent('value_changed', True), CoordinateInterpolator404.EventSet_fraction);
 { ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinOuterBrowRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator125.AnyEvent('value_changed', True), CoordinateInterpolator626.EventSet_fraction);
 { ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Left_cheek_MorphInterpolator_JinOuterBrowRaiser.set_fraction }
@@ -62172,12 +62170,12 @@ Group11.AddRoute(ScalarInterpolator125.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator125.AnyEvent('value_changed', True), CoordinateInterpolator1512.EventSet_fraction);
 { ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Right_temple_MorphInterpolator_JinOuterBrowRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator125.AnyEvent('value_changed', True), CoordinateInterpolator1549.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinOuterBrowRaiser.set_fraction }
+Group11.AddRoute(ScalarInterpolator125.AnyEvent('value_changed', True), CoordinateInterpolator1586.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1372;
 begin
-{ ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinOuterBrowRaiser.set_fraction }
-Group11.AddRoute(ScalarInterpolator125.AnyEvent('value_changed', True), CoordinateInterpolator1586.EventSet_fraction);
 { ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Right_upper_eyelid_MorphInterpolator_JinOuterBrowRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator125.AnyEvent('value_changed', True), CoordinateInterpolator1623.EventSet_fraction);
 { ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinOuterBrowRaiser.set_fraction }
@@ -62216,12 +62214,12 @@ Group11.AddRoute(ScalarInterpolator126.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator126.AnyEvent('value_changed', True), CoordinateInterpolator479.EventSet_fraction);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinSlit.set_fraction }
 Group11.AddRoute(ScalarInterpolator126.AnyEvent('value_changed', True), CoordinateInterpolator331.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinSlit.value_changed TO Left_temple_MorphInterpolator_JinSlit.set_fraction }
+Group11.AddRoute(ScalarInterpolator126.AnyEvent('value_changed', True), CoordinateInterpolator738.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1373;
 begin
-{ ROUTE AnimationAdapter_JinSlit.value_changed TO Left_temple_MorphInterpolator_JinSlit.set_fraction }
-Group11.AddRoute(ScalarInterpolator126.AnyEvent('value_changed', True), CoordinateInterpolator738.EventSet_fraction);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Mid_nasal_dorsum_MorphInterpolator_JinSlit.set_fraction }
 Group11.AddRoute(ScalarInterpolator126.AnyEvent('value_changed', True), CoordinateInterpolator925.EventSet_fraction);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Nasal_tip_MorphInterpolator_JinSlit.set_fraction }
@@ -62260,12 +62258,12 @@ Group11.AddRoute(ScalarInterpolator126.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator126.AnyEvent('value_changed', True), CoordinateInterpolator1147.EventSet_fraction);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Right_lower_eyelid_MorphInterpolator_JinSlit.set_fraction }
 Group11.AddRoute(ScalarInterpolator126.AnyEvent('value_changed', True), CoordinateInterpolator1369.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinSlit.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinSlit.set_fraction }
+Group11.AddRoute(ScalarInterpolator126.AnyEvent('value_changed', True), CoordinateInterpolator1439.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1374;
 begin
-{ ROUTE AnimationAdapter_JinSlit.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinSlit.set_fraction }
-Group11.AddRoute(ScalarInterpolator126.AnyEvent('value_changed', True), CoordinateInterpolator1439.EventSet_fraction);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Right_nostril_MorphInterpolator_JinSlit.set_fraction }
 Group11.AddRoute(ScalarInterpolator126.AnyEvent('value_changed', True), CoordinateInterpolator1476.EventSet_fraction);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Right_pupil_MorphInterpolator_JinSlit.set_fraction }
@@ -62304,12 +62302,12 @@ Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), CoordinateInterpolator295.EventSet_fraction);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Chin_MorphInterpolator_JinSquint.set_fraction }
 Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), CoordinateInterpolator258.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinSquint.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinSquint.set_fraction }
+Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), CoordinateInterpolator591.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1375;
 begin
-{ ROUTE AnimationAdapter_JinSquint.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinSquint.set_fraction }
-Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), CoordinateInterpolator591.EventSet_fraction);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinSquint.set_fraction }
 Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), CoordinateInterpolator221.EventSet_fraction);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Left_eyebrow_MorphInterpolator_JinSquint.set_fraction }
@@ -62348,12 +62346,12 @@ Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), CoordinateInterpolator702.EventSet_fraction);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Right_ear_MorphInterpolator_JinSquint.set_fraction }
 Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), CoordinateInterpolator1259.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinSquint.value_changed TO Right_cheek_MorphInterpolator_JinSquint.set_fraction }
+Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), CoordinateInterpolator1185.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1376;
 begin
-{ ROUTE AnimationAdapter_JinSquint.value_changed TO Right_cheek_MorphInterpolator_JinSquint.set_fraction }
-Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), CoordinateInterpolator1185.EventSet_fraction);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Right_dorsum_MorphInterpolator_JinSquint.set_fraction }
 Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), CoordinateInterpolator1222.EventSet_fraction);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinSquint.set_fraction }
@@ -62392,12 +62390,12 @@ Group11.AddRoute(ScalarInterpolator128.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator128.AnyEvent('value_changed', True), CoordinateInterpolator1075.EventSet_fraction);
 { ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Left_ear_MorphInterpolator_JinUpperLidRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator128.AnyEvent('value_changed', True), CoordinateInterpolator444.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Mid_forehead_MorphInterpolator_JinUpperLidRaiser.set_fraction }
+Group11.AddRoute(ScalarInterpolator128.AnyEvent('value_changed', True), CoordinateInterpolator890.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1377;
 begin
-{ ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Mid_forehead_MorphInterpolator_JinUpperLidRaiser.set_fraction }
-Group11.AddRoute(ScalarInterpolator128.AnyEvent('value_changed', True), CoordinateInterpolator890.EventSet_fraction);
 { ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Left_forehead_MorphInterpolator_JinUpperLidRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator128.AnyEvent('value_changed', True), CoordinateInterpolator518.EventSet_fraction);
 { ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Glabella_MorphInterpolator_JinUpperLidRaiser.set_fraction }
@@ -62436,12 +62434,12 @@ Group11.AddRoute(ScalarInterpolator128.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator128.AnyEvent('value_changed', True), CoordinateInterpolator1334.EventSet_fraction);
 { ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Right_eyebrow_MorphInterpolator_JinUpperLidRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator128.AnyEvent('value_changed', True), CoordinateInterpolator1297.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Left_upper_eyelid_MorphInterpolator_JinUpperLidRaiser.set_fraction }
+Group11.AddRoute(ScalarInterpolator128.AnyEvent('value_changed', True), CoordinateInterpolator814.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1378;
 begin
-{ ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Left_upper_eyelid_MorphInterpolator_JinUpperLidRaiser.set_fraction }
-Group11.AddRoute(ScalarInterpolator128.AnyEvent('value_changed', True), CoordinateInterpolator814.EventSet_fraction);
 { ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Left_lower_eyelid_MorphInterpolator_JinUpperLidRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator128.AnyEvent('value_changed', True), CoordinateInterpolator555.EventSet_fraction);
 { ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Left_pupil_MorphInterpolator_JinUpperLidRaiser.set_fraction }
@@ -62480,12 +62478,12 @@ Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), CoordinateInterpolator1700.EventSet_fraction);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Upper_teeth_MorphInterpolator_JinUpperLipRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), CoordinateInterpolator1737.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinUpperLipRaiser.set_fraction }
+Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), CoordinateInterpolator965.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1379;
 begin
-{ ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinUpperLipRaiser.set_fraction }
-Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), CoordinateInterpolator965.EventSet_fraction);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Neck_MorphInterpolator_JinUpperLipRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), CoordinateInterpolator1039.EventSet_fraction);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Occipital_scalp_MorphInterpolator_JinUpperLipRaiser.set_fraction }
@@ -62524,12 +62522,12 @@ Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), CoordinateInterpolator371.EventSet_fraction);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinUpperLipRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), CoordinateInterpolator852.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinUpperLipRaiser.set_fraction }
+Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), CoordinateInterpolator778.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1380;
 begin
-{ ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinUpperLipRaiser.set_fraction }
-Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), CoordinateInterpolator778.EventSet_fraction);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Philtrum_MorphInterpolator_JinUpperLipRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), CoordinateInterpolator1113.EventSet_fraction);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Right_forehead_MorphInterpolator_JinUpperLipRaiser.set_fraction }
@@ -62568,12 +62566,12 @@ Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), CoordinateInterpolator1663.EventSet_fraction);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinUpperLipRaiser.set_fraction }
 Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), CoordinateInterpolator1406.EventSet_fraction);
+{ ROUTE JinUpperLipRaiser_Clock.fraction_changed TO AnimationAdapter_JinUpperLipRaiser.set_fraction }
+Group11.AddRoute(TimeSensor72.AnyEvent('fraction_changed', True), ScalarInterpolator129.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1381;
 begin
-{ ROUTE JinUpperLipRaiser_Clock.fraction_changed TO AnimationAdapter_JinUpperLipRaiser.set_fraction }
-Group11.AddRoute(TimeSensor72.AnyEvent('fraction_changed', True), ScalarInterpolator129.EventSet_fraction);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Lower_teeth_MorphInterpolator_JinWink.set_fraction }
 Group11.AddRoute(ScalarInterpolator130.AnyEvent('value_changed', True), CoordinateInterpolator178.EventSet_fraction);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Tongue_MorphInterpolator_JinWink.set_fraction }
@@ -62612,12 +62610,12 @@ Group11.AddRoute(ScalarInterpolator130.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator130.AnyEvent('value_changed', True), CoordinateInterpolator1003.EventSet_fraction);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Left_nostril_MorphInterpolator_JinWink.set_fraction }
 Group11.AddRoute(ScalarInterpolator130.AnyEvent('value_changed', True), CoordinateInterpolator668.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinWink.value_changed TO Left_dorsum_MorphInterpolator_JinWink.set_fraction }
+Group11.AddRoute(ScalarInterpolator130.AnyEvent('value_changed', True), CoordinateInterpolator409.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1382;
 begin
-{ ROUTE AnimationAdapter_JinWink.value_changed TO Left_dorsum_MorphInterpolator_JinWink.set_fraction }
-Group11.AddRoute(ScalarInterpolator130.AnyEvent('value_changed', True), CoordinateInterpolator409.EventSet_fraction);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinWink.set_fraction }
 Group11.AddRoute(ScalarInterpolator130.AnyEvent('value_changed', True), CoordinateInterpolator631.EventSet_fraction);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Left_cheek_MorphInterpolator_JinWink.set_fraction }
@@ -62656,12 +62654,12 @@ Group11.AddRoute(ScalarInterpolator130.AnyEvent('value_changed', True), Coordina
 Group11.AddRoute(ScalarInterpolator130.AnyEvent('value_changed', True), CoordinateInterpolator1517.EventSet_fraction);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Right_temple_MorphInterpolator_JinWink.set_fraction }
 Group11.AddRoute(ScalarInterpolator130.AnyEvent('value_changed', True), CoordinateInterpolator1554.EventSet_fraction);
+{ ROUTE AnimationAdapter_JinWink.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinWink.set_fraction }
+Group11.AddRoute(ScalarInterpolator130.AnyEvent('value_changed', True), CoordinateInterpolator1591.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1383;
 begin
-{ ROUTE AnimationAdapter_JinWink.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinWink.set_fraction }
-Group11.AddRoute(ScalarInterpolator130.AnyEvent('value_changed', True), CoordinateInterpolator1591.EventSet_fraction);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Right_upper_eyelid_MorphInterpolator_JinWink.set_fraction }
 Group11.AddRoute(ScalarInterpolator130.AnyEvent('value_changed', True), CoordinateInterpolator1628.EventSet_fraction);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinWink.set_fraction }
@@ -62671,227 +62669,227 @@ Group11.AddRoute(ScalarInterpolator130.AnyEvent('value_changed', True), Coordina
 { ROUTE JinWink_Clock.fraction_changed TO AnimationAdapter_JinWink.set_fraction }
 Group11.AddRoute(TimeSensor71.AnyEvent('fraction_changed', True), ScalarInterpolator130.EventSet_fraction);
 { ROUTE AUJinBlink.startTime TO JinBlink_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1745.FieldOrEvent('startTime'), TimeSensor100.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1743.FieldOrEvent('startTime'), TimeSensor100.FdStartTime.EventIn);
 { ROUTE AUJinBlink.stopTime TO JinBlink_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1745.FieldOrEvent('stopTime'), TimeSensor100.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1743.FieldOrEvent('stopTime'), TimeSensor100.FdStopTime.EventIn);
 { ROUTE AUJinBlink.enabled TO JinBlink_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1745.FieldOrEvent('enabled'), TimeSensor100.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1743.FieldOrEvent('enabled'), TimeSensor100.FdEnabled.EventIn);
 { ROUTE AUJinBrowLowerer.startTime TO JinBrowLowerer_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1749.FieldOrEvent('startTime'), TimeSensor99.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1747.FieldOrEvent('startTime'), TimeSensor99.FdStartTime.EventIn);
 { ROUTE AUJinBrowLowerer.stopTime TO JinBrowLowerer_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1749.FieldOrEvent('stopTime'), TimeSensor99.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1747.FieldOrEvent('stopTime'), TimeSensor99.FdStopTime.EventIn);
 { ROUTE AUJinBrowLowerer.enabled TO JinBrowLowerer_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1749.FieldOrEvent('enabled'), TimeSensor99.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1747.FieldOrEvent('enabled'), TimeSensor99.FdEnabled.EventIn);
 { ROUTE AUJinCheekPuffer.startTime TO JinCheekPuffer_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1753.FieldOrEvent('startTime'), TimeSensor98.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1751.FieldOrEvent('startTime'), TimeSensor98.FdStartTime.EventIn);
 { ROUTE AUJinCheekPuffer.stopTime TO JinCheekPuffer_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1753.FieldOrEvent('stopTime'), TimeSensor98.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1751.FieldOrEvent('stopTime'), TimeSensor98.FdStopTime.EventIn);
 { ROUTE AUJinCheekPuffer.enabled TO JinCheekPuffer_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1753.FieldOrEvent('enabled'), TimeSensor98.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1751.FieldOrEvent('enabled'), TimeSensor98.FdEnabled.EventIn);
 { ROUTE AUJinCheekRaiser.startTime TO JinCheekRaiser_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1757.FieldOrEvent('startTime'), TimeSensor97.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1755.FieldOrEvent('startTime'), TimeSensor97.FdStartTime.EventIn);
 { ROUTE AUJinCheekRaiser.stopTime TO JinCheekRaiser_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1757.FieldOrEvent('stopTime'), TimeSensor97.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1755.FieldOrEvent('stopTime'), TimeSensor97.FdStopTime.EventIn);
 { ROUTE AUJinCheekRaiser.enabled TO JinCheekRaiser_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1757.FieldOrEvent('enabled'), TimeSensor97.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1755.FieldOrEvent('enabled'), TimeSensor97.FdEnabled.EventIn);
 { ROUTE AUJinChinRaiser.startTime TO JinChinRaiser_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1761.FieldOrEvent('startTime'), TimeSensor96.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1759.FieldOrEvent('startTime'), TimeSensor96.FdStartTime.EventIn);
 { ROUTE AUJinChinRaiser.stopTime TO JinChinRaiser_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1761.FieldOrEvent('stopTime'), TimeSensor96.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1759.FieldOrEvent('stopTime'), TimeSensor96.FdStopTime.EventIn);
 { ROUTE AUJinChinRaiser.enabled TO JinChinRaiser_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1761.FieldOrEvent('enabled'), TimeSensor96.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1759.FieldOrEvent('enabled'), TimeSensor96.FdEnabled.EventIn);
+{ ROUTE AUJinDimpler.startTime TO JinDimpler_Clock.set_startTime }
+Group11.AddRoute(ProtoInstance1763.FieldOrEvent('startTime'), TimeSensor95.FdStartTime.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1384;
 begin
-{ ROUTE AUJinDimpler.startTime TO JinDimpler_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1765.FieldOrEvent('startTime'), TimeSensor95.FdStartTime.EventIn);
 { ROUTE AUJinDimpler.stopTime TO JinDimpler_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1765.FieldOrEvent('stopTime'), TimeSensor95.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1763.FieldOrEvent('stopTime'), TimeSensor95.FdStopTime.EventIn);
 { ROUTE AUJinDimpler.enabled TO JinDimpler_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1765.FieldOrEvent('enabled'), TimeSensor95.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1763.FieldOrEvent('enabled'), TimeSensor95.FdEnabled.EventIn);
 { ROUTE AUJinEyesClosed.startTime TO JinEyesClosed_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1769.FieldOrEvent('startTime'), TimeSensor94.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1767.FieldOrEvent('startTime'), TimeSensor94.FdStartTime.EventIn);
 { ROUTE AUJinEyesClosed.stopTime TO JinEyesClosed_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1769.FieldOrEvent('stopTime'), TimeSensor94.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1767.FieldOrEvent('stopTime'), TimeSensor94.FdStopTime.EventIn);
 { ROUTE AUJinEyesClosed.enabled TO JinEyesClosed_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1769.FieldOrEvent('enabled'), TimeSensor94.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1767.FieldOrEvent('enabled'), TimeSensor94.FdEnabled.EventIn);
 { ROUTE AUJinInnerBrowRaiser.startTime TO JinInnerBrowRaiser_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1773.FieldOrEvent('startTime'), TimeSensor93.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1771.FieldOrEvent('startTime'), TimeSensor93.FdStartTime.EventIn);
 { ROUTE AUJinInnerBrowRaiser.stopTime TO JinInnerBrowRaiser_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1773.FieldOrEvent('stopTime'), TimeSensor93.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1771.FieldOrEvent('stopTime'), TimeSensor93.FdStopTime.EventIn);
 { ROUTE AUJinInnerBrowRaiser.enabled TO JinInnerBrowRaiser_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1773.FieldOrEvent('enabled'), TimeSensor93.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1771.FieldOrEvent('enabled'), TimeSensor93.FdEnabled.EventIn);
 { ROUTE AUJinJawDrop.startTime TO JinJawDrop_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1777.FieldOrEvent('startTime'), TimeSensor92.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1775.FieldOrEvent('startTime'), TimeSensor92.FdStartTime.EventIn);
 { ROUTE AUJinJawDrop.stopTime TO JinJawDrop_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1777.FieldOrEvent('stopTime'), TimeSensor92.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1775.FieldOrEvent('stopTime'), TimeSensor92.FdStopTime.EventIn);
 { ROUTE AUJinJawDrop.enabled TO JinJawDrop_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1777.FieldOrEvent('enabled'), TimeSensor92.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1775.FieldOrEvent('enabled'), TimeSensor92.FdEnabled.EventIn);
 { ROUTE AUJinLidDroop.startTime TO JinLidDroop_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1781.FieldOrEvent('startTime'), TimeSensor91.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1779.FieldOrEvent('startTime'), TimeSensor91.FdStartTime.EventIn);
 { ROUTE AUJinLidDroop.stopTime TO JinLidDroop_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1781.FieldOrEvent('stopTime'), TimeSensor91.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1779.FieldOrEvent('stopTime'), TimeSensor91.FdStopTime.EventIn);
 { ROUTE AUJinLidDroop.enabled TO JinLidDroop_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1781.FieldOrEvent('enabled'), TimeSensor91.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1779.FieldOrEvent('enabled'), TimeSensor91.FdEnabled.EventIn);
 { ROUTE AUJinLidTightener.startTime TO JinLidTightener_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1785.FieldOrEvent('startTime'), TimeSensor90.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1783.FieldOrEvent('startTime'), TimeSensor90.FdStartTime.EventIn);
 { ROUTE AUJinLidTightener.stopTime TO JinLidTightener_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1785.FieldOrEvent('stopTime'), TimeSensor90.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1783.FieldOrEvent('stopTime'), TimeSensor90.FdStopTime.EventIn);
 { ROUTE AUJinLidTightener.enabled TO JinLidTightener_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1785.FieldOrEvent('enabled'), TimeSensor90.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1783.FieldOrEvent('enabled'), TimeSensor90.FdEnabled.EventIn);
 { ROUTE AUJinLipCornerDepressor.startTime TO JinLipCornerDepressor_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1789.FieldOrEvent('startTime'), TimeSensor89.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1787.FieldOrEvent('startTime'), TimeSensor89.FdStartTime.EventIn);
 { ROUTE AUJinLipCornerDepressor.stopTime TO JinLipCornerDepressor_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1789.FieldOrEvent('stopTime'), TimeSensor89.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1787.FieldOrEvent('stopTime'), TimeSensor89.FdStopTime.EventIn);
+{ ROUTE AUJinLipCornerDepressor.enabled TO JinLipCornerDepressor_Clock.set_enabled }
+Group11.AddRoute(ProtoInstance1787.FieldOrEvent('enabled'), TimeSensor89.FdEnabled.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1385;
 begin
-{ ROUTE AUJinLipCornerDepressor.enabled TO JinLipCornerDepressor_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1789.FieldOrEvent('enabled'), TimeSensor89.FdEnabled.EventIn);
 { ROUTE AUJinLipCornerPuller.startTime TO JinLipCornerPuller_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1793.FieldOrEvent('startTime'), TimeSensor88.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1791.FieldOrEvent('startTime'), TimeSensor88.FdStartTime.EventIn);
 { ROUTE AUJinLipCornerPuller.stopTime TO JinLipCornerPuller_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1793.FieldOrEvent('stopTime'), TimeSensor88.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1791.FieldOrEvent('stopTime'), TimeSensor88.FdStopTime.EventIn);
 { ROUTE AUJinLipCornerPuller.enabled TO JinLipCornerPuller_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1793.FieldOrEvent('enabled'), TimeSensor88.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1791.FieldOrEvent('enabled'), TimeSensor88.FdEnabled.EventIn);
 { ROUTE AUJinLipFunneler.startTime TO JinLipFunneler_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1797.FieldOrEvent('startTime'), TimeSensor87.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1795.FieldOrEvent('startTime'), TimeSensor87.FdStartTime.EventIn);
 { ROUTE AUJinLipFunneler.stopTime TO JinLipFunneler_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1797.FieldOrEvent('stopTime'), TimeSensor87.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1795.FieldOrEvent('stopTime'), TimeSensor87.FdStopTime.EventIn);
 { ROUTE AUJinLipFunneler.enabled TO JinLipFunneler_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1797.FieldOrEvent('enabled'), TimeSensor87.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1795.FieldOrEvent('enabled'), TimeSensor87.FdEnabled.EventIn);
 { ROUTE AUJinLipPressor.startTime TO JinLipPressor_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1801.FieldOrEvent('startTime'), TimeSensor86.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1799.FieldOrEvent('startTime'), TimeSensor86.FdStartTime.EventIn);
 { ROUTE AUJinLipPressor.stopTime TO JinLipPressor_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1801.FieldOrEvent('stopTime'), TimeSensor86.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1799.FieldOrEvent('stopTime'), TimeSensor86.FdStopTime.EventIn);
 { ROUTE AUJinLipPressor.enabled TO JinLipPressor_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1801.FieldOrEvent('enabled'), TimeSensor86.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1799.FieldOrEvent('enabled'), TimeSensor86.FdEnabled.EventIn);
 { ROUTE AUJinLipPuckerer.startTime TO JinLipPuckerer_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1805.FieldOrEvent('startTime'), TimeSensor85.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1803.FieldOrEvent('startTime'), TimeSensor85.FdStartTime.EventIn);
 { ROUTE AUJinLipPuckerer.stopTime TO JinLipPuckerer_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1805.FieldOrEvent('stopTime'), TimeSensor85.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1803.FieldOrEvent('stopTime'), TimeSensor85.FdStopTime.EventIn);
 { ROUTE AUJinLipPuckerer.enabled TO JinLipPuckerer_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1805.FieldOrEvent('enabled'), TimeSensor85.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1803.FieldOrEvent('enabled'), TimeSensor85.FdEnabled.EventIn);
 { ROUTE AUJinLipsPart.startTime TO JinLipsPart_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1809.FieldOrEvent('startTime'), TimeSensor84.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1807.FieldOrEvent('startTime'), TimeSensor84.FdStartTime.EventIn);
 { ROUTE AUJinLipsPart.stopTime TO JinLipsPart_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1809.FieldOrEvent('stopTime'), TimeSensor84.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1807.FieldOrEvent('stopTime'), TimeSensor84.FdStopTime.EventIn);
 { ROUTE AUJinLipsPart.enabled TO JinLipsPart_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1809.FieldOrEvent('enabled'), TimeSensor84.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1807.FieldOrEvent('enabled'), TimeSensor84.FdEnabled.EventIn);
 { ROUTE AUJinLipStretcher.startTime TO JinLipStretcher_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1813.FieldOrEvent('startTime'), TimeSensor83.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1811.FieldOrEvent('startTime'), TimeSensor83.FdStartTime.EventIn);
 { ROUTE AUJinLipStretcher.stopTime TO JinLipStretcher_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1813.FieldOrEvent('stopTime'), TimeSensor83.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1811.FieldOrEvent('stopTime'), TimeSensor83.FdStopTime.EventIn);
 { ROUTE AUJinLipStretcher.enabled TO JinLipStretcher_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1813.FieldOrEvent('enabled'), TimeSensor83.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1811.FieldOrEvent('enabled'), TimeSensor83.FdEnabled.EventIn);
 { ROUTE AUJinLipSuck.startTime TO JinLipSuck_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1817.FieldOrEvent('startTime'), TimeSensor82.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1815.FieldOrEvent('startTime'), TimeSensor82.FdStartTime.EventIn);
+{ ROUTE AUJinLipSuck.stopTime TO JinLipSuck_Clock.set_stopTime }
+Group11.AddRoute(ProtoInstance1815.FieldOrEvent('stopTime'), TimeSensor82.FdStopTime.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1386;
 begin
-{ ROUTE AUJinLipSuck.stopTime TO JinLipSuck_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1817.FieldOrEvent('stopTime'), TimeSensor82.FdStopTime.EventIn);
 { ROUTE AUJinLipSuck.enabled TO JinLipSuck_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1817.FieldOrEvent('enabled'), TimeSensor82.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1815.FieldOrEvent('enabled'), TimeSensor82.FdEnabled.EventIn);
 { ROUTE AUJinLipTightener.startTime TO JinLipTightener_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1821.FieldOrEvent('startTime'), TimeSensor81.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1819.FieldOrEvent('startTime'), TimeSensor81.FdStartTime.EventIn);
 { ROUTE AUJinLipTightener.stopTime TO JinLipTightener_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1821.FieldOrEvent('stopTime'), TimeSensor81.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1819.FieldOrEvent('stopTime'), TimeSensor81.FdStopTime.EventIn);
 { ROUTE AUJinLipTightener.enabled TO JinLipTightener_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1821.FieldOrEvent('enabled'), TimeSensor81.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1819.FieldOrEvent('enabled'), TimeSensor81.FdEnabled.EventIn);
 { ROUTE AUJinLowerLipDepressor.startTime TO JinLowerLipDepressor_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1825.FieldOrEvent('startTime'), TimeSensor80.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1823.FieldOrEvent('startTime'), TimeSensor80.FdStartTime.EventIn);
 { ROUTE AUJinLowerLipDepressor.stopTime TO JinLowerLipDepressor_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1825.FieldOrEvent('stopTime'), TimeSensor80.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1823.FieldOrEvent('stopTime'), TimeSensor80.FdStopTime.EventIn);
 { ROUTE AUJinLowerLipDepressor.enabled TO JinLowerLipDepressor_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1825.FieldOrEvent('enabled'), TimeSensor80.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1823.FieldOrEvent('enabled'), TimeSensor80.FdEnabled.EventIn);
 { ROUTE AUJinMouthStretch.startTime TO JinMouthStretch_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1829.FieldOrEvent('startTime'), TimeSensor79.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1827.FieldOrEvent('startTime'), TimeSensor79.FdStartTime.EventIn);
 { ROUTE AUJinMouthStretch.stopTime TO JinMouthStretch_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1829.FieldOrEvent('stopTime'), TimeSensor79.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1827.FieldOrEvent('stopTime'), TimeSensor79.FdStopTime.EventIn);
 { ROUTE AUJinMouthStretch.enabled TO JinMouthStretch_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1829.FieldOrEvent('enabled'), TimeSensor79.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1827.FieldOrEvent('enabled'), TimeSensor79.FdEnabled.EventIn);
 { ROUTE AUJinNasolabialDeepener.startTime TO JinNasolabialDeepener_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1833.FieldOrEvent('startTime'), TimeSensor78.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1831.FieldOrEvent('startTime'), TimeSensor78.FdStartTime.EventIn);
 { ROUTE AUJinNasolabialDeepener.stopTime TO JinNasolabialDeepener_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1833.FieldOrEvent('stopTime'), TimeSensor78.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1831.FieldOrEvent('stopTime'), TimeSensor78.FdStopTime.EventIn);
 { ROUTE AUJinNasolabialDeepener.enabled TO JinNasolabialDeepener_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1833.FieldOrEvent('enabled'), TimeSensor78.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1831.FieldOrEvent('enabled'), TimeSensor78.FdEnabled.EventIn);
 { ROUTE AUJinNoseWrinkler.startTime TO JinNoseWrinkler_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1837.FieldOrEvent('startTime'), TimeSensor77.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1835.FieldOrEvent('startTime'), TimeSensor77.FdStartTime.EventIn);
 { ROUTE AUJinNoseWrinkler.stopTime TO JinNoseWrinkler_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1837.FieldOrEvent('stopTime'), TimeSensor77.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1835.FieldOrEvent('stopTime'), TimeSensor77.FdStopTime.EventIn);
 { ROUTE AUJinNoseWrinkler.enabled TO JinNoseWrinkler_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1837.FieldOrEvent('enabled'), TimeSensor77.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1835.FieldOrEvent('enabled'), TimeSensor77.FdEnabled.EventIn);
 { ROUTE AUJinOuterBrowRaiser.startTime TO JinOuterBrowRaiser_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1841.FieldOrEvent('startTime'), TimeSensor76.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1839.FieldOrEvent('startTime'), TimeSensor76.FdStartTime.EventIn);
 { ROUTE AUJinOuterBrowRaiser.stopTime TO JinOuterBrowRaiser_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1841.FieldOrEvent('stopTime'), TimeSensor76.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1839.FieldOrEvent('stopTime'), TimeSensor76.FdStopTime.EventIn);
 { ROUTE AUJinOuterBrowRaiser.enabled TO JinOuterBrowRaiser_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1841.FieldOrEvent('enabled'), TimeSensor76.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1839.FieldOrEvent('enabled'), TimeSensor76.FdEnabled.EventIn);
+{ ROUTE AUJinSlit.startTime TO JinSlit_Clock.set_startTime }
+Group11.AddRoute(ProtoInstance1843.FieldOrEvent('startTime'), TimeSensor75.FdStartTime.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1387;
 begin
-{ ROUTE AUJinSlit.startTime TO JinSlit_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1845.FieldOrEvent('startTime'), TimeSensor75.FdStartTime.EventIn);
 { ROUTE AUJinSlit.stopTime TO JinSlit_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1845.FieldOrEvent('stopTime'), TimeSensor75.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1843.FieldOrEvent('stopTime'), TimeSensor75.FdStopTime.EventIn);
 { ROUTE AUJinSlit.enabled TO JinSlit_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1845.FieldOrEvent('enabled'), TimeSensor75.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1843.FieldOrEvent('enabled'), TimeSensor75.FdEnabled.EventIn);
 { ROUTE AUJinSquint.startTime TO JinSquint_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1849.FieldOrEvent('startTime'), TimeSensor74.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1847.FieldOrEvent('startTime'), TimeSensor74.FdStartTime.EventIn);
 { ROUTE AUJinSquint.stopTime TO JinSquint_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1849.FieldOrEvent('stopTime'), TimeSensor74.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1847.FieldOrEvent('stopTime'), TimeSensor74.FdStopTime.EventIn);
 { ROUTE AUJinSquint.enabled TO JinSquint_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1849.FieldOrEvent('enabled'), TimeSensor74.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1847.FieldOrEvent('enabled'), TimeSensor74.FdEnabled.EventIn);
 { ROUTE AUJinUpperLidRaiser.startTime TO JinUpperLidRaiser_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1853.FieldOrEvent('startTime'), TimeSensor73.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1851.FieldOrEvent('startTime'), TimeSensor73.FdStartTime.EventIn);
 { ROUTE AUJinUpperLidRaiser.stopTime TO JinUpperLidRaiser_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1853.FieldOrEvent('stopTime'), TimeSensor73.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1851.FieldOrEvent('stopTime'), TimeSensor73.FdStopTime.EventIn);
 { ROUTE AUJinUpperLidRaiser.enabled TO JinUpperLidRaiser_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1853.FieldOrEvent('enabled'), TimeSensor73.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1851.FieldOrEvent('enabled'), TimeSensor73.FdEnabled.EventIn);
 { ROUTE AUJinUpperLipRaiser.startTime TO JinUpperLipRaiser_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1857.FieldOrEvent('startTime'), TimeSensor72.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1855.FieldOrEvent('startTime'), TimeSensor72.FdStartTime.EventIn);
 { ROUTE AUJinUpperLipRaiser.stopTime TO JinUpperLipRaiser_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1857.FieldOrEvent('stopTime'), TimeSensor72.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1855.FieldOrEvent('stopTime'), TimeSensor72.FdStopTime.EventIn);
 { ROUTE AUJinUpperLipRaiser.enabled TO JinUpperLipRaiser_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1857.FieldOrEvent('enabled'), TimeSensor72.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1855.FieldOrEvent('enabled'), TimeSensor72.FdEnabled.EventIn);
 { ROUTE AUJinWink.startTime TO JinWink_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1861.FieldOrEvent('startTime'), TimeSensor71.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1859.FieldOrEvent('startTime'), TimeSensor71.FdStartTime.EventIn);
 { ROUTE AUJinWink.stopTime TO JinWink_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1861.FieldOrEvent('stopTime'), TimeSensor71.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1859.FieldOrEvent('stopTime'), TimeSensor71.FdStopTime.EventIn);
 { ROUTE AUJinWink.enabled TO JinWink_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1861.FieldOrEvent('enabled'), TimeSensor71.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1859.FieldOrEvent('enabled'), TimeSensor71.FdEnabled.EventIn);
 { ROUTE HappinessJoy_Clock.fraction_changed TO AnimationAdapter_JinCheekRaiser.set_fraction }
 Group11.AddRoute(TimeSensor70.AnyEvent('fraction_changed', True), ScalarInterpolator104.EventSet_fraction);
 { ROUTE HappinessJoy_Clock.fraction_changed TO AnimationAdapter_JinLipCornerPuller.set_fraction }
 Group11.AddRoute(TimeSensor70.AnyEvent('fraction_changed', True), ScalarInterpolator113.EventSet_fraction);
 { ROUTE HappinessJoy.startTime TO HappinessJoy_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1865.FieldOrEvent('startTime'), TimeSensor70.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1863.FieldOrEvent('startTime'), TimeSensor70.FdStartTime.EventIn);
 { ROUTE HappinessJoy.stopTime TO HappinessJoy_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1865.FieldOrEvent('stopTime'), TimeSensor70.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1863.FieldOrEvent('stopTime'), TimeSensor70.FdStopTime.EventIn);
 { ROUTE HappinessJoy.enabled TO HappinessJoy_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1865.FieldOrEvent('enabled'), TimeSensor70.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1863.FieldOrEvent('enabled'), TimeSensor70.FdEnabled.EventIn);
+{ ROUTE Sadness_Clock.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
+Group11.AddRoute(TimeSensor69.AnyEvent('fraction_changed', True), ScalarInterpolator108.EventSet_fraction);
 end;
 
 procedure InitBackToCoordinatePart1388;
 begin
-{ ROUTE Sadness_Clock.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
-Group11.AddRoute(TimeSensor69.AnyEvent('fraction_changed', True), ScalarInterpolator108.EventSet_fraction);
 { ROUTE Sadness_Clock.fraction_changed TO AnimationAdapter_JinBrowLowerer.set_fraction }
 Group11.AddRoute(TimeSensor69.AnyEvent('fraction_changed', True), ScalarInterpolator102.EventSet_fraction);
 { ROUTE Sadness_Clock.fraction_changed TO AnimationAdapter_JinLipCornerDepressor.set_fraction }
 Group11.AddRoute(TimeSensor69.AnyEvent('fraction_changed', True), ScalarInterpolator112.EventSet_fraction);
 { ROUTE Sadness.startTime TO Sadness_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1869.FieldOrEvent('startTime'), TimeSensor69.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1867.FieldOrEvent('startTime'), TimeSensor69.FdStartTime.EventIn);
 { ROUTE Sadness.stopTime TO Sadness_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1869.FieldOrEvent('stopTime'), TimeSensor69.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1867.FieldOrEvent('stopTime'), TimeSensor69.FdStopTime.EventIn);
 { ROUTE Sadness.enabled TO Sadness_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1869.FieldOrEvent('enabled'), TimeSensor69.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1867.FieldOrEvent('enabled'), TimeSensor69.FdEnabled.EventIn);
 { ROUTE Surprise_Clock.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
 Group11.AddRoute(TimeSensor68.AnyEvent('fraction_changed', True), ScalarInterpolator108.EventSet_fraction);
 { ROUTE Surprise_Clock.fraction_changed TO AnimationAdapter_JinOuterBrowRaiser.set_fraction }
@@ -62901,11 +62899,11 @@ Group11.AddRoute(TimeSensor68.AnyEvent('fraction_changed', True), ScalarInterpol
 { ROUTE Surprise_Clock.fraction_changed TO AnimationAdapter_JinJawDrop.set_fraction }
 Group11.AddRoute(TimeSensor68.AnyEvent('fraction_changed', True), ScalarInterpolator109.EventSet_fraction);
 { ROUTE Surprise.startTime TO Surprise_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1873.FieldOrEvent('startTime'), TimeSensor68.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1871.FieldOrEvent('startTime'), TimeSensor68.FdStartTime.EventIn);
 { ROUTE Surprise.stopTime TO Surprise_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1873.FieldOrEvent('stopTime'), TimeSensor68.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1871.FieldOrEvent('stopTime'), TimeSensor68.FdStopTime.EventIn);
 { ROUTE Surprise.enabled TO Surprise_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1873.FieldOrEvent('enabled'), TimeSensor68.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1871.FieldOrEvent('enabled'), TimeSensor68.FdEnabled.EventIn);
 { ROUTE Fear_Clock.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
 Group11.AddRoute(TimeSensor67.AnyEvent('fraction_changed', True), ScalarInterpolator108.EventSet_fraction);
 { ROUTE Fear_Clock.fraction_changed TO AnimationAdapter_JinOuterBrowRaiser.set_fraction }
@@ -62920,16 +62918,16 @@ Group11.AddRoute(TimeSensor67.AnyEvent('fraction_changed', True), ScalarInterpol
 Group11.AddRoute(TimeSensor67.AnyEvent('fraction_changed', True), ScalarInterpolator118.EventSet_fraction);
 { ROUTE Fear_Clock.fraction_changed TO AnimationAdapter_JinJawDrop.set_fraction }
 Group11.AddRoute(TimeSensor67.AnyEvent('fraction_changed', True), ScalarInterpolator109.EventSet_fraction);
+{ ROUTE Fear.startTime TO Fear_Clock.set_startTime }
+Group11.AddRoute(ProtoInstance1875.FieldOrEvent('startTime'), TimeSensor67.FdStartTime.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1389;
 begin
-{ ROUTE Fear.startTime TO Fear_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1877.FieldOrEvent('startTime'), TimeSensor67.FdStartTime.EventIn);
 { ROUTE Fear.stopTime TO Fear_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1877.FieldOrEvent('stopTime'), TimeSensor67.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1875.FieldOrEvent('stopTime'), TimeSensor67.FdStopTime.EventIn);
 { ROUTE Fear.enabled TO Fear_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1877.FieldOrEvent('enabled'), TimeSensor67.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1875.FieldOrEvent('enabled'), TimeSensor67.FdEnabled.EventIn);
 { ROUTE Anger_Clock.fraction_changed TO AnimationAdapter_JinBrowLowerer.set_fraction }
 Group11.AddRoute(TimeSensor66.AnyEvent('fraction_changed', True), ScalarInterpolator102.EventSet_fraction);
 { ROUTE Anger_Clock.fraction_changed TO AnimationAdapter_JinUpperLidRaiser.set_fraction }
@@ -62939,11 +62937,11 @@ Group11.AddRoute(TimeSensor66.AnyEvent('fraction_changed', True), ScalarInterpol
 { ROUTE Anger_Clock.fraction_changed TO AnimationAdapter_JinLipTightener.set_fraction }
 Group11.AddRoute(TimeSensor66.AnyEvent('fraction_changed', True), ScalarInterpolator120.EventSet_fraction);
 { ROUTE Anger.startTime TO Anger_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1881.FieldOrEvent('startTime'), TimeSensor66.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1879.FieldOrEvent('startTime'), TimeSensor66.FdStartTime.EventIn);
 { ROUTE Anger.stopTime TO Anger_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1881.FieldOrEvent('stopTime'), TimeSensor66.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1879.FieldOrEvent('stopTime'), TimeSensor66.FdStopTime.EventIn);
 { ROUTE Anger.enabled TO Anger_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1881.FieldOrEvent('enabled'), TimeSensor66.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1879.FieldOrEvent('enabled'), TimeSensor66.FdEnabled.EventIn);
 { ROUTE Disgust_Clock.fraction_changed TO AnimationAdapter_JinNoseWrinkler.set_fraction }
 Group11.AddRoute(TimeSensor65.AnyEvent('fraction_changed', True), ScalarInterpolator124.EventSet_fraction);
 { ROUTE Disgust_Clock.fraction_changed TO AnimationAdapter_JinLipCornerDepressor.set_fraction }
@@ -62951,31 +62949,31 @@ Group11.AddRoute(TimeSensor65.AnyEvent('fraction_changed', True), ScalarInterpol
 { ROUTE Disgust_Clock.fraction_changed TO AnimationAdapter_JinLowerLipDepressor.set_fraction }
 Group11.AddRoute(TimeSensor65.AnyEvent('fraction_changed', True), ScalarInterpolator121.EventSet_fraction);
 { ROUTE Disgust.startTime TO Disgust_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1885.FieldOrEvent('startTime'), TimeSensor65.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1883.FieldOrEvent('startTime'), TimeSensor65.FdStartTime.EventIn);
 { ROUTE Disgust.stopTime TO Disgust_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1885.FieldOrEvent('stopTime'), TimeSensor65.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1883.FieldOrEvent('stopTime'), TimeSensor65.FdStopTime.EventIn);
 { ROUTE Disgust.enabled TO Disgust_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1885.FieldOrEvent('enabled'), TimeSensor65.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1883.FieldOrEvent('enabled'), TimeSensor65.FdEnabled.EventIn);
 { ROUTE Contempt_Clock.fraction_changed TO AnimationAdapter_JinLipCornerPuller.set_fraction }
 Group11.AddRoute(TimeSensor64.AnyEvent('fraction_changed', True), ScalarInterpolator113.EventSet_fraction);
 { ROUTE Contempt_Clock.fraction_changed TO AnimationAdapter_JinDimpler.set_fraction }
 Group11.AddRoute(TimeSensor64.AnyEvent('fraction_changed', True), ScalarInterpolator106.EventSet_fraction);
 { ROUTE Contempt.startTime TO Contempt_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1889.FieldOrEvent('startTime'), TimeSensor64.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1887.FieldOrEvent('startTime'), TimeSensor64.FdStartTime.EventIn);
 { ROUTE Contempt.stopTime TO Contempt_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1889.FieldOrEvent('stopTime'), TimeSensor64.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1887.FieldOrEvent('stopTime'), TimeSensor64.FdStopTime.EventIn);
+{ ROUTE Contempt.enabled TO Contempt_Clock.set_enabled }
+Group11.AddRoute(ProtoInstance1887.FieldOrEvent('enabled'), TimeSensor64.FdEnabled.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1390;
 begin
-{ ROUTE Contempt.enabled TO Contempt_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1889.FieldOrEvent('enabled'), TimeSensor64.FdEnabled.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinCheekRaiser.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator104.EventSet_fraction);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipCornerPuller.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator113.EventSet_fraction);
 { ROUTE Reset.enabled TO HappinessJoy.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1865.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1863.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO HappinessJoy_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor70.FdStopTime.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
@@ -62985,7 +62983,7 @@ Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpol
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipCornerDepressor.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator112.EventSet_fraction);
 { ROUTE Reset.enabled TO Sadness.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1869.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1867.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO Sadness_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor69.FdStopTime.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinOuterBrowRaiser.set_fraction }
@@ -62995,7 +62993,7 @@ Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpol
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinJawDrop.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator109.EventSet_fraction);
 { ROUTE Reset.enabled TO Surprise.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1873.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1871.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO Surprise_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor68.FdStopTime.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLidTightener.set_fraction }
@@ -63003,17 +63001,17 @@ Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpol
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipStretcher.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator118.EventSet_fraction);
 { ROUTE Reset.enabled TO Fear.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1877.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1875.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO Fear_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor67.FdStopTime.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipTightener.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator120.EventSet_fraction);
+{ ROUTE Reset.enabled TO Anger.untoggle }
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1879.FieldOrEvent('untoggle'));
 end;
 
 procedure InitBackToCoordinatePart1391;
 begin
-{ ROUTE Reset.enabled TO Anger.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1881.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO Anger_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor66.FdStopTime.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinNoseWrinkler.set_fraction }
@@ -63021,189 +63019,189 @@ Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpol
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLowerLipDepressor.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator121.EventSet_fraction);
 { ROUTE Reset.enabled TO Disgust.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1885.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1883.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO Disgust_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor65.FdStopTime.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinDimpler.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator106.EventSet_fraction);
 { ROUTE Reset.enabled TO Contempt.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1889.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1887.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO Contempt_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor64.FdStopTime.EventIn);
 { ROUTE Reset.startTime TO Reset_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('startTime'), TimeSensor63.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('startTime'), TimeSensor63.FdStartTime.EventIn);
 { ROUTE Reset.stopTime TO Reset_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('stopTime'), TimeSensor63.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('stopTime'), TimeSensor63.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO Reset_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), TimeSensor63.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), TimeSensor63.FdEnabled.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinBlink.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator101.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinBlink_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor100.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinBlink.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1745.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1743.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinBrowLowerer_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor99.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinBrowLowerer.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1749.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1747.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinCheekPuffer.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator103.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinCheekPuffer_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor98.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinCheekPuffer.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1753.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1751.FieldOrEvent('untoggle'));
+{ ROUTE Reset_Clock.startTime_changed TO JinCheekRaiser_Clock.set_stopTime }
+Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor97.FdStopTime.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1392;
 begin
-{ ROUTE Reset_Clock.startTime_changed TO JinCheekRaiser_Clock.set_stopTime }
-Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor97.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinCheekRaiser.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1757.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1755.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinChinRaiser.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator105.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinChinRaiser_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor96.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinChinRaiser.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1761.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1759.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinDimpler_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor95.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinDimpler.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1765.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1763.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinEyesClosed.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator107.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinEyesClosed_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor94.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinEyesClosed.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1769.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1767.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinInnerBrowRaiser_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor93.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinInnerBrowRaiser.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1773.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1771.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinJawDrop_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor92.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinJawDrop.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1777.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1775.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLidDroop.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator110.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinLidDroop_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor91.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLidDroop.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1781.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1779.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinLidTightener_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor90.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLidTightener.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1785.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1783.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinLipCornerDepressor_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor89.FdStopTime.EventIn);
+{ ROUTE Reset.enabled TO AUJinLipCornerDepressor.untoggle }
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1787.FieldOrEvent('untoggle'));
 end;
 
 procedure InitBackToCoordinatePart1393;
 begin
-{ ROUTE Reset.enabled TO AUJinLipCornerDepressor.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1789.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinLipCornerPuller_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor88.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipCornerPuller.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1793.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1791.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipFunneler.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator114.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinLipFunneler_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor87.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipFunneler.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1797.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1795.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipPressor.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator115.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinLipPressor_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor86.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipPressor.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1801.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1799.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipPuckerer.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator116.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinLipPuckerer_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor85.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipPuckerer.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1805.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1803.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipsPart.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator117.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinLipsPart_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor84.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipsPart.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1809.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1807.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinLipStretcher_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor83.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipStretcher.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1813.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1811.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipSuck.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator119.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinLipSuck_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor82.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipSuck.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1817.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1815.FieldOrEvent('untoggle'));
+{ ROUTE Reset_Clock.startTime_changed TO JinLipTightener_Clock.set_stopTime }
+Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor81.FdStopTime.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1394;
 begin
-{ ROUTE Reset_Clock.startTime_changed TO JinLipTightener_Clock.set_stopTime }
-Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor81.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipTightener.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1821.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1819.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinLowerLipDepressor_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor80.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLowerLipDepressor.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1825.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1823.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinMouthStretch.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator122.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinMouthStretch_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor79.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinMouthStretch.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1829.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1827.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinNasolabialDeepener.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator123.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinNasolabialDeepener_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor78.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinNasolabialDeepener.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1833.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1831.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinNoseWrinkler_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor77.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinNoseWrinkler.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1837.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1835.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinOuterBrowRaiser_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor76.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinOuterBrowRaiser.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1841.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1839.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinSlit.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator126.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinSlit_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor75.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinSlit.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1845.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1843.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinSquint.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator127.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinSquint_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor74.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinSquint.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1849.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1847.FieldOrEvent('untoggle'));
+{ ROUTE Reset_Clock.startTime_changed TO JinUpperLidRaiser_Clock.set_stopTime }
+Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor73.FdStopTime.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1395;
 begin
-{ ROUTE Reset_Clock.startTime_changed TO JinUpperLidRaiser_Clock.set_stopTime }
-Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor73.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinUpperLidRaiser.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1853.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1851.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinUpperLipRaiser.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator129.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinUpperLipRaiser_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor72.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinUpperLipRaiser.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1857.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1855.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinWink.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator130.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinWink_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor71.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinWink.untoggle }
-Group11.AddRoute(ProtoInstance1893.FieldOrEvent('enabled'), ProtoInstance1861.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance1891.FieldOrEvent('enabled'), ProtoInstance1859.FieldOrEvent('untoggle'));
 { ROUTE Lower_teeth_MorphInterpolator_JinBlink.value_changed TO Lower_teeth_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator149.AnyEvent('value_changed', True), Coordinate148.FdPoint.EventIn);
 { ROUTE Lower_teeth_MorphInterpolator_JinBrowLowerer.value_changed TO Lower_teeth_COORD.set_point }
@@ -63228,12 +63226,12 @@ Group11.AddRoute(CoordinateInterpolator158.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator159.AnyEvent('value_changed', True), Coordinate148.FdPoint.EventIn);
 { ROUTE Lower_teeth_MorphInterpolator_JinLipCornerDepressor.value_changed TO Lower_teeth_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator160.AnyEvent('value_changed', True), Coordinate148.FdPoint.EventIn);
+{ ROUTE Lower_teeth_MorphInterpolator_JinLipCornerPuller.value_changed TO Lower_teeth_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator161.AnyEvent('value_changed', True), Coordinate148.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1396;
 begin
-{ ROUTE Lower_teeth_MorphInterpolator_JinLipCornerPuller.value_changed TO Lower_teeth_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator161.AnyEvent('value_changed', True), Coordinate148.FdPoint.EventIn);
 { ROUTE Lower_teeth_MorphInterpolator_JinLipFunneler.value_changed TO Lower_teeth_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator162.AnyEvent('value_changed', True), Coordinate148.FdPoint.EventIn);
 { ROUTE Lower_teeth_MorphInterpolator_JinLipPressor.value_changed TO Lower_teeth_COORD.set_point }
@@ -63272,12 +63270,12 @@ Group11.AddRoute(CoordinateInterpolator178.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator195.AnyEvent('value_changed', True), Coordinate194.FdPoint.EventIn);
 { ROUTE Center_lower_vermillion_lip_MorphInterpolator_JinBrowLowerer.value_changed TO Center_lower_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator196.AnyEvent('value_changed', True), Coordinate194.FdPoint.EventIn);
+{ ROUTE Center_lower_vermillion_lip_MorphInterpolator_JinCheekPuffer.value_changed TO Center_lower_vermillion_lip_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator197.AnyEvent('value_changed', True), Coordinate194.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1397;
 begin
-{ ROUTE Center_lower_vermillion_lip_MorphInterpolator_JinCheekPuffer.value_changed TO Center_lower_vermillion_lip_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator197.AnyEvent('value_changed', True), Coordinate194.FdPoint.EventIn);
 { ROUTE Center_lower_vermillion_lip_MorphInterpolator_JinCheekRaiser.value_changed TO Center_lower_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator198.AnyEvent('value_changed', True), Coordinate194.FdPoint.EventIn);
 { ROUTE Center_lower_vermillion_lip_MorphInterpolator_JinChinRaiser.value_changed TO Center_lower_vermillion_lip_COORD.set_point }
@@ -63316,12 +63314,12 @@ Group11.AddRoute(CoordinateInterpolator214.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator215.AnyEvent('value_changed', True), Coordinate194.FdPoint.EventIn);
 { ROUTE Center_lower_vermillion_lip_MorphInterpolator_JinMouthStretch.value_changed TO Center_lower_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator216.AnyEvent('value_changed', True), Coordinate194.FdPoint.EventIn);
+{ ROUTE Center_lower_vermillion_lip_MorphInterpolator_JinNasolabialDeepener.value_changed TO Center_lower_vermillion_lip_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator217.AnyEvent('value_changed', True), Coordinate194.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1398;
 begin
-{ ROUTE Center_lower_vermillion_lip_MorphInterpolator_JinNasolabialDeepener.value_changed TO Center_lower_vermillion_lip_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator217.AnyEvent('value_changed', True), Coordinate194.FdPoint.EventIn);
 { ROUTE Center_lower_vermillion_lip_MorphInterpolator_JinNoseWrinkler.value_changed TO Center_lower_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator218.AnyEvent('value_changed', True), Coordinate194.FdPoint.EventIn);
 { ROUTE Center_lower_vermillion_lip_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Center_lower_vermillion_lip_COORD.set_point }
@@ -63360,12 +63358,12 @@ Group11.AddRoute(CoordinateInterpolator241.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator242.AnyEvent('value_changed', True), Coordinate231.FdPoint.EventIn);
 { ROUTE Chin_MorphInterpolator_JinLipCornerDepressor.value_changed TO Chin_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator243.AnyEvent('value_changed', True), Coordinate231.FdPoint.EventIn);
+{ ROUTE Chin_MorphInterpolator_JinLipCornerPuller.value_changed TO Chin_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator244.AnyEvent('value_changed', True), Coordinate231.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1399;
 begin
-{ ROUTE Chin_MorphInterpolator_JinLipCornerPuller.value_changed TO Chin_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator244.AnyEvent('value_changed', True), Coordinate231.FdPoint.EventIn);
 { ROUTE Chin_MorphInterpolator_JinLipFunneler.value_changed TO Chin_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator245.AnyEvent('value_changed', True), Coordinate231.FdPoint.EventIn);
 { ROUTE Chin_MorphInterpolator_JinLipPressor.value_changed TO Chin_COORD.set_point }
@@ -63404,12 +63402,12 @@ Group11.AddRoute(CoordinateInterpolator261.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator269.AnyEvent('value_changed', True), Coordinate268.FdPoint.EventIn);
 { ROUTE Glabella_MorphInterpolator_JinBrowLowerer.value_changed TO Glabella_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator270.AnyEvent('value_changed', True), Coordinate268.FdPoint.EventIn);
+{ ROUTE Glabella_MorphInterpolator_JinCheekPuffer.value_changed TO Glabella_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator271.AnyEvent('value_changed', True), Coordinate268.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1400;
 begin
-{ ROUTE Glabella_MorphInterpolator_JinCheekPuffer.value_changed TO Glabella_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator271.AnyEvent('value_changed', True), Coordinate268.FdPoint.EventIn);
 { ROUTE Glabella_MorphInterpolator_JinCheekRaiser.value_changed TO Glabella_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator272.AnyEvent('value_changed', True), Coordinate268.FdPoint.EventIn);
 { ROUTE Glabella_MorphInterpolator_JinChinRaiser.value_changed TO Glabella_COORD.set_point }
@@ -63448,12 +63446,12 @@ Group11.AddRoute(CoordinateInterpolator288.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator289.AnyEvent('value_changed', True), Coordinate268.FdPoint.EventIn);
 { ROUTE Glabella_MorphInterpolator_JinMouthStretch.value_changed TO Glabella_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator290.AnyEvent('value_changed', True), Coordinate268.FdPoint.EventIn);
+{ ROUTE Glabella_MorphInterpolator_JinNasolabialDeepener.value_changed TO Glabella_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator291.AnyEvent('value_changed', True), Coordinate268.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1401;
 begin
-{ ROUTE Glabella_MorphInterpolator_JinNasolabialDeepener.value_changed TO Glabella_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator291.AnyEvent('value_changed', True), Coordinate268.FdPoint.EventIn);
 { ROUTE Glabella_MorphInterpolator_JinNoseWrinkler.value_changed TO Glabella_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator292.AnyEvent('value_changed', True), Coordinate268.FdPoint.EventIn);
 { ROUTE Glabella_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Glabella_COORD.set_point }
@@ -63492,12 +63490,12 @@ Group11.AddRoute(CoordinateInterpolator315.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator316.AnyEvent('value_changed', True), Coordinate305.FdPoint.EventIn);
 { ROUTE Left_bulbar_conjunctiva_MorphInterpolator_JinLipCornerDepressor.value_changed TO Left_bulbar_conjunctiva_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator317.AnyEvent('value_changed', True), Coordinate305.FdPoint.EventIn);
+{ ROUTE Left_bulbar_conjunctiva_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_bulbar_conjunctiva_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator318.AnyEvent('value_changed', True), Coordinate305.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1402;
 begin
-{ ROUTE Left_bulbar_conjunctiva_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_bulbar_conjunctiva_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator318.AnyEvent('value_changed', True), Coordinate305.FdPoint.EventIn);
 { ROUTE Left_bulbar_conjunctiva_MorphInterpolator_JinLipFunneler.value_changed TO Left_bulbar_conjunctiva_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator319.AnyEvent('value_changed', True), Coordinate305.FdPoint.EventIn);
 { ROUTE Left_bulbar_conjunctiva_MorphInterpolator_JinLipPressor.value_changed TO Left_bulbar_conjunctiva_COORD.set_point }
@@ -63536,12 +63534,12 @@ Group11.AddRoute(CoordinateInterpolator335.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator343.AnyEvent('value_changed', True), Coordinate342.FdPoint.EventIn);
 { ROUTE Left_cheek_MorphInterpolator_JinBrowLowerer.value_changed TO Left_cheek_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator344.AnyEvent('value_changed', True), Coordinate342.FdPoint.EventIn);
+{ ROUTE Left_cheek_MorphInterpolator_JinCheekPuffer.value_changed TO Left_cheek_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator345.AnyEvent('value_changed', True), Coordinate342.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1403;
 begin
-{ ROUTE Left_cheek_MorphInterpolator_JinCheekPuffer.value_changed TO Left_cheek_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator345.AnyEvent('value_changed', True), Coordinate342.FdPoint.EventIn);
 { ROUTE Left_cheek_MorphInterpolator_JinCheekRaiser.value_changed TO Left_cheek_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator346.AnyEvent('value_changed', True), Coordinate342.FdPoint.EventIn);
 { ROUTE Left_cheek_MorphInterpolator_JinChinRaiser.value_changed TO Left_cheek_COORD.set_point }
@@ -63580,12 +63578,12 @@ Group11.AddRoute(CoordinateInterpolator362.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator363.AnyEvent('value_changed', True), Coordinate342.FdPoint.EventIn);
 { ROUTE Left_cheek_MorphInterpolator_JinMouthStretch.value_changed TO Left_cheek_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator364.AnyEvent('value_changed', True), Coordinate342.FdPoint.EventIn);
+{ ROUTE Left_cheek_MorphInterpolator_JinNasolabialDeepener.value_changed TO Left_cheek_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator365.AnyEvent('value_changed', True), Coordinate342.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1404;
 begin
-{ ROUTE Left_cheek_MorphInterpolator_JinNasolabialDeepener.value_changed TO Left_cheek_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator365.AnyEvent('value_changed', True), Coordinate342.FdPoint.EventIn);
 { ROUTE Left_cheek_MorphInterpolator_JinNoseWrinkler.value_changed TO Left_cheek_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator366.AnyEvent('value_changed', True), Coordinate342.FdPoint.EventIn);
 { ROUTE Left_cheek_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Left_cheek_COORD.set_point }
@@ -63624,12 +63622,12 @@ Group11.AddRoute(CoordinateInterpolator389.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator390.AnyEvent('value_changed', True), Coordinate379.FdPoint.EventIn);
 { ROUTE Left_dorsum_MorphInterpolator_JinLipCornerDepressor.value_changed TO Left_dorsum_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator391.AnyEvent('value_changed', True), Coordinate379.FdPoint.EventIn);
+{ ROUTE Left_dorsum_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_dorsum_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator392.AnyEvent('value_changed', True), Coordinate379.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1405;
 begin
-{ ROUTE Left_dorsum_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_dorsum_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator392.AnyEvent('value_changed', True), Coordinate379.FdPoint.EventIn);
 { ROUTE Left_dorsum_MorphInterpolator_JinLipFunneler.value_changed TO Left_dorsum_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator393.AnyEvent('value_changed', True), Coordinate379.FdPoint.EventIn);
 { ROUTE Left_dorsum_MorphInterpolator_JinLipPressor.value_changed TO Left_dorsum_COORD.set_point }
@@ -63668,12 +63666,12 @@ Group11.AddRoute(CoordinateInterpolator409.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator417.AnyEvent('value_changed', True), Coordinate416.FdPoint.EventIn);
 { ROUTE Left_ear_MorphInterpolator_JinBrowLowerer.value_changed TO Left_ear_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator418.AnyEvent('value_changed', True), Coordinate416.FdPoint.EventIn);
+{ ROUTE Left_ear_MorphInterpolator_JinCheekPuffer.value_changed TO Left_ear_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator419.AnyEvent('value_changed', True), Coordinate416.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1406;
 begin
-{ ROUTE Left_ear_MorphInterpolator_JinCheekPuffer.value_changed TO Left_ear_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator419.AnyEvent('value_changed', True), Coordinate416.FdPoint.EventIn);
 { ROUTE Left_ear_MorphInterpolator_JinCheekRaiser.value_changed TO Left_ear_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator420.AnyEvent('value_changed', True), Coordinate416.FdPoint.EventIn);
 { ROUTE Left_ear_MorphInterpolator_JinChinRaiser.value_changed TO Left_ear_COORD.set_point }
@@ -63712,12 +63710,12 @@ Group11.AddRoute(CoordinateInterpolator436.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator437.AnyEvent('value_changed', True), Coordinate416.FdPoint.EventIn);
 { ROUTE Left_ear_MorphInterpolator_JinMouthStretch.value_changed TO Left_ear_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator438.AnyEvent('value_changed', True), Coordinate416.FdPoint.EventIn);
+{ ROUTE Left_ear_MorphInterpolator_JinNasolabialDeepener.value_changed TO Left_ear_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator439.AnyEvent('value_changed', True), Coordinate416.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1407;
 begin
-{ ROUTE Left_ear_MorphInterpolator_JinNasolabialDeepener.value_changed TO Left_ear_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator439.AnyEvent('value_changed', True), Coordinate416.FdPoint.EventIn);
 { ROUTE Left_ear_MorphInterpolator_JinNoseWrinkler.value_changed TO Left_ear_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator440.AnyEvent('value_changed', True), Coordinate416.FdPoint.EventIn);
 { ROUTE Left_ear_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Left_ear_COORD.set_point }
@@ -63756,12 +63754,12 @@ Group11.AddRoute(CoordinateInterpolator463.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator464.AnyEvent('value_changed', True), Coordinate453.FdPoint.EventIn);
 { ROUTE Left_eyebrow_MorphInterpolator_JinLipCornerDepressor.value_changed TO Left_eyebrow_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator465.AnyEvent('value_changed', True), Coordinate453.FdPoint.EventIn);
+{ ROUTE Left_eyebrow_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_eyebrow_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator466.AnyEvent('value_changed', True), Coordinate453.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1408;
 begin
-{ ROUTE Left_eyebrow_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_eyebrow_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator466.AnyEvent('value_changed', True), Coordinate453.FdPoint.EventIn);
 { ROUTE Left_eyebrow_MorphInterpolator_JinLipFunneler.value_changed TO Left_eyebrow_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator467.AnyEvent('value_changed', True), Coordinate453.FdPoint.EventIn);
 { ROUTE Left_eyebrow_MorphInterpolator_JinLipPressor.value_changed TO Left_eyebrow_COORD.set_point }
@@ -63800,12 +63798,12 @@ Group11.AddRoute(CoordinateInterpolator483.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator491.AnyEvent('value_changed', True), Coordinate490.FdPoint.EventIn);
 { ROUTE Left_forehead_MorphInterpolator_JinBrowLowerer.value_changed TO Left_forehead_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator492.AnyEvent('value_changed', True), Coordinate490.FdPoint.EventIn);
+{ ROUTE Left_forehead_MorphInterpolator_JinCheekPuffer.value_changed TO Left_forehead_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator493.AnyEvent('value_changed', True), Coordinate490.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1409;
 begin
-{ ROUTE Left_forehead_MorphInterpolator_JinCheekPuffer.value_changed TO Left_forehead_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator493.AnyEvent('value_changed', True), Coordinate490.FdPoint.EventIn);
 { ROUTE Left_forehead_MorphInterpolator_JinCheekRaiser.value_changed TO Left_forehead_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator494.AnyEvent('value_changed', True), Coordinate490.FdPoint.EventIn);
 { ROUTE Left_forehead_MorphInterpolator_JinChinRaiser.value_changed TO Left_forehead_COORD.set_point }
@@ -63844,12 +63842,12 @@ Group11.AddRoute(CoordinateInterpolator510.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator511.AnyEvent('value_changed', True), Coordinate490.FdPoint.EventIn);
 { ROUTE Left_forehead_MorphInterpolator_JinMouthStretch.value_changed TO Left_forehead_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator512.AnyEvent('value_changed', True), Coordinate490.FdPoint.EventIn);
+{ ROUTE Left_forehead_MorphInterpolator_JinNasolabialDeepener.value_changed TO Left_forehead_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator513.AnyEvent('value_changed', True), Coordinate490.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1410;
 begin
-{ ROUTE Left_forehead_MorphInterpolator_JinNasolabialDeepener.value_changed TO Left_forehead_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator513.AnyEvent('value_changed', True), Coordinate490.FdPoint.EventIn);
 { ROUTE Left_forehead_MorphInterpolator_JinNoseWrinkler.value_changed TO Left_forehead_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator514.AnyEvent('value_changed', True), Coordinate490.FdPoint.EventIn);
 { ROUTE Left_forehead_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Left_forehead_COORD.set_point }
@@ -63888,12 +63886,12 @@ Group11.AddRoute(CoordinateInterpolator537.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator538.AnyEvent('value_changed', True), Coordinate527.FdPoint.EventIn);
 { ROUTE Left_lower_eyelid_MorphInterpolator_JinLipCornerDepressor.value_changed TO Left_lower_eyelid_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator539.AnyEvent('value_changed', True), Coordinate527.FdPoint.EventIn);
+{ ROUTE Left_lower_eyelid_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_lower_eyelid_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator540.AnyEvent('value_changed', True), Coordinate527.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1411;
 begin
-{ ROUTE Left_lower_eyelid_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_lower_eyelid_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator540.AnyEvent('value_changed', True), Coordinate527.FdPoint.EventIn);
 { ROUTE Left_lower_eyelid_MorphInterpolator_JinLipFunneler.value_changed TO Left_lower_eyelid_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator541.AnyEvent('value_changed', True), Coordinate527.FdPoint.EventIn);
 { ROUTE Left_lower_eyelid_MorphInterpolator_JinLipPressor.value_changed TO Left_lower_eyelid_COORD.set_point }
@@ -63932,12 +63930,12 @@ Group11.AddRoute(CoordinateInterpolator557.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator565.AnyEvent('value_changed', True), Coordinate564.FdPoint.EventIn);
 { ROUTE Left_lower_vermillion_lip_MorphInterpolator_JinBrowLowerer.value_changed TO Left_lower_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator566.AnyEvent('value_changed', True), Coordinate564.FdPoint.EventIn);
+{ ROUTE Left_lower_vermillion_lip_MorphInterpolator_JinCheekPuffer.value_changed TO Left_lower_vermillion_lip_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator567.AnyEvent('value_changed', True), Coordinate564.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1412;
 begin
-{ ROUTE Left_lower_vermillion_lip_MorphInterpolator_JinCheekPuffer.value_changed TO Left_lower_vermillion_lip_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator567.AnyEvent('value_changed', True), Coordinate564.FdPoint.EventIn);
 { ROUTE Left_lower_vermillion_lip_MorphInterpolator_JinCheekRaiser.value_changed TO Left_lower_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator568.AnyEvent('value_changed', True), Coordinate564.FdPoint.EventIn);
 { ROUTE Left_lower_vermillion_lip_MorphInterpolator_JinChinRaiser.value_changed TO Left_lower_vermillion_lip_COORD.set_point }
@@ -63976,12 +63974,12 @@ Group11.AddRoute(CoordinateInterpolator584.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator585.AnyEvent('value_changed', True), Coordinate564.FdPoint.EventIn);
 { ROUTE Left_lower_vermillion_lip_MorphInterpolator_JinMouthStretch.value_changed TO Left_lower_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator586.AnyEvent('value_changed', True), Coordinate564.FdPoint.EventIn);
+{ ROUTE Left_lower_vermillion_lip_MorphInterpolator_JinNasolabialDeepener.value_changed TO Left_lower_vermillion_lip_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator587.AnyEvent('value_changed', True), Coordinate564.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1413;
 begin
-{ ROUTE Left_lower_vermillion_lip_MorphInterpolator_JinNasolabialDeepener.value_changed TO Left_lower_vermillion_lip_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator587.AnyEvent('value_changed', True), Coordinate564.FdPoint.EventIn);
 { ROUTE Left_lower_vermillion_lip_MorphInterpolator_JinNoseWrinkler.value_changed TO Left_lower_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator588.AnyEvent('value_changed', True), Coordinate564.FdPoint.EventIn);
 { ROUTE Left_lower_vermillion_lip_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Left_lower_vermillion_lip_COORD.set_point }
@@ -64020,12 +64018,12 @@ Group11.AddRoute(CoordinateInterpolator611.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator612.AnyEvent('value_changed', True), Coordinate601.FdPoint.EventIn);
 { ROUTE Left_nasolabial_cheek_MorphInterpolator_JinLipCornerDepressor.value_changed TO Left_nasolabial_cheek_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator613.AnyEvent('value_changed', True), Coordinate601.FdPoint.EventIn);
+{ ROUTE Left_nasolabial_cheek_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_nasolabial_cheek_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator614.AnyEvent('value_changed', True), Coordinate601.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1414;
 begin
-{ ROUTE Left_nasolabial_cheek_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_nasolabial_cheek_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator614.AnyEvent('value_changed', True), Coordinate601.FdPoint.EventIn);
 { ROUTE Left_nasolabial_cheek_MorphInterpolator_JinLipFunneler.value_changed TO Left_nasolabial_cheek_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator615.AnyEvent('value_changed', True), Coordinate601.FdPoint.EventIn);
 { ROUTE Left_nasolabial_cheek_MorphInterpolator_JinLipPressor.value_changed TO Left_nasolabial_cheek_COORD.set_point }
@@ -64064,12 +64062,12 @@ Group11.AddRoute(CoordinateInterpolator631.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator639.AnyEvent('value_changed', True), Coordinate638.FdPoint.EventIn);
 { ROUTE Left_nostril_MorphInterpolator_JinBrowLowerer.value_changed TO Left_nostril_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator640.AnyEvent('value_changed', True), Coordinate638.FdPoint.EventIn);
+{ ROUTE Left_nostril_MorphInterpolator_JinCheekPuffer.value_changed TO Left_nostril_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator641.AnyEvent('value_changed', True), Coordinate638.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1415;
 begin
-{ ROUTE Left_nostril_MorphInterpolator_JinCheekPuffer.value_changed TO Left_nostril_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator641.AnyEvent('value_changed', True), Coordinate638.FdPoint.EventIn);
 { ROUTE Left_nostril_MorphInterpolator_JinCheekRaiser.value_changed TO Left_nostril_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator642.AnyEvent('value_changed', True), Coordinate638.FdPoint.EventIn);
 { ROUTE Left_nostril_MorphInterpolator_JinChinRaiser.value_changed TO Left_nostril_COORD.set_point }
@@ -64108,12 +64106,12 @@ Group11.AddRoute(CoordinateInterpolator658.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator659.AnyEvent('value_changed', True), Coordinate638.FdPoint.EventIn);
 { ROUTE Left_nostril_MorphInterpolator_JinMouthStretch.value_changed TO Left_nostril_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator660.AnyEvent('value_changed', True), Coordinate638.FdPoint.EventIn);
+{ ROUTE Left_nostril_MorphInterpolator_JinNasolabialDeepener.value_changed TO Left_nostril_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator661.AnyEvent('value_changed', True), Coordinate638.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1416;
 begin
-{ ROUTE Left_nostril_MorphInterpolator_JinNasolabialDeepener.value_changed TO Left_nostril_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator661.AnyEvent('value_changed', True), Coordinate638.FdPoint.EventIn);
 { ROUTE Left_nostril_MorphInterpolator_JinNoseWrinkler.value_changed TO Left_nostril_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator662.AnyEvent('value_changed', True), Coordinate638.FdPoint.EventIn);
 { ROUTE Left_nostril_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Left_nostril_COORD.set_point }
@@ -64152,12 +64150,12 @@ Group11.AddRoute(CoordinateInterpolator685.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator686.AnyEvent('value_changed', True), Coordinate675.FdPoint.EventIn);
 { ROUTE Left_pupil_MorphInterpolator_JinLipCornerDepressor.value_changed TO Left_pupil_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator687.AnyEvent('value_changed', True), Coordinate675.FdPoint.EventIn);
+{ ROUTE Left_pupil_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_pupil_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator688.AnyEvent('value_changed', True), Coordinate675.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1417;
 begin
-{ ROUTE Left_pupil_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_pupil_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator688.AnyEvent('value_changed', True), Coordinate675.FdPoint.EventIn);
 { ROUTE Left_pupil_MorphInterpolator_JinLipFunneler.value_changed TO Left_pupil_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator689.AnyEvent('value_changed', True), Coordinate675.FdPoint.EventIn);
 { ROUTE Left_pupil_MorphInterpolator_JinLipPressor.value_changed TO Left_pupil_COORD.set_point }
@@ -64196,12 +64194,12 @@ Group11.AddRoute(CoordinateInterpolator705.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator713.AnyEvent('value_changed', True), Coordinate712.FdPoint.EventIn);
 { ROUTE Left_temple_MorphInterpolator_JinBrowLowerer.value_changed TO Left_temple_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator714.AnyEvent('value_changed', True), Coordinate712.FdPoint.EventIn);
+{ ROUTE Left_temple_MorphInterpolator_JinCheekPuffer.value_changed TO Left_temple_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator715.AnyEvent('value_changed', True), Coordinate712.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1418;
 begin
-{ ROUTE Left_temple_MorphInterpolator_JinCheekPuffer.value_changed TO Left_temple_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator715.AnyEvent('value_changed', True), Coordinate712.FdPoint.EventIn);
 { ROUTE Left_temple_MorphInterpolator_JinCheekRaiser.value_changed TO Left_temple_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator716.AnyEvent('value_changed', True), Coordinate712.FdPoint.EventIn);
 { ROUTE Left_temple_MorphInterpolator_JinChinRaiser.value_changed TO Left_temple_COORD.set_point }
@@ -64240,12 +64238,12 @@ Group11.AddRoute(CoordinateInterpolator732.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator733.AnyEvent('value_changed', True), Coordinate712.FdPoint.EventIn);
 { ROUTE Left_temple_MorphInterpolator_JinMouthStretch.value_changed TO Left_temple_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator734.AnyEvent('value_changed', True), Coordinate712.FdPoint.EventIn);
+{ ROUTE Left_temple_MorphInterpolator_JinNasolabialDeepener.value_changed TO Left_temple_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator735.AnyEvent('value_changed', True), Coordinate712.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1419;
 begin
-{ ROUTE Left_temple_MorphInterpolator_JinNasolabialDeepener.value_changed TO Left_temple_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator735.AnyEvent('value_changed', True), Coordinate712.FdPoint.EventIn);
 { ROUTE Left_temple_MorphInterpolator_JinNoseWrinkler.value_changed TO Left_temple_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator736.AnyEvent('value_changed', True), Coordinate712.FdPoint.EventIn);
 { ROUTE Left_temple_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Left_temple_COORD.set_point }
@@ -64284,12 +64282,12 @@ Group11.AddRoute(CoordinateInterpolator759.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator760.AnyEvent('value_changed', True), Coordinate749.FdPoint.EventIn);
 { ROUTE Left_upper_cutaneous_lip_MorphInterpolator_JinLipCornerDepressor.value_changed TO Left_upper_cutaneous_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator761.AnyEvent('value_changed', True), Coordinate749.FdPoint.EventIn);
+{ ROUTE Left_upper_cutaneous_lip_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_upper_cutaneous_lip_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator762.AnyEvent('value_changed', True), Coordinate749.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1420;
 begin
-{ ROUTE Left_upper_cutaneous_lip_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_upper_cutaneous_lip_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator762.AnyEvent('value_changed', True), Coordinate749.FdPoint.EventIn);
 { ROUTE Left_upper_cutaneous_lip_MorphInterpolator_JinLipFunneler.value_changed TO Left_upper_cutaneous_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator763.AnyEvent('value_changed', True), Coordinate749.FdPoint.EventIn);
 { ROUTE Left_upper_cutaneous_lip_MorphInterpolator_JinLipPressor.value_changed TO Left_upper_cutaneous_lip_COORD.set_point }
@@ -64328,12 +64326,12 @@ Group11.AddRoute(CoordinateInterpolator779.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator787.AnyEvent('value_changed', True), Coordinate786.FdPoint.EventIn);
 { ROUTE Left_upper_eyelid_MorphInterpolator_JinBrowLowerer.value_changed TO Left_upper_eyelid_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator788.AnyEvent('value_changed', True), Coordinate786.FdPoint.EventIn);
+{ ROUTE Left_upper_eyelid_MorphInterpolator_JinCheekPuffer.value_changed TO Left_upper_eyelid_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator789.AnyEvent('value_changed', True), Coordinate786.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1421;
 begin
-{ ROUTE Left_upper_eyelid_MorphInterpolator_JinCheekPuffer.value_changed TO Left_upper_eyelid_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator789.AnyEvent('value_changed', True), Coordinate786.FdPoint.EventIn);
 { ROUTE Left_upper_eyelid_MorphInterpolator_JinCheekRaiser.value_changed TO Left_upper_eyelid_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator790.AnyEvent('value_changed', True), Coordinate786.FdPoint.EventIn);
 { ROUTE Left_upper_eyelid_MorphInterpolator_JinChinRaiser.value_changed TO Left_upper_eyelid_COORD.set_point }
@@ -64372,12 +64370,12 @@ Group11.AddRoute(CoordinateInterpolator806.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator807.AnyEvent('value_changed', True), Coordinate786.FdPoint.EventIn);
 { ROUTE Left_upper_eyelid_MorphInterpolator_JinMouthStretch.value_changed TO Left_upper_eyelid_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator808.AnyEvent('value_changed', True), Coordinate786.FdPoint.EventIn);
+{ ROUTE Left_upper_eyelid_MorphInterpolator_JinNasolabialDeepener.value_changed TO Left_upper_eyelid_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator809.AnyEvent('value_changed', True), Coordinate786.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1422;
 begin
-{ ROUTE Left_upper_eyelid_MorphInterpolator_JinNasolabialDeepener.value_changed TO Left_upper_eyelid_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator809.AnyEvent('value_changed', True), Coordinate786.FdPoint.EventIn);
 { ROUTE Left_upper_eyelid_MorphInterpolator_JinNoseWrinkler.value_changed TO Left_upper_eyelid_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator810.AnyEvent('value_changed', True), Coordinate786.FdPoint.EventIn);
 { ROUTE Left_upper_eyelid_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Left_upper_eyelid_COORD.set_point }
@@ -64416,12 +64414,12 @@ Group11.AddRoute(CoordinateInterpolator833.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator834.AnyEvent('value_changed', True), Coordinate823.FdPoint.EventIn);
 { ROUTE Left_upper_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.value_changed TO Left_upper_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator835.AnyEvent('value_changed', True), Coordinate823.FdPoint.EventIn);
+{ ROUTE Left_upper_vermillion_lip_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_upper_vermillion_lip_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator836.AnyEvent('value_changed', True), Coordinate823.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1423;
 begin
-{ ROUTE Left_upper_vermillion_lip_MorphInterpolator_JinLipCornerPuller.value_changed TO Left_upper_vermillion_lip_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator836.AnyEvent('value_changed', True), Coordinate823.FdPoint.EventIn);
 { ROUTE Left_upper_vermillion_lip_MorphInterpolator_JinLipFunneler.value_changed TO Left_upper_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator837.AnyEvent('value_changed', True), Coordinate823.FdPoint.EventIn);
 { ROUTE Left_upper_vermillion_lip_MorphInterpolator_JinLipPressor.value_changed TO Left_upper_vermillion_lip_COORD.set_point }
@@ -64460,12 +64458,12 @@ Group11.AddRoute(CoordinateInterpolator853.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator863.AnyEvent('value_changed', True), Coordinate862.FdPoint.EventIn);
 { ROUTE Mid_forehead_MorphInterpolator_JinBrowLowerer.value_changed TO Mid_forehead_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator864.AnyEvent('value_changed', True), Coordinate862.FdPoint.EventIn);
+{ ROUTE Mid_forehead_MorphInterpolator_JinCheekPuffer.value_changed TO Mid_forehead_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator865.AnyEvent('value_changed', True), Coordinate862.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1424;
 begin
-{ ROUTE Mid_forehead_MorphInterpolator_JinCheekPuffer.value_changed TO Mid_forehead_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator865.AnyEvent('value_changed', True), Coordinate862.FdPoint.EventIn);
 { ROUTE Mid_forehead_MorphInterpolator_JinCheekRaiser.value_changed TO Mid_forehead_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator866.AnyEvent('value_changed', True), Coordinate862.FdPoint.EventIn);
 { ROUTE Mid_forehead_MorphInterpolator_JinChinRaiser.value_changed TO Mid_forehead_COORD.set_point }
@@ -64504,12 +64502,12 @@ Group11.AddRoute(CoordinateInterpolator882.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator883.AnyEvent('value_changed', True), Coordinate862.FdPoint.EventIn);
 { ROUTE Mid_forehead_MorphInterpolator_JinMouthStretch.value_changed TO Mid_forehead_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator884.AnyEvent('value_changed', True), Coordinate862.FdPoint.EventIn);
+{ ROUTE Mid_forehead_MorphInterpolator_JinNasolabialDeepener.value_changed TO Mid_forehead_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator885.AnyEvent('value_changed', True), Coordinate862.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1425;
 begin
-{ ROUTE Mid_forehead_MorphInterpolator_JinNasolabialDeepener.value_changed TO Mid_forehead_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator885.AnyEvent('value_changed', True), Coordinate862.FdPoint.EventIn);
 { ROUTE Mid_forehead_MorphInterpolator_JinNoseWrinkler.value_changed TO Mid_forehead_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator886.AnyEvent('value_changed', True), Coordinate862.FdPoint.EventIn);
 { ROUTE Mid_forehead_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Mid_forehead_COORD.set_point }
@@ -64548,12 +64546,12 @@ Group11.AddRoute(CoordinateInterpolator909.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator910.AnyEvent('value_changed', True), Coordinate899.FdPoint.EventIn);
 { ROUTE Mid_nasal_dorsum_MorphInterpolator_JinLipCornerDepressor.value_changed TO Mid_nasal_dorsum_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator911.AnyEvent('value_changed', True), Coordinate899.FdPoint.EventIn);
+{ ROUTE Mid_nasal_dorsum_MorphInterpolator_JinLipCornerPuller.value_changed TO Mid_nasal_dorsum_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator912.AnyEvent('value_changed', True), Coordinate899.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1426;
 begin
-{ ROUTE Mid_nasal_dorsum_MorphInterpolator_JinLipCornerPuller.value_changed TO Mid_nasal_dorsum_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator912.AnyEvent('value_changed', True), Coordinate899.FdPoint.EventIn);
 { ROUTE Mid_nasal_dorsum_MorphInterpolator_JinLipFunneler.value_changed TO Mid_nasal_dorsum_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator913.AnyEvent('value_changed', True), Coordinate899.FdPoint.EventIn);
 { ROUTE Mid_nasal_dorsum_MorphInterpolator_JinLipPressor.value_changed TO Mid_nasal_dorsum_COORD.set_point }
@@ -64592,12 +64590,12 @@ Group11.AddRoute(CoordinateInterpolator929.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator937.AnyEvent('value_changed', True), Coordinate936.FdPoint.EventIn);
 { ROUTE Mid_upper_vermillion_lip_MorphInterpolator_JinBrowLowerer.value_changed TO Mid_upper_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator938.AnyEvent('value_changed', True), Coordinate936.FdPoint.EventIn);
+{ ROUTE Mid_upper_vermillion_lip_MorphInterpolator_JinCheekPuffer.value_changed TO Mid_upper_vermillion_lip_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator939.AnyEvent('value_changed', True), Coordinate936.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1427;
 begin
-{ ROUTE Mid_upper_vermillion_lip_MorphInterpolator_JinCheekPuffer.value_changed TO Mid_upper_vermillion_lip_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator939.AnyEvent('value_changed', True), Coordinate936.FdPoint.EventIn);
 { ROUTE Mid_upper_vermillion_lip_MorphInterpolator_JinCheekRaiser.value_changed TO Mid_upper_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator940.AnyEvent('value_changed', True), Coordinate936.FdPoint.EventIn);
 { ROUTE Mid_upper_vermillion_lip_MorphInterpolator_JinChinRaiser.value_changed TO Mid_upper_vermillion_lip_COORD.set_point }
@@ -64636,12 +64634,12 @@ Group11.AddRoute(CoordinateInterpolator956.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator957.AnyEvent('value_changed', True), Coordinate936.FdPoint.EventIn);
 { ROUTE Mid_upper_vermillion_lip_MorphInterpolator_JinMouthStretch.value_changed TO Mid_upper_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator958.AnyEvent('value_changed', True), Coordinate936.FdPoint.EventIn);
+{ ROUTE Mid_upper_vermillion_lip_MorphInterpolator_JinNasolabialDeepener.value_changed TO Mid_upper_vermillion_lip_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator959.AnyEvent('value_changed', True), Coordinate936.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1428;
 begin
-{ ROUTE Mid_upper_vermillion_lip_MorphInterpolator_JinNasolabialDeepener.value_changed TO Mid_upper_vermillion_lip_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator959.AnyEvent('value_changed', True), Coordinate936.FdPoint.EventIn);
 { ROUTE Mid_upper_vermillion_lip_MorphInterpolator_JinNoseWrinkler.value_changed TO Mid_upper_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator960.AnyEvent('value_changed', True), Coordinate936.FdPoint.EventIn);
 { ROUTE Mid_upper_vermillion_lip_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Mid_upper_vermillion_lip_COORD.set_point }
@@ -64680,12 +64678,12 @@ Group11.AddRoute(CoordinateInterpolator983.AnyEvent('value_changed', True), Coor
 Group11.AddRoute(CoordinateInterpolator984.AnyEvent('value_changed', True), Coordinate973.FdPoint.EventIn);
 { ROUTE Nasal_tip_MorphInterpolator_JinLipCornerDepressor.value_changed TO Nasal_tip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator985.AnyEvent('value_changed', True), Coordinate973.FdPoint.EventIn);
+{ ROUTE Nasal_tip_MorphInterpolator_JinLipCornerPuller.value_changed TO Nasal_tip_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator986.AnyEvent('value_changed', True), Coordinate973.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1429;
 begin
-{ ROUTE Nasal_tip_MorphInterpolator_JinLipCornerPuller.value_changed TO Nasal_tip_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator986.AnyEvent('value_changed', True), Coordinate973.FdPoint.EventIn);
 { ROUTE Nasal_tip_MorphInterpolator_JinLipFunneler.value_changed TO Nasal_tip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator987.AnyEvent('value_changed', True), Coordinate973.FdPoint.EventIn);
 { ROUTE Nasal_tip_MorphInterpolator_JinLipPressor.value_changed TO Nasal_tip_COORD.set_point }
@@ -64724,12 +64722,12 @@ Group11.AddRoute(CoordinateInterpolator1003.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1011.AnyEvent('value_changed', True), Coordinate1010.FdPoint.EventIn);
 { ROUTE Neck_MorphInterpolator_JinBrowLowerer.value_changed TO Neck_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1012.AnyEvent('value_changed', True), Coordinate1010.FdPoint.EventIn);
+{ ROUTE Neck_MorphInterpolator_JinCheekPuffer.value_changed TO Neck_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1013.AnyEvent('value_changed', True), Coordinate1010.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1430;
 begin
-{ ROUTE Neck_MorphInterpolator_JinCheekPuffer.value_changed TO Neck_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1013.AnyEvent('value_changed', True), Coordinate1010.FdPoint.EventIn);
 { ROUTE Neck_MorphInterpolator_JinCheekRaiser.value_changed TO Neck_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1014.AnyEvent('value_changed', True), Coordinate1010.FdPoint.EventIn);
 { ROUTE Neck_MorphInterpolator_JinChinRaiser.value_changed TO Neck_COORD.set_point }
@@ -64768,12 +64766,12 @@ Group11.AddRoute(CoordinateInterpolator1030.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1031.AnyEvent('value_changed', True), Coordinate1010.FdPoint.EventIn);
 { ROUTE Neck_MorphInterpolator_JinMouthStretch.value_changed TO Neck_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1032.AnyEvent('value_changed', True), Coordinate1010.FdPoint.EventIn);
+{ ROUTE Neck_MorphInterpolator_JinNasolabialDeepener.value_changed TO Neck_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1033.AnyEvent('value_changed', True), Coordinate1010.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1431;
 begin
-{ ROUTE Neck_MorphInterpolator_JinNasolabialDeepener.value_changed TO Neck_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1033.AnyEvent('value_changed', True), Coordinate1010.FdPoint.EventIn);
 { ROUTE Neck_MorphInterpolator_JinNoseWrinkler.value_changed TO Neck_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1034.AnyEvent('value_changed', True), Coordinate1010.FdPoint.EventIn);
 { ROUTE Neck_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Neck_COORD.set_point }
@@ -64812,12 +64810,12 @@ Group11.AddRoute(CoordinateInterpolator1057.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1058.AnyEvent('value_changed', True), Coordinate1047.FdPoint.EventIn);
 { ROUTE Occipital_scalp_MorphInterpolator_JinLipCornerDepressor.value_changed TO Occipital_scalp_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1059.AnyEvent('value_changed', True), Coordinate1047.FdPoint.EventIn);
+{ ROUTE Occipital_scalp_MorphInterpolator_JinLipCornerPuller.value_changed TO Occipital_scalp_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1060.AnyEvent('value_changed', True), Coordinate1047.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1432;
 begin
-{ ROUTE Occipital_scalp_MorphInterpolator_JinLipCornerPuller.value_changed TO Occipital_scalp_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1060.AnyEvent('value_changed', True), Coordinate1047.FdPoint.EventIn);
 { ROUTE Occipital_scalp_MorphInterpolator_JinLipFunneler.value_changed TO Occipital_scalp_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1061.AnyEvent('value_changed', True), Coordinate1047.FdPoint.EventIn);
 { ROUTE Occipital_scalp_MorphInterpolator_JinLipPressor.value_changed TO Occipital_scalp_COORD.set_point }
@@ -64856,12 +64854,12 @@ Group11.AddRoute(CoordinateInterpolator1077.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1085.AnyEvent('value_changed', True), Coordinate1084.FdPoint.EventIn);
 { ROUTE Philtrum_MorphInterpolator_JinBrowLowerer.value_changed TO Philtrum_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1086.AnyEvent('value_changed', True), Coordinate1084.FdPoint.EventIn);
+{ ROUTE Philtrum_MorphInterpolator_JinCheekPuffer.value_changed TO Philtrum_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1087.AnyEvent('value_changed', True), Coordinate1084.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1433;
 begin
-{ ROUTE Philtrum_MorphInterpolator_JinCheekPuffer.value_changed TO Philtrum_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1087.AnyEvent('value_changed', True), Coordinate1084.FdPoint.EventIn);
 { ROUTE Philtrum_MorphInterpolator_JinCheekRaiser.value_changed TO Philtrum_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1088.AnyEvent('value_changed', True), Coordinate1084.FdPoint.EventIn);
 { ROUTE Philtrum_MorphInterpolator_JinChinRaiser.value_changed TO Philtrum_COORD.set_point }
@@ -64900,12 +64898,12 @@ Group11.AddRoute(CoordinateInterpolator1104.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1105.AnyEvent('value_changed', True), Coordinate1084.FdPoint.EventIn);
 { ROUTE Philtrum_MorphInterpolator_JinMouthStretch.value_changed TO Philtrum_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1106.AnyEvent('value_changed', True), Coordinate1084.FdPoint.EventIn);
+{ ROUTE Philtrum_MorphInterpolator_JinNasolabialDeepener.value_changed TO Philtrum_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1107.AnyEvent('value_changed', True), Coordinate1084.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1434;
 begin
-{ ROUTE Philtrum_MorphInterpolator_JinNasolabialDeepener.value_changed TO Philtrum_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1107.AnyEvent('value_changed', True), Coordinate1084.FdPoint.EventIn);
 { ROUTE Philtrum_MorphInterpolator_JinNoseWrinkler.value_changed TO Philtrum_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1108.AnyEvent('value_changed', True), Coordinate1084.FdPoint.EventIn);
 { ROUTE Philtrum_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Philtrum_COORD.set_point }
@@ -64944,12 +64942,12 @@ Group11.AddRoute(CoordinateInterpolator1131.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1132.AnyEvent('value_changed', True), Coordinate1121.FdPoint.EventIn);
 { ROUTE Right_bulbar_conjunctiva_MorphInterpolator_JinLipCornerDepressor.value_changed TO Right_bulbar_conjunctiva_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1133.AnyEvent('value_changed', True), Coordinate1121.FdPoint.EventIn);
+{ ROUTE Right_bulbar_conjunctiva_MorphInterpolator_JinLipCornerPuller.value_changed TO Right_bulbar_conjunctiva_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1134.AnyEvent('value_changed', True), Coordinate1121.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1435;
 begin
-{ ROUTE Right_bulbar_conjunctiva_MorphInterpolator_JinLipCornerPuller.value_changed TO Right_bulbar_conjunctiva_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1134.AnyEvent('value_changed', True), Coordinate1121.FdPoint.EventIn);
 { ROUTE Right_bulbar_conjunctiva_MorphInterpolator_JinLipFunneler.value_changed TO Right_bulbar_conjunctiva_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1135.AnyEvent('value_changed', True), Coordinate1121.FdPoint.EventIn);
 { ROUTE Right_bulbar_conjunctiva_MorphInterpolator_JinLipPressor.value_changed TO Right_bulbar_conjunctiva_COORD.set_point }
@@ -64988,12 +64986,12 @@ Group11.AddRoute(CoordinateInterpolator1151.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1159.AnyEvent('value_changed', True), Coordinate1158.FdPoint.EventIn);
 { ROUTE Right_cheek_MorphInterpolator_JinBrowLowerer.value_changed TO Right_cheek_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1160.AnyEvent('value_changed', True), Coordinate1158.FdPoint.EventIn);
+{ ROUTE Right_cheek_MorphInterpolator_JinCheekPuffer.value_changed TO Right_cheek_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1161.AnyEvent('value_changed', True), Coordinate1158.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1436;
 begin
-{ ROUTE Right_cheek_MorphInterpolator_JinCheekPuffer.value_changed TO Right_cheek_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1161.AnyEvent('value_changed', True), Coordinate1158.FdPoint.EventIn);
 { ROUTE Right_cheek_MorphInterpolator_JinCheekRaiser.value_changed TO Right_cheek_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1162.AnyEvent('value_changed', True), Coordinate1158.FdPoint.EventIn);
 { ROUTE Right_cheek_MorphInterpolator_JinChinRaiser.value_changed TO Right_cheek_COORD.set_point }
@@ -65032,12 +65030,12 @@ Group11.AddRoute(CoordinateInterpolator1178.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1179.AnyEvent('value_changed', True), Coordinate1158.FdPoint.EventIn);
 { ROUTE Right_cheek_MorphInterpolator_JinMouthStretch.value_changed TO Right_cheek_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1180.AnyEvent('value_changed', True), Coordinate1158.FdPoint.EventIn);
+{ ROUTE Right_cheek_MorphInterpolator_JinNasolabialDeepener.value_changed TO Right_cheek_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1181.AnyEvent('value_changed', True), Coordinate1158.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1437;
 begin
-{ ROUTE Right_cheek_MorphInterpolator_JinNasolabialDeepener.value_changed TO Right_cheek_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1181.AnyEvent('value_changed', True), Coordinate1158.FdPoint.EventIn);
 { ROUTE Right_cheek_MorphInterpolator_JinNoseWrinkler.value_changed TO Right_cheek_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1182.AnyEvent('value_changed', True), Coordinate1158.FdPoint.EventIn);
 { ROUTE Right_cheek_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Right_cheek_COORD.set_point }
@@ -65076,12 +65074,12 @@ Group11.AddRoute(CoordinateInterpolator1205.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1206.AnyEvent('value_changed', True), Coordinate1195.FdPoint.EventIn);
 { ROUTE Right_dorsum_MorphInterpolator_JinLipCornerDepressor.value_changed TO Right_dorsum_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1207.AnyEvent('value_changed', True), Coordinate1195.FdPoint.EventIn);
+{ ROUTE Right_dorsum_MorphInterpolator_JinLipCornerPuller.value_changed TO Right_dorsum_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1208.AnyEvent('value_changed', True), Coordinate1195.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1438;
 begin
-{ ROUTE Right_dorsum_MorphInterpolator_JinLipCornerPuller.value_changed TO Right_dorsum_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1208.AnyEvent('value_changed', True), Coordinate1195.FdPoint.EventIn);
 { ROUTE Right_dorsum_MorphInterpolator_JinLipFunneler.value_changed TO Right_dorsum_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1209.AnyEvent('value_changed', True), Coordinate1195.FdPoint.EventIn);
 { ROUTE Right_dorsum_MorphInterpolator_JinLipPressor.value_changed TO Right_dorsum_COORD.set_point }
@@ -65120,12 +65118,12 @@ Group11.AddRoute(CoordinateInterpolator1225.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1233.AnyEvent('value_changed', True), Coordinate1232.FdPoint.EventIn);
 { ROUTE Right_ear_MorphInterpolator_JinBrowLowerer.value_changed TO Right_ear_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1234.AnyEvent('value_changed', True), Coordinate1232.FdPoint.EventIn);
+{ ROUTE Right_ear_MorphInterpolator_JinCheekPuffer.value_changed TO Right_ear_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1235.AnyEvent('value_changed', True), Coordinate1232.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1439;
 begin
-{ ROUTE Right_ear_MorphInterpolator_JinCheekPuffer.value_changed TO Right_ear_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1235.AnyEvent('value_changed', True), Coordinate1232.FdPoint.EventIn);
 { ROUTE Right_ear_MorphInterpolator_JinCheekRaiser.value_changed TO Right_ear_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1236.AnyEvent('value_changed', True), Coordinate1232.FdPoint.EventIn);
 { ROUTE Right_ear_MorphInterpolator_JinChinRaiser.value_changed TO Right_ear_COORD.set_point }
@@ -65164,12 +65162,12 @@ Group11.AddRoute(CoordinateInterpolator1252.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1253.AnyEvent('value_changed', True), Coordinate1232.FdPoint.EventIn);
 { ROUTE Right_ear_MorphInterpolator_JinMouthStretch.value_changed TO Right_ear_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1254.AnyEvent('value_changed', True), Coordinate1232.FdPoint.EventIn);
+{ ROUTE Right_ear_MorphInterpolator_JinNasolabialDeepener.value_changed TO Right_ear_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1255.AnyEvent('value_changed', True), Coordinate1232.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1440;
 begin
-{ ROUTE Right_ear_MorphInterpolator_JinNasolabialDeepener.value_changed TO Right_ear_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1255.AnyEvent('value_changed', True), Coordinate1232.FdPoint.EventIn);
 { ROUTE Right_ear_MorphInterpolator_JinNoseWrinkler.value_changed TO Right_ear_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1256.AnyEvent('value_changed', True), Coordinate1232.FdPoint.EventIn);
 { ROUTE Right_ear_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Right_ear_COORD.set_point }
@@ -65208,12 +65206,12 @@ Group11.AddRoute(CoordinateInterpolator1279.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1280.AnyEvent('value_changed', True), Coordinate1269.FdPoint.EventIn);
 { ROUTE Right_eyebrow_MorphInterpolator_JinLipCornerDepressor.value_changed TO Right_eyebrow_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1281.AnyEvent('value_changed', True), Coordinate1269.FdPoint.EventIn);
+{ ROUTE Right_eyebrow_MorphInterpolator_JinLipCornerPuller.value_changed TO Right_eyebrow_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1282.AnyEvent('value_changed', True), Coordinate1269.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1441;
 begin
-{ ROUTE Right_eyebrow_MorphInterpolator_JinLipCornerPuller.value_changed TO Right_eyebrow_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1282.AnyEvent('value_changed', True), Coordinate1269.FdPoint.EventIn);
 { ROUTE Right_eyebrow_MorphInterpolator_JinLipFunneler.value_changed TO Right_eyebrow_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1283.AnyEvent('value_changed', True), Coordinate1269.FdPoint.EventIn);
 { ROUTE Right_eyebrow_MorphInterpolator_JinLipPressor.value_changed TO Right_eyebrow_COORD.set_point }
@@ -65252,12 +65250,12 @@ Group11.AddRoute(CoordinateInterpolator1299.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1307.AnyEvent('value_changed', True), Coordinate1306.FdPoint.EventIn);
 { ROUTE Right_forehead_MorphInterpolator_JinBrowLowerer.value_changed TO Right_forehead_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1308.AnyEvent('value_changed', True), Coordinate1306.FdPoint.EventIn);
+{ ROUTE Right_forehead_MorphInterpolator_JinCheekPuffer.value_changed TO Right_forehead_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1309.AnyEvent('value_changed', True), Coordinate1306.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1442;
 begin
-{ ROUTE Right_forehead_MorphInterpolator_JinCheekPuffer.value_changed TO Right_forehead_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1309.AnyEvent('value_changed', True), Coordinate1306.FdPoint.EventIn);
 { ROUTE Right_forehead_MorphInterpolator_JinCheekRaiser.value_changed TO Right_forehead_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1310.AnyEvent('value_changed', True), Coordinate1306.FdPoint.EventIn);
 { ROUTE Right_forehead_MorphInterpolator_JinChinRaiser.value_changed TO Right_forehead_COORD.set_point }
@@ -65296,12 +65294,12 @@ Group11.AddRoute(CoordinateInterpolator1326.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1327.AnyEvent('value_changed', True), Coordinate1306.FdPoint.EventIn);
 { ROUTE Right_forehead_MorphInterpolator_JinMouthStretch.value_changed TO Right_forehead_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1328.AnyEvent('value_changed', True), Coordinate1306.FdPoint.EventIn);
+{ ROUTE Right_forehead_MorphInterpolator_JinNasolabialDeepener.value_changed TO Right_forehead_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1329.AnyEvent('value_changed', True), Coordinate1306.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1443;
 begin
-{ ROUTE Right_forehead_MorphInterpolator_JinNasolabialDeepener.value_changed TO Right_forehead_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1329.AnyEvent('value_changed', True), Coordinate1306.FdPoint.EventIn);
 { ROUTE Right_forehead_MorphInterpolator_JinNoseWrinkler.value_changed TO Right_forehead_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1330.AnyEvent('value_changed', True), Coordinate1306.FdPoint.EventIn);
 { ROUTE Right_forehead_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Right_forehead_COORD.set_point }
@@ -65340,12 +65338,12 @@ Group11.AddRoute(CoordinateInterpolator1353.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1354.AnyEvent('value_changed', True), Coordinate1343.FdPoint.EventIn);
 { ROUTE Right_lower_eyelid_MorphInterpolator_JinLipCornerDepressor.value_changed TO Right_lower_eyelid_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1355.AnyEvent('value_changed', True), Coordinate1343.FdPoint.EventIn);
+{ ROUTE Right_lower_eyelid_MorphInterpolator_JinLipCornerPuller.value_changed TO Right_lower_eyelid_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1356.AnyEvent('value_changed', True), Coordinate1343.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1444;
 begin
-{ ROUTE Right_lower_eyelid_MorphInterpolator_JinLipCornerPuller.value_changed TO Right_lower_eyelid_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1356.AnyEvent('value_changed', True), Coordinate1343.FdPoint.EventIn);
 { ROUTE Right_lower_eyelid_MorphInterpolator_JinLipFunneler.value_changed TO Right_lower_eyelid_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1357.AnyEvent('value_changed', True), Coordinate1343.FdPoint.EventIn);
 { ROUTE Right_lower_eyelid_MorphInterpolator_JinLipPressor.value_changed TO Right_lower_eyelid_COORD.set_point }
@@ -65384,12 +65382,12 @@ Group11.AddRoute(CoordinateInterpolator1373.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1381.AnyEvent('value_changed', True), Coordinate1380.FdPoint.EventIn);
 { ROUTE Right_lower_vermillion_lip_MorphInterpolator_JinBrowLowerer.value_changed TO Right_lower_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1382.AnyEvent('value_changed', True), Coordinate1380.FdPoint.EventIn);
+{ ROUTE Right_lower_vermillion_lip_MorphInterpolator_JinCheekPuffer.value_changed TO Right_lower_vermillion_lip_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1383.AnyEvent('value_changed', True), Coordinate1380.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1445;
 begin
-{ ROUTE Right_lower_vermillion_lip_MorphInterpolator_JinCheekPuffer.value_changed TO Right_lower_vermillion_lip_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1383.AnyEvent('value_changed', True), Coordinate1380.FdPoint.EventIn);
 { ROUTE Right_lower_vermillion_lip_MorphInterpolator_JinChinRaiser.value_changed TO Right_lower_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1384.AnyEvent('value_changed', True), Coordinate1380.FdPoint.EventIn);
 { ROUTE Right_lower_vermillion_lip_MorphInterpolator_JinDimpler.value_changed TO Right_lower_vermillion_lip_COORD.set_point }
@@ -65428,12 +65426,12 @@ Group11.AddRoute(CoordinateInterpolator1400.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1401.AnyEvent('value_changed', True), Coordinate1380.FdPoint.EventIn);
 { ROUTE Right_lower_vermillion_lip_MorphInterpolator_JinNoseWrinkler.value_changed TO Right_lower_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1402.AnyEvent('value_changed', True), Coordinate1380.FdPoint.EventIn);
+{ ROUTE Right_lower_vermillion_lip_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Right_lower_vermillion_lip_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1403.AnyEvent('value_changed', True), Coordinate1380.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1446;
 begin
-{ ROUTE Right_lower_vermillion_lip_MorphInterpolator_JinOuterBrowRaiser.value_changed TO Right_lower_vermillion_lip_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1403.AnyEvent('value_changed', True), Coordinate1380.FdPoint.EventIn);
 { ROUTE Right_lower_vermillion_lip_MorphInterpolator_JinSlit.value_changed TO Right_lower_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1404.AnyEvent('value_changed', True), Coordinate1380.FdPoint.EventIn);
 { ROUTE Right_lower_vermillion_lip_MorphInterpolator_JinUpperLidRaiser.value_changed TO Right_lower_vermillion_lip_COORD.set_point }
@@ -65472,12 +65470,12 @@ Group11.AddRoute(CoordinateInterpolator1427.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1428.AnyEvent('value_changed', True), Coordinate1413.FdPoint.EventIn);
 { ROUTE Right_nasolabial_cheek_MorphInterpolator_JinLipPuckerer.value_changed TO Right_nasolabial_cheek_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1429.AnyEvent('value_changed', True), Coordinate1413.FdPoint.EventIn);
+{ ROUTE Right_nasolabial_cheek_MorphInterpolator_JinLipsPart.value_changed TO Right_nasolabial_cheek_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1430.AnyEvent('value_changed', True), Coordinate1413.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1447;
 begin
-{ ROUTE Right_nasolabial_cheek_MorphInterpolator_JinLipsPart.value_changed TO Right_nasolabial_cheek_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1430.AnyEvent('value_changed', True), Coordinate1413.FdPoint.EventIn);
 { ROUTE Right_nasolabial_cheek_MorphInterpolator_JinLipStretcher.value_changed TO Right_nasolabial_cheek_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1431.AnyEvent('value_changed', True), Coordinate1413.FdPoint.EventIn);
 { ROUTE Right_nasolabial_cheek_MorphInterpolator_JinLipSuck.value_changed TO Right_nasolabial_cheek_COORD.set_point }
@@ -65516,12 +65514,12 @@ Group11.AddRoute(CoordinateInterpolator1454.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1455.AnyEvent('value_changed', True), Coordinate1450.FdPoint.EventIn);
 { ROUTE Right_nostril_MorphInterpolator_JinDimpler.value_changed TO Right_nostril_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1456.AnyEvent('value_changed', True), Coordinate1450.FdPoint.EventIn);
+{ ROUTE Right_nostril_MorphInterpolator_JinEyesClosed.value_changed TO Right_nostril_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1457.AnyEvent('value_changed', True), Coordinate1450.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1448;
 begin
-{ ROUTE Right_nostril_MorphInterpolator_JinEyesClosed.value_changed TO Right_nostril_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1457.AnyEvent('value_changed', True), Coordinate1450.FdPoint.EventIn);
 { ROUTE Right_nostril_MorphInterpolator_JinInnerBrowRaiser.value_changed TO Right_nostril_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1458.AnyEvent('value_changed', True), Coordinate1450.FdPoint.EventIn);
 { ROUTE Right_nostril_MorphInterpolator_JinJawDrop.value_changed TO Right_nostril_COORD.set_point }
@@ -65560,12 +65558,12 @@ Group11.AddRoute(CoordinateInterpolator1474.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1475.AnyEvent('value_changed', True), Coordinate1450.FdPoint.EventIn);
 { ROUTE Right_nostril_MorphInterpolator_JinSlit.value_changed TO Right_nostril_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1476.AnyEvent('value_changed', True), Coordinate1450.FdPoint.EventIn);
+{ ROUTE Right_nostril_MorphInterpolator_JinSquint.value_changed TO Right_nostril_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1477.AnyEvent('value_changed', True), Coordinate1450.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1449;
 begin
-{ ROUTE Right_nostril_MorphInterpolator_JinSquint.value_changed TO Right_nostril_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1477.AnyEvent('value_changed', True), Coordinate1450.FdPoint.EventIn);
 { ROUTE Right_nostril_MorphInterpolator_JinUpperLidRaiser.value_changed TO Right_nostril_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1478.AnyEvent('value_changed', True), Coordinate1450.FdPoint.EventIn);
 { ROUTE Right_nostril_MorphInterpolator_JinUpperLipRaiser.value_changed TO Right_nostril_COORD.set_point }
@@ -65604,12 +65602,12 @@ Group11.AddRoute(CoordinateInterpolator1501.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1502.AnyEvent('value_changed', True), Coordinate1487.FdPoint.EventIn);
 { ROUTE Right_pupil_MorphInterpolator_JinLipPuckerer.value_changed TO Right_pupil_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1503.AnyEvent('value_changed', True), Coordinate1487.FdPoint.EventIn);
+{ ROUTE Right_pupil_MorphInterpolator_JinLipsPart.value_changed TO Right_pupil_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1504.AnyEvent('value_changed', True), Coordinate1487.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1450;
 begin
-{ ROUTE Right_pupil_MorphInterpolator_JinLipsPart.value_changed TO Right_pupil_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1504.AnyEvent('value_changed', True), Coordinate1487.FdPoint.EventIn);
 { ROUTE Right_pupil_MorphInterpolator_JinLipStretcher.value_changed TO Right_pupil_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1505.AnyEvent('value_changed', True), Coordinate1487.FdPoint.EventIn);
 { ROUTE Right_pupil_MorphInterpolator_JinLipSuck.value_changed TO Right_pupil_COORD.set_point }
@@ -65648,12 +65646,12 @@ Group11.AddRoute(CoordinateInterpolator1528.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1529.AnyEvent('value_changed', True), Coordinate1524.FdPoint.EventIn);
 { ROUTE Right_temple_MorphInterpolator_JinDimpler.value_changed TO Right_temple_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1530.AnyEvent('value_changed', True), Coordinate1524.FdPoint.EventIn);
+{ ROUTE Right_temple_MorphInterpolator_JinEyesClosed.value_changed TO Right_temple_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1531.AnyEvent('value_changed', True), Coordinate1524.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1451;
 begin
-{ ROUTE Right_temple_MorphInterpolator_JinEyesClosed.value_changed TO Right_temple_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1531.AnyEvent('value_changed', True), Coordinate1524.FdPoint.EventIn);
 { ROUTE Right_temple_MorphInterpolator_JinInnerBrowRaiser.value_changed TO Right_temple_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1532.AnyEvent('value_changed', True), Coordinate1524.FdPoint.EventIn);
 { ROUTE Right_temple_MorphInterpolator_JinJawDrop.value_changed TO Right_temple_COORD.set_point }
@@ -65692,12 +65690,12 @@ Group11.AddRoute(CoordinateInterpolator1548.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1549.AnyEvent('value_changed', True), Coordinate1524.FdPoint.EventIn);
 { ROUTE Right_temple_MorphInterpolator_JinSlit.value_changed TO Right_temple_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1550.AnyEvent('value_changed', True), Coordinate1524.FdPoint.EventIn);
+{ ROUTE Right_temple_MorphInterpolator_JinSquint.value_changed TO Right_temple_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1551.AnyEvent('value_changed', True), Coordinate1524.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1452;
 begin
-{ ROUTE Right_temple_MorphInterpolator_JinSquint.value_changed TO Right_temple_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1551.AnyEvent('value_changed', True), Coordinate1524.FdPoint.EventIn);
 { ROUTE Right_temple_MorphInterpolator_JinUpperLidRaiser.value_changed TO Right_temple_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1552.AnyEvent('value_changed', True), Coordinate1524.FdPoint.EventIn);
 { ROUTE Right_temple_MorphInterpolator_JinUpperLipRaiser.value_changed TO Right_temple_COORD.set_point }
@@ -65736,12 +65734,12 @@ Group11.AddRoute(CoordinateInterpolator1575.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1576.AnyEvent('value_changed', True), Coordinate1561.FdPoint.EventIn);
 { ROUTE Right_upper_cutaneous_lip_MorphInterpolator_JinLipPuckerer.value_changed TO Right_upper_cutaneous_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1577.AnyEvent('value_changed', True), Coordinate1561.FdPoint.EventIn);
+{ ROUTE Right_upper_cutaneous_lip_MorphInterpolator_JinLipsPart.value_changed TO Right_upper_cutaneous_lip_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1578.AnyEvent('value_changed', True), Coordinate1561.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1453;
 begin
-{ ROUTE Right_upper_cutaneous_lip_MorphInterpolator_JinLipsPart.value_changed TO Right_upper_cutaneous_lip_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1578.AnyEvent('value_changed', True), Coordinate1561.FdPoint.EventIn);
 { ROUTE Right_upper_cutaneous_lip_MorphInterpolator_JinLipStretcher.value_changed TO Right_upper_cutaneous_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1579.AnyEvent('value_changed', True), Coordinate1561.FdPoint.EventIn);
 { ROUTE Right_upper_cutaneous_lip_MorphInterpolator_JinLipSuck.value_changed TO Right_upper_cutaneous_lip_COORD.set_point }
@@ -65780,12 +65778,12 @@ Group11.AddRoute(CoordinateInterpolator1602.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1603.AnyEvent('value_changed', True), Coordinate1598.FdPoint.EventIn);
 { ROUTE Right_upper_eyelid_MorphInterpolator_JinDimpler.value_changed TO Right_upper_eyelid_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1604.AnyEvent('value_changed', True), Coordinate1598.FdPoint.EventIn);
+{ ROUTE Right_upper_eyelid_MorphInterpolator_JinEyesClosed.value_changed TO Right_upper_eyelid_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1605.AnyEvent('value_changed', True), Coordinate1598.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1454;
 begin
-{ ROUTE Right_upper_eyelid_MorphInterpolator_JinEyesClosed.value_changed TO Right_upper_eyelid_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1605.AnyEvent('value_changed', True), Coordinate1598.FdPoint.EventIn);
 { ROUTE Right_upper_eyelid_MorphInterpolator_JinInnerBrowRaiser.value_changed TO Right_upper_eyelid_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1606.AnyEvent('value_changed', True), Coordinate1598.FdPoint.EventIn);
 { ROUTE Right_upper_eyelid_MorphInterpolator_JinJawDrop.value_changed TO Right_upper_eyelid_COORD.set_point }
@@ -65824,12 +65822,12 @@ Group11.AddRoute(CoordinateInterpolator1622.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1623.AnyEvent('value_changed', True), Coordinate1598.FdPoint.EventIn);
 { ROUTE Right_upper_eyelid_MorphInterpolator_JinSlit.value_changed TO Right_upper_eyelid_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1624.AnyEvent('value_changed', True), Coordinate1598.FdPoint.EventIn);
+{ ROUTE Right_upper_eyelid_MorphInterpolator_JinSquint.value_changed TO Right_upper_eyelid_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1625.AnyEvent('value_changed', True), Coordinate1598.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1455;
 begin
-{ ROUTE Right_upper_eyelid_MorphInterpolator_JinSquint.value_changed TO Right_upper_eyelid_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1625.AnyEvent('value_changed', True), Coordinate1598.FdPoint.EventIn);
 { ROUTE Right_upper_eyelid_MorphInterpolator_JinUpperLidRaiser.value_changed TO Right_upper_eyelid_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1626.AnyEvent('value_changed', True), Coordinate1598.FdPoint.EventIn);
 { ROUTE Right_upper_eyelid_MorphInterpolator_JinUpperLipRaiser.value_changed TO Right_upper_eyelid_COORD.set_point }
@@ -65868,12 +65866,12 @@ Group11.AddRoute(CoordinateInterpolator1649.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1650.AnyEvent('value_changed', True), Coordinate1635.FdPoint.EventIn);
 { ROUTE Right_upper_vermillion_lip_MorphInterpolator_JinLipsPart.value_changed TO Right_upper_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1651.AnyEvent('value_changed', True), Coordinate1635.FdPoint.EventIn);
+{ ROUTE Right_upper_vermillion_lip_MorphInterpolator_JinLipStretcher.value_changed TO Right_upper_vermillion_lip_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1652.AnyEvent('value_changed', True), Coordinate1635.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1456;
 begin
-{ ROUTE Right_upper_vermillion_lip_MorphInterpolator_JinLipStretcher.value_changed TO Right_upper_vermillion_lip_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1652.AnyEvent('value_changed', True), Coordinate1635.FdPoint.EventIn);
 { ROUTE Right_upper_vermillion_lip_MorphInterpolator_JinLipSuck.value_changed TO Right_upper_vermillion_lip_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1653.AnyEvent('value_changed', True), Coordinate1635.FdPoint.EventIn);
 { ROUTE Right_upper_vermillion_lip_MorphInterpolator_JinLipTightener.value_changed TO Right_upper_vermillion_lip_COORD.set_point }
@@ -65912,12 +65910,12 @@ Group11.AddRoute(CoordinateInterpolator1676.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1677.AnyEvent('value_changed', True), Coordinate1671.FdPoint.EventIn);
 { ROUTE Tongue_MorphInterpolator_JinEyesClosed.value_changed TO Tongue_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1678.AnyEvent('value_changed', True), Coordinate1671.FdPoint.EventIn);
+{ ROUTE Tongue_MorphInterpolator_JinInnerBrowRaiser.value_changed TO Tongue_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1679.AnyEvent('value_changed', True), Coordinate1671.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1457;
 begin
-{ ROUTE Tongue_MorphInterpolator_JinInnerBrowRaiser.value_changed TO Tongue_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1679.AnyEvent('value_changed', True), Coordinate1671.FdPoint.EventIn);
 { ROUTE Tongue_MorphInterpolator_JinJawDrop.value_changed TO Tongue_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1680.AnyEvent('value_changed', True), Coordinate1671.FdPoint.EventIn);
 { ROUTE Tongue_MorphInterpolator_JinLidDroop.value_changed TO Tongue_COORD.set_point }
@@ -65956,12 +65954,12 @@ Group11.AddRoute(CoordinateInterpolator1696.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1697.AnyEvent('value_changed', True), Coordinate1671.FdPoint.EventIn);
 { ROUTE Tongue_MorphInterpolator_JinSquint.value_changed TO Tongue_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1698.AnyEvent('value_changed', True), Coordinate1671.FdPoint.EventIn);
+{ ROUTE Tongue_MorphInterpolator_JinUpperLidRaiser.value_changed TO Tongue_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1699.AnyEvent('value_changed', True), Coordinate1671.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1458;
 begin
-{ ROUTE Tongue_MorphInterpolator_JinUpperLidRaiser.value_changed TO Tongue_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1699.AnyEvent('value_changed', True), Coordinate1671.FdPoint.EventIn);
 { ROUTE Tongue_MorphInterpolator_JinUpperLipRaiser.value_changed TO Tongue_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1700.AnyEvent('value_changed', True), Coordinate1671.FdPoint.EventIn);
 { ROUTE Tongue_MorphInterpolator_JinWink.value_changed TO Tongue_COORD.set_point }
@@ -66000,12 +65998,12 @@ Group11.AddRoute(CoordinateInterpolator1723.AnyEvent('value_changed', True), Coo
 Group11.AddRoute(CoordinateInterpolator1724.AnyEvent('value_changed', True), Coordinate1708.FdPoint.EventIn);
 { ROUTE Upper_teeth_MorphInterpolator_JinLipsPart.value_changed TO Upper_teeth_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1725.AnyEvent('value_changed', True), Coordinate1708.FdPoint.EventIn);
+{ ROUTE Upper_teeth_MorphInterpolator_JinLipStretcher.value_changed TO Upper_teeth_COORD.set_point }
+Group11.AddRoute(CoordinateInterpolator1726.AnyEvent('value_changed', True), Coordinate1708.FdPoint.EventIn);
 end;
 
 procedure InitBackToCoordinatePart1459;
 begin
-{ ROUTE Upper_teeth_MorphInterpolator_JinLipStretcher.value_changed TO Upper_teeth_COORD.set_point }
-Group11.AddRoute(CoordinateInterpolator1726.AnyEvent('value_changed', True), Coordinate1708.FdPoint.EventIn);
 { ROUTE Upper_teeth_MorphInterpolator_JinLipSuck.value_changed TO Upper_teeth_COORD.set_point }
 Group11.AddRoute(CoordinateInterpolator1727.AnyEvent('value_changed', True), Coordinate1708.FdPoint.EventIn);
 { ROUTE Upper_teeth_MorphInterpolator_JinLipTightener.value_changed TO Upper_teeth_COORD.set_point }

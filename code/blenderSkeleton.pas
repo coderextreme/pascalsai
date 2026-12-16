@@ -915,154 +915,154 @@ var
   Transform1197: TTransformNode;
   HAnimSite1199: THAnimSiteNode;
   Transform1200: TTransformNode;
-  TimeSensor1348: TTimeSensorNode;
-  ProximitySensor1349: TProximitySensorNode;
-  OrientationInterpolator1350: TOrientationInterpolatorNode;
-  OrientationInterpolator1351: TOrientationInterpolatorNode;
-  OrientationInterpolator1352: TOrientationInterpolatorNode;
-  OrientationInterpolator1353: TOrientationInterpolatorNode;
-  OrientationInterpolator1354: TOrientationInterpolatorNode;
-  OrientationInterpolator1355: TOrientationInterpolatorNode;
-  OrientationInterpolator1356: TOrientationInterpolatorNode;
-  OrientationInterpolator1357: TOrientationInterpolatorNode;
-  OrientationInterpolator1358: TOrientationInterpolatorNode;
-  OrientationInterpolator1359: TOrientationInterpolatorNode;
-  OrientationInterpolator1360: TOrientationInterpolatorNode;
-  OrientationInterpolator1361: TOrientationInterpolatorNode;
-  OrientationInterpolator1362: TOrientationInterpolatorNode;
-  OrientationInterpolator1363: TOrientationInterpolatorNode;
-  OrientationInterpolator1364: TOrientationInterpolatorNode;
-  OrientationInterpolator1365: TOrientationInterpolatorNode;
-  OrientationInterpolator1366: TOrientationInterpolatorNode;
-  OrientationInterpolator1367: TOrientationInterpolatorNode;
-  OrientationInterpolator1368: TOrientationInterpolatorNode;
-  OrientationInterpolator1369: TOrientationInterpolatorNode;
-  OrientationInterpolator1370: TOrientationInterpolatorNode;
-  OrientationInterpolator1371: TOrientationInterpolatorNode;
-  OrientationInterpolator1372: TOrientationInterpolatorNode;
-  OrientationInterpolator1373: TOrientationInterpolatorNode;
-  OrientationInterpolator1374: TOrientationInterpolatorNode;
-  OrientationInterpolator1375: TOrientationInterpolatorNode;
-  OrientationInterpolator1376: TOrientationInterpolatorNode;
-  OrientationInterpolator1377: TOrientationInterpolatorNode;
-  OrientationInterpolator1378: TOrientationInterpolatorNode;
-  OrientationInterpolator1379: TOrientationInterpolatorNode;
-  OrientationInterpolator1380: TOrientationInterpolatorNode;
-  OrientationInterpolator1381: TOrientationInterpolatorNode;
-  OrientationInterpolator1382: TOrientationInterpolatorNode;
-  OrientationInterpolator1383: TOrientationInterpolatorNode;
-  OrientationInterpolator1384: TOrientationInterpolatorNode;
-  OrientationInterpolator1385: TOrientationInterpolatorNode;
-  OrientationInterpolator1386: TOrientationInterpolatorNode;
-  OrientationInterpolator1387: TOrientationInterpolatorNode;
-  OrientationInterpolator1388: TOrientationInterpolatorNode;
-  OrientationInterpolator1389: TOrientationInterpolatorNode;
-  OrientationInterpolator1390: TOrientationInterpolatorNode;
-  OrientationInterpolator1391: TOrientationInterpolatorNode;
-  OrientationInterpolator1392: TOrientationInterpolatorNode;
-  OrientationInterpolator1393: TOrientationInterpolatorNode;
-  OrientationInterpolator1394: TOrientationInterpolatorNode;
-  OrientationInterpolator1395: TOrientationInterpolatorNode;
-  OrientationInterpolator1396: TOrientationInterpolatorNode;
-  OrientationInterpolator1397: TOrientationInterpolatorNode;
-  OrientationInterpolator1398: TOrientationInterpolatorNode;
-  OrientationInterpolator1399: TOrientationInterpolatorNode;
-  OrientationInterpolator1400: TOrientationInterpolatorNode;
-  OrientationInterpolator1401: TOrientationInterpolatorNode;
-  OrientationInterpolator1402: TOrientationInterpolatorNode;
-  OrientationInterpolator1403: TOrientationInterpolatorNode;
-  OrientationInterpolator1404: TOrientationInterpolatorNode;
-  OrientationInterpolator1405: TOrientationInterpolatorNode;
-  OrientationInterpolator1406: TOrientationInterpolatorNode;
-  OrientationInterpolator1407: TOrientationInterpolatorNode;
-  OrientationInterpolator1408: TOrientationInterpolatorNode;
-  OrientationInterpolator1409: TOrientationInterpolatorNode;
-  OrientationInterpolator1410: TOrientationInterpolatorNode;
-  OrientationInterpolator1411: TOrientationInterpolatorNode;
-  OrientationInterpolator1412: TOrientationInterpolatorNode;
-  OrientationInterpolator1413: TOrientationInterpolatorNode;
-  OrientationInterpolator1414: TOrientationInterpolatorNode;
-  OrientationInterpolator1415: TOrientationInterpolatorNode;
-  OrientationInterpolator1416: TOrientationInterpolatorNode;
-  OrientationInterpolator1417: TOrientationInterpolatorNode;
-  OrientationInterpolator1418: TOrientationInterpolatorNode;
-  OrientationInterpolator1419: TOrientationInterpolatorNode;
-  OrientationInterpolator1420: TOrientationInterpolatorNode;
-  OrientationInterpolator1421: TOrientationInterpolatorNode;
-  OrientationInterpolator1422: TOrientationInterpolatorNode;
-  OrientationInterpolator1423: TOrientationInterpolatorNode;
-  OrientationInterpolator1424: TOrientationInterpolatorNode;
-  OrientationInterpolator1425: TOrientationInterpolatorNode;
-  OrientationInterpolator1426: TOrientationInterpolatorNode;
-  OrientationInterpolator1427: TOrientationInterpolatorNode;
-  OrientationInterpolator1428: TOrientationInterpolatorNode;
-  OrientationInterpolator1429: TOrientationInterpolatorNode;
-  OrientationInterpolator1430: TOrientationInterpolatorNode;
-  OrientationInterpolator1431: TOrientationInterpolatorNode;
-  OrientationInterpolator1432: TOrientationInterpolatorNode;
-  OrientationInterpolator1433: TOrientationInterpolatorNode;
-  OrientationInterpolator1434: TOrientationInterpolatorNode;
-  OrientationInterpolator1435: TOrientationInterpolatorNode;
-  OrientationInterpolator1436: TOrientationInterpolatorNode;
-  OrientationInterpolator1437: TOrientationInterpolatorNode;
-  OrientationInterpolator1438: TOrientationInterpolatorNode;
-  OrientationInterpolator1439: TOrientationInterpolatorNode;
-  OrientationInterpolator1440: TOrientationInterpolatorNode;
-  OrientationInterpolator1441: TOrientationInterpolatorNode;
-  OrientationInterpolator1442: TOrientationInterpolatorNode;
-  OrientationInterpolator1443: TOrientationInterpolatorNode;
-  OrientationInterpolator1444: TOrientationInterpolatorNode;
-  OrientationInterpolator1445: TOrientationInterpolatorNode;
-  OrientationInterpolator1446: TOrientationInterpolatorNode;
-  OrientationInterpolator1447: TOrientationInterpolatorNode;
-  OrientationInterpolator1448: TOrientationInterpolatorNode;
-  OrientationInterpolator1449: TOrientationInterpolatorNode;
-  OrientationInterpolator1450: TOrientationInterpolatorNode;
-  OrientationInterpolator1451: TOrientationInterpolatorNode;
-  OrientationInterpolator1452: TOrientationInterpolatorNode;
-  OrientationInterpolator1453: TOrientationInterpolatorNode;
-  OrientationInterpolator1454: TOrientationInterpolatorNode;
-  OrientationInterpolator1455: TOrientationInterpolatorNode;
-  OrientationInterpolator1456: TOrientationInterpolatorNode;
-  OrientationInterpolator1457: TOrientationInterpolatorNode;
-  OrientationInterpolator1458: TOrientationInterpolatorNode;
-  OrientationInterpolator1459: TOrientationInterpolatorNode;
-  OrientationInterpolator1460: TOrientationInterpolatorNode;
-  OrientationInterpolator1461: TOrientationInterpolatorNode;
-  OrientationInterpolator1462: TOrientationInterpolatorNode;
-  OrientationInterpolator1463: TOrientationInterpolatorNode;
-  OrientationInterpolator1464: TOrientationInterpolatorNode;
-  OrientationInterpolator1465: TOrientationInterpolatorNode;
-  OrientationInterpolator1466: TOrientationInterpolatorNode;
-  OrientationInterpolator1467: TOrientationInterpolatorNode;
-  OrientationInterpolator1468: TOrientationInterpolatorNode;
-  OrientationInterpolator1469: TOrientationInterpolatorNode;
-  OrientationInterpolator1470: TOrientationInterpolatorNode;
-  OrientationInterpolator1471: TOrientationInterpolatorNode;
-  OrientationInterpolator1472: TOrientationInterpolatorNode;
-  OrientationInterpolator1473: TOrientationInterpolatorNode;
-  OrientationInterpolator1474: TOrientationInterpolatorNode;
-  OrientationInterpolator1475: TOrientationInterpolatorNode;
-  OrientationInterpolator1476: TOrientationInterpolatorNode;
-  OrientationInterpolator1477: TOrientationInterpolatorNode;
-  OrientationInterpolator1478: TOrientationInterpolatorNode;
-  OrientationInterpolator1479: TOrientationInterpolatorNode;
-  OrientationInterpolator1480: TOrientationInterpolatorNode;
-  OrientationInterpolator1481: TOrientationInterpolatorNode;
-  OrientationInterpolator1482: TOrientationInterpolatorNode;
-  OrientationInterpolator1483: TOrientationInterpolatorNode;
-  OrientationInterpolator1484: TOrientationInterpolatorNode;
-  OrientationInterpolator1485: TOrientationInterpolatorNode;
-  OrientationInterpolator1486: TOrientationInterpolatorNode;
-  OrientationInterpolator1487: TOrientationInterpolatorNode;
-  OrientationInterpolator1488: TOrientationInterpolatorNode;
-  OrientationInterpolator1489: TOrientationInterpolatorNode;
-  OrientationInterpolator1490: TOrientationInterpolatorNode;
-  OrientationInterpolator1491: TOrientationInterpolatorNode;
-  OrientationInterpolator1492: TOrientationInterpolatorNode;
-  OrientationInterpolator1493: TOrientationInterpolatorNode;
-  OrientationInterpolator1494: TOrientationInterpolatorNode;
-  OrientationInterpolator1495: TOrientationInterpolatorNode;
+  TimeSensor1202: TTimeSensorNode;
+  ProximitySensor1203: TProximitySensorNode;
+  OrientationInterpolator1204: TOrientationInterpolatorNode;
+  OrientationInterpolator1205: TOrientationInterpolatorNode;
+  OrientationInterpolator1206: TOrientationInterpolatorNode;
+  OrientationInterpolator1207: TOrientationInterpolatorNode;
+  OrientationInterpolator1208: TOrientationInterpolatorNode;
+  OrientationInterpolator1209: TOrientationInterpolatorNode;
+  OrientationInterpolator1210: TOrientationInterpolatorNode;
+  OrientationInterpolator1211: TOrientationInterpolatorNode;
+  OrientationInterpolator1212: TOrientationInterpolatorNode;
+  OrientationInterpolator1213: TOrientationInterpolatorNode;
+  OrientationInterpolator1214: TOrientationInterpolatorNode;
+  OrientationInterpolator1215: TOrientationInterpolatorNode;
+  OrientationInterpolator1216: TOrientationInterpolatorNode;
+  OrientationInterpolator1217: TOrientationInterpolatorNode;
+  OrientationInterpolator1218: TOrientationInterpolatorNode;
+  OrientationInterpolator1219: TOrientationInterpolatorNode;
+  OrientationInterpolator1220: TOrientationInterpolatorNode;
+  OrientationInterpolator1221: TOrientationInterpolatorNode;
+  OrientationInterpolator1222: TOrientationInterpolatorNode;
+  OrientationInterpolator1223: TOrientationInterpolatorNode;
+  OrientationInterpolator1224: TOrientationInterpolatorNode;
+  OrientationInterpolator1225: TOrientationInterpolatorNode;
+  OrientationInterpolator1226: TOrientationInterpolatorNode;
+  OrientationInterpolator1227: TOrientationInterpolatorNode;
+  OrientationInterpolator1228: TOrientationInterpolatorNode;
+  OrientationInterpolator1229: TOrientationInterpolatorNode;
+  OrientationInterpolator1230: TOrientationInterpolatorNode;
+  OrientationInterpolator1231: TOrientationInterpolatorNode;
+  OrientationInterpolator1232: TOrientationInterpolatorNode;
+  OrientationInterpolator1233: TOrientationInterpolatorNode;
+  OrientationInterpolator1234: TOrientationInterpolatorNode;
+  OrientationInterpolator1235: TOrientationInterpolatorNode;
+  OrientationInterpolator1236: TOrientationInterpolatorNode;
+  OrientationInterpolator1237: TOrientationInterpolatorNode;
+  OrientationInterpolator1238: TOrientationInterpolatorNode;
+  OrientationInterpolator1239: TOrientationInterpolatorNode;
+  OrientationInterpolator1240: TOrientationInterpolatorNode;
+  OrientationInterpolator1241: TOrientationInterpolatorNode;
+  OrientationInterpolator1242: TOrientationInterpolatorNode;
+  OrientationInterpolator1243: TOrientationInterpolatorNode;
+  OrientationInterpolator1244: TOrientationInterpolatorNode;
+  OrientationInterpolator1245: TOrientationInterpolatorNode;
+  OrientationInterpolator1246: TOrientationInterpolatorNode;
+  OrientationInterpolator1247: TOrientationInterpolatorNode;
+  OrientationInterpolator1248: TOrientationInterpolatorNode;
+  OrientationInterpolator1249: TOrientationInterpolatorNode;
+  OrientationInterpolator1250: TOrientationInterpolatorNode;
+  OrientationInterpolator1251: TOrientationInterpolatorNode;
+  OrientationInterpolator1252: TOrientationInterpolatorNode;
+  OrientationInterpolator1253: TOrientationInterpolatorNode;
+  OrientationInterpolator1254: TOrientationInterpolatorNode;
+  OrientationInterpolator1255: TOrientationInterpolatorNode;
+  OrientationInterpolator1256: TOrientationInterpolatorNode;
+  OrientationInterpolator1257: TOrientationInterpolatorNode;
+  OrientationInterpolator1258: TOrientationInterpolatorNode;
+  OrientationInterpolator1259: TOrientationInterpolatorNode;
+  OrientationInterpolator1260: TOrientationInterpolatorNode;
+  OrientationInterpolator1261: TOrientationInterpolatorNode;
+  OrientationInterpolator1262: TOrientationInterpolatorNode;
+  OrientationInterpolator1263: TOrientationInterpolatorNode;
+  OrientationInterpolator1264: TOrientationInterpolatorNode;
+  OrientationInterpolator1265: TOrientationInterpolatorNode;
+  OrientationInterpolator1266: TOrientationInterpolatorNode;
+  OrientationInterpolator1267: TOrientationInterpolatorNode;
+  OrientationInterpolator1268: TOrientationInterpolatorNode;
+  OrientationInterpolator1269: TOrientationInterpolatorNode;
+  OrientationInterpolator1270: TOrientationInterpolatorNode;
+  OrientationInterpolator1271: TOrientationInterpolatorNode;
+  OrientationInterpolator1272: TOrientationInterpolatorNode;
+  OrientationInterpolator1273: TOrientationInterpolatorNode;
+  OrientationInterpolator1274: TOrientationInterpolatorNode;
+  OrientationInterpolator1275: TOrientationInterpolatorNode;
+  OrientationInterpolator1276: TOrientationInterpolatorNode;
+  OrientationInterpolator1277: TOrientationInterpolatorNode;
+  OrientationInterpolator1278: TOrientationInterpolatorNode;
+  OrientationInterpolator1279: TOrientationInterpolatorNode;
+  OrientationInterpolator1280: TOrientationInterpolatorNode;
+  OrientationInterpolator1281: TOrientationInterpolatorNode;
+  OrientationInterpolator1282: TOrientationInterpolatorNode;
+  OrientationInterpolator1283: TOrientationInterpolatorNode;
+  OrientationInterpolator1284: TOrientationInterpolatorNode;
+  OrientationInterpolator1285: TOrientationInterpolatorNode;
+  OrientationInterpolator1286: TOrientationInterpolatorNode;
+  OrientationInterpolator1287: TOrientationInterpolatorNode;
+  OrientationInterpolator1288: TOrientationInterpolatorNode;
+  OrientationInterpolator1289: TOrientationInterpolatorNode;
+  OrientationInterpolator1290: TOrientationInterpolatorNode;
+  OrientationInterpolator1291: TOrientationInterpolatorNode;
+  OrientationInterpolator1292: TOrientationInterpolatorNode;
+  OrientationInterpolator1293: TOrientationInterpolatorNode;
+  OrientationInterpolator1294: TOrientationInterpolatorNode;
+  OrientationInterpolator1295: TOrientationInterpolatorNode;
+  OrientationInterpolator1296: TOrientationInterpolatorNode;
+  OrientationInterpolator1297: TOrientationInterpolatorNode;
+  OrientationInterpolator1298: TOrientationInterpolatorNode;
+  OrientationInterpolator1299: TOrientationInterpolatorNode;
+  OrientationInterpolator1300: TOrientationInterpolatorNode;
+  OrientationInterpolator1301: TOrientationInterpolatorNode;
+  OrientationInterpolator1302: TOrientationInterpolatorNode;
+  OrientationInterpolator1303: TOrientationInterpolatorNode;
+  OrientationInterpolator1304: TOrientationInterpolatorNode;
+  OrientationInterpolator1305: TOrientationInterpolatorNode;
+  OrientationInterpolator1306: TOrientationInterpolatorNode;
+  OrientationInterpolator1307: TOrientationInterpolatorNode;
+  OrientationInterpolator1308: TOrientationInterpolatorNode;
+  OrientationInterpolator1309: TOrientationInterpolatorNode;
+  OrientationInterpolator1310: TOrientationInterpolatorNode;
+  OrientationInterpolator1311: TOrientationInterpolatorNode;
+  OrientationInterpolator1312: TOrientationInterpolatorNode;
+  OrientationInterpolator1313: TOrientationInterpolatorNode;
+  OrientationInterpolator1314: TOrientationInterpolatorNode;
+  OrientationInterpolator1315: TOrientationInterpolatorNode;
+  OrientationInterpolator1316: TOrientationInterpolatorNode;
+  OrientationInterpolator1317: TOrientationInterpolatorNode;
+  OrientationInterpolator1318: TOrientationInterpolatorNode;
+  OrientationInterpolator1319: TOrientationInterpolatorNode;
+  OrientationInterpolator1320: TOrientationInterpolatorNode;
+  OrientationInterpolator1321: TOrientationInterpolatorNode;
+  OrientationInterpolator1322: TOrientationInterpolatorNode;
+  OrientationInterpolator1323: TOrientationInterpolatorNode;
+  OrientationInterpolator1324: TOrientationInterpolatorNode;
+  OrientationInterpolator1325: TOrientationInterpolatorNode;
+  OrientationInterpolator1326: TOrientationInterpolatorNode;
+  OrientationInterpolator1327: TOrientationInterpolatorNode;
+  OrientationInterpolator1328: TOrientationInterpolatorNode;
+  OrientationInterpolator1329: TOrientationInterpolatorNode;
+  OrientationInterpolator1330: TOrientationInterpolatorNode;
+  OrientationInterpolator1331: TOrientationInterpolatorNode;
+  OrientationInterpolator1332: TOrientationInterpolatorNode;
+  OrientationInterpolator1333: TOrientationInterpolatorNode;
+  OrientationInterpolator1334: TOrientationInterpolatorNode;
+  OrientationInterpolator1335: TOrientationInterpolatorNode;
+  OrientationInterpolator1336: TOrientationInterpolatorNode;
+  OrientationInterpolator1337: TOrientationInterpolatorNode;
+  OrientationInterpolator1338: TOrientationInterpolatorNode;
+  OrientationInterpolator1339: TOrientationInterpolatorNode;
+  OrientationInterpolator1340: TOrientationInterpolatorNode;
+  OrientationInterpolator1341: TOrientationInterpolatorNode;
+  OrientationInterpolator1342: TOrientationInterpolatorNode;
+  OrientationInterpolator1343: TOrientationInterpolatorNode;
+  OrientationInterpolator1344: TOrientationInterpolatorNode;
+  OrientationInterpolator1345: TOrientationInterpolatorNode;
+  OrientationInterpolator1346: TOrientationInterpolatorNode;
+  OrientationInterpolator1347: TOrientationInterpolatorNode;
+  OrientationInterpolator1348: TOrientationInterpolatorNode;
+  OrientationInterpolator1349: TOrientationInterpolatorNode;
 
 procedure InitblenderSkeletonPart0;
 begin
@@ -5012,1627 +5012,1465 @@ HAnimJoint498.FdChildren.Add(HAnimJoint506);
 HAnimJoint34.FdChildren.Add(HAnimJoint498);
 HAnimJoint26.FdChildren.Add(HAnimJoint34);
 HAnimHumanoid25.FdSkeleton.Add(HAnimJoint26);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint34);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint42);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint50);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint58);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint66);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint74);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint82);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint90);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint98);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint106);
+Transform24.FdChildren.Add(HAnimHumanoid25);
+Group7.FdChildren.Add(Transform24);
+TimeSensor1202 := TTimeSensorNode.Create;
+TimeSensor1202.X3DName := 'Armature_Clock';
+TimeSensor1202.CycleInterval := 10.4166666666667;
+TimeSensor1202.Loop := True;
+Group7.FdChildren.Add(TimeSensor1202);
+ProximitySensor1203 := TProximitySensorNode.Create;
+ProximitySensor1203.X3DName := 'Armature_Close';
+ProximitySensor1203.Size := Vector3(1000000, 1000000, 1000000);
 end;
 
 procedure InitblenderSkeletonPart90;
 begin
-HAnimHumanoid25.FdJoints.Add(HAnimJoint114);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint122);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint130);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint138);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint146);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint154);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint162);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint170);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint178);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint186);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint194);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint202);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint210);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint218);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint226);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint234);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint242);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint250);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint258);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint266);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint274);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint282);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint290);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint298);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint306);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint314);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint322);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint330);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint338);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint346);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint354);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint362);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint370);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint378);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint386);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint394);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint402);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint410);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint418);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint426);
+Group7.FdChildren.Add(ProximitySensor1203);
+OrientationInterpolator1204 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1204.X3DName := 'Armature_OI_sacrum';
+OrientationInterpolator1204.SetKey([0, 1]);
+OrientationInterpolator1204.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1204);
+OrientationInterpolator1205 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1205.X3DName := 'Armature_OI_pelvis';
+OrientationInterpolator1205.SetKey([0, 1]);
+OrientationInterpolator1205.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1205);
+OrientationInterpolator1206 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1206.X3DName := 'Armature_OI_l_thigh';
+OrientationInterpolator1206.SetKey([0, 1]);
+OrientationInterpolator1206.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1206);
+OrientationInterpolator1207 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1207.X3DName := 'Armature_OI_l_calf';
+OrientationInterpolator1207.SetKey([0, 1]);
+OrientationInterpolator1207.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1207);
+OrientationInterpolator1208 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1208.X3DName := 'Armature_OI_l_talus';
+OrientationInterpolator1208.SetKey([0, 1]);
+OrientationInterpolator1208.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1208);
+OrientationInterpolator1209 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1209.X3DName := 'Armature_OI_l_navicular';
+OrientationInterpolator1209.SetKey([0, 1]);
+OrientationInterpolator1209.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1209);
+OrientationInterpolator1210 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1210.X3DName := 'Armature_OI_l_cuneiform_1';
+OrientationInterpolator1210.SetKey([0, 1]);
+OrientationInterpolator1210.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1210);
+OrientationInterpolator1211 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1211.X3DName := 'Armature_OI_l_metatarsal_1';
+OrientationInterpolator1211.SetKey([0, 1]);
+OrientationInterpolator1211.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart91;
 begin
-HAnimHumanoid25.FdJoints.Add(HAnimJoint434);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint442);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint450);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint458);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint466);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint474);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint482);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint490);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint498);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint506);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint514);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint522);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint530);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint538);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint546);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint554);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint562);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint570);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint578);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint586);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint594);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint602);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint610);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint618);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint626);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint634);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint642);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint650);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint658);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint666);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint674);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint682);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint690);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint698);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint706);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint714);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint722);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint730);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint738);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint746);
+Group7.FdChildren.Add(OrientationInterpolator1211);
+OrientationInterpolator1212 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1212.X3DName := 'Armature_OI_l_tarsal_proximal_phalanx_1';
+OrientationInterpolator1212.SetKey([0, 1]);
+OrientationInterpolator1212.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1212);
+OrientationInterpolator1213 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1213.X3DName := 'Armature_OI_l_tarsal_distal_phalanx_1';
+OrientationInterpolator1213.SetKey([0, 1]);
+OrientationInterpolator1213.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1213);
+OrientationInterpolator1214 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1214.X3DName := 'Armature_OI_l_cuneiform_2';
+OrientationInterpolator1214.SetKey([0, 1]);
+OrientationInterpolator1214.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1214);
+OrientationInterpolator1215 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1215.X3DName := 'Armature_OI_l_metatarsal_2';
+OrientationInterpolator1215.SetKey([0, 1]);
+OrientationInterpolator1215.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1215);
+OrientationInterpolator1216 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1216.X3DName := 'Armature_OI_l_tarsal_proximal_phalanx_2';
+OrientationInterpolator1216.SetKey([0, 1]);
+OrientationInterpolator1216.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1216);
+OrientationInterpolator1217 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1217.X3DName := 'Armature_OI_l_tarsal_middle_phalanx_2';
+OrientationInterpolator1217.SetKey([0, 1]);
+OrientationInterpolator1217.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1217);
+OrientationInterpolator1218 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1218.X3DName := 'Armature_OI_l_tarsal_distal_phalanx_2';
+OrientationInterpolator1218.SetKey([0, 1]);
+OrientationInterpolator1218.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1218);
+OrientationInterpolator1219 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1219.X3DName := 'Armature_OI_l_cuneiform_3';
+OrientationInterpolator1219.SetKey([0, 1]);
+OrientationInterpolator1219.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart92;
 begin
-HAnimHumanoid25.FdJoints.Add(HAnimJoint754);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint762);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint770);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint778);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint786);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint794);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint802);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint810);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint818);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint826);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint834);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint842);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint850);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint858);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint866);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint874);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint882);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint890);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint898);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint906);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint914);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint922);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint930);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint938);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint946);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint954);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint962);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint970);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint978);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint986);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint994);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1002);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1010);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1018);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1026);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1034);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1042);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1050);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1058);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1066);
+Group7.FdChildren.Add(OrientationInterpolator1219);
+OrientationInterpolator1220 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1220.X3DName := 'Armature_OI_l_metatarsal_3';
+OrientationInterpolator1220.SetKey([0, 1]);
+OrientationInterpolator1220.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1220);
+OrientationInterpolator1221 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1221.X3DName := 'Armature_OI_l_tarsal_proximal_phalanx_3';
+OrientationInterpolator1221.SetKey([0, 1]);
+OrientationInterpolator1221.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1221);
+OrientationInterpolator1222 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1222.X3DName := 'Armature_OI_l_tarsal_middle_phalanx_3';
+OrientationInterpolator1222.SetKey([0, 1]);
+OrientationInterpolator1222.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1222);
+OrientationInterpolator1223 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1223.X3DName := 'Armature_OI_l_tarsal_distal_phalanx_3';
+OrientationInterpolator1223.SetKey([0, 1]);
+OrientationInterpolator1223.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1223);
+OrientationInterpolator1224 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1224.X3DName := 'Armature_OI_l_calcaneus';
+OrientationInterpolator1224.SetKey([0, 1]);
+OrientationInterpolator1224.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1224);
+OrientationInterpolator1225 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1225.X3DName := 'Armature_OI_l_cuboid';
+OrientationInterpolator1225.SetKey([0, 1]);
+OrientationInterpolator1225.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1225);
+OrientationInterpolator1226 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1226.X3DName := 'Armature_OI_l_metatarsal_4';
+OrientationInterpolator1226.SetKey([0, 1]);
+OrientationInterpolator1226.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1226);
+OrientationInterpolator1227 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1227.X3DName := 'Armature_OI_l_tarsal_proximal_phalanx_4';
+OrientationInterpolator1227.SetKey([0, 1]);
+OrientationInterpolator1227.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart93;
 begin
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1074);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1082);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1090);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1098);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1106);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1114);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1122);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1130);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1138);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1146);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1154);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1162);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1170);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1178);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1186);
-HAnimHumanoid25.FdJoints.Add(HAnimJoint1194);
-Transform24.FdChildren.Add(HAnimHumanoid25);
-Group7.FdChildren.Add(Transform24);
-TimeSensor1348 := TTimeSensorNode.Create;
-TimeSensor1348.X3DName := 'Armature_Clock';
-TimeSensor1348.CycleInterval := 10.4166666666667;
-TimeSensor1348.Loop := True;
-Group7.FdChildren.Add(TimeSensor1348);
-ProximitySensor1349 := TProximitySensorNode.Create;
-ProximitySensor1349.X3DName := 'Armature_Close';
-ProximitySensor1349.Size := Vector3(1000000, 1000000, 1000000);
-Group7.FdChildren.Add(ProximitySensor1349);
-OrientationInterpolator1350 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1350.X3DName := 'Armature_OI_sacrum';
-OrientationInterpolator1350.SetKey([0, 1]);
-OrientationInterpolator1350.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1350);
-OrientationInterpolator1351 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1351.X3DName := 'Armature_OI_pelvis';
-OrientationInterpolator1351.SetKey([0, 1]);
-OrientationInterpolator1351.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1351);
-OrientationInterpolator1352 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1352.X3DName := 'Armature_OI_l_thigh';
-OrientationInterpolator1352.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1227);
+OrientationInterpolator1228 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1228.X3DName := 'Armature_OI_l_tarsal_middle_phalanx_4';
+OrientationInterpolator1228.SetKey([0, 1]);
+OrientationInterpolator1228.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1228);
+OrientationInterpolator1229 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1229.X3DName := 'Armature_OI_l_tarsal_distal_phalanx_4';
+OrientationInterpolator1229.SetKey([0, 1]);
+OrientationInterpolator1229.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1229);
+OrientationInterpolator1230 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1230.X3DName := 'Armature_OI_l_metatarsal_5';
+OrientationInterpolator1230.SetKey([0, 1]);
+OrientationInterpolator1230.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1230);
+OrientationInterpolator1231 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1231.X3DName := 'Armature_OI_l_tarsal_proximal_phalanx_5';
+OrientationInterpolator1231.SetKey([0, 1]);
+OrientationInterpolator1231.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1231);
+OrientationInterpolator1232 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1232.X3DName := 'Armature_OI_l_tarsal_middle_phalanx_5';
+OrientationInterpolator1232.SetKey([0, 1]);
+OrientationInterpolator1232.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1232);
+OrientationInterpolator1233 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1233.X3DName := 'Armature_OI_l_tarsal_distal_phalanx_5';
+OrientationInterpolator1233.SetKey([0, 1]);
+OrientationInterpolator1233.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1233);
+OrientationInterpolator1234 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1234.X3DName := 'Armature_OI_r_thigh';
+OrientationInterpolator1234.SetKey([0, 1]);
+OrientationInterpolator1234.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1234);
+OrientationInterpolator1235 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1235.X3DName := 'Armature_OI_r_calf';
+OrientationInterpolator1235.SetKey([0, 1]);
+OrientationInterpolator1235.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart94;
 begin
-OrientationInterpolator1352.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1352);
-OrientationInterpolator1353 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1353.X3DName := 'Armature_OI_l_calf';
-OrientationInterpolator1353.SetKey([0, 1]);
-OrientationInterpolator1353.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1353);
-OrientationInterpolator1354 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1354.X3DName := 'Armature_OI_l_talus';
-OrientationInterpolator1354.SetKey([0, 1]);
-OrientationInterpolator1354.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1354);
-OrientationInterpolator1355 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1355.X3DName := 'Armature_OI_l_navicular';
-OrientationInterpolator1355.SetKey([0, 1]);
-OrientationInterpolator1355.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1355);
-OrientationInterpolator1356 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1356.X3DName := 'Armature_OI_l_cuneiform_1';
-OrientationInterpolator1356.SetKey([0, 1]);
-OrientationInterpolator1356.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1356);
-OrientationInterpolator1357 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1357.X3DName := 'Armature_OI_l_metatarsal_1';
-OrientationInterpolator1357.SetKey([0, 1]);
-OrientationInterpolator1357.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1357);
-OrientationInterpolator1358 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1358.X3DName := 'Armature_OI_l_tarsal_proximal_phalanx_1';
-OrientationInterpolator1358.SetKey([0, 1]);
-OrientationInterpolator1358.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1358);
-OrientationInterpolator1359 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1359.X3DName := 'Armature_OI_l_tarsal_distal_phalanx_1';
-OrientationInterpolator1359.SetKey([0, 1]);
-OrientationInterpolator1359.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1359);
-OrientationInterpolator1360 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1360.X3DName := 'Armature_OI_l_cuneiform_2';
-OrientationInterpolator1360.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1235);
+OrientationInterpolator1236 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1236.X3DName := 'Armature_OI_r_talus';
+OrientationInterpolator1236.SetKey([0, 1]);
+OrientationInterpolator1236.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1236);
+OrientationInterpolator1237 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1237.X3DName := 'Armature_OI_r_navicular';
+OrientationInterpolator1237.SetKey([0, 1]);
+OrientationInterpolator1237.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1237);
+OrientationInterpolator1238 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1238.X3DName := 'Armature_OI_r_cuneiform_1';
+OrientationInterpolator1238.SetKey([0, 1]);
+OrientationInterpolator1238.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1238);
+OrientationInterpolator1239 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1239.X3DName := 'Armature_OI_r_metatarsal_1';
+OrientationInterpolator1239.SetKey([0, 1]);
+OrientationInterpolator1239.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1239);
+OrientationInterpolator1240 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1240.X3DName := 'Armature_OI_r_tarsal_proximal_phalanx_1';
+OrientationInterpolator1240.SetKey([0, 1]);
+OrientationInterpolator1240.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1240);
+OrientationInterpolator1241 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1241.X3DName := 'Armature_OI_r_tarsal_distal_phalanx_1';
+OrientationInterpolator1241.SetKey([0, 1]);
+OrientationInterpolator1241.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1241);
+OrientationInterpolator1242 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1242.X3DName := 'Armature_OI_r_cuneiform_2';
+OrientationInterpolator1242.SetKey([0, 1]);
+OrientationInterpolator1242.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1242);
+OrientationInterpolator1243 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1243.X3DName := 'Armature_OI_r_metatarsal_2';
+OrientationInterpolator1243.SetKey([0, 1]);
+OrientationInterpolator1243.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart95;
 begin
-OrientationInterpolator1360.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1360);
-OrientationInterpolator1361 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1361.X3DName := 'Armature_OI_l_metatarsal_2';
-OrientationInterpolator1361.SetKey([0, 1]);
-OrientationInterpolator1361.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1361);
-OrientationInterpolator1362 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1362.X3DName := 'Armature_OI_l_tarsal_proximal_phalanx_2';
-OrientationInterpolator1362.SetKey([0, 1]);
-OrientationInterpolator1362.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1362);
-OrientationInterpolator1363 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1363.X3DName := 'Armature_OI_l_tarsal_middle_phalanx_2';
-OrientationInterpolator1363.SetKey([0, 1]);
-OrientationInterpolator1363.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1363);
-OrientationInterpolator1364 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1364.X3DName := 'Armature_OI_l_tarsal_distal_phalanx_2';
-OrientationInterpolator1364.SetKey([0, 1]);
-OrientationInterpolator1364.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1364);
-OrientationInterpolator1365 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1365.X3DName := 'Armature_OI_l_cuneiform_3';
-OrientationInterpolator1365.SetKey([0, 1]);
-OrientationInterpolator1365.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1365);
-OrientationInterpolator1366 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1366.X3DName := 'Armature_OI_l_metatarsal_3';
-OrientationInterpolator1366.SetKey([0, 1]);
-OrientationInterpolator1366.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1366);
-OrientationInterpolator1367 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1367.X3DName := 'Armature_OI_l_tarsal_proximal_phalanx_3';
-OrientationInterpolator1367.SetKey([0, 1]);
-OrientationInterpolator1367.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1367);
-OrientationInterpolator1368 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1368.X3DName := 'Armature_OI_l_tarsal_middle_phalanx_3';
-OrientationInterpolator1368.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1243);
+OrientationInterpolator1244 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1244.X3DName := 'Armature_OI_r_tarsal_proximal_phalanx_2';
+OrientationInterpolator1244.SetKey([0, 1]);
+OrientationInterpolator1244.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1244);
+OrientationInterpolator1245 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1245.X3DName := 'Armature_OI_r_tarsal_middle_phalanx_2';
+OrientationInterpolator1245.SetKey([0, 1]);
+OrientationInterpolator1245.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1245);
+OrientationInterpolator1246 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1246.X3DName := 'Armature_OI_r_tarsal_distal_phalanx_2';
+OrientationInterpolator1246.SetKey([0, 1]);
+OrientationInterpolator1246.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1246);
+OrientationInterpolator1247 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1247.X3DName := 'Armature_OI_r_cuneiform_3';
+OrientationInterpolator1247.SetKey([0, 1]);
+OrientationInterpolator1247.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1247);
+OrientationInterpolator1248 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1248.X3DName := 'Armature_OI_r_metatarsal_3';
+OrientationInterpolator1248.SetKey([0, 1]);
+OrientationInterpolator1248.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1248);
+OrientationInterpolator1249 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1249.X3DName := 'Armature_OI_r_tarsal_proximal_phalanx_3';
+OrientationInterpolator1249.SetKey([0, 1]);
+OrientationInterpolator1249.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1249);
+OrientationInterpolator1250 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1250.X3DName := 'Armature_OI_r_tarsal_middle_phalanx_3';
+OrientationInterpolator1250.SetKey([0, 1]);
+OrientationInterpolator1250.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1250);
+OrientationInterpolator1251 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1251.X3DName := 'Armature_OI_r_tarsal_distal_phalanx_3';
+OrientationInterpolator1251.SetKey([0, 1]);
+OrientationInterpolator1251.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart96;
 begin
-OrientationInterpolator1368.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1368);
-OrientationInterpolator1369 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1369.X3DName := 'Armature_OI_l_tarsal_distal_phalanx_3';
-OrientationInterpolator1369.SetKey([0, 1]);
-OrientationInterpolator1369.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1369);
-OrientationInterpolator1370 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1370.X3DName := 'Armature_OI_l_calcaneus';
-OrientationInterpolator1370.SetKey([0, 1]);
-OrientationInterpolator1370.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1370);
-OrientationInterpolator1371 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1371.X3DName := 'Armature_OI_l_cuboid';
-OrientationInterpolator1371.SetKey([0, 1]);
-OrientationInterpolator1371.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1371);
-OrientationInterpolator1372 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1372.X3DName := 'Armature_OI_l_metatarsal_4';
-OrientationInterpolator1372.SetKey([0, 1]);
-OrientationInterpolator1372.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1372);
-OrientationInterpolator1373 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1373.X3DName := 'Armature_OI_l_tarsal_proximal_phalanx_4';
-OrientationInterpolator1373.SetKey([0, 1]);
-OrientationInterpolator1373.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1373);
-OrientationInterpolator1374 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1374.X3DName := 'Armature_OI_l_tarsal_middle_phalanx_4';
-OrientationInterpolator1374.SetKey([0, 1]);
-OrientationInterpolator1374.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1374);
-OrientationInterpolator1375 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1375.X3DName := 'Armature_OI_l_tarsal_distal_phalanx_4';
-OrientationInterpolator1375.SetKey([0, 1]);
-OrientationInterpolator1375.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1375);
-OrientationInterpolator1376 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1376.X3DName := 'Armature_OI_l_metatarsal_5';
-OrientationInterpolator1376.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1251);
+OrientationInterpolator1252 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1252.X3DName := 'Armature_OI_r_calcaneus';
+OrientationInterpolator1252.SetKey([0, 1]);
+OrientationInterpolator1252.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1252);
+OrientationInterpolator1253 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1253.X3DName := 'Armature_OI_r_cuboid';
+OrientationInterpolator1253.SetKey([0, 1]);
+OrientationInterpolator1253.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1253);
+OrientationInterpolator1254 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1254.X3DName := 'Armature_OI_r_metatarsal_4';
+OrientationInterpolator1254.SetKey([0, 1]);
+OrientationInterpolator1254.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1254);
+OrientationInterpolator1255 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1255.X3DName := 'Armature_OI_r_tarsal_proximal_phalanx_4';
+OrientationInterpolator1255.SetKey([0, 1]);
+OrientationInterpolator1255.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1255);
+OrientationInterpolator1256 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1256.X3DName := 'Armature_OI_r_tarsal_middle_phalanx_4';
+OrientationInterpolator1256.SetKey([0, 1]);
+OrientationInterpolator1256.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1256);
+OrientationInterpolator1257 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1257.X3DName := 'Armature_OI_r_tarsal_distal_phalanx_4';
+OrientationInterpolator1257.SetKey([0, 1]);
+OrientationInterpolator1257.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1257);
+OrientationInterpolator1258 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1258.X3DName := 'Armature_OI_r_metatarsal_5';
+OrientationInterpolator1258.SetKey([0, 1]);
+OrientationInterpolator1258.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1258);
+OrientationInterpolator1259 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1259.X3DName := 'Armature_OI_r_tarsal_proximal_phalanx_5';
+OrientationInterpolator1259.SetKey([0, 1]);
+OrientationInterpolator1259.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart97;
 begin
-OrientationInterpolator1376.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1376);
-OrientationInterpolator1377 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1377.X3DName := 'Armature_OI_l_tarsal_proximal_phalanx_5';
-OrientationInterpolator1377.SetKey([0, 1]);
-OrientationInterpolator1377.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1377);
-OrientationInterpolator1378 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1378.X3DName := 'Armature_OI_l_tarsal_middle_phalanx_5';
-OrientationInterpolator1378.SetKey([0, 1]);
-OrientationInterpolator1378.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1378);
-OrientationInterpolator1379 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1379.X3DName := 'Armature_OI_l_tarsal_distal_phalanx_5';
-OrientationInterpolator1379.SetKey([0, 1]);
-OrientationInterpolator1379.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1379);
-OrientationInterpolator1380 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1380.X3DName := 'Armature_OI_r_thigh';
-OrientationInterpolator1380.SetKey([0, 1]);
-OrientationInterpolator1380.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1380);
-OrientationInterpolator1381 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1381.X3DName := 'Armature_OI_r_calf';
-OrientationInterpolator1381.SetKey([0, 1]);
-OrientationInterpolator1381.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1381);
-OrientationInterpolator1382 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1382.X3DName := 'Armature_OI_r_talus';
-OrientationInterpolator1382.SetKey([0, 1]);
-OrientationInterpolator1382.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1382);
-OrientationInterpolator1383 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1383.X3DName := 'Armature_OI_r_navicular';
-OrientationInterpolator1383.SetKey([0, 1]);
-OrientationInterpolator1383.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1383);
-OrientationInterpolator1384 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1384.X3DName := 'Armature_OI_r_cuneiform_1';
-OrientationInterpolator1384.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1259);
+OrientationInterpolator1260 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1260.X3DName := 'Armature_OI_r_tarsal_middle_phalanx_5';
+OrientationInterpolator1260.SetKey([0, 1]);
+OrientationInterpolator1260.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1260);
+OrientationInterpolator1261 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1261.X3DName := 'Armature_OI_r_tarsal_distal_phalanx_5';
+OrientationInterpolator1261.SetKey([0, 1]);
+OrientationInterpolator1261.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1261);
+OrientationInterpolator1262 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1262.X3DName := 'Armature_OI_l5';
+OrientationInterpolator1262.SetKey([0, 1]);
+OrientationInterpolator1262.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1262);
+OrientationInterpolator1263 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1263.X3DName := 'Armature_OI_l4';
+OrientationInterpolator1263.SetKey([0, 1]);
+OrientationInterpolator1263.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1263);
+OrientationInterpolator1264 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1264.X3DName := 'Armature_OI_l3';
+OrientationInterpolator1264.SetKey([0, 1]);
+OrientationInterpolator1264.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1264);
+OrientationInterpolator1265 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1265.X3DName := 'Armature_OI_l2';
+OrientationInterpolator1265.SetKey([0, 1]);
+OrientationInterpolator1265.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1265);
+OrientationInterpolator1266 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1266.X3DName := 'Armature_OI_l1';
+OrientationInterpolator1266.SetKey([0, 1]);
+OrientationInterpolator1266.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1266);
+OrientationInterpolator1267 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1267.X3DName := 'Armature_OI_t12';
+OrientationInterpolator1267.SetKey([0, 1]);
+OrientationInterpolator1267.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart98;
 begin
-OrientationInterpolator1384.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1384);
-OrientationInterpolator1385 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1385.X3DName := 'Armature_OI_r_metatarsal_1';
-OrientationInterpolator1385.SetKey([0, 1]);
-OrientationInterpolator1385.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1385);
-OrientationInterpolator1386 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1386.X3DName := 'Armature_OI_r_tarsal_proximal_phalanx_1';
-OrientationInterpolator1386.SetKey([0, 1]);
-OrientationInterpolator1386.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1386);
-OrientationInterpolator1387 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1387.X3DName := 'Armature_OI_r_tarsal_distal_phalanx_1';
-OrientationInterpolator1387.SetKey([0, 1]);
-OrientationInterpolator1387.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1387);
-OrientationInterpolator1388 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1388.X3DName := 'Armature_OI_r_cuneiform_2';
-OrientationInterpolator1388.SetKey([0, 1]);
-OrientationInterpolator1388.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1388);
-OrientationInterpolator1389 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1389.X3DName := 'Armature_OI_r_metatarsal_2';
-OrientationInterpolator1389.SetKey([0, 1]);
-OrientationInterpolator1389.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1389);
-OrientationInterpolator1390 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1390.X3DName := 'Armature_OI_r_tarsal_proximal_phalanx_2';
-OrientationInterpolator1390.SetKey([0, 1]);
-OrientationInterpolator1390.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1390);
-OrientationInterpolator1391 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1391.X3DName := 'Armature_OI_r_tarsal_middle_phalanx_2';
-OrientationInterpolator1391.SetKey([0, 1]);
-OrientationInterpolator1391.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1391);
-OrientationInterpolator1392 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1392.X3DName := 'Armature_OI_r_tarsal_distal_phalanx_2';
-OrientationInterpolator1392.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1267);
+OrientationInterpolator1268 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1268.X3DName := 'Armature_OI_t11';
+OrientationInterpolator1268.SetKey([0, 1]);
+OrientationInterpolator1268.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1268);
+OrientationInterpolator1269 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1269.X3DName := 'Armature_OI_t10';
+OrientationInterpolator1269.SetKey([0, 1]);
+OrientationInterpolator1269.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1269);
+OrientationInterpolator1270 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1270.X3DName := 'Armature_OI_t9';
+OrientationInterpolator1270.SetKey([0, 1]);
+OrientationInterpolator1270.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1270);
+OrientationInterpolator1271 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1271.X3DName := 'Armature_OI_t8';
+OrientationInterpolator1271.SetKey([0, 1]);
+OrientationInterpolator1271.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1271);
+OrientationInterpolator1272 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1272.X3DName := 'Armature_OI_t7';
+OrientationInterpolator1272.SetKey([0, 1]);
+OrientationInterpolator1272.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1272);
+OrientationInterpolator1273 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1273.X3DName := 'Armature_OI_t6';
+OrientationInterpolator1273.SetKey([0, 1]);
+OrientationInterpolator1273.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1273);
+OrientationInterpolator1274 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1274.X3DName := 'Armature_OI_t5';
+OrientationInterpolator1274.SetKey([0, 1]);
+OrientationInterpolator1274.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1274);
+OrientationInterpolator1275 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1275.X3DName := 'Armature_OI_t4';
+OrientationInterpolator1275.SetKey([0, 1]);
+OrientationInterpolator1275.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart99;
 begin
-OrientationInterpolator1392.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1392);
-OrientationInterpolator1393 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1393.X3DName := 'Armature_OI_r_cuneiform_3';
-OrientationInterpolator1393.SetKey([0, 1]);
-OrientationInterpolator1393.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1393);
-OrientationInterpolator1394 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1394.X3DName := 'Armature_OI_r_metatarsal_3';
-OrientationInterpolator1394.SetKey([0, 1]);
-OrientationInterpolator1394.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1394);
-OrientationInterpolator1395 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1395.X3DName := 'Armature_OI_r_tarsal_proximal_phalanx_3';
-OrientationInterpolator1395.SetKey([0, 1]);
-OrientationInterpolator1395.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1395);
-OrientationInterpolator1396 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1396.X3DName := 'Armature_OI_r_tarsal_middle_phalanx_3';
-OrientationInterpolator1396.SetKey([0, 1]);
-OrientationInterpolator1396.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1396);
-OrientationInterpolator1397 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1397.X3DName := 'Armature_OI_r_tarsal_distal_phalanx_3';
-OrientationInterpolator1397.SetKey([0, 1]);
-OrientationInterpolator1397.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1397);
-OrientationInterpolator1398 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1398.X3DName := 'Armature_OI_r_calcaneus';
-OrientationInterpolator1398.SetKey([0, 1]);
-OrientationInterpolator1398.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1398);
-OrientationInterpolator1399 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1399.X3DName := 'Armature_OI_r_cuboid';
-OrientationInterpolator1399.SetKey([0, 1]);
-OrientationInterpolator1399.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1399);
-OrientationInterpolator1400 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1400.X3DName := 'Armature_OI_r_metatarsal_4';
-OrientationInterpolator1400.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1275);
+OrientationInterpolator1276 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1276.X3DName := 'Armature_OI_t3';
+OrientationInterpolator1276.SetKey([0, 1]);
+OrientationInterpolator1276.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1276);
+OrientationInterpolator1277 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1277.X3DName := 'Armature_OI_t2';
+OrientationInterpolator1277.SetKey([0, 1]);
+OrientationInterpolator1277.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1277);
+OrientationInterpolator1278 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1278.X3DName := 'Armature_OI_t1';
+OrientationInterpolator1278.SetKey([0, 1]);
+OrientationInterpolator1278.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1278);
+OrientationInterpolator1279 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1279.X3DName := 'Armature_OI_c7';
+OrientationInterpolator1279.SetKey([0, 1]);
+OrientationInterpolator1279.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1279);
+OrientationInterpolator1280 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1280.X3DName := 'Armature_OI_c6';
+OrientationInterpolator1280.SetKey([0, 1]);
+OrientationInterpolator1280.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1280);
+OrientationInterpolator1281 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1281.X3DName := 'Armature_OI_c5';
+OrientationInterpolator1281.SetKey([0, 1]);
+OrientationInterpolator1281.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1281);
+OrientationInterpolator1282 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1282.X3DName := 'Armature_OI_c4';
+OrientationInterpolator1282.SetKey([0, 1]);
+OrientationInterpolator1282.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1282);
+OrientationInterpolator1283 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1283.X3DName := 'Armature_OI_c3';
+OrientationInterpolator1283.SetKey([0, 1]);
+OrientationInterpolator1283.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart100;
 begin
-OrientationInterpolator1400.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1400);
-OrientationInterpolator1401 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1401.X3DName := 'Armature_OI_r_tarsal_proximal_phalanx_4';
-OrientationInterpolator1401.SetKey([0, 1]);
-OrientationInterpolator1401.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1401);
-OrientationInterpolator1402 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1402.X3DName := 'Armature_OI_r_tarsal_middle_phalanx_4';
-OrientationInterpolator1402.SetKey([0, 1]);
-OrientationInterpolator1402.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1402);
-OrientationInterpolator1403 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1403.X3DName := 'Armature_OI_r_tarsal_distal_phalanx_4';
-OrientationInterpolator1403.SetKey([0, 1]);
-OrientationInterpolator1403.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1403);
-OrientationInterpolator1404 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1404.X3DName := 'Armature_OI_r_metatarsal_5';
-OrientationInterpolator1404.SetKey([0, 1]);
-OrientationInterpolator1404.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1404);
-OrientationInterpolator1405 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1405.X3DName := 'Armature_OI_r_tarsal_proximal_phalanx_5';
-OrientationInterpolator1405.SetKey([0, 1]);
-OrientationInterpolator1405.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1405);
-OrientationInterpolator1406 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1406.X3DName := 'Armature_OI_r_tarsal_middle_phalanx_5';
-OrientationInterpolator1406.SetKey([0, 1]);
-OrientationInterpolator1406.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1406);
-OrientationInterpolator1407 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1407.X3DName := 'Armature_OI_r_tarsal_distal_phalanx_5';
-OrientationInterpolator1407.SetKey([0, 1]);
-OrientationInterpolator1407.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1407);
-OrientationInterpolator1408 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1408.X3DName := 'Armature_OI_l5';
-OrientationInterpolator1408.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1283);
+OrientationInterpolator1284 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1284.X3DName := 'Armature_OI_c2';
+OrientationInterpolator1284.SetKey([0, 1]);
+OrientationInterpolator1284.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1284);
+OrientationInterpolator1285 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1285.X3DName := 'Armature_OI_c1';
+OrientationInterpolator1285.SetKey([0, 1]);
+OrientationInterpolator1285.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1285);
+OrientationInterpolator1286 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1286.X3DName := 'Armature_OI_skull';
+OrientationInterpolator1286.SetKey([0, 1]);
+OrientationInterpolator1286.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1286);
+OrientationInterpolator1287 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1287.X3DName := 'Armature_OI_l_eyelid';
+OrientationInterpolator1287.SetKey([0, 1]);
+OrientationInterpolator1287.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1287);
+OrientationInterpolator1288 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1288.X3DName := 'Armature_OI_r_eyelid';
+OrientationInterpolator1288.SetKey([0, 1]);
+OrientationInterpolator1288.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1288);
+OrientationInterpolator1289 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1289.X3DName := 'Armature_OI_l_eyeball';
+OrientationInterpolator1289.SetKey([0, 1]);
+OrientationInterpolator1289.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1289);
+OrientationInterpolator1290 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1290.X3DName := 'Armature_OI_r_eyeball';
+OrientationInterpolator1290.SetKey([0, 1]);
+OrientationInterpolator1290.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1290);
+OrientationInterpolator1291 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1291.X3DName := 'Armature_OI_l_eyebrow';
+OrientationInterpolator1291.SetKey([0, 1]);
+OrientationInterpolator1291.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart101;
 begin
-OrientationInterpolator1408.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1408);
-OrientationInterpolator1409 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1409.X3DName := 'Armature_OI_l4';
-OrientationInterpolator1409.SetKey([0, 1]);
-OrientationInterpolator1409.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1409);
-OrientationInterpolator1410 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1410.X3DName := 'Armature_OI_l3';
-OrientationInterpolator1410.SetKey([0, 1]);
-OrientationInterpolator1410.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1410);
-OrientationInterpolator1411 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1411.X3DName := 'Armature_OI_l2';
-OrientationInterpolator1411.SetKey([0, 1]);
-OrientationInterpolator1411.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1411);
-OrientationInterpolator1412 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1412.X3DName := 'Armature_OI_l1';
-OrientationInterpolator1412.SetKey([0, 1]);
-OrientationInterpolator1412.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1412);
-OrientationInterpolator1413 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1413.X3DName := 'Armature_OI_t12';
-OrientationInterpolator1413.SetKey([0, 1]);
-OrientationInterpolator1413.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1413);
-OrientationInterpolator1414 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1414.X3DName := 'Armature_OI_t11';
-OrientationInterpolator1414.SetKey([0, 1]);
-OrientationInterpolator1414.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1414);
-OrientationInterpolator1415 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1415.X3DName := 'Armature_OI_t10';
-OrientationInterpolator1415.SetKey([0, 1]);
-OrientationInterpolator1415.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1415);
-OrientationInterpolator1416 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1416.X3DName := 'Armature_OI_t9';
-OrientationInterpolator1416.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1291);
+OrientationInterpolator1292 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1292.X3DName := 'Armature_OI_r_eyebrow';
+OrientationInterpolator1292.SetKey([0, 1]);
+OrientationInterpolator1292.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1292);
+OrientationInterpolator1293 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1293.X3DName := 'Armature_OI_jaw';
+OrientationInterpolator1293.SetKey([0, 1]);
+OrientationInterpolator1293.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1293);
+OrientationInterpolator1294 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1294.X3DName := 'Armature_OI_l_clavicle';
+OrientationInterpolator1294.SetKey([0, 1]);
+OrientationInterpolator1294.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1294);
+OrientationInterpolator1295 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1295.X3DName := 'Armature_OI_l_scapula';
+OrientationInterpolator1295.SetKey([0, 1]);
+OrientationInterpolator1295.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1295);
+OrientationInterpolator1296 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1296.X3DName := 'Armature_OI_l_upperarm';
+OrientationInterpolator1296.SetKey([0, 1]);
+OrientationInterpolator1296.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1296);
+OrientationInterpolator1297 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1297.X3DName := 'Armature_OI_l_forearm';
+OrientationInterpolator1297.SetKey([0, 1]);
+OrientationInterpolator1297.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1297);
+OrientationInterpolator1298 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1298.X3DName := 'Armature_OI_l_carpal';
+OrientationInterpolator1298.SetKey([0, 1]);
+OrientationInterpolator1298.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1298);
+OrientationInterpolator1299 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1299.X3DName := 'Armature_OI_l_trapezium';
+OrientationInterpolator1299.SetKey([0, 1]);
+OrientationInterpolator1299.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart102;
 begin
-OrientationInterpolator1416.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1416);
-OrientationInterpolator1417 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1417.X3DName := 'Armature_OI_t8';
-OrientationInterpolator1417.SetKey([0, 1]);
-OrientationInterpolator1417.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1417);
-OrientationInterpolator1418 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1418.X3DName := 'Armature_OI_t7';
-OrientationInterpolator1418.SetKey([0, 1]);
-OrientationInterpolator1418.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1418);
-OrientationInterpolator1419 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1419.X3DName := 'Armature_OI_t6';
-OrientationInterpolator1419.SetKey([0, 1]);
-OrientationInterpolator1419.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1419);
-OrientationInterpolator1420 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1420.X3DName := 'Armature_OI_t5';
-OrientationInterpolator1420.SetKey([0, 1]);
-OrientationInterpolator1420.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1420);
-OrientationInterpolator1421 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1421.X3DName := 'Armature_OI_t4';
-OrientationInterpolator1421.SetKey([0, 1]);
-OrientationInterpolator1421.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1421);
-OrientationInterpolator1422 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1422.X3DName := 'Armature_OI_t3';
-OrientationInterpolator1422.SetKey([0, 1]);
-OrientationInterpolator1422.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1422);
-OrientationInterpolator1423 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1423.X3DName := 'Armature_OI_t2';
-OrientationInterpolator1423.SetKey([0, 1]);
-OrientationInterpolator1423.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1423);
-OrientationInterpolator1424 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1424.X3DName := 'Armature_OI_t1';
-OrientationInterpolator1424.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1299);
+OrientationInterpolator1300 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1300.X3DName := 'Armature_OI_l_metacarpal_1';
+OrientationInterpolator1300.SetKey([0, 1]);
+OrientationInterpolator1300.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1300);
+OrientationInterpolator1301 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1301.X3DName := 'Armature_OI_l_carpal_proximal_phalanx_1';
+OrientationInterpolator1301.SetKey([0, 1]);
+OrientationInterpolator1301.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1301);
+OrientationInterpolator1302 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1302.X3DName := 'Armature_OI_l_carpal_distal_phalanx_1';
+OrientationInterpolator1302.SetKey([0, 1]);
+OrientationInterpolator1302.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1302);
+OrientationInterpolator1303 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1303.X3DName := 'Armature_OI_l_trapezoid';
+OrientationInterpolator1303.SetKey([0, 1]);
+OrientationInterpolator1303.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1303);
+OrientationInterpolator1304 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1304.X3DName := 'Armature_OI_l_metacarpal_2';
+OrientationInterpolator1304.SetKey([0, 1]);
+OrientationInterpolator1304.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1304);
+OrientationInterpolator1305 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1305.X3DName := 'Armature_OI_l_carpal_proximal_phalanx_2';
+OrientationInterpolator1305.SetKey([0, 1]);
+OrientationInterpolator1305.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1305);
+OrientationInterpolator1306 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1306.X3DName := 'Armature_OI_l_carpal_middle_phalanx_2';
+OrientationInterpolator1306.SetKey([0, 1]);
+OrientationInterpolator1306.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1306);
+OrientationInterpolator1307 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1307.X3DName := 'Armature_OI_l_carpal_distal_phalanx_2';
+OrientationInterpolator1307.SetKey([0, 1]);
+OrientationInterpolator1307.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart103;
 begin
-OrientationInterpolator1424.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1424);
-OrientationInterpolator1425 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1425.X3DName := 'Armature_OI_c7';
-OrientationInterpolator1425.SetKey([0, 1]);
-OrientationInterpolator1425.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1425);
-OrientationInterpolator1426 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1426.X3DName := 'Armature_OI_c6';
-OrientationInterpolator1426.SetKey([0, 1]);
-OrientationInterpolator1426.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1426);
-OrientationInterpolator1427 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1427.X3DName := 'Armature_OI_c5';
-OrientationInterpolator1427.SetKey([0, 1]);
-OrientationInterpolator1427.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1427);
-OrientationInterpolator1428 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1428.X3DName := 'Armature_OI_c4';
-OrientationInterpolator1428.SetKey([0, 1]);
-OrientationInterpolator1428.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1428);
-OrientationInterpolator1429 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1429.X3DName := 'Armature_OI_c3';
-OrientationInterpolator1429.SetKey([0, 1]);
-OrientationInterpolator1429.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1429);
-OrientationInterpolator1430 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1430.X3DName := 'Armature_OI_c2';
-OrientationInterpolator1430.SetKey([0, 1]);
-OrientationInterpolator1430.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1430);
-OrientationInterpolator1431 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1431.X3DName := 'Armature_OI_c1';
-OrientationInterpolator1431.SetKey([0, 1]);
-OrientationInterpolator1431.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1431);
-OrientationInterpolator1432 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1432.X3DName := 'Armature_OI_skull';
-OrientationInterpolator1432.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1307);
+OrientationInterpolator1308 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1308.X3DName := 'Armature_OI_l_capitate';
+OrientationInterpolator1308.SetKey([0, 1]);
+OrientationInterpolator1308.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1308);
+OrientationInterpolator1309 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1309.X3DName := 'Armature_OI_l_metacarpal_3';
+OrientationInterpolator1309.SetKey([0, 1]);
+OrientationInterpolator1309.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1309);
+OrientationInterpolator1310 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1310.X3DName := 'Armature_OI_l_carpal_proximal_phalanx_3';
+OrientationInterpolator1310.SetKey([0, 1]);
+OrientationInterpolator1310.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1310);
+OrientationInterpolator1311 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1311.X3DName := 'Armature_OI_l_carpal_middle_phalanx_3';
+OrientationInterpolator1311.SetKey([0, 1]);
+OrientationInterpolator1311.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1311);
+OrientationInterpolator1312 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1312.X3DName := 'Armature_OI_l_carpal_distal_phalanx_3';
+OrientationInterpolator1312.SetKey([0, 1]);
+OrientationInterpolator1312.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1312);
+OrientationInterpolator1313 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1313.X3DName := 'Armature_OI_l_hamate';
+OrientationInterpolator1313.SetKey([0, 1]);
+OrientationInterpolator1313.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1313);
+OrientationInterpolator1314 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1314.X3DName := 'Armature_OI_l_metacarpal_4';
+OrientationInterpolator1314.SetKey([0, 1]);
+OrientationInterpolator1314.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1314);
+OrientationInterpolator1315 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1315.X3DName := 'Armature_OI_l_carpal_proximal_phalanx_4';
+OrientationInterpolator1315.SetKey([0, 1]);
+OrientationInterpolator1315.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart104;
 begin
-OrientationInterpolator1432.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1432);
-OrientationInterpolator1433 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1433.X3DName := 'Armature_OI_l_eyelid';
-OrientationInterpolator1433.SetKey([0, 1]);
-OrientationInterpolator1433.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1433);
-OrientationInterpolator1434 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1434.X3DName := 'Armature_OI_r_eyelid';
-OrientationInterpolator1434.SetKey([0, 1]);
-OrientationInterpolator1434.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1434);
-OrientationInterpolator1435 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1435.X3DName := 'Armature_OI_l_eyeball';
-OrientationInterpolator1435.SetKey([0, 1]);
-OrientationInterpolator1435.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1435);
-OrientationInterpolator1436 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1436.X3DName := 'Armature_OI_r_eyeball';
-OrientationInterpolator1436.SetKey([0, 1]);
-OrientationInterpolator1436.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1436);
-OrientationInterpolator1437 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1437.X3DName := 'Armature_OI_l_eyebrow';
-OrientationInterpolator1437.SetKey([0, 1]);
-OrientationInterpolator1437.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1437);
-OrientationInterpolator1438 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1438.X3DName := 'Armature_OI_r_eyebrow';
-OrientationInterpolator1438.SetKey([0, 1]);
-OrientationInterpolator1438.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1438);
-OrientationInterpolator1439 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1439.X3DName := 'Armature_OI_jaw';
-OrientationInterpolator1439.SetKey([0, 1]);
-OrientationInterpolator1439.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1439);
-OrientationInterpolator1440 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1440.X3DName := 'Armature_OI_l_clavicle';
-OrientationInterpolator1440.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1315);
+OrientationInterpolator1316 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1316.X3DName := 'Armature_OI_l_carpal_middle_phalanx_4';
+OrientationInterpolator1316.SetKey([0, 1]);
+OrientationInterpolator1316.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1316);
+OrientationInterpolator1317 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1317.X3DName := 'Armature_OI_l_carpal_distal_phalanx_4';
+OrientationInterpolator1317.SetKey([0, 1]);
+OrientationInterpolator1317.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1317);
+OrientationInterpolator1318 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1318.X3DName := 'Armature_OI_l_metacarpal_5';
+OrientationInterpolator1318.SetKey([0, 1]);
+OrientationInterpolator1318.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1318);
+OrientationInterpolator1319 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1319.X3DName := 'Armature_OI_l_carpal_proximal_phalanx_5';
+OrientationInterpolator1319.SetKey([0, 1]);
+OrientationInterpolator1319.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1319);
+OrientationInterpolator1320 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1320.X3DName := 'Armature_OI_l_carpal_middle_phalanx_5';
+OrientationInterpolator1320.SetKey([0, 1]);
+OrientationInterpolator1320.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1320);
+OrientationInterpolator1321 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1321.X3DName := 'Armature_OI_l_carpal_distal_phalanx_5';
+OrientationInterpolator1321.SetKey([0, 1]);
+OrientationInterpolator1321.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1321);
+OrientationInterpolator1322 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1322.X3DName := 'Armature_OI_r_clavicle';
+OrientationInterpolator1322.SetKey([0, 1]);
+OrientationInterpolator1322.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1322);
+OrientationInterpolator1323 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1323.X3DName := 'Armature_OI_r_scapula';
+OrientationInterpolator1323.SetKey([0, 1]);
+OrientationInterpolator1323.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart105;
 begin
-OrientationInterpolator1440.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1440);
-OrientationInterpolator1441 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1441.X3DName := 'Armature_OI_l_scapula';
-OrientationInterpolator1441.SetKey([0, 1]);
-OrientationInterpolator1441.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1441);
-OrientationInterpolator1442 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1442.X3DName := 'Armature_OI_l_upperarm';
-OrientationInterpolator1442.SetKey([0, 1]);
-OrientationInterpolator1442.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1442);
-OrientationInterpolator1443 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1443.X3DName := 'Armature_OI_l_forearm';
-OrientationInterpolator1443.SetKey([0, 1]);
-OrientationInterpolator1443.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1443);
-OrientationInterpolator1444 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1444.X3DName := 'Armature_OI_l_carpal';
-OrientationInterpolator1444.SetKey([0, 1]);
-OrientationInterpolator1444.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1444);
-OrientationInterpolator1445 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1445.X3DName := 'Armature_OI_l_trapezium';
-OrientationInterpolator1445.SetKey([0, 1]);
-OrientationInterpolator1445.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1445);
-OrientationInterpolator1446 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1446.X3DName := 'Armature_OI_l_metacarpal_1';
-OrientationInterpolator1446.SetKey([0, 1]);
-OrientationInterpolator1446.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1446);
-OrientationInterpolator1447 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1447.X3DName := 'Armature_OI_l_carpal_proximal_phalanx_1';
-OrientationInterpolator1447.SetKey([0, 1]);
-OrientationInterpolator1447.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1447);
-OrientationInterpolator1448 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1448.X3DName := 'Armature_OI_l_carpal_distal_phalanx_1';
-OrientationInterpolator1448.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1323);
+OrientationInterpolator1324 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1324.X3DName := 'Armature_OI_r_upperarm';
+OrientationInterpolator1324.SetKey([0, 1]);
+OrientationInterpolator1324.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1324);
+OrientationInterpolator1325 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1325.X3DName := 'Armature_OI_r_forearm';
+OrientationInterpolator1325.SetKey([0, 1]);
+OrientationInterpolator1325.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1325);
+OrientationInterpolator1326 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1326.X3DName := 'Armature_OI_r_carpal';
+OrientationInterpolator1326.SetKey([0, 1]);
+OrientationInterpolator1326.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1326);
+OrientationInterpolator1327 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1327.X3DName := 'Armature_OI_r_trapezium';
+OrientationInterpolator1327.SetKey([0, 1]);
+OrientationInterpolator1327.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1327);
+OrientationInterpolator1328 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1328.X3DName := 'Armature_OI_r_metacarpal_1';
+OrientationInterpolator1328.SetKey([0, 1]);
+OrientationInterpolator1328.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1328);
+OrientationInterpolator1329 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1329.X3DName := 'Armature_OI_r_carpal_proximal_phalanx_1';
+OrientationInterpolator1329.SetKey([0, 1]);
+OrientationInterpolator1329.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1329);
+OrientationInterpolator1330 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1330.X3DName := 'Armature_OI_r_carpal_distal_phalanx_1';
+OrientationInterpolator1330.SetKey([0, 1]);
+OrientationInterpolator1330.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1330);
+OrientationInterpolator1331 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1331.X3DName := 'Armature_OI_r_trapezoid';
+OrientationInterpolator1331.SetKey([0, 1]);
+OrientationInterpolator1331.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart106;
 begin
-OrientationInterpolator1448.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1448);
-OrientationInterpolator1449 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1449.X3DName := 'Armature_OI_l_trapezoid';
-OrientationInterpolator1449.SetKey([0, 1]);
-OrientationInterpolator1449.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1449);
-OrientationInterpolator1450 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1450.X3DName := 'Armature_OI_l_metacarpal_2';
-OrientationInterpolator1450.SetKey([0, 1]);
-OrientationInterpolator1450.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1450);
-OrientationInterpolator1451 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1451.X3DName := 'Armature_OI_l_carpal_proximal_phalanx_2';
-OrientationInterpolator1451.SetKey([0, 1]);
-OrientationInterpolator1451.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1451);
-OrientationInterpolator1452 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1452.X3DName := 'Armature_OI_l_carpal_middle_phalanx_2';
-OrientationInterpolator1452.SetKey([0, 1]);
-OrientationInterpolator1452.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1452);
-OrientationInterpolator1453 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1453.X3DName := 'Armature_OI_l_carpal_distal_phalanx_2';
-OrientationInterpolator1453.SetKey([0, 1]);
-OrientationInterpolator1453.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1453);
-OrientationInterpolator1454 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1454.X3DName := 'Armature_OI_l_capitate';
-OrientationInterpolator1454.SetKey([0, 1]);
-OrientationInterpolator1454.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1454);
-OrientationInterpolator1455 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1455.X3DName := 'Armature_OI_l_metacarpal_3';
-OrientationInterpolator1455.SetKey([0, 1]);
-OrientationInterpolator1455.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1455);
-OrientationInterpolator1456 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1456.X3DName := 'Armature_OI_l_carpal_proximal_phalanx_3';
-OrientationInterpolator1456.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1331);
+OrientationInterpolator1332 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1332.X3DName := 'Armature_OI_r_metacarpal_2';
+OrientationInterpolator1332.SetKey([0, 1]);
+OrientationInterpolator1332.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1332);
+OrientationInterpolator1333 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1333.X3DName := 'Armature_OI_r_carpal_proximal_phalanx_2';
+OrientationInterpolator1333.SetKey([0, 1]);
+OrientationInterpolator1333.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1333);
+OrientationInterpolator1334 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1334.X3DName := 'Armature_OI_r_carpal_middle_phalanx_2';
+OrientationInterpolator1334.SetKey([0, 1]);
+OrientationInterpolator1334.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1334);
+OrientationInterpolator1335 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1335.X3DName := 'Armature_OI_r_carpal_distal_phalanx_2';
+OrientationInterpolator1335.SetKey([0, 1]);
+OrientationInterpolator1335.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1335);
+OrientationInterpolator1336 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1336.X3DName := 'Armature_OI_r_capitate';
+OrientationInterpolator1336.SetKey([0, 1]);
+OrientationInterpolator1336.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1336);
+OrientationInterpolator1337 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1337.X3DName := 'Armature_OI_r_metacarpal_3';
+OrientationInterpolator1337.SetKey([0, 1]);
+OrientationInterpolator1337.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1337);
+OrientationInterpolator1338 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1338.X3DName := 'Armature_OI_r_carpal_proximal_phalanx_3';
+OrientationInterpolator1338.SetKey([0, 1]);
+OrientationInterpolator1338.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1338);
+OrientationInterpolator1339 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1339.X3DName := 'Armature_OI_r_carpal_middle_phalanx_3';
+OrientationInterpolator1339.SetKey([0, 1]);
+OrientationInterpolator1339.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart107;
 begin
-OrientationInterpolator1456.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1456);
-OrientationInterpolator1457 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1457.X3DName := 'Armature_OI_l_carpal_middle_phalanx_3';
-OrientationInterpolator1457.SetKey([0, 1]);
-OrientationInterpolator1457.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1457);
-OrientationInterpolator1458 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1458.X3DName := 'Armature_OI_l_carpal_distal_phalanx_3';
-OrientationInterpolator1458.SetKey([0, 1]);
-OrientationInterpolator1458.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1458);
-OrientationInterpolator1459 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1459.X3DName := 'Armature_OI_l_hamate';
-OrientationInterpolator1459.SetKey([0, 1]);
-OrientationInterpolator1459.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1459);
-OrientationInterpolator1460 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1460.X3DName := 'Armature_OI_l_metacarpal_4';
-OrientationInterpolator1460.SetKey([0, 1]);
-OrientationInterpolator1460.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1460);
-OrientationInterpolator1461 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1461.X3DName := 'Armature_OI_l_carpal_proximal_phalanx_4';
-OrientationInterpolator1461.SetKey([0, 1]);
-OrientationInterpolator1461.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1461);
-OrientationInterpolator1462 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1462.X3DName := 'Armature_OI_l_carpal_middle_phalanx_4';
-OrientationInterpolator1462.SetKey([0, 1]);
-OrientationInterpolator1462.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1462);
-OrientationInterpolator1463 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1463.X3DName := 'Armature_OI_l_carpal_distal_phalanx_4';
-OrientationInterpolator1463.SetKey([0, 1]);
-OrientationInterpolator1463.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1463);
-OrientationInterpolator1464 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1464.X3DName := 'Armature_OI_l_metacarpal_5';
-OrientationInterpolator1464.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1339);
+OrientationInterpolator1340 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1340.X3DName := 'Armature_OI_r_carpal_distal_phalanx_3';
+OrientationInterpolator1340.SetKey([0, 1]);
+OrientationInterpolator1340.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1340);
+OrientationInterpolator1341 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1341.X3DName := 'Armature_OI_r_hamate';
+OrientationInterpolator1341.SetKey([0, 1]);
+OrientationInterpolator1341.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1341);
+OrientationInterpolator1342 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1342.X3DName := 'Armature_OI_r_metacarpal_4';
+OrientationInterpolator1342.SetKey([0, 1]);
+OrientationInterpolator1342.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1342);
+OrientationInterpolator1343 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1343.X3DName := 'Armature_OI_r_carpal_proximal_phalanx_4';
+OrientationInterpolator1343.SetKey([0, 1]);
+OrientationInterpolator1343.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1343);
+OrientationInterpolator1344 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1344.X3DName := 'Armature_OI_r_carpal_middle_phalanx_4';
+OrientationInterpolator1344.SetKey([0, 1]);
+OrientationInterpolator1344.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1344);
+OrientationInterpolator1345 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1345.X3DName := 'Armature_OI_r_carpal_distal_phalanx_4';
+OrientationInterpolator1345.SetKey([0, 1]);
+OrientationInterpolator1345.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1345);
+OrientationInterpolator1346 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1346.X3DName := 'Armature_OI_r_metacarpal_5';
+OrientationInterpolator1346.SetKey([0, 1]);
+OrientationInterpolator1346.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1346);
+OrientationInterpolator1347 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1347.X3DName := 'Armature_OI_r_carpal_proximal_phalanx_5';
+OrientationInterpolator1347.SetKey([0, 1]);
+OrientationInterpolator1347.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 end;
 
 procedure InitblenderSkeletonPart108;
 begin
-OrientationInterpolator1464.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1464);
-OrientationInterpolator1465 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1465.X3DName := 'Armature_OI_l_carpal_proximal_phalanx_5';
-OrientationInterpolator1465.SetKey([0, 1]);
-OrientationInterpolator1465.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1465);
-OrientationInterpolator1466 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1466.X3DName := 'Armature_OI_l_carpal_middle_phalanx_5';
-OrientationInterpolator1466.SetKey([0, 1]);
-OrientationInterpolator1466.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1466);
-OrientationInterpolator1467 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1467.X3DName := 'Armature_OI_l_carpal_distal_phalanx_5';
-OrientationInterpolator1467.SetKey([0, 1]);
-OrientationInterpolator1467.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1467);
-OrientationInterpolator1468 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1468.X3DName := 'Armature_OI_r_clavicle';
-OrientationInterpolator1468.SetKey([0, 1]);
-OrientationInterpolator1468.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1468);
-OrientationInterpolator1469 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1469.X3DName := 'Armature_OI_r_scapula';
-OrientationInterpolator1469.SetKey([0, 1]);
-OrientationInterpolator1469.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1469);
-OrientationInterpolator1470 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1470.X3DName := 'Armature_OI_r_upperarm';
-OrientationInterpolator1470.SetKey([0, 1]);
-OrientationInterpolator1470.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1470);
-OrientationInterpolator1471 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1471.X3DName := 'Armature_OI_r_forearm';
-OrientationInterpolator1471.SetKey([0, 1]);
-OrientationInterpolator1471.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1471);
-OrientationInterpolator1472 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1472.X3DName := 'Armature_OI_r_carpal';
-OrientationInterpolator1472.SetKey([0, 1]);
+Group7.FdChildren.Add(OrientationInterpolator1347);
+OrientationInterpolator1348 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1348.X3DName := 'Armature_OI_r_carpal_middle_phalanx_5';
+OrientationInterpolator1348.SetKey([0, 1]);
+OrientationInterpolator1348.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1348);
+OrientationInterpolator1349 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1349.X3DName := 'Armature_OI_r_carpal_distal_phalanx_5';
+OrientationInterpolator1349.SetKey([0, 1]);
+OrientationInterpolator1349.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
+Group7.FdChildren.Add(OrientationInterpolator1349);
+{ ROUTE Armature_Close.enterTime TO Armature_Clock.set_startTime }
+Group7.AddRoute(ProximitySensor1203.EventEnterTime, TimeSensor1202.FdStartTime.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_sacrum.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1204.EventSet_fraction);
+{ ROUTE Armature_OI_sacrum.value_changed TO hanim_sacrum.set_rotation }
+Group7.AddRoute(OrientationInterpolator1204.AnyEvent('value_changed', True), HAnimJoint34.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_pelvis.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1205.EventSet_fraction);
+{ ROUTE Armature_OI_pelvis.value_changed TO hanim_pelvis.set_rotation }
+Group7.AddRoute(OrientationInterpolator1205.AnyEvent('value_changed', True), HAnimJoint42.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_thigh.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1206.EventSet_fraction);
+{ ROUTE Armature_OI_l_thigh.value_changed TO hanim_l_thigh.set_rotation }
+Group7.AddRoute(OrientationInterpolator1206.AnyEvent('value_changed', True), HAnimJoint50.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_calf.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1207.EventSet_fraction);
+{ ROUTE Armature_OI_l_calf.value_changed TO hanim_l_calf.set_rotation }
+Group7.AddRoute(OrientationInterpolator1207.AnyEvent('value_changed', True), HAnimJoint58.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_talus.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1208.EventSet_fraction);
+{ ROUTE Armature_OI_l_talus.value_changed TO hanim_l_talus.set_rotation }
+Group7.AddRoute(OrientationInterpolator1208.AnyEvent('value_changed', True), HAnimJoint66.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_navicular.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1209.EventSet_fraction);
+{ ROUTE Armature_OI_l_navicular.value_changed TO hanim_l_navicular.set_rotation }
+Group7.AddRoute(OrientationInterpolator1209.AnyEvent('value_changed', True), HAnimJoint74.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_cuneiform_1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1210.EventSet_fraction);
+{ ROUTE Armature_OI_l_cuneiform_1.value_changed TO hanim_l_cuneiform_1.set_rotation }
 end;
 
 procedure InitblenderSkeletonPart109;
 begin
-OrientationInterpolator1472.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1472);
-OrientationInterpolator1473 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1473.X3DName := 'Armature_OI_r_trapezium';
-OrientationInterpolator1473.SetKey([0, 1]);
-OrientationInterpolator1473.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1473);
-OrientationInterpolator1474 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1474.X3DName := 'Armature_OI_r_metacarpal_1';
-OrientationInterpolator1474.SetKey([0, 1]);
-OrientationInterpolator1474.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1474);
-OrientationInterpolator1475 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1475.X3DName := 'Armature_OI_r_carpal_proximal_phalanx_1';
-OrientationInterpolator1475.SetKey([0, 1]);
-OrientationInterpolator1475.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1475);
-OrientationInterpolator1476 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1476.X3DName := 'Armature_OI_r_carpal_distal_phalanx_1';
-OrientationInterpolator1476.SetKey([0, 1]);
-OrientationInterpolator1476.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1476);
-OrientationInterpolator1477 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1477.X3DName := 'Armature_OI_r_trapezoid';
-OrientationInterpolator1477.SetKey([0, 1]);
-OrientationInterpolator1477.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1477);
-OrientationInterpolator1478 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1478.X3DName := 'Armature_OI_r_metacarpal_2';
-OrientationInterpolator1478.SetKey([0, 1]);
-OrientationInterpolator1478.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1478);
-OrientationInterpolator1479 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1479.X3DName := 'Armature_OI_r_carpal_proximal_phalanx_2';
-OrientationInterpolator1479.SetKey([0, 1]);
-OrientationInterpolator1479.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1479);
-OrientationInterpolator1480 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1480.X3DName := 'Armature_OI_r_carpal_middle_phalanx_2';
-OrientationInterpolator1480.SetKey([0, 1]);
+Group7.AddRoute(OrientationInterpolator1210.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metatarsal_1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1211.EventSet_fraction);
+{ ROUTE Armature_OI_l_metatarsal_1.value_changed TO hanim_l_metatarsal_1.set_rotation }
+Group7.AddRoute(OrientationInterpolator1211.AnyEvent('value_changed', True), HAnimJoint90.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_proximal_phalanx_1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1212.EventSet_fraction);
+{ ROUTE Armature_OI_l_tarsal_proximal_phalanx_1.value_changed TO hanim_l_tarsal_proximal_phalanx_1.set_rotation }
+Group7.AddRoute(OrientationInterpolator1212.AnyEvent('value_changed', True), HAnimJoint98.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_distal_phalanx_1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1213.EventSet_fraction);
+{ ROUTE Armature_OI_l_tarsal_distal_phalanx_1.value_changed TO hanim_l_tarsal_distal_phalanx_1.set_rotation }
+Group7.AddRoute(OrientationInterpolator1213.AnyEvent('value_changed', True), HAnimJoint106.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_cuneiform_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1214.EventSet_fraction);
+{ ROUTE Armature_OI_l_cuneiform_2.value_changed TO hanim_l_cuneiform_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1214.AnyEvent('value_changed', True), HAnimJoint114.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metatarsal_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1215.EventSet_fraction);
+{ ROUTE Armature_OI_l_metatarsal_2.value_changed TO hanim_l_metatarsal_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1215.AnyEvent('value_changed', True), HAnimJoint122.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_proximal_phalanx_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1216.EventSet_fraction);
+{ ROUTE Armature_OI_l_tarsal_proximal_phalanx_2.value_changed TO hanim_l_tarsal_proximal_phalanx_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1216.AnyEvent('value_changed', True), HAnimJoint130.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_middle_phalanx_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1217.EventSet_fraction);
+{ ROUTE Armature_OI_l_tarsal_middle_phalanx_2.value_changed TO hanim_l_tarsal_middle_phalanx_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1217.AnyEvent('value_changed', True), HAnimJoint138.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_distal_phalanx_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1218.EventSet_fraction);
+{ ROUTE Armature_OI_l_tarsal_distal_phalanx_2.value_changed TO hanim_l_tarsal_distal_phalanx_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1218.AnyEvent('value_changed', True), HAnimJoint146.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_cuneiform_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1219.EventSet_fraction);
+{ ROUTE Armature_OI_l_cuneiform_3.value_changed TO hanim_l_cuneiform_3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1219.AnyEvent('value_changed', True), HAnimJoint154.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metatarsal_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1220.EventSet_fraction);
+{ ROUTE Armature_OI_l_metatarsal_3.value_changed TO hanim_l_metatarsal_3.set_rotation }
 end;
 
 procedure InitblenderSkeletonPart110;
 begin
-OrientationInterpolator1480.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1480);
-OrientationInterpolator1481 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1481.X3DName := 'Armature_OI_r_carpal_distal_phalanx_2';
-OrientationInterpolator1481.SetKey([0, 1]);
-OrientationInterpolator1481.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1481);
-OrientationInterpolator1482 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1482.X3DName := 'Armature_OI_r_capitate';
-OrientationInterpolator1482.SetKey([0, 1]);
-OrientationInterpolator1482.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1482);
-OrientationInterpolator1483 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1483.X3DName := 'Armature_OI_r_metacarpal_3';
-OrientationInterpolator1483.SetKey([0, 1]);
-OrientationInterpolator1483.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1483);
-OrientationInterpolator1484 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1484.X3DName := 'Armature_OI_r_carpal_proximal_phalanx_3';
-OrientationInterpolator1484.SetKey([0, 1]);
-OrientationInterpolator1484.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1484);
-OrientationInterpolator1485 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1485.X3DName := 'Armature_OI_r_carpal_middle_phalanx_3';
-OrientationInterpolator1485.SetKey([0, 1]);
-OrientationInterpolator1485.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1485);
-OrientationInterpolator1486 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1486.X3DName := 'Armature_OI_r_carpal_distal_phalanx_3';
-OrientationInterpolator1486.SetKey([0, 1]);
-OrientationInterpolator1486.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1486);
-OrientationInterpolator1487 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1487.X3DName := 'Armature_OI_r_hamate';
-OrientationInterpolator1487.SetKey([0, 1]);
-OrientationInterpolator1487.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1487);
-OrientationInterpolator1488 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1488.X3DName := 'Armature_OI_r_metacarpal_4';
-OrientationInterpolator1488.SetKey([0, 1]);
+Group7.AddRoute(OrientationInterpolator1220.AnyEvent('value_changed', True), HAnimJoint162.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_proximal_phalanx_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1221.EventSet_fraction);
+{ ROUTE Armature_OI_l_tarsal_proximal_phalanx_3.value_changed TO hanim_l_tarsal_proximal_phalanx_3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1221.AnyEvent('value_changed', True), HAnimJoint170.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_middle_phalanx_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1222.EventSet_fraction);
+{ ROUTE Armature_OI_l_tarsal_middle_phalanx_3.value_changed TO hanim_l_tarsal_middle_phalanx_3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1222.AnyEvent('value_changed', True), HAnimJoint178.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_distal_phalanx_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1223.EventSet_fraction);
+{ ROUTE Armature_OI_l_tarsal_distal_phalanx_3.value_changed TO hanim_l_tarsal_distal_phalanx_3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1223.AnyEvent('value_changed', True), HAnimJoint186.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_calcaneus.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1224.EventSet_fraction);
+{ ROUTE Armature_OI_l_calcaneus.value_changed TO hanim_l_calcaneus.set_rotation }
+Group7.AddRoute(OrientationInterpolator1224.AnyEvent('value_changed', True), HAnimJoint194.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_cuboid.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1225.EventSet_fraction);
+{ ROUTE Armature_OI_l_cuboid.value_changed TO hanim_l_cuboid.set_rotation }
+Group7.AddRoute(OrientationInterpolator1225.AnyEvent('value_changed', True), HAnimJoint202.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metatarsal_4.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1226.EventSet_fraction);
+{ ROUTE Armature_OI_l_metatarsal_4.value_changed TO hanim_l_metatarsal_4.set_rotation }
+Group7.AddRoute(OrientationInterpolator1226.AnyEvent('value_changed', True), HAnimJoint210.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_proximal_phalanx_4.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1227.EventSet_fraction);
+{ ROUTE Armature_OI_l_tarsal_proximal_phalanx_4.value_changed TO hanim_l_tarsal_proximal_phalanx_4.set_rotation }
+Group7.AddRoute(OrientationInterpolator1227.AnyEvent('value_changed', True), HAnimJoint218.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_middle_phalanx_4.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1228.EventSet_fraction);
+{ ROUTE Armature_OI_l_tarsal_middle_phalanx_4.value_changed TO hanim_l_tarsal_middle_phalanx_4.set_rotation }
+Group7.AddRoute(OrientationInterpolator1228.AnyEvent('value_changed', True), HAnimJoint226.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_distal_phalanx_4.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1229.EventSet_fraction);
+{ ROUTE Armature_OI_l_tarsal_distal_phalanx_4.value_changed TO hanim_l_tarsal_distal_phalanx_4.set_rotation }
+Group7.AddRoute(OrientationInterpolator1229.AnyEvent('value_changed', True), HAnimJoint234.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metatarsal_5.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1230.EventSet_fraction);
+{ ROUTE Armature_OI_l_metatarsal_5.value_changed TO hanim_l_metatarsal_5.set_rotation }
 end;
 
 procedure InitblenderSkeletonPart111;
 begin
-OrientationInterpolator1488.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1488);
-OrientationInterpolator1489 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1489.X3DName := 'Armature_OI_r_carpal_proximal_phalanx_4';
-OrientationInterpolator1489.SetKey([0, 1]);
-OrientationInterpolator1489.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1489);
-OrientationInterpolator1490 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1490.X3DName := 'Armature_OI_r_carpal_middle_phalanx_4';
-OrientationInterpolator1490.SetKey([0, 1]);
-OrientationInterpolator1490.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1490);
-OrientationInterpolator1491 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1491.X3DName := 'Armature_OI_r_carpal_distal_phalanx_4';
-OrientationInterpolator1491.SetKey([0, 1]);
-OrientationInterpolator1491.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1491);
-OrientationInterpolator1492 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1492.X3DName := 'Armature_OI_r_metacarpal_5';
-OrientationInterpolator1492.SetKey([0, 1]);
-OrientationInterpolator1492.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1492);
-OrientationInterpolator1493 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1493.X3DName := 'Armature_OI_r_carpal_proximal_phalanx_5';
-OrientationInterpolator1493.SetKey([0, 1]);
-OrientationInterpolator1493.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1493);
-OrientationInterpolator1494 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1494.X3DName := 'Armature_OI_r_carpal_middle_phalanx_5';
-OrientationInterpolator1494.SetKey([0, 1]);
-OrientationInterpolator1494.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1494);
-OrientationInterpolator1495 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1495.X3DName := 'Armature_OI_r_carpal_distal_phalanx_5';
-OrientationInterpolator1495.SetKey([0, 1]);
-OrientationInterpolator1495.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
-Group7.FdChildren.Add(OrientationInterpolator1495);
-{ ROUTE Armature_Close.enterTime TO Armature_Clock.set_startTime }
-Group7.AddRoute(ProximitySensor1349.EventEnterTime, TimeSensor1348.FdStartTime.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_sacrum.set_fraction }
+Group7.AddRoute(OrientationInterpolator1230.AnyEvent('value_changed', True), HAnimJoint242.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_proximal_phalanx_5.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1231.EventSet_fraction);
+{ ROUTE Armature_OI_l_tarsal_proximal_phalanx_5.value_changed TO hanim_l_tarsal_proximal_phalanx_5.set_rotation }
+Group7.AddRoute(OrientationInterpolator1231.AnyEvent('value_changed', True), HAnimJoint250.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_middle_phalanx_5.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1232.EventSet_fraction);
+{ ROUTE Armature_OI_l_tarsal_middle_phalanx_5.value_changed TO hanim_l_tarsal_middle_phalanx_5.set_rotation }
+Group7.AddRoute(OrientationInterpolator1232.AnyEvent('value_changed', True), HAnimJoint258.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_distal_phalanx_5.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1233.EventSet_fraction);
+{ ROUTE Armature_OI_l_tarsal_distal_phalanx_5.value_changed TO hanim_l_tarsal_distal_phalanx_5.set_rotation }
+Group7.AddRoute(OrientationInterpolator1233.AnyEvent('value_changed', True), HAnimJoint266.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_thigh.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1234.EventSet_fraction);
+{ ROUTE Armature_OI_r_thigh.value_changed TO hanim_r_thigh.set_rotation }
+Group7.AddRoute(OrientationInterpolator1234.AnyEvent('value_changed', True), HAnimJoint274.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_calf.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1235.EventSet_fraction);
+{ ROUTE Armature_OI_r_calf.value_changed TO hanim_r_calf.set_rotation }
+Group7.AddRoute(OrientationInterpolator1235.AnyEvent('value_changed', True), HAnimJoint282.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_talus.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1236.EventSet_fraction);
+{ ROUTE Armature_OI_r_talus.value_changed TO hanim_r_talus.set_rotation }
+Group7.AddRoute(OrientationInterpolator1236.AnyEvent('value_changed', True), HAnimJoint290.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_navicular.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1237.EventSet_fraction);
+{ ROUTE Armature_OI_r_navicular.value_changed TO hanim_r_navicular.set_rotation }
+Group7.AddRoute(OrientationInterpolator1237.AnyEvent('value_changed', True), HAnimJoint298.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_cuneiform_1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1238.EventSet_fraction);
+{ ROUTE Armature_OI_r_cuneiform_1.value_changed TO hanim_r_cuneiform_1.set_rotation }
+Group7.AddRoute(OrientationInterpolator1238.AnyEvent('value_changed', True), HAnimJoint306.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metatarsal_1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1239.EventSet_fraction);
+{ ROUTE Armature_OI_r_metatarsal_1.value_changed TO hanim_r_metatarsal_1.set_rotation }
+Group7.AddRoute(OrientationInterpolator1239.AnyEvent('value_changed', True), HAnimJoint314.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_proximal_phalanx_1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1240.EventSet_fraction);
+{ ROUTE Armature_OI_r_tarsal_proximal_phalanx_1.value_changed TO hanim_r_tarsal_proximal_phalanx_1.set_rotation }
 end;
 
 procedure InitblenderSkeletonPart112;
 begin
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1350.EventSet_fraction);
-{ ROUTE Armature_OI_sacrum.value_changed TO hanim_sacrum.set_rotation }
-Group7.AddRoute(OrientationInterpolator1350.AnyEvent('value_changed', True), HAnimJoint34.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_pelvis.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1351.EventSet_fraction);
-{ ROUTE Armature_OI_pelvis.value_changed TO hanim_pelvis.set_rotation }
-Group7.AddRoute(OrientationInterpolator1351.AnyEvent('value_changed', True), HAnimJoint42.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_thigh.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1352.EventSet_fraction);
-{ ROUTE Armature_OI_l_thigh.value_changed TO hanim_l_thigh.set_rotation }
-Group7.AddRoute(OrientationInterpolator1352.AnyEvent('value_changed', True), HAnimJoint50.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_calf.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1353.EventSet_fraction);
-{ ROUTE Armature_OI_l_calf.value_changed TO hanim_l_calf.set_rotation }
-Group7.AddRoute(OrientationInterpolator1353.AnyEvent('value_changed', True), HAnimJoint58.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_talus.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1354.EventSet_fraction);
-{ ROUTE Armature_OI_l_talus.value_changed TO hanim_l_talus.set_rotation }
-Group7.AddRoute(OrientationInterpolator1354.AnyEvent('value_changed', True), HAnimJoint66.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_navicular.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1355.EventSet_fraction);
-{ ROUTE Armature_OI_l_navicular.value_changed TO hanim_l_navicular.set_rotation }
-Group7.AddRoute(OrientationInterpolator1355.AnyEvent('value_changed', True), HAnimJoint74.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_cuneiform_1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1356.EventSet_fraction);
-{ ROUTE Armature_OI_l_cuneiform_1.value_changed TO hanim_l_cuneiform_1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1356.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metatarsal_1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1357.EventSet_fraction);
-{ ROUTE Armature_OI_l_metatarsal_1.value_changed TO hanim_l_metatarsal_1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1357.AnyEvent('value_changed', True), HAnimJoint90.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_proximal_phalanx_1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1358.EventSet_fraction);
-{ ROUTE Armature_OI_l_tarsal_proximal_phalanx_1.value_changed TO hanim_l_tarsal_proximal_phalanx_1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1358.AnyEvent('value_changed', True), HAnimJoint98.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_distal_phalanx_1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1359.EventSet_fraction);
-{ ROUTE Armature_OI_l_tarsal_distal_phalanx_1.value_changed TO hanim_l_tarsal_distal_phalanx_1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1359.AnyEvent('value_changed', True), HAnimJoint106.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_cuneiform_2.set_fraction }
+Group7.AddRoute(OrientationInterpolator1240.AnyEvent('value_changed', True), HAnimJoint322.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_distal_phalanx_1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1241.EventSet_fraction);
+{ ROUTE Armature_OI_r_tarsal_distal_phalanx_1.value_changed TO hanim_r_tarsal_distal_phalanx_1.set_rotation }
+Group7.AddRoute(OrientationInterpolator1241.AnyEvent('value_changed', True), HAnimJoint330.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_cuneiform_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1242.EventSet_fraction);
+{ ROUTE Armature_OI_r_cuneiform_2.value_changed TO hanim_r_cuneiform_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1242.AnyEvent('value_changed', True), HAnimJoint338.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metatarsal_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1243.EventSet_fraction);
+{ ROUTE Armature_OI_r_metatarsal_2.value_changed TO hanim_r_metatarsal_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1243.AnyEvent('value_changed', True), HAnimJoint346.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_proximal_phalanx_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1244.EventSet_fraction);
+{ ROUTE Armature_OI_r_tarsal_proximal_phalanx_2.value_changed TO hanim_r_tarsal_proximal_phalanx_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1244.AnyEvent('value_changed', True), HAnimJoint354.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_middle_phalanx_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1245.EventSet_fraction);
+{ ROUTE Armature_OI_r_tarsal_middle_phalanx_2.value_changed TO hanim_r_tarsal_middle_phalanx_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1245.AnyEvent('value_changed', True), HAnimJoint362.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_distal_phalanx_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1246.EventSet_fraction);
+{ ROUTE Armature_OI_r_tarsal_distal_phalanx_2.value_changed TO hanim_r_tarsal_distal_phalanx_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1246.AnyEvent('value_changed', True), HAnimJoint370.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_cuneiform_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1247.EventSet_fraction);
+{ ROUTE Armature_OI_r_cuneiform_3.value_changed TO hanim_r_cuneiform_3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1247.AnyEvent('value_changed', True), HAnimJoint378.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metatarsal_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1248.EventSet_fraction);
+{ ROUTE Armature_OI_r_metatarsal_3.value_changed TO hanim_r_metatarsal_3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1248.AnyEvent('value_changed', True), HAnimJoint386.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_proximal_phalanx_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1249.EventSet_fraction);
+{ ROUTE Armature_OI_r_tarsal_proximal_phalanx_3.value_changed TO hanim_r_tarsal_proximal_phalanx_3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1249.AnyEvent('value_changed', True), HAnimJoint394.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_middle_phalanx_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1250.EventSet_fraction);
+{ ROUTE Armature_OI_r_tarsal_middle_phalanx_3.value_changed TO hanim_r_tarsal_middle_phalanx_3.set_rotation }
 end;
 
 procedure InitblenderSkeletonPart113;
 begin
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1360.EventSet_fraction);
-{ ROUTE Armature_OI_l_cuneiform_2.value_changed TO hanim_l_cuneiform_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1360.AnyEvent('value_changed', True), HAnimJoint114.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metatarsal_2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1361.EventSet_fraction);
-{ ROUTE Armature_OI_l_metatarsal_2.value_changed TO hanim_l_metatarsal_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1361.AnyEvent('value_changed', True), HAnimJoint122.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_proximal_phalanx_2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1362.EventSet_fraction);
-{ ROUTE Armature_OI_l_tarsal_proximal_phalanx_2.value_changed TO hanim_l_tarsal_proximal_phalanx_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1362.AnyEvent('value_changed', True), HAnimJoint130.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_middle_phalanx_2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1363.EventSet_fraction);
-{ ROUTE Armature_OI_l_tarsal_middle_phalanx_2.value_changed TO hanim_l_tarsal_middle_phalanx_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1363.AnyEvent('value_changed', True), HAnimJoint138.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_distal_phalanx_2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1364.EventSet_fraction);
-{ ROUTE Armature_OI_l_tarsal_distal_phalanx_2.value_changed TO hanim_l_tarsal_distal_phalanx_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1364.AnyEvent('value_changed', True), HAnimJoint146.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_cuneiform_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1365.EventSet_fraction);
-{ ROUTE Armature_OI_l_cuneiform_3.value_changed TO hanim_l_cuneiform_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1365.AnyEvent('value_changed', True), HAnimJoint154.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metatarsal_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1366.EventSet_fraction);
-{ ROUTE Armature_OI_l_metatarsal_3.value_changed TO hanim_l_metatarsal_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1366.AnyEvent('value_changed', True), HAnimJoint162.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_proximal_phalanx_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1367.EventSet_fraction);
-{ ROUTE Armature_OI_l_tarsal_proximal_phalanx_3.value_changed TO hanim_l_tarsal_proximal_phalanx_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1367.AnyEvent('value_changed', True), HAnimJoint170.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_middle_phalanx_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1368.EventSet_fraction);
-{ ROUTE Armature_OI_l_tarsal_middle_phalanx_3.value_changed TO hanim_l_tarsal_middle_phalanx_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1368.AnyEvent('value_changed', True), HAnimJoint178.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_distal_phalanx_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1369.EventSet_fraction);
-{ ROUTE Armature_OI_l_tarsal_distal_phalanx_3.value_changed TO hanim_l_tarsal_distal_phalanx_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1369.AnyEvent('value_changed', True), HAnimJoint186.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_calcaneus.set_fraction }
+Group7.AddRoute(OrientationInterpolator1250.AnyEvent('value_changed', True), HAnimJoint402.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_distal_phalanx_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1251.EventSet_fraction);
+{ ROUTE Armature_OI_r_tarsal_distal_phalanx_3.value_changed TO hanim_r_tarsal_distal_phalanx_3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1251.AnyEvent('value_changed', True), HAnimJoint410.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_calcaneus.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1252.EventSet_fraction);
+{ ROUTE Armature_OI_r_calcaneus.value_changed TO hanim_r_calcaneus.set_rotation }
+Group7.AddRoute(OrientationInterpolator1252.AnyEvent('value_changed', True), HAnimJoint418.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_cuboid.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1253.EventSet_fraction);
+{ ROUTE Armature_OI_r_cuboid.value_changed TO hanim_r_cuboid.set_rotation }
+Group7.AddRoute(OrientationInterpolator1253.AnyEvent('value_changed', True), HAnimJoint426.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metatarsal_4.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1254.EventSet_fraction);
+{ ROUTE Armature_OI_r_metatarsal_4.value_changed TO hanim_r_metatarsal_4.set_rotation }
+Group7.AddRoute(OrientationInterpolator1254.AnyEvent('value_changed', True), HAnimJoint434.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_proximal_phalanx_4.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1255.EventSet_fraction);
+{ ROUTE Armature_OI_r_tarsal_proximal_phalanx_4.value_changed TO hanim_r_tarsal_proximal_phalanx_4.set_rotation }
+Group7.AddRoute(OrientationInterpolator1255.AnyEvent('value_changed', True), HAnimJoint442.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_middle_phalanx_4.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1256.EventSet_fraction);
+{ ROUTE Armature_OI_r_tarsal_middle_phalanx_4.value_changed TO hanim_r_tarsal_middle_phalanx_4.set_rotation }
+Group7.AddRoute(OrientationInterpolator1256.AnyEvent('value_changed', True), HAnimJoint450.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_distal_phalanx_4.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1257.EventSet_fraction);
+{ ROUTE Armature_OI_r_tarsal_distal_phalanx_4.value_changed TO hanim_r_tarsal_distal_phalanx_4.set_rotation }
+Group7.AddRoute(OrientationInterpolator1257.AnyEvent('value_changed', True), HAnimJoint458.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metatarsal_5.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1258.EventSet_fraction);
+{ ROUTE Armature_OI_r_metatarsal_5.value_changed TO hanim_r_metatarsal_5.set_rotation }
+Group7.AddRoute(OrientationInterpolator1258.AnyEvent('value_changed', True), HAnimJoint466.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_proximal_phalanx_5.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1259.EventSet_fraction);
+{ ROUTE Armature_OI_r_tarsal_proximal_phalanx_5.value_changed TO hanim_r_tarsal_proximal_phalanx_5.set_rotation }
+Group7.AddRoute(OrientationInterpolator1259.AnyEvent('value_changed', True), HAnimJoint474.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_middle_phalanx_5.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1260.EventSet_fraction);
+{ ROUTE Armature_OI_r_tarsal_middle_phalanx_5.value_changed TO hanim_r_tarsal_middle_phalanx_5.set_rotation }
 end;
 
 procedure InitblenderSkeletonPart114;
 begin
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1370.EventSet_fraction);
-{ ROUTE Armature_OI_l_calcaneus.value_changed TO hanim_l_calcaneus.set_rotation }
-Group7.AddRoute(OrientationInterpolator1370.AnyEvent('value_changed', True), HAnimJoint194.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_cuboid.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1371.EventSet_fraction);
-{ ROUTE Armature_OI_l_cuboid.value_changed TO hanim_l_cuboid.set_rotation }
-Group7.AddRoute(OrientationInterpolator1371.AnyEvent('value_changed', True), HAnimJoint202.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metatarsal_4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1372.EventSet_fraction);
-{ ROUTE Armature_OI_l_metatarsal_4.value_changed TO hanim_l_metatarsal_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1372.AnyEvent('value_changed', True), HAnimJoint210.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_proximal_phalanx_4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1373.EventSet_fraction);
-{ ROUTE Armature_OI_l_tarsal_proximal_phalanx_4.value_changed TO hanim_l_tarsal_proximal_phalanx_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1373.AnyEvent('value_changed', True), HAnimJoint218.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_middle_phalanx_4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1374.EventSet_fraction);
-{ ROUTE Armature_OI_l_tarsal_middle_phalanx_4.value_changed TO hanim_l_tarsal_middle_phalanx_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1374.AnyEvent('value_changed', True), HAnimJoint226.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_distal_phalanx_4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1375.EventSet_fraction);
-{ ROUTE Armature_OI_l_tarsal_distal_phalanx_4.value_changed TO hanim_l_tarsal_distal_phalanx_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1375.AnyEvent('value_changed', True), HAnimJoint234.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metatarsal_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1376.EventSet_fraction);
-{ ROUTE Armature_OI_l_metatarsal_5.value_changed TO hanim_l_metatarsal_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1376.AnyEvent('value_changed', True), HAnimJoint242.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_proximal_phalanx_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1377.EventSet_fraction);
-{ ROUTE Armature_OI_l_tarsal_proximal_phalanx_5.value_changed TO hanim_l_tarsal_proximal_phalanx_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1377.AnyEvent('value_changed', True), HAnimJoint250.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_middle_phalanx_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1378.EventSet_fraction);
-{ ROUTE Armature_OI_l_tarsal_middle_phalanx_5.value_changed TO hanim_l_tarsal_middle_phalanx_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1378.AnyEvent('value_changed', True), HAnimJoint258.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_distal_phalanx_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1379.EventSet_fraction);
-{ ROUTE Armature_OI_l_tarsal_distal_phalanx_5.value_changed TO hanim_l_tarsal_distal_phalanx_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1379.AnyEvent('value_changed', True), HAnimJoint266.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_thigh.set_fraction }
+Group7.AddRoute(OrientationInterpolator1260.AnyEvent('value_changed', True), HAnimJoint482.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_distal_phalanx_5.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1261.EventSet_fraction);
+{ ROUTE Armature_OI_r_tarsal_distal_phalanx_5.value_changed TO hanim_r_tarsal_distal_phalanx_5.set_rotation }
+Group7.AddRoute(OrientationInterpolator1261.AnyEvent('value_changed', True), HAnimJoint490.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l5.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1262.EventSet_fraction);
+{ ROUTE Armature_OI_l5.value_changed TO hanim_l5.set_rotation }
+Group7.AddRoute(OrientationInterpolator1262.AnyEvent('value_changed', True), HAnimJoint498.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l4.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1263.EventSet_fraction);
+{ ROUTE Armature_OI_l4.value_changed TO hanim_l4.set_rotation }
+Group7.AddRoute(OrientationInterpolator1263.AnyEvent('value_changed', True), HAnimJoint506.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1264.EventSet_fraction);
+{ ROUTE Armature_OI_l3.value_changed TO hanim_l3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1264.AnyEvent('value_changed', True), HAnimJoint514.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1265.EventSet_fraction);
+{ ROUTE Armature_OI_l2.value_changed TO hanim_l2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1265.AnyEvent('value_changed', True), HAnimJoint522.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1266.EventSet_fraction);
+{ ROUTE Armature_OI_l1.value_changed TO hanim_l1.set_rotation }
+Group7.AddRoute(OrientationInterpolator1266.AnyEvent('value_changed', True), HAnimJoint530.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t12.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1267.EventSet_fraction);
+{ ROUTE Armature_OI_t12.value_changed TO hanim_t12.set_rotation }
+Group7.AddRoute(OrientationInterpolator1267.AnyEvent('value_changed', True), HAnimJoint538.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t11.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1268.EventSet_fraction);
+{ ROUTE Armature_OI_t11.value_changed TO hanim_t11.set_rotation }
+Group7.AddRoute(OrientationInterpolator1268.AnyEvent('value_changed', True), HAnimJoint546.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t10.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1269.EventSet_fraction);
+{ ROUTE Armature_OI_t10.value_changed TO hanim_t10.set_rotation }
+Group7.AddRoute(OrientationInterpolator1269.AnyEvent('value_changed', True), HAnimJoint554.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t9.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1270.EventSet_fraction);
+{ ROUTE Armature_OI_t9.value_changed TO hanim_t9.set_rotation }
 end;
 
 procedure InitblenderSkeletonPart115;
 begin
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1380.EventSet_fraction);
-{ ROUTE Armature_OI_r_thigh.value_changed TO hanim_r_thigh.set_rotation }
-Group7.AddRoute(OrientationInterpolator1380.AnyEvent('value_changed', True), HAnimJoint274.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_calf.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1381.EventSet_fraction);
-{ ROUTE Armature_OI_r_calf.value_changed TO hanim_r_calf.set_rotation }
-Group7.AddRoute(OrientationInterpolator1381.AnyEvent('value_changed', True), HAnimJoint282.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_talus.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1382.EventSet_fraction);
-{ ROUTE Armature_OI_r_talus.value_changed TO hanim_r_talus.set_rotation }
-Group7.AddRoute(OrientationInterpolator1382.AnyEvent('value_changed', True), HAnimJoint290.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_navicular.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1383.EventSet_fraction);
-{ ROUTE Armature_OI_r_navicular.value_changed TO hanim_r_navicular.set_rotation }
-Group7.AddRoute(OrientationInterpolator1383.AnyEvent('value_changed', True), HAnimJoint298.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_cuneiform_1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1384.EventSet_fraction);
-{ ROUTE Armature_OI_r_cuneiform_1.value_changed TO hanim_r_cuneiform_1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1384.AnyEvent('value_changed', True), HAnimJoint306.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metatarsal_1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1385.EventSet_fraction);
-{ ROUTE Armature_OI_r_metatarsal_1.value_changed TO hanim_r_metatarsal_1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1385.AnyEvent('value_changed', True), HAnimJoint314.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_proximal_phalanx_1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1386.EventSet_fraction);
-{ ROUTE Armature_OI_r_tarsal_proximal_phalanx_1.value_changed TO hanim_r_tarsal_proximal_phalanx_1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1386.AnyEvent('value_changed', True), HAnimJoint322.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_distal_phalanx_1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1387.EventSet_fraction);
-{ ROUTE Armature_OI_r_tarsal_distal_phalanx_1.value_changed TO hanim_r_tarsal_distal_phalanx_1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1387.AnyEvent('value_changed', True), HAnimJoint330.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_cuneiform_2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1388.EventSet_fraction);
-{ ROUTE Armature_OI_r_cuneiform_2.value_changed TO hanim_r_cuneiform_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1388.AnyEvent('value_changed', True), HAnimJoint338.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metatarsal_2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1389.EventSet_fraction);
-{ ROUTE Armature_OI_r_metatarsal_2.value_changed TO hanim_r_metatarsal_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1389.AnyEvent('value_changed', True), HAnimJoint346.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_proximal_phalanx_2.set_fraction }
+Group7.AddRoute(OrientationInterpolator1270.AnyEvent('value_changed', True), HAnimJoint562.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t8.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1271.EventSet_fraction);
+{ ROUTE Armature_OI_t8.value_changed TO hanim_t8.set_rotation }
+Group7.AddRoute(OrientationInterpolator1271.AnyEvent('value_changed', True), HAnimJoint570.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t7.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1272.EventSet_fraction);
+{ ROUTE Armature_OI_t7.value_changed TO hanim_t7.set_rotation }
+Group7.AddRoute(OrientationInterpolator1272.AnyEvent('value_changed', True), HAnimJoint578.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t6.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1273.EventSet_fraction);
+{ ROUTE Armature_OI_t6.value_changed TO hanim_t6.set_rotation }
+Group7.AddRoute(OrientationInterpolator1273.AnyEvent('value_changed', True), HAnimJoint586.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t5.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1274.EventSet_fraction);
+{ ROUTE Armature_OI_t5.value_changed TO hanim_t5.set_rotation }
+Group7.AddRoute(OrientationInterpolator1274.AnyEvent('value_changed', True), HAnimJoint594.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t4.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1275.EventSet_fraction);
+{ ROUTE Armature_OI_t4.value_changed TO hanim_t4.set_rotation }
+Group7.AddRoute(OrientationInterpolator1275.AnyEvent('value_changed', True), HAnimJoint602.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1276.EventSet_fraction);
+{ ROUTE Armature_OI_t3.value_changed TO hanim_t3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1276.AnyEvent('value_changed', True), HAnimJoint610.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1277.EventSet_fraction);
+{ ROUTE Armature_OI_t2.value_changed TO hanim_t2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1277.AnyEvent('value_changed', True), HAnimJoint618.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1278.EventSet_fraction);
+{ ROUTE Armature_OI_t1.value_changed TO hanim_t1.set_rotation }
+Group7.AddRoute(OrientationInterpolator1278.AnyEvent('value_changed', True), HAnimJoint626.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_c7.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1279.EventSet_fraction);
+{ ROUTE Armature_OI_c7.value_changed TO hanim_c7.set_rotation }
+Group7.AddRoute(OrientationInterpolator1279.AnyEvent('value_changed', True), HAnimJoint634.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_c6.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1280.EventSet_fraction);
+{ ROUTE Armature_OI_c6.value_changed TO hanim_c6.set_rotation }
 end;
 
 procedure InitblenderSkeletonPart116;
 begin
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1390.EventSet_fraction);
-{ ROUTE Armature_OI_r_tarsal_proximal_phalanx_2.value_changed TO hanim_r_tarsal_proximal_phalanx_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1390.AnyEvent('value_changed', True), HAnimJoint354.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_middle_phalanx_2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1391.EventSet_fraction);
-{ ROUTE Armature_OI_r_tarsal_middle_phalanx_2.value_changed TO hanim_r_tarsal_middle_phalanx_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1391.AnyEvent('value_changed', True), HAnimJoint362.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_distal_phalanx_2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1392.EventSet_fraction);
-{ ROUTE Armature_OI_r_tarsal_distal_phalanx_2.value_changed TO hanim_r_tarsal_distal_phalanx_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1392.AnyEvent('value_changed', True), HAnimJoint370.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_cuneiform_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1393.EventSet_fraction);
-{ ROUTE Armature_OI_r_cuneiform_3.value_changed TO hanim_r_cuneiform_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1393.AnyEvent('value_changed', True), HAnimJoint378.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metatarsal_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1394.EventSet_fraction);
-{ ROUTE Armature_OI_r_metatarsal_3.value_changed TO hanim_r_metatarsal_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1394.AnyEvent('value_changed', True), HAnimJoint386.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_proximal_phalanx_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1395.EventSet_fraction);
-{ ROUTE Armature_OI_r_tarsal_proximal_phalanx_3.value_changed TO hanim_r_tarsal_proximal_phalanx_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1395.AnyEvent('value_changed', True), HAnimJoint394.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_middle_phalanx_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1396.EventSet_fraction);
-{ ROUTE Armature_OI_r_tarsal_middle_phalanx_3.value_changed TO hanim_r_tarsal_middle_phalanx_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1396.AnyEvent('value_changed', True), HAnimJoint402.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_distal_phalanx_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1397.EventSet_fraction);
-{ ROUTE Armature_OI_r_tarsal_distal_phalanx_3.value_changed TO hanim_r_tarsal_distal_phalanx_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1397.AnyEvent('value_changed', True), HAnimJoint410.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_calcaneus.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1398.EventSet_fraction);
-{ ROUTE Armature_OI_r_calcaneus.value_changed TO hanim_r_calcaneus.set_rotation }
-Group7.AddRoute(OrientationInterpolator1398.AnyEvent('value_changed', True), HAnimJoint418.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_cuboid.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1399.EventSet_fraction);
-{ ROUTE Armature_OI_r_cuboid.value_changed TO hanim_r_cuboid.set_rotation }
-Group7.AddRoute(OrientationInterpolator1399.AnyEvent('value_changed', True), HAnimJoint426.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metatarsal_4.set_fraction }
+Group7.AddRoute(OrientationInterpolator1280.AnyEvent('value_changed', True), HAnimJoint642.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_c5.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1281.EventSet_fraction);
+{ ROUTE Armature_OI_c5.value_changed TO hanim_c5.set_rotation }
+Group7.AddRoute(OrientationInterpolator1281.AnyEvent('value_changed', True), HAnimJoint650.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_c4.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1282.EventSet_fraction);
+{ ROUTE Armature_OI_c4.value_changed TO hanim_c4.set_rotation }
+Group7.AddRoute(OrientationInterpolator1282.AnyEvent('value_changed', True), HAnimJoint658.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_c3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1283.EventSet_fraction);
+{ ROUTE Armature_OI_c3.value_changed TO hanim_c3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1283.AnyEvent('value_changed', True), HAnimJoint666.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_c2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1284.EventSet_fraction);
+{ ROUTE Armature_OI_c2.value_changed TO hanim_c2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1284.AnyEvent('value_changed', True), HAnimJoint674.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_c1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1285.EventSet_fraction);
+{ ROUTE Armature_OI_c1.value_changed TO hanim_c1.set_rotation }
+Group7.AddRoute(OrientationInterpolator1285.AnyEvent('value_changed', True), HAnimJoint682.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_skull.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1286.EventSet_fraction);
+{ ROUTE Armature_OI_skull.value_changed TO hanim_skull.set_rotation }
+Group7.AddRoute(OrientationInterpolator1286.AnyEvent('value_changed', True), HAnimJoint690.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_eyelid.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1287.EventSet_fraction);
+{ ROUTE Armature_OI_l_eyelid.value_changed TO hanim_l_eyelid.set_rotation }
+Group7.AddRoute(OrientationInterpolator1287.AnyEvent('value_changed', True), HAnimJoint698.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_eyelid.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1288.EventSet_fraction);
+{ ROUTE Armature_OI_r_eyelid.value_changed TO hanim_r_eyelid.set_rotation }
+Group7.AddRoute(OrientationInterpolator1288.AnyEvent('value_changed', True), HAnimJoint706.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_eyeball.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1289.EventSet_fraction);
+{ ROUTE Armature_OI_l_eyeball.value_changed TO hanim_l_eyeball.set_rotation }
+Group7.AddRoute(OrientationInterpolator1289.AnyEvent('value_changed', True), HAnimJoint714.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_eyeball.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1290.EventSet_fraction);
+{ ROUTE Armature_OI_r_eyeball.value_changed TO hanim_r_eyeball.set_rotation }
 end;
 
 procedure InitblenderSkeletonPart117;
 begin
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1400.EventSet_fraction);
-{ ROUTE Armature_OI_r_metatarsal_4.value_changed TO hanim_r_metatarsal_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1400.AnyEvent('value_changed', True), HAnimJoint434.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_proximal_phalanx_4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1401.EventSet_fraction);
-{ ROUTE Armature_OI_r_tarsal_proximal_phalanx_4.value_changed TO hanim_r_tarsal_proximal_phalanx_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1401.AnyEvent('value_changed', True), HAnimJoint442.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_middle_phalanx_4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1402.EventSet_fraction);
-{ ROUTE Armature_OI_r_tarsal_middle_phalanx_4.value_changed TO hanim_r_tarsal_middle_phalanx_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1402.AnyEvent('value_changed', True), HAnimJoint450.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_distal_phalanx_4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1403.EventSet_fraction);
-{ ROUTE Armature_OI_r_tarsal_distal_phalanx_4.value_changed TO hanim_r_tarsal_distal_phalanx_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1403.AnyEvent('value_changed', True), HAnimJoint458.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metatarsal_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1404.EventSet_fraction);
-{ ROUTE Armature_OI_r_metatarsal_5.value_changed TO hanim_r_metatarsal_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1404.AnyEvent('value_changed', True), HAnimJoint466.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_proximal_phalanx_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1405.EventSet_fraction);
-{ ROUTE Armature_OI_r_tarsal_proximal_phalanx_5.value_changed TO hanim_r_tarsal_proximal_phalanx_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1405.AnyEvent('value_changed', True), HAnimJoint474.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_middle_phalanx_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1406.EventSet_fraction);
-{ ROUTE Armature_OI_r_tarsal_middle_phalanx_5.value_changed TO hanim_r_tarsal_middle_phalanx_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1406.AnyEvent('value_changed', True), HAnimJoint482.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_distal_phalanx_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1407.EventSet_fraction);
-{ ROUTE Armature_OI_r_tarsal_distal_phalanx_5.value_changed TO hanim_r_tarsal_distal_phalanx_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1407.AnyEvent('value_changed', True), HAnimJoint490.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1408.EventSet_fraction);
-{ ROUTE Armature_OI_l5.value_changed TO hanim_l5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1408.AnyEvent('value_changed', True), HAnimJoint498.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1409.EventSet_fraction);
-{ ROUTE Armature_OI_l4.value_changed TO hanim_l4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1409.AnyEvent('value_changed', True), HAnimJoint506.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l3.set_fraction }
+Group7.AddRoute(OrientationInterpolator1290.AnyEvent('value_changed', True), HAnimJoint722.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_eyebrow.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1291.EventSet_fraction);
+{ ROUTE Armature_OI_l_eyebrow.value_changed TO hanim_l_eyebrow.set_rotation }
+Group7.AddRoute(OrientationInterpolator1291.AnyEvent('value_changed', True), HAnimJoint730.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_eyebrow.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1292.EventSet_fraction);
+{ ROUTE Armature_OI_r_eyebrow.value_changed TO hanim_r_eyebrow.set_rotation }
+Group7.AddRoute(OrientationInterpolator1292.AnyEvent('value_changed', True), HAnimJoint738.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_jaw.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1293.EventSet_fraction);
+{ ROUTE Armature_OI_jaw.value_changed TO hanim_jaw.set_rotation }
+Group7.AddRoute(OrientationInterpolator1293.AnyEvent('value_changed', True), HAnimJoint746.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_clavicle.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1294.EventSet_fraction);
+{ ROUTE Armature_OI_l_clavicle.value_changed TO hanim_l_clavicle.set_rotation }
+Group7.AddRoute(OrientationInterpolator1294.AnyEvent('value_changed', True), HAnimJoint754.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_scapula.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1295.EventSet_fraction);
+{ ROUTE Armature_OI_l_scapula.value_changed TO hanim_l_scapula.set_rotation }
+Group7.AddRoute(OrientationInterpolator1295.AnyEvent('value_changed', True), HAnimJoint762.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_upperarm.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1296.EventSet_fraction);
+{ ROUTE Armature_OI_l_upperarm.value_changed TO hanim_l_upperarm.set_rotation }
+Group7.AddRoute(OrientationInterpolator1296.AnyEvent('value_changed', True), HAnimJoint770.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_forearm.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1297.EventSet_fraction);
+{ ROUTE Armature_OI_l_forearm.value_changed TO hanim_l_forearm.set_rotation }
+Group7.AddRoute(OrientationInterpolator1297.AnyEvent('value_changed', True), HAnimJoint778.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1298.EventSet_fraction);
+{ ROUTE Armature_OI_l_carpal.value_changed TO hanim_l_carpal.set_rotation }
+Group7.AddRoute(OrientationInterpolator1298.AnyEvent('value_changed', True), HAnimJoint786.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_trapezium.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1299.EventSet_fraction);
+{ ROUTE Armature_OI_l_trapezium.value_changed TO hanim_l_trapezium.set_rotation }
+Group7.AddRoute(OrientationInterpolator1299.AnyEvent('value_changed', True), HAnimJoint794.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metacarpal_1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1300.EventSet_fraction);
+{ ROUTE Armature_OI_l_metacarpal_1.value_changed TO hanim_l_metacarpal_1.set_rotation }
 end;
 
 procedure InitblenderSkeletonPart118;
 begin
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1410.EventSet_fraction);
-{ ROUTE Armature_OI_l3.value_changed TO hanim_l3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1410.AnyEvent('value_changed', True), HAnimJoint514.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1411.EventSet_fraction);
-{ ROUTE Armature_OI_l2.value_changed TO hanim_l2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1411.AnyEvent('value_changed', True), HAnimJoint522.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1412.EventSet_fraction);
-{ ROUTE Armature_OI_l1.value_changed TO hanim_l1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1412.AnyEvent('value_changed', True), HAnimJoint530.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t12.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1413.EventSet_fraction);
-{ ROUTE Armature_OI_t12.value_changed TO hanim_t12.set_rotation }
-Group7.AddRoute(OrientationInterpolator1413.AnyEvent('value_changed', True), HAnimJoint538.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t11.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1414.EventSet_fraction);
-{ ROUTE Armature_OI_t11.value_changed TO hanim_t11.set_rotation }
-Group7.AddRoute(OrientationInterpolator1414.AnyEvent('value_changed', True), HAnimJoint546.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t10.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1415.EventSet_fraction);
-{ ROUTE Armature_OI_t10.value_changed TO hanim_t10.set_rotation }
-Group7.AddRoute(OrientationInterpolator1415.AnyEvent('value_changed', True), HAnimJoint554.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t9.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1416.EventSet_fraction);
-{ ROUTE Armature_OI_t9.value_changed TO hanim_t9.set_rotation }
-Group7.AddRoute(OrientationInterpolator1416.AnyEvent('value_changed', True), HAnimJoint562.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t8.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1417.EventSet_fraction);
-{ ROUTE Armature_OI_t8.value_changed TO hanim_t8.set_rotation }
-Group7.AddRoute(OrientationInterpolator1417.AnyEvent('value_changed', True), HAnimJoint570.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t7.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1418.EventSet_fraction);
-{ ROUTE Armature_OI_t7.value_changed TO hanim_t7.set_rotation }
-Group7.AddRoute(OrientationInterpolator1418.AnyEvent('value_changed', True), HAnimJoint578.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t6.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1419.EventSet_fraction);
-{ ROUTE Armature_OI_t6.value_changed TO hanim_t6.set_rotation }
-Group7.AddRoute(OrientationInterpolator1419.AnyEvent('value_changed', True), HAnimJoint586.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t5.set_fraction }
+Group7.AddRoute(OrientationInterpolator1300.AnyEvent('value_changed', True), HAnimJoint802.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_proximal_phalanx_1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1301.EventSet_fraction);
+{ ROUTE Armature_OI_l_carpal_proximal_phalanx_1.value_changed TO hanim_l_carpal_proximal_phalanx_1.set_rotation }
+Group7.AddRoute(OrientationInterpolator1301.AnyEvent('value_changed', True), HAnimJoint810.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_distal_phalanx_1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1302.EventSet_fraction);
+{ ROUTE Armature_OI_l_carpal_distal_phalanx_1.value_changed TO hanim_l_carpal_distal_phalanx_1.set_rotation }
+Group7.AddRoute(OrientationInterpolator1302.AnyEvent('value_changed', True), HAnimJoint818.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_trapezoid.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1303.EventSet_fraction);
+{ ROUTE Armature_OI_l_trapezoid.value_changed TO hanim_l_trapezoid.set_rotation }
+Group7.AddRoute(OrientationInterpolator1303.AnyEvent('value_changed', True), HAnimJoint826.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metacarpal_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1304.EventSet_fraction);
+{ ROUTE Armature_OI_l_metacarpal_2.value_changed TO hanim_l_metacarpal_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1304.AnyEvent('value_changed', True), HAnimJoint834.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_proximal_phalanx_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1305.EventSet_fraction);
+{ ROUTE Armature_OI_l_carpal_proximal_phalanx_2.value_changed TO hanim_l_carpal_proximal_phalanx_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1305.AnyEvent('value_changed', True), HAnimJoint842.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_middle_phalanx_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1306.EventSet_fraction);
+{ ROUTE Armature_OI_l_carpal_middle_phalanx_2.value_changed TO hanim_l_carpal_middle_phalanx_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1306.AnyEvent('value_changed', True), HAnimJoint850.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_distal_phalanx_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1307.EventSet_fraction);
+{ ROUTE Armature_OI_l_carpal_distal_phalanx_2.value_changed TO hanim_l_carpal_distal_phalanx_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1307.AnyEvent('value_changed', True), HAnimJoint858.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_capitate.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1308.EventSet_fraction);
+{ ROUTE Armature_OI_l_capitate.value_changed TO hanim_l_capitate.set_rotation }
+Group7.AddRoute(OrientationInterpolator1308.AnyEvent('value_changed', True), HAnimJoint866.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metacarpal_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1309.EventSet_fraction);
+{ ROUTE Armature_OI_l_metacarpal_3.value_changed TO hanim_l_metacarpal_3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1309.AnyEvent('value_changed', True), HAnimJoint874.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_proximal_phalanx_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1310.EventSet_fraction);
+{ ROUTE Armature_OI_l_carpal_proximal_phalanx_3.value_changed TO hanim_l_carpal_proximal_phalanx_3.set_rotation }
 end;
 
 procedure InitblenderSkeletonPart119;
 begin
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1420.EventSet_fraction);
-{ ROUTE Armature_OI_t5.value_changed TO hanim_t5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1420.AnyEvent('value_changed', True), HAnimJoint594.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1421.EventSet_fraction);
-{ ROUTE Armature_OI_t4.value_changed TO hanim_t4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1421.AnyEvent('value_changed', True), HAnimJoint602.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1422.EventSet_fraction);
-{ ROUTE Armature_OI_t3.value_changed TO hanim_t3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1422.AnyEvent('value_changed', True), HAnimJoint610.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1423.EventSet_fraction);
-{ ROUTE Armature_OI_t2.value_changed TO hanim_t2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1423.AnyEvent('value_changed', True), HAnimJoint618.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_t1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1424.EventSet_fraction);
-{ ROUTE Armature_OI_t1.value_changed TO hanim_t1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1424.AnyEvent('value_changed', True), HAnimJoint626.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_c7.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1425.EventSet_fraction);
-{ ROUTE Armature_OI_c7.value_changed TO hanim_c7.set_rotation }
-Group7.AddRoute(OrientationInterpolator1425.AnyEvent('value_changed', True), HAnimJoint634.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_c6.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1426.EventSet_fraction);
-{ ROUTE Armature_OI_c6.value_changed TO hanim_c6.set_rotation }
-Group7.AddRoute(OrientationInterpolator1426.AnyEvent('value_changed', True), HAnimJoint642.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_c5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1427.EventSet_fraction);
-{ ROUTE Armature_OI_c5.value_changed TO hanim_c5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1427.AnyEvent('value_changed', True), HAnimJoint650.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_c4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1428.EventSet_fraction);
-{ ROUTE Armature_OI_c4.value_changed TO hanim_c4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1428.AnyEvent('value_changed', True), HAnimJoint658.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_c3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1429.EventSet_fraction);
-{ ROUTE Armature_OI_c3.value_changed TO hanim_c3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1429.AnyEvent('value_changed', True), HAnimJoint666.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_c2.set_fraction }
+Group7.AddRoute(OrientationInterpolator1310.AnyEvent('value_changed', True), HAnimJoint882.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_middle_phalanx_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1311.EventSet_fraction);
+{ ROUTE Armature_OI_l_carpal_middle_phalanx_3.value_changed TO hanim_l_carpal_middle_phalanx_3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1311.AnyEvent('value_changed', True), HAnimJoint890.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_distal_phalanx_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1312.EventSet_fraction);
+{ ROUTE Armature_OI_l_carpal_distal_phalanx_3.value_changed TO hanim_l_carpal_distal_phalanx_3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1312.AnyEvent('value_changed', True), HAnimJoint898.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_hamate.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1313.EventSet_fraction);
+{ ROUTE Armature_OI_l_hamate.value_changed TO hanim_l_hamate.set_rotation }
+Group7.AddRoute(OrientationInterpolator1313.AnyEvent('value_changed', True), HAnimJoint906.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metacarpal_4.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1314.EventSet_fraction);
+{ ROUTE Armature_OI_l_metacarpal_4.value_changed TO hanim_l_metacarpal_4.set_rotation }
+Group7.AddRoute(OrientationInterpolator1314.AnyEvent('value_changed', True), HAnimJoint914.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_proximal_phalanx_4.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1315.EventSet_fraction);
+{ ROUTE Armature_OI_l_carpal_proximal_phalanx_4.value_changed TO hanim_l_carpal_proximal_phalanx_4.set_rotation }
+Group7.AddRoute(OrientationInterpolator1315.AnyEvent('value_changed', True), HAnimJoint922.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_middle_phalanx_4.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1316.EventSet_fraction);
+{ ROUTE Armature_OI_l_carpal_middle_phalanx_4.value_changed TO hanim_l_carpal_middle_phalanx_4.set_rotation }
+Group7.AddRoute(OrientationInterpolator1316.AnyEvent('value_changed', True), HAnimJoint930.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_distal_phalanx_4.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1317.EventSet_fraction);
+{ ROUTE Armature_OI_l_carpal_distal_phalanx_4.value_changed TO hanim_l_carpal_distal_phalanx_4.set_rotation }
+Group7.AddRoute(OrientationInterpolator1317.AnyEvent('value_changed', True), HAnimJoint938.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metacarpal_5.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1318.EventSet_fraction);
+{ ROUTE Armature_OI_l_metacarpal_5.value_changed TO hanim_l_metacarpal_5.set_rotation }
+Group7.AddRoute(OrientationInterpolator1318.AnyEvent('value_changed', True), HAnimJoint946.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_proximal_phalanx_5.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1319.EventSet_fraction);
+{ ROUTE Armature_OI_l_carpal_proximal_phalanx_5.value_changed TO hanim_l_carpal_proximal_phalanx_5.set_rotation }
+Group7.AddRoute(OrientationInterpolator1319.AnyEvent('value_changed', True), HAnimJoint954.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_middle_phalanx_5.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1320.EventSet_fraction);
+{ ROUTE Armature_OI_l_carpal_middle_phalanx_5.value_changed TO hanim_l_carpal_middle_phalanx_5.set_rotation }
 end;
 
 procedure InitblenderSkeletonPart120;
 begin
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1430.EventSet_fraction);
-{ ROUTE Armature_OI_c2.value_changed TO hanim_c2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1430.AnyEvent('value_changed', True), HAnimJoint674.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_c1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1431.EventSet_fraction);
-{ ROUTE Armature_OI_c1.value_changed TO hanim_c1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1431.AnyEvent('value_changed', True), HAnimJoint682.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_skull.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1432.EventSet_fraction);
-{ ROUTE Armature_OI_skull.value_changed TO hanim_skull.set_rotation }
-Group7.AddRoute(OrientationInterpolator1432.AnyEvent('value_changed', True), HAnimJoint690.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_eyelid.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1433.EventSet_fraction);
-{ ROUTE Armature_OI_l_eyelid.value_changed TO hanim_l_eyelid.set_rotation }
-Group7.AddRoute(OrientationInterpolator1433.AnyEvent('value_changed', True), HAnimJoint698.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_eyelid.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1434.EventSet_fraction);
-{ ROUTE Armature_OI_r_eyelid.value_changed TO hanim_r_eyelid.set_rotation }
-Group7.AddRoute(OrientationInterpolator1434.AnyEvent('value_changed', True), HAnimJoint706.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_eyeball.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1435.EventSet_fraction);
-{ ROUTE Armature_OI_l_eyeball.value_changed TO hanim_l_eyeball.set_rotation }
-Group7.AddRoute(OrientationInterpolator1435.AnyEvent('value_changed', True), HAnimJoint714.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_eyeball.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1436.EventSet_fraction);
-{ ROUTE Armature_OI_r_eyeball.value_changed TO hanim_r_eyeball.set_rotation }
-Group7.AddRoute(OrientationInterpolator1436.AnyEvent('value_changed', True), HAnimJoint722.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_eyebrow.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1437.EventSet_fraction);
-{ ROUTE Armature_OI_l_eyebrow.value_changed TO hanim_l_eyebrow.set_rotation }
-Group7.AddRoute(OrientationInterpolator1437.AnyEvent('value_changed', True), HAnimJoint730.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_eyebrow.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1438.EventSet_fraction);
-{ ROUTE Armature_OI_r_eyebrow.value_changed TO hanim_r_eyebrow.set_rotation }
-Group7.AddRoute(OrientationInterpolator1438.AnyEvent('value_changed', True), HAnimJoint738.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_jaw.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1439.EventSet_fraction);
-{ ROUTE Armature_OI_jaw.value_changed TO hanim_jaw.set_rotation }
-Group7.AddRoute(OrientationInterpolator1439.AnyEvent('value_changed', True), HAnimJoint746.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_clavicle.set_fraction }
+Group7.AddRoute(OrientationInterpolator1320.AnyEvent('value_changed', True), HAnimJoint962.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_distal_phalanx_5.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1321.EventSet_fraction);
+{ ROUTE Armature_OI_l_carpal_distal_phalanx_5.value_changed TO hanim_l_carpal_distal_phalanx_5.set_rotation }
+Group7.AddRoute(OrientationInterpolator1321.AnyEvent('value_changed', True), HAnimJoint970.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_clavicle.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1322.EventSet_fraction);
+{ ROUTE Armature_OI_r_clavicle.value_changed TO hanim_r_clavicle.set_rotation }
+Group7.AddRoute(OrientationInterpolator1322.AnyEvent('value_changed', True), HAnimJoint978.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_scapula.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1323.EventSet_fraction);
+{ ROUTE Armature_OI_r_scapula.value_changed TO hanim_r_scapula.set_rotation }
+Group7.AddRoute(OrientationInterpolator1323.AnyEvent('value_changed', True), HAnimJoint986.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_upperarm.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1324.EventSet_fraction);
+{ ROUTE Armature_OI_r_upperarm.value_changed TO hanim_r_upperarm.set_rotation }
+Group7.AddRoute(OrientationInterpolator1324.AnyEvent('value_changed', True), HAnimJoint994.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_forearm.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1325.EventSet_fraction);
+{ ROUTE Armature_OI_r_forearm.value_changed TO hanim_r_forearm.set_rotation }
+Group7.AddRoute(OrientationInterpolator1325.AnyEvent('value_changed', True), HAnimJoint1002.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1326.EventSet_fraction);
+{ ROUTE Armature_OI_r_carpal.value_changed TO hanim_r_carpal.set_rotation }
+Group7.AddRoute(OrientationInterpolator1326.AnyEvent('value_changed', True), HAnimJoint1010.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_trapezium.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1327.EventSet_fraction);
+{ ROUTE Armature_OI_r_trapezium.value_changed TO hanim_r_trapezium.set_rotation }
+Group7.AddRoute(OrientationInterpolator1327.AnyEvent('value_changed', True), HAnimJoint1018.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metacarpal_1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1328.EventSet_fraction);
+{ ROUTE Armature_OI_r_metacarpal_1.value_changed TO hanim_r_metacarpal_1.set_rotation }
+Group7.AddRoute(OrientationInterpolator1328.AnyEvent('value_changed', True), HAnimJoint1026.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_proximal_phalanx_1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1329.EventSet_fraction);
+{ ROUTE Armature_OI_r_carpal_proximal_phalanx_1.value_changed TO hanim_r_carpal_proximal_phalanx_1.set_rotation }
+Group7.AddRoute(OrientationInterpolator1329.AnyEvent('value_changed', True), HAnimJoint1034.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_distal_phalanx_1.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1330.EventSet_fraction);
+{ ROUTE Armature_OI_r_carpal_distal_phalanx_1.value_changed TO hanim_r_carpal_distal_phalanx_1.set_rotation }
 end;
 
 procedure InitblenderSkeletonPart121;
 begin
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1440.EventSet_fraction);
-{ ROUTE Armature_OI_l_clavicle.value_changed TO hanim_l_clavicle.set_rotation }
-Group7.AddRoute(OrientationInterpolator1440.AnyEvent('value_changed', True), HAnimJoint754.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_scapula.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1441.EventSet_fraction);
-{ ROUTE Armature_OI_l_scapula.value_changed TO hanim_l_scapula.set_rotation }
-Group7.AddRoute(OrientationInterpolator1441.AnyEvent('value_changed', True), HAnimJoint762.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_upperarm.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1442.EventSet_fraction);
-{ ROUTE Armature_OI_l_upperarm.value_changed TO hanim_l_upperarm.set_rotation }
-Group7.AddRoute(OrientationInterpolator1442.AnyEvent('value_changed', True), HAnimJoint770.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_forearm.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1443.EventSet_fraction);
-{ ROUTE Armature_OI_l_forearm.value_changed TO hanim_l_forearm.set_rotation }
-Group7.AddRoute(OrientationInterpolator1443.AnyEvent('value_changed', True), HAnimJoint778.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1444.EventSet_fraction);
-{ ROUTE Armature_OI_l_carpal.value_changed TO hanim_l_carpal.set_rotation }
-Group7.AddRoute(OrientationInterpolator1444.AnyEvent('value_changed', True), HAnimJoint786.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_trapezium.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1445.EventSet_fraction);
-{ ROUTE Armature_OI_l_trapezium.value_changed TO hanim_l_trapezium.set_rotation }
-Group7.AddRoute(OrientationInterpolator1445.AnyEvent('value_changed', True), HAnimJoint794.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metacarpal_1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1446.EventSet_fraction);
-{ ROUTE Armature_OI_l_metacarpal_1.value_changed TO hanim_l_metacarpal_1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1446.AnyEvent('value_changed', True), HAnimJoint802.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_proximal_phalanx_1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1447.EventSet_fraction);
-{ ROUTE Armature_OI_l_carpal_proximal_phalanx_1.value_changed TO hanim_l_carpal_proximal_phalanx_1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1447.AnyEvent('value_changed', True), HAnimJoint810.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_distal_phalanx_1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1448.EventSet_fraction);
-{ ROUTE Armature_OI_l_carpal_distal_phalanx_1.value_changed TO hanim_l_carpal_distal_phalanx_1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1448.AnyEvent('value_changed', True), HAnimJoint818.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_trapezoid.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1449.EventSet_fraction);
-{ ROUTE Armature_OI_l_trapezoid.value_changed TO hanim_l_trapezoid.set_rotation }
-Group7.AddRoute(OrientationInterpolator1449.AnyEvent('value_changed', True), HAnimJoint826.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metacarpal_2.set_fraction }
+Group7.AddRoute(OrientationInterpolator1330.AnyEvent('value_changed', True), HAnimJoint1042.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_trapezoid.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1331.EventSet_fraction);
+{ ROUTE Armature_OI_r_trapezoid.value_changed TO hanim_r_trapezoid.set_rotation }
+Group7.AddRoute(OrientationInterpolator1331.AnyEvent('value_changed', True), HAnimJoint1050.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metacarpal_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1332.EventSet_fraction);
+{ ROUTE Armature_OI_r_metacarpal_2.value_changed TO hanim_r_metacarpal_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1332.AnyEvent('value_changed', True), HAnimJoint1058.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_proximal_phalanx_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1333.EventSet_fraction);
+{ ROUTE Armature_OI_r_carpal_proximal_phalanx_2.value_changed TO hanim_r_carpal_proximal_phalanx_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1333.AnyEvent('value_changed', True), HAnimJoint1066.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_middle_phalanx_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1334.EventSet_fraction);
+{ ROUTE Armature_OI_r_carpal_middle_phalanx_2.value_changed TO hanim_r_carpal_middle_phalanx_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1334.AnyEvent('value_changed', True), HAnimJoint1074.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_distal_phalanx_2.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1335.EventSet_fraction);
+{ ROUTE Armature_OI_r_carpal_distal_phalanx_2.value_changed TO hanim_r_carpal_distal_phalanx_2.set_rotation }
+Group7.AddRoute(OrientationInterpolator1335.AnyEvent('value_changed', True), HAnimJoint1082.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_capitate.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1336.EventSet_fraction);
+{ ROUTE Armature_OI_r_capitate.value_changed TO hanim_r_capitate.set_rotation }
+Group7.AddRoute(OrientationInterpolator1336.AnyEvent('value_changed', True), HAnimJoint1090.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metacarpal_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1337.EventSet_fraction);
+{ ROUTE Armature_OI_r_metacarpal_3.value_changed TO hanim_r_metacarpal_3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1337.AnyEvent('value_changed', True), HAnimJoint1098.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_proximal_phalanx_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1338.EventSet_fraction);
+{ ROUTE Armature_OI_r_carpal_proximal_phalanx_3.value_changed TO hanim_r_carpal_proximal_phalanx_3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1338.AnyEvent('value_changed', True), HAnimJoint1106.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_middle_phalanx_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1339.EventSet_fraction);
+{ ROUTE Armature_OI_r_carpal_middle_phalanx_3.value_changed TO hanim_r_carpal_middle_phalanx_3.set_rotation }
+Group7.AddRoute(OrientationInterpolator1339.AnyEvent('value_changed', True), HAnimJoint1114.FdRotation.EventIn);
+{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_distal_phalanx_3.set_fraction }
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1340.EventSet_fraction);
+{ ROUTE Armature_OI_r_carpal_distal_phalanx_3.value_changed TO hanim_r_carpal_distal_phalanx_3.set_rotation }
 end;
 
 procedure InitblenderSkeletonPart122;
 begin
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1450.EventSet_fraction);
-{ ROUTE Armature_OI_l_metacarpal_2.value_changed TO hanim_l_metacarpal_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1450.AnyEvent('value_changed', True), HAnimJoint834.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_proximal_phalanx_2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1451.EventSet_fraction);
-{ ROUTE Armature_OI_l_carpal_proximal_phalanx_2.value_changed TO hanim_l_carpal_proximal_phalanx_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1451.AnyEvent('value_changed', True), HAnimJoint842.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_middle_phalanx_2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1452.EventSet_fraction);
-{ ROUTE Armature_OI_l_carpal_middle_phalanx_2.value_changed TO hanim_l_carpal_middle_phalanx_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1452.AnyEvent('value_changed', True), HAnimJoint850.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_distal_phalanx_2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1453.EventSet_fraction);
-{ ROUTE Armature_OI_l_carpal_distal_phalanx_2.value_changed TO hanim_l_carpal_distal_phalanx_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1453.AnyEvent('value_changed', True), HAnimJoint858.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_capitate.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1454.EventSet_fraction);
-{ ROUTE Armature_OI_l_capitate.value_changed TO hanim_l_capitate.set_rotation }
-Group7.AddRoute(OrientationInterpolator1454.AnyEvent('value_changed', True), HAnimJoint866.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metacarpal_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1455.EventSet_fraction);
-{ ROUTE Armature_OI_l_metacarpal_3.value_changed TO hanim_l_metacarpal_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1455.AnyEvent('value_changed', True), HAnimJoint874.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_proximal_phalanx_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1456.EventSet_fraction);
-{ ROUTE Armature_OI_l_carpal_proximal_phalanx_3.value_changed TO hanim_l_carpal_proximal_phalanx_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1456.AnyEvent('value_changed', True), HAnimJoint882.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_middle_phalanx_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1457.EventSet_fraction);
-{ ROUTE Armature_OI_l_carpal_middle_phalanx_3.value_changed TO hanim_l_carpal_middle_phalanx_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1457.AnyEvent('value_changed', True), HAnimJoint890.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_distal_phalanx_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1458.EventSet_fraction);
-{ ROUTE Armature_OI_l_carpal_distal_phalanx_3.value_changed TO hanim_l_carpal_distal_phalanx_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1458.AnyEvent('value_changed', True), HAnimJoint898.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_hamate.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1459.EventSet_fraction);
-{ ROUTE Armature_OI_l_hamate.value_changed TO hanim_l_hamate.set_rotation }
-Group7.AddRoute(OrientationInterpolator1459.AnyEvent('value_changed', True), HAnimJoint906.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metacarpal_4.set_fraction }
-end;
-
-procedure InitblenderSkeletonPart123;
-begin
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1460.EventSet_fraction);
-{ ROUTE Armature_OI_l_metacarpal_4.value_changed TO hanim_l_metacarpal_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1460.AnyEvent('value_changed', True), HAnimJoint914.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_proximal_phalanx_4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1461.EventSet_fraction);
-{ ROUTE Armature_OI_l_carpal_proximal_phalanx_4.value_changed TO hanim_l_carpal_proximal_phalanx_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1461.AnyEvent('value_changed', True), HAnimJoint922.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_middle_phalanx_4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1462.EventSet_fraction);
-{ ROUTE Armature_OI_l_carpal_middle_phalanx_4.value_changed TO hanim_l_carpal_middle_phalanx_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1462.AnyEvent('value_changed', True), HAnimJoint930.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_distal_phalanx_4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1463.EventSet_fraction);
-{ ROUTE Armature_OI_l_carpal_distal_phalanx_4.value_changed TO hanim_l_carpal_distal_phalanx_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1463.AnyEvent('value_changed', True), HAnimJoint938.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metacarpal_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1464.EventSet_fraction);
-{ ROUTE Armature_OI_l_metacarpal_5.value_changed TO hanim_l_metacarpal_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1464.AnyEvent('value_changed', True), HAnimJoint946.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_proximal_phalanx_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1465.EventSet_fraction);
-{ ROUTE Armature_OI_l_carpal_proximal_phalanx_5.value_changed TO hanim_l_carpal_proximal_phalanx_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1465.AnyEvent('value_changed', True), HAnimJoint954.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_middle_phalanx_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1466.EventSet_fraction);
-{ ROUTE Armature_OI_l_carpal_middle_phalanx_5.value_changed TO hanim_l_carpal_middle_phalanx_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1466.AnyEvent('value_changed', True), HAnimJoint962.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_distal_phalanx_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1467.EventSet_fraction);
-{ ROUTE Armature_OI_l_carpal_distal_phalanx_5.value_changed TO hanim_l_carpal_distal_phalanx_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1467.AnyEvent('value_changed', True), HAnimJoint970.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_clavicle.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1468.EventSet_fraction);
-{ ROUTE Armature_OI_r_clavicle.value_changed TO hanim_r_clavicle.set_rotation }
-Group7.AddRoute(OrientationInterpolator1468.AnyEvent('value_changed', True), HAnimJoint978.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_scapula.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1469.EventSet_fraction);
-{ ROUTE Armature_OI_r_scapula.value_changed TO hanim_r_scapula.set_rotation }
-Group7.AddRoute(OrientationInterpolator1469.AnyEvent('value_changed', True), HAnimJoint986.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_upperarm.set_fraction }
-end;
-
-procedure InitblenderSkeletonPart124;
-begin
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1470.EventSet_fraction);
-{ ROUTE Armature_OI_r_upperarm.value_changed TO hanim_r_upperarm.set_rotation }
-Group7.AddRoute(OrientationInterpolator1470.AnyEvent('value_changed', True), HAnimJoint994.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_forearm.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1471.EventSet_fraction);
-{ ROUTE Armature_OI_r_forearm.value_changed TO hanim_r_forearm.set_rotation }
-Group7.AddRoute(OrientationInterpolator1471.AnyEvent('value_changed', True), HAnimJoint1002.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1472.EventSet_fraction);
-{ ROUTE Armature_OI_r_carpal.value_changed TO hanim_r_carpal.set_rotation }
-Group7.AddRoute(OrientationInterpolator1472.AnyEvent('value_changed', True), HAnimJoint1010.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_trapezium.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1473.EventSet_fraction);
-{ ROUTE Armature_OI_r_trapezium.value_changed TO hanim_r_trapezium.set_rotation }
-Group7.AddRoute(OrientationInterpolator1473.AnyEvent('value_changed', True), HAnimJoint1018.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metacarpal_1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1474.EventSet_fraction);
-{ ROUTE Armature_OI_r_metacarpal_1.value_changed TO hanim_r_metacarpal_1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1474.AnyEvent('value_changed', True), HAnimJoint1026.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_proximal_phalanx_1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1475.EventSet_fraction);
-{ ROUTE Armature_OI_r_carpal_proximal_phalanx_1.value_changed TO hanim_r_carpal_proximal_phalanx_1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1475.AnyEvent('value_changed', True), HAnimJoint1034.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_distal_phalanx_1.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1476.EventSet_fraction);
-{ ROUTE Armature_OI_r_carpal_distal_phalanx_1.value_changed TO hanim_r_carpal_distal_phalanx_1.set_rotation }
-Group7.AddRoute(OrientationInterpolator1476.AnyEvent('value_changed', True), HAnimJoint1042.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_trapezoid.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1477.EventSet_fraction);
-{ ROUTE Armature_OI_r_trapezoid.value_changed TO hanim_r_trapezoid.set_rotation }
-Group7.AddRoute(OrientationInterpolator1477.AnyEvent('value_changed', True), HAnimJoint1050.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metacarpal_2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1478.EventSet_fraction);
-{ ROUTE Armature_OI_r_metacarpal_2.value_changed TO hanim_r_metacarpal_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1478.AnyEvent('value_changed', True), HAnimJoint1058.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_proximal_phalanx_2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1479.EventSet_fraction);
-{ ROUTE Armature_OI_r_carpal_proximal_phalanx_2.value_changed TO hanim_r_carpal_proximal_phalanx_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1479.AnyEvent('value_changed', True), HAnimJoint1066.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_middle_phalanx_2.set_fraction }
-end;
-
-procedure InitblenderSkeletonPart125;
-begin
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1480.EventSet_fraction);
-{ ROUTE Armature_OI_r_carpal_middle_phalanx_2.value_changed TO hanim_r_carpal_middle_phalanx_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1480.AnyEvent('value_changed', True), HAnimJoint1074.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_distal_phalanx_2.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1481.EventSet_fraction);
-{ ROUTE Armature_OI_r_carpal_distal_phalanx_2.value_changed TO hanim_r_carpal_distal_phalanx_2.set_rotation }
-Group7.AddRoute(OrientationInterpolator1481.AnyEvent('value_changed', True), HAnimJoint1082.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_capitate.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1482.EventSet_fraction);
-{ ROUTE Armature_OI_r_capitate.value_changed TO hanim_r_capitate.set_rotation }
-Group7.AddRoute(OrientationInterpolator1482.AnyEvent('value_changed', True), HAnimJoint1090.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metacarpal_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1483.EventSet_fraction);
-{ ROUTE Armature_OI_r_metacarpal_3.value_changed TO hanim_r_metacarpal_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1483.AnyEvent('value_changed', True), HAnimJoint1098.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_proximal_phalanx_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1484.EventSet_fraction);
-{ ROUTE Armature_OI_r_carpal_proximal_phalanx_3.value_changed TO hanim_r_carpal_proximal_phalanx_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1484.AnyEvent('value_changed', True), HAnimJoint1106.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_middle_phalanx_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1485.EventSet_fraction);
-{ ROUTE Armature_OI_r_carpal_middle_phalanx_3.value_changed TO hanim_r_carpal_middle_phalanx_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1485.AnyEvent('value_changed', True), HAnimJoint1114.FdRotation.EventIn);
-{ ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_distal_phalanx_3.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1486.EventSet_fraction);
-{ ROUTE Armature_OI_r_carpal_distal_phalanx_3.value_changed TO hanim_r_carpal_distal_phalanx_3.set_rotation }
-Group7.AddRoute(OrientationInterpolator1486.AnyEvent('value_changed', True), HAnimJoint1122.FdRotation.EventIn);
+Group7.AddRoute(OrientationInterpolator1340.AnyEvent('value_changed', True), HAnimJoint1122.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_hamate.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1487.EventSet_fraction);
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1341.EventSet_fraction);
 { ROUTE Armature_OI_r_hamate.value_changed TO hanim_r_hamate.set_rotation }
-Group7.AddRoute(OrientationInterpolator1487.AnyEvent('value_changed', True), HAnimJoint1130.FdRotation.EventIn);
+Group7.AddRoute(OrientationInterpolator1341.AnyEvent('value_changed', True), HAnimJoint1130.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metacarpal_4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1488.EventSet_fraction);
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1342.EventSet_fraction);
 { ROUTE Armature_OI_r_metacarpal_4.value_changed TO hanim_r_metacarpal_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1488.AnyEvent('value_changed', True), HAnimJoint1138.FdRotation.EventIn);
+Group7.AddRoute(OrientationInterpolator1342.AnyEvent('value_changed', True), HAnimJoint1138.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_proximal_phalanx_4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1489.EventSet_fraction);
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1343.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_proximal_phalanx_4.value_changed TO hanim_r_carpal_proximal_phalanx_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1489.AnyEvent('value_changed', True), HAnimJoint1146.FdRotation.EventIn);
+Group7.AddRoute(OrientationInterpolator1343.AnyEvent('value_changed', True), HAnimJoint1146.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_middle_phalanx_4.set_fraction }
-end;
-
-procedure InitblenderSkeletonPart126;
-begin
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1490.EventSet_fraction);
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1344.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_middle_phalanx_4.value_changed TO hanim_r_carpal_middle_phalanx_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1490.AnyEvent('value_changed', True), HAnimJoint1154.FdRotation.EventIn);
+Group7.AddRoute(OrientationInterpolator1344.AnyEvent('value_changed', True), HAnimJoint1154.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_distal_phalanx_4.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1491.EventSet_fraction);
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1345.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_distal_phalanx_4.value_changed TO hanim_r_carpal_distal_phalanx_4.set_rotation }
-Group7.AddRoute(OrientationInterpolator1491.AnyEvent('value_changed', True), HAnimJoint1162.FdRotation.EventIn);
+Group7.AddRoute(OrientationInterpolator1345.AnyEvent('value_changed', True), HAnimJoint1162.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metacarpal_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1492.EventSet_fraction);
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1346.EventSet_fraction);
 { ROUTE Armature_OI_r_metacarpal_5.value_changed TO hanim_r_metacarpal_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1492.AnyEvent('value_changed', True), HAnimJoint1170.FdRotation.EventIn);
+Group7.AddRoute(OrientationInterpolator1346.AnyEvent('value_changed', True), HAnimJoint1170.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_proximal_phalanx_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1493.EventSet_fraction);
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1347.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_proximal_phalanx_5.value_changed TO hanim_r_carpal_proximal_phalanx_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1493.AnyEvent('value_changed', True), HAnimJoint1178.FdRotation.EventIn);
+Group7.AddRoute(OrientationInterpolator1347.AnyEvent('value_changed', True), HAnimJoint1178.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_middle_phalanx_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1494.EventSet_fraction);
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1348.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_middle_phalanx_5.value_changed TO hanim_r_carpal_middle_phalanx_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1494.AnyEvent('value_changed', True), HAnimJoint1186.FdRotation.EventIn);
+Group7.AddRoute(OrientationInterpolator1348.AnyEvent('value_changed', True), HAnimJoint1186.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_distal_phalanx_5.set_fraction }
-Group7.AddRoute(TimeSensor1348.AnyEvent('fraction_changed', True), OrientationInterpolator1495.EventSet_fraction);
+Group7.AddRoute(TimeSensor1202.AnyEvent('fraction_changed', True), OrientationInterpolator1349.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_distal_phalanx_5.value_changed TO hanim_r_carpal_distal_phalanx_5.set_rotation }
-Group7.AddRoute(OrientationInterpolator1495.AnyEvent('value_changed', True), HAnimJoint1194.FdRotation.EventIn);
+Group7.AddRoute(OrientationInterpolator1349.AnyEvent('value_changed', True), HAnimJoint1194.FdRotation.EventIn);
 X3D0.AddChildren([Group7]);
 end;
 
@@ -6773,10 +6611,6 @@ begin
   InitblenderSkeletonPart120;
   InitblenderSkeletonPart121;
   InitblenderSkeletonPart122;
-  InitblenderSkeletonPart123;
-  InitblenderSkeletonPart124;
-  InitblenderSkeletonPart125;
-  InitblenderSkeletonPart126;
 end;
 
 function CreateblenderSkeleton: TX3DRootNode;

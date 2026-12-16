@@ -47,6 +47,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fvalues: TScript41Script_MFFloatArray;
     FField_values: TMFFloat;
     FBack_values: TMFFloat;
@@ -158,6 +159,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fvalues := nil;
   FField_values := nil;
   FBack_values := TMFFloat.CreateUndefined(nil, False, 'values');
@@ -197,6 +199,7 @@ end;
 class function TScript41Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript41Script;
 begin
   Result := TScript41Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('values') as TMFFloat, AScriptNode.FieldOrEvent('variations') as TMFFloat, AScriptNode.FieldOrEvent('lastframe') as TSFFloat, AScriptNode.FieldOrEvent('updaterate') as TSFFloat);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript41Script.Destroy;
@@ -214,6 +217,7 @@ end;
 
 procedure TScript41Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

@@ -501,7 +501,7 @@ X3D0.Meta['description'] := 'Example ExternProtoDeclare/ProtoInstance usage of X
 X3D0.Meta['creator'] := 'David Roussel';
 X3D0.Meta['translator'] := 'James Harney, Don Brutzman NPS';
 X3D0.Meta['created'] := '7 April 2002';
-X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 17:53:29 GMT';
+X3D0.Meta['modified'] := 'Tue, 15 Dec 2026 14:15:24 GMT';
 X3D0.Meta['reference'] := 'http://vrmlstuff.free.fr/materials';
 X3D0.Meta['subject'] := 'Universal Media Material Library';
 X3D0.Meta['identifier'] := 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoExamples.x3d';
@@ -772,7 +772,7 @@ Viewpoint53.Orientation := Vector4(0, 1, 0, 3.1416);
 Group48.FdChildren.Add(Viewpoint53);
 Transform54 := TTransformNode.Create;
 Transform54.X3DName := 'Close_travel';
-Transform54.Translation := Vector3(0, -1.88, 0);
+Transform54.Translation := Vector3(0, 2.140833, 0);
 PositionInterpolator55 := TPositionInterpolatorNode.Create;
 PositionInterpolator55.X3DName := 'Close_Mover';
 PositionInterpolator55.SetKey([0, 0.25, 0.5, 0.75, 1]);

@@ -74,6 +74,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fdescription: String;
     FField_description: TSFString;
     FBack_description: TSFString;
@@ -313,6 +314,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fdescription: String;
     FField_description: TSFString;
     FBack_description: TSFString;
@@ -484,6 +486,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fdescription: String;
     FField_description: TSFString;
     FBack_description: TSFString;
@@ -633,6 +636,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fdescription: String;
     FField_description: TSFString;
     FBack_description: TSFString;
@@ -954,6 +958,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fdescription := '';
   FField_description := nil;
   FBack_description := TSFString.Create(nil, False, 'description', '');
@@ -1164,6 +1169,7 @@ end;
 class function TScript46Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript46Script;
 begin
   Result := TScript46Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('description') as TSFString, AScriptNode.FieldOrEvent('position') as TSFVec3f, AScriptNode.FieldOrEvent('orientation') as TSFRotation, AScriptNode.FieldOrEvent('fieldOfView') as TSFFloat, AScriptNode.FieldOrEvent('nearClipPlane') as TSFFloat, AScriptNode.FieldOrEvent('farClipPlane') as TSFFloat, AScriptNode.FieldOrEvent('shots') as TMFNode, AScriptNode.FieldOrEvent('filterColor') as TSFColor, AScriptNode.FieldOrEvent('filterTransparency') as TSFFloat, AScriptNode.FieldOrEvent('upVector') as TSFVec3f, AScriptNode.FieldOrEvent('fStop') as TSFFloat, AScriptNode.FieldOrEvent('focusDistance') as TSFFloat, AScriptNode.AnyEvent('isActive'), AScriptNode.AnyEvent('totalDuration'), AScriptNode.FieldOrEvent('offlineRender') as TSFNode, AScriptNode.FieldOrEvent('ViewpointNode') as TSFNode, AScriptNode.FieldOrEvent('NavInfoNode') as TSFNode, AScriptNode.FieldOrEvent('CameraPI') as TSFNode, AScriptNode.FieldOrEvent('CameraOI') as TSFNode, AScriptNode.FieldOrEvent('key') as TMFFloat, AScriptNode.FieldOrEvent('keyValuePosition') as TMFVec3f, AScriptNode.FieldOrEvent('keyValueOrientation') as TMFRotation, AScriptNode.FieldOrEvent('animated') as TSFBool, AScriptNode.FieldOrEvent('initialized') as TSFBool, AScriptNode.FieldOrEvent('shotCount') as TSFInt32, AScriptNode.FieldOrEvent('movesCount') as TSFInt32, AScriptNode.FieldOrEvent('frameCount') as TSFFloat, AScriptNode.FieldOrEvent('startTime') as TSFTime, AScriptNode.FieldOrEvent('priorTraceTime') as TSFTime, AScriptNode.FieldOrEvent('traceEnabled') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript46Script.Destroy;
@@ -1196,6 +1202,7 @@ end;
 
 procedure TScript46Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_description <> nil then
   begin
     FField_description.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_description);
@@ -2881,6 +2888,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fdescription := '';
   FField_description := nil;
   FBack_description := TSFString.Create(nil, False, 'description', '');
@@ -3026,6 +3034,7 @@ end;
 class function TScript105Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript105Script;
 begin
   Result := TScript105Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('description') as TSFString, AScriptNode.FieldOrEvent('enabled') as TSFBool, AScriptNode.FieldOrEvent('moves') as TMFNode, AScriptNode.FieldOrEvent('initialPosition') as TSFVec3f, AScriptNode.FieldOrEvent('initialOrientation') as TSFRotation, AScriptNode.FieldOrEvent('initialAimPoint') as TSFVec3f, AScriptNode.FieldOrEvent('initialFieldOfView') as TSFFloat, AScriptNode.FieldOrEvent('initialFStop') as TSFFloat, AScriptNode.FieldOrEvent('initialFocusDistance') as TSFFloat, AScriptNode.AnyEvent('shotDuration'), AScriptNode.AnyEvent('isActive'), AScriptNode.FieldOrEvent('traceEnabled') as TSFBool, AScriptNode.FieldOrEvent('key') as TMFFloat, AScriptNode.FieldOrEvent('keyValuePosition') as TMFVec3f, AScriptNode.FieldOrEvent('keyValueOrientation') as TMFRotation);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript105Script.Destroy;
@@ -3053,6 +3062,7 @@ end;
 
 procedure TScript105Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_description <> nil then
   begin
     FField_description.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_description);
@@ -4059,6 +4069,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fdescription := '';
   FField_description := nil;
   FBack_description := TSFString.Create(nil, False, 'description', '');
@@ -4161,6 +4172,7 @@ end;
 class function TScript136Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript136Script;
 begin
   Result := TScript136Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('description') as TSFString, AScriptNode.FieldOrEvent('enabled') as TSFBool, AScriptNode.FieldOrEvent('duration') as TSFFloat, AScriptNode.FieldOrEvent('goalPosition') as TSFVec3f, AScriptNode.FieldOrEvent('goalOrientation') as TSFRotation, AScriptNode.FieldOrEvent('tracking') as TSFBool, AScriptNode.FieldOrEvent('goalAimPoint') as TSFVec3f, AScriptNode.FieldOrEvent('goalFieldOfView') as TSFFloat, AScriptNode.FieldOrEvent('goalFStop') as TSFFloat, AScriptNode.FieldOrEvent('goalFocusDistance') as TSFFloat, AScriptNode.AnyEvent('isActive'), AScriptNode.FieldOrEvent('traceEnabled') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript136Script.Destroy;
@@ -4185,6 +4197,7 @@ end;
 
 procedure TScript136Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_goalAimPoint <> nil then
   begin
     FField_goalAimPoint.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_goalAimPoint);
@@ -5022,6 +5035,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fdescription := '';
   FField_description := nil;
   FBack_description := TSFString.Create(nil, False, 'description', '');
@@ -5098,6 +5112,7 @@ end;
 class function TScript163Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript163Script;
 begin
   Result := TScript163Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('description') as TSFString, AScriptNode.FieldOrEvent('enabled') as TSFBool, AScriptNode.FieldOrEvent('frameRate') as TSFFloat, AScriptNode.FieldOrEvent('frameSize') as TSFVec2f, AScriptNode.FieldOrEvent('pixelAspectRatio') as TSFFloat, AScriptNode.AnyEvent('progress'), AScriptNode.AnyEvent('renderCompleteTime'), AScriptNode.FieldOrEvent('movieFormat') as TMFString, AScriptNode.FieldOrEvent('imageFormat') as TMFString, AScriptNode.FieldOrEvent('traceEnabled') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript163Script.Destroy;
@@ -5118,6 +5133,7 @@ end;
 
 procedure TScript163Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_description <> nil then
   begin
     FField_description.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_description);
@@ -5923,7 +5939,7 @@ X3D0.Meta['title'] := 'CameraPrototypes.x3d';
 X3D0.Meta['description'] := 'Camera, CameraShot and CameraMovement prototypes that demonstrate storyboard capabilities and precise camera operation. This is a developmental effort for potential X3D Specification improvement.';
 X3D0.Meta['creator'] := 'Don Brutzman and Jeff Weekley';
 X3D0.Meta['created'] := '16 March 2009';
-X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 17:54:01 GMT';
+X3D0.Meta['modified'] := 'Tue, 15 Dec 2026 14:15:36 GMT';
 X3D0.Meta['TODO'] := 'Schematron rules, backed up by initialize() checks';
 X3D0.Meta['reference'] := 'BeyondViewpointCameraNodesWeb3D2009.pdf';
 X3D0.Meta['reference'] := 'https://www.web3d.org/x3d/specifications/ISO-IEC-FDIS-19775-1.2-X3D-AbstractSpecification/Part01/components/navigation.html';

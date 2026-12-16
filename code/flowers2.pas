@@ -72,6 +72,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fcoordinates: TScript26Script_MFVec3Array;
     FField_coordinates: TMFVec3f;
     FBack_coordinates: TMFVec3f;
@@ -199,6 +200,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fcoordinates := nil;
   FField_coordinates := nil;
   FBack_coordinates := TMFVec3f.CreateUndefined(nil, False, 'coordinates');
@@ -256,6 +258,7 @@ end;
 class function TScript26Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript26Script;
 begin
   Result := TScript26Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('coordinates') as TMFVec3f, AScriptNode.FieldOrEvent('coordIndexes') as TMFInt32, AScriptNode.FieldOrEvent('e') as TSFFloat, AScriptNode.FieldOrEvent('f') as TSFFloat, AScriptNode.FieldOrEvent('g') as TSFFloat, AScriptNode.FieldOrEvent('h') as TSFFloat, AScriptNode.FieldOrEvent('resolution') as TSFInt32);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript26Script.Destroy;
@@ -276,6 +279,7 @@ end;
 
 procedure TScript26Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -961,7 +965,7 @@ X3D0.Components['Scripting'] := 1;
 X3D0.Meta['title'] := 'flowers2.x3d';
 X3D0.Meta['creator'] := 'John Carlson';
 X3D0.Meta['created'] := '23 January 2005';
-X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:46:39 GMT';
+X3D0.Meta['modified'] := 'Tue, 15 Dec 2026 14:16:05 GMT';
 X3D0.Meta['description'] := '2 random mathematical roses in spherical dimensions. rho = a + b * cos(c * theta) * cos(d * phi)';
 X3D0.Meta['identifier'] := 'https://coderextreme.net/X3DJSONLD/src/main/data/flowers2.x3d';
 Group9 := TGroupNode.Create;

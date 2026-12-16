@@ -47,6 +47,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fspine: TScript14Script_MFVec3Array;
     FField_spine: TMFVec3f;
     FBack_spine: TMFVec3f;
@@ -129,6 +130,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fspine := nil;
   FField_spine := nil;
   FBack_spine := TMFVec3f.CreateUndefined(nil, False, 'spine');
@@ -145,6 +147,7 @@ end;
 class function TScript14Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript14Script;
 begin
   Result := TScript14Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('spine') as TMFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript14Script.Destroy;
@@ -159,6 +162,7 @@ end;
 
 procedure TScript14Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

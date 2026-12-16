@@ -1341,17 +1341,163 @@ var
   IndexedFaceSet1486: TIndexedFaceSetNode;
   TextureCoordinate1487: TTextureCoordinateNode;
   Coordinate1488: TCoordinateNode;
-  Group1635: TGroupNode;
-  TimeSensor1636: TTimeSensorNode;
-  PositionInterpolator1637: TPositionInterpolatorNode;
+  Group1489: TGroupNode;
+  TimeSensor1490: TTimeSensorNode;
+  PositionInterpolator1491: TPositionInterpolatorNode;
+  OrientationInterpolator1492: TOrientationInterpolatorNode;
+  OrientationInterpolator1493: TOrientationInterpolatorNode;
+  OrientationInterpolator1494: TOrientationInterpolatorNode;
+  OrientationInterpolator1495: TOrientationInterpolatorNode;
+  OrientationInterpolator1496: TOrientationInterpolatorNode;
+  OrientationInterpolator1497: TOrientationInterpolatorNode;
+  OrientationInterpolator1498: TOrientationInterpolatorNode;
+  OrientationInterpolator1499: TOrientationInterpolatorNode;
+  OrientationInterpolator1500: TOrientationInterpolatorNode;
+  OrientationInterpolator1501: TOrientationInterpolatorNode;
+  OrientationInterpolator1502: TOrientationInterpolatorNode;
+  OrientationInterpolator1503: TOrientationInterpolatorNode;
+  OrientationInterpolator1504: TOrientationInterpolatorNode;
+  OrientationInterpolator1505: TOrientationInterpolatorNode;
+  OrientationInterpolator1506: TOrientationInterpolatorNode;
+  OrientationInterpolator1507: TOrientationInterpolatorNode;
+  OrientationInterpolator1508: TOrientationInterpolatorNode;
+  OrientationInterpolator1509: TOrientationInterpolatorNode;
+  OrientationInterpolator1510: TOrientationInterpolatorNode;
+  OrientationInterpolator1511: TOrientationInterpolatorNode;
+  OrientationInterpolator1512: TOrientationInterpolatorNode;
+  OrientationInterpolator1513: TOrientationInterpolatorNode;
+  OrientationInterpolator1514: TOrientationInterpolatorNode;
+  OrientationInterpolator1515: TOrientationInterpolatorNode;
+  OrientationInterpolator1516: TOrientationInterpolatorNode;
+  OrientationInterpolator1517: TOrientationInterpolatorNode;
+  OrientationInterpolator1518: TOrientationInterpolatorNode;
+  OrientationInterpolator1519: TOrientationInterpolatorNode;
+  OrientationInterpolator1520: TOrientationInterpolatorNode;
+  OrientationInterpolator1521: TOrientationInterpolatorNode;
+  OrientationInterpolator1522: TOrientationInterpolatorNode;
+  OrientationInterpolator1523: TOrientationInterpolatorNode;
+  OrientationInterpolator1524: TOrientationInterpolatorNode;
+  OrientationInterpolator1525: TOrientationInterpolatorNode;
+  OrientationInterpolator1526: TOrientationInterpolatorNode;
+  OrientationInterpolator1527: TOrientationInterpolatorNode;
+  OrientationInterpolator1528: TOrientationInterpolatorNode;
+  OrientationInterpolator1529: TOrientationInterpolatorNode;
+  OrientationInterpolator1530: TOrientationInterpolatorNode;
+  OrientationInterpolator1531: TOrientationInterpolatorNode;
+  OrientationInterpolator1532: TOrientationInterpolatorNode;
+  OrientationInterpolator1533: TOrientationInterpolatorNode;
+  OrientationInterpolator1534: TOrientationInterpolatorNode;
+  OrientationInterpolator1535: TOrientationInterpolatorNode;
+  OrientationInterpolator1536: TOrientationInterpolatorNode;
+  OrientationInterpolator1537: TOrientationInterpolatorNode;
+  OrientationInterpolator1538: TOrientationInterpolatorNode;
+  OrientationInterpolator1539: TOrientationInterpolatorNode;
+  OrientationInterpolator1540: TOrientationInterpolatorNode;
+  OrientationInterpolator1541: TOrientationInterpolatorNode;
+  OrientationInterpolator1542: TOrientationInterpolatorNode;
+  OrientationInterpolator1543: TOrientationInterpolatorNode;
+  OrientationInterpolator1544: TOrientationInterpolatorNode;
+  OrientationInterpolator1545: TOrientationInterpolatorNode;
+  OrientationInterpolator1546: TOrientationInterpolatorNode;
+  OrientationInterpolator1547: TOrientationInterpolatorNode;
+  OrientationInterpolator1548: TOrientationInterpolatorNode;
+  OrientationInterpolator1549: TOrientationInterpolatorNode;
+  OrientationInterpolator1550: TOrientationInterpolatorNode;
+  OrientationInterpolator1551: TOrientationInterpolatorNode;
+  OrientationInterpolator1552: TOrientationInterpolatorNode;
+  OrientationInterpolator1553: TOrientationInterpolatorNode;
+  OrientationInterpolator1554: TOrientationInterpolatorNode;
+  OrientationInterpolator1555: TOrientationInterpolatorNode;
+  OrientationInterpolator1556: TOrientationInterpolatorNode;
+  OrientationInterpolator1557: TOrientationInterpolatorNode;
+  OrientationInterpolator1558: TOrientationInterpolatorNode;
+  OrientationInterpolator1559: TOrientationInterpolatorNode;
+  OrientationInterpolator1560: TOrientationInterpolatorNode;
+  OrientationInterpolator1561: TOrientationInterpolatorNode;
+  OrientationInterpolator1562: TOrientationInterpolatorNode;
+  OrientationInterpolator1563: TOrientationInterpolatorNode;
+  OrientationInterpolator1564: TOrientationInterpolatorNode;
+  OrientationInterpolator1565: TOrientationInterpolatorNode;
+  OrientationInterpolator1566: TOrientationInterpolatorNode;
+  OrientationInterpolator1567: TOrientationInterpolatorNode;
+  OrientationInterpolator1568: TOrientationInterpolatorNode;
+  OrientationInterpolator1569: TOrientationInterpolatorNode;
+  OrientationInterpolator1570: TOrientationInterpolatorNode;
+  OrientationInterpolator1571: TOrientationInterpolatorNode;
+  OrientationInterpolator1572: TOrientationInterpolatorNode;
+  OrientationInterpolator1573: TOrientationInterpolatorNode;
+  OrientationInterpolator1574: TOrientationInterpolatorNode;
+  OrientationInterpolator1575: TOrientationInterpolatorNode;
+  OrientationInterpolator1576: TOrientationInterpolatorNode;
+  OrientationInterpolator1577: TOrientationInterpolatorNode;
+  OrientationInterpolator1578: TOrientationInterpolatorNode;
+  Group1579: TGroupNode;
+  TimeSensor1580: TTimeSensorNode;
+  OrientationInterpolator1581: TOrientationInterpolatorNode;
+  OrientationInterpolator1582: TOrientationInterpolatorNode;
+  OrientationInterpolator1583: TOrientationInterpolatorNode;
+  OrientationInterpolator1584: TOrientationInterpolatorNode;
+  OrientationInterpolator1585: TOrientationInterpolatorNode;
+  OrientationInterpolator1586: TOrientationInterpolatorNode;
+  OrientationInterpolator1587: TOrientationInterpolatorNode;
+  OrientationInterpolator1588: TOrientationInterpolatorNode;
+  OrientationInterpolator1589: TOrientationInterpolatorNode;
+  OrientationInterpolator1590: TOrientationInterpolatorNode;
+  OrientationInterpolator1591: TOrientationInterpolatorNode;
+  OrientationInterpolator1592: TOrientationInterpolatorNode;
+  OrientationInterpolator1593: TOrientationInterpolatorNode;
+  OrientationInterpolator1594: TOrientationInterpolatorNode;
+  OrientationInterpolator1595: TOrientationInterpolatorNode;
+  OrientationInterpolator1596: TOrientationInterpolatorNode;
+  OrientationInterpolator1597: TOrientationInterpolatorNode;
+  OrientationInterpolator1598: TOrientationInterpolatorNode;
+  OrientationInterpolator1599: TOrientationInterpolatorNode;
+  OrientationInterpolator1600: TOrientationInterpolatorNode;
+  PositionInterpolator1601: TPositionInterpolatorNode;
+  OrientationInterpolator1602: TOrientationInterpolatorNode;
+  OrientationInterpolator1603: TOrientationInterpolatorNode;
+  OrientationInterpolator1604: TOrientationInterpolatorNode;
+  OrientationInterpolator1605: TOrientationInterpolatorNode;
+  OrientationInterpolator1606: TOrientationInterpolatorNode;
+  OrientationInterpolator1607: TOrientationInterpolatorNode;
+  OrientationInterpolator1608: TOrientationInterpolatorNode;
+  OrientationInterpolator1609: TOrientationInterpolatorNode;
+  OrientationInterpolator1610: TOrientationInterpolatorNode;
+  OrientationInterpolator1611: TOrientationInterpolatorNode;
+  OrientationInterpolator1612: TOrientationInterpolatorNode;
+  OrientationInterpolator1613: TOrientationInterpolatorNode;
+  Group1614: TGroupNode;
+  TimeSensor1615: TTimeSensorNode;
+  OrientationInterpolator1616: TOrientationInterpolatorNode;
+  OrientationInterpolator1617: TOrientationInterpolatorNode;
+  OrientationInterpolator1618: TOrientationInterpolatorNode;
+  OrientationInterpolator1619: TOrientationInterpolatorNode;
+  OrientationInterpolator1620: TOrientationInterpolatorNode;
+  OrientationInterpolator1621: TOrientationInterpolatorNode;
+  OrientationInterpolator1622: TOrientationInterpolatorNode;
+  OrientationInterpolator1623: TOrientationInterpolatorNode;
+  OrientationInterpolator1624: TOrientationInterpolatorNode;
+  OrientationInterpolator1625: TOrientationInterpolatorNode;
+  OrientationInterpolator1626: TOrientationInterpolatorNode;
+  OrientationInterpolator1627: TOrientationInterpolatorNode;
+  OrientationInterpolator1628: TOrientationInterpolatorNode;
+  OrientationInterpolator1629: TOrientationInterpolatorNode;
+  OrientationInterpolator1630: TOrientationInterpolatorNode;
+  OrientationInterpolator1631: TOrientationInterpolatorNode;
+  OrientationInterpolator1632: TOrientationInterpolatorNode;
+  OrientationInterpolator1633: TOrientationInterpolatorNode;
+  PositionInterpolator1634: TPositionInterpolatorNode;
+  OrientationInterpolator1635: TOrientationInterpolatorNode;
+  OrientationInterpolator1636: TOrientationInterpolatorNode;
+  OrientationInterpolator1637: TOrientationInterpolatorNode;
   OrientationInterpolator1638: TOrientationInterpolatorNode;
   OrientationInterpolator1639: TOrientationInterpolatorNode;
   OrientationInterpolator1640: TOrientationInterpolatorNode;
   OrientationInterpolator1641: TOrientationInterpolatorNode;
   OrientationInterpolator1642: TOrientationInterpolatorNode;
   OrientationInterpolator1643: TOrientationInterpolatorNode;
-  OrientationInterpolator1644: TOrientationInterpolatorNode;
-  OrientationInterpolator1645: TOrientationInterpolatorNode;
+  Group1644: TGroupNode;
+  TimeSensor1645: TTimeSensorNode;
   OrientationInterpolator1646: TOrientationInterpolatorNode;
   OrientationInterpolator1647: TOrientationInterpolatorNode;
   OrientationInterpolator1648: TOrientationInterpolatorNode;
@@ -1370,7 +1516,7 @@ var
   OrientationInterpolator1661: TOrientationInterpolatorNode;
   OrientationInterpolator1662: TOrientationInterpolatorNode;
   OrientationInterpolator1663: TOrientationInterpolatorNode;
-  OrientationInterpolator1664: TOrientationInterpolatorNode;
+  PositionInterpolator1664: TPositionInterpolatorNode;
   OrientationInterpolator1665: TOrientationInterpolatorNode;
   OrientationInterpolator1666: TOrientationInterpolatorNode;
   OrientationInterpolator1667: TOrientationInterpolatorNode;
@@ -1380,8 +1526,8 @@ var
   OrientationInterpolator1671: TOrientationInterpolatorNode;
   OrientationInterpolator1672: TOrientationInterpolatorNode;
   OrientationInterpolator1673: TOrientationInterpolatorNode;
-  OrientationInterpolator1674: TOrientationInterpolatorNode;
-  OrientationInterpolator1675: TOrientationInterpolatorNode;
+  Group1674: TGroupNode;
+  TimeSensor1675: TTimeSensorNode;
   OrientationInterpolator1676: TOrientationInterpolatorNode;
   OrientationInterpolator1677: TOrientationInterpolatorNode;
   OrientationInterpolator1678: TOrientationInterpolatorNode;
@@ -1400,7 +1546,7 @@ var
   OrientationInterpolator1691: TOrientationInterpolatorNode;
   OrientationInterpolator1692: TOrientationInterpolatorNode;
   OrientationInterpolator1693: TOrientationInterpolatorNode;
-  OrientationInterpolator1694: TOrientationInterpolatorNode;
+  PositionInterpolator1694: TPositionInterpolatorNode;
   OrientationInterpolator1695: TOrientationInterpolatorNode;
   OrientationInterpolator1696: TOrientationInterpolatorNode;
   OrientationInterpolator1697: TOrientationInterpolatorNode;
@@ -1410,8 +1556,8 @@ var
   OrientationInterpolator1701: TOrientationInterpolatorNode;
   OrientationInterpolator1702: TOrientationInterpolatorNode;
   OrientationInterpolator1703: TOrientationInterpolatorNode;
-  OrientationInterpolator1704: TOrientationInterpolatorNode;
-  OrientationInterpolator1705: TOrientationInterpolatorNode;
+  Group1704: TGroupNode;
+  TimeSensor1705: TTimeSensorNode;
   OrientationInterpolator1706: TOrientationInterpolatorNode;
   OrientationInterpolator1707: TOrientationInterpolatorNode;
   OrientationInterpolator1708: TOrientationInterpolatorNode;
@@ -1430,9 +1576,9 @@ var
   OrientationInterpolator1721: TOrientationInterpolatorNode;
   OrientationInterpolator1722: TOrientationInterpolatorNode;
   OrientationInterpolator1723: TOrientationInterpolatorNode;
-  OrientationInterpolator1724: TOrientationInterpolatorNode;
-  Group1725: TGroupNode;
-  TimeSensor1726: TTimeSensorNode;
+  PositionInterpolator1724: TPositionInterpolatorNode;
+  OrientationInterpolator1725: TOrientationInterpolatorNode;
+  OrientationInterpolator1726: TOrientationInterpolatorNode;
   OrientationInterpolator1727: TOrientationInterpolatorNode;
   OrientationInterpolator1728: TOrientationInterpolatorNode;
   OrientationInterpolator1729: TOrientationInterpolatorNode;
@@ -1440,8 +1586,8 @@ var
   OrientationInterpolator1731: TOrientationInterpolatorNode;
   OrientationInterpolator1732: TOrientationInterpolatorNode;
   OrientationInterpolator1733: TOrientationInterpolatorNode;
-  OrientationInterpolator1734: TOrientationInterpolatorNode;
-  OrientationInterpolator1735: TOrientationInterpolatorNode;
+  Group1734: TGroupNode;
+  TimeSensor1735: TTimeSensorNode;
   OrientationInterpolator1736: TOrientationInterpolatorNode;
   OrientationInterpolator1737: TOrientationInterpolatorNode;
   OrientationInterpolator1738: TOrientationInterpolatorNode;
@@ -1453,25 +1599,25 @@ var
   OrientationInterpolator1744: TOrientationInterpolatorNode;
   OrientationInterpolator1745: TOrientationInterpolatorNode;
   OrientationInterpolator1746: TOrientationInterpolatorNode;
-  PositionInterpolator1747: TPositionInterpolatorNode;
+  OrientationInterpolator1747: TOrientationInterpolatorNode;
   OrientationInterpolator1748: TOrientationInterpolatorNode;
   OrientationInterpolator1749: TOrientationInterpolatorNode;
   OrientationInterpolator1750: TOrientationInterpolatorNode;
   OrientationInterpolator1751: TOrientationInterpolatorNode;
   OrientationInterpolator1752: TOrientationInterpolatorNode;
   OrientationInterpolator1753: TOrientationInterpolatorNode;
-  OrientationInterpolator1754: TOrientationInterpolatorNode;
+  PositionInterpolator1754: TPositionInterpolatorNode;
   OrientationInterpolator1755: TOrientationInterpolatorNode;
   OrientationInterpolator1756: TOrientationInterpolatorNode;
   OrientationInterpolator1757: TOrientationInterpolatorNode;
   OrientationInterpolator1758: TOrientationInterpolatorNode;
   OrientationInterpolator1759: TOrientationInterpolatorNode;
-  Group1760: TGroupNode;
-  TimeSensor1761: TTimeSensorNode;
+  OrientationInterpolator1760: TOrientationInterpolatorNode;
+  OrientationInterpolator1761: TOrientationInterpolatorNode;
   OrientationInterpolator1762: TOrientationInterpolatorNode;
   OrientationInterpolator1763: TOrientationInterpolatorNode;
-  OrientationInterpolator1764: TOrientationInterpolatorNode;
-  OrientationInterpolator1765: TOrientationInterpolatorNode;
+  Group1764: TGroupNode;
+  TimeSensor1765: TTimeSensorNode;
   OrientationInterpolator1766: TOrientationInterpolatorNode;
   OrientationInterpolator1767: TOrientationInterpolatorNode;
   OrientationInterpolator1768: TOrientationInterpolatorNode;
@@ -1486,22 +1632,22 @@ var
   OrientationInterpolator1777: TOrientationInterpolatorNode;
   OrientationInterpolator1778: TOrientationInterpolatorNode;
   OrientationInterpolator1779: TOrientationInterpolatorNode;
-  PositionInterpolator1780: TPositionInterpolatorNode;
+  OrientationInterpolator1780: TOrientationInterpolatorNode;
   OrientationInterpolator1781: TOrientationInterpolatorNode;
   OrientationInterpolator1782: TOrientationInterpolatorNode;
   OrientationInterpolator1783: TOrientationInterpolatorNode;
-  OrientationInterpolator1784: TOrientationInterpolatorNode;
+  PositionInterpolator1784: TPositionInterpolatorNode;
   OrientationInterpolator1785: TOrientationInterpolatorNode;
   OrientationInterpolator1786: TOrientationInterpolatorNode;
   OrientationInterpolator1787: TOrientationInterpolatorNode;
   OrientationInterpolator1788: TOrientationInterpolatorNode;
   OrientationInterpolator1789: TOrientationInterpolatorNode;
-  Group1790: TGroupNode;
-  TimeSensor1791: TTimeSensorNode;
+  OrientationInterpolator1790: TOrientationInterpolatorNode;
+  OrientationInterpolator1791: TOrientationInterpolatorNode;
   OrientationInterpolator1792: TOrientationInterpolatorNode;
   OrientationInterpolator1793: TOrientationInterpolatorNode;
-  OrientationInterpolator1794: TOrientationInterpolatorNode;
-  OrientationInterpolator1795: TOrientationInterpolatorNode;
+  Group1794: TGroupNode;
+  TimeSensor1795: TTimeSensorNode;
   OrientationInterpolator1796: TOrientationInterpolatorNode;
   OrientationInterpolator1797: TOrientationInterpolatorNode;
   OrientationInterpolator1798: TOrientationInterpolatorNode;
@@ -1516,7 +1662,7 @@ var
   OrientationInterpolator1807: TOrientationInterpolatorNode;
   OrientationInterpolator1808: TOrientationInterpolatorNode;
   OrientationInterpolator1809: TOrientationInterpolatorNode;
-  PositionInterpolator1810: TPositionInterpolatorNode;
+  OrientationInterpolator1810: TOrientationInterpolatorNode;
   OrientationInterpolator1811: TOrientationInterpolatorNode;
   OrientationInterpolator1812: TOrientationInterpolatorNode;
   OrientationInterpolator1813: TOrientationInterpolatorNode;
@@ -1526,244 +1672,98 @@ var
   OrientationInterpolator1817: TOrientationInterpolatorNode;
   OrientationInterpolator1818: TOrientationInterpolatorNode;
   OrientationInterpolator1819: TOrientationInterpolatorNode;
-  Group1820: TGroupNode;
-  TimeSensor1821: TTimeSensorNode;
-  OrientationInterpolator1822: TOrientationInterpolatorNode;
-  OrientationInterpolator1823: TOrientationInterpolatorNode;
-  OrientationInterpolator1824: TOrientationInterpolatorNode;
-  OrientationInterpolator1825: TOrientationInterpolatorNode;
-  OrientationInterpolator1826: TOrientationInterpolatorNode;
-  OrientationInterpolator1827: TOrientationInterpolatorNode;
-  OrientationInterpolator1828: TOrientationInterpolatorNode;
-  OrientationInterpolator1829: TOrientationInterpolatorNode;
-  OrientationInterpolator1830: TOrientationInterpolatorNode;
-  OrientationInterpolator1831: TOrientationInterpolatorNode;
-  OrientationInterpolator1832: TOrientationInterpolatorNode;
-  OrientationInterpolator1833: TOrientationInterpolatorNode;
-  OrientationInterpolator1834: TOrientationInterpolatorNode;
-  OrientationInterpolator1835: TOrientationInterpolatorNode;
-  OrientationInterpolator1836: TOrientationInterpolatorNode;
-  OrientationInterpolator1837: TOrientationInterpolatorNode;
-  OrientationInterpolator1838: TOrientationInterpolatorNode;
-  OrientationInterpolator1839: TOrientationInterpolatorNode;
-  PositionInterpolator1840: TPositionInterpolatorNode;
-  OrientationInterpolator1841: TOrientationInterpolatorNode;
-  OrientationInterpolator1842: TOrientationInterpolatorNode;
-  OrientationInterpolator1843: TOrientationInterpolatorNode;
-  OrientationInterpolator1844: TOrientationInterpolatorNode;
-  OrientationInterpolator1845: TOrientationInterpolatorNode;
-  OrientationInterpolator1846: TOrientationInterpolatorNode;
-  OrientationInterpolator1847: TOrientationInterpolatorNode;
-  OrientationInterpolator1848: TOrientationInterpolatorNode;
-  OrientationInterpolator1849: TOrientationInterpolatorNode;
-  Group1850: TGroupNode;
-  TimeSensor1851: TTimeSensorNode;
-  OrientationInterpolator1852: TOrientationInterpolatorNode;
-  OrientationInterpolator1853: TOrientationInterpolatorNode;
-  OrientationInterpolator1854: TOrientationInterpolatorNode;
-  OrientationInterpolator1855: TOrientationInterpolatorNode;
-  OrientationInterpolator1856: TOrientationInterpolatorNode;
-  OrientationInterpolator1857: TOrientationInterpolatorNode;
-  OrientationInterpolator1858: TOrientationInterpolatorNode;
-  OrientationInterpolator1859: TOrientationInterpolatorNode;
-  OrientationInterpolator1860: TOrientationInterpolatorNode;
-  OrientationInterpolator1861: TOrientationInterpolatorNode;
-  OrientationInterpolator1862: TOrientationInterpolatorNode;
-  OrientationInterpolator1863: TOrientationInterpolatorNode;
-  OrientationInterpolator1864: TOrientationInterpolatorNode;
-  OrientationInterpolator1865: TOrientationInterpolatorNode;
-  OrientationInterpolator1866: TOrientationInterpolatorNode;
-  OrientationInterpolator1867: TOrientationInterpolatorNode;
-  OrientationInterpolator1868: TOrientationInterpolatorNode;
-  OrientationInterpolator1869: TOrientationInterpolatorNode;
-  PositionInterpolator1870: TPositionInterpolatorNode;
-  OrientationInterpolator1871: TOrientationInterpolatorNode;
-  OrientationInterpolator1872: TOrientationInterpolatorNode;
-  OrientationInterpolator1873: TOrientationInterpolatorNode;
-  OrientationInterpolator1874: TOrientationInterpolatorNode;
-  OrientationInterpolator1875: TOrientationInterpolatorNode;
-  OrientationInterpolator1876: TOrientationInterpolatorNode;
-  OrientationInterpolator1877: TOrientationInterpolatorNode;
-  OrientationInterpolator1878: TOrientationInterpolatorNode;
-  OrientationInterpolator1879: TOrientationInterpolatorNode;
-  Group1880: TGroupNode;
-  TimeSensor1881: TTimeSensorNode;
-  OrientationInterpolator1882: TOrientationInterpolatorNode;
-  OrientationInterpolator1883: TOrientationInterpolatorNode;
-  OrientationInterpolator1884: TOrientationInterpolatorNode;
-  OrientationInterpolator1885: TOrientationInterpolatorNode;
-  OrientationInterpolator1886: TOrientationInterpolatorNode;
-  OrientationInterpolator1887: TOrientationInterpolatorNode;
-  OrientationInterpolator1888: TOrientationInterpolatorNode;
-  OrientationInterpolator1889: TOrientationInterpolatorNode;
-  OrientationInterpolator1890: TOrientationInterpolatorNode;
-  OrientationInterpolator1891: TOrientationInterpolatorNode;
-  OrientationInterpolator1892: TOrientationInterpolatorNode;
-  OrientationInterpolator1893: TOrientationInterpolatorNode;
-  OrientationInterpolator1894: TOrientationInterpolatorNode;
-  OrientationInterpolator1895: TOrientationInterpolatorNode;
-  OrientationInterpolator1896: TOrientationInterpolatorNode;
-  OrientationInterpolator1897: TOrientationInterpolatorNode;
-  OrientationInterpolator1898: TOrientationInterpolatorNode;
-  OrientationInterpolator1899: TOrientationInterpolatorNode;
-  PositionInterpolator1900: TPositionInterpolatorNode;
-  OrientationInterpolator1901: TOrientationInterpolatorNode;
-  OrientationInterpolator1902: TOrientationInterpolatorNode;
-  OrientationInterpolator1903: TOrientationInterpolatorNode;
-  OrientationInterpolator1904: TOrientationInterpolatorNode;
-  OrientationInterpolator1905: TOrientationInterpolatorNode;
-  OrientationInterpolator1906: TOrientationInterpolatorNode;
-  OrientationInterpolator1907: TOrientationInterpolatorNode;
-  OrientationInterpolator1908: TOrientationInterpolatorNode;
-  OrientationInterpolator1909: TOrientationInterpolatorNode;
-  Group1910: TGroupNode;
-  TimeSensor1911: TTimeSensorNode;
-  OrientationInterpolator1912: TOrientationInterpolatorNode;
-  OrientationInterpolator1913: TOrientationInterpolatorNode;
-  OrientationInterpolator1914: TOrientationInterpolatorNode;
-  OrientationInterpolator1915: TOrientationInterpolatorNode;
-  OrientationInterpolator1916: TOrientationInterpolatorNode;
-  OrientationInterpolator1917: TOrientationInterpolatorNode;
-  OrientationInterpolator1918: TOrientationInterpolatorNode;
-  OrientationInterpolator1919: TOrientationInterpolatorNode;
-  OrientationInterpolator1920: TOrientationInterpolatorNode;
-  OrientationInterpolator1921: TOrientationInterpolatorNode;
-  OrientationInterpolator1922: TOrientationInterpolatorNode;
-  OrientationInterpolator1923: TOrientationInterpolatorNode;
-  OrientationInterpolator1924: TOrientationInterpolatorNode;
-  OrientationInterpolator1925: TOrientationInterpolatorNode;
-  OrientationInterpolator1926: TOrientationInterpolatorNode;
-  OrientationInterpolator1927: TOrientationInterpolatorNode;
-  OrientationInterpolator1928: TOrientationInterpolatorNode;
-  OrientationInterpolator1929: TOrientationInterpolatorNode;
-  PositionInterpolator1930: TPositionInterpolatorNode;
-  OrientationInterpolator1931: TOrientationInterpolatorNode;
-  OrientationInterpolator1932: TOrientationInterpolatorNode;
-  OrientationInterpolator1933: TOrientationInterpolatorNode;
-  OrientationInterpolator1934: TOrientationInterpolatorNode;
-  OrientationInterpolator1935: TOrientationInterpolatorNode;
-  OrientationInterpolator1936: TOrientationInterpolatorNode;
-  OrientationInterpolator1937: TOrientationInterpolatorNode;
-  OrientationInterpolator1938: TOrientationInterpolatorNode;
-  OrientationInterpolator1939: TOrientationInterpolatorNode;
-  Group1940: TGroupNode;
-  TimeSensor1941: TTimeSensorNode;
-  OrientationInterpolator1942: TOrientationInterpolatorNode;
-  OrientationInterpolator1943: TOrientationInterpolatorNode;
-  OrientationInterpolator1944: TOrientationInterpolatorNode;
-  OrientationInterpolator1945: TOrientationInterpolatorNode;
-  OrientationInterpolator1946: TOrientationInterpolatorNode;
-  OrientationInterpolator1947: TOrientationInterpolatorNode;
-  OrientationInterpolator1948: TOrientationInterpolatorNode;
-  OrientationInterpolator1949: TOrientationInterpolatorNode;
-  OrientationInterpolator1950: TOrientationInterpolatorNode;
-  OrientationInterpolator1951: TOrientationInterpolatorNode;
-  OrientationInterpolator1952: TOrientationInterpolatorNode;
-  OrientationInterpolator1953: TOrientationInterpolatorNode;
-  OrientationInterpolator1954: TOrientationInterpolatorNode;
-  OrientationInterpolator1955: TOrientationInterpolatorNode;
-  OrientationInterpolator1956: TOrientationInterpolatorNode;
-  OrientationInterpolator1957: TOrientationInterpolatorNode;
-  OrientationInterpolator1958: TOrientationInterpolatorNode;
-  OrientationInterpolator1959: TOrientationInterpolatorNode;
-  OrientationInterpolator1960: TOrientationInterpolatorNode;
-  OrientationInterpolator1961: TOrientationInterpolatorNode;
-  OrientationInterpolator1962: TOrientationInterpolatorNode;
-  OrientationInterpolator1963: TOrientationInterpolatorNode;
-  OrientationInterpolator1964: TOrientationInterpolatorNode;
-  OrientationInterpolator1965: TOrientationInterpolatorNode;
-  PositionInterpolator1966: TPositionInterpolatorNode;
-  OrientationInterpolator1967: TOrientationInterpolatorNode;
-  Group1968: TGroupNode;
-  Transform1969: TTransformNode;
-  Shape1970: TShapeNode;
-  IndexedLineSet1971: TIndexedLineSetNode;
-  Color1972: TColorNode;
-  Coordinate1973: TCoordinateNode;
-  ProximitySensor1974: TProximitySensorNode;
-  Transform1975: TTransformNode;
-  Transform1976: TTransformNode;
-  Transform1977: TTransformNode;
-  TouchSensor1978: TTouchSensorNode;
-  Shape1979: TShapeNode;
-  Appearance1980: TAppearanceNode;
-  Material1981: TMaterialNode;
-  Text1982: TTextNode;
-  FontStyle1983: TFontStyleNode;
-  Shape1984: TShapeNode;
-  Appearance1985: TAppearanceNode;
-  Material1986: TMaterialNode;
-  IndexedFaceSet1987: TIndexedFaceSetNode;
-  Coordinate1988: TCoordinateNode;
-  Transform1989: TTransformNode;
-  TouchSensor1990: TTouchSensorNode;
-  Shape1991: TShapeNode;
-  Appearance1992: TAppearanceNode;
-  Text1994: TTextNode;
-  FontStyle1995: TFontStyleNode;
-  Shape1996: TShapeNode;
-  Appearance1997: TAppearanceNode;
-  Transform2000: TTransformNode;
-  TouchSensor2001: TTouchSensorNode;
-  Shape2002: TShapeNode;
-  Appearance2003: TAppearanceNode;
-  Text2005: TTextNode;
-  FontStyle2006: TFontStyleNode;
-  Shape2007: TShapeNode;
-  Appearance2008: TAppearanceNode;
-  Transform2011: TTransformNode;
-  TouchSensor2012: TTouchSensorNode;
-  Shape2013: TShapeNode;
-  Appearance2014: TAppearanceNode;
-  Text2016: TTextNode;
-  FontStyle2017: TFontStyleNode;
-  Shape2018: TShapeNode;
-  Appearance2019: TAppearanceNode;
-  Transform2022: TTransformNode;
-  TouchSensor2023: TTouchSensorNode;
-  Shape2024: TShapeNode;
-  Appearance2025: TAppearanceNode;
-  Text2027: TTextNode;
-  FontStyle2028: TFontStyleNode;
-  Shape2029: TShapeNode;
-  Appearance2030: TAppearanceNode;
-  Transform2033: TTransformNode;
-  TouchSensor2034: TTouchSensorNode;
-  Shape2035: TShapeNode;
-  Appearance2036: TAppearanceNode;
-  Text2038: TTextNode;
-  FontStyle2039: TFontStyleNode;
-  Shape2040: TShapeNode;
-  Appearance2041: TAppearanceNode;
-  Transform2044: TTransformNode;
-  TouchSensor2045: TTouchSensorNode;
-  Shape2046: TShapeNode;
-  Appearance2047: TAppearanceNode;
-  Text2049: TTextNode;
-  FontStyle2050: TFontStyleNode;
-  Shape2051: TShapeNode;
-  Appearance2052: TAppearanceNode;
-  Transform2055: TTransformNode;
-  TouchSensor2056: TTouchSensorNode;
-  Shape2057: TShapeNode;
-  Appearance2058: TAppearanceNode;
-  Text2060: TTextNode;
-  FontStyle2061: TFontStyleNode;
-  Shape2062: TShapeNode;
-  Appearance2063: TAppearanceNode;
-  Transform2066: TTransformNode;
-  TouchSensor2067: TTouchSensorNode;
-  Shape2068: TShapeNode;
-  Appearance2069: TAppearanceNode;
-  Text2071: TTextNode;
-  FontStyle2072: TFontStyleNode;
-  Shape2073: TShapeNode;
-  Appearance2074: TAppearanceNode;
-  Transform2077: TTransformNode;
-  Shape2078: TShapeNode;
-  Appearance2079: TAppearanceNode;
-  Text2081: TTextNode;
-  FontStyle2082: TFontStyleNode;
+  PositionInterpolator1820: TPositionInterpolatorNode;
+  OrientationInterpolator1821: TOrientationInterpolatorNode;
+  Group1822: TGroupNode;
+  Transform1823: TTransformNode;
+  Shape1824: TShapeNode;
+  IndexedLineSet1825: TIndexedLineSetNode;
+  Color1826: TColorNode;
+  Coordinate1827: TCoordinateNode;
+  ProximitySensor1828: TProximitySensorNode;
+  Transform1829: TTransformNode;
+  Transform1830: TTransformNode;
+  Transform1831: TTransformNode;
+  TouchSensor1832: TTouchSensorNode;
+  Shape1833: TShapeNode;
+  Appearance1834: TAppearanceNode;
+  Material1835: TMaterialNode;
+  Text1836: TTextNode;
+  FontStyle1837: TFontStyleNode;
+  Shape1838: TShapeNode;
+  Appearance1839: TAppearanceNode;
+  Material1840: TMaterialNode;
+  IndexedFaceSet1841: TIndexedFaceSetNode;
+  Coordinate1842: TCoordinateNode;
+  Transform1843: TTransformNode;
+  TouchSensor1844: TTouchSensorNode;
+  Shape1845: TShapeNode;
+  Appearance1846: TAppearanceNode;
+  Text1848: TTextNode;
+  FontStyle1849: TFontStyleNode;
+  Shape1850: TShapeNode;
+  Appearance1851: TAppearanceNode;
+  Transform1854: TTransformNode;
+  TouchSensor1855: TTouchSensorNode;
+  Shape1856: TShapeNode;
+  Appearance1857: TAppearanceNode;
+  Text1859: TTextNode;
+  FontStyle1860: TFontStyleNode;
+  Shape1861: TShapeNode;
+  Appearance1862: TAppearanceNode;
+  Transform1865: TTransformNode;
+  TouchSensor1866: TTouchSensorNode;
+  Shape1867: TShapeNode;
+  Appearance1868: TAppearanceNode;
+  Text1870: TTextNode;
+  FontStyle1871: TFontStyleNode;
+  Shape1872: TShapeNode;
+  Appearance1873: TAppearanceNode;
+  Transform1876: TTransformNode;
+  TouchSensor1877: TTouchSensorNode;
+  Shape1878: TShapeNode;
+  Appearance1879: TAppearanceNode;
+  Text1881: TTextNode;
+  FontStyle1882: TFontStyleNode;
+  Shape1883: TShapeNode;
+  Appearance1884: TAppearanceNode;
+  Transform1887: TTransformNode;
+  TouchSensor1888: TTouchSensorNode;
+  Shape1889: TShapeNode;
+  Appearance1890: TAppearanceNode;
+  Text1892: TTextNode;
+  FontStyle1893: TFontStyleNode;
+  Shape1894: TShapeNode;
+  Appearance1895: TAppearanceNode;
+  Transform1898: TTransformNode;
+  TouchSensor1899: TTouchSensorNode;
+  Shape1900: TShapeNode;
+  Appearance1901: TAppearanceNode;
+  Text1903: TTextNode;
+  FontStyle1904: TFontStyleNode;
+  Shape1905: TShapeNode;
+  Appearance1906: TAppearanceNode;
+  Transform1909: TTransformNode;
+  TouchSensor1910: TTouchSensorNode;
+  Shape1911: TShapeNode;
+  Appearance1912: TAppearanceNode;
+  Text1914: TTextNode;
+  FontStyle1915: TFontStyleNode;
+  Shape1916: TShapeNode;
+  Appearance1917: TAppearanceNode;
+  Transform1920: TTransformNode;
+  TouchSensor1921: TTouchSensorNode;
+  Shape1922: TShapeNode;
+  Appearance1923: TAppearanceNode;
+  Text1925: TTextNode;
+  FontStyle1926: TFontStyleNode;
+  Shape1927: TShapeNode;
+  Appearance1928: TAppearanceNode;
+  Transform1931: TTransformNode;
+  Shape1932: TShapeNode;
+  Appearance1933: TAppearanceNode;
+  Text1935: TTextNode;
+  FontStyle1936: TFontStyleNode;
 
 procedure AddLinePickGeometry(const AParent: TX3DNode; const AGeometry: TX3DNode);
 var
@@ -1906,7 +1906,7 @@ X3D0.Meta['creator'] := 'Jin Hoon Lee and Min Joo Lee';
 X3D0.Meta['translator'] := 'Chul Hee Jung and Myeong Won Lee';
 X3D0.Meta['created'] := '31 March 2011';
 X3D0.Meta['translated'] := '1 November 2014';
-X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:49:15 GMT';
+X3D0.Meta['modified'] := 'Tue, 15 Dec 2026 14:18:52 GMT';
 X3D0.Meta['description'] := 'Articulated 3D game character designed with a general graphics tool';
 X3D0.Meta['reference'] := 'KoreanCharacter00ReadMe.txt';
 X3D0.Meta['reference'] := 'KoreanCharacterHumanMotion_Infotech2014_140706.pdf';
@@ -2107,7 +2107,7 @@ procedure InitJinLOA4Part5;
 begin
 HAnimJoint69.X3DName := 'hanim_l_talocrural';
 HAnimJoint69.FdName.Value := 'l_talocrural';
-HAnimJoint69.Rotation := Vector4(-1.00000000000007, 0, 0, 0.0393208249679847);
+HAnimJoint69.Rotation := Vector4(-1, 0, 0, 0.93089811979386);
 HAnimJoint69.Center := Vector3(3.948, 4.242, -0.4645);
 HAnimSegment70 := THAnimSegmentNode.Create;
 HAnimSegment70.X3DName := 'hanim_l_talus';
@@ -2996,7 +2996,7 @@ HAnimJoint39.FdChildren.Add(HAnimJoint49);
 HAnimJoint329 := THAnimJointNode.Create;
 HAnimJoint329.X3DName := 'hanim_r_hip';
 HAnimJoint329.FdName.Value := 'r_hip';
-HAnimJoint329.Rotation := Vector4(-1, 0, 0, 0.906166379637143);
+HAnimJoint329.Rotation := Vector4(-1, 0, 0, 1.80898118370659);
 HAnimJoint329.Center := Vector3(-4.207, 36.74, -0.8155);
 HAnimSegment330 := THAnimSegmentNode.Create;
 HAnimSegment330.X3DName := 'hanim_r_thigh';
@@ -3031,7 +3031,7 @@ HAnimJoint329.FdChildren.Add(HAnimSegment330);
 HAnimJoint339 := THAnimJointNode.Create;
 HAnimJoint339.X3DName := 'hanim_r_knee';
 HAnimJoint339.FdName.Value := 'r_knee';
-HAnimJoint339.Rotation := Vector4(-1.0000000000001, 0, 0, 0.0502949625429438);
+HAnimJoint339.Rotation := Vector4(1, 0, 0, 1.82640752082456);
 HAnimJoint339.Center := Vector3(-4.116, 18.17, -0.8639);
 HAnimSegment340 := THAnimSegmentNode.Create;
 HAnimSegment340.X3DName := 'hanim_r_calf';
@@ -3062,7 +3062,7 @@ HAnimJoint339.FdChildren.Add(HAnimSegment340);
 HAnimJoint349 := THAnimJointNode.Create;
 HAnimJoint349.X3DName := 'hanim_r_talocrural';
 HAnimJoint349.FdName.Value := 'r_talocrural';
-HAnimJoint349.Rotation := Vector4(-1.00000000000007, 0, 0, 0.0393208249679847);
+HAnimJoint349.Rotation := Vector4(-1, 0, 0, 0.93089811979386);
 HAnimJoint349.Center := Vector3(-3.931, 4.242, -0.4645);
 HAnimSegment350 := THAnimSegmentNode.Create;
 HAnimSegment350.X3DName := 'hanim_r_talus';
@@ -6842,7 +6842,7 @@ HAnimJoint839.FdChildren.Add(HAnimSegment840);
 HAnimJoint849 := THAnimJointNode.Create;
 HAnimJoint849.X3DName := 'hanim_skullbase';
 HAnimJoint849.FdName.Value := 'skullbase';
-HAnimJoint849.Rotation := Vector4(1.00000000000018, 0, 0, 0.0639258311916942);
+HAnimJoint849.Rotation := Vector4(-0.999999999999999, 0, 0, 0.592673763636659);
 end;
 
 procedure InitJinLOA4Part113;
@@ -13580,7 +13580,7 @@ end;
 procedure InitJinLOA4Part266;
 begin
 HAnimJoint949.FdName.Value := 'l_shoulder';
-HAnimJoint949.Rotation := Vector4(0, 0, 0.999999999999997, 0.266627588667131);
+HAnimJoint949.Rotation := Vector4(-0.150865291845594, 0, 0.98855433017935, 1.75302070510987);
 HAnimJoint949.Center := Vector3(7.336, 52.38, -0.1452);
 HAnimSegment950 := THAnimSegmentNode.Create;
 HAnimSegment950.X3DName := 'hanim_l_upperarm';
@@ -13611,6 +13611,7 @@ HAnimJoint949.FdChildren.Add(HAnimSegment950);
 HAnimJoint959 := THAnimJointNode.Create;
 HAnimJoint959.X3DName := 'hanim_l_elbow';
 HAnimJoint959.FdName.Value := 'l_elbow';
+HAnimJoint959.Rotation := Vector4(0.978582258314729, -0.205856172391418, 0, 4.50147533549514);
 HAnimJoint959.Center := Vector3(8.093, 41.28, -0.2502);
 HAnimSegment960 := THAnimSegmentNode.Create;
 HAnimSegment960.X3DName := 'hanim_l_forearm';
@@ -13618,11 +13619,11 @@ HAnimSegment960.FdName.Value := 'l_forearm';
 Transform961 := TTransformNode.Create;
 Transform961.Translation := Vector3(8.093, 41.28, -0.2502);
 Shape962 := TShapeNode.Create;
-Appearance963 := TAppearanceNode.Create;
 end;
 
 procedure InitJinLOA4Part267;
 begin
+Appearance963 := TAppearanceNode.Create;
 Material964 := TMaterialNode.Create;
 Material964.DiffuseColor := Vector3(0.588, 0.588, 0.588);
 Appearance963.Material := Material964;
@@ -13645,6 +13646,7 @@ HAnimJoint959.FdChildren.Add(HAnimSegment960);
 HAnimJoint969 := THAnimJointNode.Create;
 HAnimJoint969.X3DName := 'hanim_l_radiocarpal';
 HAnimJoint969.FdName.Value := 'l_radiocarpal';
+HAnimJoint969.Rotation := Vector4(0, 1, 0, 0.339879317732462);
 HAnimJoint969.Center := Vector3(8.086, 32.19, -0.2233);
 HAnimSegment970 := THAnimSegmentNode.Create;
 HAnimSegment970.X3DName := 'hanim_l_carpal';
@@ -13661,12 +13663,12 @@ Shape972.Appearance := Appearance973;
 IndexedFaceSet976 := TIndexedFaceSetNode.Create;
 IndexedFaceSet976.CreaseAngle := 3.14159;
 IndexedFaceSet976.SetTexCoordIndex([2, 1, 0, -1, 0, 3, 2, -1, 1, 5, 4, -1, 4, 0, 1, -1, 5, 6, 7, -1, 7, 4, 5, -1, 10, 9, 8, -1, 8, 11, 10, -1, 12, 15, 38, -1, 38, 37, 12, -1, 17, 16, 19, -1, 19, 18, 17, -1, 17, 21, 20, -1, 20, 16, 17, -1, 21, 35, 36, -1, 36, 20, 21, -1, 19, 15, 12, -1, 12, 18, 19, -1, 7, 6, 10, -1, 10, 11, 7, -1, 9, 13, 14, -1, 14, 8, 9, -1, 2, 22, 1, -1, 1, 22, 5, -1, 5, 22, 6, -1, 6, 22, 10, -1, 10, 22, 9, -1, 9, 22, 13, -1, 37, 39, 12, -1, 12, 39, 18, -1, 18, 39, 17, -1, 17, 39, 21, -1, 21, 39, 35, -1, 11, 24, 23, -1, 23, 7, 11, -1, 7, 23, 25, -1, 25, 4, 7, -1, 4, 25, 26, -1, 26, 0, 4, -1, 0, 26, 27, -1, 27, 3, 0, -1, 36, 40, 28, -1, 28, 20, 36, -1, 20, 28, 29, -1, 29, 16, 20, -1, 16, 29, 30, -1, 30, 19, 16, -1, 19, 30, 31, -1, 31, 15, 19, -1, 15, 31, 41, -1, 41, 38, 15, -1, 14, 32, 33, -1, 33, 8, 14, -1, 8, 33, 24, -1, 24, 11, 8, -1, 24, 34, 23, -1, 23, 34, 25, -1, 25, 34, 26, -1, 26, 34, 27, -1, 40, 42, 28, -1, 28, 42, 29, -1, 29, 42, 30, -1, 30, 42, 31, -1, 31, 42, 41, -1, 32, 34, 33, -1, 33, 34, 24, -1]);
-IndexedFaceSet976.SetCoordIndex([0, 1, 12, -1, 12, 11, 0, -1, 1, 2, 13, -1, 13, 12, 1, -1, 2, 17, 10, -1, 10, 13, 2, -1, 3, 4, 8, -1, 8, 16, 3, -1, 5, 19, 21, -1, 21, 20, 5, -1, 6, 14, 15, -1, 15, 18, 6, -1, 6, 7, 9, -1, 9, 14, 6, -1, 7, 0, 11, -1, 11, 9, 7, -1, 15, 19, 5, -1, 5, 18, 15, -1, 10, 17, 3, -1, 3, 16, 10, -1, 4, 20, 21, -1, 21, 8, 4, -1, 0, 22, 1, -1, 1, 22, 2, -1, 2, 22, 17, -1, 17, 22, 3, -1, 3, 22, 4, -1, 4, 22, 20, -1, 20, 22, 5, -1, 5, 22, 18, -1, 18, 22, 6, -1, 6, 22, 7, -1, 7, 22, 0, -1, 16, 23, 24, -1, 24, 10, 16, -1, 10, 24, 25, -1, 25, 13, 10, -1, 13, 25, 26, -1, 26, 12, 13, -1, 12, 26, 27, -1, 27, 11, 12, -1, 11, 27, 28, -1, 28, 9, 11, -1, 9, 28, 29, -1, 29, 14, 9, -1, 14, 29, 30, -1, 30, 15, 14, -1, 15, 30, 31, -1, 31, 19, 15, -1, 19, 31, 32, -1, 32, 21, 19, -1, 21, 32, 33, -1, 33, 8, 21, -1, 8, 33, 23, -1, 23, 16, 8, -1, 23, 34, 24, -1, 24, 34, 25, -1, 25, 34, 26, -1, 26, 34, 27, -1, 27, 34, 28, -1, 28, 34, 29, -1, 29, 34, 30, -1, 30, 34, 31, -1, 31, 34, 32, -1, 32, 34, 33, -1, 33, 34, 23, -1]);
-TextureCoordinate977 := TTextureCoordinateNode.Create;
 end;
 
 procedure InitJinLOA4Part268;
 begin
+IndexedFaceSet976.SetCoordIndex([0, 1, 12, -1, 12, 11, 0, -1, 1, 2, 13, -1, 13, 12, 1, -1, 2, 17, 10, -1, 10, 13, 2, -1, 3, 4, 8, -1, 8, 16, 3, -1, 5, 19, 21, -1, 21, 20, 5, -1, 6, 14, 15, -1, 15, 18, 6, -1, 6, 7, 9, -1, 9, 14, 6, -1, 7, 0, 11, -1, 11, 9, 7, -1, 15, 19, 5, -1, 5, 18, 15, -1, 10, 17, 3, -1, 3, 16, 10, -1, 4, 20, 21, -1, 21, 8, 4, -1, 0, 22, 1, -1, 1, 22, 2, -1, 2, 22, 17, -1, 17, 22, 3, -1, 3, 22, 4, -1, 4, 22, 20, -1, 20, 22, 5, -1, 5, 22, 18, -1, 18, 22, 6, -1, 6, 22, 7, -1, 7, 22, 0, -1, 16, 23, 24, -1, 24, 10, 16, -1, 10, 24, 25, -1, 25, 13, 10, -1, 13, 25, 26, -1, 26, 12, 13, -1, 12, 26, 27, -1, 27, 11, 12, -1, 11, 27, 28, -1, 28, 9, 11, -1, 9, 28, 29, -1, 29, 14, 9, -1, 14, 29, 30, -1, 30, 15, 14, -1, 15, 30, 31, -1, 31, 19, 15, -1, 19, 31, 32, -1, 32, 21, 19, -1, 21, 32, 33, -1, 33, 8, 21, -1, 8, 33, 23, -1, 23, 16, 8, -1, 23, 34, 24, -1, 24, 34, 25, -1, 25, 34, 26, -1, 26, 34, 27, -1, 27, 34, 28, -1, 28, 34, 29, -1, 29, 34, 30, -1, 30, 34, 31, -1, 31, 34, 32, -1, 32, 34, 33, -1, 33, 34, 23, -1]);
+TextureCoordinate977 := TTextureCoordinateNode.Create;
 TextureCoordinate977.SetPoint([Vector2(0.7729, 0.0334), Vector2(0.7695, 0.0151), Vector2(0.7598, 0.0161), Vector2(0.7624, 0.0345), Vector2(0.791, 0.0281), Vector2(0.7896, 0.0131), Vector2(0.8111, 0.0113), Vector2(0.813, 0.0266), Vector2(0.8476, 0.0256), Vector2(0.8461, 0.0079), Vector2(0.8312, 0.0091), Vector2(0.8327, 0.0273), Vector2(0.9162, 0.2899), Vector2(0.8453, 0.0081), Vector2(0.8466, 0.0257), Vector2(0.9122, 0.2724), Vector2(0.9531, 0.2644), Vector2(0.9573, 0.2786), Vector2(0.936, 0.2844), Vector2(0.9315, 0.2698), Vector2(0.9706, 0.2558), Vector2(0.9766, 0.2733), Vector2(0.8032, 0.0047), Vector2(0.8134, 0.033), Vector2(0.8325, 0.0338), Vector2(0.792, 0.0345), Vector2(0.7756, 0.0396), Vector2(0.7675, 0.0404), Vector2(0.9666, 0.2503), Vector2(0.9509, 0.2584), Vector2(0.9297, 0.2636), Vector2(0.9113, 0.266), Vector2(0.8439, 0.0324), Vector2(0.8447, 0.0323), Vector2(0.8081, 0.0397), Vector2(0.986, 0.2708), Vector2(0.9803, 0.2531), Vector2(0.9032, 0.2936), Vector2(0.8989, 0.2764), Vector2(0.9452, 0.2896), Vector2(0.9743, 0.2482), Vector2(0.9004, 0.2693), Vector2(0.9343, 0.2559)]);
 IndexedFaceSet976.TexCoord := TextureCoordinate977;
 Coordinate978 := TCoordinateNode.Create;
@@ -13705,12 +13707,12 @@ IndexedFaceSet986.Coord := Coordinate988;
 Shape982.Geometry := IndexedFaceSet986;
 Transform981.FdChildren.Add(Shape982);
 HAnimSegment980.FdChildren.Add(Transform981);
-HAnimJoint979.FdChildren.Add(HAnimSegment980);
-HAnimJoint989 := THAnimJointNode.Create;
 end;
 
 procedure InitJinLOA4Part269;
 begin
+HAnimJoint979.FdChildren.Add(HAnimSegment980);
+HAnimJoint989 := THAnimJointNode.Create;
 HAnimJoint989.X3DName := 'hanim_l_carpometacarpal_1';
 HAnimJoint989.FdName.Value := 'l_carpometacarpal_1';
 HAnimJoint989.Center := Vector3(8.022, 30.78, 1.155);
@@ -13749,12 +13751,12 @@ HAnimSegment1000.X3DName := 'hanim_l_carpal_proximal_phalanx_1';
 HAnimSegment1000.FdName.Value := 'l_carpal_proximal_phalanx_1';
 Transform1001 := TTransformNode.Create;
 Transform1001.Translation := Vector3(8.046, 29.9, 1.59);
-Shape1002 := TShapeNode.Create;
-Appearance1003 := TAppearanceNode.Create;
 end;
 
 procedure InitJinLOA4Part270;
 begin
+Shape1002 := TShapeNode.Create;
+Appearance1003 := TAppearanceNode.Create;
 Material1004 := TMaterialNode.Create;
 Material1004.DiffuseColor := Vector3(0.588, 0.588, 0.588);
 Appearance1003.Material := Material1004;
@@ -13793,12 +13795,12 @@ Shape1012.Appearance := Appearance1013;
 IndexedFaceSet1016 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1016.CreaseAngle := 3.14159;
 IndexedFaceSet1016.SetTexCoordIndex([3, 2, 34, -1, 34, 33, 3, -1, 4, 7, 6, -1, 6, 5, 4, -1, 9, 6, 7, -1, 7, 8, 9, -1, 2, 38, 37, -1, 37, 34, 2, -1, 33, 35, 36, -1, 36, 3, 33, -1, 9, 8, 10, -1, 10, 11, 9, -1, 12, 7, 4, -1, 13, 10, 8, -1, 13, 8, 7, -1, 7, 12, 13, -1, 9, 16, 15, -1, 15, 14, 9, -1, 38, 2, 18, -1, 18, 39, 38, -1, 9, 11, 17, -1, 17, 16, 9, -1, 18, 19, 21, -1, 21, 20, 18, -1, 5, 6, 23, -1, 23, 22, 5, -1, 3, 36, 40, -1, 40, 19, 3, -1, 16, 17, 24, -1, 24, 15, 16, -1, 41, 39, 18, -1, 18, 20, 41, -1, 14, 25, 27, -1, 27, 26, 14, -1, 28, 21, 43, -1, 43, 42, 28, -1, 6, 14, 26, -1, 26, 23, 6, -1, 14, 6, 9, -1, 2, 3, 19, -1, 19, 18, 2, -1, 20, 21, 28, -1, 14, 15, 24, -1, 24, 25, 14, -1, 41, 20, 28, -1, 28, 42, 41, -1, 23, 26, 27, -1, 27, 22, 23, -1, 43, 21, 19, -1, 19, 40, 43, -1, 13, 12, 30, -1, 30, 29, 13, -1, 1, 31, 32, -1, 32, 0, 1, -1, 31, 29, 30, -1, 30, 32, 31, -1, 13, 29, 31, -1, 31, 10, 13, -1, 4, 32, 30, -1, 30, 12, 4, -1, 32, 4, 0, -1, 1, 10, 31, -1]);
-IndexedFaceSet1016.SetCoordIndex([0, 11, 28, -1, 28, 29, 0, -1, 32, 1, 17, -1, 17, 2, 32, -1, 4, 17, 1, -1, 1, 3, 4, -1, 11, 5, 31, -1, 31, 28, 11, -1, 29, 32, 2, -1, 2, 0, 29, -1, 4, 3, 31, -1, 31, 5, 4, -1, 23, 1, 32, -1, 24, 31, 3, -1, 24, 3, 1, -1, 1, 23, 24, -1, 4, 8, 7, -1, 7, 6, 4, -1, 5, 11, 10, -1, 10, 9, 5, -1, 4, 5, 9, -1, 9, 8, 4, -1, 10, 12, 14, -1, 14, 13, 10, -1, 2, 17, 16, -1, 16, 15, 2, -1, 0, 2, 15, -1, 15, 12, 0, -1, 8, 9, 18, -1, 18, 7, 8, -1, 18, 9, 10, -1, 10, 13, 18, -1, 6, 19, 21, -1, 21, 20, 6, -1, 22, 14, 21, -1, 21, 19, 22, -1, 17, 6, 20, -1, 20, 16, 17, -1, 6, 17, 4, -1, 11, 0, 12, -1, 12, 10, 11, -1, 13, 14, 22, -1, 6, 7, 18, -1, 18, 19, 6, -1, 18, 13, 22, -1, 22, 19, 18, -1, 16, 20, 21, -1, 21, 15, 16, -1, 21, 14, 12, -1, 12, 15, 21, -1, 24, 23, 26, -1, 26, 25, 24, -1, 28, 27, 30, -1, 30, 29, 28, -1, 27, 25, 26, -1, 26, 30, 27, -1, 24, 25, 27, -1, 27, 31, 24, -1, 32, 30, 26, -1, 26, 23, 32, -1, 30, 32, 29, -1, 28, 31, 27, -1]);
-TextureCoordinate1017 := TTextureCoordinateNode.Create;
 end;
 
 procedure InitJinLOA4Part271;
 begin
+IndexedFaceSet1016.SetCoordIndex([0, 11, 28, -1, 28, 29, 0, -1, 32, 1, 17, -1, 17, 2, 32, -1, 4, 17, 1, -1, 1, 3, 4, -1, 11, 5, 31, -1, 31, 28, 11, -1, 29, 32, 2, -1, 2, 0, 29, -1, 4, 3, 31, -1, 31, 5, 4, -1, 23, 1, 32, -1, 24, 31, 3, -1, 24, 3, 1, -1, 1, 23, 24, -1, 4, 8, 7, -1, 7, 6, 4, -1, 5, 11, 10, -1, 10, 9, 5, -1, 4, 5, 9, -1, 9, 8, 4, -1, 10, 12, 14, -1, 14, 13, 10, -1, 2, 17, 16, -1, 16, 15, 2, -1, 0, 2, 15, -1, 15, 12, 0, -1, 8, 9, 18, -1, 18, 7, 8, -1, 18, 9, 10, -1, 10, 13, 18, -1, 6, 19, 21, -1, 21, 20, 6, -1, 22, 14, 21, -1, 21, 19, 22, -1, 17, 6, 20, -1, 20, 16, 17, -1, 6, 17, 4, -1, 11, 0, 12, -1, 12, 10, 11, -1, 13, 14, 22, -1, 6, 7, 18, -1, 18, 19, 6, -1, 18, 13, 22, -1, 22, 19, 18, -1, 16, 20, 21, -1, 21, 15, 16, -1, 21, 14, 12, -1, 12, 15, 21, -1, 24, 23, 26, -1, 26, 25, 24, -1, 28, 27, 30, -1, 30, 29, 28, -1, 27, 25, 26, -1, 26, 30, 27, -1, 24, 25, 27, -1, 27, 31, 24, -1, 32, 30, 26, -1, 26, 23, 32, -1, 30, 32, 29, -1, 28, 31, 27, -1]);
+TextureCoordinate1017 := TTextureCoordinateNode.Create;
 TextureCoordinate1017.SetPoint([Vector2(0.8747, 0.0865), Vector2(0.8887, 0.0786), Vector2(0.8299, 0.2203), Vector2(0.8424, 0.2111), Vector2(0.8736, 0.0851), Vector2(0.8939, 0.0989), Vector2(0.8978, 0.0975), Vector2(0.8834, 0.0852), Vector2(0.8992, 0.0766), Vector2(0.9092, 0.0888), Vector2(0.8992, 0.0702), Vector2(0.9115, 0.0859), Vector2(0.876, 0.0783), Vector2(0.893, 0.0688), Vector2(0.9109, 0.102), Vector2(0.9135, 0.0996), Vector2(0.9144, 0.0973), Vector2(0.9172, 0.0962), Vector2(0.8241, 0.2146), Vector2(0.8338, 0.2074), Vector2(0.8247, 0.2116), Vector2(0.8291, 0.2083), Vector2(0.9028, 0.1054), Vector2(0.9046, 0.1032), Vector2(0.9153, 0.1012), Vector2(0.9125, 0.1038), Vector2(0.9081, 0.1033), Vector2(0.9082, 0.1057), Vector2(0.8266, 0.2097), Vector2(0.8885, 0.0681), Vector2(0.8723, 0.0776), Vector2(0.8843, 0.0701), Vector2(0.8696, 0.0781), Vector2(0.8612, 0.2211), Vector2(0.8482, 0.2317), Vector2(0.8625, 0.2222), Vector2(0.8417, 0.2109), Vector2(0.8433, 0.2381), Vector2(0.8245, 0.2237), Vector2(0.8192, 0.2167), Vector2(0.8322, 0.2071), Vector2(0.8195, 0.2131), Vector2(0.8224, 0.2103), Vector2(0.8256, 0.2083)]);
 IndexedFaceSet1016.TexCoord := TextureCoordinate1017;
 Coordinate1018 := TCoordinateNode.Create;
@@ -13837,12 +13839,12 @@ TextureCoordinate1027.SetPoint([Vector2(0.813, 0.0266), Vector2(0.8136, 0.0488),
 IndexedFaceSet1026.TexCoord := TextureCoordinate1027;
 Coordinate1028 := TCoordinateNode.Create;
 Coordinate1028.SetPoint([Vector3(-0.6358, -0.9379, -0.2307), Vector3(0.7821, -0.9379, -0.2307), Vector3(0.6822, 0.0629, -0.2716), Vector3(-0.6057, 0.0629, -0.2624), Vector3(-0.5204, -1.104, -0.2257), Vector3(0.6304, -1.104, -0.2257), Vector3(0.5127, 0.3713, -0.2927), Vector3(-0.4578, 0.3716, -0.2865), Vector3(-0.5269, -0.0048, -0.3422), Vector3(-0.5894, -0.8616, -0.3044), Vector3(0.6897, -0.8616, -0.3038), Vector3(0.6041, -0.0048, -0.3509), Vector3(0.7053, -0.8216, 0.3852), Vector3(-0.6389, -0.8216, 0.3852), Vector3(0.568, -0.0472, 0.2614), Vector3(-0.5411, -0.0473, 0.2625), Vector3(-0.4859, -0.9962, 0.4385), Vector3(0.567, -1.009, 0.4169), Vector3(0.4266, 0.2577, 0.2079), Vector3(-0.4523, 0.2557, 0.2115), Vector3(0.6134, -0.7544, 0.4412), Vector3(0.4945, -0.0839, 0.334), Vector3(0.3721, 0.1802, 0.2877), Vector3(-0.3891, 0.1785, 0.2907), Vector3(-0.4659, -0.0839, 0.335), Vector3(-0.5506, -0.7544, 0.4412), Vector3(-0.4182, -0.9056, 0.4873), Vector3(0.4937, -0.9167, 0.4687)]);
-IndexedFaceSet1026.Coord := Coordinate1028;
-Shape1022.Geometry := IndexedFaceSet1026;
 end;
 
 procedure InitJinLOA4Part272;
 begin
+IndexedFaceSet1026.Coord := Coordinate1028;
+Shape1022.Geometry := IndexedFaceSet1026;
 Transform1021.FdChildren.Add(Shape1022);
 HAnimSegment1020.FdChildren.Add(Transform1021);
 HAnimJoint1019.FdChildren.Add(HAnimSegment1020);
@@ -13881,12 +13883,12 @@ HAnimJoint1039.X3DName := 'hanim_l_metacarpophalangeal_2';
 HAnimJoint1039.FdName.Value := 'l_metacarpophalangeal_2';
 HAnimJoint1039.Center := Vector3(8.166, 28.32, 0.67);
 HAnimSegment1040 := THAnimSegmentNode.Create;
-HAnimSegment1040.X3DName := 'hanim_l_carpal_proximal_phalanx_2';
-HAnimSegment1040.FdName.Value := 'l_carpal_proximal_phalanx_2';
 end;
 
 procedure InitJinLOA4Part273;
 begin
+HAnimSegment1040.X3DName := 'hanim_l_carpal_proximal_phalanx_2';
+HAnimSegment1040.FdName.Value := 'l_carpal_proximal_phalanx_2';
 Transform1041 := TTransformNode.Create;
 Transform1041.Translation := Vector3(8.166, 28.32, 0.67);
 Shape1042 := TShapeNode.Create;
@@ -13925,12 +13927,12 @@ Material1054 := TMaterialNode.Create;
 Material1054.DiffuseColor := Vector3(0.588, 0.588, 0.588);
 Appearance1053.Material := Material1054;
 Appearance1053.Texture := ImageTexture35;
-Shape1052.Appearance := Appearance1053;
-IndexedFaceSet1056 := TIndexedFaceSetNode.Create;
 end;
 
 procedure InitJinLOA4Part274;
 begin
+Shape1052.Appearance := Appearance1053;
+IndexedFaceSet1056 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1056.CreaseAngle := 3.14159;
 IndexedFaceSet1056.SetTexCoordIndex([3, 25, 24, -1, 24, 0, 3, -1, 4, 1, 5, -1, 3, 0, 7, -1, 7, 6, 3, -1, 5, 10, 9, -1, 9, 8, 5, -1, 11, 4, 5, -1, 5, 8, 11, -1, 11, 8, 12, -1, 27, 6, 7, -1, 7, 26, 27, -1, 12, 8, 9, -1, 9, 13, 12, -1, 10, 5, 1, -1, 1, 2, 10, -1, 4, 11, 15, -1, 15, 14, 4, -1, 0, 28, 29, -1, 29, 7, 0, -1, 16, 14, 15, -1, 15, 17, 16, -1, 4, 14, 16, -1, 16, 1, 4, -1, 12, 17, 15, -1, 15, 11, 12, -1, 29, 26, 7, -1, 0, 24, 28, -1, 2, 19, 18, -1, 18, 10, 2, -1, 6, 21, 20, -1, 20, 3, 6, -1, 10, 18, 22, -1, 22, 9, 10, -1, 27, 31, 21, -1, 21, 6, 27, -1, 9, 22, 23, -1, 23, 13, 9, -1, 3, 20, 30, -1, 30, 25, 3, -1, 20, 21, 31, -1, 31, 30, 20, -1, 18, 19, 23, -1, 23, 22, 18, -1]);
 IndexedFaceSet1056.SetCoordIndex([1, 15, 14, -1, 14, 7, 1, -1, 8, 14, 3, -1, 1, 7, 5, -1, 5, 18, 1, -1, 3, 2, 21, -1, 21, 4, 3, -1, 6, 8, 3, -1, 3, 4, 6, -1, 6, 4, 13, -1, 0, 18, 5, -1, 5, 13, 0, -1, 13, 4, 21, -1, 21, 0, 13, -1, 2, 3, 14, -1, 14, 15, 2, -1, 8, 6, 12, -1, 12, 11, 8, -1, 7, 10, 9, -1, 9, 5, 7, -1, 10, 11, 12, -1, 12, 9, 10, -1, 8, 11, 10, -1, 10, 14, 8, -1, 13, 9, 12, -1, 12, 6, 13, -1, 9, 13, 5, -1, 7, 14, 10, -1, 15, 17, 16, -1, 16, 2, 15, -1, 18, 20, 19, -1, 19, 1, 18, -1, 2, 16, 22, -1, 22, 21, 2, -1, 0, 23, 20, -1, 20, 18, 0, -1, 21, 22, 23, -1, 23, 0, 21, -1, 1, 19, 17, -1, 17, 15, 1, -1, 19, 20, 23, -1, 23, 17, 19, -1, 16, 17, 23, -1, 23, 22, 16, -1]);
@@ -13969,12 +13971,12 @@ TextureCoordinate1067.SetPoint([Vector2(0.8542, 0.1553), Vector2(0.8574, 0.1518)
 IndexedFaceSet1066.TexCoord := TextureCoordinate1067;
 Coordinate1068 := TCoordinateNode.Create;
 Coordinate1068.SetPoint([Vector3(0.3152, -0.145, 0.2433), Vector3(0.315, -0.1398, -0.2298), Vector3(0.2422, -0.5055, 0.2184), Vector3(0.242, -0.5007, -0.2162), Vector3(-0.3547, -0.4741, 0.238), Vector3(-0.0817, -0.4944, 0.3202), Vector3(-0.3549, -0.4688, -0.2341), Vector3(-0.082, -0.4873, -0.3192), Vector3(0.1332, -0.7789, 0.1945), Vector3(0.1331, -0.7746, -0.1993), Vector3(-0.3575, -0.7605, 0.19), Vector3(-0.1196, -0.7912, 0.2759), Vector3(-0.3577, -0.7563, -0.187), Vector3(-0.1199, -0.785, -0.2787), Vector3(0.1657, -0.8631, -0.0043), Vector3(-0.3212, -0.8627, -0.0041), Vector3(-0.1205, -0.9246, -0.0048), Vector3(0.1615, -0.846, 0.1047), Vector3(-0.3253, -0.8401, -0.0952), Vector3(-0.1076, -0.8953, 0.1399), Vector3(0.1615, -0.845, -0.1068), Vector3(-0.3253, -0.8413, 0.0926), Vector3(-0.1075, -0.8974, -0.1391), Vector3(-0.3791, 0.003, 0.2365), Vector3(0.339, 0.1201, -0.2271), Vector3(0.3392, 0.1148, 0.2459), Vector3(0.1312, 0.198, 0.2297), Vector3(0.131, 0.2029, -0.2085), Vector3(-0.2273, 0.2003, 0.2299), Vector3(-0.3793, 0.008, -0.2188), Vector3(-0.2274, 0.2051, -0.2084), Vector3(-0.0363, -0.0157, 0.3561), Vector3(-0.0366, -0.0081, -0.3256)]);
-IndexedFaceSet1066.Coord := Coordinate1068;
-Shape1062.Geometry := IndexedFaceSet1066;
 end;
 
 procedure InitJinLOA4Part275;
 begin
+IndexedFaceSet1066.Coord := Coordinate1068;
+Shape1062.Geometry := IndexedFaceSet1066;
 Transform1061.FdChildren.Add(Shape1062);
 HAnimSegment1060.FdChildren.Add(Transform1061);
 HAnimJoint1059.FdChildren.Add(HAnimSegment1060);
@@ -14013,12 +14015,12 @@ Shape1072.Geometry := IndexedFaceSet1076;
 Transform1071.FdChildren.Add(Shape1072);
 HAnimSegment1070.FdChildren.Add(Transform1071);
 HAnimJoint1069.FdChildren.Add(HAnimSegment1070);
-HAnimJoint1079 := THAnimJointNode.Create;
-HAnimJoint1079.X3DName := 'hanim_l_carpometacarpal_3';
 end;
 
 procedure InitJinLOA4Part276;
 begin
+HAnimJoint1079 := THAnimJointNode.Create;
+HAnimJoint1079.X3DName := 'hanim_l_carpometacarpal_3';
 HAnimJoint1079.FdName.Value := 'l_carpometacarpal_3';
 HAnimJoint1079.Center := Vector3(8.048, 30.48, -0.2779);
 HAnimSegment1080 := THAnimSegmentNode.Create;
@@ -14057,12 +14059,12 @@ HAnimSegment1090.FdName.Value := 'l_carpal_proximal_phalanx_3';
 Transform1091 := TTransformNode.Create;
 Transform1091.Translation := Vector3(8.164, 28.22, -0.1741);
 Shape1092 := TShapeNode.Create;
-Appearance1093 := TAppearanceNode.Create;
-Material1094 := TMaterialNode.Create;
 end;
 
 procedure InitJinLOA4Part277;
 begin
+Appearance1093 := TAppearanceNode.Create;
+Material1094 := TMaterialNode.Create;
 Material1094.DiffuseColor := Vector3(0.588, 0.588, 0.588);
 Appearance1093.Material := Material1094;
 Appearance1093.Texture := ImageTexture35;
@@ -14101,12 +14103,12 @@ IndexedFaceSet1106 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1106.CreaseAngle := 3.14159;
 IndexedFaceSet1106.SetTexCoordIndex([3, 25, 24, -1, 24, 0, 3, -1, 4, 1, 5, -1, 3, 0, 7, -1, 7, 6, 3, -1, 5, 10, 9, -1, 9, 8, 5, -1, 11, 4, 5, -1, 5, 8, 11, -1, 11, 8, 12, -1, 27, 6, 7, -1, 7, 26, 27, -1, 12, 8, 9, -1, 9, 13, 12, -1, 10, 5, 1, -1, 1, 2, 10, -1, 4, 11, 15, -1, 15, 14, 4, -1, 0, 28, 29, -1, 29, 7, 0, -1, 16, 14, 15, -1, 15, 17, 16, -1, 4, 14, 16, -1, 16, 1, 4, -1, 12, 17, 15, -1, 15, 11, 12, -1, 29, 26, 7, -1, 0, 24, 28, -1, 2, 19, 18, -1, 18, 10, 2, -1, 6, 21, 20, -1, 20, 3, 6, -1, 10, 18, 22, -1, 22, 9, 10, -1, 27, 31, 21, -1, 21, 6, 27, -1, 9, 22, 23, -1, 23, 13, 9, -1, 3, 20, 30, -1, 30, 25, 3, -1, 20, 21, 31, -1, 31, 30, 20, -1, 18, 19, 23, -1, 23, 22, 18, -1]);
 IndexedFaceSet1106.SetCoordIndex([1, 15, 14, -1, 14, 7, 1, -1, 8, 14, 3, -1, 1, 7, 5, -1, 5, 18, 1, -1, 3, 2, 21, -1, 21, 4, 3, -1, 6, 8, 3, -1, 3, 4, 6, -1, 6, 4, 13, -1, 0, 18, 5, -1, 5, 13, 0, -1, 13, 4, 21, -1, 21, 0, 13, -1, 2, 3, 14, -1, 14, 15, 2, -1, 8, 6, 12, -1, 12, 11, 8, -1, 7, 10, 9, -1, 9, 5, 7, -1, 10, 11, 12, -1, 12, 9, 10, -1, 8, 11, 10, -1, 10, 14, 8, -1, 13, 9, 12, -1, 12, 6, 13, -1, 9, 13, 5, -1, 7, 14, 10, -1, 15, 17, 16, -1, 16, 2, 15, -1, 18, 20, 19, -1, 19, 1, 18, -1, 2, 16, 22, -1, 22, 21, 2, -1, 0, 23, 20, -1, 20, 18, 0, -1, 21, 22, 23, -1, 23, 0, 21, -1, 1, 19, 17, -1, 17, 15, 1, -1, 19, 20, 23, -1, 23, 17, 19, -1, 16, 17, 23, -1, 23, 22, 16, -1]);
-TextureCoordinate1107 := TTextureCoordinateNode.Create;
-TextureCoordinate1107.SetPoint([Vector2(0.908, 0.1649), Vector2(0.8228, 0.1342), Vector2(0.8238, 0.1612), Vector2(0.9018, 0.1387), Vector2(0.818, 0.1313), Vector2(0.8186, 0.139), Vector2(0.9163, 0.135), Vector2(0.9232, 0.1611), Vector2(0.8031, 0.1401), Vector2(0.8044, 0.1596), Vector2(0.8199, 0.1584), Vector2(0.8025, 0.1324), Vector2(0.7986, 0.1359), Vector2(0.8014, 0.1628), Vector2(0.8179, 0.1294), Vector2(0.8023, 0.1305), Vector2(0.8179, 0.1291), Vector2(0.8023, 0.1302), Vector2(0.8199, 0.1671), Vector2(0.8202, 0.1672), Vector2(0.902, 0.1343), Vector2(0.914, 0.1313), Vector2(0.8058, 0.1681), Vector2(0.8058, 0.1689), Vector2(0.9035, 0.1654), Vector2(0.8978, 0.139), Vector2(0.927, 0.1595), Vector2(0.9196, 0.1336), Vector2(0.9092, 0.1696), Vector2(0.9243, 0.1658), Vector2(0.9003, 0.1324), Vector2(0.9142, 0.1283)]);
 end;
 
 procedure InitJinLOA4Part278;
 begin
+TextureCoordinate1107 := TTextureCoordinateNode.Create;
+TextureCoordinate1107.SetPoint([Vector2(0.908, 0.1649), Vector2(0.8228, 0.1342), Vector2(0.8238, 0.1612), Vector2(0.9018, 0.1387), Vector2(0.818, 0.1313), Vector2(0.8186, 0.139), Vector2(0.9163, 0.135), Vector2(0.9232, 0.1611), Vector2(0.8031, 0.1401), Vector2(0.8044, 0.1596), Vector2(0.8199, 0.1584), Vector2(0.8025, 0.1324), Vector2(0.7986, 0.1359), Vector2(0.8014, 0.1628), Vector2(0.8179, 0.1294), Vector2(0.8023, 0.1305), Vector2(0.8179, 0.1291), Vector2(0.8023, 0.1302), Vector2(0.8199, 0.1671), Vector2(0.8202, 0.1672), Vector2(0.902, 0.1343), Vector2(0.914, 0.1313), Vector2(0.8058, 0.1681), Vector2(0.8058, 0.1689), Vector2(0.9035, 0.1654), Vector2(0.8978, 0.139), Vector2(0.927, 0.1595), Vector2(0.9196, 0.1336), Vector2(0.9092, 0.1696), Vector2(0.9243, 0.1658), Vector2(0.9003, 0.1324), Vector2(0.9142, 0.1283)]);
 IndexedFaceSet1106.TexCoord := TextureCoordinate1107;
 Coordinate1108 := TCoordinateNode.Create;
 Coordinate1108.SetPoint([Vector3(-0.0742, -1.244, -0.3277), Vector3(-0.4153, -1.216, 0.2336), Vector3(0.3026, -1.092, 0.2392), Vector3(0.3843, -0.2231, 0.2405), Vector3(0.3843, -0.2294, -0.2329), Vector3(-0.4256, 0.0008, -0.2389), Vector3(0.4203, 0.1179, -0.242), Vector3(-0.4256, 0.0071, 0.2345), Vector3(0.4203, 0.1243, 0.2314), Vector3(-0.2414, 0.2175, -0.2446), Vector3(-0.2414, 0.2239, 0.2288), Vector3(0.1761, 0.2121, 0.2291), Vector3(0.1761, 0.2057, -0.2443), Vector3(-0.0255, -0.0287, -0.3639), Vector3(-0.0255, -0.0188, 0.3737), Vector3(-0.0745, -1.235, 0.3544), Vector3(0.1793, -1.484, 0.2301), Vector3(-0.0653, -1.497, 0.2372), Vector3(-0.4151, -1.222, -0.2219), Vector3(-0.3461, -1.403, 0.1992), Vector3(-0.3459, -1.408, -0.177), Vector3(0.3028, -1.098, -0.234), Vector3(0.1795, -1.49, -0.2018), Vector3(-0.0641, -1.531, -0.2017)]);
@@ -14145,12 +14147,12 @@ Shape1112.Geometry := IndexedFaceSet1116;
 Transform1111.FdChildren.Add(Shape1112);
 HAnimSegment1110.FdChildren.Add(Transform1111);
 HAnimJoint1109.FdChildren.Add(HAnimSegment1110);
-HAnimJoint1099.FdChildren.Add(HAnimJoint1109);
-HAnimJoint1089.FdChildren.Add(HAnimJoint1099);
 end;
 
 procedure InitJinLOA4Part279;
 begin
+HAnimJoint1099.FdChildren.Add(HAnimJoint1109);
+HAnimJoint1089.FdChildren.Add(HAnimJoint1099);
 HAnimJoint1079.FdChildren.Add(HAnimJoint1089);
 HAnimJoint1069.FdChildren.Add(HAnimJoint1079);
 HAnimJoint969.FdChildren.Add(HAnimJoint1069);
@@ -14189,12 +14191,12 @@ HAnimJoint1129.X3DName := 'hanim_l_carpometacarpal_4';
 HAnimJoint1129.FdName.Value := 'l_carpometacarpal_4';
 HAnimJoint1129.Center := Vector3(8.048, 30.5, -0.8853);
 HAnimSegment1130 := THAnimSegmentNode.Create;
-HAnimSegment1130.X3DName := 'hanim_l_metacarpal_4';
-HAnimSegment1130.FdName.Value := 'l_metacarpal_4';
 end;
 
 procedure InitJinLOA4Part280;
 begin
+HAnimSegment1130.X3DName := 'hanim_l_metacarpal_4';
+HAnimSegment1130.FdName.Value := 'l_metacarpal_4';
 Transform1131 := TTransformNode.Create;
 Transform1131.Translation := Vector3(8.048, 30.5, -0.8853);
 Shape1132 := TShapeNode.Create;
@@ -14233,12 +14235,12 @@ Material1144 := TMaterialNode.Create;
 Material1144.DiffuseColor := Vector3(0.588, 0.588, 0.588);
 Appearance1143.Material := Material1144;
 Appearance1143.Texture := ImageTexture35;
-Shape1142.Appearance := Appearance1143;
-IndexedFaceSet1146 := TIndexedFaceSetNode.Create;
 end;
 
 procedure InitJinLOA4Part281;
 begin
+Shape1142.Appearance := Appearance1143;
+IndexedFaceSet1146 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1146.CreaseAngle := 3.14159;
 IndexedFaceSet1146.SetTexCoordIndex([0, 3, 2, -1, 2, 1, 0, -1, 4, 7, 47, -1, 47, 46, 4, -1, 3, 8, 2, -1, 9, 10, 7, -1, 7, 4, 9, -1, 3, 0, 12, -1, 12, 11, 3, -1, 9, 4, 49, -1, 49, 48, 9, -1, 14, 3, 11, -1, 11, 13, 14, -1, 49, 4, 51, -1, 51, 50, 49, -1, 3, 14, 15, -1, 15, 8, 3, -1, 51, 4, 46, -1, 17, 19, 18, -1, 18, 12, 17, -1, 9, 21, 20, -1, 20, 10, 9, -1, 12, 18, 22, -1, 22, 11, 12, -1, 48, 54, 21, -1, 21, 9, 48, -1, 11, 22, 23, -1, 23, 13, 11, -1, 10, 20, 53, -1, 53, 52, 10, -1, 20, 21, 54, -1, 54, 53, 20, -1, 18, 19, 23, -1, 23, 22, 18, -1, 0, 1, 24, -1, 10, 52, 55, -1, 55, 7, 10, -1, 25, 17, 12, -1, 12, 0, 25, -1, 55, 57, 56, -1, 56, 7, 55, -1, 0, 24, 27, -1, 27, 25, 0, -1, 56, 47, 7, -1, 31, 30, 29, -1, 29, 28, 31, -1, 2, 28, 29, -1, 29, 1, 2, -1, 32, 38, 37, -1, 32, 37, 36, -1, 36, 35, 34, -1, 36, 34, 33, -1, 32, 36, 33, -1, 6, 30, 31, -1, 31, 5, 6, -1, 39, 45, 44, -1, 39, 44, 43, -1, 43, 42, 41, -1, 39, 43, 41, -1, 39, 41, 40, -1, 24, 33, 34, -1, 34, 27, 24, -1, 27, 34, 35, -1, 35, 26, 27, -1, 26, 35, 36, -1, 36, 6, 26, -1, 6, 36, 37, -1, 37, 30, 6, -1, 30, 37, 38, -1, 38, 29, 30, -1, 29, 38, 32, -1, 32, 1, 29, -1, 1, 32, 33, -1, 33, 24, 1, -1, 15, 41, 42, -1, 42, 8, 15, -1, 8, 42, 43, -1, 43, 2, 8, -1, 2, 43, 44, -1, 44, 28, 2, -1, 28, 44, 45, -1, 45, 31, 28, -1, 31, 45, 39, -1, 39, 5, 31, -1, 5, 39, 40, -1, 40, 16, 5, -1, 16, 40, 41, -1, 41, 15, 16, -1]);
 IndexedFaceSet1146.SetCoordIndex([3, 4, 22, -1, 22, 23, 3, -1, 5, 6, 31, -1, 31, 32, 5, -1, 4, 44, 22, -1, 0, 14, 6, -1, 6, 5, 0, -1, 4, 3, 17, -1, 17, 1, 4, -1, 0, 5, 7, -1, 7, 2, 0, -1, 7, 4, 1, -1, 1, 2, 7, -1, 7, 5, 45, -1, 45, 43, 7, -1, 4, 7, 43, -1, 43, 44, 4, -1, 45, 5, 32, -1, 15, 13, 11, -1, 11, 17, 15, -1, 0, 8, 10, -1, 10, 14, 0, -1, 17, 11, 9, -1, 9, 1, 17, -1, 2, 12, 8, -1, 8, 0, 2, -1, 1, 9, 12, -1, 12, 2, 1, -1, 14, 10, 13, -1, 13, 15, 14, -1, 10, 8, 12, -1, 12, 13, 10, -1, 11, 13, 12, -1, 12, 9, 11, -1, 3, 23, 40, -1, 14, 15, 16, -1, 16, 6, 14, -1, 16, 15, 17, -1, 17, 3, 16, -1, 16, 41, 42, -1, 42, 6, 16, -1, 3, 40, 41, -1, 41, 16, 3, -1, 42, 31, 6, -1, 21, 20, 19, -1, 19, 18, 21, -1, 22, 18, 19, -1, 19, 23, 22, -1, 24, 30, 29, -1, 24, 29, 28, -1, 28, 27, 26, -1, 28, 26, 25, -1, 24, 28, 25, -1, 31, 20, 21, -1, 21, 32, 31, -1, 33, 39, 38, -1, 33, 38, 37, -1, 37, 36, 35, -1, 33, 37, 35, -1, 33, 35, 34, -1, 40, 25, 26, -1, 26, 41, 40, -1, 41, 26, 27, -1, 27, 42, 41, -1, 42, 27, 28, -1, 28, 31, 42, -1, 31, 28, 29, -1, 29, 20, 31, -1, 20, 29, 30, -1, 30, 19, 20, -1, 19, 30, 24, -1, 24, 23, 19, -1, 23, 24, 25, -1, 25, 40, 23, -1, 43, 35, 36, -1, 36, 44, 43, -1, 44, 36, 37, -1, 37, 22, 44, -1, 22, 37, 38, -1, 38, 18, 22, -1, 18, 38, 39, -1, 39, 21, 18, -1, 21, 39, 33, -1, 33, 32, 21, -1, 32, 33, 34, -1, 34, 45, 32, -1, 45, 34, 35, -1, 35, 43, 45, -1]);
@@ -14277,12 +14279,12 @@ TextureCoordinate1157.SetPoint([Vector2(0.9398, 0.1599), Vector2(0.7904, 0.1338)
 IndexedFaceSet1156.TexCoord := TextureCoordinate1157;
 Coordinate1158 := TCoordinateNode.Create;
 Coordinate1158.SetPoint([Vector3(-0.0823, -1.173, -0.2984), Vector3(-0.4234, -1.145, 0.233), Vector3(0.2949, -1.031, 0.2378), Vector3(0.3843, -0.1818, 0.2296), Vector3(0.3843, -0.1915, -0.2186), Vector3(-0.4256, 0.0168, -0.2326), Vector3(0.4203, 0.1233, -0.236), Vector3(-0.4256, 0.0279, 0.2247), Vector3(0.4203, 0.1344, 0.2212), Vector3(-0.2414, 0.2148, -0.2328), Vector3(-0.2414, 0.2245, 0.2154), Vector3(0.1761, 0.2138, 0.2158), Vector3(0.1761, 0.2041, -0.2324), Vector3(-0.0255, -0.0114, -0.3531), Vector3(-0.0255, 0.0059, 0.3593), Vector3(-0.0827, -1.161, 0.3475), Vector3(0.1702, -1.388, 0.2311), Vector3(-0.0744, -1.4, 0.2378), Vector3(-0.4231, -1.153, -0.1983), Vector3(-0.3548, -1.316, 0.2013), Vector3(-0.3546, -1.322, -0.1549), Vector3(0.2952, -1.04, -0.2103), Vector3(0.1705, -1.395, -0.1779), Vector3(-0.0732, -1.433, -0.1776)]);
-IndexedFaceSet1156.Coord := Coordinate1158;
-Shape1152.Geometry := IndexedFaceSet1156;
 end;
 
 procedure InitJinLOA4Part282;
 begin
+IndexedFaceSet1156.Coord := Coordinate1158;
+Shape1152.Geometry := IndexedFaceSet1156;
 Transform1151.FdChildren.Add(Shape1152);
 HAnimSegment1150.FdChildren.Add(Transform1151);
 HAnimJoint1149.FdChildren.Add(HAnimSegment1150);
@@ -14321,12 +14323,12 @@ HAnimJoint1139.FdChildren.Add(HAnimJoint1149);
 HAnimJoint1129.FdChildren.Add(HAnimJoint1139);
 HAnimJoint1119.FdChildren.Add(HAnimJoint1129);
 HAnimJoint969.FdChildren.Add(HAnimJoint1119);
-HAnimJoint1169 := THAnimJointNode.Create;
-HAnimJoint1169.X3DName := 'hanim_l_carpometacarpal_5';
 end;
 
 procedure InitJinLOA4Part283;
 begin
+HAnimJoint1169 := THAnimJointNode.Create;
+HAnimJoint1169.X3DName := 'hanim_l_carpometacarpal_5';
 HAnimJoint1169.FdName.Value := 'l_carpometacarpal_5';
 HAnimJoint1169.Center := Vector3(8.073, 30.59, -1.457);
 HAnimSegment1170 := THAnimSegmentNode.Create;
@@ -14365,12 +14367,12 @@ HAnimSegment1180.FdName.Value := 'l_carpal_proximal_phalanx_5';
 Transform1181 := TTransformNode.Create;
 Transform1181.Translation := Vector3(8.148, 28.36, -1.647);
 Shape1182 := TShapeNode.Create;
-Appearance1183 := TAppearanceNode.Create;
-Material1184 := TMaterialNode.Create;
 end;
 
 procedure InitJinLOA4Part284;
 begin
+Appearance1183 := TAppearanceNode.Create;
+Material1184 := TMaterialNode.Create;
 Material1184.DiffuseColor := Vector3(0.588, 0.588, 0.588);
 Appearance1183.Material := Material1184;
 Appearance1183.Texture := ImageTexture35;
@@ -14409,12 +14411,12 @@ IndexedFaceSet1196 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1196.CreaseAngle := 3.14159;
 IndexedFaceSet1196.SetTexCoordIndex([3, 25, 24, -1, 24, 0, 3, -1, 4, 1, 5, -1, 3, 0, 7, -1, 7, 6, 3, -1, 5, 10, 9, -1, 9, 8, 5, -1, 11, 4, 5, -1, 5, 8, 11, -1, 11, 8, 12, -1, 27, 6, 7, -1, 7, 26, 27, -1, 12, 8, 9, -1, 9, 13, 12, -1, 10, 5, 1, -1, 1, 2, 10, -1, 4, 11, 15, -1, 15, 14, 4, -1, 0, 28, 29, -1, 29, 7, 0, -1, 16, 14, 15, -1, 15, 17, 16, -1, 4, 14, 16, -1, 16, 1, 4, -1, 12, 17, 15, -1, 15, 11, 12, -1, 29, 26, 7, -1, 0, 24, 28, -1, 2, 19, 18, -1, 18, 10, 2, -1, 6, 21, 20, -1, 20, 3, 6, -1, 10, 18, 22, -1, 22, 9, 10, -1, 27, 31, 21, -1, 21, 6, 27, -1, 9, 22, 23, -1, 23, 13, 9, -1, 3, 20, 30, -1, 30, 25, 3, -1, 20, 21, 31, -1, 31, 30, 20, -1, 18, 19, 23, -1, 23, 22, 18, -1]);
 IndexedFaceSet1196.SetCoordIndex([1, 15, 14, -1, 14, 7, 1, -1, 8, 14, 3, -1, 1, 7, 5, -1, 5, 18, 1, -1, 3, 2, 21, -1, 21, 4, 3, -1, 6, 8, 3, -1, 3, 4, 6, -1, 6, 4, 13, -1, 0, 18, 5, -1, 5, 13, 0, -1, 13, 4, 21, -1, 21, 0, 13, -1, 2, 3, 14, -1, 14, 15, 2, -1, 8, 6, 12, -1, 12, 11, 8, -1, 7, 10, 9, -1, 9, 5, 7, -1, 10, 11, 12, -1, 12, 9, 10, -1, 8, 11, 10, -1, 10, 14, 8, -1, 13, 9, 12, -1, 12, 6, 13, -1, 9, 13, 5, -1, 7, 14, 10, -1, 15, 17, 16, -1, 16, 2, 15, -1, 18, 20, 19, -1, 19, 1, 18, -1, 2, 16, 22, -1, 22, 21, 2, -1, 0, 23, 20, -1, 20, 18, 0, -1, 21, 22, 23, -1, 23, 0, 21, -1, 1, 19, 17, -1, 17, 15, 1, -1, 19, 20, 23, -1, 23, 17, 19, -1, 16, 17, 23, -1, 23, 22, 16, -1]);
-TextureCoordinate1197 := TTextureCoordinateNode.Create;
-TextureCoordinate1197.SetPoint([Vector2(0.9725, 0.1615), Vector2(0.7578, 0.1276), Vector2(0.7541, 0.1444), Vector2(0.9727, 0.1441), Vector2(0.7543, 0.1247), Vector2(0.7533, 0.1302), Vector2(0.9851, 0.1424), Vector2(0.9854, 0.1598), Vector2(0.7404, 0.1285), Vector2(0.7384, 0.1404), Vector2(0.7513, 0.1418), Vector2(0.7413, 0.123), Vector2(0.7378, 0.1249), Vector2(0.7355, 0.1424), Vector2(0.7545, 0.1231), Vector2(0.7416, 0.1216), Vector2(0.7546, 0.1229), Vector2(0.7417, 0.1214), Vector2(0.7496, 0.1479), Vector2(0.7498, 0.1481), Vector2(0.9738, 0.1409), Vector2(0.9839, 0.1396), Vector2(0.738, 0.1467), Vector2(0.7381, 0.1469), Vector2(0.9687, 0.1616), Vector2(0.9694, 0.1441), Vector2(0.9888, 0.1589), Vector2(0.988, 0.1416), Vector2(0.9725, 0.165), Vector2(0.9854, 0.1633), Vector2(0.9728, 0.1395), Vector2(0.9846, 0.1375)]);
 end;
 
 procedure InitJinLOA4Part285;
 begin
+TextureCoordinate1197 := TTextureCoordinateNode.Create;
+TextureCoordinate1197.SetPoint([Vector2(0.9725, 0.1615), Vector2(0.7578, 0.1276), Vector2(0.7541, 0.1444), Vector2(0.9727, 0.1441), Vector2(0.7543, 0.1247), Vector2(0.7533, 0.1302), Vector2(0.9851, 0.1424), Vector2(0.9854, 0.1598), Vector2(0.7404, 0.1285), Vector2(0.7384, 0.1404), Vector2(0.7513, 0.1418), Vector2(0.7413, 0.123), Vector2(0.7378, 0.1249), Vector2(0.7355, 0.1424), Vector2(0.7545, 0.1231), Vector2(0.7416, 0.1216), Vector2(0.7546, 0.1229), Vector2(0.7417, 0.1214), Vector2(0.7496, 0.1479), Vector2(0.7498, 0.1481), Vector2(0.9738, 0.1409), Vector2(0.9839, 0.1396), Vector2(0.738, 0.1467), Vector2(0.7381, 0.1469), Vector2(0.9687, 0.1616), Vector2(0.9694, 0.1441), Vector2(0.9888, 0.1589), Vector2(0.988, 0.1416), Vector2(0.9725, 0.165), Vector2(0.9854, 0.1633), Vector2(0.9728, 0.1395), Vector2(0.9846, 0.1375)]);
 IndexedFaceSet1196.TexCoord := TextureCoordinate1197;
 Coordinate1198 := TCoordinateNode.Create;
 Coordinate1198.SetPoint([Vector3(-0.0741, -0.8302, -0.2909), Vector3(-0.4065, -0.7938, 0.2106), Vector3(0.2852, -0.7166, 0.2155), Vector3(0.3712, -0.1511, 0.2041), Vector3(0.3704, -0.1424, -0.1993), Vector3(-0.39, 0.0139, -0.1936), Vector3(0.3995, 0.102, -0.2097), Vector3(-0.3896, 0.0051, 0.2098), Vector3(0.3999, 0.0967, 0.2127), Vector3(-0.2215, 0.1643, -0.2071), Vector3(-0.2211, 0.159, 0.2152), Vector3(0.1513, 0.144, 0.2149), Vector3(0.1509, 0.1492, -0.2074), Vector3(-0.0482, -0.0018, -0.31), Vector3(-0.0243, -0.0191, 0.3367), Vector3(-0.0741, -0.8107, 0.3219), Vector3(0.1923, -0.9968, 0.2082), Vector3(0.0494, -1.016, 0.2148), Vector3(-0.4065, -0.8068, -0.1935), Vector3(-0.3533, -0.9288, 0.1795), Vector3(-0.3325, -0.9376, -0.1473), Vector3(0.2865, -0.7301, -0.2049), Vector3(0.1934, -1.008, -0.1699), Vector3(0.0523, -1.023, -0.1696)]);
@@ -14453,12 +14455,12 @@ Shape1202.Geometry := IndexedFaceSet1206;
 Transform1201.FdChildren.Add(Shape1202);
 HAnimSegment1200.FdChildren.Add(Transform1201);
 HAnimJoint1199.FdChildren.Add(HAnimSegment1200);
-HAnimJoint1189.FdChildren.Add(HAnimJoint1199);
-HAnimJoint1179.FdChildren.Add(HAnimJoint1189);
 end;
 
 procedure InitJinLOA4Part286;
 begin
+HAnimJoint1189.FdChildren.Add(HAnimJoint1199);
+HAnimJoint1179.FdChildren.Add(HAnimJoint1189);
 HAnimJoint1169.FdChildren.Add(HAnimJoint1179);
 HAnimJoint969.FdChildren.Add(HAnimJoint1169);
 HAnimJoint959.FdChildren.Add(HAnimJoint969);
@@ -14497,12 +14499,12 @@ Transform1211.FdChildren.Add(Shape1212);
 HAnimSegment1210.FdChildren.Add(Transform1211);
 HAnimJoint1209.FdChildren.Add(HAnimSegment1210);
 HAnimJoint1219 := THAnimJointNode.Create;
-HAnimJoint1219.X3DName := 'hanim_r_acromioclavicular';
-HAnimJoint1219.FdName.Value := 'r_acromioclavicular';
 end;
 
 procedure InitJinLOA4Part287;
 begin
+HAnimJoint1219.X3DName := 'hanim_r_acromioclavicular';
+HAnimJoint1219.FdName.Value := 'r_acromioclavicular';
 HAnimJoint1219.Center := Vector3(-5.464, 52.97, -0.5732);
 HAnimSegment1220 := THAnimSegmentNode.Create;
 HAnimSegment1220.X3DName := 'hanim_r_scapula';
@@ -14533,7 +14535,7 @@ HAnimJoint1219.FdChildren.Add(HAnimSegment1220);
 HAnimJoint1229 := THAnimJointNode.Create;
 HAnimJoint1229.X3DName := 'hanim_r_shoulder';
 HAnimJoint1229.FdName.Value := 'r_shoulder';
-HAnimJoint1229.Rotation := Vector4(0, 0, 0.999999999999999, 6.01655771851246);
+HAnimJoint1229.Rotation := Vector4(0.150865291845594, 0, 0.98855433017935, 4.53016460206971);
 HAnimJoint1229.Center := Vector3(-7.32, 52.38, -0.1452);
 HAnimSegment1230 := THAnimSegmentNode.Create;
 HAnimSegment1230.X3DName := 'hanim_r_upperarm';
@@ -14541,12 +14543,12 @@ HAnimSegment1230.FdName.Value := 'r_upperarm';
 Transform1231 := TTransformNode.Create;
 Transform1231.Translation := Vector3(-7.32, 52.38, -0.1452);
 Shape1232 := TShapeNode.Create;
-Appearance1233 := TAppearanceNode.Create;
-Material1234 := TMaterialNode.Create;
 end;
 
 procedure InitJinLOA4Part288;
 begin
+Appearance1233 := TAppearanceNode.Create;
+Material1234 := TMaterialNode.Create;
 Material1234.DiffuseColor := Vector3(0.588, 0.588, 0.588);
 Appearance1233.Material := Material1234;
 Appearance1233.Texture := ImageTexture35;
@@ -14568,6 +14570,7 @@ HAnimJoint1229.FdChildren.Add(HAnimSegment1230);
 HAnimJoint1239 := THAnimJointNode.Create;
 HAnimJoint1239.X3DName := 'hanim_r_elbow';
 HAnimJoint1239.FdName.Value := 'r_elbow';
+HAnimJoint1239.Rotation := Vector4(0.978582258314729, 0.205856172391418, 0, 4.50147533549514);
 HAnimJoint1239.Center := Vector3(-8.077, 41.28, -0.2502);
 HAnimSegment1240 := THAnimSegmentNode.Create;
 HAnimSegment1240.X3DName := 'hanim_r_forearm';
@@ -14584,13 +14587,13 @@ Shape1242.Appearance := Appearance1243;
 IndexedFaceSet1246 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1246.CreaseAngle := 3.14159;
 IndexedFaceSet1246.SetTexCoordIndex([4, 3, 2, -1, 4, 2, 1, -1, 0, 4, 1, -1, 4, 6, 5, -1, 5, 3, 4, -1, 3, 5, 7, -1, 7, 2, 3, -1, 2, 7, 8, -1, 8, 1, 2, -1, 1, 8, 9, -1, 9, 0, 1, -1, 0, 9, 6, -1, 6, 4, 0, -1, 6, 11, 10, -1, 10, 5, 6, -1, 5, 10, 12, -1, 12, 7, 5, -1, 7, 12, 13, -1, 13, 8, 7, -1, 8, 13, 14, -1, 14, 9, 8, -1, 9, 14, 11, -1, 11, 6, 9, -1, 11, 16, 15, -1, 15, 10, 11, -1, 10, 15, 17, -1, 17, 12, 10, -1, 12, 17, 18, -1, 18, 13, 12, -1, 13, 18, 19, -1, 19, 14, 13, -1, 14, 19, 16, -1, 16, 11, 14, -1, 24, 23, 22, -1, 24, 22, 21, -1, 20, 24, 21, -1, 22, 15, 16, -1, 16, 21, 22, -1, 23, 17, 15, -1, 15, 22, 23, -1, 24, 18, 17, -1, 17, 23, 24, -1, 20, 19, 18, -1, 18, 24, 20, -1, 21, 16, 19, -1, 19, 20, 21, -1]);
-IndexedFaceSet1246.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 4, 0, 3, -1, 0, 5, 6, -1, 6, 1, 0, -1, 1, 6, 7, -1, 7, 2, 1, -1, 2, 7, 8, -1, 8, 3, 2, -1, 3, 8, 9, -1, 9, 4, 3, -1, 4, 9, 5, -1, 5, 0, 4, -1, 5, 10, 11, -1, 11, 6, 5, -1, 6, 11, 12, -1, 12, 7, 6, -1, 7, 12, 13, -1, 13, 8, 7, -1, 8, 13, 14, -1, 14, 9, 8, -1, 9, 14, 10, -1, 10, 5, 9, -1, 10, 15, 16, -1, 16, 11, 10, -1, 11, 16, 17, -1, 17, 12, 11, -1, 12, 17, 18, -1, 18, 13, 12, -1, 13, 18, 19, -1, 19, 14, 13, -1, 14, 19, 15, -1, 15, 10, 14, -1, 23, 22, 21, -1, 23, 21, 20, -1, 24, 23, 20, -1, 21, 16, 15, -1, 15, 20, 21, -1, 22, 17, 16, -1, 16, 21, 22, -1, 23, 18, 17, -1, 17, 22, 23, -1, 24, 19, 18, -1, 18, 23, 24, -1, 20, 15, 19, -1, 19, 24, 20, -1]);
-TextureCoordinate1247 := TTextureCoordinateNode.Create;
-TextureCoordinate1247.SetPoint([Vector2(0.8857, 0.572), Vector2(0.9344, 0.572), Vector2(0.9377, 0.5719), Vector2(0.8909, 0.5718), Vector2(0.8588, 0.5719), Vector2(0.8849, 0.5578), Vector2(0.8418, 0.558), Vector2(0.9588, 0.5579), Vector2(0.9536, 0.5581), Vector2(0.8765, 0.5581), Vector2(0.885, 0.5257), Vector2(0.8424, 0.5258), Vector2(0.9582, 0.5328), Vector2(0.9531, 0.533), Vector2(0.8768, 0.526), Vector2(0.8957, 0.4625), Vector2(0.8485, 0.4627), Vector2(0.9546, 0.4626), Vector2(0.9498, 0.4628), Vector2(0.8879, 0.4628), Vector2(0.8953, 0.4552), Vector2(0.8684, 0.4551), Vector2(0.9006, 0.455), Vector2(0.9378, 0.4551), Vector2(0.9345, 0.4552)]);
 end;
 
 procedure InitJinLOA4Part289;
 begin
+IndexedFaceSet1246.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 4, 0, 3, -1, 0, 5, 6, -1, 6, 1, 0, -1, 1, 6, 7, -1, 7, 2, 1, -1, 2, 7, 8, -1, 8, 3, 2, -1, 3, 8, 9, -1, 9, 4, 3, -1, 4, 9, 5, -1, 5, 0, 4, -1, 5, 10, 11, -1, 11, 6, 5, -1, 6, 11, 12, -1, 12, 7, 6, -1, 7, 12, 13, -1, 13, 8, 7, -1, 8, 13, 14, -1, 14, 9, 8, -1, 9, 14, 10, -1, 10, 5, 9, -1, 10, 15, 16, -1, 16, 11, 10, -1, 11, 16, 17, -1, 17, 12, 11, -1, 12, 17, 18, -1, 18, 13, 12, -1, 13, 18, 19, -1, 19, 14, 13, -1, 14, 19, 15, -1, 15, 10, 14, -1, 23, 22, 21, -1, 23, 21, 20, -1, 24, 23, 20, -1, 21, 16, 15, -1, 15, 20, 21, -1, 22, 17, 16, -1, 16, 21, 22, -1, 23, 18, 17, -1, 17, 22, 23, -1, 24, 19, 18, -1, 18, 23, 24, -1, 20, 15, 19, -1, 19, 24, 20, -1]);
+TextureCoordinate1247 := TTextureCoordinateNode.Create;
+TextureCoordinate1247.SetPoint([Vector2(0.8857, 0.572), Vector2(0.9344, 0.572), Vector2(0.9377, 0.5719), Vector2(0.8909, 0.5718), Vector2(0.8588, 0.5719), Vector2(0.8849, 0.5578), Vector2(0.8418, 0.558), Vector2(0.9588, 0.5579), Vector2(0.9536, 0.5581), Vector2(0.8765, 0.5581), Vector2(0.885, 0.5257), Vector2(0.8424, 0.5258), Vector2(0.9582, 0.5328), Vector2(0.9531, 0.533), Vector2(0.8768, 0.526), Vector2(0.8957, 0.4625), Vector2(0.8485, 0.4627), Vector2(0.9546, 0.4626), Vector2(0.9498, 0.4628), Vector2(0.8879, 0.4628), Vector2(0.8953, 0.4552), Vector2(0.8684, 0.4551), Vector2(0.9006, 0.455), Vector2(0.9378, 0.4551), Vector2(0.9345, 0.4552)]);
 IndexedFaceSet1246.TexCoord := TextureCoordinate1247;
 Coordinate1248 := TCoordinateNode.Create;
 Coordinate1248.SetPoint([Vector3(-0.215, 0.3047, -1.152), Vector3(-1.155, 0.2966, -0.2588), Vector3(-0.6199, 0.3013, 1.04), Vector3(0.6505, 0.3122, 0.9491), Vector3(0.9008, 0.3143, -0.4054), Vector3(-0.1442, -0.8448, -1.625), Vector3(-1.472, -0.8561, -0.4271), Vector3(-0.7164, -0.8496, 1.625), Vector3(1.079, -0.8342, 1.482), Vector3(1.433, -0.8312, -0.6588), Vector3(-0.1328, -3.5, -1.607), Vector3(-1.551, -3.513, -0.4225), Vector3(-0.781, -2.925, 1.61), Vector3(1.136, -2.909, 1.468), Vector3(1.551, -3.486, -0.6519), Vector3(-0.0592, -8.713, -1.437), Vector3(-1.093, -8.722, -0.1279), Vector3(-0.5047, -8.716, 1.51), Vector3(0.8932, -8.704, 1.377), Vector3(1.169, -8.702, -0.3428), Vector3(-0.0092, -9.336, -0.8855), Vector3(-0.7154, -9.342, 0.0084), Vector3(-0.3135, -9.339, 1.043), Vector3(0.6412, -9.331, 0.9519), Vector3(0.8292, -9.329, -0.1383)]);
@@ -14602,6 +14605,7 @@ HAnimJoint1239.FdChildren.Add(HAnimSegment1240);
 HAnimJoint1249 := THAnimJointNode.Create;
 HAnimJoint1249.X3DName := 'hanim_r_radiocarpal';
 HAnimJoint1249.FdName.Value := 'r_radiocarpal';
+HAnimJoint1249.Rotation := Vector4(0, -1, 0, 0.339879317732462);
 HAnimJoint1249.Center := Vector3(-8.07, 32.19, -0.2232);
 HAnimSegment1250 := THAnimSegmentNode.Create;
 HAnimSegment1250.X3DName := 'hanim_r_carpal';
@@ -14627,14 +14631,14 @@ Coordinate1258.SetPoint([Vector3(-0.0718, 0.1105, -1.01), Vector3(-0.5108, 0.096
 IndexedFaceSet1256.Coord := Coordinate1258;
 Shape1252.Geometry := IndexedFaceSet1256;
 Transform1251.FdChildren.Add(Shape1252);
-HAnimSegment1250.FdChildren.Add(Transform1251);
-HAnimJoint1249.FdChildren.Add(HAnimSegment1250);
-HAnimJoint1259 := THAnimJointNode.Create;
-HAnimJoint1259.X3DName := 'hanim_r_midcarpal_1';
 end;
 
 procedure InitJinLOA4Part290;
 begin
+HAnimSegment1250.FdChildren.Add(Transform1251);
+HAnimJoint1249.FdChildren.Add(HAnimSegment1250);
+HAnimJoint1259 := THAnimJointNode.Create;
+HAnimJoint1259.X3DName := 'hanim_r_midcarpal_1';
 HAnimJoint1259.FdName.Value := 'r_midcarpal_1';
 HAnimJoint1259.Center := Vector3(-8.043, 31.38, 0.859);
 HAnimSegment1260 := THAnimSegmentNode.Create;
@@ -14671,14 +14675,14 @@ HAnimSegment1270 := THAnimSegmentNode.Create;
 HAnimSegment1270.X3DName := 'hanim_r_metacarpal_1';
 HAnimSegment1270.FdName.Value := 'r_metacarpal_1';
 Transform1271 := TTransformNode.Create;
-Transform1271.Translation := Vector3(-8.006, 30.78, 1.155);
-Shape1272 := TShapeNode.Create;
-Appearance1273 := TAppearanceNode.Create;
-Material1274 := TMaterialNode.Create;
 end;
 
 procedure InitJinLOA4Part291;
 begin
+Transform1271.Translation := Vector3(-8.006, 30.78, 1.155);
+Shape1272 := TShapeNode.Create;
+Appearance1273 := TAppearanceNode.Create;
+Material1274 := TMaterialNode.Create;
 Material1274.DiffuseColor := Vector3(0.588, 0.588, 0.588);
 Appearance1273.Material := Material1274;
 Appearance1273.Texture := ImageTexture35;
@@ -14715,14 +14719,14 @@ Appearance1283.Texture := ImageTexture35;
 Shape1282.Appearance := Appearance1283;
 IndexedFaceSet1286 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1286.CreaseAngle := 3.14159;
-IndexedFaceSet1286.SetTexCoordIndex([0, 1, 2, -1, 36, 33, 34, -1, 34, 35, 36, -1, 0, 2, 7, -1, 7, 8, 0, -1, 10, 0, 8, -1, 8, 9, 10, -1, 33, 38, 37, -1, 37, 34, 33, -1, 2, 11, 12, -1, 12, 7, 2, -1, 39, 36, 35, -1, 35, 40, 39, -1, 11, 2, 13, -1, 2, 1, 14, -1, 14, 13, 2, -1, 9, 8, 15, -1, 15, 16, 9, -1, 5, 4, 17, -1, 17, 18, 5, -1, 8, 7, 19, -1, 19, 15, 8, -1, 12, 5, 18, -1, 18, 20, 12, -1, 7, 12, 20, -1, 20, 19, 7, -1, 4, 9, 16, -1, 16, 17, 4, -1, 17, 16, 20, -1, 20, 18, 17, -1, 15, 19, 20, -1, 20, 16, 15, -1, 22, 23, 24, -1, 24, 25, 26, -1, 22, 24, 26, -1, 21, 22, 26, -1, 28, 29, 30, -1, 30, 27, 28, -1, 14, 1, 22, -1, 22, 21, 14, -1, 1, 0, 23, -1, 23, 22, 1, -1, 0, 10, 24, -1, 24, 23, 0, -1, 10, 3, 25, -1, 25, 24, 10, -1, 33, 36, 42, -1, 42, 41, 33, -1, 27, 30, 31, -1, 31, 32, 27, -1, 6, 11, 28, -1, 28, 27, 6, -1, 11, 13, 29, -1, 29, 28, 11, -1, 13, 14, 30, -1, 30, 29, 13, -1, 14, 21, 31, -1, 31, 30, 14, -1, 21, 26, 32, -1, 32, 31, 21, -1, 42, 36, 43, -1, 43, 44, 42, -1]);
-IndexedFaceSet1286.SetCoordIndex([5, 6, 0, -1, 7, 3, 14, -1, 14, 13, 7, -1, 5, 0, 17, -1, 17, 10, 5, -1, 4, 5, 10, -1, 10, 9, 4, -1, 3, 4, 9, -1, 9, 14, 3, -1, 0, 1, 19, -1, 19, 17, 0, -1, 1, 7, 13, -1, 13, 19, 1, -1, 1, 0, 2, -1, 0, 6, 8, -1, 8, 2, 0, -1, 9, 10, 11, -1, 11, 12, 9, -1, 13, 14, 15, -1, 15, 16, 13, -1, 10, 17, 18, -1, 18, 11, 10, -1, 19, 13, 16, -1, 16, 20, 19, -1, 17, 19, 20, -1, 20, 18, 17, -1, 14, 9, 12, -1, 12, 15, 14, -1, 15, 12, 20, -1, 20, 16, 15, -1, 11, 18, 20, -1, 20, 12, 11, -1, 22, 23, 24, -1, 24, 25, 26, -1, 22, 24, 26, -1, 21, 22, 26, -1, 28, 29, 30, -1, 30, 27, 28, -1, 8, 6, 22, -1, 22, 21, 8, -1, 6, 5, 23, -1, 23, 22, 6, -1, 5, 4, 24, -1, 24, 23, 5, -1, 4, 3, 25, -1, 25, 24, 4, -1, 3, 7, 26, -1, 26, 25, 3, -1, 27, 30, 31, -1, 31, 32, 27, -1, 7, 1, 28, -1, 28, 27, 7, -1, 1, 2, 29, -1, 29, 28, 1, -1, 2, 8, 30, -1, 30, 29, 2, -1, 8, 21, 31, -1, 31, 30, 8, -1, 21, 26, 32, -1, 32, 31, 21, -1, 26, 7, 27, -1, 27, 32, 26, -1]);
-TextureCoordinate1287 := TTextureCoordinateNode.Create;
-TextureCoordinate1287.SetPoint([Vector2(0.8786, 0.0507), Vector2(0.857, 0.0621), Vector2(0.8601, 0.0649), Vector2(0.867, 0.0598), Vector2(0.8887, 0.0786), Vector2(0.8747, 0.0865), Vector2(0.8533, 0.0697), Vector2(0.876, 0.0783), Vector2(0.893, 0.0688), Vector2(0.8992, 0.0702), Vector2(0.8819, 0.0483), Vector2(0.8561, 0.0728), Vector2(0.8736, 0.0851), Vector2(0.8532, 0.0697), Vector2(0.8503, 0.0646), Vector2(0.8986, 0.0785), Vector2(0.897, 0.0809), Vector2(0.8914, 0.0813), Vector2(0.8802, 0.0861), Vector2(0.8841, 0.0856), Vector2(0.8821, 0.0883), Vector2(0.8487, 0.0595), Vector2(0.8509, 0.0581), Vector2(0.8683, 0.0489), Vector2(0.868, 0.0507), Vector2(0.8608, 0.0544), Vector2(0.8505, 0.0603), Vector2(0.8455, 0.0706), Vector2(0.8468, 0.073), Vector2(0.8455, 0.0707), Vector2(0.8437, 0.0676), Vector2(0.8416, 0.0639), Vector2(0.8422, 0.0648), Vector2(0.8729, 0.2464), Vector2(0.8482, 0.2317), Vector2(0.8612, 0.2211), Vector2(0.8847, 0.2342), Vector2(0.8433, 0.2381), Vector2(0.8632, 0.2548), Vector2(0.8814, 0.2316), Vector2(0.8625, 0.2222), Vector2(0.8799, 0.2506), Vector2(0.8891, 0.243), Vector2(0.8922, 0.232), Vector2(0.8922, 0.232)]);
 end;
 
 procedure InitJinLOA4Part292;
 begin
+IndexedFaceSet1286.SetTexCoordIndex([0, 1, 2, -1, 36, 33, 34, -1, 34, 35, 36, -1, 0, 2, 7, -1, 7, 8, 0, -1, 10, 0, 8, -1, 8, 9, 10, -1, 33, 38, 37, -1, 37, 34, 33, -1, 2, 11, 12, -1, 12, 7, 2, -1, 39, 36, 35, -1, 35, 40, 39, -1, 11, 2, 13, -1, 2, 1, 14, -1, 14, 13, 2, -1, 9, 8, 15, -1, 15, 16, 9, -1, 5, 4, 17, -1, 17, 18, 5, -1, 8, 7, 19, -1, 19, 15, 8, -1, 12, 5, 18, -1, 18, 20, 12, -1, 7, 12, 20, -1, 20, 19, 7, -1, 4, 9, 16, -1, 16, 17, 4, -1, 17, 16, 20, -1, 20, 18, 17, -1, 15, 19, 20, -1, 20, 16, 15, -1, 22, 23, 24, -1, 24, 25, 26, -1, 22, 24, 26, -1, 21, 22, 26, -1, 28, 29, 30, -1, 30, 27, 28, -1, 14, 1, 22, -1, 22, 21, 14, -1, 1, 0, 23, -1, 23, 22, 1, -1, 0, 10, 24, -1, 24, 23, 0, -1, 10, 3, 25, -1, 25, 24, 10, -1, 33, 36, 42, -1, 42, 41, 33, -1, 27, 30, 31, -1, 31, 32, 27, -1, 6, 11, 28, -1, 28, 27, 6, -1, 11, 13, 29, -1, 29, 28, 11, -1, 13, 14, 30, -1, 30, 29, 13, -1, 14, 21, 31, -1, 31, 30, 14, -1, 21, 26, 32, -1, 32, 31, 21, -1, 42, 36, 43, -1, 43, 44, 42, -1]);
+IndexedFaceSet1286.SetCoordIndex([5, 6, 0, -1, 7, 3, 14, -1, 14, 13, 7, -1, 5, 0, 17, -1, 17, 10, 5, -1, 4, 5, 10, -1, 10, 9, 4, -1, 3, 4, 9, -1, 9, 14, 3, -1, 0, 1, 19, -1, 19, 17, 0, -1, 1, 7, 13, -1, 13, 19, 1, -1, 1, 0, 2, -1, 0, 6, 8, -1, 8, 2, 0, -1, 9, 10, 11, -1, 11, 12, 9, -1, 13, 14, 15, -1, 15, 16, 13, -1, 10, 17, 18, -1, 18, 11, 10, -1, 19, 13, 16, -1, 16, 20, 19, -1, 17, 19, 20, -1, 20, 18, 17, -1, 14, 9, 12, -1, 12, 15, 14, -1, 15, 12, 20, -1, 20, 16, 15, -1, 11, 18, 20, -1, 20, 12, 11, -1, 22, 23, 24, -1, 24, 25, 26, -1, 22, 24, 26, -1, 21, 22, 26, -1, 28, 29, 30, -1, 30, 27, 28, -1, 8, 6, 22, -1, 22, 21, 8, -1, 6, 5, 23, -1, 23, 22, 6, -1, 5, 4, 24, -1, 24, 23, 5, -1, 4, 3, 25, -1, 25, 24, 4, -1, 3, 7, 26, -1, 26, 25, 3, -1, 27, 30, 31, -1, 31, 32, 27, -1, 7, 1, 28, -1, 28, 27, 7, -1, 1, 2, 29, -1, 29, 28, 1, -1, 2, 8, 30, -1, 30, 29, 2, -1, 8, 21, 31, -1, 31, 30, 8, -1, 21, 26, 32, -1, 32, 31, 21, -1, 26, 7, 27, -1, 27, 32, 26, -1]);
+TextureCoordinate1287 := TTextureCoordinateNode.Create;
+TextureCoordinate1287.SetPoint([Vector2(0.8786, 0.0507), Vector2(0.857, 0.0621), Vector2(0.8601, 0.0649), Vector2(0.867, 0.0598), Vector2(0.8887, 0.0786), Vector2(0.8747, 0.0865), Vector2(0.8533, 0.0697), Vector2(0.876, 0.0783), Vector2(0.893, 0.0688), Vector2(0.8992, 0.0702), Vector2(0.8819, 0.0483), Vector2(0.8561, 0.0728), Vector2(0.8736, 0.0851), Vector2(0.8532, 0.0697), Vector2(0.8503, 0.0646), Vector2(0.8986, 0.0785), Vector2(0.897, 0.0809), Vector2(0.8914, 0.0813), Vector2(0.8802, 0.0861), Vector2(0.8841, 0.0856), Vector2(0.8821, 0.0883), Vector2(0.8487, 0.0595), Vector2(0.8509, 0.0581), Vector2(0.8683, 0.0489), Vector2(0.868, 0.0507), Vector2(0.8608, 0.0544), Vector2(0.8505, 0.0603), Vector2(0.8455, 0.0706), Vector2(0.8468, 0.073), Vector2(0.8455, 0.0707), Vector2(0.8437, 0.0676), Vector2(0.8416, 0.0639), Vector2(0.8422, 0.0648), Vector2(0.8729, 0.2464), Vector2(0.8482, 0.2317), Vector2(0.8612, 0.2211), Vector2(0.8847, 0.2342), Vector2(0.8433, 0.2381), Vector2(0.8632, 0.2548), Vector2(0.8814, 0.2316), Vector2(0.8625, 0.2222), Vector2(0.8799, 0.2506), Vector2(0.8891, 0.243), Vector2(0.8922, 0.232), Vector2(0.8922, 0.232)]);
 IndexedFaceSet1286.TexCoord := TextureCoordinate1287;
 Coordinate1288 := TCoordinateNode.Create;
 Coordinate1288.SetPoint([Vector3(-0.648, -0.1572, -0.1816), Vector3(-0.2215, -0.4696, -0.3727), Vector3(-0.7293, -0.3514, -0.3769), Vector3(0.5989, 0.0674, -0.062), Vector3(0.3258, 0.2652, 0.2094), Vector3(-0.3575, 0.3782, 0.3089), Vector3(-0.6921, -0.0248, -0.2768), Vector3(0.3898, -0.3658, -0.5188), Vector3(-0.7948, -0.1175, -0.4637), Vector3(0.2134, -0.6161, 0.8058), Vector3(-0.3101, -0.4028, 0.7384), Vector3(-0.1954, -0.8397, 0.9419), Vector3(0.1104, -0.9591, 0.8926), Vector3(0.2493, -1.151, 0.2193), Vector3(0.5111, -0.832, 0.6281), Vector3(0.3686, -0.981, 0.7131), Vector3(0.1898, -1.227, 0.383), Vector3(-0.5399, -0.798, 0.2786), Vector3(-0.4043, -1.127, 0.5533), Vector3(-0.1346, -1.116, 0.1902), Vector3(-0.1035, -1.254, 0.4943), Vector3(-0.437, 0.1054, -0.572), Vector3(-0.4429, 0.1652, -0.5023), Vector3(-0.1619, 0.4787, -0.0154), Vector3(0.2164, 0.398, -0.0699), Vector3(0.3666, 0.2424, -0.317), Vector3(0.2404, 0.0654, -0.5934), Vector3(0.2919, -0.3931, -0.7578), Vector3(-0.1692, -0.5049, -0.6608), Vector3(-0.5909, -0.3962, -0.6566), Vector3(-0.6389, -0.2511, -0.7092), Vector3(-0.4111, -0.0844, -0.8017), Vector3(0.1733, -0.1282, -0.8504)]);
@@ -14759,14 +14763,14 @@ Coordinate1298.SetPoint([Vector3(0.3337, -0.7896, -0.0218), Vector3(-0.4001, -0.
 IndexedFaceSet1296.Coord := Coordinate1298;
 Shape1292.Geometry := IndexedFaceSet1296;
 Transform1291.FdChildren.Add(Shape1292);
-HAnimSegment1290.FdChildren.Add(Transform1291);
-HAnimJoint1289.FdChildren.Add(HAnimSegment1290);
-HAnimJoint1279.FdChildren.Add(HAnimJoint1289);
-HAnimJoint1269.FdChildren.Add(HAnimJoint1279);
 end;
 
 procedure InitJinLOA4Part293;
 begin
+HAnimSegment1290.FdChildren.Add(Transform1291);
+HAnimJoint1289.FdChildren.Add(HAnimSegment1290);
+HAnimJoint1279.FdChildren.Add(HAnimJoint1289);
+HAnimJoint1269.FdChildren.Add(HAnimJoint1279);
 HAnimJoint1259.FdChildren.Add(HAnimJoint1269);
 HAnimJoint1249.FdChildren.Add(HAnimJoint1259);
 HAnimJoint1299 := THAnimJointNode.Create;
@@ -14803,14 +14807,14 @@ HAnimJoint1309 := THAnimJointNode.Create;
 HAnimJoint1309.X3DName := 'hanim_r_carpometacarpal_2';
 HAnimJoint1309.FdName.Value := 'r_carpometacarpal_2';
 HAnimJoint1309.Center := Vector3(-8.04, 30.56, 0.4324);
-HAnimSegment1310 := THAnimSegmentNode.Create;
-HAnimSegment1310.X3DName := 'hanim_r_metacarpal_2';
-HAnimSegment1310.FdName.Value := 'r_metacarpal_2';
-Transform1311 := TTransformNode.Create;
 end;
 
 procedure InitJinLOA4Part294;
 begin
+HAnimSegment1310 := THAnimSegmentNode.Create;
+HAnimSegment1310.X3DName := 'hanim_r_metacarpal_2';
+HAnimSegment1310.FdName.Value := 'r_metacarpal_2';
+Transform1311 := TTransformNode.Create;
 Transform1311.Translation := Vector3(-8.04, 30.56, 0.4324);
 Shape1312 := TShapeNode.Create;
 Appearance1313 := TAppearanceNode.Create;
@@ -14847,14 +14851,14 @@ Appearance1323 := TAppearanceNode.Create;
 Material1324 := TMaterialNode.Create;
 Material1324.DiffuseColor := Vector3(0.588, 0.588, 0.588);
 Appearance1323.Material := Material1324;
-Appearance1323.Texture := ImageTexture35;
-Shape1322.Appearance := Appearance1323;
-IndexedFaceSet1326 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1326.CreaseAngle := 3.14159;
 end;
 
 procedure InitJinLOA4Part295;
 begin
+Appearance1323.Texture := ImageTexture35;
+Shape1322.Appearance := Appearance1323;
+IndexedFaceSet1326 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1326.CreaseAngle := 3.14159;
 IndexedFaceSet1326.SetTexCoordIndex([0, 1, 2, -1, 2, 3, 0, -1, 3, 2, 4, -1, 4, 5, 3, -1, 6, 40, 41, -1, 41, 9, 6, -1, 9, 41, 39, -1, 39, 38, 9, -1, 5, 4, 10, -1, 11, 6, 9, -1, 9, 12, 11, -1, 5, 13, 14, -1, 14, 3, 5, -1, 3, 14, 15, -1, 15, 0, 3, -1, 38, 42, 12, -1, 12, 9, 38, -1, 11, 43, 44, -1, 44, 6, 11, -1, 17, 16, 13, -1, 13, 5, 17, -1, 44, 45, 46, -1, 46, 6, 44, -1, 5, 10, 18, -1, 18, 17, 5, -1, 46, 40, 6, -1, 15, 14, 20, -1, 20, 21, 15, -1, 11, 12, 22, -1, 22, 23, 11, -1, 14, 13, 24, -1, 24, 20, 14, -1, 43, 11, 23, -1, 23, 48, 43, -1, 13, 16, 25, -1, 25, 24, 13, -1, 12, 42, 47, -1, 47, 22, 12, -1, 22, 47, 48, -1, 48, 23, 22, -1, 20, 24, 25, -1, 25, 21, 20, -1, 27, 28, 29, -1, 27, 29, 30, -1, 26, 27, 30, -1, 2, 1, 28, -1, 28, 27, 2, -1, 1, 8, 29, -1, 29, 28, 1, -1, 8, 7, 30, -1, 30, 29, 8, -1, 33, 34, 35, -1, 32, 33, 35, -1, 31, 32, 35, -1, 31, 35, 36, -1, 31, 36, 37, -1, 4, 2, 27, -1, 27, 26, 4, -1, 18, 10, 34, -1, 34, 33, 18, -1, 10, 4, 35, -1, 35, 34, 10, -1, 4, 26, 36, -1, 36, 35, 4, -1, 26, 30, 37, -1, 37, 36, 26, -1, 30, 7, 31, -1, 31, 37, 30, -1, 7, 19, 32, -1, 32, 31, 7, -1, 19, 18, 33, -1, 33, 32, 19, -1]);
 IndexedFaceSet1326.SetCoordIndex([4, 19, 18, -1, 18, 5, 4, -1, 5, 18, 21, -1, 21, 6, 5, -1, 7, 25, 20, -1, 20, 8, 7, -1, 8, 20, 19, -1, 19, 4, 8, -1, 6, 21, 22, -1, 1, 7, 8, -1, 8, 10, 1, -1, 6, 2, 11, -1, 11, 5, 6, -1, 5, 11, 0, -1, 0, 4, 5, -1, 4, 0, 10, -1, 10, 8, 4, -1, 1, 3, 9, -1, 9, 7, 1, -1, 9, 3, 2, -1, 2, 6, 9, -1, 9, 24, 23, -1, 23, 7, 9, -1, 6, 22, 24, -1, 24, 9, 6, -1, 23, 25, 7, -1, 0, 11, 15, -1, 15, 17, 0, -1, 1, 10, 14, -1, 14, 12, 1, -1, 11, 2, 13, -1, 13, 15, 11, -1, 3, 1, 12, -1, 12, 16, 3, -1, 2, 3, 16, -1, 16, 13, 2, -1, 10, 0, 17, -1, 17, 14, 10, -1, 14, 17, 16, -1, 16, 12, 14, -1, 15, 13, 16, -1, 16, 17, 15, -1, 26, 27, 28, -1, 26, 28, 29, -1, 30, 26, 29, -1, 18, 19, 27, -1, 27, 26, 18, -1, 19, 20, 28, -1, 28, 27, 19, -1, 20, 25, 29, -1, 29, 28, 20, -1, 31, 32, 33, -1, 37, 31, 33, -1, 36, 37, 33, -1, 36, 33, 34, -1, 36, 34, 35, -1, 21, 18, 26, -1, 26, 30, 21, -1, 24, 22, 32, -1, 32, 31, 24, -1, 22, 21, 33, -1, 33, 32, 22, -1, 21, 30, 34, -1, 34, 33, 21, -1, 30, 29, 35, -1, 35, 34, 30, -1, 29, 25, 36, -1, 36, 35, 29, -1, 25, 23, 37, -1, 37, 36, 25, -1, 23, 24, 31, -1, 31, 37, 23, -1]);
 TextureCoordinate1327 := TTextureCoordinateNode.Create;
@@ -14891,14 +14895,14 @@ TextureCoordinate1337 := TTextureCoordinateNode.Create;
 TextureCoordinate1337.SetPoint([Vector2(0.8782, 0.1769), Vector2(0.8543, 0.1273), Vector2(0.8574, 0.1518), Vector2(0.8703, 0.1535), Vector2(0.8493, 0.125), Vector2(0.8504, 0.1318), Vector2(0.8846, 0.1491), Vector2(0.8931, 0.1724), Vector2(0.8349, 0.1336), Vector2(0.8379, 0.1515), Vector2(0.8533, 0.1496), Vector2(0.8338, 0.1268), Vector2(0.8302, 0.1302), Vector2(0.8351, 0.1545), Vector2(0.849, 0.1233), Vector2(0.8336, 0.1251), Vector2(0.849, 0.123), Vector2(0.8335, 0.1249), Vector2(0.8539, 0.1573), Vector2(0.8543, 0.1579), Vector2(0.8703, 0.1496), Vector2(0.8822, 0.146), Vector2(0.8398, 0.159), Vector2(0.8399, 0.1597), Vector2(0.8737, 0.1777), Vector2(0.8664, 0.1541), Vector2(0.8969, 0.1707), Vector2(0.8878, 0.1476), Vector2(0.8796, 0.181), Vector2(0.8945, 0.1764), Vector2(0.8684, 0.1475), Vector2(0.8822, 0.1433)]);
 IndexedFaceSet1336.TexCoord := TextureCoordinate1337;
 Coordinate1338 := TCoordinateNode.Create;
-Coordinate1338.SetPoint([Vector3(0.0842, -1.127, -0.3611), Vector3(0.4247, -1.116, 0.201), Vector3(-0.2936, -1.004, 0.2104), Vector3(-0.3843, -0.1994, 0.2307), Vector3(-0.3843, -0.1941, -0.2798), Vector3(0.4256, 0.0112, -0.2777), Vector3(-0.4203, 0.1156, -0.2766), Vector3(0.4256, 0.0059, 0.2328), Vector3(-0.4203, 0.1104, 0.2338), Vector3(0.2414, 0.2045, -0.2757), Vector3(0.2414, 0.1992, 0.2347), Vector3(-0.1761, 0.1887, 0.2346), Vector3(-0.1761, 0.194, -0.2758), Vector3(0.0255, -0.0122, -0.3845), Vector3(0.0255, -0.0204, 0.3527), Vector3(0.0839, -1.135, 0.3208), Vector3(-0.1687, -1.353, 0.1876), Vector3(0.075, -1.39, 0.1958), Vector3(0.4249, -1.111, -0.2542), Vector3(0.3563, -1.282, 0.16), Vector3(0.3564, -1.278, -0.2161), Vector3(-0.2934, -0.9988, -0.2626), Vector3(-0.1685, -1.348, -0.2441), Vector3(0.0752, -1.386, -0.2452)]);
-IndexedFaceSet1336.Coord := Coordinate1338;
-Shape1332.Geometry := IndexedFaceSet1336;
-Transform1331.FdChildren.Add(Shape1332);
 end;
 
 procedure InitJinLOA4Part296;
 begin
+Coordinate1338.SetPoint([Vector3(0.0842, -1.127, -0.3611), Vector3(0.4247, -1.116, 0.201), Vector3(-0.2936, -1.004, 0.2104), Vector3(-0.3843, -0.1994, 0.2307), Vector3(-0.3843, -0.1941, -0.2798), Vector3(0.4256, 0.0112, -0.2777), Vector3(-0.4203, 0.1156, -0.2766), Vector3(0.4256, 0.0059, 0.2328), Vector3(-0.4203, 0.1104, 0.2338), Vector3(0.2414, 0.2045, -0.2757), Vector3(0.2414, 0.1992, 0.2347), Vector3(-0.1761, 0.1887, 0.2346), Vector3(-0.1761, 0.194, -0.2758), Vector3(0.0255, -0.0122, -0.3845), Vector3(0.0255, -0.0204, 0.3527), Vector3(0.0839, -1.135, 0.3208), Vector3(-0.1687, -1.353, 0.1876), Vector3(0.075, -1.39, 0.1958), Vector3(0.4249, -1.111, -0.2542), Vector3(0.3563, -1.282, 0.16), Vector3(0.3564, -1.278, -0.2161), Vector3(-0.2934, -0.9988, -0.2626), Vector3(-0.1685, -1.348, -0.2441), Vector3(0.0752, -1.386, -0.2452)]);
+IndexedFaceSet1336.Coord := Coordinate1338;
+Shape1332.Geometry := IndexedFaceSet1336;
+Transform1331.FdChildren.Add(Shape1332);
 HAnimSegment1330.FdChildren.Add(Transform1331);
 HAnimJoint1329.FdChildren.Add(HAnimSegment1330);
 HAnimJoint1339 := THAnimJointNode.Create;
@@ -14935,14 +14939,14 @@ HAnimJoint1329.FdChildren.Add(HAnimJoint1339);
 HAnimJoint1319.FdChildren.Add(HAnimJoint1329);
 HAnimJoint1309.FdChildren.Add(HAnimJoint1319);
 HAnimJoint1299.FdChildren.Add(HAnimJoint1309);
-HAnimJoint1249.FdChildren.Add(HAnimJoint1299);
-HAnimJoint1349 := THAnimJointNode.Create;
-HAnimJoint1349.X3DName := 'hanim_r_midcarpal_3';
-HAnimJoint1349.FdName.Value := 'r_midcarpal_3';
 end;
 
 procedure InitJinLOA4Part297;
 begin
+HAnimJoint1249.FdChildren.Add(HAnimJoint1299);
+HAnimJoint1349 := THAnimJointNode.Create;
+HAnimJoint1349.X3DName := 'hanim_r_midcarpal_3';
+HAnimJoint1349.FdName.Value := 'r_midcarpal_3';
 HAnimJoint1349.Center := Vector3(-8.032, 31.49, -0.2132);
 HAnimSegment1350 := THAnimSegmentNode.Create;
 HAnimSegment1350.X3DName := 'hanim_r_capitate';
@@ -14979,14 +14983,14 @@ HAnimSegment1360.X3DName := 'hanim_r_metacarpal_3';
 HAnimSegment1360.FdName.Value := 'r_metacarpal_3';
 Transform1361 := TTransformNode.Create;
 Transform1361.Translation := Vector3(-8.032, 30.48, -0.2779);
-Shape1362 := TShapeNode.Create;
-Appearance1363 := TAppearanceNode.Create;
-Material1364 := TMaterialNode.Create;
-Material1364.DiffuseColor := Vector3(0.588, 0.588, 0.588);
 end;
 
 procedure InitJinLOA4Part298;
 begin
+Shape1362 := TShapeNode.Create;
+Appearance1363 := TAppearanceNode.Create;
+Material1364 := TMaterialNode.Create;
+Material1364.DiffuseColor := Vector3(0.588, 0.588, 0.588);
 Appearance1363.Material := Material1364;
 Appearance1363.Texture := ImageTexture35;
 Shape1362.Appearance := Appearance1363;
@@ -15023,14 +15027,14 @@ Shape1372.Appearance := Appearance1373;
 IndexedFaceSet1376 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1376.CreaseAngle := 3.14159;
 IndexedFaceSet1376.SetTexCoordIndex([0, 1, 2, -1, 2, 3, 0, -1, 4, 46, 47, -1, 47, 7, 4, -1, 3, 2, 8, -1, 9, 4, 7, -1, 7, 10, 9, -1, 3, 11, 12, -1, 12, 0, 3, -1, 9, 48, 49, -1, 49, 4, 9, -1, 14, 13, 11, -1, 11, 3, 14, -1, 49, 50, 51, -1, 51, 4, 49, -1, 3, 8, 15, -1, 15, 14, 3, -1, 51, 46, 4, -1, 17, 12, 18, -1, 18, 19, 17, -1, 9, 10, 20, -1, 20, 21, 9, -1, 12, 11, 22, -1, 22, 18, 12, -1, 48, 9, 21, -1, 21, 54, 48, -1, 11, 13, 23, -1, 23, 22, 11, -1, 10, 52, 53, -1, 53, 20, 10, -1, 20, 53, 54, -1, 54, 21, 20, -1, 18, 22, 23, -1, 23, 19, 18, -1, 0, 24, 1, -1, 10, 7, 55, -1, 55, 52, 10, -1, 25, 0, 12, -1, 12, 17, 25, -1, 55, 7, 56, -1, 56, 57, 55, -1, 0, 25, 27, -1, 27, 24, 0, -1, 56, 7, 47, -1, 31, 28, 29, -1, 29, 30, 31, -1, 2, 1, 29, -1, 29, 28, 2, -1, 34, 35, 36, -1, 33, 34, 36, -1, 32, 33, 36, -1, 32, 36, 37, -1, 32, 37, 38, -1, 6, 5, 31, -1, 31, 30, 6, -1, 39, 40, 41, -1, 41, 42, 43, -1, 39, 41, 43, -1, 39, 43, 44, -1, 39, 44, 45, -1, 24, 27, 34, -1, 34, 33, 24, -1, 27, 26, 35, -1, 35, 34, 27, -1, 26, 6, 36, -1, 36, 35, 26, -1, 6, 30, 37, -1, 37, 36, 6, -1, 30, 29, 38, -1, 38, 37, 30, -1, 29, 1, 32, -1, 32, 38, 29, -1, 1, 24, 33, -1, 33, 32, 1, -1, 15, 8, 42, -1, 42, 41, 15, -1, 8, 2, 43, -1, 43, 42, 8, -1, 2, 28, 44, -1, 44, 43, 2, -1, 28, 31, 45, -1, 45, 44, 28, -1, 31, 5, 39, -1, 39, 45, 31, -1, 5, 16, 40, -1, 40, 39, 5, -1, 16, 15, 41, -1, 41, 40, 16, -1]);
-IndexedFaceSet1376.SetCoordIndex([3, 21, 26, -1, 26, 4, 3, -1, 5, 25, 27, -1, 27, 6, 5, -1, 4, 26, 23, -1, 0, 5, 6, -1, 6, 14, 0, -1, 4, 1, 17, -1, 17, 3, 4, -1, 0, 2, 7, -1, 7, 5, 0, -1, 7, 2, 1, -1, 1, 4, 7, -1, 7, 22, 24, -1, 24, 5, 7, -1, 4, 23, 22, -1, 22, 7, 4, -1, 24, 25, 5, -1, 15, 17, 11, -1, 11, 13, 15, -1, 0, 14, 10, -1, 10, 8, 0, -1, 17, 1, 9, -1, 9, 11, 17, -1, 2, 0, 8, -1, 8, 12, 2, -1, 1, 2, 12, -1, 12, 9, 1, -1, 14, 15, 13, -1, 13, 10, 14, -1, 10, 13, 12, -1, 12, 8, 10, -1, 11, 9, 12, -1, 12, 13, 11, -1, 3, 18, 21, -1, 14, 6, 16, -1, 16, 15, 14, -1, 16, 3, 17, -1, 17, 15, 16, -1, 16, 6, 19, -1, 19, 20, 16, -1, 3, 16, 20, -1, 20, 18, 3, -1, 19, 6, 27, -1, 31, 28, 29, -1, 29, 30, 31, -1, 26, 21, 29, -1, 29, 28, 26, -1, 33, 34, 35, -1, 32, 33, 35, -1, 38, 32, 35, -1, 38, 35, 36, -1, 38, 36, 37, -1, 27, 25, 31, -1, 31, 30, 27, -1, 44, 45, 39, -1, 39, 40, 41, -1, 44, 39, 41, -1, 44, 41, 42, -1, 44, 42, 43, -1, 18, 20, 33, -1, 33, 32, 18, -1, 20, 19, 34, -1, 34, 33, 20, -1, 19, 27, 35, -1, 35, 34, 19, -1, 27, 30, 36, -1, 36, 35, 27, -1, 30, 29, 37, -1, 37, 36, 30, -1, 29, 21, 38, -1, 38, 37, 29, -1, 21, 18, 32, -1, 32, 38, 21, -1, 22, 23, 40, -1, 40, 39, 22, -1, 23, 26, 41, -1, 41, 40, 23, -1, 26, 28, 42, -1, 42, 41, 26, -1, 28, 31, 43, -1, 43, 42, 28, -1, 31, 25, 44, -1, 44, 43, 31, -1, 25, 24, 45, -1, 45, 44, 25, -1, 24, 22, 39, -1, 39, 45, 24, -1]);
-TextureCoordinate1377 := TTextureCoordinateNode.Create;
-TextureCoordinate1377.SetPoint([Vector2(0.8168, 0.105), Vector2(0.8225, 0.0994), Vector2(0.7939, 0.1016), Vector2(0.7996, 0.1065), Vector2(0.9311, 0.1887), Vector2(0.7939, 0.1016), Vector2(0.8225, 0.0994), Vector2(0.9145, 0.1932), Vector2(0.794, 0.107), Vector2(0.9232, 0.1611), Vector2(0.908, 0.1649), Vector2(0.8025, 0.1324), Vector2(0.818, 0.1313), Vector2(0.7986, 0.1359), Vector2(0.7957, 0.11), Vector2(0.7939, 0.1101), Vector2(0.794, 0.107), Vector2(0.8228, 0.1342), Vector2(0.8186, 0.1401), Vector2(0.819, 0.1409), Vector2(0.9081, 0.1606), Vector2(0.921, 0.1574), Vector2(0.8033, 0.1412), Vector2(0.8033, 0.142), Vector2(0.8231, 0.1042), Vector2(0.8212, 0.1078), Vector2(0.8231, 0.1042), Vector2(0.8236, 0.1075), Vector2(0.7948, 0.0956), Vector2(0.8206, 0.0932), Vector2(0.8206, 0.0932), Vector2(0.7948, 0.0956), Vector2(0.8249, 0.0987), Vector2(0.8253, 0.1032), Vector2(0.8258, 0.1063), Vector2(0.8253, 0.1032), Vector2(0.8249, 0.0987), Vector2(0.823, 0.0929), Vector2(0.823, 0.0929), Vector2(0.7917, 0.1017), Vector2(0.7916, 0.1064), Vector2(0.7918, 0.1091), Vector2(0.7916, 0.1063), Vector2(0.7917, 0.1017), Vector2(0.7927, 0.0957), Vector2(0.7927, 0.0957), Vector2(0.9376, 0.1925), Vector2(0.9098, 0.1997), Vector2(0.927, 0.1595), Vector2(0.9344, 0.1846), Vector2(0.9361, 0.1842), Vector2(0.9366, 0.1872), Vector2(0.9035, 0.1654), Vector2(0.9061, 0.1582), Vector2(0.9213, 0.1544), Vector2(0.9096, 0.1911), Vector2(0.9084, 0.195), Vector2(0.9074, 0.1918)]);
-IndexedFaceSet1376.TexCoord := TextureCoordinate1377;
 end;
 
 procedure InitJinLOA4Part299;
 begin
+IndexedFaceSet1376.SetCoordIndex([3, 21, 26, -1, 26, 4, 3, -1, 5, 25, 27, -1, 27, 6, 5, -1, 4, 26, 23, -1, 0, 5, 6, -1, 6, 14, 0, -1, 4, 1, 17, -1, 17, 3, 4, -1, 0, 2, 7, -1, 7, 5, 0, -1, 7, 2, 1, -1, 1, 4, 7, -1, 7, 22, 24, -1, 24, 5, 7, -1, 4, 23, 22, -1, 22, 7, 4, -1, 24, 25, 5, -1, 15, 17, 11, -1, 11, 13, 15, -1, 0, 14, 10, -1, 10, 8, 0, -1, 17, 1, 9, -1, 9, 11, 17, -1, 2, 0, 8, -1, 8, 12, 2, -1, 1, 2, 12, -1, 12, 9, 1, -1, 14, 15, 13, -1, 13, 10, 14, -1, 10, 13, 12, -1, 12, 8, 10, -1, 11, 9, 12, -1, 12, 13, 11, -1, 3, 18, 21, -1, 14, 6, 16, -1, 16, 15, 14, -1, 16, 3, 17, -1, 17, 15, 16, -1, 16, 6, 19, -1, 19, 20, 16, -1, 3, 16, 20, -1, 20, 18, 3, -1, 19, 6, 27, -1, 31, 28, 29, -1, 29, 30, 31, -1, 26, 21, 29, -1, 29, 28, 26, -1, 33, 34, 35, -1, 32, 33, 35, -1, 38, 32, 35, -1, 38, 35, 36, -1, 38, 36, 37, -1, 27, 25, 31, -1, 31, 30, 27, -1, 44, 45, 39, -1, 39, 40, 41, -1, 44, 39, 41, -1, 44, 41, 42, -1, 44, 42, 43, -1, 18, 20, 33, -1, 33, 32, 18, -1, 20, 19, 34, -1, 34, 33, 20, -1, 19, 27, 35, -1, 35, 34, 19, -1, 27, 30, 36, -1, 36, 35, 27, -1, 30, 29, 37, -1, 37, 36, 30, -1, 29, 21, 38, -1, 38, 37, 29, -1, 21, 18, 32, -1, 32, 38, 21, -1, 22, 23, 40, -1, 40, 39, 22, -1, 23, 26, 41, -1, 41, 40, 23, -1, 26, 28, 42, -1, 42, 41, 26, -1, 28, 31, 43, -1, 43, 42, 28, -1, 31, 25, 44, -1, 44, 43, 31, -1, 25, 24, 45, -1, 45, 44, 25, -1, 24, 22, 39, -1, 39, 45, 24, -1]);
+TextureCoordinate1377 := TTextureCoordinateNode.Create;
+TextureCoordinate1377.SetPoint([Vector2(0.8168, 0.105), Vector2(0.8225, 0.0994), Vector2(0.7939, 0.1016), Vector2(0.7996, 0.1065), Vector2(0.9311, 0.1887), Vector2(0.7939, 0.1016), Vector2(0.8225, 0.0994), Vector2(0.9145, 0.1932), Vector2(0.794, 0.107), Vector2(0.9232, 0.1611), Vector2(0.908, 0.1649), Vector2(0.8025, 0.1324), Vector2(0.818, 0.1313), Vector2(0.7986, 0.1359), Vector2(0.7957, 0.11), Vector2(0.7939, 0.1101), Vector2(0.794, 0.107), Vector2(0.8228, 0.1342), Vector2(0.8186, 0.1401), Vector2(0.819, 0.1409), Vector2(0.9081, 0.1606), Vector2(0.921, 0.1574), Vector2(0.8033, 0.1412), Vector2(0.8033, 0.142), Vector2(0.8231, 0.1042), Vector2(0.8212, 0.1078), Vector2(0.8231, 0.1042), Vector2(0.8236, 0.1075), Vector2(0.7948, 0.0956), Vector2(0.8206, 0.0932), Vector2(0.8206, 0.0932), Vector2(0.7948, 0.0956), Vector2(0.8249, 0.0987), Vector2(0.8253, 0.1032), Vector2(0.8258, 0.1063), Vector2(0.8253, 0.1032), Vector2(0.8249, 0.0987), Vector2(0.823, 0.0929), Vector2(0.823, 0.0929), Vector2(0.7917, 0.1017), Vector2(0.7916, 0.1064), Vector2(0.7918, 0.1091), Vector2(0.7916, 0.1063), Vector2(0.7917, 0.1017), Vector2(0.7927, 0.0957), Vector2(0.7927, 0.0957), Vector2(0.9376, 0.1925), Vector2(0.9098, 0.1997), Vector2(0.927, 0.1595), Vector2(0.9344, 0.1846), Vector2(0.9361, 0.1842), Vector2(0.9366, 0.1872), Vector2(0.9035, 0.1654), Vector2(0.9061, 0.1582), Vector2(0.9213, 0.1544), Vector2(0.9096, 0.1911), Vector2(0.9084, 0.195), Vector2(0.9074, 0.1918)]);
+IndexedFaceSet1376.TexCoord := TextureCoordinate1377;
 Coordinate1378 := TCoordinateNode.Create;
 Coordinate1378.SetPoint([Vector3(0.5139, -1.411, -0.2221), Vector3(-0.332, -1.294, -0.2251), Vector3(0.1138, -1.44, -0.347), Vector3(-0.4109, -0.0964, 0.3132), Vector3(-0.4109, -0.0905, -0.2649), Vector3(0.4653, -0.0905, -0.2649), Vector3(0.4653, -0.0964, 0.3132), Vector3(0.0567, -0.238, -0.3659), Vector3(0.4394, -1.599, -0.1832), Vector3(-0.172, -1.692, -0.2102), Vector3(0.4394, -1.593, 0.2229), Vector3(-0.172, -1.686, 0.2561), Vector3(0.1148, -1.727, -0.2101), Vector3(0.1148, -1.721, 0.2661), Vector3(0.5139, -1.404, 0.2513), Vector3(0.1138, -1.43, 0.3905), Vector3(0.0567, -0.2387, 0.4126), Vector3(-0.332, -1.287, 0.2483), Vector3(-0.4109, -0.0974, 0.4198), Vector3(0.4653, -0.0974, 0.4198), Vector3(0.0567, -0.2372, 0.4256), Vector3(-0.4951, 0.1322, 0.4183), Vector3(0.0567, -0.2357, -0.3789), Vector3(-0.4109, -0.0983, -0.3758), Vector3(0.4653, -0.0983, -0.3758), Vector3(0.5029, 0.1462, -0.3874), Vector3(-0.4949, 0.1462, -0.3874), Vector3(0.4986, 0.1322, 0.4183), Vector3(-0.3331, 0.4155, -0.3612), Vector3(-0.3333, 0.417, 0.3717), Vector3(0.3998, 0.417, 0.3717), Vector3(0.4035, 0.4155, -0.3612), Vector3(-0.3889, -0.0506, 0.451), Vector3(0.0558, -0.1916, 0.4554), Vector3(0.4401, -0.052, 0.451), Vector3(0.4709, 0.1519, 0.4501), Vector3(0.3792, 0.4207, 0.4493), Vector3(-0.3158, 0.4207, 0.4493), Vector3(-0.4731, 0.1521, 0.4501), Vector3(0.0556, -0.1849, -0.4078), Vector3(-0.3711, -0.0605, -0.4181), Vector3(-0.4488, 0.1472, -0.4248), Vector3(-0.3032, 0.412, -0.4254), Vector3(0.367, 0.412, -0.4254), Vector3(0.4521, 0.1476, -0.4248), Vector3(0.4197, -0.0633, -0.4181)]);
 IndexedFaceSet1376.Coord := Coordinate1378;
@@ -15067,14 +15071,14 @@ IndexedFaceSet1386.Coord := Coordinate1388;
 Shape1382.Geometry := IndexedFaceSet1386;
 Transform1381.FdChildren.Add(Shape1382);
 HAnimSegment1380.FdChildren.Add(Transform1381);
-HAnimJoint1379.FdChildren.Add(HAnimSegment1380);
-HAnimJoint1389 := THAnimJointNode.Create;
-HAnimJoint1389.X3DName := 'hanim_r_carpal_distal_interphalangeal_3';
-HAnimJoint1389.FdName.Value := 'r_carpal_distal_interphalangeal_3';
 end;
 
 procedure InitJinLOA4Part300;
 begin
+HAnimJoint1379.FdChildren.Add(HAnimSegment1380);
+HAnimJoint1389 := THAnimJointNode.Create;
+HAnimJoint1389.X3DName := 'hanim_r_carpal_distal_interphalangeal_3';
+HAnimJoint1389.FdName.Value := 'r_carpal_distal_interphalangeal_3';
 HAnimJoint1389.Center := Vector3(-8.013, 25.57, -0.1671);
 HAnimSegment1390 := THAnimSegmentNode.Create;
 HAnimSegment1390.X3DName := 'hanim_r_carpal_distal_phalanx_3';
@@ -15111,14 +15115,14 @@ HAnimJoint1399 := THAnimJointNode.Create;
 HAnimJoint1399.X3DName := 'hanim_r_midcarpal_4_5';
 HAnimJoint1399.FdName.Value := 'r_midcarpal_4_5';
 HAnimJoint1399.Center := Vector3(-8.032, 31.37, -1.144);
-HAnimSegment1400 := THAnimSegmentNode.Create;
-HAnimSegment1400.X3DName := 'hanim_r_hamate';
-HAnimSegment1400.FdName.Value := 'r_hamate';
-Transform1401 := TTransformNode.Create;
 end;
 
 procedure InitJinLOA4Part301;
 begin
+HAnimSegment1400 := THAnimSegmentNode.Create;
+HAnimSegment1400.X3DName := 'hanim_r_hamate';
+HAnimSegment1400.FdName.Value := 'r_hamate';
+Transform1401 := TTransformNode.Create;
 Transform1401.Translation := Vector3(-8.032, 31.37, -1.144);
 Shape1402 := TShapeNode.Create;
 Appearance1403 := TAppearanceNode.Create;
@@ -15155,14 +15159,14 @@ Appearance1413 := TAppearanceNode.Create;
 Material1414 := TMaterialNode.Create;
 Material1414.DiffuseColor := Vector3(0.588, 0.588, 0.588);
 Appearance1413.Material := Material1414;
-Appearance1413.Texture := ImageTexture35;
-Shape1412.Appearance := Appearance1413;
-IndexedFaceSet1416 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1416.CreaseAngle := 3.14159;
 end;
 
 procedure InitJinLOA4Part302;
 begin
+Appearance1413.Texture := ImageTexture35;
+Shape1412.Appearance := Appearance1413;
+IndexedFaceSet1416 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1416.CreaseAngle := 3.14159;
 IndexedFaceSet1416.SetTexCoordIndex([0, 1, 2, -1, 2, 3, 0, -1, 1, 4, 5, -1, 5, 2, 1, -1, 38, 39, 40, -1, 40, 9, 38, -1, 38, 9, 41, -1, 41, 42, 38, -1, 12, 13, 14, -1, 14, 15, 12, -1, 16, 43, 44, -1, 44, 45, 16, -1, 20, 21, 22, -1, 22, 23, 20, -1, 48, 49, 50, -1, 50, 51, 48, -1, 20, 28, 29, -1, 29, 21, 20, -1, 27, 30, 31, -1, 31, 24, 27, -1, 0, 3, 13, -1, 13, 12, 0, -1, 23, 22, 32, -1, 32, 33, 23, -1, 8, 7, 15, -1, 15, 14, 8, -1, 31, 30, 34, -1, 34, 35, 31, -1, 3, 2, 20, -1, 20, 23, 3, -1, 2, 5, 28, -1, 28, 20, 2, -1, 37, 41, 53, -1, 53, 52, 37, -1, 41, 9, 46, -1, 46, 53, 41, -1, 9, 40, 47, -1, 47, 46, 9, -1, 8, 14, 32, -1, 32, 22, 8, -1, 14, 13, 33, -1, 33, 32, 14, -1, 13, 3, 23, -1, 23, 33, 13, -1, 1, 0, 30, -1, 30, 27, 1, -1, 0, 12, 34, -1, 34, 30, 0, -1, 12, 15, 35, -1, 35, 34, 12, -1, 15, 7, 31, -1, 31, 35, 15, -1, 7, 6, 24, -1, 24, 31, 7, -1, 38, 42, 49, -1, 49, 48, 38, -1, 11, 4, 26, -1, 26, 25, 11, -1, 4, 1, 27, -1, 27, 26, 4, -1, 5, 4, 19, -1, 19, 18, 5, -1, 36, 42, 16, -1, 16, 45, 36, -1, 42, 41, 43, -1, 43, 16, 42, -1, 10, 5, 18, -1, 18, 17, 10, -1]);
 IndexedFaceSet1416.SetCoordIndex([9, 6, 0, -1, 0, 2, 9, -1, 6, 10, 4, -1, 4, 0, 6, -1, 7, 8, 3, -1, 3, 1, 7, -1, 7, 1, 5, -1, 5, 11, 7, -1, 12, 13, 14, -1, 14, 15, 12, -1, 34, 35, 32, -1, 32, 33, 34, -1, 17, 20, 21, -1, 21, 16, 17, -1, 29, 30, 31, -1, 31, 24, 29, -1, 17, 18, 19, -1, 19, 20, 17, -1, 24, 25, 28, -1, 28, 29, 24, -1, 9, 2, 13, -1, 13, 12, 9, -1, 16, 21, 22, -1, 22, 23, 16, -1, 3, 8, 15, -1, 15, 14, 3, -1, 28, 25, 26, -1, 26, 27, 28, -1, 2, 0, 17, -1, 17, 16, 2, -1, 0, 4, 18, -1, 18, 17, 0, -1, 4, 5, 19, -1, 19, 18, 4, -1, 5, 1, 20, -1, 20, 19, 5, -1, 1, 3, 21, -1, 21, 20, 1, -1, 3, 14, 22, -1, 22, 21, 3, -1, 14, 13, 23, -1, 23, 22, 14, -1, 13, 2, 16, -1, 16, 23, 13, -1, 6, 9, 25, -1, 25, 24, 6, -1, 9, 12, 26, -1, 26, 25, 9, -1, 12, 15, 27, -1, 27, 26, 12, -1, 15, 8, 28, -1, 28, 27, 15, -1, 8, 7, 29, -1, 29, 28, 8, -1, 7, 11, 30, -1, 30, 29, 7, -1, 11, 10, 31, -1, 31, 30, 11, -1, 10, 6, 24, -1, 24, 31, 10, -1, 4, 10, 33, -1, 33, 32, 4, -1, 10, 11, 34, -1, 34, 33, 10, -1, 11, 5, 35, -1, 35, 34, 11, -1, 5, 4, 32, -1, 32, 35, 5, -1]);
 TextureCoordinate1417 := TTextureCoordinateNode.Create;
@@ -15199,11 +15203,11 @@ TextureCoordinate1427 := TTextureCoordinateNode.Create;
 TextureCoordinate1427.SetPoint([Vector2(0.7878, 0.1071), Vector2(0.7939, 0.1016), Vector2(0.766, 0.1014), Vector2(0.7709, 0.1068), Vector2(0.9594, 0.1833), Vector2(0.766, 0.1015), Vector2(0.7939, 0.1016), Vector2(0.9426, 0.186), Vector2(0.7648, 0.1066), Vector2(0.9545, 0.1568), Vector2(0.9398, 0.1599), Vector2(0.771, 0.1315), Vector2(0.7861, 0.131), Vector2(0.767, 0.1345), Vector2(0.7667, 0.1094), Vector2(0.7644, 0.1092), Vector2(0.7648, 0.1066), Vector2(0.7904, 0.1338), Vector2(0.786, 0.139), Vector2(0.7863, 0.1397), Vector2(0.9402, 0.1559), Vector2(0.9531, 0.1532), Vector2(0.7709, 0.1396), Vector2(0.7709, 0.1403), Vector2(0.794, 0.107), Vector2(0.7917, 0.1102), Vector2(0.794, 0.107), Vector2(0.7939, 0.1101), Vector2(0.7675, 0.0958), Vector2(0.7934, 0.0956), Vector2(0.7934, 0.0956), Vector2(0.7675, 0.0958), Vector2(0.7967, 0.1011), Vector2(0.7964, 0.1056), Vector2(0.7964, 0.1088), Vector2(0.7964, 0.1057), Vector2(0.7967, 0.1011), Vector2(0.7958, 0.0955), Vector2(0.7958, 0.0955), Vector2(0.7633, 0.1008), Vector2(0.7625, 0.1056), Vector2(0.7622, 0.1084), Vector2(0.7625, 0.1055), Vector2(0.7633, 0.1008), Vector2(0.765, 0.0957), Vector2(0.765, 0.0957), Vector2(0.9651, 0.1878), Vector2(0.9376, 0.1925), Vector2(0.9583, 0.1554), Vector2(0.963, 0.1801), Vector2(0.9654, 0.1799), Vector2(0.9654, 0.1826), Vector2(0.9354, 0.1602), Vector2(0.9385, 0.1536), Vector2(0.9536, 0.1504), Vector2(0.9383, 0.1837), Vector2(0.9366, 0.1872), Vector2(0.9361, 0.1842)]);
 IndexedFaceSet1426.TexCoord := TextureCoordinate1427;
 Coordinate1428 := TCoordinateNode.Create;
-Coordinate1428.SetPoint([Vector3(0.5138, -1.2, -0.1973), Vector3(-0.3321, -1.094, -0.2008), Vector3(0.1137, -1.228, -0.3178), Vector3(-0.411, -0.0395, 0.2967), Vector3(-0.4111, 0.0046, -0.2029), Vector3(0.4652, 0.0046, -0.2029), Vector3(0.4652, -0.0395, 0.2967), Vector3(0.0566, -0.1, -0.3284), Vector3(0.4393, -1.371, -0.1653), Vector3(-0.1722, -1.457, -0.1917), Vector3(0.4393, -1.361, 0.2347), Vector3(-0.1722, -1.444, 0.2676), Vector3(0.1147, -1.489, -0.1915), Vector3(0.1147, -1.476, 0.2775), Vector3(0.5138, -1.189, 0.26), Vector3(0.1137, -1.211, 0.3945), Vector3(0.0566, -0.1878, 0.3836), Vector3(-0.3321, -1.083, 0.2565), Vector3(-0.3332, 0.5222, -0.2966), Vector3(-0.3334, 0.4616, 0.3736), Vector3(0.3997, 0.4616, 0.3736), Vector3(0.4034, 0.5222, -0.2966), Vector3(-0.47, 0.2688, -0.3145), Vector3(-0.495, 0.1933, 0.3915), Vector3(-0.4732, 0.206, 0.4381), Vector3(-0.389, 0.0041, 0.442), Vector3(0.0557, -0.1381, 0.4291), Vector3(0.44, 0.0026, 0.4421), Vector3(0.4708, 0.2058, 0.4382), Vector3(0.3791, 0.4624, 0.4513), Vector3(-0.3159, 0.4624, 0.4513), Vector3(0.5028, 0.1933, 0.3915), Vector3(0.5007, 0.2672, -0.3143), Vector3(0.452, 0.2987, -0.3662), Vector3(0.4196, 0.0626, -0.374), Vector3(0.0554, -0.0537, -0.3484), Vector3(-0.3712, 0.0655, -0.3743), Vector3(-0.4489, 0.2983, -0.3662), Vector3(-0.3034, 0.5285, -0.3426), Vector3(0.3668, 0.5285, -0.3426), Vector3(-0.411, -0.0513, 0.403), Vector3(0.0566, -0.1886, 0.3999), Vector3(0.4652, -0.0513, 0.403), Vector3(0.0596, -0.0984, -0.3396), Vector3(-0.3993, 0.0128, -0.3296), Vector3(0.4652, 0.0128, -0.3296)]);
 end;
 
 procedure InitJinLOA4Part303;
 begin
+Coordinate1428.SetPoint([Vector3(0.5138, -1.2, -0.1973), Vector3(-0.3321, -1.094, -0.2008), Vector3(0.1137, -1.228, -0.3178), Vector3(-0.411, -0.0395, 0.2967), Vector3(-0.4111, 0.0046, -0.2029), Vector3(0.4652, 0.0046, -0.2029), Vector3(0.4652, -0.0395, 0.2967), Vector3(0.0566, -0.1, -0.3284), Vector3(0.4393, -1.371, -0.1653), Vector3(-0.1722, -1.457, -0.1917), Vector3(0.4393, -1.361, 0.2347), Vector3(-0.1722, -1.444, 0.2676), Vector3(0.1147, -1.489, -0.1915), Vector3(0.1147, -1.476, 0.2775), Vector3(0.5138, -1.189, 0.26), Vector3(0.1137, -1.211, 0.3945), Vector3(0.0566, -0.1878, 0.3836), Vector3(-0.3321, -1.083, 0.2565), Vector3(-0.3332, 0.5222, -0.2966), Vector3(-0.3334, 0.4616, 0.3736), Vector3(0.3997, 0.4616, 0.3736), Vector3(0.4034, 0.5222, -0.2966), Vector3(-0.47, 0.2688, -0.3145), Vector3(-0.495, 0.1933, 0.3915), Vector3(-0.4732, 0.206, 0.4381), Vector3(-0.389, 0.0041, 0.442), Vector3(0.0557, -0.1381, 0.4291), Vector3(0.44, 0.0026, 0.4421), Vector3(0.4708, 0.2058, 0.4382), Vector3(0.3791, 0.4624, 0.4513), Vector3(-0.3159, 0.4624, 0.4513), Vector3(0.5028, 0.1933, 0.3915), Vector3(0.5007, 0.2672, -0.3143), Vector3(0.452, 0.2987, -0.3662), Vector3(0.4196, 0.0626, -0.374), Vector3(0.0554, -0.0537, -0.3484), Vector3(-0.3712, 0.0655, -0.3743), Vector3(-0.4489, 0.2983, -0.3662), Vector3(-0.3034, 0.5285, -0.3426), Vector3(0.3668, 0.5285, -0.3426), Vector3(-0.411, -0.0513, 0.403), Vector3(0.0566, -0.1886, 0.3999), Vector3(0.4652, -0.0513, 0.403), Vector3(0.0596, -0.0984, -0.3396), Vector3(-0.3993, 0.0128, -0.3296), Vector3(0.4652, 0.0128, -0.3296)]);
 IndexedFaceSet1426.Coord := Coordinate1428;
 Shape1422.Geometry := IndexedFaceSet1426;
 Transform1421.FdChildren.Add(Shape1422);
@@ -15243,11 +15247,11 @@ HAnimJoint1439 := THAnimJointNode.Create;
 HAnimJoint1439.X3DName := 'hanim_r_carpal_distal_interphalangeal_4';
 HAnimJoint1439.FdName.Value := 'r_carpal_distal_interphalangeal_4';
 HAnimJoint1439.Center := Vector3(-8.013, 25.81, -0.879);
-HAnimSegment1440 := THAnimSegmentNode.Create;
 end;
 
 procedure InitJinLOA4Part304;
 begin
+HAnimSegment1440 := THAnimSegmentNode.Create;
 HAnimSegment1440.X3DName := 'hanim_r_carpal_distal_phalanx_4';
 HAnimSegment1440.FdName.Value := 'r_carpal_distal_phalanx_4';
 Transform1441 := TTransformNode.Create;
@@ -15287,11 +15291,11 @@ HAnimSegment1450.X3DName := 'hanim_r_metacarpal_5';
 HAnimSegment1450.FdName.Value := 'r_metacarpal_5';
 Transform1451 := TTransformNode.Create;
 Transform1451.Translation := Vector3(-8.056, 30.59, -1.457);
-Shape1452 := TShapeNode.Create;
 end;
 
 procedure InitJinLOA4Part305;
 begin
+Shape1452 := TShapeNode.Create;
 Appearance1453 := TAppearanceNode.Create;
 Material1454 := TMaterialNode.Create;
 Material1454.DiffuseColor := Vector3(0.588, 0.588, 0.588);
@@ -15331,11 +15335,11 @@ Shape1462.Appearance := Appearance1463;
 IndexedFaceSet1466 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1466.CreaseAngle := 3.14159;
 IndexedFaceSet1466.SetTexCoordIndex([0, 1, 2, -1, 2, 3, 0, -1, 4, 5, 6, -1, 6, 7, 4, -1, 1, 8, 9, -1, 9, 2, 1, -1, 40, 4, 7, -1, 7, 41, 40, -1, 8, 10, 11, -1, 11, 9, 8, -1, 5, 38, 39, -1, 39, 6, 5, -1, 6, 39, 41, -1, 41, 7, 6, -1, 2, 9, 11, -1, 11, 3, 2, -1, 12, 10, 8, -1, 8, 13, 12, -1, 14, 43, 44, -1, 44, 17, 14, -1, 4, 14, 17, -1, 17, 5, 4, -1, 13, 8, 1, -1, 1, 18, 13, -1, 40, 42, 14, -1, 14, 4, 40, -1, 18, 19, 20, -1, 5, 17, 45, -1, 45, 38, 5, -1, 21, 18, 1, -1, 1, 0, 21, -1, 45, 17, 46, -1, 46, 47, 45, -1, 18, 21, 23, -1, 23, 19, 18, -1, 46, 17, 44, -1, 18, 20, 24, -1, 24, 13, 18, -1, 13, 24, 25, -1, 25, 12, 13, -1, 42, 48, 43, -1, 43, 14, 42, -1, 28, 29, 30, -1, 27, 28, 30, -1, 26, 27, 30, -1, 24, 30, 29, -1, 29, 25, 24, -1, 25, 29, 28, -1, 28, 15, 25, -1, 15, 28, 27, -1, 27, 16, 15, -1, 31, 32, 33, -1, 31, 33, 34, -1, 34, 35, 36, -1, 34, 36, 37, -1, 31, 34, 37, -1, 20, 26, 30, -1, 30, 24, 20, -1, 23, 36, 35, -1, 35, 19, 23, -1, 19, 35, 34, -1, 34, 20, 19, -1, 20, 34, 33, -1, 33, 26, 20, -1, 26, 33, 32, -1, 32, 27, 26, -1, 27, 32, 31, -1, 31, 16, 27, -1, 16, 31, 37, -1, 37, 22, 16, -1, 22, 37, 36, -1, 36, 23, 22, -1]);
-IndexedFaceSet1466.SetCoordIndex([10, 11, 6, -1, 6, 8, 10, -1, 0, 9, 5, -1, 5, 3, 0, -1, 11, 1, 4, -1, 4, 6, 11, -1, 2, 0, 3, -1, 3, 7, 2, -1, 1, 2, 7, -1, 7, 4, 1, -1, 9, 10, 8, -1, 8, 5, 9, -1, 5, 8, 7, -1, 7, 3, 5, -1, 6, 4, 7, -1, 7, 8, 6, -1, 17, 2, 1, -1, 1, 13, 17, -1, 14, 25, 26, -1, 26, 15, 14, -1, 0, 14, 15, -1, 15, 9, 0, -1, 13, 1, 11, -1, 11, 12, 13, -1, 2, 17, 14, -1, 14, 0, 2, -1, 12, 36, 34, -1, 9, 15, 16, -1, 16, 10, 9, -1, 16, 12, 11, -1, 11, 10, 16, -1, 16, 15, 37, -1, 37, 35, 16, -1, 12, 16, 35, -1, 35, 36, 12, -1, 37, 15, 26, -1, 12, 34, 23, -1, 23, 13, 12, -1, 13, 23, 24, -1, 24, 17, 13, -1, 17, 24, 25, -1, 25, 14, 17, -1, 21, 20, 19, -1, 22, 21, 19, -1, 18, 22, 19, -1, 23, 19, 20, -1, 20, 24, 23, -1, 24, 20, 21, -1, 21, 25, 24, -1, 25, 21, 22, -1, 22, 26, 25, -1, 27, 33, 32, -1, 27, 32, 31, -1, 31, 30, 29, -1, 31, 29, 28, -1, 27, 31, 28, -1, 34, 18, 19, -1, 19, 23, 34, -1, 35, 29, 30, -1, 30, 36, 35, -1, 36, 30, 31, -1, 31, 34, 36, -1, 34, 31, 32, -1, 32, 18, 34, -1, 18, 32, 33, -1, 33, 22, 18, -1, 22, 33, 27, -1, 27, 26, 22, -1, 26, 27, 28, -1, 28, 37, 26, -1, 37, 28, 29, -1, 29, 35, 37, -1]);
 end;
 
 procedure InitJinLOA4Part306;
 begin
+IndexedFaceSet1466.SetCoordIndex([10, 11, 6, -1, 6, 8, 10, -1, 0, 9, 5, -1, 5, 3, 0, -1, 11, 1, 4, -1, 4, 6, 11, -1, 2, 0, 3, -1, 3, 7, 2, -1, 1, 2, 7, -1, 7, 4, 1, -1, 9, 10, 8, -1, 8, 5, 9, -1, 5, 8, 7, -1, 7, 3, 5, -1, 6, 4, 7, -1, 7, 8, 6, -1, 17, 2, 1, -1, 1, 13, 17, -1, 14, 25, 26, -1, 26, 15, 14, -1, 0, 14, 15, -1, 15, 9, 0, -1, 13, 1, 11, -1, 11, 12, 13, -1, 2, 17, 14, -1, 14, 0, 2, -1, 12, 36, 34, -1, 9, 15, 16, -1, 16, 10, 9, -1, 16, 12, 11, -1, 11, 10, 16, -1, 16, 15, 37, -1, 37, 35, 16, -1, 12, 16, 35, -1, 35, 36, 12, -1, 37, 15, 26, -1, 12, 34, 23, -1, 23, 13, 12, -1, 13, 23, 24, -1, 24, 17, 13, -1, 17, 24, 25, -1, 25, 14, 17, -1, 21, 20, 19, -1, 22, 21, 19, -1, 18, 22, 19, -1, 23, 19, 20, -1, 20, 24, 23, -1, 24, 20, 21, -1, 21, 25, 24, -1, 25, 21, 22, -1, 22, 26, 25, -1, 27, 33, 32, -1, 27, 32, 31, -1, 31, 30, 29, -1, 31, 29, 28, -1, 27, 31, 28, -1, 34, 18, 19, -1, 19, 23, 34, -1, 35, 29, 30, -1, 30, 36, 35, -1, 36, 30, 31, -1, 31, 34, 36, -1, 34, 31, 32, -1, 32, 18, 34, -1, 18, 32, 33, -1, 33, 22, 18, -1, 22, 33, 27, -1, 27, 26, 22, -1, 26, 27, 28, -1, 28, 37, 26, -1, 37, 28, 29, -1, 29, 35, 37, -1]);
 TextureCoordinate1467 := TTextureCoordinateNode.Create;
 TextureCoordinate1467.SetPoint([Vector2(0.7578, 0.1276), Vector2(0.7543, 0.1247), Vector2(0.753, 0.131), Vector2(0.7531, 0.1316), Vector2(0.9854, 0.1598), Vector2(0.9725, 0.1615), Vector2(0.9734, 0.1584), Vector2(0.9844, 0.1569), Vector2(0.7413, 0.123), Vector2(0.7403, 0.1293), Vector2(0.7378, 0.1249), Vector2(0.7401, 0.1299), Vector2(0.7405, 0.104), Vector2(0.7443, 0.1047), Vector2(0.9859, 0.1809), Vector2(0.7455, 0.0995), Vector2(0.766, 0.1015), Vector2(0.9713, 0.1822), Vector2(0.7589, 0.1059), Vector2(0.7648, 0.1066), Vector2(0.766, 0.1014), Vector2(0.7622, 0.1091), Vector2(0.7648, 0.1066), Vector2(0.7644, 0.1092), Vector2(0.7455, 0.0995), Vector2(0.7415, 0.0989), Vector2(0.7664, 0.0954), Vector2(0.7667, 0.0954), Vector2(0.7485, 0.0932), Vector2(0.7449, 0.0928), Vector2(0.7484, 0.0932), Vector2(0.7683, 0.1016), Vector2(0.7686, 0.0957), Vector2(0.7683, 0.0956), Vector2(0.7679, 0.1015), Vector2(0.7671, 0.1055), Vector2(0.7666, 0.1084), Vector2(0.7674, 0.1056), Vector2(0.9687, 0.1615), Vector2(0.9723, 0.1564), Vector2(0.9888, 0.1589), Vector2(0.9852, 0.1547), Vector2(0.9898, 0.1809), Vector2(0.9856, 0.1862), Vector2(0.9651, 0.1878), Vector2(0.9675, 0.1796), Vector2(0.9654, 0.1826), Vector2(0.9654, 0.1799), Vector2(0.9897, 0.1861)]);
 IndexedFaceSet1466.TexCoord := TextureCoordinate1467;
@@ -15375,11 +15379,11 @@ IndexedFaceSet1476.Coord := Coordinate1478;
 Shape1472.Geometry := IndexedFaceSet1476;
 Transform1471.FdChildren.Add(Shape1472);
 HAnimSegment1470.FdChildren.Add(Transform1471);
-HAnimJoint1469.FdChildren.Add(HAnimSegment1470);
 end;
 
 procedure InitJinLOA4Part307;
 begin
+HAnimJoint1469.FdChildren.Add(HAnimSegment1470);
 HAnimJoint1479 := THAnimJointNode.Create;
 HAnimJoint1479.X3DName := 'hanim_r_carpal_distal_interphalangeal_5';
 HAnimJoint1479.FdName.Value := 'r_carpal_distal_interphalangeal_5';
@@ -15419,11 +15423,11 @@ HAnimJoint1229.FdChildren.Add(HAnimJoint1239);
 HAnimJoint1219.FdChildren.Add(HAnimJoint1229);
 HAnimJoint1209.FdChildren.Add(HAnimJoint1219);
 HAnimJoint769.FdChildren.Add(HAnimJoint1209);
-HAnimJoint759.FdChildren.Add(HAnimJoint769);
 end;
 
 procedure InitJinLOA4Part308;
 begin
+HAnimJoint759.FdChildren.Add(HAnimJoint769);
 HAnimJoint749.FdChildren.Add(HAnimJoint759);
 HAnimJoint739.FdChildren.Add(HAnimJoint749);
 HAnimJoint729.FdChildren.Add(HAnimJoint739);
@@ -15442,3503 +15446,3345 @@ HAnimJoint609.FdChildren.Add(HAnimJoint619);
 HAnimJoint39.FdChildren.Add(HAnimJoint609);
 HAnimJoint29.FdChildren.Add(HAnimJoint39);
 HAnimHumanoid21.FdSkeleton.Add(HAnimJoint29);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint29);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint39);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint609);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint619);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint629);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint639);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint649);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint659);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint669);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint679);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint689);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint699);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint709);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint719);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint729);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint739);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint749);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint759);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint769);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint779);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint789);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint799);
+Group17.FdChildren.Add(HAnimHumanoid21);
+Group1489 := TGroupNode.Create;
+Group1489.X3DName := 'StopAnimation';
+TimeSensor1490 := TTimeSensorNode.Create;
+TimeSensor1490.X3DName := 'StopTimer';
+TimeSensor1490.CycleInterval := 5.73;
+TimeSensor1490.Loop := True;
+Group1489.FdChildren.Add(TimeSensor1490);
+PositionInterpolator1491 := TPositionInterpolatorNode.Create;
+PositionInterpolator1491.X3DName := 'Stop_humanoid_root_TranslationInterpolator';
+PositionInterpolator1491.SetKey([0, 0.5, 1]);
+PositionInterpolator1491.SetKeyValue([Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]);
+Group1489.FdChildren.Add(PositionInterpolator1491);
+OrientationInterpolator1492 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1492.X3DName := 'Stop_humanoid_root_RotationInterpolator';
+OrientationInterpolator1492.SetKey([0, 0.5, 1]);
+OrientationInterpolator1492.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1492);
+OrientationInterpolator1493 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1493.X3DName := 'Stop_sacroiliac_RotationInterpolator';
+OrientationInterpolator1493.SetKey([0, 0.5, 1]);
 end;
 
 procedure InitJinLOA4Part309;
 begin
-HAnimHumanoid21.FdJoints.Add(HAnimJoint809);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint819);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint829);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint839);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint849);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint919);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint939);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1219);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint229);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint509);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1059);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1339);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1109);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1389);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1159);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1439);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1199);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1479);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1009);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1289);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1049);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1329);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1099);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1379);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1149);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1429);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1189);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1469);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint989);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1269);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1029);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1309);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1079);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1359);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1129);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1409);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1169);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1449);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint89);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint369);
+OrientationInterpolator1493.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1493);
+OrientationInterpolator1494 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1494.X3DName := 'Stop_l_hip_RotationInterpolator';
+OrientationInterpolator1494.SetKey([0, 0.5, 1]);
+OrientationInterpolator1494.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1494);
+OrientationInterpolator1495 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1495.X3DName := 'Stop_l_knee_RotationInterpolator';
+OrientationInterpolator1495.SetKey([0, 0.5, 1]);
+OrientationInterpolator1495.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1495);
+OrientationInterpolator1496 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1496.X3DName := 'Stop_l_talocrural_RotationInterpolator';
+OrientationInterpolator1496.SetKey([0, 0.5, 1]);
+OrientationInterpolator1496.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1496);
+OrientationInterpolator1497 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1497.X3DName := 'Stop_l_subtalar_RotationInterpolator';
+OrientationInterpolator1497.SetKey([0, 0.5, 1]);
+OrientationInterpolator1497.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1497);
+OrientationInterpolator1498 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1498.X3DName := 'Stop_l_metatarsal_RotationInterpolator';
+OrientationInterpolator1498.SetKey([0, 0.5, 1]);
+OrientationInterpolator1498.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1498);
+OrientationInterpolator1499 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1499.X3DName := 'Stop_r_hip_RotationInterpolator';
+OrientationInterpolator1499.SetKey([0, 0.5, 1]);
+OrientationInterpolator1499.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1499);
+OrientationInterpolator1500 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1500.X3DName := 'Stop_r_knee_RotationInterpolator';
+OrientationInterpolator1500.SetKey([0, 0.5, 1]);
+OrientationInterpolator1500.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1500);
+OrientationInterpolator1501 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1501.X3DName := 'Stop_r_talocrural_RotationInterpolator';
+OrientationInterpolator1501.SetKey([0, 0.5, 1]);
 end;
 
 procedure InitJinLOA4Part310;
 begin
-HAnimHumanoid21.FdJoints.Add(HAnimJoint129);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint409);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint179);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint459);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint959);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1239);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint879);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint889);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint899);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint909);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint859);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint869);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint49);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint329);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint59);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint339);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint999);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1279);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1039);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1319);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1089);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1369);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1139);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1419);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1179);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1459);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint109);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint389);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint149);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint429);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint199);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint479);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint259);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint539);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint299);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint579);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint979);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1259);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1019);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1299);
+OrientationInterpolator1501.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1501);
+OrientationInterpolator1502 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1502.X3DName := 'Stop_r_subtalar_RotationInterpolator';
+OrientationInterpolator1502.SetKey([0, 0.5, 1]);
+OrientationInterpolator1502.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1502);
+OrientationInterpolator1503 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1503.X3DName := 'Stop_r_metatarsal_RotationInterpolator';
+OrientationInterpolator1503.SetKey([0, 0.5, 1]);
+OrientationInterpolator1503.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1503);
+OrientationInterpolator1504 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1504.X3DName := 'Stop_vl5_RotationInterpolator';
+OrientationInterpolator1504.SetKey([0, 0.5, 1]);
+OrientationInterpolator1504.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1504);
+OrientationInterpolator1505 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1505.X3DName := 'Stop_vl4_RotationInterpolator';
+OrientationInterpolator1505.SetKey([0, 0.5, 1]);
+OrientationInterpolator1505.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1505);
+OrientationInterpolator1506 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1506.X3DName := 'Stop_vl3_RotationInterpolator';
+OrientationInterpolator1506.SetKey([0, 0.5, 1]);
+OrientationInterpolator1506.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1506);
+OrientationInterpolator1507 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1507.X3DName := 'Stop_vl2_RotationInterpolator';
+OrientationInterpolator1507.SetKey([0, 0.5, 1]);
+OrientationInterpolator1507.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1507);
+OrientationInterpolator1508 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1508.X3DName := 'Stop_vl1_RotationInterpolator';
+OrientationInterpolator1508.SetKey([0, 0.5, 1]);
+OrientationInterpolator1508.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1508);
+OrientationInterpolator1509 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1509.X3DName := 'Stop_vt12_RotationInterpolator';
+OrientationInterpolator1509.SetKey([0, 0.5, 1]);
 end;
 
 procedure InitJinLOA4Part311;
 begin
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1069);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1349);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1119);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1399);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint969);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1249);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint949);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1229);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint929);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint1209);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint79);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint359);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint69);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint349);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint119);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint399);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint169);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint449);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint219);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint499);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint279);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint559);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint319);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint599);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint159);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint439);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint209);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint489);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint269);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint549);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint309);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint589);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint99);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint379);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint139);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint419);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint189);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint469);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint249);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint529);
+OrientationInterpolator1509.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1509);
+OrientationInterpolator1510 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1510.X3DName := 'Stop_vt11_RotationInterpolator';
+OrientationInterpolator1510.SetKey([0, 0.5, 1]);
+OrientationInterpolator1510.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1510);
+OrientationInterpolator1511 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1511.X3DName := 'Stop_vt10_RotationInterpolator';
+OrientationInterpolator1511.SetKey([0, 0.5, 1]);
+OrientationInterpolator1511.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1511);
+OrientationInterpolator1512 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1512.X3DName := 'Stop_vt9_RotationInterpolator';
+OrientationInterpolator1512.SetKey([0, 0.5, 1]);
+OrientationInterpolator1512.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1512);
+OrientationInterpolator1513 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1513.X3DName := 'Stop_vt8_RotationInterpolator';
+OrientationInterpolator1513.SetKey([0, 0.5, 1]);
+OrientationInterpolator1513.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1513);
+OrientationInterpolator1514 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1514.X3DName := 'Stop_vt7_RotationInterpolator';
+OrientationInterpolator1514.SetKey([0, 0.5, 1]);
+OrientationInterpolator1514.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1514);
+OrientationInterpolator1515 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1515.X3DName := 'Stop_vt6_RotationInterpolator';
+OrientationInterpolator1515.SetKey([0, 0.5, 1]);
+OrientationInterpolator1515.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1515);
+OrientationInterpolator1516 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1516.X3DName := 'Stop_vt5_RotationInterpolator';
+OrientationInterpolator1516.SetKey([0, 0.5, 1]);
+OrientationInterpolator1516.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1516);
+OrientationInterpolator1517 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1517.X3DName := 'Stop_vt4_RotationInterpolator';
+OrientationInterpolator1517.SetKey([0, 0.5, 1]);
 end;
 
 procedure InitJinLOA4Part312;
 begin
-HAnimHumanoid21.FdJoints.Add(HAnimJoint289);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint569);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint239);
-HAnimHumanoid21.FdJoints.Add(HAnimJoint519);
-Group17.FdChildren.Add(HAnimHumanoid21);
-Group1635 := TGroupNode.Create;
-Group1635.X3DName := 'StopAnimation';
-TimeSensor1636 := TTimeSensorNode.Create;
-TimeSensor1636.X3DName := 'StopTimer';
-TimeSensor1636.CycleInterval := 5.73;
-TimeSensor1636.Loop := True;
-Group1635.FdChildren.Add(TimeSensor1636);
-PositionInterpolator1637 := TPositionInterpolatorNode.Create;
-PositionInterpolator1637.X3DName := 'Stop_humanoid_root_TranslationInterpolator';
-PositionInterpolator1637.SetKey([0, 0.5, 1]);
-PositionInterpolator1637.SetKeyValue([Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]);
-Group1635.FdChildren.Add(PositionInterpolator1637);
-OrientationInterpolator1638 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1638.X3DName := 'Stop_humanoid_root_RotationInterpolator';
-OrientationInterpolator1638.SetKey([0, 0.5, 1]);
-OrientationInterpolator1638.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1638);
-OrientationInterpolator1639 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1639.X3DName := 'Stop_sacroiliac_RotationInterpolator';
-OrientationInterpolator1639.SetKey([0, 0.5, 1]);
-OrientationInterpolator1639.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1639);
-OrientationInterpolator1640 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1640.X3DName := 'Stop_l_hip_RotationInterpolator';
-OrientationInterpolator1640.SetKey([0, 0.5, 1]);
-OrientationInterpolator1640.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1640);
-OrientationInterpolator1641 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1641.X3DName := 'Stop_l_knee_RotationInterpolator';
-OrientationInterpolator1641.SetKey([0, 0.5, 1]);
-OrientationInterpolator1641.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1641);
-OrientationInterpolator1642 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1642.X3DName := 'Stop_l_talocrural_RotationInterpolator';
-OrientationInterpolator1642.SetKey([0, 0.5, 1]);
+OrientationInterpolator1517.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1517);
+OrientationInterpolator1518 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1518.X3DName := 'Stop_vt3_RotationInterpolator';
+OrientationInterpolator1518.SetKey([0, 0.5, 1]);
+OrientationInterpolator1518.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1518);
+OrientationInterpolator1519 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1519.X3DName := 'Stop_vt2_RotationInterpolator';
+OrientationInterpolator1519.SetKey([0, 0.5, 1]);
+OrientationInterpolator1519.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1519);
+OrientationInterpolator1520 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1520.X3DName := 'Stop_vt1_RotationInterpolator';
+OrientationInterpolator1520.SetKey([0, 0.5, 1]);
+OrientationInterpolator1520.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1520);
+OrientationInterpolator1521 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1521.X3DName := 'Stop_vc7_RotationInterpolator';
+OrientationInterpolator1521.SetKey([0, 0.5, 1]);
+OrientationInterpolator1521.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1521);
+OrientationInterpolator1522 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1522.X3DName := 'Stop_vc6_RotationInterpolator';
+OrientationInterpolator1522.SetKey([0, 0.5, 1]);
+OrientationInterpolator1522.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1522);
+OrientationInterpolator1523 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1523.X3DName := 'Stop_vc5_RotationInterpolator';
+OrientationInterpolator1523.SetKey([0, 0.5, 1]);
+OrientationInterpolator1523.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1523);
+OrientationInterpolator1524 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1524.X3DName := 'Stop_vc4_RotationInterpolator';
+OrientationInterpolator1524.SetKey([0, 0.5, 1]);
+OrientationInterpolator1524.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1524);
+OrientationInterpolator1525 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1525.X3DName := 'Stop_vc3_RotationInterpolator';
+OrientationInterpolator1525.SetKey([0, 0.5, 1]);
 end;
 
 procedure InitJinLOA4Part313;
 begin
-OrientationInterpolator1642.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1642);
-OrientationInterpolator1643 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1643.X3DName := 'Stop_l_subtalar_RotationInterpolator';
-OrientationInterpolator1643.SetKey([0, 0.5, 1]);
-OrientationInterpolator1643.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1643);
-OrientationInterpolator1644 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1644.X3DName := 'Stop_l_metatarsal_RotationInterpolator';
-OrientationInterpolator1644.SetKey([0, 0.5, 1]);
-OrientationInterpolator1644.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1644);
-OrientationInterpolator1645 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1645.X3DName := 'Stop_r_hip_RotationInterpolator';
-OrientationInterpolator1645.SetKey([0, 0.5, 1]);
-OrientationInterpolator1645.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1645);
-OrientationInterpolator1646 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1646.X3DName := 'Stop_r_knee_RotationInterpolator';
-OrientationInterpolator1646.SetKey([0, 0.5, 1]);
-OrientationInterpolator1646.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1646);
-OrientationInterpolator1647 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1647.X3DName := 'Stop_r_talocrural_RotationInterpolator';
-OrientationInterpolator1647.SetKey([0, 0.5, 1]);
-OrientationInterpolator1647.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1647);
-OrientationInterpolator1648 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1648.X3DName := 'Stop_r_subtalar_RotationInterpolator';
-OrientationInterpolator1648.SetKey([0, 0.5, 1]);
-OrientationInterpolator1648.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1648);
-OrientationInterpolator1649 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1649.X3DName := 'Stop_r_metatarsal_RotationInterpolator';
-OrientationInterpolator1649.SetKey([0, 0.5, 1]);
-OrientationInterpolator1649.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1649);
-OrientationInterpolator1650 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1650.X3DName := 'Stop_vl5_RotationInterpolator';
-OrientationInterpolator1650.SetKey([0, 0.5, 1]);
+OrientationInterpolator1525.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1525);
+OrientationInterpolator1526 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1526.X3DName := 'Stop_vc2_RotationInterpolator';
+OrientationInterpolator1526.SetKey([0, 0.5, 1]);
+OrientationInterpolator1526.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1526);
+OrientationInterpolator1527 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1527.X3DName := 'Stop_vc1_RotationInterpolator';
+OrientationInterpolator1527.SetKey([0, 0.5, 1]);
+OrientationInterpolator1527.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1527);
+OrientationInterpolator1528 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1528.X3DName := 'Stop_skullbase_RotationInterpolator';
+OrientationInterpolator1528.SetKey([0, 0.5, 1]);
+OrientationInterpolator1528.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1528);
+OrientationInterpolator1529 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1529.X3DName := 'Stop_l_eyeball_joint_RotationInterpolator';
+OrientationInterpolator1529.SetKey([0, 0.5, 1]);
+OrientationInterpolator1529.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1529);
+OrientationInterpolator1530 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1530.X3DName := 'Stop_r_eyeball_joint_RotationInterpolator';
+OrientationInterpolator1530.SetKey([0, 0.5, 1]);
+OrientationInterpolator1530.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1530);
+OrientationInterpolator1531 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1531.X3DName := 'Stop_l_sternoclavicular_RotationInterpolator';
+OrientationInterpolator1531.SetKey([0, 0.5, 1]);
+OrientationInterpolator1531.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1531);
+OrientationInterpolator1532 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1532.X3DName := 'Stop_l_acromioclavicular_RotationInterpolator';
+OrientationInterpolator1532.SetKey([0, 0.5, 1]);
+OrientationInterpolator1532.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1532);
+OrientationInterpolator1533 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1533.X3DName := 'Stop_l_shoulder_RotationInterpolator';
+OrientationInterpolator1533.SetKey([0, 0.5, 1]);
 end;
 
 procedure InitJinLOA4Part314;
 begin
-OrientationInterpolator1650.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1650);
-OrientationInterpolator1651 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1651.X3DName := 'Stop_vl4_RotationInterpolator';
-OrientationInterpolator1651.SetKey([0, 0.5, 1]);
-OrientationInterpolator1651.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1651);
-OrientationInterpolator1652 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1652.X3DName := 'Stop_vl3_RotationInterpolator';
-OrientationInterpolator1652.SetKey([0, 0.5, 1]);
-OrientationInterpolator1652.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1652);
-OrientationInterpolator1653 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1653.X3DName := 'Stop_vl2_RotationInterpolator';
-OrientationInterpolator1653.SetKey([0, 0.5, 1]);
-OrientationInterpolator1653.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1653);
-OrientationInterpolator1654 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1654.X3DName := 'Stop_vl1_RotationInterpolator';
-OrientationInterpolator1654.SetKey([0, 0.5, 1]);
-OrientationInterpolator1654.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1654);
-OrientationInterpolator1655 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1655.X3DName := 'Stop_vt12_RotationInterpolator';
-OrientationInterpolator1655.SetKey([0, 0.5, 1]);
-OrientationInterpolator1655.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1655);
-OrientationInterpolator1656 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1656.X3DName := 'Stop_vt11_RotationInterpolator';
-OrientationInterpolator1656.SetKey([0, 0.5, 1]);
-OrientationInterpolator1656.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1656);
-OrientationInterpolator1657 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1657.X3DName := 'Stop_vt10_RotationInterpolator';
-OrientationInterpolator1657.SetKey([0, 0.5, 1]);
-OrientationInterpolator1657.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1657);
-OrientationInterpolator1658 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1658.X3DName := 'Stop_vt9_RotationInterpolator';
-OrientationInterpolator1658.SetKey([0, 0.5, 1]);
+OrientationInterpolator1533.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1533);
+OrientationInterpolator1534 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1534.X3DName := 'Stop_l_elbow_RotationInterpolator';
+OrientationInterpolator1534.SetKey([0, 0.5, 1]);
+OrientationInterpolator1534.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1534);
+OrientationInterpolator1535 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1535.X3DName := 'Stop_l_radiocarpal_RotationInterpolator';
+OrientationInterpolator1535.SetKey([0, 0.5, 1]);
+OrientationInterpolator1535.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1535);
+OrientationInterpolator1536 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1536.X3DName := 'Stop_l_thumb1_RotationInterpolator';
+OrientationInterpolator1536.SetKey([0, 0.5, 1]);
+OrientationInterpolator1536.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1536);
+OrientationInterpolator1537 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1537.X3DName := 'Stop_l_thumb2_RotationInterpolator';
+OrientationInterpolator1537.SetKey([0, 0.5, 1]);
+OrientationInterpolator1537.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1537);
+OrientationInterpolator1538 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1538.X3DName := 'Stop_l_thumb3_RotationInterpolator';
+OrientationInterpolator1538.SetKey([0, 0.5, 1]);
+OrientationInterpolator1538.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1538);
+OrientationInterpolator1539 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1539.X3DName := 'Stop_l_index0_RotationInterpolator';
+OrientationInterpolator1539.SetKey([0, 0.5, 1]);
+OrientationInterpolator1539.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1539);
+OrientationInterpolator1540 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1540.X3DName := 'Stop_l_index1_RotationInterpolator';
+OrientationInterpolator1540.SetKey([0, 0.5, 1]);
+OrientationInterpolator1540.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1540);
+OrientationInterpolator1541 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1541.X3DName := 'Stop_l_index2_RotationInterpolator';
+OrientationInterpolator1541.SetKey([0, 0.5, 1]);
 end;
 
 procedure InitJinLOA4Part315;
 begin
-OrientationInterpolator1658.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1658);
-OrientationInterpolator1659 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1659.X3DName := 'Stop_vt8_RotationInterpolator';
-OrientationInterpolator1659.SetKey([0, 0.5, 1]);
-OrientationInterpolator1659.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1659);
-OrientationInterpolator1660 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1660.X3DName := 'Stop_vt7_RotationInterpolator';
-OrientationInterpolator1660.SetKey([0, 0.5, 1]);
-OrientationInterpolator1660.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1660);
-OrientationInterpolator1661 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1661.X3DName := 'Stop_vt6_RotationInterpolator';
-OrientationInterpolator1661.SetKey([0, 0.5, 1]);
-OrientationInterpolator1661.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1661);
-OrientationInterpolator1662 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1662.X3DName := 'Stop_vt5_RotationInterpolator';
-OrientationInterpolator1662.SetKey([0, 0.5, 1]);
-OrientationInterpolator1662.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1662);
-OrientationInterpolator1663 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1663.X3DName := 'Stop_vt4_RotationInterpolator';
-OrientationInterpolator1663.SetKey([0, 0.5, 1]);
-OrientationInterpolator1663.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1663);
-OrientationInterpolator1664 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1664.X3DName := 'Stop_vt3_RotationInterpolator';
-OrientationInterpolator1664.SetKey([0, 0.5, 1]);
-OrientationInterpolator1664.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1664);
-OrientationInterpolator1665 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1665.X3DName := 'Stop_vt2_RotationInterpolator';
-OrientationInterpolator1665.SetKey([0, 0.5, 1]);
-OrientationInterpolator1665.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1665);
-OrientationInterpolator1666 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1666.X3DName := 'Stop_vt1_RotationInterpolator';
-OrientationInterpolator1666.SetKey([0, 0.5, 1]);
+OrientationInterpolator1541.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1541);
+OrientationInterpolator1542 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1542.X3DName := 'Stop_l_index3_RotationInterpolator';
+OrientationInterpolator1542.SetKey([0, 0.5, 1]);
+OrientationInterpolator1542.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1542);
+OrientationInterpolator1543 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1543.X3DName := 'Stop_l_middle0_RotationInterpolator';
+OrientationInterpolator1543.SetKey([0, 0.5, 1]);
+OrientationInterpolator1543.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1543);
+OrientationInterpolator1544 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1544.X3DName := 'Stop_l_middle1_RotationInterpolator';
+OrientationInterpolator1544.SetKey([0, 0.5, 1]);
+OrientationInterpolator1544.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1544);
+OrientationInterpolator1545 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1545.X3DName := 'Stop_l_middle2_RotationInterpolator';
+OrientationInterpolator1545.SetKey([0, 0.5, 1]);
+OrientationInterpolator1545.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1545);
+OrientationInterpolator1546 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1546.X3DName := 'Stop_l_middle3_RotationInterpolator';
+OrientationInterpolator1546.SetKey([0, 0.5, 1]);
+OrientationInterpolator1546.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1546);
+OrientationInterpolator1547 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1547.X3DName := 'Stop_l_ring0_RotationInterpolator';
+OrientationInterpolator1547.SetKey([0, 0.5, 1]);
+OrientationInterpolator1547.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1547);
+OrientationInterpolator1548 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1548.X3DName := 'Stop_l_ring1_RotationInterpolator';
+OrientationInterpolator1548.SetKey([0, 0.5, 1]);
+OrientationInterpolator1548.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1548);
+OrientationInterpolator1549 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1549.X3DName := 'Stop_l_ring2_RotationInterpolator';
+OrientationInterpolator1549.SetKey([0, 0.5, 1]);
 end;
 
 procedure InitJinLOA4Part316;
 begin
-OrientationInterpolator1666.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1666);
-OrientationInterpolator1667 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1667.X3DName := 'Stop_vc7_RotationInterpolator';
-OrientationInterpolator1667.SetKey([0, 0.5, 1]);
-OrientationInterpolator1667.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1667);
-OrientationInterpolator1668 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1668.X3DName := 'Stop_vc6_RotationInterpolator';
-OrientationInterpolator1668.SetKey([0, 0.5, 1]);
-OrientationInterpolator1668.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1668);
-OrientationInterpolator1669 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1669.X3DName := 'Stop_vc5_RotationInterpolator';
-OrientationInterpolator1669.SetKey([0, 0.5, 1]);
-OrientationInterpolator1669.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1669);
-OrientationInterpolator1670 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1670.X3DName := 'Stop_vc4_RotationInterpolator';
-OrientationInterpolator1670.SetKey([0, 0.5, 1]);
-OrientationInterpolator1670.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1670);
-OrientationInterpolator1671 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1671.X3DName := 'Stop_vc3_RotationInterpolator';
-OrientationInterpolator1671.SetKey([0, 0.5, 1]);
-OrientationInterpolator1671.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1671);
-OrientationInterpolator1672 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1672.X3DName := 'Stop_vc2_RotationInterpolator';
-OrientationInterpolator1672.SetKey([0, 0.5, 1]);
-OrientationInterpolator1672.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1672);
-OrientationInterpolator1673 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1673.X3DName := 'Stop_vc1_RotationInterpolator';
-OrientationInterpolator1673.SetKey([0, 0.5, 1]);
-OrientationInterpolator1673.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1673);
-OrientationInterpolator1674 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1674.X3DName := 'Stop_skullbase_RotationInterpolator';
-OrientationInterpolator1674.SetKey([0, 0.5, 1]);
+OrientationInterpolator1549.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1549);
+OrientationInterpolator1550 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1550.X3DName := 'Stop_l_ring3_RotationInterpolator';
+OrientationInterpolator1550.SetKey([0, 0.5, 1]);
+OrientationInterpolator1550.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1550);
+OrientationInterpolator1551 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1551.X3DName := 'Stop_l_pinky0_RotationInterpolator';
+OrientationInterpolator1551.SetKey([0, 0.5, 1]);
+OrientationInterpolator1551.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1551);
+OrientationInterpolator1552 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1552.X3DName := 'Stop_l_pinky1_RotationInterpolator';
+OrientationInterpolator1552.SetKey([0, 0.5, 1]);
+OrientationInterpolator1552.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1552);
+OrientationInterpolator1553 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1553.X3DName := 'Stop_l_pinky2_RotationInterpolator';
+OrientationInterpolator1553.SetKey([0, 0.5, 1]);
+OrientationInterpolator1553.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1553);
+OrientationInterpolator1554 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1554.X3DName := 'Stop_l_pinky3_RotationInterpolator';
+OrientationInterpolator1554.SetKey([0, 0.5, 1]);
+OrientationInterpolator1554.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1554);
+OrientationInterpolator1555 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1555.X3DName := 'Stop_r_sternoclavicular_RotationInterpolator';
+OrientationInterpolator1555.SetKey([0, 0.5, 1]);
+OrientationInterpolator1555.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1555);
+OrientationInterpolator1556 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1556.X3DName := 'Stop_r_acromioclavicular_RotationInterpolator';
+OrientationInterpolator1556.SetKey([0, 0.5, 1]);
+OrientationInterpolator1556.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1556);
+OrientationInterpolator1557 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1557.X3DName := 'Stop_r_shoulder_RotationInterpolator';
+OrientationInterpolator1557.SetKey([0, 0.5, 1]);
 end;
 
 procedure InitJinLOA4Part317;
 begin
-OrientationInterpolator1674.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1674);
-OrientationInterpolator1675 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1675.X3DName := 'Stop_l_eyeball_joint_RotationInterpolator';
-OrientationInterpolator1675.SetKey([0, 0.5, 1]);
-OrientationInterpolator1675.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1675);
-OrientationInterpolator1676 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1676.X3DName := 'Stop_r_eyeball_joint_RotationInterpolator';
-OrientationInterpolator1676.SetKey([0, 0.5, 1]);
-OrientationInterpolator1676.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1676);
-OrientationInterpolator1677 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1677.X3DName := 'Stop_l_sternoclavicular_RotationInterpolator';
-OrientationInterpolator1677.SetKey([0, 0.5, 1]);
-OrientationInterpolator1677.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1677);
-OrientationInterpolator1678 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1678.X3DName := 'Stop_l_acromioclavicular_RotationInterpolator';
-OrientationInterpolator1678.SetKey([0, 0.5, 1]);
-OrientationInterpolator1678.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1678);
-OrientationInterpolator1679 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1679.X3DName := 'Stop_l_shoulder_RotationInterpolator';
-OrientationInterpolator1679.SetKey([0, 0.5, 1]);
-OrientationInterpolator1679.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1679);
-OrientationInterpolator1680 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1680.X3DName := 'Stop_l_elbow_RotationInterpolator';
-OrientationInterpolator1680.SetKey([0, 0.5, 1]);
-OrientationInterpolator1680.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1680);
-OrientationInterpolator1681 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1681.X3DName := 'Stop_l_radiocarpal_RotationInterpolator';
-OrientationInterpolator1681.SetKey([0, 0.5, 1]);
-OrientationInterpolator1681.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1681);
-OrientationInterpolator1682 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1682.X3DName := 'Stop_l_thumb1_RotationInterpolator';
-OrientationInterpolator1682.SetKey([0, 0.5, 1]);
+OrientationInterpolator1557.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1557);
+OrientationInterpolator1558 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1558.X3DName := 'Stop_r_elbow_RotationInterpolator';
+OrientationInterpolator1558.SetKey([0, 0.5, 1]);
+OrientationInterpolator1558.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1558);
+OrientationInterpolator1559 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1559.X3DName := 'Stop_r_radiocarpal_RotationInterpolator';
+OrientationInterpolator1559.SetKey([0, 0.5, 1]);
+OrientationInterpolator1559.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1559);
+OrientationInterpolator1560 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1560.X3DName := 'Stop_r_thumb1_RotationInterpolator';
+OrientationInterpolator1560.SetKey([0, 0.5, 1]);
+OrientationInterpolator1560.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1560);
+OrientationInterpolator1561 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1561.X3DName := 'Stop_r_thumb2_RotationInterpolator';
+OrientationInterpolator1561.SetKey([0, 0.5, 1]);
+OrientationInterpolator1561.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1561);
+OrientationInterpolator1562 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1562.X3DName := 'Stop_r_thumb3_RotationInterpolator';
+OrientationInterpolator1562.SetKey([0, 0.5, 1]);
+OrientationInterpolator1562.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1562);
+OrientationInterpolator1563 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1563.X3DName := 'Stop_r_index0_RotationInterpolator';
+OrientationInterpolator1563.SetKey([0, 0.5, 1]);
+OrientationInterpolator1563.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1563);
+OrientationInterpolator1564 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1564.X3DName := 'Stop_r_index1_RotationInterpolator';
+OrientationInterpolator1564.SetKey([0, 0.5, 1]);
+OrientationInterpolator1564.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1564);
+OrientationInterpolator1565 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1565.X3DName := 'Stop_r_index2_RotationInterpolator';
+OrientationInterpolator1565.SetKey([0, 0.5, 1]);
 end;
 
 procedure InitJinLOA4Part318;
 begin
-OrientationInterpolator1682.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1682);
-OrientationInterpolator1683 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1683.X3DName := 'Stop_l_thumb2_RotationInterpolator';
-OrientationInterpolator1683.SetKey([0, 0.5, 1]);
-OrientationInterpolator1683.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1683);
-OrientationInterpolator1684 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1684.X3DName := 'Stop_l_thumb3_RotationInterpolator';
-OrientationInterpolator1684.SetKey([0, 0.5, 1]);
-OrientationInterpolator1684.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1684);
-OrientationInterpolator1685 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1685.X3DName := 'Stop_l_index0_RotationInterpolator';
-OrientationInterpolator1685.SetKey([0, 0.5, 1]);
-OrientationInterpolator1685.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1685);
-OrientationInterpolator1686 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1686.X3DName := 'Stop_l_index1_RotationInterpolator';
-OrientationInterpolator1686.SetKey([0, 0.5, 1]);
-OrientationInterpolator1686.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1686);
-OrientationInterpolator1687 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1687.X3DName := 'Stop_l_index2_RotationInterpolator';
-OrientationInterpolator1687.SetKey([0, 0.5, 1]);
-OrientationInterpolator1687.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1687);
-OrientationInterpolator1688 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1688.X3DName := 'Stop_l_index3_RotationInterpolator';
-OrientationInterpolator1688.SetKey([0, 0.5, 1]);
-OrientationInterpolator1688.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1688);
-OrientationInterpolator1689 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1689.X3DName := 'Stop_l_middle0_RotationInterpolator';
-OrientationInterpolator1689.SetKey([0, 0.5, 1]);
-OrientationInterpolator1689.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1689);
-OrientationInterpolator1690 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1690.X3DName := 'Stop_l_middle1_RotationInterpolator';
-OrientationInterpolator1690.SetKey([0, 0.5, 1]);
+OrientationInterpolator1565.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1565);
+OrientationInterpolator1566 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1566.X3DName := 'Stop_r_index3_RotationInterpolator';
+OrientationInterpolator1566.SetKey([0, 0.5, 1]);
+OrientationInterpolator1566.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1566);
+OrientationInterpolator1567 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1567.X3DName := 'Stop_r_middle0_RotationInterpolator';
+OrientationInterpolator1567.SetKey([0, 0.5, 1]);
+OrientationInterpolator1567.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1567);
+OrientationInterpolator1568 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1568.X3DName := 'Stop_r_middle1_RotationInterpolator';
+OrientationInterpolator1568.SetKey([0, 0.5, 1]);
+OrientationInterpolator1568.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1568);
+OrientationInterpolator1569 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1569.X3DName := 'Stop_r_middle2_RotationInterpolator';
+OrientationInterpolator1569.SetKey([0, 0.5, 1]);
+OrientationInterpolator1569.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1569);
+OrientationInterpolator1570 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1570.X3DName := 'Stop_r_middle3_RotationInterpolator';
+OrientationInterpolator1570.SetKey([0, 0.5, 1]);
+OrientationInterpolator1570.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1570);
+OrientationInterpolator1571 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1571.X3DName := 'Stop_r_ring0_RotationInterpolator';
+OrientationInterpolator1571.SetKey([0, 0.5, 1]);
+OrientationInterpolator1571.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1571);
+OrientationInterpolator1572 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1572.X3DName := 'Stop_r_ring1_RotationInterpolator';
+OrientationInterpolator1572.SetKey([0, 0.5, 1]);
+OrientationInterpolator1572.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1572);
+OrientationInterpolator1573 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1573.X3DName := 'Stop_r_ring2_RotationInterpolator';
+OrientationInterpolator1573.SetKey([0, 0.5, 1]);
 end;
 
 procedure InitJinLOA4Part319;
 begin
-OrientationInterpolator1690.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1690);
-OrientationInterpolator1691 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1691.X3DName := 'Stop_l_middle2_RotationInterpolator';
-OrientationInterpolator1691.SetKey([0, 0.5, 1]);
-OrientationInterpolator1691.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1691);
-OrientationInterpolator1692 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1692.X3DName := 'Stop_l_middle3_RotationInterpolator';
-OrientationInterpolator1692.SetKey([0, 0.5, 1]);
-OrientationInterpolator1692.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1692);
-OrientationInterpolator1693 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1693.X3DName := 'Stop_l_ring0_RotationInterpolator';
-OrientationInterpolator1693.SetKey([0, 0.5, 1]);
-OrientationInterpolator1693.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1693);
-OrientationInterpolator1694 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1694.X3DName := 'Stop_l_ring1_RotationInterpolator';
-OrientationInterpolator1694.SetKey([0, 0.5, 1]);
-OrientationInterpolator1694.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1694);
-OrientationInterpolator1695 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1695.X3DName := 'Stop_l_ring2_RotationInterpolator';
-OrientationInterpolator1695.SetKey([0, 0.5, 1]);
-OrientationInterpolator1695.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1695);
-OrientationInterpolator1696 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1696.X3DName := 'Stop_l_ring3_RotationInterpolator';
-OrientationInterpolator1696.SetKey([0, 0.5, 1]);
-OrientationInterpolator1696.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1696);
-OrientationInterpolator1697 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1697.X3DName := 'Stop_l_pinky0_RotationInterpolator';
-OrientationInterpolator1697.SetKey([0, 0.5, 1]);
-OrientationInterpolator1697.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1697);
-OrientationInterpolator1698 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1698.X3DName := 'Stop_l_pinky1_RotationInterpolator';
-OrientationInterpolator1698.SetKey([0, 0.5, 1]);
+OrientationInterpolator1573.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1573);
+OrientationInterpolator1574 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1574.X3DName := 'Stop_r_ring3_RotationInterpolator';
+OrientationInterpolator1574.SetKey([0, 0.5, 1]);
+OrientationInterpolator1574.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1574);
+OrientationInterpolator1575 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1575.X3DName := 'Stop_r_pinky0_RotationInterpolator';
+OrientationInterpolator1575.SetKey([0, 0.5, 1]);
+OrientationInterpolator1575.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1575);
+OrientationInterpolator1576 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1576.X3DName := 'Stop_r_pinky1_RotationInterpolator';
+OrientationInterpolator1576.SetKey([0, 0.5, 1]);
+OrientationInterpolator1576.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1576);
+OrientationInterpolator1577 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1577.X3DName := 'Stop_r_pinky2_RotationInterpolator';
+OrientationInterpolator1577.SetKey([0, 0.5, 1]);
+OrientationInterpolator1577.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1577);
+OrientationInterpolator1578 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1578.X3DName := 'Stop_r_pinky3_RotationInterpolator';
+OrientationInterpolator1578.SetKey([0, 0.5, 1]);
+OrientationInterpolator1578.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1489.FdChildren.Add(OrientationInterpolator1578);
+Group17.FdChildren.Add(Group1489);
+Group1579 := TGroupNode.Create;
+Group1579.X3DName := 'StandAnimation';
+TimeSensor1580 := TTimeSensorNode.Create;
+TimeSensor1580.X3DName := 'StandTimer';
+TimeSensor1580.CycleInterval := 5.73;
+TimeSensor1580.Loop := True;
+Group1579.FdChildren.Add(TimeSensor1580);
+OrientationInterpolator1581 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1581.X3DName := 'Stand_r_metatarsal_PitchInterpolator';
+OrientationInterpolator1581.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
+OrientationInterpolator1581.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(-1, 0, 0, 0.015), Vector4(1, 0, 0, 0.17), Vector4(-1, 0, 0, 0.025), Vector4(1, 0, 0, 0.01), Vector4(1, 0, 0, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1581);
 end;
 
 procedure InitJinLOA4Part320;
 begin
-OrientationInterpolator1698.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1698);
-OrientationInterpolator1699 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1699.X3DName := 'Stop_l_pinky2_RotationInterpolator';
-OrientationInterpolator1699.SetKey([0, 0.5, 1]);
-OrientationInterpolator1699.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1699);
-OrientationInterpolator1700 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1700.X3DName := 'Stop_l_pinky3_RotationInterpolator';
-OrientationInterpolator1700.SetKey([0, 0.5, 1]);
-OrientationInterpolator1700.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1700);
-OrientationInterpolator1701 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1701.X3DName := 'Stop_r_sternoclavicular_RotationInterpolator';
-OrientationInterpolator1701.SetKey([0, 0.5, 1]);
-OrientationInterpolator1701.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1701);
-OrientationInterpolator1702 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1702.X3DName := 'Stop_r_acromioclavicular_RotationInterpolator';
-OrientationInterpolator1702.SetKey([0, 0.5, 1]);
-OrientationInterpolator1702.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1702);
-OrientationInterpolator1703 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1703.X3DName := 'Stop_r_shoulder_RotationInterpolator';
-OrientationInterpolator1703.SetKey([0, 0.5, 1]);
-OrientationInterpolator1703.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1703);
-OrientationInterpolator1704 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1704.X3DName := 'Stop_r_elbow_RotationInterpolator';
-OrientationInterpolator1704.SetKey([0, 0.5, 1]);
-OrientationInterpolator1704.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1704);
-OrientationInterpolator1705 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1705.X3DName := 'Stop_r_radiocarpal_RotationInterpolator';
-OrientationInterpolator1705.SetKey([0, 0.5, 1]);
-OrientationInterpolator1705.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1705);
-OrientationInterpolator1706 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1706.X3DName := 'Stop_r_thumb1_RotationInterpolator';
-OrientationInterpolator1706.SetKey([0, 0.5, 1]);
+OrientationInterpolator1582 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1582.X3DName := 'Stand_r_talocrural_RotationInterpolator';
+OrientationInterpolator1582.SetKey([0, 0.5, 1]);
+OrientationInterpolator1582.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1582);
+OrientationInterpolator1583 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1583.X3DName := 'Stand_r_knee_RotationInterpolator';
+OrientationInterpolator1583.SetKey([0, 0.5, 1]);
+OrientationInterpolator1583.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1583);
+OrientationInterpolator1584 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1584.X3DName := 'Stand_r_hip_RotationInterpolator';
+OrientationInterpolator1584.SetKey([0, 0.5, 1]);
+OrientationInterpolator1584.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1584);
+OrientationInterpolator1585 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1585.X3DName := 'Stand_l_talocrural_RotationInterpolator';
+OrientationInterpolator1585.SetKey([0, 0.5, 1]);
+OrientationInterpolator1585.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1585);
+OrientationInterpolator1586 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1586.X3DName := 'Stand_l_knee_RotationInterpolator';
+OrientationInterpolator1586.SetKey([0, 0.5, 1]);
+OrientationInterpolator1586.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1586);
+OrientationInterpolator1587 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1587.X3DName := 'Stand_l_hip_RotationInterpolator';
+OrientationInterpolator1587.SetKey([0, 0.5, 1]);
+OrientationInterpolator1587.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1587);
+OrientationInterpolator1588 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1588.X3DName := 'Stand_r_radiocarpal_RotationInterpolator';
+OrientationInterpolator1588.SetKey([0, 0.5, 1]);
+OrientationInterpolator1588.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 0.25), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1588);
+OrientationInterpolator1589 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1589.X3DName := 'Stand_r_elbow_RotationInterpolator';
+OrientationInterpolator1589.SetKey([0, 0.5, 1]);
+OrientationInterpolator1589.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1589);
 end;
 
 procedure InitJinLOA4Part321;
 begin
-OrientationInterpolator1706.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1706);
-OrientationInterpolator1707 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1707.X3DName := 'Stop_r_thumb2_RotationInterpolator';
-OrientationInterpolator1707.SetKey([0, 0.5, 1]);
-OrientationInterpolator1707.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1707);
-OrientationInterpolator1708 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1708.X3DName := 'Stop_r_thumb3_RotationInterpolator';
-OrientationInterpolator1708.SetKey([0, 0.5, 1]);
-OrientationInterpolator1708.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1708);
-OrientationInterpolator1709 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1709.X3DName := 'Stop_r_index0_RotationInterpolator';
-OrientationInterpolator1709.SetKey([0, 0.5, 1]);
-OrientationInterpolator1709.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1709);
-OrientationInterpolator1710 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1710.X3DName := 'Stop_r_index1_RotationInterpolator';
-OrientationInterpolator1710.SetKey([0, 0.5, 1]);
-OrientationInterpolator1710.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1710);
-OrientationInterpolator1711 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1711.X3DName := 'Stop_r_index2_RotationInterpolator';
-OrientationInterpolator1711.SetKey([0, 0.5, 1]);
-OrientationInterpolator1711.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1711);
-OrientationInterpolator1712 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1712.X3DName := 'Stop_r_index3_RotationInterpolator';
-OrientationInterpolator1712.SetKey([0, 0.5, 1]);
-OrientationInterpolator1712.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1712);
-OrientationInterpolator1713 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1713.X3DName := 'Stop_r_middle0_RotationInterpolator';
-OrientationInterpolator1713.SetKey([0, 0.5, 1]);
-OrientationInterpolator1713.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1713);
-OrientationInterpolator1714 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1714.X3DName := 'Stop_r_middle1_RotationInterpolator';
-OrientationInterpolator1714.SetKey([0, 0.5, 1]);
+OrientationInterpolator1590 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1590.X3DName := 'Stand_r_shoulder_RotationInterpolator';
+OrientationInterpolator1590.SetKey([0, 0.5, 1]);
+OrientationInterpolator1590.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1590);
+OrientationInterpolator1591 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1591.X3DName := 'Stand_l_radiocarpal_RotationInterpolator';
+OrientationInterpolator1591.SetKey([0, 0.5, 1]);
+OrientationInterpolator1591.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1591);
+OrientationInterpolator1592 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1592.X3DName := 'Stand_l_elbow_RotationInterpolator';
+OrientationInterpolator1592.SetKey([0, 0.5, 1]);
+OrientationInterpolator1592.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1592);
+OrientationInterpolator1593 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1593.X3DName := 'Stand_l_shoulder_RotationInterpolator';
+OrientationInterpolator1593.SetKey([0, 0.5, 1]);
+OrientationInterpolator1593.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1593);
+OrientationInterpolator1594 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1594.X3DName := 'Stand_head_RotationInterpolator';
+OrientationInterpolator1594.SetKey([0, 0.5, 1]);
+OrientationInterpolator1594.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1594);
+OrientationInterpolator1595 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1595.X3DName := 'Stand_neck_RotationInterpolator';
+OrientationInterpolator1595.SetKey([0, 0.5, 1]);
+OrientationInterpolator1595.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.5), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1595);
+OrientationInterpolator1596 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1596.X3DName := 'Stand_l_eyeball_RotationInterpolator';
+OrientationInterpolator1596.SetKey([0, 0.4, 0.7, 1]);
+OrientationInterpolator1596.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.5), Vector4(1, 0, 0, 0.45), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1596);
+OrientationInterpolator1597 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1597.X3DName := 'Stand_r_eyeball_RotationInterpolator';
+OrientationInterpolator1597.SetKey([0, 0.4, 0.7, 1]);
+OrientationInterpolator1597.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.5), Vector4(1, 0, 0, 0.45), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1597);
 end;
 
 procedure InitJinLOA4Part322;
 begin
-OrientationInterpolator1714.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1714);
-OrientationInterpolator1715 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1715.X3DName := 'Stop_r_middle2_RotationInterpolator';
-OrientationInterpolator1715.SetKey([0, 0.5, 1]);
-OrientationInterpolator1715.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1715);
-OrientationInterpolator1716 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1716.X3DName := 'Stop_r_middle3_RotationInterpolator';
-OrientationInterpolator1716.SetKey([0, 0.5, 1]);
-OrientationInterpolator1716.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1716);
-OrientationInterpolator1717 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1717.X3DName := 'Stop_r_ring0_RotationInterpolator';
-OrientationInterpolator1717.SetKey([0, 0.5, 1]);
-OrientationInterpolator1717.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1717);
-OrientationInterpolator1718 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1718.X3DName := 'Stop_r_ring1_RotationInterpolator';
-OrientationInterpolator1718.SetKey([0, 0.5, 1]);
-OrientationInterpolator1718.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1718);
-OrientationInterpolator1719 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1719.X3DName := 'Stop_r_ring2_RotationInterpolator';
-OrientationInterpolator1719.SetKey([0, 0.5, 1]);
-OrientationInterpolator1719.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1719);
-OrientationInterpolator1720 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1720.X3DName := 'Stop_r_ring3_RotationInterpolator';
-OrientationInterpolator1720.SetKey([0, 0.5, 1]);
-OrientationInterpolator1720.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1720);
-OrientationInterpolator1721 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1721.X3DName := 'Stop_r_pinky0_RotationInterpolator';
-OrientationInterpolator1721.SetKey([0, 0.5, 1]);
-OrientationInterpolator1721.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1721);
-OrientationInterpolator1722 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1722.X3DName := 'Stop_r_pinky1_RotationInterpolator';
-OrientationInterpolator1722.SetKey([0, 0.5, 1]);
+OrientationInterpolator1598 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1598.X3DName := 'Stand_lower_body_RotationInterpolator';
+OrientationInterpolator1598.SetKey([0, 0.5, 1]);
+OrientationInterpolator1598.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1598);
+OrientationInterpolator1599 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1599.X3DName := 'Stand_upper_body_RotationInterpolator';
+OrientationInterpolator1599.SetKey([0, 0.5, 1]);
+OrientationInterpolator1599.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1599);
+OrientationInterpolator1600 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1600.X3DName := 'Stand_whole_body_RotationInterpolator';
+OrientationInterpolator1600.SetKey([0, 0.5, 1]);
+OrientationInterpolator1600.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1600);
+PositionInterpolator1601 := TPositionInterpolatorNode.Create;
+PositionInterpolator1601.X3DName := 'Stand_whole_body_TranslationInterpolator';
+PositionInterpolator1601.SetKey([0, 0.5, 1]);
+PositionInterpolator1601.SetKeyValue([Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]);
+Group1579.FdChildren.Add(PositionInterpolator1601);
+OrientationInterpolator1602 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1602.X3DName := 'Stand_l_sternoclavicular_RollInterpolator';
+OrientationInterpolator1602.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1602.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1602);
+OrientationInterpolator1603 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1603.X3DName := 'Stand_l_acromioclavicular_RollInterpolator';
+OrientationInterpolator1603.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1603.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1603);
+OrientationInterpolator1604 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1604.X3DName := 'Stand_r_sternoclavicular_RollInterpolator';
+OrientationInterpolator1604.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1604.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1604);
+OrientationInterpolator1605 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1605.X3DName := 'Stand_r_acromioclavicular_RollInterpolator';
+OrientationInterpolator1605.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1605.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1605);
 end;
 
 procedure InitJinLOA4Part323;
 begin
-OrientationInterpolator1722.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1722);
-OrientationInterpolator1723 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1723.X3DName := 'Stop_r_pinky2_RotationInterpolator';
-OrientationInterpolator1723.SetKey([0, 0.5, 1]);
-OrientationInterpolator1723.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1723);
-OrientationInterpolator1724 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1724.X3DName := 'Stop_r_pinky3_RotationInterpolator';
-OrientationInterpolator1724.SetKey([0, 0.5, 1]);
-OrientationInterpolator1724.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1635.FdChildren.Add(OrientationInterpolator1724);
-Group17.FdChildren.Add(Group1635);
-Group1725 := TGroupNode.Create;
-Group1725.X3DName := 'StandAnimation';
-TimeSensor1726 := TTimeSensorNode.Create;
-TimeSensor1726.X3DName := 'StandTimer';
-TimeSensor1726.CycleInterval := 5.73;
-TimeSensor1726.Loop := True;
-Group1725.FdChildren.Add(TimeSensor1726);
-OrientationInterpolator1727 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1727.X3DName := 'Stand_r_metatarsal_PitchInterpolator';
-OrientationInterpolator1727.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
-OrientationInterpolator1727.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(-1, 0, 0, 0.015), Vector4(1, 0, 0, 0.17), Vector4(-1, 0, 0, 0.025), Vector4(1, 0, 0, 0.01), Vector4(1, 0, 0, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1727);
-OrientationInterpolator1728 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1728.X3DName := 'Stand_r_talocrural_RotationInterpolator';
-OrientationInterpolator1728.SetKey([0, 0.5, 1]);
-OrientationInterpolator1728.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1728);
-OrientationInterpolator1729 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1729.X3DName := 'Stand_r_knee_RotationInterpolator';
-OrientationInterpolator1729.SetKey([0, 0.5, 1]);
-OrientationInterpolator1729.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1729);
-OrientationInterpolator1730 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1730.X3DName := 'Stand_r_hip_RotationInterpolator';
-OrientationInterpolator1730.SetKey([0, 0.5, 1]);
-OrientationInterpolator1730.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1730);
+OrientationInterpolator1606 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1606.X3DName := 'Stand_sacroiliac_YawInterpolator';
+OrientationInterpolator1606.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1606.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1606);
+OrientationInterpolator1607 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1607.X3DName := 'Stand_vl5_YawInterpolator';
+OrientationInterpolator1607.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1607.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1607);
+OrientationInterpolator1608 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1608.X3DName := 'Stand_vc6_YawInterpolator';
+OrientationInterpolator1608.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1608.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0), Vector4(-1, 0, 0, 0), Vector4(0, -1, 0, 0), Vector4(0, 1, 0, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1608);
+OrientationInterpolator1609 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1609.X3DName := 'Stand_l_thumb1_PitchInterpolator';
+OrientationInterpolator1609.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1609.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1609);
+OrientationInterpolator1610 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1610.X3DName := 'Stand_r_thumb1_PitchInterpolator';
+OrientationInterpolator1610.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1610.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 0.1), Vector4(1, 0, 0, 0.27), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1610);
+OrientationInterpolator1611 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1611.X3DName := 'Stand_r_index1_RollInterpolator';
+OrientationInterpolator1611.SetKey([0, 0.2, 0.4, 0.5, 0.8, 1]);
+OrientationInterpolator1611.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.1), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0.3), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1611);
+OrientationInterpolator1612 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1612.X3DName := 'Stand_r_index2_RollInterpolator';
+OrientationInterpolator1612.SetKey([0, 0.2, 0.4, 0.5, 0.8, 1]);
+OrientationInterpolator1612.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.4), Vector4(0, 0, 1, 0.32), Vector4(0, 0, 1, 0.25), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1612);
+OrientationInterpolator1613 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1613.X3DName := 'Stand_r_index3_RollInterpolator';
+OrientationInterpolator1613.SetKey([0, 0.2, 0.4, 0.5, 0.8, 1]);
+OrientationInterpolator1613.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0.3), Vector4(0, 0, 1, 0.35), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0)]);
+Group1579.FdChildren.Add(OrientationInterpolator1613);
 end;
 
 procedure InitJinLOA4Part324;
 begin
-OrientationInterpolator1731 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1731.X3DName := 'Stand_l_talocrural_RotationInterpolator';
-OrientationInterpolator1731.SetKey([0, 0.5, 1]);
-OrientationInterpolator1731.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1731);
-OrientationInterpolator1732 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1732.X3DName := 'Stand_l_knee_RotationInterpolator';
-OrientationInterpolator1732.SetKey([0, 0.5, 1]);
-OrientationInterpolator1732.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1732);
-OrientationInterpolator1733 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1733.X3DName := 'Stand_l_hip_RotationInterpolator';
-OrientationInterpolator1733.SetKey([0, 0.5, 1]);
-OrientationInterpolator1733.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1733);
-OrientationInterpolator1734 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1734.X3DName := 'Stand_r_radiocarpal_RotationInterpolator';
-OrientationInterpolator1734.SetKey([0, 0.5, 1]);
-OrientationInterpolator1734.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 0.25), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1734);
-OrientationInterpolator1735 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1735.X3DName := 'Stand_r_elbow_RotationInterpolator';
-OrientationInterpolator1735.SetKey([0, 0.5, 1]);
-OrientationInterpolator1735.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1735);
-OrientationInterpolator1736 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1736.X3DName := 'Stand_r_shoulder_RotationInterpolator';
-OrientationInterpolator1736.SetKey([0, 0.5, 1]);
-OrientationInterpolator1736.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1736);
-OrientationInterpolator1737 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1737.X3DName := 'Stand_l_radiocarpal_RotationInterpolator';
-OrientationInterpolator1737.SetKey([0, 0.5, 1]);
-OrientationInterpolator1737.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1737);
-OrientationInterpolator1738 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1738.X3DName := 'Stand_l_elbow_RotationInterpolator';
-OrientationInterpolator1738.SetKey([0, 0.5, 1]);
-OrientationInterpolator1738.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1738);
+Group17.FdChildren.Add(Group1579);
+Group1614 := TGroupNode.Create;
+Group1614.X3DName := 'PitchesAnimation';
+TimeSensor1615 := TTimeSensorNode.Create;
+TimeSensor1615.X3DName := 'PitchTimer';
+TimeSensor1615.CycleInterval := 5.73;
+TimeSensor1615.Loop := True;
+Group1614.FdChildren.Add(TimeSensor1615);
+OrientationInterpolator1616 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1616.X3DName := 'Pitch_r_metatarsal_PitchInterpolator';
+OrientationInterpolator1616.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
+OrientationInterpolator1616.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(-1, 0, 0, 0.5), Vector4(-1, 0, 0, 0.7), Vector4(1, 0, 0, 0.75), Vector4(-1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1616);
+OrientationInterpolator1617 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1617.X3DName := 'Pitches_r_talocrural_RotationInterpolator';
+OrientationInterpolator1617.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1617.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.5), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1617);
+OrientationInterpolator1618 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1618.X3DName := 'Pitches_r_knee_RotationInterpolator';
+OrientationInterpolator1618.SetKey([0, 0.5, 1]);
+OrientationInterpolator1618.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1618);
+OrientationInterpolator1619 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1619.X3DName := 'Pitches_r_hip_RotationInterpolator';
+OrientationInterpolator1619.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1619.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.5), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1619);
+OrientationInterpolator1620 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1620.X3DName := 'Pitches_l_talocrural_RotationInterpolator';
+OrientationInterpolator1620.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1620.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.5), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1620);
+OrientationInterpolator1621 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1621.X3DName := 'Pitches_l_knee_RotationInterpolator';
+OrientationInterpolator1621.SetKey([0, 0.5, 1]);
+OrientationInterpolator1621.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1621);
+OrientationInterpolator1622 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1622.X3DName := 'Pitches_l_hip_RotationInterpolator';
 end;
 
 procedure InitJinLOA4Part325;
 begin
-OrientationInterpolator1739 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1739.X3DName := 'Stand_l_shoulder_RotationInterpolator';
-OrientationInterpolator1739.SetKey([0, 0.5, 1]);
-OrientationInterpolator1739.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1739);
-OrientationInterpolator1740 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1740.X3DName := 'Stand_head_RotationInterpolator';
-OrientationInterpolator1740.SetKey([0, 0.5, 1]);
-OrientationInterpolator1740.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1740);
-OrientationInterpolator1741 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1741.X3DName := 'Stand_neck_RotationInterpolator';
-OrientationInterpolator1741.SetKey([0, 0.5, 1]);
-OrientationInterpolator1741.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.5), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1741);
-OrientationInterpolator1742 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1742.X3DName := 'Stand_l_eyeball_RotationInterpolator';
-OrientationInterpolator1742.SetKey([0, 0.4, 0.7, 1]);
-OrientationInterpolator1742.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.5), Vector4(1, 0, 0, 0.45), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1742);
-OrientationInterpolator1743 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1743.X3DName := 'Stand_r_eyeball_RotationInterpolator';
-OrientationInterpolator1743.SetKey([0, 0.4, 0.7, 1]);
-OrientationInterpolator1743.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.5), Vector4(1, 0, 0, 0.45), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1743);
-OrientationInterpolator1744 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1744.X3DName := 'Stand_lower_body_RotationInterpolator';
-OrientationInterpolator1744.SetKey([0, 0.5, 1]);
-OrientationInterpolator1744.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1744);
-OrientationInterpolator1745 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1745.X3DName := 'Stand_upper_body_RotationInterpolator';
-OrientationInterpolator1745.SetKey([0, 0.5, 1]);
-OrientationInterpolator1745.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1745);
-OrientationInterpolator1746 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1746.X3DName := 'Stand_whole_body_RotationInterpolator';
-OrientationInterpolator1746.SetKey([0, 0.5, 1]);
-OrientationInterpolator1746.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1746);
+OrientationInterpolator1622.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1622.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.5), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1622);
+OrientationInterpolator1623 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1623.X3DName := 'Pitches_r_radiocarpal_RotationInterpolator';
+OrientationInterpolator1623.SetKey([0, 0.5, 1]);
+OrientationInterpolator1623.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1623);
+OrientationInterpolator1624 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1624.X3DName := 'Pitches_r_elbow_RotationInterpolator';
+OrientationInterpolator1624.SetKey([0, 0.5, 1]);
+OrientationInterpolator1624.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1624);
+OrientationInterpolator1625 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1625.X3DName := 'Pitches_r_shoulder_RotationInterpolator';
+OrientationInterpolator1625.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1625.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.5), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1625);
+OrientationInterpolator1626 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1626.X3DName := 'Pitches_l_radiocarpal_RotationInterpolator';
+OrientationInterpolator1626.SetKey([0, 0.5, 1]);
+OrientationInterpolator1626.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1626);
+OrientationInterpolator1627 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1627.X3DName := 'Pitches_l_elbow_RotationInterpolator';
+OrientationInterpolator1627.SetKey([0, 0.5, 1]);
+OrientationInterpolator1627.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1627);
+OrientationInterpolator1628 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1628.X3DName := 'Pitches_l_shoulder_RotationInterpolator';
+OrientationInterpolator1628.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1628.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.5), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1628);
+OrientationInterpolator1629 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1629.X3DName := 'Pitches_head_RotationInterpolator';
+OrientationInterpolator1629.SetKey([0, 0.5, 1]);
+OrientationInterpolator1629.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1629);
+OrientationInterpolator1630 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1630.X3DName := 'Pitches_neck_RotationInterpolator';
 end;
 
 procedure InitJinLOA4Part326;
 begin
-PositionInterpolator1747 := TPositionInterpolatorNode.Create;
-PositionInterpolator1747.X3DName := 'Stand_whole_body_TranslationInterpolator';
-PositionInterpolator1747.SetKey([0, 0.5, 1]);
-PositionInterpolator1747.SetKeyValue([Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]);
-Group1725.FdChildren.Add(PositionInterpolator1747);
-OrientationInterpolator1748 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1748.X3DName := 'Stand_l_sternoclavicular_RollInterpolator';
-OrientationInterpolator1748.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1748.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1748);
-OrientationInterpolator1749 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1749.X3DName := 'Stand_l_acromioclavicular_RollInterpolator';
-OrientationInterpolator1749.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1749.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1749);
-OrientationInterpolator1750 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1750.X3DName := 'Stand_r_sternoclavicular_RollInterpolator';
-OrientationInterpolator1750.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1750.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1750);
-OrientationInterpolator1751 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1751.X3DName := 'Stand_r_acromioclavicular_RollInterpolator';
-OrientationInterpolator1751.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1751.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1751);
-OrientationInterpolator1752 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1752.X3DName := 'Stand_sacroiliac_YawInterpolator';
-OrientationInterpolator1752.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1752.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1752);
-OrientationInterpolator1753 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1753.X3DName := 'Stand_vl5_YawInterpolator';
-OrientationInterpolator1753.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
-OrientationInterpolator1753.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1753);
-OrientationInterpolator1754 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1754.X3DName := 'Stand_vc6_YawInterpolator';
-OrientationInterpolator1754.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
-OrientationInterpolator1754.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0), Vector4(-1, 0, 0, 0), Vector4(0, -1, 0, 0), Vector4(0, 1, 0, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1754);
+OrientationInterpolator1630.SetKey([0, 0.25, 0.55, 1]);
+OrientationInterpolator1630.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.55), Vector4(-1, 0, 0, 1.05), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1630);
+OrientationInterpolator1631 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1631.X3DName := 'Pitches_lower_body_RotationInterpolator';
+OrientationInterpolator1631.SetKey([0, 0.5, 1]);
+OrientationInterpolator1631.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1631);
+OrientationInterpolator1632 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1632.X3DName := 'Pitches_upper_body_RotationInterpolator';
+OrientationInterpolator1632.SetKey([0, 0.5, 1]);
+OrientationInterpolator1632.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1632);
+OrientationInterpolator1633 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1633.X3DName := 'Pitches_whole_body_RotationInterpolator';
+OrientationInterpolator1633.SetKey([0, 0.5, 1]);
+OrientationInterpolator1633.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1633);
+PositionInterpolator1634 := TPositionInterpolatorNode.Create;
+PositionInterpolator1634.X3DName := 'Pitches_whole_body_TranslationInterpolator';
+PositionInterpolator1634.SetKey([0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1]);
+PositionInterpolator1634.SetKeyValue([Vector3(0, 0, 0), Vector3(0, -0.15, 0), Vector3(0, -0.7, 0), Vector3(0, -0.15, 0), Vector3(0, 0, 0), Vector3(0, -0.15, 0), Vector3(0, -0.7, 0), Vector3(0, -0.15, 0), Vector3(0, 0, 0)]);
+Group1614.FdChildren.Add(PositionInterpolator1634);
+OrientationInterpolator1635 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1635.X3DName := 'Pitch_l_sternoclavicular_RollInterpolator';
+OrientationInterpolator1635.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1635.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1635);
+OrientationInterpolator1636 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1636.X3DName := 'Pitch_l_acromioclavicular_RollInterpolator';
+OrientationInterpolator1636.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1636.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1636);
+OrientationInterpolator1637 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1637.X3DName := 'Pitch_r_sternoclavicular_RollInterpolator';
+OrientationInterpolator1637.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1637.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1637);
+OrientationInterpolator1638 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1638.X3DName := 'Pitch_r_acromioclavicular_RollInterpolator';
 end;
 
 procedure InitJinLOA4Part327;
 begin
-OrientationInterpolator1755 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1755.X3DName := 'Stand_l_thumb1_PitchInterpolator';
-OrientationInterpolator1755.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1755.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1755);
-OrientationInterpolator1756 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1756.X3DName := 'Stand_r_thumb1_PitchInterpolator';
-OrientationInterpolator1756.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1756.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 0.1), Vector4(1, 0, 0, 0.27), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1756);
-OrientationInterpolator1757 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1757.X3DName := 'Stand_r_index1_RollInterpolator';
-OrientationInterpolator1757.SetKey([0, 0.2, 0.4, 0.5, 0.8, 1]);
-OrientationInterpolator1757.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.1), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0.3), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1757);
-OrientationInterpolator1758 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1758.X3DName := 'Stand_r_index2_RollInterpolator';
-OrientationInterpolator1758.SetKey([0, 0.2, 0.4, 0.5, 0.8, 1]);
-OrientationInterpolator1758.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.4), Vector4(0, 0, 1, 0.32), Vector4(0, 0, 1, 0.25), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1758);
-OrientationInterpolator1759 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1759.X3DName := 'Stand_r_index3_RollInterpolator';
-OrientationInterpolator1759.SetKey([0, 0.2, 0.4, 0.5, 0.8, 1]);
-OrientationInterpolator1759.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0.3), Vector4(0, 0, 1, 0.35), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0)]);
-Group1725.FdChildren.Add(OrientationInterpolator1759);
-Group17.FdChildren.Add(Group1725);
-Group1760 := TGroupNode.Create;
-Group1760.X3DName := 'PitchesAnimation';
-TimeSensor1761 := TTimeSensorNode.Create;
-TimeSensor1761.X3DName := 'PitchTimer';
-TimeSensor1761.CycleInterval := 5.73;
-TimeSensor1761.Loop := True;
-Group1760.FdChildren.Add(TimeSensor1761);
-OrientationInterpolator1762 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1762.X3DName := 'Pitch_r_metatarsal_PitchInterpolator';
-OrientationInterpolator1762.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
-OrientationInterpolator1762.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(-1, 0, 0, 0.5), Vector4(-1, 0, 0, 0.7), Vector4(1, 0, 0, 0.75), Vector4(-1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1762);
-OrientationInterpolator1763 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1763.X3DName := 'Pitches_r_talocrural_RotationInterpolator';
+OrientationInterpolator1638.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1638.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1638);
+OrientationInterpolator1639 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1639.X3DName := 'Pitch_sacroiliac_YawInterpolator';
+OrientationInterpolator1639.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1639.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1639);
+OrientationInterpolator1640 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1640.X3DName := 'Pitch_vl5_YawInterpolator';
+OrientationInterpolator1640.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1640.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1640);
+OrientationInterpolator1641 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1641.X3DName := 'Pitch_vc6_YawInterpolator';
+OrientationInterpolator1641.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1641.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1641);
+OrientationInterpolator1642 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1642.X3DName := 'Pitch_l_thumb1_PitchInterpolator';
+OrientationInterpolator1642.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1642.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.25), Vector4(1, 0, 0, 0.3), Vector4(1, 0, 0, 0.27), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1642);
+OrientationInterpolator1643 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1643.X3DName := 'Pitch_r_thumb1_PitchInterpolator';
+OrientationInterpolator1643.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1643.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.25), Vector4(1, 0, 0, 0.3), Vector4(1, 0, 0, 0.27), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
+Group1614.FdChildren.Add(OrientationInterpolator1643);
+Group17.FdChildren.Add(Group1614);
+Group1644 := TGroupNode.Create;
+Group1644.X3DName := 'YawsAnimation';
+TimeSensor1645 := TTimeSensorNode.Create;
+TimeSensor1645.X3DName := 'YawTimer';
+TimeSensor1645.CycleInterval := 5.73;
+TimeSensor1645.Loop := True;
+Group1644.FdChildren.Add(TimeSensor1645);
+OrientationInterpolator1646 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1646.X3DName := 'Yaw_r_metatarsal_PitchInterpolator';
+OrientationInterpolator1646.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
+OrientationInterpolator1646.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 end;
 
 procedure InitJinLOA4Part328;
 begin
-OrientationInterpolator1763.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1763.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.5), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1763);
-OrientationInterpolator1764 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1764.X3DName := 'Pitches_r_knee_RotationInterpolator';
-OrientationInterpolator1764.SetKey([0, 0.5, 1]);
-OrientationInterpolator1764.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1764);
-OrientationInterpolator1765 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1765.X3DName := 'Pitches_r_hip_RotationInterpolator';
-OrientationInterpolator1765.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1765.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.5), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1765);
-OrientationInterpolator1766 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1766.X3DName := 'Pitches_l_talocrural_RotationInterpolator';
-OrientationInterpolator1766.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1766.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.5), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1766);
-OrientationInterpolator1767 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1767.X3DName := 'Pitches_l_knee_RotationInterpolator';
-OrientationInterpolator1767.SetKey([0, 0.5, 1]);
-OrientationInterpolator1767.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1767);
-OrientationInterpolator1768 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1768.X3DName := 'Pitches_l_hip_RotationInterpolator';
-OrientationInterpolator1768.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1768.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.5), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1768);
-OrientationInterpolator1769 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1769.X3DName := 'Pitches_r_radiocarpal_RotationInterpolator';
-OrientationInterpolator1769.SetKey([0, 0.5, 1]);
-OrientationInterpolator1769.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1769);
-OrientationInterpolator1770 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1770.X3DName := 'Pitches_r_elbow_RotationInterpolator';
-OrientationInterpolator1770.SetKey([0, 0.5, 1]);
-OrientationInterpolator1770.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1770);
-OrientationInterpolator1771 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1771.X3DName := 'Pitches_r_shoulder_RotationInterpolator';
+Group1644.FdChildren.Add(OrientationInterpolator1646);
+OrientationInterpolator1647 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1647.X3DName := 'Yaws_r_talocrural_RotationInterpolator';
+OrientationInterpolator1647.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1647.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, -1, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 1.5), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1647);
+OrientationInterpolator1648 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1648.X3DName := 'Yaws_r_knee_RotationInterpolator';
+OrientationInterpolator1648.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1648.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(0, -1, 0, 1.5), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1648);
+OrientationInterpolator1649 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1649.X3DName := 'Yaws_r_hip_RotationInterpolator';
+OrientationInterpolator1649.SetKey([0, 0.5, 1]);
+OrientationInterpolator1649.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1649);
+OrientationInterpolator1650 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1650.X3DName := 'Yaws_l_talocrural_RotationInterpolator';
+OrientationInterpolator1650.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1650.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(0, -1, 0, 1.5), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1650);
+OrientationInterpolator1651 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1651.X3DName := 'Yaws_l_knee_RotationInterpolator';
+OrientationInterpolator1651.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1651.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, -1, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 1.5), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1651);
+OrientationInterpolator1652 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1652.X3DName := 'Yaws_l_hip_RotationInterpolator';
+OrientationInterpolator1652.SetKey([0, 0.5, 1]);
+OrientationInterpolator1652.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1652);
+OrientationInterpolator1653 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1653.X3DName := 'Yaws_r_radiocarpal_RotationInterpolator';
+OrientationInterpolator1653.SetKey([0, 0.5, 1]);
+OrientationInterpolator1653.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1653);
+OrientationInterpolator1654 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1654.X3DName := 'Yaws_r_elbow_RotationInterpolator';
+OrientationInterpolator1654.SetKey([0, 0.5, 1]);
+OrientationInterpolator1654.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 end;
 
 procedure InitJinLOA4Part329;
 begin
-OrientationInterpolator1771.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1771.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.5), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1771);
-OrientationInterpolator1772 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1772.X3DName := 'Pitches_l_radiocarpal_RotationInterpolator';
-OrientationInterpolator1772.SetKey([0, 0.5, 1]);
-OrientationInterpolator1772.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1772);
-OrientationInterpolator1773 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1773.X3DName := 'Pitches_l_elbow_RotationInterpolator';
-OrientationInterpolator1773.SetKey([0, 0.5, 1]);
-OrientationInterpolator1773.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1773);
-OrientationInterpolator1774 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1774.X3DName := 'Pitches_l_shoulder_RotationInterpolator';
-OrientationInterpolator1774.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1774.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.5), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1774);
-OrientationInterpolator1775 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1775.X3DName := 'Pitches_head_RotationInterpolator';
-OrientationInterpolator1775.SetKey([0, 0.5, 1]);
-OrientationInterpolator1775.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1775);
-OrientationInterpolator1776 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1776.X3DName := 'Pitches_neck_RotationInterpolator';
-OrientationInterpolator1776.SetKey([0, 0.25, 0.55, 1]);
-OrientationInterpolator1776.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.55), Vector4(-1, 0, 0, 1.05), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1776);
-OrientationInterpolator1777 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1777.X3DName := 'Pitches_lower_body_RotationInterpolator';
-OrientationInterpolator1777.SetKey([0, 0.5, 1]);
-OrientationInterpolator1777.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1777);
-OrientationInterpolator1778 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1778.X3DName := 'Pitches_upper_body_RotationInterpolator';
-OrientationInterpolator1778.SetKey([0, 0.5, 1]);
-OrientationInterpolator1778.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1778);
-OrientationInterpolator1779 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1779.X3DName := 'Pitches_whole_body_RotationInterpolator';
+Group1644.FdChildren.Add(OrientationInterpolator1654);
+OrientationInterpolator1655 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1655.X3DName := 'Yaws_r_shoulder_RotationInterpolator';
+OrientationInterpolator1655.SetKey([0, 0.5, 1]);
+OrientationInterpolator1655.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1655);
+OrientationInterpolator1656 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1656.X3DName := 'Yaws_l_radiocarpal_RotationInterpolator';
+OrientationInterpolator1656.SetKey([0, 0.5, 1]);
+OrientationInterpolator1656.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1656);
+OrientationInterpolator1657 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1657.X3DName := 'Yaws_l_elbow_RotationInterpolator';
+OrientationInterpolator1657.SetKey([0, 0.5, 1]);
+OrientationInterpolator1657.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1657);
+OrientationInterpolator1658 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1658.X3DName := 'Yaws_l_shoulder_RotationInterpolator';
+OrientationInterpolator1658.SetKey([0, 0.5, 1]);
+OrientationInterpolator1658.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1658);
+OrientationInterpolator1659 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1659.X3DName := 'Yaws_head_RotationInterpolator';
+OrientationInterpolator1659.SetKey([0, 0.5, 1]);
+OrientationInterpolator1659.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1659);
+OrientationInterpolator1660 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1660.X3DName := 'Yaws_neck_RotationInterpolator';
+OrientationInterpolator1660.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1660.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(0, -1, 0, 1.5), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1660);
+OrientationInterpolator1661 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1661.X3DName := 'Yaws_upper_body_RotationInterpolator';
+OrientationInterpolator1661.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1661.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, -1, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 1.5), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1661);
+OrientationInterpolator1662 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1662.X3DName := 'Yaws_lower_body_RotationInterpolator';
+OrientationInterpolator1662.SetKey([0, 0.5, 1]);
+OrientationInterpolator1662.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 end;
 
 procedure InitJinLOA4Part330;
 begin
-OrientationInterpolator1779.SetKey([0, 0.5, 1]);
-OrientationInterpolator1779.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1779);
-PositionInterpolator1780 := TPositionInterpolatorNode.Create;
-PositionInterpolator1780.X3DName := 'Pitches_whole_body_TranslationInterpolator';
-PositionInterpolator1780.SetKey([0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1]);
-PositionInterpolator1780.SetKeyValue([Vector3(0, 0, 0), Vector3(0, -0.15, 0), Vector3(0, -0.7, 0), Vector3(0, -0.15, 0), Vector3(0, 0, 0), Vector3(0, -0.15, 0), Vector3(0, -0.7, 0), Vector3(0, -0.15, 0), Vector3(0, 0, 0)]);
-Group1760.FdChildren.Add(PositionInterpolator1780);
-OrientationInterpolator1781 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1781.X3DName := 'Pitch_l_sternoclavicular_RollInterpolator';
-OrientationInterpolator1781.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1781.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1781);
-OrientationInterpolator1782 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1782.X3DName := 'Pitch_l_acromioclavicular_RollInterpolator';
-OrientationInterpolator1782.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1782.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1782);
-OrientationInterpolator1783 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1783.X3DName := 'Pitch_r_sternoclavicular_RollInterpolator';
-OrientationInterpolator1783.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1783.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1783);
-OrientationInterpolator1784 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1784.X3DName := 'Pitch_r_acromioclavicular_RollInterpolator';
-OrientationInterpolator1784.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1784.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1784);
-OrientationInterpolator1785 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1785.X3DName := 'Pitch_sacroiliac_YawInterpolator';
-OrientationInterpolator1785.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1785.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1785);
-OrientationInterpolator1786 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1786.X3DName := 'Pitch_vl5_YawInterpolator';
-OrientationInterpolator1786.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
-OrientationInterpolator1786.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1786);
-OrientationInterpolator1787 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1787.X3DName := 'Pitch_vc6_YawInterpolator';
+Group1644.FdChildren.Add(OrientationInterpolator1662);
+OrientationInterpolator1663 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1663.X3DName := 'Yaws_whole_body_RotationInterpolator';
+OrientationInterpolator1663.SetKey([0, 0.5, 1]);
+OrientationInterpolator1663.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1663);
+PositionInterpolator1664 := TPositionInterpolatorNode.Create;
+PositionInterpolator1664.X3DName := 'Yaws_whole_body_TranslationInterpolator';
+PositionInterpolator1664.SetKey([0, 0.5, 1]);
+PositionInterpolator1664.SetKeyValue([Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]);
+Group1644.FdChildren.Add(PositionInterpolator1664);
+OrientationInterpolator1665 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1665.X3DName := 'Yaw_l_sternoclavicular_RollInterpolator';
+OrientationInterpolator1665.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1665.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1665);
+OrientationInterpolator1666 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1666.X3DName := 'Yaw_l_acromioclavicular_RollInterpolator';
+OrientationInterpolator1666.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1666.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1666);
+OrientationInterpolator1667 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1667.X3DName := 'Yaw_r_sternoclavicular_RollInterpolator';
+OrientationInterpolator1667.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1667.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1667);
+OrientationInterpolator1668 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1668.X3DName := 'Yaw_r_acromioclavicular_RollInterpolator';
+OrientationInterpolator1668.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1668.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1668);
+OrientationInterpolator1669 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1669.X3DName := 'Yaw_sacroiliac_YawInterpolator';
+OrientationInterpolator1669.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1669.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, -1, 0, 0.1), Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0.24), Vector4(0, -1, 0, 0.4), Vector4(0, 1, 0, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1669);
+OrientationInterpolator1670 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1670.X3DName := 'Yaw_vl5_YawInterpolator';
+OrientationInterpolator1670.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1670.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 end;
 
 procedure InitJinLOA4Part331;
 begin
-OrientationInterpolator1787.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
-OrientationInterpolator1787.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1787);
-OrientationInterpolator1788 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1788.X3DName := 'Pitch_l_thumb1_PitchInterpolator';
-OrientationInterpolator1788.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1788.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.25), Vector4(1, 0, 0, 0.3), Vector4(1, 0, 0, 0.27), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1788);
-OrientationInterpolator1789 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1789.X3DName := 'Pitch_r_thumb1_PitchInterpolator';
-OrientationInterpolator1789.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1789.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.25), Vector4(1, 0, 0, 0.3), Vector4(1, 0, 0, 0.27), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
-Group1760.FdChildren.Add(OrientationInterpolator1789);
-Group17.FdChildren.Add(Group1760);
-Group1790 := TGroupNode.Create;
-Group1790.X3DName := 'YawsAnimation';
-TimeSensor1791 := TTimeSensorNode.Create;
-TimeSensor1791.X3DName := 'YawTimer';
-TimeSensor1791.CycleInterval := 5.73;
-TimeSensor1791.Loop := True;
-Group1790.FdChildren.Add(TimeSensor1791);
-OrientationInterpolator1792 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1792.X3DName := 'Yaw_r_metatarsal_PitchInterpolator';
-OrientationInterpolator1792.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
-OrientationInterpolator1792.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1792);
-OrientationInterpolator1793 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1793.X3DName := 'Yaws_r_talocrural_RotationInterpolator';
-OrientationInterpolator1793.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1793.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, -1, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 1.5), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1793);
-OrientationInterpolator1794 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1794.X3DName := 'Yaws_r_knee_RotationInterpolator';
-OrientationInterpolator1794.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1794.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(0, -1, 0, 1.5), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1794);
-OrientationInterpolator1795 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1795.X3DName := 'Yaws_r_hip_RotationInterpolator';
-OrientationInterpolator1795.SetKey([0, 0.5, 1]);
-OrientationInterpolator1795.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1670);
+OrientationInterpolator1671 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1671.X3DName := 'Yaw_vc6_YawInterpolator';
+OrientationInterpolator1671.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1671.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1671);
+OrientationInterpolator1672 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1672.X3DName := 'Yaw_l_thumb1_PitchInterpolator';
+OrientationInterpolator1672.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1672.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1672);
+OrientationInterpolator1673 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1673.X3DName := 'Yaw_r_thumb1_PitchInterpolator';
+OrientationInterpolator1673.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1673.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1644.FdChildren.Add(OrientationInterpolator1673);
+Group17.FdChildren.Add(Group1644);
+Group1674 := TGroupNode.Create;
+Group1674.X3DName := 'RollsAnimation';
+TimeSensor1675 := TTimeSensorNode.Create;
+TimeSensor1675.X3DName := 'RollTimer';
+TimeSensor1675.CycleInterval := 5.73;
+TimeSensor1675.Loop := True;
+Group1674.FdChildren.Add(TimeSensor1675);
+OrientationInterpolator1676 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1676.X3DName := 'Roll_r_metatarsal_PitchInterpolator';
+OrientationInterpolator1676.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
+OrientationInterpolator1676.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1676);
+OrientationInterpolator1677 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1677.X3DName := 'Rolls_r_talocrural_RotationInterpolator';
+OrientationInterpolator1677.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1677.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1677);
+OrientationInterpolator1678 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1678.X3DName := 'Rolls_r_knee_RotationInterpolator';
+OrientationInterpolator1678.SetKey([0, 0.5, 1]);
+OrientationInterpolator1678.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1678);
+OrientationInterpolator1679 := TOrientationInterpolatorNode.Create;
 end;
 
 procedure InitJinLOA4Part332;
 begin
-Group1790.FdChildren.Add(OrientationInterpolator1795);
-OrientationInterpolator1796 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1796.X3DName := 'Yaws_l_talocrural_RotationInterpolator';
-OrientationInterpolator1796.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1796.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(0, -1, 0, 1.5), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1796);
-OrientationInterpolator1797 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1797.X3DName := 'Yaws_l_knee_RotationInterpolator';
-OrientationInterpolator1797.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1797.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, -1, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 1.5), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1797);
-OrientationInterpolator1798 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1798.X3DName := 'Yaws_l_hip_RotationInterpolator';
-OrientationInterpolator1798.SetKey([0, 0.5, 1]);
-OrientationInterpolator1798.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1798);
-OrientationInterpolator1799 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1799.X3DName := 'Yaws_r_radiocarpal_RotationInterpolator';
-OrientationInterpolator1799.SetKey([0, 0.5, 1]);
-OrientationInterpolator1799.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1799);
-OrientationInterpolator1800 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1800.X3DName := 'Yaws_r_elbow_RotationInterpolator';
-OrientationInterpolator1800.SetKey([0, 0.5, 1]);
-OrientationInterpolator1800.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1800);
-OrientationInterpolator1801 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1801.X3DName := 'Yaws_r_shoulder_RotationInterpolator';
-OrientationInterpolator1801.SetKey([0, 0.5, 1]);
-OrientationInterpolator1801.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1801);
-OrientationInterpolator1802 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1802.X3DName := 'Yaws_l_radiocarpal_RotationInterpolator';
-OrientationInterpolator1802.SetKey([0, 0.5, 1]);
-OrientationInterpolator1802.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1802);
-OrientationInterpolator1803 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1803.X3DName := 'Yaws_l_elbow_RotationInterpolator';
-OrientationInterpolator1803.SetKey([0, 0.5, 1]);
-OrientationInterpolator1803.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+OrientationInterpolator1679.X3DName := 'Rolls_r_hip_RotationInterpolator';
+OrientationInterpolator1679.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1679.SetKeyValue([Vector4(0, 0, -1, 0), Vector4(0, 0, -1, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 1.5), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1679);
+OrientationInterpolator1680 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1680.X3DName := 'Rolls_l_talocrural_RotationInterpolator';
+OrientationInterpolator1680.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1680.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 1.5), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1680);
+OrientationInterpolator1681 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1681.X3DName := 'Rolls_l_knee_RotationInterpolator';
+OrientationInterpolator1681.SetKey([0, 0.5, 1]);
+OrientationInterpolator1681.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1681);
+OrientationInterpolator1682 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1682.X3DName := 'Rolls_l_hip_RotationInterpolator';
+OrientationInterpolator1682.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1682.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1682);
+OrientationInterpolator1683 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1683.X3DName := 'Rolls_r_radiocarpal_RotationInterpolator';
+OrientationInterpolator1683.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1683.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1683);
+OrientationInterpolator1684 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1684.X3DName := 'Rolls_r_elbow_RotationInterpolator';
+OrientationInterpolator1684.SetKey([0, 0.5, 1]);
+OrientationInterpolator1684.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1684);
+OrientationInterpolator1685 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1685.X3DName := 'Rolls_r_shoulder_RotationInterpolator';
+OrientationInterpolator1685.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1685.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 1.5), Vector4(0, 0, -1, 3), Vector4(0, 0, -1, 1.5), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1685);
+OrientationInterpolator1686 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1686.X3DName := 'Rolls_l_radiocarpal_RotationInterpolator';
+OrientationInterpolator1686.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1686.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 1.5), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1686);
+OrientationInterpolator1687 := TOrientationInterpolatorNode.Create;
 end;
 
 procedure InitJinLOA4Part333;
 begin
-Group1790.FdChildren.Add(OrientationInterpolator1803);
-OrientationInterpolator1804 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1804.X3DName := 'Yaws_l_shoulder_RotationInterpolator';
-OrientationInterpolator1804.SetKey([0, 0.5, 1]);
-OrientationInterpolator1804.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1804);
-OrientationInterpolator1805 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1805.X3DName := 'Yaws_head_RotationInterpolator';
-OrientationInterpolator1805.SetKey([0, 0.5, 1]);
-OrientationInterpolator1805.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1805);
-OrientationInterpolator1806 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1806.X3DName := 'Yaws_neck_RotationInterpolator';
-OrientationInterpolator1806.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1806.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(0, -1, 0, 1.5), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1806);
-OrientationInterpolator1807 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1807.X3DName := 'Yaws_upper_body_RotationInterpolator';
-OrientationInterpolator1807.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1807.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, -1, 0, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 1.5), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1807);
-OrientationInterpolator1808 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1808.X3DName := 'Yaws_lower_body_RotationInterpolator';
-OrientationInterpolator1808.SetKey([0, 0.5, 1]);
-OrientationInterpolator1808.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1808);
-OrientationInterpolator1809 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1809.X3DName := 'Yaws_whole_body_RotationInterpolator';
-OrientationInterpolator1809.SetKey([0, 0.5, 1]);
-OrientationInterpolator1809.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1809);
-PositionInterpolator1810 := TPositionInterpolatorNode.Create;
-PositionInterpolator1810.X3DName := 'Yaws_whole_body_TranslationInterpolator';
-PositionInterpolator1810.SetKey([0, 0.5, 1]);
-PositionInterpolator1810.SetKeyValue([Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]);
-Group1790.FdChildren.Add(PositionInterpolator1810);
-OrientationInterpolator1811 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1811.X3DName := 'Yaw_l_sternoclavicular_RollInterpolator';
-OrientationInterpolator1811.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1811.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+OrientationInterpolator1687.X3DName := 'Rolls_l_elbow_RotationInterpolator';
+OrientationInterpolator1687.SetKey([0, 0.5, 1]);
+OrientationInterpolator1687.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1687);
+OrientationInterpolator1688 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1688.X3DName := 'Rolls_l_shoulder_RotationInterpolator';
+OrientationInterpolator1688.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1688.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 3), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1688);
+OrientationInterpolator1689 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1689.X3DName := 'Rolls_head_RotationInterpolator';
+OrientationInterpolator1689.SetKey([0, 0.5, 1]);
+OrientationInterpolator1689.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1689);
+OrientationInterpolator1690 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1690.X3DName := 'Rolls_neck_RotationInterpolator';
+OrientationInterpolator1690.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1690.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.25), Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 1.25), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1690);
+OrientationInterpolator1691 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1691.X3DName := 'Rolls_lower_body_RotationInterpolator';
+OrientationInterpolator1691.SetKey([0, 0.5, 1]);
+OrientationInterpolator1691.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1691);
+OrientationInterpolator1692 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1692.X3DName := 'Rolls_upper_body_RotationInterpolator';
+OrientationInterpolator1692.SetKey([0, 0.5, 1]);
+OrientationInterpolator1692.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1692);
+OrientationInterpolator1693 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1693.X3DName := 'Rolls_whole_body_RotationInterpolator';
+OrientationInterpolator1693.SetKey([0, 0.5, 1]);
+OrientationInterpolator1693.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1693);
+PositionInterpolator1694 := TPositionInterpolatorNode.Create;
+PositionInterpolator1694.X3DName := 'Rolls_whole_body_TranslationInterpolator';
+PositionInterpolator1694.SetKey([0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1]);
+PositionInterpolator1694.SetKeyValue([Vector3(0, 0, 0), Vector3(0, -0.25, 0), Vector3(0, -0.8, 0), Vector3(0, -0.25, 0), Vector3(0, 0, 0), Vector3(0, -0.25, 0), Vector3(0, -0.8, 0), Vector3(0, -0.25, 0), Vector3(0, 0, 0)]);
+Group1674.FdChildren.Add(PositionInterpolator1694);
+OrientationInterpolator1695 := TOrientationInterpolatorNode.Create;
 end;
 
 procedure InitJinLOA4Part334;
 begin
-Group1790.FdChildren.Add(OrientationInterpolator1811);
-OrientationInterpolator1812 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1812.X3DName := 'Yaw_l_acromioclavicular_RollInterpolator';
-OrientationInterpolator1812.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1812.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1812);
-OrientationInterpolator1813 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1813.X3DName := 'Yaw_r_sternoclavicular_RollInterpolator';
-OrientationInterpolator1813.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1813.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1813);
-OrientationInterpolator1814 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1814.X3DName := 'Yaw_r_acromioclavicular_RollInterpolator';
-OrientationInterpolator1814.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1814.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1814);
-OrientationInterpolator1815 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1815.X3DName := 'Yaw_sacroiliac_YawInterpolator';
-OrientationInterpolator1815.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1815.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, -1, 0, 0.1), Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0.24), Vector4(0, -1, 0, 0.4), Vector4(0, 1, 0, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1815);
-OrientationInterpolator1816 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1816.X3DName := 'Yaw_vl5_YawInterpolator';
-OrientationInterpolator1816.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
-OrientationInterpolator1816.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1816);
-OrientationInterpolator1817 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1817.X3DName := 'Yaw_vc6_YawInterpolator';
-OrientationInterpolator1817.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
-OrientationInterpolator1817.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1817);
-OrientationInterpolator1818 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1818.X3DName := 'Yaw_l_thumb1_PitchInterpolator';
-OrientationInterpolator1818.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1818.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1790.FdChildren.Add(OrientationInterpolator1818);
-OrientationInterpolator1819 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1819.X3DName := 'Yaw_r_thumb1_PitchInterpolator';
-OrientationInterpolator1819.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1819.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+OrientationInterpolator1695.X3DName := 'Roll_l_sternoclavicular_RollInterpolator';
+OrientationInterpolator1695.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1695.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0.22), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1695);
+OrientationInterpolator1696 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1696.X3DName := 'Roll_l_acromioclavicular_RollInterpolator';
+OrientationInterpolator1696.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1696.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.05), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1696);
+OrientationInterpolator1697 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1697.X3DName := 'Roll_r_sternoclavicular_RollInterpolator';
+OrientationInterpolator1697.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1697.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -0.2), Vector4(0, 0, 1, -0.22), Vector4(0, 0, 1, -0.2), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1697);
+OrientationInterpolator1698 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1698.X3DName := 'Roll_r_acromioclavicular_RollInterpolator';
+OrientationInterpolator1698.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1698.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -0.05), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1698);
+OrientationInterpolator1699 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1699.X3DName := 'Roll_sacroiliac_YawInterpolator';
+OrientationInterpolator1699.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1699.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1699);
+OrientationInterpolator1700 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1700.X3DName := 'Roll_vl5_YawInterpolator';
+OrientationInterpolator1700.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1700.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1700);
+OrientationInterpolator1701 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1701.X3DName := 'Roll_vc6_YawInterpolator';
+OrientationInterpolator1701.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1701.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1701);
+OrientationInterpolator1702 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1702.X3DName := 'Roll_l_thumb1_PitchInterpolator';
+OrientationInterpolator1702.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1702.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1702);
+OrientationInterpolator1703 := TOrientationInterpolatorNode.Create;
 end;
 
 procedure InitJinLOA4Part335;
 begin
-Group1790.FdChildren.Add(OrientationInterpolator1819);
-Group17.FdChildren.Add(Group1790);
-Group1820 := TGroupNode.Create;
-Group1820.X3DName := 'RollsAnimation';
-TimeSensor1821 := TTimeSensorNode.Create;
-TimeSensor1821.X3DName := 'RollTimer';
-TimeSensor1821.CycleInterval := 5.73;
-TimeSensor1821.Loop := True;
-Group1820.FdChildren.Add(TimeSensor1821);
-OrientationInterpolator1822 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1822.X3DName := 'Roll_r_metatarsal_PitchInterpolator';
-OrientationInterpolator1822.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
-OrientationInterpolator1822.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1822);
-OrientationInterpolator1823 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1823.X3DName := 'Rolls_r_talocrural_RotationInterpolator';
-OrientationInterpolator1823.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1823.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1823);
-OrientationInterpolator1824 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1824.X3DName := 'Rolls_r_knee_RotationInterpolator';
-OrientationInterpolator1824.SetKey([0, 0.5, 1]);
-OrientationInterpolator1824.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1824);
-OrientationInterpolator1825 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1825.X3DName := 'Rolls_r_hip_RotationInterpolator';
-OrientationInterpolator1825.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1825.SetKeyValue([Vector4(0, 0, -1, 0), Vector4(0, 0, -1, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 1.5), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1825);
-OrientationInterpolator1826 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1826.X3DName := 'Rolls_l_talocrural_RotationInterpolator';
-OrientationInterpolator1826.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1826.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 1.5), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1826);
-OrientationInterpolator1827 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1827.X3DName := 'Rolls_l_knee_RotationInterpolator';
-OrientationInterpolator1827.SetKey([0, 0.5, 1]);
-OrientationInterpolator1827.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1827);
-OrientationInterpolator1828 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1703.X3DName := 'Roll_r_thumb1_PitchInterpolator';
+OrientationInterpolator1703.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1703.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1674.FdChildren.Add(OrientationInterpolator1703);
+Group17.FdChildren.Add(Group1674);
+Group1704 := TGroupNode.Create;
+Group1704.X3DName := 'WalkAnimation';
+TimeSensor1705 := TTimeSensorNode.Create;
+TimeSensor1705.X3DName := 'WalkTimer';
+TimeSensor1705.CycleInterval := 1.73;
+TimeSensor1705.Loop := True;
+Group1704.FdChildren.Add(TimeSensor1705);
+OrientationInterpolator1706 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1706.X3DName := 'Walk_r_metatarsal_PitchInterpolator';
+OrientationInterpolator1706.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
+OrientationInterpolator1706.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1704.FdChildren.Add(OrientationInterpolator1706);
+OrientationInterpolator1707 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1707.X3DName := 'Walk_r_talocrural_RotationInterpolator';
+OrientationInterpolator1707.SetKey([0, 0.125, 0.2083, 0.375, 0.4583, 0.5, 0.6667, 0.75, 0.7917, 0.9167, 1]);
+OrientationInterpolator1707.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.3533), Vector4(-1, 0, 0, 0.1072), Vector4(1, 0, 0, 0.2612), Vector4(1, 0, 0, 0.1268), Vector4(-1, 0, 0, 0.01793), Vector4(-1, 0, 0, 0.05824), Vector4(-1, 0, 0, 0.2398), Vector4(-1, 0, 0, 0.35), Vector4(-1, 0, 0, 0.3322), Vector4(0, 0, 1, 0)]);
+Group1704.FdChildren.Add(OrientationInterpolator1707);
+OrientationInterpolator1708 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1708.X3DName := 'Walk_r_knee_RotationInterpolator';
+OrientationInterpolator1708.SetKey([0, 0.125, 0.2083, 0.2917, 0.375, 0.5, 0.6667, 0.7917, 0.9167, 1]);
+OrientationInterpolator1708.SetKeyValue([Vector4(1, 0, 0, 0.8573), Vector4(1, 0, 0, 0.8926), Vector4(1, 0, 0, 0.5351), Vector4(1, 0, 0, 0.1756), Vector4(1, 0, 0, 0.1194), Vector4(1, 0, 0, 0.3153), Vector4(1, 0, 0, 0.09354), Vector4(1, 0, 0, 0.08558), Vector4(1, 0, 0, 0.2475), Vector4(1, 0, 0, 0.8573)]);
+Group1704.FdChildren.Add(OrientationInterpolator1708);
+OrientationInterpolator1709 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1709.X3DName := 'Walk_r_hip_RotationInterpolator';
+OrientationInterpolator1709.SetKey([0, 0.125, 0.2083, 0.2917, 0.375, 0.5, 0.6667, 0.7917, 0.9167, 1]);
+OrientationInterpolator1709.SetKeyValue([Vector4(-0.5831, 0.03511, 0.8116, 0.1481), Vector4(-0.995, 0.02296, 0.09674, 0.4683), Vector4(-1, 0.00192, 0.007964, 0.4732), Vector4(-0.998, -0.0158, -0.06102, 0.5079), Vector4(-0.9911, -0.03541, -0.1286, 0.5419), Vector4(-0.9131, -0.06243, -0.403, 0.3361), Vector4(-0.4306, -0.07962, -0.899, 0.07038), Vector4(1, 0, 0, 0.2571), Vector4(0.9891, -0.02805, 0.1444, 0.3879), Vector4(-0.5831, 0.03511, 0.8116, 0.1481)]);
+Group1704.FdChildren.Add(OrientationInterpolator1709);
+OrientationInterpolator1710 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1710.X3DName := 'Walk_l_talocrural_RotationInterpolator';
+OrientationInterpolator1710.SetKey([0, 0.125, 0.2083, 0.375, 0.6667, 0.9167, 1]);
+OrientationInterpolator1710.SetKeyValue([Vector4(-1, 0, 0, 0.06714), Vector4(-1, 0, 0, 0.2152), Vector4(-1, 0, 0, 0.3184), Vector4(-1, 0, 0, 0.4717), Vector4(-1, 0, 0, 0.2912), Vector4(1, 0, 0, 0.1222), Vector4(-1, 0, 0, 0.06714)]);
+Group1704.FdChildren.Add(OrientationInterpolator1710);
+OrientationInterpolator1711 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1711.X3DName := 'Walk_l_knee_RotationInterpolator';
+OrientationInterpolator1711.SetKey([0, 0.2083, 0.375, 0.5, 0.6667, 0.7917, 0.9167, 1]);
 end;
 
 procedure InitJinLOA4Part336;
 begin
-OrientationInterpolator1828.X3DName := 'Rolls_l_hip_RotationInterpolator';
-OrientationInterpolator1828.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1828.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1828);
-OrientationInterpolator1829 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1829.X3DName := 'Rolls_r_radiocarpal_RotationInterpolator';
-OrientationInterpolator1829.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1829.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1829);
-OrientationInterpolator1830 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1830.X3DName := 'Rolls_r_elbow_RotationInterpolator';
-OrientationInterpolator1830.SetKey([0, 0.5, 1]);
-OrientationInterpolator1830.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1830);
-OrientationInterpolator1831 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1831.X3DName := 'Rolls_r_shoulder_RotationInterpolator';
-OrientationInterpolator1831.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1831.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 1.5), Vector4(0, 0, -1, 3), Vector4(0, 0, -1, 1.5), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1831);
-OrientationInterpolator1832 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1832.X3DName := 'Rolls_l_radiocarpal_RotationInterpolator';
-OrientationInterpolator1832.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1832.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 1.5), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1832);
-OrientationInterpolator1833 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1833.X3DName := 'Rolls_l_elbow_RotationInterpolator';
-OrientationInterpolator1833.SetKey([0, 0.5, 1]);
-OrientationInterpolator1833.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1833);
-OrientationInterpolator1834 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1834.X3DName := 'Rolls_l_shoulder_RotationInterpolator';
-OrientationInterpolator1834.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1834.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 3), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1834);
-OrientationInterpolator1835 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1835.X3DName := 'Rolls_head_RotationInterpolator';
-OrientationInterpolator1835.SetKey([0, 0.5, 1]);
-OrientationInterpolator1835.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1835);
-OrientationInterpolator1836 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1711.SetKeyValue([Vector4(1, 0, 0, 0.3226), Vector4(1, 0, 0, 0.1556), Vector4(1, 0, 0, 0.08678), Vector4(1, 0, 0, 0.8751), Vector4(1, 0, 0, 1.131), Vector4(1, 0, 0, 0.09961), Vector4(1, 0, 0, 0.3942), Vector4(1, 0, 0, 0.3226)]);
+Group1704.FdChildren.Add(OrientationInterpolator1711);
+OrientationInterpolator1712 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1712.X3DName := 'Walk_l_hip_RotationInterpolator';
+OrientationInterpolator1712.SetKey([0, 0.25, 0.375, 0.5, 0.6667, 0.7917, 0.9167, 1]);
+OrientationInterpolator1712.SetKeyValue([Vector4(-0.873, 0.06094, 0.484, 0.2865), Vector4(0.9963, -0.01057, 0.08481, 0.2488), Vector4(0.9965, 0.01591, -0.08222, 0.3836), Vector4(-0.7018, -0.03223, -0.7117, 0.1289), Vector4(-1, 0, 0, 0.5518), Vector4(-0.9964, 0.02231, 0.0817, 0.5351), Vector4(-0.9809, 0.04912, 0.1881, 0.5204), Vector4(-0.873, 0.06094, 0.484, 0.2865)]);
+Group1704.FdChildren.Add(OrientationInterpolator1712);
+OrientationInterpolator1713 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1713.X3DName := 'Walk_lower_body_RotationInterpolator';
+OrientationInterpolator1713.SetKey([0, 0.5, 1]);
+OrientationInterpolator1713.SetKeyValue([Vector4(0, 0, -1, 0.1056), Vector4(0, 0, 1, 0.09018), Vector4(0, 0, -1, 0.1056)]);
+Group1704.FdChildren.Add(OrientationInterpolator1713);
+OrientationInterpolator1714 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1714.X3DName := 'Walk_r_radiocarpal_RotationInterpolator';
+OrientationInterpolator1714.SetKey([0, 0.375, 0.9167, 1]);
+OrientationInterpolator1714.SetKeyValue([Vector4(-0.8129, 0.4759, -0.3357, 0.1346), Vector4(0.1533, -0.9878, 0.02582, 0.3902), Vector4(-0.5701, 0.7604, -0.311, 0.366), Vector4(-0.8129, 0.4759, -0.3357, 0.1346)]);
+Group1704.FdChildren.Add(OrientationInterpolator1714);
+OrientationInterpolator1715 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1715.X3DName := 'Walk_r_elbow_RotationInterpolator';
+OrientationInterpolator1715.SetKey([0, 0.375, 0.9167, 1]);
+OrientationInterpolator1715.SetKeyValue([Vector4(-1, 0, 0, 0.411508), Vector4(-1, 0, 0, 0.0925011), Vector4(-1, 0, 0, 0.572568), Vector4(-1, 0, 0, 0.411508)]);
+Group1704.FdChildren.Add(OrientationInterpolator1715);
+OrientationInterpolator1716 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1716.X3DName := 'Walk_r_shoulder_RotationInterpolator';
+OrientationInterpolator1716.SetKey([0, 0.375, 0.9167, 1]);
+OrientationInterpolator1716.SetKeyValue([Vector4(-1, 0, 0, 0.09346), Vector4(1, 0, 0, 0.3197), Vector4(-1, 0, 0, 0.1564), Vector4(-1, 0, 0, 0.09346)]);
+Group1704.FdChildren.Add(OrientationInterpolator1716);
+OrientationInterpolator1717 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1717.X3DName := 'Walk_l_radiocarpal_RotationInterpolator';
+OrientationInterpolator1717.SetKey([0, 0.375, 0.9167, 1]);
+OrientationInterpolator1717.SetKeyValue([Vector4(0, -1, 0, 0.461076), Vector4(-0.330195, -0.927451, 0.175516, 0.538852), Vector4(0.0327774, -0.999314, -0.0172185, 0.492033), Vector4(0, -1, 0, 0.461076)]);
+Group1704.FdChildren.Add(OrientationInterpolator1717);
+OrientationInterpolator1718 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1718.X3DName := 'Walk_l_elbow_RotationInterpolator';
+OrientationInterpolator1718.SetKey([0, 0.375, 0.9167, 1]);
+OrientationInterpolator1718.SetKeyValue([Vector4(-1, 0, 0, 0.0659878), Vector4(-1, 0, 0, 0.488383), Vector4(-1, 0, 0, 0.0177536), Vector4(-1, 0, 0, 0.0659878)]);
+Group1704.FdChildren.Add(OrientationInterpolator1718);
+OrientationInterpolator1719 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1719.X3DName := 'Walk_l_shoulder_RotationInterpolator';
+OrientationInterpolator1719.SetKey([0, 0.375, 0.9167, 1]);
 end;
 
 procedure InitJinLOA4Part337;
 begin
-OrientationInterpolator1836.X3DName := 'Rolls_neck_RotationInterpolator';
-OrientationInterpolator1836.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1836.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.25), Vector4(0, 0, 1, 0), Vector4(0, 0, -1, 1.25), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1836);
-OrientationInterpolator1837 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1837.X3DName := 'Rolls_lower_body_RotationInterpolator';
-OrientationInterpolator1837.SetKey([0, 0.5, 1]);
-OrientationInterpolator1837.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1837);
-OrientationInterpolator1838 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1838.X3DName := 'Rolls_upper_body_RotationInterpolator';
-OrientationInterpolator1838.SetKey([0, 0.5, 1]);
-OrientationInterpolator1838.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1838);
-OrientationInterpolator1839 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1839.X3DName := 'Rolls_whole_body_RotationInterpolator';
-OrientationInterpolator1839.SetKey([0, 0.5, 1]);
-OrientationInterpolator1839.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1839);
-PositionInterpolator1840 := TPositionInterpolatorNode.Create;
-PositionInterpolator1840.X3DName := 'Rolls_whole_body_TranslationInterpolator';
-PositionInterpolator1840.SetKey([0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1]);
-PositionInterpolator1840.SetKeyValue([Vector3(0, 0, 0), Vector3(0, -0.25, 0), Vector3(0, -0.8, 0), Vector3(0, -0.25, 0), Vector3(0, 0, 0), Vector3(0, -0.25, 0), Vector3(0, -0.8, 0), Vector3(0, -0.25, 0), Vector3(0, 0, 0)]);
-Group1820.FdChildren.Add(PositionInterpolator1840);
-OrientationInterpolator1841 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1841.X3DName := 'Roll_l_sternoclavicular_RollInterpolator';
-OrientationInterpolator1841.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1841.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0.22), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1841);
-OrientationInterpolator1842 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1842.X3DName := 'Roll_l_acromioclavicular_RollInterpolator';
-OrientationInterpolator1842.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1842.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.05), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1842);
-OrientationInterpolator1843 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1843.X3DName := 'Roll_r_sternoclavicular_RollInterpolator';
-OrientationInterpolator1843.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1843.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -0.2), Vector4(0, 0, 1, -0.22), Vector4(0, 0, 1, -0.2), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1843);
-OrientationInterpolator1844 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1719.SetKeyValue([Vector4(1, 0, 0, 0.1189), Vector4(-1, 0, 0, 0.1861), Vector4(1, 0, 0, 0.3357), Vector4(1, 0, 0, 0.1189)]);
+Group1704.FdChildren.Add(OrientationInterpolator1719);
+OrientationInterpolator1720 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1720.X3DName := 'Walk_head_RotationInterpolator';
+OrientationInterpolator1720.SetKey([0, 0.375, 0.4167, 0.5, 0.5833, 0.6667, 0.75, 0.8333, 0.9167, 1]);
+OrientationInterpolator1720.SetKeyValue([Vector4(0, -1, 0, 0.08642), Vector4(0, 1, 0, 0.1825), Vector4(0, 1, 0, 0.1505), Vector4(0, 1, 0, 0.1053), Vector4(0, 1, 0, 0.04391), Vector4(0, -1, 0, 0.03119), Vector4(0, -1, 0, 0.07936), Vector4(0, -1, 0, 0.1616), Vector4(0, -1, 0, 0.155), Vector4(0, -1, 0, 0.08642)]);
+Group1704.FdChildren.Add(OrientationInterpolator1720);
+OrientationInterpolator1721 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1721.X3DName := 'Walk_neck_RotationInterpolator';
+OrientationInterpolator1721.SetKey([0, 1]);
+OrientationInterpolator1721.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1704.FdChildren.Add(OrientationInterpolator1721);
+OrientationInterpolator1722 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1722.X3DName := 'Walk_upper_body_RotationInterpolator';
+OrientationInterpolator1722.SetKey([0, 0.2083, 0.375, 0.75, 0.8333, 1]);
+OrientationInterpolator1722.SetKeyValue([Vector4(0, 1, 0, 0.0826), Vector4(-0.01972, -0.5974, 0.8017, 0.08231), Vector4(0.009296, -0.9648, 0.2627, 0.1734), Vector4(-0.01238, 0.9549, -0.2968, 0.08732), Vector4(-0.008125, 0.9691, -0.2463, 0.158), Vector4(0, 1, 0, 0.0826)]);
+Group1704.FdChildren.Add(OrientationInterpolator1722);
+OrientationInterpolator1723 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1723.X3DName := 'Walk_whole_body_RotationInterpolator';
+OrientationInterpolator1723.SetKey([0, 1]);
+OrientationInterpolator1723.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1704.FdChildren.Add(OrientationInterpolator1723);
+PositionInterpolator1724 := TPositionInterpolatorNode.Create;
+PositionInterpolator1724.X3DName := 'Walk_whole_body_TranslationInterpolator';
+PositionInterpolator1724.SetKey([0, 0.04167, 0.125, 0.1667, 0.2083, 0.25, 0.2917, 0.375, 0.4583, 0.5, 0.5417, 0.5833, 0.625, 0.7083, 0.75, 0.7917, 0.875, 0.9167, 1]);
+PositionInterpolator1724.SetKeyValue([Vector3(0, -0.00928, 0), Vector3(0, -0.003858, 0), Vector3(0, -0.008847, 0), Vector3(0, -0.01486, 0), Vector3(0, -0.02641, 0), Vector3(0, -0.03934, 0), Vector3(0, -0.0502, 0), Vector3(0, -0.07469, 0), Vector3(0, -0.02732, 0), Vector3(0, -0.01608, 0), Vector3(0, -0.01129, 0), Vector3(0, -0.005819, 0), Vector3(0, -0.002004, 0), Vector3(0, -0.002579, 0), Vector3(0, -0.0143, 0), Vector3(0, -0.03799, 0), Vector3(0, -0.05648, 0), Vector3(0, -0.045, 0), Vector3(0, -0.00928, 0)]);
+Group1704.FdChildren.Add(PositionInterpolator1724);
+OrientationInterpolator1725 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1725.X3DName := 'Walk_l_sternoclavicular_RollInterpolator';
+OrientationInterpolator1725.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1725.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1704.FdChildren.Add(OrientationInterpolator1725);
+OrientationInterpolator1726 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1726.X3DName := 'Walk_l_acromioclavicular_RollInterpolator';
+OrientationInterpolator1726.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1726.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1704.FdChildren.Add(OrientationInterpolator1726);
+OrientationInterpolator1727 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1727.X3DName := 'Walk_r_sternoclavicular_RollInterpolator';
+OrientationInterpolator1727.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
 end;
 
 procedure InitJinLOA4Part338;
 begin
-OrientationInterpolator1844.X3DName := 'Roll_r_acromioclavicular_RollInterpolator';
-OrientationInterpolator1844.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1844.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -0.05), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1844);
-OrientationInterpolator1845 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1845.X3DName := 'Roll_sacroiliac_YawInterpolator';
-OrientationInterpolator1845.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1845.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1845);
-OrientationInterpolator1846 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1846.X3DName := 'Roll_vl5_YawInterpolator';
-OrientationInterpolator1846.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
-OrientationInterpolator1846.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1846);
-OrientationInterpolator1847 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1847.X3DName := 'Roll_vc6_YawInterpolator';
-OrientationInterpolator1847.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
-OrientationInterpolator1847.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1847);
-OrientationInterpolator1848 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1848.X3DName := 'Roll_l_thumb1_PitchInterpolator';
-OrientationInterpolator1848.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1848.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1848);
-OrientationInterpolator1849 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1849.X3DName := 'Roll_r_thumb1_PitchInterpolator';
-OrientationInterpolator1849.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1849.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1820.FdChildren.Add(OrientationInterpolator1849);
-Group17.FdChildren.Add(Group1820);
-Group1850 := TGroupNode.Create;
-Group1850.X3DName := 'WalkAnimation';
-TimeSensor1851 := TTimeSensorNode.Create;
-TimeSensor1851.X3DName := 'WalkTimer';
-TimeSensor1851.CycleInterval := 1.73;
-TimeSensor1851.Loop := True;
-Group1850.FdChildren.Add(TimeSensor1851);
-OrientationInterpolator1852 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1852.X3DName := 'Walk_r_metatarsal_PitchInterpolator';
-OrientationInterpolator1852.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
+OrientationInterpolator1727.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1704.FdChildren.Add(OrientationInterpolator1727);
+OrientationInterpolator1728 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1728.X3DName := 'Walk_r_acromioclavicular_RollInterpolator';
+OrientationInterpolator1728.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1728.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1704.FdChildren.Add(OrientationInterpolator1728);
+OrientationInterpolator1729 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1729.X3DName := 'Walk_sacroiliac_YawInterpolator';
+OrientationInterpolator1729.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1729.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1704.FdChildren.Add(OrientationInterpolator1729);
+OrientationInterpolator1730 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1730.X3DName := 'Walk_vl5_YawInterpolator';
+OrientationInterpolator1730.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1730.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1704.FdChildren.Add(OrientationInterpolator1730);
+OrientationInterpolator1731 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1731.X3DName := 'Walk_vc6_YawInterpolator';
+OrientationInterpolator1731.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1731.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1704.FdChildren.Add(OrientationInterpolator1731);
+OrientationInterpolator1732 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1732.X3DName := 'Walk_l_thumb1_PitchInterpolator';
+OrientationInterpolator1732.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1732.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.25), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
+Group1704.FdChildren.Add(OrientationInterpolator1732);
+OrientationInterpolator1733 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1733.X3DName := 'Walk_r_thumb1_PitchInterpolator';
+OrientationInterpolator1733.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1733.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.25), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
+Group1704.FdChildren.Add(OrientationInterpolator1733);
+Group17.FdChildren.Add(Group1704);
+Group1734 := TGroupNode.Create;
+Group1734.X3DName := 'RunAnimation';
+TimeSensor1735 := TTimeSensorNode.Create;
+TimeSensor1735.X3DName := 'RunTimer';
+TimeSensor1735.CycleInterval := 0.9;
+TimeSensor1735.Loop := True;
+Group1734.FdChildren.Add(TimeSensor1735);
 end;
 
 procedure InitJinLOA4Part339;
 begin
-OrientationInterpolator1852.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1850.FdChildren.Add(OrientationInterpolator1852);
-OrientationInterpolator1853 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1853.X3DName := 'Walk_r_talocrural_RotationInterpolator';
-OrientationInterpolator1853.SetKey([0, 0.125, 0.2083, 0.375, 0.4583, 0.5, 0.6667, 0.75, 0.7917, 0.9167, 1]);
-OrientationInterpolator1853.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.3533), Vector4(-1, 0, 0, 0.1072), Vector4(1, 0, 0, 0.2612), Vector4(1, 0, 0, 0.1268), Vector4(-1, 0, 0, 0.01793), Vector4(-1, 0, 0, 0.05824), Vector4(-1, 0, 0, 0.2398), Vector4(-1, 0, 0, 0.35), Vector4(-1, 0, 0, 0.3322), Vector4(0, 0, 1, 0)]);
-Group1850.FdChildren.Add(OrientationInterpolator1853);
-OrientationInterpolator1854 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1854.X3DName := 'Walk_r_knee_RotationInterpolator';
-OrientationInterpolator1854.SetKey([0, 0.125, 0.2083, 0.2917, 0.375, 0.5, 0.6667, 0.7917, 0.9167, 1]);
-OrientationInterpolator1854.SetKeyValue([Vector4(1, 0, 0, 0.8573), Vector4(1, 0, 0, 0.8926), Vector4(1, 0, 0, 0.5351), Vector4(1, 0, 0, 0.1756), Vector4(1, 0, 0, 0.1194), Vector4(1, 0, 0, 0.3153), Vector4(1, 0, 0, 0.09354), Vector4(1, 0, 0, 0.08558), Vector4(1, 0, 0, 0.2475), Vector4(1, 0, 0, 0.8573)]);
-Group1850.FdChildren.Add(OrientationInterpolator1854);
-OrientationInterpolator1855 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1855.X3DName := 'Walk_r_hip_RotationInterpolator';
-OrientationInterpolator1855.SetKey([0, 0.125, 0.2083, 0.2917, 0.375, 0.5, 0.6667, 0.7917, 0.9167, 1]);
-OrientationInterpolator1855.SetKeyValue([Vector4(-0.5831, 0.03511, 0.8116, 0.1481), Vector4(-0.995, 0.02296, 0.09674, 0.4683), Vector4(-1, 0.00192, 0.007964, 0.4732), Vector4(-0.998, -0.0158, -0.06102, 0.5079), Vector4(-0.9911, -0.03541, -0.1286, 0.5419), Vector4(-0.9131, -0.06243, -0.403, 0.3361), Vector4(-0.4306, -0.07962, -0.899, 0.07038), Vector4(1, 0, 0, 0.2571), Vector4(0.9891, -0.02805, 0.1444, 0.3879), Vector4(-0.5831, 0.03511, 0.8116, 0.1481)]);
-Group1850.FdChildren.Add(OrientationInterpolator1855);
-OrientationInterpolator1856 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1856.X3DName := 'Walk_l_talocrural_RotationInterpolator';
-OrientationInterpolator1856.SetKey([0, 0.125, 0.2083, 0.375, 0.6667, 0.9167, 1]);
-OrientationInterpolator1856.SetKeyValue([Vector4(-1, 0, 0, 0.06714), Vector4(-1, 0, 0, 0.2152), Vector4(-1, 0, 0, 0.3184), Vector4(-1, 0, 0, 0.4717), Vector4(-1, 0, 0, 0.2912), Vector4(1, 0, 0, 0.1222), Vector4(-1, 0, 0, 0.06714)]);
-Group1850.FdChildren.Add(OrientationInterpolator1856);
-OrientationInterpolator1857 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1857.X3DName := 'Walk_l_knee_RotationInterpolator';
-OrientationInterpolator1857.SetKey([0, 0.2083, 0.375, 0.5, 0.6667, 0.7917, 0.9167, 1]);
-OrientationInterpolator1857.SetKeyValue([Vector4(1, 0, 0, 0.3226), Vector4(1, 0, 0, 0.1556), Vector4(1, 0, 0, 0.08678), Vector4(1, 0, 0, 0.8751), Vector4(1, 0, 0, 1.131), Vector4(1, 0, 0, 0.09961), Vector4(1, 0, 0, 0.3942), Vector4(1, 0, 0, 0.3226)]);
-Group1850.FdChildren.Add(OrientationInterpolator1857);
-OrientationInterpolator1858 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1858.X3DName := 'Walk_l_hip_RotationInterpolator';
-OrientationInterpolator1858.SetKey([0, 0.25, 0.375, 0.5, 0.6667, 0.7917, 0.9167, 1]);
-OrientationInterpolator1858.SetKeyValue([Vector4(-0.873, 0.06094, 0.484, 0.2865), Vector4(0.9963, -0.01057, 0.08481, 0.2488), Vector4(0.9965, 0.01591, -0.08222, 0.3836), Vector4(-0.7018, -0.03223, -0.7117, 0.1289), Vector4(-1, 0, 0, 0.5518), Vector4(-0.9964, 0.02231, 0.0817, 0.5351), Vector4(-0.9809, 0.04912, 0.1881, 0.5204), Vector4(-0.873, 0.06094, 0.484, 0.2865)]);
-Group1850.FdChildren.Add(OrientationInterpolator1858);
-OrientationInterpolator1859 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1859.X3DName := 'Walk_lower_body_RotationInterpolator';
-OrientationInterpolator1859.SetKey([0, 0.5, 1]);
-OrientationInterpolator1859.SetKeyValue([Vector4(0, 0, -1, 0.1056), Vector4(0, 0, 1, 0.09018), Vector4(0, 0, -1, 0.1056)]);
-Group1850.FdChildren.Add(OrientationInterpolator1859);
-OrientationInterpolator1860 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1860.X3DName := 'Walk_r_radiocarpal_RotationInterpolator';
-OrientationInterpolator1860.SetKey([0, 0.375, 0.9167, 1]);
+OrientationInterpolator1736 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1736.X3DName := 'Run_r_metatarsal_PitchInterpolator';
+OrientationInterpolator1736.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
+OrientationInterpolator1736.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1734.FdChildren.Add(OrientationInterpolator1736);
+OrientationInterpolator1737 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1737.X3DName := 'Run_l_hip_RotationInterpolator_Run';
+OrientationInterpolator1737.SetKey([0, 0.2182, 0.4909, 0.7455, 1]);
+OrientationInterpolator1737.SetKeyValue([Vector4(-0.99, 0.033, 0.04, 1.42), Vector4(-0.99, 0.1328, 0.067, 0.42), Vector4(0.99, 0.014, 0.009, 0.9), Vector4(-0.99, 0.0703, 0.05, 0.7), Vector4(-0.99, 0.033, 0.04, 1.42)]);
+Group1734.FdChildren.Add(OrientationInterpolator1737);
+OrientationInterpolator1738 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1738.X3DName := 'Run_l_knee_RotationInterpolator_Run';
+OrientationInterpolator1738.SetKey([0, 0.2182, 0.4909, 0.7455, 1]);
+OrientationInterpolator1738.SetKeyValue([Vector4(1, 0, 0, 1.01), Vector4(1, 0, 0, 0.426), Vector4(1, 0, 0, 0.705), Vector4(1, 0, 0, 2.179), Vector4(1, 0, 0, 1.01)]);
+Group1734.FdChildren.Add(OrientationInterpolator1738);
+OrientationInterpolator1739 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1739.X3DName := 'Run_l_talocrural_RotationInterpolator_Run';
+OrientationInterpolator1739.SetKey([0, 0.22, 0.3, 0.4, 1]);
+OrientationInterpolator1739.SetKeyValue([Vector4(1, 0, 0, 0.0374), Vector4(-1, 0, 0, 0.1037), Vector4(-1, 0, 0, 0.4328), Vector4(1, 0, 0, 0.1929), Vector4(1, 0, 0, 0.03574)]);
+Group1734.FdChildren.Add(OrientationInterpolator1739);
+OrientationInterpolator1740 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1740.X3DName := 'Run_r_hip_RotationInterpolator_Run';
+OrientationInterpolator1740.SetKey([0, 0.2545, 0.4909, 0.7091, 1]);
+OrientationInterpolator1740.SetKeyValue([Vector4(0.99, -0.014, 0.009, 0.9), Vector4(-0.99, -0.0703, -0.05, 0.7), Vector4(-0.99, -0.033, 0.04, 1.42), Vector4(-0.99, -0.1328, -0.067, 0.42), Vector4(0.99, -0.014, 0.009, 0.9)]);
+Group1734.FdChildren.Add(OrientationInterpolator1740);
+OrientationInterpolator1741 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1741.X3DName := 'Run_r_knee_RotationInterpolator_Run';
+OrientationInterpolator1741.SetKey([0, 0.2545, 0.4909, 0.7091, 1]);
+OrientationInterpolator1741.SetKeyValue([Vector4(1, 0, 0, 0.705), Vector4(1, 0, 0, 2.179), Vector4(1, 0, 0, 1.01), Vector4(1, 0, 0, 0.426), Vector4(1, 0, 0, 0.705)]);
+Group1734.FdChildren.Add(OrientationInterpolator1741);
+OrientationInterpolator1742 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1742.X3DName := 'Run_r_talocrural_RotationInterpolator_Run';
+OrientationInterpolator1742.SetKey([0, 0.4, 0.71, 0.8, 0.82, 1]);
+OrientationInterpolator1742.SetKeyValue([Vector4(1, 0, 0, 0.2323), Vector4(-1, 0, 0, 0.07843), Vector4(-1, 0, 0, 0.32), Vector4(-1, 0, 0, 0.374), Vector4(-1, 0, 0, 0.3478), Vector4(1, 0, 0, 0.2323)]);
+Group1734.FdChildren.Add(OrientationInterpolator1742);
+OrientationInterpolator1743 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1743.X3DName := 'Run_l_shoulder_RotationInterpolator_Run';
+OrientationInterpolator1743.SetKey([0, 0.2182, 0.4909, 0.7455, 1]);
+OrientationInterpolator1743.SetKeyValue([Vector4(0.99, -0.074, 0.25, 1.5), Vector4(0.99, -0.092, 0.44, 0.3), Vector4(-0.99, 0.136, 0.25, 0.85), Vector4(0.99, -0.081, 0.38, 0.4), Vector4(0.99, -0.074, 0.25, 1.5)]);
+Group1734.FdChildren.Add(OrientationInterpolator1743);
 end;
 
 procedure InitJinLOA4Part340;
 begin
-OrientationInterpolator1860.SetKeyValue([Vector4(-0.8129, 0.4759, -0.3357, 0.1346), Vector4(0.1533, -0.9878, 0.02582, 0.3902), Vector4(-0.5701, 0.7604, -0.311, 0.366), Vector4(-0.8129, 0.4759, -0.3357, 0.1346)]);
-Group1850.FdChildren.Add(OrientationInterpolator1860);
-OrientationInterpolator1861 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1861.X3DName := 'Walk_r_elbow_RotationInterpolator';
-OrientationInterpolator1861.SetKey([0, 0.375, 0.9167, 1]);
-OrientationInterpolator1861.SetKeyValue([Vector4(-1, 0, 0, 0.411508), Vector4(-1, 0, 0, 0.0925011), Vector4(-1, 0, 0, 0.572568), Vector4(-1, 0, 0, 0.411508)]);
-Group1850.FdChildren.Add(OrientationInterpolator1861);
-OrientationInterpolator1862 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1862.X3DName := 'Walk_r_shoulder_RotationInterpolator';
-OrientationInterpolator1862.SetKey([0, 0.375, 0.9167, 1]);
-OrientationInterpolator1862.SetKeyValue([Vector4(-1, 0, 0, 0.09346), Vector4(1, 0, 0, 0.3197), Vector4(-1, 0, 0, 0.1564), Vector4(-1, 0, 0, 0.09346)]);
-Group1850.FdChildren.Add(OrientationInterpolator1862);
-OrientationInterpolator1863 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1863.X3DName := 'Walk_l_radiocarpal_RotationInterpolator';
-OrientationInterpolator1863.SetKey([0, 0.375, 0.9167, 1]);
-OrientationInterpolator1863.SetKeyValue([Vector4(0, -1, 0, 0.461076), Vector4(-0.330195, -0.927451, 0.175516, 0.538852), Vector4(0.0327774, -0.999314, -0.0172185, 0.492033), Vector4(0, -1, 0, 0.461076)]);
-Group1850.FdChildren.Add(OrientationInterpolator1863);
-OrientationInterpolator1864 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1864.X3DName := 'Walk_l_elbow_RotationInterpolator';
-OrientationInterpolator1864.SetKey([0, 0.375, 0.9167, 1]);
-OrientationInterpolator1864.SetKeyValue([Vector4(-1, 0, 0, 0.0659878), Vector4(-1, 0, 0, 0.488383), Vector4(-1, 0, 0, 0.0177536), Vector4(-1, 0, 0, 0.0659878)]);
-Group1850.FdChildren.Add(OrientationInterpolator1864);
-OrientationInterpolator1865 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1865.X3DName := 'Walk_l_shoulder_RotationInterpolator';
-OrientationInterpolator1865.SetKey([0, 0.375, 0.9167, 1]);
-OrientationInterpolator1865.SetKeyValue([Vector4(1, 0, 0, 0.1189), Vector4(-1, 0, 0, 0.1861), Vector4(1, 0, 0, 0.3357), Vector4(1, 0, 0, 0.1189)]);
-Group1850.FdChildren.Add(OrientationInterpolator1865);
-OrientationInterpolator1866 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1866.X3DName := 'Walk_head_RotationInterpolator';
-OrientationInterpolator1866.SetKey([0, 0.375, 0.4167, 0.5, 0.5833, 0.6667, 0.75, 0.8333, 0.9167, 1]);
-OrientationInterpolator1866.SetKeyValue([Vector4(0, -1, 0, 0.08642), Vector4(0, 1, 0, 0.1825), Vector4(0, 1, 0, 0.1505), Vector4(0, 1, 0, 0.1053), Vector4(0, 1, 0, 0.04391), Vector4(0, -1, 0, 0.03119), Vector4(0, -1, 0, 0.07936), Vector4(0, -1, 0, 0.1616), Vector4(0, -1, 0, 0.155), Vector4(0, -1, 0, 0.08642)]);
-Group1850.FdChildren.Add(OrientationInterpolator1866);
-OrientationInterpolator1867 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1867.X3DName := 'Walk_neck_RotationInterpolator';
-OrientationInterpolator1867.SetKey([0, 1]);
-OrientationInterpolator1867.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1850.FdChildren.Add(OrientationInterpolator1867);
-OrientationInterpolator1868 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1868.X3DName := 'Walk_upper_body_RotationInterpolator';
-OrientationInterpolator1868.SetKey([0, 0.2083, 0.375, 0.75, 0.8333, 1]);
+OrientationInterpolator1744 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1744.X3DName := 'Run_l_elbow_RotationInterpolator_Run';
+OrientationInterpolator1744.SetKey([0, 0.2182, 0.4909, 0.7455, 1]);
+OrientationInterpolator1744.SetKeyValue([Vector4(-1, 0, 0, 1.85), Vector4(-0.99, -0.19, 0.18, 1.35), Vector4(-1, 0, 0, 0.975), Vector4(-0.99, -0.09, -0.02, 1.55), Vector4(-1, 0, 0, 1.85)]);
+Group1734.FdChildren.Add(OrientationInterpolator1744);
+OrientationInterpolator1745 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1745.X3DName := 'Run_l_radiocarpal_RotationInterpolator_Run';
+OrientationInterpolator1745.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1745.SetKeyValue([Vector4(-0.25, -1, 0.08, 0.14), Vector4(0.25, 1, 0.08, 0.14), Vector4(0, 0, 1, 0), Vector4(-0.25, 1, 0.08, -0.14), Vector4(-0.25, 1, 0.08, 0.14)]);
+Group1734.FdChildren.Add(OrientationInterpolator1745);
+OrientationInterpolator1746 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1746.X3DName := 'Run_r_shoulder_RotationInterpolator_Run';
+OrientationInterpolator1746.SetKey([0, 0.2545, 0.4909, 0.7091, 1]);
+OrientationInterpolator1746.SetKeyValue([Vector4(-0.99, -0.136, -0.25, 0.85), Vector4(0.99, 0.081, -0.38, 0.4), Vector4(0.99, 0.074, -0.25, 1.5), Vector4(0.99, 0.081, -0.38, 0.4), Vector4(-0.99, -0.136, -0.25, 0.85)]);
+Group1734.FdChildren.Add(OrientationInterpolator1746);
+OrientationInterpolator1747 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1747.X3DName := 'Run_r_elbow_RotationInterpolator_Run';
+OrientationInterpolator1747.SetKey([0, 0.2545, 0.4909, 0.7091, 1]);
+OrientationInterpolator1747.SetKeyValue([Vector4(-1, 0, 0, 0.975), Vector4(-0.99, 0.09, 0.02, 1.55), Vector4(-1, 0, 0, 1.85), Vector4(-0.99, 0.19, -0.18, 1.35), Vector4(-1, 0, 0, 0.975)]);
+Group1734.FdChildren.Add(OrientationInterpolator1747);
+OrientationInterpolator1748 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1748.X3DName := 'Run_r_radiocarpal_RotationInterpolator_Run';
+OrientationInterpolator1748.SetKey([0, 1]);
+OrientationInterpolator1748.SetKeyValue([Vector4(-0.917742, -0.237244, -0.318536, 0.214273), Vector4(-0.917742, -0.237244, -0.318536, 0.214273)]);
+Group1734.FdChildren.Add(OrientationInterpolator1748);
+OrientationInterpolator1749 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1749.X3DName := 'Run_lower_body_RotationInterpolator_Run';
+OrientationInterpolator1749.SetKey([0, 0.2182, 0.4909, 0.7455, 1]);
+OrientationInterpolator1749.SetKeyValue([Vector4(0, -1, 0, 0.125), Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 0.125), Vector4(0, 0, 1, 0), Vector4(0, -1, 0, 0.125)]);
+Group1734.FdChildren.Add(OrientationInterpolator1749);
+OrientationInterpolator1750 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1750.X3DName := 'Run_head_RotationInterpolator_Run';
+OrientationInterpolator1750.SetKey([0, 0.2545, 0.4909, 0.7091, 1]);
+OrientationInterpolator1750.SetKeyValue([Vector4(1, 0, 0, 0.08), Vector4(1, 0, 0, 0.12), Vector4(1, 0, 0, 0.3), Vector4(1, 0, 0, 0.3), Vector4(1, 0, 0, 0.08)]);
+Group1734.FdChildren.Add(OrientationInterpolator1750);
+OrientationInterpolator1751 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1751.X3DName := 'Run_neck_RotationInterpolator_Run';
+OrientationInterpolator1751.SetKey([0, 0.2545, 0.4909, 0.7091, 1]);
+OrientationInterpolator1751.SetKeyValue([Vector4(0.7, 0, 0, 0.4), Vector4(-0.7, -0.7, 0, 0.4), Vector4(0, 0, 0, 0.4), Vector4(-0.7, 0.7, 0, 0.4), Vector4(0.7, 0, 0, 0.4)]);
+Group1734.FdChildren.Add(OrientationInterpolator1751);
 end;
 
 procedure InitJinLOA4Part341;
 begin
-OrientationInterpolator1868.SetKeyValue([Vector4(0, 1, 0, 0.0826), Vector4(-0.01972, -0.5974, 0.8017, 0.08231), Vector4(0.009296, -0.9648, 0.2627, 0.1734), Vector4(-0.01238, 0.9549, -0.2968, 0.08732), Vector4(-0.008125, 0.9691, -0.2463, 0.158), Vector4(0, 1, 0, 0.0826)]);
-Group1850.FdChildren.Add(OrientationInterpolator1868);
-OrientationInterpolator1869 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1869.X3DName := 'Walk_whole_body_RotationInterpolator';
-OrientationInterpolator1869.SetKey([0, 1]);
-OrientationInterpolator1869.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1850.FdChildren.Add(OrientationInterpolator1869);
-PositionInterpolator1870 := TPositionInterpolatorNode.Create;
-PositionInterpolator1870.X3DName := 'Walk_whole_body_TranslationInterpolator';
-PositionInterpolator1870.SetKey([0, 0.04167, 0.125, 0.1667, 0.2083, 0.25, 0.2917, 0.375, 0.4583, 0.5, 0.5417, 0.5833, 0.625, 0.7083, 0.75, 0.7917, 0.875, 0.9167, 1]);
-PositionInterpolator1870.SetKeyValue([Vector3(0, -0.00928, 0), Vector3(0, -0.003858, 0), Vector3(0, -0.008847, 0), Vector3(0, -0.01486, 0), Vector3(0, -0.02641, 0), Vector3(0, -0.03934, 0), Vector3(0, -0.0502, 0), Vector3(0, -0.07469, 0), Vector3(0, -0.02732, 0), Vector3(0, -0.01608, 0), Vector3(0, -0.01129, 0), Vector3(0, -0.005819, 0), Vector3(0, -0.002004, 0), Vector3(0, -0.002579, 0), Vector3(0, -0.0143, 0), Vector3(0, -0.03799, 0), Vector3(0, -0.05648, 0), Vector3(0, -0.045, 0), Vector3(0, -0.00928, 0)]);
-Group1850.FdChildren.Add(PositionInterpolator1870);
-OrientationInterpolator1871 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1871.X3DName := 'Walk_l_sternoclavicular_RollInterpolator';
-OrientationInterpolator1871.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1871.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1850.FdChildren.Add(OrientationInterpolator1871);
-OrientationInterpolator1872 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1872.X3DName := 'Walk_l_acromioclavicular_RollInterpolator';
-OrientationInterpolator1872.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1872.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1850.FdChildren.Add(OrientationInterpolator1872);
-OrientationInterpolator1873 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1873.X3DName := 'Walk_r_sternoclavicular_RollInterpolator';
-OrientationInterpolator1873.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1873.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1850.FdChildren.Add(OrientationInterpolator1873);
-OrientationInterpolator1874 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1874.X3DName := 'Walk_r_acromioclavicular_RollInterpolator';
-OrientationInterpolator1874.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1874.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1850.FdChildren.Add(OrientationInterpolator1874);
-OrientationInterpolator1875 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1875.X3DName := 'Walk_sacroiliac_YawInterpolator';
-OrientationInterpolator1875.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1875.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1850.FdChildren.Add(OrientationInterpolator1875);
-OrientationInterpolator1876 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1876.X3DName := 'Walk_vl5_YawInterpolator';
-OrientationInterpolator1876.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1752 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1752.X3DName := 'Run_upper_body_RotationInterpolator_Run';
+OrientationInterpolator1752.SetKey([0, 0.2545, 0.4909, 0.7636, 1]);
+OrientationInterpolator1752.SetKeyValue([Vector4(0.97, 0.65, 0.086, 0.5), Vector4(0.9, 0.003, -0.02, 0.38), Vector4(0.95, -0.68, -0.086, 0.5), Vector4(0.9, 0.004, -0.025, 0.4), Vector4(0.97, 0.65, 0.086, 0.5)]);
+Group1734.FdChildren.Add(OrientationInterpolator1752);
+OrientationInterpolator1753 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1753.X3DName := 'Run_whole_body_RotationInterpolator_Run';
+OrientationInterpolator1753.SetKey([0, 0.25, 0.5, 0.75, 1]);
+OrientationInterpolator1753.SetKeyValue([Vector4(1, 0, 0, 0.06), Vector4(1, 0, 0, 0.167), Vector4(1, 0, 0, 0.06), Vector4(1, 0, 0, 0.168), Vector4(1, 0, 0, 0.06)]);
+Group1734.FdChildren.Add(OrientationInterpolator1753);
+PositionInterpolator1754 := TPositionInterpolatorNode.Create;
+PositionInterpolator1754.X3DName := 'Run_whole_body_TranslationInterpolator_Run';
+PositionInterpolator1754.SetKey([0, 0.22, 0.3, 0.31, 0.5, 0.69, 0.7, 0.78, 1]);
+PositionInterpolator1754.SetKeyValue([Vector3(0, -0.01, 0), Vector3(0, -0.037, 0), Vector3(0, -0.049, 0), Vector3(0, -0.037, 0), Vector3(0, -0.01, 0), Vector3(0, -0.037, 0), Vector3(0, -0.049, 0), Vector3(0, -0.037, 0), Vector3(0, -0.01, 0)]);
+Group1734.FdChildren.Add(PositionInterpolator1754);
+OrientationInterpolator1755 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1755.X3DName := 'Run_l_sternoclavicular_RollInterpolator';
+OrientationInterpolator1755.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1755.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1734.FdChildren.Add(OrientationInterpolator1755);
+OrientationInterpolator1756 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1756.X3DName := 'Run_l_acromioclavicular_RollInterpolator';
+OrientationInterpolator1756.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1756.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1734.FdChildren.Add(OrientationInterpolator1756);
+OrientationInterpolator1757 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1757.X3DName := 'Run_r_sternoclavicular_RollInterpolator';
+OrientationInterpolator1757.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1757.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1734.FdChildren.Add(OrientationInterpolator1757);
+OrientationInterpolator1758 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1758.X3DName := 'Run_r_acromioclavicular_RollInterpolator';
+OrientationInterpolator1758.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1758.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1734.FdChildren.Add(OrientationInterpolator1758);
+OrientationInterpolator1759 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1759.X3DName := 'Run_sacroiliac_YawInterpolator';
+OrientationInterpolator1759.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1759.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1734.FdChildren.Add(OrientationInterpolator1759);
 end;
 
 procedure InitJinLOA4Part342;
 begin
-OrientationInterpolator1876.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1850.FdChildren.Add(OrientationInterpolator1876);
-OrientationInterpolator1877 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1877.X3DName := 'Walk_vc6_YawInterpolator';
-OrientationInterpolator1877.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
-OrientationInterpolator1877.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1850.FdChildren.Add(OrientationInterpolator1877);
-OrientationInterpolator1878 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1878.X3DName := 'Walk_l_thumb1_PitchInterpolator';
-OrientationInterpolator1878.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1878.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.25), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
-Group1850.FdChildren.Add(OrientationInterpolator1878);
-OrientationInterpolator1879 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1879.X3DName := 'Walk_r_thumb1_PitchInterpolator';
-OrientationInterpolator1879.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1879.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.25), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
-Group1850.FdChildren.Add(OrientationInterpolator1879);
-Group17.FdChildren.Add(Group1850);
-Group1880 := TGroupNode.Create;
-Group1880.X3DName := 'RunAnimation';
-TimeSensor1881 := TTimeSensorNode.Create;
-TimeSensor1881.X3DName := 'RunTimer';
-TimeSensor1881.CycleInterval := 0.9;
-TimeSensor1881.Loop := True;
-Group1880.FdChildren.Add(TimeSensor1881);
-OrientationInterpolator1882 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1882.X3DName := 'Run_r_metatarsal_PitchInterpolator';
-OrientationInterpolator1882.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
-OrientationInterpolator1882.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1880.FdChildren.Add(OrientationInterpolator1882);
-OrientationInterpolator1883 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1883.X3DName := 'Run_l_hip_RotationInterpolator_Run';
-OrientationInterpolator1883.SetKey([0, 0.2182, 0.4909, 0.7455, 1]);
-OrientationInterpolator1883.SetKeyValue([Vector4(-0.99, 0.033, 0.04, 1.42), Vector4(-0.99, 0.1328, 0.067, 0.42), Vector4(0.99, 0.014, 0.009, 0.9), Vector4(-0.99, 0.0703, 0.05, 0.7), Vector4(-0.99, 0.033, 0.04, 1.42)]);
-Group1880.FdChildren.Add(OrientationInterpolator1883);
-OrientationInterpolator1884 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1884.X3DName := 'Run_l_knee_RotationInterpolator_Run';
-OrientationInterpolator1884.SetKey([0, 0.2182, 0.4909, 0.7455, 1]);
-OrientationInterpolator1884.SetKeyValue([Vector4(1, 0, 0, 1.01), Vector4(1, 0, 0, 0.426), Vector4(1, 0, 0, 0.705), Vector4(1, 0, 0, 2.179), Vector4(1, 0, 0, 1.01)]);
-Group1880.FdChildren.Add(OrientationInterpolator1884);
+OrientationInterpolator1760 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1760.X3DName := 'Run_vl5_YawInterpolator';
+OrientationInterpolator1760.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1760.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1734.FdChildren.Add(OrientationInterpolator1760);
+OrientationInterpolator1761 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1761.X3DName := 'Run_vc6_YawInterpolator';
+OrientationInterpolator1761.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1761.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1734.FdChildren.Add(OrientationInterpolator1761);
+OrientationInterpolator1762 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1762.X3DName := 'Run_l_thumb1_PitchInterpolator';
+OrientationInterpolator1762.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1762.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.25), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.27), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
+Group1734.FdChildren.Add(OrientationInterpolator1762);
+OrientationInterpolator1763 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1763.X3DName := 'Run_r_thumb1_PitchInterpolator';
+OrientationInterpolator1763.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1763.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.25), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.27), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
+Group1734.FdChildren.Add(OrientationInterpolator1763);
+Group17.FdChildren.Add(Group1734);
+Group1764 := TGroupNode.Create;
+Group1764.X3DName := 'JumpAnimation';
+TimeSensor1765 := TTimeSensorNode.Create;
+TimeSensor1765.X3DName := 'JumpTimer';
+TimeSensor1765.CycleInterval := 3.73;
+TimeSensor1765.Loop := True;
+Group1764.FdChildren.Add(TimeSensor1765);
+OrientationInterpolator1766 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1766.X3DName := 'Jump_r_metatarsal_PitchInterpolator';
+OrientationInterpolator1766.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
+OrientationInterpolator1766.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1766);
+OrientationInterpolator1767 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1767.X3DName := 'Jump_r_talocrural_RotationInterpolator';
+OrientationInterpolator1767.SetKey([0, 0.1, 0.15, 0.25, 0.28, 0.32, 0.35, 0.64, 0.76, 0.84, 0.88, 0.92, 0.96, 1]);
+OrientationInterpolator1767.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.6735), Vector4(-1, 0, 0, 0.6735), Vector4(-1, 0, 0, 0.3527), Vector4(-1, 0, 0, 0.3038), Vector4(-1, 0, 0, 0.07964), Vector4(1, 0, 0, 1.3), Vector4(1, 0, 0, 0.6509), Vector4(1, 0, 0, 0.3001), Vector4(-1, 0, 0, 0.2087), Vector4(-1, 0, 0, 0.3756), Vector4(-1, 0, 0, 0.3279), Vector4(-1, 0, 0, 0.1193), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1767);
+OrientationInterpolator1768 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1768.X3DName := 'Jump_r_knee_RotationInterpolator';
 end;
 
 procedure InitJinLOA4Part343;
 begin
-OrientationInterpolator1885 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1885.X3DName := 'Run_l_talocrural_RotationInterpolator_Run';
-OrientationInterpolator1885.SetKey([0, 0.22, 0.3, 0.4, 1]);
-OrientationInterpolator1885.SetKeyValue([Vector4(1, 0, 0, 0.0374), Vector4(-1, 0, 0, 0.1037), Vector4(-1, 0, 0, 0.4328), Vector4(1, 0, 0, 0.1929), Vector4(1, 0, 0, 0.03574)]);
-Group1880.FdChildren.Add(OrientationInterpolator1885);
-OrientationInterpolator1886 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1886.X3DName := 'Run_r_hip_RotationInterpolator_Run';
-OrientationInterpolator1886.SetKey([0, 0.2545, 0.4909, 0.7091, 1]);
-OrientationInterpolator1886.SetKeyValue([Vector4(0.99, -0.014, 0.009, 0.9), Vector4(-0.99, -0.0703, -0.05, 0.7), Vector4(-0.99, -0.033, 0.04, 1.42), Vector4(-0.99, -0.1328, -0.067, 0.42), Vector4(0.99, -0.014, 0.009, 0.9)]);
-Group1880.FdChildren.Add(OrientationInterpolator1886);
-OrientationInterpolator1887 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1887.X3DName := 'Run_r_knee_RotationInterpolator_Run';
-OrientationInterpolator1887.SetKey([0, 0.2545, 0.4909, 0.7091, 1]);
-OrientationInterpolator1887.SetKeyValue([Vector4(1, 0, 0, 0.705), Vector4(1, 0, 0, 2.179), Vector4(1, 0, 0, 1.01), Vector4(1, 0, 0, 0.426), Vector4(1, 0, 0, 0.705)]);
-Group1880.FdChildren.Add(OrientationInterpolator1887);
-OrientationInterpolator1888 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1888.X3DName := 'Run_r_talocrural_RotationInterpolator_Run';
-OrientationInterpolator1888.SetKey([0, 0.4, 0.71, 0.8, 0.82, 1]);
-OrientationInterpolator1888.SetKeyValue([Vector4(1, 0, 0, 0.2323), Vector4(-1, 0, 0, 0.07843), Vector4(-1, 0, 0, 0.32), Vector4(-1, 0, 0, 0.374), Vector4(-1, 0, 0, 0.3478), Vector4(1, 0, 0, 0.2323)]);
-Group1880.FdChildren.Add(OrientationInterpolator1888);
-OrientationInterpolator1889 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1889.X3DName := 'Run_l_shoulder_RotationInterpolator_Run';
-OrientationInterpolator1889.SetKey([0, 0.2182, 0.4909, 0.7455, 1]);
-OrientationInterpolator1889.SetKeyValue([Vector4(0.99, -0.074, 0.25, 1.5), Vector4(0.99, -0.092, 0.44, 0.3), Vector4(-0.99, 0.136, 0.25, 0.85), Vector4(0.99, -0.081, 0.38, 0.4), Vector4(0.99, -0.074, 0.25, 1.5)]);
-Group1880.FdChildren.Add(OrientationInterpolator1889);
-OrientationInterpolator1890 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1890.X3DName := 'Run_l_elbow_RotationInterpolator_Run';
-OrientationInterpolator1890.SetKey([0, 0.2182, 0.4909, 0.7455, 1]);
-OrientationInterpolator1890.SetKeyValue([Vector4(-1, 0, 0, 1.85), Vector4(-0.99, -0.19, 0.18, 1.35), Vector4(-1, 0, 0, 0.975), Vector4(-0.99, -0.09, -0.02, 1.55), Vector4(-1, 0, 0, 1.85)]);
-Group1880.FdChildren.Add(OrientationInterpolator1890);
-OrientationInterpolator1891 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1891.X3DName := 'Run_l_radiocarpal_RotationInterpolator_Run';
-OrientationInterpolator1891.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1891.SetKeyValue([Vector4(-0.25, -1, 0.08, 0.14), Vector4(0.25, 1, 0.08, 0.14), Vector4(0, 0, 1, 0), Vector4(-0.25, 1, 0.08, -0.14), Vector4(-0.25, 1, 0.08, 0.14)]);
-Group1880.FdChildren.Add(OrientationInterpolator1891);
-OrientationInterpolator1892 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1892.X3DName := 'Run_r_shoulder_RotationInterpolator_Run';
-OrientationInterpolator1892.SetKey([0, 0.2545, 0.4909, 0.7091, 1]);
-OrientationInterpolator1892.SetKeyValue([Vector4(-0.99, -0.136, -0.25, 0.85), Vector4(0.99, 0.081, -0.38, 0.4), Vector4(0.99, 0.074, -0.25, 1.5), Vector4(0.99, 0.081, -0.38, 0.4), Vector4(-0.99, -0.136, -0.25, 0.85)]);
-Group1880.FdChildren.Add(OrientationInterpolator1892);
+OrientationInterpolator1768.SetKey([0, 0.2, 0.25, 0.3, 0.64, 0.76, 0.88, 1]);
+OrientationInterpolator1768.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 2.5), Vector4(1, 0, 0, 1.7), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.9507), Vector4(1, 0, 0, 0.5845), Vector4(1, 0, 0, 0.9054), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1768);
+OrientationInterpolator1769 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1769.X3DName := 'Jump_r_hip_RotationInterpolator';
+OrientationInterpolator1769.SetKey([0, 0.18, 0.24, 0.26, 0.28, 0.32, 0.48, 0.64, 0.76, 0.88, 1]);
+OrientationInterpolator1769.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.63), Vector4(-1, 0, 0, 1.7), Vector4(-1, 0, 0, 1.55), Vector4(-1, 0, 0, 0.8943), Vector4(-1, 0, 0, 0.3698), Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.4963), Vector4(-1, 0, 0, 0.3829), Vector4(-1, 0, 0, 0.5169), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1769);
+OrientationInterpolator1770 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1770.X3DName := 'Jump_l_talocrural_RotationInterpolator';
+OrientationInterpolator1770.SetKey([0, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.64, 0.76, 0.84, 0.88, 0.92, 0.96, 1]);
+OrientationInterpolator1770.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.625), Vector4(-1, 0, 0, 0.625), Vector4(-1, 0, 0, 0.3364), Vector4(-1, 0, 0, 0.2742), Vector4(-1, 0, 0, 0.05078), Vector4(1, 0, 0, 0.2833), Vector4(1, 0, 0, 0.6667), Vector4(1, 0, 0, 0.2833), Vector4(-1, 0, 0, 0.2108), Vector4(-1, 0, 0, 0.375), Vector4(-1, 0, 0, 0.3146), Vector4(-1, 0, 0, 0.1174), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1770);
+OrientationInterpolator1771 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1771.X3DName := 'Jump_l_knee_RotationInterpolator';
+OrientationInterpolator1771.SetKey([0, 0.28, 0.32, 0.48, 0.64, 0.76, 0.88, 1]);
+OrientationInterpolator1771.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 2.047), Vector4(1, 0, 0, 2.047), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.566), Vector4(1, 0, 0, 0.5913), Vector4(1, 0, 0, 0.9235), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1771);
+OrientationInterpolator1772 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1772.X3DName := 'Jump_l_hip_RotationInterpolator';
+OrientationInterpolator1772.SetKey([0, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.64, 0.76, 0.88, 1]);
+OrientationInterpolator1772.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 4.349), Vector4(1, 0, 0, 4.349), Vector4(1, 0, 0, 4.615), Vector4(-1, 0, 0, 0.9136), Vector4(-1, 0, 0, 0.3614), Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.7869), Vector4(-1, 0, 0, 0.3918), Vector4(-1, 0, 0, 0.5433), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1772);
+OrientationInterpolator1773 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1773.X3DName := 'Jump_lower_body_RotationInterpolator';
+OrientationInterpolator1773.SetKey([0, 0.28, 0.32, 0.48, 0.76, 1]);
+OrientationInterpolator1773.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.1892), Vector4(1, 0, 0, 0.1892), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1773);
+OrientationInterpolator1774 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1774.X3DName := 'Jump_r_radiocarpal_RotationInterpolator';
+OrientationInterpolator1774.SetKey([0, 0.28, 0.32, 0.64, 0.76, 1]);
+OrientationInterpolator1774.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-0.0585279, 0.983903, -0.168849, 1.85956), Vector4(-0.0585279, 0.983903, -0.168849, 1.85956), Vector4(-0.00222418, 0.99801, -0.0630095, 1.46072), Vector4(0, 1, 0, 0.497349), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1774);
+OrientationInterpolator1775 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1775.X3DName := 'Jump_r_elbow_RotationInterpolator';
+OrientationInterpolator1775.SetKey([0, 0.28, 0.32, 0.64, 0.76, 1]);
+OrientationInterpolator1775.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.04151), Vector4(-1, 0, 0, 0.04151), Vector4(-1, 0, 0, 0.5855), Vector4(-1, 0, 0, 0.5852), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1775);
+OrientationInterpolator1776 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1776.X3DName := 'Jump_r_shoulder_RotationInterpolator';
 end;
 
 procedure InitJinLOA4Part344;
 begin
-OrientationInterpolator1893 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1893.X3DName := 'Run_r_elbow_RotationInterpolator_Run';
-OrientationInterpolator1893.SetKey([0, 0.2545, 0.4909, 0.7091, 1]);
-OrientationInterpolator1893.SetKeyValue([Vector4(-1, 0, 0, 0.975), Vector4(-0.99, 0.09, 0.02, 1.55), Vector4(-1, 0, 0, 1.85), Vector4(-0.99, 0.19, -0.18, 1.35), Vector4(-1, 0, 0, 0.975)]);
-Group1880.FdChildren.Add(OrientationInterpolator1893);
-OrientationInterpolator1894 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1894.X3DName := 'Run_r_radiocarpal_RotationInterpolator_Run';
-OrientationInterpolator1894.SetKey([0, 1]);
-OrientationInterpolator1894.SetKeyValue([Vector4(-0.917742, -0.237244, -0.318536, 0.214273), Vector4(-0.917742, -0.237244, -0.318536, 0.214273)]);
-Group1880.FdChildren.Add(OrientationInterpolator1894);
-OrientationInterpolator1895 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1895.X3DName := 'Run_lower_body_RotationInterpolator_Run';
-OrientationInterpolator1895.SetKey([0, 0.2182, 0.4909, 0.7455, 1]);
-OrientationInterpolator1895.SetKeyValue([Vector4(0, -1, 0, 0.125), Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 0.125), Vector4(0, 0, 1, 0), Vector4(0, -1, 0, 0.125)]);
-Group1880.FdChildren.Add(OrientationInterpolator1895);
-OrientationInterpolator1896 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1896.X3DName := 'Run_head_RotationInterpolator_Run';
-OrientationInterpolator1896.SetKey([0, 0.2545, 0.4909, 0.7091, 1]);
-OrientationInterpolator1896.SetKeyValue([Vector4(1, 0, 0, 0.08), Vector4(1, 0, 0, 0.12), Vector4(1, 0, 0, 0.3), Vector4(1, 0, 0, 0.3), Vector4(1, 0, 0, 0.08)]);
-Group1880.FdChildren.Add(OrientationInterpolator1896);
-OrientationInterpolator1897 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1897.X3DName := 'Run_neck_RotationInterpolator_Run';
-OrientationInterpolator1897.SetKey([0, 0.2545, 0.4909, 0.7091, 1]);
-OrientationInterpolator1897.SetKeyValue([Vector4(0.7, 0, 0, 0.4), Vector4(-0.7, -0.7, 0, 0.4), Vector4(0, 0, 0, 0.4), Vector4(-0.7, 0.7, 0, 0.4), Vector4(0.7, 0, 0, 0.4)]);
-Group1880.FdChildren.Add(OrientationInterpolator1897);
-OrientationInterpolator1898 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1898.X3DName := 'Run_upper_body_RotationInterpolator_Run';
-OrientationInterpolator1898.SetKey([0, 0.2545, 0.4909, 0.7636, 1]);
-OrientationInterpolator1898.SetKeyValue([Vector4(0.97, 0.65, 0.086, 0.5), Vector4(0.9, 0.003, -0.02, 0.38), Vector4(0.95, -0.68, -0.086, 0.5), Vector4(0.9, 0.004, -0.025, 0.4), Vector4(0.97, 0.65, 0.086, 0.5)]);
-Group1880.FdChildren.Add(OrientationInterpolator1898);
-OrientationInterpolator1899 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1899.X3DName := 'Run_whole_body_RotationInterpolator_Run';
-OrientationInterpolator1899.SetKey([0, 0.25, 0.5, 0.75, 1]);
-OrientationInterpolator1899.SetKeyValue([Vector4(1, 0, 0, 0.06), Vector4(1, 0, 0, 0.167), Vector4(1, 0, 0, 0.06), Vector4(1, 0, 0, 0.168), Vector4(1, 0, 0, 0.06)]);
-Group1880.FdChildren.Add(OrientationInterpolator1899);
-PositionInterpolator1900 := TPositionInterpolatorNode.Create;
-PositionInterpolator1900.X3DName := 'Run_whole_body_TranslationInterpolator_Run';
-PositionInterpolator1900.SetKey([0, 0.22, 0.3, 0.31, 0.5, 0.69, 0.7, 0.78, 1]);
-PositionInterpolator1900.SetKeyValue([Vector3(0, -0.01, 0), Vector3(0, -0.037, 0), Vector3(0, -0.049, 0), Vector3(0, -0.037, 0), Vector3(0, -0.01, 0), Vector3(0, -0.037, 0), Vector3(0, -0.049, 0), Vector3(0, -0.037, 0), Vector3(0, -0.01, 0)]);
-Group1880.FdChildren.Add(PositionInterpolator1900);
+OrientationInterpolator1776.SetKey([0, 0.28, 0.32, 0.64, 0.76, 0.88, 1]);
+OrientationInterpolator1776.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0.9992, 0.02042, 0.03558, 4.688), Vector4(0.9992, 0.02042, 0.03558, 4.688), Vector4(0.9989, -0.04623, 0.005159, 4.079), Vector4(-0.8687, -0.2525, -0.4261, 1.501), Vector4(-0.941, -0.2893, -0.1754, 0.4788), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1776);
+OrientationInterpolator1777 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1777.X3DName := 'Jump_l_radiocarpal_RotationInterpolator';
+OrientationInterpolator1777.SetKey([0, 0.48, 0.52, 0.64, 0.76, 0.88, 1]);
+OrientationInterpolator1777.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0.0672928, 0.989475, -0.128107, 4.15574), Vector4(0.0672928, 0.989475, -0.128107, 4.15574), Vector4(0.00364942, 0.999901, 0.0135896, 4.5822), Vector4(0, -1, 0, 0.655922), Vector4(-0.00050618, -0.999999, 0.0012782, 1.28397), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1777);
+OrientationInterpolator1778 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1778.X3DName := 'Jump_l_elbow_RotationInterpolator';
+OrientationInterpolator1778.SetKey([0, 0.28, 0.32, 0.58, 0.72, 1]);
+OrientationInterpolator1778.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.13), Vector4(-1, 0, 0, 1.7), Vector4(-1, 0, 0, 1.7), Vector4(-1, 0, 0, 0.4), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1778);
+OrientationInterpolator1779 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1779.X3DName := 'Jump_l_shoulder_RotationInterpolator';
+OrientationInterpolator1779.SetKey([0, 0.28, 0.32, 0.64, 0.76, 0.88, 1]);
+OrientationInterpolator1779.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-0.9987, 0.02554, 0.04498, 1.57), Vector4(-0.9987, 0.02554, 0.04498, 1.57), Vector4(1, 0.0004113, 0.003055, 4.114), Vector4(-0.8413, 0.3238, 0.4329, 1.453), Vector4(-0.877, 0.4198, 0.2337, 0.6009), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1779);
+OrientationInterpolator1780 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1780.X3DName := 'Jump_head_RotationInterpolator';
+OrientationInterpolator1780.SetKey([0, 0.28, 0.32, 0.48, 0.76, 1]);
+OrientationInterpolator1780.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.5989), Vector4(-1, 0, 0, 0.5989), Vector4(-1, 0, 0, 0.3216), Vector4(1, 0, 0, 0.06503), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1780);
+OrientationInterpolator1781 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1781.X3DName := 'Jump_neck_RotationInterpolator';
+OrientationInterpolator1781.SetKey([0, 0.28, 0.32, 0.48, 0.76, 1]);
+OrientationInterpolator1781.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.1942), Vector4(-1, 0, 0, 0.1942), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.2284), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1781);
+OrientationInterpolator1782 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1782.X3DName := 'Jump_upper_body_RotationInterpolator';
+OrientationInterpolator1782.SetKey([0, 0.22, 0.28, 0.34, 0.71, 0.88, 1]);
+OrientationInterpolator1782.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.05), Vector4(1, 0, 0, 1.051), Vector4(-1, 0, 0, 0.257), Vector4(1, 0, 0, 0.2171), Vector4(1, 0, 0, 0.3465), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1782);
+OrientationInterpolator1783 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1783.X3DName := 'Jump_whole_body_RotationInterpolator';
+OrientationInterpolator1783.SetKey([0, 0.28, 0.32, 0.48, 0.64, 0.76, 1]);
+OrientationInterpolator1783.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.3273), Vector4(1, 0, 0, 0.3273), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1783);
+PositionInterpolator1784 := TPositionInterpolatorNode.Create;
+PositionInterpolator1784.X3DName := 'Jump_whole_body_TranslationInterpolator';
 end;
 
 procedure InitJinLOA4Part345;
 begin
-OrientationInterpolator1901 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1901.X3DName := 'Run_l_sternoclavicular_RollInterpolator';
-OrientationInterpolator1901.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1901.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1880.FdChildren.Add(OrientationInterpolator1901);
-OrientationInterpolator1902 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1902.X3DName := 'Run_l_acromioclavicular_RollInterpolator';
-OrientationInterpolator1902.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1902.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1880.FdChildren.Add(OrientationInterpolator1902);
-OrientationInterpolator1903 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1903.X3DName := 'Run_r_sternoclavicular_RollInterpolator';
-OrientationInterpolator1903.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1903.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1880.FdChildren.Add(OrientationInterpolator1903);
-OrientationInterpolator1904 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1904.X3DName := 'Run_r_acromioclavicular_RollInterpolator';
-OrientationInterpolator1904.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1904.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1880.FdChildren.Add(OrientationInterpolator1904);
-OrientationInterpolator1905 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1905.X3DName := 'Run_sacroiliac_YawInterpolator';
-OrientationInterpolator1905.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1905.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1880.FdChildren.Add(OrientationInterpolator1905);
-OrientationInterpolator1906 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1906.X3DName := 'Run_vl5_YawInterpolator';
-OrientationInterpolator1906.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
-OrientationInterpolator1906.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1880.FdChildren.Add(OrientationInterpolator1906);
-OrientationInterpolator1907 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1907.X3DName := 'Run_vc6_YawInterpolator';
-OrientationInterpolator1907.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
-OrientationInterpolator1907.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1880.FdChildren.Add(OrientationInterpolator1907);
-OrientationInterpolator1908 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1908.X3DName := 'Run_l_thumb1_PitchInterpolator';
-OrientationInterpolator1908.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1908.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.25), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.27), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
-Group1880.FdChildren.Add(OrientationInterpolator1908);
+PositionInterpolator1784.SetKey([0, 0.04, 0.07, 0.11, 0.15, 0.19, 0.22, 0.25, 0.27, 0.31, 0.33, 0.35, 0.38, 0.53, 0.544, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1]);
+PositionInterpolator1784.SetKeyValue([Vector3(0, 0, 0), Vector3(0, -0.01264, -0.01289), Vector3(0, -0.04712, -0.03738), Vector3(-0.0003345, -0.1049, -0.05353), Vector3(-0.0005712, -0.1892, -0.06561), Vector3(-0.0008233, -0.286, -0.06276), Vector3(-0.0009591, -0.3795, -0.05148), Vector3(-0.00106, -0.4484, -0.03656), Vector3(-0.00106, -0.4484, -0.03656), Vector3(-0.001122, -0.25, -0.1499), Vector3(-0.0008616, -0.05, -0.06358), Vector3(-0.0005128, 0.15, -0.05488), Vector3(0.0004779, 0.55, 0.02732), Vector3(0.0001728, 1.385, 0.006873), Vector3(0.00017, 1.395, 0.0069), Vector3(0, 0.35, 0.02148), Vector3(0, -0.01299, -0.01057), Vector3(0, -0.06932, -0.01064), Vector3(0.0001365, -0.1037, -0.005059), Vector3(0.0001279, -0.07198, -0.007596), Vector3(0.000141, -0.01626, -0.004935), Vector3(0, 0, 0)]);
+Group1764.FdChildren.Add(PositionInterpolator1784);
+OrientationInterpolator1785 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1785.X3DName := 'Jump_l_sternoclavicular_RollInterpolator';
+OrientationInterpolator1785.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1785.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0.22), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1785);
+OrientationInterpolator1786 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1786.X3DName := 'Jump_l_acromioclavicular_RollInterpolator';
+OrientationInterpolator1786.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1786.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.05), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1786);
+OrientationInterpolator1787 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1787.X3DName := 'Jump_r_sternoclavicular_RollInterpolator';
+OrientationInterpolator1787.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1787.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -0.2), Vector4(0, 0, 1, -0.22), Vector4(0, 0, 1, -0.2), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1787);
+OrientationInterpolator1788 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1788.X3DName := 'Jump_r_acromioclavicular_RollInterpolator';
+OrientationInterpolator1788.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1788.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -0.05), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1788);
+OrientationInterpolator1789 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1789.X3DName := 'Jump_sacroiliac_YawInterpolator';
+OrientationInterpolator1789.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1789.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, -1, 0, 0.1), Vector4(0, 1, 0, 0), Vector4(0, 1, -1, 0.24), Vector4(0, -1, 0, 0.4), Vector4(0, 1, 0, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1789);
+OrientationInterpolator1790 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1790.X3DName := 'Jump_vl5_YawInterpolator';
+OrientationInterpolator1790.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1790.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, 1, 0, -0.1), Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0), Vector4(1, 0, 0, 0.6), Vector4(0, 1, 0, 0.1), Vector4(0, 1, 0, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1790);
+OrientationInterpolator1791 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1791.X3DName := 'Jump_vc6_YawInterpolator';
+OrientationInterpolator1791.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1791.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0.8), Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0), Vector4(-1, 0, 0, 0.6), Vector4(0, -1, 0, 0.8), Vector4(0, 1, 0, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1791);
+OrientationInterpolator1792 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1792.X3DName := 'Jump_l_thumb1_PitchInterpolator';
 end;
 
 procedure InitJinLOA4Part346;
 begin
-OrientationInterpolator1909 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1909.X3DName := 'Run_r_thumb1_PitchInterpolator';
-OrientationInterpolator1909.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1909.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.25), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.27), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
-Group1880.FdChildren.Add(OrientationInterpolator1909);
-Group17.FdChildren.Add(Group1880);
-Group1910 := TGroupNode.Create;
-Group1910.X3DName := 'JumpAnimation';
-TimeSensor1911 := TTimeSensorNode.Create;
-TimeSensor1911.X3DName := 'JumpTimer';
-TimeSensor1911.CycleInterval := 3.73;
-TimeSensor1911.Loop := True;
-Group1910.FdChildren.Add(TimeSensor1911);
-OrientationInterpolator1912 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1912.X3DName := 'Jump_r_metatarsal_PitchInterpolator';
-OrientationInterpolator1912.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
-OrientationInterpolator1912.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1912);
-OrientationInterpolator1913 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1913.X3DName := 'Jump_r_talocrural_RotationInterpolator';
-OrientationInterpolator1913.SetKey([0, 0.1, 0.15, 0.25, 0.28, 0.32, 0.35, 0.64, 0.76, 0.84, 0.88, 0.92, 0.96, 1]);
-OrientationInterpolator1913.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.6735), Vector4(-1, 0, 0, 0.6735), Vector4(-1, 0, 0, 0.3527), Vector4(-1, 0, 0, 0.3038), Vector4(-1, 0, 0, 0.07964), Vector4(1, 0, 0, 1.3), Vector4(1, 0, 0, 0.6509), Vector4(1, 0, 0, 0.3001), Vector4(-1, 0, 0, 0.2087), Vector4(-1, 0, 0, 0.3756), Vector4(-1, 0, 0, 0.3279), Vector4(-1, 0, 0, 0.1193), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1913);
-OrientationInterpolator1914 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1914.X3DName := 'Jump_r_knee_RotationInterpolator';
-OrientationInterpolator1914.SetKey([0, 0.2, 0.25, 0.3, 0.64, 0.76, 0.88, 1]);
-OrientationInterpolator1914.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 2.5), Vector4(1, 0, 0, 1.7), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.9507), Vector4(1, 0, 0, 0.5845), Vector4(1, 0, 0, 0.9054), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1914);
-OrientationInterpolator1915 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1915.X3DName := 'Jump_r_hip_RotationInterpolator';
-OrientationInterpolator1915.SetKey([0, 0.18, 0.24, 0.26, 0.28, 0.32, 0.48, 0.64, 0.76, 0.88, 1]);
-OrientationInterpolator1915.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.63), Vector4(-1, 0, 0, 1.7), Vector4(-1, 0, 0, 1.55), Vector4(-1, 0, 0, 0.8943), Vector4(-1, 0, 0, 0.3698), Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.4963), Vector4(-1, 0, 0, 0.3829), Vector4(-1, 0, 0, 0.5169), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1915);
-OrientationInterpolator1916 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1916.X3DName := 'Jump_l_talocrural_RotationInterpolator';
-OrientationInterpolator1916.SetKey([0, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.64, 0.76, 0.84, 0.88, 0.92, 0.96, 1]);
-OrientationInterpolator1916.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.625), Vector4(-1, 0, 0, 0.625), Vector4(-1, 0, 0, 0.3364), Vector4(-1, 0, 0, 0.2742), Vector4(-1, 0, 0, 0.05078), Vector4(1, 0, 0, 0.2833), Vector4(1, 0, 0, 0.6667), Vector4(1, 0, 0, 0.2833), Vector4(-1, 0, 0, 0.2108), Vector4(-1, 0, 0, 0.375), Vector4(-1, 0, 0, 0.3146), Vector4(-1, 0, 0, 0.1174), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1916);
-OrientationInterpolator1917 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1917.X3DName := 'Jump_l_knee_RotationInterpolator';
+OrientationInterpolator1792.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1792.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 1.1), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1792);
+OrientationInterpolator1793 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1793.X3DName := 'Jump_r_thumb1_PitchInterpolator';
+OrientationInterpolator1793.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1793.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 1.1), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
+Group1764.FdChildren.Add(OrientationInterpolator1793);
+Group17.FdChildren.Add(Group1764);
+Group1794 := TGroupNode.Create;
+Group1794.X3DName := 'KickAnimation';
+TimeSensor1795 := TTimeSensorNode.Create;
+TimeSensor1795.X3DName := 'KickTimer';
+TimeSensor1795.CycleInterval := 3.73;
+TimeSensor1795.Loop := True;
+Group1794.FdChildren.Add(TimeSensor1795);
+OrientationInterpolator1796 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1796.X3DName := 'Kick_l_sternoclavicular_RollInterpolator';
+OrientationInterpolator1796.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1796.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0.22), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1796);
+OrientationInterpolator1797 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1797.X3DName := 'Kick_l_acromioclavicular_RollInterpolator';
+OrientationInterpolator1797.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1797.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.05), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1797);
+OrientationInterpolator1798 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1798.X3DName := 'Kick_l_shoulder_RollInterpolator';
+OrientationInterpolator1798.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1798.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.76), Vector4(-0.25, 0, 1, 1.76), Vector4(0, 0, 1, 1.256), Vector4(0, 0, 1, 0.05), Vector4(0, 0, 1, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1798);
+OrientationInterpolator1799 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1799.X3DName := 'Kick_l_ForeArm_PitchInterpolator';
+OrientationInterpolator1799.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1799.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, -0.55), Vector4(-1, 0.25, 0, 2.55), Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1799);
+OrientationInterpolator1800 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1800.X3DName := 'Kick_l_radiocarpal_RollInterpolator';
+OrientationInterpolator1800.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1800.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 0.55), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 end;
 
 procedure InitJinLOA4Part347;
 begin
-OrientationInterpolator1917.SetKey([0, 0.28, 0.32, 0.48, 0.64, 0.76, 0.88, 1]);
-OrientationInterpolator1917.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 2.047), Vector4(1, 0, 0, 2.047), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.566), Vector4(1, 0, 0, 0.5913), Vector4(1, 0, 0, 0.9235), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1917);
-OrientationInterpolator1918 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1918.X3DName := 'Jump_l_hip_RotationInterpolator';
-OrientationInterpolator1918.SetKey([0, 0.28, 0.32, 0.36, 0.4, 0.44, 0.48, 0.64, 0.76, 0.88, 1]);
-OrientationInterpolator1918.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 4.349), Vector4(1, 0, 0, 4.349), Vector4(1, 0, 0, 4.615), Vector4(-1, 0, 0, 0.9136), Vector4(-1, 0, 0, 0.3614), Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.7869), Vector4(-1, 0, 0, 0.3918), Vector4(-1, 0, 0, 0.5433), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1918);
-OrientationInterpolator1919 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1919.X3DName := 'Jump_lower_body_RotationInterpolator';
-OrientationInterpolator1919.SetKey([0, 0.28, 0.32, 0.48, 0.76, 1]);
-OrientationInterpolator1919.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.1892), Vector4(1, 0, 0, 0.1892), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1919);
-OrientationInterpolator1920 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1920.X3DName := 'Jump_r_radiocarpal_RotationInterpolator';
-OrientationInterpolator1920.SetKey([0, 0.28, 0.32, 0.64, 0.76, 1]);
-OrientationInterpolator1920.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-0.0585279, 0.983903, -0.168849, 1.85956), Vector4(-0.0585279, 0.983903, -0.168849, 1.85956), Vector4(-0.00222418, 0.99801, -0.0630095, 1.46072), Vector4(0, 1, 0, 0.497349), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1920);
-OrientationInterpolator1921 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1921.X3DName := 'Jump_r_elbow_RotationInterpolator';
-OrientationInterpolator1921.SetKey([0, 0.28, 0.32, 0.64, 0.76, 1]);
-OrientationInterpolator1921.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.04151), Vector4(-1, 0, 0, 0.04151), Vector4(-1, 0, 0, 0.5855), Vector4(-1, 0, 0, 0.5852), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1921);
-OrientationInterpolator1922 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1922.X3DName := 'Jump_r_shoulder_RotationInterpolator';
-OrientationInterpolator1922.SetKey([0, 0.28, 0.32, 0.64, 0.76, 0.88, 1]);
-OrientationInterpolator1922.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0.9992, 0.02042, 0.03558, 4.688), Vector4(0.9992, 0.02042, 0.03558, 4.688), Vector4(0.9989, -0.04623, 0.005159, 4.079), Vector4(-0.8687, -0.2525, -0.4261, 1.501), Vector4(-0.941, -0.2893, -0.1754, 0.4788), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1922);
-OrientationInterpolator1923 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1923.X3DName := 'Jump_l_radiocarpal_RotationInterpolator';
-OrientationInterpolator1923.SetKey([0, 0.48, 0.52, 0.64, 0.76, 0.88, 1]);
-OrientationInterpolator1923.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0.0672928, 0.989475, -0.128107, 4.15574), Vector4(0.0672928, 0.989475, -0.128107, 4.15574), Vector4(0.00364942, 0.999901, 0.0135896, 4.5822), Vector4(0, -1, 0, 0.655922), Vector4(-0.00050618, -0.999999, 0.0012782, 1.28397), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1923);
-OrientationInterpolator1924 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1924.X3DName := 'Jump_l_elbow_RotationInterpolator';
-OrientationInterpolator1924.SetKey([0, 0.28, 0.32, 0.58, 0.72, 1]);
-OrientationInterpolator1924.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 1.13), Vector4(-1, 0, 0, 1.7), Vector4(-1, 0, 0, 1.7), Vector4(-1, 0, 0, 0.4), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1924);
-OrientationInterpolator1925 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1925.X3DName := 'Jump_l_shoulder_RotationInterpolator';
+Group1794.FdChildren.Add(OrientationInterpolator1800);
+OrientationInterpolator1801 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1801.X3DName := 'Kick_l_thumb1_PitchInterpolator';
+OrientationInterpolator1801.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1801.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 1.1), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1801);
+OrientationInterpolator1802 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1802.X3DName := 'Kick_r_sternoclavicular_RollInterpolator';
+OrientationInterpolator1802.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1802.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -0.2), Vector4(0, 0, 1, -0.22), Vector4(0, 0, 1, -0.2), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1802);
+OrientationInterpolator1803 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1803.X3DName := 'Kick_r_acromioclavicular_RollInterpolator';
+OrientationInterpolator1803.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1803.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -0.05), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1803);
+OrientationInterpolator1804 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1804.X3DName := 'Kick_r_shoulder_RollInterpolator';
+OrientationInterpolator1804.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1804.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -1.76), Vector4(0.25, 0, 1, -1.76), Vector4(0, 0, 1, -1.256), Vector4(0, 0, 1, -0.05), Vector4(0, 0, 1, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1804);
+OrientationInterpolator1805 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1805.X3DName := 'Kick_r_ForeArm_PitchInterpolator';
+OrientationInterpolator1805.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1805.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, -0.55), Vector4(1, 0.25, 0, -2.55), Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1805);
+OrientationInterpolator1806 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1806.X3DName := 'Kick_r_radiocarpal_RollInterpolator';
+OrientationInterpolator1806.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1806.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 1, 0, -0.55), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1806);
+OrientationInterpolator1807 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1807.X3DName := 'Kick_r_thumb1_PitchInterpolator';
+OrientationInterpolator1807.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1807.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 1.1), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1807);
+OrientationInterpolator1808 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1808.X3DName := 'Kick_r_hip_PitchInterpolator';
+OrientationInterpolator1808.SetKey([0, 0.2, 0.3, 0.5, 0.6, 0.9, 1]);
+OrientationInterpolator1808.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.9), Vector4(-1, 0, 0, 1.75), Vector4(-1, 0, 0, 2.25), Vector4(-1, 0, 0, 2), Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0)]);
 end;
 
 procedure InitJinLOA4Part348;
 begin
-OrientationInterpolator1925.SetKey([0, 0.28, 0.32, 0.64, 0.76, 0.88, 1]);
-OrientationInterpolator1925.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-0.9987, 0.02554, 0.04498, 1.57), Vector4(-0.9987, 0.02554, 0.04498, 1.57), Vector4(1, 0.0004113, 0.003055, 4.114), Vector4(-0.8413, 0.3238, 0.4329, 1.453), Vector4(-0.877, 0.4198, 0.2337, 0.6009), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1925);
-OrientationInterpolator1926 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1926.X3DName := 'Jump_head_RotationInterpolator';
-OrientationInterpolator1926.SetKey([0, 0.28, 0.32, 0.48, 0.76, 1]);
-OrientationInterpolator1926.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.5989), Vector4(-1, 0, 0, 0.5989), Vector4(-1, 0, 0, 0.3216), Vector4(1, 0, 0, 0.06503), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1926);
-OrientationInterpolator1927 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1927.X3DName := 'Jump_neck_RotationInterpolator';
-OrientationInterpolator1927.SetKey([0, 0.28, 0.32, 0.48, 0.76, 1]);
-OrientationInterpolator1927.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.1942), Vector4(-1, 0, 0, 0.1942), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.2284), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1927);
-OrientationInterpolator1928 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1928.X3DName := 'Jump_upper_body_RotationInterpolator';
-OrientationInterpolator1928.SetKey([0, 0.22, 0.28, 0.34, 0.71, 0.88, 1]);
-OrientationInterpolator1928.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.05), Vector4(1, 0, 0, 1.051), Vector4(-1, 0, 0, 0.257), Vector4(1, 0, 0, 0.2171), Vector4(1, 0, 0, 0.3465), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1928);
-OrientationInterpolator1929 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1929.X3DName := 'Jump_whole_body_RotationInterpolator';
-OrientationInterpolator1929.SetKey([0, 0.28, 0.32, 0.48, 0.64, 0.76, 1]);
-OrientationInterpolator1929.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.3273), Vector4(1, 0, 0, 0.3273), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1929);
-PositionInterpolator1930 := TPositionInterpolatorNode.Create;
-PositionInterpolator1930.X3DName := 'Jump_whole_body_TranslationInterpolator';
-PositionInterpolator1930.SetKey([0, 0.04, 0.07, 0.11, 0.15, 0.19, 0.22, 0.25, 0.27, 0.31, 0.33, 0.35, 0.38, 0.53, 0.544, 0.76, 0.8, 0.84, 0.88, 0.92, 0.96, 1]);
-PositionInterpolator1930.SetKeyValue([Vector3(0, 0, 0), Vector3(0, -0.01264, -0.01289), Vector3(0, -0.04712, -0.03738), Vector3(-0.0003345, -0.1049, -0.05353), Vector3(-0.0005712, -0.1892, -0.06561), Vector3(-0.0008233, -0.286, -0.06276), Vector3(-0.0009591, -0.3795, -0.05148), Vector3(-0.00106, -0.4484, -0.03656), Vector3(-0.00106, -0.4484, -0.03656), Vector3(-0.001122, -0.25, -0.1499), Vector3(-0.0008616, -0.05, -0.06358), Vector3(-0.0005128, 0.15, -0.05488), Vector3(0.0004779, 0.55, 0.02732), Vector3(0.0001728, 1.385, 0.006873), Vector3(0.00017, 1.395, 0.0069), Vector3(0, 0.35, 0.02148), Vector3(0, -0.01299, -0.01057), Vector3(0, -0.06932, -0.01064), Vector3(0.0001365, -0.1037, -0.005059), Vector3(0.0001279, -0.07198, -0.007596), Vector3(0.000141, -0.01626, -0.004935), Vector3(0, 0, 0)]);
-Group1910.FdChildren.Add(PositionInterpolator1930);
-OrientationInterpolator1931 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1931.X3DName := 'Jump_l_sternoclavicular_RollInterpolator';
-OrientationInterpolator1931.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1931.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0.22), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1931);
-OrientationInterpolator1932 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1932.X3DName := 'Jump_l_acromioclavicular_RollInterpolator';
-OrientationInterpolator1932.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1932.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.05), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1932);
-OrientationInterpolator1933 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1933.X3DName := 'Jump_r_sternoclavicular_RollInterpolator';
+Group1794.FdChildren.Add(OrientationInterpolator1808);
+OrientationInterpolator1809 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1809.X3DName := 'Kick_r_knee_PitchInterpolator';
+OrientationInterpolator1809.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1809.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.95), Vector4(1, 0, 0, 1.75), Vector4(-1, 0, 0, 0.28), Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1809);
+OrientationInterpolator1810 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1810.X3DName := 'Kick_l_hip_PitchInterpolator';
+OrientationInterpolator1810.SetKey([0, 0.2, 0.3, 0.5, 0.6, 0.9, 1]);
+OrientationInterpolator1810.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1810);
+OrientationInterpolator1811 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1811.X3DName := 'Kick_l_knee_PitchInterpolator';
+OrientationInterpolator1811.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1811.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1811);
+OrientationInterpolator1812 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1812.X3DName := 'Kick_r_talocrural_PitchInterpolator';
+OrientationInterpolator1812.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
+OrientationInterpolator1812.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.9), Vector4(-1, 0, 0, 0.95), Vector4(1, 0, 0, 0.75), Vector4(-1, 0, 0, 0.05), Vector4(1, 0, 0, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1812);
+OrientationInterpolator1813 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1813.X3DName := 'Kick_r_metatarsal_PitchInterpolator';
+OrientationInterpolator1813.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
+OrientationInterpolator1813.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(-1, 0, 0, 0.5), Vector4(-1, 0, 0, 0.7), Vector4(1, 0, 0, 0.75), Vector4(-1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1813);
+OrientationInterpolator1814 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1814.X3DName := 'Kick_sacroiliac_YawInterpolator';
+OrientationInterpolator1814.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
+OrientationInterpolator1814.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, -1, 0, 0.1), Vector4(0, 1, 0, 0), Vector4(0, 1, -1, 0.24), Vector4(0, -1, 0, 0.4), Vector4(0, 1, 0, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1814);
+OrientationInterpolator1815 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1815.X3DName := 'Kick_vl5_YawInterpolator';
+OrientationInterpolator1815.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1815.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1815);
+OrientationInterpolator1816 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1816.X3DName := 'Kick_vc6_YawInterpolator';
+OrientationInterpolator1816.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
+OrientationInterpolator1816.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 end;
 
 procedure InitJinLOA4Part349;
 begin
-OrientationInterpolator1933.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1933.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -0.2), Vector4(0, 0, 1, -0.22), Vector4(0, 0, 1, -0.2), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1933);
-OrientationInterpolator1934 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1934.X3DName := 'Jump_r_acromioclavicular_RollInterpolator';
-OrientationInterpolator1934.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1934.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -0.05), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1934);
-OrientationInterpolator1935 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1935.X3DName := 'Jump_sacroiliac_YawInterpolator';
-OrientationInterpolator1935.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1935.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, -1, 0, 0.1), Vector4(0, 1, 0, 0), Vector4(0, 1, -1, 0.24), Vector4(0, -1, 0, 0.4), Vector4(0, 1, 0, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1935);
-OrientationInterpolator1936 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1936.X3DName := 'Jump_vl5_YawInterpolator';
-OrientationInterpolator1936.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
-OrientationInterpolator1936.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, 1, 0, -0.1), Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0), Vector4(1, 0, 0, 0.6), Vector4(0, 1, 0, 0.1), Vector4(0, 1, 0, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1936);
-OrientationInterpolator1937 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1937.X3DName := 'Jump_vc6_YawInterpolator';
-OrientationInterpolator1937.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
-OrientationInterpolator1937.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0.8), Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0), Vector4(-1, 0, 0, 0.6), Vector4(0, -1, 0, 0.8), Vector4(0, 1, 0, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1937);
-OrientationInterpolator1938 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1938.X3DName := 'Jump_l_thumb1_PitchInterpolator';
-OrientationInterpolator1938.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1938.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 1.1), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1938);
-OrientationInterpolator1939 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1939.X3DName := 'Jump_r_thumb1_PitchInterpolator';
-OrientationInterpolator1939.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1939.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 1.1), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
-Group1910.FdChildren.Add(OrientationInterpolator1939);
-Group17.FdChildren.Add(Group1910);
-Group1940 := TGroupNode.Create;
-Group1940.X3DName := 'KickAnimation';
-TimeSensor1941 := TTimeSensorNode.Create;
-TimeSensor1941.X3DName := 'KickTimer';
-TimeSensor1941.CycleInterval := 3.73;
-TimeSensor1941.Loop := True;
+Group1794.FdChildren.Add(OrientationInterpolator1816);
+OrientationInterpolator1817 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1817.X3DName := 'Kick_lower_body_RotationInterpolator';
+OrientationInterpolator1817.SetKey([0, 0.5, 1]);
+OrientationInterpolator1817.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1817);
+OrientationInterpolator1818 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1818.X3DName := 'Kick_upper_body_RotationInterpolator';
+OrientationInterpolator1818.SetKey([0, 0.5, 1]);
+OrientationInterpolator1818.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1818);
+OrientationInterpolator1819 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1819.X3DName := 'Kick_whole_body_RotationInterpolator';
+OrientationInterpolator1819.SetKey([0, 0.5, 1]);
+OrientationInterpolator1819.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1819);
+PositionInterpolator1820 := TPositionInterpolatorNode.Create;
+PositionInterpolator1820.X3DName := 'Kick_whole_body_TranslationInterpolator';
+PositionInterpolator1820.SetKey([0, 0.5, 1]);
+PositionInterpolator1820.SetKeyValue([Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]);
+Group1794.FdChildren.Add(PositionInterpolator1820);
+OrientationInterpolator1821 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator1821.X3DName := 'Kick_neck_RotationInterpolator';
+OrientationInterpolator1821.SetKey([0, 0.25, 0.55, 1]);
+OrientationInterpolator1821.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.5), Vector4(0, 0, 1, 0)]);
+Group1794.FdChildren.Add(OrientationInterpolator1821);
+Group17.FdChildren.Add(Group1794);
+Group1822 := TGroupNode.Create;
+Group1822.X3DName := 'Interface';
+Transform1823 := TTransformNode.Create;
+Transform1823.X3DName := 'CoordinateSystemFloor';
+Transform1823.Scale := Vector3(0.1, 0.1, 0.1);
+Shape1824 := TShapeNode.Create;
+Shape1824.X3DName := 'AxisLinesShape';
+IndexedLineSet1825 := TIndexedLineSetNode.Create;
+IndexedLineSet1825.ColorPerVertex := False;
+IndexedLineSet1825.SetColorIndex([0, 1, 2]);
+IndexedLineSet1825.SetCoordIndex([0, 1, -1, 0, 2, -1, 0, 3, -1]);
+Color1826 := TColorNode.Create;
+Color1826.SetColor([Vector3(1, 0, 0), Vector3(0, 0.6, 0), Vector3(0, 0, 1)]);
 end;
 
 procedure InitJinLOA4Part350;
 begin
-Group1940.FdChildren.Add(TimeSensor1941);
-OrientationInterpolator1942 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1942.X3DName := 'Kick_l_sternoclavicular_RollInterpolator';
-OrientationInterpolator1942.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1942.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0.22), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1942);
-OrientationInterpolator1943 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1943.X3DName := 'Kick_l_acromioclavicular_RollInterpolator';
-OrientationInterpolator1943.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1943.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.05), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1943);
-OrientationInterpolator1944 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1944.X3DName := 'Kick_l_shoulder_RollInterpolator';
-OrientationInterpolator1944.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1944.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.76), Vector4(-0.25, 0, 1, 1.76), Vector4(0, 0, 1, 1.256), Vector4(0, 0, 1, 0.05), Vector4(0, 0, 1, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1944);
-OrientationInterpolator1945 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1945.X3DName := 'Kick_l_ForeArm_PitchInterpolator';
-OrientationInterpolator1945.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1945.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, -0.55), Vector4(-1, 0.25, 0, 2.55), Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1945);
-OrientationInterpolator1946 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1946.X3DName := 'Kick_l_radiocarpal_RollInterpolator';
-OrientationInterpolator1946.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1946.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 0.55), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1946);
-OrientationInterpolator1947 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1947.X3DName := 'Kick_l_thumb1_PitchInterpolator';
-OrientationInterpolator1947.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1947.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 1.1), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1947);
-OrientationInterpolator1948 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1948.X3DName := 'Kick_r_sternoclavicular_RollInterpolator';
-OrientationInterpolator1948.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1948.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -0.2), Vector4(0, 0, 1, -0.22), Vector4(0, 0, 1, -0.2), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1948);
-OrientationInterpolator1949 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1949.X3DName := 'Kick_r_acromioclavicular_RollInterpolator';
-OrientationInterpolator1949.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1949.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -0.05), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+IndexedLineSet1825.Color := Color1826;
+Coordinate1827 := TCoordinateNode.Create;
+Coordinate1827.SetPoint([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1)]);
+IndexedLineSet1825.Coord := Coordinate1827;
+AddLinePickGeometry(Transform1823, IndexedLineSet1825);
+Shape1824.Geometry := IndexedLineSet1825;
+Transform1823.FdChildren.Add(Shape1824);
+Group1822.FdChildren.Add(Transform1823);
+ProximitySensor1828 := TProximitySensorNode.Create;
+ProximitySensor1828.X3DName := 'HudProx';
+ProximitySensor1828.Size := Vector3(50, 50, 50);
+Group1822.FdChildren.Add(ProximitySensor1828);
+Transform1829 := TTransformNode.Create;
+Transform1829.X3DName := 'HudXform';
+Transform1829.Translation := Vector3(2, 1, 2);
+Transform1829.Rotation := Vector4(0, 1, 0, 0.78);
+Transform1830 := TTransformNode.Create;
+Transform1830.Translation := Vector3(-0.4, -0.01, -0.75);
+Transform1830.Scale := Vector3(0.02, 0.02, 0.02);
+Transform1831 := TTransformNode.Create;
+Transform1831.X3DName := 'Stand_Text';
+Transform1831.Translation := Vector3(0, -0.9, 0);
+TouchSensor1832 := TTouchSensorNode.Create;
+TouchSensor1832.X3DName := 'Stand_Touch';
+Transform1831.FdChildren.Add(TouchSensor1832);
+Shape1833 := TShapeNode.Create;
+Shape1833.X3DName := 'StandText';
+Appearance1834 := TAppearanceNode.Create;
+Material1835 := TMaterialNode.Create;
+Material1835.X3DName := 'text_color';
+Material1835.AmbientIntensity := 1;
+Material1835.DiffuseColor := Vector3(0.819, 0.521, 0.169);
+Material1835.SpecularColor := Vector3(0.819, 0.521, 0.169);
+Material1835.EmissiveColor := Vector3(0.819, 0.521, 0.169);
+Appearance1834.Material := Material1835;
+Shape1833.Appearance := Appearance1834;
+Text1836 := TTextNode.Create;
+Text1836.SetText(['Stand']);
+FontStyle1837 := TFontStyleNode.Create;
+FontStyle1837.Family := ffSans;
 end;
 
 procedure InitJinLOA4Part351;
 begin
-Group1940.FdChildren.Add(OrientationInterpolator1949);
-OrientationInterpolator1950 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1950.X3DName := 'Kick_r_shoulder_RollInterpolator';
-OrientationInterpolator1950.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1950.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -1.76), Vector4(0.25, 0, 1, -1.76), Vector4(0, 0, 1, -1.256), Vector4(0, 0, 1, -0.05), Vector4(0, 0, 1, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1950);
-OrientationInterpolator1951 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1951.X3DName := 'Kick_r_ForeArm_PitchInterpolator';
-OrientationInterpolator1951.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1951.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, -0.55), Vector4(1, 0.25, 0, -2.55), Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1951);
-OrientationInterpolator1952 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1952.X3DName := 'Kick_r_radiocarpal_RollInterpolator';
-OrientationInterpolator1952.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1952.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 1, 0, -0.55), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1952);
-OrientationInterpolator1953 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1953.X3DName := 'Kick_r_thumb1_PitchInterpolator';
-OrientationInterpolator1953.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1953.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 1.1), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1953);
-OrientationInterpolator1954 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1954.X3DName := 'Kick_r_hip_PitchInterpolator';
-OrientationInterpolator1954.SetKey([0, 0.2, 0.3, 0.5, 0.6, 0.9, 1]);
-OrientationInterpolator1954.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0.9), Vector4(-1, 0, 0, 1.75), Vector4(-1, 0, 0, 2.25), Vector4(-1, 0, 0, 2), Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1954);
-OrientationInterpolator1955 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1955.X3DName := 'Kick_r_knee_PitchInterpolator';
-OrientationInterpolator1955.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1955.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 1.95), Vector4(1, 0, 0, 1.75), Vector4(-1, 0, 0, 0.28), Vector4(1, 0, 0, 0), Vector4(1, 0, 0, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1955);
-OrientationInterpolator1956 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1956.X3DName := 'Kick_l_hip_PitchInterpolator';
-OrientationInterpolator1956.SetKey([0, 0.2, 0.3, 0.5, 0.6, 0.9, 1]);
-OrientationInterpolator1956.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1956);
-OrientationInterpolator1957 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1957.X3DName := 'Kick_l_knee_PitchInterpolator';
-OrientationInterpolator1957.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1957.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Text1836.FontStyle := FontStyle1837;
+Shape1833.Geometry := Text1836;
+Transform1831.FdChildren.Add(Shape1833);
+Shape1838 := TShapeNode.Create;
+Shape1838.X3DName := 'Stand_Back';
+Appearance1839 := TAppearanceNode.Create;
+Material1840 := TMaterialNode.Create;
+Material1840.X3DName := 'Clear';
+Material1840.AmbientIntensity := 1;
+Material1840.DiffuseColor := Vector3(0, 0.5, 0);
+Material1840.EmissiveColor := Vector3(0, 0.5, 0);
+Material1840.Transparency := 0.8;
+Appearance1839.Material := Material1840;
+Shape1838.Appearance := Appearance1839;
+IndexedFaceSet1841 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1841.X3DName := 'Backing';
+IndexedFaceSet1841.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1842 := TCoordinateNode.Create;
+Coordinate1842.SetPoint([Vector3(-0.2, -0.25, -0.01), Vector3(3, -0.25, -0.01), Vector3(3, 1, -0.01), Vector3(-0.2, 1, -0.01)]);
+IndexedFaceSet1841.Coord := Coordinate1842;
+Shape1838.Geometry := IndexedFaceSet1841;
+Transform1831.FdChildren.Add(Shape1838);
+Transform1830.FdChildren.Add(Transform1831);
+Transform1843 := TTransformNode.Create;
+Transform1843.X3DName := 'Pitch_Text';
+Transform1843.Translation := Vector3(0, -2.4, 0);
+TouchSensor1844 := TTouchSensorNode.Create;
+TouchSensor1844.X3DName := 'Pitch_Touch';
+Transform1843.FdChildren.Add(TouchSensor1844);
+Shape1845 := TShapeNode.Create;
+Shape1845.X3DName := 'PitchText';
+Appearance1846 := TAppearanceNode.Create;
+Appearance1846.Material := Material1835;
+Shape1845.Appearance := Appearance1846;
+Text1848 := TTextNode.Create;
+Text1848.SetText(['Pitch']);
+FontStyle1849 := TFontStyleNode.Create;
+FontStyle1849.Family := ffSans;
+Text1848.FontStyle := FontStyle1849;
+Shape1845.Geometry := Text1848;
 end;
 
 procedure InitJinLOA4Part352;
 begin
-Group1940.FdChildren.Add(OrientationInterpolator1957);
-OrientationInterpolator1958 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1958.X3DName := 'Kick_r_talocrural_PitchInterpolator';
-OrientationInterpolator1958.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
-OrientationInterpolator1958.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(-1, 0, 0, 0.9), Vector4(-1, 0, 0, 0.95), Vector4(1, 0, 0, 0.75), Vector4(-1, 0, 0, 0.05), Vector4(1, 0, 0, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1958);
-OrientationInterpolator1959 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1959.X3DName := 'Kick_r_metatarsal_PitchInterpolator';
-OrientationInterpolator1959.SetKey([0, 0.2, 0.4, 0.6, 0.7, 1]);
-OrientationInterpolator1959.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(-1, 0, 0, 0.5), Vector4(-1, 0, 0, 0.7), Vector4(1, 0, 0, 0.75), Vector4(-1, 0, 0, 0.2), Vector4(1, 0, 0, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1959);
-OrientationInterpolator1960 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1960.X3DName := 'Kick_sacroiliac_YawInterpolator';
-OrientationInterpolator1960.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
-OrientationInterpolator1960.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, -1, 0, 0.1), Vector4(0, 1, 0, 0), Vector4(0, 1, -1, 0.24), Vector4(0, -1, 0, 0.4), Vector4(0, 1, 0, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1960);
-OrientationInterpolator1961 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1961.X3DName := 'Kick_vl5_YawInterpolator';
-OrientationInterpolator1961.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
-OrientationInterpolator1961.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1961);
-OrientationInterpolator1962 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1962.X3DName := 'Kick_vc6_YawInterpolator';
-OrientationInterpolator1962.SetKey([0, 0.2, 0.4, 0.5, 0.6, 0.8, 1]);
-OrientationInterpolator1962.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1962);
-OrientationInterpolator1963 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1963.X3DName := 'Kick_lower_body_RotationInterpolator';
-OrientationInterpolator1963.SetKey([0, 0.5, 1]);
-OrientationInterpolator1963.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1963);
-OrientationInterpolator1964 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1964.X3DName := 'Kick_upper_body_RotationInterpolator';
-OrientationInterpolator1964.SetKey([0, 0.5, 1]);
-OrientationInterpolator1964.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1964);
-OrientationInterpolator1965 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1965.X3DName := 'Kick_whole_body_RotationInterpolator';
-OrientationInterpolator1965.SetKey([0, 0.5, 1]);
-OrientationInterpolator1965.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
+Transform1843.FdChildren.Add(Shape1845);
+Shape1850 := TShapeNode.Create;
+Shape1850.X3DName := 'Pitch_Back';
+Appearance1851 := TAppearanceNode.Create;
+Appearance1851.Material := Material1840;
+Shape1850.Appearance := Appearance1851;
+Shape1850.Geometry := IndexedFaceSet1841;
+Transform1843.FdChildren.Add(Shape1850);
+Transform1830.FdChildren.Add(Transform1843);
+Transform1854 := TTransformNode.Create;
+Transform1854.X3DName := 'Yaw_Text';
+Transform1854.Translation := Vector3(0, -3.8, 0);
+TouchSensor1855 := TTouchSensorNode.Create;
+TouchSensor1855.X3DName := 'Yaw_Touch';
+Transform1854.FdChildren.Add(TouchSensor1855);
+Shape1856 := TShapeNode.Create;
+Shape1856.X3DName := 'YawText';
+Appearance1857 := TAppearanceNode.Create;
+Appearance1857.Material := Material1835;
+Shape1856.Appearance := Appearance1857;
+Text1859 := TTextNode.Create;
+Text1859.SetText(['Yaw']);
+FontStyle1860 := TFontStyleNode.Create;
+FontStyle1860.Family := ffSans;
+Text1859.FontStyle := FontStyle1860;
+Shape1856.Geometry := Text1859;
+Transform1854.FdChildren.Add(Shape1856);
+Shape1861 := TShapeNode.Create;
+Shape1861.X3DName := 'Yaw_Back';
+Appearance1862 := TAppearanceNode.Create;
+Appearance1862.Material := Material1840;
+Shape1861.Appearance := Appearance1862;
+Shape1861.Geometry := IndexedFaceSet1841;
+Transform1854.FdChildren.Add(Shape1861);
+Transform1830.FdChildren.Add(Transform1854);
+Transform1865 := TTransformNode.Create;
+Transform1865.X3DName := 'Roll_Text';
+Transform1865.Translation := Vector3(0, -5.2, 0);
+TouchSensor1866 := TTouchSensorNode.Create;
+TouchSensor1866.X3DName := 'Roll_Touch';
 end;
 
 procedure InitJinLOA4Part353;
 begin
-Group1940.FdChildren.Add(OrientationInterpolator1965);
-PositionInterpolator1966 := TPositionInterpolatorNode.Create;
-PositionInterpolator1966.X3DName := 'Kick_whole_body_TranslationInterpolator';
-PositionInterpolator1966.SetKey([0, 0.5, 1]);
-PositionInterpolator1966.SetKeyValue([Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]);
-Group1940.FdChildren.Add(PositionInterpolator1966);
-OrientationInterpolator1967 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator1967.X3DName := 'Kick_neck_RotationInterpolator';
-OrientationInterpolator1967.SetKey([0, 0.25, 0.55, 1]);
-OrientationInterpolator1967.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.7), Vector4(1, 0, 0, 0.5), Vector4(0, 0, 1, 0)]);
-Group1940.FdChildren.Add(OrientationInterpolator1967);
-Group17.FdChildren.Add(Group1940);
-Group1968 := TGroupNode.Create;
-Group1968.X3DName := 'Interface';
-Transform1969 := TTransformNode.Create;
-Transform1969.X3DName := 'CoordinateSystemFloor';
-Transform1969.Scale := Vector3(0.1, 0.1, 0.1);
-Shape1970 := TShapeNode.Create;
-Shape1970.X3DName := 'AxisLinesShape';
-IndexedLineSet1971 := TIndexedLineSetNode.Create;
-IndexedLineSet1971.ColorPerVertex := False;
-IndexedLineSet1971.SetColorIndex([0, 1, 2]);
-IndexedLineSet1971.SetCoordIndex([0, 1, -1, 0, 2, -1, 0, 3, -1]);
-Color1972 := TColorNode.Create;
-Color1972.SetColor([Vector3(1, 0, 0), Vector3(0, 0.6, 0), Vector3(0, 0, 1)]);
-IndexedLineSet1971.Color := Color1972;
-Coordinate1973 := TCoordinateNode.Create;
-Coordinate1973.SetPoint([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1)]);
-IndexedLineSet1971.Coord := Coordinate1973;
-AddLinePickGeometry(Transform1969, IndexedLineSet1971);
-Shape1970.Geometry := IndexedLineSet1971;
-Transform1969.FdChildren.Add(Shape1970);
-Group1968.FdChildren.Add(Transform1969);
-ProximitySensor1974 := TProximitySensorNode.Create;
-ProximitySensor1974.X3DName := 'HudProx';
-ProximitySensor1974.Size := Vector3(50, 50, 50);
-Group1968.FdChildren.Add(ProximitySensor1974);
-Transform1975 := TTransformNode.Create;
-Transform1975.X3DName := 'HudXform';
-Transform1975.Translation := Vector3(2, 1, 2);
+Transform1865.FdChildren.Add(TouchSensor1866);
+Shape1867 := TShapeNode.Create;
+Shape1867.X3DName := 'RollText';
+Appearance1868 := TAppearanceNode.Create;
+Appearance1868.Material := Material1835;
+Shape1867.Appearance := Appearance1868;
+Text1870 := TTextNode.Create;
+Text1870.SetText(['Roll']);
+FontStyle1871 := TFontStyleNode.Create;
+FontStyle1871.Family := ffSans;
+Text1870.FontStyle := FontStyle1871;
+Shape1867.Geometry := Text1870;
+Transform1865.FdChildren.Add(Shape1867);
+Shape1872 := TShapeNode.Create;
+Shape1872.X3DName := 'Roll_Back';
+Appearance1873 := TAppearanceNode.Create;
+Appearance1873.Material := Material1840;
+Shape1872.Appearance := Appearance1873;
+Shape1872.Geometry := IndexedFaceSet1841;
+Transform1865.FdChildren.Add(Shape1872);
+Transform1830.FdChildren.Add(Transform1865);
+Transform1876 := TTransformNode.Create;
+Transform1876.X3DName := 'Walk_Text';
+Transform1876.Translation := Vector3(0, -6.6, 0);
+TouchSensor1877 := TTouchSensorNode.Create;
+TouchSensor1877.X3DName := 'Walk_Touch';
+Transform1876.FdChildren.Add(TouchSensor1877);
+Shape1878 := TShapeNode.Create;
+Shape1878.X3DName := 'WalkText';
+Appearance1879 := TAppearanceNode.Create;
+Appearance1879.Material := Material1835;
+Shape1878.Appearance := Appearance1879;
+Text1881 := TTextNode.Create;
+Text1881.SetText(['Walk']);
+FontStyle1882 := TFontStyleNode.Create;
+FontStyle1882.Family := ffSans;
+Text1881.FontStyle := FontStyle1882;
+Shape1878.Geometry := Text1881;
+Transform1876.FdChildren.Add(Shape1878);
+Shape1883 := TShapeNode.Create;
 end;
 
 procedure InitJinLOA4Part354;
 begin
-Transform1975.Rotation := Vector4(0, 1, 0, 0.78);
-Transform1976 := TTransformNode.Create;
-Transform1976.Translation := Vector3(-0.4, -0.01, -0.75);
-Transform1976.Scale := Vector3(0.02, 0.02, 0.02);
-Transform1977 := TTransformNode.Create;
-Transform1977.X3DName := 'Stand_Text';
-Transform1977.Translation := Vector3(0, -0.9, 0);
-TouchSensor1978 := TTouchSensorNode.Create;
-TouchSensor1978.X3DName := 'Stand_Touch';
-Transform1977.FdChildren.Add(TouchSensor1978);
-Shape1979 := TShapeNode.Create;
-Shape1979.X3DName := 'StandText';
-Appearance1980 := TAppearanceNode.Create;
-Material1981 := TMaterialNode.Create;
-Material1981.X3DName := 'text_color';
-Material1981.AmbientIntensity := 1;
-Material1981.DiffuseColor := Vector3(0.819, 0.521, 0.169);
-Material1981.SpecularColor := Vector3(0.819, 0.521, 0.169);
-Material1981.EmissiveColor := Vector3(0.819, 0.521, 0.169);
-Appearance1980.Material := Material1981;
-Shape1979.Appearance := Appearance1980;
-Text1982 := TTextNode.Create;
-Text1982.SetText(['Stand']);
-FontStyle1983 := TFontStyleNode.Create;
-FontStyle1983.Family := ffSans;
-Text1982.FontStyle := FontStyle1983;
-Shape1979.Geometry := Text1982;
-Transform1977.FdChildren.Add(Shape1979);
-Shape1984 := TShapeNode.Create;
-Shape1984.X3DName := 'Stand_Back';
-Appearance1985 := TAppearanceNode.Create;
-Material1986 := TMaterialNode.Create;
-Material1986.X3DName := 'Clear';
-Material1986.AmbientIntensity := 1;
-Material1986.DiffuseColor := Vector3(0, 0.5, 0);
-Material1986.EmissiveColor := Vector3(0, 0.5, 0);
-Material1986.Transparency := 0.8;
-Appearance1985.Material := Material1986;
-Shape1984.Appearance := Appearance1985;
-IndexedFaceSet1987 := TIndexedFaceSetNode.Create;
+Shape1883.X3DName := 'Walk_Back';
+Appearance1884 := TAppearanceNode.Create;
+Appearance1884.Material := Material1840;
+Shape1883.Appearance := Appearance1884;
+Shape1883.Geometry := IndexedFaceSet1841;
+Transform1876.FdChildren.Add(Shape1883);
+Transform1830.FdChildren.Add(Transform1876);
+Transform1887 := TTransformNode.Create;
+Transform1887.X3DName := 'Run_Text';
+Transform1887.Translation := Vector3(0, -8, 0);
+TouchSensor1888 := TTouchSensorNode.Create;
+TouchSensor1888.X3DName := 'Run_Touch';
+Transform1887.FdChildren.Add(TouchSensor1888);
+Shape1889 := TShapeNode.Create;
+Shape1889.X3DName := 'RunText';
+Appearance1890 := TAppearanceNode.Create;
+Appearance1890.Material := Material1835;
+Shape1889.Appearance := Appearance1890;
+Text1892 := TTextNode.Create;
+Text1892.SetText(['Run']);
+FontStyle1893 := TFontStyleNode.Create;
+FontStyle1893.Family := ffSans;
+Text1892.FontStyle := FontStyle1893;
+Shape1889.Geometry := Text1892;
+Transform1887.FdChildren.Add(Shape1889);
+Shape1894 := TShapeNode.Create;
+Shape1894.X3DName := 'Run_Back';
+Appearance1895 := TAppearanceNode.Create;
+Appearance1895.Material := Material1840;
+Shape1894.Appearance := Appearance1895;
+Shape1894.Geometry := IndexedFaceSet1841;
+Transform1887.FdChildren.Add(Shape1894);
+Transform1830.FdChildren.Add(Transform1887);
+Transform1898 := TTransformNode.Create;
+Transform1898.X3DName := 'Jump_Text';
+Transform1898.Translation := Vector3(0, -9.4, 0);
+TouchSensor1899 := TTouchSensorNode.Create;
+TouchSensor1899.X3DName := 'Jump_Touch';
+Transform1898.FdChildren.Add(TouchSensor1899);
+Shape1900 := TShapeNode.Create;
 end;
 
 procedure InitJinLOA4Part355;
 begin
-IndexedFaceSet1987.X3DName := 'Backing';
-IndexedFaceSet1987.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1988 := TCoordinateNode.Create;
-Coordinate1988.SetPoint([Vector3(-0.2, -0.25, -0.01), Vector3(3, -0.25, -0.01), Vector3(3, 1, -0.01), Vector3(-0.2, 1, -0.01)]);
-IndexedFaceSet1987.Coord := Coordinate1988;
-Shape1984.Geometry := IndexedFaceSet1987;
-Transform1977.FdChildren.Add(Shape1984);
-Transform1976.FdChildren.Add(Transform1977);
-Transform1989 := TTransformNode.Create;
-Transform1989.X3DName := 'Pitch_Text';
-Transform1989.Translation := Vector3(0, -2.4, 0);
-TouchSensor1990 := TTouchSensorNode.Create;
-TouchSensor1990.X3DName := 'Pitch_Touch';
-Transform1989.FdChildren.Add(TouchSensor1990);
-Shape1991 := TShapeNode.Create;
-Shape1991.X3DName := 'PitchText';
-Appearance1992 := TAppearanceNode.Create;
-Appearance1992.Material := Material1981;
-Shape1991.Appearance := Appearance1992;
-Text1994 := TTextNode.Create;
-Text1994.SetText(['Pitch']);
-FontStyle1995 := TFontStyleNode.Create;
-FontStyle1995.Family := ffSans;
-Text1994.FontStyle := FontStyle1995;
-Shape1991.Geometry := Text1994;
-Transform1989.FdChildren.Add(Shape1991);
-Shape1996 := TShapeNode.Create;
-Shape1996.X3DName := 'Pitch_Back';
-Appearance1997 := TAppearanceNode.Create;
-Appearance1997.Material := Material1986;
-Shape1996.Appearance := Appearance1997;
-Shape1996.Geometry := IndexedFaceSet1987;
-Transform1989.FdChildren.Add(Shape1996);
-Transform1976.FdChildren.Add(Transform1989);
-Transform2000 := TTransformNode.Create;
-Transform2000.X3DName := 'Yaw_Text';
-Transform2000.Translation := Vector3(0, -3.8, 0);
-TouchSensor2001 := TTouchSensorNode.Create;
-TouchSensor2001.X3DName := 'Yaw_Touch';
-Transform2000.FdChildren.Add(TouchSensor2001);
+Shape1900.X3DName := 'JumpText';
+Appearance1901 := TAppearanceNode.Create;
+Appearance1901.Material := Material1835;
+Shape1900.Appearance := Appearance1901;
+Text1903 := TTextNode.Create;
+Text1903.SetText(['Jump']);
+FontStyle1904 := TFontStyleNode.Create;
+FontStyle1904.Family := ffSans;
+Text1903.FontStyle := FontStyle1904;
+Shape1900.Geometry := Text1903;
+Transform1898.FdChildren.Add(Shape1900);
+Shape1905 := TShapeNode.Create;
+Shape1905.X3DName := 'Jump_Back';
+Appearance1906 := TAppearanceNode.Create;
+Appearance1906.Material := Material1840;
+Shape1905.Appearance := Appearance1906;
+Shape1905.Geometry := IndexedFaceSet1841;
+Transform1898.FdChildren.Add(Shape1905);
+Transform1830.FdChildren.Add(Transform1898);
+Transform1909 := TTransformNode.Create;
+Transform1909.X3DName := 'Kick_Text';
+Transform1909.Translation := Vector3(0, -10.8, 0);
+TouchSensor1910 := TTouchSensorNode.Create;
+TouchSensor1910.X3DName := 'Kick_Touch';
+Transform1909.FdChildren.Add(TouchSensor1910);
+Shape1911 := TShapeNode.Create;
+Shape1911.X3DName := 'KickText';
+Appearance1912 := TAppearanceNode.Create;
+Appearance1912.Material := Material1835;
+Shape1911.Appearance := Appearance1912;
+Text1914 := TTextNode.Create;
+Text1914.SetText(['Kick']);
+FontStyle1915 := TFontStyleNode.Create;
+FontStyle1915.Family := ffSans;
+Text1914.FontStyle := FontStyle1915;
+Shape1911.Geometry := Text1914;
+Transform1909.FdChildren.Add(Shape1911);
+Shape1916 := TShapeNode.Create;
+Shape1916.X3DName := 'Kick_Back';
+Appearance1917 := TAppearanceNode.Create;
 end;
 
 procedure InitJinLOA4Part356;
 begin
-Shape2002 := TShapeNode.Create;
-Shape2002.X3DName := 'YawText';
-Appearance2003 := TAppearanceNode.Create;
-Appearance2003.Material := Material1981;
-Shape2002.Appearance := Appearance2003;
-Text2005 := TTextNode.Create;
-Text2005.SetText(['Yaw']);
-FontStyle2006 := TFontStyleNode.Create;
-FontStyle2006.Family := ffSans;
-Text2005.FontStyle := FontStyle2006;
-Shape2002.Geometry := Text2005;
-Transform2000.FdChildren.Add(Shape2002);
-Shape2007 := TShapeNode.Create;
-Shape2007.X3DName := 'Yaw_Back';
-Appearance2008 := TAppearanceNode.Create;
-Appearance2008.Material := Material1986;
-Shape2007.Appearance := Appearance2008;
-Shape2007.Geometry := IndexedFaceSet1987;
-Transform2000.FdChildren.Add(Shape2007);
-Transform1976.FdChildren.Add(Transform2000);
-Transform2011 := TTransformNode.Create;
-Transform2011.X3DName := 'Roll_Text';
-Transform2011.Translation := Vector3(0, -5.2, 0);
-TouchSensor2012 := TTouchSensorNode.Create;
-TouchSensor2012.X3DName := 'Roll_Touch';
-Transform2011.FdChildren.Add(TouchSensor2012);
-Shape2013 := TShapeNode.Create;
-Shape2013.X3DName := 'RollText';
-Appearance2014 := TAppearanceNode.Create;
-Appearance2014.Material := Material1981;
-Shape2013.Appearance := Appearance2014;
-Text2016 := TTextNode.Create;
-Text2016.SetText(['Roll']);
-FontStyle2017 := TFontStyleNode.Create;
-FontStyle2017.Family := ffSans;
-Text2016.FontStyle := FontStyle2017;
-Shape2013.Geometry := Text2016;
-Transform2011.FdChildren.Add(Shape2013);
-Shape2018 := TShapeNode.Create;
-Shape2018.X3DName := 'Roll_Back';
+Appearance1917.Material := Material1840;
+Shape1916.Appearance := Appearance1917;
+Shape1916.Geometry := IndexedFaceSet1841;
+Transform1909.FdChildren.Add(Shape1916);
+Transform1830.FdChildren.Add(Transform1909);
+Transform1920 := TTransformNode.Create;
+Transform1920.X3DName := 'Stop_Text';
+Transform1920.Translation := Vector3(0, 0.4, 0);
+TouchSensor1921 := TTouchSensorNode.Create;
+TouchSensor1921.X3DName := 'Stop_Touch';
+Transform1920.FdChildren.Add(TouchSensor1921);
+Shape1922 := TShapeNode.Create;
+Shape1922.X3DName := 'StopText';
+Appearance1923 := TAppearanceNode.Create;
+Appearance1923.Material := Material1835;
+Shape1922.Appearance := Appearance1923;
+Text1925 := TTextNode.Create;
+Text1925.SetText(['Default']);
+FontStyle1926 := TFontStyleNode.Create;
+FontStyle1926.Family := ffSans;
+Text1925.FontStyle := FontStyle1926;
+Shape1922.Geometry := Text1925;
+Transform1920.FdChildren.Add(Shape1922);
+Shape1927 := TShapeNode.Create;
+Shape1927.X3DName := 'Stop_Back';
+Appearance1928 := TAppearanceNode.Create;
+Appearance1928.Material := Material1840;
+Shape1927.Appearance := Appearance1928;
+Shape1927.Geometry := IndexedFaceSet1841;
+Transform1920.FdChildren.Add(Shape1927);
+Transform1830.FdChildren.Add(Transform1920);
+Transform1931 := TTransformNode.Create;
+Transform1931.X3DName := 'SceneLabel';
+Transform1931.Translation := Vector3(1.3, 3, 0);
+Shape1932 := TShapeNode.Create;
+Shape1932.X3DName := 'SceneLabelText';
+Appearance1933 := TAppearanceNode.Create;
+Appearance1933.Material := Material1835;
+Shape1932.Appearance := Appearance1933;
+Text1935 := TTextNode.Create;
 end;
 
 procedure InitJinLOA4Part357;
 begin
-Appearance2019 := TAppearanceNode.Create;
-Appearance2019.Material := Material1986;
-Shape2018.Appearance := Appearance2019;
-Shape2018.Geometry := IndexedFaceSet1987;
-Transform2011.FdChildren.Add(Shape2018);
-Transform1976.FdChildren.Add(Transform2011);
-Transform2022 := TTransformNode.Create;
-Transform2022.X3DName := 'Walk_Text';
-Transform2022.Translation := Vector3(0, -6.6, 0);
-TouchSensor2023 := TTouchSensorNode.Create;
-TouchSensor2023.X3DName := 'Walk_Touch';
-Transform2022.FdChildren.Add(TouchSensor2023);
-Shape2024 := TShapeNode.Create;
-Shape2024.X3DName := 'WalkText';
-Appearance2025 := TAppearanceNode.Create;
-Appearance2025.Material := Material1981;
-Shape2024.Appearance := Appearance2025;
-Text2027 := TTextNode.Create;
-Text2027.SetText(['Walk']);
-FontStyle2028 := TFontStyleNode.Create;
-FontStyle2028.Family := ffSans;
-Text2027.FontStyle := FontStyle2028;
-Shape2024.Geometry := Text2027;
-Transform2022.FdChildren.Add(Shape2024);
-Shape2029 := TShapeNode.Create;
-Shape2029.X3DName := 'Walk_Back';
-Appearance2030 := TAppearanceNode.Create;
-Appearance2030.Material := Material1986;
-Shape2029.Appearance := Appearance2030;
-Shape2029.Geometry := IndexedFaceSet1987;
-Transform2022.FdChildren.Add(Shape2029);
-Transform1976.FdChildren.Add(Transform2022);
-Transform2033 := TTransformNode.Create;
-Transform2033.X3DName := 'Run_Text';
-Transform2033.Translation := Vector3(0, -8, 0);
-TouchSensor2034 := TTouchSensorNode.Create;
-TouchSensor2034.X3DName := 'Run_Touch';
-Transform2033.FdChildren.Add(TouchSensor2034);
-Shape2035 := TShapeNode.Create;
-Shape2035.X3DName := 'RunText';
+Text1935.SetText(['JinLOA4', 'Animation']);
+FontStyle1936 := TFontStyleNode.Create;
+FontStyle1936.Family := ffSans;
+FontStyle1936.Justify := fjMiddle;
+FontStyle1936.JustifyMinor := fjMiddle;
+Text1935.FontStyle := FontStyle1936;
+Shape1932.Geometry := Text1935;
+Transform1931.FdChildren.Add(Shape1932);
+Transform1830.FdChildren.Add(Transform1931);
+Transform1829.FdChildren.Add(Transform1830);
+Group1822.FdChildren.Add(Transform1829);
+Group17.FdChildren.Add(Group1822);
+{ ROUTE StopTimer.fraction_changed TO Stop_humanoid_root_TranslationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), PositionInterpolator1491.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_humanoid_root_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1492.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_sacroiliac_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1493.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_hip_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1494.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_knee_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1495.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_talocrural_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1496.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_subtalar_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1497.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_metatarsal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1498.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_hip_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1499.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_knee_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1500.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_talocrural_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1501.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_subtalar_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1502.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_metatarsal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1503.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vl5_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1504.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part358;
 begin
-Appearance2036 := TAppearanceNode.Create;
-Appearance2036.Material := Material1981;
-Shape2035.Appearance := Appearance2036;
-Text2038 := TTextNode.Create;
-Text2038.SetText(['Run']);
-FontStyle2039 := TFontStyleNode.Create;
-FontStyle2039.Family := ffSans;
-Text2038.FontStyle := FontStyle2039;
-Shape2035.Geometry := Text2038;
-Transform2033.FdChildren.Add(Shape2035);
-Shape2040 := TShapeNode.Create;
-Shape2040.X3DName := 'Run_Back';
-Appearance2041 := TAppearanceNode.Create;
-Appearance2041.Material := Material1986;
-Shape2040.Appearance := Appearance2041;
-Shape2040.Geometry := IndexedFaceSet1987;
-Transform2033.FdChildren.Add(Shape2040);
-Transform1976.FdChildren.Add(Transform2033);
-Transform2044 := TTransformNode.Create;
-Transform2044.X3DName := 'Jump_Text';
-Transform2044.Translation := Vector3(0, -9.4, 0);
-TouchSensor2045 := TTouchSensorNode.Create;
-TouchSensor2045.X3DName := 'Jump_Touch';
-Transform2044.FdChildren.Add(TouchSensor2045);
-Shape2046 := TShapeNode.Create;
-Shape2046.X3DName := 'JumpText';
-Appearance2047 := TAppearanceNode.Create;
-Appearance2047.Material := Material1981;
-Shape2046.Appearance := Appearance2047;
-Text2049 := TTextNode.Create;
-Text2049.SetText(['Jump']);
-FontStyle2050 := TFontStyleNode.Create;
-FontStyle2050.Family := ffSans;
-Text2049.FontStyle := FontStyle2050;
-Shape2046.Geometry := Text2049;
-Transform2044.FdChildren.Add(Shape2046);
-Shape2051 := TShapeNode.Create;
-Shape2051.X3DName := 'Jump_Back';
-Appearance2052 := TAppearanceNode.Create;
-Appearance2052.Material := Material1986;
+{ ROUTE StopTimer.fraction_changed TO Stop_vl4_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1505.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vl3_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1506.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vl2_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1507.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vl1_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1508.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vt12_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1509.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vt11_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1510.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vt10_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1511.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vt9_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1512.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vt8_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1513.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vt7_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1514.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vt6_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1515.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vt5_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1516.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vt4_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1517.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vt3_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1518.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vt2_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1519.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vt1_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1520.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vc7_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1521.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vc6_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1522.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vc5_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1523.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vc4_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1524.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part359;
 begin
-Shape2051.Appearance := Appearance2052;
-Shape2051.Geometry := IndexedFaceSet1987;
-Transform2044.FdChildren.Add(Shape2051);
-Transform1976.FdChildren.Add(Transform2044);
-Transform2055 := TTransformNode.Create;
-Transform2055.X3DName := 'Kick_Text';
-Transform2055.Translation := Vector3(0, -10.8, 0);
-TouchSensor2056 := TTouchSensorNode.Create;
-TouchSensor2056.X3DName := 'Kick_Touch';
-Transform2055.FdChildren.Add(TouchSensor2056);
-Shape2057 := TShapeNode.Create;
-Shape2057.X3DName := 'KickText';
-Appearance2058 := TAppearanceNode.Create;
-Appearance2058.Material := Material1981;
-Shape2057.Appearance := Appearance2058;
-Text2060 := TTextNode.Create;
-Text2060.SetText(['Kick']);
-FontStyle2061 := TFontStyleNode.Create;
-FontStyle2061.Family := ffSans;
-Text2060.FontStyle := FontStyle2061;
-Shape2057.Geometry := Text2060;
-Transform2055.FdChildren.Add(Shape2057);
-Shape2062 := TShapeNode.Create;
-Shape2062.X3DName := 'Kick_Back';
-Appearance2063 := TAppearanceNode.Create;
-Appearance2063.Material := Material1986;
-Shape2062.Appearance := Appearance2063;
-Shape2062.Geometry := IndexedFaceSet1987;
-Transform2055.FdChildren.Add(Shape2062);
-Transform1976.FdChildren.Add(Transform2055);
-Transform2066 := TTransformNode.Create;
-Transform2066.X3DName := 'Stop_Text';
-Transform2066.Translation := Vector3(0, 0.4, 0);
-TouchSensor2067 := TTouchSensorNode.Create;
-TouchSensor2067.X3DName := 'Stop_Touch';
-Transform2066.FdChildren.Add(TouchSensor2067);
-Shape2068 := TShapeNode.Create;
-Shape2068.X3DName := 'StopText';
-Appearance2069 := TAppearanceNode.Create;
-Appearance2069.Material := Material1981;
+{ ROUTE StopTimer.fraction_changed TO Stop_vc3_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1525.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vc2_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1526.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_vc1_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1527.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_skullbase_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1528.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_eyeball_joint_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1529.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_eyeball_joint_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1530.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_sternoclavicular_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1531.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_acromioclavicular_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1532.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_shoulder_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1533.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_elbow_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1534.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_radiocarpal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1535.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_thumb1_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1536.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_thumb2_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1537.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_thumb3_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1538.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_index0_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1539.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_index1_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1540.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_index2_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1541.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_index3_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1542.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_middle0_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1543.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_middle1_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1544.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part360;
 begin
-Shape2068.Appearance := Appearance2069;
-Text2071 := TTextNode.Create;
-Text2071.SetText(['Default']);
-FontStyle2072 := TFontStyleNode.Create;
-FontStyle2072.Family := ffSans;
-Text2071.FontStyle := FontStyle2072;
-Shape2068.Geometry := Text2071;
-Transform2066.FdChildren.Add(Shape2068);
-Shape2073 := TShapeNode.Create;
-Shape2073.X3DName := 'Stop_Back';
-Appearance2074 := TAppearanceNode.Create;
-Appearance2074.Material := Material1986;
-Shape2073.Appearance := Appearance2074;
-Shape2073.Geometry := IndexedFaceSet1987;
-Transform2066.FdChildren.Add(Shape2073);
-Transform1976.FdChildren.Add(Transform2066);
-Transform2077 := TTransformNode.Create;
-Transform2077.X3DName := 'SceneLabel';
-Transform2077.Translation := Vector3(1.3, 3, 0);
-Shape2078 := TShapeNode.Create;
-Shape2078.X3DName := 'SceneLabelText';
-Appearance2079 := TAppearanceNode.Create;
-Appearance2079.Material := Material1981;
-Shape2078.Appearance := Appearance2079;
-Text2081 := TTextNode.Create;
-Text2081.SetText(['JinLOA4', 'Animation']);
-FontStyle2082 := TFontStyleNode.Create;
-FontStyle2082.Family := ffSans;
-FontStyle2082.Justify := fjMiddle;
-FontStyle2082.JustifyMinor := fjMiddle;
-Text2081.FontStyle := FontStyle2082;
-Shape2078.Geometry := Text2081;
-Transform2077.FdChildren.Add(Shape2078);
-Transform1976.FdChildren.Add(Transform2077);
-Transform1975.FdChildren.Add(Transform1976);
-Group1968.FdChildren.Add(Transform1975);
-Group17.FdChildren.Add(Group1968);
-{ ROUTE StopTimer.fraction_changed TO Stop_humanoid_root_TranslationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), PositionInterpolator1637.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_humanoid_root_RotationInterpolator.set_fraction }
+{ ROUTE StopTimer.fraction_changed TO Stop_l_middle2_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1545.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_middle3_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1546.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_ring0_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1547.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_ring1_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1548.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_ring2_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1549.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_ring3_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1550.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_pinky0_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1551.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_pinky1_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1552.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_pinky2_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1553.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_l_pinky3_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1554.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_sternoclavicular_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1555.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_acromioclavicular_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1556.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_shoulder_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1557.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_elbow_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1558.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_radiocarpal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1559.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_thumb1_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1560.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_thumb2_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1561.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_thumb3_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1562.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_index0_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1563.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_index1_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1564.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part361;
 begin
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1638.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_sacroiliac_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1639.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_hip_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1640.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_knee_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1641.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_talocrural_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1642.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_subtalar_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1643.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_metatarsal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1644.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_hip_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1645.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_knee_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1646.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_talocrural_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1647.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_subtalar_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1648.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_metatarsal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1649.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vl5_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1650.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vl4_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1651.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vl3_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1652.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vl2_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1653.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vl1_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1654.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vt12_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1655.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vt11_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1656.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vt10_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1657.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vt9_RotationInterpolator.set_fraction }
+{ ROUTE StopTimer.fraction_changed TO Stop_r_index2_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1565.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_index3_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1566.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_middle0_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1567.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_middle1_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1568.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_middle2_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1569.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_middle3_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1570.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_ring0_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1571.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_ring1_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1572.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_ring2_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1573.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_ring3_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1574.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_pinky0_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1575.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_pinky1_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1576.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_pinky2_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1577.EventSet_fraction);
+{ ROUTE StopTimer.fraction_changed TO Stop_r_pinky3_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1490.AnyEvent('fraction_changed', True), OrientationInterpolator1578.EventSet_fraction);
+{ ROUTE Stop_humanoid_root_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
+Group17.AddRoute(PositionInterpolator1491.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+{ ROUTE Stop_humanoid_root_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
+Group17.AddRoute(OrientationInterpolator1492.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
+{ ROUTE Stop_l_hip_RotationInterpolator.value_changed TO hanim_l_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1494.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
+{ ROUTE Stop_l_knee_RotationInterpolator.value_changed TO hanim_l_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1495.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
+{ ROUTE Stop_l_talocrural_RotationInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1496.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
+{ ROUTE Stop_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1499.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
 end;
 
 procedure InitJinLOA4Part362;
 begin
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1658.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vt8_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1659.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vt7_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1660.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vt6_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1661.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vt5_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1662.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vt4_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1663.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vt3_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1664.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vt2_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1665.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vt1_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1666.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vc7_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1667.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vc6_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1668.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vc5_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1669.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vc4_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1670.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vc3_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1671.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vc2_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1672.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_vc1_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1673.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_skullbase_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1674.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1675.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1676.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_sternoclavicular_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1677.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_acromioclavicular_RotationInterpolator.set_fraction }
+{ ROUTE Stop_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1500.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
+{ ROUTE Stop_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1501.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
+{ ROUTE Stop_vl5_RotationInterpolator.value_changed TO hanim_vl5.set_rotation }
+Group17.AddRoute(OrientationInterpolator1504.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
+{ ROUTE Stop_skullbase_RotationInterpolator.value_changed TO hanim_skullbase.set_rotation }
+Group17.AddRoute(OrientationInterpolator1528.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
+{ ROUTE Stop_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1533.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
+{ ROUTE Stop_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1534.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
+{ ROUTE Stop_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1535.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
+{ ROUTE Stop_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1557.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
+{ ROUTE Stop_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1558.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
+{ ROUTE Stop_r_radiocarpal_RotationInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1559.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
+{ ROUTE StandTimer.fraction_changed TO Stand_r_talocrural_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1582.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_r_knee_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1583.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_r_hip_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1584.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_l_talocrural_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1585.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_l_knee_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1586.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_l_hip_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1587.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_lower_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1598.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_r_radiocarpal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1588.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_r_elbow_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1589.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_r_shoulder_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1590.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part363;
 begin
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1678.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_shoulder_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1679.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_elbow_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1680.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_radiocarpal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1681.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_thumb1_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1682.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_thumb2_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1683.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_thumb3_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1684.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_index0_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1685.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_index1_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1686.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_index2_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1687.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_index3_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1688.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_middle0_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1689.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_middle1_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1690.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_middle2_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1691.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_middle3_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1692.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_ring0_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1693.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_ring1_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1694.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_ring2_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1695.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_ring3_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1696.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_pinky0_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1697.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_pinky1_RotationInterpolator.set_fraction }
+{ ROUTE StandTimer.fraction_changed TO Stand_l_radiocarpal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1591.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_l_elbow_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1592.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_l_shoulder_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1593.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_head_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1594.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_neck_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1595.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_l_eyeball_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1596.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_r_eyeball_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1597.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_upper_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1599.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_whole_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1600.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_whole_body_TranslationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), PositionInterpolator1601.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_l_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1602.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_l_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1603.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_r_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1604.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_r_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1605.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_r_metatarsal_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1581.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_sacroiliac_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1606.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_vl5_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1607.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_vc6_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1608.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_l_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1609.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_r_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1610.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part364;
 begin
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1698.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_pinky2_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1699.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_l_pinky3_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1700.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1701.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1702.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_shoulder_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1703.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_elbow_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1704.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_radiocarpal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1705.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_thumb1_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1706.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_thumb2_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1707.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_thumb3_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1708.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_index0_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1709.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_index1_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1710.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_index2_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1711.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_index3_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1712.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_middle0_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1713.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_middle1_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1714.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_middle2_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1715.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_middle3_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1716.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_ring0_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1717.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_ring1_RotationInterpolator.set_fraction }
+{ ROUTE StandTimer.fraction_changed TO Stand_r_index1_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1611.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_r_index2_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1612.EventSet_fraction);
+{ ROUTE StandTimer.fraction_changed TO Stand_r_index3_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1580.AnyEvent('fraction_changed', True), OrientationInterpolator1613.EventSet_fraction);
+{ ROUTE Stand_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1582.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
+{ ROUTE Stand_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1583.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
+{ ROUTE Stand_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1584.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
+{ ROUTE Stand_l_talocrural_RotationInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1585.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
+{ ROUTE Stand_l_knee_RotationInterpolator.value_changed TO hanim_l_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1586.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
+{ ROUTE Stand_l_hip_RotationInterpolator.value_changed TO hanim_l_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1587.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
+{ ROUTE Stand_r_radiocarpal_RotationInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1588.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
+{ ROUTE Stand_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1589.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
+{ ROUTE Stand_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1590.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
+{ ROUTE Stand_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1591.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
+{ ROUTE Stand_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1592.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
+{ ROUTE Stand_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1593.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
+{ ROUTE Stand_head_RotationInterpolator.value_changed TO hanim_skullbase.set_rotation }
+Group17.AddRoute(OrientationInterpolator1594.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
+{ ROUTE Stand_whole_body_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
+Group17.AddRoute(OrientationInterpolator1600.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
+{ ROUTE Stand_whole_body_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
+Group17.AddRoute(PositionInterpolator1601.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+{ ROUTE Stand_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
+Group17.AddRoute(OrientationInterpolator1607.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_r_talocrural_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1617.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part365;
 begin
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1718.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_ring2_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1719.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_ring3_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1720.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_pinky0_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1721.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_pinky1_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1722.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_pinky2_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1723.EventSet_fraction);
-{ ROUTE StopTimer.fraction_changed TO Stop_r_pinky3_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1636.AnyEvent('fraction_changed', True), OrientationInterpolator1724.EventSet_fraction);
-{ ROUTE Stop_humanoid_root_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
-Group17.AddRoute(PositionInterpolator1637.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
-{ ROUTE Stop_humanoid_root_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
-Group17.AddRoute(OrientationInterpolator1638.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
-{ ROUTE Stop_l_hip_RotationInterpolator.value_changed TO hanim_l_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1640.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
-{ ROUTE Stop_l_knee_RotationInterpolator.value_changed TO hanim_l_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1641.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
-{ ROUTE Stop_l_talocrural_RotationInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1642.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
-{ ROUTE Stop_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1645.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
-{ ROUTE Stop_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1646.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
-{ ROUTE Stop_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1647.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
-{ ROUTE Stop_vl5_RotationInterpolator.value_changed TO hanim_vl5.set_rotation }
-Group17.AddRoute(OrientationInterpolator1650.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
-{ ROUTE Stop_skullbase_RotationInterpolator.value_changed TO hanim_skullbase.set_rotation }
-Group17.AddRoute(OrientationInterpolator1674.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
-{ ROUTE Stop_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1679.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
-{ ROUTE Stop_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1680.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
-{ ROUTE Stop_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1681.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
-{ ROUTE Stop_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
+{ ROUTE PitchTimer.fraction_changed TO Pitches_r_knee_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1618.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_r_hip_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1619.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_l_talocrural_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1620.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_l_knee_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1621.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_l_hip_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1622.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_lower_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1631.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_r_radiocarpal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1623.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_r_elbow_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1624.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_r_shoulder_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1625.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_l_radiocarpal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1626.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_l_elbow_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1627.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_l_shoulder_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1628.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_head_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1629.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_neck_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1630.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_upper_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1632.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_whole_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1633.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitches_whole_body_TranslationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), PositionInterpolator1634.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitch_l_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1635.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitch_l_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1636.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitch_r_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1637.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part366;
 begin
-Group17.AddRoute(OrientationInterpolator1703.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
-{ ROUTE Stop_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1704.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
-{ ROUTE Stop_r_radiocarpal_RotationInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1705.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
-{ ROUTE StandTimer.fraction_changed TO Stand_r_talocrural_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1728.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_r_knee_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1729.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_r_hip_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1730.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_l_talocrural_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1731.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_l_knee_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1732.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_l_hip_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1733.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_lower_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1744.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_r_radiocarpal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1734.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_r_elbow_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1735.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_r_shoulder_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1736.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_l_radiocarpal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1737.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_l_elbow_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1738.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_l_shoulder_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1739.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_head_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1740.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_neck_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1741.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_l_eyeball_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1742.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_r_eyeball_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1743.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_upper_body_RotationInterpolator.set_fraction }
+{ ROUTE PitchTimer.fraction_changed TO Pitch_r_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1638.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitch_r_metatarsal_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1616.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitch_sacroiliac_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1639.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitch_vl5_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1640.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitch_vc6_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1641.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitch_l_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1642.EventSet_fraction);
+{ ROUTE PitchTimer.fraction_changed TO Pitch_r_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1615.AnyEvent('fraction_changed', True), OrientationInterpolator1643.EventSet_fraction);
+{ ROUTE Pitches_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1617.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
+{ ROUTE Pitches_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1618.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
+{ ROUTE Pitches_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1619.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
+{ ROUTE Pitches_l_talocrural_RotationInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1620.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
+{ ROUTE Pitches_l_knee_RotationInterpolator.value_changed TO hanim_l_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1621.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
+{ ROUTE Pitches_l_hip_RotationInterpolator.value_changed TO hanim_l_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1622.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
+{ ROUTE Pitches_r_radiocarpal_RotationInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1623.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
+{ ROUTE Pitches_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1624.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
+{ ROUTE Pitches_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1625.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
+{ ROUTE Pitches_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1626.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
+{ ROUTE Pitches_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1627.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
+{ ROUTE Pitches_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1628.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
+{ ROUTE Pitches_head_RotationInterpolator.value_changed TO hanim_skullbase.set_rotation }
+Group17.AddRoute(OrientationInterpolator1629.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
 end;
 
 procedure InitJinLOA4Part367;
 begin
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1745.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_whole_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1746.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_whole_body_TranslationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), PositionInterpolator1747.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_l_sternoclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1748.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_l_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1749.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_r_sternoclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1750.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_r_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1751.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_r_metatarsal_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1727.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_sacroiliac_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1752.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_vl5_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1753.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_vc6_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1754.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_l_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1755.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_r_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1756.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_r_index1_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1757.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_r_index2_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1758.EventSet_fraction);
-{ ROUTE StandTimer.fraction_changed TO Stand_r_index3_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1726.AnyEvent('fraction_changed', True), OrientationInterpolator1759.EventSet_fraction);
-{ ROUTE Stand_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1728.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
-{ ROUTE Stand_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1729.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
-{ ROUTE Stand_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1730.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
-{ ROUTE Stand_l_talocrural_RotationInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1731.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
-{ ROUTE Stand_l_knee_RotationInterpolator.value_changed TO hanim_l_knee.set_rotation }
+{ ROUTE Pitches_whole_body_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
+Group17.AddRoute(OrientationInterpolator1633.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
+{ ROUTE Pitches_whole_body_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
+Group17.AddRoute(PositionInterpolator1634.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+{ ROUTE Pitch_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
+Group17.AddRoute(OrientationInterpolator1640.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
+{ ROUTE YawTimer.fraction_changed TO Yaws_r_talocrural_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1647.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_r_knee_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1648.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_r_hip_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1649.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_l_talocrural_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1650.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_l_knee_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1651.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_l_hip_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1652.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_lower_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1662.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_r_radiocarpal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1653.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_r_elbow_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1654.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_r_shoulder_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1655.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_l_radiocarpal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1656.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_l_elbow_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1657.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_l_shoulder_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1658.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_head_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1659.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_neck_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1660.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_upper_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1661.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaws_whole_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1663.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part368;
 begin
-Group17.AddRoute(OrientationInterpolator1732.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
-{ ROUTE Stand_l_hip_RotationInterpolator.value_changed TO hanim_l_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1733.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
-{ ROUTE Stand_r_radiocarpal_RotationInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1734.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
-{ ROUTE Stand_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1735.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
-{ ROUTE Stand_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1736.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
-{ ROUTE Stand_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1737.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
-{ ROUTE Stand_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1738.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
-{ ROUTE Stand_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1739.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
-{ ROUTE Stand_head_RotationInterpolator.value_changed TO hanim_skullbase.set_rotation }
-Group17.AddRoute(OrientationInterpolator1740.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
-{ ROUTE Stand_whole_body_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
-Group17.AddRoute(OrientationInterpolator1746.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
-{ ROUTE Stand_whole_body_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
-Group17.AddRoute(PositionInterpolator1747.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
-{ ROUTE Stand_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
-Group17.AddRoute(OrientationInterpolator1753.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_r_talocrural_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1763.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_r_knee_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1764.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_r_hip_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1765.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_l_talocrural_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1766.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_l_knee_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1767.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_l_hip_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1768.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_lower_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1777.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_r_radiocarpal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1769.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_r_elbow_RotationInterpolator.set_fraction }
+{ ROUTE YawTimer.fraction_changed TO Yaws_whole_body_TranslationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), PositionInterpolator1664.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaw_l_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1665.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaw_l_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1666.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaw_r_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1667.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaw_r_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1668.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaw_r_metatarsal_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1646.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaw_sacroiliac_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1669.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaw_vl5_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1670.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaw_vc6_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1671.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaw_l_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1672.EventSet_fraction);
+{ ROUTE YawTimer.fraction_changed TO Yaw_r_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1645.AnyEvent('fraction_changed', True), OrientationInterpolator1673.EventSet_fraction);
+{ ROUTE Yaws_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1647.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
+{ ROUTE Yaws_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1648.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
+{ ROUTE Yaws_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1649.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
+{ ROUTE Yaws_l_talocrural_RotationInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1650.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
+{ ROUTE Yaws_l_knee_RotationInterpolator.value_changed TO hanim_l_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1651.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
+{ ROUTE Yaws_l_hip_RotationInterpolator.value_changed TO hanim_l_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1652.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
+{ ROUTE Yaws_r_radiocarpal_RotationInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1653.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
+{ ROUTE Yaws_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1654.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
+{ ROUTE Yaws_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1655.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
 end;
 
 procedure InitJinLOA4Part369;
 begin
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1770.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_r_shoulder_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1771.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_l_radiocarpal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1772.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_l_elbow_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1773.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_l_shoulder_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1774.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_head_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1775.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_neck_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1776.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_upper_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1778.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_whole_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1779.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitches_whole_body_TranslationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), PositionInterpolator1780.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_l_sternoclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1781.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_l_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1782.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_r_sternoclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1783.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_r_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1784.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_r_metatarsal_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1762.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_sacroiliac_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1785.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_vl5_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1786.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_vc6_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1787.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_l_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1788.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_r_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1761.AnyEvent('fraction_changed', True), OrientationInterpolator1789.EventSet_fraction);
-{ ROUTE Pitches_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
+{ ROUTE Yaws_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1656.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
+{ ROUTE Yaws_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1657.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
+{ ROUTE Yaws_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1658.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
+{ ROUTE Yaws_head_RotationInterpolator.value_changed TO hanim_skullbase.set_rotation }
+Group17.AddRoute(OrientationInterpolator1659.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
+{ ROUTE Yaws_whole_body_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
+Group17.AddRoute(OrientationInterpolator1663.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
+{ ROUTE Yaws_whole_body_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
+Group17.AddRoute(PositionInterpolator1664.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+{ ROUTE Yaw_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
+Group17.AddRoute(OrientationInterpolator1670.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
+{ ROUTE RollTimer.fraction_changed TO Rolls_r_talocrural_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1677.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_r_knee_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1678.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_r_hip_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1679.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_l_talocrural_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1680.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_l_knee_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1681.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_l_hip_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1682.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_lower_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1691.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_r_radiocarpal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1683.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_r_elbow_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1684.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_r_shoulder_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1685.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_l_radiocarpal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1686.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_l_elbow_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1687.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_l_shoulder_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1688.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part370;
 begin
-Group17.AddRoute(OrientationInterpolator1763.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
-{ ROUTE Pitches_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1764.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
-{ ROUTE Pitches_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1765.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
-{ ROUTE Pitches_l_talocrural_RotationInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1766.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
-{ ROUTE Pitches_l_knee_RotationInterpolator.value_changed TO hanim_l_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1767.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
-{ ROUTE Pitches_l_hip_RotationInterpolator.value_changed TO hanim_l_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1768.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
-{ ROUTE Pitches_r_radiocarpal_RotationInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1769.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
-{ ROUTE Pitches_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1770.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
-{ ROUTE Pitches_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1771.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
-{ ROUTE Pitches_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1772.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
-{ ROUTE Pitches_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1773.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
-{ ROUTE Pitches_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1774.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
-{ ROUTE Pitches_head_RotationInterpolator.value_changed TO hanim_skullbase.set_rotation }
-Group17.AddRoute(OrientationInterpolator1775.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
-{ ROUTE Pitches_whole_body_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
-Group17.AddRoute(OrientationInterpolator1779.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
-{ ROUTE Pitches_whole_body_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
-Group17.AddRoute(PositionInterpolator1780.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
-{ ROUTE Pitch_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
-Group17.AddRoute(OrientationInterpolator1786.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
-{ ROUTE YawTimer.fraction_changed TO Yaws_r_talocrural_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1793.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_r_knee_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1794.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_r_hip_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1795.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_l_talocrural_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1796.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_l_knee_RotationInterpolator.set_fraction }
+{ ROUTE RollTimer.fraction_changed TO Rolls_head_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1689.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_neck_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1690.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_upper_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1692.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_whole_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1693.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Rolls_whole_body_TranslationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), PositionInterpolator1694.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Roll_l_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1695.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Roll_l_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1696.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Roll_r_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1697.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Roll_r_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1698.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Roll_r_metatarsal_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1676.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Roll_sacroiliac_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1699.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Roll_vl5_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1700.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Roll_vc6_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1701.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Roll_l_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1702.EventSet_fraction);
+{ ROUTE RollTimer.fraction_changed TO Roll_r_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1675.AnyEvent('fraction_changed', True), OrientationInterpolator1703.EventSet_fraction);
+{ ROUTE Rolls_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1677.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
+{ ROUTE Rolls_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1678.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
+{ ROUTE Rolls_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1679.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
+{ ROUTE Rolls_l_talocrural_RotationInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1680.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
+{ ROUTE Rolls_l_knee_RotationInterpolator.value_changed TO hanim_l_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1681.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
 end;
 
 procedure InitJinLOA4Part371;
 begin
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1797.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_l_hip_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1798.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_lower_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1808.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_r_radiocarpal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1799.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_r_elbow_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1800.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_r_shoulder_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1801.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_l_radiocarpal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1802.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_l_elbow_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1803.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_l_shoulder_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1804.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_head_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1805.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_neck_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1806.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_upper_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1807.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_whole_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1809.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaws_whole_body_TranslationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), PositionInterpolator1810.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_l_sternoclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1811.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_l_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1812.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_r_sternoclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1813.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_r_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1814.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_r_metatarsal_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1792.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_sacroiliac_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1815.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_vl5_YawInterpolator.set_fraction }
+{ ROUTE Rolls_l_hip_RotationInterpolator.value_changed TO hanim_l_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1682.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
+{ ROUTE Rolls_r_radiocarpal_RotationInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1683.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
+{ ROUTE Rolls_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1684.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
+{ ROUTE Rolls_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1685.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
+{ ROUTE Rolls_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1686.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
+{ ROUTE Rolls_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1687.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
+{ ROUTE Rolls_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1688.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
+{ ROUTE Rolls_head_RotationInterpolator.value_changed TO hanim_skullbase.set_rotation }
+Group17.AddRoute(OrientationInterpolator1689.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
+{ ROUTE Rolls_whole_body_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
+Group17.AddRoute(OrientationInterpolator1693.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
+{ ROUTE Rolls_whole_body_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
+Group17.AddRoute(PositionInterpolator1694.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+{ ROUTE Roll_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
+Group17.AddRoute(OrientationInterpolator1700.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
+{ ROUTE WalkTimer.fraction_changed TO Walk_r_talocrural_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1707.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_r_knee_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1708.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_r_hip_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1709.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_l_talocrural_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1710.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_l_knee_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1711.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_l_hip_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1712.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_lower_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1713.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_r_radiocarpal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1714.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_r_elbow_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1715.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part372;
 begin
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1816.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_vc6_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1817.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_l_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1818.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_r_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1791.AnyEvent('fraction_changed', True), OrientationInterpolator1819.EventSet_fraction);
-{ ROUTE Yaws_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1793.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
-{ ROUTE Yaws_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1794.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
-{ ROUTE Yaws_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1795.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
-{ ROUTE Yaws_l_talocrural_RotationInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1796.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
-{ ROUTE Yaws_l_knee_RotationInterpolator.value_changed TO hanim_l_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1797.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
-{ ROUTE Yaws_l_hip_RotationInterpolator.value_changed TO hanim_l_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1798.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
-{ ROUTE Yaws_r_radiocarpal_RotationInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1799.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
-{ ROUTE Yaws_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1800.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
-{ ROUTE Yaws_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1801.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
-{ ROUTE Yaws_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1802.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
-{ ROUTE Yaws_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1803.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
-{ ROUTE Yaws_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1804.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
-{ ROUTE Yaws_head_RotationInterpolator.value_changed TO hanim_skullbase.set_rotation }
-Group17.AddRoute(OrientationInterpolator1805.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
-{ ROUTE Yaws_whole_body_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
-Group17.AddRoute(OrientationInterpolator1809.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
-{ ROUTE Yaws_whole_body_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
-Group17.AddRoute(PositionInterpolator1810.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
-{ ROUTE Yaw_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
-Group17.AddRoute(OrientationInterpolator1816.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
-{ ROUTE RollTimer.fraction_changed TO Rolls_r_talocrural_RotationInterpolator.set_fraction }
+{ ROUTE WalkTimer.fraction_changed TO Walk_r_shoulder_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1716.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_l_radiocarpal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1717.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_l_elbow_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1718.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_l_shoulder_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1719.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_head_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1720.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_neck_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1721.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_upper_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1722.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_whole_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1723.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_whole_body_TranslationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), PositionInterpolator1724.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_l_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1725.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_l_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1726.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_r_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1727.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_r_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1728.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_r_metatarsal_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1706.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_sacroiliac_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1729.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_vl5_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1730.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_vc6_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1731.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_l_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1732.EventSet_fraction);
+{ ROUTE WalkTimer.fraction_changed TO Walk_r_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1705.AnyEvent('fraction_changed', True), OrientationInterpolator1733.EventSet_fraction);
+{ ROUTE Walk_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1707.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
 end;
 
 procedure InitJinLOA4Part373;
 begin
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1823.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_r_knee_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1824.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_r_hip_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1825.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_l_talocrural_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1826.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_l_knee_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1827.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_l_hip_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1828.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_lower_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1837.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_r_radiocarpal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1829.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_r_elbow_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1830.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_r_shoulder_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1831.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_l_radiocarpal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1832.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_l_elbow_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1833.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_l_shoulder_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1834.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_head_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1835.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_neck_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1836.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_upper_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1838.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_whole_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1839.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Rolls_whole_body_TranslationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), PositionInterpolator1840.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_l_sternoclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1841.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_l_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1842.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_r_sternoclavicular_RollInterpolator.set_fraction }
+{ ROUTE Walk_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1708.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
+{ ROUTE Walk_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1709.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
+{ ROUTE Walk_l_talocrural_RotationInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1710.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
+{ ROUTE Walk_l_knee_RotationInterpolator.value_changed TO hanim_l_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1711.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
+{ ROUTE Walk_l_hip_RotationInterpolator.value_changed TO hanim_l_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1712.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
+{ ROUTE Walk_r_radiocarpal_RotationInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1714.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
+{ ROUTE Walk_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1715.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
+{ ROUTE Walk_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1716.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
+{ ROUTE Walk_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1717.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
+{ ROUTE Walk_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1718.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
+{ ROUTE Walk_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1719.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
+{ ROUTE Walk_head_RotationInterpolator.value_changed TO hanim_skullbase.set_rotation }
+Group17.AddRoute(OrientationInterpolator1720.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
+{ ROUTE Walk_whole_body_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
+Group17.AddRoute(OrientationInterpolator1723.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
+{ ROUTE Walk_whole_body_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
+Group17.AddRoute(PositionInterpolator1724.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+{ ROUTE Walk_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
+Group17.AddRoute(OrientationInterpolator1730.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
+{ ROUTE RunTimer.fraction_changed TO Run_r_talocrural_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1742.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_r_knee_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1741.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_r_hip_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1740.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_l_talocrural_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1739.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_l_knee_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1738.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part374;
 begin
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1843.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_r_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1844.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_r_metatarsal_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1822.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_sacroiliac_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1845.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_vl5_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1846.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_vc6_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1847.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_l_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1848.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_r_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1821.AnyEvent('fraction_changed', True), OrientationInterpolator1849.EventSet_fraction);
-{ ROUTE Rolls_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1823.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
-{ ROUTE Rolls_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1824.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
-{ ROUTE Rolls_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1825.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
-{ ROUTE Rolls_l_talocrural_RotationInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1826.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
-{ ROUTE Rolls_l_knee_RotationInterpolator.value_changed TO hanim_l_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1827.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
-{ ROUTE Rolls_l_hip_RotationInterpolator.value_changed TO hanim_l_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1828.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
-{ ROUTE Rolls_r_radiocarpal_RotationInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1829.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
-{ ROUTE Rolls_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1830.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
-{ ROUTE Rolls_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1831.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
-{ ROUTE Rolls_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1832.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
-{ ROUTE Rolls_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1833.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
-{ ROUTE Rolls_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1834.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
-{ ROUTE Rolls_head_RotationInterpolator.value_changed TO hanim_skullbase.set_rotation }
+{ ROUTE RunTimer.fraction_changed TO Run_l_hip_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1737.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_lower_body_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1749.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_r_radiocarpal_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1748.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_r_elbow_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1747.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_r_shoulder_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1746.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_l_radiocarpal_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1745.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_l_elbow_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1744.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_l_shoulder_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1743.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_head_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1750.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_neck_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1751.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_upper_body_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1752.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_whole_body_RotationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1753.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_whole_body_TranslationInterpolator_Run.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), PositionInterpolator1754.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_l_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1755.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_l_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1756.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_r_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1757.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_r_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1758.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_r_metatarsal_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1736.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_sacroiliac_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1759.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_vl5_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1760.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part375;
 begin
-Group17.AddRoute(OrientationInterpolator1835.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
-{ ROUTE Rolls_whole_body_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
-Group17.AddRoute(OrientationInterpolator1839.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
-{ ROUTE Rolls_whole_body_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
-Group17.AddRoute(PositionInterpolator1840.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
-{ ROUTE Roll_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
-Group17.AddRoute(OrientationInterpolator1846.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
-{ ROUTE WalkTimer.fraction_changed TO Walk_r_talocrural_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1853.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_r_knee_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1854.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_r_hip_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1855.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_l_talocrural_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1856.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_l_knee_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1857.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_l_hip_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1858.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_lower_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1859.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_r_radiocarpal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1860.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_r_elbow_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1861.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_r_shoulder_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1862.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_l_radiocarpal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1863.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_l_elbow_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1864.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_l_shoulder_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1865.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_head_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1866.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_neck_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1867.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_upper_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1868.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_whole_body_RotationInterpolator.set_fraction }
+{ ROUTE RunTimer.fraction_changed TO Run_vc6_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1761.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_l_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1762.EventSet_fraction);
+{ ROUTE RunTimer.fraction_changed TO Run_r_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1735.AnyEvent('fraction_changed', True), OrientationInterpolator1763.EventSet_fraction);
+{ ROUTE Run_r_talocrural_RotationInterpolator_Run.value_changed TO hanim_r_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1742.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
+{ ROUTE Run_r_knee_RotationInterpolator_Run.value_changed TO hanim_r_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1741.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
+{ ROUTE Run_r_hip_RotationInterpolator_Run.value_changed TO hanim_r_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1740.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
+{ ROUTE Run_l_talocrural_RotationInterpolator_Run.value_changed TO hanim_l_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1739.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
+{ ROUTE Run_l_knee_RotationInterpolator_Run.value_changed TO hanim_l_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1738.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
+{ ROUTE Run_l_hip_RotationInterpolator_Run.value_changed TO hanim_l_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1737.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
+{ ROUTE Run_r_radiocarpal_RotationInterpolator_Run.value_changed TO hanim_r_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1748.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
+{ ROUTE Run_r_elbow_RotationInterpolator_Run.value_changed TO hanim_r_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1747.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
+{ ROUTE Run_r_shoulder_RotationInterpolator_Run.value_changed TO hanim_r_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1746.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
+{ ROUTE Run_l_radiocarpal_RotationInterpolator_Run.value_changed TO hanim_l_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1745.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
+{ ROUTE Run_l_elbow_RotationInterpolator_Run.value_changed TO hanim_l_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1744.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
+{ ROUTE Run_l_shoulder_RotationInterpolator_Run.value_changed TO hanim_l_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1743.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
+{ ROUTE Run_head_RotationInterpolator_Run.value_changed TO hanim_skullbase.set_rotation }
+Group17.AddRoute(OrientationInterpolator1750.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
+{ ROUTE Run_whole_body_RotationInterpolator_Run.value_changed TO hanim_humanoid_root.set_rotation }
+Group17.AddRoute(OrientationInterpolator1753.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
+{ ROUTE Run_whole_body_TranslationInterpolator_Run.value_changed TO hanim_humanoid_root.set_translation }
+Group17.AddRoute(PositionInterpolator1754.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+{ ROUTE Run_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
+Group17.AddRoute(OrientationInterpolator1760.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
+{ ROUTE JumpTimer.fraction_changed TO Jump_r_talocrural_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1767.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part376;
 begin
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1869.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_whole_body_TranslationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), PositionInterpolator1870.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_l_sternoclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1871.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_l_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1872.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_r_sternoclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1873.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_r_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1874.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_r_metatarsal_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1852.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_sacroiliac_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1875.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_vl5_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1876.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_vc6_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1877.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_l_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1878.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_r_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1851.AnyEvent('fraction_changed', True), OrientationInterpolator1879.EventSet_fraction);
-{ ROUTE Walk_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1853.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
-{ ROUTE Walk_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1854.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
-{ ROUTE Walk_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1855.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
-{ ROUTE Walk_l_talocrural_RotationInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1856.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
-{ ROUTE Walk_l_knee_RotationInterpolator.value_changed TO hanim_l_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1857.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
-{ ROUTE Walk_l_hip_RotationInterpolator.value_changed TO hanim_l_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1858.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
-{ ROUTE Walk_r_radiocarpal_RotationInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1860.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
-{ ROUTE Walk_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1861.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
-{ ROUTE Walk_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
+{ ROUTE JumpTimer.fraction_changed TO Jump_r_knee_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1768.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_r_hip_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1769.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_l_talocrural_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1770.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_l_knee_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1771.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_l_hip_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1772.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_lower_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1773.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_r_radiocarpal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1774.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_r_elbow_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1775.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_r_shoulder_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1776.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_l_radiocarpal_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1777.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_l_elbow_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1778.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_l_shoulder_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1779.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_head_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1780.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_neck_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1781.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_upper_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1782.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_whole_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1783.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_whole_body_TranslationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), PositionInterpolator1784.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_l_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1785.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_l_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1786.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_r_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1787.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part377;
 begin
-Group17.AddRoute(OrientationInterpolator1862.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
-{ ROUTE Walk_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1863.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
-{ ROUTE Walk_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1864.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
-{ ROUTE Walk_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1865.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
-{ ROUTE Walk_head_RotationInterpolator.value_changed TO hanim_skullbase.set_rotation }
-Group17.AddRoute(OrientationInterpolator1866.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
-{ ROUTE Walk_whole_body_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
-Group17.AddRoute(OrientationInterpolator1869.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
-{ ROUTE Walk_whole_body_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
-Group17.AddRoute(PositionInterpolator1870.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
-{ ROUTE Walk_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
-Group17.AddRoute(OrientationInterpolator1876.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
-{ ROUTE RunTimer.fraction_changed TO Run_r_talocrural_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1888.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_r_knee_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1887.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_r_hip_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1886.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_l_talocrural_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1885.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_l_knee_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1884.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_l_hip_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1883.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_lower_body_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1895.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_r_radiocarpal_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1894.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_r_elbow_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1893.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_r_shoulder_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1892.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_l_radiocarpal_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1891.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_l_elbow_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1890.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_l_shoulder_RotationInterpolator_Run.set_fraction }
+{ ROUTE JumpTimer.fraction_changed TO Jump_r_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1788.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_r_metatarsal_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1766.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_sacroiliac_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1789.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_vl5_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1790.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_vc6_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1791.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_l_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1792.EventSet_fraction);
+{ ROUTE JumpTimer.fraction_changed TO Jump_r_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1765.AnyEvent('fraction_changed', True), OrientationInterpolator1793.EventSet_fraction);
+{ ROUTE Jump_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1767.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
+{ ROUTE Jump_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1768.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
+{ ROUTE Jump_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1769.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
+{ ROUTE Jump_l_talocrural_RotationInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1770.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
+{ ROUTE Jump_l_knee_RotationInterpolator.value_changed TO hanim_l_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1771.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
+{ ROUTE Jump_l_hip_RotationInterpolator.value_changed TO hanim_l_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1772.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
+{ ROUTE Jump_r_radiocarpal_RotationInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1774.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
+{ ROUTE Jump_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1775.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
+{ ROUTE Jump_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1776.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
+{ ROUTE Jump_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1777.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
+{ ROUTE Jump_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1778.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
+{ ROUTE Jump_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1779.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
+{ ROUTE Jump_head_RotationInterpolator.value_changed TO hanim_skullbase.set_rotation }
+Group17.AddRoute(OrientationInterpolator1780.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
 end;
 
 procedure InitJinLOA4Part378;
 begin
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1889.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_head_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1896.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_neck_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1897.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_upper_body_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1898.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_whole_body_RotationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1899.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_whole_body_TranslationInterpolator_Run.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), PositionInterpolator1900.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_l_sternoclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1901.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_l_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1902.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_r_sternoclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1903.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_r_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1904.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_r_metatarsal_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1882.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_sacroiliac_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1905.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_vl5_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1906.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_vc6_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1907.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_l_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1908.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_r_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1881.AnyEvent('fraction_changed', True), OrientationInterpolator1909.EventSet_fraction);
-{ ROUTE Run_r_talocrural_RotationInterpolator_Run.value_changed TO hanim_r_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1888.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
-{ ROUTE Run_r_knee_RotationInterpolator_Run.value_changed TO hanim_r_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1887.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
-{ ROUTE Run_r_hip_RotationInterpolator_Run.value_changed TO hanim_r_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1886.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
-{ ROUTE Run_l_talocrural_RotationInterpolator_Run.value_changed TO hanim_l_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1885.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
-{ ROUTE Run_l_knee_RotationInterpolator_Run.value_changed TO hanim_l_knee.set_rotation }
+{ ROUTE Jump_whole_body_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
+Group17.AddRoute(OrientationInterpolator1783.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
+{ ROUTE Jump_whole_body_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
+Group17.AddRoute(PositionInterpolator1784.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+{ ROUTE Jump_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
+Group17.AddRoute(OrientationInterpolator1790.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
+{ ROUTE KickTimer.fraction_changed TO Kick_l_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1796.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_l_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1797.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_l_shoulder_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1798.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_l_ForeArm_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1799.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_l_radiocarpal_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1800.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_l_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1801.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_r_sternoclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1802.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_r_acromioclavicular_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1803.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_r_shoulder_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1804.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_r_ForeArm_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1805.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_r_radiocarpal_RollInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1806.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_r_thumb1_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1807.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_r_hip_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1808.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_r_knee_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1809.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_l_hip_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1810.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_l_knee_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1811.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_r_talocrural_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1812.EventSet_fraction);
 end;
 
 procedure InitJinLOA4Part379;
 begin
-Group17.AddRoute(OrientationInterpolator1884.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
-{ ROUTE Run_l_hip_RotationInterpolator_Run.value_changed TO hanim_l_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1883.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
-{ ROUTE Run_r_radiocarpal_RotationInterpolator_Run.value_changed TO hanim_r_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1894.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
-{ ROUTE Run_r_elbow_RotationInterpolator_Run.value_changed TO hanim_r_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1893.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
-{ ROUTE Run_r_shoulder_RotationInterpolator_Run.value_changed TO hanim_r_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1892.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
-{ ROUTE Run_l_radiocarpal_RotationInterpolator_Run.value_changed TO hanim_l_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1891.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
-{ ROUTE Run_l_elbow_RotationInterpolator_Run.value_changed TO hanim_l_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1890.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
-{ ROUTE Run_l_shoulder_RotationInterpolator_Run.value_changed TO hanim_l_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1889.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
-{ ROUTE Run_head_RotationInterpolator_Run.value_changed TO hanim_skullbase.set_rotation }
-Group17.AddRoute(OrientationInterpolator1896.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
-{ ROUTE Run_whole_body_RotationInterpolator_Run.value_changed TO hanim_humanoid_root.set_rotation }
-Group17.AddRoute(OrientationInterpolator1899.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
-{ ROUTE Run_whole_body_TranslationInterpolator_Run.value_changed TO hanim_humanoid_root.set_translation }
-Group17.AddRoute(PositionInterpolator1900.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
-{ ROUTE Run_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
-Group17.AddRoute(OrientationInterpolator1906.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
-{ ROUTE JumpTimer.fraction_changed TO Jump_r_talocrural_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1913.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_r_knee_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1914.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_r_hip_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1915.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_l_talocrural_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1916.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_l_knee_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1917.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_l_hip_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1918.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_lower_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1919.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_r_radiocarpal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1920.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_r_elbow_RotationInterpolator.set_fraction }
+{ ROUTE KickTimer.fraction_changed TO Kick_r_metatarsal_PitchInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1813.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_sacroiliac_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1814.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_vl5_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1815.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_vc6_YawInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1816.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_lower_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1817.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_upper_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1818.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_whole_body_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1819.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_whole_body_TranslationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), PositionInterpolator1820.EventSet_fraction);
+{ ROUTE KickTimer.fraction_changed TO Kick_neck_RotationInterpolator.set_fraction }
+Group17.AddRoute(TimeSensor1795.AnyEvent('fraction_changed', True), OrientationInterpolator1821.EventSet_fraction);
+{ ROUTE Kick_l_shoulder_RollInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1798.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
+{ ROUTE Kick_l_ForeArm_PitchInterpolator.value_changed TO hanim_l_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1799.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
+{ ROUTE Kick_l_radiocarpal_RollInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1800.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
+{ ROUTE Kick_r_shoulder_RollInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
+Group17.AddRoute(OrientationInterpolator1804.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
+{ ROUTE Kick_r_ForeArm_PitchInterpolator.value_changed TO hanim_r_elbow.set_rotation }
+Group17.AddRoute(OrientationInterpolator1805.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
+{ ROUTE Kick_r_radiocarpal_RollInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
+Group17.AddRoute(OrientationInterpolator1806.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
+{ ROUTE Kick_r_hip_PitchInterpolator.value_changed TO hanim_r_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1808.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
+{ ROUTE Kick_r_knee_PitchInterpolator.value_changed TO hanim_r_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1809.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
+{ ROUTE Kick_r_talocrural_PitchInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1812.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
+{ ROUTE Kick_l_hip_PitchInterpolator.value_changed TO hanim_l_hip.set_rotation }
+Group17.AddRoute(OrientationInterpolator1810.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
+{ ROUTE Kick_l_knee_PitchInterpolator.value_changed TO hanim_l_knee.set_rotation }
+Group17.AddRoute(OrientationInterpolator1811.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
 end;
 
 procedure InitJinLOA4Part380;
 begin
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1921.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_r_shoulder_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1922.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_l_radiocarpal_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1923.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_l_elbow_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1924.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_l_shoulder_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1925.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_head_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1926.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_neck_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1927.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_upper_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1928.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_whole_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1929.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_whole_body_TranslationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), PositionInterpolator1930.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_l_sternoclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1931.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_l_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1932.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_r_sternoclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1933.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_r_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1934.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_r_metatarsal_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1912.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_sacroiliac_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1935.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_vl5_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1936.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_vc6_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1937.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_l_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1938.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_r_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1911.AnyEvent('fraction_changed', True), OrientationInterpolator1939.EventSet_fraction);
-{ ROUTE Jump_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
+{ ROUTE Kick_r_talocrural_PitchInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
+Group17.AddRoute(OrientationInterpolator1812.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
+{ ROUTE Kick_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
+Group17.AddRoute(OrientationInterpolator1815.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
+{ ROUTE Kick_whole_body_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
+Group17.AddRoute(OrientationInterpolator1819.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
+{ ROUTE Kick_whole_body_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
+Group17.AddRoute(PositionInterpolator1820.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+{ ROUTE HudProx.position_changed TO HudXform.set_translation }
+Group17.AddRoute(ProximitySensor1828.AnyEvent('position_changed', True), Transform1829.FdTranslation.EventIn);
+{ ROUTE HudProx.orientation_changed TO HudXform.set_rotation }
+Group17.AddRoute(ProximitySensor1828.AnyEvent('orientation_changed', True), Transform1829.FdRotation.EventIn);
+{ ROUTE Stand_Touch.touchTime TO PitchTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1832.EventTouchTime, TimeSensor1615.FdStopTime.EventIn);
+{ ROUTE Stand_Touch.touchTime TO YawTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1832.EventTouchTime, TimeSensor1645.FdStopTime.EventIn);
+{ ROUTE Stand_Touch.touchTime TO RollTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1832.EventTouchTime, TimeSensor1675.FdStopTime.EventIn);
+{ ROUTE Stand_Touch.touchTime TO WalkTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1832.EventTouchTime, TimeSensor1705.FdStopTime.EventIn);
+{ ROUTE Stand_Touch.touchTime TO RunTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1832.EventTouchTime, TimeSensor1735.FdStopTime.EventIn);
+{ ROUTE Stand_Touch.touchTime TO JumpTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1832.EventTouchTime, TimeSensor1765.FdStopTime.EventIn);
+{ ROUTE Stand_Touch.touchTime TO KickTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1832.EventTouchTime, TimeSensor1795.FdStopTime.EventIn);
+{ ROUTE Stand_Touch.touchTime TO StopTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1832.EventTouchTime, TimeSensor1490.FdStopTime.EventIn);
+{ ROUTE Stand_Touch.touchTime TO StandTimer.set_startTime }
+Group17.AddRoute(TouchSensor1832.EventTouchTime, TimeSensor1580.FdStartTime.EventIn);
+{ ROUTE Pitch_Touch.touchTime TO StandTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1844.EventTouchTime, TimeSensor1580.FdStopTime.EventIn);
+{ ROUTE Pitch_Touch.touchTime TO YawTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1844.EventTouchTime, TimeSensor1645.FdStopTime.EventIn);
+{ ROUTE Pitch_Touch.touchTime TO RollTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1844.EventTouchTime, TimeSensor1675.FdStopTime.EventIn);
+{ ROUTE Pitch_Touch.touchTime TO WalkTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1844.EventTouchTime, TimeSensor1705.FdStopTime.EventIn);
+{ ROUTE Pitch_Touch.touchTime TO RunTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1844.EventTouchTime, TimeSensor1735.FdStopTime.EventIn);
 end;
 
 procedure InitJinLOA4Part381;
 begin
-Group17.AddRoute(OrientationInterpolator1913.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
-{ ROUTE Jump_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1914.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
-{ ROUTE Jump_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1915.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
-{ ROUTE Jump_l_talocrural_RotationInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1916.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
-{ ROUTE Jump_l_knee_RotationInterpolator.value_changed TO hanim_l_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1917.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
-{ ROUTE Jump_l_hip_RotationInterpolator.value_changed TO hanim_l_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1918.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
-{ ROUTE Jump_r_radiocarpal_RotationInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1920.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
-{ ROUTE Jump_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1921.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
-{ ROUTE Jump_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1922.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
-{ ROUTE Jump_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1923.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
-{ ROUTE Jump_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1924.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
-{ ROUTE Jump_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1925.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
-{ ROUTE Jump_head_RotationInterpolator.value_changed TO hanim_skullbase.set_rotation }
-Group17.AddRoute(OrientationInterpolator1926.AnyEvent('value_changed', True), HAnimJoint849.FdRotation.EventIn);
-{ ROUTE Jump_whole_body_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
-Group17.AddRoute(OrientationInterpolator1929.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
-{ ROUTE Jump_whole_body_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
-Group17.AddRoute(PositionInterpolator1930.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
-{ ROUTE Jump_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
-Group17.AddRoute(OrientationInterpolator1936.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
-{ ROUTE KickTimer.fraction_changed TO Kick_l_sternoclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1942.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_l_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1943.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_l_shoulder_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1944.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_l_ForeArm_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1945.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_l_radiocarpal_RollInterpolator.set_fraction }
+{ ROUTE Pitch_Touch.touchTime TO JumpTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1844.EventTouchTime, TimeSensor1765.FdStopTime.EventIn);
+{ ROUTE Pitch_Touch.touchTime TO KickTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1844.EventTouchTime, TimeSensor1795.FdStopTime.EventIn);
+{ ROUTE Pitch_Touch.touchTime TO StopTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1844.EventTouchTime, TimeSensor1490.FdStopTime.EventIn);
+{ ROUTE Pitch_Touch.touchTime TO PitchTimer.set_startTime }
+Group17.AddRoute(TouchSensor1844.EventTouchTime, TimeSensor1615.FdStartTime.EventIn);
+{ ROUTE Yaw_Touch.touchTime TO StandTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1855.EventTouchTime, TimeSensor1580.FdStopTime.EventIn);
+{ ROUTE Yaw_Touch.touchTime TO PitchTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1855.EventTouchTime, TimeSensor1615.FdStopTime.EventIn);
+{ ROUTE Yaw_Touch.touchTime TO RollTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1855.EventTouchTime, TimeSensor1675.FdStopTime.EventIn);
+{ ROUTE Yaw_Touch.touchTime TO WalkTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1855.EventTouchTime, TimeSensor1705.FdStopTime.EventIn);
+{ ROUTE Yaw_Touch.touchTime TO RunTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1855.EventTouchTime, TimeSensor1735.FdStopTime.EventIn);
+{ ROUTE Yaw_Touch.touchTime TO JumpTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1855.EventTouchTime, TimeSensor1765.FdStopTime.EventIn);
+{ ROUTE Yaw_Touch.touchTime TO KickTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1855.EventTouchTime, TimeSensor1795.FdStopTime.EventIn);
+{ ROUTE Yaw_Touch.touchTime TO StopTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1855.EventTouchTime, TimeSensor1490.FdStopTime.EventIn);
+{ ROUTE Yaw_Touch.touchTime TO YawTimer.set_startTime }
+Group17.AddRoute(TouchSensor1855.EventTouchTime, TimeSensor1645.FdStartTime.EventIn);
+{ ROUTE Walk_Touch.touchTime TO StandTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1877.EventTouchTime, TimeSensor1580.FdStopTime.EventIn);
+{ ROUTE Walk_Touch.touchTime TO PitchTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1877.EventTouchTime, TimeSensor1615.FdStopTime.EventIn);
+{ ROUTE Walk_Touch.touchTime TO YawTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1877.EventTouchTime, TimeSensor1645.FdStopTime.EventIn);
+{ ROUTE Walk_Touch.touchTime TO RollTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1877.EventTouchTime, TimeSensor1675.FdStopTime.EventIn);
+{ ROUTE Walk_Touch.touchTime TO RunTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1877.EventTouchTime, TimeSensor1735.FdStopTime.EventIn);
+{ ROUTE Walk_Touch.touchTime TO JumpTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1877.EventTouchTime, TimeSensor1765.FdStopTime.EventIn);
+{ ROUTE Walk_Touch.touchTime TO KickTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1877.EventTouchTime, TimeSensor1795.FdStopTime.EventIn);
 end;
 
 procedure InitJinLOA4Part382;
 begin
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1946.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_l_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1947.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_r_sternoclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1948.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_r_acromioclavicular_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1949.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_r_shoulder_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1950.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_r_ForeArm_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1951.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_r_radiocarpal_RollInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1952.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_r_thumb1_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1953.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_r_hip_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1954.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_r_knee_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1955.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_l_hip_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1956.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_l_knee_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1957.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_r_talocrural_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1958.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_r_metatarsal_PitchInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1959.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_sacroiliac_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1960.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_vl5_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1961.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_vc6_YawInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1962.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_lower_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1963.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_upper_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1964.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_whole_body_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1965.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_whole_body_TranslationInterpolator.set_fraction }
+{ ROUTE Walk_Touch.touchTime TO StopTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1877.EventTouchTime, TimeSensor1490.FdStopTime.EventIn);
+{ ROUTE Walk_Touch.touchTime TO WalkTimer.set_startTime }
+Group17.AddRoute(TouchSensor1877.EventTouchTime, TimeSensor1705.FdStartTime.EventIn);
+{ ROUTE Roll_Touch.touchTime TO StandTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1866.EventTouchTime, TimeSensor1580.FdStopTime.EventIn);
+{ ROUTE Roll_Touch.touchTime TO PitchTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1866.EventTouchTime, TimeSensor1615.FdStopTime.EventIn);
+{ ROUTE Roll_Touch.touchTime TO YawTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1866.EventTouchTime, TimeSensor1645.FdStopTime.EventIn);
+{ ROUTE Roll_Touch.touchTime TO WalkTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1866.EventTouchTime, TimeSensor1705.FdStopTime.EventIn);
+{ ROUTE Roll_Touch.touchTime TO RunTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1866.EventTouchTime, TimeSensor1735.FdStopTime.EventIn);
+{ ROUTE Roll_Touch.touchTime TO JumpTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1866.EventTouchTime, TimeSensor1765.FdStopTime.EventIn);
+{ ROUTE Roll_Touch.touchTime TO KickTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1866.EventTouchTime, TimeSensor1795.FdStopTime.EventIn);
+{ ROUTE Roll_Touch.touchTime TO StopTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1866.EventTouchTime, TimeSensor1490.FdStopTime.EventIn);
+{ ROUTE Roll_Touch.touchTime TO RollTimer.set_startTime }
+Group17.AddRoute(TouchSensor1866.EventTouchTime, TimeSensor1675.FdStartTime.EventIn);
+{ ROUTE Run_Touch.touchTime TO StandTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1888.EventTouchTime, TimeSensor1580.FdStopTime.EventIn);
+{ ROUTE Run_Touch.touchTime TO PitchTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1888.EventTouchTime, TimeSensor1615.FdStopTime.EventIn);
+{ ROUTE Run_Touch.touchTime TO YawTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1888.EventTouchTime, TimeSensor1645.FdStopTime.EventIn);
+{ ROUTE Run_Touch.touchTime TO RollTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1888.EventTouchTime, TimeSensor1675.FdStopTime.EventIn);
+{ ROUTE Run_Touch.touchTime TO WalkTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1888.EventTouchTime, TimeSensor1705.FdStopTime.EventIn);
+{ ROUTE Run_Touch.touchTime TO JumpTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1888.EventTouchTime, TimeSensor1765.FdStopTime.EventIn);
+{ ROUTE Run_Touch.touchTime TO KickTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1888.EventTouchTime, TimeSensor1795.FdStopTime.EventIn);
+{ ROUTE Run_Touch.touchTime TO StopTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1888.EventTouchTime, TimeSensor1490.FdStopTime.EventIn);
+{ ROUTE Run_Touch.touchTime TO RunTimer.set_startTime }
+Group17.AddRoute(TouchSensor1888.EventTouchTime, TimeSensor1735.FdStartTime.EventIn);
 end;
 
 procedure InitJinLOA4Part383;
 begin
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), PositionInterpolator1966.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_neck_RotationInterpolator.set_fraction }
-Group17.AddRoute(TimeSensor1941.AnyEvent('fraction_changed', True), OrientationInterpolator1967.EventSet_fraction);
-{ ROUTE Kick_l_shoulder_RollInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1944.AnyEvent('value_changed', True), HAnimJoint949.FdRotation.EventIn);
-{ ROUTE Kick_l_ForeArm_PitchInterpolator.value_changed TO hanim_l_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1945.AnyEvent('value_changed', True), HAnimJoint959.FdRotation.EventIn);
-{ ROUTE Kick_l_radiocarpal_RollInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1946.AnyEvent('value_changed', True), HAnimJoint969.FdRotation.EventIn);
-{ ROUTE Kick_r_shoulder_RollInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator1950.AnyEvent('value_changed', True), HAnimJoint1229.FdRotation.EventIn);
-{ ROUTE Kick_r_ForeArm_PitchInterpolator.value_changed TO hanim_r_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator1951.AnyEvent('value_changed', True), HAnimJoint1239.FdRotation.EventIn);
-{ ROUTE Kick_r_radiocarpal_RollInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator1952.AnyEvent('value_changed', True), HAnimJoint1249.FdRotation.EventIn);
-{ ROUTE Kick_r_hip_PitchInterpolator.value_changed TO hanim_r_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1954.AnyEvent('value_changed', True), HAnimJoint329.FdRotation.EventIn);
-{ ROUTE Kick_r_knee_PitchInterpolator.value_changed TO hanim_r_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1955.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
-{ ROUTE Kick_r_talocrural_PitchInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1958.AnyEvent('value_changed', True), HAnimJoint349.FdRotation.EventIn);
-{ ROUTE Kick_l_hip_PitchInterpolator.value_changed TO hanim_l_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator1956.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
-{ ROUTE Kick_l_knee_PitchInterpolator.value_changed TO hanim_l_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator1957.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
-{ ROUTE Kick_r_talocrural_PitchInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator1958.AnyEvent('value_changed', True), HAnimJoint69.FdRotation.EventIn);
-{ ROUTE Kick_vl5_YawInterpolator.value_changed TO hanim_vl5.set_rotation }
-Group17.AddRoute(OrientationInterpolator1961.AnyEvent('value_changed', True), HAnimJoint609.FdRotation.EventIn);
-{ ROUTE Kick_whole_body_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
-Group17.AddRoute(OrientationInterpolator1965.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
-{ ROUTE Kick_whole_body_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
-Group17.AddRoute(PositionInterpolator1966.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
-{ ROUTE HudProx.position_changed TO HudXform.set_translation }
-Group17.AddRoute(ProximitySensor1974.AnyEvent('position_changed', True), Transform1975.FdTranslation.EventIn);
-{ ROUTE HudProx.orientation_changed TO HudXform.set_rotation }
-Group17.AddRoute(ProximitySensor1974.AnyEvent('orientation_changed', True), Transform1975.FdRotation.EventIn);
-{ ROUTE Stand_Touch.touchTime TO PitchTimer.set_stopTime }
-Group17.AddRoute(TouchSensor1978.EventTouchTime, TimeSensor1761.FdStopTime.EventIn);
-{ ROUTE Stand_Touch.touchTime TO YawTimer.set_stopTime }
+{ ROUTE Jump_Touch.touchTime TO StandTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1899.EventTouchTime, TimeSensor1580.FdStopTime.EventIn);
+{ ROUTE Jump_Touch.touchTime TO PitchTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1899.EventTouchTime, TimeSensor1615.FdStopTime.EventIn);
+{ ROUTE Jump_Touch.touchTime TO YawTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1899.EventTouchTime, TimeSensor1645.FdStopTime.EventIn);
+{ ROUTE Jump_Touch.touchTime TO RollTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1899.EventTouchTime, TimeSensor1675.FdStopTime.EventIn);
+{ ROUTE Jump_Touch.touchTime TO WalkTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1899.EventTouchTime, TimeSensor1705.FdStopTime.EventIn);
+{ ROUTE Jump_Touch.touchTime TO RunTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1899.EventTouchTime, TimeSensor1735.FdStopTime.EventIn);
+{ ROUTE Jump_Touch.touchTime TO KickTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1899.EventTouchTime, TimeSensor1795.FdStopTime.EventIn);
+{ ROUTE Jump_Touch.touchTime TO StopTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1899.EventTouchTime, TimeSensor1490.FdStopTime.EventIn);
+{ ROUTE Jump_Touch.touchTime TO JumpTimer.set_startTime }
+Group17.AddRoute(TouchSensor1899.EventTouchTime, TimeSensor1765.FdStartTime.EventIn);
+{ ROUTE Kick_Touch.touchTime TO StandTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1910.EventTouchTime, TimeSensor1580.FdStopTime.EventIn);
+{ ROUTE Kick_Touch.touchTime TO PitchTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1910.EventTouchTime, TimeSensor1615.FdStopTime.EventIn);
+{ ROUTE Kick_Touch.touchTime TO YawTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1910.EventTouchTime, TimeSensor1645.FdStopTime.EventIn);
+{ ROUTE Kick_Touch.touchTime TO RollTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1910.EventTouchTime, TimeSensor1675.FdStopTime.EventIn);
+{ ROUTE Kick_Touch.touchTime TO WalkTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1910.EventTouchTime, TimeSensor1705.FdStopTime.EventIn);
+{ ROUTE Kick_Touch.touchTime TO RunTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1910.EventTouchTime, TimeSensor1735.FdStopTime.EventIn);
+{ ROUTE Kick_Touch.touchTime TO JumpTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1910.EventTouchTime, TimeSensor1765.FdStopTime.EventIn);
+{ ROUTE Kick_Touch.touchTime TO StopTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1910.EventTouchTime, TimeSensor1490.FdStopTime.EventIn);
+{ ROUTE Kick_Touch.touchTime TO KickTimer.set_startTime }
+Group17.AddRoute(TouchSensor1910.EventTouchTime, TimeSensor1795.FdStartTime.EventIn);
+{ ROUTE Stop_Touch.touchTime TO StandTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1921.EventTouchTime, TimeSensor1580.FdStopTime.EventIn);
+{ ROUTE Stop_Touch.touchTime TO PitchTimer.set_stopTime }
+Group17.AddRoute(TouchSensor1921.EventTouchTime, TimeSensor1615.FdStopTime.EventIn);
 end;
 
 procedure InitJinLOA4Part384;
 begin
-Group17.AddRoute(TouchSensor1978.EventTouchTime, TimeSensor1791.FdStopTime.EventIn);
-{ ROUTE Stand_Touch.touchTime TO RollTimer.set_stopTime }
-Group17.AddRoute(TouchSensor1978.EventTouchTime, TimeSensor1821.FdStopTime.EventIn);
-{ ROUTE Stand_Touch.touchTime TO WalkTimer.set_stopTime }
-Group17.AddRoute(TouchSensor1978.EventTouchTime, TimeSensor1851.FdStopTime.EventIn);
-{ ROUTE Stand_Touch.touchTime TO RunTimer.set_stopTime }
-Group17.AddRoute(TouchSensor1978.EventTouchTime, TimeSensor1881.FdStopTime.EventIn);
-{ ROUTE Stand_Touch.touchTime TO JumpTimer.set_stopTime }
-Group17.AddRoute(TouchSensor1978.EventTouchTime, TimeSensor1911.FdStopTime.EventIn);
-{ ROUTE Stand_Touch.touchTime TO KickTimer.set_stopTime }
-Group17.AddRoute(TouchSensor1978.EventTouchTime, TimeSensor1941.FdStopTime.EventIn);
-{ ROUTE Stand_Touch.touchTime TO StopTimer.set_stopTime }
-Group17.AddRoute(TouchSensor1978.EventTouchTime, TimeSensor1636.FdStopTime.EventIn);
-{ ROUTE Stand_Touch.touchTime TO StandTimer.set_startTime }
-Group17.AddRoute(TouchSensor1978.EventTouchTime, TimeSensor1726.FdStartTime.EventIn);
-{ ROUTE Pitch_Touch.touchTime TO StandTimer.set_stopTime }
-Group17.AddRoute(TouchSensor1990.EventTouchTime, TimeSensor1726.FdStopTime.EventIn);
-{ ROUTE Pitch_Touch.touchTime TO YawTimer.set_stopTime }
-Group17.AddRoute(TouchSensor1990.EventTouchTime, TimeSensor1791.FdStopTime.EventIn);
-{ ROUTE Pitch_Touch.touchTime TO RollTimer.set_stopTime }
-Group17.AddRoute(TouchSensor1990.EventTouchTime, TimeSensor1821.FdStopTime.EventIn);
-{ ROUTE Pitch_Touch.touchTime TO WalkTimer.set_stopTime }
-Group17.AddRoute(TouchSensor1990.EventTouchTime, TimeSensor1851.FdStopTime.EventIn);
-{ ROUTE Pitch_Touch.touchTime TO RunTimer.set_stopTime }
-Group17.AddRoute(TouchSensor1990.EventTouchTime, TimeSensor1881.FdStopTime.EventIn);
-{ ROUTE Pitch_Touch.touchTime TO JumpTimer.set_stopTime }
-Group17.AddRoute(TouchSensor1990.EventTouchTime, TimeSensor1911.FdStopTime.EventIn);
-{ ROUTE Pitch_Touch.touchTime TO KickTimer.set_stopTime }
-Group17.AddRoute(TouchSensor1990.EventTouchTime, TimeSensor1941.FdStopTime.EventIn);
-{ ROUTE Pitch_Touch.touchTime TO StopTimer.set_stopTime }
-Group17.AddRoute(TouchSensor1990.EventTouchTime, TimeSensor1636.FdStopTime.EventIn);
-{ ROUTE Pitch_Touch.touchTime TO PitchTimer.set_startTime }
-Group17.AddRoute(TouchSensor1990.EventTouchTime, TimeSensor1761.FdStartTime.EventIn);
-{ ROUTE Yaw_Touch.touchTime TO StandTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2001.EventTouchTime, TimeSensor1726.FdStopTime.EventIn);
-{ ROUTE Yaw_Touch.touchTime TO PitchTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2001.EventTouchTime, TimeSensor1761.FdStopTime.EventIn);
-{ ROUTE Yaw_Touch.touchTime TO RollTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2001.EventTouchTime, TimeSensor1821.FdStopTime.EventIn);
-{ ROUTE Yaw_Touch.touchTime TO WalkTimer.set_stopTime }
-end;
-
-procedure InitJinLOA4Part385;
-begin
-Group17.AddRoute(TouchSensor2001.EventTouchTime, TimeSensor1851.FdStopTime.EventIn);
-{ ROUTE Yaw_Touch.touchTime TO RunTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2001.EventTouchTime, TimeSensor1881.FdStopTime.EventIn);
-{ ROUTE Yaw_Touch.touchTime TO JumpTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2001.EventTouchTime, TimeSensor1911.FdStopTime.EventIn);
-{ ROUTE Yaw_Touch.touchTime TO KickTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2001.EventTouchTime, TimeSensor1941.FdStopTime.EventIn);
-{ ROUTE Yaw_Touch.touchTime TO StopTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2001.EventTouchTime, TimeSensor1636.FdStopTime.EventIn);
-{ ROUTE Yaw_Touch.touchTime TO YawTimer.set_startTime }
-Group17.AddRoute(TouchSensor2001.EventTouchTime, TimeSensor1791.FdStartTime.EventIn);
-{ ROUTE Walk_Touch.touchTime TO StandTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2023.EventTouchTime, TimeSensor1726.FdStopTime.EventIn);
-{ ROUTE Walk_Touch.touchTime TO PitchTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2023.EventTouchTime, TimeSensor1761.FdStopTime.EventIn);
-{ ROUTE Walk_Touch.touchTime TO YawTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2023.EventTouchTime, TimeSensor1791.FdStopTime.EventIn);
-{ ROUTE Walk_Touch.touchTime TO RollTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2023.EventTouchTime, TimeSensor1821.FdStopTime.EventIn);
-{ ROUTE Walk_Touch.touchTime TO RunTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2023.EventTouchTime, TimeSensor1881.FdStopTime.EventIn);
-{ ROUTE Walk_Touch.touchTime TO JumpTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2023.EventTouchTime, TimeSensor1911.FdStopTime.EventIn);
-{ ROUTE Walk_Touch.touchTime TO KickTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2023.EventTouchTime, TimeSensor1941.FdStopTime.EventIn);
-{ ROUTE Walk_Touch.touchTime TO StopTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2023.EventTouchTime, TimeSensor1636.FdStopTime.EventIn);
-{ ROUTE Walk_Touch.touchTime TO WalkTimer.set_startTime }
-Group17.AddRoute(TouchSensor2023.EventTouchTime, TimeSensor1851.FdStartTime.EventIn);
-{ ROUTE Roll_Touch.touchTime TO StandTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2012.EventTouchTime, TimeSensor1726.FdStopTime.EventIn);
-{ ROUTE Roll_Touch.touchTime TO PitchTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2012.EventTouchTime, TimeSensor1761.FdStopTime.EventIn);
-{ ROUTE Roll_Touch.touchTime TO YawTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2012.EventTouchTime, TimeSensor1791.FdStopTime.EventIn);
-{ ROUTE Roll_Touch.touchTime TO WalkTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2012.EventTouchTime, TimeSensor1851.FdStopTime.EventIn);
-{ ROUTE Roll_Touch.touchTime TO RunTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2012.EventTouchTime, TimeSensor1881.FdStopTime.EventIn);
-{ ROUTE Roll_Touch.touchTime TO JumpTimer.set_stopTime }
-end;
-
-procedure InitJinLOA4Part386;
-begin
-Group17.AddRoute(TouchSensor2012.EventTouchTime, TimeSensor1911.FdStopTime.EventIn);
-{ ROUTE Roll_Touch.touchTime TO KickTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2012.EventTouchTime, TimeSensor1941.FdStopTime.EventIn);
-{ ROUTE Roll_Touch.touchTime TO StopTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2012.EventTouchTime, TimeSensor1636.FdStopTime.EventIn);
-{ ROUTE Roll_Touch.touchTime TO RollTimer.set_startTime }
-Group17.AddRoute(TouchSensor2012.EventTouchTime, TimeSensor1821.FdStartTime.EventIn);
-{ ROUTE Run_Touch.touchTime TO StandTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2034.EventTouchTime, TimeSensor1726.FdStopTime.EventIn);
-{ ROUTE Run_Touch.touchTime TO PitchTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2034.EventTouchTime, TimeSensor1761.FdStopTime.EventIn);
-{ ROUTE Run_Touch.touchTime TO YawTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2034.EventTouchTime, TimeSensor1791.FdStopTime.EventIn);
-{ ROUTE Run_Touch.touchTime TO RollTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2034.EventTouchTime, TimeSensor1821.FdStopTime.EventIn);
-{ ROUTE Run_Touch.touchTime TO WalkTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2034.EventTouchTime, TimeSensor1851.FdStopTime.EventIn);
-{ ROUTE Run_Touch.touchTime TO JumpTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2034.EventTouchTime, TimeSensor1911.FdStopTime.EventIn);
-{ ROUTE Run_Touch.touchTime TO KickTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2034.EventTouchTime, TimeSensor1941.FdStopTime.EventIn);
-{ ROUTE Run_Touch.touchTime TO StopTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2034.EventTouchTime, TimeSensor1636.FdStopTime.EventIn);
-{ ROUTE Run_Touch.touchTime TO RunTimer.set_startTime }
-Group17.AddRoute(TouchSensor2034.EventTouchTime, TimeSensor1881.FdStartTime.EventIn);
-{ ROUTE Jump_Touch.touchTime TO StandTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2045.EventTouchTime, TimeSensor1726.FdStopTime.EventIn);
-{ ROUTE Jump_Touch.touchTime TO PitchTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2045.EventTouchTime, TimeSensor1761.FdStopTime.EventIn);
-{ ROUTE Jump_Touch.touchTime TO YawTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2045.EventTouchTime, TimeSensor1791.FdStopTime.EventIn);
-{ ROUTE Jump_Touch.touchTime TO RollTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2045.EventTouchTime, TimeSensor1821.FdStopTime.EventIn);
-{ ROUTE Jump_Touch.touchTime TO WalkTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2045.EventTouchTime, TimeSensor1851.FdStopTime.EventIn);
-{ ROUTE Jump_Touch.touchTime TO RunTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2045.EventTouchTime, TimeSensor1881.FdStopTime.EventIn);
-{ ROUTE Jump_Touch.touchTime TO KickTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2045.EventTouchTime, TimeSensor1941.FdStopTime.EventIn);
-{ ROUTE Jump_Touch.touchTime TO StopTimer.set_stopTime }
-end;
-
-procedure InitJinLOA4Part387;
-begin
-Group17.AddRoute(TouchSensor2045.EventTouchTime, TimeSensor1636.FdStopTime.EventIn);
-{ ROUTE Jump_Touch.touchTime TO JumpTimer.set_startTime }
-Group17.AddRoute(TouchSensor2045.EventTouchTime, TimeSensor1911.FdStartTime.EventIn);
-{ ROUTE Kick_Touch.touchTime TO StandTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2056.EventTouchTime, TimeSensor1726.FdStopTime.EventIn);
-{ ROUTE Kick_Touch.touchTime TO PitchTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2056.EventTouchTime, TimeSensor1761.FdStopTime.EventIn);
-{ ROUTE Kick_Touch.touchTime TO YawTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2056.EventTouchTime, TimeSensor1791.FdStopTime.EventIn);
-{ ROUTE Kick_Touch.touchTime TO RollTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2056.EventTouchTime, TimeSensor1821.FdStopTime.EventIn);
-{ ROUTE Kick_Touch.touchTime TO WalkTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2056.EventTouchTime, TimeSensor1851.FdStopTime.EventIn);
-{ ROUTE Kick_Touch.touchTime TO RunTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2056.EventTouchTime, TimeSensor1881.FdStopTime.EventIn);
-{ ROUTE Kick_Touch.touchTime TO JumpTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2056.EventTouchTime, TimeSensor1911.FdStopTime.EventIn);
-{ ROUTE Kick_Touch.touchTime TO StopTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2056.EventTouchTime, TimeSensor1636.FdStopTime.EventIn);
-{ ROUTE Kick_Touch.touchTime TO KickTimer.set_startTime }
-Group17.AddRoute(TouchSensor2056.EventTouchTime, TimeSensor1941.FdStartTime.EventIn);
-{ ROUTE Stop_Touch.touchTime TO StandTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2067.EventTouchTime, TimeSensor1726.FdStopTime.EventIn);
-{ ROUTE Stop_Touch.touchTime TO PitchTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2067.EventTouchTime, TimeSensor1761.FdStopTime.EventIn);
 { ROUTE Stop_Touch.touchTime TO YawTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2067.EventTouchTime, TimeSensor1791.FdStopTime.EventIn);
+Group17.AddRoute(TouchSensor1921.EventTouchTime, TimeSensor1645.FdStopTime.EventIn);
 { ROUTE Stop_Touch.touchTime TO RollTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2067.EventTouchTime, TimeSensor1821.FdStopTime.EventIn);
+Group17.AddRoute(TouchSensor1921.EventTouchTime, TimeSensor1675.FdStopTime.EventIn);
 { ROUTE Stop_Touch.touchTime TO WalkTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2067.EventTouchTime, TimeSensor1851.FdStopTime.EventIn);
+Group17.AddRoute(TouchSensor1921.EventTouchTime, TimeSensor1705.FdStopTime.EventIn);
 { ROUTE Stop_Touch.touchTime TO RunTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2067.EventTouchTime, TimeSensor1881.FdStopTime.EventIn);
+Group17.AddRoute(TouchSensor1921.EventTouchTime, TimeSensor1735.FdStopTime.EventIn);
 { ROUTE Stop_Touch.touchTime TO JumpTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2067.EventTouchTime, TimeSensor1911.FdStopTime.EventIn);
+Group17.AddRoute(TouchSensor1921.EventTouchTime, TimeSensor1765.FdStopTime.EventIn);
 { ROUTE Stop_Touch.touchTime TO KickTimer.set_stopTime }
-Group17.AddRoute(TouchSensor2067.EventTouchTime, TimeSensor1941.FdStopTime.EventIn);
+Group17.AddRoute(TouchSensor1921.EventTouchTime, TimeSensor1795.FdStopTime.EventIn);
 { ROUTE Stop_Touch.touchTime TO StopTimer.set_startTime }
-Group17.AddRoute(TouchSensor2067.EventTouchTime, TimeSensor1636.FdStartTime.EventIn);
+Group17.AddRoute(TouchSensor1921.EventTouchTime, TimeSensor1490.FdStartTime.EventIn);
 X3D0.AddChildren([Group17]);
 end;
 
@@ -19365,9 +19211,6 @@ begin
   InitJinLOA4Part382;
   InitJinLOA4Part383;
   InitJinLOA4Part384;
-  InitJinLOA4Part385;
-  InitJinLOA4Part386;
-  InitJinLOA4Part387;
 end;
 
 function CreateJinLOA4: TX3DRootNode;

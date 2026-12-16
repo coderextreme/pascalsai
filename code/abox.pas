@@ -112,7 +112,7 @@ ProtoInstance22 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14)
 Shape24 := TShapeNode.Create;
 Shape24.X3DName := '_3';
 Box25 := TBoxNode.Create;
-Box25.Size := Vector3(140, 140, 140);
+Box25.Size := Vector3(1, 1, 1);
 Shape24.Geometry := Box25;
 if ProtoInstance22.Field('myShape') <> nil then (ProtoInstance22.Field('myShape') as TMFNode).Clear;
 if ProtoInstance22.Field('myShape') <> nil then (ProtoInstance22.Field('myShape') as TMFNode).Add(Shape24);

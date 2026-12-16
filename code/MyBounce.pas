@@ -46,6 +46,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ftranslation_changed: TVector3;
     FEvent_translation_changed: TX3DEvent;
     FBack_translation_changed: TSFVec3f;
@@ -133,6 +134,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ftranslation_changed := Vector3(0, 0, 0);
   FEvent_translation_changed := nil;
   FBack_translation_changed := TSFVec3f.Create(nil, False, 'translation_changed', Vector3(0, 0, 0));
@@ -155,6 +157,7 @@ end;
 class function TScript13Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript13Script;
 begin
   Result := TScript13Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('translation_changed'), AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('velocity') as TSFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript13Script.Destroy;
@@ -171,6 +174,7 @@ end;
 
 procedure TScript13Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

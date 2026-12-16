@@ -46,6 +46,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FvaultUnlocked: Double;
     FEvent_vaultUnlocked: TX3DEvent;
     FBack_vaultUnlocked: TSFTime;
@@ -124,6 +125,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FvaultUnlocked := 0.0;
   FEvent_vaultUnlocked := nil;
   FBack_vaultUnlocked := TSFTime.Create(nil, False, 'vaultUnlocked', 0.0);
@@ -136,6 +138,7 @@ end;
 class function TScript3Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3Script;
 begin
   Result := TScript3Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('vaultUnlocked'), AScriptNode.FieldOrEvent('unlocked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript3Script.Destroy;
@@ -150,6 +153,7 @@ end;
 
 procedure TScript3Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

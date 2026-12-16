@@ -199,7 +199,7 @@ X3D0.Meta['translator'] := 'Chul Hee Jung and Myeong Won Lee';
 X3D0.Meta['contributor'] := 'Don Brutzman';
 X3D0.Meta['created'] := '31 March 2011';
 X3D0.Meta['translated'] := '1 November 2014';
-X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:48:11 GMT';
+X3D0.Meta['modified'] := 'Tue, 15 Dec 2026 14:17:57 GMT';
 X3D0.Meta['description'] := 'Articulated 3D game character designed with a general graphics tool, then converted into an X3D HAnim model.';
 X3D0.Meta['info'] := 'This scene includes an EXPORT statement to simplify reuse of a large, complex HAnimHumanoid model by other X3D scenes.';
 X3D0.Meta['TODO'] := 'rescale all contained length values from inches to meters';
@@ -10255,33 +10255,15 @@ HAnimJoint142.FdChildren.Add(HAnimJoint182);
 HAnimJoint132.FdChildren.Add(HAnimJoint142);
 HAnimJoint32.FdChildren.Add(HAnimJoint132);
 HAnimHumanoid29.FdSkeleton.Add(HAnimJoint32);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint32);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint42);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint132);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint142);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint162);
-end;
-
-procedure InitJinLOA1Part229;
-begin
-HAnimHumanoid29.FdJoints.Add(HAnimJoint192);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint52);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint92);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint62);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint102);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint82);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint122);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint172);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint202);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint152);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint182);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint72);
-HAnimHumanoid29.FdJoints.Add(HAnimJoint112);
 HAnimHumanoid29.FdSegments.Add(HAnimSegment33);
 HAnimHumanoid29.FdSegments.Add(HAnimSegment43);
 HAnimHumanoid29.FdSegments.Add(HAnimSegment133);
 HAnimHumanoid29.FdSegments.Add(HAnimSegment143);
 HAnimHumanoid29.FdSegments.Add(HAnimSegment63);
+end;
+
+procedure InitJinLOA1Part229;
+begin
 HAnimHumanoid29.FdSegments.Add(HAnimSegment103);
 HAnimHumanoid29.FdSegments.Add(HAnimSegment173);
 HAnimHumanoid29.FdSegments.Add(HAnimSegment203);

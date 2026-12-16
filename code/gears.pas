@@ -39,7 +39,7 @@ X3D0.Meta['generator'] := 'convertStlToJson.js:  https://github.com/coderextreme
 X3D0.Meta['generator'] := 'X3DJSONLD: https://github.com/coderextreme/X3DJSONLD';
 X3D0.Meta['generator'] := 'X3dToJson.xslt, https://www.web3d.org/x3d/stylesheets/X3dToJson.html';
 X3D0.Meta['license'] := '../license.html';
-X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:46:41 GMT';
+X3D0.Meta['modified'] := 'Tue, 15 Dec 2026 14:16:08 GMT';
 Group13 := TGroupNode.Create;
 NavigationInfo14 := TNavigationInfoNode.Create;
 NavigationInfo14.SetType(['EXAMINE', 'FLY', 'WALK', 'ANY']);

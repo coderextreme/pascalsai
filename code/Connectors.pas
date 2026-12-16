@@ -72,6 +72,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FcornerDimension: Single;
     FcornerRadius: Single;
     Fsize: TVector2;
@@ -151,6 +152,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ftranslation: TVector3;
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
@@ -228,6 +230,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FrouteDimension: Int32;
     Foutput: TX3DNode;
     Finput: TX3DNode;
@@ -416,6 +419,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FcornerDimension := 0.0;
   FcornerRadius := 0.0;
   Fsize := Vector2(0, 0);
@@ -429,6 +433,7 @@ end;
 class function TScript16Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript16Script;
 begin
   Result := TScript16Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('cornerDimension') as TSFFloat, AScriptNode.FieldOrEvent('cornerRadius') as TSFFloat, AScriptNode.FieldOrEvent('size') as TSFVec2f, AScriptNode.FieldOrEvent('geometry') as TSFNode);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript16Script.Destroy;
@@ -442,6 +447,7 @@ end;
 
 procedure TScript16Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1083,6 +1089,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ftranslation := Vector3(0, 0, 0);
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
@@ -1098,6 +1105,7 @@ end;
 class function TScript60Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript60Script;
 begin
   Result := TScript60Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('sensor') as TSFNode, AScriptNode.FieldOrEvent('transform') as TSFNode);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript60Script.Destroy;
@@ -1112,6 +1120,7 @@ end;
 
 procedure TScript60Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1583,6 +1592,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FrouteDimension := 0;
   Foutput := nil;
   Finput := nil;
@@ -1598,6 +1608,7 @@ end;
 class function TScript80Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript80Script;
 begin
   Result := TScript80Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('routeDimension') as TSFInt32, AScriptNode.FieldOrEvent('output') as TSFNode, AScriptNode.FieldOrEvent('input') as TSFNode, AScriptNode.FieldOrEvent('geometry') as TSFNode, AScriptNode.FieldOrEvent('self') as TSFNode);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript80Script.Destroy;
@@ -1611,6 +1622,7 @@ end;
 
 procedure TScript80Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

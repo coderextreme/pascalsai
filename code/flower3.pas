@@ -48,6 +48,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fcoordinates: TScript17Script_MFVec3Array;
     FEvent_coordinates: TX3DEvent;
     FBack_coordinates: TMFVec3f;
@@ -140,6 +141,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fcoordinates := nil;
   FEvent_coordinates := nil;
   FBack_coordinates := TMFVec3f.CreateUndefined(nil, False, 'coordinates');
@@ -169,6 +171,7 @@ end;
 class function TScript17Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript17Script;
 begin
   Result := TScript17Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('coordinates'), AScriptNode.AnyEvent('coordIndexes'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript17Script.Destroy;
@@ -184,6 +187,7 @@ end;
 
 procedure TScript17Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

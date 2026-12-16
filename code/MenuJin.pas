@@ -46,6 +46,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -121,6 +122,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -196,6 +198,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -271,6 +274,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -346,6 +350,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -421,6 +426,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -496,6 +502,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -571,6 +578,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -646,6 +654,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -721,6 +730,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -796,6 +806,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -871,6 +882,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -946,6 +958,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -1021,6 +1034,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -1096,6 +1110,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -1171,6 +1186,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -1246,6 +1262,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -1321,6 +1338,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -1396,6 +1414,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -1471,6 +1490,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -1546,6 +1566,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -1621,6 +1642,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -1696,6 +1718,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -1771,6 +1794,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -1846,6 +1870,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -1921,6 +1946,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -1996,6 +2022,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -2071,6 +2098,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -2146,6 +2174,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -2221,6 +2250,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fchoice: Int32;
     FEvent_choice: TX3DEvent;
     FBack_choice: TSFInt32;
@@ -2828,6 +2858,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -2838,6 +2869,7 @@ end;
 class function TScript9Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript9Script;
 begin
   Result := TScript9Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript9Script.Destroy;
@@ -2852,6 +2884,7 @@ end;
 
 procedure TScript9Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -3310,6 +3343,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -3320,6 +3354,7 @@ end;
 class function TScript14Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript14Script;
 begin
   Result := TScript14Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript14Script.Destroy;
@@ -3334,6 +3369,7 @@ end;
 
 procedure TScript14Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -3792,6 +3828,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -3802,6 +3839,7 @@ end;
 class function TScript19Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript19Script;
 begin
   Result := TScript19Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript19Script.Destroy;
@@ -3816,6 +3854,7 @@ end;
 
 procedure TScript19Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -4274,6 +4313,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -4284,6 +4324,7 @@ end;
 class function TScript24Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript24Script;
 begin
   Result := TScript24Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript24Script.Destroy;
@@ -4298,6 +4339,7 @@ end;
 
 procedure TScript24Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -4756,6 +4798,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -4766,6 +4809,7 @@ end;
 class function TScript29Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript29Script;
 begin
   Result := TScript29Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript29Script.Destroy;
@@ -4780,6 +4824,7 @@ end;
 
 procedure TScript29Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -5238,6 +5283,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -5248,6 +5294,7 @@ end;
 class function TScript34Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript34Script;
 begin
   Result := TScript34Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript34Script.Destroy;
@@ -5262,6 +5309,7 @@ end;
 
 procedure TScript34Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -5720,6 +5768,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -5730,6 +5779,7 @@ end;
 class function TScript39Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript39Script;
 begin
   Result := TScript39Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript39Script.Destroy;
@@ -5744,6 +5794,7 @@ end;
 
 procedure TScript39Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -6202,6 +6253,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -6212,6 +6264,7 @@ end;
 class function TScript44Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript44Script;
 begin
   Result := TScript44Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript44Script.Destroy;
@@ -6226,6 +6279,7 @@ end;
 
 procedure TScript44Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -6684,6 +6738,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -6694,6 +6749,7 @@ end;
 class function TScript49Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript49Script;
 begin
   Result := TScript49Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript49Script.Destroy;
@@ -6708,6 +6764,7 @@ end;
 
 procedure TScript49Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -7166,6 +7223,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -7176,6 +7234,7 @@ end;
 class function TScript54Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript54Script;
 begin
   Result := TScript54Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript54Script.Destroy;
@@ -7190,6 +7249,7 @@ end;
 
 procedure TScript54Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -7648,6 +7708,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -7658,6 +7719,7 @@ end;
 class function TScript59Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript59Script;
 begin
   Result := TScript59Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript59Script.Destroy;
@@ -7672,6 +7734,7 @@ end;
 
 procedure TScript59Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -8130,6 +8193,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -8140,6 +8204,7 @@ end;
 class function TScript64Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript64Script;
 begin
   Result := TScript64Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript64Script.Destroy;
@@ -8154,6 +8219,7 @@ end;
 
 procedure TScript64Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -8612,6 +8678,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -8622,6 +8689,7 @@ end;
 class function TScript69Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript69Script;
 begin
   Result := TScript69Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript69Script.Destroy;
@@ -8636,6 +8704,7 @@ end;
 
 procedure TScript69Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -9094,6 +9163,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -9104,6 +9174,7 @@ end;
 class function TScript74Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript74Script;
 begin
   Result := TScript74Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript74Script.Destroy;
@@ -9118,6 +9189,7 @@ end;
 
 procedure TScript74Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -9576,6 +9648,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -9586,6 +9659,7 @@ end;
 class function TScript79Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript79Script;
 begin
   Result := TScript79Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript79Script.Destroy;
@@ -9600,6 +9674,7 @@ end;
 
 procedure TScript79Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -10058,6 +10133,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -10068,6 +10144,7 @@ end;
 class function TScript84Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript84Script;
 begin
   Result := TScript84Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript84Script.Destroy;
@@ -10082,6 +10159,7 @@ end;
 
 procedure TScript84Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -10540,6 +10618,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -10550,6 +10629,7 @@ end;
 class function TScript89Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript89Script;
 begin
   Result := TScript89Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript89Script.Destroy;
@@ -10564,6 +10644,7 @@ end;
 
 procedure TScript89Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -11022,6 +11103,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -11032,6 +11114,7 @@ end;
 class function TScript94Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript94Script;
 begin
   Result := TScript94Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript94Script.Destroy;
@@ -11046,6 +11129,7 @@ end;
 
 procedure TScript94Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -11504,6 +11588,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -11514,6 +11599,7 @@ end;
 class function TScript99Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript99Script;
 begin
   Result := TScript99Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript99Script.Destroy;
@@ -11528,6 +11614,7 @@ end;
 
 procedure TScript99Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -11986,6 +12073,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -11996,6 +12084,7 @@ end;
 class function TScript104Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript104Script;
 begin
   Result := TScript104Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript104Script.Destroy;
@@ -12010,6 +12099,7 @@ end;
 
 procedure TScript104Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -12468,6 +12558,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -12478,6 +12569,7 @@ end;
 class function TScript109Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript109Script;
 begin
   Result := TScript109Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript109Script.Destroy;
@@ -12492,6 +12584,7 @@ end;
 
 procedure TScript109Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -12950,6 +13043,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -12960,6 +13054,7 @@ end;
 class function TScript114Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript114Script;
 begin
   Result := TScript114Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript114Script.Destroy;
@@ -12974,6 +13069,7 @@ end;
 
 procedure TScript114Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -13432,6 +13528,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -13442,6 +13539,7 @@ end;
 class function TScript119Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript119Script;
 begin
   Result := TScript119Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript119Script.Destroy;
@@ -13456,6 +13554,7 @@ end;
 
 procedure TScript119Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -13914,6 +14013,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -13924,6 +14024,7 @@ end;
 class function TScript124Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript124Script;
 begin
   Result := TScript124Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript124Script.Destroy;
@@ -13938,6 +14039,7 @@ end;
 
 procedure TScript124Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -14396,6 +14498,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -14406,6 +14509,7 @@ end;
 class function TScript129Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript129Script;
 begin
   Result := TScript129Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript129Script.Destroy;
@@ -14420,6 +14524,7 @@ end;
 
 procedure TScript129Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -14878,6 +14983,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -14888,6 +14994,7 @@ end;
 class function TScript134Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript134Script;
 begin
   Result := TScript134Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript134Script.Destroy;
@@ -14902,6 +15009,7 @@ end;
 
 procedure TScript134Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -15360,6 +15468,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -15370,6 +15479,7 @@ end;
 class function TScript139Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript139Script;
 begin
   Result := TScript139Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript139Script.Destroy;
@@ -15384,6 +15494,7 @@ end;
 
 procedure TScript139Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -15842,6 +15953,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -15852,6 +15964,7 @@ end;
 class function TScript144Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript144Script;
 begin
   Result := TScript144Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript144Script.Destroy;
@@ -15866,6 +15979,7 @@ end;
 
 procedure TScript144Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -16324,6 +16438,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -16334,6 +16449,7 @@ end;
 class function TScript149Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript149Script;
 begin
   Result := TScript149Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript149Script.Destroy;
@@ -16348,6 +16464,7 @@ end;
 
 procedure TScript149Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -16806,6 +16923,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fchoice := 0;
   FEvent_choice := nil;
   FBack_choice := TSFInt32.Create(nil, False, 'choice', 0);
@@ -16816,6 +16934,7 @@ end;
 class function TScript154Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript154Script;
 begin
   Result := TScript154Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('choice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript154Script.Destroy;
@@ -16830,6 +16949,7 @@ end;
 
 procedure TScript154Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

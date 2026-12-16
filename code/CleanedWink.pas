@@ -307,7 +307,7 @@ X3D0.Meta['creator'] := 'Yujin Jung';
 X3D0.Meta['translator'] := 'Chul Hee Jung';
 X3D0.Meta['translator'] := 'Myeong Won Lee';
 X3D0.Meta['created'] := '16 December 2021';
-X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 17:54:19 GMT';
+X3D0.Meta['modified'] := 'Tue, 15 Dec 2026 14:15:46 GMT';
 X3D0.Meta['translator'] := 'Don Brutzman';
 X3D0.Meta['translator'] := 'Joe D. Williams';
 X3D0.Meta['reference'] := 'originals/README.html';
@@ -20856,7 +20856,7 @@ HAnimSegment124.FdName.Value := 'left_lower_eyelid';
 HAnimDisplacer125 := THAnimDisplacerNode.Create;
 HAnimDisplacer125.X3DName := 'Left_lower_eyelid_MorphInterpolator_JinWink';
 HAnimDisplacer125.FdName.Value := 'left_lower_eyelid_morphinterpolator';
-HAnimDisplacer125.Weight := 0.9252524;
+HAnimDisplacer125.Weight := 0.1575756;
 HAnimDisplacer125.SetCoordIndex([0, 1, 2, 3, 4, 10, 11]);
 HAnimDisplacer125.SetDisplacements([Vector3(0.214, 1.0508, 0.5553), Vector3(0, 0.4269, 0.471), Vector3(0.093, 0.8476, 0.3331), Vector3(-0.3349, 1.0786, 0.7039), Vector3(0, 0.8357, 0.707), Vector3(0, 0.8975, 0.841), Vector3(0, 0, 0.034)]);
 HAnimSegment124.FdDisplacers.Add(HAnimDisplacer125);
@@ -21072,7 +21072,7 @@ HAnimSegment181.FdName.Value := 'left_upper_eyelid';
 HAnimDisplacer182 := THAnimDisplacerNode.Create;
 HAnimDisplacer182.X3DName := 'Left_upper_eyelid_MorphInterpolator_JinWink';
 HAnimDisplacer182.FdName.Value := 'left_upper_eyelid_morphinterpolator';
-HAnimDisplacer182.Weight := 0.9252524;
+HAnimDisplacer182.Weight := 0.1575756;
 HAnimDisplacer182.SetCoordIndex([1, 3, 4, 5]);
 HAnimDisplacer182.SetDisplacements([Vector3(0, -1.2176, -0.113), Vector3(0, -1.6397, -0.189), Vector3(0, -1.4464, -0.1133), Vector3(0, 0, 0.033)]);
 HAnimSegment181.FdDisplacers.Add(HAnimDisplacer182);
@@ -47627,8 +47627,6 @@ HAnimSegment376.FdChildren.Add(Transform378);
 HAnimJoint30.FdChildren.Add(HAnimSegment376);
 HAnimJoint25.FdChildren.Add(HAnimJoint30);
 HAnimHumanoid24.FdSkeleton.Add(HAnimJoint25);
-HAnimHumanoid24.FdJoints.Add(HAnimJoint25);
-HAnimHumanoid24.FdJoints.Add(HAnimJoint30);
 Group20.FdChildren.Add(HAnimHumanoid24);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Left_upper_eyelid_MorphInterpolator_JinWink.set_weight }
 Group20.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), HAnimDisplacer182.FdWeight.EventIn);
@@ -47636,10 +47634,6 @@ Group20.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), HAnimDisp
 Group20.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), HAnimDisplacer125.FdWeight.EventIn);
 { ROUTE JinWink_Clock.fraction_changed TO AnimationAdapter_JinWink.set_fraction }
 Group20.AddRoute(TimeSensor22.AnyEvent('fraction_changed', True), ScalarInterpolator23.EventSet_fraction);
-end;
-
-procedure InitCleanedWinkPart1076;
-begin
 X3D0.ExportNode(TimeSensor22);
 X3D0.AddChildren([Group20]);
 end;
@@ -48826,7 +48820,6 @@ begin
   InitCleanedWinkPart1073;
   InitCleanedWinkPart1074;
   InitCleanedWinkPart1075;
-  InitCleanedWinkPart1076;
 end;
 
 function CreateCleanedWink: TX3DRootNode;

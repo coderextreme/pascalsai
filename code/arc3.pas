@@ -47,6 +47,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ftranslation: TVector3;
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
@@ -136,6 +137,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ftranslation: TVector3;
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
@@ -229,6 +231,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fstartnode: TX3DNode;
     FField_startnode: TSFNode;
     FBack_startnode: TSFNode;
@@ -370,6 +373,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ftranslation := Vector3(0, 0, 0);
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
@@ -407,6 +411,7 @@ end;
 class function TScript15Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript15Script;
 begin
   Result := TScript15Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('old') as TSFVec3f, AScriptNode.FieldOrEvent('set_location') as TSFTime, AScriptNode.FieldOrEvent('keyValue') as TMFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript15Script.Destroy;
@@ -424,6 +429,7 @@ end;
 
 procedure TScript15Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_set_location <> nil then
   begin
     FField_set_location.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_location);
@@ -948,6 +954,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ftranslation := Vector3(0, 0, 0);
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
@@ -985,6 +992,7 @@ end;
 class function TScript27Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript27Script;
 begin
   Result := TScript27Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('old') as TSFVec3f, AScriptNode.FieldOrEvent('set_location') as TSFTime, AScriptNode.FieldOrEvent('keyValue') as TMFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript27Script.Destroy;
@@ -1002,6 +1010,7 @@ end;
 
 procedure TScript27Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_set_location <> nil then
   begin
     FField_set_location.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_location);
@@ -1524,6 +1533,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fstartnode := nil;
   FField_startnode := nil;
   FBack_startnode := TSFNode.CreateUndefined(nil, False, 'startnode');
@@ -1571,6 +1581,7 @@ end;
 class function TScript40Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript40Script;
 begin
   Result := TScript40Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('startnode') as TSFNode, AScriptNode.FieldOrEvent('endnode') as TSFNode, AScriptNode.FieldOrEvent('position') as TSFNode, AScriptNode.FieldOrEvent('rotscale') as TSFNode, AScriptNode.FieldOrEvent('set_startpoint') as TSFVec3f, AScriptNode.FieldOrEvent('set_endpoint') as TSFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript40Script.Destroy;
@@ -1590,6 +1601,7 @@ end;
 
 procedure TScript40Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_set_startpoint <> nil then
   begin
     FField_set_startpoint.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_startpoint);
@@ -2317,7 +2329,7 @@ Background8.SetSkyColor([Vector3(0.4, 0.4, 0.4)]);
 Group6.FdChildren.Add(Background8);
 Transform9 := TTransformNode.Create;
 Transform9.X3DName := 'DECLpoint_G1_node';
-Transform9.Translation := Vector3(0, 4.985, 0);
+Transform9.Translation := Vector3(0, 3.171667, 0);
 Shape10 := TShapeNode.Create;
 Appearance11 := TAppearanceNode.Create;
 Material12 := TMaterialNode.Create;
@@ -2343,7 +2355,7 @@ end;
 
 procedure Initarc3Part1;
 begin
-FieldVal18 := TSFTime.Create(Script15, True, 'set_location', 1797098006.991);
+FieldVal18 := TSFTime.Create(Script15, True, 'set_location', 1797344122.903);
 Script15.AddCustomFieldOrEvent(FieldVal18);
 FieldVal19 := TMFVec3f.Create(Script15, True, 'keyValue', [Vector3(0, 0, 0), Vector3(0, 5, 0)]);
 Script15.AddCustomFieldOrEvent(FieldVal19);
@@ -2359,7 +2371,7 @@ Transform9.FdChildren.Add(TimeSensor20);
 Group6.FdChildren.Add(Transform9);
 Transform21 := TTransformNode.Create;
 Transform21.X3DName := 'DECLpoint_G2_node';
-Transform21.Translation := Vector3(0, 4.985, 0);
+Transform21.Translation := Vector3(0, 3.171667, 0);
 Shape22 := TShapeNode.Create;
 Appearance23 := TAppearanceNode.Create;
 Material24 := TMaterialNode.Create;
@@ -2381,7 +2393,7 @@ FieldVal28 := TSFVec3f.CreateUndefined(Script27, True, 'translation');
 Script27.AddCustomFieldOrEvent(FieldVal28);
 FieldVal29 := TSFVec3f.CreateUndefined(Script27, True, 'old');
 Script27.AddCustomFieldOrEvent(FieldVal29);
-FieldVal30 := TSFTime.Create(Script27, True, 'set_location', 1797098006.991);
+FieldVal30 := TSFTime.Create(Script27, True, 'set_location', 1797344122.903);
 Script27.AddCustomFieldOrEvent(FieldVal30);
 FieldVal31 := TMFVec3f.Create(Script27, True, 'keyValue', [Vector3(0, 0, 0), Vector3(0, 5, 0)]);
 Script27.AddCustomFieldOrEvent(FieldVal31);
@@ -2435,9 +2447,9 @@ end;
 
 procedure Initarc3Part3;
 begin
-FieldVal49 := TSFVec3f.Create(Script40, True, 'set_startpoint', Vector3(0, 4.985, 0));
+FieldVal49 := TSFVec3f.Create(Script40, True, 'set_startpoint', Vector3(0, 3.171667, 0));
 Script40.AddCustomFieldOrEvent(FieldVal49);
-FieldVal50 := TSFVec3f.Create(Script40, True, 'set_endpoint', Vector3(0, 4.985, 0));
+FieldVal50 := TSFVec3f.Create(Script40, True, 'set_endpoint', Vector3(0, 3.171667, 0));
 Script40.AddCustomFieldOrEvent(FieldVal50);
 Script40.SetUrl(['compiled:' + LineEnding +
   'initialize=Script40_initialize' + LineEnding +

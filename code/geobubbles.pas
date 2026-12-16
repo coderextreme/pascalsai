@@ -47,6 +47,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fval: Single;
     FField_val: TSFFloat;
     FBack_val: TSFFloat;
@@ -145,6 +146,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fval := 0.0;
   FField_val := nil;
   FBack_val := TSFFloat.Create(nil, False, 'val', 0.0);
@@ -178,6 +180,7 @@ end;
 class function TScript17Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript17Script;
 begin
   Result := TScript17Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('val') as TSFFloat, AScriptNode.FieldOrEvent('positions') as TMFVec3d, AScriptNode.FieldOrEvent('position') as TMFVec3d);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript17Script.Destroy;
@@ -194,6 +197,7 @@ end;
 
 procedure TScript17Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -739,7 +743,7 @@ Group7 := TGroupNode.Create;
 GeoViewpoint8 := TSafeGeoViewpointNode.Create;
 GeoViewpoint8.X3DName := 'Tour';
 GeoViewpoint8.Description := 'Tour Views';
-GeoViewpoint8.Position := Vector3(0.00114605569939355, 0.000424744300807887, 3.99999685492367);
+GeoViewpoint8.Position := Vector3(0.000549465825381313, 0.00102133417479992, 3.99999637529254);
 Group7.FdChildren.Add(GeoViewpoint8);
 Background9 := TBackgroundNode.Create;
 Background9.SetFrontUrl(['../resources/images/FR.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/FR.png']);

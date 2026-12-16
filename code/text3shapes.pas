@@ -47,6 +47,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FfrontUrls: TScript24Script_MFStringArray;
     Fme: String;
     FMasterGain: Single;
@@ -128,6 +129,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FfrontUrls := nil;
   Fme := '';
   if AField_frontUrls <> nil then
@@ -142,6 +144,7 @@ end;
 class function TScript24Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript24Script;
 begin
   Result := TScript24Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('frontUrls') as TMFString);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript24Script.Destroy;
@@ -155,6 +158,7 @@ end;
 
 procedure TScript24Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

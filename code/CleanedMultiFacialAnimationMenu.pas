@@ -70,6 +70,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -780,68 +781,68 @@ var
   Shape731: TShapeNode;
   IndexedFaceSet733: TIndexedFaceSetNode;
   TextureCoordinate734: TTextureCoordinateNode;
-  WorldInfo738: TWorldInfoNode;
-  Viewpoint739: TViewpointNode;
-  ProtoInstance740: TX3DPrototypeNode;
-  ProtoInstance740Inst: TX3DNode;
-  ProtoInstance746: TX3DPrototypeNode;
-  ProtoInstance746Inst: TX3DNode;
-  ProtoInstance752: TX3DPrototypeNode;
-  ProtoInstance752Inst: TX3DNode;
-  ProtoInstance758: TX3DPrototypeNode;
-  ProtoInstance758Inst: TX3DNode;
-  ProtoInstance764: TX3DPrototypeNode;
-  ProtoInstance764Inst: TX3DNode;
-  ProtoInstance770: TX3DPrototypeNode;
-  ProtoInstance770Inst: TX3DNode;
-  ProtoInstance776: TX3DPrototypeNode;
-  ProtoInstance776Inst: TX3DNode;
-  ProtoInstance782: TX3DPrototypeNode;
-  ProtoInstance782Inst: TX3DNode;
-  ProtoInstance788: TX3DPrototypeNode;
-  ProtoInstance788Inst: TX3DNode;
-  ProtoInstance794: TX3DPrototypeNode;
-  ProtoInstance794Inst: TX3DNode;
-  ProtoInstance800: TX3DPrototypeNode;
-  ProtoInstance800Inst: TX3DNode;
-  ProtoInstance806: TX3DPrototypeNode;
-  ProtoInstance806Inst: TX3DNode;
-  ProtoInstance812: TX3DPrototypeNode;
-  ProtoInstance812Inst: TX3DNode;
-  ProtoInstance818: TX3DPrototypeNode;
-  ProtoInstance818Inst: TX3DNode;
-  ProtoInstance824: TX3DPrototypeNode;
-  ProtoInstance824Inst: TX3DNode;
-  ProtoInstance830: TX3DPrototypeNode;
-  ProtoInstance830Inst: TX3DNode;
-  ProtoInstance836: TX3DPrototypeNode;
-  ProtoInstance836Inst: TX3DNode;
-  ProtoInstance842: TX3DPrototypeNode;
-  ProtoInstance842Inst: TX3DNode;
-  ProtoInstance848: TX3DPrototypeNode;
-  ProtoInstance848Inst: TX3DNode;
-  ProtoInstance854: TX3DPrototypeNode;
-  ProtoInstance854Inst: TX3DNode;
-  ProtoInstance860: TX3DPrototypeNode;
-  ProtoInstance860Inst: TX3DNode;
-  ProtoInstance866: TX3DPrototypeNode;
-  ProtoInstance866Inst: TX3DNode;
-  ProtoInstance872: TX3DPrototypeNode;
-  ProtoInstance872Inst: TX3DNode;
-  ProtoInstance878: TX3DPrototypeNode;
-  ProtoInstance878Inst: TX3DNode;
-  ProtoInstance884: TX3DPrototypeNode;
-  ProtoInstance884Inst: TX3DNode;
-  ProtoInstance890: TX3DPrototypeNode;
-  ProtoInstance890Inst: TX3DNode;
-  ProtoInstance896: TX3DPrototypeNode;
-  ProtoInstance896Inst: TX3DNode;
-  ProtoInstance902: TX3DPrototypeNode;
-  ProtoInstance902Inst: TX3DNode;
-  ProtoInstance908: TX3DPrototypeNode;
-  ProtoInstance908Inst: TX3DNode;
-  ProtoInstance914: TX3DPrototypeNode;
-  ProtoInstance914Inst: TX3DNode;
+  WorldInfo736: TWorldInfoNode;
+  Viewpoint737: TViewpointNode;
+  ProtoInstance738: TX3DPrototypeNode;
+  ProtoInstance738Inst: TX3DNode;
+  ProtoInstance744: TX3DPrototypeNode;
+  ProtoInstance744Inst: TX3DNode;
+  ProtoInstance750: TX3DPrototypeNode;
+  ProtoInstance750Inst: TX3DNode;
+  ProtoInstance756: TX3DPrototypeNode;
+  ProtoInstance756Inst: TX3DNode;
+  ProtoInstance762: TX3DPrototypeNode;
+  ProtoInstance762Inst: TX3DNode;
+  ProtoInstance768: TX3DPrototypeNode;
+  ProtoInstance768Inst: TX3DNode;
+  ProtoInstance774: TX3DPrototypeNode;
+  ProtoInstance774Inst: TX3DNode;
+  ProtoInstance780: TX3DPrototypeNode;
+  ProtoInstance780Inst: TX3DNode;
+  ProtoInstance786: TX3DPrototypeNode;
+  ProtoInstance786Inst: TX3DNode;
+  ProtoInstance792: TX3DPrototypeNode;
+  ProtoInstance792Inst: TX3DNode;
+  ProtoInstance798: TX3DPrototypeNode;
+  ProtoInstance798Inst: TX3DNode;
+  ProtoInstance804: TX3DPrototypeNode;
+  ProtoInstance804Inst: TX3DNode;
+  ProtoInstance810: TX3DPrototypeNode;
+  ProtoInstance810Inst: TX3DNode;
+  ProtoInstance816: TX3DPrototypeNode;
+  ProtoInstance816Inst: TX3DNode;
+  ProtoInstance822: TX3DPrototypeNode;
+  ProtoInstance822Inst: TX3DNode;
+  ProtoInstance828: TX3DPrototypeNode;
+  ProtoInstance828Inst: TX3DNode;
+  ProtoInstance834: TX3DPrototypeNode;
+  ProtoInstance834Inst: TX3DNode;
+  ProtoInstance840: TX3DPrototypeNode;
+  ProtoInstance840Inst: TX3DNode;
+  ProtoInstance846: TX3DPrototypeNode;
+  ProtoInstance846Inst: TX3DNode;
+  ProtoInstance852: TX3DPrototypeNode;
+  ProtoInstance852Inst: TX3DNode;
+  ProtoInstance858: TX3DPrototypeNode;
+  ProtoInstance858Inst: TX3DNode;
+  ProtoInstance864: TX3DPrototypeNode;
+  ProtoInstance864Inst: TX3DNode;
+  ProtoInstance870: TX3DPrototypeNode;
+  ProtoInstance870Inst: TX3DNode;
+  ProtoInstance876: TX3DPrototypeNode;
+  ProtoInstance876Inst: TX3DNode;
+  ProtoInstance882: TX3DPrototypeNode;
+  ProtoInstance882Inst: TX3DNode;
+  ProtoInstance888: TX3DPrototypeNode;
+  ProtoInstance888Inst: TX3DNode;
+  ProtoInstance894: TX3DPrototypeNode;
+  ProtoInstance894Inst: TX3DNode;
+  ProtoInstance900: TX3DPrototypeNode;
+  ProtoInstance900Inst: TX3DNode;
+  ProtoInstance906: TX3DPrototypeNode;
+  ProtoInstance906Inst: TX3DNode;
+  ProtoInstance912: TX3DPrototypeNode;
+  ProtoInstance912Inst: TX3DNode;
 
 constructor TScript29Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil; const AField_adapter: TSFNode = nil);
 begin
@@ -850,6 +851,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -879,6 +881,7 @@ end;
 class function TScript29Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript29Script;
 begin
   Result := TScript29Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool, AScriptNode.FieldOrEvent('adapter') as TSFNode);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript29Script.Destroy;
@@ -896,6 +899,7 @@ end;
 
 procedure TScript29Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -54384,246 +54388,244 @@ end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1203;
 begin
-HAnimHumanoid70.FdJoints.Add(HAnimJoint71);
-HAnimHumanoid70.FdJoints.Add(HAnimJoint73);
 Group69.FdChildren.Add(HAnimHumanoid70);
 Group7.FdChildren.Add(Group69);
-WorldInfo738 := TWorldInfoNode.Create;
-WorldInfo738.Title := 'CleanedMultiFacialAnimationMenu.x3d';
-Group7.FdChildren.Add(WorldInfo738);
-Viewpoint739 := TViewpointNode.Create;
-Viewpoint739.Position := Vector3(0, 20, 110);
-Group7.FdChildren.Add(Viewpoint739);
-ProtoInstance740 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance740.Field('translation') <> nil then (ProtoInstance740.Field('translation') as TSFVec3f).Value := Vector3(48, 63.4, 0);
-if ProtoInstance740.Field('description') <> nil then (ProtoInstance740.Field('description') as TSFString).Value := 'Jin Blink';
-if ProtoInstance740.Field('menuItemString') <> nil then (ProtoInstance740.Field('menuItemString') as TMFString).Send(['JinBlink']);
-if ProtoInstance740.Field('adapter') <> nil then (ProtoInstance740.Field('adapter') as TSFNode).Value := ScalarInterpolator39;
-ProtoInstance740Inst := ProtoInstance740.Instantiate;
-Group7.FdChildren.Add(ProtoInstance740Inst);
-ProtoInstance746 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance746.Field('translation') <> nil then (ProtoInstance746.Field('translation') as TSFVec3f).Value := Vector3(48, 60.4, 0);
-if ProtoInstance746.Field('description') <> nil then (ProtoInstance746.Field('description') as TSFString).Value := 'Jin Brow Lowerer';
-if ProtoInstance746.Field('menuItemString') <> nil then (ProtoInstance746.Field('menuItemString') as TMFString).Send(['JinBrowLowerer']);
-if ProtoInstance746.Field('adapter') <> nil then (ProtoInstance746.Field('adapter') as TSFNode).Value := ScalarInterpolator40;
-ProtoInstance746Inst := ProtoInstance746.Instantiate;
-Group7.FdChildren.Add(ProtoInstance746Inst);
-ProtoInstance752 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance752.Field('translation') <> nil then (ProtoInstance752.Field('translation') as TSFVec3f).Value := Vector3(48, 57.4, 0);
-if ProtoInstance752.Field('description') <> nil then (ProtoInstance752.Field('description') as TSFString).Value := 'Jin Cheek Puffer';
-if ProtoInstance752.Field('menuItemString') <> nil then (ProtoInstance752.Field('menuItemString') as TMFString).Send(['JinCheekPuffer']);
-if ProtoInstance752.Field('adapter') <> nil then (ProtoInstance752.Field('adapter') as TSFNode).Value := ScalarInterpolator41;
-ProtoInstance752Inst := ProtoInstance752.Instantiate;
-Group7.FdChildren.Add(ProtoInstance752Inst);
-ProtoInstance758 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance758.Field('translation') <> nil then (ProtoInstance758.Field('translation') as TSFVec3f).Value := Vector3(48, 54.4, 0);
-if ProtoInstance758.Field('description') <> nil then (ProtoInstance758.Field('description') as TSFString).Value := 'Jin Cheek Raiser';
-if ProtoInstance758.Field('menuItemString') <> nil then (ProtoInstance758.Field('menuItemString') as TMFString).Send(['JinCheekRaiser']);
-if ProtoInstance758.Field('adapter') <> nil then (ProtoInstance758.Field('adapter') as TSFNode).Value := ScalarInterpolator42;
-ProtoInstance758Inst := ProtoInstance758.Instantiate;
-Group7.FdChildren.Add(ProtoInstance758Inst);
-ProtoInstance764 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance764.Field('translation') <> nil then (ProtoInstance764.Field('translation') as TSFVec3f).Value := Vector3(48, 51.4, 0);
+WorldInfo736 := TWorldInfoNode.Create;
+WorldInfo736.Title := 'CleanedMultiFacialAnimationMenu.x3d';
+Group7.FdChildren.Add(WorldInfo736);
+Viewpoint737 := TViewpointNode.Create;
+Viewpoint737.Position := Vector3(0, 20, 110);
+Group7.FdChildren.Add(Viewpoint737);
+ProtoInstance738 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance738.Field('translation') <> nil then (ProtoInstance738.Field('translation') as TSFVec3f).Value := Vector3(48, 63.4, 0);
+if ProtoInstance738.Field('description') <> nil then (ProtoInstance738.Field('description') as TSFString).Value := 'Jin Blink';
+if ProtoInstance738.Field('menuItemString') <> nil then (ProtoInstance738.Field('menuItemString') as TMFString).Send(['JinBlink']);
+if ProtoInstance738.Field('adapter') <> nil then (ProtoInstance738.Field('adapter') as TSFNode).Value := ScalarInterpolator39;
+ProtoInstance738Inst := ProtoInstance738.Instantiate;
+Group7.FdChildren.Add(ProtoInstance738Inst);
+ProtoInstance744 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance744.Field('translation') <> nil then (ProtoInstance744.Field('translation') as TSFVec3f).Value := Vector3(48, 60.4, 0);
+if ProtoInstance744.Field('description') <> nil then (ProtoInstance744.Field('description') as TSFString).Value := 'Jin Brow Lowerer';
+if ProtoInstance744.Field('menuItemString') <> nil then (ProtoInstance744.Field('menuItemString') as TMFString).Send(['JinBrowLowerer']);
+if ProtoInstance744.Field('adapter') <> nil then (ProtoInstance744.Field('adapter') as TSFNode).Value := ScalarInterpolator40;
+ProtoInstance744Inst := ProtoInstance744.Instantiate;
+Group7.FdChildren.Add(ProtoInstance744Inst);
+ProtoInstance750 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance750.Field('translation') <> nil then (ProtoInstance750.Field('translation') as TSFVec3f).Value := Vector3(48, 57.4, 0);
+if ProtoInstance750.Field('description') <> nil then (ProtoInstance750.Field('description') as TSFString).Value := 'Jin Cheek Puffer';
+if ProtoInstance750.Field('menuItemString') <> nil then (ProtoInstance750.Field('menuItemString') as TMFString).Send(['JinCheekPuffer']);
+if ProtoInstance750.Field('adapter') <> nil then (ProtoInstance750.Field('adapter') as TSFNode).Value := ScalarInterpolator41;
+ProtoInstance750Inst := ProtoInstance750.Instantiate;
+Group7.FdChildren.Add(ProtoInstance750Inst);
+ProtoInstance756 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance756.Field('translation') <> nil then (ProtoInstance756.Field('translation') as TSFVec3f).Value := Vector3(48, 54.4, 0);
+if ProtoInstance756.Field('description') <> nil then (ProtoInstance756.Field('description') as TSFString).Value := 'Jin Cheek Raiser';
+if ProtoInstance756.Field('menuItemString') <> nil then (ProtoInstance756.Field('menuItemString') as TMFString).Send(['JinCheekRaiser']);
+if ProtoInstance756.Field('adapter') <> nil then (ProtoInstance756.Field('adapter') as TSFNode).Value := ScalarInterpolator42;
+ProtoInstance756Inst := ProtoInstance756.Instantiate;
+Group7.FdChildren.Add(ProtoInstance756Inst);
+ProtoInstance762 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance762.Field('translation') <> nil then (ProtoInstance762.Field('translation') as TSFVec3f).Value := Vector3(48, 51.4, 0);
+if ProtoInstance762.Field('description') <> nil then (ProtoInstance762.Field('description') as TSFString).Value := 'Jin Chin Raiser';
+if ProtoInstance762.Field('menuItemString') <> nil then (ProtoInstance762.Field('menuItemString') as TMFString).Send(['JinChinRaiser']);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1204;
 begin
-if ProtoInstance764.Field('description') <> nil then (ProtoInstance764.Field('description') as TSFString).Value := 'Jin Chin Raiser';
-if ProtoInstance764.Field('menuItemString') <> nil then (ProtoInstance764.Field('menuItemString') as TMFString).Send(['JinChinRaiser']);
-if ProtoInstance764.Field('adapter') <> nil then (ProtoInstance764.Field('adapter') as TSFNode).Value := ScalarInterpolator43;
-ProtoInstance764Inst := ProtoInstance764.Instantiate;
-Group7.FdChildren.Add(ProtoInstance764Inst);
-ProtoInstance770 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance770.Field('translation') <> nil then (ProtoInstance770.Field('translation') as TSFVec3f).Value := Vector3(48, 48.4, 0);
-if ProtoInstance770.Field('description') <> nil then (ProtoInstance770.Field('description') as TSFString).Value := 'Jin Dimpler';
-if ProtoInstance770.Field('menuItemString') <> nil then (ProtoInstance770.Field('menuItemString') as TMFString).Send(['JinDimpler']);
-if ProtoInstance770.Field('adapter') <> nil then (ProtoInstance770.Field('adapter') as TSFNode).Value := ScalarInterpolator44;
-ProtoInstance770Inst := ProtoInstance770.Instantiate;
-Group7.FdChildren.Add(ProtoInstance770Inst);
-ProtoInstance776 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance776.Field('translation') <> nil then (ProtoInstance776.Field('translation') as TSFVec3f).Value := Vector3(48, 45.4, 0);
-if ProtoInstance776.Field('description') <> nil then (ProtoInstance776.Field('description') as TSFString).Value := 'Jin Eyes Closed';
-if ProtoInstance776.Field('menuItemString') <> nil then (ProtoInstance776.Field('menuItemString') as TMFString).Send(['JinEyesClosed']);
-if ProtoInstance776.Field('adapter') <> nil then (ProtoInstance776.Field('adapter') as TSFNode).Value := ScalarInterpolator45;
-ProtoInstance776Inst := ProtoInstance776.Instantiate;
-Group7.FdChildren.Add(ProtoInstance776Inst);
-ProtoInstance782 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance782.Field('translation') <> nil then (ProtoInstance782.Field('translation') as TSFVec3f).Value := Vector3(48, 42.4, 0);
-if ProtoInstance782.Field('description') <> nil then (ProtoInstance782.Field('description') as TSFString).Value := 'Jin Inner Brow Raiser';
-if ProtoInstance782.Field('menuItemString') <> nil then (ProtoInstance782.Field('menuItemString') as TMFString).Send(['JinInnerBrowRaiser']);
-if ProtoInstance782.Field('adapter') <> nil then (ProtoInstance782.Field('adapter') as TSFNode).Value := ScalarInterpolator46;
-ProtoInstance782Inst := ProtoInstance782.Instantiate;
-Group7.FdChildren.Add(ProtoInstance782Inst);
-ProtoInstance788 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance788.Field('translation') <> nil then (ProtoInstance788.Field('translation') as TSFVec3f).Value := Vector3(48, 39.4, 0);
-if ProtoInstance788.Field('description') <> nil then (ProtoInstance788.Field('description') as TSFString).Value := 'Jin Jaw Drop';
-if ProtoInstance788.Field('menuItemString') <> nil then (ProtoInstance788.Field('menuItemString') as TMFString).Send(['JinJawDrop']);
-if ProtoInstance788.Field('adapter') <> nil then (ProtoInstance788.Field('adapter') as TSFNode).Value := ScalarInterpolator47;
-ProtoInstance788Inst := ProtoInstance788.Instantiate;
-Group7.FdChildren.Add(ProtoInstance788Inst);
-ProtoInstance794 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance794.Field('translation') <> nil then (ProtoInstance794.Field('translation') as TSFVec3f).Value := Vector3(48, 36.4, 0);
-if ProtoInstance794.Field('description') <> nil then (ProtoInstance794.Field('description') as TSFString).Value := 'Jin Lid Droop';
-if ProtoInstance794.Field('menuItemString') <> nil then (ProtoInstance794.Field('menuItemString') as TMFString).Send(['JinLidDroop']);
-if ProtoInstance794.Field('adapter') <> nil then (ProtoInstance794.Field('adapter') as TSFNode).Value := ScalarInterpolator48;
-ProtoInstance794Inst := ProtoInstance794.Instantiate;
-Group7.FdChildren.Add(ProtoInstance794Inst);
+if ProtoInstance762.Field('adapter') <> nil then (ProtoInstance762.Field('adapter') as TSFNode).Value := ScalarInterpolator43;
+ProtoInstance762Inst := ProtoInstance762.Instantiate;
+Group7.FdChildren.Add(ProtoInstance762Inst);
+ProtoInstance768 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance768.Field('translation') <> nil then (ProtoInstance768.Field('translation') as TSFVec3f).Value := Vector3(48, 48.4, 0);
+if ProtoInstance768.Field('description') <> nil then (ProtoInstance768.Field('description') as TSFString).Value := 'Jin Dimpler';
+if ProtoInstance768.Field('menuItemString') <> nil then (ProtoInstance768.Field('menuItemString') as TMFString).Send(['JinDimpler']);
+if ProtoInstance768.Field('adapter') <> nil then (ProtoInstance768.Field('adapter') as TSFNode).Value := ScalarInterpolator44;
+ProtoInstance768Inst := ProtoInstance768.Instantiate;
+Group7.FdChildren.Add(ProtoInstance768Inst);
+ProtoInstance774 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance774.Field('translation') <> nil then (ProtoInstance774.Field('translation') as TSFVec3f).Value := Vector3(48, 45.4, 0);
+if ProtoInstance774.Field('description') <> nil then (ProtoInstance774.Field('description') as TSFString).Value := 'Jin Eyes Closed';
+if ProtoInstance774.Field('menuItemString') <> nil then (ProtoInstance774.Field('menuItemString') as TMFString).Send(['JinEyesClosed']);
+if ProtoInstance774.Field('adapter') <> nil then (ProtoInstance774.Field('adapter') as TSFNode).Value := ScalarInterpolator45;
+ProtoInstance774Inst := ProtoInstance774.Instantiate;
+Group7.FdChildren.Add(ProtoInstance774Inst);
+ProtoInstance780 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance780.Field('translation') <> nil then (ProtoInstance780.Field('translation') as TSFVec3f).Value := Vector3(48, 42.4, 0);
+if ProtoInstance780.Field('description') <> nil then (ProtoInstance780.Field('description') as TSFString).Value := 'Jin Inner Brow Raiser';
+if ProtoInstance780.Field('menuItemString') <> nil then (ProtoInstance780.Field('menuItemString') as TMFString).Send(['JinInnerBrowRaiser']);
+if ProtoInstance780.Field('adapter') <> nil then (ProtoInstance780.Field('adapter') as TSFNode).Value := ScalarInterpolator46;
+ProtoInstance780Inst := ProtoInstance780.Instantiate;
+Group7.FdChildren.Add(ProtoInstance780Inst);
+ProtoInstance786 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance786.Field('translation') <> nil then (ProtoInstance786.Field('translation') as TSFVec3f).Value := Vector3(48, 39.4, 0);
+if ProtoInstance786.Field('description') <> nil then (ProtoInstance786.Field('description') as TSFString).Value := 'Jin Jaw Drop';
+if ProtoInstance786.Field('menuItemString') <> nil then (ProtoInstance786.Field('menuItemString') as TMFString).Send(['JinJawDrop']);
+if ProtoInstance786.Field('adapter') <> nil then (ProtoInstance786.Field('adapter') as TSFNode).Value := ScalarInterpolator47;
+ProtoInstance786Inst := ProtoInstance786.Instantiate;
+Group7.FdChildren.Add(ProtoInstance786Inst);
+ProtoInstance792 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance792.Field('translation') <> nil then (ProtoInstance792.Field('translation') as TSFVec3f).Value := Vector3(48, 36.4, 0);
+if ProtoInstance792.Field('description') <> nil then (ProtoInstance792.Field('description') as TSFString).Value := 'Jin Lid Droop';
+if ProtoInstance792.Field('menuItemString') <> nil then (ProtoInstance792.Field('menuItemString') as TMFString).Send(['JinLidDroop']);
+if ProtoInstance792.Field('adapter') <> nil then (ProtoInstance792.Field('adapter') as TSFNode).Value := ScalarInterpolator48;
+ProtoInstance792Inst := ProtoInstance792.Instantiate;
+Group7.FdChildren.Add(ProtoInstance792Inst);
+ProtoInstance798 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance798.Field('translation') <> nil then (ProtoInstance798.Field('translation') as TSFVec3f).Value := Vector3(48, 33.4, 0);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1205;
 begin
-ProtoInstance800 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance800.Field('translation') <> nil then (ProtoInstance800.Field('translation') as TSFVec3f).Value := Vector3(48, 33.4, 0);
-if ProtoInstance800.Field('description') <> nil then (ProtoInstance800.Field('description') as TSFString).Value := 'Jin Lid Tightener';
-if ProtoInstance800.Field('menuItemString') <> nil then (ProtoInstance800.Field('menuItemString') as TMFString).Send(['JinLidTightener']);
-if ProtoInstance800.Field('adapter') <> nil then (ProtoInstance800.Field('adapter') as TSFNode).Value := ScalarInterpolator49;
-ProtoInstance800Inst := ProtoInstance800.Instantiate;
-Group7.FdChildren.Add(ProtoInstance800Inst);
-ProtoInstance806 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance806.Field('translation') <> nil then (ProtoInstance806.Field('translation') as TSFVec3f).Value := Vector3(48, 30.4, 0);
-if ProtoInstance806.Field('description') <> nil then (ProtoInstance806.Field('description') as TSFString).Value := 'Jin Lip Corner Depressor';
-if ProtoInstance806.Field('menuItemString') <> nil then (ProtoInstance806.Field('menuItemString') as TMFString).Send(['JinLipCornerDepressor']);
-if ProtoInstance806.Field('adapter') <> nil then (ProtoInstance806.Field('adapter') as TSFNode).Value := ScalarInterpolator50;
-ProtoInstance806Inst := ProtoInstance806.Instantiate;
-Group7.FdChildren.Add(ProtoInstance806Inst);
-ProtoInstance812 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance812.Field('translation') <> nil then (ProtoInstance812.Field('translation') as TSFVec3f).Value := Vector3(48, 27.4, 0);
-if ProtoInstance812.Field('description') <> nil then (ProtoInstance812.Field('description') as TSFString).Value := 'Jin Lip Corner Puller';
-if ProtoInstance812.Field('menuItemString') <> nil then (ProtoInstance812.Field('menuItemString') as TMFString).Send(['JinLipCornerPuller']);
-if ProtoInstance812.Field('adapter') <> nil then (ProtoInstance812.Field('adapter') as TSFNode).Value := ScalarInterpolator51;
-ProtoInstance812Inst := ProtoInstance812.Instantiate;
-Group7.FdChildren.Add(ProtoInstance812Inst);
-ProtoInstance818 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance818.Field('translation') <> nil then (ProtoInstance818.Field('translation') as TSFVec3f).Value := Vector3(48, 24.4, 0);
-if ProtoInstance818.Field('description') <> nil then (ProtoInstance818.Field('description') as TSFString).Value := 'Jin Lip Funneler';
-if ProtoInstance818.Field('menuItemString') <> nil then (ProtoInstance818.Field('menuItemString') as TMFString).Send(['JinLipFunneler']);
-if ProtoInstance818.Field('adapter') <> nil then (ProtoInstance818.Field('adapter') as TSFNode).Value := ScalarInterpolator52;
-ProtoInstance818Inst := ProtoInstance818.Instantiate;
-Group7.FdChildren.Add(ProtoInstance818Inst);
-ProtoInstance824 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance824.Field('translation') <> nil then (ProtoInstance824.Field('translation') as TSFVec3f).Value := Vector3(48, 21.4, 0);
-if ProtoInstance824.Field('description') <> nil then (ProtoInstance824.Field('description') as TSFString).Value := 'Jin Lip Pressor';
-if ProtoInstance824.Field('menuItemString') <> nil then (ProtoInstance824.Field('menuItemString') as TMFString).Send(['JinLipPressor']);
-if ProtoInstance824.Field('adapter') <> nil then (ProtoInstance824.Field('adapter') as TSFNode).Value := ScalarInterpolator53;
-ProtoInstance824Inst := ProtoInstance824.Instantiate;
-Group7.FdChildren.Add(ProtoInstance824Inst);
-ProtoInstance830 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance830.Field('translation') <> nil then (ProtoInstance830.Field('translation') as TSFVec3f).Value := Vector3(48, 18.4, 0);
-if ProtoInstance830.Field('description') <> nil then (ProtoInstance830.Field('description') as TSFString).Value := 'Jin Lip Puckerer';
-if ProtoInstance830.Field('menuItemString') <> nil then (ProtoInstance830.Field('menuItemString') as TMFString).Send(['JinLipPuckerer']);
-if ProtoInstance830.Field('adapter') <> nil then (ProtoInstance830.Field('adapter') as TSFNode).Value := ScalarInterpolator54;
+if ProtoInstance798.Field('description') <> nil then (ProtoInstance798.Field('description') as TSFString).Value := 'Jin Lid Tightener';
+if ProtoInstance798.Field('menuItemString') <> nil then (ProtoInstance798.Field('menuItemString') as TMFString).Send(['JinLidTightener']);
+if ProtoInstance798.Field('adapter') <> nil then (ProtoInstance798.Field('adapter') as TSFNode).Value := ScalarInterpolator49;
+ProtoInstance798Inst := ProtoInstance798.Instantiate;
+Group7.FdChildren.Add(ProtoInstance798Inst);
+ProtoInstance804 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance804.Field('translation') <> nil then (ProtoInstance804.Field('translation') as TSFVec3f).Value := Vector3(48, 30.4, 0);
+if ProtoInstance804.Field('description') <> nil then (ProtoInstance804.Field('description') as TSFString).Value := 'Jin Lip Corner Depressor';
+if ProtoInstance804.Field('menuItemString') <> nil then (ProtoInstance804.Field('menuItemString') as TMFString).Send(['JinLipCornerDepressor']);
+if ProtoInstance804.Field('adapter') <> nil then (ProtoInstance804.Field('adapter') as TSFNode).Value := ScalarInterpolator50;
+ProtoInstance804Inst := ProtoInstance804.Instantiate;
+Group7.FdChildren.Add(ProtoInstance804Inst);
+ProtoInstance810 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance810.Field('translation') <> nil then (ProtoInstance810.Field('translation') as TSFVec3f).Value := Vector3(48, 27.4, 0);
+if ProtoInstance810.Field('description') <> nil then (ProtoInstance810.Field('description') as TSFString).Value := 'Jin Lip Corner Puller';
+if ProtoInstance810.Field('menuItemString') <> nil then (ProtoInstance810.Field('menuItemString') as TMFString).Send(['JinLipCornerPuller']);
+if ProtoInstance810.Field('adapter') <> nil then (ProtoInstance810.Field('adapter') as TSFNode).Value := ScalarInterpolator51;
+ProtoInstance810Inst := ProtoInstance810.Instantiate;
+Group7.FdChildren.Add(ProtoInstance810Inst);
+ProtoInstance816 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance816.Field('translation') <> nil then (ProtoInstance816.Field('translation') as TSFVec3f).Value := Vector3(48, 24.4, 0);
+if ProtoInstance816.Field('description') <> nil then (ProtoInstance816.Field('description') as TSFString).Value := 'Jin Lip Funneler';
+if ProtoInstance816.Field('menuItemString') <> nil then (ProtoInstance816.Field('menuItemString') as TMFString).Send(['JinLipFunneler']);
+if ProtoInstance816.Field('adapter') <> nil then (ProtoInstance816.Field('adapter') as TSFNode).Value := ScalarInterpolator52;
+ProtoInstance816Inst := ProtoInstance816.Instantiate;
+Group7.FdChildren.Add(ProtoInstance816Inst);
+ProtoInstance822 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance822.Field('translation') <> nil then (ProtoInstance822.Field('translation') as TSFVec3f).Value := Vector3(48, 21.4, 0);
+if ProtoInstance822.Field('description') <> nil then (ProtoInstance822.Field('description') as TSFString).Value := 'Jin Lip Pressor';
+if ProtoInstance822.Field('menuItemString') <> nil then (ProtoInstance822.Field('menuItemString') as TMFString).Send(['JinLipPressor']);
+if ProtoInstance822.Field('adapter') <> nil then (ProtoInstance822.Field('adapter') as TSFNode).Value := ScalarInterpolator53;
+ProtoInstance822Inst := ProtoInstance822.Instantiate;
+Group7.FdChildren.Add(ProtoInstance822Inst);
+ProtoInstance828 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance828.Field('translation') <> nil then (ProtoInstance828.Field('translation') as TSFVec3f).Value := Vector3(48, 18.4, 0);
+if ProtoInstance828.Field('description') <> nil then (ProtoInstance828.Field('description') as TSFString).Value := 'Jin Lip Puckerer';
+if ProtoInstance828.Field('menuItemString') <> nil then (ProtoInstance828.Field('menuItemString') as TMFString).Send(['JinLipPuckerer']);
+if ProtoInstance828.Field('adapter') <> nil then (ProtoInstance828.Field('adapter') as TSFNode).Value := ScalarInterpolator54;
+ProtoInstance828Inst := ProtoInstance828.Instantiate;
+Group7.FdChildren.Add(ProtoInstance828Inst);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1206;
 begin
-ProtoInstance830Inst := ProtoInstance830.Instantiate;
-Group7.FdChildren.Add(ProtoInstance830Inst);
-ProtoInstance836 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance836.Field('translation') <> nil then (ProtoInstance836.Field('translation') as TSFVec3f).Value := Vector3(48, 15.4, 0);
-if ProtoInstance836.Field('description') <> nil then (ProtoInstance836.Field('description') as TSFString).Value := 'Jin Lips Part';
-if ProtoInstance836.Field('menuItemString') <> nil then (ProtoInstance836.Field('menuItemString') as TMFString).Send(['JinLipsPart']);
-if ProtoInstance836.Field('adapter') <> nil then (ProtoInstance836.Field('adapter') as TSFNode).Value := ScalarInterpolator55;
-ProtoInstance836Inst := ProtoInstance836.Instantiate;
-Group7.FdChildren.Add(ProtoInstance836Inst);
-ProtoInstance842 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance842.Field('translation') <> nil then (ProtoInstance842.Field('translation') as TSFVec3f).Value := Vector3(48, 12.4, 0);
-if ProtoInstance842.Field('description') <> nil then (ProtoInstance842.Field('description') as TSFString).Value := 'Jin Lip Stretcher';
-if ProtoInstance842.Field('menuItemString') <> nil then (ProtoInstance842.Field('menuItemString') as TMFString).Send(['JinLipStretcher']);
-if ProtoInstance842.Field('adapter') <> nil then (ProtoInstance842.Field('adapter') as TSFNode).Value := ScalarInterpolator56;
-ProtoInstance842Inst := ProtoInstance842.Instantiate;
-Group7.FdChildren.Add(ProtoInstance842Inst);
-ProtoInstance848 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance848.Field('translation') <> nil then (ProtoInstance848.Field('translation') as TSFVec3f).Value := Vector3(48, 9.4, 0);
-if ProtoInstance848.Field('description') <> nil then (ProtoInstance848.Field('description') as TSFString).Value := 'Jin Lip Suck';
-if ProtoInstance848.Field('menuItemString') <> nil then (ProtoInstance848.Field('menuItemString') as TMFString).Send(['JinLipSuck']);
-if ProtoInstance848.Field('adapter') <> nil then (ProtoInstance848.Field('adapter') as TSFNode).Value := ScalarInterpolator57;
-ProtoInstance848Inst := ProtoInstance848.Instantiate;
-Group7.FdChildren.Add(ProtoInstance848Inst);
-ProtoInstance854 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance854.Field('translation') <> nil then (ProtoInstance854.Field('translation') as TSFVec3f).Value := Vector3(48, 6.4, 0);
-if ProtoInstance854.Field('description') <> nil then (ProtoInstance854.Field('description') as TSFString).Value := 'Jin Lip Tightener';
-if ProtoInstance854.Field('menuItemString') <> nil then (ProtoInstance854.Field('menuItemString') as TMFString).Send(['JinLipTightener']);
-if ProtoInstance854.Field('adapter') <> nil then (ProtoInstance854.Field('adapter') as TSFNode).Value := ScalarInterpolator58;
-ProtoInstance854Inst := ProtoInstance854.Instantiate;
-Group7.FdChildren.Add(ProtoInstance854Inst);
-ProtoInstance860 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance860.Field('translation') <> nil then (ProtoInstance860.Field('translation') as TSFVec3f).Value := Vector3(48, 3.4, 0);
-if ProtoInstance860.Field('description') <> nil then (ProtoInstance860.Field('description') as TSFString).Value := 'Jin Lower Lip Depressor';
-if ProtoInstance860.Field('menuItemString') <> nil then (ProtoInstance860.Field('menuItemString') as TMFString).Send(['JinLowerLipDepressor']);
-if ProtoInstance860.Field('adapter') <> nil then (ProtoInstance860.Field('adapter') as TSFNode).Value := ScalarInterpolator59;
-ProtoInstance860Inst := ProtoInstance860.Instantiate;
-Group7.FdChildren.Add(ProtoInstance860Inst);
-ProtoInstance866 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance866.Field('translation') <> nil then (ProtoInstance866.Field('translation') as TSFVec3f).Value := Vector3(48, 0.4, 0);
-if ProtoInstance866.Field('description') <> nil then (ProtoInstance866.Field('description') as TSFString).Value := 'Jin Mouth Stretch';
+ProtoInstance834 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance834.Field('translation') <> nil then (ProtoInstance834.Field('translation') as TSFVec3f).Value := Vector3(48, 15.4, 0);
+if ProtoInstance834.Field('description') <> nil then (ProtoInstance834.Field('description') as TSFString).Value := 'Jin Lips Part';
+if ProtoInstance834.Field('menuItemString') <> nil then (ProtoInstance834.Field('menuItemString') as TMFString).Send(['JinLipsPart']);
+if ProtoInstance834.Field('adapter') <> nil then (ProtoInstance834.Field('adapter') as TSFNode).Value := ScalarInterpolator55;
+ProtoInstance834Inst := ProtoInstance834.Instantiate;
+Group7.FdChildren.Add(ProtoInstance834Inst);
+ProtoInstance840 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance840.Field('translation') <> nil then (ProtoInstance840.Field('translation') as TSFVec3f).Value := Vector3(48, 12.4, 0);
+if ProtoInstance840.Field('description') <> nil then (ProtoInstance840.Field('description') as TSFString).Value := 'Jin Lip Stretcher';
+if ProtoInstance840.Field('menuItemString') <> nil then (ProtoInstance840.Field('menuItemString') as TMFString).Send(['JinLipStretcher']);
+if ProtoInstance840.Field('adapter') <> nil then (ProtoInstance840.Field('adapter') as TSFNode).Value := ScalarInterpolator56;
+ProtoInstance840Inst := ProtoInstance840.Instantiate;
+Group7.FdChildren.Add(ProtoInstance840Inst);
+ProtoInstance846 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance846.Field('translation') <> nil then (ProtoInstance846.Field('translation') as TSFVec3f).Value := Vector3(48, 9.4, 0);
+if ProtoInstance846.Field('description') <> nil then (ProtoInstance846.Field('description') as TSFString).Value := 'Jin Lip Suck';
+if ProtoInstance846.Field('menuItemString') <> nil then (ProtoInstance846.Field('menuItemString') as TMFString).Send(['JinLipSuck']);
+if ProtoInstance846.Field('adapter') <> nil then (ProtoInstance846.Field('adapter') as TSFNode).Value := ScalarInterpolator57;
+ProtoInstance846Inst := ProtoInstance846.Instantiate;
+Group7.FdChildren.Add(ProtoInstance846Inst);
+ProtoInstance852 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance852.Field('translation') <> nil then (ProtoInstance852.Field('translation') as TSFVec3f).Value := Vector3(48, 6.4, 0);
+if ProtoInstance852.Field('description') <> nil then (ProtoInstance852.Field('description') as TSFString).Value := 'Jin Lip Tightener';
+if ProtoInstance852.Field('menuItemString') <> nil then (ProtoInstance852.Field('menuItemString') as TMFString).Send(['JinLipTightener']);
+if ProtoInstance852.Field('adapter') <> nil then (ProtoInstance852.Field('adapter') as TSFNode).Value := ScalarInterpolator58;
+ProtoInstance852Inst := ProtoInstance852.Instantiate;
+Group7.FdChildren.Add(ProtoInstance852Inst);
+ProtoInstance858 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance858.Field('translation') <> nil then (ProtoInstance858.Field('translation') as TSFVec3f).Value := Vector3(48, 3.4, 0);
+if ProtoInstance858.Field('description') <> nil then (ProtoInstance858.Field('description') as TSFString).Value := 'Jin Lower Lip Depressor';
+if ProtoInstance858.Field('menuItemString') <> nil then (ProtoInstance858.Field('menuItemString') as TMFString).Send(['JinLowerLipDepressor']);
+if ProtoInstance858.Field('adapter') <> nil then (ProtoInstance858.Field('adapter') as TSFNode).Value := ScalarInterpolator59;
+ProtoInstance858Inst := ProtoInstance858.Instantiate;
+Group7.FdChildren.Add(ProtoInstance858Inst);
+ProtoInstance864 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance864.Field('translation') <> nil then (ProtoInstance864.Field('translation') as TSFVec3f).Value := Vector3(48, 0.4, 0);
+if ProtoInstance864.Field('description') <> nil then (ProtoInstance864.Field('description') as TSFString).Value := 'Jin Mouth Stretch';
+if ProtoInstance864.Field('menuItemString') <> nil then (ProtoInstance864.Field('menuItemString') as TMFString).Send(['JinMouthStretch']);
+if ProtoInstance864.Field('adapter') <> nil then (ProtoInstance864.Field('adapter') as TSFNode).Value := ScalarInterpolator60;
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1207;
 begin
-if ProtoInstance866.Field('menuItemString') <> nil then (ProtoInstance866.Field('menuItemString') as TMFString).Send(['JinMouthStretch']);
-if ProtoInstance866.Field('adapter') <> nil then (ProtoInstance866.Field('adapter') as TSFNode).Value := ScalarInterpolator60;
-ProtoInstance866Inst := ProtoInstance866.Instantiate;
-Group7.FdChildren.Add(ProtoInstance866Inst);
-ProtoInstance872 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance872.Field('translation') <> nil then (ProtoInstance872.Field('translation') as TSFVec3f).Value := Vector3(48, -2.6, 0);
-if ProtoInstance872.Field('description') <> nil then (ProtoInstance872.Field('description') as TSFString).Value := 'Jin Nasolabial Deepener';
-if ProtoInstance872.Field('menuItemString') <> nil then (ProtoInstance872.Field('menuItemString') as TMFString).Send(['JinNasolabialDeepener']);
-if ProtoInstance872.Field('adapter') <> nil then (ProtoInstance872.Field('adapter') as TSFNode).Value := ScalarInterpolator61;
-ProtoInstance872Inst := ProtoInstance872.Instantiate;
-Group7.FdChildren.Add(ProtoInstance872Inst);
-ProtoInstance878 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance878.Field('translation') <> nil then (ProtoInstance878.Field('translation') as TSFVec3f).Value := Vector3(48, -5.6, 0);
-if ProtoInstance878.Field('description') <> nil then (ProtoInstance878.Field('description') as TSFString).Value := 'Jin Nose Wrinkler';
-if ProtoInstance878.Field('menuItemString') <> nil then (ProtoInstance878.Field('menuItemString') as TMFString).Send(['JinNoseWrinkler']);
-if ProtoInstance878.Field('adapter') <> nil then (ProtoInstance878.Field('adapter') as TSFNode).Value := ScalarInterpolator62;
-ProtoInstance878Inst := ProtoInstance878.Instantiate;
-Group7.FdChildren.Add(ProtoInstance878Inst);
-ProtoInstance884 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance884.Field('translation') <> nil then (ProtoInstance884.Field('translation') as TSFVec3f).Value := Vector3(48, -8.6, 0);
-if ProtoInstance884.Field('description') <> nil then (ProtoInstance884.Field('description') as TSFString).Value := 'Jin Outer Brow Raiser';
-if ProtoInstance884.Field('menuItemString') <> nil then (ProtoInstance884.Field('menuItemString') as TMFString).Send(['JinOuterBrowRaiser']);
-if ProtoInstance884.Field('adapter') <> nil then (ProtoInstance884.Field('adapter') as TSFNode).Value := ScalarInterpolator63;
-ProtoInstance884Inst := ProtoInstance884.Instantiate;
-Group7.FdChildren.Add(ProtoInstance884Inst);
-ProtoInstance890 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance890.Field('translation') <> nil then (ProtoInstance890.Field('translation') as TSFVec3f).Value := Vector3(48, -11.6, 0);
-if ProtoInstance890.Field('description') <> nil then (ProtoInstance890.Field('description') as TSFString).Value := 'Jin Slit';
-if ProtoInstance890.Field('menuItemString') <> nil then (ProtoInstance890.Field('menuItemString') as TMFString).Send(['JinSlit']);
-if ProtoInstance890.Field('adapter') <> nil then (ProtoInstance890.Field('adapter') as TSFNode).Value := ScalarInterpolator64;
-ProtoInstance890Inst := ProtoInstance890.Instantiate;
-Group7.FdChildren.Add(ProtoInstance890Inst);
-ProtoInstance896 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance896.Field('translation') <> nil then (ProtoInstance896.Field('translation') as TSFVec3f).Value := Vector3(48, -14.6, 0);
-if ProtoInstance896.Field('description') <> nil then (ProtoInstance896.Field('description') as TSFString).Value := 'Jin Squint';
-if ProtoInstance896.Field('menuItemString') <> nil then (ProtoInstance896.Field('menuItemString') as TMFString).Send(['JinSquint']);
-if ProtoInstance896.Field('adapter') <> nil then (ProtoInstance896.Field('adapter') as TSFNode).Value := ScalarInterpolator65;
-ProtoInstance896Inst := ProtoInstance896.Instantiate;
-Group7.FdChildren.Add(ProtoInstance896Inst);
-ProtoInstance902 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+ProtoInstance864Inst := ProtoInstance864.Instantiate;
+Group7.FdChildren.Add(ProtoInstance864Inst);
+ProtoInstance870 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance870.Field('translation') <> nil then (ProtoInstance870.Field('translation') as TSFVec3f).Value := Vector3(48, -2.6, 0);
+if ProtoInstance870.Field('description') <> nil then (ProtoInstance870.Field('description') as TSFString).Value := 'Jin Nasolabial Deepener';
+if ProtoInstance870.Field('menuItemString') <> nil then (ProtoInstance870.Field('menuItemString') as TMFString).Send(['JinNasolabialDeepener']);
+if ProtoInstance870.Field('adapter') <> nil then (ProtoInstance870.Field('adapter') as TSFNode).Value := ScalarInterpolator61;
+ProtoInstance870Inst := ProtoInstance870.Instantiate;
+Group7.FdChildren.Add(ProtoInstance870Inst);
+ProtoInstance876 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance876.Field('translation') <> nil then (ProtoInstance876.Field('translation') as TSFVec3f).Value := Vector3(48, -5.6, 0);
+if ProtoInstance876.Field('description') <> nil then (ProtoInstance876.Field('description') as TSFString).Value := 'Jin Nose Wrinkler';
+if ProtoInstance876.Field('menuItemString') <> nil then (ProtoInstance876.Field('menuItemString') as TMFString).Send(['JinNoseWrinkler']);
+if ProtoInstance876.Field('adapter') <> nil then (ProtoInstance876.Field('adapter') as TSFNode).Value := ScalarInterpolator62;
+ProtoInstance876Inst := ProtoInstance876.Instantiate;
+Group7.FdChildren.Add(ProtoInstance876Inst);
+ProtoInstance882 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance882.Field('translation') <> nil then (ProtoInstance882.Field('translation') as TSFVec3f).Value := Vector3(48, -8.6, 0);
+if ProtoInstance882.Field('description') <> nil then (ProtoInstance882.Field('description') as TSFString).Value := 'Jin Outer Brow Raiser';
+if ProtoInstance882.Field('menuItemString') <> nil then (ProtoInstance882.Field('menuItemString') as TMFString).Send(['JinOuterBrowRaiser']);
+if ProtoInstance882.Field('adapter') <> nil then (ProtoInstance882.Field('adapter') as TSFNode).Value := ScalarInterpolator63;
+ProtoInstance882Inst := ProtoInstance882.Instantiate;
+Group7.FdChildren.Add(ProtoInstance882Inst);
+ProtoInstance888 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance888.Field('translation') <> nil then (ProtoInstance888.Field('translation') as TSFVec3f).Value := Vector3(48, -11.6, 0);
+if ProtoInstance888.Field('description') <> nil then (ProtoInstance888.Field('description') as TSFString).Value := 'Jin Slit';
+if ProtoInstance888.Field('menuItemString') <> nil then (ProtoInstance888.Field('menuItemString') as TMFString).Send(['JinSlit']);
+if ProtoInstance888.Field('adapter') <> nil then (ProtoInstance888.Field('adapter') as TSFNode).Value := ScalarInterpolator64;
+ProtoInstance888Inst := ProtoInstance888.Instantiate;
+Group7.FdChildren.Add(ProtoInstance888Inst);
+ProtoInstance894 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance894.Field('translation') <> nil then (ProtoInstance894.Field('translation') as TSFVec3f).Value := Vector3(48, -14.6, 0);
+if ProtoInstance894.Field('description') <> nil then (ProtoInstance894.Field('description') as TSFString).Value := 'Jin Squint';
+if ProtoInstance894.Field('menuItemString') <> nil then (ProtoInstance894.Field('menuItemString') as TMFString).Send(['JinSquint']);
+if ProtoInstance894.Field('adapter') <> nil then (ProtoInstance894.Field('adapter') as TSFNode).Value := ScalarInterpolator65;
+ProtoInstance894Inst := ProtoInstance894.Instantiate;
+Group7.FdChildren.Add(ProtoInstance894Inst);
+ProtoInstance900 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance900.Field('translation') <> nil then (ProtoInstance900.Field('translation') as TSFVec3f).Value := Vector3(48, -17.6, 0);
+if ProtoInstance900.Field('description') <> nil then (ProtoInstance900.Field('description') as TSFString).Value := 'Jin Upper Lid Raiser';
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1208;
 begin
-if ProtoInstance902.Field('translation') <> nil then (ProtoInstance902.Field('translation') as TSFVec3f).Value := Vector3(48, -17.6, 0);
-if ProtoInstance902.Field('description') <> nil then (ProtoInstance902.Field('description') as TSFString).Value := 'Jin Upper Lid Raiser';
-if ProtoInstance902.Field('menuItemString') <> nil then (ProtoInstance902.Field('menuItemString') as TMFString).Send(['JinUpperLidRaiser']);
-if ProtoInstance902.Field('adapter') <> nil then (ProtoInstance902.Field('adapter') as TSFNode).Value := ScalarInterpolator66;
-ProtoInstance902Inst := ProtoInstance902.Instantiate;
-Group7.FdChildren.Add(ProtoInstance902Inst);
-ProtoInstance908 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance908.Field('translation') <> nil then (ProtoInstance908.Field('translation') as TSFVec3f).Value := Vector3(48, -20.6, 0);
-if ProtoInstance908.Field('description') <> nil then (ProtoInstance908.Field('description') as TSFString).Value := 'Jin Upper Lip Raiser';
-if ProtoInstance908.Field('menuItemString') <> nil then (ProtoInstance908.Field('menuItemString') as TMFString).Send(['JinUpperLipRaiser']);
-if ProtoInstance908.Field('adapter') <> nil then (ProtoInstance908.Field('adapter') as TSFNode).Value := ScalarInterpolator67;
-ProtoInstance908Inst := ProtoInstance908.Instantiate;
-Group7.FdChildren.Add(ProtoInstance908Inst);
-ProtoInstance914 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-if ProtoInstance914.Field('translation') <> nil then (ProtoInstance914.Field('translation') as TSFVec3f).Value := Vector3(48, -23.6, 0);
-if ProtoInstance914.Field('description') <> nil then (ProtoInstance914.Field('description') as TSFString).Value := 'Jin Wink';
-if ProtoInstance914.Field('menuItemString') <> nil then (ProtoInstance914.Field('menuItemString') as TMFString).Send(['JinWink']);
-if ProtoInstance914.Field('adapter') <> nil then (ProtoInstance914.Field('adapter') as TSFNode).Value := ScalarInterpolator68;
-ProtoInstance914Inst := ProtoInstance914.Instantiate;
-Group7.FdChildren.Add(ProtoInstance914Inst);
+if ProtoInstance900.Field('menuItemString') <> nil then (ProtoInstance900.Field('menuItemString') as TMFString).Send(['JinUpperLidRaiser']);
+if ProtoInstance900.Field('adapter') <> nil then (ProtoInstance900.Field('adapter') as TSFNode).Value := ScalarInterpolator66;
+ProtoInstance900Inst := ProtoInstance900.Instantiate;
+Group7.FdChildren.Add(ProtoInstance900Inst);
+ProtoInstance906 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance906.Field('translation') <> nil then (ProtoInstance906.Field('translation') as TSFVec3f).Value := Vector3(48, -20.6, 0);
+if ProtoInstance906.Field('description') <> nil then (ProtoInstance906.Field('description') as TSFString).Value := 'Jin Upper Lip Raiser';
+if ProtoInstance906.Field('menuItemString') <> nil then (ProtoInstance906.Field('menuItemString') as TMFString).Send(['JinUpperLipRaiser']);
+if ProtoInstance906.Field('adapter') <> nil then (ProtoInstance906.Field('adapter') as TSFNode).Value := ScalarInterpolator67;
+ProtoInstance906Inst := ProtoInstance906.Instantiate;
+Group7.FdChildren.Add(ProtoInstance906Inst);
+ProtoInstance912 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
+if ProtoInstance912.Field('translation') <> nil then (ProtoInstance912.Field('translation') as TSFVec3f).Value := Vector3(48, -23.6, 0);
+if ProtoInstance912.Field('description') <> nil then (ProtoInstance912.Field('description') as TSFString).Value := 'Jin Wink';
+if ProtoInstance912.Field('menuItemString') <> nil then (ProtoInstance912.Field('menuItemString') as TMFString).Send(['JinWink']);
+if ProtoInstance912.Field('adapter') <> nil then (ProtoInstance912.Field('adapter') as TSFNode).Value := ScalarInterpolator68;
+ProtoInstance912Inst := ProtoInstance912.Instantiate;
+Group7.FdChildren.Add(ProtoInstance912Inst);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Upper_teeth_MorphInterpolator_JinBlink.set_weight }
 Group7.AddRoute(ScalarInterpolator39.AnyEvent('value_changed', True), HAnimDisplacer715.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Left_upper_eyelid_MorphInterpolator_JinBlink.set_weight }
@@ -54644,12 +54646,12 @@ Group7.AddRoute(ScalarInterpolator40.AnyEvent('value_changed', True), HAnimDispl
 Group7.AddRoute(ScalarInterpolator40.AnyEvent('value_changed', True), HAnimDisplacer154.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Left_temple_MorphInterpolator_JinBrowLowerer.set_weight }
 Group7.AddRoute(ScalarInterpolator40.AnyEvent('value_changed', True), HAnimDisplacer315.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Right_forehead_MorphInterpolator_JinBrowLowerer.set_weight }
+Group7.AddRoute(ScalarInterpolator40.AnyEvent('value_changed', True), HAnimDisplacer544.FdWeight.EventIn);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1209;
 begin
-{ ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Right_forehead_MorphInterpolator_JinBrowLowerer.set_weight }
-Group7.AddRoute(ScalarInterpolator40.AnyEvent('value_changed', True), HAnimDisplacer544.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Right_eyebrow_MorphInterpolator_JinBrowLowerer.set_weight }
 Group7.AddRoute(ScalarInterpolator40.AnyEvent('value_changed', True), HAnimDisplacer531.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Left_upper_eyelid_MorphInterpolator_JinBrowLowerer.set_weight }
@@ -54688,12 +54690,12 @@ Group7.AddRoute(ScalarInterpolator41.AnyEvent('value_changed', True), HAnimDispl
 Group7.AddRoute(ScalarInterpolator41.AnyEvent('value_changed', True), HAnimDisplacer365.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinCheekPuffer.set_weight }
 Group7.AddRoute(ScalarInterpolator41.AnyEvent('value_changed', True), HAnimDisplacer325.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Philtrum_MorphInterpolator_JinCheekPuffer.set_weight }
+Group7.AddRoute(ScalarInterpolator41.AnyEvent('value_changed', True), HAnimDisplacer456.FdWeight.EventIn);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1210;
 begin
-{ ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Philtrum_MorphInterpolator_JinCheekPuffer.set_weight }
-Group7.AddRoute(ScalarInterpolator41.AnyEvent('value_changed', True), HAnimDisplacer456.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Right_cheek_MorphInterpolator_JinCheekPuffer.set_weight }
 Group7.AddRoute(ScalarInterpolator41.AnyEvent('value_changed', True), HAnimDisplacer487.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Right_dorsum_MorphInterpolator_JinCheekPuffer.set_weight }
@@ -54732,12 +54734,12 @@ Group7.AddRoute(ScalarInterpolator43.AnyEvent('value_changed', True), HAnimDispl
 Group7.AddRoute(ScalarInterpolator43.AnyEvent('value_changed', True), HAnimDisplacer704.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Upper_teeth_MorphInterpolator_JinChinRaiser.set_weight }
 Group7.AddRoute(ScalarInterpolator43.AnyEvent('value_changed', True), HAnimDisplacer717.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinChinRaiser.set_weight }
+Group7.AddRoute(ScalarInterpolator43.AnyEvent('value_changed', True), HAnimDisplacer404.FdWeight.EventIn);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1211;
 begin
-{ ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinChinRaiser.set_weight }
-Group7.AddRoute(ScalarInterpolator43.AnyEvent('value_changed', True), HAnimDisplacer404.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Neck_MorphInterpolator_JinChinRaiser.set_weight }
 Group7.AddRoute(ScalarInterpolator43.AnyEvent('value_changed', True), HAnimDisplacer431.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Occipital_scalp_MorphInterpolator_JinChinRaiser.set_weight }
@@ -54776,12 +54778,12 @@ Group7.AddRoute(ScalarInterpolator44.AnyEvent('value_changed', True), HAnimDispl
 Group7.AddRoute(ScalarInterpolator44.AnyEvent('value_changed', True), HAnimDisplacer446.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Chin_MorphInterpolator_JinDimpler.set_weight }
 Group7.AddRoute(ScalarInterpolator44.AnyEvent('value_changed', True), HAnimDisplacer123.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinDimpler.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinDimpler.set_weight }
+Group7.AddRoute(ScalarInterpolator44.AnyEvent('value_changed', True), HAnimDisplacer250.FdWeight.EventIn);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1212;
 begin
-{ ROUTE AnimationAdapter_JinDimpler.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinDimpler.set_weight }
-Group7.AddRoute(ScalarInterpolator44.AnyEvent('value_changed', True), HAnimDisplacer250.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinDimpler.set_weight }
 Group7.AddRoute(ScalarInterpolator44.AnyEvent('value_changed', True), HAnimDisplacer102.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinDimpler.set_weight }
@@ -54820,12 +54822,12 @@ Group7.AddRoute(ScalarInterpolator46.AnyEvent('value_changed', True), HAnimDispl
 Group7.AddRoute(ScalarInterpolator46.AnyEvent('value_changed', True), HAnimDisplacer145.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Left_eyebrow_MorphInterpolator_JinInnerBrowRaiser.set_weight }
 Group7.AddRoute(ScalarInterpolator46.AnyEvent('value_changed', True), HAnimDisplacer211.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinInnerBrowRaiser.set_weight }
+Group7.AddRoute(ScalarInterpolator46.AnyEvent('value_changed', True), HAnimDisplacer155.FdWeight.EventIn);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1213;
 begin
-{ ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinInnerBrowRaiser.set_weight }
-Group7.AddRoute(ScalarInterpolator46.AnyEvent('value_changed', True), HAnimDisplacer155.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Right_forehead_MorphInterpolator_JinInnerBrowRaiser.set_weight }
 Group7.AddRoute(ScalarInterpolator46.AnyEvent('value_changed', True), HAnimDisplacer545.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Right_eyebrow_MorphInterpolator_JinInnerBrowRaiser.set_weight }
@@ -54864,12 +54866,12 @@ Group7.AddRoute(ScalarInterpolator48.AnyEvent('value_changed', True), HAnimDispl
 Group7.AddRoute(ScalarInterpolator48.AnyEvent('value_changed', True), HAnimDisplacer558.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidDroop.value_changed TO Right_upper_eyelid_MorphInterpolator_JinLidDroop.set_weight }
 Group7.AddRoute(ScalarInterpolator48.AnyEvent('value_changed', True), HAnimDisplacer671.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLidTightener.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinLidTightener.set_weight }
+Group7.AddRoute(ScalarInterpolator49.AnyEvent('value_changed', True), HAnimDisplacer156.FdWeight.EventIn);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1214;
 begin
-{ ROUTE AnimationAdapter_JinLidTightener.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinLidTightener.set_weight }
-Group7.AddRoute(ScalarInterpolator49.AnyEvent('value_changed', True), HAnimDisplacer156.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Left_upper_eyelid_MorphInterpolator_JinLidTightener.set_weight }
 Group7.AddRoute(ScalarInterpolator49.AnyEvent('value_changed', True), HAnimDisplacer351.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Left_lower_eyelid_MorphInterpolator_JinLidTightener.set_weight }
@@ -54908,12 +54910,12 @@ Group7.AddRoute(ScalarInterpolator50.AnyEvent('value_changed', True), HAnimDispl
 Group7.AddRoute(ScalarInterpolator50.AnyEvent('value_changed', True), HAnimDisplacer352.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_cheek_MorphInterpolator_JinLipCornerDepressor.set_weight }
 Group7.AddRoute(ScalarInterpolator50.AnyEvent('value_changed', True), HAnimDisplacer492.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLipCornerDepressor.set_weight }
+Group7.AddRoute(ScalarInterpolator50.AnyEvent('value_changed', True), HAnimDisplacer595.FdWeight.EventIn);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1215;
 begin
-{ ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLipCornerDepressor.set_weight }
-Group7.AddRoute(ScalarInterpolator50.AnyEvent('value_changed', True), HAnimDisplacer595.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinLipCornerDepressor.set_weight }
 Group7.AddRoute(ScalarInterpolator50.AnyEvent('value_changed', True), HAnimDisplacer650.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.set_weight }
@@ -54952,12 +54954,12 @@ Group7.AddRoute(ScalarInterpolator52.AnyEvent('value_changed', True), HAnimDispl
 Group7.AddRoute(ScalarInterpolator52.AnyEvent('value_changed', True), HAnimDisplacer276.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Left_cheek_MorphInterpolator_JinLipFunneler.set_weight }
 Group7.AddRoute(ScalarInterpolator52.AnyEvent('value_changed', True), HAnimDisplacer173.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinLipFunneler.set_weight }
+Group7.AddRoute(ScalarInterpolator52.AnyEvent('value_changed', True), HAnimDisplacer370.FdWeight.EventIn);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1216;
 begin
-{ ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinLipFunneler.set_weight }
-Group7.AddRoute(ScalarInterpolator52.AnyEvent('value_changed', True), HAnimDisplacer370.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinLipFunneler.set_weight }
 Group7.AddRoute(ScalarInterpolator52.AnyEvent('value_changed', True), HAnimDisplacer329.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Philtrum_MorphInterpolator_JinLipFunneler.set_weight }
@@ -54996,12 +54998,12 @@ Group7.AddRoute(ScalarInterpolator54.AnyEvent('value_changed', True), HAnimDispl
 Group7.AddRoute(ScalarInterpolator54.AnyEvent('value_changed', True), HAnimDisplacer107.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinLipPuckerer.set_weight }
 Group7.AddRoute(ScalarInterpolator54.AnyEvent('value_changed', True), HAnimDisplacer277.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_cheek_MorphInterpolator_JinLipPuckerer.set_weight }
+Group7.AddRoute(ScalarInterpolator54.AnyEvent('value_changed', True), HAnimDisplacer174.FdWeight.EventIn);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1217;
 begin
-{ ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_cheek_MorphInterpolator_JinLipPuckerer.set_weight }
-Group7.AddRoute(ScalarInterpolator54.AnyEvent('value_changed', True), HAnimDisplacer174.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinLipPuckerer.set_weight }
 Group7.AddRoute(ScalarInterpolator54.AnyEvent('value_changed', True), HAnimDisplacer371.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinLipPuckerer.set_weight }
@@ -55040,12 +55042,12 @@ Group7.AddRoute(ScalarInterpolator56.AnyEvent('value_changed', True), HAnimDispl
 Group7.AddRoute(ScalarInterpolator56.AnyEvent('value_changed', True), HAnimDisplacer131.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinLipStretcher.set_weight }
 Group7.AddRoute(ScalarInterpolator56.AnyEvent('value_changed', True), HAnimDisplacer258.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinLipStretcher.set_weight }
+Group7.AddRoute(ScalarInterpolator56.AnyEvent('value_changed', True), HAnimDisplacer278.FdWeight.EventIn);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1218;
 begin
-{ ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinLipStretcher.set_weight }
-Group7.AddRoute(ScalarInterpolator56.AnyEvent('value_changed', True), HAnimDisplacer278.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Left_cheek_MorphInterpolator_JinLipStretcher.set_weight }
 Group7.AddRoute(ScalarInterpolator56.AnyEvent('value_changed', True), HAnimDisplacer176.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinLipStretcher.set_weight }
@@ -55084,12 +55086,12 @@ Group7.AddRoute(ScalarInterpolator57.AnyEvent('value_changed', True), HAnimDispl
 Group7.AddRoute(ScalarInterpolator57.AnyEvent('value_changed', True), HAnimDisplacer600.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinLipSuck.set_weight }
 Group7.AddRoute(ScalarInterpolator57.AnyEvent('value_changed', True), HAnimDisplacer653.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipSuck.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinLipSuck.set_weight }
+Group7.AddRoute(ScalarInterpolator57.AnyEvent('value_changed', True), HAnimDisplacer692.FdWeight.EventIn);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1219;
 begin
-{ ROUTE AnimationAdapter_JinLipSuck.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinLipSuck.set_weight }
-Group7.AddRoute(ScalarInterpolator57.AnyEvent('value_changed', True), HAnimDisplacer692.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinLipSuck.set_weight }
 Group7.AddRoute(ScalarInterpolator57.AnyEvent('value_changed', True), HAnimDisplacer580.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Upper_teeth_MorphInterpolator_JinLipTightener.set_weight }
@@ -55128,12 +55130,12 @@ Group7.AddRoute(ScalarInterpolator59.AnyEvent('value_changed', True), HAnimDispl
 Group7.AddRoute(ScalarInterpolator59.AnyEvent('value_changed', True), HAnimDisplacer435.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Chin_MorphInterpolator_JinLowerLipDepressor.set_weight }
 Group7.AddRoute(ScalarInterpolator59.AnyEvent('value_changed', True), HAnimDisplacer134.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinLowerLipDepressor.set_weight }
+Group7.AddRoute(ScalarInterpolator59.AnyEvent('value_changed', True), HAnimDisplacer261.FdWeight.EventIn);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1220;
 begin
-{ ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinLowerLipDepressor.set_weight }
-Group7.AddRoute(ScalarInterpolator59.AnyEvent('value_changed', True), HAnimDisplacer261.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinLowerLipDepressor.set_weight }
 Group7.AddRoute(ScalarInterpolator59.AnyEvent('value_changed', True), HAnimDisplacer111.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinLowerLipDepressor.set_weight }
@@ -55172,12 +55174,12 @@ Group7.AddRoute(ScalarInterpolator60.AnyEvent('value_changed', True), HAnimDispl
 Group7.AddRoute(ScalarInterpolator60.AnyEvent('value_changed', True), HAnimDisplacer694.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinMouthStretch.set_weight }
 Group7.AddRoute(ScalarInterpolator60.AnyEvent('value_changed', True), HAnimDisplacer583.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Nasal_tip_MorphInterpolator_JinNasolabialDeepener.set_weight }
+Group7.AddRoute(ScalarInterpolator61.AnyEvent('value_changed', True), HAnimDisplacer421.FdWeight.EventIn);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1221;
 begin
-{ ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Nasal_tip_MorphInterpolator_JinNasolabialDeepener.set_weight }
-Group7.AddRoute(ScalarInterpolator61.AnyEvent('value_changed', True), HAnimDisplacer421.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Left_nostril_MorphInterpolator_JinNasolabialDeepener.set_weight }
 Group7.AddRoute(ScalarInterpolator61.AnyEvent('value_changed', True), HAnimDisplacer293.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Right_nostril_MorphInterpolator_JinNasolabialDeepener.set_weight }
@@ -55216,12 +55218,12 @@ Group7.AddRoute(ScalarInterpolator63.AnyEvent('value_changed', True), HAnimDispl
 Group7.AddRoute(ScalarInterpolator63.AnyEvent('value_changed', True), HAnimDisplacer673.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Upper_teeth_MorphInterpolator_JinSlit.set_weight }
 Group7.AddRoute(ScalarInterpolator64.AnyEvent('value_changed', True), HAnimDisplacer728.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinSlit.value_changed TO Left_upper_eyelid_MorphInterpolator_JinSlit.set_weight }
+Group7.AddRoute(ScalarInterpolator64.AnyEvent('value_changed', True), HAnimDisplacer353.FdWeight.EventIn);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1222;
 begin
-{ ROUTE AnimationAdapter_JinSlit.value_changed TO Left_upper_eyelid_MorphInterpolator_JinSlit.set_weight }
-Group7.AddRoute(ScalarInterpolator64.AnyEvent('value_changed', True), HAnimDisplacer353.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Right_upper_eyelid_MorphInterpolator_JinSlit.set_weight }
 Group7.AddRoute(ScalarInterpolator64.AnyEvent('value_changed', True), HAnimDisplacer674.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Left_eyebrow_MorphInterpolator_JinSquint.set_weight }
@@ -55260,12 +55262,12 @@ Group7.AddRoute(ScalarInterpolator66.AnyEvent('value_changed', True), HAnimDispl
 Group7.AddRoute(ScalarInterpolator66.AnyEvent('value_changed', True), HAnimDisplacer627.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Right_upper_eyelid_MorphInterpolator_JinUpperLidRaiser.set_weight }
 Group7.AddRoute(ScalarInterpolator66.AnyEvent('value_changed', True), HAnimDisplacer676.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinUpperLipRaiser.set_weight }
+Group7.AddRoute(ScalarInterpolator67.AnyEvent('value_changed', True), HAnimDisplacer412.FdWeight.EventIn);
 end;
 
 procedure InitCleanedMultiFacialAnimationMenuPart1223;
 begin
-{ ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinUpperLipRaiser.set_weight }
-Group7.AddRoute(ScalarInterpolator67.AnyEvent('value_changed', True), HAnimDisplacer412.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Left_nostril_MorphInterpolator_JinUpperLipRaiser.set_weight }
 Group7.AddRoute(ScalarInterpolator67.AnyEvent('value_changed', True), HAnimDisplacer295.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Left_dorsum_MorphInterpolator_JinUpperLipRaiser.set_weight }

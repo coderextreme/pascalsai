@@ -202,7 +202,7 @@ X3D0.Meta['creator'] := 'Jin Hoon Lee and Min Joo Lee';
 X3D0.Meta['translator'] := 'Chul Hee Jung and Myeong Won Lee';
 X3D0.Meta['created'] := '31 March 2011';
 X3D0.Meta['translated'] := '1 November 2014';
-X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:53:55 GMT';
+X3D0.Meta['modified'] := 'Tue, 15 Dec 2026 14:22:17 GMT';
 X3D0.Meta['description'] := 'Articulated 3D game character designed with a general graphics tool, then converted into an X3D HAnim model.';
 X3D0.Meta['Image'] := '../Poses/images/HAnimPoseExampleKoreanCharacter07No.png';
 X3D0.Meta['reference'] := 'KoreanCharacter00ReadMe.txt';
@@ -18645,30 +18645,8 @@ HAnimJoint190.FdChildren.Add(HAnimJoint200);
 HAnimJoint120.FdChildren.Add(HAnimJoint190);
 HAnimJoint30.FdChildren.Add(HAnimJoint120);
 HAnimHumanoid22.FdSkeleton.Add(HAnimJoint30);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint30);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint120);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint200);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint190);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint140);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint170);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint40);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint80);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint50);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint90);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint70);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint110);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint150);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint180);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint130);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint160);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint60);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint100);
 HAnimHumanoid22.FdSegments.Add(HAnimSegment191);
 HAnimHumanoid22.FdSegments.Add(HAnimSegment121);
-end;
-
-procedure InitKoreanCharacter07NoPart420;
-begin
 HAnimHumanoid22.FdSegments.Add(HAnimSegment31);
 HAnimHumanoid22.FdSegments.Add(HAnimSegment201);
 HAnimHumanoid22.FdSegments.Add(HAnimSegment51);
@@ -18687,6 +18665,10 @@ HAnimHumanoid22.FdSegments.Add(HAnimSegment131);
 HAnimHumanoid22.FdSegments.Add(HAnimSegment161);
 Group18.FdChildren.Add(HAnimHumanoid22);
 X3D0.ExportNode(HAnimHumanoid22, 'KoreanCharacter07No');
+end;
+
+procedure InitKoreanCharacter07NoPart420;
+begin
 X3D0.AddChildren([Group18]);
 end;
 

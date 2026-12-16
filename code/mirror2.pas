@@ -47,6 +47,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FfrontUrls: TScript45Script_MFStringArray;
     FbackUrls: TScript45Script_MFStringArray;
     FleftUrls: TScript45Script_MFStringArray;
@@ -189,6 +190,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FfrontUrls := nil;
   FbackUrls := nil;
   FleftUrls := nil;
@@ -272,6 +274,7 @@ end;
 class function TScript45Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript45Script;
 begin
   Result := TScript45Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('frontUrls') as TMFString, AScriptNode.FieldOrEvent('backUrls') as TMFString, AScriptNode.FieldOrEvent('leftUrls') as TMFString, AScriptNode.FieldOrEvent('rightUrls') as TMFString, AScriptNode.FieldOrEvent('topUrls') as TMFString, AScriptNode.FieldOrEvent('bottomUrls') as TMFString, AScriptNode.AnyEvent('front_changed'), AScriptNode.AnyEvent('back_changed'), AScriptNode.AnyEvent('left_changed'), AScriptNode.AnyEvent('right_changed'), AScriptNode.AnyEvent('top_changed'), AScriptNode.AnyEvent('bottom_changed'), AScriptNode.FieldOrEvent('old') as TSFInt32);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript45Script.Destroy;
@@ -292,6 +295,7 @@ end;
 
 procedure TScript45Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

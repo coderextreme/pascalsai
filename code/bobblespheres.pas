@@ -47,6 +47,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FtargetMaterial: TX3DNode;
     FmatNode: TScript40Script_MFFloatArray;
     FMasterGain: Single;
@@ -123,6 +124,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FtargetMaterial: TX3DNode;
     FmatNode: TScript53Script_MFFloatArray;
     FMasterGain: Single;
@@ -255,6 +257,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FtargetMaterial := nil;
   FmatNode := nil;
   if AField_targetMaterial <> nil then FtargetMaterial := AField_targetMaterial.Value;
@@ -264,6 +267,7 @@ end;
 class function TScript40Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript40Script;
 begin
   Result := TScript40Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('targetMaterial') as TSFNode);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript40Script.Destroy;
@@ -277,6 +281,7 @@ end;
 
 procedure TScript40Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -751,6 +756,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FtargetMaterial := nil;
   FmatNode := nil;
   if AField_targetMaterial <> nil then FtargetMaterial := AField_targetMaterial.Value;
@@ -760,6 +766,7 @@ end;
 class function TScript53Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript53Script;
 begin
   Result := TScript53Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('targetMaterial') as TSFNode);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript53Script.Destroy;
@@ -773,6 +780,7 @@ end;
 
 procedure TScript53Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1360,7 +1368,7 @@ end;
 procedure InitbobblespheresPart2;
 begin
 Transform31.X3DName := 'T_0';
-Transform31.Translation := Vector3(-10.871, 0.3512476, -10.453);
+Transform31.Translation := Vector3(-10.871, 0.2465259, -10.453);
 Shape32 := TShapeNode.Create;
 Appearance33 := TAppearanceNode.Create;
 PhysicalMaterial34 := TPhysicalMaterialNode.Create;
@@ -1413,7 +1421,7 @@ Script40.SetUrl(['compiled:' + LineEnding +
 Group5.FdChildren.Add(Script40);
 Transform45 := TTransformNode.Create;
 Transform45.X3DName := 'T_1';
-Transform45.Translation := Vector3(-10.411, 0.5383133, -9.16);
+Transform45.Translation := Vector3(-10.411, 0.3343615, -9.16);
 Shape46 := TShapeNode.Create;
 Appearance47 := TAppearanceNode.Create;
 PhysicalMaterial48 := TPhysicalMaterialNode.Create;
@@ -1459,14 +1467,14 @@ Script53.SetUrl(['compiled:' + LineEnding +
 Group5.FdChildren.Add(Script53);
 Transform57 := TTransformNode.Create;
 Transform57.X3DName := 'T_2';
-Transform57.Translation := Vector3(-10.155, 0.2463917, -8.324);
+Transform57.Translation := Vector3(-10.155, 0.2035052, -8.324);
 Shape58 := TShapeNode.Create;
 Appearance59 := TAppearanceNode.Create;
 PhysicalMaterial60 := TPhysicalMaterialNode.Create;
 PhysicalMaterial60.Roughness := 0.05;
 IORMaterialExtension61 := TIORMaterialExtensionNode.Create;
 IORMaterialExtension61.X3DName := 'IOR_2';
-IORMaterialExtension61.IndexOfRefraction := '1.434794';
+IORMaterialExtension61.IndexOfRefraction := '1.402629';
 PhysicalMaterial60.AddIORMaterialExtension([IORMaterialExtension61]);
 Appearance59.Material := PhysicalMaterial60;
 Shape58.Appearance := Appearance59;
@@ -1496,7 +1504,7 @@ end;
 
 procedure InitbobblespheresPart5;
 begin
-Transform66.Translation := Vector3(-10.518, 0.4326667, -7.283);
+Transform66.Translation := Vector3(-10.518, 0.5862667, -7.283);
 Shape67 := TShapeNode.Create;
 Appearance68 := TAppearanceNode.Create;
 PhysicalMaterial69 := TPhysicalMaterialNode.Create;
@@ -1504,7 +1512,7 @@ PhysicalMaterial69.Roughness := 0.05;
 IridescenceMaterialExtension70 := TIridescenceMaterialExtensionNode.Create;
 IridescenceMaterialExtension70.X3DName := 'IRI_3';
 IridescenceMaterialExtension70.Iridescence := '1';
-IridescenceMaterialExtension70.IridescenceThicknessMaximum := '449';
+IridescenceMaterialExtension70.IridescenceThicknessMaximum := '679.4';
 PhysicalMaterial69.AddIridescenceMaterialExtension([IridescenceMaterialExtension70]);
 Appearance68.Material := PhysicalMaterial69;
 Shape67.Appearance := Appearance68;

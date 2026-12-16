@@ -741,86 +741,86 @@ var
   Shape793: TShapeNode;
   IndexedFaceSet795: TIndexedFaceSetNode;
   TextureCoordinate796: TTextureCoordinateNode;
-  WorldInfo800: TWorldInfoNode;
-  Layer801: TLayerNode;
-  Viewpoint802: TViewpointNode;
-  ProximitySensor803: TProximitySensorNode;
-  ProtoInstance804: TX3DPrototypeNode;
-  ProtoInstance804Inst: TX3DNode;
-  ProtoInstance808: TX3DPrototypeNode;
-  ProtoInstance808Inst: TX3DNode;
-  ProtoInstance812: TX3DPrototypeNode;
-  ProtoInstance812Inst: TX3DNode;
-  ProtoInstance816: TX3DPrototypeNode;
-  ProtoInstance816Inst: TX3DNode;
-  ProtoInstance820: TX3DPrototypeNode;
-  ProtoInstance820Inst: TX3DNode;
-  ProtoInstance824: TX3DPrototypeNode;
-  ProtoInstance824Inst: TX3DNode;
-  ProtoInstance828: TX3DPrototypeNode;
-  ProtoInstance828Inst: TX3DNode;
-  ProtoInstance832: TX3DPrototypeNode;
-  ProtoInstance832Inst: TX3DNode;
-  ProtoInstance836: TX3DPrototypeNode;
-  ProtoInstance836Inst: TX3DNode;
-  ProtoInstance840: TX3DPrototypeNode;
-  ProtoInstance840Inst: TX3DNode;
-  ProtoInstance844: TX3DPrototypeNode;
-  ProtoInstance844Inst: TX3DNode;
-  ProtoInstance848: TX3DPrototypeNode;
-  ProtoInstance848Inst: TX3DNode;
-  ProtoInstance852: TX3DPrototypeNode;
-  ProtoInstance852Inst: TX3DNode;
-  ProtoInstance856: TX3DPrototypeNode;
-  ProtoInstance856Inst: TX3DNode;
-  ProtoInstance860: TX3DPrototypeNode;
-  ProtoInstance860Inst: TX3DNode;
-  ProtoInstance864: TX3DPrototypeNode;
-  ProtoInstance864Inst: TX3DNode;
-  ProtoInstance868: TX3DPrototypeNode;
-  ProtoInstance868Inst: TX3DNode;
-  ProtoInstance872: TX3DPrototypeNode;
-  ProtoInstance872Inst: TX3DNode;
-  ProtoInstance876: TX3DPrototypeNode;
-  ProtoInstance876Inst: TX3DNode;
-  ProtoInstance880: TX3DPrototypeNode;
-  ProtoInstance880Inst: TX3DNode;
-  ProtoInstance884: TX3DPrototypeNode;
-  ProtoInstance884Inst: TX3DNode;
-  ProtoInstance888: TX3DPrototypeNode;
-  ProtoInstance888Inst: TX3DNode;
-  ProtoInstance892: TX3DPrototypeNode;
-  ProtoInstance892Inst: TX3DNode;
-  ProtoInstance896: TX3DPrototypeNode;
-  ProtoInstance896Inst: TX3DNode;
-  ProtoInstance900: TX3DPrototypeNode;
-  ProtoInstance900Inst: TX3DNode;
-  ProtoInstance904: TX3DPrototypeNode;
-  ProtoInstance904Inst: TX3DNode;
-  ProtoInstance908: TX3DPrototypeNode;
-  ProtoInstance908Inst: TX3DNode;
-  ProtoInstance912: TX3DPrototypeNode;
-  ProtoInstance912Inst: TX3DNode;
-  ProtoInstance916: TX3DPrototypeNode;
-  ProtoInstance916Inst: TX3DNode;
-  ProtoInstance920: TX3DPrototypeNode;
-  ProtoInstance920Inst: TX3DNode;
-  ProtoInstance924: TX3DPrototypeNode;
-  ProtoInstance924Inst: TX3DNode;
-  ProtoInstance928: TX3DPrototypeNode;
-  ProtoInstance928Inst: TX3DNode;
-  ProtoInstance932: TX3DPrototypeNode;
-  ProtoInstance932Inst: TX3DNode;
-  ProtoInstance936: TX3DPrototypeNode;
-  ProtoInstance936Inst: TX3DNode;
-  ProtoInstance940: TX3DPrototypeNode;
-  ProtoInstance940Inst: TX3DNode;
-  ProtoInstance944: TX3DPrototypeNode;
-  ProtoInstance944Inst: TX3DNode;
-  ProtoInstance948: TX3DPrototypeNode;
-  ProtoInstance948Inst: TX3DNode;
-  ProtoInstance952: TX3DPrototypeNode;
-  ProtoInstance952Inst: TX3DNode;
+  WorldInfo798: TWorldInfoNode;
+  Layer799: TLayerNode;
+  Viewpoint800: TViewpointNode;
+  ProximitySensor801: TProximitySensorNode;
+  ProtoInstance802: TX3DPrototypeNode;
+  ProtoInstance802Inst: TX3DNode;
+  ProtoInstance806: TX3DPrototypeNode;
+  ProtoInstance806Inst: TX3DNode;
+  ProtoInstance810: TX3DPrototypeNode;
+  ProtoInstance810Inst: TX3DNode;
+  ProtoInstance814: TX3DPrototypeNode;
+  ProtoInstance814Inst: TX3DNode;
+  ProtoInstance818: TX3DPrototypeNode;
+  ProtoInstance818Inst: TX3DNode;
+  ProtoInstance822: TX3DPrototypeNode;
+  ProtoInstance822Inst: TX3DNode;
+  ProtoInstance826: TX3DPrototypeNode;
+  ProtoInstance826Inst: TX3DNode;
+  ProtoInstance830: TX3DPrototypeNode;
+  ProtoInstance830Inst: TX3DNode;
+  ProtoInstance834: TX3DPrototypeNode;
+  ProtoInstance834Inst: TX3DNode;
+  ProtoInstance838: TX3DPrototypeNode;
+  ProtoInstance838Inst: TX3DNode;
+  ProtoInstance842: TX3DPrototypeNode;
+  ProtoInstance842Inst: TX3DNode;
+  ProtoInstance846: TX3DPrototypeNode;
+  ProtoInstance846Inst: TX3DNode;
+  ProtoInstance850: TX3DPrototypeNode;
+  ProtoInstance850Inst: TX3DNode;
+  ProtoInstance854: TX3DPrototypeNode;
+  ProtoInstance854Inst: TX3DNode;
+  ProtoInstance858: TX3DPrototypeNode;
+  ProtoInstance858Inst: TX3DNode;
+  ProtoInstance862: TX3DPrototypeNode;
+  ProtoInstance862Inst: TX3DNode;
+  ProtoInstance866: TX3DPrototypeNode;
+  ProtoInstance866Inst: TX3DNode;
+  ProtoInstance870: TX3DPrototypeNode;
+  ProtoInstance870Inst: TX3DNode;
+  ProtoInstance874: TX3DPrototypeNode;
+  ProtoInstance874Inst: TX3DNode;
+  ProtoInstance878: TX3DPrototypeNode;
+  ProtoInstance878Inst: TX3DNode;
+  ProtoInstance882: TX3DPrototypeNode;
+  ProtoInstance882Inst: TX3DNode;
+  ProtoInstance886: TX3DPrototypeNode;
+  ProtoInstance886Inst: TX3DNode;
+  ProtoInstance890: TX3DPrototypeNode;
+  ProtoInstance890Inst: TX3DNode;
+  ProtoInstance894: TX3DPrototypeNode;
+  ProtoInstance894Inst: TX3DNode;
+  ProtoInstance898: TX3DPrototypeNode;
+  ProtoInstance898Inst: TX3DNode;
+  ProtoInstance902: TX3DPrototypeNode;
+  ProtoInstance902Inst: TX3DNode;
+  ProtoInstance906: TX3DPrototypeNode;
+  ProtoInstance906Inst: TX3DNode;
+  ProtoInstance910: TX3DPrototypeNode;
+  ProtoInstance910Inst: TX3DNode;
+  ProtoInstance914: TX3DPrototypeNode;
+  ProtoInstance914Inst: TX3DNode;
+  ProtoInstance918: TX3DPrototypeNode;
+  ProtoInstance918Inst: TX3DNode;
+  ProtoInstance922: TX3DPrototypeNode;
+  ProtoInstance922Inst: TX3DNode;
+  ProtoInstance926: TX3DPrototypeNode;
+  ProtoInstance926Inst: TX3DNode;
+  ProtoInstance930: TX3DPrototypeNode;
+  ProtoInstance930Inst: TX3DNode;
+  ProtoInstance934: TX3DPrototypeNode;
+  ProtoInstance934Inst: TX3DNode;
+  ProtoInstance938: TX3DPrototypeNode;
+  ProtoInstance938Inst: TX3DNode;
+  ProtoInstance942: TX3DPrototypeNode;
+  ProtoInstance942Inst: TX3DNode;
+  ProtoInstance946: TX3DPrototypeNode;
+  ProtoInstance946Inst: TX3DNode;
+  ProtoInstance950: TX3DPrototypeNode;
+  ProtoInstance950Inst: TX3DNode;
 
 procedure InitCleanedYouClocksPart0;
 begin
@@ -54095,329 +54095,327 @@ HAnimSegment776.FdChildren.Add(Transform792);
 HAnimJoint135.FdChildren.Add(HAnimSegment776);
 HAnimJoint133.FdChildren.Add(HAnimJoint135);
 HAnimHumanoid132.FdSkeleton.Add(HAnimJoint133);
-HAnimHumanoid132.FdJoints.Add(HAnimJoint133);
-HAnimHumanoid132.FdJoints.Add(HAnimJoint135);
 Transform131.FdChildren.Add(HAnimHumanoid132);
 Layer61.FdChildren.Add(Transform131);
-WorldInfo800 := TWorldInfoNode.Create;
-WorldInfo800.Title := 'CleanedYouClocks.x3d';
-Layer61.FdChildren.Add(WorldInfo800);
+WorldInfo798 := TWorldInfoNode.Create;
+WorldInfo798.Title := 'CleanedYouClocks.x3d';
+Layer61.FdChildren.Add(WorldInfo798);
 LayerSet60.FdLayers.Add(Layer61);
-Layer801 := TLayerNode.Create;
+Layer799 := TLayerNode.Create;
+Layer799.X3DName := 'Menu';
+Viewpoint800 := TViewpointNode.Create;
 end;
 
 procedure InitCleanedYouClocksPart1211;
 begin
-Layer801.X3DName := 'Menu';
-Viewpoint802 := TViewpointNode.Create;
-Viewpoint802.Position := Vector3(0, 20, 110);
-Layer801.FdChildren.Add(Viewpoint802);
-ProximitySensor803 := TProximitySensorNode.Create;
-ProximitySensor803.X3DName := 'HudProx';
-ProximitySensor803.Size := Vector3(50, 50, 50);
-Layer801.FdChildren.Add(ProximitySensor803);
-ProtoInstance804 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance804.X3DName := 'AUJinBlink';
-if ProtoInstance804.Field('translation') <> nil then (ProtoInstance804.Field('translation') as TSFVec3f).Value := Vector3(65, 63.4, 0);
-if ProtoInstance804.Field('description') <> nil then (ProtoInstance804.Field('description') as TSFString).Value := 'Jin Blink';
-if ProtoInstance804.Field('menuItemString') <> nil then (ProtoInstance804.Field('menuItemString') as TMFString).Send(['JinBlink']);
-ProtoInstance804Inst := ProtoInstance804.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance804Inst);
-ProtoInstance808 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance808.X3DName := 'AUJinBrowLowerer';
-if ProtoInstance808.Field('translation') <> nil then (ProtoInstance808.Field('translation') as TSFVec3f).Value := Vector3(65, 60.4, 0);
-if ProtoInstance808.Field('description') <> nil then (ProtoInstance808.Field('description') as TSFString).Value := 'Jin Brow Lowerer';
-if ProtoInstance808.Field('menuItemString') <> nil then (ProtoInstance808.Field('menuItemString') as TMFString).Send(['JinBrowLowerer']);
-ProtoInstance808Inst := ProtoInstance808.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance808Inst);
-ProtoInstance812 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance812.X3DName := 'AUJinCheekPuffer';
-if ProtoInstance812.Field('translation') <> nil then (ProtoInstance812.Field('translation') as TSFVec3f).Value := Vector3(65, 57.4, 0);
-if ProtoInstance812.Field('description') <> nil then (ProtoInstance812.Field('description') as TSFString).Value := 'Jin Cheek Puffer';
-if ProtoInstance812.Field('menuItemString') <> nil then (ProtoInstance812.Field('menuItemString') as TMFString).Send(['JinCheekPuffer']);
-ProtoInstance812Inst := ProtoInstance812.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance812Inst);
-ProtoInstance816 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance816.X3DName := 'AUJinCheekRaiser';
-if ProtoInstance816.Field('translation') <> nil then (ProtoInstance816.Field('translation') as TSFVec3f).Value := Vector3(65, 54.4, 0);
-if ProtoInstance816.Field('description') <> nil then (ProtoInstance816.Field('description') as TSFString).Value := 'Jin Cheek Raiser';
-if ProtoInstance816.Field('menuItemString') <> nil then (ProtoInstance816.Field('menuItemString') as TMFString).Send(['JinCheekRaiser']);
-ProtoInstance816Inst := ProtoInstance816.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance816Inst);
-ProtoInstance820 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance820.X3DName := 'AUJinChinRaiser';
-if ProtoInstance820.Field('translation') <> nil then (ProtoInstance820.Field('translation') as TSFVec3f).Value := Vector3(65, 51.4, 0);
-if ProtoInstance820.Field('description') <> nil then (ProtoInstance820.Field('description') as TSFString).Value := 'Jin Chin Raiser';
+Viewpoint800.Position := Vector3(0, 20, 110);
+Layer799.FdChildren.Add(Viewpoint800);
+ProximitySensor801 := TProximitySensorNode.Create;
+ProximitySensor801.X3DName := 'HudProx';
+ProximitySensor801.Size := Vector3(50, 50, 50);
+Layer799.FdChildren.Add(ProximitySensor801);
+ProtoInstance802 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance802.X3DName := 'AUJinBlink';
+if ProtoInstance802.Field('translation') <> nil then (ProtoInstance802.Field('translation') as TSFVec3f).Value := Vector3(65, 63.4, 0);
+if ProtoInstance802.Field('description') <> nil then (ProtoInstance802.Field('description') as TSFString).Value := 'Jin Blink';
+if ProtoInstance802.Field('menuItemString') <> nil then (ProtoInstance802.Field('menuItemString') as TMFString).Send(['JinBlink']);
+ProtoInstance802Inst := ProtoInstance802.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance802Inst);
+ProtoInstance806 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance806.X3DName := 'AUJinBrowLowerer';
+if ProtoInstance806.Field('translation') <> nil then (ProtoInstance806.Field('translation') as TSFVec3f).Value := Vector3(65, 60.4, 0);
+if ProtoInstance806.Field('description') <> nil then (ProtoInstance806.Field('description') as TSFString).Value := 'Jin Brow Lowerer';
+if ProtoInstance806.Field('menuItemString') <> nil then (ProtoInstance806.Field('menuItemString') as TMFString).Send(['JinBrowLowerer']);
+ProtoInstance806Inst := ProtoInstance806.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance806Inst);
+ProtoInstance810 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance810.X3DName := 'AUJinCheekPuffer';
+if ProtoInstance810.Field('translation') <> nil then (ProtoInstance810.Field('translation') as TSFVec3f).Value := Vector3(65, 57.4, 0);
+if ProtoInstance810.Field('description') <> nil then (ProtoInstance810.Field('description') as TSFString).Value := 'Jin Cheek Puffer';
+if ProtoInstance810.Field('menuItemString') <> nil then (ProtoInstance810.Field('menuItemString') as TMFString).Send(['JinCheekPuffer']);
+ProtoInstance810Inst := ProtoInstance810.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance810Inst);
+ProtoInstance814 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance814.X3DName := 'AUJinCheekRaiser';
+if ProtoInstance814.Field('translation') <> nil then (ProtoInstance814.Field('translation') as TSFVec3f).Value := Vector3(65, 54.4, 0);
+if ProtoInstance814.Field('description') <> nil then (ProtoInstance814.Field('description') as TSFString).Value := 'Jin Cheek Raiser';
+if ProtoInstance814.Field('menuItemString') <> nil then (ProtoInstance814.Field('menuItemString') as TMFString).Send(['JinCheekRaiser']);
+ProtoInstance814Inst := ProtoInstance814.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance814Inst);
+ProtoInstance818 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance818.X3DName := 'AUJinChinRaiser';
+if ProtoInstance818.Field('translation') <> nil then (ProtoInstance818.Field('translation') as TSFVec3f).Value := Vector3(65, 51.4, 0);
+if ProtoInstance818.Field('description') <> nil then (ProtoInstance818.Field('description') as TSFString).Value := 'Jin Chin Raiser';
+if ProtoInstance818.Field('menuItemString') <> nil then (ProtoInstance818.Field('menuItemString') as TMFString).Send(['JinChinRaiser']);
+ProtoInstance818Inst := ProtoInstance818.Instantiate;
 end;
 
 procedure InitCleanedYouClocksPart1212;
 begin
-if ProtoInstance820.Field('menuItemString') <> nil then (ProtoInstance820.Field('menuItemString') as TMFString).Send(['JinChinRaiser']);
-ProtoInstance820Inst := ProtoInstance820.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance820Inst);
-ProtoInstance824 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance824.X3DName := 'AUJinDimpler';
-if ProtoInstance824.Field('translation') <> nil then (ProtoInstance824.Field('translation') as TSFVec3f).Value := Vector3(65, 48.4, 0);
-if ProtoInstance824.Field('description') <> nil then (ProtoInstance824.Field('description') as TSFString).Value := 'Jin Dimpler';
-if ProtoInstance824.Field('menuItemString') <> nil then (ProtoInstance824.Field('menuItemString') as TMFString).Send(['JinDimpler']);
-ProtoInstance824Inst := ProtoInstance824.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance824Inst);
-ProtoInstance828 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance828.X3DName := 'AUJinEyesClosed';
-if ProtoInstance828.Field('translation') <> nil then (ProtoInstance828.Field('translation') as TSFVec3f).Value := Vector3(65, 45.4, 0);
-if ProtoInstance828.Field('description') <> nil then (ProtoInstance828.Field('description') as TSFString).Value := 'Jin Eyes Closed';
-if ProtoInstance828.Field('menuItemString') <> nil then (ProtoInstance828.Field('menuItemString') as TMFString).Send(['JinEyesClosed']);
-ProtoInstance828Inst := ProtoInstance828.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance828Inst);
-ProtoInstance832 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance832.X3DName := 'AUJinInnerBrowRaiser';
-if ProtoInstance832.Field('translation') <> nil then (ProtoInstance832.Field('translation') as TSFVec3f).Value := Vector3(65, 42.4, 0);
-if ProtoInstance832.Field('description') <> nil then (ProtoInstance832.Field('description') as TSFString).Value := 'Jin Inner Brow Raiser';
-if ProtoInstance832.Field('menuItemString') <> nil then (ProtoInstance832.Field('menuItemString') as TMFString).Send(['JinInnerBrowRaiser']);
-ProtoInstance832Inst := ProtoInstance832.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance832Inst);
-ProtoInstance836 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance836.X3DName := 'AUJinJawDrop';
-if ProtoInstance836.Field('translation') <> nil then (ProtoInstance836.Field('translation') as TSFVec3f).Value := Vector3(65, 39.4, 0);
-if ProtoInstance836.Field('description') <> nil then (ProtoInstance836.Field('description') as TSFString).Value := 'Jin Jaw Drop';
-if ProtoInstance836.Field('menuItemString') <> nil then (ProtoInstance836.Field('menuItemString') as TMFString).Send(['JinJawDrop']);
-ProtoInstance836Inst := ProtoInstance836.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance836Inst);
-ProtoInstance840 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance840.X3DName := 'AUJinLidDroop';
-if ProtoInstance840.Field('translation') <> nil then (ProtoInstance840.Field('translation') as TSFVec3f).Value := Vector3(65, 36.4, 0);
-if ProtoInstance840.Field('description') <> nil then (ProtoInstance840.Field('description') as TSFString).Value := 'Jin Lid Droop';
-if ProtoInstance840.Field('menuItemString') <> nil then (ProtoInstance840.Field('menuItemString') as TMFString).Send(['JinLidDroop']);
-ProtoInstance840Inst := ProtoInstance840.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance840Inst);
-ProtoInstance844 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance844.X3DName := 'AUJinLidTightener';
+Layer799.FdChildren.Add(ProtoInstance818Inst);
+ProtoInstance822 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance822.X3DName := 'AUJinDimpler';
+if ProtoInstance822.Field('translation') <> nil then (ProtoInstance822.Field('translation') as TSFVec3f).Value := Vector3(65, 48.4, 0);
+if ProtoInstance822.Field('description') <> nil then (ProtoInstance822.Field('description') as TSFString).Value := 'Jin Dimpler';
+if ProtoInstance822.Field('menuItemString') <> nil then (ProtoInstance822.Field('menuItemString') as TMFString).Send(['JinDimpler']);
+ProtoInstance822Inst := ProtoInstance822.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance822Inst);
+ProtoInstance826 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance826.X3DName := 'AUJinEyesClosed';
+if ProtoInstance826.Field('translation') <> nil then (ProtoInstance826.Field('translation') as TSFVec3f).Value := Vector3(65, 45.4, 0);
+if ProtoInstance826.Field('description') <> nil then (ProtoInstance826.Field('description') as TSFString).Value := 'Jin Eyes Closed';
+if ProtoInstance826.Field('menuItemString') <> nil then (ProtoInstance826.Field('menuItemString') as TMFString).Send(['JinEyesClosed']);
+ProtoInstance826Inst := ProtoInstance826.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance826Inst);
+ProtoInstance830 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance830.X3DName := 'AUJinInnerBrowRaiser';
+if ProtoInstance830.Field('translation') <> nil then (ProtoInstance830.Field('translation') as TSFVec3f).Value := Vector3(65, 42.4, 0);
+if ProtoInstance830.Field('description') <> nil then (ProtoInstance830.Field('description') as TSFString).Value := 'Jin Inner Brow Raiser';
+if ProtoInstance830.Field('menuItemString') <> nil then (ProtoInstance830.Field('menuItemString') as TMFString).Send(['JinInnerBrowRaiser']);
+ProtoInstance830Inst := ProtoInstance830.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance830Inst);
+ProtoInstance834 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance834.X3DName := 'AUJinJawDrop';
+if ProtoInstance834.Field('translation') <> nil then (ProtoInstance834.Field('translation') as TSFVec3f).Value := Vector3(65, 39.4, 0);
+if ProtoInstance834.Field('description') <> nil then (ProtoInstance834.Field('description') as TSFString).Value := 'Jin Jaw Drop';
+if ProtoInstance834.Field('menuItemString') <> nil then (ProtoInstance834.Field('menuItemString') as TMFString).Send(['JinJawDrop']);
+ProtoInstance834Inst := ProtoInstance834.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance834Inst);
+ProtoInstance838 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance838.X3DName := 'AUJinLidDroop';
+if ProtoInstance838.Field('translation') <> nil then (ProtoInstance838.Field('translation') as TSFVec3f).Value := Vector3(65, 36.4, 0);
+if ProtoInstance838.Field('description') <> nil then (ProtoInstance838.Field('description') as TSFString).Value := 'Jin Lid Droop';
+if ProtoInstance838.Field('menuItemString') <> nil then (ProtoInstance838.Field('menuItemString') as TMFString).Send(['JinLidDroop']);
+ProtoInstance838Inst := ProtoInstance838.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance838Inst);
+ProtoInstance842 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance842.X3DName := 'AUJinLidTightener';
+if ProtoInstance842.Field('translation') <> nil then (ProtoInstance842.Field('translation') as TSFVec3f).Value := Vector3(65, 33.4, 0);
+if ProtoInstance842.Field('description') <> nil then (ProtoInstance842.Field('description') as TSFString).Value := 'Jin Lid Tightener';
 end;
 
 procedure InitCleanedYouClocksPart1213;
 begin
-if ProtoInstance844.Field('translation') <> nil then (ProtoInstance844.Field('translation') as TSFVec3f).Value := Vector3(65, 33.4, 0);
-if ProtoInstance844.Field('description') <> nil then (ProtoInstance844.Field('description') as TSFString).Value := 'Jin Lid Tightener';
-if ProtoInstance844.Field('menuItemString') <> nil then (ProtoInstance844.Field('menuItemString') as TMFString).Send(['JinLidTightener']);
-ProtoInstance844Inst := ProtoInstance844.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance844Inst);
-ProtoInstance848 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance848.X3DName := 'AUJinLipCornerDepressor';
-if ProtoInstance848.Field('translation') <> nil then (ProtoInstance848.Field('translation') as TSFVec3f).Value := Vector3(65, 30.4, 0);
-if ProtoInstance848.Field('description') <> nil then (ProtoInstance848.Field('description') as TSFString).Value := 'Jin Lip Corner Depressor';
-if ProtoInstance848.Field('menuItemString') <> nil then (ProtoInstance848.Field('menuItemString') as TMFString).Send(['JinLipCornerDepressor']);
-ProtoInstance848Inst := ProtoInstance848.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance848Inst);
-ProtoInstance852 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance852.X3DName := 'AUJinLipCornerPuller';
-if ProtoInstance852.Field('translation') <> nil then (ProtoInstance852.Field('translation') as TSFVec3f).Value := Vector3(65, 27.4, 0);
-if ProtoInstance852.Field('description') <> nil then (ProtoInstance852.Field('description') as TSFString).Value := 'Jin Lip Corner Puller';
-if ProtoInstance852.Field('menuItemString') <> nil then (ProtoInstance852.Field('menuItemString') as TMFString).Send(['JinLipCornerPuller']);
-ProtoInstance852Inst := ProtoInstance852.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance852Inst);
-ProtoInstance856 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance856.X3DName := 'AUJinLipFunneler';
-if ProtoInstance856.Field('translation') <> nil then (ProtoInstance856.Field('translation') as TSFVec3f).Value := Vector3(65, 24.4, 0);
-if ProtoInstance856.Field('description') <> nil then (ProtoInstance856.Field('description') as TSFString).Value := 'Jin Lip Funneler';
-if ProtoInstance856.Field('menuItemString') <> nil then (ProtoInstance856.Field('menuItemString') as TMFString).Send(['JinLipFunneler']);
-ProtoInstance856Inst := ProtoInstance856.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance856Inst);
-ProtoInstance860 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance860.X3DName := 'AUJinLipPressor';
-if ProtoInstance860.Field('translation') <> nil then (ProtoInstance860.Field('translation') as TSFVec3f).Value := Vector3(65, 21.4, 0);
-if ProtoInstance860.Field('description') <> nil then (ProtoInstance860.Field('description') as TSFString).Value := 'Jin Lip Pressor';
-if ProtoInstance860.Field('menuItemString') <> nil then (ProtoInstance860.Field('menuItemString') as TMFString).Send(['JinLipPressor']);
-ProtoInstance860Inst := ProtoInstance860.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance860Inst);
-ProtoInstance864 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance864.X3DName := 'AUJinLipPuckerer';
-if ProtoInstance864.Field('translation') <> nil then (ProtoInstance864.Field('translation') as TSFVec3f).Value := Vector3(65, 18.4, 0);
-if ProtoInstance864.Field('description') <> nil then (ProtoInstance864.Field('description') as TSFString).Value := 'Jin Lip Puckerer';
-if ProtoInstance864.Field('menuItemString') <> nil then (ProtoInstance864.Field('menuItemString') as TMFString).Send(['JinLipPuckerer']);
-ProtoInstance864Inst := ProtoInstance864.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance864Inst);
+if ProtoInstance842.Field('menuItemString') <> nil then (ProtoInstance842.Field('menuItemString') as TMFString).Send(['JinLidTightener']);
+ProtoInstance842Inst := ProtoInstance842.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance842Inst);
+ProtoInstance846 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance846.X3DName := 'AUJinLipCornerDepressor';
+if ProtoInstance846.Field('translation') <> nil then (ProtoInstance846.Field('translation') as TSFVec3f).Value := Vector3(65, 30.4, 0);
+if ProtoInstance846.Field('description') <> nil then (ProtoInstance846.Field('description') as TSFString).Value := 'Jin Lip Corner Depressor';
+if ProtoInstance846.Field('menuItemString') <> nil then (ProtoInstance846.Field('menuItemString') as TMFString).Send(['JinLipCornerDepressor']);
+ProtoInstance846Inst := ProtoInstance846.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance846Inst);
+ProtoInstance850 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance850.X3DName := 'AUJinLipCornerPuller';
+if ProtoInstance850.Field('translation') <> nil then (ProtoInstance850.Field('translation') as TSFVec3f).Value := Vector3(65, 27.4, 0);
+if ProtoInstance850.Field('description') <> nil then (ProtoInstance850.Field('description') as TSFString).Value := 'Jin Lip Corner Puller';
+if ProtoInstance850.Field('menuItemString') <> nil then (ProtoInstance850.Field('menuItemString') as TMFString).Send(['JinLipCornerPuller']);
+ProtoInstance850Inst := ProtoInstance850.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance850Inst);
+ProtoInstance854 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance854.X3DName := 'AUJinLipFunneler';
+if ProtoInstance854.Field('translation') <> nil then (ProtoInstance854.Field('translation') as TSFVec3f).Value := Vector3(65, 24.4, 0);
+if ProtoInstance854.Field('description') <> nil then (ProtoInstance854.Field('description') as TSFString).Value := 'Jin Lip Funneler';
+if ProtoInstance854.Field('menuItemString') <> nil then (ProtoInstance854.Field('menuItemString') as TMFString).Send(['JinLipFunneler']);
+ProtoInstance854Inst := ProtoInstance854.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance854Inst);
+ProtoInstance858 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance858.X3DName := 'AUJinLipPressor';
+if ProtoInstance858.Field('translation') <> nil then (ProtoInstance858.Field('translation') as TSFVec3f).Value := Vector3(65, 21.4, 0);
+if ProtoInstance858.Field('description') <> nil then (ProtoInstance858.Field('description') as TSFString).Value := 'Jin Lip Pressor';
+if ProtoInstance858.Field('menuItemString') <> nil then (ProtoInstance858.Field('menuItemString') as TMFString).Send(['JinLipPressor']);
+ProtoInstance858Inst := ProtoInstance858.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance858Inst);
+ProtoInstance862 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance862.X3DName := 'AUJinLipPuckerer';
+if ProtoInstance862.Field('translation') <> nil then (ProtoInstance862.Field('translation') as TSFVec3f).Value := Vector3(65, 18.4, 0);
+if ProtoInstance862.Field('description') <> nil then (ProtoInstance862.Field('description') as TSFString).Value := 'Jin Lip Puckerer';
+if ProtoInstance862.Field('menuItemString') <> nil then (ProtoInstance862.Field('menuItemString') as TMFString).Send(['JinLipPuckerer']);
+ProtoInstance862Inst := ProtoInstance862.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance862Inst);
+ProtoInstance866 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance866.X3DName := 'AUJinLipsPart';
 end;
 
 procedure InitCleanedYouClocksPart1214;
 begin
-ProtoInstance868 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance868.X3DName := 'AUJinLipsPart';
-if ProtoInstance868.Field('translation') <> nil then (ProtoInstance868.Field('translation') as TSFVec3f).Value := Vector3(65, 15.4, 0);
-if ProtoInstance868.Field('description') <> nil then (ProtoInstance868.Field('description') as TSFString).Value := 'Jin Lips Part';
-if ProtoInstance868.Field('menuItemString') <> nil then (ProtoInstance868.Field('menuItemString') as TMFString).Send(['JinLipsPart']);
-ProtoInstance868Inst := ProtoInstance868.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance868Inst);
-ProtoInstance872 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance872.X3DName := 'AUJinLipStretcher';
-if ProtoInstance872.Field('translation') <> nil then (ProtoInstance872.Field('translation') as TSFVec3f).Value := Vector3(65, 12.4, 0);
-if ProtoInstance872.Field('description') <> nil then (ProtoInstance872.Field('description') as TSFString).Value := 'Jin Lip Stretcher';
-if ProtoInstance872.Field('menuItemString') <> nil then (ProtoInstance872.Field('menuItemString') as TMFString).Send(['JinLipStretcher']);
-ProtoInstance872Inst := ProtoInstance872.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance872Inst);
-ProtoInstance876 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance876.X3DName := 'AUJinLipSuck';
-if ProtoInstance876.Field('translation') <> nil then (ProtoInstance876.Field('translation') as TSFVec3f).Value := Vector3(65, 9.4, 0);
-if ProtoInstance876.Field('description') <> nil then (ProtoInstance876.Field('description') as TSFString).Value := 'Jin Lip Suck';
-if ProtoInstance876.Field('menuItemString') <> nil then (ProtoInstance876.Field('menuItemString') as TMFString).Send(['JinLipSuck']);
-ProtoInstance876Inst := ProtoInstance876.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance876Inst);
-ProtoInstance880 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance880.X3DName := 'AUJinLipTightener';
-if ProtoInstance880.Field('translation') <> nil then (ProtoInstance880.Field('translation') as TSFVec3f).Value := Vector3(65, 6.4, 0);
-if ProtoInstance880.Field('description') <> nil then (ProtoInstance880.Field('description') as TSFString).Value := 'Jin Lip Tightener';
-if ProtoInstance880.Field('menuItemString') <> nil then (ProtoInstance880.Field('menuItemString') as TMFString).Send(['JinLipTightener']);
-ProtoInstance880Inst := ProtoInstance880.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance880Inst);
-ProtoInstance884 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance884.X3DName := 'AUJinLowerLipDepressor';
-if ProtoInstance884.Field('translation') <> nil then (ProtoInstance884.Field('translation') as TSFVec3f).Value := Vector3(65, 3.4, 0);
-if ProtoInstance884.Field('description') <> nil then (ProtoInstance884.Field('description') as TSFString).Value := 'Jin Lower Lip Depressor';
-if ProtoInstance884.Field('menuItemString') <> nil then (ProtoInstance884.Field('menuItemString') as TMFString).Send(['JinLowerLipDepressor']);
-ProtoInstance884Inst := ProtoInstance884.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance884Inst);
-ProtoInstance888 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance888.X3DName := 'AUJinMouthStretch';
-if ProtoInstance888.Field('translation') <> nil then (ProtoInstance888.Field('translation') as TSFVec3f).Value := Vector3(65, 0.4, 0);
-if ProtoInstance888.Field('description') <> nil then (ProtoInstance888.Field('description') as TSFString).Value := 'Jin Mouth Stretch';
-if ProtoInstance888.Field('menuItemString') <> nil then (ProtoInstance888.Field('menuItemString') as TMFString).Send(['JinMouthStretch']);
+if ProtoInstance866.Field('translation') <> nil then (ProtoInstance866.Field('translation') as TSFVec3f).Value := Vector3(65, 15.4, 0);
+if ProtoInstance866.Field('description') <> nil then (ProtoInstance866.Field('description') as TSFString).Value := 'Jin Lips Part';
+if ProtoInstance866.Field('menuItemString') <> nil then (ProtoInstance866.Field('menuItemString') as TMFString).Send(['JinLipsPart']);
+ProtoInstance866Inst := ProtoInstance866.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance866Inst);
+ProtoInstance870 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance870.X3DName := 'AUJinLipStretcher';
+if ProtoInstance870.Field('translation') <> nil then (ProtoInstance870.Field('translation') as TSFVec3f).Value := Vector3(65, 12.4, 0);
+if ProtoInstance870.Field('description') <> nil then (ProtoInstance870.Field('description') as TSFString).Value := 'Jin Lip Stretcher';
+if ProtoInstance870.Field('menuItemString') <> nil then (ProtoInstance870.Field('menuItemString') as TMFString).Send(['JinLipStretcher']);
+ProtoInstance870Inst := ProtoInstance870.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance870Inst);
+ProtoInstance874 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance874.X3DName := 'AUJinLipSuck';
+if ProtoInstance874.Field('translation') <> nil then (ProtoInstance874.Field('translation') as TSFVec3f).Value := Vector3(65, 9.4, 0);
+if ProtoInstance874.Field('description') <> nil then (ProtoInstance874.Field('description') as TSFString).Value := 'Jin Lip Suck';
+if ProtoInstance874.Field('menuItemString') <> nil then (ProtoInstance874.Field('menuItemString') as TMFString).Send(['JinLipSuck']);
+ProtoInstance874Inst := ProtoInstance874.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance874Inst);
+ProtoInstance878 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance878.X3DName := 'AUJinLipTightener';
+if ProtoInstance878.Field('translation') <> nil then (ProtoInstance878.Field('translation') as TSFVec3f).Value := Vector3(65, 6.4, 0);
+if ProtoInstance878.Field('description') <> nil then (ProtoInstance878.Field('description') as TSFString).Value := 'Jin Lip Tightener';
+if ProtoInstance878.Field('menuItemString') <> nil then (ProtoInstance878.Field('menuItemString') as TMFString).Send(['JinLipTightener']);
+ProtoInstance878Inst := ProtoInstance878.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance878Inst);
+ProtoInstance882 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance882.X3DName := 'AUJinLowerLipDepressor';
+if ProtoInstance882.Field('translation') <> nil then (ProtoInstance882.Field('translation') as TSFVec3f).Value := Vector3(65, 3.4, 0);
+if ProtoInstance882.Field('description') <> nil then (ProtoInstance882.Field('description') as TSFString).Value := 'Jin Lower Lip Depressor';
+if ProtoInstance882.Field('menuItemString') <> nil then (ProtoInstance882.Field('menuItemString') as TMFString).Send(['JinLowerLipDepressor']);
+ProtoInstance882Inst := ProtoInstance882.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance882Inst);
+ProtoInstance886 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance886.X3DName := 'AUJinMouthStretch';
+if ProtoInstance886.Field('translation') <> nil then (ProtoInstance886.Field('translation') as TSFVec3f).Value := Vector3(65, 0.4, 0);
+if ProtoInstance886.Field('description') <> nil then (ProtoInstance886.Field('description') as TSFString).Value := 'Jin Mouth Stretch';
+if ProtoInstance886.Field('menuItemString') <> nil then (ProtoInstance886.Field('menuItemString') as TMFString).Send(['JinMouthStretch']);
+ProtoInstance886Inst := ProtoInstance886.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance886Inst);
 end;
 
 procedure InitCleanedYouClocksPart1215;
 begin
-ProtoInstance888Inst := ProtoInstance888.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance888Inst);
-ProtoInstance892 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance892.X3DName := 'AUJinNasolabialDeepener';
-if ProtoInstance892.Field('translation') <> nil then (ProtoInstance892.Field('translation') as TSFVec3f).Value := Vector3(65, -2.6, 0);
-if ProtoInstance892.Field('description') <> nil then (ProtoInstance892.Field('description') as TSFString).Value := 'Jin Nasolabial Deepener';
-if ProtoInstance892.Field('menuItemString') <> nil then (ProtoInstance892.Field('menuItemString') as TMFString).Send(['JinNasolabialDeepener']);
-ProtoInstance892Inst := ProtoInstance892.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance892Inst);
-ProtoInstance896 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance896.X3DName := 'AUJinNoseWrinkler';
-if ProtoInstance896.Field('translation') <> nil then (ProtoInstance896.Field('translation') as TSFVec3f).Value := Vector3(65, -5.6, 0);
-if ProtoInstance896.Field('description') <> nil then (ProtoInstance896.Field('description') as TSFString).Value := 'Jin Nose Wrinkler';
-if ProtoInstance896.Field('menuItemString') <> nil then (ProtoInstance896.Field('menuItemString') as TMFString).Send(['JinNoseWrinkler']);
-ProtoInstance896Inst := ProtoInstance896.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance896Inst);
-ProtoInstance900 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance900.X3DName := 'AUJinOuterBrowRaiser';
-if ProtoInstance900.Field('translation') <> nil then (ProtoInstance900.Field('translation') as TSFVec3f).Value := Vector3(65, -8.6, 0);
-if ProtoInstance900.Field('description') <> nil then (ProtoInstance900.Field('description') as TSFString).Value := 'Jin Outer Brow Raiser';
-if ProtoInstance900.Field('menuItemString') <> nil then (ProtoInstance900.Field('menuItemString') as TMFString).Send(['JinOuterBrowRaiser']);
-ProtoInstance900Inst := ProtoInstance900.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance900Inst);
-ProtoInstance904 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance904.X3DName := 'AUJinSlit';
-if ProtoInstance904.Field('translation') <> nil then (ProtoInstance904.Field('translation') as TSFVec3f).Value := Vector3(65, -11.6, 0);
-if ProtoInstance904.Field('description') <> nil then (ProtoInstance904.Field('description') as TSFString).Value := 'Jin Slit';
-if ProtoInstance904.Field('menuItemString') <> nil then (ProtoInstance904.Field('menuItemString') as TMFString).Send(['JinSlit']);
-ProtoInstance904Inst := ProtoInstance904.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance904Inst);
-ProtoInstance908 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance908.X3DName := 'AUJinSquint';
-if ProtoInstance908.Field('translation') <> nil then (ProtoInstance908.Field('translation') as TSFVec3f).Value := Vector3(65, -14.6, 0);
-if ProtoInstance908.Field('description') <> nil then (ProtoInstance908.Field('description') as TSFString).Value := 'Jin Squint';
-if ProtoInstance908.Field('menuItemString') <> nil then (ProtoInstance908.Field('menuItemString') as TMFString).Send(['JinSquint']);
-ProtoInstance908Inst := ProtoInstance908.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance908Inst);
-ProtoInstance912 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance912.X3DName := 'AUJinUpperLidRaiser';
-if ProtoInstance912.Field('translation') <> nil then (ProtoInstance912.Field('translation') as TSFVec3f).Value := Vector3(65, -17.6, 0);
+ProtoInstance890 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance890.X3DName := 'AUJinNasolabialDeepener';
+if ProtoInstance890.Field('translation') <> nil then (ProtoInstance890.Field('translation') as TSFVec3f).Value := Vector3(65, -2.6, 0);
+if ProtoInstance890.Field('description') <> nil then (ProtoInstance890.Field('description') as TSFString).Value := 'Jin Nasolabial Deepener';
+if ProtoInstance890.Field('menuItemString') <> nil then (ProtoInstance890.Field('menuItemString') as TMFString).Send(['JinNasolabialDeepener']);
+ProtoInstance890Inst := ProtoInstance890.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance890Inst);
+ProtoInstance894 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance894.X3DName := 'AUJinNoseWrinkler';
+if ProtoInstance894.Field('translation') <> nil then (ProtoInstance894.Field('translation') as TSFVec3f).Value := Vector3(65, -5.6, 0);
+if ProtoInstance894.Field('description') <> nil then (ProtoInstance894.Field('description') as TSFString).Value := 'Jin Nose Wrinkler';
+if ProtoInstance894.Field('menuItemString') <> nil then (ProtoInstance894.Field('menuItemString') as TMFString).Send(['JinNoseWrinkler']);
+ProtoInstance894Inst := ProtoInstance894.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance894Inst);
+ProtoInstance898 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance898.X3DName := 'AUJinOuterBrowRaiser';
+if ProtoInstance898.Field('translation') <> nil then (ProtoInstance898.Field('translation') as TSFVec3f).Value := Vector3(65, -8.6, 0);
+if ProtoInstance898.Field('description') <> nil then (ProtoInstance898.Field('description') as TSFString).Value := 'Jin Outer Brow Raiser';
+if ProtoInstance898.Field('menuItemString') <> nil then (ProtoInstance898.Field('menuItemString') as TMFString).Send(['JinOuterBrowRaiser']);
+ProtoInstance898Inst := ProtoInstance898.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance898Inst);
+ProtoInstance902 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance902.X3DName := 'AUJinSlit';
+if ProtoInstance902.Field('translation') <> nil then (ProtoInstance902.Field('translation') as TSFVec3f).Value := Vector3(65, -11.6, 0);
+if ProtoInstance902.Field('description') <> nil then (ProtoInstance902.Field('description') as TSFString).Value := 'Jin Slit';
+if ProtoInstance902.Field('menuItemString') <> nil then (ProtoInstance902.Field('menuItemString') as TMFString).Send(['JinSlit']);
+ProtoInstance902Inst := ProtoInstance902.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance902Inst);
+ProtoInstance906 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance906.X3DName := 'AUJinSquint';
+if ProtoInstance906.Field('translation') <> nil then (ProtoInstance906.Field('translation') as TSFVec3f).Value := Vector3(65, -14.6, 0);
+if ProtoInstance906.Field('description') <> nil then (ProtoInstance906.Field('description') as TSFString).Value := 'Jin Squint';
+if ProtoInstance906.Field('menuItemString') <> nil then (ProtoInstance906.Field('menuItemString') as TMFString).Send(['JinSquint']);
+ProtoInstance906Inst := ProtoInstance906.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance906Inst);
+ProtoInstance910 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance910.X3DName := 'AUJinUpperLidRaiser';
+if ProtoInstance910.Field('translation') <> nil then (ProtoInstance910.Field('translation') as TSFVec3f).Value := Vector3(65, -17.6, 0);
+if ProtoInstance910.Field('description') <> nil then (ProtoInstance910.Field('description') as TSFString).Value := 'Jin Upper Lid Raiser';
+if ProtoInstance910.Field('menuItemString') <> nil then (ProtoInstance910.Field('menuItemString') as TMFString).Send(['JinUpperLidRaiser']);
 end;
 
 procedure InitCleanedYouClocksPart1216;
 begin
-if ProtoInstance912.Field('description') <> nil then (ProtoInstance912.Field('description') as TSFString).Value := 'Jin Upper Lid Raiser';
-if ProtoInstance912.Field('menuItemString') <> nil then (ProtoInstance912.Field('menuItemString') as TMFString).Send(['JinUpperLidRaiser']);
-ProtoInstance912Inst := ProtoInstance912.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance912Inst);
-ProtoInstance916 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance916.X3DName := 'AUJinUpperLipRaiser';
-if ProtoInstance916.Field('translation') <> nil then (ProtoInstance916.Field('translation') as TSFVec3f).Value := Vector3(65, -20.6, 0);
-if ProtoInstance916.Field('description') <> nil then (ProtoInstance916.Field('description') as TSFString).Value := 'Jin Upper Lip Raiser';
-if ProtoInstance916.Field('menuItemString') <> nil then (ProtoInstance916.Field('menuItemString') as TMFString).Send(['JinUpperLipRaiser']);
-ProtoInstance916Inst := ProtoInstance916.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance916Inst);
-ProtoInstance920 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance920.X3DName := 'AUJinWink';
-if ProtoInstance920.Field('translation') <> nil then (ProtoInstance920.Field('translation') as TSFVec3f).Value := Vector3(65, -23.6, 0);
-if ProtoInstance920.Field('description') <> nil then (ProtoInstance920.Field('description') as TSFString).Value := 'Jin Wink';
-if ProtoInstance920.Field('menuItemString') <> nil then (ProtoInstance920.Field('menuItemString') as TMFString).Send(['JinWink']);
-ProtoInstance920Inst := ProtoInstance920.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance920Inst);
-ProtoInstance924 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance924.X3DName := 'HappinessJoy';
-if ProtoInstance924.Field('translation') <> nil then (ProtoInstance924.Field('translation') as TSFVec3f).Value := Vector3(24, 63.4, 0);
-if ProtoInstance924.Field('description') <> nil then (ProtoInstance924.Field('description') as TSFString).Value := 'HappinessJoy';
-if ProtoInstance924.Field('menuItemString') <> nil then (ProtoInstance924.Field('menuItemString') as TMFString).Send(['HappinessJoy']);
-ProtoInstance924Inst := ProtoInstance924.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance924Inst);
-ProtoInstance928 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance928.X3DName := 'Sadness';
-if ProtoInstance928.Field('translation') <> nil then (ProtoInstance928.Field('translation') as TSFVec3f).Value := Vector3(24, 60.61667, 0);
-if ProtoInstance928.Field('description') <> nil then (ProtoInstance928.Field('description') as TSFString).Value := 'Sadness';
-if ProtoInstance928.Field('menuItemString') <> nil then (ProtoInstance928.Field('menuItemString') as TMFString).Send(['Sadness']);
-ProtoInstance928Inst := ProtoInstance928.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance928Inst);
-ProtoInstance932 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance932.X3DName := 'Surprise';
-if ProtoInstance932.Field('translation') <> nil then (ProtoInstance932.Field('translation') as TSFVec3f).Value := Vector3(24, 57.83333, 0);
-if ProtoInstance932.Field('description') <> nil then (ProtoInstance932.Field('description') as TSFString).Value := 'Surprise';
-if ProtoInstance932.Field('menuItemString') <> nil then (ProtoInstance932.Field('menuItemString') as TMFString).Send(['Surprise']);
-ProtoInstance932Inst := ProtoInstance932.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance932Inst);
-ProtoInstance936 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance910Inst := ProtoInstance910.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance910Inst);
+ProtoInstance914 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance914.X3DName := 'AUJinUpperLipRaiser';
+if ProtoInstance914.Field('translation') <> nil then (ProtoInstance914.Field('translation') as TSFVec3f).Value := Vector3(65, -20.6, 0);
+if ProtoInstance914.Field('description') <> nil then (ProtoInstance914.Field('description') as TSFString).Value := 'Jin Upper Lip Raiser';
+if ProtoInstance914.Field('menuItemString') <> nil then (ProtoInstance914.Field('menuItemString') as TMFString).Send(['JinUpperLipRaiser']);
+ProtoInstance914Inst := ProtoInstance914.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance914Inst);
+ProtoInstance918 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance918.X3DName := 'AUJinWink';
+if ProtoInstance918.Field('translation') <> nil then (ProtoInstance918.Field('translation') as TSFVec3f).Value := Vector3(65, -23.6, 0);
+if ProtoInstance918.Field('description') <> nil then (ProtoInstance918.Field('description') as TSFString).Value := 'Jin Wink';
+if ProtoInstance918.Field('menuItemString') <> nil then (ProtoInstance918.Field('menuItemString') as TMFString).Send(['JinWink']);
+ProtoInstance918Inst := ProtoInstance918.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance918Inst);
+ProtoInstance922 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance922.X3DName := 'HappinessJoy';
+if ProtoInstance922.Field('translation') <> nil then (ProtoInstance922.Field('translation') as TSFVec3f).Value := Vector3(24, 63.4, 0);
+if ProtoInstance922.Field('description') <> nil then (ProtoInstance922.Field('description') as TSFString).Value := 'HappinessJoy';
+if ProtoInstance922.Field('menuItemString') <> nil then (ProtoInstance922.Field('menuItemString') as TMFString).Send(['HappinessJoy']);
+ProtoInstance922Inst := ProtoInstance922.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance922Inst);
+ProtoInstance926 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance926.X3DName := 'Sadness';
+if ProtoInstance926.Field('translation') <> nil then (ProtoInstance926.Field('translation') as TSFVec3f).Value := Vector3(24, 60.61667, 0);
+if ProtoInstance926.Field('description') <> nil then (ProtoInstance926.Field('description') as TSFString).Value := 'Sadness';
+if ProtoInstance926.Field('menuItemString') <> nil then (ProtoInstance926.Field('menuItemString') as TMFString).Send(['Sadness']);
+ProtoInstance926Inst := ProtoInstance926.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance926Inst);
+ProtoInstance930 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance930.X3DName := 'Surprise';
+if ProtoInstance930.Field('translation') <> nil then (ProtoInstance930.Field('translation') as TSFVec3f).Value := Vector3(24, 57.83333, 0);
+if ProtoInstance930.Field('description') <> nil then (ProtoInstance930.Field('description') as TSFString).Value := 'Surprise';
+if ProtoInstance930.Field('menuItemString') <> nil then (ProtoInstance930.Field('menuItemString') as TMFString).Send(['Surprise']);
+ProtoInstance930Inst := ProtoInstance930.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance930Inst);
+ProtoInstance934 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance934.X3DName := 'Fear';
+if ProtoInstance934.Field('translation') <> nil then (ProtoInstance934.Field('translation') as TSFVec3f).Value := Vector3(24, 55.05, 0);
 end;
 
 procedure InitCleanedYouClocksPart1217;
 begin
-ProtoInstance936.X3DName := 'Fear';
-if ProtoInstance936.Field('translation') <> nil then (ProtoInstance936.Field('translation') as TSFVec3f).Value := Vector3(24, 55.05, 0);
-if ProtoInstance936.Field('description') <> nil then (ProtoInstance936.Field('description') as TSFString).Value := 'Fear';
-if ProtoInstance936.Field('menuItemString') <> nil then (ProtoInstance936.Field('menuItemString') as TMFString).Send(['Fear']);
-ProtoInstance936Inst := ProtoInstance936.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance936Inst);
-ProtoInstance940 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance940.X3DName := 'Anger';
-if ProtoInstance940.Field('translation') <> nil then (ProtoInstance940.Field('translation') as TSFVec3f).Value := Vector3(24, 52.26667, 0);
-if ProtoInstance940.Field('description') <> nil then (ProtoInstance940.Field('description') as TSFString).Value := 'Anger';
-if ProtoInstance940.Field('menuItemString') <> nil then (ProtoInstance940.Field('menuItemString') as TMFString).Send(['Anger']);
-ProtoInstance940Inst := ProtoInstance940.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance940Inst);
-ProtoInstance944 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance944.X3DName := 'Disgust';
-if ProtoInstance944.Field('translation') <> nil then (ProtoInstance944.Field('translation') as TSFVec3f).Value := Vector3(24, 49.48333, 0);
-if ProtoInstance944.Field('description') <> nil then (ProtoInstance944.Field('description') as TSFString).Value := 'Disgust';
-if ProtoInstance944.Field('menuItemString') <> nil then (ProtoInstance944.Field('menuItemString') as TMFString).Send(['Disgust']);
-ProtoInstance944Inst := ProtoInstance944.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance944Inst);
-ProtoInstance948 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance948.X3DName := 'Contempt';
-if ProtoInstance948.Field('translation') <> nil then (ProtoInstance948.Field('translation') as TSFVec3f).Value := Vector3(24, 46.7, 0);
-if ProtoInstance948.Field('description') <> nil then (ProtoInstance948.Field('description') as TSFString).Value := 'Contempt';
-if ProtoInstance948.Field('menuItemString') <> nil then (ProtoInstance948.Field('menuItemString') as TMFString).Send(['Contempt']);
-ProtoInstance948Inst := ProtoInstance948.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance948Inst);
-ProtoInstance952 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
-ProtoInstance952.X3DName := 'Reset';
-if ProtoInstance952.Field('translation') <> nil then (ProtoInstance952.Field('translation') as TSFVec3f).Value := Vector3(24, 41.13333, 0);
-if ProtoInstance952.Field('description') <> nil then (ProtoInstance952.Field('description') as TSFString).Value := 'Reset';
-if ProtoInstance952.Field('menuItemString') <> nil then (ProtoInstance952.Field('menuItemString') as TMFString).Send(['Reset']);
-ProtoInstance952Inst := ProtoInstance952.Instantiate;
-Layer801.FdChildren.Add(ProtoInstance952Inst);
-LayerSet60.FdLayers.Add(Layer801);
+if ProtoInstance934.Field('description') <> nil then (ProtoInstance934.Field('description') as TSFString).Value := 'Fear';
+if ProtoInstance934.Field('menuItemString') <> nil then (ProtoInstance934.Field('menuItemString') as TMFString).Send(['Fear']);
+ProtoInstance934Inst := ProtoInstance934.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance934Inst);
+ProtoInstance938 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance938.X3DName := 'Anger';
+if ProtoInstance938.Field('translation') <> nil then (ProtoInstance938.Field('translation') as TSFVec3f).Value := Vector3(24, 52.26667, 0);
+if ProtoInstance938.Field('description') <> nil then (ProtoInstance938.Field('description') as TSFString).Value := 'Anger';
+if ProtoInstance938.Field('menuItemString') <> nil then (ProtoInstance938.Field('menuItemString') as TMFString).Send(['Anger']);
+ProtoInstance938Inst := ProtoInstance938.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance938Inst);
+ProtoInstance942 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance942.X3DName := 'Disgust';
+if ProtoInstance942.Field('translation') <> nil then (ProtoInstance942.Field('translation') as TSFVec3f).Value := Vector3(24, 49.48333, 0);
+if ProtoInstance942.Field('description') <> nil then (ProtoInstance942.Field('description') as TSFString).Value := 'Disgust';
+if ProtoInstance942.Field('menuItemString') <> nil then (ProtoInstance942.Field('menuItemString') as TMFString).Send(['Disgust']);
+ProtoInstance942Inst := ProtoInstance942.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance942Inst);
+ProtoInstance946 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance946.X3DName := 'Contempt';
+if ProtoInstance946.Field('translation') <> nil then (ProtoInstance946.Field('translation') as TSFVec3f).Value := Vector3(24, 46.7, 0);
+if ProtoInstance946.Field('description') <> nil then (ProtoInstance946.Field('description') as TSFString).Value := 'Contempt';
+if ProtoInstance946.Field('menuItemString') <> nil then (ProtoInstance946.Field('menuItemString') as TMFString).Send(['Contempt']);
+ProtoInstance946Inst := ProtoInstance946.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance946Inst);
+ProtoInstance950 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
+ProtoInstance950.X3DName := 'Reset';
+if ProtoInstance950.Field('translation') <> nil then (ProtoInstance950.Field('translation') as TSFVec3f).Value := Vector3(24, 41.13333, 0);
+if ProtoInstance950.Field('description') <> nil then (ProtoInstance950.Field('description') as TSFString).Value := 'Reset';
+if ProtoInstance950.Field('menuItemString') <> nil then (ProtoInstance950.Field('menuItemString') as TMFString).Send(['Reset']);
+ProtoInstance950Inst := ProtoInstance950.Instantiate;
+Layer799.FdChildren.Add(ProtoInstance950Inst);
+LayerSet60.FdLayers.Add(Layer799);
 Group11.FdChildren.Add(LayerSet60);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Upper_teeth_MorphInterpolator_JinBlink.set_weight }
 Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), HAnimDisplacer777.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Left_upper_eyelid_MorphInterpolator_JinBlink.set_weight }
 Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), HAnimDisplacer406.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinBlink.value_changed TO Left_lower_eyelid_MorphInterpolator_JinBlink.set_weight }
+Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), HAnimDisplacer294.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1218;
 begin
-{ ROUTE AnimationAdapter_JinBlink.value_changed TO Left_lower_eyelid_MorphInterpolator_JinBlink.set_weight }
-Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), HAnimDisplacer294.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Right_lower_eyelid_MorphInterpolator_JinBlink.set_weight }
 Group11.AddRoute(ScalarInterpolator101.AnyEvent('value_changed', True), HAnimDisplacer617.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Right_upper_eyelid_MorphInterpolator_JinBlink.set_weight }
@@ -54456,12 +54454,12 @@ Group11.AddRoute(TimeSensor99.AnyEvent('fraction_changed', True), ScalarInterpol
 Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), HAnimDisplacer465.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Neck_MorphInterpolator_JinCheekPuffer.set_weight }
 Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), HAnimDisplacer492.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Occipital_scalp_MorphInterpolator_JinCheekPuffer.set_weight }
+Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), HAnimDisplacer506.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1219;
 begin
-{ ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Occipital_scalp_MorphInterpolator_JinCheekPuffer.set_weight }
-Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), HAnimDisplacer506.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Chin_MorphInterpolator_JinCheekPuffer.set_weight }
 Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), HAnimDisplacer183.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinCheekPuffer.set_weight }
@@ -54500,12 +54498,12 @@ Group11.AddRoute(ScalarInterpolator103.AnyEvent('value_changed', True), HAnimDis
 Group11.AddRoute(TimeSensor98.AnyEvent('fraction_changed', True), ScalarInterpolator103.EventSet_fraction);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Upper_teeth_MorphInterpolator_JinCheekRaiser.set_weight }
 Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), HAnimDisplacer778.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Left_dorsum_MorphInterpolator_JinCheekRaiser.set_weight }
+Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), HAnimDisplacer253.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1220;
 begin
-{ ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Left_dorsum_MorphInterpolator_JinCheekRaiser.set_weight }
-Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), HAnimDisplacer253.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Left_cheek_MorphInterpolator_JinCheekRaiser.set_weight }
 Group11.AddRoute(ScalarInterpolator104.AnyEvent('value_changed', True), HAnimDisplacer229.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Left_upper_eyelid_MorphInterpolator_JinCheekRaiser.set_weight }
@@ -54544,12 +54542,12 @@ Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), HAnimDis
 Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), HAnimDisplacer334.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Left_cheek_MorphInterpolator_JinChinRaiser.set_weight }
 Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), HAnimDisplacer230.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinChinRaiser.set_weight }
+Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), HAnimDisplacer428.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1221;
 begin
-{ ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinChinRaiser.set_weight }
-Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), HAnimDisplacer428.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinChinRaiser.set_weight }
 Group11.AddRoute(ScalarInterpolator105.AnyEvent('value_changed', True), HAnimDisplacer388.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Philtrum_MorphInterpolator_JinChinRaiser.set_weight }
@@ -54588,12 +54586,12 @@ Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), HAnimDis
 Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), HAnimDisplacer389.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Philtrum_MorphInterpolator_JinDimpler.set_weight }
 Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), HAnimDisplacer520.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinDimpler.value_changed TO Right_cheek_MorphInterpolator_JinDimpler.set_weight }
+Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), HAnimDisplacer552.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1222;
 begin
-{ ROUTE AnimationAdapter_JinDimpler.value_changed TO Right_cheek_MorphInterpolator_JinDimpler.set_weight }
-Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), HAnimDisplacer552.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinDimpler.set_weight }
 Group11.AddRoute(ScalarInterpolator106.AnyEvent('value_changed', True), HAnimDisplacer656.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinDimpler.set_weight }
@@ -54632,12 +54630,12 @@ Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), HAnimDis
 Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), HAnimDisplacer410.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinInnerBrowRaiser.set_weight }
 Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), HAnimDisplacer537.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Right_upper_eyelid_MorphInterpolator_JinInnerBrowRaiser.set_weight }
+Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), HAnimDisplacer732.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1223;
 begin
-{ ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Right_upper_eyelid_MorphInterpolator_JinInnerBrowRaiser.set_weight }
-Group11.AddRoute(ScalarInterpolator108.AnyEvent('value_changed', True), HAnimDisplacer732.FdWeight.EventIn);
 { ROUTE JinInnerBrowRaiser_Clock.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
 Group11.AddRoute(TimeSensor93.AnyEvent('fraction_changed', True), ScalarInterpolator108.EventSet_fraction);
 { ROUTE AnimationAdapter_JinJawDrop.value_changed TO Lower_teeth_MorphInterpolator_JinJawDrop.set_weight }
@@ -54676,12 +54674,12 @@ Group11.AddRoute(TimeSensor91.AnyEvent('fraction_changed', True), ScalarInterpol
 Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), HAnimDisplacer218.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Left_upper_eyelid_MorphInterpolator_JinLidTightener.set_weight }
 Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), HAnimDisplacer413.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLidTightener.value_changed TO Left_lower_eyelid_MorphInterpolator_JinLidTightener.set_weight }
+Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), HAnimDisplacer298.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1224;
 begin
-{ ROUTE AnimationAdapter_JinLidTightener.value_changed TO Left_lower_eyelid_MorphInterpolator_JinLidTightener.set_weight }
-Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), HAnimDisplacer298.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Left_pupil_MorphInterpolator_JinLidTightener.set_weight }
 Group11.AddRoute(ScalarInterpolator111.AnyEvent('value_changed', True), HAnimDisplacer367.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinLidTightener.set_weight }
@@ -54720,12 +54718,12 @@ Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), HAnimDis
 Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), HAnimDisplacer554.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLipCornerDepressor.set_weight }
 Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), HAnimDisplacer657.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinLipCornerDepressor.set_weight }
+Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), HAnimDisplacer712.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1225;
 begin
-{ ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinLipCornerDepressor.set_weight }
-Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), HAnimDisplacer712.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.set_weight }
 Group11.AddRoute(ScalarInterpolator112.AnyEvent('value_changed', True), HAnimDisplacer750.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.set_weight }
@@ -54764,12 +54762,12 @@ Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), HAnimDis
 Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), HAnimDisplacer167.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinLipFunneler.set_weight }
 Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), HAnimDisplacer338.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Left_cheek_MorphInterpolator_JinLipFunneler.set_weight }
+Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), HAnimDisplacer235.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1226;
 begin
-{ ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Left_cheek_MorphInterpolator_JinLipFunneler.set_weight }
-Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), HAnimDisplacer235.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinLipFunneler.set_weight }
 Group11.AddRoute(ScalarInterpolator114.AnyEvent('value_changed', True), HAnimDisplacer432.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinLipFunneler.set_weight }
@@ -54808,12 +54806,12 @@ Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), HAnimDis
 Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), HAnimDisplacer470.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Chin_MorphInterpolator_JinLipPuckerer.set_weight }
 Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), HAnimDisplacer191.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinLipPuckerer.set_weight }
+Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), HAnimDisplacer318.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1227;
 begin
-{ ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinLipPuckerer.set_weight }
-Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), HAnimDisplacer318.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinLipPuckerer.set_weight }
 Group11.AddRoute(ScalarInterpolator116.AnyEvent('value_changed', True), HAnimDisplacer169.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinLipPuckerer.set_weight }
@@ -54852,12 +54850,12 @@ Group11.AddRoute(ScalarInterpolator117.AnyEvent('value_changed', True), HAnimDis
 Group11.AddRoute(ScalarInterpolator117.AnyEvent('value_changed', True), HAnimDisplacer558.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipsPart.value_changed TO __4_MorphInterpolator_JinLipsPart.set_weight }
 Group11.AddRoute(ScalarInterpolator117.AnyEvent('value_changed', True), HAnimDisplacer160.FdWeight.EventIn);
+{ ROUTE JinLipsPart_Clock.fraction_changed TO AnimationAdapter_JinLipsPart.set_fraction }
+Group11.AddRoute(TimeSensor84.AnyEvent('fraction_changed', True), ScalarInterpolator117.EventSet_fraction);
 end;
 
 procedure InitCleanedYouClocksPart1228;
 begin
-{ ROUTE JinLipsPart_Clock.fraction_changed TO AnimationAdapter_JinLipsPart.set_fraction }
-Group11.AddRoute(TimeSensor84.AnyEvent('fraction_changed', True), ScalarInterpolator117.EventSet_fraction);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Lower_teeth_MorphInterpolator_JinLipStretcher.set_weight }
 Group11.AddRoute(ScalarInterpolator118.AnyEvent('value_changed', True), HAnimDisplacer144.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Neck_MorphInterpolator_JinLipStretcher.set_weight }
@@ -54896,12 +54894,12 @@ Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), HAnimDis
 Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), HAnimDisplacer341.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Left_cheek_MorphInterpolator_JinLipSuck.set_weight }
 Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), HAnimDisplacer239.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipSuck.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinLipSuck.set_weight }
+Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), HAnimDisplacer435.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1229;
 begin
-{ ROUTE AnimationAdapter_JinLipSuck.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinLipSuck.set_weight }
-Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), HAnimDisplacer435.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinLipSuck.set_weight }
 Group11.AddRoute(ScalarInterpolator119.AnyEvent('value_changed', True), HAnimDisplacer393.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Philtrum_MorphInterpolator_JinLipSuck.set_weight }
@@ -54940,12 +54938,12 @@ Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), HAnimDis
 Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), HAnimDisplacer525.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Right_cheek_MorphInterpolator_JinLipTightener.set_weight }
 Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), HAnimDisplacer561.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipTightener.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLipTightener.set_weight }
+Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), HAnimDisplacer663.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1230;
 begin
-{ ROUTE AnimationAdapter_JinLipTightener.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLipTightener.set_weight }
-Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), HAnimDisplacer663.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinLipTightener.set_weight }
 Group11.AddRoute(ScalarInterpolator120.AnyEvent('value_changed', True), HAnimDisplacer716.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinLipTightener.set_weight }
@@ -54984,12 +54982,12 @@ Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), HAnimDis
 Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), HAnimDisplacer174.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinMouthStretch.set_weight }
 Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), HAnimDisplacer343.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Left_cheek_MorphInterpolator_JinMouthStretch.set_weight }
+Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), HAnimDisplacer241.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1231;
 begin
-{ ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Left_cheek_MorphInterpolator_JinMouthStretch.set_weight }
-Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), HAnimDisplacer241.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinMouthStretch.set_weight }
 Group11.AddRoute(ScalarInterpolator122.AnyEvent('value_changed', True), HAnimDisplacer437.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinMouthStretch.set_weight }
@@ -55028,12 +55026,12 @@ Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), HAnimDis
 Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), HAnimDisplacer242.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinNoseWrinkler.set_weight }
 Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), HAnimDisplacer396.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Right_cheek_MorphInterpolator_JinNoseWrinkler.set_weight }
+Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), HAnimDisplacer563.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1232;
 begin
-{ ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Right_cheek_MorphInterpolator_JinNoseWrinkler.set_weight }
-Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), HAnimDisplacer563.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Right_dorsum_MorphInterpolator_JinNoseWrinkler.set_weight }
 Group11.AddRoute(ScalarInterpolator124.AnyEvent('value_changed', True), HAnimDisplacer575.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinNoseWrinkler.set_weight }
@@ -55072,12 +55070,12 @@ Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), HAnimDis
 Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), HAnimDisplacer596.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Left_upper_eyelid_MorphInterpolator_JinSquint.set_weight }
 Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), HAnimDisplacer416.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinSquint.value_changed TO Left_lower_eyelid_MorphInterpolator_JinSquint.set_weight }
+Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), HAnimDisplacer299.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1233;
 begin
-{ ROUTE AnimationAdapter_JinSquint.value_changed TO Left_lower_eyelid_MorphInterpolator_JinSquint.set_weight }
-Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), HAnimDisplacer299.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Right_lower_eyelid_MorphInterpolator_JinSquint.set_weight }
 Group11.AddRoute(ScalarInterpolator127.AnyEvent('value_changed', True), HAnimDisplacer622.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Right_temple_MorphInterpolator_JinSquint.set_weight }
@@ -55116,12 +55114,12 @@ Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), HAnimDis
 Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), HAnimDisplacer255.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinUpperLipRaiser.set_weight }
 Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), HAnimDisplacer345.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Left_cheek_MorphInterpolator_JinUpperLipRaiser.set_weight }
+Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), HAnimDisplacer243.FdWeight.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1234;
 begin
-{ ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Left_cheek_MorphInterpolator_JinUpperLipRaiser.set_weight }
-Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), HAnimDisplacer243.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinUpperLipRaiser.set_weight }
 Group11.AddRoute(ScalarInterpolator129.AnyEvent('value_changed', True), HAnimDisplacer438.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinUpperLipRaiser.set_weight }
@@ -55149,215 +55147,215 @@ Group11.AddRoute(ScalarInterpolator130.AnyEvent('value_changed', True), HAnimDis
 { ROUTE JinWink_Clock.fraction_changed TO AnimationAdapter_JinWink.set_fraction }
 Group11.AddRoute(TimeSensor71.AnyEvent('fraction_changed', True), ScalarInterpolator130.EventSet_fraction);
 { ROUTE AUJinBlink.startTime TO JinBlink_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance804.FieldOrEvent('startTime'), TimeSensor100.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance802.FieldOrEvent('startTime'), TimeSensor100.FdStartTime.EventIn);
 { ROUTE AUJinBlink.stopTime TO JinBlink_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance804.FieldOrEvent('stopTime'), TimeSensor100.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance802.FieldOrEvent('stopTime'), TimeSensor100.FdStopTime.EventIn);
 { ROUTE AUJinBlink.enabled TO JinBlink_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance804.FieldOrEvent('enabled'), TimeSensor100.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance802.FieldOrEvent('enabled'), TimeSensor100.FdEnabled.EventIn);
 { ROUTE AUJinBrowLowerer.startTime TO JinBrowLowerer_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance808.FieldOrEvent('startTime'), TimeSensor99.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance806.FieldOrEvent('startTime'), TimeSensor99.FdStartTime.EventIn);
 { ROUTE AUJinBrowLowerer.stopTime TO JinBrowLowerer_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance808.FieldOrEvent('stopTime'), TimeSensor99.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance806.FieldOrEvent('stopTime'), TimeSensor99.FdStopTime.EventIn);
 { ROUTE AUJinBrowLowerer.enabled TO JinBrowLowerer_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance808.FieldOrEvent('enabled'), TimeSensor99.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance806.FieldOrEvent('enabled'), TimeSensor99.FdEnabled.EventIn);
+{ ROUTE AUJinCheekPuffer.startTime TO JinCheekPuffer_Clock.set_startTime }
+Group11.AddRoute(ProtoInstance810.FieldOrEvent('startTime'), TimeSensor98.FdStartTime.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1235;
 begin
-{ ROUTE AUJinCheekPuffer.startTime TO JinCheekPuffer_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance812.FieldOrEvent('startTime'), TimeSensor98.FdStartTime.EventIn);
 { ROUTE AUJinCheekPuffer.stopTime TO JinCheekPuffer_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance812.FieldOrEvent('stopTime'), TimeSensor98.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance810.FieldOrEvent('stopTime'), TimeSensor98.FdStopTime.EventIn);
 { ROUTE AUJinCheekPuffer.enabled TO JinCheekPuffer_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance812.FieldOrEvent('enabled'), TimeSensor98.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance810.FieldOrEvent('enabled'), TimeSensor98.FdEnabled.EventIn);
 { ROUTE AUJinCheekRaiser.startTime TO JinCheekRaiser_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance816.FieldOrEvent('startTime'), TimeSensor97.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance814.FieldOrEvent('startTime'), TimeSensor97.FdStartTime.EventIn);
 { ROUTE AUJinCheekRaiser.stopTime TO JinCheekRaiser_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance816.FieldOrEvent('stopTime'), TimeSensor97.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance814.FieldOrEvent('stopTime'), TimeSensor97.FdStopTime.EventIn);
 { ROUTE AUJinCheekRaiser.enabled TO JinCheekRaiser_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance816.FieldOrEvent('enabled'), TimeSensor97.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance814.FieldOrEvent('enabled'), TimeSensor97.FdEnabled.EventIn);
 { ROUTE AUJinChinRaiser.startTime TO JinChinRaiser_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance820.FieldOrEvent('startTime'), TimeSensor96.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance818.FieldOrEvent('startTime'), TimeSensor96.FdStartTime.EventIn);
 { ROUTE AUJinChinRaiser.stopTime TO JinChinRaiser_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance820.FieldOrEvent('stopTime'), TimeSensor96.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance818.FieldOrEvent('stopTime'), TimeSensor96.FdStopTime.EventIn);
 { ROUTE AUJinChinRaiser.enabled TO JinChinRaiser_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance820.FieldOrEvent('enabled'), TimeSensor96.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance818.FieldOrEvent('enabled'), TimeSensor96.FdEnabled.EventIn);
 { ROUTE AUJinDimpler.startTime TO JinDimpler_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance824.FieldOrEvent('startTime'), TimeSensor95.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance822.FieldOrEvent('startTime'), TimeSensor95.FdStartTime.EventIn);
 { ROUTE AUJinDimpler.stopTime TO JinDimpler_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance824.FieldOrEvent('stopTime'), TimeSensor95.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance822.FieldOrEvent('stopTime'), TimeSensor95.FdStopTime.EventIn);
 { ROUTE AUJinDimpler.enabled TO JinDimpler_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance824.FieldOrEvent('enabled'), TimeSensor95.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance822.FieldOrEvent('enabled'), TimeSensor95.FdEnabled.EventIn);
 { ROUTE AUJinEyesClosed.startTime TO JinEyesClosed_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance828.FieldOrEvent('startTime'), TimeSensor94.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance826.FieldOrEvent('startTime'), TimeSensor94.FdStartTime.EventIn);
 { ROUTE AUJinEyesClosed.stopTime TO JinEyesClosed_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance828.FieldOrEvent('stopTime'), TimeSensor94.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance826.FieldOrEvent('stopTime'), TimeSensor94.FdStopTime.EventIn);
 { ROUTE AUJinEyesClosed.enabled TO JinEyesClosed_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance828.FieldOrEvent('enabled'), TimeSensor94.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance826.FieldOrEvent('enabled'), TimeSensor94.FdEnabled.EventIn);
 { ROUTE AUJinInnerBrowRaiser.startTime TO JinInnerBrowRaiser_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance832.FieldOrEvent('startTime'), TimeSensor93.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance830.FieldOrEvent('startTime'), TimeSensor93.FdStartTime.EventIn);
 { ROUTE AUJinInnerBrowRaiser.stopTime TO JinInnerBrowRaiser_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance832.FieldOrEvent('stopTime'), TimeSensor93.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance830.FieldOrEvent('stopTime'), TimeSensor93.FdStopTime.EventIn);
 { ROUTE AUJinInnerBrowRaiser.enabled TO JinInnerBrowRaiser_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance832.FieldOrEvent('enabled'), TimeSensor93.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance830.FieldOrEvent('enabled'), TimeSensor93.FdEnabled.EventIn);
 { ROUTE AUJinJawDrop.startTime TO JinJawDrop_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance836.FieldOrEvent('startTime'), TimeSensor92.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance834.FieldOrEvent('startTime'), TimeSensor92.FdStartTime.EventIn);
 { ROUTE AUJinJawDrop.stopTime TO JinJawDrop_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance836.FieldOrEvent('stopTime'), TimeSensor92.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance834.FieldOrEvent('stopTime'), TimeSensor92.FdStopTime.EventIn);
+{ ROUTE AUJinJawDrop.enabled TO JinJawDrop_Clock.set_enabled }
+Group11.AddRoute(ProtoInstance834.FieldOrEvent('enabled'), TimeSensor92.FdEnabled.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1236;
 begin
-{ ROUTE AUJinJawDrop.enabled TO JinJawDrop_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance836.FieldOrEvent('enabled'), TimeSensor92.FdEnabled.EventIn);
 { ROUTE AUJinLidDroop.startTime TO JinLidDroop_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance840.FieldOrEvent('startTime'), TimeSensor91.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance838.FieldOrEvent('startTime'), TimeSensor91.FdStartTime.EventIn);
 { ROUTE AUJinLidDroop.stopTime TO JinLidDroop_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance840.FieldOrEvent('stopTime'), TimeSensor91.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance838.FieldOrEvent('stopTime'), TimeSensor91.FdStopTime.EventIn);
 { ROUTE AUJinLidDroop.enabled TO JinLidDroop_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance840.FieldOrEvent('enabled'), TimeSensor91.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance838.FieldOrEvent('enabled'), TimeSensor91.FdEnabled.EventIn);
 { ROUTE AUJinLidTightener.startTime TO JinLidTightener_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance844.FieldOrEvent('startTime'), TimeSensor90.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance842.FieldOrEvent('startTime'), TimeSensor90.FdStartTime.EventIn);
 { ROUTE AUJinLidTightener.stopTime TO JinLidTightener_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance844.FieldOrEvent('stopTime'), TimeSensor90.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance842.FieldOrEvent('stopTime'), TimeSensor90.FdStopTime.EventIn);
 { ROUTE AUJinLidTightener.enabled TO JinLidTightener_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance844.FieldOrEvent('enabled'), TimeSensor90.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance842.FieldOrEvent('enabled'), TimeSensor90.FdEnabled.EventIn);
 { ROUTE AUJinLipCornerDepressor.startTime TO JinLipCornerDepressor_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance848.FieldOrEvent('startTime'), TimeSensor89.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance846.FieldOrEvent('startTime'), TimeSensor89.FdStartTime.EventIn);
 { ROUTE AUJinLipCornerDepressor.stopTime TO JinLipCornerDepressor_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance848.FieldOrEvent('stopTime'), TimeSensor89.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance846.FieldOrEvent('stopTime'), TimeSensor89.FdStopTime.EventIn);
 { ROUTE AUJinLipCornerDepressor.enabled TO JinLipCornerDepressor_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance848.FieldOrEvent('enabled'), TimeSensor89.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance846.FieldOrEvent('enabled'), TimeSensor89.FdEnabled.EventIn);
 { ROUTE AUJinLipCornerPuller.startTime TO JinLipCornerPuller_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance852.FieldOrEvent('startTime'), TimeSensor88.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance850.FieldOrEvent('startTime'), TimeSensor88.FdStartTime.EventIn);
 { ROUTE AUJinLipCornerPuller.stopTime TO JinLipCornerPuller_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance852.FieldOrEvent('stopTime'), TimeSensor88.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance850.FieldOrEvent('stopTime'), TimeSensor88.FdStopTime.EventIn);
 { ROUTE AUJinLipCornerPuller.enabled TO JinLipCornerPuller_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance852.FieldOrEvent('enabled'), TimeSensor88.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance850.FieldOrEvent('enabled'), TimeSensor88.FdEnabled.EventIn);
 { ROUTE AUJinLipFunneler.startTime TO JinLipFunneler_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance856.FieldOrEvent('startTime'), TimeSensor87.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance854.FieldOrEvent('startTime'), TimeSensor87.FdStartTime.EventIn);
 { ROUTE AUJinLipFunneler.stopTime TO JinLipFunneler_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance856.FieldOrEvent('stopTime'), TimeSensor87.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance854.FieldOrEvent('stopTime'), TimeSensor87.FdStopTime.EventIn);
 { ROUTE AUJinLipFunneler.enabled TO JinLipFunneler_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance856.FieldOrEvent('enabled'), TimeSensor87.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance854.FieldOrEvent('enabled'), TimeSensor87.FdEnabled.EventIn);
 { ROUTE AUJinLipPressor.startTime TO JinLipPressor_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance860.FieldOrEvent('startTime'), TimeSensor86.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance858.FieldOrEvent('startTime'), TimeSensor86.FdStartTime.EventIn);
 { ROUTE AUJinLipPressor.stopTime TO JinLipPressor_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance860.FieldOrEvent('stopTime'), TimeSensor86.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance858.FieldOrEvent('stopTime'), TimeSensor86.FdStopTime.EventIn);
 { ROUTE AUJinLipPressor.enabled TO JinLipPressor_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance860.FieldOrEvent('enabled'), TimeSensor86.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance858.FieldOrEvent('enabled'), TimeSensor86.FdEnabled.EventIn);
 { ROUTE AUJinLipPuckerer.startTime TO JinLipPuckerer_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance864.FieldOrEvent('startTime'), TimeSensor85.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance862.FieldOrEvent('startTime'), TimeSensor85.FdStartTime.EventIn);
+{ ROUTE AUJinLipPuckerer.stopTime TO JinLipPuckerer_Clock.set_stopTime }
+Group11.AddRoute(ProtoInstance862.FieldOrEvent('stopTime'), TimeSensor85.FdStopTime.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1237;
 begin
-{ ROUTE AUJinLipPuckerer.stopTime TO JinLipPuckerer_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance864.FieldOrEvent('stopTime'), TimeSensor85.FdStopTime.EventIn);
 { ROUTE AUJinLipPuckerer.enabled TO JinLipPuckerer_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance864.FieldOrEvent('enabled'), TimeSensor85.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance862.FieldOrEvent('enabled'), TimeSensor85.FdEnabled.EventIn);
 { ROUTE AUJinLipsPart.startTime TO JinLipsPart_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance868.FieldOrEvent('startTime'), TimeSensor84.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance866.FieldOrEvent('startTime'), TimeSensor84.FdStartTime.EventIn);
 { ROUTE AUJinLipsPart.stopTime TO JinLipsPart_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance868.FieldOrEvent('stopTime'), TimeSensor84.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance866.FieldOrEvent('stopTime'), TimeSensor84.FdStopTime.EventIn);
 { ROUTE AUJinLipsPart.enabled TO JinLipsPart_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance868.FieldOrEvent('enabled'), TimeSensor84.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance866.FieldOrEvent('enabled'), TimeSensor84.FdEnabled.EventIn);
 { ROUTE AUJinLipStretcher.startTime TO JinLipStretcher_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance872.FieldOrEvent('startTime'), TimeSensor83.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance870.FieldOrEvent('startTime'), TimeSensor83.FdStartTime.EventIn);
 { ROUTE AUJinLipStretcher.stopTime TO JinLipStretcher_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance872.FieldOrEvent('stopTime'), TimeSensor83.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance870.FieldOrEvent('stopTime'), TimeSensor83.FdStopTime.EventIn);
 { ROUTE AUJinLipStretcher.enabled TO JinLipStretcher_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance872.FieldOrEvent('enabled'), TimeSensor83.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance870.FieldOrEvent('enabled'), TimeSensor83.FdEnabled.EventIn);
 { ROUTE AUJinLipSuck.startTime TO JinLipSuck_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance876.FieldOrEvent('startTime'), TimeSensor82.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance874.FieldOrEvent('startTime'), TimeSensor82.FdStartTime.EventIn);
 { ROUTE AUJinLipSuck.stopTime TO JinLipSuck_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance876.FieldOrEvent('stopTime'), TimeSensor82.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance874.FieldOrEvent('stopTime'), TimeSensor82.FdStopTime.EventIn);
 { ROUTE AUJinLipSuck.enabled TO JinLipSuck_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance876.FieldOrEvent('enabled'), TimeSensor82.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance874.FieldOrEvent('enabled'), TimeSensor82.FdEnabled.EventIn);
 { ROUTE AUJinLipTightener.startTime TO JinLipTightener_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance880.FieldOrEvent('startTime'), TimeSensor81.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance878.FieldOrEvent('startTime'), TimeSensor81.FdStartTime.EventIn);
 { ROUTE AUJinLipTightener.stopTime TO JinLipTightener_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance880.FieldOrEvent('stopTime'), TimeSensor81.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance878.FieldOrEvent('stopTime'), TimeSensor81.FdStopTime.EventIn);
 { ROUTE AUJinLipTightener.enabled TO JinLipTightener_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance880.FieldOrEvent('enabled'), TimeSensor81.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance878.FieldOrEvent('enabled'), TimeSensor81.FdEnabled.EventIn);
 { ROUTE AUJinLowerLipDepressor.startTime TO JinLowerLipDepressor_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance884.FieldOrEvent('startTime'), TimeSensor80.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance882.FieldOrEvent('startTime'), TimeSensor80.FdStartTime.EventIn);
 { ROUTE AUJinLowerLipDepressor.stopTime TO JinLowerLipDepressor_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance884.FieldOrEvent('stopTime'), TimeSensor80.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance882.FieldOrEvent('stopTime'), TimeSensor80.FdStopTime.EventIn);
 { ROUTE AUJinLowerLipDepressor.enabled TO JinLowerLipDepressor_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance884.FieldOrEvent('enabled'), TimeSensor80.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance882.FieldOrEvent('enabled'), TimeSensor80.FdEnabled.EventIn);
 { ROUTE AUJinMouthStretch.startTime TO JinMouthStretch_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance888.FieldOrEvent('startTime'), TimeSensor79.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance886.FieldOrEvent('startTime'), TimeSensor79.FdStartTime.EventIn);
 { ROUTE AUJinMouthStretch.stopTime TO JinMouthStretch_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance888.FieldOrEvent('stopTime'), TimeSensor79.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance886.FieldOrEvent('stopTime'), TimeSensor79.FdStopTime.EventIn);
 { ROUTE AUJinMouthStretch.enabled TO JinMouthStretch_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance888.FieldOrEvent('enabled'), TimeSensor79.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance886.FieldOrEvent('enabled'), TimeSensor79.FdEnabled.EventIn);
+{ ROUTE AUJinNasolabialDeepener.startTime TO JinNasolabialDeepener_Clock.set_startTime }
+Group11.AddRoute(ProtoInstance890.FieldOrEvent('startTime'), TimeSensor78.FdStartTime.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1238;
 begin
-{ ROUTE AUJinNasolabialDeepener.startTime TO JinNasolabialDeepener_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance892.FieldOrEvent('startTime'), TimeSensor78.FdStartTime.EventIn);
 { ROUTE AUJinNasolabialDeepener.stopTime TO JinNasolabialDeepener_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance892.FieldOrEvent('stopTime'), TimeSensor78.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance890.FieldOrEvent('stopTime'), TimeSensor78.FdStopTime.EventIn);
 { ROUTE AUJinNasolabialDeepener.enabled TO JinNasolabialDeepener_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance892.FieldOrEvent('enabled'), TimeSensor78.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance890.FieldOrEvent('enabled'), TimeSensor78.FdEnabled.EventIn);
 { ROUTE AUJinNoseWrinkler.startTime TO JinNoseWrinkler_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance896.FieldOrEvent('startTime'), TimeSensor77.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance894.FieldOrEvent('startTime'), TimeSensor77.FdStartTime.EventIn);
 { ROUTE AUJinNoseWrinkler.stopTime TO JinNoseWrinkler_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance896.FieldOrEvent('stopTime'), TimeSensor77.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance894.FieldOrEvent('stopTime'), TimeSensor77.FdStopTime.EventIn);
 { ROUTE AUJinNoseWrinkler.enabled TO JinNoseWrinkler_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance896.FieldOrEvent('enabled'), TimeSensor77.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance894.FieldOrEvent('enabled'), TimeSensor77.FdEnabled.EventIn);
 { ROUTE AUJinOuterBrowRaiser.startTime TO JinOuterBrowRaiser_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance900.FieldOrEvent('startTime'), TimeSensor76.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance898.FieldOrEvent('startTime'), TimeSensor76.FdStartTime.EventIn);
 { ROUTE AUJinOuterBrowRaiser.stopTime TO JinOuterBrowRaiser_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance900.FieldOrEvent('stopTime'), TimeSensor76.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance898.FieldOrEvent('stopTime'), TimeSensor76.FdStopTime.EventIn);
 { ROUTE AUJinOuterBrowRaiser.enabled TO JinOuterBrowRaiser_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance900.FieldOrEvent('enabled'), TimeSensor76.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance898.FieldOrEvent('enabled'), TimeSensor76.FdEnabled.EventIn);
 { ROUTE AUJinSlit.startTime TO JinSlit_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance904.FieldOrEvent('startTime'), TimeSensor75.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance902.FieldOrEvent('startTime'), TimeSensor75.FdStartTime.EventIn);
 { ROUTE AUJinSlit.stopTime TO JinSlit_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance904.FieldOrEvent('stopTime'), TimeSensor75.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance902.FieldOrEvent('stopTime'), TimeSensor75.FdStopTime.EventIn);
 { ROUTE AUJinSlit.enabled TO JinSlit_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance904.FieldOrEvent('enabled'), TimeSensor75.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance902.FieldOrEvent('enabled'), TimeSensor75.FdEnabled.EventIn);
 { ROUTE AUJinSquint.startTime TO JinSquint_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance908.FieldOrEvent('startTime'), TimeSensor74.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance906.FieldOrEvent('startTime'), TimeSensor74.FdStartTime.EventIn);
 { ROUTE AUJinSquint.stopTime TO JinSquint_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance908.FieldOrEvent('stopTime'), TimeSensor74.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance906.FieldOrEvent('stopTime'), TimeSensor74.FdStopTime.EventIn);
 { ROUTE AUJinSquint.enabled TO JinSquint_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance908.FieldOrEvent('enabled'), TimeSensor74.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance906.FieldOrEvent('enabled'), TimeSensor74.FdEnabled.EventIn);
 { ROUTE AUJinUpperLidRaiser.startTime TO JinUpperLidRaiser_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance912.FieldOrEvent('startTime'), TimeSensor73.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance910.FieldOrEvent('startTime'), TimeSensor73.FdStartTime.EventIn);
 { ROUTE AUJinUpperLidRaiser.stopTime TO JinUpperLidRaiser_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance912.FieldOrEvent('stopTime'), TimeSensor73.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance910.FieldOrEvent('stopTime'), TimeSensor73.FdStopTime.EventIn);
 { ROUTE AUJinUpperLidRaiser.enabled TO JinUpperLidRaiser_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance912.FieldOrEvent('enabled'), TimeSensor73.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance910.FieldOrEvent('enabled'), TimeSensor73.FdEnabled.EventIn);
 { ROUTE AUJinUpperLipRaiser.startTime TO JinUpperLipRaiser_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance916.FieldOrEvent('startTime'), TimeSensor72.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance914.FieldOrEvent('startTime'), TimeSensor72.FdStartTime.EventIn);
 { ROUTE AUJinUpperLipRaiser.stopTime TO JinUpperLipRaiser_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance916.FieldOrEvent('stopTime'), TimeSensor72.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance914.FieldOrEvent('stopTime'), TimeSensor72.FdStopTime.EventIn);
+{ ROUTE AUJinUpperLipRaiser.enabled TO JinUpperLipRaiser_Clock.set_enabled }
+Group11.AddRoute(ProtoInstance914.FieldOrEvent('enabled'), TimeSensor72.FdEnabled.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1239;
 begin
-{ ROUTE AUJinUpperLipRaiser.enabled TO JinUpperLipRaiser_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance916.FieldOrEvent('enabled'), TimeSensor72.FdEnabled.EventIn);
 { ROUTE AUJinWink.startTime TO JinWink_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance920.FieldOrEvent('startTime'), TimeSensor71.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance918.FieldOrEvent('startTime'), TimeSensor71.FdStartTime.EventIn);
 { ROUTE AUJinWink.stopTime TO JinWink_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance920.FieldOrEvent('stopTime'), TimeSensor71.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance918.FieldOrEvent('stopTime'), TimeSensor71.FdStopTime.EventIn);
 { ROUTE AUJinWink.enabled TO JinWink_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance920.FieldOrEvent('enabled'), TimeSensor71.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance918.FieldOrEvent('enabled'), TimeSensor71.FdEnabled.EventIn);
 { ROUTE HappinessJoy_Clock.fraction_changed TO AnimationAdapter_JinCheekRaiser.set_fraction }
 Group11.AddRoute(TimeSensor70.AnyEvent('fraction_changed', True), ScalarInterpolator104.EventSet_fraction);
 { ROUTE HappinessJoy_Clock.fraction_changed TO AnimationAdapter_JinLipCornerPuller.set_fraction }
 Group11.AddRoute(TimeSensor70.AnyEvent('fraction_changed', True), ScalarInterpolator113.EventSet_fraction);
 { ROUTE HappinessJoy.startTime TO HappinessJoy_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance924.FieldOrEvent('startTime'), TimeSensor70.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance922.FieldOrEvent('startTime'), TimeSensor70.FdStartTime.EventIn);
 { ROUTE HappinessJoy.stopTime TO HappinessJoy_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance924.FieldOrEvent('stopTime'), TimeSensor70.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance922.FieldOrEvent('stopTime'), TimeSensor70.FdStopTime.EventIn);
 { ROUTE HappinessJoy.enabled TO HappinessJoy_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance924.FieldOrEvent('enabled'), TimeSensor70.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance922.FieldOrEvent('enabled'), TimeSensor70.FdEnabled.EventIn);
 { ROUTE Sadness_Clock.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
 Group11.AddRoute(TimeSensor69.AnyEvent('fraction_changed', True), ScalarInterpolator108.EventSet_fraction);
 { ROUTE Sadness_Clock.fraction_changed TO AnimationAdapter_JinBrowLowerer.set_fraction }
@@ -55365,11 +55363,11 @@ Group11.AddRoute(TimeSensor69.AnyEvent('fraction_changed', True), ScalarInterpol
 { ROUTE Sadness_Clock.fraction_changed TO AnimationAdapter_JinLipCornerDepressor.set_fraction }
 Group11.AddRoute(TimeSensor69.AnyEvent('fraction_changed', True), ScalarInterpolator112.EventSet_fraction);
 { ROUTE Sadness.startTime TO Sadness_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance928.FieldOrEvent('startTime'), TimeSensor69.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance926.FieldOrEvent('startTime'), TimeSensor69.FdStartTime.EventIn);
 { ROUTE Sadness.stopTime TO Sadness_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance928.FieldOrEvent('stopTime'), TimeSensor69.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance926.FieldOrEvent('stopTime'), TimeSensor69.FdStopTime.EventIn);
 { ROUTE Sadness.enabled TO Sadness_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance928.FieldOrEvent('enabled'), TimeSensor69.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance926.FieldOrEvent('enabled'), TimeSensor69.FdEnabled.EventIn);
 { ROUTE Surprise_Clock.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
 Group11.AddRoute(TimeSensor68.AnyEvent('fraction_changed', True), ScalarInterpolator108.EventSet_fraction);
 { ROUTE Surprise_Clock.fraction_changed TO AnimationAdapter_JinOuterBrowRaiser.set_fraction }
@@ -55379,15 +55377,15 @@ Group11.AddRoute(TimeSensor68.AnyEvent('fraction_changed', True), ScalarInterpol
 { ROUTE Surprise_Clock.fraction_changed TO AnimationAdapter_JinJawDrop.set_fraction }
 Group11.AddRoute(TimeSensor68.AnyEvent('fraction_changed', True), ScalarInterpolator109.EventSet_fraction);
 { ROUTE Surprise.startTime TO Surprise_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance932.FieldOrEvent('startTime'), TimeSensor68.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance930.FieldOrEvent('startTime'), TimeSensor68.FdStartTime.EventIn);
+{ ROUTE Surprise.stopTime TO Surprise_Clock.set_stopTime }
+Group11.AddRoute(ProtoInstance930.FieldOrEvent('stopTime'), TimeSensor68.FdStopTime.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1240;
 begin
-{ ROUTE Surprise.stopTime TO Surprise_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance932.FieldOrEvent('stopTime'), TimeSensor68.FdStopTime.EventIn);
 { ROUTE Surprise.enabled TO Surprise_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance932.FieldOrEvent('enabled'), TimeSensor68.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance930.FieldOrEvent('enabled'), TimeSensor68.FdEnabled.EventIn);
 { ROUTE Fear_Clock.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
 Group11.AddRoute(TimeSensor67.AnyEvent('fraction_changed', True), ScalarInterpolator108.EventSet_fraction);
 { ROUTE Fear_Clock.fraction_changed TO AnimationAdapter_JinOuterBrowRaiser.set_fraction }
@@ -55403,11 +55401,11 @@ Group11.AddRoute(TimeSensor67.AnyEvent('fraction_changed', True), ScalarInterpol
 { ROUTE Fear_Clock.fraction_changed TO AnimationAdapter_JinJawDrop.set_fraction }
 Group11.AddRoute(TimeSensor67.AnyEvent('fraction_changed', True), ScalarInterpolator109.EventSet_fraction);
 { ROUTE Fear.startTime TO Fear_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance936.FieldOrEvent('startTime'), TimeSensor67.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance934.FieldOrEvent('startTime'), TimeSensor67.FdStartTime.EventIn);
 { ROUTE Fear.stopTime TO Fear_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance936.FieldOrEvent('stopTime'), TimeSensor67.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance934.FieldOrEvent('stopTime'), TimeSensor67.FdStopTime.EventIn);
 { ROUTE Fear.enabled TO Fear_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance936.FieldOrEvent('enabled'), TimeSensor67.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance934.FieldOrEvent('enabled'), TimeSensor67.FdEnabled.EventIn);
 { ROUTE Anger_Clock.fraction_changed TO AnimationAdapter_JinBrowLowerer.set_fraction }
 Group11.AddRoute(TimeSensor66.AnyEvent('fraction_changed', True), ScalarInterpolator102.EventSet_fraction);
 { ROUTE Anger_Clock.fraction_changed TO AnimationAdapter_JinUpperLidRaiser.set_fraction }
@@ -55417,43 +55415,43 @@ Group11.AddRoute(TimeSensor66.AnyEvent('fraction_changed', True), ScalarInterpol
 { ROUTE Anger_Clock.fraction_changed TO AnimationAdapter_JinLipTightener.set_fraction }
 Group11.AddRoute(TimeSensor66.AnyEvent('fraction_changed', True), ScalarInterpolator120.EventSet_fraction);
 { ROUTE Anger.startTime TO Anger_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance940.FieldOrEvent('startTime'), TimeSensor66.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance938.FieldOrEvent('startTime'), TimeSensor66.FdStartTime.EventIn);
 { ROUTE Anger.stopTime TO Anger_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance940.FieldOrEvent('stopTime'), TimeSensor66.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance938.FieldOrEvent('stopTime'), TimeSensor66.FdStopTime.EventIn);
 { ROUTE Anger.enabled TO Anger_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance940.FieldOrEvent('enabled'), TimeSensor66.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance938.FieldOrEvent('enabled'), TimeSensor66.FdEnabled.EventIn);
 { ROUTE Disgust_Clock.fraction_changed TO AnimationAdapter_JinNoseWrinkler.set_fraction }
 Group11.AddRoute(TimeSensor65.AnyEvent('fraction_changed', True), ScalarInterpolator124.EventSet_fraction);
+{ ROUTE Disgust_Clock.fraction_changed TO AnimationAdapter_JinLipCornerDepressor.set_fraction }
+Group11.AddRoute(TimeSensor65.AnyEvent('fraction_changed', True), ScalarInterpolator112.EventSet_fraction);
 end;
 
 procedure InitCleanedYouClocksPart1241;
 begin
-{ ROUTE Disgust_Clock.fraction_changed TO AnimationAdapter_JinLipCornerDepressor.set_fraction }
-Group11.AddRoute(TimeSensor65.AnyEvent('fraction_changed', True), ScalarInterpolator112.EventSet_fraction);
 { ROUTE Disgust_Clock.fraction_changed TO AnimationAdapter_JinLowerLipDepressor.set_fraction }
 Group11.AddRoute(TimeSensor65.AnyEvent('fraction_changed', True), ScalarInterpolator121.EventSet_fraction);
 { ROUTE Disgust.startTime TO Disgust_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance944.FieldOrEvent('startTime'), TimeSensor65.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance942.FieldOrEvent('startTime'), TimeSensor65.FdStartTime.EventIn);
 { ROUTE Disgust.stopTime TO Disgust_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance944.FieldOrEvent('stopTime'), TimeSensor65.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance942.FieldOrEvent('stopTime'), TimeSensor65.FdStopTime.EventIn);
 { ROUTE Disgust.enabled TO Disgust_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance944.FieldOrEvent('enabled'), TimeSensor65.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance942.FieldOrEvent('enabled'), TimeSensor65.FdEnabled.EventIn);
 { ROUTE Contempt_Clock.fraction_changed TO AnimationAdapter_JinLipCornerPuller.set_fraction }
 Group11.AddRoute(TimeSensor64.AnyEvent('fraction_changed', True), ScalarInterpolator113.EventSet_fraction);
 { ROUTE Contempt_Clock.fraction_changed TO AnimationAdapter_JinDimpler.set_fraction }
 Group11.AddRoute(TimeSensor64.AnyEvent('fraction_changed', True), ScalarInterpolator106.EventSet_fraction);
 { ROUTE Contempt.startTime TO Contempt_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance948.FieldOrEvent('startTime'), TimeSensor64.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance946.FieldOrEvent('startTime'), TimeSensor64.FdStartTime.EventIn);
 { ROUTE Contempt.stopTime TO Contempt_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance948.FieldOrEvent('stopTime'), TimeSensor64.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance946.FieldOrEvent('stopTime'), TimeSensor64.FdStopTime.EventIn);
 { ROUTE Contempt.enabled TO Contempt_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance948.FieldOrEvent('enabled'), TimeSensor64.FdEnabled.EventIn);
+Group11.AddRoute(ProtoInstance946.FieldOrEvent('enabled'), TimeSensor64.FdEnabled.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinCheekRaiser.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator104.EventSet_fraction);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipCornerPuller.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator113.EventSet_fraction);
 { ROUTE Reset.enabled TO HappinessJoy.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance924.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance922.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO HappinessJoy_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor70.FdStopTime.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
@@ -55463,21 +55461,21 @@ Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpol
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipCornerDepressor.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator112.EventSet_fraction);
 { ROUTE Reset.enabled TO Sadness.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance928.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance926.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO Sadness_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor69.FdStopTime.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinOuterBrowRaiser.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator125.EventSet_fraction);
+{ ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinUpperLidRaiser.set_fraction }
+Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator128.EventSet_fraction);
 end;
 
 procedure InitCleanedYouClocksPart1242;
 begin
-{ ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinUpperLidRaiser.set_fraction }
-Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator128.EventSet_fraction);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinJawDrop.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator109.EventSet_fraction);
 { ROUTE Reset.enabled TO Surprise.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance932.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance930.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO Surprise_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor68.FdStopTime.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLidTightener.set_fraction }
@@ -55485,13 +55483,13 @@ Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpol
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipStretcher.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator118.EventSet_fraction);
 { ROUTE Reset.enabled TO Fear.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance936.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance934.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO Fear_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor67.FdStopTime.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipTightener.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator120.EventSet_fraction);
 { ROUTE Reset.enabled TO Anger.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance940.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance938.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO Anger_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor66.FdStopTime.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinNoseWrinkler.set_fraction }
@@ -55499,189 +55497,189 @@ Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpol
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLowerLipDepressor.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator121.EventSet_fraction);
 { ROUTE Reset.enabled TO Disgust.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance944.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance942.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO Disgust_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor65.FdStopTime.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinDimpler.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator106.EventSet_fraction);
 { ROUTE Reset.enabled TO Contempt.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance948.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance946.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO Contempt_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor64.FdStopTime.EventIn);
 { ROUTE Reset.startTime TO Reset_Clock.set_startTime }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('startTime'), TimeSensor63.FdStartTime.EventIn);
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('startTime'), TimeSensor63.FdStartTime.EventIn);
 { ROUTE Reset.stopTime TO Reset_Clock.set_stopTime }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('stopTime'), TimeSensor63.FdStopTime.EventIn);
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('stopTime'), TimeSensor63.FdStopTime.EventIn);
+{ ROUTE Reset.enabled TO Reset_Clock.set_enabled }
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), TimeSensor63.FdEnabled.EventIn);
 end;
 
 procedure InitCleanedYouClocksPart1243;
 begin
-{ ROUTE Reset.enabled TO Reset_Clock.set_enabled }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), TimeSensor63.FdEnabled.EventIn);
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinBlink.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator101.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinBlink_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor100.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinBlink.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance804.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance802.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinBrowLowerer_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor99.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinBrowLowerer.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance808.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance806.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinCheekPuffer.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator103.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinCheekPuffer_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor98.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinCheekPuffer.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance812.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance810.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinCheekRaiser_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor97.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinCheekRaiser.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance816.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance814.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinChinRaiser.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator105.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinChinRaiser_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor96.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinChinRaiser.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance820.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance818.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinDimpler_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor95.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinDimpler.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance824.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance822.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinEyesClosed.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator107.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinEyesClosed_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor94.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinEyesClosed.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance828.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance826.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinInnerBrowRaiser_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor93.FdStopTime.EventIn);
+{ ROUTE Reset.enabled TO AUJinInnerBrowRaiser.untoggle }
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance830.FieldOrEvent('untoggle'));
 end;
 
 procedure InitCleanedYouClocksPart1244;
 begin
-{ ROUTE Reset.enabled TO AUJinInnerBrowRaiser.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance832.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinJawDrop_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor92.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinJawDrop.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance836.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance834.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLidDroop.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator110.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinLidDroop_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor91.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLidDroop.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance840.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance838.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinLidTightener_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor90.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLidTightener.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance844.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance842.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinLipCornerDepressor_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor89.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipCornerDepressor.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance848.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance846.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinLipCornerPuller_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor88.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipCornerPuller.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance852.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance850.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipFunneler.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator114.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinLipFunneler_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor87.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipFunneler.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance856.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance854.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipPressor.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator115.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinLipPressor_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor86.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipPressor.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance860.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance858.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipPuckerer.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator116.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinLipPuckerer_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor85.FdStopTime.EventIn);
+{ ROUTE Reset.enabled TO AUJinLipPuckerer.untoggle }
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance862.FieldOrEvent('untoggle'));
 end;
 
 procedure InitCleanedYouClocksPart1245;
 begin
-{ ROUTE Reset.enabled TO AUJinLipPuckerer.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance864.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipsPart.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator117.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinLipsPart_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor84.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipsPart.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance868.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance866.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinLipStretcher_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor83.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipStretcher.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance872.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance870.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinLipSuck.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator119.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinLipSuck_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor82.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipSuck.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance876.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance874.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinLipTightener_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor81.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLipTightener.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance880.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance878.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinLowerLipDepressor_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor80.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinLowerLipDepressor.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance884.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance882.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinMouthStretch.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator122.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinMouthStretch_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor79.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinMouthStretch.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance888.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance886.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinNasolabialDeepener.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator123.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinNasolabialDeepener_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor78.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinNasolabialDeepener.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance892.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance890.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinNoseWrinkler_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor77.FdStopTime.EventIn);
+{ ROUTE Reset.enabled TO AUJinNoseWrinkler.untoggle }
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance894.FieldOrEvent('untoggle'));
 end;
 
 procedure InitCleanedYouClocksPart1246;
 begin
-{ ROUTE Reset.enabled TO AUJinNoseWrinkler.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance896.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinOuterBrowRaiser_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor76.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinOuterBrowRaiser.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance900.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance898.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinSlit.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator126.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinSlit_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor75.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinSlit.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance904.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance902.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinSquint.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator127.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinSquint_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor74.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinSquint.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance908.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance906.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.startTime_changed TO JinUpperLidRaiser_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor73.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinUpperLidRaiser.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance912.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance910.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinUpperLipRaiser.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator129.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinUpperLipRaiser_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor72.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinUpperLipRaiser.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance916.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance914.FieldOrEvent('untoggle'));
 { ROUTE Reset_Clock.fraction_changed TO AnimationAdapter_JinWink.set_fraction }
 Group11.AddRoute(TimeSensor63.AnyEvent('fraction_changed', True), ScalarInterpolator130.EventSet_fraction);
 { ROUTE Reset_Clock.startTime_changed TO JinWink_Clock.set_stopTime }
 Group11.AddRoute(TimeSensor63.AnyEvent('startTime_changed', True), TimeSensor71.FdStopTime.EventIn);
 { ROUTE Reset.enabled TO AUJinWink.untoggle }
-Group11.AddRoute(ProtoInstance952.FieldOrEvent('enabled'), ProtoInstance920.FieldOrEvent('untoggle'));
+Group11.AddRoute(ProtoInstance950.FieldOrEvent('enabled'), ProtoInstance918.FieldOrEvent('untoggle'));
 X3D0.AddChildren([Group11]);
 end;
 

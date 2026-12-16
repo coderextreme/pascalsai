@@ -202,7 +202,7 @@ X3D0.Meta['creator'] := 'Jin Hoon Lee and Min Joo Lee';
 X3D0.Meta['translator'] := 'Chul Hee Jung and Myeong Won Lee';
 X3D0.Meta['created'] := '31 March 2011';
 X3D0.Meta['translated'] := '1 November 2014';
-X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:53:56 GMT';
+X3D0.Meta['modified'] := 'Tue, 15 Dec 2026 14:22:18 GMT';
 X3D0.Meta['description'] := 'Articulated 3D game character designed with a general graphics tool, then converted into an X3D HAnim model.';
 X3D0.Meta['TODO'] := 'check connectivity of geometry between upper left arm and shoulder';
 X3D0.Meta['Image'] := '../Poses/images/HAnimPoseExampleKoreanCharacter08Da.png';
@@ -21866,28 +21866,6 @@ HAnimJoint191.FdChildren.Add(HAnimJoint201);
 HAnimJoint121.FdChildren.Add(HAnimJoint191);
 HAnimJoint31.FdChildren.Add(HAnimJoint121);
 HAnimHumanoid23.FdSkeleton.Add(HAnimJoint31);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint31);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint121);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint201);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint191);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint141);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint171);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint41);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint81);
-end;
-
-procedure InitKoreanCharacter08DaPart493;
-begin
-HAnimHumanoid23.FdJoints.Add(HAnimJoint51);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint91);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint71);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint111);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint151);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint181);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint131);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint161);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint61);
-HAnimHumanoid23.FdJoints.Add(HAnimJoint101);
 HAnimHumanoid23.FdSegments.Add(HAnimSegment192);
 HAnimHumanoid23.FdSegments.Add(HAnimSegment122);
 HAnimHumanoid23.FdSegments.Add(HAnimSegment32);
@@ -21896,6 +21874,10 @@ HAnimHumanoid23.FdSegments.Add(HAnimSegment52);
 HAnimHumanoid23.FdSegments.Add(HAnimSegment92);
 HAnimHumanoid23.FdSegments.Add(HAnimSegment152);
 HAnimHumanoid23.FdSegments.Add(HAnimSegment182);
+end;
+
+procedure InitKoreanCharacter08DaPart493;
+begin
 HAnimHumanoid23.FdSegments.Add(HAnimSegment142);
 HAnimHumanoid23.FdSegments.Add(HAnimSegment172);
 HAnimHumanoid23.FdSegments.Add(HAnimSegment62);

@@ -71,6 +71,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Frightlines: TScript59Script_MFStringArray;
     FEvent_rightlines: TX3DEvent;
     FBack_rightlines: TMFString;
@@ -147,6 +148,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fuplines: TScript62Script_MFStringArray;
     FEvent_uplines: TX3DEvent;
     FBack_uplines: TMFString;
@@ -223,6 +225,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fcenterlines: TScript65Script_MFStringArray;
     FEvent_centerlines: TX3DEvent;
     FBack_centerlines: TMFString;
@@ -356,6 +359,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Frightlines := nil;
   FEvent_rightlines := nil;
   FBack_rightlines := TMFString.CreateUndefined(nil, False, 'rightlines');
@@ -366,6 +370,7 @@ end;
 class function TScript59Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript59Script;
 begin
   Result := TScript59Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('rightlines'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript59Script.Destroy;
@@ -380,6 +385,7 @@ end;
 
 procedure TScript59Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -850,6 +856,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fuplines := nil;
   FEvent_uplines := nil;
   FBack_uplines := TMFString.CreateUndefined(nil, False, 'uplines');
@@ -860,6 +867,7 @@ end;
 class function TScript62Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript62Script;
 begin
   Result := TScript62Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('uplines'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript62Script.Destroy;
@@ -874,6 +882,7 @@ end;
 
 procedure TScript62Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1344,6 +1353,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fcenterlines := nil;
   FEvent_centerlines := nil;
   FBack_centerlines := TMFString.CreateUndefined(nil, False, 'centerlines');
@@ -1354,6 +1364,7 @@ end;
 class function TScript65Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript65Script;
 begin
   Result := TScript65Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('centerlines'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript65Script.Destroy;
@@ -1368,6 +1379,7 @@ end;
 
 procedure TScript65Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

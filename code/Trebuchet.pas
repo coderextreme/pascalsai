@@ -46,6 +46,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fwhichchoice: Int32;
     FEvent_whichchoice: TX3DEvent;
     FBack_whichchoice: TSFInt32;
@@ -126,6 +127,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fwhichchoice: Int32;
     FEvent_whichchoice: TX3DEvent;
     FBack_whichchoice: TSFInt32;
@@ -205,6 +207,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fwhichchoice: Int32;
     FEvent_whichchoice: TX3DEvent;
     FBack_whichchoice: TSFInt32;
@@ -279,6 +282,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FMassCounterWeight: Single;
     FMassProjectileWeight: Single;
     Ftransparent: TVector3;
@@ -632,6 +636,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fwhichchoice := 0;
   FEvent_whichchoice := nil;
   FBack_whichchoice := TSFInt32.Create(nil, False, 'whichchoice', 0);
@@ -647,6 +652,7 @@ end;
 class function TScript331Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript331Script;
 begin
   Result := TScript331Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('whichchoice'), AScriptNode.AnyEvent('CounterWeight'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript331Script.Destroy;
@@ -662,6 +668,7 @@ end;
 
 procedure TScript331Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1175,6 +1182,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fwhichchoice := 0;
   FEvent_whichchoice := nil;
   FBack_whichchoice := TSFInt32.Create(nil, False, 'whichchoice', 0);
@@ -1190,6 +1198,7 @@ end;
 class function TScript335Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript335Script;
 begin
   Result := TScript335Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('whichchoice'), AScriptNode.AnyEvent('ProjectileWeight'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript335Script.Destroy;
@@ -1205,6 +1214,7 @@ end;
 
 procedure TScript335Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1702,6 +1712,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fwhichchoice := 0;
   FEvent_whichchoice := nil;
   FBack_whichchoice := TSFInt32.Create(nil, False, 'whichchoice', 0);
@@ -1712,6 +1723,7 @@ end;
 class function TScript339Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript339Script;
 begin
   Result := TScript339Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('whichchoice'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript339Script.Destroy;
@@ -1726,6 +1738,7 @@ end;
 
 procedure TScript339Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -2185,6 +2198,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FMassCounterWeight := 0.0;
   FMassProjectileWeight := 0.0;
   Ftransparent := Vector3(0, 0, 0);
@@ -2204,6 +2218,7 @@ end;
 class function TScript342Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript342Script;
 begin
   Result := TScript342Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('MassCounterWeight') as TSFFloat, AScriptNode.FieldOrEvent('MassProjectileWeight') as TSFFloat, AScriptNode.AnyEvent('transparent'), AScriptNode.AnyEvent('value_changed'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript342Script.Destroy;
@@ -2219,6 +2234,7 @@ end;
 
 procedure TScript342Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

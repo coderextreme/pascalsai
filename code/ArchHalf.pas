@@ -32,7 +32,7 @@ X3D0.Meta['title'] := 'ArchHalf.x3d';
 X3D0.Meta['description'] := 'Create a half arch with parameters clearSpanWidth=4; riseHeight=2; depth=3; topAbutmentHeight=0.5; pierWidth=0.5; pierHeight=1. Parameter clearSpanWidth measure refers to a full arc, consider clearSpanWidth/2 for the archHalf width. Modify them with Transform scale or by editing the IndexedFileSet node. See the reference file ArchModelingDiagrams.pdf and the ArchScript_more_readable.js script to find further information.';
 X3D0.Meta['creator'] := 'Michele Foti, Don Brutzman';
 X3D0.Meta['created'] := '15 December 2014';
-X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 17:53:27 GMT';
+X3D0.Meta['modified'] := 'Tue, 15 Dec 2026 14:15:23 GMT';
 X3D0.Meta['reference'] := 'ArchModelingDiagrams.pdf';
 X3D0.Meta['reference'] := 'https://en.wikipedia.org/wiki/Arch';
 X3D0.Meta['identifier'] := 'https://www.web3d.org/x3d/content/examples/X3dForAdvancedModeling/Buildings/ArchHalf.x3d';

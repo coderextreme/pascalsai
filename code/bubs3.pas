@@ -46,6 +46,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fscale: TVector3;
     FField_scale: TSFVec3f;
     FBack_scale: TSFVec3f;
@@ -133,6 +134,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fscale: TVector3;
     FField_scale: TSFVec3f;
     FBack_scale: TSFVec3f;
@@ -220,6 +222,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fscale: TVector3;
     FField_scale: TSFVec3f;
     FBack_scale: TSFVec3f;
@@ -307,6 +310,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fscale: TVector3;
     FField_scale: TSFVec3f;
     FBack_scale: TSFVec3f;
@@ -438,6 +442,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fscale := Vector3(0, 0, 0);
   FField_scale := nil;
   FBack_scale := TSFVec3f.Create(nil, False, 'scale', Vector3(0, 0, 0));
@@ -467,6 +472,7 @@ end;
 class function TScript15Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript15Script;
 begin
   Result := TScript15Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('scale') as TSFVec3f, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('velocity') as TSFVec3f, AScriptNode.FieldOrEvent('scalvel') as TSFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript15Script.Destroy;
@@ -484,6 +490,7 @@ end;
 
 procedure TScript15Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1032,6 +1039,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fscale := Vector3(0, 0, 0);
   FField_scale := nil;
   FBack_scale := TSFVec3f.Create(nil, False, 'scale', Vector3(0, 0, 0));
@@ -1061,6 +1069,7 @@ end;
 class function TScript27Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript27Script;
 begin
   Result := TScript27Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('scale') as TSFVec3f, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('velocity') as TSFVec3f, AScriptNode.FieldOrEvent('scalvel') as TSFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript27Script.Destroy;
@@ -1078,6 +1087,7 @@ end;
 
 procedure TScript27Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1626,6 +1636,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fscale := Vector3(0, 0, 0);
   FField_scale := nil;
   FBack_scale := TSFVec3f.Create(nil, False, 'scale', Vector3(0, 0, 0));
@@ -1655,6 +1666,7 @@ end;
 class function TScript39Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript39Script;
 begin
   Result := TScript39Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('scale') as TSFVec3f, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('velocity') as TSFVec3f, AScriptNode.FieldOrEvent('scalvel') as TSFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript39Script.Destroy;
@@ -1672,6 +1684,7 @@ end;
 
 procedure TScript39Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -2220,6 +2233,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fscale := Vector3(0, 0, 0);
   FField_scale := nil;
   FBack_scale := TSFVec3f.Create(nil, False, 'scale', Vector3(0, 0, 0));
@@ -2249,6 +2263,7 @@ end;
 class function TScript51Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript51Script;
 begin
   Result := TScript51Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('scale') as TSFVec3f, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('velocity') as TSFVec3f, AScriptNode.FieldOrEvent('scalvel') as TSFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript51Script.Destroy;
@@ -2266,6 +2281,7 @@ end;
 
 procedure TScript51Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

@@ -47,6 +47,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FfrontUrls: TScript61Script_MFStringArray;
     FbackUrls: TScript61Script_MFStringArray;
     FleftUrls: TScript61Script_MFStringArray;
@@ -151,6 +152,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fa: Single;
     FField_a: TSFFloat;
     FBack_a: TSFFloat;
@@ -305,6 +307,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FfrontUrls := nil;
   FbackUrls := nil;
   FleftUrls := nil;
@@ -424,6 +427,7 @@ end;
 class function TScript61Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript61Script;
 begin
   Result := TScript61Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('frontUrls') as TMFString, AScriptNode.FieldOrEvent('backUrls') as TMFString, AScriptNode.FieldOrEvent('leftUrls') as TMFString, AScriptNode.FieldOrEvent('rightUrls') as TMFString, AScriptNode.FieldOrEvent('topUrls') as TMFString, AScriptNode.FieldOrEvent('bottomUrls') as TMFString, AScriptNode.FieldOrEvent('front') as TMFString, AScriptNode.FieldOrEvent('back') as TMFString, AScriptNode.FieldOrEvent('left') as TMFString, AScriptNode.FieldOrEvent('right') as TMFString, AScriptNode.FieldOrEvent('top') as TMFString, AScriptNode.FieldOrEvent('bottom') as TMFString, AScriptNode.FieldOrEvent('old') as TSFInt32);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript61Script.Destroy;
@@ -444,6 +448,7 @@ end;
 
 procedure TScript61Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1036,6 +1041,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fa := 0.0;
   FField_a := nil;
   FBack_a := TSFFloat.Create(nil, False, 'a', 0.0);
@@ -1077,6 +1083,7 @@ end;
 class function TScript76Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript76Script;
 begin
   Result := TScript76Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('a') as TSFFloat, AScriptNode.FieldOrEvent('b') as TSFFloat, AScriptNode.FieldOrEvent('c') as TSFFloat, AScriptNode.FieldOrEvent('d') as TSFFloat, AScriptNode.FieldOrEvent('tdelta') as TSFFloat, AScriptNode.FieldOrEvent('pdelta') as TSFFloat);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript76Script.Destroy;
@@ -1096,6 +1103,7 @@ end;
 
 procedure TScript76Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

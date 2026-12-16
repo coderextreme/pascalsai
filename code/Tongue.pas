@@ -2445,8 +2445,6 @@ HAnimSegment29.FdChildren.Add(Transform32);
 HAnimJoint28.FdChildren.Add(HAnimSegment29);
 HAnimJoint23.FdChildren.Add(HAnimJoint28);
 HAnimHumanoid22.FdSkeleton.Add(HAnimJoint23);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint23);
-HAnimHumanoid22.FdJoints.Add(HAnimJoint28);
 Group18.FdChildren.Add(HAnimHumanoid22);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Tongue_MorphInterpolator_JinMouthStretch.set_weight }
 Group18.AddRoute(ScalarInterpolator21.AnyEvent('value_changed', True), HAnimDisplacer30.FdWeight.EventIn);

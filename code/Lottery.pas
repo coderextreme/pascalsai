@@ -71,6 +71,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FlotteryTickets: TScript19Script_MFStringArray;
     FField_lotteryTickets: TMFString;
     FBack_lotteryTickets: TMFString;
@@ -154,6 +155,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FlotteryTickets := nil;
   FField_lotteryTickets := nil;
   FBack_lotteryTickets := TMFString.CreateUndefined(nil, False, 'lotteryTickets');
@@ -173,6 +175,7 @@ end;
 class function TScript19Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript19Script;
 begin
   Result := TScript19Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('lotteryTickets') as TMFString);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript19Script.Destroy;
@@ -187,6 +190,7 @@ end;
 
 procedure TScript19Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_lotteryTickets <> nil then
   begin
     FField_lotteryTickets.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_lotteryTickets);

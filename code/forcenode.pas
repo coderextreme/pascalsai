@@ -71,6 +71,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ftranslation: TVector3;
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
@@ -154,6 +155,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fspine: TScript45Script_MFVec3Array;
     FField_spine: TMFVec3f;
     FBack_spine: TMFVec3f;
@@ -241,6 +243,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fcounter: Int32;
     FField_counter: TSFInt32;
     FBack_counter: TSFInt32;
@@ -374,6 +377,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ftranslation := Vector3(0, 0, 0);
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
@@ -396,6 +400,7 @@ end;
 class function TScript25Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript25Script;
 begin
   Result := TScript25Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('old') as TSFVec3f, AScriptNode.AnyEvent('keyValue'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript25Script.Destroy;
@@ -412,6 +417,7 @@ end;
 
 procedure TScript25Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -902,6 +908,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fspine := nil;
   FField_spine := nil;
   FBack_spine := TMFVec3f.CreateUndefined(nil, False, 'spine');
@@ -936,6 +943,7 @@ end;
 class function TScript45Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript45Script;
 begin
   Result := TScript45Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('spine') as TMFVec3f, AScriptNode.FieldOrEvent('endA') as TSFVec3f, AScriptNode.FieldOrEvent('endB') as TSFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript45Script.Destroy;
@@ -952,6 +960,7 @@ end;
 
 procedure TScript45Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_endA <> nil then
   begin
     FField_endA.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_endA);
@@ -1483,6 +1492,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fcounter := 0;
   FField_counter := nil;
   FBack_counter := TSFInt32.Create(nil, False, 'counter', 0);
@@ -1499,6 +1509,7 @@ end;
 class function TScript69Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript69Script;
 begin
   Result := TScript69Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('counter') as TSFInt32, AScriptNode.AnyEvent('node_changed'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript69Script.Destroy;
@@ -1514,6 +1525,7 @@ end;
 
 procedure TScript69Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -2048,7 +2060,7 @@ X3D0.ForceVersion.Major := 4;
 X3D0.ForceVersion.Minor := 1;
 X3D0.Meta['creator'] := 'John W Carlson';
 X3D0.Meta['created'] := 'December 13 2015';
-X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:46:39 GMT';
+X3D0.Meta['modified'] := 'Tue, 15 Dec 2026 14:16:06 GMT';
 X3D0.Meta['title'] := 'forcenode.x3d';
 X3D0.Meta['identifier'] := 'https://coderextreme.net/X3DJSONLD/src/main/data/force.x3d';
 Group7 := TGroupNode.Create;
@@ -2193,28 +2205,28 @@ PlaneSensor51.MaxPosition := Vector2(50, 50);
 Transform50.FdChildren.Add(PlaneSensor51);
 ProtoInstance52 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
 ProtoInstance52.X3DName := 'nodeA';
-if ProtoInstance52.Field('position') <> nil then (ProtoInstance52.Field('position') as TSFVec3f).Value := Vector3(0, 1.581666, 0);
+if ProtoInstance52.Field('position') <> nil then (ProtoInstance52.Field('position') as TSFVec3f).Value := Vector3(0, 1.056667, 0);
 ProtoInstance52Inst := ProtoInstance52.Instantiate;
 Transform50.FdChildren.Add(ProtoInstance52Inst);
 ProtoInstance54 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
 ProtoInstance54.X3DName := 'nodeB';
-if ProtoInstance54.Field('position') <> nil then (ProtoInstance54.Field('position') as TSFVec3f).Value := Vector3(0, 1.581666, 0);
+if ProtoInstance54.Field('position') <> nil then (ProtoInstance54.Field('position') as TSFVec3f).Value := Vector3(0, 1.056667, 0);
 ProtoInstance54Inst := ProtoInstance54.Instantiate;
 Transform50.FdChildren.Add(ProtoInstance54Inst);
 ProtoInstance56 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
 ProtoInstance56.X3DName := 'nodeC';
-if ProtoInstance56.Field('position') <> nil then (ProtoInstance56.Field('position') as TSFVec3f).Value := Vector3(0, 1.581666, 0);
+if ProtoInstance56.Field('position') <> nil then (ProtoInstance56.Field('position') as TSFVec3f).Value := Vector3(0, 1.056667, 0);
 ProtoInstance56Inst := ProtoInstance56.Instantiate;
 Transform50.FdChildren.Add(ProtoInstance56Inst);
 ProtoInstance58 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
 ProtoInstance58.X3DName := 'nodeD';
-if ProtoInstance58.Field('position') <> nil then (ProtoInstance58.Field('position') as TSFVec3f).Value := Vector3(0, 1.581666, 0);
+if ProtoInstance58.Field('position') <> nil then (ProtoInstance58.Field('position') as TSFVec3f).Value := Vector3(0, 1.056667, 0);
 ProtoInstance58Inst := ProtoInstance58.Instantiate;
 Transform50.FdChildren.Add(ProtoInstance58Inst);
 ProtoInstance60 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare35);
 ProtoInstance60.X3DName := 'linkA';
-if ProtoInstance60.Field('set_positionA') <> nil then (ProtoInstance60.Field('set_positionA') as TSFVec3f).Value := Vector3(0, 1.581666, 0);
-if ProtoInstance60.Field('set_positionB') <> nil then (ProtoInstance60.Field('set_positionB') as TSFVec3f).Value := Vector3(0, 1.581666, 0);
+if ProtoInstance60.Field('set_positionA') <> nil then (ProtoInstance60.Field('set_positionA') as TSFVec3f).Value := Vector3(0, 1.056667, 0);
+if ProtoInstance60.Field('set_positionB') <> nil then (ProtoInstance60.Field('set_positionB') as TSFVec3f).Value := Vector3(0, 1.056667, 0);
 ProtoInstance60Inst := ProtoInstance60.Instantiate;
 Transform50.FdChildren.Add(ProtoInstance60Inst);
 ProtoInstance63 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare35);
@@ -2223,14 +2235,14 @@ end;
 
 procedure InitforcenodePart4;
 begin
-if ProtoInstance63.Field('set_positionA') <> nil then (ProtoInstance63.Field('set_positionA') as TSFVec3f).Value := Vector3(0, 1.581666, 0);
-if ProtoInstance63.Field('set_positionB') <> nil then (ProtoInstance63.Field('set_positionB') as TSFVec3f).Value := Vector3(0, 1.581666, 0);
+if ProtoInstance63.Field('set_positionA') <> nil then (ProtoInstance63.Field('set_positionA') as TSFVec3f).Value := Vector3(0, 1.056667, 0);
+if ProtoInstance63.Field('set_positionB') <> nil then (ProtoInstance63.Field('set_positionB') as TSFVec3f).Value := Vector3(0, 1.056667, 0);
 ProtoInstance63Inst := ProtoInstance63.Instantiate;
 Transform50.FdChildren.Add(ProtoInstance63Inst);
 ProtoInstance66 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare35);
 ProtoInstance66.X3DName := 'linkC';
-if ProtoInstance66.Field('set_positionA') <> nil then (ProtoInstance66.Field('set_positionA') as TSFVec3f).Value := Vector3(0, 1.581666, 0);
-if ProtoInstance66.Field('set_positionB') <> nil then (ProtoInstance66.Field('set_positionB') as TSFVec3f).Value := Vector3(0, 1.581666, 0);
+if ProtoInstance66.Field('set_positionA') <> nil then (ProtoInstance66.Field('set_positionA') as TSFVec3f).Value := Vector3(0, 1.056667, 0);
+if ProtoInstance66.Field('set_positionB') <> nil then (ProtoInstance66.Field('set_positionB') as TSFVec3f).Value := Vector3(0, 1.056667, 0);
 ProtoInstance66Inst := ProtoInstance66.Instantiate;
 Transform50.FdChildren.Add(ProtoInstance66Inst);
 Group7.FdChildren.Add(Transform50);

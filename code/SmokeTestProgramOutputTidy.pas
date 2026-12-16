@@ -70,6 +70,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fenabled: Boolean;
     FField_enabled: TSFBool;
     FBack_enabled: TSFBool;
@@ -158,6 +159,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FcolorsOutput: TScript103Script_MFVec3Array;
     FEvent_colorsOutput: TX3DEvent;
     FBack_colorsOutput: TMFColor;
@@ -232,6 +234,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FMasterGain: Single;
     FTimers: TScript177Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -448,6 +451,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fenabled := False;
   FField_enabled := nil;
   FBack_enabled := TSFBool.Create(nil, False, 'enabled', False);
@@ -473,6 +477,7 @@ end;
 class function TScript49Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript49Script;
 begin
   Result := TScript49Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('enabled') as TSFBool, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.AnyEvent('newColor'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript49Script.Destroy;
@@ -489,6 +494,7 @@ end;
 
 procedure TScript49Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_enabled <> nil then
   begin
     FField_enabled.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_enabled);
@@ -1019,6 +1025,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FcolorsOutput := nil;
   FEvent_colorsOutput := nil;
   FBack_colorsOutput := TMFColor.CreateUndefined(nil, False, 'colorsOutput');
@@ -1029,6 +1036,7 @@ end;
 class function TScript103Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript103Script;
 begin
   Result := TScript103Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('colorsOutput'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript103Script.Destroy;
@@ -1043,6 +1051,7 @@ end;
 
 procedure TScript103Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1500,11 +1509,13 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
 end;
 
 class function TScript177Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript177Script;
 begin
   Result := TScript177Script.Create(AHandlerPrefix);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript177Script.Destroy;
@@ -1518,6 +1529,7 @@ end;
 
 procedure TScript177Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

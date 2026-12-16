@@ -71,6 +71,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FmenuItems: TScript53Script_MFStringArray;
     Fselection: Int32;
     FEvent_selection: TX3DEvent;
@@ -201,6 +202,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FmenuItems := nil;
   Fselection := 0;
   FEvent_selection := nil;
@@ -226,6 +228,7 @@ end;
 class function TScript53Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript53Script;
 begin
   Result := TScript53Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('menuItems') as TMFString, AScriptNode.AnyEvent('selection'), AScriptNode.FieldOrEvent('spacing') as TSFFloat, AScriptNode.FieldOrEvent('size') as TSFFloat, AScriptNode.FieldOrEvent('menuCenterY') as TSFFloat, AScriptNode.FieldOrEvent('itemHeight') as TSFFloat);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript53Script.Destroy;
@@ -240,6 +243,7 @@ end;
 
 procedure TScript53Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

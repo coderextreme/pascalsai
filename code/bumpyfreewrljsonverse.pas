@@ -71,6 +71,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FprotoScale: Single;
     FField_protoScale: TSFFloat;
     FBack_protoScale: TSFFloat;
@@ -170,6 +171,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fcoordinates: TScript127Script_MFVec3Array;
     FField_coordinates: TMFVec3f;
     FBack_coordinates: TMFVec3f;
@@ -399,6 +401,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FprotoScale := 0.0;
   FField_protoScale := nil;
   FBack_protoScale := TSFFloat.Create(nil, False, 'protoScale', 0.0);
@@ -419,6 +422,7 @@ begin
   FEvent_protoText_changed := nil;
   FBack_protoText_changed := TMFString.CreateUndefined(nil, False, 'protoText_changed');
   FDirty_protoText_changed := False;
+  FScene := nil;
   FField_protoScale := AField_protoScale;
   if AField_protoScale <> nil then FprotoScale := AField_protoScale.Value;
   FField_protoParameterName := AField_protoParameterName;
@@ -432,6 +436,7 @@ end;
 class function TScript51Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript51Script;
 begin
   Result := TScript51Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('protoScale') as TSFFloat, AScriptNode.FieldOrEvent('protoParameterName') as TSFString, AScriptNode.FieldOrEvent('shader') as TSFNode, AScriptNode.AnyEvent('protoValue_changed'), AScriptNode.AnyEvent('protoText_changed'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript51Script.Destroy;
@@ -450,6 +455,8 @@ end;
 
 procedure TScript51Script.Detach;
 begin
+  FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1048,6 +1055,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fcoordinates := nil;
   FField_coordinates := nil;
   FBack_coordinates := TMFVec3f.CreateUndefined(nil, False, 'coordinates');
@@ -1105,6 +1113,7 @@ end;
 class function TScript127Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript127Script;
 begin
   Result := TScript127Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('coordinates') as TMFVec3f, AScriptNode.AnyEvent('coordIndexes'), AScriptNode.FieldOrEvent('a') as TSFFloat, AScriptNode.FieldOrEvent('b') as TSFFloat, AScriptNode.FieldOrEvent('c') as TSFFloat, AScriptNode.FieldOrEvent('d') as TSFFloat, AScriptNode.FieldOrEvent('pdelta') as TSFFloat, AScriptNode.FieldOrEvent('tdelta') as TSFFloat);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript127Script.Destroy;
@@ -1126,6 +1135,7 @@ end;
 
 procedure TScript127Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1780,7 +1790,7 @@ X3D0.Meta['creator'] := 'Doug Sanden, Christoph Valentin, John Carlson';
 X3D0.Meta['translator'] := '*if manually translating VRML-to-X3D, enter name of person translating here*';
 X3D0.Meta['created'] := '*enter date of initial version here*';
 X3D0.Meta['translated'] := '*enter date of translation here*';
-X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 17:53:55 GMT';
+X3D0.Meta['modified'] := 'Tue, 15 Dec 2026 14:15:34 GMT';
 X3D0.Meta['version'] := '*enter version here, if any*';
 X3D0.Meta['reference'] := '*enter reference citation or relative/online url here*';
 X3D0.Meta['reference'] := '*enter additional url/bibliographic reference information here*';

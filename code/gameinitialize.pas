@@ -57,7 +57,9 @@ uses Classes, SysUtils,
  bumpyfreewrl,
  bumpyfreewrlsliders,
  bumpyx_ite,
+ {
  bumpyx_itesliders,
+ }
  Bushes,
  CADPartChildNoTransformation,
  CaliforniaCampuses,
@@ -331,7 +333,7 @@ const
   { Shadow volumes are finicky; set false to check plain lighting first. }
   UseShadows = false;
   { Seconds each scene stays on screen before advancing. }
-  SceneViewDuration = 4.0;
+  SceneViewDuration = 6.0;
 
 type
   TCreateRootFunc = function: TX3DRootNode;
@@ -468,7 +470,7 @@ begin
   AddEntry('GridXZ_20x20Fixed', @CreateGridXZ_20x20Fixed);
   AddEntry('HalloweenPumpkinLanternKnight', @CreateHalloweenPumpkinLanternKnight);
   AddEntry('HAnimGimbalJointController23', @CreateHAnimGimbalJointController23, @RegisterHAnimGimbalJointController23Scripts, @DetachHAnimGimbalJointController23Scripts);
-  AddEntry('HAnimGimbalJointController22', @CreateHAnimGimbalJointController22, @RegisterHAnimGimbalJointController23Scripts, @DetachHAnimGimbalJointController23Scripts);
+  AddEntry('HAnimGimbalJointController22', @CreateHAnimGimbalJointController22, @RegisterHAnimGimbalJointController22Scripts, @DetachHAnimGimbalJointController22Scripts);
   AddEntry('HAnimModelFootLeft', @CreateHAnimModelFootLeft);
   AddEntry('HAnimModelFootRight', @CreateHAnimModelFootRight);
   AddEntry('HAnimModelHandLeft', @CreateHAnimModelHandLeft);

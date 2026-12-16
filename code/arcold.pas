@@ -71,6 +71,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ftranslation: TVector3;
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
@@ -158,6 +159,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fstartnode: TX3DNode;
     FField_startnode: TSFNode;
     FBack_startnode: TSFNode;
@@ -313,6 +315,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ftranslation := Vector3(0, 0, 0);
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
@@ -335,6 +338,7 @@ end;
 class function TScript17Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript17Script;
 begin
   Result := TScript17Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('old') as TSFVec3f, AScriptNode.AnyEvent('keyValue'));
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript17Script.Destroy;
@@ -351,6 +355,7 @@ end;
 
 procedure TScript17Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -839,6 +844,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fstartnode := nil;
   FField_startnode := nil;
   FBack_startnode := TSFNode.CreateUndefined(nil, False, 'startnode');
@@ -868,6 +874,7 @@ end;
 class function TScript36Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript36Script;
 begin
   Result := TScript36Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('startnode') as TSFNode, AScriptNode.FieldOrEvent('endnode') as TSFNode, AScriptNode.FieldOrEvent('transnode') as TSFNode, AScriptNode.FieldOrEvent('rotscalenode') as TSFNode);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript36Script.Destroy;
@@ -885,6 +892,7 @@ end;
 
 procedure TScript36Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1721,22 +1729,22 @@ Transform57.FdChildren.Add(Transform58);
 Group6.FdChildren.Add(Transform57);
 ProtoInstance63 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare7);
 ProtoInstance63.X3DName := 'G1';
-if ProtoInstance63.Field('translation') <> nil then (ProtoInstance63.Field('translation') as TSFVec3f).Value := Vector3(0, 1.283333, 0);
+if ProtoInstance63.Field('translation') <> nil then (ProtoInstance63.Field('translation') as TSFVec3f).Value := Vector3(0, 3.878333, 0);
 ProtoInstance63Inst := ProtoInstance63.Instantiate;
 Group6.FdChildren.Add(ProtoInstance63Inst);
 ProtoInstance65 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare7);
 ProtoInstance65.X3DName := 'G2';
-if ProtoInstance65.Field('translation') <> nil then (ProtoInstance65.Field('translation') as TSFVec3f).Value := Vector3(0, 1.283333, 0);
+if ProtoInstance65.Field('translation') <> nil then (ProtoInstance65.Field('translation') as TSFVec3f).Value := Vector3(0, 3.878333, 0);
 ProtoInstance65Inst := ProtoInstance65.Instantiate;
 Group6.FdChildren.Add(ProtoInstance65Inst);
 ProtoInstance67 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare7);
 ProtoInstance67.X3DName := 'G3';
-if ProtoInstance67.Field('translation') <> nil then (ProtoInstance67.Field('translation') as TSFVec3f).Value := Vector3(0, 1.283333, 0);
+if ProtoInstance67.Field('translation') <> nil then (ProtoInstance67.Field('translation') as TSFVec3f).Value := Vector3(0, 3.878333, 0);
 ProtoInstance67Inst := ProtoInstance67.Instantiate;
 Group6.FdChildren.Add(ProtoInstance67Inst);
 ProtoInstance69 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare7);
 ProtoInstance69.X3DName := 'G4';
-if ProtoInstance69.Field('translation') <> nil then (ProtoInstance69.Field('translation') as TSFVec3f).Value := Vector3(0, 1.283333, 0);
+if ProtoInstance69.Field('translation') <> nil then (ProtoInstance69.Field('translation') as TSFVec3f).Value := Vector3(0, 3.878333, 0);
 ProtoInstance69Inst := ProtoInstance69.Instantiate;
 Group6.FdChildren.Add(ProtoInstance69Inst);
 ProtoInstance71 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare27);

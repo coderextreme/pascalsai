@@ -71,6 +71,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ftranslation: TVector3;
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
@@ -164,6 +165,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fstartnode: TX3DNode;
     FField_startnode: TSFNode;
     FBack_startnode: TSFNode;
@@ -315,6 +317,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ftranslation := Vector3(0, 0, 0);
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
@@ -352,6 +355,7 @@ end;
 class function TScript17Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript17Script;
 begin
   Result := TScript17Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('old') as TSFVec3f, AScriptNode.FieldOrEvent('set_location') as TSFTime, AScriptNode.FieldOrEvent('keyValue') as TMFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript17Script.Destroy;
@@ -369,6 +373,7 @@ end;
 
 procedure TScript17Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_set_location <> nil then
   begin
     FField_set_location.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_location);
@@ -891,6 +896,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fstartnode := nil;
   FField_startnode := nil;
   FBack_startnode := TSFNode.CreateUndefined(nil, False, 'startnode');
@@ -938,6 +944,7 @@ end;
 class function TScript37Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript37Script;
 begin
   Result := TScript37Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('startnode') as TSFNode, AScriptNode.FieldOrEvent('endnode') as TSFNode, AScriptNode.FieldOrEvent('transnode') as TSFNode, AScriptNode.FieldOrEvent('rotscalenode') as TSFNode, AScriptNode.FieldOrEvent('set_startpoint') as TSFVec3f, AScriptNode.FieldOrEvent('set_endpoint') as TSFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript37Script.Destroy;
@@ -957,6 +964,7 @@ end;
 
 procedure TScript37Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_set_startpoint <> nil then
   begin
     FField_set_startpoint.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_startpoint);
@@ -1802,14 +1810,14 @@ Group6.FdChildren.Add(Background45);
 Transform46 := TTransformNode.Create;
 Transform46.X3DName := 'G1';
 ProtoInstance47 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare7);
-if ProtoInstance47.Field('translation') <> nil then (ProtoInstance47.Field('translation') as TSFVec3f).Value := Vector3(0, 4.458333, 0);
+if ProtoInstance47.Field('translation') <> nil then (ProtoInstance47.Field('translation') as TSFVec3f).Value := Vector3(0, 2.888333, 0);
 ProtoInstance47Inst := ProtoInstance47.Instantiate;
 Transform46.FdChildren.Add(ProtoInstance47Inst);
 Group6.FdChildren.Add(Transform46);
 Transform49 := TTransformNode.Create;
 Transform49.X3DName := 'G2';
 ProtoInstance50 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare7);
-if ProtoInstance50.Field('translation') <> nil then (ProtoInstance50.Field('translation') as TSFVec3f).Value := Vector3(0, 4.458333, 0);
+if ProtoInstance50.Field('translation') <> nil then (ProtoInstance50.Field('translation') as TSFVec3f).Value := Vector3(0, 2.888333, 0);
 ProtoInstance50Inst := ProtoInstance50.Instantiate;
 Transform49.FdChildren.Add(ProtoInstance50Inst);
 Group6.FdChildren.Add(Transform49);

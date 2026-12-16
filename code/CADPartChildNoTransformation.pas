@@ -52,7 +52,7 @@ X3D0.Meta['translator'] := 'Vince Marchetti bushing generation using python scri
 X3D0.Meta['reference'] := 'https://www.web3d.org/member-only/mantis/view.php?id=528';
 X3D0.Meta['warning'] := 'This scene is intended for specification development only.';
 X3D0.Meta['created'] := '29 June 2012';
-X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 17:54:00 GMT';
+X3D0.Meta['modified'] := 'Tue, 15 Dec 2026 14:15:36 GMT';
 X3D0.Meta['identifier'] := 'https://www.web3d.org/x3d/content/examples/Basic/CAD/CADPartChildNoTransformation.x3d';
 Group13 := TGroupNode.Create;
 WorldInfo14 := TWorldInfoNode.Create;

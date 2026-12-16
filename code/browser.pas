@@ -46,6 +46,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FMasterGain: Single;
     FTimers: TScript7Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -116,6 +117,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FMasterGain: Single;
     FTimers: TScript8Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -179,11 +181,13 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
 end;
 
 class function TScript7Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript7Script;
 begin
   Result := TScript7Script.Create(AHandlerPrefix);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript7Script.Destroy;
@@ -197,6 +201,7 @@ end;
 
 procedure TScript7Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -637,11 +642,13 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
 end;
 
 class function TScript8Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript8Script;
 begin
   Result := TScript8Script.Create(AHandlerPrefix);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript8Script.Destroy;
@@ -655,6 +662,7 @@ end;
 
 procedure TScript8Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 

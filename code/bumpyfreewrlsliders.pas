@@ -71,6 +71,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FprotoScale: Single;
     FField_protoScale: TSFFloat;
     FBack_protoScale: TSFFloat;
@@ -295,6 +296,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FprotoScale := 0.0;
   FField_protoScale := nil;
   FBack_protoScale := TSFFloat.Create(nil, False, 'protoScale', 0.0);
@@ -344,6 +346,7 @@ end;
 class function TScript46Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript46Script;
 begin
   Result := TScript46Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('protoScale') as TSFFloat, AScriptNode.FieldOrEvent('shader') as TSFNode, AScriptNode.FieldOrEvent('newTranslation') as TSFVec3f, AScriptNode.FieldOrEvent('protoValue_changed') as TSFFloat, AScriptNode.FieldOrEvent('protoNumber_changed') as TMFString, AScriptNode.FieldOrEvent('protoParameterName') as TSFString);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript46Script.Destroy;
@@ -363,6 +366,7 @@ end;
 
 procedure TScript46Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_newTranslation <> nil then
   begin
     FField_newTranslation.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_newTranslation);

@@ -17,10 +17,10 @@ implementation
 uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
 
 type
-  TScript1706Script_JsTimerKind = (TScript1706Script_tkSayLater, TScript1706Script_tkDelayedBeep, TScript1706Script_tkGeneric);
-  TScript1706Script_JsTimer = record
+  TScript1704Script_JsTimerKind = (TScript1704Script_tkSayLater, TScript1704Script_tkDelayedBeep, TScript1704Script_tkGeneric);
+  TScript1704Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1706Script_JsTimerKind;
+    Kind: TScript1704Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -29,23 +29,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1706Script_JsTimerArray = array of TScript1706Script_JsTimer;
-  TScript1706Script_JsKeyEvent = record
+  TScript1704Script_JsTimerArray = array of TScript1704Script_JsTimer;
+  TScript1704Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1706Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1706Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1706Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1706Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1706Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1706Script = class
+  TScript1704Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1704Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1704Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1704Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1704Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1704Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -59,17 +60,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1706Script_JsTimerArray;
+    FTimers: TScript1704Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1706Script_JsBeepEvent;
-    FOnSpeak: TScript1706Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1706Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1706Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1706Script_JsApplyImportEvent;
+    FOnBeep: TScript1704Script_JsBeepEvent;
+    FOnSpeak: TScript1704Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1704Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1704Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1704Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -77,32 +78,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1706Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1704Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1706Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1704Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1706Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1706Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1706Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1706Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1706Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1704Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1704Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1704Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1704Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1704Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1723Script_JsTimerKind = (TScript1723Script_tkSayLater, TScript1723Script_tkDelayedBeep, TScript1723Script_tkGeneric);
-  TScript1723Script_JsTimer = record
+  TScript1721Script_JsTimerKind = (TScript1721Script_tkSayLater, TScript1721Script_tkDelayedBeep, TScript1721Script_tkGeneric);
+  TScript1721Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1723Script_JsTimerKind;
+    Kind: TScript1721Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -111,23 +112,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1723Script_JsTimerArray = array of TScript1723Script_JsTimer;
-  TScript1723Script_JsKeyEvent = record
+  TScript1721Script_JsTimerArray = array of TScript1721Script_JsTimer;
+  TScript1721Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1723Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1723Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1723Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1723Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1723Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1723Script = class
+  TScript1721Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1721Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1721Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1721Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1721Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1721Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -141,17 +143,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1723Script_JsTimerArray;
+    FTimers: TScript1721Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1723Script_JsBeepEvent;
-    FOnSpeak: TScript1723Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1723Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1723Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1723Script_JsApplyImportEvent;
+    FOnBeep: TScript1721Script_JsBeepEvent;
+    FOnSpeak: TScript1721Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1721Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1721Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1721Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -159,32 +161,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1723Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1721Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1723Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1721Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1723Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1723Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1723Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1723Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1723Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1721Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1721Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1721Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1721Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1721Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1740Script_JsTimerKind = (TScript1740Script_tkSayLater, TScript1740Script_tkDelayedBeep, TScript1740Script_tkGeneric);
-  TScript1740Script_JsTimer = record
+  TScript1738Script_JsTimerKind = (TScript1738Script_tkSayLater, TScript1738Script_tkDelayedBeep, TScript1738Script_tkGeneric);
+  TScript1738Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1740Script_JsTimerKind;
+    Kind: TScript1738Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -193,23 +195,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1740Script_JsTimerArray = array of TScript1740Script_JsTimer;
-  TScript1740Script_JsKeyEvent = record
+  TScript1738Script_JsTimerArray = array of TScript1738Script_JsTimer;
+  TScript1738Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1740Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1740Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1740Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1740Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1740Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1740Script = class
+  TScript1738Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1738Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1738Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1738Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1738Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1738Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -223,17 +226,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1740Script_JsTimerArray;
+    FTimers: TScript1738Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1740Script_JsBeepEvent;
-    FOnSpeak: TScript1740Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1740Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1740Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1740Script_JsApplyImportEvent;
+    FOnBeep: TScript1738Script_JsBeepEvent;
+    FOnSpeak: TScript1738Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1738Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1738Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1738Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -241,32 +244,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1740Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1738Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1740Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1738Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1740Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1740Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1740Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1740Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1740Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1738Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1738Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1738Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1738Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1738Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1757Script_JsTimerKind = (TScript1757Script_tkSayLater, TScript1757Script_tkDelayedBeep, TScript1757Script_tkGeneric);
-  TScript1757Script_JsTimer = record
+  TScript1755Script_JsTimerKind = (TScript1755Script_tkSayLater, TScript1755Script_tkDelayedBeep, TScript1755Script_tkGeneric);
+  TScript1755Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1757Script_JsTimerKind;
+    Kind: TScript1755Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -275,23 +278,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1757Script_JsTimerArray = array of TScript1757Script_JsTimer;
-  TScript1757Script_JsKeyEvent = record
+  TScript1755Script_JsTimerArray = array of TScript1755Script_JsTimer;
+  TScript1755Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1757Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1757Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1757Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1757Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1757Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1757Script = class
+  TScript1755Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1755Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1755Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1755Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1755Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1755Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -305,17 +309,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1757Script_JsTimerArray;
+    FTimers: TScript1755Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1757Script_JsBeepEvent;
-    FOnSpeak: TScript1757Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1757Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1757Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1757Script_JsApplyImportEvent;
+    FOnBeep: TScript1755Script_JsBeepEvent;
+    FOnSpeak: TScript1755Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1755Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1755Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1755Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -323,32 +327,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1757Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1755Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1757Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1755Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1757Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1757Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1757Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1757Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1757Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1755Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1755Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1755Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1755Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1755Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1774Script_JsTimerKind = (TScript1774Script_tkSayLater, TScript1774Script_tkDelayedBeep, TScript1774Script_tkGeneric);
-  TScript1774Script_JsTimer = record
+  TScript1772Script_JsTimerKind = (TScript1772Script_tkSayLater, TScript1772Script_tkDelayedBeep, TScript1772Script_tkGeneric);
+  TScript1772Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1774Script_JsTimerKind;
+    Kind: TScript1772Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -357,23 +361,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1774Script_JsTimerArray = array of TScript1774Script_JsTimer;
-  TScript1774Script_JsKeyEvent = record
+  TScript1772Script_JsTimerArray = array of TScript1772Script_JsTimer;
+  TScript1772Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1774Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1774Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1774Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1774Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1774Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1774Script = class
+  TScript1772Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1772Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1772Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1772Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1772Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1772Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -387,17 +392,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1774Script_JsTimerArray;
+    FTimers: TScript1772Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1774Script_JsBeepEvent;
-    FOnSpeak: TScript1774Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1774Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1774Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1774Script_JsApplyImportEvent;
+    FOnBeep: TScript1772Script_JsBeepEvent;
+    FOnSpeak: TScript1772Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1772Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1772Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1772Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -405,32 +410,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1774Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1772Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1774Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1772Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1774Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1774Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1774Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1774Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1774Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1772Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1772Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1772Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1772Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1772Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1791Script_JsTimerKind = (TScript1791Script_tkSayLater, TScript1791Script_tkDelayedBeep, TScript1791Script_tkGeneric);
-  TScript1791Script_JsTimer = record
+  TScript1789Script_JsTimerKind = (TScript1789Script_tkSayLater, TScript1789Script_tkDelayedBeep, TScript1789Script_tkGeneric);
+  TScript1789Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1791Script_JsTimerKind;
+    Kind: TScript1789Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -439,23 +444,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1791Script_JsTimerArray = array of TScript1791Script_JsTimer;
-  TScript1791Script_JsKeyEvent = record
+  TScript1789Script_JsTimerArray = array of TScript1789Script_JsTimer;
+  TScript1789Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1791Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1791Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1791Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1791Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1791Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1791Script = class
+  TScript1789Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1789Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1789Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1789Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1789Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1789Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -469,17 +475,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1791Script_JsTimerArray;
+    FTimers: TScript1789Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1791Script_JsBeepEvent;
-    FOnSpeak: TScript1791Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1791Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1791Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1791Script_JsApplyImportEvent;
+    FOnBeep: TScript1789Script_JsBeepEvent;
+    FOnSpeak: TScript1789Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1789Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1789Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1789Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -487,32 +493,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1791Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1789Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1791Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1789Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1791Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1791Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1791Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1791Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1791Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1789Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1789Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1789Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1789Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1789Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1808Script_JsTimerKind = (TScript1808Script_tkSayLater, TScript1808Script_tkDelayedBeep, TScript1808Script_tkGeneric);
-  TScript1808Script_JsTimer = record
+  TScript1806Script_JsTimerKind = (TScript1806Script_tkSayLater, TScript1806Script_tkDelayedBeep, TScript1806Script_tkGeneric);
+  TScript1806Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1808Script_JsTimerKind;
+    Kind: TScript1806Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -521,23 +527,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1808Script_JsTimerArray = array of TScript1808Script_JsTimer;
-  TScript1808Script_JsKeyEvent = record
+  TScript1806Script_JsTimerArray = array of TScript1806Script_JsTimer;
+  TScript1806Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1808Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1808Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1808Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1808Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1808Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1808Script = class
+  TScript1806Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1806Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1806Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1806Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1806Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1806Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -551,17 +558,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1808Script_JsTimerArray;
+    FTimers: TScript1806Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1808Script_JsBeepEvent;
-    FOnSpeak: TScript1808Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1808Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1808Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1808Script_JsApplyImportEvent;
+    FOnBeep: TScript1806Script_JsBeepEvent;
+    FOnSpeak: TScript1806Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1806Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1806Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1806Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -569,32 +576,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1808Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1806Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1808Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1806Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1808Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1808Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1808Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1808Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1808Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1806Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1806Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1806Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1806Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1806Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1825Script_JsTimerKind = (TScript1825Script_tkSayLater, TScript1825Script_tkDelayedBeep, TScript1825Script_tkGeneric);
-  TScript1825Script_JsTimer = record
+  TScript1823Script_JsTimerKind = (TScript1823Script_tkSayLater, TScript1823Script_tkDelayedBeep, TScript1823Script_tkGeneric);
+  TScript1823Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1825Script_JsTimerKind;
+    Kind: TScript1823Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -603,23 +610,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1825Script_JsTimerArray = array of TScript1825Script_JsTimer;
-  TScript1825Script_JsKeyEvent = record
+  TScript1823Script_JsTimerArray = array of TScript1823Script_JsTimer;
+  TScript1823Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1825Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1825Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1825Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1825Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1825Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1825Script = class
+  TScript1823Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1823Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1823Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1823Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1823Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1823Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -633,17 +641,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1825Script_JsTimerArray;
+    FTimers: TScript1823Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1825Script_JsBeepEvent;
-    FOnSpeak: TScript1825Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1825Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1825Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1825Script_JsApplyImportEvent;
+    FOnBeep: TScript1823Script_JsBeepEvent;
+    FOnSpeak: TScript1823Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1823Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1823Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1823Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -651,32 +659,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1825Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1823Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1825Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1823Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1825Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1825Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1825Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1825Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1825Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1823Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1823Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1823Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1823Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1823Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1842Script_JsTimerKind = (TScript1842Script_tkSayLater, TScript1842Script_tkDelayedBeep, TScript1842Script_tkGeneric);
-  TScript1842Script_JsTimer = record
+  TScript1840Script_JsTimerKind = (TScript1840Script_tkSayLater, TScript1840Script_tkDelayedBeep, TScript1840Script_tkGeneric);
+  TScript1840Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1842Script_JsTimerKind;
+    Kind: TScript1840Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -685,23 +693,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1842Script_JsTimerArray = array of TScript1842Script_JsTimer;
-  TScript1842Script_JsKeyEvent = record
+  TScript1840Script_JsTimerArray = array of TScript1840Script_JsTimer;
+  TScript1840Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1842Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1842Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1842Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1842Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1842Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1842Script = class
+  TScript1840Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1840Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1840Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1840Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1840Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1840Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -715,17 +724,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1842Script_JsTimerArray;
+    FTimers: TScript1840Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1842Script_JsBeepEvent;
-    FOnSpeak: TScript1842Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1842Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1842Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1842Script_JsApplyImportEvent;
+    FOnBeep: TScript1840Script_JsBeepEvent;
+    FOnSpeak: TScript1840Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1840Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1840Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1840Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -733,32 +742,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1842Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1840Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1842Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1840Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1842Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1842Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1842Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1842Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1842Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1840Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1840Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1840Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1840Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1840Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1859Script_JsTimerKind = (TScript1859Script_tkSayLater, TScript1859Script_tkDelayedBeep, TScript1859Script_tkGeneric);
-  TScript1859Script_JsTimer = record
+  TScript1857Script_JsTimerKind = (TScript1857Script_tkSayLater, TScript1857Script_tkDelayedBeep, TScript1857Script_tkGeneric);
+  TScript1857Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1859Script_JsTimerKind;
+    Kind: TScript1857Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -767,23 +776,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1859Script_JsTimerArray = array of TScript1859Script_JsTimer;
-  TScript1859Script_JsKeyEvent = record
+  TScript1857Script_JsTimerArray = array of TScript1857Script_JsTimer;
+  TScript1857Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1859Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1859Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1859Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1859Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1859Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1859Script = class
+  TScript1857Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1857Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1857Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1857Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1857Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1857Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -797,17 +807,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1859Script_JsTimerArray;
+    FTimers: TScript1857Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1859Script_JsBeepEvent;
-    FOnSpeak: TScript1859Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1859Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1859Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1859Script_JsApplyImportEvent;
+    FOnBeep: TScript1857Script_JsBeepEvent;
+    FOnSpeak: TScript1857Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1857Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1857Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1857Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -815,32 +825,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1859Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1857Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1859Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1857Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1859Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1859Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1859Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1859Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1859Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1857Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1857Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1857Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1857Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1857Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1876Script_JsTimerKind = (TScript1876Script_tkSayLater, TScript1876Script_tkDelayedBeep, TScript1876Script_tkGeneric);
-  TScript1876Script_JsTimer = record
+  TScript1874Script_JsTimerKind = (TScript1874Script_tkSayLater, TScript1874Script_tkDelayedBeep, TScript1874Script_tkGeneric);
+  TScript1874Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1876Script_JsTimerKind;
+    Kind: TScript1874Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -849,23 +859,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1876Script_JsTimerArray = array of TScript1876Script_JsTimer;
-  TScript1876Script_JsKeyEvent = record
+  TScript1874Script_JsTimerArray = array of TScript1874Script_JsTimer;
+  TScript1874Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1876Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1876Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1876Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1876Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1876Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1876Script = class
+  TScript1874Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1874Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1874Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1874Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1874Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1874Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -879,17 +890,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1876Script_JsTimerArray;
+    FTimers: TScript1874Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1876Script_JsBeepEvent;
-    FOnSpeak: TScript1876Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1876Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1876Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1876Script_JsApplyImportEvent;
+    FOnBeep: TScript1874Script_JsBeepEvent;
+    FOnSpeak: TScript1874Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1874Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1874Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1874Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -897,32 +908,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1876Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1874Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1876Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1874Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1876Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1876Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1876Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1876Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1876Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1874Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1874Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1874Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1874Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1874Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1893Script_JsTimerKind = (TScript1893Script_tkSayLater, TScript1893Script_tkDelayedBeep, TScript1893Script_tkGeneric);
-  TScript1893Script_JsTimer = record
+  TScript1891Script_JsTimerKind = (TScript1891Script_tkSayLater, TScript1891Script_tkDelayedBeep, TScript1891Script_tkGeneric);
+  TScript1891Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1893Script_JsTimerKind;
+    Kind: TScript1891Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -931,23 +942,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1893Script_JsTimerArray = array of TScript1893Script_JsTimer;
-  TScript1893Script_JsKeyEvent = record
+  TScript1891Script_JsTimerArray = array of TScript1891Script_JsTimer;
+  TScript1891Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1893Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1893Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1893Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1893Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1893Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1893Script = class
+  TScript1891Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1891Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1891Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1891Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1891Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1891Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -961,17 +973,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1893Script_JsTimerArray;
+    FTimers: TScript1891Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1893Script_JsBeepEvent;
-    FOnSpeak: TScript1893Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1893Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1893Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1893Script_JsApplyImportEvent;
+    FOnBeep: TScript1891Script_JsBeepEvent;
+    FOnSpeak: TScript1891Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1891Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1891Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1891Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -979,32 +991,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1893Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1891Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1893Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1891Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1893Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1893Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1893Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1893Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1893Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1891Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1891Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1891Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1891Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1891Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1910Script_JsTimerKind = (TScript1910Script_tkSayLater, TScript1910Script_tkDelayedBeep, TScript1910Script_tkGeneric);
-  TScript1910Script_JsTimer = record
+  TScript1908Script_JsTimerKind = (TScript1908Script_tkSayLater, TScript1908Script_tkDelayedBeep, TScript1908Script_tkGeneric);
+  TScript1908Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1910Script_JsTimerKind;
+    Kind: TScript1908Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -1013,23 +1025,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1910Script_JsTimerArray = array of TScript1910Script_JsTimer;
-  TScript1910Script_JsKeyEvent = record
+  TScript1908Script_JsTimerArray = array of TScript1908Script_JsTimer;
+  TScript1908Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1910Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1910Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1910Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1910Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1910Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1910Script = class
+  TScript1908Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1908Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1908Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1908Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1908Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1908Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -1043,17 +1056,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1910Script_JsTimerArray;
+    FTimers: TScript1908Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1910Script_JsBeepEvent;
-    FOnSpeak: TScript1910Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1910Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1910Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1910Script_JsApplyImportEvent;
+    FOnBeep: TScript1908Script_JsBeepEvent;
+    FOnSpeak: TScript1908Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1908Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1908Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1908Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1061,32 +1074,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1910Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1908Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1910Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1908Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1910Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1910Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1910Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1910Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1910Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1908Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1908Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1908Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1908Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1908Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1927Script_JsTimerKind = (TScript1927Script_tkSayLater, TScript1927Script_tkDelayedBeep, TScript1927Script_tkGeneric);
-  TScript1927Script_JsTimer = record
+  TScript1925Script_JsTimerKind = (TScript1925Script_tkSayLater, TScript1925Script_tkDelayedBeep, TScript1925Script_tkGeneric);
+  TScript1925Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1927Script_JsTimerKind;
+    Kind: TScript1925Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -1095,23 +1108,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1927Script_JsTimerArray = array of TScript1927Script_JsTimer;
-  TScript1927Script_JsKeyEvent = record
+  TScript1925Script_JsTimerArray = array of TScript1925Script_JsTimer;
+  TScript1925Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1927Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1927Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1927Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1927Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1927Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1927Script = class
+  TScript1925Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1925Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1925Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1925Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1925Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1925Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -1125,17 +1139,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1927Script_JsTimerArray;
+    FTimers: TScript1925Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1927Script_JsBeepEvent;
-    FOnSpeak: TScript1927Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1927Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1927Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1927Script_JsApplyImportEvent;
+    FOnBeep: TScript1925Script_JsBeepEvent;
+    FOnSpeak: TScript1925Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1925Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1925Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1925Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1143,32 +1157,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1927Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1925Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1927Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1925Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1927Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1927Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1927Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1927Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1927Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1925Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1925Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1925Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1925Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1925Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1944Script_JsTimerKind = (TScript1944Script_tkSayLater, TScript1944Script_tkDelayedBeep, TScript1944Script_tkGeneric);
-  TScript1944Script_JsTimer = record
+  TScript1942Script_JsTimerKind = (TScript1942Script_tkSayLater, TScript1942Script_tkDelayedBeep, TScript1942Script_tkGeneric);
+  TScript1942Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1944Script_JsTimerKind;
+    Kind: TScript1942Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -1177,23 +1191,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1944Script_JsTimerArray = array of TScript1944Script_JsTimer;
-  TScript1944Script_JsKeyEvent = record
+  TScript1942Script_JsTimerArray = array of TScript1942Script_JsTimer;
+  TScript1942Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1944Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1944Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1944Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1944Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1944Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1944Script = class
+  TScript1942Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1942Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1942Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1942Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1942Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1942Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -1207,17 +1222,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1944Script_JsTimerArray;
+    FTimers: TScript1942Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1944Script_JsBeepEvent;
-    FOnSpeak: TScript1944Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1944Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1944Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1944Script_JsApplyImportEvent;
+    FOnBeep: TScript1942Script_JsBeepEvent;
+    FOnSpeak: TScript1942Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1942Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1942Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1942Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1225,32 +1240,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1944Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1942Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1944Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1942Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1944Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1944Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1944Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1944Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1944Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1942Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1942Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1942Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1942Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1942Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1961Script_JsTimerKind = (TScript1961Script_tkSayLater, TScript1961Script_tkDelayedBeep, TScript1961Script_tkGeneric);
-  TScript1961Script_JsTimer = record
+  TScript1959Script_JsTimerKind = (TScript1959Script_tkSayLater, TScript1959Script_tkDelayedBeep, TScript1959Script_tkGeneric);
+  TScript1959Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1961Script_JsTimerKind;
+    Kind: TScript1959Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -1259,23 +1274,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1961Script_JsTimerArray = array of TScript1961Script_JsTimer;
-  TScript1961Script_JsKeyEvent = record
+  TScript1959Script_JsTimerArray = array of TScript1959Script_JsTimer;
+  TScript1959Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1961Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1961Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1961Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1961Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1961Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1961Script = class
+  TScript1959Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1959Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1959Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1959Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1959Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1959Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -1289,17 +1305,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1961Script_JsTimerArray;
+    FTimers: TScript1959Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1961Script_JsBeepEvent;
-    FOnSpeak: TScript1961Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1961Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1961Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1961Script_JsApplyImportEvent;
+    FOnBeep: TScript1959Script_JsBeepEvent;
+    FOnSpeak: TScript1959Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1959Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1959Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1959Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1307,32 +1323,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1961Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1959Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1961Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1959Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1961Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1961Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1961Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1961Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1961Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1959Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1959Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1959Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1959Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1959Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1978Script_JsTimerKind = (TScript1978Script_tkSayLater, TScript1978Script_tkDelayedBeep, TScript1978Script_tkGeneric);
-  TScript1978Script_JsTimer = record
+  TScript1976Script_JsTimerKind = (TScript1976Script_tkSayLater, TScript1976Script_tkDelayedBeep, TScript1976Script_tkGeneric);
+  TScript1976Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1978Script_JsTimerKind;
+    Kind: TScript1976Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -1341,23 +1357,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1978Script_JsTimerArray = array of TScript1978Script_JsTimer;
-  TScript1978Script_JsKeyEvent = record
+  TScript1976Script_JsTimerArray = array of TScript1976Script_JsTimer;
+  TScript1976Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1978Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1978Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1978Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1978Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1978Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1978Script = class
+  TScript1976Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1976Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1976Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1976Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1976Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1976Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -1371,17 +1388,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1978Script_JsTimerArray;
+    FTimers: TScript1976Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1978Script_JsBeepEvent;
-    FOnSpeak: TScript1978Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1978Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1978Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1978Script_JsApplyImportEvent;
+    FOnBeep: TScript1976Script_JsBeepEvent;
+    FOnSpeak: TScript1976Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1976Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1976Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1976Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1389,32 +1406,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1978Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1976Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1978Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1976Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1978Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1978Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1978Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1978Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1978Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1976Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1976Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1976Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1976Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1976Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript1995Script_JsTimerKind = (TScript1995Script_tkSayLater, TScript1995Script_tkDelayedBeep, TScript1995Script_tkGeneric);
-  TScript1995Script_JsTimer = record
+  TScript1993Script_JsTimerKind = (TScript1993Script_tkSayLater, TScript1993Script_tkDelayedBeep, TScript1993Script_tkGeneric);
+  TScript1993Script_JsTimer = record
     Id: Integer;
-    Kind: TScript1995Script_JsTimerKind;
+    Kind: TScript1993Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -1423,23 +1440,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript1995Script_JsTimerArray = array of TScript1995Script_JsTimer;
-  TScript1995Script_JsKeyEvent = record
+  TScript1993Script_JsTimerArray = array of TScript1993Script_JsTimer;
+  TScript1993Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript1995Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript1995Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript1995Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript1995Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript1995Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript1995Script = class
+  TScript1993Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript1993Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript1993Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript1993Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript1993Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript1993Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -1453,17 +1471,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript1995Script_JsTimerArray;
+    FTimers: TScript1993Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript1995Script_JsBeepEvent;
-    FOnSpeak: TScript1995Script_JsSpeechEvent;
-    FOnStopSpeech: TScript1995Script_JsStopSpeechEvent;
-    FOnSaveText: TScript1995Script_JsSaveTextEvent;
-    FOnApplyImport: TScript1995Script_JsApplyImportEvent;
+    FOnBeep: TScript1993Script_JsBeepEvent;
+    FOnSpeak: TScript1993Script_JsSpeechEvent;
+    FOnStopSpeech: TScript1993Script_JsStopSpeechEvent;
+    FOnSaveText: TScript1993Script_JsSaveTextEvent;
+    FOnApplyImport: TScript1993Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1471,32 +1489,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript1995Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript1993Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1995Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1993Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript1995Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript1995Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript1995Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript1995Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript1995Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript1993Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript1993Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript1993Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript1993Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript1993Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript2012Script_JsTimerKind = (TScript2012Script_tkSayLater, TScript2012Script_tkDelayedBeep, TScript2012Script_tkGeneric);
-  TScript2012Script_JsTimer = record
+  TScript2010Script_JsTimerKind = (TScript2010Script_tkSayLater, TScript2010Script_tkDelayedBeep, TScript2010Script_tkGeneric);
+  TScript2010Script_JsTimer = record
     Id: Integer;
-    Kind: TScript2012Script_JsTimerKind;
+    Kind: TScript2010Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -1505,23 +1523,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript2012Script_JsTimerArray = array of TScript2012Script_JsTimer;
-  TScript2012Script_JsKeyEvent = record
+  TScript2010Script_JsTimerArray = array of TScript2010Script_JsTimer;
+  TScript2010Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript2012Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript2012Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript2012Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript2012Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript2012Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript2012Script = class
+  TScript2010Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript2010Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript2010Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript2010Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript2010Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript2010Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -1535,17 +1554,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript2012Script_JsTimerArray;
+    FTimers: TScript2010Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript2012Script_JsBeepEvent;
-    FOnSpeak: TScript2012Script_JsSpeechEvent;
-    FOnStopSpeech: TScript2012Script_JsStopSpeechEvent;
-    FOnSaveText: TScript2012Script_JsSaveTextEvent;
-    FOnApplyImport: TScript2012Script_JsApplyImportEvent;
+    FOnBeep: TScript2010Script_JsBeepEvent;
+    FOnSpeak: TScript2010Script_JsSpeechEvent;
+    FOnStopSpeech: TScript2010Script_JsStopSpeechEvent;
+    FOnSaveText: TScript2010Script_JsSaveTextEvent;
+    FOnApplyImport: TScript2010Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1553,32 +1572,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript2012Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript2010Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2012Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2010Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript2012Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript2012Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript2012Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript2012Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript2012Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript2010Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript2010Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript2010Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript2010Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript2010Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript2029Script_JsTimerKind = (TScript2029Script_tkSayLater, TScript2029Script_tkDelayedBeep, TScript2029Script_tkGeneric);
-  TScript2029Script_JsTimer = record
+  TScript2027Script_JsTimerKind = (TScript2027Script_tkSayLater, TScript2027Script_tkDelayedBeep, TScript2027Script_tkGeneric);
+  TScript2027Script_JsTimer = record
     Id: Integer;
-    Kind: TScript2029Script_JsTimerKind;
+    Kind: TScript2027Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -1587,23 +1606,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript2029Script_JsTimerArray = array of TScript2029Script_JsTimer;
-  TScript2029Script_JsKeyEvent = record
+  TScript2027Script_JsTimerArray = array of TScript2027Script_JsTimer;
+  TScript2027Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript2029Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript2029Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript2029Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript2029Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript2029Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript2029Script = class
+  TScript2027Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript2027Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript2027Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript2027Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript2027Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript2027Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -1617,17 +1637,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript2029Script_JsTimerArray;
+    FTimers: TScript2027Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript2029Script_JsBeepEvent;
-    FOnSpeak: TScript2029Script_JsSpeechEvent;
-    FOnStopSpeech: TScript2029Script_JsStopSpeechEvent;
-    FOnSaveText: TScript2029Script_JsSaveTextEvent;
-    FOnApplyImport: TScript2029Script_JsApplyImportEvent;
+    FOnBeep: TScript2027Script_JsBeepEvent;
+    FOnSpeak: TScript2027Script_JsSpeechEvent;
+    FOnStopSpeech: TScript2027Script_JsStopSpeechEvent;
+    FOnSaveText: TScript2027Script_JsSaveTextEvent;
+    FOnApplyImport: TScript2027Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1635,32 +1655,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript2029Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript2027Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2029Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2027Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript2029Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript2029Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript2029Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript2029Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript2029Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript2027Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript2027Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript2027Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript2027Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript2027Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript2046Script_JsTimerKind = (TScript2046Script_tkSayLater, TScript2046Script_tkDelayedBeep, TScript2046Script_tkGeneric);
-  TScript2046Script_JsTimer = record
+  TScript2044Script_JsTimerKind = (TScript2044Script_tkSayLater, TScript2044Script_tkDelayedBeep, TScript2044Script_tkGeneric);
+  TScript2044Script_JsTimer = record
     Id: Integer;
-    Kind: TScript2046Script_JsTimerKind;
+    Kind: TScript2044Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -1669,23 +1689,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript2046Script_JsTimerArray = array of TScript2046Script_JsTimer;
-  TScript2046Script_JsKeyEvent = record
+  TScript2044Script_JsTimerArray = array of TScript2044Script_JsTimer;
+  TScript2044Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript2046Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript2046Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript2046Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript2046Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript2046Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript2046Script = class
+  TScript2044Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript2044Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript2044Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript2044Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript2044Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript2044Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -1699,17 +1720,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript2046Script_JsTimerArray;
+    FTimers: TScript2044Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript2046Script_JsBeepEvent;
-    FOnSpeak: TScript2046Script_JsSpeechEvent;
-    FOnStopSpeech: TScript2046Script_JsStopSpeechEvent;
-    FOnSaveText: TScript2046Script_JsSaveTextEvent;
-    FOnApplyImport: TScript2046Script_JsApplyImportEvent;
+    FOnBeep: TScript2044Script_JsBeepEvent;
+    FOnSpeak: TScript2044Script_JsSpeechEvent;
+    FOnStopSpeech: TScript2044Script_JsStopSpeechEvent;
+    FOnSaveText: TScript2044Script_JsSaveTextEvent;
+    FOnApplyImport: TScript2044Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1717,32 +1738,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript2046Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript2044Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2046Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2044Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript2046Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript2046Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript2046Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript2046Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript2046Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript2044Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript2044Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript2044Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript2044Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript2044Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript2063Script_JsTimerKind = (TScript2063Script_tkSayLater, TScript2063Script_tkDelayedBeep, TScript2063Script_tkGeneric);
-  TScript2063Script_JsTimer = record
+  TScript2061Script_JsTimerKind = (TScript2061Script_tkSayLater, TScript2061Script_tkDelayedBeep, TScript2061Script_tkGeneric);
+  TScript2061Script_JsTimer = record
     Id: Integer;
-    Kind: TScript2063Script_JsTimerKind;
+    Kind: TScript2061Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -1751,23 +1772,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript2063Script_JsTimerArray = array of TScript2063Script_JsTimer;
-  TScript2063Script_JsKeyEvent = record
+  TScript2061Script_JsTimerArray = array of TScript2061Script_JsTimer;
+  TScript2061Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript2063Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript2063Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript2063Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript2063Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript2063Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript2063Script = class
+  TScript2061Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript2061Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript2061Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript2061Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript2061Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript2061Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -1781,17 +1803,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript2063Script_JsTimerArray;
+    FTimers: TScript2061Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript2063Script_JsBeepEvent;
-    FOnSpeak: TScript2063Script_JsSpeechEvent;
-    FOnStopSpeech: TScript2063Script_JsStopSpeechEvent;
-    FOnSaveText: TScript2063Script_JsSaveTextEvent;
-    FOnApplyImport: TScript2063Script_JsApplyImportEvent;
+    FOnBeep: TScript2061Script_JsBeepEvent;
+    FOnSpeak: TScript2061Script_JsSpeechEvent;
+    FOnStopSpeech: TScript2061Script_JsStopSpeechEvent;
+    FOnSaveText: TScript2061Script_JsSaveTextEvent;
+    FOnApplyImport: TScript2061Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1799,32 +1821,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript2063Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript2061Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2063Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2061Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript2063Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript2063Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript2063Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript2063Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript2063Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript2061Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript2061Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript2061Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript2061Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript2061Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript2080Script_JsTimerKind = (TScript2080Script_tkSayLater, TScript2080Script_tkDelayedBeep, TScript2080Script_tkGeneric);
-  TScript2080Script_JsTimer = record
+  TScript2078Script_JsTimerKind = (TScript2078Script_tkSayLater, TScript2078Script_tkDelayedBeep, TScript2078Script_tkGeneric);
+  TScript2078Script_JsTimer = record
     Id: Integer;
-    Kind: TScript2080Script_JsTimerKind;
+    Kind: TScript2078Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -1833,23 +1855,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript2080Script_JsTimerArray = array of TScript2080Script_JsTimer;
-  TScript2080Script_JsKeyEvent = record
+  TScript2078Script_JsTimerArray = array of TScript2078Script_JsTimer;
+  TScript2078Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript2080Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript2080Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript2080Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript2080Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript2080Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript2080Script = class
+  TScript2078Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript2078Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript2078Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript2078Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript2078Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript2078Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -1863,17 +1886,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript2080Script_JsTimerArray;
+    FTimers: TScript2078Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript2080Script_JsBeepEvent;
-    FOnSpeak: TScript2080Script_JsSpeechEvent;
-    FOnStopSpeech: TScript2080Script_JsStopSpeechEvent;
-    FOnSaveText: TScript2080Script_JsSaveTextEvent;
-    FOnApplyImport: TScript2080Script_JsApplyImportEvent;
+    FOnBeep: TScript2078Script_JsBeepEvent;
+    FOnSpeak: TScript2078Script_JsSpeechEvent;
+    FOnStopSpeech: TScript2078Script_JsStopSpeechEvent;
+    FOnSaveText: TScript2078Script_JsSaveTextEvent;
+    FOnApplyImport: TScript2078Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1881,32 +1904,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript2080Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript2078Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2080Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2078Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript2080Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript2080Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript2080Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript2080Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript2080Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript2078Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript2078Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript2078Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript2078Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript2078Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript2097Script_JsTimerKind = (TScript2097Script_tkSayLater, TScript2097Script_tkDelayedBeep, TScript2097Script_tkGeneric);
-  TScript2097Script_JsTimer = record
+  TScript2095Script_JsTimerKind = (TScript2095Script_tkSayLater, TScript2095Script_tkDelayedBeep, TScript2095Script_tkGeneric);
+  TScript2095Script_JsTimer = record
     Id: Integer;
-    Kind: TScript2097Script_JsTimerKind;
+    Kind: TScript2095Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -1915,23 +1938,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript2097Script_JsTimerArray = array of TScript2097Script_JsTimer;
-  TScript2097Script_JsKeyEvent = record
+  TScript2095Script_JsTimerArray = array of TScript2095Script_JsTimer;
+  TScript2095Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript2097Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript2097Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript2097Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript2097Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript2097Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript2097Script = class
+  TScript2095Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript2095Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript2095Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript2095Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript2095Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript2095Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -1945,17 +1969,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript2097Script_JsTimerArray;
+    FTimers: TScript2095Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript2097Script_JsBeepEvent;
-    FOnSpeak: TScript2097Script_JsSpeechEvent;
-    FOnStopSpeech: TScript2097Script_JsStopSpeechEvent;
-    FOnSaveText: TScript2097Script_JsSaveTextEvent;
-    FOnApplyImport: TScript2097Script_JsApplyImportEvent;
+    FOnBeep: TScript2095Script_JsBeepEvent;
+    FOnSpeak: TScript2095Script_JsSpeechEvent;
+    FOnStopSpeech: TScript2095Script_JsStopSpeechEvent;
+    FOnSaveText: TScript2095Script_JsSaveTextEvent;
+    FOnApplyImport: TScript2095Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1963,32 +1987,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript2097Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript2095Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2097Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2095Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript2097Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript2097Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript2097Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript2097Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript2097Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript2095Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript2095Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript2095Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript2095Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript2095Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript2114Script_JsTimerKind = (TScript2114Script_tkSayLater, TScript2114Script_tkDelayedBeep, TScript2114Script_tkGeneric);
-  TScript2114Script_JsTimer = record
+  TScript2112Script_JsTimerKind = (TScript2112Script_tkSayLater, TScript2112Script_tkDelayedBeep, TScript2112Script_tkGeneric);
+  TScript2112Script_JsTimer = record
     Id: Integer;
-    Kind: TScript2114Script_JsTimerKind;
+    Kind: TScript2112Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -1997,23 +2021,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript2114Script_JsTimerArray = array of TScript2114Script_JsTimer;
-  TScript2114Script_JsKeyEvent = record
+  TScript2112Script_JsTimerArray = array of TScript2112Script_JsTimer;
+  TScript2112Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript2114Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript2114Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript2114Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript2114Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript2114Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript2114Script = class
+  TScript2112Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript2112Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript2112Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript2112Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript2112Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript2112Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -2027,17 +2052,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript2114Script_JsTimerArray;
+    FTimers: TScript2112Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript2114Script_JsBeepEvent;
-    FOnSpeak: TScript2114Script_JsSpeechEvent;
-    FOnStopSpeech: TScript2114Script_JsStopSpeechEvent;
-    FOnSaveText: TScript2114Script_JsSaveTextEvent;
-    FOnApplyImport: TScript2114Script_JsApplyImportEvent;
+    FOnBeep: TScript2112Script_JsBeepEvent;
+    FOnSpeak: TScript2112Script_JsSpeechEvent;
+    FOnStopSpeech: TScript2112Script_JsStopSpeechEvent;
+    FOnSaveText: TScript2112Script_JsSaveTextEvent;
+    FOnApplyImport: TScript2112Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -2045,32 +2070,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript2114Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript2112Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2114Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2112Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript2114Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript2114Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript2114Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript2114Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript2114Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript2112Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript2112Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript2112Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript2112Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript2112Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript2131Script_JsTimerKind = (TScript2131Script_tkSayLater, TScript2131Script_tkDelayedBeep, TScript2131Script_tkGeneric);
-  TScript2131Script_JsTimer = record
+  TScript2129Script_JsTimerKind = (TScript2129Script_tkSayLater, TScript2129Script_tkDelayedBeep, TScript2129Script_tkGeneric);
+  TScript2129Script_JsTimer = record
     Id: Integer;
-    Kind: TScript2131Script_JsTimerKind;
+    Kind: TScript2129Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -2079,23 +2104,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript2131Script_JsTimerArray = array of TScript2131Script_JsTimer;
-  TScript2131Script_JsKeyEvent = record
+  TScript2129Script_JsTimerArray = array of TScript2129Script_JsTimer;
+  TScript2129Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript2131Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript2131Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript2131Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript2131Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript2131Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript2131Script = class
+  TScript2129Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript2129Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript2129Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript2129Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript2129Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript2129Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -2109,17 +2135,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript2131Script_JsTimerArray;
+    FTimers: TScript2129Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript2131Script_JsBeepEvent;
-    FOnSpeak: TScript2131Script_JsSpeechEvent;
-    FOnStopSpeech: TScript2131Script_JsStopSpeechEvent;
-    FOnSaveText: TScript2131Script_JsSaveTextEvent;
-    FOnApplyImport: TScript2131Script_JsApplyImportEvent;
+    FOnBeep: TScript2129Script_JsBeepEvent;
+    FOnSpeak: TScript2129Script_JsSpeechEvent;
+    FOnStopSpeech: TScript2129Script_JsStopSpeechEvent;
+    FOnSaveText: TScript2129Script_JsSaveTextEvent;
+    FOnApplyImport: TScript2129Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -2127,32 +2153,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript2131Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript2129Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2131Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2129Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript2131Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript2131Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript2131Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript2131Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript2131Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript2129Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript2129Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript2129Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript2129Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript2129Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript2148Script_JsTimerKind = (TScript2148Script_tkSayLater, TScript2148Script_tkDelayedBeep, TScript2148Script_tkGeneric);
-  TScript2148Script_JsTimer = record
+  TScript2146Script_JsTimerKind = (TScript2146Script_tkSayLater, TScript2146Script_tkDelayedBeep, TScript2146Script_tkGeneric);
+  TScript2146Script_JsTimer = record
     Id: Integer;
-    Kind: TScript2148Script_JsTimerKind;
+    Kind: TScript2146Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -2161,23 +2187,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript2148Script_JsTimerArray = array of TScript2148Script_JsTimer;
-  TScript2148Script_JsKeyEvent = record
+  TScript2146Script_JsTimerArray = array of TScript2146Script_JsTimer;
+  TScript2146Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript2148Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript2148Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript2148Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript2148Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript2148Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript2148Script = class
+  TScript2146Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript2146Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript2146Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript2146Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript2146Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript2146Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -2191,17 +2218,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript2148Script_JsTimerArray;
+    FTimers: TScript2146Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript2148Script_JsBeepEvent;
-    FOnSpeak: TScript2148Script_JsSpeechEvent;
-    FOnStopSpeech: TScript2148Script_JsStopSpeechEvent;
-    FOnSaveText: TScript2148Script_JsSaveTextEvent;
-    FOnApplyImport: TScript2148Script_JsApplyImportEvent;
+    FOnBeep: TScript2146Script_JsBeepEvent;
+    FOnSpeak: TScript2146Script_JsSpeechEvent;
+    FOnStopSpeech: TScript2146Script_JsStopSpeechEvent;
+    FOnSaveText: TScript2146Script_JsSaveTextEvent;
+    FOnApplyImport: TScript2146Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -2209,32 +2236,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript2148Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript2146Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2148Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2146Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript2148Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript2148Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript2148Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript2148Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript2148Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript2146Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript2146Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript2146Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript2146Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript2146Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript2165Script_JsTimerKind = (TScript2165Script_tkSayLater, TScript2165Script_tkDelayedBeep, TScript2165Script_tkGeneric);
-  TScript2165Script_JsTimer = record
+  TScript2163Script_JsTimerKind = (TScript2163Script_tkSayLater, TScript2163Script_tkDelayedBeep, TScript2163Script_tkGeneric);
+  TScript2163Script_JsTimer = record
     Id: Integer;
-    Kind: TScript2165Script_JsTimerKind;
+    Kind: TScript2163Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -2243,23 +2270,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript2165Script_JsTimerArray = array of TScript2165Script_JsTimer;
-  TScript2165Script_JsKeyEvent = record
+  TScript2163Script_JsTimerArray = array of TScript2163Script_JsTimer;
+  TScript2163Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript2165Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript2165Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript2165Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript2165Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript2165Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript2165Script = class
+  TScript2163Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript2163Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript2163Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript2163Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript2163Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript2163Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -2273,17 +2301,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript2165Script_JsTimerArray;
+    FTimers: TScript2163Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript2165Script_JsBeepEvent;
-    FOnSpeak: TScript2165Script_JsSpeechEvent;
-    FOnStopSpeech: TScript2165Script_JsStopSpeechEvent;
-    FOnSaveText: TScript2165Script_JsSaveTextEvent;
-    FOnApplyImport: TScript2165Script_JsApplyImportEvent;
+    FOnBeep: TScript2163Script_JsBeepEvent;
+    FOnSpeak: TScript2163Script_JsSpeechEvent;
+    FOnStopSpeech: TScript2163Script_JsStopSpeechEvent;
+    FOnSaveText: TScript2163Script_JsSaveTextEvent;
+    FOnApplyImport: TScript2163Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -2291,32 +2319,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript2165Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript2163Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2165Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2163Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript2165Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript2165Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript2165Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript2165Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript2165Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript2163Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript2163Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript2163Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript2163Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript2163Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript2182Script_JsTimerKind = (TScript2182Script_tkSayLater, TScript2182Script_tkDelayedBeep, TScript2182Script_tkGeneric);
-  TScript2182Script_JsTimer = record
+  TScript2180Script_JsTimerKind = (TScript2180Script_tkSayLater, TScript2180Script_tkDelayedBeep, TScript2180Script_tkGeneric);
+  TScript2180Script_JsTimer = record
     Id: Integer;
-    Kind: TScript2182Script_JsTimerKind;
+    Kind: TScript2180Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -2325,23 +2353,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript2182Script_JsTimerArray = array of TScript2182Script_JsTimer;
-  TScript2182Script_JsKeyEvent = record
+  TScript2180Script_JsTimerArray = array of TScript2180Script_JsTimer;
+  TScript2180Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript2182Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript2182Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript2182Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript2182Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript2182Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript2182Script = class
+  TScript2180Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript2180Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript2180Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript2180Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript2180Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript2180Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -2355,17 +2384,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript2182Script_JsTimerArray;
+    FTimers: TScript2180Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript2182Script_JsBeepEvent;
-    FOnSpeak: TScript2182Script_JsSpeechEvent;
-    FOnStopSpeech: TScript2182Script_JsStopSpeechEvent;
-    FOnSaveText: TScript2182Script_JsSaveTextEvent;
-    FOnApplyImport: TScript2182Script_JsApplyImportEvent;
+    FOnBeep: TScript2180Script_JsBeepEvent;
+    FOnSpeak: TScript2180Script_JsSpeechEvent;
+    FOnStopSpeech: TScript2180Script_JsStopSpeechEvent;
+    FOnSaveText: TScript2180Script_JsSaveTextEvent;
+    FOnApplyImport: TScript2180Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -2373,32 +2402,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript2182Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript2180Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2182Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2180Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript2182Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript2182Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript2182Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript2182Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript2182Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript2180Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript2180Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript2180Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript2180Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript2180Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript2199Script_JsTimerKind = (TScript2199Script_tkSayLater, TScript2199Script_tkDelayedBeep, TScript2199Script_tkGeneric);
-  TScript2199Script_JsTimer = record
+  TScript2197Script_JsTimerKind = (TScript2197Script_tkSayLater, TScript2197Script_tkDelayedBeep, TScript2197Script_tkGeneric);
+  TScript2197Script_JsTimer = record
     Id: Integer;
-    Kind: TScript2199Script_JsTimerKind;
+    Kind: TScript2197Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -2407,23 +2436,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript2199Script_JsTimerArray = array of TScript2199Script_JsTimer;
-  TScript2199Script_JsKeyEvent = record
+  TScript2197Script_JsTimerArray = array of TScript2197Script_JsTimer;
+  TScript2197Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript2199Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript2199Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript2199Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript2199Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript2199Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript2199Script = class
+  TScript2197Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript2197Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript2197Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript2197Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript2197Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript2197Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ffraction: Single;
     FField_fraction: TSFFloat;
     FBack_fraction: TSFFloat;
@@ -2437,17 +2467,17 @@ type
     FBack_checked: TSFBool;
     FDirty_checked: Boolean;
     FMasterGain: Single;
-    FTimers: TScript2199Script_JsTimerArray;
+    FTimers: TScript2197Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript2199Script_JsBeepEvent;
-    FOnSpeak: TScript2199Script_JsSpeechEvent;
-    FOnStopSpeech: TScript2199Script_JsStopSpeechEvent;
-    FOnSaveText: TScript2199Script_JsSaveTextEvent;
-    FOnApplyImport: TScript2199Script_JsApplyImportEvent;
+    FOnBeep: TScript2197Script_JsBeepEvent;
+    FOnSpeak: TScript2197Script_JsSpeechEvent;
+    FOnStopSpeech: TScript2197Script_JsStopSpeechEvent;
+    FOnSaveText: TScript2197Script_JsSaveTextEvent;
+    FOnApplyImport: TScript2197Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -2455,25 +2485,25 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript2199Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript2197Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2199Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2197Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript2199Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript2199Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript2199Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript2199Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript2199Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript2197Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript2197Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript2197Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript2197Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript2197Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
@@ -4084,557 +4114,558 @@ var
   Shape1684: TShapeNode;
   IndexedFaceSet1686: TIndexedFaceSetNode;
   TextureCoordinate1687: TTextureCoordinateNode;
-  WorldInfo1691: TWorldInfoNode;
-  Viewpoint1692: TViewpointNode;
-  Group1693: TGroupNode;
-  Transform1694: TTransformNode;
-  TouchSensor1695: TTouchSensorNode;
-  Shape1696: TShapeNode;
-  Appearance1697: TAppearanceNode;
-  Material1698: TMaterialNode;
-  Text1699: TTextNode;
-  FontStyle1700: TFontStyleNode;
-  Shape1701: TShapeNode;
-  Appearance1702: TAppearanceNode;
-  Material1703: TMaterialNode;
-  IndexedFaceSet1704: TIndexedFaceSetNode;
-  Coordinate1705: TCoordinateNode;
-  Script1706: TScriptNode;
-  FieldVal1707: TX3DEvent;
-  FieldVal1708: TSFFloat;
-  FieldVal1709: TSFColor;
-  FieldVal1710: TSFBool;
-  CompiledScript1706List: array of TScript1706Script;
-  Transform1711: TTransformNode;
-  TouchSensor1712: TTouchSensorNode;
-  Shape1713: TShapeNode;
-  Appearance1714: TAppearanceNode;
-  Material1715: TMaterialNode;
-  Text1716: TTextNode;
-  FontStyle1717: TFontStyleNode;
-  Shape1718: TShapeNode;
-  Appearance1719: TAppearanceNode;
-  Material1720: TMaterialNode;
-  IndexedFaceSet1721: TIndexedFaceSetNode;
-  Coordinate1722: TCoordinateNode;
-  Script1723: TScriptNode;
-  FieldVal1724: TX3DEvent;
-  FieldVal1725: TSFFloat;
-  FieldVal1726: TSFColor;
-  FieldVal1727: TSFBool;
-  CompiledScript1723List: array of TScript1723Script;
-  Transform1728: TTransformNode;
-  TouchSensor1729: TTouchSensorNode;
-  Shape1730: TShapeNode;
-  Appearance1731: TAppearanceNode;
-  Material1732: TMaterialNode;
-  Text1733: TTextNode;
-  FontStyle1734: TFontStyleNode;
-  Shape1735: TShapeNode;
-  Appearance1736: TAppearanceNode;
-  Material1737: TMaterialNode;
-  IndexedFaceSet1738: TIndexedFaceSetNode;
-  Coordinate1739: TCoordinateNode;
-  Script1740: TScriptNode;
-  FieldVal1741: TX3DEvent;
-  FieldVal1742: TSFFloat;
-  FieldVal1743: TSFColor;
-  FieldVal1744: TSFBool;
-  CompiledScript1740List: array of TScript1740Script;
-  Transform1745: TTransformNode;
-  TouchSensor1746: TTouchSensorNode;
-  Shape1747: TShapeNode;
-  Appearance1748: TAppearanceNode;
-  Material1749: TMaterialNode;
-  Text1750: TTextNode;
-  FontStyle1751: TFontStyleNode;
-  Shape1752: TShapeNode;
-  Appearance1753: TAppearanceNode;
-  Material1754: TMaterialNode;
-  IndexedFaceSet1755: TIndexedFaceSetNode;
-  Coordinate1756: TCoordinateNode;
-  Script1757: TScriptNode;
-  FieldVal1758: TX3DEvent;
-  FieldVal1759: TSFFloat;
-  FieldVal1760: TSFColor;
-  FieldVal1761: TSFBool;
-  CompiledScript1757List: array of TScript1757Script;
-  Transform1762: TTransformNode;
-  TouchSensor1763: TTouchSensorNode;
-  Shape1764: TShapeNode;
-  Appearance1765: TAppearanceNode;
-  Material1766: TMaterialNode;
-  Text1767: TTextNode;
-  FontStyle1768: TFontStyleNode;
-  Shape1769: TShapeNode;
-  Appearance1770: TAppearanceNode;
-  Material1771: TMaterialNode;
-  IndexedFaceSet1772: TIndexedFaceSetNode;
-  Coordinate1773: TCoordinateNode;
-  Script1774: TScriptNode;
-  FieldVal1775: TX3DEvent;
-  FieldVal1776: TSFFloat;
-  FieldVal1777: TSFColor;
-  FieldVal1778: TSFBool;
-  CompiledScript1774List: array of TScript1774Script;
-  Transform1779: TTransformNode;
-  TouchSensor1780: TTouchSensorNode;
-  Shape1781: TShapeNode;
-  Appearance1782: TAppearanceNode;
-  Material1783: TMaterialNode;
-  Text1784: TTextNode;
-  FontStyle1785: TFontStyleNode;
-  Shape1786: TShapeNode;
-  Appearance1787: TAppearanceNode;
-  Material1788: TMaterialNode;
-  IndexedFaceSet1789: TIndexedFaceSetNode;
-  Coordinate1790: TCoordinateNode;
-  Script1791: TScriptNode;
-  FieldVal1792: TX3DEvent;
-  FieldVal1793: TSFFloat;
-  FieldVal1794: TSFColor;
-  FieldVal1795: TSFBool;
-  CompiledScript1791List: array of TScript1791Script;
-  Transform1796: TTransformNode;
-  TouchSensor1797: TTouchSensorNode;
-  Shape1798: TShapeNode;
-  Appearance1799: TAppearanceNode;
-  Material1800: TMaterialNode;
-  Text1801: TTextNode;
-  FontStyle1802: TFontStyleNode;
-  Shape1803: TShapeNode;
-  Appearance1804: TAppearanceNode;
-  Material1805: TMaterialNode;
-  IndexedFaceSet1806: TIndexedFaceSetNode;
-  Coordinate1807: TCoordinateNode;
-  Script1808: TScriptNode;
-  FieldVal1809: TX3DEvent;
-  FieldVal1810: TSFFloat;
-  FieldVal1811: TSFColor;
-  FieldVal1812: TSFBool;
-  CompiledScript1808List: array of TScript1808Script;
-  Transform1813: TTransformNode;
-  TouchSensor1814: TTouchSensorNode;
-  Shape1815: TShapeNode;
-  Appearance1816: TAppearanceNode;
-  Material1817: TMaterialNode;
-  Text1818: TTextNode;
-  FontStyle1819: TFontStyleNode;
-  Shape1820: TShapeNode;
-  Appearance1821: TAppearanceNode;
-  Material1822: TMaterialNode;
-  IndexedFaceSet1823: TIndexedFaceSetNode;
-  Coordinate1824: TCoordinateNode;
-  Script1825: TScriptNode;
-  FieldVal1826: TX3DEvent;
-  FieldVal1827: TSFFloat;
-  FieldVal1828: TSFColor;
-  FieldVal1829: TSFBool;
-  CompiledScript1825List: array of TScript1825Script;
-  Transform1830: TTransformNode;
-  TouchSensor1831: TTouchSensorNode;
-  Shape1832: TShapeNode;
-  Appearance1833: TAppearanceNode;
-  Material1834: TMaterialNode;
-  Text1835: TTextNode;
-  FontStyle1836: TFontStyleNode;
-  Shape1837: TShapeNode;
-  Appearance1838: TAppearanceNode;
-  Material1839: TMaterialNode;
-  IndexedFaceSet1840: TIndexedFaceSetNode;
-  Coordinate1841: TCoordinateNode;
-  Script1842: TScriptNode;
-  FieldVal1843: TX3DEvent;
-  FieldVal1844: TSFFloat;
-  FieldVal1845: TSFColor;
-  FieldVal1846: TSFBool;
-  CompiledScript1842List: array of TScript1842Script;
-  Transform1847: TTransformNode;
-  TouchSensor1848: TTouchSensorNode;
-  Shape1849: TShapeNode;
-  Appearance1850: TAppearanceNode;
-  Material1851: TMaterialNode;
-  Text1852: TTextNode;
-  FontStyle1853: TFontStyleNode;
-  Shape1854: TShapeNode;
-  Appearance1855: TAppearanceNode;
-  Material1856: TMaterialNode;
-  IndexedFaceSet1857: TIndexedFaceSetNode;
-  Coordinate1858: TCoordinateNode;
-  Script1859: TScriptNode;
-  FieldVal1860: TX3DEvent;
-  FieldVal1861: TSFFloat;
-  FieldVal1862: TSFColor;
-  FieldVal1863: TSFBool;
-  CompiledScript1859List: array of TScript1859Script;
-  Transform1864: TTransformNode;
-  TouchSensor1865: TTouchSensorNode;
-  Shape1866: TShapeNode;
-  Appearance1867: TAppearanceNode;
-  Material1868: TMaterialNode;
-  Text1869: TTextNode;
-  FontStyle1870: TFontStyleNode;
-  Shape1871: TShapeNode;
-  Appearance1872: TAppearanceNode;
-  Material1873: TMaterialNode;
-  IndexedFaceSet1874: TIndexedFaceSetNode;
-  Coordinate1875: TCoordinateNode;
-  Script1876: TScriptNode;
-  FieldVal1877: TX3DEvent;
-  FieldVal1878: TSFFloat;
-  FieldVal1879: TSFColor;
-  FieldVal1880: TSFBool;
-  CompiledScript1876List: array of TScript1876Script;
-  Transform1881: TTransformNode;
-  TouchSensor1882: TTouchSensorNode;
-  Shape1883: TShapeNode;
-  Appearance1884: TAppearanceNode;
-  Material1885: TMaterialNode;
-  Text1886: TTextNode;
-  FontStyle1887: TFontStyleNode;
-  Shape1888: TShapeNode;
-  Appearance1889: TAppearanceNode;
-  Material1890: TMaterialNode;
-  IndexedFaceSet1891: TIndexedFaceSetNode;
-  Coordinate1892: TCoordinateNode;
-  Script1893: TScriptNode;
-  FieldVal1894: TX3DEvent;
-  FieldVal1895: TSFFloat;
-  FieldVal1896: TSFColor;
-  FieldVal1897: TSFBool;
-  CompiledScript1893List: array of TScript1893Script;
-  Transform1898: TTransformNode;
-  TouchSensor1899: TTouchSensorNode;
-  Shape1900: TShapeNode;
-  Appearance1901: TAppearanceNode;
-  Material1902: TMaterialNode;
-  Text1903: TTextNode;
-  FontStyle1904: TFontStyleNode;
-  Shape1905: TShapeNode;
-  Appearance1906: TAppearanceNode;
-  Material1907: TMaterialNode;
-  IndexedFaceSet1908: TIndexedFaceSetNode;
-  Coordinate1909: TCoordinateNode;
-  Script1910: TScriptNode;
-  FieldVal1911: TX3DEvent;
-  FieldVal1912: TSFFloat;
-  FieldVal1913: TSFColor;
-  FieldVal1914: TSFBool;
-  CompiledScript1910List: array of TScript1910Script;
-  Transform1915: TTransformNode;
-  TouchSensor1916: TTouchSensorNode;
-  Shape1917: TShapeNode;
-  Appearance1918: TAppearanceNode;
-  Material1919: TMaterialNode;
-  Text1920: TTextNode;
-  FontStyle1921: TFontStyleNode;
-  Shape1922: TShapeNode;
-  Appearance1923: TAppearanceNode;
-  Material1924: TMaterialNode;
-  IndexedFaceSet1925: TIndexedFaceSetNode;
-  Coordinate1926: TCoordinateNode;
-  Script1927: TScriptNode;
-  FieldVal1928: TX3DEvent;
-  FieldVal1929: TSFFloat;
-  FieldVal1930: TSFColor;
-  FieldVal1931: TSFBool;
-  CompiledScript1927List: array of TScript1927Script;
-  Transform1932: TTransformNode;
-  TouchSensor1933: TTouchSensorNode;
-  Shape1934: TShapeNode;
-  Appearance1935: TAppearanceNode;
-  Material1936: TMaterialNode;
-  Text1937: TTextNode;
-  FontStyle1938: TFontStyleNode;
-  Shape1939: TShapeNode;
-  Appearance1940: TAppearanceNode;
-  Material1941: TMaterialNode;
-  IndexedFaceSet1942: TIndexedFaceSetNode;
-  Coordinate1943: TCoordinateNode;
-  Script1944: TScriptNode;
-  FieldVal1945: TX3DEvent;
-  FieldVal1946: TSFFloat;
-  FieldVal1947: TSFColor;
-  FieldVal1948: TSFBool;
-  CompiledScript1944List: array of TScript1944Script;
-  Transform1949: TTransformNode;
-  TouchSensor1950: TTouchSensorNode;
-  Shape1951: TShapeNode;
-  Appearance1952: TAppearanceNode;
-  Material1953: TMaterialNode;
-  Text1954: TTextNode;
-  FontStyle1955: TFontStyleNode;
-  Shape1956: TShapeNode;
-  Appearance1957: TAppearanceNode;
-  Material1958: TMaterialNode;
-  IndexedFaceSet1959: TIndexedFaceSetNode;
-  Coordinate1960: TCoordinateNode;
-  Script1961: TScriptNode;
-  FieldVal1962: TX3DEvent;
-  FieldVal1963: TSFFloat;
-  FieldVal1964: TSFColor;
-  FieldVal1965: TSFBool;
-  CompiledScript1961List: array of TScript1961Script;
-  Transform1966: TTransformNode;
-  TouchSensor1967: TTouchSensorNode;
-  Shape1968: TShapeNode;
-  Appearance1969: TAppearanceNode;
-  Material1970: TMaterialNode;
-  Text1971: TTextNode;
-  FontStyle1972: TFontStyleNode;
-  Shape1973: TShapeNode;
-  Appearance1974: TAppearanceNode;
-  Material1975: TMaterialNode;
-  IndexedFaceSet1976: TIndexedFaceSetNode;
-  Coordinate1977: TCoordinateNode;
-  Script1978: TScriptNode;
-  FieldVal1979: TX3DEvent;
-  FieldVal1980: TSFFloat;
-  FieldVal1981: TSFColor;
-  FieldVal1982: TSFBool;
-  CompiledScript1978List: array of TScript1978Script;
-  Transform1983: TTransformNode;
-  TouchSensor1984: TTouchSensorNode;
-  Shape1985: TShapeNode;
-  Appearance1986: TAppearanceNode;
-  Material1987: TMaterialNode;
-  Text1988: TTextNode;
-  FontStyle1989: TFontStyleNode;
-  Shape1990: TShapeNode;
-  Appearance1991: TAppearanceNode;
-  Material1992: TMaterialNode;
-  IndexedFaceSet1993: TIndexedFaceSetNode;
-  Coordinate1994: TCoordinateNode;
-  Script1995: TScriptNode;
-  FieldVal1996: TX3DEvent;
-  FieldVal1997: TSFFloat;
-  FieldVal1998: TSFColor;
-  FieldVal1999: TSFBool;
-  CompiledScript1995List: array of TScript1995Script;
-  Transform2000: TTransformNode;
-  TouchSensor2001: TTouchSensorNode;
-  Shape2002: TShapeNode;
-  Appearance2003: TAppearanceNode;
-  Material2004: TMaterialNode;
-  Text2005: TTextNode;
-  FontStyle2006: TFontStyleNode;
-  Shape2007: TShapeNode;
-  Appearance2008: TAppearanceNode;
-  Material2009: TMaterialNode;
-  IndexedFaceSet2010: TIndexedFaceSetNode;
-  Coordinate2011: TCoordinateNode;
-  Script2012: TScriptNode;
-  FieldVal2013: TX3DEvent;
-  FieldVal2014: TSFFloat;
-  FieldVal2015: TSFColor;
-  FieldVal2016: TSFBool;
-  CompiledScript2012List: array of TScript2012Script;
-  Transform2017: TTransformNode;
-  TouchSensor2018: TTouchSensorNode;
-  Shape2019: TShapeNode;
-  Appearance2020: TAppearanceNode;
-  Material2021: TMaterialNode;
-  Text2022: TTextNode;
-  FontStyle2023: TFontStyleNode;
-  Shape2024: TShapeNode;
-  Appearance2025: TAppearanceNode;
-  Material2026: TMaterialNode;
-  IndexedFaceSet2027: TIndexedFaceSetNode;
-  Coordinate2028: TCoordinateNode;
-  Script2029: TScriptNode;
-  FieldVal2030: TX3DEvent;
-  FieldVal2031: TSFFloat;
-  FieldVal2032: TSFColor;
-  FieldVal2033: TSFBool;
-  CompiledScript2029List: array of TScript2029Script;
-  Transform2034: TTransformNode;
-  TouchSensor2035: TTouchSensorNode;
-  Shape2036: TShapeNode;
-  Appearance2037: TAppearanceNode;
-  Material2038: TMaterialNode;
-  Text2039: TTextNode;
-  FontStyle2040: TFontStyleNode;
-  Shape2041: TShapeNode;
-  Appearance2042: TAppearanceNode;
-  Material2043: TMaterialNode;
-  IndexedFaceSet2044: TIndexedFaceSetNode;
-  Coordinate2045: TCoordinateNode;
-  Script2046: TScriptNode;
-  FieldVal2047: TX3DEvent;
-  FieldVal2048: TSFFloat;
-  FieldVal2049: TSFColor;
-  FieldVal2050: TSFBool;
-  CompiledScript2046List: array of TScript2046Script;
-  Transform2051: TTransformNode;
-  TouchSensor2052: TTouchSensorNode;
-  Shape2053: TShapeNode;
-  Appearance2054: TAppearanceNode;
-  Material2055: TMaterialNode;
-  Text2056: TTextNode;
-  FontStyle2057: TFontStyleNode;
-  Shape2058: TShapeNode;
-  Appearance2059: TAppearanceNode;
-  Material2060: TMaterialNode;
-  IndexedFaceSet2061: TIndexedFaceSetNode;
-  Coordinate2062: TCoordinateNode;
-  Script2063: TScriptNode;
-  FieldVal2064: TX3DEvent;
-  FieldVal2065: TSFFloat;
-  FieldVal2066: TSFColor;
-  FieldVal2067: TSFBool;
-  CompiledScript2063List: array of TScript2063Script;
-  Transform2068: TTransformNode;
-  TouchSensor2069: TTouchSensorNode;
-  Shape2070: TShapeNode;
-  Appearance2071: TAppearanceNode;
-  Material2072: TMaterialNode;
-  Text2073: TTextNode;
-  FontStyle2074: TFontStyleNode;
-  Shape2075: TShapeNode;
-  Appearance2076: TAppearanceNode;
-  Material2077: TMaterialNode;
-  IndexedFaceSet2078: TIndexedFaceSetNode;
-  Coordinate2079: TCoordinateNode;
-  Script2080: TScriptNode;
-  FieldVal2081: TX3DEvent;
-  FieldVal2082: TSFFloat;
-  FieldVal2083: TSFColor;
-  FieldVal2084: TSFBool;
-  CompiledScript2080List: array of TScript2080Script;
-  Transform2085: TTransformNode;
-  TouchSensor2086: TTouchSensorNode;
-  Shape2087: TShapeNode;
-  Appearance2088: TAppearanceNode;
-  Material2089: TMaterialNode;
-  Text2090: TTextNode;
-  FontStyle2091: TFontStyleNode;
-  Shape2092: TShapeNode;
-  Appearance2093: TAppearanceNode;
-  Material2094: TMaterialNode;
-  IndexedFaceSet2095: TIndexedFaceSetNode;
-  Coordinate2096: TCoordinateNode;
-  Script2097: TScriptNode;
-  FieldVal2098: TX3DEvent;
-  FieldVal2099: TSFFloat;
-  FieldVal2100: TSFColor;
-  FieldVal2101: TSFBool;
-  CompiledScript2097List: array of TScript2097Script;
-  Transform2102: TTransformNode;
-  TouchSensor2103: TTouchSensorNode;
-  Shape2104: TShapeNode;
-  Appearance2105: TAppearanceNode;
-  Material2106: TMaterialNode;
-  Text2107: TTextNode;
-  FontStyle2108: TFontStyleNode;
-  Shape2109: TShapeNode;
-  Appearance2110: TAppearanceNode;
-  Material2111: TMaterialNode;
-  IndexedFaceSet2112: TIndexedFaceSetNode;
-  Coordinate2113: TCoordinateNode;
-  Script2114: TScriptNode;
-  FieldVal2115: TX3DEvent;
-  FieldVal2116: TSFFloat;
-  FieldVal2117: TSFColor;
-  FieldVal2118: TSFBool;
-  CompiledScript2114List: array of TScript2114Script;
-  Transform2119: TTransformNode;
-  TouchSensor2120: TTouchSensorNode;
-  Shape2121: TShapeNode;
-  Appearance2122: TAppearanceNode;
-  Material2123: TMaterialNode;
-  Text2124: TTextNode;
-  FontStyle2125: TFontStyleNode;
-  Shape2126: TShapeNode;
-  Appearance2127: TAppearanceNode;
-  Material2128: TMaterialNode;
-  IndexedFaceSet2129: TIndexedFaceSetNode;
-  Coordinate2130: TCoordinateNode;
-  Script2131: TScriptNode;
-  FieldVal2132: TX3DEvent;
-  FieldVal2133: TSFFloat;
-  FieldVal2134: TSFColor;
-  FieldVal2135: TSFBool;
-  CompiledScript2131List: array of TScript2131Script;
-  Transform2136: TTransformNode;
-  TouchSensor2137: TTouchSensorNode;
-  Shape2138: TShapeNode;
-  Appearance2139: TAppearanceNode;
-  Material2140: TMaterialNode;
-  Text2141: TTextNode;
-  FontStyle2142: TFontStyleNode;
-  Shape2143: TShapeNode;
-  Appearance2144: TAppearanceNode;
-  Material2145: TMaterialNode;
-  IndexedFaceSet2146: TIndexedFaceSetNode;
-  Coordinate2147: TCoordinateNode;
-  Script2148: TScriptNode;
-  FieldVal2149: TX3DEvent;
-  FieldVal2150: TSFFloat;
-  FieldVal2151: TSFColor;
-  FieldVal2152: TSFBool;
-  CompiledScript2148List: array of TScript2148Script;
-  Transform2153: TTransformNode;
-  TouchSensor2154: TTouchSensorNode;
-  Shape2155: TShapeNode;
-  Appearance2156: TAppearanceNode;
-  Material2157: TMaterialNode;
-  Text2158: TTextNode;
-  FontStyle2159: TFontStyleNode;
-  Shape2160: TShapeNode;
-  Appearance2161: TAppearanceNode;
-  Material2162: TMaterialNode;
-  IndexedFaceSet2163: TIndexedFaceSetNode;
-  Coordinate2164: TCoordinateNode;
-  Script2165: TScriptNode;
-  FieldVal2166: TX3DEvent;
-  FieldVal2167: TSFFloat;
-  FieldVal2168: TSFColor;
-  FieldVal2169: TSFBool;
-  CompiledScript2165List: array of TScript2165Script;
-  Transform2170: TTransformNode;
-  TouchSensor2171: TTouchSensorNode;
-  Shape2172: TShapeNode;
-  Appearance2173: TAppearanceNode;
-  Material2174: TMaterialNode;
-  Text2175: TTextNode;
-  FontStyle2176: TFontStyleNode;
-  Shape2177: TShapeNode;
-  Appearance2178: TAppearanceNode;
-  Material2179: TMaterialNode;
-  IndexedFaceSet2180: TIndexedFaceSetNode;
-  Coordinate2181: TCoordinateNode;
-  Script2182: TScriptNode;
-  FieldVal2183: TX3DEvent;
-  FieldVal2184: TSFFloat;
-  FieldVal2185: TSFColor;
-  FieldVal2186: TSFBool;
-  CompiledScript2182List: array of TScript2182Script;
-  Transform2187: TTransformNode;
-  TouchSensor2188: TTouchSensorNode;
-  Shape2189: TShapeNode;
-  Appearance2190: TAppearanceNode;
-  Material2191: TMaterialNode;
-  Text2192: TTextNode;
-  FontStyle2193: TFontStyleNode;
-  Shape2194: TShapeNode;
-  Appearance2195: TAppearanceNode;
-  Material2196: TMaterialNode;
-  IndexedFaceSet2197: TIndexedFaceSetNode;
-  Coordinate2198: TCoordinateNode;
-  Script2199: TScriptNode;
-  FieldVal2200: TX3DEvent;
-  FieldVal2201: TSFFloat;
-  FieldVal2202: TSFColor;
-  FieldVal2203: TSFBool;
-  CompiledScript2199List: array of TScript2199Script;
+  WorldInfo1689: TWorldInfoNode;
+  Viewpoint1690: TViewpointNode;
+  Group1691: TGroupNode;
+  Transform1692: TTransformNode;
+  TouchSensor1693: TTouchSensorNode;
+  Shape1694: TShapeNode;
+  Appearance1695: TAppearanceNode;
+  Material1696: TMaterialNode;
+  Text1697: TTextNode;
+  FontStyle1698: TFontStyleNode;
+  Shape1699: TShapeNode;
+  Appearance1700: TAppearanceNode;
+  Material1701: TMaterialNode;
+  IndexedFaceSet1702: TIndexedFaceSetNode;
+  Coordinate1703: TCoordinateNode;
+  Script1704: TScriptNode;
+  FieldVal1705: TX3DEvent;
+  FieldVal1706: TSFFloat;
+  FieldVal1707: TSFColor;
+  FieldVal1708: TSFBool;
+  CompiledScript1704List: array of TScript1704Script;
+  Transform1709: TTransformNode;
+  TouchSensor1710: TTouchSensorNode;
+  Shape1711: TShapeNode;
+  Appearance1712: TAppearanceNode;
+  Material1713: TMaterialNode;
+  Text1714: TTextNode;
+  FontStyle1715: TFontStyleNode;
+  Shape1716: TShapeNode;
+  Appearance1717: TAppearanceNode;
+  Material1718: TMaterialNode;
+  IndexedFaceSet1719: TIndexedFaceSetNode;
+  Coordinate1720: TCoordinateNode;
+  Script1721: TScriptNode;
+  FieldVal1722: TX3DEvent;
+  FieldVal1723: TSFFloat;
+  FieldVal1724: TSFColor;
+  FieldVal1725: TSFBool;
+  CompiledScript1721List: array of TScript1721Script;
+  Transform1726: TTransformNode;
+  TouchSensor1727: TTouchSensorNode;
+  Shape1728: TShapeNode;
+  Appearance1729: TAppearanceNode;
+  Material1730: TMaterialNode;
+  Text1731: TTextNode;
+  FontStyle1732: TFontStyleNode;
+  Shape1733: TShapeNode;
+  Appearance1734: TAppearanceNode;
+  Material1735: TMaterialNode;
+  IndexedFaceSet1736: TIndexedFaceSetNode;
+  Coordinate1737: TCoordinateNode;
+  Script1738: TScriptNode;
+  FieldVal1739: TX3DEvent;
+  FieldVal1740: TSFFloat;
+  FieldVal1741: TSFColor;
+  FieldVal1742: TSFBool;
+  CompiledScript1738List: array of TScript1738Script;
+  Transform1743: TTransformNode;
+  TouchSensor1744: TTouchSensorNode;
+  Shape1745: TShapeNode;
+  Appearance1746: TAppearanceNode;
+  Material1747: TMaterialNode;
+  Text1748: TTextNode;
+  FontStyle1749: TFontStyleNode;
+  Shape1750: TShapeNode;
+  Appearance1751: TAppearanceNode;
+  Material1752: TMaterialNode;
+  IndexedFaceSet1753: TIndexedFaceSetNode;
+  Coordinate1754: TCoordinateNode;
+  Script1755: TScriptNode;
+  FieldVal1756: TX3DEvent;
+  FieldVal1757: TSFFloat;
+  FieldVal1758: TSFColor;
+  FieldVal1759: TSFBool;
+  CompiledScript1755List: array of TScript1755Script;
+  Transform1760: TTransformNode;
+  TouchSensor1761: TTouchSensorNode;
+  Shape1762: TShapeNode;
+  Appearance1763: TAppearanceNode;
+  Material1764: TMaterialNode;
+  Text1765: TTextNode;
+  FontStyle1766: TFontStyleNode;
+  Shape1767: TShapeNode;
+  Appearance1768: TAppearanceNode;
+  Material1769: TMaterialNode;
+  IndexedFaceSet1770: TIndexedFaceSetNode;
+  Coordinate1771: TCoordinateNode;
+  Script1772: TScriptNode;
+  FieldVal1773: TX3DEvent;
+  FieldVal1774: TSFFloat;
+  FieldVal1775: TSFColor;
+  FieldVal1776: TSFBool;
+  CompiledScript1772List: array of TScript1772Script;
+  Transform1777: TTransformNode;
+  TouchSensor1778: TTouchSensorNode;
+  Shape1779: TShapeNode;
+  Appearance1780: TAppearanceNode;
+  Material1781: TMaterialNode;
+  Text1782: TTextNode;
+  FontStyle1783: TFontStyleNode;
+  Shape1784: TShapeNode;
+  Appearance1785: TAppearanceNode;
+  Material1786: TMaterialNode;
+  IndexedFaceSet1787: TIndexedFaceSetNode;
+  Coordinate1788: TCoordinateNode;
+  Script1789: TScriptNode;
+  FieldVal1790: TX3DEvent;
+  FieldVal1791: TSFFloat;
+  FieldVal1792: TSFColor;
+  FieldVal1793: TSFBool;
+  CompiledScript1789List: array of TScript1789Script;
+  Transform1794: TTransformNode;
+  TouchSensor1795: TTouchSensorNode;
+  Shape1796: TShapeNode;
+  Appearance1797: TAppearanceNode;
+  Material1798: TMaterialNode;
+  Text1799: TTextNode;
+  FontStyle1800: TFontStyleNode;
+  Shape1801: TShapeNode;
+  Appearance1802: TAppearanceNode;
+  Material1803: TMaterialNode;
+  IndexedFaceSet1804: TIndexedFaceSetNode;
+  Coordinate1805: TCoordinateNode;
+  Script1806: TScriptNode;
+  FieldVal1807: TX3DEvent;
+  FieldVal1808: TSFFloat;
+  FieldVal1809: TSFColor;
+  FieldVal1810: TSFBool;
+  CompiledScript1806List: array of TScript1806Script;
+  Transform1811: TTransformNode;
+  TouchSensor1812: TTouchSensorNode;
+  Shape1813: TShapeNode;
+  Appearance1814: TAppearanceNode;
+  Material1815: TMaterialNode;
+  Text1816: TTextNode;
+  FontStyle1817: TFontStyleNode;
+  Shape1818: TShapeNode;
+  Appearance1819: TAppearanceNode;
+  Material1820: TMaterialNode;
+  IndexedFaceSet1821: TIndexedFaceSetNode;
+  Coordinate1822: TCoordinateNode;
+  Script1823: TScriptNode;
+  FieldVal1824: TX3DEvent;
+  FieldVal1825: TSFFloat;
+  FieldVal1826: TSFColor;
+  FieldVal1827: TSFBool;
+  CompiledScript1823List: array of TScript1823Script;
+  Transform1828: TTransformNode;
+  TouchSensor1829: TTouchSensorNode;
+  Shape1830: TShapeNode;
+  Appearance1831: TAppearanceNode;
+  Material1832: TMaterialNode;
+  Text1833: TTextNode;
+  FontStyle1834: TFontStyleNode;
+  Shape1835: TShapeNode;
+  Appearance1836: TAppearanceNode;
+  Material1837: TMaterialNode;
+  IndexedFaceSet1838: TIndexedFaceSetNode;
+  Coordinate1839: TCoordinateNode;
+  Script1840: TScriptNode;
+  FieldVal1841: TX3DEvent;
+  FieldVal1842: TSFFloat;
+  FieldVal1843: TSFColor;
+  FieldVal1844: TSFBool;
+  CompiledScript1840List: array of TScript1840Script;
+  Transform1845: TTransformNode;
+  TouchSensor1846: TTouchSensorNode;
+  Shape1847: TShapeNode;
+  Appearance1848: TAppearanceNode;
+  Material1849: TMaterialNode;
+  Text1850: TTextNode;
+  FontStyle1851: TFontStyleNode;
+  Shape1852: TShapeNode;
+  Appearance1853: TAppearanceNode;
+  Material1854: TMaterialNode;
+  IndexedFaceSet1855: TIndexedFaceSetNode;
+  Coordinate1856: TCoordinateNode;
+  Script1857: TScriptNode;
+  FieldVal1858: TX3DEvent;
+  FieldVal1859: TSFFloat;
+  FieldVal1860: TSFColor;
+  FieldVal1861: TSFBool;
+  CompiledScript1857List: array of TScript1857Script;
+  Transform1862: TTransformNode;
+  TouchSensor1863: TTouchSensorNode;
+  Shape1864: TShapeNode;
+  Appearance1865: TAppearanceNode;
+  Material1866: TMaterialNode;
+  Text1867: TTextNode;
+  FontStyle1868: TFontStyleNode;
+  Shape1869: TShapeNode;
+  Appearance1870: TAppearanceNode;
+  Material1871: TMaterialNode;
+  IndexedFaceSet1872: TIndexedFaceSetNode;
+  Coordinate1873: TCoordinateNode;
+  Script1874: TScriptNode;
+  FieldVal1875: TX3DEvent;
+  FieldVal1876: TSFFloat;
+  FieldVal1877: TSFColor;
+  FieldVal1878: TSFBool;
+  CompiledScript1874List: array of TScript1874Script;
+  Transform1879: TTransformNode;
+  TouchSensor1880: TTouchSensorNode;
+  Shape1881: TShapeNode;
+  Appearance1882: TAppearanceNode;
+  Material1883: TMaterialNode;
+  Text1884: TTextNode;
+  FontStyle1885: TFontStyleNode;
+  Shape1886: TShapeNode;
+  Appearance1887: TAppearanceNode;
+  Material1888: TMaterialNode;
+  IndexedFaceSet1889: TIndexedFaceSetNode;
+  Coordinate1890: TCoordinateNode;
+  Script1891: TScriptNode;
+  FieldVal1892: TX3DEvent;
+  FieldVal1893: TSFFloat;
+  FieldVal1894: TSFColor;
+  FieldVal1895: TSFBool;
+  CompiledScript1891List: array of TScript1891Script;
+  Transform1896: TTransformNode;
+  TouchSensor1897: TTouchSensorNode;
+  Shape1898: TShapeNode;
+  Appearance1899: TAppearanceNode;
+  Material1900: TMaterialNode;
+  Text1901: TTextNode;
+  FontStyle1902: TFontStyleNode;
+  Shape1903: TShapeNode;
+  Appearance1904: TAppearanceNode;
+  Material1905: TMaterialNode;
+  IndexedFaceSet1906: TIndexedFaceSetNode;
+  Coordinate1907: TCoordinateNode;
+  Script1908: TScriptNode;
+  FieldVal1909: TX3DEvent;
+  FieldVal1910: TSFFloat;
+  FieldVal1911: TSFColor;
+  FieldVal1912: TSFBool;
+  CompiledScript1908List: array of TScript1908Script;
+  Transform1913: TTransformNode;
+  TouchSensor1914: TTouchSensorNode;
+  Shape1915: TShapeNode;
+  Appearance1916: TAppearanceNode;
+  Material1917: TMaterialNode;
+  Text1918: TTextNode;
+  FontStyle1919: TFontStyleNode;
+  Shape1920: TShapeNode;
+  Appearance1921: TAppearanceNode;
+  Material1922: TMaterialNode;
+  IndexedFaceSet1923: TIndexedFaceSetNode;
+  Coordinate1924: TCoordinateNode;
+  Script1925: TScriptNode;
+  FieldVal1926: TX3DEvent;
+  FieldVal1927: TSFFloat;
+  FieldVal1928: TSFColor;
+  FieldVal1929: TSFBool;
+  CompiledScript1925List: array of TScript1925Script;
+  Transform1930: TTransformNode;
+  TouchSensor1931: TTouchSensorNode;
+  Shape1932: TShapeNode;
+  Appearance1933: TAppearanceNode;
+  Material1934: TMaterialNode;
+  Text1935: TTextNode;
+  FontStyle1936: TFontStyleNode;
+  Shape1937: TShapeNode;
+  Appearance1938: TAppearanceNode;
+  Material1939: TMaterialNode;
+  IndexedFaceSet1940: TIndexedFaceSetNode;
+  Coordinate1941: TCoordinateNode;
+  Script1942: TScriptNode;
+  FieldVal1943: TX3DEvent;
+  FieldVal1944: TSFFloat;
+  FieldVal1945: TSFColor;
+  FieldVal1946: TSFBool;
+  CompiledScript1942List: array of TScript1942Script;
+  Transform1947: TTransformNode;
+  TouchSensor1948: TTouchSensorNode;
+  Shape1949: TShapeNode;
+  Appearance1950: TAppearanceNode;
+  Material1951: TMaterialNode;
+  Text1952: TTextNode;
+  FontStyle1953: TFontStyleNode;
+  Shape1954: TShapeNode;
+  Appearance1955: TAppearanceNode;
+  Material1956: TMaterialNode;
+  IndexedFaceSet1957: TIndexedFaceSetNode;
+  Coordinate1958: TCoordinateNode;
+  Script1959: TScriptNode;
+  FieldVal1960: TX3DEvent;
+  FieldVal1961: TSFFloat;
+  FieldVal1962: TSFColor;
+  FieldVal1963: TSFBool;
+  CompiledScript1959List: array of TScript1959Script;
+  Transform1964: TTransformNode;
+  TouchSensor1965: TTouchSensorNode;
+  Shape1966: TShapeNode;
+  Appearance1967: TAppearanceNode;
+  Material1968: TMaterialNode;
+  Text1969: TTextNode;
+  FontStyle1970: TFontStyleNode;
+  Shape1971: TShapeNode;
+  Appearance1972: TAppearanceNode;
+  Material1973: TMaterialNode;
+  IndexedFaceSet1974: TIndexedFaceSetNode;
+  Coordinate1975: TCoordinateNode;
+  Script1976: TScriptNode;
+  FieldVal1977: TX3DEvent;
+  FieldVal1978: TSFFloat;
+  FieldVal1979: TSFColor;
+  FieldVal1980: TSFBool;
+  CompiledScript1976List: array of TScript1976Script;
+  Transform1981: TTransformNode;
+  TouchSensor1982: TTouchSensorNode;
+  Shape1983: TShapeNode;
+  Appearance1984: TAppearanceNode;
+  Material1985: TMaterialNode;
+  Text1986: TTextNode;
+  FontStyle1987: TFontStyleNode;
+  Shape1988: TShapeNode;
+  Appearance1989: TAppearanceNode;
+  Material1990: TMaterialNode;
+  IndexedFaceSet1991: TIndexedFaceSetNode;
+  Coordinate1992: TCoordinateNode;
+  Script1993: TScriptNode;
+  FieldVal1994: TX3DEvent;
+  FieldVal1995: TSFFloat;
+  FieldVal1996: TSFColor;
+  FieldVal1997: TSFBool;
+  CompiledScript1993List: array of TScript1993Script;
+  Transform1998: TTransformNode;
+  TouchSensor1999: TTouchSensorNode;
+  Shape2000: TShapeNode;
+  Appearance2001: TAppearanceNode;
+  Material2002: TMaterialNode;
+  Text2003: TTextNode;
+  FontStyle2004: TFontStyleNode;
+  Shape2005: TShapeNode;
+  Appearance2006: TAppearanceNode;
+  Material2007: TMaterialNode;
+  IndexedFaceSet2008: TIndexedFaceSetNode;
+  Coordinate2009: TCoordinateNode;
+  Script2010: TScriptNode;
+  FieldVal2011: TX3DEvent;
+  FieldVal2012: TSFFloat;
+  FieldVal2013: TSFColor;
+  FieldVal2014: TSFBool;
+  CompiledScript2010List: array of TScript2010Script;
+  Transform2015: TTransformNode;
+  TouchSensor2016: TTouchSensorNode;
+  Shape2017: TShapeNode;
+  Appearance2018: TAppearanceNode;
+  Material2019: TMaterialNode;
+  Text2020: TTextNode;
+  FontStyle2021: TFontStyleNode;
+  Shape2022: TShapeNode;
+  Appearance2023: TAppearanceNode;
+  Material2024: TMaterialNode;
+  IndexedFaceSet2025: TIndexedFaceSetNode;
+  Coordinate2026: TCoordinateNode;
+  Script2027: TScriptNode;
+  FieldVal2028: TX3DEvent;
+  FieldVal2029: TSFFloat;
+  FieldVal2030: TSFColor;
+  FieldVal2031: TSFBool;
+  CompiledScript2027List: array of TScript2027Script;
+  Transform2032: TTransformNode;
+  TouchSensor2033: TTouchSensorNode;
+  Shape2034: TShapeNode;
+  Appearance2035: TAppearanceNode;
+  Material2036: TMaterialNode;
+  Text2037: TTextNode;
+  FontStyle2038: TFontStyleNode;
+  Shape2039: TShapeNode;
+  Appearance2040: TAppearanceNode;
+  Material2041: TMaterialNode;
+  IndexedFaceSet2042: TIndexedFaceSetNode;
+  Coordinate2043: TCoordinateNode;
+  Script2044: TScriptNode;
+  FieldVal2045: TX3DEvent;
+  FieldVal2046: TSFFloat;
+  FieldVal2047: TSFColor;
+  FieldVal2048: TSFBool;
+  CompiledScript2044List: array of TScript2044Script;
+  Transform2049: TTransformNode;
+  TouchSensor2050: TTouchSensorNode;
+  Shape2051: TShapeNode;
+  Appearance2052: TAppearanceNode;
+  Material2053: TMaterialNode;
+  Text2054: TTextNode;
+  FontStyle2055: TFontStyleNode;
+  Shape2056: TShapeNode;
+  Appearance2057: TAppearanceNode;
+  Material2058: TMaterialNode;
+  IndexedFaceSet2059: TIndexedFaceSetNode;
+  Coordinate2060: TCoordinateNode;
+  Script2061: TScriptNode;
+  FieldVal2062: TX3DEvent;
+  FieldVal2063: TSFFloat;
+  FieldVal2064: TSFColor;
+  FieldVal2065: TSFBool;
+  CompiledScript2061List: array of TScript2061Script;
+  Transform2066: TTransformNode;
+  TouchSensor2067: TTouchSensorNode;
+  Shape2068: TShapeNode;
+  Appearance2069: TAppearanceNode;
+  Material2070: TMaterialNode;
+  Text2071: TTextNode;
+  FontStyle2072: TFontStyleNode;
+  Shape2073: TShapeNode;
+  Appearance2074: TAppearanceNode;
+  Material2075: TMaterialNode;
+  IndexedFaceSet2076: TIndexedFaceSetNode;
+  Coordinate2077: TCoordinateNode;
+  Script2078: TScriptNode;
+  FieldVal2079: TX3DEvent;
+  FieldVal2080: TSFFloat;
+  FieldVal2081: TSFColor;
+  FieldVal2082: TSFBool;
+  CompiledScript2078List: array of TScript2078Script;
+  Transform2083: TTransformNode;
+  TouchSensor2084: TTouchSensorNode;
+  Shape2085: TShapeNode;
+  Appearance2086: TAppearanceNode;
+  Material2087: TMaterialNode;
+  Text2088: TTextNode;
+  FontStyle2089: TFontStyleNode;
+  Shape2090: TShapeNode;
+  Appearance2091: TAppearanceNode;
+  Material2092: TMaterialNode;
+  IndexedFaceSet2093: TIndexedFaceSetNode;
+  Coordinate2094: TCoordinateNode;
+  Script2095: TScriptNode;
+  FieldVal2096: TX3DEvent;
+  FieldVal2097: TSFFloat;
+  FieldVal2098: TSFColor;
+  FieldVal2099: TSFBool;
+  CompiledScript2095List: array of TScript2095Script;
+  Transform2100: TTransformNode;
+  TouchSensor2101: TTouchSensorNode;
+  Shape2102: TShapeNode;
+  Appearance2103: TAppearanceNode;
+  Material2104: TMaterialNode;
+  Text2105: TTextNode;
+  FontStyle2106: TFontStyleNode;
+  Shape2107: TShapeNode;
+  Appearance2108: TAppearanceNode;
+  Material2109: TMaterialNode;
+  IndexedFaceSet2110: TIndexedFaceSetNode;
+  Coordinate2111: TCoordinateNode;
+  Script2112: TScriptNode;
+  FieldVal2113: TX3DEvent;
+  FieldVal2114: TSFFloat;
+  FieldVal2115: TSFColor;
+  FieldVal2116: TSFBool;
+  CompiledScript2112List: array of TScript2112Script;
+  Transform2117: TTransformNode;
+  TouchSensor2118: TTouchSensorNode;
+  Shape2119: TShapeNode;
+  Appearance2120: TAppearanceNode;
+  Material2121: TMaterialNode;
+  Text2122: TTextNode;
+  FontStyle2123: TFontStyleNode;
+  Shape2124: TShapeNode;
+  Appearance2125: TAppearanceNode;
+  Material2126: TMaterialNode;
+  IndexedFaceSet2127: TIndexedFaceSetNode;
+  Coordinate2128: TCoordinateNode;
+  Script2129: TScriptNode;
+  FieldVal2130: TX3DEvent;
+  FieldVal2131: TSFFloat;
+  FieldVal2132: TSFColor;
+  FieldVal2133: TSFBool;
+  CompiledScript2129List: array of TScript2129Script;
+  Transform2134: TTransformNode;
+  TouchSensor2135: TTouchSensorNode;
+  Shape2136: TShapeNode;
+  Appearance2137: TAppearanceNode;
+  Material2138: TMaterialNode;
+  Text2139: TTextNode;
+  FontStyle2140: TFontStyleNode;
+  Shape2141: TShapeNode;
+  Appearance2142: TAppearanceNode;
+  Material2143: TMaterialNode;
+  IndexedFaceSet2144: TIndexedFaceSetNode;
+  Coordinate2145: TCoordinateNode;
+  Script2146: TScriptNode;
+  FieldVal2147: TX3DEvent;
+  FieldVal2148: TSFFloat;
+  FieldVal2149: TSFColor;
+  FieldVal2150: TSFBool;
+  CompiledScript2146List: array of TScript2146Script;
+  Transform2151: TTransformNode;
+  TouchSensor2152: TTouchSensorNode;
+  Shape2153: TShapeNode;
+  Appearance2154: TAppearanceNode;
+  Material2155: TMaterialNode;
+  Text2156: TTextNode;
+  FontStyle2157: TFontStyleNode;
+  Shape2158: TShapeNode;
+  Appearance2159: TAppearanceNode;
+  Material2160: TMaterialNode;
+  IndexedFaceSet2161: TIndexedFaceSetNode;
+  Coordinate2162: TCoordinateNode;
+  Script2163: TScriptNode;
+  FieldVal2164: TX3DEvent;
+  FieldVal2165: TSFFloat;
+  FieldVal2166: TSFColor;
+  FieldVal2167: TSFBool;
+  CompiledScript2163List: array of TScript2163Script;
+  Transform2168: TTransformNode;
+  TouchSensor2169: TTouchSensorNode;
+  Shape2170: TShapeNode;
+  Appearance2171: TAppearanceNode;
+  Material2172: TMaterialNode;
+  Text2173: TTextNode;
+  FontStyle2174: TFontStyleNode;
+  Shape2175: TShapeNode;
+  Appearance2176: TAppearanceNode;
+  Material2177: TMaterialNode;
+  IndexedFaceSet2178: TIndexedFaceSetNode;
+  Coordinate2179: TCoordinateNode;
+  Script2180: TScriptNode;
+  FieldVal2181: TX3DEvent;
+  FieldVal2182: TSFFloat;
+  FieldVal2183: TSFColor;
+  FieldVal2184: TSFBool;
+  CompiledScript2180List: array of TScript2180Script;
+  Transform2185: TTransformNode;
+  TouchSensor2186: TTouchSensorNode;
+  Shape2187: TShapeNode;
+  Appearance2188: TAppearanceNode;
+  Material2189: TMaterialNode;
+  Text2190: TTextNode;
+  FontStyle2191: TFontStyleNode;
+  Shape2192: TShapeNode;
+  Appearance2193: TAppearanceNode;
+  Material2194: TMaterialNode;
+  IndexedFaceSet2195: TIndexedFaceSetNode;
+  Coordinate2196: TCoordinateNode;
+  Script2197: TScriptNode;
+  FieldVal2198: TX3DEvent;
+  FieldVal2199: TSFFloat;
+  FieldVal2200: TSFColor;
+  FieldVal2201: TSFBool;
+  CompiledScript2197List: array of TScript2197Script;
 
-constructor TScript1706Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1704Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -4655,12 +4686,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1706Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1706Script;
+class function TScript1704Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1704Script;
 begin
-  Result := TScript1706Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1704Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1706Script.Destroy;
+destructor TScript1704Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -4672,12 +4704,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1706Script.Detach;
+procedure TScript1704Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1706Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1704Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -4720,7 +4753,7 @@ begin
   end;
 end;
 
-function TScript1706Script.JsAudioInit: Boolean;
+function TScript1704Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -4730,12 +4763,12 @@ begin
   end;
 end;
 
-procedure TScript1706Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1704Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1706Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1704Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -4858,7 +4891,7 @@ begin
   end;
 end;
 
-procedure TScript1706Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1704Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -4866,7 +4899,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1706Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1704Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -4876,7 +4909,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1706Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1704Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -4984,7 +5017,7 @@ begin
   end;
 end;
 
-procedure TScript1706Script.JsSpeechCancel;
+procedure TScript1704Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -5044,7 +5077,7 @@ begin
   {$endif}
 end;
 
-function TScript1706Script.JsSetTimeout(const AKind: TScript1706Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1704Script.JsSetTimeout(const AKind: TScript1704Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -5063,7 +5096,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1706Script.JsClearTimeout(const AId: Integer);
+procedure TScript1704Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -5080,23 +5113,23 @@ begin
   end;
 end;
 
-function TScript1706Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1704Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1706Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1704Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1706Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1706Script.Consume(const E: String);
+procedure TScript1704Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1706Script.Update(const SecondsPassed: Single);
+procedure TScript1704Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1704Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1706Script_JsTimer;
+  _fired: array of TScript1704Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -5120,27 +5153,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1706Script_tkSayLater:
+      TScript1704Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1706Script_tkDelayedBeep:
+      TScript1704Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1706Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1704Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1706Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1704Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -5171,13 +5204,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1723Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1721Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -5198,12 +5232,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1723Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1723Script;
+class function TScript1721Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1721Script;
 begin
-  Result := TScript1723Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1721Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1723Script.Destroy;
+destructor TScript1721Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -5215,12 +5250,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1723Script.Detach;
+procedure TScript1721Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1723Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1721Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -5263,7 +5299,7 @@ begin
   end;
 end;
 
-function TScript1723Script.JsAudioInit: Boolean;
+function TScript1721Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -5273,12 +5309,12 @@ begin
   end;
 end;
 
-procedure TScript1723Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1721Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1723Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1721Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -5401,7 +5437,7 @@ begin
   end;
 end;
 
-procedure TScript1723Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1721Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -5409,7 +5445,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1723Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1721Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -5419,7 +5455,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1723Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1721Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -5527,7 +5563,7 @@ begin
   end;
 end;
 
-procedure TScript1723Script.JsSpeechCancel;
+procedure TScript1721Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -5587,7 +5623,7 @@ begin
   {$endif}
 end;
 
-function TScript1723Script.JsSetTimeout(const AKind: TScript1723Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1721Script.JsSetTimeout(const AKind: TScript1721Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -5606,7 +5642,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1723Script.JsClearTimeout(const AId: Integer);
+procedure TScript1721Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -5623,23 +5659,23 @@ begin
   end;
 end;
 
-function TScript1723Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1721Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1723Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1721Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1723Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1723Script.Consume(const E: String);
+procedure TScript1721Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1723Script.Update(const SecondsPassed: Single);
+procedure TScript1721Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1721Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1723Script_JsTimer;
+  _fired: array of TScript1721Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -5663,27 +5699,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1723Script_tkSayLater:
+      TScript1721Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1723Script_tkDelayedBeep:
+      TScript1721Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1723Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1721Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1723Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1721Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -5714,13 +5750,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1740Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1738Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -5741,12 +5778,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1740Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1740Script;
+class function TScript1738Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1738Script;
 begin
-  Result := TScript1740Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1738Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1740Script.Destroy;
+destructor TScript1738Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -5758,12 +5796,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1740Script.Detach;
+procedure TScript1738Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1740Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1738Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -5806,7 +5845,7 @@ begin
   end;
 end;
 
-function TScript1740Script.JsAudioInit: Boolean;
+function TScript1738Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -5816,12 +5855,12 @@ begin
   end;
 end;
 
-procedure TScript1740Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1738Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1740Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1738Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -5944,7 +5983,7 @@ begin
   end;
 end;
 
-procedure TScript1740Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1738Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -5952,7 +5991,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1740Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1738Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -5962,7 +6001,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1740Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1738Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -6070,7 +6109,7 @@ begin
   end;
 end;
 
-procedure TScript1740Script.JsSpeechCancel;
+procedure TScript1738Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -6130,7 +6169,7 @@ begin
   {$endif}
 end;
 
-function TScript1740Script.JsSetTimeout(const AKind: TScript1740Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1738Script.JsSetTimeout(const AKind: TScript1738Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -6149,7 +6188,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1740Script.JsClearTimeout(const AId: Integer);
+procedure TScript1738Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -6166,23 +6205,23 @@ begin
   end;
 end;
 
-function TScript1740Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1738Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1740Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1738Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1740Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1740Script.Consume(const E: String);
+procedure TScript1738Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1740Script.Update(const SecondsPassed: Single);
+procedure TScript1738Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1738Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1740Script_JsTimer;
+  _fired: array of TScript1738Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -6206,27 +6245,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1740Script_tkSayLater:
+      TScript1738Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1740Script_tkDelayedBeep:
+      TScript1738Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1740Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1738Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1740Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1738Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -6257,13 +6296,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1757Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1755Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -6284,12 +6324,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1757Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1757Script;
+class function TScript1755Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1755Script;
 begin
-  Result := TScript1757Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1755Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1757Script.Destroy;
+destructor TScript1755Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -6301,12 +6342,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1757Script.Detach;
+procedure TScript1755Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1757Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1755Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -6349,7 +6391,7 @@ begin
   end;
 end;
 
-function TScript1757Script.JsAudioInit: Boolean;
+function TScript1755Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -6359,12 +6401,12 @@ begin
   end;
 end;
 
-procedure TScript1757Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1755Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1757Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1755Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -6487,7 +6529,7 @@ begin
   end;
 end;
 
-procedure TScript1757Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1755Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -6495,7 +6537,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1757Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1755Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -6505,7 +6547,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1757Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1755Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -6613,7 +6655,7 @@ begin
   end;
 end;
 
-procedure TScript1757Script.JsSpeechCancel;
+procedure TScript1755Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -6673,7 +6715,7 @@ begin
   {$endif}
 end;
 
-function TScript1757Script.JsSetTimeout(const AKind: TScript1757Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1755Script.JsSetTimeout(const AKind: TScript1755Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -6692,7 +6734,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1757Script.JsClearTimeout(const AId: Integer);
+procedure TScript1755Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -6709,23 +6751,23 @@ begin
   end;
 end;
 
-function TScript1757Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1755Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1757Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1755Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1757Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1757Script.Consume(const E: String);
+procedure TScript1755Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1757Script.Update(const SecondsPassed: Single);
+procedure TScript1755Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1755Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1757Script_JsTimer;
+  _fired: array of TScript1755Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -6749,27 +6791,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1757Script_tkSayLater:
+      TScript1755Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1757Script_tkDelayedBeep:
+      TScript1755Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1757Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1755Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1757Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1755Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -6800,13 +6842,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1774Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1772Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -6827,12 +6870,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1774Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1774Script;
+class function TScript1772Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1772Script;
 begin
-  Result := TScript1774Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1772Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1774Script.Destroy;
+destructor TScript1772Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -6844,12 +6888,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1774Script.Detach;
+procedure TScript1772Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1774Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1772Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -6892,7 +6937,7 @@ begin
   end;
 end;
 
-function TScript1774Script.JsAudioInit: Boolean;
+function TScript1772Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -6902,12 +6947,12 @@ begin
   end;
 end;
 
-procedure TScript1774Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1772Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1774Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1772Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -7030,7 +7075,7 @@ begin
   end;
 end;
 
-procedure TScript1774Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1772Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -7038,7 +7083,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1774Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1772Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -7048,7 +7093,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1774Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1772Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -7156,7 +7201,7 @@ begin
   end;
 end;
 
-procedure TScript1774Script.JsSpeechCancel;
+procedure TScript1772Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -7216,7 +7261,7 @@ begin
   {$endif}
 end;
 
-function TScript1774Script.JsSetTimeout(const AKind: TScript1774Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1772Script.JsSetTimeout(const AKind: TScript1772Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -7235,7 +7280,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1774Script.JsClearTimeout(const AId: Integer);
+procedure TScript1772Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -7252,23 +7297,23 @@ begin
   end;
 end;
 
-function TScript1774Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1772Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1774Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1772Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1774Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1774Script.Consume(const E: String);
+procedure TScript1772Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1774Script.Update(const SecondsPassed: Single);
+procedure TScript1772Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1772Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1774Script_JsTimer;
+  _fired: array of TScript1772Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -7292,27 +7337,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1774Script_tkSayLater:
+      TScript1772Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1774Script_tkDelayedBeep:
+      TScript1772Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1774Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1772Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1774Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1772Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -7343,13 +7388,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1791Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1789Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -7370,12 +7416,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1791Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1791Script;
+class function TScript1789Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1789Script;
 begin
-  Result := TScript1791Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1789Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1791Script.Destroy;
+destructor TScript1789Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -7387,12 +7434,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1791Script.Detach;
+procedure TScript1789Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1791Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1789Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -7435,7 +7483,7 @@ begin
   end;
 end;
 
-function TScript1791Script.JsAudioInit: Boolean;
+function TScript1789Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -7445,12 +7493,12 @@ begin
   end;
 end;
 
-procedure TScript1791Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1789Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1791Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1789Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -7573,7 +7621,7 @@ begin
   end;
 end;
 
-procedure TScript1791Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1789Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -7581,7 +7629,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1791Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1789Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -7591,7 +7639,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1791Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1789Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -7699,7 +7747,7 @@ begin
   end;
 end;
 
-procedure TScript1791Script.JsSpeechCancel;
+procedure TScript1789Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -7759,7 +7807,7 @@ begin
   {$endif}
 end;
 
-function TScript1791Script.JsSetTimeout(const AKind: TScript1791Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1789Script.JsSetTimeout(const AKind: TScript1789Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -7778,7 +7826,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1791Script.JsClearTimeout(const AId: Integer);
+procedure TScript1789Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -7795,23 +7843,23 @@ begin
   end;
 end;
 
-function TScript1791Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1789Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1791Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1789Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1791Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1791Script.Consume(const E: String);
+procedure TScript1789Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1791Script.Update(const SecondsPassed: Single);
+procedure TScript1789Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1789Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1791Script_JsTimer;
+  _fired: array of TScript1789Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -7835,27 +7883,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1791Script_tkSayLater:
+      TScript1789Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1791Script_tkDelayedBeep:
+      TScript1789Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1791Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1789Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1791Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1789Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -7886,13 +7934,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1808Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1806Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -7913,12 +7962,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1808Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1808Script;
+class function TScript1806Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1806Script;
 begin
-  Result := TScript1808Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1806Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1808Script.Destroy;
+destructor TScript1806Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -7930,12 +7980,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1808Script.Detach;
+procedure TScript1806Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1808Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1806Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -7978,7 +8029,7 @@ begin
   end;
 end;
 
-function TScript1808Script.JsAudioInit: Boolean;
+function TScript1806Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -7988,12 +8039,12 @@ begin
   end;
 end;
 
-procedure TScript1808Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1806Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1808Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1806Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -8116,7 +8167,7 @@ begin
   end;
 end;
 
-procedure TScript1808Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1806Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -8124,7 +8175,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1808Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1806Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -8134,7 +8185,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1808Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1806Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -8242,7 +8293,7 @@ begin
   end;
 end;
 
-procedure TScript1808Script.JsSpeechCancel;
+procedure TScript1806Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -8302,7 +8353,7 @@ begin
   {$endif}
 end;
 
-function TScript1808Script.JsSetTimeout(const AKind: TScript1808Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1806Script.JsSetTimeout(const AKind: TScript1806Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -8321,7 +8372,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1808Script.JsClearTimeout(const AId: Integer);
+procedure TScript1806Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -8338,23 +8389,23 @@ begin
   end;
 end;
 
-function TScript1808Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1806Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1808Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1806Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1808Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1808Script.Consume(const E: String);
+procedure TScript1806Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1808Script.Update(const SecondsPassed: Single);
+procedure TScript1806Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1806Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1808Script_JsTimer;
+  _fired: array of TScript1806Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -8378,27 +8429,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1808Script_tkSayLater:
+      TScript1806Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1808Script_tkDelayedBeep:
+      TScript1806Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1808Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1806Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1808Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1806Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -8429,13 +8480,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1825Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1823Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -8456,12 +8508,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1825Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1825Script;
+class function TScript1823Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1823Script;
 begin
-  Result := TScript1825Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1823Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1825Script.Destroy;
+destructor TScript1823Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -8473,12 +8526,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1825Script.Detach;
+procedure TScript1823Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1825Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1823Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -8521,7 +8575,7 @@ begin
   end;
 end;
 
-function TScript1825Script.JsAudioInit: Boolean;
+function TScript1823Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -8531,12 +8585,12 @@ begin
   end;
 end;
 
-procedure TScript1825Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1823Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1825Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1823Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -8659,7 +8713,7 @@ begin
   end;
 end;
 
-procedure TScript1825Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1823Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -8667,7 +8721,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1825Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1823Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -8677,7 +8731,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1825Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1823Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -8785,7 +8839,7 @@ begin
   end;
 end;
 
-procedure TScript1825Script.JsSpeechCancel;
+procedure TScript1823Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -8845,7 +8899,7 @@ begin
   {$endif}
 end;
 
-function TScript1825Script.JsSetTimeout(const AKind: TScript1825Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1823Script.JsSetTimeout(const AKind: TScript1823Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -8864,7 +8918,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1825Script.JsClearTimeout(const AId: Integer);
+procedure TScript1823Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -8881,23 +8935,23 @@ begin
   end;
 end;
 
-function TScript1825Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1823Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1825Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1823Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1825Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1825Script.Consume(const E: String);
+procedure TScript1823Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1825Script.Update(const SecondsPassed: Single);
+procedure TScript1823Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1823Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1825Script_JsTimer;
+  _fired: array of TScript1823Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -8921,27 +8975,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1825Script_tkSayLater:
+      TScript1823Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1825Script_tkDelayedBeep:
+      TScript1823Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1825Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1823Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1825Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1823Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -8972,13 +9026,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1842Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1840Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -8999,12 +9054,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1842Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1842Script;
+class function TScript1840Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1840Script;
 begin
-  Result := TScript1842Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1840Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1842Script.Destroy;
+destructor TScript1840Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -9016,12 +9072,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1842Script.Detach;
+procedure TScript1840Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1842Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1840Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -9064,7 +9121,7 @@ begin
   end;
 end;
 
-function TScript1842Script.JsAudioInit: Boolean;
+function TScript1840Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -9074,12 +9131,12 @@ begin
   end;
 end;
 
-procedure TScript1842Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1840Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1842Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1840Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -9202,7 +9259,7 @@ begin
   end;
 end;
 
-procedure TScript1842Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1840Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -9210,7 +9267,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1842Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1840Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -9220,7 +9277,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1842Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1840Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -9328,7 +9385,7 @@ begin
   end;
 end;
 
-procedure TScript1842Script.JsSpeechCancel;
+procedure TScript1840Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -9388,7 +9445,7 @@ begin
   {$endif}
 end;
 
-function TScript1842Script.JsSetTimeout(const AKind: TScript1842Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1840Script.JsSetTimeout(const AKind: TScript1840Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -9407,7 +9464,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1842Script.JsClearTimeout(const AId: Integer);
+procedure TScript1840Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -9424,23 +9481,23 @@ begin
   end;
 end;
 
-function TScript1842Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1840Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1842Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1840Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1842Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1842Script.Consume(const E: String);
+procedure TScript1840Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1842Script.Update(const SecondsPassed: Single);
+procedure TScript1840Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1840Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1842Script_JsTimer;
+  _fired: array of TScript1840Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -9464,27 +9521,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1842Script_tkSayLater:
+      TScript1840Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1842Script_tkDelayedBeep:
+      TScript1840Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1842Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1840Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1842Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1840Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -9515,13 +9572,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1859Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1857Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -9542,12 +9600,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1859Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1859Script;
+class function TScript1857Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1857Script;
 begin
-  Result := TScript1859Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1857Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1859Script.Destroy;
+destructor TScript1857Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -9559,12 +9618,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1859Script.Detach;
+procedure TScript1857Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1859Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1857Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -9607,7 +9667,7 @@ begin
   end;
 end;
 
-function TScript1859Script.JsAudioInit: Boolean;
+function TScript1857Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -9617,12 +9677,12 @@ begin
   end;
 end;
 
-procedure TScript1859Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1857Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1859Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1857Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -9745,7 +9805,7 @@ begin
   end;
 end;
 
-procedure TScript1859Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1857Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -9753,7 +9813,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1859Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1857Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -9763,7 +9823,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1859Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1857Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -9871,7 +9931,7 @@ begin
   end;
 end;
 
-procedure TScript1859Script.JsSpeechCancel;
+procedure TScript1857Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -9931,7 +9991,7 @@ begin
   {$endif}
 end;
 
-function TScript1859Script.JsSetTimeout(const AKind: TScript1859Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1857Script.JsSetTimeout(const AKind: TScript1857Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -9950,7 +10010,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1859Script.JsClearTimeout(const AId: Integer);
+procedure TScript1857Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -9967,23 +10027,23 @@ begin
   end;
 end;
 
-function TScript1859Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1857Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1859Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1857Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1859Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1859Script.Consume(const E: String);
+procedure TScript1857Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1859Script.Update(const SecondsPassed: Single);
+procedure TScript1857Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1857Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1859Script_JsTimer;
+  _fired: array of TScript1857Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -10007,27 +10067,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1859Script_tkSayLater:
+      TScript1857Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1859Script_tkDelayedBeep:
+      TScript1857Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1859Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1857Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1859Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1857Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -10058,13 +10118,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1876Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1874Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -10085,12 +10146,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1876Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1876Script;
+class function TScript1874Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1874Script;
 begin
-  Result := TScript1876Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1874Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1876Script.Destroy;
+destructor TScript1874Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -10102,12 +10164,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1876Script.Detach;
+procedure TScript1874Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1876Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1874Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -10150,7 +10213,7 @@ begin
   end;
 end;
 
-function TScript1876Script.JsAudioInit: Boolean;
+function TScript1874Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -10160,12 +10223,12 @@ begin
   end;
 end;
 
-procedure TScript1876Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1874Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1876Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1874Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -10288,7 +10351,7 @@ begin
   end;
 end;
 
-procedure TScript1876Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1874Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -10296,7 +10359,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1876Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1874Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -10306,7 +10369,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1876Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1874Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -10414,7 +10477,7 @@ begin
   end;
 end;
 
-procedure TScript1876Script.JsSpeechCancel;
+procedure TScript1874Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -10474,7 +10537,7 @@ begin
   {$endif}
 end;
 
-function TScript1876Script.JsSetTimeout(const AKind: TScript1876Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1874Script.JsSetTimeout(const AKind: TScript1874Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -10493,7 +10556,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1876Script.JsClearTimeout(const AId: Integer);
+procedure TScript1874Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -10510,23 +10573,23 @@ begin
   end;
 end;
 
-function TScript1876Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1874Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1876Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1874Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1876Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1876Script.Consume(const E: String);
+procedure TScript1874Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1876Script.Update(const SecondsPassed: Single);
+procedure TScript1874Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1874Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1876Script_JsTimer;
+  _fired: array of TScript1874Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -10550,27 +10613,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1876Script_tkSayLater:
+      TScript1874Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1876Script_tkDelayedBeep:
+      TScript1874Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1876Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1874Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1876Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1874Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -10601,13 +10664,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1893Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1891Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -10628,12 +10692,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1893Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1893Script;
+class function TScript1891Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1891Script;
 begin
-  Result := TScript1893Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1891Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1893Script.Destroy;
+destructor TScript1891Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -10645,12 +10710,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1893Script.Detach;
+procedure TScript1891Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1893Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1891Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -10693,7 +10759,7 @@ begin
   end;
 end;
 
-function TScript1893Script.JsAudioInit: Boolean;
+function TScript1891Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -10703,12 +10769,12 @@ begin
   end;
 end;
 
-procedure TScript1893Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1891Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1893Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1891Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -10831,7 +10897,7 @@ begin
   end;
 end;
 
-procedure TScript1893Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1891Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -10839,7 +10905,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1893Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1891Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -10849,7 +10915,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1893Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1891Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -10957,7 +11023,7 @@ begin
   end;
 end;
 
-procedure TScript1893Script.JsSpeechCancel;
+procedure TScript1891Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -11017,7 +11083,7 @@ begin
   {$endif}
 end;
 
-function TScript1893Script.JsSetTimeout(const AKind: TScript1893Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1891Script.JsSetTimeout(const AKind: TScript1891Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -11036,7 +11102,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1893Script.JsClearTimeout(const AId: Integer);
+procedure TScript1891Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -11053,23 +11119,23 @@ begin
   end;
 end;
 
-function TScript1893Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1891Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1893Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1891Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1893Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1893Script.Consume(const E: String);
+procedure TScript1891Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1893Script.Update(const SecondsPassed: Single);
+procedure TScript1891Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1891Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1893Script_JsTimer;
+  _fired: array of TScript1891Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -11093,27 +11159,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1893Script_tkSayLater:
+      TScript1891Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1893Script_tkDelayedBeep:
+      TScript1891Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1893Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1891Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1893Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1891Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -11144,13 +11210,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1910Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1908Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -11171,12 +11238,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1910Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1910Script;
+class function TScript1908Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1908Script;
 begin
-  Result := TScript1910Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1908Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1910Script.Destroy;
+destructor TScript1908Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -11188,12 +11256,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1910Script.Detach;
+procedure TScript1908Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1910Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1908Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -11236,7 +11305,7 @@ begin
   end;
 end;
 
-function TScript1910Script.JsAudioInit: Boolean;
+function TScript1908Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -11246,12 +11315,12 @@ begin
   end;
 end;
 
-procedure TScript1910Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1908Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1910Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1908Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -11374,7 +11443,7 @@ begin
   end;
 end;
 
-procedure TScript1910Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1908Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -11382,7 +11451,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1910Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1908Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -11392,7 +11461,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1910Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1908Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -11500,7 +11569,7 @@ begin
   end;
 end;
 
-procedure TScript1910Script.JsSpeechCancel;
+procedure TScript1908Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -11560,7 +11629,7 @@ begin
   {$endif}
 end;
 
-function TScript1910Script.JsSetTimeout(const AKind: TScript1910Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1908Script.JsSetTimeout(const AKind: TScript1908Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -11579,7 +11648,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1910Script.JsClearTimeout(const AId: Integer);
+procedure TScript1908Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -11596,23 +11665,23 @@ begin
   end;
 end;
 
-function TScript1910Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1908Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1910Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1908Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1910Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1910Script.Consume(const E: String);
+procedure TScript1908Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1910Script.Update(const SecondsPassed: Single);
+procedure TScript1908Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1908Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1910Script_JsTimer;
+  _fired: array of TScript1908Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -11636,27 +11705,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1910Script_tkSayLater:
+      TScript1908Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1910Script_tkDelayedBeep:
+      TScript1908Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1910Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1908Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1910Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1908Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -11687,13 +11756,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1927Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1925Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -11714,12 +11784,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1927Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1927Script;
+class function TScript1925Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1925Script;
 begin
-  Result := TScript1927Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1925Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1927Script.Destroy;
+destructor TScript1925Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -11731,12 +11802,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1927Script.Detach;
+procedure TScript1925Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1927Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1925Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -11779,7 +11851,7 @@ begin
   end;
 end;
 
-function TScript1927Script.JsAudioInit: Boolean;
+function TScript1925Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -11789,12 +11861,12 @@ begin
   end;
 end;
 
-procedure TScript1927Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1925Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1927Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1925Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -11917,7 +11989,7 @@ begin
   end;
 end;
 
-procedure TScript1927Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1925Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -11925,7 +11997,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1927Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1925Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -11935,7 +12007,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1927Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1925Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -12043,7 +12115,7 @@ begin
   end;
 end;
 
-procedure TScript1927Script.JsSpeechCancel;
+procedure TScript1925Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -12103,7 +12175,7 @@ begin
   {$endif}
 end;
 
-function TScript1927Script.JsSetTimeout(const AKind: TScript1927Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1925Script.JsSetTimeout(const AKind: TScript1925Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -12122,7 +12194,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1927Script.JsClearTimeout(const AId: Integer);
+procedure TScript1925Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -12139,23 +12211,23 @@ begin
   end;
 end;
 
-function TScript1927Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1925Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1927Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1925Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1927Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1927Script.Consume(const E: String);
+procedure TScript1925Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1927Script.Update(const SecondsPassed: Single);
+procedure TScript1925Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1925Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1927Script_JsTimer;
+  _fired: array of TScript1925Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -12179,27 +12251,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1927Script_tkSayLater:
+      TScript1925Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1927Script_tkDelayedBeep:
+      TScript1925Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1927Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1925Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1927Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1925Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -12230,13 +12302,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1944Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1942Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -12257,12 +12330,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1944Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1944Script;
+class function TScript1942Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1942Script;
 begin
-  Result := TScript1944Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1942Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1944Script.Destroy;
+destructor TScript1942Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -12274,12 +12348,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1944Script.Detach;
+procedure TScript1942Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1944Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1942Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -12322,7 +12397,7 @@ begin
   end;
 end;
 
-function TScript1944Script.JsAudioInit: Boolean;
+function TScript1942Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -12332,12 +12407,12 @@ begin
   end;
 end;
 
-procedure TScript1944Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1942Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1944Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1942Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -12460,7 +12535,7 @@ begin
   end;
 end;
 
-procedure TScript1944Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1942Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -12468,7 +12543,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1944Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1942Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -12478,7 +12553,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1944Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1942Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -12586,7 +12661,7 @@ begin
   end;
 end;
 
-procedure TScript1944Script.JsSpeechCancel;
+procedure TScript1942Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -12646,7 +12721,7 @@ begin
   {$endif}
 end;
 
-function TScript1944Script.JsSetTimeout(const AKind: TScript1944Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1942Script.JsSetTimeout(const AKind: TScript1942Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -12665,7 +12740,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1944Script.JsClearTimeout(const AId: Integer);
+procedure TScript1942Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -12682,23 +12757,23 @@ begin
   end;
 end;
 
-function TScript1944Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1942Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1944Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1942Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1944Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1944Script.Consume(const E: String);
+procedure TScript1942Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1944Script.Update(const SecondsPassed: Single);
+procedure TScript1942Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1942Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1944Script_JsTimer;
+  _fired: array of TScript1942Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -12722,27 +12797,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1944Script_tkSayLater:
+      TScript1942Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1944Script_tkDelayedBeep:
+      TScript1942Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1944Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1942Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1944Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1942Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -12773,13 +12848,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1961Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1959Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -12800,12 +12876,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1961Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1961Script;
+class function TScript1959Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1959Script;
 begin
-  Result := TScript1961Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1959Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1961Script.Destroy;
+destructor TScript1959Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -12817,12 +12894,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1961Script.Detach;
+procedure TScript1959Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1961Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1959Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -12865,7 +12943,7 @@ begin
   end;
 end;
 
-function TScript1961Script.JsAudioInit: Boolean;
+function TScript1959Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -12875,12 +12953,12 @@ begin
   end;
 end;
 
-procedure TScript1961Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1959Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1961Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1959Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -13003,7 +13081,7 @@ begin
   end;
 end;
 
-procedure TScript1961Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1959Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -13011,7 +13089,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1961Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1959Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -13021,7 +13099,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1961Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1959Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -13129,7 +13207,7 @@ begin
   end;
 end;
 
-procedure TScript1961Script.JsSpeechCancel;
+procedure TScript1959Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -13189,7 +13267,7 @@ begin
   {$endif}
 end;
 
-function TScript1961Script.JsSetTimeout(const AKind: TScript1961Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1959Script.JsSetTimeout(const AKind: TScript1959Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -13208,7 +13286,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1961Script.JsClearTimeout(const AId: Integer);
+procedure TScript1959Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -13225,23 +13303,23 @@ begin
   end;
 end;
 
-function TScript1961Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1959Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1961Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1959Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1961Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1961Script.Consume(const E: String);
+procedure TScript1959Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1961Script.Update(const SecondsPassed: Single);
+procedure TScript1959Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1959Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1961Script_JsTimer;
+  _fired: array of TScript1959Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -13265,27 +13343,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1961Script_tkSayLater:
+      TScript1959Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1961Script_tkDelayedBeep:
+      TScript1959Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1961Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1959Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1961Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1959Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -13316,13 +13394,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1978Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1976Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -13343,12 +13422,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1978Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1978Script;
+class function TScript1976Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1976Script;
 begin
-  Result := TScript1978Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1976Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1978Script.Destroy;
+destructor TScript1976Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -13360,12 +13440,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1978Script.Detach;
+procedure TScript1976Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1978Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1976Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -13408,7 +13489,7 @@ begin
   end;
 end;
 
-function TScript1978Script.JsAudioInit: Boolean;
+function TScript1976Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -13418,12 +13499,12 @@ begin
   end;
 end;
 
-procedure TScript1978Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1976Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1978Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1976Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -13546,7 +13627,7 @@ begin
   end;
 end;
 
-procedure TScript1978Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1976Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -13554,7 +13635,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1978Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1976Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -13564,7 +13645,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1978Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1976Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -13672,7 +13753,7 @@ begin
   end;
 end;
 
-procedure TScript1978Script.JsSpeechCancel;
+procedure TScript1976Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -13732,7 +13813,7 @@ begin
   {$endif}
 end;
 
-function TScript1978Script.JsSetTimeout(const AKind: TScript1978Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1976Script.JsSetTimeout(const AKind: TScript1976Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -13751,7 +13832,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1978Script.JsClearTimeout(const AId: Integer);
+procedure TScript1976Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -13768,23 +13849,23 @@ begin
   end;
 end;
 
-function TScript1978Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1976Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1978Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1976Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1978Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1978Script.Consume(const E: String);
+procedure TScript1976Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1978Script.Update(const SecondsPassed: Single);
+procedure TScript1976Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1976Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1978Script_JsTimer;
+  _fired: array of TScript1976Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -13808,27 +13889,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1978Script_tkSayLater:
+      TScript1976Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1978Script_tkDelayedBeep:
+      TScript1976Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1978Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1976Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1978Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1976Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -13859,13 +13940,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript1995Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript1993Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -13886,12 +13968,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript1995Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1995Script;
+class function TScript1993Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1993Script;
 begin
-  Result := TScript1995Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript1993Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript1995Script.Destroy;
+destructor TScript1993Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -13903,12 +13986,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript1995Script.Detach;
+procedure TScript1993Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript1995Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript1993Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -13951,7 +14035,7 @@ begin
   end;
 end;
 
-function TScript1995Script.JsAudioInit: Boolean;
+function TScript1993Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -13961,12 +14045,12 @@ begin
   end;
 end;
 
-procedure TScript1995Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript1993Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript1995Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1993Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -14089,7 +14173,7 @@ begin
   end;
 end;
 
-procedure TScript1995Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript1993Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -14097,7 +14181,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript1995Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript1993Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -14107,7 +14191,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript1995Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript1993Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -14215,7 +14299,7 @@ begin
   end;
 end;
 
-procedure TScript1995Script.JsSpeechCancel;
+procedure TScript1993Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -14275,7 +14359,7 @@ begin
   {$endif}
 end;
 
-function TScript1995Script.JsSetTimeout(const AKind: TScript1995Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript1993Script.JsSetTimeout(const AKind: TScript1993Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -14294,7 +14378,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript1995Script.JsClearTimeout(const AId: Integer);
+procedure TScript1993Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -14311,23 +14395,23 @@ begin
   end;
 end;
 
-function TScript1995Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript1993Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript1995Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript1993Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript1995Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript1995Script.Consume(const E: String);
+procedure TScript1993Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript1995Script.Update(const SecondsPassed: Single);
+procedure TScript1993Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript1993Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript1995Script_JsTimer;
+  _fired: array of TScript1993Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -14351,27 +14435,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript1995Script_tkSayLater:
+      TScript1993Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript1995Script_tkDelayedBeep:
+      TScript1993Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript1995Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript1993Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript1995Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript1993Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -14402,13 +14486,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript2012Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript2010Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -14429,12 +14514,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript2012Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2012Script;
+class function TScript2010Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2010Script;
 begin
-  Result := TScript2012Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript2010Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript2012Script.Destroy;
+destructor TScript2010Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -14446,12 +14532,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript2012Script.Detach;
+procedure TScript2010Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript2012Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript2010Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -14494,7 +14581,7 @@ begin
   end;
 end;
 
-function TScript2012Script.JsAudioInit: Boolean;
+function TScript2010Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -14504,12 +14591,12 @@ begin
   end;
 end;
 
-procedure TScript2012Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript2010Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript2012Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2010Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -14632,7 +14719,7 @@ begin
   end;
 end;
 
-procedure TScript2012Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2010Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -14640,7 +14727,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript2012Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript2010Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -14650,7 +14737,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript2012Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript2010Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -14758,7 +14845,7 @@ begin
   end;
 end;
 
-procedure TScript2012Script.JsSpeechCancel;
+procedure TScript2010Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -14818,7 +14905,7 @@ begin
   {$endif}
 end;
 
-function TScript2012Script.JsSetTimeout(const AKind: TScript2012Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript2010Script.JsSetTimeout(const AKind: TScript2010Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -14837,7 +14924,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript2012Script.JsClearTimeout(const AId: Integer);
+procedure TScript2010Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -14854,23 +14941,23 @@ begin
   end;
 end;
 
-function TScript2012Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript2010Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript2012Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript2010Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript2012Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript2012Script.Consume(const E: String);
+procedure TScript2010Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript2012Script.Update(const SecondsPassed: Single);
+procedure TScript2010Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript2010Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript2012Script_JsTimer;
+  _fired: array of TScript2010Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -14894,27 +14981,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript2012Script_tkSayLater:
+      TScript2010Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript2012Script_tkDelayedBeep:
+      TScript2010Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript2012Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript2010Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript2012Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript2010Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -14945,13 +15032,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript2029Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript2027Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -14972,12 +15060,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript2029Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2029Script;
+class function TScript2027Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2027Script;
 begin
-  Result := TScript2029Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript2027Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript2029Script.Destroy;
+destructor TScript2027Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -14989,12 +15078,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript2029Script.Detach;
+procedure TScript2027Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript2029Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript2027Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -15037,7 +15127,7 @@ begin
   end;
 end;
 
-function TScript2029Script.JsAudioInit: Boolean;
+function TScript2027Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -15047,12 +15137,12 @@ begin
   end;
 end;
 
-procedure TScript2029Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript2027Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript2029Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2027Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -15175,7 +15265,7 @@ begin
   end;
 end;
 
-procedure TScript2029Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2027Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -15183,7 +15273,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript2029Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript2027Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -15193,7 +15283,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript2029Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript2027Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -15301,7 +15391,7 @@ begin
   end;
 end;
 
-procedure TScript2029Script.JsSpeechCancel;
+procedure TScript2027Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -15361,7 +15451,7 @@ begin
   {$endif}
 end;
 
-function TScript2029Script.JsSetTimeout(const AKind: TScript2029Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript2027Script.JsSetTimeout(const AKind: TScript2027Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -15380,7 +15470,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript2029Script.JsClearTimeout(const AId: Integer);
+procedure TScript2027Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -15397,23 +15487,23 @@ begin
   end;
 end;
 
-function TScript2029Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript2027Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript2029Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript2027Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript2029Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript2029Script.Consume(const E: String);
+procedure TScript2027Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript2029Script.Update(const SecondsPassed: Single);
+procedure TScript2027Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript2027Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript2029Script_JsTimer;
+  _fired: array of TScript2027Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -15437,27 +15527,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript2029Script_tkSayLater:
+      TScript2027Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript2029Script_tkDelayedBeep:
+      TScript2027Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript2029Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript2027Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript2029Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript2027Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -15488,13 +15578,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript2046Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript2044Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -15515,12 +15606,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript2046Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2046Script;
+class function TScript2044Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2044Script;
 begin
-  Result := TScript2046Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript2044Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript2046Script.Destroy;
+destructor TScript2044Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -15532,12 +15624,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript2046Script.Detach;
+procedure TScript2044Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript2046Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript2044Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -15580,7 +15673,7 @@ begin
   end;
 end;
 
-function TScript2046Script.JsAudioInit: Boolean;
+function TScript2044Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -15590,12 +15683,12 @@ begin
   end;
 end;
 
-procedure TScript2046Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript2044Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript2046Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2044Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -15718,7 +15811,7 @@ begin
   end;
 end;
 
-procedure TScript2046Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2044Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -15726,7 +15819,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript2046Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript2044Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -15736,7 +15829,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript2046Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript2044Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -15844,7 +15937,7 @@ begin
   end;
 end;
 
-procedure TScript2046Script.JsSpeechCancel;
+procedure TScript2044Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -15904,7 +15997,7 @@ begin
   {$endif}
 end;
 
-function TScript2046Script.JsSetTimeout(const AKind: TScript2046Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript2044Script.JsSetTimeout(const AKind: TScript2044Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -15923,7 +16016,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript2046Script.JsClearTimeout(const AId: Integer);
+procedure TScript2044Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -15940,23 +16033,23 @@ begin
   end;
 end;
 
-function TScript2046Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript2044Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript2046Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript2044Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript2046Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript2046Script.Consume(const E: String);
+procedure TScript2044Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript2046Script.Update(const SecondsPassed: Single);
+procedure TScript2044Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript2044Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript2046Script_JsTimer;
+  _fired: array of TScript2044Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -15980,27 +16073,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript2046Script_tkSayLater:
+      TScript2044Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript2046Script_tkDelayedBeep:
+      TScript2044Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript2046Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript2044Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript2046Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript2044Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -16031,13 +16124,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript2063Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript2061Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -16058,12 +16152,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript2063Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2063Script;
+class function TScript2061Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2061Script;
 begin
-  Result := TScript2063Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript2061Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript2063Script.Destroy;
+destructor TScript2061Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -16075,12 +16170,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript2063Script.Detach;
+procedure TScript2061Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript2063Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript2061Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -16123,7 +16219,7 @@ begin
   end;
 end;
 
-function TScript2063Script.JsAudioInit: Boolean;
+function TScript2061Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -16133,12 +16229,12 @@ begin
   end;
 end;
 
-procedure TScript2063Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript2061Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript2063Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2061Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -16261,7 +16357,7 @@ begin
   end;
 end;
 
-procedure TScript2063Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2061Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -16269,7 +16365,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript2063Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript2061Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -16279,7 +16375,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript2063Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript2061Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -16387,7 +16483,7 @@ begin
   end;
 end;
 
-procedure TScript2063Script.JsSpeechCancel;
+procedure TScript2061Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -16447,7 +16543,7 @@ begin
   {$endif}
 end;
 
-function TScript2063Script.JsSetTimeout(const AKind: TScript2063Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript2061Script.JsSetTimeout(const AKind: TScript2061Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -16466,7 +16562,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript2063Script.JsClearTimeout(const AId: Integer);
+procedure TScript2061Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -16483,23 +16579,23 @@ begin
   end;
 end;
 
-function TScript2063Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript2061Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript2063Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript2061Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript2063Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript2063Script.Consume(const E: String);
+procedure TScript2061Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript2063Script.Update(const SecondsPassed: Single);
+procedure TScript2061Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript2061Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript2063Script_JsTimer;
+  _fired: array of TScript2061Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -16523,27 +16619,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript2063Script_tkSayLater:
+      TScript2061Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript2063Script_tkDelayedBeep:
+      TScript2061Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript2063Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript2061Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript2063Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript2061Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -16574,13 +16670,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript2080Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript2078Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -16601,12 +16698,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript2080Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2080Script;
+class function TScript2078Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2078Script;
 begin
-  Result := TScript2080Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript2078Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript2080Script.Destroy;
+destructor TScript2078Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -16618,12 +16716,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript2080Script.Detach;
+procedure TScript2078Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript2080Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript2078Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -16666,7 +16765,7 @@ begin
   end;
 end;
 
-function TScript2080Script.JsAudioInit: Boolean;
+function TScript2078Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -16676,12 +16775,12 @@ begin
   end;
 end;
 
-procedure TScript2080Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript2078Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript2080Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2078Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -16804,7 +16903,7 @@ begin
   end;
 end;
 
-procedure TScript2080Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2078Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -16812,7 +16911,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript2080Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript2078Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -16822,7 +16921,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript2080Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript2078Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -16930,7 +17029,7 @@ begin
   end;
 end;
 
-procedure TScript2080Script.JsSpeechCancel;
+procedure TScript2078Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -16990,7 +17089,7 @@ begin
   {$endif}
 end;
 
-function TScript2080Script.JsSetTimeout(const AKind: TScript2080Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript2078Script.JsSetTimeout(const AKind: TScript2078Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -17009,7 +17108,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript2080Script.JsClearTimeout(const AId: Integer);
+procedure TScript2078Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -17026,23 +17125,23 @@ begin
   end;
 end;
 
-function TScript2080Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript2078Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript2080Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript2078Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript2080Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript2080Script.Consume(const E: String);
+procedure TScript2078Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript2080Script.Update(const SecondsPassed: Single);
+procedure TScript2078Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript2078Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript2080Script_JsTimer;
+  _fired: array of TScript2078Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -17066,27 +17165,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript2080Script_tkSayLater:
+      TScript2078Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript2080Script_tkDelayedBeep:
+      TScript2078Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript2080Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript2078Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript2080Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript2078Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -17117,13 +17216,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript2097Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript2095Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -17144,12 +17244,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript2097Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2097Script;
+class function TScript2095Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2095Script;
 begin
-  Result := TScript2097Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript2095Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript2097Script.Destroy;
+destructor TScript2095Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -17161,12 +17262,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript2097Script.Detach;
+procedure TScript2095Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript2097Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript2095Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -17209,7 +17311,7 @@ begin
   end;
 end;
 
-function TScript2097Script.JsAudioInit: Boolean;
+function TScript2095Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -17219,12 +17321,12 @@ begin
   end;
 end;
 
-procedure TScript2097Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript2095Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript2097Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2095Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -17347,7 +17449,7 @@ begin
   end;
 end;
 
-procedure TScript2097Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2095Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -17355,7 +17457,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript2097Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript2095Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -17365,7 +17467,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript2097Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript2095Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -17473,7 +17575,7 @@ begin
   end;
 end;
 
-procedure TScript2097Script.JsSpeechCancel;
+procedure TScript2095Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -17533,7 +17635,7 @@ begin
   {$endif}
 end;
 
-function TScript2097Script.JsSetTimeout(const AKind: TScript2097Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript2095Script.JsSetTimeout(const AKind: TScript2095Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -17552,7 +17654,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript2097Script.JsClearTimeout(const AId: Integer);
+procedure TScript2095Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -17569,23 +17671,23 @@ begin
   end;
 end;
 
-function TScript2097Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript2095Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript2097Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript2095Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript2097Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript2097Script.Consume(const E: String);
+procedure TScript2095Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript2097Script.Update(const SecondsPassed: Single);
+procedure TScript2095Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript2095Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript2097Script_JsTimer;
+  _fired: array of TScript2095Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -17609,27 +17711,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript2097Script_tkSayLater:
+      TScript2095Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript2097Script_tkDelayedBeep:
+      TScript2095Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript2097Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript2095Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript2097Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript2095Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -17660,13 +17762,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript2114Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript2112Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -17687,12 +17790,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript2114Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2114Script;
+class function TScript2112Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2112Script;
 begin
-  Result := TScript2114Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript2112Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript2114Script.Destroy;
+destructor TScript2112Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -17704,12 +17808,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript2114Script.Detach;
+procedure TScript2112Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript2114Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript2112Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -17752,7 +17857,7 @@ begin
   end;
 end;
 
-function TScript2114Script.JsAudioInit: Boolean;
+function TScript2112Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -17762,12 +17867,12 @@ begin
   end;
 end;
 
-procedure TScript2114Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript2112Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript2114Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2112Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -17890,7 +17995,7 @@ begin
   end;
 end;
 
-procedure TScript2114Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2112Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -17898,7 +18003,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript2114Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript2112Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -17908,7 +18013,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript2114Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript2112Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -18016,7 +18121,7 @@ begin
   end;
 end;
 
-procedure TScript2114Script.JsSpeechCancel;
+procedure TScript2112Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -18076,7 +18181,7 @@ begin
   {$endif}
 end;
 
-function TScript2114Script.JsSetTimeout(const AKind: TScript2114Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript2112Script.JsSetTimeout(const AKind: TScript2112Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -18095,7 +18200,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript2114Script.JsClearTimeout(const AId: Integer);
+procedure TScript2112Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -18112,23 +18217,23 @@ begin
   end;
 end;
 
-function TScript2114Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript2112Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript2114Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript2112Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript2114Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript2114Script.Consume(const E: String);
+procedure TScript2112Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript2114Script.Update(const SecondsPassed: Single);
+procedure TScript2112Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript2112Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript2114Script_JsTimer;
+  _fired: array of TScript2112Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -18152,27 +18257,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript2114Script_tkSayLater:
+      TScript2112Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript2114Script_tkDelayedBeep:
+      TScript2112Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript2114Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript2112Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript2114Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript2112Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -18203,13 +18308,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript2131Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript2129Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -18230,12 +18336,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript2131Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2131Script;
+class function TScript2129Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2129Script;
 begin
-  Result := TScript2131Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript2129Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript2131Script.Destroy;
+destructor TScript2129Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -18247,12 +18354,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript2131Script.Detach;
+procedure TScript2129Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript2131Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript2129Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -18295,7 +18403,7 @@ begin
   end;
 end;
 
-function TScript2131Script.JsAudioInit: Boolean;
+function TScript2129Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -18305,12 +18413,12 @@ begin
   end;
 end;
 
-procedure TScript2131Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript2129Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript2131Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2129Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -18433,7 +18541,7 @@ begin
   end;
 end;
 
-procedure TScript2131Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2129Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -18441,7 +18549,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript2131Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript2129Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -18451,7 +18559,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript2131Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript2129Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -18559,7 +18667,7 @@ begin
   end;
 end;
 
-procedure TScript2131Script.JsSpeechCancel;
+procedure TScript2129Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -18619,7 +18727,7 @@ begin
   {$endif}
 end;
 
-function TScript2131Script.JsSetTimeout(const AKind: TScript2131Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript2129Script.JsSetTimeout(const AKind: TScript2129Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -18638,7 +18746,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript2131Script.JsClearTimeout(const AId: Integer);
+procedure TScript2129Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -18655,23 +18763,23 @@ begin
   end;
 end;
 
-function TScript2131Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript2129Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript2131Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript2129Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript2131Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript2131Script.Consume(const E: String);
+procedure TScript2129Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript2131Script.Update(const SecondsPassed: Single);
+procedure TScript2129Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript2129Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript2131Script_JsTimer;
+  _fired: array of TScript2129Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -18695,27 +18803,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript2131Script_tkSayLater:
+      TScript2129Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript2131Script_tkDelayedBeep:
+      TScript2129Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript2131Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript2129Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript2131Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript2129Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -18746,13 +18854,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript2148Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript2146Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -18773,12 +18882,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript2148Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2148Script;
+class function TScript2146Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2146Script;
 begin
-  Result := TScript2148Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript2146Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript2148Script.Destroy;
+destructor TScript2146Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -18790,12 +18900,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript2148Script.Detach;
+procedure TScript2146Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript2148Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript2146Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -18838,7 +18949,7 @@ begin
   end;
 end;
 
-function TScript2148Script.JsAudioInit: Boolean;
+function TScript2146Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -18848,12 +18959,12 @@ begin
   end;
 end;
 
-procedure TScript2148Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript2146Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript2148Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2146Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -18976,7 +19087,7 @@ begin
   end;
 end;
 
-procedure TScript2148Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2146Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -18984,7 +19095,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript2148Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript2146Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -18994,7 +19105,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript2148Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript2146Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -19102,7 +19213,7 @@ begin
   end;
 end;
 
-procedure TScript2148Script.JsSpeechCancel;
+procedure TScript2146Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -19162,7 +19273,7 @@ begin
   {$endif}
 end;
 
-function TScript2148Script.JsSetTimeout(const AKind: TScript2148Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript2146Script.JsSetTimeout(const AKind: TScript2146Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -19181,7 +19292,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript2148Script.JsClearTimeout(const AId: Integer);
+procedure TScript2146Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -19198,23 +19309,23 @@ begin
   end;
 end;
 
-function TScript2148Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript2146Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript2148Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript2146Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript2148Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript2148Script.Consume(const E: String);
+procedure TScript2146Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript2148Script.Update(const SecondsPassed: Single);
+procedure TScript2146Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript2146Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript2148Script_JsTimer;
+  _fired: array of TScript2146Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -19238,27 +19349,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript2148Script_tkSayLater:
+      TScript2146Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript2148Script_tkDelayedBeep:
+      TScript2146Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript2148Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript2146Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript2148Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript2146Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -19289,13 +19400,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript2165Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript2163Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -19316,12 +19428,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript2165Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2165Script;
+class function TScript2163Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2163Script;
 begin
-  Result := TScript2165Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript2163Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript2165Script.Destroy;
+destructor TScript2163Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -19333,12 +19446,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript2165Script.Detach;
+procedure TScript2163Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript2165Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript2163Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -19381,7 +19495,7 @@ begin
   end;
 end;
 
-function TScript2165Script.JsAudioInit: Boolean;
+function TScript2163Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -19391,12 +19505,12 @@ begin
   end;
 end;
 
-procedure TScript2165Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript2163Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript2165Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2163Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -19519,7 +19633,7 @@ begin
   end;
 end;
 
-procedure TScript2165Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2163Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -19527,7 +19641,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript2165Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript2163Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -19537,7 +19651,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript2165Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript2163Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -19645,7 +19759,7 @@ begin
   end;
 end;
 
-procedure TScript2165Script.JsSpeechCancel;
+procedure TScript2163Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -19705,7 +19819,7 @@ begin
   {$endif}
 end;
 
-function TScript2165Script.JsSetTimeout(const AKind: TScript2165Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript2163Script.JsSetTimeout(const AKind: TScript2163Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -19724,7 +19838,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript2165Script.JsClearTimeout(const AId: Integer);
+procedure TScript2163Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -19741,23 +19855,23 @@ begin
   end;
 end;
 
-function TScript2165Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript2163Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript2165Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript2163Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript2165Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript2165Script.Consume(const E: String);
+procedure TScript2163Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript2165Script.Update(const SecondsPassed: Single);
+procedure TScript2163Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript2163Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript2165Script_JsTimer;
+  _fired: array of TScript2163Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -19781,27 +19895,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript2165Script_tkSayLater:
+      TScript2163Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript2165Script_tkDelayedBeep:
+      TScript2163Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript2165Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript2163Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript2165Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript2163Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -19832,13 +19946,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript2182Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript2180Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -19859,12 +19974,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript2182Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2182Script;
+class function TScript2180Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2180Script;
 begin
-  Result := TScript2182Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript2180Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript2182Script.Destroy;
+destructor TScript2180Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -19876,12 +19992,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript2182Script.Detach;
+procedure TScript2180Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript2182Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript2180Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -19924,7 +20041,7 @@ begin
   end;
 end;
 
-function TScript2182Script.JsAudioInit: Boolean;
+function TScript2180Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -19934,12 +20051,12 @@ begin
   end;
 end;
 
-procedure TScript2182Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript2180Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript2182Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2180Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -20062,7 +20179,7 @@ begin
   end;
 end;
 
-procedure TScript2182Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2180Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -20070,7 +20187,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript2182Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript2180Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -20080,7 +20197,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript2182Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript2180Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -20188,7 +20305,7 @@ begin
   end;
 end;
 
-procedure TScript2182Script.JsSpeechCancel;
+procedure TScript2180Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -20248,7 +20365,7 @@ begin
   {$endif}
 end;
 
-function TScript2182Script.JsSetTimeout(const AKind: TScript2182Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript2180Script.JsSetTimeout(const AKind: TScript2180Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -20267,7 +20384,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript2182Script.JsClearTimeout(const AId: Integer);
+procedure TScript2180Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -20284,23 +20401,23 @@ begin
   end;
 end;
 
-function TScript2182Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript2180Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript2182Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript2180Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript2182Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript2182Script.Consume(const E: String);
+procedure TScript2180Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript2182Script.Update(const SecondsPassed: Single);
+procedure TScript2180Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript2180Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript2182Script_JsTimer;
+  _fired: array of TScript2180Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -20324,27 +20441,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript2182Script_tkSayLater:
+      TScript2180Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript2182Script_tkDelayedBeep:
+      TScript2180Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript2182Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript2180Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript2182Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript2180Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -20375,13 +20492,14 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript2199Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
+constructor TScript2197Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ffraction := 0.0;
   FField_fraction := nil;
   FBack_fraction := TSFFloat.Create(nil, False, 'fraction', 0.0);
@@ -20402,12 +20520,13 @@ begin
   if AField_checked <> nil then Fchecked := AField_checked.Value;
 end;
 
-class function TScript2199Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2199Script;
+class function TScript2197Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2197Script;
 begin
-  Result := TScript2199Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result := TScript2197Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('fraction') as TSFFloat, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.FieldOrEvent('checked') as TSFBool);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript2199Script.Destroy;
+destructor TScript2197Script.Destroy;
 begin
   FreeAndNil(FBack_fraction);
   FreeAndNil(FBack_diffuseColor);
@@ -20419,12 +20538,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript2199Script.Detach;
+procedure TScript2197Script.Detach;
 begin
+  FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript2199Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript2197Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_fraction then
   begin
@@ -20467,7 +20587,7 @@ begin
   end;
 end;
 
-function TScript2199Script.JsAudioInit: Boolean;
+function TScript2197Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -20477,12 +20597,12 @@ begin
   end;
 end;
 
-procedure TScript2199Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript2197Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript2199Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2197Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -20605,7 +20725,7 @@ begin
   end;
 end;
 
-procedure TScript2199Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript2197Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -20613,7 +20733,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript2199Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript2197Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -20623,7 +20743,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript2199Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript2197Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -20731,7 +20851,7 @@ begin
   end;
 end;
 
-procedure TScript2199Script.JsSpeechCancel;
+procedure TScript2197Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -20791,7 +20911,7 @@ begin
   {$endif}
 end;
 
-function TScript2199Script.JsSetTimeout(const AKind: TScript2199Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript2197Script.JsSetTimeout(const AKind: TScript2197Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -20810,7 +20930,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript2199Script.JsClearTimeout(const AId: Integer);
+procedure TScript2197Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -20827,23 +20947,23 @@ begin
   end;
 end;
 
-function TScript2199Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript2197Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript2199Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript2197Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript2199Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript2199Script.Consume(const E: String);
+procedure TScript2197Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript2199Script.Update(const SecondsPassed: Single);
+procedure TScript2197Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript2197Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript2199Script_JsTimer;
+  _fired: array of TScript2197Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -20867,27 +20987,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript2199Script_tkSayLater:
+      TScript2197Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript2199Script_tkDelayedBeep:
+      TScript2197Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript2199Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript2197Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
-procedure TScript2199Script.InTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript2197Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
   if (((TSFTime(Value)).Value) <> 0) then
   begin
@@ -20931,304 +21051,304 @@ begin
   FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script1706_', UrlText) > 0 then
+  if Pos('=Script1704_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1706List);
-    Prefix := 'Script1706_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1704List);
+    Prefix := 'Script1704_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1706List, Idx + 1);
-    CompiledScript1706List[Idx] := TScript1706Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1704List, Idx + 1);
+    CompiledScript1704List[Idx] := TScript1704Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1723_', UrlText) > 0 then
+  if Pos('=Script1721_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1723List);
-    Prefix := 'Script1723_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1721List);
+    Prefix := 'Script1721_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1723List, Idx + 1);
-    CompiledScript1723List[Idx] := TScript1723Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1721List, Idx + 1);
+    CompiledScript1721List[Idx] := TScript1721Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1740_', UrlText) > 0 then
+  if Pos('=Script1738_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1740List);
-    Prefix := 'Script1740_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1738List);
+    Prefix := 'Script1738_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1740List, Idx + 1);
-    CompiledScript1740List[Idx] := TScript1740Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1738List, Idx + 1);
+    CompiledScript1738List[Idx] := TScript1738Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1757_', UrlText) > 0 then
+  if Pos('=Script1755_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1757List);
-    Prefix := 'Script1757_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1755List);
+    Prefix := 'Script1755_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1757List, Idx + 1);
-    CompiledScript1757List[Idx] := TScript1757Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1755List, Idx + 1);
+    CompiledScript1755List[Idx] := TScript1755Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1774_', UrlText) > 0 then
+  if Pos('=Script1772_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1774List);
-    Prefix := 'Script1774_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1772List);
+    Prefix := 'Script1772_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1774List, Idx + 1);
-    CompiledScript1774List[Idx] := TScript1774Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1772List, Idx + 1);
+    CompiledScript1772List[Idx] := TScript1772Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1791_', UrlText) > 0 then
+  if Pos('=Script1789_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1791List);
-    Prefix := 'Script1791_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1789List);
+    Prefix := 'Script1789_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1791List, Idx + 1);
-    CompiledScript1791List[Idx] := TScript1791Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1789List, Idx + 1);
+    CompiledScript1789List[Idx] := TScript1789Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1808_', UrlText) > 0 then
+  if Pos('=Script1806_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1808List);
-    Prefix := 'Script1808_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1806List);
+    Prefix := 'Script1806_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1808List, Idx + 1);
-    CompiledScript1808List[Idx] := TScript1808Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1806List, Idx + 1);
+    CompiledScript1806List[Idx] := TScript1806Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1825_', UrlText) > 0 then
+  if Pos('=Script1823_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1825List);
-    Prefix := 'Script1825_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1823List);
+    Prefix := 'Script1823_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1825List, Idx + 1);
-    CompiledScript1825List[Idx] := TScript1825Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1823List, Idx + 1);
+    CompiledScript1823List[Idx] := TScript1823Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1842_', UrlText) > 0 then
+  if Pos('=Script1840_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1842List);
-    Prefix := 'Script1842_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1840List);
+    Prefix := 'Script1840_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1842List, Idx + 1);
-    CompiledScript1842List[Idx] := TScript1842Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1840List, Idx + 1);
+    CompiledScript1840List[Idx] := TScript1840Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1859_', UrlText) > 0 then
+  if Pos('=Script1857_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1859List);
-    Prefix := 'Script1859_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1857List);
+    Prefix := 'Script1857_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1859List, Idx + 1);
-    CompiledScript1859List[Idx] := TScript1859Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1857List, Idx + 1);
+    CompiledScript1857List[Idx] := TScript1857Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1876_', UrlText) > 0 then
+  if Pos('=Script1874_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1876List);
-    Prefix := 'Script1876_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1874List);
+    Prefix := 'Script1874_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1876List, Idx + 1);
-    CompiledScript1876List[Idx] := TScript1876Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1874List, Idx + 1);
+    CompiledScript1874List[Idx] := TScript1874Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1893_', UrlText) > 0 then
+  if Pos('=Script1891_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1893List);
-    Prefix := 'Script1893_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1891List);
+    Prefix := 'Script1891_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1893List, Idx + 1);
-    CompiledScript1893List[Idx] := TScript1893Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1891List, Idx + 1);
+    CompiledScript1891List[Idx] := TScript1891Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1910_', UrlText) > 0 then
+  if Pos('=Script1908_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1910List);
-    Prefix := 'Script1910_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1908List);
+    Prefix := 'Script1908_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1910List, Idx + 1);
-    CompiledScript1910List[Idx] := TScript1910Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1908List, Idx + 1);
+    CompiledScript1908List[Idx] := TScript1908Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1927_', UrlText) > 0 then
+  if Pos('=Script1925_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1927List);
-    Prefix := 'Script1927_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1925List);
+    Prefix := 'Script1925_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1927List, Idx + 1);
-    CompiledScript1927List[Idx] := TScript1927Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1925List, Idx + 1);
+    CompiledScript1925List[Idx] := TScript1925Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1944_', UrlText) > 0 then
+  if Pos('=Script1942_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1944List);
-    Prefix := 'Script1944_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1942List);
+    Prefix := 'Script1942_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1944List, Idx + 1);
-    CompiledScript1944List[Idx] := TScript1944Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1942List, Idx + 1);
+    CompiledScript1942List[Idx] := TScript1942Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1961_', UrlText) > 0 then
+  if Pos('=Script1959_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1961List);
-    Prefix := 'Script1961_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1959List);
+    Prefix := 'Script1959_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1961List, Idx + 1);
-    CompiledScript1961List[Idx] := TScript1961Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1959List, Idx + 1);
+    CompiledScript1959List[Idx] := TScript1959Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1978_', UrlText) > 0 then
+  if Pos('=Script1976_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1978List);
-    Prefix := 'Script1978_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1976List);
+    Prefix := 'Script1976_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1978List, Idx + 1);
-    CompiledScript1978List[Idx] := TScript1978Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1976List, Idx + 1);
+    CompiledScript1976List[Idx] := TScript1976Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script1995_', UrlText) > 0 then
+  if Pos('=Script1993_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript1995List);
-    Prefix := 'Script1995_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript1993List);
+    Prefix := 'Script1993_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript1995List, Idx + 1);
-    CompiledScript1995List[Idx] := TScript1995Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript1993List, Idx + 1);
+    CompiledScript1993List[Idx] := TScript1993Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script2012_', UrlText) > 0 then
+  if Pos('=Script2010_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript2012List);
-    Prefix := 'Script2012_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript2010List);
+    Prefix := 'Script2010_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript2012List, Idx + 1);
-    CompiledScript2012List[Idx] := TScript2012Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript2010List, Idx + 1);
+    CompiledScript2010List[Idx] := TScript2010Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script2029_', UrlText) > 0 then
+  if Pos('=Script2027_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript2029List);
-    Prefix := 'Script2029_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript2027List);
+    Prefix := 'Script2027_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript2029List, Idx + 1);
-    CompiledScript2029List[Idx] := TScript2029Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript2027List, Idx + 1);
+    CompiledScript2027List[Idx] := TScript2027Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script2046_', UrlText) > 0 then
+  if Pos('=Script2044_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript2046List);
-    Prefix := 'Script2046_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript2044List);
+    Prefix := 'Script2044_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript2046List, Idx + 1);
-    CompiledScript2046List[Idx] := TScript2046Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript2044List, Idx + 1);
+    CompiledScript2044List[Idx] := TScript2044Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script2063_', UrlText) > 0 then
+  if Pos('=Script2061_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript2063List);
-    Prefix := 'Script2063_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript2061List);
+    Prefix := 'Script2061_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript2063List, Idx + 1);
-    CompiledScript2063List[Idx] := TScript2063Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript2061List, Idx + 1);
+    CompiledScript2061List[Idx] := TScript2061Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script2080_', UrlText) > 0 then
+  if Pos('=Script2078_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript2080List);
-    Prefix := 'Script2080_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript2078List);
+    Prefix := 'Script2078_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript2080List, Idx + 1);
-    CompiledScript2080List[Idx] := TScript2080Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript2078List, Idx + 1);
+    CompiledScript2078List[Idx] := TScript2078Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script2097_', UrlText) > 0 then
+  if Pos('=Script2095_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript2097List);
-    Prefix := 'Script2097_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript2095List);
+    Prefix := 'Script2095_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript2097List, Idx + 1);
-    CompiledScript2097List[Idx] := TScript2097Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript2095List, Idx + 1);
+    CompiledScript2095List[Idx] := TScript2095Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script2114_', UrlText) > 0 then
+  if Pos('=Script2112_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript2114List);
-    Prefix := 'Script2114_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript2112List);
+    Prefix := 'Script2112_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript2114List, Idx + 1);
-    CompiledScript2114List[Idx] := TScript2114Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript2112List, Idx + 1);
+    CompiledScript2112List[Idx] := TScript2112Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script2131_', UrlText) > 0 then
+  if Pos('=Script2129_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript2131List);
-    Prefix := 'Script2131_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript2129List);
+    Prefix := 'Script2129_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript2131List, Idx + 1);
-    CompiledScript2131List[Idx] := TScript2131Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript2129List, Idx + 1);
+    CompiledScript2129List[Idx] := TScript2129Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script2148_', UrlText) > 0 then
+  if Pos('=Script2146_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript2148List);
-    Prefix := 'Script2148_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript2146List);
+    Prefix := 'Script2146_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript2148List, Idx + 1);
-    CompiledScript2148List[Idx] := TScript2148Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript2146List, Idx + 1);
+    CompiledScript2146List[Idx] := TScript2146Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script2165_', UrlText) > 0 then
+  if Pos('=Script2163_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript2165List);
-    Prefix := 'Script2165_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript2163List);
+    Prefix := 'Script2163_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript2165List, Idx + 1);
-    CompiledScript2165List[Idx] := TScript2165Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript2163List, Idx + 1);
+    CompiledScript2163List[Idx] := TScript2163Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script2182_', UrlText) > 0 then
+  if Pos('=Script2180_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript2182List);
-    Prefix := 'Script2182_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript2180List);
+    Prefix := 'Script2180_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript2182List, Idx + 1);
-    CompiledScript2182List[Idx] := TScript2182Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript2180List, Idx + 1);
+    CompiledScript2180List[Idx] := TScript2180Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script2199_', UrlText) > 0 then
+  if Pos('=Script2197_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript2199List);
-    Prefix := 'Script2199_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript2197List);
+    Prefix := 'Script2197_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'inTime=' + Prefix + 'inTime']);
-    SetLength(CompiledScript2199List, Idx + 1);
-    CompiledScript2199List[Idx] := TScript2199Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript2197List, Idx + 1);
+    CompiledScript2197List[Idx] := TScript2197Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -78401,1666 +78521,1664 @@ HAnimSegment1651.FdChildren.Add(Transform1683);
 HAnimJoint42.FdChildren.Add(HAnimSegment1651);
 HAnimJoint40.FdChildren.Add(HAnimJoint42);
 HAnimHumanoid39.FdSkeleton.Add(HAnimJoint40);
-HAnimHumanoid39.FdJoints.Add(HAnimJoint40);
-HAnimHumanoid39.FdJoints.Add(HAnimJoint42);
 Group38.FdChildren.Add(HAnimHumanoid39);
 Group6.FdChildren.Add(Group38);
-WorldInfo1691 := TWorldInfoNode.Create;
-WorldInfo1691.Title := 'SingleMenuJin.x3d';
-Group6.FdChildren.Add(WorldInfo1691);
-Viewpoint1692 := TViewpointNode.Create;
-Viewpoint1692.Position := Vector3(0, 20, 110);
-Group6.FdChildren.Add(Viewpoint1692);
-Group1693 := TGroupNode.Create;
-Transform1694 := TTransformNode.Create;
-Transform1694.Translation := Vector3(48, 63.4, 0);
-TouchSensor1695 := TTouchSensorNode.Create;
-TouchSensor1695.X3DName := 'JinBlink_Sensor';
-TouchSensor1695.Description := 'Jin Blink';
-Transform1694.FdChildren.Add(TouchSensor1695);
-Shape1696 := TShapeNode.Create;
-Appearance1697 := TAppearanceNode.Create;
-Material1698 := TMaterialNode.Create;
-Material1698.DiffuseColor := Vector3(1, 1, 1);
-Appearance1697.Material := Material1698;
-Shape1696.Appearance := Appearance1697;
-Text1699 := TTextNode.Create;
-Text1699.SetText(['JinBlink']);
-FontStyle1700 := TFontStyleNode.Create;
-FontStyle1700.Size := 2.4;
-FontStyle1700.Spacing := 1.2;
-FontStyle1700.Justify := fjMiddle;
-FontStyle1700.JustifyMinor := fjMiddle;
+WorldInfo1689 := TWorldInfoNode.Create;
+WorldInfo1689.Title := 'SingleMenuJin.x3d';
+Group6.FdChildren.Add(WorldInfo1689);
+Viewpoint1690 := TViewpointNode.Create;
+Viewpoint1690.Position := Vector3(0, 20, 110);
+Group6.FdChildren.Add(Viewpoint1690);
+Group1691 := TGroupNode.Create;
+Transform1692 := TTransformNode.Create;
+Transform1692.Translation := Vector3(48, 63.4, 0);
+TouchSensor1693 := TTouchSensorNode.Create;
+TouchSensor1693.X3DName := 'JinBlink_Sensor';
+TouchSensor1693.Description := 'Jin Blink';
+Transform1692.FdChildren.Add(TouchSensor1693);
+Shape1694 := TShapeNode.Create;
+Appearance1695 := TAppearanceNode.Create;
+Material1696 := TMaterialNode.Create;
+Material1696.DiffuseColor := Vector3(1, 1, 1);
+Appearance1695.Material := Material1696;
+Shape1694.Appearance := Appearance1695;
+Text1697 := TTextNode.Create;
+Text1697.SetText(['JinBlink']);
+FontStyle1698 := TFontStyleNode.Create;
+FontStyle1698.Size := 2.4;
+FontStyle1698.Spacing := 1.2;
+FontStyle1698.Justify := fjMiddle;
+FontStyle1698.JustifyMinor := fjMiddle;
+Text1697.FontStyle := FontStyle1698;
+Shape1694.Geometry := Text1697;
 end;
 
 procedure InitRouteJinPart1300;
 begin
-Text1699.FontStyle := FontStyle1700;
-Shape1696.Geometry := Text1699;
-Transform1694.FdChildren.Add(Shape1696);
-Shape1701 := TShapeNode.Create;
-Appearance1702 := TAppearanceNode.Create;
-Material1703 := TMaterialNode.Create;
-Material1703.X3DName := 'JinBlink_Material';
-Material1703.DiffuseColor := Vector3(0, 0, 1);
-Appearance1702.Material := Material1703;
-Shape1701.Appearance := Appearance1702;
-IndexedFaceSet1704 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1704.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1705 := TCoordinateNode.Create;
-Coordinate1705.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1704.Coord := Coordinate1705;
-Shape1701.Geometry := IndexedFaceSet1704;
-Transform1694.FdChildren.Add(Shape1701);
-Script1706 := TScriptNode.Create;
-Script1706.X3DName := 'Script0';
-FieldVal1707 := TSFTime.CreateEvent(Script1706, 'inTime', True);
-Script1706.AddCustomFieldOrEvent(FieldVal1707);
-FieldVal1708 := TSFFloat.CreateUndefined(Script1706, True, 'fraction');
-Script1706.AddCustomFieldOrEvent(FieldVal1708);
-FieldVal1709 := TSFColor.Create(Script1706, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1706.AddCustomFieldOrEvent(FieldVal1709);
-FieldVal1710 := TSFBool.CreateUndefined(Script1706, True, 'checked');
-Script1706.AddCustomFieldOrEvent(FieldVal1710);
-Script1706.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1706_inTime']);
-Transform1694.FdChildren.Add(Script1706);
-Group1693.FdChildren.Add(Transform1694);
-Transform1711 := TTransformNode.Create;
-Transform1711.Translation := Vector3(48, 60.4, 0);
-TouchSensor1712 := TTouchSensorNode.Create;
-TouchSensor1712.X3DName := 'JinBrowLowerer_Sensor';
-TouchSensor1712.Description := 'Jin Brow Lowerer';
-Transform1711.FdChildren.Add(TouchSensor1712);
-Shape1713 := TShapeNode.Create;
-Appearance1714 := TAppearanceNode.Create;
-Material1715 := TMaterialNode.Create;
-Material1715.DiffuseColor := Vector3(1, 1, 1);
+Transform1692.FdChildren.Add(Shape1694);
+Shape1699 := TShapeNode.Create;
+Appearance1700 := TAppearanceNode.Create;
+Material1701 := TMaterialNode.Create;
+Material1701.X3DName := 'JinBlink_Material';
+Material1701.DiffuseColor := Vector3(0, 0, 1);
+Appearance1700.Material := Material1701;
+Shape1699.Appearance := Appearance1700;
+IndexedFaceSet1702 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1702.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1703 := TCoordinateNode.Create;
+Coordinate1703.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1702.Coord := Coordinate1703;
+Shape1699.Geometry := IndexedFaceSet1702;
+Transform1692.FdChildren.Add(Shape1699);
+Script1704 := TScriptNode.Create;
+Script1704.X3DName := 'Script0';
+FieldVal1705 := TSFTime.CreateEvent(Script1704, 'inTime', True);
+Script1704.AddCustomFieldOrEvent(FieldVal1705);
+FieldVal1706 := TSFFloat.CreateUndefined(Script1704, True, 'fraction');
+Script1704.AddCustomFieldOrEvent(FieldVal1706);
+FieldVal1707 := TSFColor.Create(Script1704, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1704.AddCustomFieldOrEvent(FieldVal1707);
+FieldVal1708 := TSFBool.CreateUndefined(Script1704, True, 'checked');
+Script1704.AddCustomFieldOrEvent(FieldVal1708);
+Script1704.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1704_inTime']);
+Transform1692.FdChildren.Add(Script1704);
+Group1691.FdChildren.Add(Transform1692);
+Transform1709 := TTransformNode.Create;
+Transform1709.Translation := Vector3(48, 60.4, 0);
+TouchSensor1710 := TTouchSensorNode.Create;
+TouchSensor1710.X3DName := 'JinBrowLowerer_Sensor';
+TouchSensor1710.Description := 'Jin Brow Lowerer';
+Transform1709.FdChildren.Add(TouchSensor1710);
+Shape1711 := TShapeNode.Create;
+Appearance1712 := TAppearanceNode.Create;
+Material1713 := TMaterialNode.Create;
+Material1713.DiffuseColor := Vector3(1, 1, 1);
+Appearance1712.Material := Material1713;
+Shape1711.Appearance := Appearance1712;
 end;
 
 procedure InitRouteJinPart1301;
 begin
-Appearance1714.Material := Material1715;
-Shape1713.Appearance := Appearance1714;
-Text1716 := TTextNode.Create;
-Text1716.SetText(['JinBrowLowerer']);
-FontStyle1717 := TFontStyleNode.Create;
-FontStyle1717.Size := 2.4;
-FontStyle1717.Spacing := 1.2;
-FontStyle1717.Justify := fjMiddle;
-FontStyle1717.JustifyMinor := fjMiddle;
-Text1716.FontStyle := FontStyle1717;
-Shape1713.Geometry := Text1716;
-Transform1711.FdChildren.Add(Shape1713);
-Shape1718 := TShapeNode.Create;
-Appearance1719 := TAppearanceNode.Create;
-Material1720 := TMaterialNode.Create;
-Material1720.X3DName := 'JinBrowLowerer_Material';
-Material1720.DiffuseColor := Vector3(0, 0, 1);
-Appearance1719.Material := Material1720;
-Shape1718.Appearance := Appearance1719;
-IndexedFaceSet1721 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1721.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1722 := TCoordinateNode.Create;
-Coordinate1722.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1721.Coord := Coordinate1722;
-Shape1718.Geometry := IndexedFaceSet1721;
-Transform1711.FdChildren.Add(Shape1718);
-Script1723 := TScriptNode.Create;
-Script1723.X3DName := 'Script1';
-FieldVal1724 := TSFTime.CreateEvent(Script1723, 'inTime', True);
-Script1723.AddCustomFieldOrEvent(FieldVal1724);
-FieldVal1725 := TSFFloat.CreateUndefined(Script1723, True, 'fraction');
-Script1723.AddCustomFieldOrEvent(FieldVal1725);
-FieldVal1726 := TSFColor.Create(Script1723, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1723.AddCustomFieldOrEvent(FieldVal1726);
-FieldVal1727 := TSFBool.CreateUndefined(Script1723, True, 'checked');
-Script1723.AddCustomFieldOrEvent(FieldVal1727);
-Script1723.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1723_inTime']);
-Transform1711.FdChildren.Add(Script1723);
-Group1693.FdChildren.Add(Transform1711);
-Transform1728 := TTransformNode.Create;
+Text1714 := TTextNode.Create;
+Text1714.SetText(['JinBrowLowerer']);
+FontStyle1715 := TFontStyleNode.Create;
+FontStyle1715.Size := 2.4;
+FontStyle1715.Spacing := 1.2;
+FontStyle1715.Justify := fjMiddle;
+FontStyle1715.JustifyMinor := fjMiddle;
+Text1714.FontStyle := FontStyle1715;
+Shape1711.Geometry := Text1714;
+Transform1709.FdChildren.Add(Shape1711);
+Shape1716 := TShapeNode.Create;
+Appearance1717 := TAppearanceNode.Create;
+Material1718 := TMaterialNode.Create;
+Material1718.X3DName := 'JinBrowLowerer_Material';
+Material1718.DiffuseColor := Vector3(0, 0, 1);
+Appearance1717.Material := Material1718;
+Shape1716.Appearance := Appearance1717;
+IndexedFaceSet1719 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1719.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1720 := TCoordinateNode.Create;
+Coordinate1720.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1719.Coord := Coordinate1720;
+Shape1716.Geometry := IndexedFaceSet1719;
+Transform1709.FdChildren.Add(Shape1716);
+Script1721 := TScriptNode.Create;
+Script1721.X3DName := 'Script1';
+FieldVal1722 := TSFTime.CreateEvent(Script1721, 'inTime', True);
+Script1721.AddCustomFieldOrEvent(FieldVal1722);
+FieldVal1723 := TSFFloat.CreateUndefined(Script1721, True, 'fraction');
+Script1721.AddCustomFieldOrEvent(FieldVal1723);
+FieldVal1724 := TSFColor.Create(Script1721, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1721.AddCustomFieldOrEvent(FieldVal1724);
+FieldVal1725 := TSFBool.CreateUndefined(Script1721, True, 'checked');
+Script1721.AddCustomFieldOrEvent(FieldVal1725);
+Script1721.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1721_inTime']);
+Transform1709.FdChildren.Add(Script1721);
+Group1691.FdChildren.Add(Transform1709);
+Transform1726 := TTransformNode.Create;
+Transform1726.Translation := Vector3(48, 57.4, 0);
+TouchSensor1727 := TTouchSensorNode.Create;
 end;
 
 procedure InitRouteJinPart1302;
 begin
-Transform1728.Translation := Vector3(48, 57.4, 0);
-TouchSensor1729 := TTouchSensorNode.Create;
-TouchSensor1729.X3DName := 'JinCheekPuffer_Sensor';
-TouchSensor1729.Description := 'Jin Cheek Puffer';
-Transform1728.FdChildren.Add(TouchSensor1729);
-Shape1730 := TShapeNode.Create;
-Appearance1731 := TAppearanceNode.Create;
-Material1732 := TMaterialNode.Create;
-Material1732.DiffuseColor := Vector3(1, 1, 1);
-Appearance1731.Material := Material1732;
-Shape1730.Appearance := Appearance1731;
-Text1733 := TTextNode.Create;
-Text1733.SetText(['JinCheekPuffer']);
-FontStyle1734 := TFontStyleNode.Create;
-FontStyle1734.Size := 2.4;
-FontStyle1734.Spacing := 1.2;
-FontStyle1734.Justify := fjMiddle;
-FontStyle1734.JustifyMinor := fjMiddle;
-Text1733.FontStyle := FontStyle1734;
-Shape1730.Geometry := Text1733;
-Transform1728.FdChildren.Add(Shape1730);
-Shape1735 := TShapeNode.Create;
-Appearance1736 := TAppearanceNode.Create;
-Material1737 := TMaterialNode.Create;
-Material1737.X3DName := 'JinCheekPuffer_Material';
-Material1737.DiffuseColor := Vector3(0, 0, 1);
-Appearance1736.Material := Material1737;
-Shape1735.Appearance := Appearance1736;
-IndexedFaceSet1738 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1738.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1739 := TCoordinateNode.Create;
-Coordinate1739.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1738.Coord := Coordinate1739;
-Shape1735.Geometry := IndexedFaceSet1738;
-Transform1728.FdChildren.Add(Shape1735);
-Script1740 := TScriptNode.Create;
-Script1740.X3DName := 'Script2';
-FieldVal1741 := TSFTime.CreateEvent(Script1740, 'inTime', True);
-Script1740.AddCustomFieldOrEvent(FieldVal1741);
-FieldVal1742 := TSFFloat.CreateUndefined(Script1740, True, 'fraction');
+TouchSensor1727.X3DName := 'JinCheekPuffer_Sensor';
+TouchSensor1727.Description := 'Jin Cheek Puffer';
+Transform1726.FdChildren.Add(TouchSensor1727);
+Shape1728 := TShapeNode.Create;
+Appearance1729 := TAppearanceNode.Create;
+Material1730 := TMaterialNode.Create;
+Material1730.DiffuseColor := Vector3(1, 1, 1);
+Appearance1729.Material := Material1730;
+Shape1728.Appearance := Appearance1729;
+Text1731 := TTextNode.Create;
+Text1731.SetText(['JinCheekPuffer']);
+FontStyle1732 := TFontStyleNode.Create;
+FontStyle1732.Size := 2.4;
+FontStyle1732.Spacing := 1.2;
+FontStyle1732.Justify := fjMiddle;
+FontStyle1732.JustifyMinor := fjMiddle;
+Text1731.FontStyle := FontStyle1732;
+Shape1728.Geometry := Text1731;
+Transform1726.FdChildren.Add(Shape1728);
+Shape1733 := TShapeNode.Create;
+Appearance1734 := TAppearanceNode.Create;
+Material1735 := TMaterialNode.Create;
+Material1735.X3DName := 'JinCheekPuffer_Material';
+Material1735.DiffuseColor := Vector3(0, 0, 1);
+Appearance1734.Material := Material1735;
+Shape1733.Appearance := Appearance1734;
+IndexedFaceSet1736 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1736.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1737 := TCoordinateNode.Create;
+Coordinate1737.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1736.Coord := Coordinate1737;
+Shape1733.Geometry := IndexedFaceSet1736;
+Transform1726.FdChildren.Add(Shape1733);
+Script1738 := TScriptNode.Create;
+Script1738.X3DName := 'Script2';
+FieldVal1739 := TSFTime.CreateEvent(Script1738, 'inTime', True);
+Script1738.AddCustomFieldOrEvent(FieldVal1739);
+FieldVal1740 := TSFFloat.CreateUndefined(Script1738, True, 'fraction');
+Script1738.AddCustomFieldOrEvent(FieldVal1740);
+FieldVal1741 := TSFColor.Create(Script1738, True, 'diffuseColor', Vector3(0, 0, 1));
 end;
 
 procedure InitRouteJinPart1303;
 begin
-Script1740.AddCustomFieldOrEvent(FieldVal1742);
-FieldVal1743 := TSFColor.Create(Script1740, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1740.AddCustomFieldOrEvent(FieldVal1743);
-FieldVal1744 := TSFBool.CreateUndefined(Script1740, True, 'checked');
-Script1740.AddCustomFieldOrEvent(FieldVal1744);
-Script1740.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1740_inTime']);
-Transform1728.FdChildren.Add(Script1740);
-Group1693.FdChildren.Add(Transform1728);
-Transform1745 := TTransformNode.Create;
-Transform1745.Translation := Vector3(48, 54.4, 0);
-TouchSensor1746 := TTouchSensorNode.Create;
-TouchSensor1746.X3DName := 'JinCheekRaiser_Sensor';
-TouchSensor1746.Description := 'Jin Cheek Raiser';
-Transform1745.FdChildren.Add(TouchSensor1746);
-Shape1747 := TShapeNode.Create;
-Appearance1748 := TAppearanceNode.Create;
-Material1749 := TMaterialNode.Create;
-Material1749.DiffuseColor := Vector3(1, 1, 1);
-Appearance1748.Material := Material1749;
-Shape1747.Appearance := Appearance1748;
-Text1750 := TTextNode.Create;
-Text1750.SetText(['JinCheekRaiser']);
-FontStyle1751 := TFontStyleNode.Create;
-FontStyle1751.Size := 2.4;
-FontStyle1751.Spacing := 1.2;
-FontStyle1751.Justify := fjMiddle;
-FontStyle1751.JustifyMinor := fjMiddle;
-Text1750.FontStyle := FontStyle1751;
-Shape1747.Geometry := Text1750;
-Transform1745.FdChildren.Add(Shape1747);
-Shape1752 := TShapeNode.Create;
-Appearance1753 := TAppearanceNode.Create;
-Material1754 := TMaterialNode.Create;
-Material1754.X3DName := 'JinCheekRaiser_Material';
-Material1754.DiffuseColor := Vector3(0, 0, 1);
-Appearance1753.Material := Material1754;
-Shape1752.Appearance := Appearance1753;
-IndexedFaceSet1755 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1755.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1756 := TCoordinateNode.Create;
+Script1738.AddCustomFieldOrEvent(FieldVal1741);
+FieldVal1742 := TSFBool.CreateUndefined(Script1738, True, 'checked');
+Script1738.AddCustomFieldOrEvent(FieldVal1742);
+Script1738.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1738_inTime']);
+Transform1726.FdChildren.Add(Script1738);
+Group1691.FdChildren.Add(Transform1726);
+Transform1743 := TTransformNode.Create;
+Transform1743.Translation := Vector3(48, 54.4, 0);
+TouchSensor1744 := TTouchSensorNode.Create;
+TouchSensor1744.X3DName := 'JinCheekRaiser_Sensor';
+TouchSensor1744.Description := 'Jin Cheek Raiser';
+Transform1743.FdChildren.Add(TouchSensor1744);
+Shape1745 := TShapeNode.Create;
+Appearance1746 := TAppearanceNode.Create;
+Material1747 := TMaterialNode.Create;
+Material1747.DiffuseColor := Vector3(1, 1, 1);
+Appearance1746.Material := Material1747;
+Shape1745.Appearance := Appearance1746;
+Text1748 := TTextNode.Create;
+Text1748.SetText(['JinCheekRaiser']);
+FontStyle1749 := TFontStyleNode.Create;
+FontStyle1749.Size := 2.4;
+FontStyle1749.Spacing := 1.2;
+FontStyle1749.Justify := fjMiddle;
+FontStyle1749.JustifyMinor := fjMiddle;
+Text1748.FontStyle := FontStyle1749;
+Shape1745.Geometry := Text1748;
+Transform1743.FdChildren.Add(Shape1745);
+Shape1750 := TShapeNode.Create;
+Appearance1751 := TAppearanceNode.Create;
+Material1752 := TMaterialNode.Create;
+Material1752.X3DName := 'JinCheekRaiser_Material';
+Material1752.DiffuseColor := Vector3(0, 0, 1);
+Appearance1751.Material := Material1752;
+Shape1750.Appearance := Appearance1751;
+IndexedFaceSet1753 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1753.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1754 := TCoordinateNode.Create;
+Coordinate1754.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1753.Coord := Coordinate1754;
 end;
 
 procedure InitRouteJinPart1304;
 begin
-Coordinate1756.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1755.Coord := Coordinate1756;
-Shape1752.Geometry := IndexedFaceSet1755;
-Transform1745.FdChildren.Add(Shape1752);
-Script1757 := TScriptNode.Create;
-Script1757.X3DName := 'Script3';
-FieldVal1758 := TSFTime.CreateEvent(Script1757, 'inTime', True);
-Script1757.AddCustomFieldOrEvent(FieldVal1758);
-FieldVal1759 := TSFFloat.CreateUndefined(Script1757, True, 'fraction');
-Script1757.AddCustomFieldOrEvent(FieldVal1759);
-FieldVal1760 := TSFColor.Create(Script1757, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1757.AddCustomFieldOrEvent(FieldVal1760);
-FieldVal1761 := TSFBool.CreateUndefined(Script1757, True, 'checked');
-Script1757.AddCustomFieldOrEvent(FieldVal1761);
-Script1757.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1757_inTime']);
-Transform1745.FdChildren.Add(Script1757);
-Group1693.FdChildren.Add(Transform1745);
-Transform1762 := TTransformNode.Create;
-Transform1762.Translation := Vector3(48, 51.4, 0);
-TouchSensor1763 := TTouchSensorNode.Create;
-TouchSensor1763.X3DName := 'JinChinRaiser_Sensor';
-TouchSensor1763.Description := 'Jin Chin Raiser';
-Transform1762.FdChildren.Add(TouchSensor1763);
-Shape1764 := TShapeNode.Create;
-Appearance1765 := TAppearanceNode.Create;
-Material1766 := TMaterialNode.Create;
-Material1766.DiffuseColor := Vector3(1, 1, 1);
-Appearance1765.Material := Material1766;
-Shape1764.Appearance := Appearance1765;
-Text1767 := TTextNode.Create;
-Text1767.SetText(['JinChinRaiser']);
-FontStyle1768 := TFontStyleNode.Create;
-FontStyle1768.Size := 2.4;
-FontStyle1768.Spacing := 1.2;
-FontStyle1768.Justify := fjMiddle;
-FontStyle1768.JustifyMinor := fjMiddle;
-Text1767.FontStyle := FontStyle1768;
-Shape1764.Geometry := Text1767;
-Transform1762.FdChildren.Add(Shape1764);
-Shape1769 := TShapeNode.Create;
+Shape1750.Geometry := IndexedFaceSet1753;
+Transform1743.FdChildren.Add(Shape1750);
+Script1755 := TScriptNode.Create;
+Script1755.X3DName := 'Script3';
+FieldVal1756 := TSFTime.CreateEvent(Script1755, 'inTime', True);
+Script1755.AddCustomFieldOrEvent(FieldVal1756);
+FieldVal1757 := TSFFloat.CreateUndefined(Script1755, True, 'fraction');
+Script1755.AddCustomFieldOrEvent(FieldVal1757);
+FieldVal1758 := TSFColor.Create(Script1755, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1755.AddCustomFieldOrEvent(FieldVal1758);
+FieldVal1759 := TSFBool.CreateUndefined(Script1755, True, 'checked');
+Script1755.AddCustomFieldOrEvent(FieldVal1759);
+Script1755.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1755_inTime']);
+Transform1743.FdChildren.Add(Script1755);
+Group1691.FdChildren.Add(Transform1743);
+Transform1760 := TTransformNode.Create;
+Transform1760.Translation := Vector3(48, 51.4, 0);
+TouchSensor1761 := TTouchSensorNode.Create;
+TouchSensor1761.X3DName := 'JinChinRaiser_Sensor';
+TouchSensor1761.Description := 'Jin Chin Raiser';
+Transform1760.FdChildren.Add(TouchSensor1761);
+Shape1762 := TShapeNode.Create;
+Appearance1763 := TAppearanceNode.Create;
+Material1764 := TMaterialNode.Create;
+Material1764.DiffuseColor := Vector3(1, 1, 1);
+Appearance1763.Material := Material1764;
+Shape1762.Appearance := Appearance1763;
+Text1765 := TTextNode.Create;
+Text1765.SetText(['JinChinRaiser']);
+FontStyle1766 := TFontStyleNode.Create;
+FontStyle1766.Size := 2.4;
+FontStyle1766.Spacing := 1.2;
+FontStyle1766.Justify := fjMiddle;
+FontStyle1766.JustifyMinor := fjMiddle;
+Text1765.FontStyle := FontStyle1766;
+Shape1762.Geometry := Text1765;
+Transform1760.FdChildren.Add(Shape1762);
+Shape1767 := TShapeNode.Create;
+Appearance1768 := TAppearanceNode.Create;
+Material1769 := TMaterialNode.Create;
 end;
 
 procedure InitRouteJinPart1305;
 begin
-Appearance1770 := TAppearanceNode.Create;
-Material1771 := TMaterialNode.Create;
-Material1771.X3DName := 'JinChinRaiser_Material';
-Material1771.DiffuseColor := Vector3(0, 0, 1);
-Appearance1770.Material := Material1771;
-Shape1769.Appearance := Appearance1770;
-IndexedFaceSet1772 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1772.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1773 := TCoordinateNode.Create;
-Coordinate1773.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1772.Coord := Coordinate1773;
-Shape1769.Geometry := IndexedFaceSet1772;
-Transform1762.FdChildren.Add(Shape1769);
-Script1774 := TScriptNode.Create;
-Script1774.X3DName := 'Script4';
-FieldVal1775 := TSFTime.CreateEvent(Script1774, 'inTime', True);
-Script1774.AddCustomFieldOrEvent(FieldVal1775);
-FieldVal1776 := TSFFloat.CreateUndefined(Script1774, True, 'fraction');
-Script1774.AddCustomFieldOrEvent(FieldVal1776);
-FieldVal1777 := TSFColor.Create(Script1774, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1774.AddCustomFieldOrEvent(FieldVal1777);
-FieldVal1778 := TSFBool.CreateUndefined(Script1774, True, 'checked');
-Script1774.AddCustomFieldOrEvent(FieldVal1778);
-Script1774.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1774_inTime']);
-Transform1762.FdChildren.Add(Script1774);
-Group1693.FdChildren.Add(Transform1762);
-Transform1779 := TTransformNode.Create;
-Transform1779.Translation := Vector3(48, 48.4, 0);
-TouchSensor1780 := TTouchSensorNode.Create;
-TouchSensor1780.X3DName := 'JinDimpler_Sensor';
-TouchSensor1780.Description := 'Jin Dimpler';
-Transform1779.FdChildren.Add(TouchSensor1780);
-Shape1781 := TShapeNode.Create;
-Appearance1782 := TAppearanceNode.Create;
-Material1783 := TMaterialNode.Create;
-Material1783.DiffuseColor := Vector3(1, 1, 1);
-Appearance1782.Material := Material1783;
-Shape1781.Appearance := Appearance1782;
-Text1784 := TTextNode.Create;
-Text1784.SetText(['JinDimpler']);
+Material1769.X3DName := 'JinChinRaiser_Material';
+Material1769.DiffuseColor := Vector3(0, 0, 1);
+Appearance1768.Material := Material1769;
+Shape1767.Appearance := Appearance1768;
+IndexedFaceSet1770 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1770.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1771 := TCoordinateNode.Create;
+Coordinate1771.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1770.Coord := Coordinate1771;
+Shape1767.Geometry := IndexedFaceSet1770;
+Transform1760.FdChildren.Add(Shape1767);
+Script1772 := TScriptNode.Create;
+Script1772.X3DName := 'Script4';
+FieldVal1773 := TSFTime.CreateEvent(Script1772, 'inTime', True);
+Script1772.AddCustomFieldOrEvent(FieldVal1773);
+FieldVal1774 := TSFFloat.CreateUndefined(Script1772, True, 'fraction');
+Script1772.AddCustomFieldOrEvent(FieldVal1774);
+FieldVal1775 := TSFColor.Create(Script1772, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1772.AddCustomFieldOrEvent(FieldVal1775);
+FieldVal1776 := TSFBool.CreateUndefined(Script1772, True, 'checked');
+Script1772.AddCustomFieldOrEvent(FieldVal1776);
+Script1772.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1772_inTime']);
+Transform1760.FdChildren.Add(Script1772);
+Group1691.FdChildren.Add(Transform1760);
+Transform1777 := TTransformNode.Create;
+Transform1777.Translation := Vector3(48, 48.4, 0);
+TouchSensor1778 := TTouchSensorNode.Create;
+TouchSensor1778.X3DName := 'JinDimpler_Sensor';
+TouchSensor1778.Description := 'Jin Dimpler';
+Transform1777.FdChildren.Add(TouchSensor1778);
+Shape1779 := TShapeNode.Create;
+Appearance1780 := TAppearanceNode.Create;
+Material1781 := TMaterialNode.Create;
+Material1781.DiffuseColor := Vector3(1, 1, 1);
+Appearance1780.Material := Material1781;
+Shape1779.Appearance := Appearance1780;
+Text1782 := TTextNode.Create;
+Text1782.SetText(['JinDimpler']);
+FontStyle1783 := TFontStyleNode.Create;
+FontStyle1783.Size := 2.4;
 end;
 
 procedure InitRouteJinPart1306;
 begin
-FontStyle1785 := TFontStyleNode.Create;
-FontStyle1785.Size := 2.4;
-FontStyle1785.Spacing := 1.2;
-FontStyle1785.Justify := fjMiddle;
-FontStyle1785.JustifyMinor := fjMiddle;
-Text1784.FontStyle := FontStyle1785;
-Shape1781.Geometry := Text1784;
-Transform1779.FdChildren.Add(Shape1781);
-Shape1786 := TShapeNode.Create;
-Appearance1787 := TAppearanceNode.Create;
-Material1788 := TMaterialNode.Create;
-Material1788.X3DName := 'JinDimpler_Material';
-Material1788.DiffuseColor := Vector3(0, 0, 1);
-Appearance1787.Material := Material1788;
-Shape1786.Appearance := Appearance1787;
-IndexedFaceSet1789 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1789.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1790 := TCoordinateNode.Create;
-Coordinate1790.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1789.Coord := Coordinate1790;
-Shape1786.Geometry := IndexedFaceSet1789;
-Transform1779.FdChildren.Add(Shape1786);
-Script1791 := TScriptNode.Create;
-Script1791.X3DName := 'Script5';
-FieldVal1792 := TSFTime.CreateEvent(Script1791, 'inTime', True);
-Script1791.AddCustomFieldOrEvent(FieldVal1792);
-FieldVal1793 := TSFFloat.CreateUndefined(Script1791, True, 'fraction');
-Script1791.AddCustomFieldOrEvent(FieldVal1793);
-FieldVal1794 := TSFColor.Create(Script1791, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1791.AddCustomFieldOrEvent(FieldVal1794);
-FieldVal1795 := TSFBool.CreateUndefined(Script1791, True, 'checked');
-Script1791.AddCustomFieldOrEvent(FieldVal1795);
-Script1791.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1791_inTime']);
-Transform1779.FdChildren.Add(Script1791);
-Group1693.FdChildren.Add(Transform1779);
-Transform1796 := TTransformNode.Create;
-Transform1796.Translation := Vector3(48, 45.4, 0);
-TouchSensor1797 := TTouchSensorNode.Create;
-TouchSensor1797.X3DName := 'JinEyesClosed_Sensor';
-TouchSensor1797.Description := 'Jin Eyes Closed';
+FontStyle1783.Spacing := 1.2;
+FontStyle1783.Justify := fjMiddle;
+FontStyle1783.JustifyMinor := fjMiddle;
+Text1782.FontStyle := FontStyle1783;
+Shape1779.Geometry := Text1782;
+Transform1777.FdChildren.Add(Shape1779);
+Shape1784 := TShapeNode.Create;
+Appearance1785 := TAppearanceNode.Create;
+Material1786 := TMaterialNode.Create;
+Material1786.X3DName := 'JinDimpler_Material';
+Material1786.DiffuseColor := Vector3(0, 0, 1);
+Appearance1785.Material := Material1786;
+Shape1784.Appearance := Appearance1785;
+IndexedFaceSet1787 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1787.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1788 := TCoordinateNode.Create;
+Coordinate1788.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1787.Coord := Coordinate1788;
+Shape1784.Geometry := IndexedFaceSet1787;
+Transform1777.FdChildren.Add(Shape1784);
+Script1789 := TScriptNode.Create;
+Script1789.X3DName := 'Script5';
+FieldVal1790 := TSFTime.CreateEvent(Script1789, 'inTime', True);
+Script1789.AddCustomFieldOrEvent(FieldVal1790);
+FieldVal1791 := TSFFloat.CreateUndefined(Script1789, True, 'fraction');
+Script1789.AddCustomFieldOrEvent(FieldVal1791);
+FieldVal1792 := TSFColor.Create(Script1789, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1789.AddCustomFieldOrEvent(FieldVal1792);
+FieldVal1793 := TSFBool.CreateUndefined(Script1789, True, 'checked');
+Script1789.AddCustomFieldOrEvent(FieldVal1793);
+Script1789.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1789_inTime']);
+Transform1777.FdChildren.Add(Script1789);
+Group1691.FdChildren.Add(Transform1777);
+Transform1794 := TTransformNode.Create;
+Transform1794.Translation := Vector3(48, 45.4, 0);
+TouchSensor1795 := TTouchSensorNode.Create;
+TouchSensor1795.X3DName := 'JinEyesClosed_Sensor';
+TouchSensor1795.Description := 'Jin Eyes Closed';
+Transform1794.FdChildren.Add(TouchSensor1795);
+Shape1796 := TShapeNode.Create;
 end;
 
 procedure InitRouteJinPart1307;
 begin
-Transform1796.FdChildren.Add(TouchSensor1797);
-Shape1798 := TShapeNode.Create;
-Appearance1799 := TAppearanceNode.Create;
-Material1800 := TMaterialNode.Create;
-Material1800.DiffuseColor := Vector3(1, 1, 1);
-Appearance1799.Material := Material1800;
-Shape1798.Appearance := Appearance1799;
-Text1801 := TTextNode.Create;
-Text1801.SetText(['JinEyesClosed']);
-FontStyle1802 := TFontStyleNode.Create;
-FontStyle1802.Size := 2.4;
-FontStyle1802.Spacing := 1.2;
-FontStyle1802.Justify := fjMiddle;
-FontStyle1802.JustifyMinor := fjMiddle;
-Text1801.FontStyle := FontStyle1802;
-Shape1798.Geometry := Text1801;
-Transform1796.FdChildren.Add(Shape1798);
-Shape1803 := TShapeNode.Create;
-Appearance1804 := TAppearanceNode.Create;
-Material1805 := TMaterialNode.Create;
-Material1805.X3DName := 'JinEyesClosed_Material';
-Material1805.DiffuseColor := Vector3(0, 0, 1);
-Appearance1804.Material := Material1805;
-Shape1803.Appearance := Appearance1804;
-IndexedFaceSet1806 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1806.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1807 := TCoordinateNode.Create;
-Coordinate1807.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1806.Coord := Coordinate1807;
-Shape1803.Geometry := IndexedFaceSet1806;
-Transform1796.FdChildren.Add(Shape1803);
-Script1808 := TScriptNode.Create;
-Script1808.X3DName := 'Script6';
-FieldVal1809 := TSFTime.CreateEvent(Script1808, 'inTime', True);
-Script1808.AddCustomFieldOrEvent(FieldVal1809);
-FieldVal1810 := TSFFloat.CreateUndefined(Script1808, True, 'fraction');
-Script1808.AddCustomFieldOrEvent(FieldVal1810);
-FieldVal1811 := TSFColor.Create(Script1808, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1808.AddCustomFieldOrEvent(FieldVal1811);
-FieldVal1812 := TSFBool.CreateUndefined(Script1808, True, 'checked');
+Appearance1797 := TAppearanceNode.Create;
+Material1798 := TMaterialNode.Create;
+Material1798.DiffuseColor := Vector3(1, 1, 1);
+Appearance1797.Material := Material1798;
+Shape1796.Appearance := Appearance1797;
+Text1799 := TTextNode.Create;
+Text1799.SetText(['JinEyesClosed']);
+FontStyle1800 := TFontStyleNode.Create;
+FontStyle1800.Size := 2.4;
+FontStyle1800.Spacing := 1.2;
+FontStyle1800.Justify := fjMiddle;
+FontStyle1800.JustifyMinor := fjMiddle;
+Text1799.FontStyle := FontStyle1800;
+Shape1796.Geometry := Text1799;
+Transform1794.FdChildren.Add(Shape1796);
+Shape1801 := TShapeNode.Create;
+Appearance1802 := TAppearanceNode.Create;
+Material1803 := TMaterialNode.Create;
+Material1803.X3DName := 'JinEyesClosed_Material';
+Material1803.DiffuseColor := Vector3(0, 0, 1);
+Appearance1802.Material := Material1803;
+Shape1801.Appearance := Appearance1802;
+IndexedFaceSet1804 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1804.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1805 := TCoordinateNode.Create;
+Coordinate1805.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1804.Coord := Coordinate1805;
+Shape1801.Geometry := IndexedFaceSet1804;
+Transform1794.FdChildren.Add(Shape1801);
+Script1806 := TScriptNode.Create;
+Script1806.X3DName := 'Script6';
+FieldVal1807 := TSFTime.CreateEvent(Script1806, 'inTime', True);
+Script1806.AddCustomFieldOrEvent(FieldVal1807);
+FieldVal1808 := TSFFloat.CreateUndefined(Script1806, True, 'fraction');
+Script1806.AddCustomFieldOrEvent(FieldVal1808);
+FieldVal1809 := TSFColor.Create(Script1806, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1806.AddCustomFieldOrEvent(FieldVal1809);
+FieldVal1810 := TSFBool.CreateUndefined(Script1806, True, 'checked');
+Script1806.AddCustomFieldOrEvent(FieldVal1810);
+Script1806.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1806_inTime']);
 end;
 
 procedure InitRouteJinPart1308;
 begin
-Script1808.AddCustomFieldOrEvent(FieldVal1812);
-Script1808.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1808_inTime']);
-Transform1796.FdChildren.Add(Script1808);
-Group1693.FdChildren.Add(Transform1796);
-Transform1813 := TTransformNode.Create;
-Transform1813.Translation := Vector3(48, 42.4, 0);
-TouchSensor1814 := TTouchSensorNode.Create;
-TouchSensor1814.X3DName := 'JinInnerBrowRaiser_Sensor';
-TouchSensor1814.Description := 'Jin Inner Brow Raiser';
-Transform1813.FdChildren.Add(TouchSensor1814);
-Shape1815 := TShapeNode.Create;
-Appearance1816 := TAppearanceNode.Create;
-Material1817 := TMaterialNode.Create;
-Material1817.DiffuseColor := Vector3(1, 1, 1);
-Appearance1816.Material := Material1817;
-Shape1815.Appearance := Appearance1816;
-Text1818 := TTextNode.Create;
-Text1818.SetText(['JinInnerBrowRaiser']);
-FontStyle1819 := TFontStyleNode.Create;
-FontStyle1819.Size := 2.4;
-FontStyle1819.Spacing := 1.2;
-FontStyle1819.Justify := fjMiddle;
-FontStyle1819.JustifyMinor := fjMiddle;
-Text1818.FontStyle := FontStyle1819;
-Shape1815.Geometry := Text1818;
-Transform1813.FdChildren.Add(Shape1815);
-Shape1820 := TShapeNode.Create;
-Appearance1821 := TAppearanceNode.Create;
-Material1822 := TMaterialNode.Create;
-Material1822.X3DName := 'JinInnerBrowRaiser_Material';
-Material1822.DiffuseColor := Vector3(0, 0, 1);
-Appearance1821.Material := Material1822;
-Shape1820.Appearance := Appearance1821;
-IndexedFaceSet1823 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1823.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1824 := TCoordinateNode.Create;
-Coordinate1824.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1823.Coord := Coordinate1824;
-Shape1820.Geometry := IndexedFaceSet1823;
-Transform1813.FdChildren.Add(Shape1820);
+Transform1794.FdChildren.Add(Script1806);
+Group1691.FdChildren.Add(Transform1794);
+Transform1811 := TTransformNode.Create;
+Transform1811.Translation := Vector3(48, 42.4, 0);
+TouchSensor1812 := TTouchSensorNode.Create;
+TouchSensor1812.X3DName := 'JinInnerBrowRaiser_Sensor';
+TouchSensor1812.Description := 'Jin Inner Brow Raiser';
+Transform1811.FdChildren.Add(TouchSensor1812);
+Shape1813 := TShapeNode.Create;
+Appearance1814 := TAppearanceNode.Create;
+Material1815 := TMaterialNode.Create;
+Material1815.DiffuseColor := Vector3(1, 1, 1);
+Appearance1814.Material := Material1815;
+Shape1813.Appearance := Appearance1814;
+Text1816 := TTextNode.Create;
+Text1816.SetText(['JinInnerBrowRaiser']);
+FontStyle1817 := TFontStyleNode.Create;
+FontStyle1817.Size := 2.4;
+FontStyle1817.Spacing := 1.2;
+FontStyle1817.Justify := fjMiddle;
+FontStyle1817.JustifyMinor := fjMiddle;
+Text1816.FontStyle := FontStyle1817;
+Shape1813.Geometry := Text1816;
+Transform1811.FdChildren.Add(Shape1813);
+Shape1818 := TShapeNode.Create;
+Appearance1819 := TAppearanceNode.Create;
+Material1820 := TMaterialNode.Create;
+Material1820.X3DName := 'JinInnerBrowRaiser_Material';
+Material1820.DiffuseColor := Vector3(0, 0, 1);
+Appearance1819.Material := Material1820;
+Shape1818.Appearance := Appearance1819;
+IndexedFaceSet1821 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1821.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1822 := TCoordinateNode.Create;
+Coordinate1822.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1821.Coord := Coordinate1822;
+Shape1818.Geometry := IndexedFaceSet1821;
+Transform1811.FdChildren.Add(Shape1818);
+Script1823 := TScriptNode.Create;
+Script1823.X3DName := 'Script7';
 end;
 
 procedure InitRouteJinPart1309;
 begin
-Script1825 := TScriptNode.Create;
-Script1825.X3DName := 'Script7';
-FieldVal1826 := TSFTime.CreateEvent(Script1825, 'inTime', True);
-Script1825.AddCustomFieldOrEvent(FieldVal1826);
-FieldVal1827 := TSFFloat.CreateUndefined(Script1825, True, 'fraction');
-Script1825.AddCustomFieldOrEvent(FieldVal1827);
-FieldVal1828 := TSFColor.Create(Script1825, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1825.AddCustomFieldOrEvent(FieldVal1828);
-FieldVal1829 := TSFBool.CreateUndefined(Script1825, True, 'checked');
-Script1825.AddCustomFieldOrEvent(FieldVal1829);
-Script1825.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1825_inTime']);
-Transform1813.FdChildren.Add(Script1825);
-Group1693.FdChildren.Add(Transform1813);
-Transform1830 := TTransformNode.Create;
-Transform1830.Translation := Vector3(48, 39.4, 0);
-TouchSensor1831 := TTouchSensorNode.Create;
-TouchSensor1831.X3DName := 'JinJawDrop_Sensor';
-TouchSensor1831.Description := 'Jin Jaw Drop';
-Transform1830.FdChildren.Add(TouchSensor1831);
-Shape1832 := TShapeNode.Create;
-Appearance1833 := TAppearanceNode.Create;
-Material1834 := TMaterialNode.Create;
-Material1834.DiffuseColor := Vector3(1, 1, 1);
-Appearance1833.Material := Material1834;
-Shape1832.Appearance := Appearance1833;
-Text1835 := TTextNode.Create;
-Text1835.SetText(['JinJawDrop']);
-FontStyle1836 := TFontStyleNode.Create;
-FontStyle1836.Size := 2.4;
-FontStyle1836.Spacing := 1.2;
-FontStyle1836.Justify := fjMiddle;
-FontStyle1836.JustifyMinor := fjMiddle;
-Text1835.FontStyle := FontStyle1836;
-Shape1832.Geometry := Text1835;
-Transform1830.FdChildren.Add(Shape1832);
-Shape1837 := TShapeNode.Create;
-Appearance1838 := TAppearanceNode.Create;
-Material1839 := TMaterialNode.Create;
-Material1839.X3DName := 'JinJawDrop_Material';
-Material1839.DiffuseColor := Vector3(0, 0, 1);
+FieldVal1824 := TSFTime.CreateEvent(Script1823, 'inTime', True);
+Script1823.AddCustomFieldOrEvent(FieldVal1824);
+FieldVal1825 := TSFFloat.CreateUndefined(Script1823, True, 'fraction');
+Script1823.AddCustomFieldOrEvent(FieldVal1825);
+FieldVal1826 := TSFColor.Create(Script1823, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1823.AddCustomFieldOrEvent(FieldVal1826);
+FieldVal1827 := TSFBool.CreateUndefined(Script1823, True, 'checked');
+Script1823.AddCustomFieldOrEvent(FieldVal1827);
+Script1823.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1823_inTime']);
+Transform1811.FdChildren.Add(Script1823);
+Group1691.FdChildren.Add(Transform1811);
+Transform1828 := TTransformNode.Create;
+Transform1828.Translation := Vector3(48, 39.4, 0);
+TouchSensor1829 := TTouchSensorNode.Create;
+TouchSensor1829.X3DName := 'JinJawDrop_Sensor';
+TouchSensor1829.Description := 'Jin Jaw Drop';
+Transform1828.FdChildren.Add(TouchSensor1829);
+Shape1830 := TShapeNode.Create;
+Appearance1831 := TAppearanceNode.Create;
+Material1832 := TMaterialNode.Create;
+Material1832.DiffuseColor := Vector3(1, 1, 1);
+Appearance1831.Material := Material1832;
+Shape1830.Appearance := Appearance1831;
+Text1833 := TTextNode.Create;
+Text1833.SetText(['JinJawDrop']);
+FontStyle1834 := TFontStyleNode.Create;
+FontStyle1834.Size := 2.4;
+FontStyle1834.Spacing := 1.2;
+FontStyle1834.Justify := fjMiddle;
+FontStyle1834.JustifyMinor := fjMiddle;
+Text1833.FontStyle := FontStyle1834;
+Shape1830.Geometry := Text1833;
+Transform1828.FdChildren.Add(Shape1830);
+Shape1835 := TShapeNode.Create;
+Appearance1836 := TAppearanceNode.Create;
+Material1837 := TMaterialNode.Create;
+Material1837.X3DName := 'JinJawDrop_Material';
+Material1837.DiffuseColor := Vector3(0, 0, 1);
+Appearance1836.Material := Material1837;
+Shape1835.Appearance := Appearance1836;
 end;
 
 procedure InitRouteJinPart1310;
 begin
-Appearance1838.Material := Material1839;
-Shape1837.Appearance := Appearance1838;
-IndexedFaceSet1840 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1840.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1841 := TCoordinateNode.Create;
-Coordinate1841.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1840.Coord := Coordinate1841;
-Shape1837.Geometry := IndexedFaceSet1840;
-Transform1830.FdChildren.Add(Shape1837);
-Script1842 := TScriptNode.Create;
-Script1842.X3DName := 'Script8';
-FieldVal1843 := TSFTime.CreateEvent(Script1842, 'inTime', True);
-Script1842.AddCustomFieldOrEvent(FieldVal1843);
-FieldVal1844 := TSFFloat.CreateUndefined(Script1842, True, 'fraction');
-Script1842.AddCustomFieldOrEvent(FieldVal1844);
-FieldVal1845 := TSFColor.Create(Script1842, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1842.AddCustomFieldOrEvent(FieldVal1845);
-FieldVal1846 := TSFBool.CreateUndefined(Script1842, True, 'checked');
-Script1842.AddCustomFieldOrEvent(FieldVal1846);
-Script1842.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1842_inTime']);
-Transform1830.FdChildren.Add(Script1842);
-Group1693.FdChildren.Add(Transform1830);
-Transform1847 := TTransformNode.Create;
-Transform1847.Translation := Vector3(48, 36.4, 0);
-TouchSensor1848 := TTouchSensorNode.Create;
-TouchSensor1848.X3DName := 'JinLidDroop_Sensor';
-TouchSensor1848.Description := 'Jin Lid Droop';
-Transform1847.FdChildren.Add(TouchSensor1848);
-Shape1849 := TShapeNode.Create;
-Appearance1850 := TAppearanceNode.Create;
-Material1851 := TMaterialNode.Create;
-Material1851.DiffuseColor := Vector3(1, 1, 1);
-Appearance1850.Material := Material1851;
-Shape1849.Appearance := Appearance1850;
-Text1852 := TTextNode.Create;
-Text1852.SetText(['JinLidDroop']);
-FontStyle1853 := TFontStyleNode.Create;
-FontStyle1853.Size := 2.4;
-FontStyle1853.Spacing := 1.2;
-FontStyle1853.Justify := fjMiddle;
+IndexedFaceSet1838 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1838.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1839 := TCoordinateNode.Create;
+Coordinate1839.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1838.Coord := Coordinate1839;
+Shape1835.Geometry := IndexedFaceSet1838;
+Transform1828.FdChildren.Add(Shape1835);
+Script1840 := TScriptNode.Create;
+Script1840.X3DName := 'Script8';
+FieldVal1841 := TSFTime.CreateEvent(Script1840, 'inTime', True);
+Script1840.AddCustomFieldOrEvent(FieldVal1841);
+FieldVal1842 := TSFFloat.CreateUndefined(Script1840, True, 'fraction');
+Script1840.AddCustomFieldOrEvent(FieldVal1842);
+FieldVal1843 := TSFColor.Create(Script1840, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1840.AddCustomFieldOrEvent(FieldVal1843);
+FieldVal1844 := TSFBool.CreateUndefined(Script1840, True, 'checked');
+Script1840.AddCustomFieldOrEvent(FieldVal1844);
+Script1840.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1840_inTime']);
+Transform1828.FdChildren.Add(Script1840);
+Group1691.FdChildren.Add(Transform1828);
+Transform1845 := TTransformNode.Create;
+Transform1845.Translation := Vector3(48, 36.4, 0);
+TouchSensor1846 := TTouchSensorNode.Create;
+TouchSensor1846.X3DName := 'JinLidDroop_Sensor';
+TouchSensor1846.Description := 'Jin Lid Droop';
+Transform1845.FdChildren.Add(TouchSensor1846);
+Shape1847 := TShapeNode.Create;
+Appearance1848 := TAppearanceNode.Create;
+Material1849 := TMaterialNode.Create;
+Material1849.DiffuseColor := Vector3(1, 1, 1);
+Appearance1848.Material := Material1849;
+Shape1847.Appearance := Appearance1848;
+Text1850 := TTextNode.Create;
+Text1850.SetText(['JinLidDroop']);
+FontStyle1851 := TFontStyleNode.Create;
+FontStyle1851.Size := 2.4;
+FontStyle1851.Spacing := 1.2;
+FontStyle1851.Justify := fjMiddle;
+FontStyle1851.JustifyMinor := fjMiddle;
+Text1850.FontStyle := FontStyle1851;
 end;
 
 procedure InitRouteJinPart1311;
 begin
-FontStyle1853.JustifyMinor := fjMiddle;
-Text1852.FontStyle := FontStyle1853;
-Shape1849.Geometry := Text1852;
-Transform1847.FdChildren.Add(Shape1849);
-Shape1854 := TShapeNode.Create;
-Appearance1855 := TAppearanceNode.Create;
-Material1856 := TMaterialNode.Create;
-Material1856.X3DName := 'JinLidDroop_Material';
-Material1856.DiffuseColor := Vector3(0, 0, 1);
-Appearance1855.Material := Material1856;
-Shape1854.Appearance := Appearance1855;
-IndexedFaceSet1857 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1857.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1858 := TCoordinateNode.Create;
-Coordinate1858.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1857.Coord := Coordinate1858;
-Shape1854.Geometry := IndexedFaceSet1857;
-Transform1847.FdChildren.Add(Shape1854);
-Script1859 := TScriptNode.Create;
-Script1859.X3DName := 'Script9';
-FieldVal1860 := TSFTime.CreateEvent(Script1859, 'inTime', True);
-Script1859.AddCustomFieldOrEvent(FieldVal1860);
-FieldVal1861 := TSFFloat.CreateUndefined(Script1859, True, 'fraction');
-Script1859.AddCustomFieldOrEvent(FieldVal1861);
-FieldVal1862 := TSFColor.Create(Script1859, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1859.AddCustomFieldOrEvent(FieldVal1862);
-FieldVal1863 := TSFBool.CreateUndefined(Script1859, True, 'checked');
-Script1859.AddCustomFieldOrEvent(FieldVal1863);
-Script1859.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1859_inTime']);
-Transform1847.FdChildren.Add(Script1859);
-Group1693.FdChildren.Add(Transform1847);
-Transform1864 := TTransformNode.Create;
-Transform1864.Translation := Vector3(48, 33.4, 0);
-TouchSensor1865 := TTouchSensorNode.Create;
-TouchSensor1865.X3DName := 'JinLidTightener_Sensor';
-TouchSensor1865.Description := 'Jin Lid Tightener';
-Transform1864.FdChildren.Add(TouchSensor1865);
-Shape1866 := TShapeNode.Create;
-Appearance1867 := TAppearanceNode.Create;
-Material1868 := TMaterialNode.Create;
+Shape1847.Geometry := Text1850;
+Transform1845.FdChildren.Add(Shape1847);
+Shape1852 := TShapeNode.Create;
+Appearance1853 := TAppearanceNode.Create;
+Material1854 := TMaterialNode.Create;
+Material1854.X3DName := 'JinLidDroop_Material';
+Material1854.DiffuseColor := Vector3(0, 0, 1);
+Appearance1853.Material := Material1854;
+Shape1852.Appearance := Appearance1853;
+IndexedFaceSet1855 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1855.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1856 := TCoordinateNode.Create;
+Coordinate1856.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1855.Coord := Coordinate1856;
+Shape1852.Geometry := IndexedFaceSet1855;
+Transform1845.FdChildren.Add(Shape1852);
+Script1857 := TScriptNode.Create;
+Script1857.X3DName := 'Script9';
+FieldVal1858 := TSFTime.CreateEvent(Script1857, 'inTime', True);
+Script1857.AddCustomFieldOrEvent(FieldVal1858);
+FieldVal1859 := TSFFloat.CreateUndefined(Script1857, True, 'fraction');
+Script1857.AddCustomFieldOrEvent(FieldVal1859);
+FieldVal1860 := TSFColor.Create(Script1857, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1857.AddCustomFieldOrEvent(FieldVal1860);
+FieldVal1861 := TSFBool.CreateUndefined(Script1857, True, 'checked');
+Script1857.AddCustomFieldOrEvent(FieldVal1861);
+Script1857.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1857_inTime']);
+Transform1845.FdChildren.Add(Script1857);
+Group1691.FdChildren.Add(Transform1845);
+Transform1862 := TTransformNode.Create;
+Transform1862.Translation := Vector3(48, 33.4, 0);
+TouchSensor1863 := TTouchSensorNode.Create;
+TouchSensor1863.X3DName := 'JinLidTightener_Sensor';
+TouchSensor1863.Description := 'Jin Lid Tightener';
+Transform1862.FdChildren.Add(TouchSensor1863);
+Shape1864 := TShapeNode.Create;
+Appearance1865 := TAppearanceNode.Create;
+Material1866 := TMaterialNode.Create;
+Material1866.DiffuseColor := Vector3(1, 1, 1);
+Appearance1865.Material := Material1866;
 end;
 
 procedure InitRouteJinPart1312;
 begin
-Material1868.DiffuseColor := Vector3(1, 1, 1);
-Appearance1867.Material := Material1868;
-Shape1866.Appearance := Appearance1867;
-Text1869 := TTextNode.Create;
-Text1869.SetText(['JinLidTightener']);
-FontStyle1870 := TFontStyleNode.Create;
-FontStyle1870.Size := 2.4;
-FontStyle1870.Spacing := 1.2;
-FontStyle1870.Justify := fjMiddle;
-FontStyle1870.JustifyMinor := fjMiddle;
-Text1869.FontStyle := FontStyle1870;
-Shape1866.Geometry := Text1869;
-Transform1864.FdChildren.Add(Shape1866);
-Shape1871 := TShapeNode.Create;
-Appearance1872 := TAppearanceNode.Create;
-Material1873 := TMaterialNode.Create;
-Material1873.X3DName := 'JinLidTightener_Material';
-Material1873.DiffuseColor := Vector3(0, 0, 1);
-Appearance1872.Material := Material1873;
-Shape1871.Appearance := Appearance1872;
-IndexedFaceSet1874 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1874.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1875 := TCoordinateNode.Create;
-Coordinate1875.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1874.Coord := Coordinate1875;
-Shape1871.Geometry := IndexedFaceSet1874;
-Transform1864.FdChildren.Add(Shape1871);
-Script1876 := TScriptNode.Create;
-Script1876.X3DName := 'Script10';
-FieldVal1877 := TSFTime.CreateEvent(Script1876, 'inTime', True);
-Script1876.AddCustomFieldOrEvent(FieldVal1877);
-FieldVal1878 := TSFFloat.CreateUndefined(Script1876, True, 'fraction');
-Script1876.AddCustomFieldOrEvent(FieldVal1878);
-FieldVal1879 := TSFColor.Create(Script1876, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1876.AddCustomFieldOrEvent(FieldVal1879);
-FieldVal1880 := TSFBool.CreateUndefined(Script1876, True, 'checked');
-Script1876.AddCustomFieldOrEvent(FieldVal1880);
-Script1876.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1876_inTime']);
-Transform1864.FdChildren.Add(Script1876);
-Group1693.FdChildren.Add(Transform1864);
+Shape1864.Appearance := Appearance1865;
+Text1867 := TTextNode.Create;
+Text1867.SetText(['JinLidTightener']);
+FontStyle1868 := TFontStyleNode.Create;
+FontStyle1868.Size := 2.4;
+FontStyle1868.Spacing := 1.2;
+FontStyle1868.Justify := fjMiddle;
+FontStyle1868.JustifyMinor := fjMiddle;
+Text1867.FontStyle := FontStyle1868;
+Shape1864.Geometry := Text1867;
+Transform1862.FdChildren.Add(Shape1864);
+Shape1869 := TShapeNode.Create;
+Appearance1870 := TAppearanceNode.Create;
+Material1871 := TMaterialNode.Create;
+Material1871.X3DName := 'JinLidTightener_Material';
+Material1871.DiffuseColor := Vector3(0, 0, 1);
+Appearance1870.Material := Material1871;
+Shape1869.Appearance := Appearance1870;
+IndexedFaceSet1872 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1872.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1873 := TCoordinateNode.Create;
+Coordinate1873.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1872.Coord := Coordinate1873;
+Shape1869.Geometry := IndexedFaceSet1872;
+Transform1862.FdChildren.Add(Shape1869);
+Script1874 := TScriptNode.Create;
+Script1874.X3DName := 'Script10';
+FieldVal1875 := TSFTime.CreateEvent(Script1874, 'inTime', True);
+Script1874.AddCustomFieldOrEvent(FieldVal1875);
+FieldVal1876 := TSFFloat.CreateUndefined(Script1874, True, 'fraction');
+Script1874.AddCustomFieldOrEvent(FieldVal1876);
+FieldVal1877 := TSFColor.Create(Script1874, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1874.AddCustomFieldOrEvent(FieldVal1877);
+FieldVal1878 := TSFBool.CreateUndefined(Script1874, True, 'checked');
+Script1874.AddCustomFieldOrEvent(FieldVal1878);
+Script1874.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1874_inTime']);
+Transform1862.FdChildren.Add(Script1874);
+Group1691.FdChildren.Add(Transform1862);
+Transform1879 := TTransformNode.Create;
+Transform1879.Translation := Vector3(48, 30.4, 0);
 end;
 
 procedure InitRouteJinPart1313;
 begin
-Transform1881 := TTransformNode.Create;
-Transform1881.Translation := Vector3(48, 30.4, 0);
-TouchSensor1882 := TTouchSensorNode.Create;
-TouchSensor1882.X3DName := 'JinLipCornerDepressor_Sensor';
-TouchSensor1882.Description := 'Jin Lip Corner Depressor';
-Transform1881.FdChildren.Add(TouchSensor1882);
-Shape1883 := TShapeNode.Create;
-Appearance1884 := TAppearanceNode.Create;
-Material1885 := TMaterialNode.Create;
-Material1885.DiffuseColor := Vector3(1, 1, 1);
-Appearance1884.Material := Material1885;
-Shape1883.Appearance := Appearance1884;
-Text1886 := TTextNode.Create;
-Text1886.SetText(['JinLipCornerDepressor']);
-FontStyle1887 := TFontStyleNode.Create;
-FontStyle1887.Size := 2.4;
-FontStyle1887.Spacing := 1.2;
-FontStyle1887.Justify := fjMiddle;
-FontStyle1887.JustifyMinor := fjMiddle;
-Text1886.FontStyle := FontStyle1887;
-Shape1883.Geometry := Text1886;
-Transform1881.FdChildren.Add(Shape1883);
-Shape1888 := TShapeNode.Create;
-Appearance1889 := TAppearanceNode.Create;
-Material1890 := TMaterialNode.Create;
-Material1890.X3DName := 'JinLipCornerDepressor_Material';
-Material1890.DiffuseColor := Vector3(0, 0, 1);
-Appearance1889.Material := Material1890;
-Shape1888.Appearance := Appearance1889;
-IndexedFaceSet1891 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1891.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1892 := TCoordinateNode.Create;
-Coordinate1892.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1891.Coord := Coordinate1892;
-Shape1888.Geometry := IndexedFaceSet1891;
-Transform1881.FdChildren.Add(Shape1888);
-Script1893 := TScriptNode.Create;
-Script1893.X3DName := 'Script11';
-FieldVal1894 := TSFTime.CreateEvent(Script1893, 'inTime', True);
-Script1893.AddCustomFieldOrEvent(FieldVal1894);
+TouchSensor1880 := TTouchSensorNode.Create;
+TouchSensor1880.X3DName := 'JinLipCornerDepressor_Sensor';
+TouchSensor1880.Description := 'Jin Lip Corner Depressor';
+Transform1879.FdChildren.Add(TouchSensor1880);
+Shape1881 := TShapeNode.Create;
+Appearance1882 := TAppearanceNode.Create;
+Material1883 := TMaterialNode.Create;
+Material1883.DiffuseColor := Vector3(1, 1, 1);
+Appearance1882.Material := Material1883;
+Shape1881.Appearance := Appearance1882;
+Text1884 := TTextNode.Create;
+Text1884.SetText(['JinLipCornerDepressor']);
+FontStyle1885 := TFontStyleNode.Create;
+FontStyle1885.Size := 2.4;
+FontStyle1885.Spacing := 1.2;
+FontStyle1885.Justify := fjMiddle;
+FontStyle1885.JustifyMinor := fjMiddle;
+Text1884.FontStyle := FontStyle1885;
+Shape1881.Geometry := Text1884;
+Transform1879.FdChildren.Add(Shape1881);
+Shape1886 := TShapeNode.Create;
+Appearance1887 := TAppearanceNode.Create;
+Material1888 := TMaterialNode.Create;
+Material1888.X3DName := 'JinLipCornerDepressor_Material';
+Material1888.DiffuseColor := Vector3(0, 0, 1);
+Appearance1887.Material := Material1888;
+Shape1886.Appearance := Appearance1887;
+IndexedFaceSet1889 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1889.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1890 := TCoordinateNode.Create;
+Coordinate1890.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1889.Coord := Coordinate1890;
+Shape1886.Geometry := IndexedFaceSet1889;
+Transform1879.FdChildren.Add(Shape1886);
+Script1891 := TScriptNode.Create;
+Script1891.X3DName := 'Script11';
+FieldVal1892 := TSFTime.CreateEvent(Script1891, 'inTime', True);
+Script1891.AddCustomFieldOrEvent(FieldVal1892);
+FieldVal1893 := TSFFloat.CreateUndefined(Script1891, True, 'fraction');
+Script1891.AddCustomFieldOrEvent(FieldVal1893);
 end;
 
 procedure InitRouteJinPart1314;
 begin
-FieldVal1895 := TSFFloat.CreateUndefined(Script1893, True, 'fraction');
-Script1893.AddCustomFieldOrEvent(FieldVal1895);
-FieldVal1896 := TSFColor.Create(Script1893, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1893.AddCustomFieldOrEvent(FieldVal1896);
-FieldVal1897 := TSFBool.CreateUndefined(Script1893, True, 'checked');
-Script1893.AddCustomFieldOrEvent(FieldVal1897);
-Script1893.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1893_inTime']);
-Transform1881.FdChildren.Add(Script1893);
-Group1693.FdChildren.Add(Transform1881);
-Transform1898 := TTransformNode.Create;
-Transform1898.Translation := Vector3(48, 27.4, 0);
-TouchSensor1899 := TTouchSensorNode.Create;
-TouchSensor1899.X3DName := 'JinLipCornerPuller_Sensor';
-TouchSensor1899.Description := 'Jin Lip Corner Puller';
-Transform1898.FdChildren.Add(TouchSensor1899);
-Shape1900 := TShapeNode.Create;
-Appearance1901 := TAppearanceNode.Create;
-Material1902 := TMaterialNode.Create;
-Material1902.DiffuseColor := Vector3(1, 1, 1);
-Appearance1901.Material := Material1902;
-Shape1900.Appearance := Appearance1901;
-Text1903 := TTextNode.Create;
-Text1903.SetText(['JinLipCornerPuller']);
-FontStyle1904 := TFontStyleNode.Create;
-FontStyle1904.Size := 2.4;
-FontStyle1904.Spacing := 1.2;
-FontStyle1904.Justify := fjMiddle;
-FontStyle1904.JustifyMinor := fjMiddle;
-Text1903.FontStyle := FontStyle1904;
-Shape1900.Geometry := Text1903;
-Transform1898.FdChildren.Add(Shape1900);
-Shape1905 := TShapeNode.Create;
-Appearance1906 := TAppearanceNode.Create;
-Material1907 := TMaterialNode.Create;
-Material1907.X3DName := 'JinLipCornerPuller_Material';
-Material1907.DiffuseColor := Vector3(0, 0, 1);
-Appearance1906.Material := Material1907;
-Shape1905.Appearance := Appearance1906;
-IndexedFaceSet1908 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1908.SetCoordIndex([0, 1, 2, 3, -1]);
+FieldVal1894 := TSFColor.Create(Script1891, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1891.AddCustomFieldOrEvent(FieldVal1894);
+FieldVal1895 := TSFBool.CreateUndefined(Script1891, True, 'checked');
+Script1891.AddCustomFieldOrEvent(FieldVal1895);
+Script1891.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1891_inTime']);
+Transform1879.FdChildren.Add(Script1891);
+Group1691.FdChildren.Add(Transform1879);
+Transform1896 := TTransformNode.Create;
+Transform1896.Translation := Vector3(48, 27.4, 0);
+TouchSensor1897 := TTouchSensorNode.Create;
+TouchSensor1897.X3DName := 'JinLipCornerPuller_Sensor';
+TouchSensor1897.Description := 'Jin Lip Corner Puller';
+Transform1896.FdChildren.Add(TouchSensor1897);
+Shape1898 := TShapeNode.Create;
+Appearance1899 := TAppearanceNode.Create;
+Material1900 := TMaterialNode.Create;
+Material1900.DiffuseColor := Vector3(1, 1, 1);
+Appearance1899.Material := Material1900;
+Shape1898.Appearance := Appearance1899;
+Text1901 := TTextNode.Create;
+Text1901.SetText(['JinLipCornerPuller']);
+FontStyle1902 := TFontStyleNode.Create;
+FontStyle1902.Size := 2.4;
+FontStyle1902.Spacing := 1.2;
+FontStyle1902.Justify := fjMiddle;
+FontStyle1902.JustifyMinor := fjMiddle;
+Text1901.FontStyle := FontStyle1902;
+Shape1898.Geometry := Text1901;
+Transform1896.FdChildren.Add(Shape1898);
+Shape1903 := TShapeNode.Create;
+Appearance1904 := TAppearanceNode.Create;
+Material1905 := TMaterialNode.Create;
+Material1905.X3DName := 'JinLipCornerPuller_Material';
+Material1905.DiffuseColor := Vector3(0, 0, 1);
+Appearance1904.Material := Material1905;
+Shape1903.Appearance := Appearance1904;
+IndexedFaceSet1906 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1906.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1907 := TCoordinateNode.Create;
+Coordinate1907.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
 end;
 
 procedure InitRouteJinPart1315;
 begin
-Coordinate1909 := TCoordinateNode.Create;
-Coordinate1909.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1908.Coord := Coordinate1909;
-Shape1905.Geometry := IndexedFaceSet1908;
-Transform1898.FdChildren.Add(Shape1905);
-Script1910 := TScriptNode.Create;
-Script1910.X3DName := 'Script12';
-FieldVal1911 := TSFTime.CreateEvent(Script1910, 'inTime', True);
-Script1910.AddCustomFieldOrEvent(FieldVal1911);
-FieldVal1912 := TSFFloat.CreateUndefined(Script1910, True, 'fraction');
-Script1910.AddCustomFieldOrEvent(FieldVal1912);
-FieldVal1913 := TSFColor.Create(Script1910, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1910.AddCustomFieldOrEvent(FieldVal1913);
-FieldVal1914 := TSFBool.CreateUndefined(Script1910, True, 'checked');
-Script1910.AddCustomFieldOrEvent(FieldVal1914);
-Script1910.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1910_inTime']);
-Transform1898.FdChildren.Add(Script1910);
-Group1693.FdChildren.Add(Transform1898);
-Transform1915 := TTransformNode.Create;
-Transform1915.Translation := Vector3(48, 24.4, 0);
-TouchSensor1916 := TTouchSensorNode.Create;
-TouchSensor1916.X3DName := 'JinLipFunneler_Sensor';
-TouchSensor1916.Description := 'Jin Lip Funneler';
-Transform1915.FdChildren.Add(TouchSensor1916);
-Shape1917 := TShapeNode.Create;
-Appearance1918 := TAppearanceNode.Create;
-Material1919 := TMaterialNode.Create;
-Material1919.DiffuseColor := Vector3(1, 1, 1);
-Appearance1918.Material := Material1919;
-Shape1917.Appearance := Appearance1918;
-Text1920 := TTextNode.Create;
-Text1920.SetText(['JinLipFunneler']);
-FontStyle1921 := TFontStyleNode.Create;
-FontStyle1921.Size := 2.4;
-FontStyle1921.Spacing := 1.2;
-FontStyle1921.Justify := fjMiddle;
-FontStyle1921.JustifyMinor := fjMiddle;
-Text1920.FontStyle := FontStyle1921;
-Shape1917.Geometry := Text1920;
-Transform1915.FdChildren.Add(Shape1917);
+IndexedFaceSet1906.Coord := Coordinate1907;
+Shape1903.Geometry := IndexedFaceSet1906;
+Transform1896.FdChildren.Add(Shape1903);
+Script1908 := TScriptNode.Create;
+Script1908.X3DName := 'Script12';
+FieldVal1909 := TSFTime.CreateEvent(Script1908, 'inTime', True);
+Script1908.AddCustomFieldOrEvent(FieldVal1909);
+FieldVal1910 := TSFFloat.CreateUndefined(Script1908, True, 'fraction');
+Script1908.AddCustomFieldOrEvent(FieldVal1910);
+FieldVal1911 := TSFColor.Create(Script1908, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1908.AddCustomFieldOrEvent(FieldVal1911);
+FieldVal1912 := TSFBool.CreateUndefined(Script1908, True, 'checked');
+Script1908.AddCustomFieldOrEvent(FieldVal1912);
+Script1908.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1908_inTime']);
+Transform1896.FdChildren.Add(Script1908);
+Group1691.FdChildren.Add(Transform1896);
+Transform1913 := TTransformNode.Create;
+Transform1913.Translation := Vector3(48, 24.4, 0);
+TouchSensor1914 := TTouchSensorNode.Create;
+TouchSensor1914.X3DName := 'JinLipFunneler_Sensor';
+TouchSensor1914.Description := 'Jin Lip Funneler';
+Transform1913.FdChildren.Add(TouchSensor1914);
+Shape1915 := TShapeNode.Create;
+Appearance1916 := TAppearanceNode.Create;
+Material1917 := TMaterialNode.Create;
+Material1917.DiffuseColor := Vector3(1, 1, 1);
+Appearance1916.Material := Material1917;
+Shape1915.Appearance := Appearance1916;
+Text1918 := TTextNode.Create;
+Text1918.SetText(['JinLipFunneler']);
+FontStyle1919 := TFontStyleNode.Create;
+FontStyle1919.Size := 2.4;
+FontStyle1919.Spacing := 1.2;
+FontStyle1919.Justify := fjMiddle;
+FontStyle1919.JustifyMinor := fjMiddle;
+Text1918.FontStyle := FontStyle1919;
+Shape1915.Geometry := Text1918;
+Transform1913.FdChildren.Add(Shape1915);
+Shape1920 := TShapeNode.Create;
+Appearance1921 := TAppearanceNode.Create;
 end;
 
 procedure InitRouteJinPart1316;
 begin
-Shape1922 := TShapeNode.Create;
-Appearance1923 := TAppearanceNode.Create;
-Material1924 := TMaterialNode.Create;
-Material1924.X3DName := 'JinLipFunneler_Material';
-Material1924.DiffuseColor := Vector3(0, 0, 1);
-Appearance1923.Material := Material1924;
-Shape1922.Appearance := Appearance1923;
-IndexedFaceSet1925 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1925.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1926 := TCoordinateNode.Create;
-Coordinate1926.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1925.Coord := Coordinate1926;
-Shape1922.Geometry := IndexedFaceSet1925;
-Transform1915.FdChildren.Add(Shape1922);
-Script1927 := TScriptNode.Create;
-Script1927.X3DName := 'Script13';
-FieldVal1928 := TSFTime.CreateEvent(Script1927, 'inTime', True);
-Script1927.AddCustomFieldOrEvent(FieldVal1928);
-FieldVal1929 := TSFFloat.CreateUndefined(Script1927, True, 'fraction');
-Script1927.AddCustomFieldOrEvent(FieldVal1929);
-FieldVal1930 := TSFColor.Create(Script1927, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1927.AddCustomFieldOrEvent(FieldVal1930);
-FieldVal1931 := TSFBool.CreateUndefined(Script1927, True, 'checked');
-Script1927.AddCustomFieldOrEvent(FieldVal1931);
-Script1927.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1927_inTime']);
-Transform1915.FdChildren.Add(Script1927);
-Group1693.FdChildren.Add(Transform1915);
-Transform1932 := TTransformNode.Create;
-Transform1932.Translation := Vector3(48, 21.4, 0);
-TouchSensor1933 := TTouchSensorNode.Create;
-TouchSensor1933.X3DName := 'JinLipPressor_Sensor';
-TouchSensor1933.Description := 'Jin Lip Pressor';
-Transform1932.FdChildren.Add(TouchSensor1933);
-Shape1934 := TShapeNode.Create;
-Appearance1935 := TAppearanceNode.Create;
-Material1936 := TMaterialNode.Create;
-Material1936.DiffuseColor := Vector3(1, 1, 1);
-Appearance1935.Material := Material1936;
-Shape1934.Appearance := Appearance1935;
-Text1937 := TTextNode.Create;
+Material1922 := TMaterialNode.Create;
+Material1922.X3DName := 'JinLipFunneler_Material';
+Material1922.DiffuseColor := Vector3(0, 0, 1);
+Appearance1921.Material := Material1922;
+Shape1920.Appearance := Appearance1921;
+IndexedFaceSet1923 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1923.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1924 := TCoordinateNode.Create;
+Coordinate1924.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1923.Coord := Coordinate1924;
+Shape1920.Geometry := IndexedFaceSet1923;
+Transform1913.FdChildren.Add(Shape1920);
+Script1925 := TScriptNode.Create;
+Script1925.X3DName := 'Script13';
+FieldVal1926 := TSFTime.CreateEvent(Script1925, 'inTime', True);
+Script1925.AddCustomFieldOrEvent(FieldVal1926);
+FieldVal1927 := TSFFloat.CreateUndefined(Script1925, True, 'fraction');
+Script1925.AddCustomFieldOrEvent(FieldVal1927);
+FieldVal1928 := TSFColor.Create(Script1925, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1925.AddCustomFieldOrEvent(FieldVal1928);
+FieldVal1929 := TSFBool.CreateUndefined(Script1925, True, 'checked');
+Script1925.AddCustomFieldOrEvent(FieldVal1929);
+Script1925.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1925_inTime']);
+Transform1913.FdChildren.Add(Script1925);
+Group1691.FdChildren.Add(Transform1913);
+Transform1930 := TTransformNode.Create;
+Transform1930.Translation := Vector3(48, 21.4, 0);
+TouchSensor1931 := TTouchSensorNode.Create;
+TouchSensor1931.X3DName := 'JinLipPressor_Sensor';
+TouchSensor1931.Description := 'Jin Lip Pressor';
+Transform1930.FdChildren.Add(TouchSensor1931);
+Shape1932 := TShapeNode.Create;
+Appearance1933 := TAppearanceNode.Create;
+Material1934 := TMaterialNode.Create;
+Material1934.DiffuseColor := Vector3(1, 1, 1);
+Appearance1933.Material := Material1934;
+Shape1932.Appearance := Appearance1933;
+Text1935 := TTextNode.Create;
+Text1935.SetText(['JinLipPressor']);
+FontStyle1936 := TFontStyleNode.Create;
 end;
 
 procedure InitRouteJinPart1317;
 begin
-Text1937.SetText(['JinLipPressor']);
-FontStyle1938 := TFontStyleNode.Create;
-FontStyle1938.Size := 2.4;
-FontStyle1938.Spacing := 1.2;
-FontStyle1938.Justify := fjMiddle;
-FontStyle1938.JustifyMinor := fjMiddle;
-Text1937.FontStyle := FontStyle1938;
-Shape1934.Geometry := Text1937;
-Transform1932.FdChildren.Add(Shape1934);
-Shape1939 := TShapeNode.Create;
-Appearance1940 := TAppearanceNode.Create;
-Material1941 := TMaterialNode.Create;
-Material1941.X3DName := 'JinLipPressor_Material';
-Material1941.DiffuseColor := Vector3(0, 0, 1);
-Appearance1940.Material := Material1941;
-Shape1939.Appearance := Appearance1940;
-IndexedFaceSet1942 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1942.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1943 := TCoordinateNode.Create;
-Coordinate1943.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1942.Coord := Coordinate1943;
-Shape1939.Geometry := IndexedFaceSet1942;
-Transform1932.FdChildren.Add(Shape1939);
-Script1944 := TScriptNode.Create;
-Script1944.X3DName := 'Script14';
-FieldVal1945 := TSFTime.CreateEvent(Script1944, 'inTime', True);
-Script1944.AddCustomFieldOrEvent(FieldVal1945);
-FieldVal1946 := TSFFloat.CreateUndefined(Script1944, True, 'fraction');
-Script1944.AddCustomFieldOrEvent(FieldVal1946);
-FieldVal1947 := TSFColor.Create(Script1944, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1944.AddCustomFieldOrEvent(FieldVal1947);
-FieldVal1948 := TSFBool.CreateUndefined(Script1944, True, 'checked');
-Script1944.AddCustomFieldOrEvent(FieldVal1948);
-Script1944.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1944_inTime']);
-Transform1932.FdChildren.Add(Script1944);
-Group1693.FdChildren.Add(Transform1932);
-Transform1949 := TTransformNode.Create;
-Transform1949.Translation := Vector3(48, 18.4, 0);
-TouchSensor1950 := TTouchSensorNode.Create;
-TouchSensor1950.X3DName := 'JinLipPuckerer_Sensor';
+FontStyle1936.Size := 2.4;
+FontStyle1936.Spacing := 1.2;
+FontStyle1936.Justify := fjMiddle;
+FontStyle1936.JustifyMinor := fjMiddle;
+Text1935.FontStyle := FontStyle1936;
+Shape1932.Geometry := Text1935;
+Transform1930.FdChildren.Add(Shape1932);
+Shape1937 := TShapeNode.Create;
+Appearance1938 := TAppearanceNode.Create;
+Material1939 := TMaterialNode.Create;
+Material1939.X3DName := 'JinLipPressor_Material';
+Material1939.DiffuseColor := Vector3(0, 0, 1);
+Appearance1938.Material := Material1939;
+Shape1937.Appearance := Appearance1938;
+IndexedFaceSet1940 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1940.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1941 := TCoordinateNode.Create;
+Coordinate1941.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1940.Coord := Coordinate1941;
+Shape1937.Geometry := IndexedFaceSet1940;
+Transform1930.FdChildren.Add(Shape1937);
+Script1942 := TScriptNode.Create;
+Script1942.X3DName := 'Script14';
+FieldVal1943 := TSFTime.CreateEvent(Script1942, 'inTime', True);
+Script1942.AddCustomFieldOrEvent(FieldVal1943);
+FieldVal1944 := TSFFloat.CreateUndefined(Script1942, True, 'fraction');
+Script1942.AddCustomFieldOrEvent(FieldVal1944);
+FieldVal1945 := TSFColor.Create(Script1942, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1942.AddCustomFieldOrEvent(FieldVal1945);
+FieldVal1946 := TSFBool.CreateUndefined(Script1942, True, 'checked');
+Script1942.AddCustomFieldOrEvent(FieldVal1946);
+Script1942.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1942_inTime']);
+Transform1930.FdChildren.Add(Script1942);
+Group1691.FdChildren.Add(Transform1930);
+Transform1947 := TTransformNode.Create;
+Transform1947.Translation := Vector3(48, 18.4, 0);
+TouchSensor1948 := TTouchSensorNode.Create;
+TouchSensor1948.X3DName := 'JinLipPuckerer_Sensor';
+TouchSensor1948.Description := 'Jin Lip Puckerer';
+Transform1947.FdChildren.Add(TouchSensor1948);
 end;
 
 procedure InitRouteJinPart1318;
 begin
-TouchSensor1950.Description := 'Jin Lip Puckerer';
-Transform1949.FdChildren.Add(TouchSensor1950);
-Shape1951 := TShapeNode.Create;
-Appearance1952 := TAppearanceNode.Create;
-Material1953 := TMaterialNode.Create;
-Material1953.DiffuseColor := Vector3(1, 1, 1);
-Appearance1952.Material := Material1953;
-Shape1951.Appearance := Appearance1952;
-Text1954 := TTextNode.Create;
-Text1954.SetText(['JinLipPuckerer']);
-FontStyle1955 := TFontStyleNode.Create;
-FontStyle1955.Size := 2.4;
-FontStyle1955.Spacing := 1.2;
-FontStyle1955.Justify := fjMiddle;
-FontStyle1955.JustifyMinor := fjMiddle;
-Text1954.FontStyle := FontStyle1955;
-Shape1951.Geometry := Text1954;
-Transform1949.FdChildren.Add(Shape1951);
-Shape1956 := TShapeNode.Create;
-Appearance1957 := TAppearanceNode.Create;
-Material1958 := TMaterialNode.Create;
-Material1958.X3DName := 'JinLipPuckerer_Material';
-Material1958.DiffuseColor := Vector3(0, 0, 1);
-Appearance1957.Material := Material1958;
-Shape1956.Appearance := Appearance1957;
-IndexedFaceSet1959 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1959.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1960 := TCoordinateNode.Create;
-Coordinate1960.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1959.Coord := Coordinate1960;
-Shape1956.Geometry := IndexedFaceSet1959;
-Transform1949.FdChildren.Add(Shape1956);
-Script1961 := TScriptNode.Create;
-Script1961.X3DName := 'Script15';
-FieldVal1962 := TSFTime.CreateEvent(Script1961, 'inTime', True);
-Script1961.AddCustomFieldOrEvent(FieldVal1962);
-FieldVal1963 := TSFFloat.CreateUndefined(Script1961, True, 'fraction');
-Script1961.AddCustomFieldOrEvent(FieldVal1963);
-FieldVal1964 := TSFColor.Create(Script1961, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1961.AddCustomFieldOrEvent(FieldVal1964);
+Shape1949 := TShapeNode.Create;
+Appearance1950 := TAppearanceNode.Create;
+Material1951 := TMaterialNode.Create;
+Material1951.DiffuseColor := Vector3(1, 1, 1);
+Appearance1950.Material := Material1951;
+Shape1949.Appearance := Appearance1950;
+Text1952 := TTextNode.Create;
+Text1952.SetText(['JinLipPuckerer']);
+FontStyle1953 := TFontStyleNode.Create;
+FontStyle1953.Size := 2.4;
+FontStyle1953.Spacing := 1.2;
+FontStyle1953.Justify := fjMiddle;
+FontStyle1953.JustifyMinor := fjMiddle;
+Text1952.FontStyle := FontStyle1953;
+Shape1949.Geometry := Text1952;
+Transform1947.FdChildren.Add(Shape1949);
+Shape1954 := TShapeNode.Create;
+Appearance1955 := TAppearanceNode.Create;
+Material1956 := TMaterialNode.Create;
+Material1956.X3DName := 'JinLipPuckerer_Material';
+Material1956.DiffuseColor := Vector3(0, 0, 1);
+Appearance1955.Material := Material1956;
+Shape1954.Appearance := Appearance1955;
+IndexedFaceSet1957 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1957.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1958 := TCoordinateNode.Create;
+Coordinate1958.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1957.Coord := Coordinate1958;
+Shape1954.Geometry := IndexedFaceSet1957;
+Transform1947.FdChildren.Add(Shape1954);
+Script1959 := TScriptNode.Create;
+Script1959.X3DName := 'Script15';
+FieldVal1960 := TSFTime.CreateEvent(Script1959, 'inTime', True);
+Script1959.AddCustomFieldOrEvent(FieldVal1960);
+FieldVal1961 := TSFFloat.CreateUndefined(Script1959, True, 'fraction');
+Script1959.AddCustomFieldOrEvent(FieldVal1961);
+FieldVal1962 := TSFColor.Create(Script1959, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1959.AddCustomFieldOrEvent(FieldVal1962);
+FieldVal1963 := TSFBool.CreateUndefined(Script1959, True, 'checked');
+Script1959.AddCustomFieldOrEvent(FieldVal1963);
 end;
 
 procedure InitRouteJinPart1319;
 begin
-FieldVal1965 := TSFBool.CreateUndefined(Script1961, True, 'checked');
-Script1961.AddCustomFieldOrEvent(FieldVal1965);
-Script1961.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1961_inTime']);
-Transform1949.FdChildren.Add(Script1961);
-Group1693.FdChildren.Add(Transform1949);
-Transform1966 := TTransformNode.Create;
-Transform1966.Translation := Vector3(48, 15.4, 0);
-TouchSensor1967 := TTouchSensorNode.Create;
-TouchSensor1967.X3DName := 'JinLipsPart_Sensor';
-TouchSensor1967.Description := 'Jin Lips Part';
-Transform1966.FdChildren.Add(TouchSensor1967);
-Shape1968 := TShapeNode.Create;
-Appearance1969 := TAppearanceNode.Create;
-Material1970 := TMaterialNode.Create;
-Material1970.DiffuseColor := Vector3(1, 1, 1);
-Appearance1969.Material := Material1970;
-Shape1968.Appearance := Appearance1969;
-Text1971 := TTextNode.Create;
-Text1971.SetText(['JinLipsPart']);
-FontStyle1972 := TFontStyleNode.Create;
-FontStyle1972.Size := 2.4;
-FontStyle1972.Spacing := 1.2;
-FontStyle1972.Justify := fjMiddle;
-FontStyle1972.JustifyMinor := fjMiddle;
-Text1971.FontStyle := FontStyle1972;
-Shape1968.Geometry := Text1971;
-Transform1966.FdChildren.Add(Shape1968);
-Shape1973 := TShapeNode.Create;
-Appearance1974 := TAppearanceNode.Create;
-Material1975 := TMaterialNode.Create;
-Material1975.X3DName := 'JinLipsPart_Material';
-Material1975.DiffuseColor := Vector3(0, 0, 1);
-Appearance1974.Material := Material1975;
-Shape1973.Appearance := Appearance1974;
-IndexedFaceSet1976 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1976.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1977 := TCoordinateNode.Create;
-Coordinate1977.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1976.Coord := Coordinate1977;
-Shape1973.Geometry := IndexedFaceSet1976;
+Script1959.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1959_inTime']);
+Transform1947.FdChildren.Add(Script1959);
+Group1691.FdChildren.Add(Transform1947);
+Transform1964 := TTransformNode.Create;
+Transform1964.Translation := Vector3(48, 15.4, 0);
+TouchSensor1965 := TTouchSensorNode.Create;
+TouchSensor1965.X3DName := 'JinLipsPart_Sensor';
+TouchSensor1965.Description := 'Jin Lips Part';
+Transform1964.FdChildren.Add(TouchSensor1965);
+Shape1966 := TShapeNode.Create;
+Appearance1967 := TAppearanceNode.Create;
+Material1968 := TMaterialNode.Create;
+Material1968.DiffuseColor := Vector3(1, 1, 1);
+Appearance1967.Material := Material1968;
+Shape1966.Appearance := Appearance1967;
+Text1969 := TTextNode.Create;
+Text1969.SetText(['JinLipsPart']);
+FontStyle1970 := TFontStyleNode.Create;
+FontStyle1970.Size := 2.4;
+FontStyle1970.Spacing := 1.2;
+FontStyle1970.Justify := fjMiddle;
+FontStyle1970.JustifyMinor := fjMiddle;
+Text1969.FontStyle := FontStyle1970;
+Shape1966.Geometry := Text1969;
+Transform1964.FdChildren.Add(Shape1966);
+Shape1971 := TShapeNode.Create;
+Appearance1972 := TAppearanceNode.Create;
+Material1973 := TMaterialNode.Create;
+Material1973.X3DName := 'JinLipsPart_Material';
+Material1973.DiffuseColor := Vector3(0, 0, 1);
+Appearance1972.Material := Material1973;
+Shape1971.Appearance := Appearance1972;
+IndexedFaceSet1974 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1974.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1975 := TCoordinateNode.Create;
+Coordinate1975.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1974.Coord := Coordinate1975;
+Shape1971.Geometry := IndexedFaceSet1974;
+Transform1964.FdChildren.Add(Shape1971);
+Script1976 := TScriptNode.Create;
 end;
 
 procedure InitRouteJinPart1320;
 begin
-Transform1966.FdChildren.Add(Shape1973);
-Script1978 := TScriptNode.Create;
-Script1978.X3DName := 'Script16';
-FieldVal1979 := TSFTime.CreateEvent(Script1978, 'inTime', True);
-Script1978.AddCustomFieldOrEvent(FieldVal1979);
-FieldVal1980 := TSFFloat.CreateUndefined(Script1978, True, 'fraction');
-Script1978.AddCustomFieldOrEvent(FieldVal1980);
-FieldVal1981 := TSFColor.Create(Script1978, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1978.AddCustomFieldOrEvent(FieldVal1981);
-FieldVal1982 := TSFBool.CreateUndefined(Script1978, True, 'checked');
-Script1978.AddCustomFieldOrEvent(FieldVal1982);
-Script1978.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1978_inTime']);
-Transform1966.FdChildren.Add(Script1978);
-Group1693.FdChildren.Add(Transform1966);
-Transform1983 := TTransformNode.Create;
-Transform1983.Translation := Vector3(48, 12.4, 0);
-TouchSensor1984 := TTouchSensorNode.Create;
-TouchSensor1984.X3DName := 'JinLipStretcher_Sensor';
-TouchSensor1984.Description := 'Jin Lip Stretcher';
-Transform1983.FdChildren.Add(TouchSensor1984);
-Shape1985 := TShapeNode.Create;
-Appearance1986 := TAppearanceNode.Create;
-Material1987 := TMaterialNode.Create;
-Material1987.DiffuseColor := Vector3(1, 1, 1);
-Appearance1986.Material := Material1987;
-Shape1985.Appearance := Appearance1986;
-Text1988 := TTextNode.Create;
-Text1988.SetText(['JinLipStretcher']);
-FontStyle1989 := TFontStyleNode.Create;
-FontStyle1989.Size := 2.4;
-FontStyle1989.Spacing := 1.2;
-FontStyle1989.Justify := fjMiddle;
-FontStyle1989.JustifyMinor := fjMiddle;
-Text1988.FontStyle := FontStyle1989;
-Shape1985.Geometry := Text1988;
-Transform1983.FdChildren.Add(Shape1985);
-Shape1990 := TShapeNode.Create;
-Appearance1991 := TAppearanceNode.Create;
-Material1992 := TMaterialNode.Create;
-Material1992.X3DName := 'JinLipStretcher_Material';
+Script1976.X3DName := 'Script16';
+FieldVal1977 := TSFTime.CreateEvent(Script1976, 'inTime', True);
+Script1976.AddCustomFieldOrEvent(FieldVal1977);
+FieldVal1978 := TSFFloat.CreateUndefined(Script1976, True, 'fraction');
+Script1976.AddCustomFieldOrEvent(FieldVal1978);
+FieldVal1979 := TSFColor.Create(Script1976, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1976.AddCustomFieldOrEvent(FieldVal1979);
+FieldVal1980 := TSFBool.CreateUndefined(Script1976, True, 'checked');
+Script1976.AddCustomFieldOrEvent(FieldVal1980);
+Script1976.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1976_inTime']);
+Transform1964.FdChildren.Add(Script1976);
+Group1691.FdChildren.Add(Transform1964);
+Transform1981 := TTransformNode.Create;
+Transform1981.Translation := Vector3(48, 12.4, 0);
+TouchSensor1982 := TTouchSensorNode.Create;
+TouchSensor1982.X3DName := 'JinLipStretcher_Sensor';
+TouchSensor1982.Description := 'Jin Lip Stretcher';
+Transform1981.FdChildren.Add(TouchSensor1982);
+Shape1983 := TShapeNode.Create;
+Appearance1984 := TAppearanceNode.Create;
+Material1985 := TMaterialNode.Create;
+Material1985.DiffuseColor := Vector3(1, 1, 1);
+Appearance1984.Material := Material1985;
+Shape1983.Appearance := Appearance1984;
+Text1986 := TTextNode.Create;
+Text1986.SetText(['JinLipStretcher']);
+FontStyle1987 := TFontStyleNode.Create;
+FontStyle1987.Size := 2.4;
+FontStyle1987.Spacing := 1.2;
+FontStyle1987.Justify := fjMiddle;
+FontStyle1987.JustifyMinor := fjMiddle;
+Text1986.FontStyle := FontStyle1987;
+Shape1983.Geometry := Text1986;
+Transform1981.FdChildren.Add(Shape1983);
+Shape1988 := TShapeNode.Create;
+Appearance1989 := TAppearanceNode.Create;
+Material1990 := TMaterialNode.Create;
+Material1990.X3DName := 'JinLipStretcher_Material';
+Material1990.DiffuseColor := Vector3(0, 0, 1);
+Appearance1989.Material := Material1990;
 end;
 
 procedure InitRouteJinPart1321;
 begin
-Material1992.DiffuseColor := Vector3(0, 0, 1);
-Appearance1991.Material := Material1992;
-Shape1990.Appearance := Appearance1991;
-IndexedFaceSet1993 := TIndexedFaceSetNode.Create;
-IndexedFaceSet1993.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate1994 := TCoordinateNode.Create;
-Coordinate1994.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet1993.Coord := Coordinate1994;
-Shape1990.Geometry := IndexedFaceSet1993;
-Transform1983.FdChildren.Add(Shape1990);
-Script1995 := TScriptNode.Create;
-Script1995.X3DName := 'Script17';
-FieldVal1996 := TSFTime.CreateEvent(Script1995, 'inTime', True);
-Script1995.AddCustomFieldOrEvent(FieldVal1996);
-FieldVal1997 := TSFFloat.CreateUndefined(Script1995, True, 'fraction');
-Script1995.AddCustomFieldOrEvent(FieldVal1997);
-FieldVal1998 := TSFColor.Create(Script1995, True, 'diffuseColor', Vector3(0, 0, 1));
-Script1995.AddCustomFieldOrEvent(FieldVal1998);
-FieldVal1999 := TSFBool.CreateUndefined(Script1995, True, 'checked');
-Script1995.AddCustomFieldOrEvent(FieldVal1999);
-Script1995.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script1995_inTime']);
-Transform1983.FdChildren.Add(Script1995);
-Group1693.FdChildren.Add(Transform1983);
-Transform2000 := TTransformNode.Create;
-Transform2000.Translation := Vector3(48, 9.4, 0);
-TouchSensor2001 := TTouchSensorNode.Create;
-TouchSensor2001.X3DName := 'JinLipSuck_Sensor';
-TouchSensor2001.Description := 'Jin Lip Suck';
-Transform2000.FdChildren.Add(TouchSensor2001);
-Shape2002 := TShapeNode.Create;
-Appearance2003 := TAppearanceNode.Create;
-Material2004 := TMaterialNode.Create;
-Material2004.DiffuseColor := Vector3(1, 1, 1);
-Appearance2003.Material := Material2004;
-Shape2002.Appearance := Appearance2003;
-Text2005 := TTextNode.Create;
-Text2005.SetText(['JinLipSuck']);
-FontStyle2006 := TFontStyleNode.Create;
-FontStyle2006.Size := 2.4;
-FontStyle2006.Spacing := 1.2;
+Shape1988.Appearance := Appearance1989;
+IndexedFaceSet1991 := TIndexedFaceSetNode.Create;
+IndexedFaceSet1991.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate1992 := TCoordinateNode.Create;
+Coordinate1992.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet1991.Coord := Coordinate1992;
+Shape1988.Geometry := IndexedFaceSet1991;
+Transform1981.FdChildren.Add(Shape1988);
+Script1993 := TScriptNode.Create;
+Script1993.X3DName := 'Script17';
+FieldVal1994 := TSFTime.CreateEvent(Script1993, 'inTime', True);
+Script1993.AddCustomFieldOrEvent(FieldVal1994);
+FieldVal1995 := TSFFloat.CreateUndefined(Script1993, True, 'fraction');
+Script1993.AddCustomFieldOrEvent(FieldVal1995);
+FieldVal1996 := TSFColor.Create(Script1993, True, 'diffuseColor', Vector3(0, 0, 1));
+Script1993.AddCustomFieldOrEvent(FieldVal1996);
+FieldVal1997 := TSFBool.CreateUndefined(Script1993, True, 'checked');
+Script1993.AddCustomFieldOrEvent(FieldVal1997);
+Script1993.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script1993_inTime']);
+Transform1981.FdChildren.Add(Script1993);
+Group1691.FdChildren.Add(Transform1981);
+Transform1998 := TTransformNode.Create;
+Transform1998.Translation := Vector3(48, 9.4, 0);
+TouchSensor1999 := TTouchSensorNode.Create;
+TouchSensor1999.X3DName := 'JinLipSuck_Sensor';
+TouchSensor1999.Description := 'Jin Lip Suck';
+Transform1998.FdChildren.Add(TouchSensor1999);
+Shape2000 := TShapeNode.Create;
+Appearance2001 := TAppearanceNode.Create;
+Material2002 := TMaterialNode.Create;
+Material2002.DiffuseColor := Vector3(1, 1, 1);
+Appearance2001.Material := Material2002;
+Shape2000.Appearance := Appearance2001;
+Text2003 := TTextNode.Create;
+Text2003.SetText(['JinLipSuck']);
+FontStyle2004 := TFontStyleNode.Create;
+FontStyle2004.Size := 2.4;
+FontStyle2004.Spacing := 1.2;
+FontStyle2004.Justify := fjMiddle;
+FontStyle2004.JustifyMinor := fjMiddle;
 end;
 
 procedure InitRouteJinPart1322;
 begin
-FontStyle2006.Justify := fjMiddle;
-FontStyle2006.JustifyMinor := fjMiddle;
-Text2005.FontStyle := FontStyle2006;
-Shape2002.Geometry := Text2005;
-Transform2000.FdChildren.Add(Shape2002);
-Shape2007 := TShapeNode.Create;
-Appearance2008 := TAppearanceNode.Create;
-Material2009 := TMaterialNode.Create;
-Material2009.X3DName := 'JinLipSuck_Material';
-Material2009.DiffuseColor := Vector3(0, 0, 1);
-Appearance2008.Material := Material2009;
-Shape2007.Appearance := Appearance2008;
-IndexedFaceSet2010 := TIndexedFaceSetNode.Create;
-IndexedFaceSet2010.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate2011 := TCoordinateNode.Create;
-Coordinate2011.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet2010.Coord := Coordinate2011;
-Shape2007.Geometry := IndexedFaceSet2010;
-Transform2000.FdChildren.Add(Shape2007);
-Script2012 := TScriptNode.Create;
-Script2012.X3DName := 'Script18';
-FieldVal2013 := TSFTime.CreateEvent(Script2012, 'inTime', True);
-Script2012.AddCustomFieldOrEvent(FieldVal2013);
-FieldVal2014 := TSFFloat.CreateUndefined(Script2012, True, 'fraction');
-Script2012.AddCustomFieldOrEvent(FieldVal2014);
-FieldVal2015 := TSFColor.Create(Script2012, True, 'diffuseColor', Vector3(0, 0, 1));
-Script2012.AddCustomFieldOrEvent(FieldVal2015);
-FieldVal2016 := TSFBool.CreateUndefined(Script2012, True, 'checked');
-Script2012.AddCustomFieldOrEvent(FieldVal2016);
-Script2012.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script2012_inTime']);
-Transform2000.FdChildren.Add(Script2012);
-Group1693.FdChildren.Add(Transform2000);
-Transform2017 := TTransformNode.Create;
-Transform2017.Translation := Vector3(48, 6.4, 0);
-TouchSensor2018 := TTouchSensorNode.Create;
-TouchSensor2018.X3DName := 'JinLipTightener_Sensor';
-TouchSensor2018.Description := 'Jin Lip Tightener';
-Transform2017.FdChildren.Add(TouchSensor2018);
-Shape2019 := TShapeNode.Create;
-Appearance2020 := TAppearanceNode.Create;
+Text2003.FontStyle := FontStyle2004;
+Shape2000.Geometry := Text2003;
+Transform1998.FdChildren.Add(Shape2000);
+Shape2005 := TShapeNode.Create;
+Appearance2006 := TAppearanceNode.Create;
+Material2007 := TMaterialNode.Create;
+Material2007.X3DName := 'JinLipSuck_Material';
+Material2007.DiffuseColor := Vector3(0, 0, 1);
+Appearance2006.Material := Material2007;
+Shape2005.Appearance := Appearance2006;
+IndexedFaceSet2008 := TIndexedFaceSetNode.Create;
+IndexedFaceSet2008.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate2009 := TCoordinateNode.Create;
+Coordinate2009.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet2008.Coord := Coordinate2009;
+Shape2005.Geometry := IndexedFaceSet2008;
+Transform1998.FdChildren.Add(Shape2005);
+Script2010 := TScriptNode.Create;
+Script2010.X3DName := 'Script18';
+FieldVal2011 := TSFTime.CreateEvent(Script2010, 'inTime', True);
+Script2010.AddCustomFieldOrEvent(FieldVal2011);
+FieldVal2012 := TSFFloat.CreateUndefined(Script2010, True, 'fraction');
+Script2010.AddCustomFieldOrEvent(FieldVal2012);
+FieldVal2013 := TSFColor.Create(Script2010, True, 'diffuseColor', Vector3(0, 0, 1));
+Script2010.AddCustomFieldOrEvent(FieldVal2013);
+FieldVal2014 := TSFBool.CreateUndefined(Script2010, True, 'checked');
+Script2010.AddCustomFieldOrEvent(FieldVal2014);
+Script2010.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script2010_inTime']);
+Transform1998.FdChildren.Add(Script2010);
+Group1691.FdChildren.Add(Transform1998);
+Transform2015 := TTransformNode.Create;
+Transform2015.Translation := Vector3(48, 6.4, 0);
+TouchSensor2016 := TTouchSensorNode.Create;
+TouchSensor2016.X3DName := 'JinLipTightener_Sensor';
+TouchSensor2016.Description := 'Jin Lip Tightener';
+Transform2015.FdChildren.Add(TouchSensor2016);
+Shape2017 := TShapeNode.Create;
+Appearance2018 := TAppearanceNode.Create;
+Material2019 := TMaterialNode.Create;
+Material2019.DiffuseColor := Vector3(1, 1, 1);
 end;
 
 procedure InitRouteJinPart1323;
 begin
-Material2021 := TMaterialNode.Create;
-Material2021.DiffuseColor := Vector3(1, 1, 1);
-Appearance2020.Material := Material2021;
-Shape2019.Appearance := Appearance2020;
-Text2022 := TTextNode.Create;
-Text2022.SetText(['JinLipTightener']);
-FontStyle2023 := TFontStyleNode.Create;
-FontStyle2023.Size := 2.4;
-FontStyle2023.Spacing := 1.2;
-FontStyle2023.Justify := fjMiddle;
-FontStyle2023.JustifyMinor := fjMiddle;
-Text2022.FontStyle := FontStyle2023;
-Shape2019.Geometry := Text2022;
-Transform2017.FdChildren.Add(Shape2019);
-Shape2024 := TShapeNode.Create;
-Appearance2025 := TAppearanceNode.Create;
-Material2026 := TMaterialNode.Create;
-Material2026.X3DName := 'JinLipTightener_Material';
-Material2026.DiffuseColor := Vector3(0, 0, 1);
-Appearance2025.Material := Material2026;
-Shape2024.Appearance := Appearance2025;
-IndexedFaceSet2027 := TIndexedFaceSetNode.Create;
-IndexedFaceSet2027.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate2028 := TCoordinateNode.Create;
-Coordinate2028.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet2027.Coord := Coordinate2028;
-Shape2024.Geometry := IndexedFaceSet2027;
-Transform2017.FdChildren.Add(Shape2024);
-Script2029 := TScriptNode.Create;
-Script2029.X3DName := 'Script19';
-FieldVal2030 := TSFTime.CreateEvent(Script2029, 'inTime', True);
-Script2029.AddCustomFieldOrEvent(FieldVal2030);
-FieldVal2031 := TSFFloat.CreateUndefined(Script2029, True, 'fraction');
-Script2029.AddCustomFieldOrEvent(FieldVal2031);
-FieldVal2032 := TSFColor.Create(Script2029, True, 'diffuseColor', Vector3(0, 0, 1));
-Script2029.AddCustomFieldOrEvent(FieldVal2032);
-FieldVal2033 := TSFBool.CreateUndefined(Script2029, True, 'checked');
-Script2029.AddCustomFieldOrEvent(FieldVal2033);
-Script2029.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script2029_inTime']);
-Transform2017.FdChildren.Add(Script2029);
+Appearance2018.Material := Material2019;
+Shape2017.Appearance := Appearance2018;
+Text2020 := TTextNode.Create;
+Text2020.SetText(['JinLipTightener']);
+FontStyle2021 := TFontStyleNode.Create;
+FontStyle2021.Size := 2.4;
+FontStyle2021.Spacing := 1.2;
+FontStyle2021.Justify := fjMiddle;
+FontStyle2021.JustifyMinor := fjMiddle;
+Text2020.FontStyle := FontStyle2021;
+Shape2017.Geometry := Text2020;
+Transform2015.FdChildren.Add(Shape2017);
+Shape2022 := TShapeNode.Create;
+Appearance2023 := TAppearanceNode.Create;
+Material2024 := TMaterialNode.Create;
+Material2024.X3DName := 'JinLipTightener_Material';
+Material2024.DiffuseColor := Vector3(0, 0, 1);
+Appearance2023.Material := Material2024;
+Shape2022.Appearance := Appearance2023;
+IndexedFaceSet2025 := TIndexedFaceSetNode.Create;
+IndexedFaceSet2025.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate2026 := TCoordinateNode.Create;
+Coordinate2026.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet2025.Coord := Coordinate2026;
+Shape2022.Geometry := IndexedFaceSet2025;
+Transform2015.FdChildren.Add(Shape2022);
+Script2027 := TScriptNode.Create;
+Script2027.X3DName := 'Script19';
+FieldVal2028 := TSFTime.CreateEvent(Script2027, 'inTime', True);
+Script2027.AddCustomFieldOrEvent(FieldVal2028);
+FieldVal2029 := TSFFloat.CreateUndefined(Script2027, True, 'fraction');
+Script2027.AddCustomFieldOrEvent(FieldVal2029);
+FieldVal2030 := TSFColor.Create(Script2027, True, 'diffuseColor', Vector3(0, 0, 1));
+Script2027.AddCustomFieldOrEvent(FieldVal2030);
+FieldVal2031 := TSFBool.CreateUndefined(Script2027, True, 'checked');
+Script2027.AddCustomFieldOrEvent(FieldVal2031);
+Script2027.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script2027_inTime']);
+Transform2015.FdChildren.Add(Script2027);
+Group1691.FdChildren.Add(Transform2015);
+Transform2032 := TTransformNode.Create;
 end;
 
 procedure InitRouteJinPart1324;
 begin
-Group1693.FdChildren.Add(Transform2017);
-Transform2034 := TTransformNode.Create;
-Transform2034.Translation := Vector3(48, 3.4, 0);
-TouchSensor2035 := TTouchSensorNode.Create;
-TouchSensor2035.X3DName := 'JinLowerLipDepressor_Sensor';
-TouchSensor2035.Description := 'Jin Lower Lip Depressor';
-Transform2034.FdChildren.Add(TouchSensor2035);
-Shape2036 := TShapeNode.Create;
-Appearance2037 := TAppearanceNode.Create;
-Material2038 := TMaterialNode.Create;
-Material2038.DiffuseColor := Vector3(1, 1, 1);
-Appearance2037.Material := Material2038;
-Shape2036.Appearance := Appearance2037;
-Text2039 := TTextNode.Create;
-Text2039.SetText(['JinLowerLipDepressor']);
-FontStyle2040 := TFontStyleNode.Create;
-FontStyle2040.Size := 2.4;
-FontStyle2040.Spacing := 1.2;
-FontStyle2040.Justify := fjMiddle;
-FontStyle2040.JustifyMinor := fjMiddle;
-Text2039.FontStyle := FontStyle2040;
-Shape2036.Geometry := Text2039;
-Transform2034.FdChildren.Add(Shape2036);
-Shape2041 := TShapeNode.Create;
-Appearance2042 := TAppearanceNode.Create;
-Material2043 := TMaterialNode.Create;
-Material2043.X3DName := 'JinLowerLipDepressor_Material';
-Material2043.DiffuseColor := Vector3(0, 0, 1);
-Appearance2042.Material := Material2043;
-Shape2041.Appearance := Appearance2042;
-IndexedFaceSet2044 := TIndexedFaceSetNode.Create;
-IndexedFaceSet2044.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate2045 := TCoordinateNode.Create;
-Coordinate2045.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet2044.Coord := Coordinate2045;
-Shape2041.Geometry := IndexedFaceSet2044;
-Transform2034.FdChildren.Add(Shape2041);
-Script2046 := TScriptNode.Create;
-Script2046.X3DName := 'Script20';
-FieldVal2047 := TSFTime.CreateEvent(Script2046, 'inTime', True);
+Transform2032.Translation := Vector3(48, 3.4, 0);
+TouchSensor2033 := TTouchSensorNode.Create;
+TouchSensor2033.X3DName := 'JinLowerLipDepressor_Sensor';
+TouchSensor2033.Description := 'Jin Lower Lip Depressor';
+Transform2032.FdChildren.Add(TouchSensor2033);
+Shape2034 := TShapeNode.Create;
+Appearance2035 := TAppearanceNode.Create;
+Material2036 := TMaterialNode.Create;
+Material2036.DiffuseColor := Vector3(1, 1, 1);
+Appearance2035.Material := Material2036;
+Shape2034.Appearance := Appearance2035;
+Text2037 := TTextNode.Create;
+Text2037.SetText(['JinLowerLipDepressor']);
+FontStyle2038 := TFontStyleNode.Create;
+FontStyle2038.Size := 2.4;
+FontStyle2038.Spacing := 1.2;
+FontStyle2038.Justify := fjMiddle;
+FontStyle2038.JustifyMinor := fjMiddle;
+Text2037.FontStyle := FontStyle2038;
+Shape2034.Geometry := Text2037;
+Transform2032.FdChildren.Add(Shape2034);
+Shape2039 := TShapeNode.Create;
+Appearance2040 := TAppearanceNode.Create;
+Material2041 := TMaterialNode.Create;
+Material2041.X3DName := 'JinLowerLipDepressor_Material';
+Material2041.DiffuseColor := Vector3(0, 0, 1);
+Appearance2040.Material := Material2041;
+Shape2039.Appearance := Appearance2040;
+IndexedFaceSet2042 := TIndexedFaceSetNode.Create;
+IndexedFaceSet2042.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate2043 := TCoordinateNode.Create;
+Coordinate2043.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet2042.Coord := Coordinate2043;
+Shape2039.Geometry := IndexedFaceSet2042;
+Transform2032.FdChildren.Add(Shape2039);
+Script2044 := TScriptNode.Create;
+Script2044.X3DName := 'Script20';
+FieldVal2045 := TSFTime.CreateEvent(Script2044, 'inTime', True);
+Script2044.AddCustomFieldOrEvent(FieldVal2045);
+FieldVal2046 := TSFFloat.CreateUndefined(Script2044, True, 'fraction');
 end;
 
 procedure InitRouteJinPart1325;
 begin
-Script2046.AddCustomFieldOrEvent(FieldVal2047);
-FieldVal2048 := TSFFloat.CreateUndefined(Script2046, True, 'fraction');
-Script2046.AddCustomFieldOrEvent(FieldVal2048);
-FieldVal2049 := TSFColor.Create(Script2046, True, 'diffuseColor', Vector3(0, 0, 1));
-Script2046.AddCustomFieldOrEvent(FieldVal2049);
-FieldVal2050 := TSFBool.CreateUndefined(Script2046, True, 'checked');
-Script2046.AddCustomFieldOrEvent(FieldVal2050);
-Script2046.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script2046_inTime']);
-Transform2034.FdChildren.Add(Script2046);
-Group1693.FdChildren.Add(Transform2034);
-Transform2051 := TTransformNode.Create;
-Transform2051.Translation := Vector3(48, 0.4, 0);
-TouchSensor2052 := TTouchSensorNode.Create;
-TouchSensor2052.X3DName := 'JinMouthStretch_Sensor';
-TouchSensor2052.Description := 'Jin Mouth Stretch';
-Transform2051.FdChildren.Add(TouchSensor2052);
-Shape2053 := TShapeNode.Create;
-Appearance2054 := TAppearanceNode.Create;
-Material2055 := TMaterialNode.Create;
-Material2055.DiffuseColor := Vector3(1, 1, 1);
-Appearance2054.Material := Material2055;
-Shape2053.Appearance := Appearance2054;
-Text2056 := TTextNode.Create;
-Text2056.SetText(['JinMouthStretch']);
-FontStyle2057 := TFontStyleNode.Create;
-FontStyle2057.Size := 2.4;
-FontStyle2057.Spacing := 1.2;
-FontStyle2057.Justify := fjMiddle;
-FontStyle2057.JustifyMinor := fjMiddle;
-Text2056.FontStyle := FontStyle2057;
-Shape2053.Geometry := Text2056;
-Transform2051.FdChildren.Add(Shape2053);
-Shape2058 := TShapeNode.Create;
-Appearance2059 := TAppearanceNode.Create;
-Material2060 := TMaterialNode.Create;
-Material2060.X3DName := 'JinMouthStretch_Material';
-Material2060.DiffuseColor := Vector3(0, 0, 1);
-Appearance2059.Material := Material2060;
-Shape2058.Appearance := Appearance2059;
-IndexedFaceSet2061 := TIndexedFaceSetNode.Create;
+Script2044.AddCustomFieldOrEvent(FieldVal2046);
+FieldVal2047 := TSFColor.Create(Script2044, True, 'diffuseColor', Vector3(0, 0, 1));
+Script2044.AddCustomFieldOrEvent(FieldVal2047);
+FieldVal2048 := TSFBool.CreateUndefined(Script2044, True, 'checked');
+Script2044.AddCustomFieldOrEvent(FieldVal2048);
+Script2044.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script2044_inTime']);
+Transform2032.FdChildren.Add(Script2044);
+Group1691.FdChildren.Add(Transform2032);
+Transform2049 := TTransformNode.Create;
+Transform2049.Translation := Vector3(48, 0.4, 0);
+TouchSensor2050 := TTouchSensorNode.Create;
+TouchSensor2050.X3DName := 'JinMouthStretch_Sensor';
+TouchSensor2050.Description := 'Jin Mouth Stretch';
+Transform2049.FdChildren.Add(TouchSensor2050);
+Shape2051 := TShapeNode.Create;
+Appearance2052 := TAppearanceNode.Create;
+Material2053 := TMaterialNode.Create;
+Material2053.DiffuseColor := Vector3(1, 1, 1);
+Appearance2052.Material := Material2053;
+Shape2051.Appearance := Appearance2052;
+Text2054 := TTextNode.Create;
+Text2054.SetText(['JinMouthStretch']);
+FontStyle2055 := TFontStyleNode.Create;
+FontStyle2055.Size := 2.4;
+FontStyle2055.Spacing := 1.2;
+FontStyle2055.Justify := fjMiddle;
+FontStyle2055.JustifyMinor := fjMiddle;
+Text2054.FontStyle := FontStyle2055;
+Shape2051.Geometry := Text2054;
+Transform2049.FdChildren.Add(Shape2051);
+Shape2056 := TShapeNode.Create;
+Appearance2057 := TAppearanceNode.Create;
+Material2058 := TMaterialNode.Create;
+Material2058.X3DName := 'JinMouthStretch_Material';
+Material2058.DiffuseColor := Vector3(0, 0, 1);
+Appearance2057.Material := Material2058;
+Shape2056.Appearance := Appearance2057;
+IndexedFaceSet2059 := TIndexedFaceSetNode.Create;
+IndexedFaceSet2059.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate2060 := TCoordinateNode.Create;
 end;
 
 procedure InitRouteJinPart1326;
 begin
-IndexedFaceSet2061.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate2062 := TCoordinateNode.Create;
-Coordinate2062.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet2061.Coord := Coordinate2062;
-Shape2058.Geometry := IndexedFaceSet2061;
-Transform2051.FdChildren.Add(Shape2058);
-Script2063 := TScriptNode.Create;
-Script2063.X3DName := 'Script21';
-FieldVal2064 := TSFTime.CreateEvent(Script2063, 'inTime', True);
-Script2063.AddCustomFieldOrEvent(FieldVal2064);
-FieldVal2065 := TSFFloat.CreateUndefined(Script2063, True, 'fraction');
-Script2063.AddCustomFieldOrEvent(FieldVal2065);
-FieldVal2066 := TSFColor.Create(Script2063, True, 'diffuseColor', Vector3(0, 0, 1));
-Script2063.AddCustomFieldOrEvent(FieldVal2066);
-FieldVal2067 := TSFBool.CreateUndefined(Script2063, True, 'checked');
-Script2063.AddCustomFieldOrEvent(FieldVal2067);
-Script2063.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script2063_inTime']);
-Transform2051.FdChildren.Add(Script2063);
-Group1693.FdChildren.Add(Transform2051);
-Transform2068 := TTransformNode.Create;
-Transform2068.Translation := Vector3(48, -2.6, 0);
-TouchSensor2069 := TTouchSensorNode.Create;
-TouchSensor2069.X3DName := 'JinNasolabialDeepener_Sensor';
-TouchSensor2069.Description := 'Jin Nasolabial Deepener';
-Transform2068.FdChildren.Add(TouchSensor2069);
-Shape2070 := TShapeNode.Create;
-Appearance2071 := TAppearanceNode.Create;
-Material2072 := TMaterialNode.Create;
-Material2072.DiffuseColor := Vector3(1, 1, 1);
-Appearance2071.Material := Material2072;
-Shape2070.Appearance := Appearance2071;
-Text2073 := TTextNode.Create;
-Text2073.SetText(['JinNasolabialDeepener']);
-FontStyle2074 := TFontStyleNode.Create;
-FontStyle2074.Size := 2.4;
-FontStyle2074.Spacing := 1.2;
-FontStyle2074.Justify := fjMiddle;
-FontStyle2074.JustifyMinor := fjMiddle;
-Text2073.FontStyle := FontStyle2074;
-Shape2070.Geometry := Text2073;
+Coordinate2060.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet2059.Coord := Coordinate2060;
+Shape2056.Geometry := IndexedFaceSet2059;
+Transform2049.FdChildren.Add(Shape2056);
+Script2061 := TScriptNode.Create;
+Script2061.X3DName := 'Script21';
+FieldVal2062 := TSFTime.CreateEvent(Script2061, 'inTime', True);
+Script2061.AddCustomFieldOrEvent(FieldVal2062);
+FieldVal2063 := TSFFloat.CreateUndefined(Script2061, True, 'fraction');
+Script2061.AddCustomFieldOrEvent(FieldVal2063);
+FieldVal2064 := TSFColor.Create(Script2061, True, 'diffuseColor', Vector3(0, 0, 1));
+Script2061.AddCustomFieldOrEvent(FieldVal2064);
+FieldVal2065 := TSFBool.CreateUndefined(Script2061, True, 'checked');
+Script2061.AddCustomFieldOrEvent(FieldVal2065);
+Script2061.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script2061_inTime']);
+Transform2049.FdChildren.Add(Script2061);
+Group1691.FdChildren.Add(Transform2049);
+Transform2066 := TTransformNode.Create;
+Transform2066.Translation := Vector3(48, -2.6, 0);
+TouchSensor2067 := TTouchSensorNode.Create;
+TouchSensor2067.X3DName := 'JinNasolabialDeepener_Sensor';
+TouchSensor2067.Description := 'Jin Nasolabial Deepener';
+Transform2066.FdChildren.Add(TouchSensor2067);
+Shape2068 := TShapeNode.Create;
+Appearance2069 := TAppearanceNode.Create;
+Material2070 := TMaterialNode.Create;
+Material2070.DiffuseColor := Vector3(1, 1, 1);
+Appearance2069.Material := Material2070;
+Shape2068.Appearance := Appearance2069;
+Text2071 := TTextNode.Create;
+Text2071.SetText(['JinNasolabialDeepener']);
+FontStyle2072 := TFontStyleNode.Create;
+FontStyle2072.Size := 2.4;
+FontStyle2072.Spacing := 1.2;
+FontStyle2072.Justify := fjMiddle;
+FontStyle2072.JustifyMinor := fjMiddle;
+Text2071.FontStyle := FontStyle2072;
+Shape2068.Geometry := Text2071;
+Transform2066.FdChildren.Add(Shape2068);
+Shape2073 := TShapeNode.Create;
 end;
 
 procedure InitRouteJinPart1327;
 begin
-Transform2068.FdChildren.Add(Shape2070);
-Shape2075 := TShapeNode.Create;
-Appearance2076 := TAppearanceNode.Create;
-Material2077 := TMaterialNode.Create;
-Material2077.X3DName := 'JinNasolabialDeepener_Material';
-Material2077.DiffuseColor := Vector3(0, 0, 1);
-Appearance2076.Material := Material2077;
-Shape2075.Appearance := Appearance2076;
-IndexedFaceSet2078 := TIndexedFaceSetNode.Create;
-IndexedFaceSet2078.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate2079 := TCoordinateNode.Create;
-Coordinate2079.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet2078.Coord := Coordinate2079;
-Shape2075.Geometry := IndexedFaceSet2078;
-Transform2068.FdChildren.Add(Shape2075);
-Script2080 := TScriptNode.Create;
-Script2080.X3DName := 'Script22';
-FieldVal2081 := TSFTime.CreateEvent(Script2080, 'inTime', True);
-Script2080.AddCustomFieldOrEvent(FieldVal2081);
-FieldVal2082 := TSFFloat.CreateUndefined(Script2080, True, 'fraction');
-Script2080.AddCustomFieldOrEvent(FieldVal2082);
-FieldVal2083 := TSFColor.Create(Script2080, True, 'diffuseColor', Vector3(0, 0, 1));
-Script2080.AddCustomFieldOrEvent(FieldVal2083);
-FieldVal2084 := TSFBool.CreateUndefined(Script2080, True, 'checked');
-Script2080.AddCustomFieldOrEvent(FieldVal2084);
-Script2080.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script2080_inTime']);
-Transform2068.FdChildren.Add(Script2080);
-Group1693.FdChildren.Add(Transform2068);
-Transform2085 := TTransformNode.Create;
-Transform2085.Translation := Vector3(48, -5.6, 0);
-TouchSensor2086 := TTouchSensorNode.Create;
-TouchSensor2086.X3DName := 'JinNoseWrinkler_Sensor';
-TouchSensor2086.Description := 'Jin Nose Wrinkler';
-Transform2085.FdChildren.Add(TouchSensor2086);
-Shape2087 := TShapeNode.Create;
-Appearance2088 := TAppearanceNode.Create;
-Material2089 := TMaterialNode.Create;
-Material2089.DiffuseColor := Vector3(1, 1, 1);
-Appearance2088.Material := Material2089;
-Shape2087.Appearance := Appearance2088;
+Appearance2074 := TAppearanceNode.Create;
+Material2075 := TMaterialNode.Create;
+Material2075.X3DName := 'JinNasolabialDeepener_Material';
+Material2075.DiffuseColor := Vector3(0, 0, 1);
+Appearance2074.Material := Material2075;
+Shape2073.Appearance := Appearance2074;
+IndexedFaceSet2076 := TIndexedFaceSetNode.Create;
+IndexedFaceSet2076.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate2077 := TCoordinateNode.Create;
+Coordinate2077.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet2076.Coord := Coordinate2077;
+Shape2073.Geometry := IndexedFaceSet2076;
+Transform2066.FdChildren.Add(Shape2073);
+Script2078 := TScriptNode.Create;
+Script2078.X3DName := 'Script22';
+FieldVal2079 := TSFTime.CreateEvent(Script2078, 'inTime', True);
+Script2078.AddCustomFieldOrEvent(FieldVal2079);
+FieldVal2080 := TSFFloat.CreateUndefined(Script2078, True, 'fraction');
+Script2078.AddCustomFieldOrEvent(FieldVal2080);
+FieldVal2081 := TSFColor.Create(Script2078, True, 'diffuseColor', Vector3(0, 0, 1));
+Script2078.AddCustomFieldOrEvent(FieldVal2081);
+FieldVal2082 := TSFBool.CreateUndefined(Script2078, True, 'checked');
+Script2078.AddCustomFieldOrEvent(FieldVal2082);
+Script2078.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script2078_inTime']);
+Transform2066.FdChildren.Add(Script2078);
+Group1691.FdChildren.Add(Transform2066);
+Transform2083 := TTransformNode.Create;
+Transform2083.Translation := Vector3(48, -5.6, 0);
+TouchSensor2084 := TTouchSensorNode.Create;
+TouchSensor2084.X3DName := 'JinNoseWrinkler_Sensor';
+TouchSensor2084.Description := 'Jin Nose Wrinkler';
+Transform2083.FdChildren.Add(TouchSensor2084);
+Shape2085 := TShapeNode.Create;
+Appearance2086 := TAppearanceNode.Create;
+Material2087 := TMaterialNode.Create;
+Material2087.DiffuseColor := Vector3(1, 1, 1);
+Appearance2086.Material := Material2087;
+Shape2085.Appearance := Appearance2086;
+Text2088 := TTextNode.Create;
+Text2088.SetText(['JinNoseWrinkler']);
 end;
 
 procedure InitRouteJinPart1328;
 begin
-Text2090 := TTextNode.Create;
-Text2090.SetText(['JinNoseWrinkler']);
-FontStyle2091 := TFontStyleNode.Create;
-FontStyle2091.Size := 2.4;
-FontStyle2091.Spacing := 1.2;
-FontStyle2091.Justify := fjMiddle;
-FontStyle2091.JustifyMinor := fjMiddle;
-Text2090.FontStyle := FontStyle2091;
-Shape2087.Geometry := Text2090;
-Transform2085.FdChildren.Add(Shape2087);
-Shape2092 := TShapeNode.Create;
-Appearance2093 := TAppearanceNode.Create;
-Material2094 := TMaterialNode.Create;
-Material2094.X3DName := 'JinNoseWrinkler_Material';
-Material2094.DiffuseColor := Vector3(0, 0, 1);
-Appearance2093.Material := Material2094;
-Shape2092.Appearance := Appearance2093;
-IndexedFaceSet2095 := TIndexedFaceSetNode.Create;
-IndexedFaceSet2095.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate2096 := TCoordinateNode.Create;
-Coordinate2096.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet2095.Coord := Coordinate2096;
-Shape2092.Geometry := IndexedFaceSet2095;
-Transform2085.FdChildren.Add(Shape2092);
-Script2097 := TScriptNode.Create;
-Script2097.X3DName := 'Script23';
-FieldVal2098 := TSFTime.CreateEvent(Script2097, 'inTime', True);
-Script2097.AddCustomFieldOrEvent(FieldVal2098);
-FieldVal2099 := TSFFloat.CreateUndefined(Script2097, True, 'fraction');
-Script2097.AddCustomFieldOrEvent(FieldVal2099);
-FieldVal2100 := TSFColor.Create(Script2097, True, 'diffuseColor', Vector3(0, 0, 1));
-Script2097.AddCustomFieldOrEvent(FieldVal2100);
-FieldVal2101 := TSFBool.CreateUndefined(Script2097, True, 'checked');
-Script2097.AddCustomFieldOrEvent(FieldVal2101);
-Script2097.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script2097_inTime']);
-Transform2085.FdChildren.Add(Script2097);
-Group1693.FdChildren.Add(Transform2085);
-Transform2102 := TTransformNode.Create;
-Transform2102.Translation := Vector3(48, -8.6, 0);
-TouchSensor2103 := TTouchSensorNode.Create;
+FontStyle2089 := TFontStyleNode.Create;
+FontStyle2089.Size := 2.4;
+FontStyle2089.Spacing := 1.2;
+FontStyle2089.Justify := fjMiddle;
+FontStyle2089.JustifyMinor := fjMiddle;
+Text2088.FontStyle := FontStyle2089;
+Shape2085.Geometry := Text2088;
+Transform2083.FdChildren.Add(Shape2085);
+Shape2090 := TShapeNode.Create;
+Appearance2091 := TAppearanceNode.Create;
+Material2092 := TMaterialNode.Create;
+Material2092.X3DName := 'JinNoseWrinkler_Material';
+Material2092.DiffuseColor := Vector3(0, 0, 1);
+Appearance2091.Material := Material2092;
+Shape2090.Appearance := Appearance2091;
+IndexedFaceSet2093 := TIndexedFaceSetNode.Create;
+IndexedFaceSet2093.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate2094 := TCoordinateNode.Create;
+Coordinate2094.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet2093.Coord := Coordinate2094;
+Shape2090.Geometry := IndexedFaceSet2093;
+Transform2083.FdChildren.Add(Shape2090);
+Script2095 := TScriptNode.Create;
+Script2095.X3DName := 'Script23';
+FieldVal2096 := TSFTime.CreateEvent(Script2095, 'inTime', True);
+Script2095.AddCustomFieldOrEvent(FieldVal2096);
+FieldVal2097 := TSFFloat.CreateUndefined(Script2095, True, 'fraction');
+Script2095.AddCustomFieldOrEvent(FieldVal2097);
+FieldVal2098 := TSFColor.Create(Script2095, True, 'diffuseColor', Vector3(0, 0, 1));
+Script2095.AddCustomFieldOrEvent(FieldVal2098);
+FieldVal2099 := TSFBool.CreateUndefined(Script2095, True, 'checked');
+Script2095.AddCustomFieldOrEvent(FieldVal2099);
+Script2095.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script2095_inTime']);
+Transform2083.FdChildren.Add(Script2095);
+Group1691.FdChildren.Add(Transform2083);
+Transform2100 := TTransformNode.Create;
+Transform2100.Translation := Vector3(48, -8.6, 0);
+TouchSensor2101 := TTouchSensorNode.Create;
+TouchSensor2101.X3DName := 'JinOuterBrowRaiser_Sensor';
+TouchSensor2101.Description := 'Jin Outer Brow Raiser';
 end;
 
 procedure InitRouteJinPart1329;
 begin
-TouchSensor2103.X3DName := 'JinOuterBrowRaiser_Sensor';
-TouchSensor2103.Description := 'Jin Outer Brow Raiser';
-Transform2102.FdChildren.Add(TouchSensor2103);
-Shape2104 := TShapeNode.Create;
-Appearance2105 := TAppearanceNode.Create;
-Material2106 := TMaterialNode.Create;
-Material2106.DiffuseColor := Vector3(1, 1, 1);
-Appearance2105.Material := Material2106;
-Shape2104.Appearance := Appearance2105;
-Text2107 := TTextNode.Create;
-Text2107.SetText(['JinOuterBrowRaiser']);
-FontStyle2108 := TFontStyleNode.Create;
-FontStyle2108.Size := 2.4;
-FontStyle2108.Spacing := 1.2;
-FontStyle2108.Justify := fjMiddle;
-FontStyle2108.JustifyMinor := fjMiddle;
-Text2107.FontStyle := FontStyle2108;
-Shape2104.Geometry := Text2107;
-Transform2102.FdChildren.Add(Shape2104);
-Shape2109 := TShapeNode.Create;
-Appearance2110 := TAppearanceNode.Create;
-Material2111 := TMaterialNode.Create;
-Material2111.X3DName := 'JinOuterBrowRaiser_Material';
-Material2111.DiffuseColor := Vector3(0, 0, 1);
-Appearance2110.Material := Material2111;
-Shape2109.Appearance := Appearance2110;
-IndexedFaceSet2112 := TIndexedFaceSetNode.Create;
-IndexedFaceSet2112.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate2113 := TCoordinateNode.Create;
-Coordinate2113.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet2112.Coord := Coordinate2113;
-Shape2109.Geometry := IndexedFaceSet2112;
-Transform2102.FdChildren.Add(Shape2109);
-Script2114 := TScriptNode.Create;
-Script2114.X3DName := 'Script24';
-FieldVal2115 := TSFTime.CreateEvent(Script2114, 'inTime', True);
-Script2114.AddCustomFieldOrEvent(FieldVal2115);
-FieldVal2116 := TSFFloat.CreateUndefined(Script2114, True, 'fraction');
-Script2114.AddCustomFieldOrEvent(FieldVal2116);
-FieldVal2117 := TSFColor.Create(Script2114, True, 'diffuseColor', Vector3(0, 0, 1));
+Transform2100.FdChildren.Add(TouchSensor2101);
+Shape2102 := TShapeNode.Create;
+Appearance2103 := TAppearanceNode.Create;
+Material2104 := TMaterialNode.Create;
+Material2104.DiffuseColor := Vector3(1, 1, 1);
+Appearance2103.Material := Material2104;
+Shape2102.Appearance := Appearance2103;
+Text2105 := TTextNode.Create;
+Text2105.SetText(['JinOuterBrowRaiser']);
+FontStyle2106 := TFontStyleNode.Create;
+FontStyle2106.Size := 2.4;
+FontStyle2106.Spacing := 1.2;
+FontStyle2106.Justify := fjMiddle;
+FontStyle2106.JustifyMinor := fjMiddle;
+Text2105.FontStyle := FontStyle2106;
+Shape2102.Geometry := Text2105;
+Transform2100.FdChildren.Add(Shape2102);
+Shape2107 := TShapeNode.Create;
+Appearance2108 := TAppearanceNode.Create;
+Material2109 := TMaterialNode.Create;
+Material2109.X3DName := 'JinOuterBrowRaiser_Material';
+Material2109.DiffuseColor := Vector3(0, 0, 1);
+Appearance2108.Material := Material2109;
+Shape2107.Appearance := Appearance2108;
+IndexedFaceSet2110 := TIndexedFaceSetNode.Create;
+IndexedFaceSet2110.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate2111 := TCoordinateNode.Create;
+Coordinate2111.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet2110.Coord := Coordinate2111;
+Shape2107.Geometry := IndexedFaceSet2110;
+Transform2100.FdChildren.Add(Shape2107);
+Script2112 := TScriptNode.Create;
+Script2112.X3DName := 'Script24';
+FieldVal2113 := TSFTime.CreateEvent(Script2112, 'inTime', True);
+Script2112.AddCustomFieldOrEvent(FieldVal2113);
+FieldVal2114 := TSFFloat.CreateUndefined(Script2112, True, 'fraction');
+Script2112.AddCustomFieldOrEvent(FieldVal2114);
+FieldVal2115 := TSFColor.Create(Script2112, True, 'diffuseColor', Vector3(0, 0, 1));
+Script2112.AddCustomFieldOrEvent(FieldVal2115);
+FieldVal2116 := TSFBool.CreateUndefined(Script2112, True, 'checked');
 end;
 
 procedure InitRouteJinPart1330;
 begin
-Script2114.AddCustomFieldOrEvent(FieldVal2117);
-FieldVal2118 := TSFBool.CreateUndefined(Script2114, True, 'checked');
-Script2114.AddCustomFieldOrEvent(FieldVal2118);
-Script2114.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script2114_inTime']);
-Transform2102.FdChildren.Add(Script2114);
-Group1693.FdChildren.Add(Transform2102);
-Transform2119 := TTransformNode.Create;
-Transform2119.Translation := Vector3(48, -11.6, 0);
-TouchSensor2120 := TTouchSensorNode.Create;
-TouchSensor2120.X3DName := 'JinSlit_Sensor';
-TouchSensor2120.Description := 'Jin Slit';
-Transform2119.FdChildren.Add(TouchSensor2120);
-Shape2121 := TShapeNode.Create;
-Appearance2122 := TAppearanceNode.Create;
-Material2123 := TMaterialNode.Create;
-Material2123.DiffuseColor := Vector3(1, 1, 1);
-Appearance2122.Material := Material2123;
-Shape2121.Appearance := Appearance2122;
-Text2124 := TTextNode.Create;
-Text2124.SetText(['JinSlit']);
-FontStyle2125 := TFontStyleNode.Create;
-FontStyle2125.Size := 2.4;
-FontStyle2125.Spacing := 1.2;
-FontStyle2125.Justify := fjMiddle;
-FontStyle2125.JustifyMinor := fjMiddle;
-Text2124.FontStyle := FontStyle2125;
-Shape2121.Geometry := Text2124;
-Transform2119.FdChildren.Add(Shape2121);
-Shape2126 := TShapeNode.Create;
-Appearance2127 := TAppearanceNode.Create;
-Material2128 := TMaterialNode.Create;
-Material2128.X3DName := 'JinSlit_Material';
-Material2128.DiffuseColor := Vector3(0, 0, 1);
-Appearance2127.Material := Material2128;
-Shape2126.Appearance := Appearance2127;
-IndexedFaceSet2129 := TIndexedFaceSetNode.Create;
-IndexedFaceSet2129.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate2130 := TCoordinateNode.Create;
-Coordinate2130.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet2129.Coord := Coordinate2130;
+Script2112.AddCustomFieldOrEvent(FieldVal2116);
+Script2112.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script2112_inTime']);
+Transform2100.FdChildren.Add(Script2112);
+Group1691.FdChildren.Add(Transform2100);
+Transform2117 := TTransformNode.Create;
+Transform2117.Translation := Vector3(48, -11.6, 0);
+TouchSensor2118 := TTouchSensorNode.Create;
+TouchSensor2118.X3DName := 'JinSlit_Sensor';
+TouchSensor2118.Description := 'Jin Slit';
+Transform2117.FdChildren.Add(TouchSensor2118);
+Shape2119 := TShapeNode.Create;
+Appearance2120 := TAppearanceNode.Create;
+Material2121 := TMaterialNode.Create;
+Material2121.DiffuseColor := Vector3(1, 1, 1);
+Appearance2120.Material := Material2121;
+Shape2119.Appearance := Appearance2120;
+Text2122 := TTextNode.Create;
+Text2122.SetText(['JinSlit']);
+FontStyle2123 := TFontStyleNode.Create;
+FontStyle2123.Size := 2.4;
+FontStyle2123.Spacing := 1.2;
+FontStyle2123.Justify := fjMiddle;
+FontStyle2123.JustifyMinor := fjMiddle;
+Text2122.FontStyle := FontStyle2123;
+Shape2119.Geometry := Text2122;
+Transform2117.FdChildren.Add(Shape2119);
+Shape2124 := TShapeNode.Create;
+Appearance2125 := TAppearanceNode.Create;
+Material2126 := TMaterialNode.Create;
+Material2126.X3DName := 'JinSlit_Material';
+Material2126.DiffuseColor := Vector3(0, 0, 1);
+Appearance2125.Material := Material2126;
+Shape2124.Appearance := Appearance2125;
+IndexedFaceSet2127 := TIndexedFaceSetNode.Create;
+IndexedFaceSet2127.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate2128 := TCoordinateNode.Create;
+Coordinate2128.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet2127.Coord := Coordinate2128;
+Shape2124.Geometry := IndexedFaceSet2127;
+Transform2117.FdChildren.Add(Shape2124);
 end;
 
 procedure InitRouteJinPart1331;
 begin
-Shape2126.Geometry := IndexedFaceSet2129;
-Transform2119.FdChildren.Add(Shape2126);
-Script2131 := TScriptNode.Create;
-Script2131.X3DName := 'Script25';
-FieldVal2132 := TSFTime.CreateEvent(Script2131, 'inTime', True);
-Script2131.AddCustomFieldOrEvent(FieldVal2132);
-FieldVal2133 := TSFFloat.CreateUndefined(Script2131, True, 'fraction');
-Script2131.AddCustomFieldOrEvent(FieldVal2133);
-FieldVal2134 := TSFColor.Create(Script2131, True, 'diffuseColor', Vector3(0, 0, 1));
-Script2131.AddCustomFieldOrEvent(FieldVal2134);
-FieldVal2135 := TSFBool.CreateUndefined(Script2131, True, 'checked');
-Script2131.AddCustomFieldOrEvent(FieldVal2135);
-Script2131.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script2131_inTime']);
-Transform2119.FdChildren.Add(Script2131);
-Group1693.FdChildren.Add(Transform2119);
-Transform2136 := TTransformNode.Create;
-Transform2136.Translation := Vector3(48, -14.6, 0);
-TouchSensor2137 := TTouchSensorNode.Create;
-TouchSensor2137.X3DName := 'JinSquint_Sensor';
-TouchSensor2137.Description := 'Jin Squint';
-Transform2136.FdChildren.Add(TouchSensor2137);
-Shape2138 := TShapeNode.Create;
-Appearance2139 := TAppearanceNode.Create;
-Material2140 := TMaterialNode.Create;
-Material2140.DiffuseColor := Vector3(1, 1, 1);
-Appearance2139.Material := Material2140;
-Shape2138.Appearance := Appearance2139;
-Text2141 := TTextNode.Create;
-Text2141.SetText(['JinSquint']);
-FontStyle2142 := TFontStyleNode.Create;
-FontStyle2142.Size := 2.4;
-FontStyle2142.Spacing := 1.2;
-FontStyle2142.Justify := fjMiddle;
-FontStyle2142.JustifyMinor := fjMiddle;
-Text2141.FontStyle := FontStyle2142;
-Shape2138.Geometry := Text2141;
-Transform2136.FdChildren.Add(Shape2138);
-Shape2143 := TShapeNode.Create;
-Appearance2144 := TAppearanceNode.Create;
-Material2145 := TMaterialNode.Create;
+Script2129 := TScriptNode.Create;
+Script2129.X3DName := 'Script25';
+FieldVal2130 := TSFTime.CreateEvent(Script2129, 'inTime', True);
+Script2129.AddCustomFieldOrEvent(FieldVal2130);
+FieldVal2131 := TSFFloat.CreateUndefined(Script2129, True, 'fraction');
+Script2129.AddCustomFieldOrEvent(FieldVal2131);
+FieldVal2132 := TSFColor.Create(Script2129, True, 'diffuseColor', Vector3(0, 0, 1));
+Script2129.AddCustomFieldOrEvent(FieldVal2132);
+FieldVal2133 := TSFBool.CreateUndefined(Script2129, True, 'checked');
+Script2129.AddCustomFieldOrEvent(FieldVal2133);
+Script2129.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script2129_inTime']);
+Transform2117.FdChildren.Add(Script2129);
+Group1691.FdChildren.Add(Transform2117);
+Transform2134 := TTransformNode.Create;
+Transform2134.Translation := Vector3(48, -14.6, 0);
+TouchSensor2135 := TTouchSensorNode.Create;
+TouchSensor2135.X3DName := 'JinSquint_Sensor';
+TouchSensor2135.Description := 'Jin Squint';
+Transform2134.FdChildren.Add(TouchSensor2135);
+Shape2136 := TShapeNode.Create;
+Appearance2137 := TAppearanceNode.Create;
+Material2138 := TMaterialNode.Create;
+Material2138.DiffuseColor := Vector3(1, 1, 1);
+Appearance2137.Material := Material2138;
+Shape2136.Appearance := Appearance2137;
+Text2139 := TTextNode.Create;
+Text2139.SetText(['JinSquint']);
+FontStyle2140 := TFontStyleNode.Create;
+FontStyle2140.Size := 2.4;
+FontStyle2140.Spacing := 1.2;
+FontStyle2140.Justify := fjMiddle;
+FontStyle2140.JustifyMinor := fjMiddle;
+Text2139.FontStyle := FontStyle2140;
+Shape2136.Geometry := Text2139;
+Transform2134.FdChildren.Add(Shape2136);
+Shape2141 := TShapeNode.Create;
+Appearance2142 := TAppearanceNode.Create;
+Material2143 := TMaterialNode.Create;
+Material2143.X3DName := 'JinSquint_Material';
+Material2143.DiffuseColor := Vector3(0, 0, 1);
 end;
 
 procedure InitRouteJinPart1332;
 begin
-Material2145.X3DName := 'JinSquint_Material';
-Material2145.DiffuseColor := Vector3(0, 0, 1);
-Appearance2144.Material := Material2145;
-Shape2143.Appearance := Appearance2144;
-IndexedFaceSet2146 := TIndexedFaceSetNode.Create;
-IndexedFaceSet2146.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate2147 := TCoordinateNode.Create;
-Coordinate2147.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet2146.Coord := Coordinate2147;
-Shape2143.Geometry := IndexedFaceSet2146;
-Transform2136.FdChildren.Add(Shape2143);
-Script2148 := TScriptNode.Create;
-Script2148.X3DName := 'Script26';
-FieldVal2149 := TSFTime.CreateEvent(Script2148, 'inTime', True);
-Script2148.AddCustomFieldOrEvent(FieldVal2149);
-FieldVal2150 := TSFFloat.CreateUndefined(Script2148, True, 'fraction');
-Script2148.AddCustomFieldOrEvent(FieldVal2150);
-FieldVal2151 := TSFColor.Create(Script2148, True, 'diffuseColor', Vector3(0, 0, 1));
-Script2148.AddCustomFieldOrEvent(FieldVal2151);
-FieldVal2152 := TSFBool.CreateUndefined(Script2148, True, 'checked');
-Script2148.AddCustomFieldOrEvent(FieldVal2152);
-Script2148.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script2148_inTime']);
-Transform2136.FdChildren.Add(Script2148);
-Group1693.FdChildren.Add(Transform2136);
-Transform2153 := TTransformNode.Create;
-Transform2153.Translation := Vector3(48, -17.6, 0);
-TouchSensor2154 := TTouchSensorNode.Create;
-TouchSensor2154.X3DName := 'JinUpperLidRaiser_Sensor';
-TouchSensor2154.Description := 'Jin Upper Lid Raiser';
-Transform2153.FdChildren.Add(TouchSensor2154);
-Shape2155 := TShapeNode.Create;
-Appearance2156 := TAppearanceNode.Create;
-Material2157 := TMaterialNode.Create;
-Material2157.DiffuseColor := Vector3(1, 1, 1);
-Appearance2156.Material := Material2157;
-Shape2155.Appearance := Appearance2156;
-Text2158 := TTextNode.Create;
-Text2158.SetText(['JinUpperLidRaiser']);
-FontStyle2159 := TFontStyleNode.Create;
-FontStyle2159.Size := 2.4;
+Appearance2142.Material := Material2143;
+Shape2141.Appearance := Appearance2142;
+IndexedFaceSet2144 := TIndexedFaceSetNode.Create;
+IndexedFaceSet2144.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate2145 := TCoordinateNode.Create;
+Coordinate2145.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet2144.Coord := Coordinate2145;
+Shape2141.Geometry := IndexedFaceSet2144;
+Transform2134.FdChildren.Add(Shape2141);
+Script2146 := TScriptNode.Create;
+Script2146.X3DName := 'Script26';
+FieldVal2147 := TSFTime.CreateEvent(Script2146, 'inTime', True);
+Script2146.AddCustomFieldOrEvent(FieldVal2147);
+FieldVal2148 := TSFFloat.CreateUndefined(Script2146, True, 'fraction');
+Script2146.AddCustomFieldOrEvent(FieldVal2148);
+FieldVal2149 := TSFColor.Create(Script2146, True, 'diffuseColor', Vector3(0, 0, 1));
+Script2146.AddCustomFieldOrEvent(FieldVal2149);
+FieldVal2150 := TSFBool.CreateUndefined(Script2146, True, 'checked');
+Script2146.AddCustomFieldOrEvent(FieldVal2150);
+Script2146.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script2146_inTime']);
+Transform2134.FdChildren.Add(Script2146);
+Group1691.FdChildren.Add(Transform2134);
+Transform2151 := TTransformNode.Create;
+Transform2151.Translation := Vector3(48, -17.6, 0);
+TouchSensor2152 := TTouchSensorNode.Create;
+TouchSensor2152.X3DName := 'JinUpperLidRaiser_Sensor';
+TouchSensor2152.Description := 'Jin Upper Lid Raiser';
+Transform2151.FdChildren.Add(TouchSensor2152);
+Shape2153 := TShapeNode.Create;
+Appearance2154 := TAppearanceNode.Create;
+Material2155 := TMaterialNode.Create;
+Material2155.DiffuseColor := Vector3(1, 1, 1);
+Appearance2154.Material := Material2155;
+Shape2153.Appearance := Appearance2154;
+Text2156 := TTextNode.Create;
+Text2156.SetText(['JinUpperLidRaiser']);
+FontStyle2157 := TFontStyleNode.Create;
+FontStyle2157.Size := 2.4;
+FontStyle2157.Spacing := 1.2;
+FontStyle2157.Justify := fjMiddle;
 end;
 
 procedure InitRouteJinPart1333;
 begin
-FontStyle2159.Spacing := 1.2;
-FontStyle2159.Justify := fjMiddle;
-FontStyle2159.JustifyMinor := fjMiddle;
-Text2158.FontStyle := FontStyle2159;
-Shape2155.Geometry := Text2158;
-Transform2153.FdChildren.Add(Shape2155);
-Shape2160 := TShapeNode.Create;
-Appearance2161 := TAppearanceNode.Create;
-Material2162 := TMaterialNode.Create;
-Material2162.X3DName := 'JinUpperLidRaiser_Material';
-Material2162.DiffuseColor := Vector3(0, 0, 1);
-Appearance2161.Material := Material2162;
-Shape2160.Appearance := Appearance2161;
-IndexedFaceSet2163 := TIndexedFaceSetNode.Create;
-IndexedFaceSet2163.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate2164 := TCoordinateNode.Create;
-Coordinate2164.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet2163.Coord := Coordinate2164;
-Shape2160.Geometry := IndexedFaceSet2163;
-Transform2153.FdChildren.Add(Shape2160);
-Script2165 := TScriptNode.Create;
-Script2165.X3DName := 'Script27';
-FieldVal2166 := TSFTime.CreateEvent(Script2165, 'inTime', True);
-Script2165.AddCustomFieldOrEvent(FieldVal2166);
-FieldVal2167 := TSFFloat.CreateUndefined(Script2165, True, 'fraction');
-Script2165.AddCustomFieldOrEvent(FieldVal2167);
-FieldVal2168 := TSFColor.Create(Script2165, True, 'diffuseColor', Vector3(0, 0, 1));
-Script2165.AddCustomFieldOrEvent(FieldVal2168);
-FieldVal2169 := TSFBool.CreateUndefined(Script2165, True, 'checked');
-Script2165.AddCustomFieldOrEvent(FieldVal2169);
-Script2165.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script2165_inTime']);
-Transform2153.FdChildren.Add(Script2165);
-Group1693.FdChildren.Add(Transform2153);
-Transform2170 := TTransformNode.Create;
-Transform2170.Translation := Vector3(48, -20.6, 0);
-TouchSensor2171 := TTouchSensorNode.Create;
-TouchSensor2171.X3DName := 'JinUpperLipRaiser_Sensor';
-TouchSensor2171.Description := 'Jin Upper Lip Raiser';
-Transform2170.FdChildren.Add(TouchSensor2171);
-Shape2172 := TShapeNode.Create;
+FontStyle2157.JustifyMinor := fjMiddle;
+Text2156.FontStyle := FontStyle2157;
+Shape2153.Geometry := Text2156;
+Transform2151.FdChildren.Add(Shape2153);
+Shape2158 := TShapeNode.Create;
+Appearance2159 := TAppearanceNode.Create;
+Material2160 := TMaterialNode.Create;
+Material2160.X3DName := 'JinUpperLidRaiser_Material';
+Material2160.DiffuseColor := Vector3(0, 0, 1);
+Appearance2159.Material := Material2160;
+Shape2158.Appearance := Appearance2159;
+IndexedFaceSet2161 := TIndexedFaceSetNode.Create;
+IndexedFaceSet2161.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate2162 := TCoordinateNode.Create;
+Coordinate2162.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet2161.Coord := Coordinate2162;
+Shape2158.Geometry := IndexedFaceSet2161;
+Transform2151.FdChildren.Add(Shape2158);
+Script2163 := TScriptNode.Create;
+Script2163.X3DName := 'Script27';
+FieldVal2164 := TSFTime.CreateEvent(Script2163, 'inTime', True);
+Script2163.AddCustomFieldOrEvent(FieldVal2164);
+FieldVal2165 := TSFFloat.CreateUndefined(Script2163, True, 'fraction');
+Script2163.AddCustomFieldOrEvent(FieldVal2165);
+FieldVal2166 := TSFColor.Create(Script2163, True, 'diffuseColor', Vector3(0, 0, 1));
+Script2163.AddCustomFieldOrEvent(FieldVal2166);
+FieldVal2167 := TSFBool.CreateUndefined(Script2163, True, 'checked');
+Script2163.AddCustomFieldOrEvent(FieldVal2167);
+Script2163.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script2163_inTime']);
+Transform2151.FdChildren.Add(Script2163);
+Group1691.FdChildren.Add(Transform2151);
+Transform2168 := TTransformNode.Create;
+Transform2168.Translation := Vector3(48, -20.6, 0);
+TouchSensor2169 := TTouchSensorNode.Create;
+TouchSensor2169.X3DName := 'JinUpperLipRaiser_Sensor';
+TouchSensor2169.Description := 'Jin Upper Lip Raiser';
+Transform2168.FdChildren.Add(TouchSensor2169);
+Shape2170 := TShapeNode.Create;
+Appearance2171 := TAppearanceNode.Create;
+Material2172 := TMaterialNode.Create;
 end;
 
 procedure InitRouteJinPart1334;
 begin
-Appearance2173 := TAppearanceNode.Create;
-Material2174 := TMaterialNode.Create;
-Material2174.DiffuseColor := Vector3(1, 1, 1);
-Appearance2173.Material := Material2174;
-Shape2172.Appearance := Appearance2173;
-Text2175 := TTextNode.Create;
-Text2175.SetText(['JinUpperLipRaiser']);
-FontStyle2176 := TFontStyleNode.Create;
-FontStyle2176.Size := 2.4;
-FontStyle2176.Spacing := 1.2;
-FontStyle2176.Justify := fjMiddle;
-FontStyle2176.JustifyMinor := fjMiddle;
-Text2175.FontStyle := FontStyle2176;
-Shape2172.Geometry := Text2175;
-Transform2170.FdChildren.Add(Shape2172);
-Shape2177 := TShapeNode.Create;
-Appearance2178 := TAppearanceNode.Create;
-Material2179 := TMaterialNode.Create;
-Material2179.X3DName := 'JinUpperLipRaiser_Material';
-Material2179.DiffuseColor := Vector3(0, 0, 1);
-Appearance2178.Material := Material2179;
-Shape2177.Appearance := Appearance2178;
-IndexedFaceSet2180 := TIndexedFaceSetNode.Create;
-IndexedFaceSet2180.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate2181 := TCoordinateNode.Create;
-Coordinate2181.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet2180.Coord := Coordinate2181;
-Shape2177.Geometry := IndexedFaceSet2180;
-Transform2170.FdChildren.Add(Shape2177);
-Script2182 := TScriptNode.Create;
-Script2182.X3DName := 'Script28';
-FieldVal2183 := TSFTime.CreateEvent(Script2182, 'inTime', True);
-Script2182.AddCustomFieldOrEvent(FieldVal2183);
-FieldVal2184 := TSFFloat.CreateUndefined(Script2182, True, 'fraction');
-Script2182.AddCustomFieldOrEvent(FieldVal2184);
-FieldVal2185 := TSFColor.Create(Script2182, True, 'diffuseColor', Vector3(0, 0, 1));
-Script2182.AddCustomFieldOrEvent(FieldVal2185);
-FieldVal2186 := TSFBool.CreateUndefined(Script2182, True, 'checked');
-Script2182.AddCustomFieldOrEvent(FieldVal2186);
-Script2182.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script2182_inTime']);
+Material2172.DiffuseColor := Vector3(1, 1, 1);
+Appearance2171.Material := Material2172;
+Shape2170.Appearance := Appearance2171;
+Text2173 := TTextNode.Create;
+Text2173.SetText(['JinUpperLipRaiser']);
+FontStyle2174 := TFontStyleNode.Create;
+FontStyle2174.Size := 2.4;
+FontStyle2174.Spacing := 1.2;
+FontStyle2174.Justify := fjMiddle;
+FontStyle2174.JustifyMinor := fjMiddle;
+Text2173.FontStyle := FontStyle2174;
+Shape2170.Geometry := Text2173;
+Transform2168.FdChildren.Add(Shape2170);
+Shape2175 := TShapeNode.Create;
+Appearance2176 := TAppearanceNode.Create;
+Material2177 := TMaterialNode.Create;
+Material2177.X3DName := 'JinUpperLipRaiser_Material';
+Material2177.DiffuseColor := Vector3(0, 0, 1);
+Appearance2176.Material := Material2177;
+Shape2175.Appearance := Appearance2176;
+IndexedFaceSet2178 := TIndexedFaceSetNode.Create;
+IndexedFaceSet2178.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate2179 := TCoordinateNode.Create;
+Coordinate2179.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet2178.Coord := Coordinate2179;
+Shape2175.Geometry := IndexedFaceSet2178;
+Transform2168.FdChildren.Add(Shape2175);
+Script2180 := TScriptNode.Create;
+Script2180.X3DName := 'Script28';
+FieldVal2181 := TSFTime.CreateEvent(Script2180, 'inTime', True);
+Script2180.AddCustomFieldOrEvent(FieldVal2181);
+FieldVal2182 := TSFFloat.CreateUndefined(Script2180, True, 'fraction');
+Script2180.AddCustomFieldOrEvent(FieldVal2182);
+FieldVal2183 := TSFColor.Create(Script2180, True, 'diffuseColor', Vector3(0, 0, 1));
+Script2180.AddCustomFieldOrEvent(FieldVal2183);
+FieldVal2184 := TSFBool.CreateUndefined(Script2180, True, 'checked');
+Script2180.AddCustomFieldOrEvent(FieldVal2184);
+Script2180.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script2180_inTime']);
+Transform2168.FdChildren.Add(Script2180);
+Group1691.FdChildren.Add(Transform2168);
 end;
 
 procedure InitRouteJinPart1335;
 begin
-Transform2170.FdChildren.Add(Script2182);
-Group1693.FdChildren.Add(Transform2170);
-Transform2187 := TTransformNode.Create;
-Transform2187.Translation := Vector3(48, -23.6, 0);
-TouchSensor2188 := TTouchSensorNode.Create;
-TouchSensor2188.X3DName := 'JinWink_Sensor';
-TouchSensor2188.Description := 'Jin Wink';
-Transform2187.FdChildren.Add(TouchSensor2188);
-Shape2189 := TShapeNode.Create;
-Appearance2190 := TAppearanceNode.Create;
-Material2191 := TMaterialNode.Create;
-Material2191.DiffuseColor := Vector3(1, 1, 1);
-Appearance2190.Material := Material2191;
-Shape2189.Appearance := Appearance2190;
-Text2192 := TTextNode.Create;
-Text2192.SetText(['JinWink']);
-FontStyle2193 := TFontStyleNode.Create;
-FontStyle2193.Size := 2.4;
-FontStyle2193.Spacing := 1.2;
-FontStyle2193.Justify := fjMiddle;
-FontStyle2193.JustifyMinor := fjMiddle;
-Text2192.FontStyle := FontStyle2193;
-Shape2189.Geometry := Text2192;
-Transform2187.FdChildren.Add(Shape2189);
-Shape2194 := TShapeNode.Create;
-Appearance2195 := TAppearanceNode.Create;
-Material2196 := TMaterialNode.Create;
-Material2196.X3DName := 'JinWink_Material';
-Material2196.DiffuseColor := Vector3(0, 0, 1);
-Appearance2195.Material := Material2196;
-Shape2194.Appearance := Appearance2195;
-IndexedFaceSet2197 := TIndexedFaceSetNode.Create;
-IndexedFaceSet2197.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate2198 := TCoordinateNode.Create;
-Coordinate2198.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
-IndexedFaceSet2197.Coord := Coordinate2198;
-Shape2194.Geometry := IndexedFaceSet2197;
-Transform2187.FdChildren.Add(Shape2194);
-Script2199 := TScriptNode.Create;
-Script2199.X3DName := 'Script29';
+Transform2185 := TTransformNode.Create;
+Transform2185.Translation := Vector3(48, -23.6, 0);
+TouchSensor2186 := TTouchSensorNode.Create;
+TouchSensor2186.X3DName := 'JinWink_Sensor';
+TouchSensor2186.Description := 'Jin Wink';
+Transform2185.FdChildren.Add(TouchSensor2186);
+Shape2187 := TShapeNode.Create;
+Appearance2188 := TAppearanceNode.Create;
+Material2189 := TMaterialNode.Create;
+Material2189.DiffuseColor := Vector3(1, 1, 1);
+Appearance2188.Material := Material2189;
+Shape2187.Appearance := Appearance2188;
+Text2190 := TTextNode.Create;
+Text2190.SetText(['JinWink']);
+FontStyle2191 := TFontStyleNode.Create;
+FontStyle2191.Size := 2.4;
+FontStyle2191.Spacing := 1.2;
+FontStyle2191.Justify := fjMiddle;
+FontStyle2191.JustifyMinor := fjMiddle;
+Text2190.FontStyle := FontStyle2191;
+Shape2187.Geometry := Text2190;
+Transform2185.FdChildren.Add(Shape2187);
+Shape2192 := TShapeNode.Create;
+Appearance2193 := TAppearanceNode.Create;
+Material2194 := TMaterialNode.Create;
+Material2194.X3DName := 'JinWink_Material';
+Material2194.DiffuseColor := Vector3(0, 0, 1);
+Appearance2193.Material := Material2194;
+Shape2192.Appearance := Appearance2193;
+IndexedFaceSet2195 := TIndexedFaceSetNode.Create;
+IndexedFaceSet2195.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate2196 := TCoordinateNode.Create;
+Coordinate2196.SetPoint([Vector3(20, 1.383333, -0.1), Vector3(-20, 1.383333, -0.1), Vector3(-20, -1.616667, -0.1), Vector3(20, -1.616667, -0.1)]);
+IndexedFaceSet2195.Coord := Coordinate2196;
+Shape2192.Geometry := IndexedFaceSet2195;
+Transform2185.FdChildren.Add(Shape2192);
+Script2197 := TScriptNode.Create;
+Script2197.X3DName := 'Script29';
+FieldVal2198 := TSFTime.CreateEvent(Script2197, 'inTime', True);
+Script2197.AddCustomFieldOrEvent(FieldVal2198);
 end;
 
 procedure InitRouteJinPart1336;
 begin
-FieldVal2200 := TSFTime.CreateEvent(Script2199, 'inTime', True);
-Script2199.AddCustomFieldOrEvent(FieldVal2200);
-FieldVal2201 := TSFFloat.CreateUndefined(Script2199, True, 'fraction');
-Script2199.AddCustomFieldOrEvent(FieldVal2201);
-FieldVal2202 := TSFColor.Create(Script2199, True, 'diffuseColor', Vector3(0, 0, 1));
-Script2199.AddCustomFieldOrEvent(FieldVal2202);
-FieldVal2203 := TSFBool.CreateUndefined(Script2199, True, 'checked');
-Script2199.AddCustomFieldOrEvent(FieldVal2203);
-Script2199.SetUrl(['compiled:' + LineEnding +
-  'inTime=Script2199_inTime']);
-Transform2187.FdChildren.Add(Script2199);
-Group1693.FdChildren.Add(Transform2187);
-Group6.FdChildren.Add(Group1693);
+FieldVal2199 := TSFFloat.CreateUndefined(Script2197, True, 'fraction');
+Script2197.AddCustomFieldOrEvent(FieldVal2199);
+FieldVal2200 := TSFColor.Create(Script2197, True, 'diffuseColor', Vector3(0, 0, 1));
+Script2197.AddCustomFieldOrEvent(FieldVal2200);
+FieldVal2201 := TSFBool.CreateUndefined(Script2197, True, 'checked');
+Script2197.AddCustomFieldOrEvent(FieldVal2201);
+Script2197.SetUrl(['compiled:' + LineEnding +
+  'inTime=Script2197_inTime']);
+Transform2185.FdChildren.Add(Script2197);
+Group1691.FdChildren.Add(Transform2185);
+Group6.FdChildren.Add(Group1691);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Lower_teeth_MorphInterpolator_JinBlink.set_weight }
 Group6.AddRoute(ScalarInterpolator8.AnyEvent('value_changed', True), HAnimDisplacer48.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Tongue_MorphInterpolator_JinBlink.set_weight }
@@ -80089,12 +80207,12 @@ Group6.AddRoute(ScalarInterpolator8.AnyEvent('value_changed', True), HAnimDispla
 Group6.AddRoute(ScalarInterpolator8.AnyEvent('value_changed', True), HAnimDisplacer97.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Left_eyebrow_MorphInterpolator_JinBlink.set_weight }
 Group6.AddRoute(ScalarInterpolator8.AnyEvent('value_changed', True), HAnimDisplacer363.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinBlink.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinBlink.set_weight }
+Group6.AddRoute(ScalarInterpolator8.AnyEvent('value_changed', True), HAnimDisplacer211.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1337;
 begin
-{ ROUTE AnimationAdapter_JinBlink.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinBlink.set_weight }
-Group6.AddRoute(ScalarInterpolator8.AnyEvent('value_changed', True), HAnimDisplacer211.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Left_temple_MorphInterpolator_JinBlink.set_weight }
 Group6.AddRoute(ScalarInterpolator8.AnyEvent('value_changed', True), HAnimDisplacer629.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Mid_nasal_dorsum_MorphInterpolator_JinBlink.set_weight }
@@ -80133,12 +80251,12 @@ Group6.AddRoute(ScalarInterpolator8.AnyEvent('value_changed', True), HAnimDispla
 Group6.AddRoute(ScalarInterpolator8.AnyEvent('value_changed', True), HAnimDisplacer1125.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinBlink.set_weight }
 Group6.AddRoute(ScalarInterpolator8.AnyEvent('value_changed', True), HAnimDisplacer1049.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinBlink.value_changed TO Right_lower_eyelid_MorphInterpolator_JinBlink.set_weight }
+Group6.AddRoute(ScalarInterpolator8.AnyEvent('value_changed', True), HAnimDisplacer1277.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1338;
 begin
-{ ROUTE AnimationAdapter_JinBlink.value_changed TO Right_lower_eyelid_MorphInterpolator_JinBlink.set_weight }
-Group6.AddRoute(ScalarInterpolator8.AnyEvent('value_changed', True), HAnimDisplacer1277.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinBlink.set_weight }
 Group6.AddRoute(ScalarInterpolator8.AnyEvent('value_changed', True), HAnimDisplacer1349.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBlink.value_changed TO Right_nostril_MorphInterpolator_JinBlink.set_weight }
@@ -80177,12 +80295,12 @@ Group6.AddRoute(ScalarInterpolator9.AnyEvent('value_changed', True), HAnimDispla
 Group6.AddRoute(ScalarInterpolator9.AnyEvent('value_changed', True), HAnimDisplacer174.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Chin_MorphInterpolator_JinBrowLowerer.set_weight }
 Group6.AddRoute(ScalarInterpolator9.AnyEvent('value_changed', True), HAnimDisplacer136.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinBrowLowerer.set_weight }
+Group6.AddRoute(ScalarInterpolator9.AnyEvent('value_changed', True), HAnimDisplacer478.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1339;
 begin
-{ ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinBrowLowerer.set_weight }
-Group6.AddRoute(ScalarInterpolator9.AnyEvent('value_changed', True), HAnimDisplacer478.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinBrowLowerer.set_weight }
 Group6.AddRoute(ScalarInterpolator9.AnyEvent('value_changed', True), HAnimDisplacer98.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Left_eyebrow_MorphInterpolator_JinBrowLowerer.set_weight }
@@ -80221,12 +80339,12 @@ Group6.AddRoute(ScalarInterpolator9.AnyEvent('value_changed', True), HAnimDispla
 Group6.AddRoute(ScalarInterpolator9.AnyEvent('value_changed', True), HAnimDisplacer592.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Right_ear_MorphInterpolator_JinBrowLowerer.set_weight }
 Group6.AddRoute(ScalarInterpolator9.AnyEvent('value_changed', True), HAnimDisplacer1164.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Right_cheek_MorphInterpolator_JinBrowLowerer.set_weight }
+Group6.AddRoute(ScalarInterpolator9.AnyEvent('value_changed', True), HAnimDisplacer1088.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1340;
 begin
-{ ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Right_cheek_MorphInterpolator_JinBrowLowerer.set_weight }
-Group6.AddRoute(ScalarInterpolator9.AnyEvent('value_changed', True), HAnimDisplacer1088.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Right_dorsum_MorphInterpolator_JinBrowLowerer.set_weight }
 Group6.AddRoute(ScalarInterpolator9.AnyEvent('value_changed', True), HAnimDisplacer1126.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinBrowLowerer.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinBrowLowerer.set_weight }
@@ -80265,12 +80383,12 @@ Group6.AddRoute(ScalarInterpolator10.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator10.AnyEvent('value_changed', True), HAnimDisplacer327.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Mid_forehead_MorphInterpolator_JinCheekPuffer.set_weight }
 Group6.AddRoute(ScalarInterpolator10.AnyEvent('value_changed', True), HAnimDisplacer785.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Left_forehead_MorphInterpolator_JinCheekPuffer.set_weight }
+Group6.AddRoute(ScalarInterpolator10.AnyEvent('value_changed', True), HAnimDisplacer403.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1341;
 begin
-{ ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Left_forehead_MorphInterpolator_JinCheekPuffer.set_weight }
-Group6.AddRoute(ScalarInterpolator10.AnyEvent('value_changed', True), HAnimDisplacer403.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Glabella_MorphInterpolator_JinCheekPuffer.set_weight }
 Group6.AddRoute(ScalarInterpolator10.AnyEvent('value_changed', True), HAnimDisplacer175.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Chin_MorphInterpolator_JinCheekPuffer.set_weight }
@@ -80309,12 +80427,12 @@ Group6.AddRoute(ScalarInterpolator10.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator10.AnyEvent('value_changed', True), HAnimDisplacer1203.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Left_upper_eyelid_MorphInterpolator_JinCheekPuffer.set_weight }
 Group6.AddRoute(ScalarInterpolator10.AnyEvent('value_changed', True), HAnimDisplacer707.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Left_lower_eyelid_MorphInterpolator_JinCheekPuffer.set_weight }
+Group6.AddRoute(ScalarInterpolator10.AnyEvent('value_changed', True), HAnimDisplacer441.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1342;
 begin
-{ ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Left_lower_eyelid_MorphInterpolator_JinCheekPuffer.set_weight }
-Group6.AddRoute(ScalarInterpolator10.AnyEvent('value_changed', True), HAnimDisplacer441.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Left_pupil_MorphInterpolator_JinCheekPuffer.set_weight }
 Group6.AddRoute(ScalarInterpolator10.AnyEvent('value_changed', True), HAnimDisplacer593.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekPuffer.value_changed TO Right_ear_MorphInterpolator_JinCheekPuffer.set_weight }
@@ -80353,12 +80471,12 @@ Group6.AddRoute(ScalarInterpolator11.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator11.AnyEvent('value_changed', True), HAnimDisplacer862.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Neck_MorphInterpolator_JinCheekRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator11.AnyEvent('value_changed', True), HAnimDisplacer938.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Occipital_scalp_MorphInterpolator_JinCheekRaiser.set_weight }
+Group6.AddRoute(ScalarInterpolator11.AnyEvent('value_changed', True), HAnimDisplacer976.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1343;
 begin
-{ ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Occipital_scalp_MorphInterpolator_JinCheekRaiser.set_weight }
-Group6.AddRoute(ScalarInterpolator11.AnyEvent('value_changed', True), HAnimDisplacer976.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Left_ear_MorphInterpolator_JinCheekRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator11.AnyEvent('value_changed', True), HAnimDisplacer328.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Mid_forehead_MorphInterpolator_JinCheekRaiser.set_weight }
@@ -80397,12 +80515,12 @@ Group6.AddRoute(ScalarInterpolator11.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator11.AnyEvent('value_changed', True), HAnimDisplacer670.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Philtrum_MorphInterpolator_JinCheekRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator11.AnyEvent('value_changed', True), HAnimDisplacer1014.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Right_forehead_MorphInterpolator_JinCheekRaiser.set_weight }
+Group6.AddRoute(ScalarInterpolator11.AnyEvent('value_changed', True), HAnimDisplacer1242.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1344;
 begin
-{ ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Right_forehead_MorphInterpolator_JinCheekRaiser.set_weight }
-Group6.AddRoute(ScalarInterpolator11.AnyEvent('value_changed', True), HAnimDisplacer1242.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Right_eyebrow_MorphInterpolator_JinCheekRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator11.AnyEvent('value_changed', True), HAnimDisplacer1204.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinCheekRaiser.value_changed TO Left_upper_eyelid_MorphInterpolator_JinCheekRaiser.set_weight }
@@ -80441,12 +80559,12 @@ Group6.AddRoute(ScalarInterpolator11.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDisplacer52.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Tongue_MorphInterpolator_JinChinRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDisplacer1618.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Upper_teeth_MorphInterpolator_JinChinRaiser.set_weight }
+Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDisplacer1656.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1345;
 begin
-{ ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Upper_teeth_MorphInterpolator_JinChinRaiser.set_weight }
-Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDisplacer1656.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinChinRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDisplacer863.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Neck_MorphInterpolator_JinChinRaiser.set_weight }
@@ -80485,12 +80603,12 @@ Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDisplacer519.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Left_cheek_MorphInterpolator_JinChinRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDisplacer253.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinChinRaiser.set_weight }
+Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDisplacer747.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1346;
 begin
-{ ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinChinRaiser.set_weight }
-Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDisplacer747.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinChinRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDisplacer671.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Philtrum_MorphInterpolator_JinChinRaiser.set_weight }
@@ -80529,12 +80647,12 @@ Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDisplacer1543.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinChinRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDisplacer1581.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinChinRaiser.set_weight }
+Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDisplacer1318.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1347;
 begin
-{ ROUTE AnimationAdapter_JinChinRaiser.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinChinRaiser.set_weight }
-Group6.AddRoute(ScalarInterpolator12.AnyEvent('value_changed', True), HAnimDisplacer1318.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Lower_teeth_MorphInterpolator_JinDimpler.set_weight }
 Group6.AddRoute(ScalarInterpolator13.AnyEvent('value_changed', True), HAnimDisplacer53.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Tongue_MorphInterpolator_JinDimpler.set_weight }
@@ -80573,12 +80691,12 @@ Group6.AddRoute(ScalarInterpolator13.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator13.AnyEvent('value_changed', True), HAnimDisplacer902.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Left_nostril_MorphInterpolator_JinDimpler.set_weight }
 Group6.AddRoute(ScalarInterpolator13.AnyEvent('value_changed', True), HAnimDisplacer558.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinDimpler.value_changed TO Left_dorsum_MorphInterpolator_JinDimpler.set_weight }
+Group6.AddRoute(ScalarInterpolator13.AnyEvent('value_changed', True), HAnimDisplacer292.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1348;
 begin
-{ ROUTE AnimationAdapter_JinDimpler.value_changed TO Left_dorsum_MorphInterpolator_JinDimpler.set_weight }
-Group6.AddRoute(ScalarInterpolator13.AnyEvent('value_changed', True), HAnimDisplacer292.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinDimpler.set_weight }
 Group6.AddRoute(ScalarInterpolator13.AnyEvent('value_changed', True), HAnimDisplacer520.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Left_cheek_MorphInterpolator_JinDimpler.set_weight }
@@ -80617,12 +80735,12 @@ Group6.AddRoute(ScalarInterpolator13.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator13.AnyEvent('value_changed', True), HAnimDisplacer1430.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Right_temple_MorphInterpolator_JinDimpler.set_weight }
 Group6.AddRoute(ScalarInterpolator13.AnyEvent('value_changed', True), HAnimDisplacer1468.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinDimpler.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinDimpler.set_weight }
+Group6.AddRoute(ScalarInterpolator13.AnyEvent('value_changed', True), HAnimDisplacer1506.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1349;
 begin
-{ ROUTE AnimationAdapter_JinDimpler.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinDimpler.set_weight }
-Group6.AddRoute(ScalarInterpolator13.AnyEvent('value_changed', True), HAnimDisplacer1506.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Right_upper_eyelid_MorphInterpolator_JinDimpler.set_weight }
 Group6.AddRoute(ScalarInterpolator13.AnyEvent('value_changed', True), HAnimDisplacer1544.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinDimpler.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinDimpler.set_weight }
@@ -80661,12 +80779,12 @@ Group6.AddRoute(ScalarInterpolator14.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator14.AnyEvent('value_changed', True), HAnimDisplacer217.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Left_temple_MorphInterpolator_JinEyesClosed.set_weight }
 Group6.AddRoute(ScalarInterpolator14.AnyEvent('value_changed', True), HAnimDisplacer635.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Mid_nasal_dorsum_MorphInterpolator_JinEyesClosed.set_weight }
+Group6.AddRoute(ScalarInterpolator14.AnyEvent('value_changed', True), HAnimDisplacer827.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1350;
 begin
-{ ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Mid_nasal_dorsum_MorphInterpolator_JinEyesClosed.set_weight }
-Group6.AddRoute(ScalarInterpolator14.AnyEvent('value_changed', True), HAnimDisplacer827.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Nasal_tip_MorphInterpolator_JinEyesClosed.set_weight }
 Group6.AddRoute(ScalarInterpolator14.AnyEvent('value_changed', True), HAnimDisplacer903.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Left_nostril_MorphInterpolator_JinEyesClosed.set_weight }
@@ -80705,12 +80823,12 @@ Group6.AddRoute(ScalarInterpolator14.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator14.AnyEvent('value_changed', True), HAnimDisplacer1283.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinEyesClosed.set_weight }
 Group6.AddRoute(ScalarInterpolator14.AnyEvent('value_changed', True), HAnimDisplacer1355.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Right_nostril_MorphInterpolator_JinEyesClosed.set_weight }
+Group6.AddRoute(ScalarInterpolator14.AnyEvent('value_changed', True), HAnimDisplacer1393.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1351;
 begin
-{ ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Right_nostril_MorphInterpolator_JinEyesClosed.set_weight }
-Group6.AddRoute(ScalarInterpolator14.AnyEvent('value_changed', True), HAnimDisplacer1393.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Right_pupil_MorphInterpolator_JinEyesClosed.set_weight }
 Group6.AddRoute(ScalarInterpolator14.AnyEvent('value_changed', True), HAnimDisplacer1431.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinEyesClosed.value_changed TO Right_temple_MorphInterpolator_JinEyesClosed.set_weight }
@@ -80749,12 +80867,12 @@ Group6.AddRoute(ScalarInterpolator15.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator15.AnyEvent('value_changed', True), HAnimDisplacer484.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinInnerBrowRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator15.AnyEvent('value_changed', True), HAnimDisplacer104.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Left_eyebrow_MorphInterpolator_JinInnerBrowRaiser.set_weight }
+Group6.AddRoute(ScalarInterpolator15.AnyEvent('value_changed', True), HAnimDisplacer370.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1352;
 begin
-{ ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Left_eyebrow_MorphInterpolator_JinInnerBrowRaiser.set_weight }
-Group6.AddRoute(ScalarInterpolator15.AnyEvent('value_changed', True), HAnimDisplacer370.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinInnerBrowRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator15.AnyEvent('value_changed', True), HAnimDisplacer218.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Left_temple_MorphInterpolator_JinInnerBrowRaiser.set_weight }
@@ -80793,12 +80911,12 @@ Group6.AddRoute(ScalarInterpolator15.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator15.AnyEvent('value_changed', True), HAnimDisplacer1094.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Right_dorsum_MorphInterpolator_JinInnerBrowRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator15.AnyEvent('value_changed', True), HAnimDisplacer1132.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinInnerBrowRaiser.set_weight }
+Group6.AddRoute(ScalarInterpolator15.AnyEvent('value_changed', True), HAnimDisplacer1056.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1353;
 begin
-{ ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinInnerBrowRaiser.set_weight }
-Group6.AddRoute(ScalarInterpolator15.AnyEvent('value_changed', True), HAnimDisplacer1056.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Right_lower_eyelid_MorphInterpolator_JinInnerBrowRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator15.AnyEvent('value_changed', True), HAnimDisplacer1284.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinInnerBrowRaiser.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinInnerBrowRaiser.set_weight }
@@ -80837,12 +80955,12 @@ Group6.AddRoute(ScalarInterpolator16.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator16.AnyEvent('value_changed', True), HAnimDisplacer409.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinJawDrop.value_changed TO Glabella_MorphInterpolator_JinJawDrop.set_weight }
 Group6.AddRoute(ScalarInterpolator16.AnyEvent('value_changed', True), HAnimDisplacer181.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinJawDrop.value_changed TO Chin_MorphInterpolator_JinJawDrop.set_weight }
+Group6.AddRoute(ScalarInterpolator16.AnyEvent('value_changed', True), HAnimDisplacer143.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1354;
 begin
-{ ROUTE AnimationAdapter_JinJawDrop.value_changed TO Chin_MorphInterpolator_JinJawDrop.set_weight }
-Group6.AddRoute(ScalarInterpolator16.AnyEvent('value_changed', True), HAnimDisplacer143.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinJawDrop.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinJawDrop.set_weight }
 Group6.AddRoute(ScalarInterpolator16.AnyEvent('value_changed', True), HAnimDisplacer485.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinJawDrop.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinJawDrop.set_weight }
@@ -80881,12 +80999,12 @@ Group6.AddRoute(ScalarInterpolator16.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator16.AnyEvent('value_changed', True), HAnimDisplacer447.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinJawDrop.value_changed TO Left_pupil_MorphInterpolator_JinJawDrop.set_weight }
 Group6.AddRoute(ScalarInterpolator16.AnyEvent('value_changed', True), HAnimDisplacer599.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinJawDrop.value_changed TO Right_ear_MorphInterpolator_JinJawDrop.set_weight }
+Group6.AddRoute(ScalarInterpolator16.AnyEvent('value_changed', True), HAnimDisplacer1171.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1355;
 begin
-{ ROUTE AnimationAdapter_JinJawDrop.value_changed TO Right_ear_MorphInterpolator_JinJawDrop.set_weight }
-Group6.AddRoute(ScalarInterpolator16.AnyEvent('value_changed', True), HAnimDisplacer1171.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinJawDrop.value_changed TO Right_cheek_MorphInterpolator_JinJawDrop.set_weight }
 Group6.AddRoute(ScalarInterpolator16.AnyEvent('value_changed', True), HAnimDisplacer1095.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinJawDrop.value_changed TO Right_dorsum_MorphInterpolator_JinJawDrop.set_weight }
@@ -80925,12 +81043,12 @@ Group6.AddRoute(ScalarInterpolator17.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator17.AnyEvent('value_changed', True), HAnimDisplacer982.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidDroop.value_changed TO Left_ear_MorphInterpolator_JinLidDroop.set_weight }
 Group6.AddRoute(ScalarInterpolator17.AnyEvent('value_changed', True), HAnimDisplacer334.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLidDroop.value_changed TO Mid_forehead_MorphInterpolator_JinLidDroop.set_weight }
+Group6.AddRoute(ScalarInterpolator17.AnyEvent('value_changed', True), HAnimDisplacer792.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1356;
 begin
-{ ROUTE AnimationAdapter_JinLidDroop.value_changed TO Mid_forehead_MorphInterpolator_JinLidDroop.set_weight }
-Group6.AddRoute(ScalarInterpolator17.AnyEvent('value_changed', True), HAnimDisplacer792.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidDroop.value_changed TO Left_forehead_MorphInterpolator_JinLidDroop.set_weight }
 Group6.AddRoute(ScalarInterpolator17.AnyEvent('value_changed', True), HAnimDisplacer410.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidDroop.value_changed TO Glabella_MorphInterpolator_JinLidDroop.set_weight }
@@ -80969,12 +81087,12 @@ Group6.AddRoute(ScalarInterpolator17.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator17.AnyEvent('value_changed', True), HAnimDisplacer1248.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidDroop.value_changed TO Right_eyebrow_MorphInterpolator_JinLidDroop.set_weight }
 Group6.AddRoute(ScalarInterpolator17.AnyEvent('value_changed', True), HAnimDisplacer1210.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLidDroop.value_changed TO Left_upper_eyelid_MorphInterpolator_JinLidDroop.set_weight }
+Group6.AddRoute(ScalarInterpolator17.AnyEvent('value_changed', True), HAnimDisplacer714.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1357;
 begin
-{ ROUTE AnimationAdapter_JinLidDroop.value_changed TO Left_upper_eyelid_MorphInterpolator_JinLidDroop.set_weight }
-Group6.AddRoute(ScalarInterpolator17.AnyEvent('value_changed', True), HAnimDisplacer714.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidDroop.value_changed TO Left_lower_eyelid_MorphInterpolator_JinLidDroop.set_weight }
 Group6.AddRoute(ScalarInterpolator17.AnyEvent('value_changed', True), HAnimDisplacer448.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidDroop.value_changed TO Left_pupil_MorphInterpolator_JinLidDroop.set_weight }
@@ -81013,12 +81131,12 @@ Group6.AddRoute(ScalarInterpolator18.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator18.AnyEvent('value_changed', True), HAnimDisplacer1662.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinLidTightener.set_weight }
 Group6.AddRoute(ScalarInterpolator18.AnyEvent('value_changed', True), HAnimDisplacer869.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLidTightener.value_changed TO Neck_MorphInterpolator_JinLidTightener.set_weight }
+Group6.AddRoute(ScalarInterpolator18.AnyEvent('value_changed', True), HAnimDisplacer945.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1358;
 begin
-{ ROUTE AnimationAdapter_JinLidTightener.value_changed TO Neck_MorphInterpolator_JinLidTightener.set_weight }
-Group6.AddRoute(ScalarInterpolator18.AnyEvent('value_changed', True), HAnimDisplacer945.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Occipital_scalp_MorphInterpolator_JinLidTightener.set_weight }
 Group6.AddRoute(ScalarInterpolator18.AnyEvent('value_changed', True), HAnimDisplacer983.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Left_ear_MorphInterpolator_JinLidTightener.set_weight }
@@ -81057,12 +81175,12 @@ Group6.AddRoute(ScalarInterpolator18.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator18.AnyEvent('value_changed', True), HAnimDisplacer753.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinLidTightener.set_weight }
 Group6.AddRoute(ScalarInterpolator18.AnyEvent('value_changed', True), HAnimDisplacer677.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLidTightener.value_changed TO Philtrum_MorphInterpolator_JinLidTightener.set_weight }
+Group6.AddRoute(ScalarInterpolator18.AnyEvent('value_changed', True), HAnimDisplacer1021.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1359;
 begin
-{ ROUTE AnimationAdapter_JinLidTightener.value_changed TO Philtrum_MorphInterpolator_JinLidTightener.set_weight }
-Group6.AddRoute(ScalarInterpolator18.AnyEvent('value_changed', True), HAnimDisplacer1021.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Right_forehead_MorphInterpolator_JinLidTightener.set_weight }
 Group6.AddRoute(ScalarInterpolator18.AnyEvent('value_changed', True), HAnimDisplacer1249.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLidTightener.value_changed TO Right_eyebrow_MorphInterpolator_JinLidTightener.set_weight }
@@ -81101,12 +81219,12 @@ Group6.AddRoute(ScalarInterpolator18.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator18.AnyEvent('value_changed', True), HAnimDisplacer1324.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Lower_teeth_MorphInterpolator_JinLipCornerDepressor.set_weight }
 Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDisplacer59.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Tongue_MorphInterpolator_JinLipCornerDepressor.set_weight }
+Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDisplacer1625.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1360;
 begin
-{ ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Tongue_MorphInterpolator_JinLipCornerDepressor.set_weight }
-Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDisplacer1625.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Upper_teeth_MorphInterpolator_JinLipCornerDepressor.set_weight }
 Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDisplacer1663.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.set_weight }
@@ -81145,12 +81263,12 @@ Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDisplacer298.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinLipCornerDepressor.set_weight }
 Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDisplacer526.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_cheek_MorphInterpolator_JinLipCornerDepressor.set_weight }
+Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDisplacer260.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1361;
 begin
-{ ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_cheek_MorphInterpolator_JinLipCornerDepressor.set_weight }
-Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDisplacer260.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.set_weight }
 Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDisplacer754.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinLipCornerDepressor.set_weight }
@@ -81189,12 +81307,12 @@ Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDisplacer1512.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_upper_eyelid_MorphInterpolator_JinLipCornerDepressor.set_weight }
 Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDisplacer1550.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.set_weight }
+Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDisplacer1588.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1362;
 begin
-{ ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.set_weight }
-Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDisplacer1588.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.set_weight }
 Group6.AddRoute(ScalarInterpolator19.AnyEvent('value_changed', True), HAnimDisplacer1325.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Lower_teeth_MorphInterpolator_JinLipCornerPuller.set_weight }
@@ -81233,12 +81351,12 @@ Group6.AddRoute(ScalarInterpolator20.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator20.AnyEvent('value_changed', True), HAnimDisplacer871.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinLipCornerPuller.set_weight }
 Group6.AddRoute(ScalarInterpolator20.AnyEvent('value_changed', True), HAnimDisplacer109.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Left_pupil_MorphInterpolator_JinLipCornerPuller.set_weight }
+Group6.AddRoute(ScalarInterpolator20.AnyEvent('value_changed', True), HAnimDisplacer603.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1363;
 begin
-{ ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Left_pupil_MorphInterpolator_JinLipCornerPuller.set_weight }
-Group6.AddRoute(ScalarInterpolator20.AnyEvent('value_changed', True), HAnimDisplacer603.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Left_lower_eyelid_MorphInterpolator_JinLipCornerPuller.set_weight }
 Group6.AddRoute(ScalarInterpolator20.AnyEvent('value_changed', True), HAnimDisplacer451.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Left_upper_eyelid_MorphInterpolator_JinLipCornerPuller.set_weight }
@@ -81277,12 +81395,12 @@ Group6.AddRoute(ScalarInterpolator20.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator20.AnyEvent('value_changed', True), HAnimDisplacer1099.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinLipCornerPuller.set_weight }
 Group6.AddRoute(ScalarInterpolator20.AnyEvent('value_changed', True), HAnimDisplacer527.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLipCornerPuller.set_weight }
+Group6.AddRoute(ScalarInterpolator20.AnyEvent('value_changed', True), HAnimDisplacer1361.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1364;
 begin
-{ ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLipCornerPuller.set_weight }
-Group6.AddRoute(ScalarInterpolator20.AnyEvent('value_changed', True), HAnimDisplacer1361.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Chin_MorphInterpolator_JinLipCornerPuller.set_weight }
 Group6.AddRoute(ScalarInterpolator20.AnyEvent('value_changed', True), HAnimDisplacer147.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerPuller.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinLipCornerPuller.set_weight }
@@ -81321,12 +81439,12 @@ Group6.AddRoute(ScalarInterpolator21.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator21.AnyEvent('value_changed', True), HAnimDisplacer376.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinLipFunneler.set_weight }
 Group6.AddRoute(ScalarInterpolator21.AnyEvent('value_changed', True), HAnimDisplacer224.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Left_temple_MorphInterpolator_JinLipFunneler.set_weight }
+Group6.AddRoute(ScalarInterpolator21.AnyEvent('value_changed', True), HAnimDisplacer642.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1365;
 begin
-{ ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Left_temple_MorphInterpolator_JinLipFunneler.set_weight }
-Group6.AddRoute(ScalarInterpolator21.AnyEvent('value_changed', True), HAnimDisplacer642.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Mid_nasal_dorsum_MorphInterpolator_JinLipFunneler.set_weight }
 Group6.AddRoute(ScalarInterpolator21.AnyEvent('value_changed', True), HAnimDisplacer834.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Nasal_tip_MorphInterpolator_JinLipFunneler.set_weight }
@@ -81365,12 +81483,12 @@ Group6.AddRoute(ScalarInterpolator21.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator21.AnyEvent('value_changed', True), HAnimDisplacer1062.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Right_lower_eyelid_MorphInterpolator_JinLipFunneler.set_weight }
 Group6.AddRoute(ScalarInterpolator21.AnyEvent('value_changed', True), HAnimDisplacer1290.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLipFunneler.set_weight }
+Group6.AddRoute(ScalarInterpolator21.AnyEvent('value_changed', True), HAnimDisplacer1362.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1366;
 begin
-{ ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLipFunneler.set_weight }
-Group6.AddRoute(ScalarInterpolator21.AnyEvent('value_changed', True), HAnimDisplacer1362.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Right_nostril_MorphInterpolator_JinLipFunneler.set_weight }
 Group6.AddRoute(ScalarInterpolator21.AnyEvent('value_changed', True), HAnimDisplacer1400.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipFunneler.value_changed TO Right_pupil_MorphInterpolator_JinLipFunneler.set_weight }
@@ -81409,12 +81527,12 @@ Group6.AddRoute(ScalarInterpolator22.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator22.AnyEvent('value_changed', True), HAnimDisplacer149.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPressor.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinLipPressor.set_weight }
 Group6.AddRoute(ScalarInterpolator22.AnyEvent('value_changed', True), HAnimDisplacer491.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipPressor.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinLipPressor.set_weight }
+Group6.AddRoute(ScalarInterpolator22.AnyEvent('value_changed', True), HAnimDisplacer111.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1367;
 begin
-{ ROUTE AnimationAdapter_JinLipPressor.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinLipPressor.set_weight }
-Group6.AddRoute(ScalarInterpolator22.AnyEvent('value_changed', True), HAnimDisplacer111.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPressor.value_changed TO Left_eyebrow_MorphInterpolator_JinLipPressor.set_weight }
 Group6.AddRoute(ScalarInterpolator22.AnyEvent('value_changed', True), HAnimDisplacer377.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPressor.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinLipPressor.set_weight }
@@ -81453,12 +81571,12 @@ Group6.AddRoute(ScalarInterpolator22.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator22.AnyEvent('value_changed', True), HAnimDisplacer1177.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPressor.value_changed TO Right_cheek_MorphInterpolator_JinLipPressor.set_weight }
 Group6.AddRoute(ScalarInterpolator22.AnyEvent('value_changed', True), HAnimDisplacer1101.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipPressor.value_changed TO Right_dorsum_MorphInterpolator_JinLipPressor.set_weight }
+Group6.AddRoute(ScalarInterpolator22.AnyEvent('value_changed', True), HAnimDisplacer1139.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1368;
 begin
-{ ROUTE AnimationAdapter_JinLipPressor.value_changed TO Right_dorsum_MorphInterpolator_JinLipPressor.set_weight }
-Group6.AddRoute(ScalarInterpolator22.AnyEvent('value_changed', True), HAnimDisplacer1139.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPressor.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinLipPressor.set_weight }
 Group6.AddRoute(ScalarInterpolator22.AnyEvent('value_changed', True), HAnimDisplacer1063.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPressor.value_changed TO Right_lower_eyelid_MorphInterpolator_JinLipPressor.set_weight }
@@ -81497,12 +81615,12 @@ Group6.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), HAnimDisplacer798.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_forehead_MorphInterpolator_JinLipPuckerer.set_weight }
 Group6.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), HAnimDisplacer416.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Glabella_MorphInterpolator_JinLipPuckerer.set_weight }
+Group6.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), HAnimDisplacer188.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1369;
 begin
-{ ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Glabella_MorphInterpolator_JinLipPuckerer.set_weight }
-Group6.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), HAnimDisplacer188.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Chin_MorphInterpolator_JinLipPuckerer.set_weight }
 Group6.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), HAnimDisplacer150.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinLipPuckerer.set_weight }
@@ -81541,12 +81659,12 @@ Group6.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), HAnimDisplacer720.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_lower_eyelid_MorphInterpolator_JinLipPuckerer.set_weight }
 Group6.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), HAnimDisplacer454.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_pupil_MorphInterpolator_JinLipPuckerer.set_weight }
+Group6.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), HAnimDisplacer606.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1370;
 begin
-{ ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Left_pupil_MorphInterpolator_JinLipPuckerer.set_weight }
-Group6.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), HAnimDisplacer606.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Right_ear_MorphInterpolator_JinLipPuckerer.set_weight }
 Group6.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), HAnimDisplacer1178.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipPuckerer.value_changed TO Right_cheek_MorphInterpolator_JinLipPuckerer.set_weight }
@@ -81585,12 +81703,12 @@ Group6.AddRoute(ScalarInterpolator24.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator24.AnyEvent('value_changed', True), HAnimDisplacer951.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipsPart.value_changed TO Occipital_scalp_MorphInterpolator_JinLipsPart.set_weight }
 Group6.AddRoute(ScalarInterpolator24.AnyEvent('value_changed', True), HAnimDisplacer989.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipsPart.value_changed TO Left_ear_MorphInterpolator_JinLipsPart.set_weight }
+Group6.AddRoute(ScalarInterpolator24.AnyEvent('value_changed', True), HAnimDisplacer341.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1371;
 begin
-{ ROUTE AnimationAdapter_JinLipsPart.value_changed TO Left_ear_MorphInterpolator_JinLipsPart.set_weight }
-Group6.AddRoute(ScalarInterpolator24.AnyEvent('value_changed', True), HAnimDisplacer341.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipsPart.value_changed TO Mid_forehead_MorphInterpolator_JinLipsPart.set_weight }
 Group6.AddRoute(ScalarInterpolator24.AnyEvent('value_changed', True), HAnimDisplacer799.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipsPart.value_changed TO Left_forehead_MorphInterpolator_JinLipsPart.set_weight }
@@ -81629,12 +81747,12 @@ Group6.AddRoute(ScalarInterpolator24.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator24.AnyEvent('value_changed', True), HAnimDisplacer1027.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipsPart.value_changed TO Right_forehead_MorphInterpolator_JinLipsPart.set_weight }
 Group6.AddRoute(ScalarInterpolator24.AnyEvent('value_changed', True), HAnimDisplacer1255.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipsPart.value_changed TO Right_eyebrow_MorphInterpolator_JinLipsPart.set_weight }
+Group6.AddRoute(ScalarInterpolator24.AnyEvent('value_changed', True), HAnimDisplacer1217.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1372;
 begin
-{ ROUTE AnimationAdapter_JinLipsPart.value_changed TO Right_eyebrow_MorphInterpolator_JinLipsPart.set_weight }
-Group6.AddRoute(ScalarInterpolator24.AnyEvent('value_changed', True), HAnimDisplacer1217.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipsPart.value_changed TO Left_upper_eyelid_MorphInterpolator_JinLipsPart.set_weight }
 Group6.AddRoute(ScalarInterpolator24.AnyEvent('value_changed', True), HAnimDisplacer721.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipsPart.value_changed TO Left_lower_eyelid_MorphInterpolator_JinLipsPart.set_weight }
@@ -81673,12 +81791,12 @@ Group6.AddRoute(ScalarInterpolator25.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator25.AnyEvent('value_changed', True), HAnimDisplacer1631.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Upper_teeth_MorphInterpolator_JinLipStretcher.set_weight }
 Group6.AddRoute(ScalarInterpolator25.AnyEvent('value_changed', True), HAnimDisplacer1669.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinLipStretcher.set_weight }
+Group6.AddRoute(ScalarInterpolator25.AnyEvent('value_changed', True), HAnimDisplacer876.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1373;
 begin
-{ ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinLipStretcher.set_weight }
-Group6.AddRoute(ScalarInterpolator25.AnyEvent('value_changed', True), HAnimDisplacer876.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Neck_MorphInterpolator_JinLipStretcher.set_weight }
 Group6.AddRoute(ScalarInterpolator25.AnyEvent('value_changed', True), HAnimDisplacer952.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Occipital_scalp_MorphInterpolator_JinLipStretcher.set_weight }
@@ -81717,12 +81835,12 @@ Group6.AddRoute(ScalarInterpolator25.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator25.AnyEvent('value_changed', True), HAnimDisplacer266.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinLipStretcher.set_weight }
 Group6.AddRoute(ScalarInterpolator25.AnyEvent('value_changed', True), HAnimDisplacer760.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinLipStretcher.set_weight }
+Group6.AddRoute(ScalarInterpolator25.AnyEvent('value_changed', True), HAnimDisplacer684.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1374;
 begin
-{ ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinLipStretcher.set_weight }
-Group6.AddRoute(ScalarInterpolator25.AnyEvent('value_changed', True), HAnimDisplacer684.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Philtrum_MorphInterpolator_JinLipStretcher.set_weight }
 Group6.AddRoute(ScalarInterpolator25.AnyEvent('value_changed', True), HAnimDisplacer1028.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Right_forehead_MorphInterpolator_JinLipStretcher.set_weight }
@@ -81761,12 +81879,12 @@ Group6.AddRoute(ScalarInterpolator25.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator25.AnyEvent('value_changed', True), HAnimDisplacer1593.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipStretcher.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinLipStretcher.set_weight }
 Group6.AddRoute(ScalarInterpolator25.AnyEvent('value_changed', True), HAnimDisplacer1330.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipSuck.value_changed TO Lower_teeth_MorphInterpolator_JinLipSuck.set_weight }
+Group6.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer66.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1375;
 begin
-{ ROUTE AnimationAdapter_JinLipSuck.value_changed TO Lower_teeth_MorphInterpolator_JinLipSuck.set_weight }
-Group6.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer66.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Tongue_MorphInterpolator_JinLipSuck.set_weight }
 Group6.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer1632.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Upper_teeth_MorphInterpolator_JinLipSuck.set_weight }
@@ -81805,12 +81923,12 @@ Group6.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer571.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Left_dorsum_MorphInterpolator_JinLipSuck.set_weight }
 Group6.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer305.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipSuck.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinLipSuck.set_weight }
+Group6.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer533.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1376;
 begin
-{ ROUTE AnimationAdapter_JinLipSuck.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinLipSuck.set_weight }
-Group6.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer533.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Left_cheek_MorphInterpolator_JinLipSuck.set_weight }
 Group6.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer267.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinLipSuck.set_weight }
@@ -81849,12 +81967,12 @@ Group6.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer1481.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinLipSuck.set_weight }
 Group6.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer1519.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipSuck.value_changed TO Right_upper_eyelid_MorphInterpolator_JinLipSuck.set_weight }
+Group6.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer1557.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1377;
 begin
-{ ROUTE AnimationAdapter_JinLipSuck.value_changed TO Right_upper_eyelid_MorphInterpolator_JinLipSuck.set_weight }
-Group6.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer1557.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinLipSuck.set_weight }
 Group6.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer1594.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipSuck.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinLipSuck.set_weight }
@@ -81893,12 +82011,12 @@ Group6.AddRoute(ScalarInterpolator27.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator27.AnyEvent('value_changed', True), HAnimDisplacer648.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Mid_nasal_dorsum_MorphInterpolator_JinLipTightener.set_weight }
 Group6.AddRoute(ScalarInterpolator27.AnyEvent('value_changed', True), HAnimDisplacer840.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipTightener.value_changed TO Nasal_tip_MorphInterpolator_JinLipTightener.set_weight }
+Group6.AddRoute(ScalarInterpolator27.AnyEvent('value_changed', True), HAnimDisplacer916.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1378;
 begin
-{ ROUTE AnimationAdapter_JinLipTightener.value_changed TO Nasal_tip_MorphInterpolator_JinLipTightener.set_weight }
-Group6.AddRoute(ScalarInterpolator27.AnyEvent('value_changed', True), HAnimDisplacer916.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Left_nostril_MorphInterpolator_JinLipTightener.set_weight }
 Group6.AddRoute(ScalarInterpolator27.AnyEvent('value_changed', True), HAnimDisplacer572.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Left_dorsum_MorphInterpolator_JinLipTightener.set_weight }
@@ -81937,12 +82055,12 @@ Group6.AddRoute(ScalarInterpolator27.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator27.AnyEvent('value_changed', True), HAnimDisplacer1368.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Right_nostril_MorphInterpolator_JinLipTightener.set_weight }
 Group6.AddRoute(ScalarInterpolator27.AnyEvent('value_changed', True), HAnimDisplacer1406.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLipTightener.value_changed TO Right_pupil_MorphInterpolator_JinLipTightener.set_weight }
+Group6.AddRoute(ScalarInterpolator27.AnyEvent('value_changed', True), HAnimDisplacer1444.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1379;
 begin
-{ ROUTE AnimationAdapter_JinLipTightener.value_changed TO Right_pupil_MorphInterpolator_JinLipTightener.set_weight }
-Group6.AddRoute(ScalarInterpolator27.AnyEvent('value_changed', True), HAnimDisplacer1444.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Right_temple_MorphInterpolator_JinLipTightener.set_weight }
 Group6.AddRoute(ScalarInterpolator27.AnyEvent('value_changed', True), HAnimDisplacer1482.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipTightener.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinLipTightener.set_weight }
@@ -81981,12 +82099,12 @@ Group6.AddRoute(ScalarInterpolator28.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator28.AnyEvent('value_changed', True), HAnimDisplacer117.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Left_eyebrow_MorphInterpolator_JinLowerLipDepressor.set_weight }
 Group6.AddRoute(ScalarInterpolator28.AnyEvent('value_changed', True), HAnimDisplacer383.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinLowerLipDepressor.set_weight }
+Group6.AddRoute(ScalarInterpolator28.AnyEvent('value_changed', True), HAnimDisplacer231.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1380;
 begin
-{ ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinLowerLipDepressor.set_weight }
-Group6.AddRoute(ScalarInterpolator28.AnyEvent('value_changed', True), HAnimDisplacer231.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Left_temple_MorphInterpolator_JinLowerLipDepressor.set_weight }
 Group6.AddRoute(ScalarInterpolator28.AnyEvent('value_changed', True), HAnimDisplacer649.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Mid_nasal_dorsum_MorphInterpolator_JinLowerLipDepressor.set_weight }
@@ -82025,12 +82143,12 @@ Group6.AddRoute(ScalarInterpolator28.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator28.AnyEvent('value_changed', True), HAnimDisplacer1145.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinLowerLipDepressor.set_weight }
 Group6.AddRoute(ScalarInterpolator28.AnyEvent('value_changed', True), HAnimDisplacer1069.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Right_lower_eyelid_MorphInterpolator_JinLowerLipDepressor.set_weight }
+Group6.AddRoute(ScalarInterpolator28.AnyEvent('value_changed', True), HAnimDisplacer1297.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1381;
 begin
-{ ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Right_lower_eyelid_MorphInterpolator_JinLowerLipDepressor.set_weight }
-Group6.AddRoute(ScalarInterpolator28.AnyEvent('value_changed', True), HAnimDisplacer1297.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLowerLipDepressor.set_weight }
 Group6.AddRoute(ScalarInterpolator28.AnyEvent('value_changed', True), HAnimDisplacer1369.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLowerLipDepressor.value_changed TO Right_nostril_MorphInterpolator_JinLowerLipDepressor.set_weight }
@@ -82069,12 +82187,12 @@ Group6.AddRoute(ScalarInterpolator29.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator29.AnyEvent('value_changed', True), HAnimDisplacer194.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Chin_MorphInterpolator_JinMouthStretch.set_weight }
 Group6.AddRoute(ScalarInterpolator29.AnyEvent('value_changed', True), HAnimDisplacer156.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinMouthStretch.set_weight }
+Group6.AddRoute(ScalarInterpolator29.AnyEvent('value_changed', True), HAnimDisplacer498.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1382;
 begin
-{ ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinMouthStretch.set_weight }
-Group6.AddRoute(ScalarInterpolator29.AnyEvent('value_changed', True), HAnimDisplacer498.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinMouthStretch.set_weight }
 Group6.AddRoute(ScalarInterpolator29.AnyEvent('value_changed', True), HAnimDisplacer118.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Left_eyebrow_MorphInterpolator_JinMouthStretch.set_weight }
@@ -82113,12 +82231,12 @@ Group6.AddRoute(ScalarInterpolator29.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator29.AnyEvent('value_changed', True), HAnimDisplacer612.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Right_ear_MorphInterpolator_JinMouthStretch.set_weight }
 Group6.AddRoute(ScalarInterpolator29.AnyEvent('value_changed', True), HAnimDisplacer1184.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Right_cheek_MorphInterpolator_JinMouthStretch.set_weight }
+Group6.AddRoute(ScalarInterpolator29.AnyEvent('value_changed', True), HAnimDisplacer1108.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1383;
 begin
-{ ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Right_cheek_MorphInterpolator_JinMouthStretch.set_weight }
-Group6.AddRoute(ScalarInterpolator29.AnyEvent('value_changed', True), HAnimDisplacer1108.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Right_dorsum_MorphInterpolator_JinMouthStretch.set_weight }
 Group6.AddRoute(ScalarInterpolator29.AnyEvent('value_changed', True), HAnimDisplacer1146.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinMouthStretch.set_weight }
@@ -82157,12 +82275,12 @@ Group6.AddRoute(ScalarInterpolator30.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator30.AnyEvent('value_changed', True), HAnimDisplacer347.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Mid_forehead_MorphInterpolator_JinNasolabialDeepener.set_weight }
 Group6.AddRoute(ScalarInterpolator30.AnyEvent('value_changed', True), HAnimDisplacer805.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Left_forehead_MorphInterpolator_JinNasolabialDeepener.set_weight }
+Group6.AddRoute(ScalarInterpolator30.AnyEvent('value_changed', True), HAnimDisplacer423.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1384;
 begin
-{ ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Left_forehead_MorphInterpolator_JinNasolabialDeepener.set_weight }
-Group6.AddRoute(ScalarInterpolator30.AnyEvent('value_changed', True), HAnimDisplacer423.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Glabella_MorphInterpolator_JinNasolabialDeepener.set_weight }
 Group6.AddRoute(ScalarInterpolator30.AnyEvent('value_changed', True), HAnimDisplacer195.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Chin_MorphInterpolator_JinNasolabialDeepener.set_weight }
@@ -82201,12 +82319,12 @@ Group6.AddRoute(ScalarInterpolator30.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator30.AnyEvent('value_changed', True), HAnimDisplacer1223.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Left_upper_eyelid_MorphInterpolator_JinNasolabialDeepener.set_weight }
 Group6.AddRoute(ScalarInterpolator30.AnyEvent('value_changed', True), HAnimDisplacer727.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Left_lower_eyelid_MorphInterpolator_JinNasolabialDeepener.set_weight }
+Group6.AddRoute(ScalarInterpolator30.AnyEvent('value_changed', True), HAnimDisplacer461.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1385;
 begin
-{ ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Left_lower_eyelid_MorphInterpolator_JinNasolabialDeepener.set_weight }
-Group6.AddRoute(ScalarInterpolator30.AnyEvent('value_changed', True), HAnimDisplacer461.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Left_pupil_MorphInterpolator_JinNasolabialDeepener.set_weight }
 Group6.AddRoute(ScalarInterpolator30.AnyEvent('value_changed', True), HAnimDisplacer613.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNasolabialDeepener.value_changed TO Right_ear_MorphInterpolator_JinNasolabialDeepener.set_weight }
@@ -82245,12 +82363,12 @@ Group6.AddRoute(ScalarInterpolator31.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator31.AnyEvent('value_changed', True), HAnimDisplacer882.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Neck_MorphInterpolator_JinNoseWrinkler.set_weight }
 Group6.AddRoute(ScalarInterpolator31.AnyEvent('value_changed', True), HAnimDisplacer958.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Occipital_scalp_MorphInterpolator_JinNoseWrinkler.set_weight }
+Group6.AddRoute(ScalarInterpolator31.AnyEvent('value_changed', True), HAnimDisplacer996.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1386;
 begin
-{ ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Occipital_scalp_MorphInterpolator_JinNoseWrinkler.set_weight }
-Group6.AddRoute(ScalarInterpolator31.AnyEvent('value_changed', True), HAnimDisplacer996.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Left_ear_MorphInterpolator_JinNoseWrinkler.set_weight }
 Group6.AddRoute(ScalarInterpolator31.AnyEvent('value_changed', True), HAnimDisplacer348.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Mid_forehead_MorphInterpolator_JinNoseWrinkler.set_weight }
@@ -82289,12 +82407,12 @@ Group6.AddRoute(ScalarInterpolator31.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator31.AnyEvent('value_changed', True), HAnimDisplacer690.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Philtrum_MorphInterpolator_JinNoseWrinkler.set_weight }
 Group6.AddRoute(ScalarInterpolator31.AnyEvent('value_changed', True), HAnimDisplacer1034.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Right_forehead_MorphInterpolator_JinNoseWrinkler.set_weight }
+Group6.AddRoute(ScalarInterpolator31.AnyEvent('value_changed', True), HAnimDisplacer1262.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1387;
 begin
-{ ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Right_forehead_MorphInterpolator_JinNoseWrinkler.set_weight }
-Group6.AddRoute(ScalarInterpolator31.AnyEvent('value_changed', True), HAnimDisplacer1262.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Right_eyebrow_MorphInterpolator_JinNoseWrinkler.set_weight }
 Group6.AddRoute(ScalarInterpolator31.AnyEvent('value_changed', True), HAnimDisplacer1224.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinNoseWrinkler.value_changed TO Left_upper_eyelid_MorphInterpolator_JinNoseWrinkler.set_weight }
@@ -82333,12 +82451,12 @@ Group6.AddRoute(ScalarInterpolator31.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDisplacer72.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Tongue_MorphInterpolator_JinOuterBrowRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDisplacer1638.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Upper_teeth_MorphInterpolator_JinOuterBrowRaiser.set_weight }
+Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDisplacer1676.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1388;
 begin
-{ ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Upper_teeth_MorphInterpolator_JinOuterBrowRaiser.set_weight }
-Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDisplacer1676.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinOuterBrowRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDisplacer883.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Neck_MorphInterpolator_JinOuterBrowRaiser.set_weight }
@@ -82377,12 +82495,12 @@ Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDisplacer539.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Left_cheek_MorphInterpolator_JinOuterBrowRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDisplacer273.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinOuterBrowRaiser.set_weight }
+Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDisplacer767.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1389;
 begin
-{ ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinOuterBrowRaiser.set_weight }
-Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDisplacer767.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinOuterBrowRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDisplacer691.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Philtrum_MorphInterpolator_JinOuterBrowRaiser.set_weight }
@@ -82421,12 +82539,12 @@ Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDisplacer1563.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinOuterBrowRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDisplacer1600.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinOuterBrowRaiser.set_weight }
+Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDisplacer1337.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1390;
 begin
-{ ROUTE AnimationAdapter_JinOuterBrowRaiser.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinOuterBrowRaiser.set_weight }
-Group6.AddRoute(ScalarInterpolator32.AnyEvent('value_changed', True), HAnimDisplacer1337.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Lower_teeth_MorphInterpolator_JinSlit.set_weight }
 Group6.AddRoute(ScalarInterpolator33.AnyEvent('value_changed', True), HAnimDisplacer73.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Tongue_MorphInterpolator_JinSlit.set_weight }
@@ -82465,12 +82583,12 @@ Group6.AddRoute(ScalarInterpolator33.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator33.AnyEvent('value_changed', True), HAnimDisplacer922.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Left_nostril_MorphInterpolator_JinSlit.set_weight }
 Group6.AddRoute(ScalarInterpolator33.AnyEvent('value_changed', True), HAnimDisplacer578.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinSlit.value_changed TO Left_dorsum_MorphInterpolator_JinSlit.set_weight }
+Group6.AddRoute(ScalarInterpolator33.AnyEvent('value_changed', True), HAnimDisplacer312.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1391;
 begin
-{ ROUTE AnimationAdapter_JinSlit.value_changed TO Left_dorsum_MorphInterpolator_JinSlit.set_weight }
-Group6.AddRoute(ScalarInterpolator33.AnyEvent('value_changed', True), HAnimDisplacer312.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinSlit.set_weight }
 Group6.AddRoute(ScalarInterpolator33.AnyEvent('value_changed', True), HAnimDisplacer540.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Left_cheek_MorphInterpolator_JinSlit.set_weight }
@@ -82509,12 +82627,12 @@ Group6.AddRoute(ScalarInterpolator33.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator33.AnyEvent('value_changed', True), HAnimDisplacer1450.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Right_temple_MorphInterpolator_JinSlit.set_weight }
 Group6.AddRoute(ScalarInterpolator33.AnyEvent('value_changed', True), HAnimDisplacer1488.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinSlit.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinSlit.set_weight }
+Group6.AddRoute(ScalarInterpolator33.AnyEvent('value_changed', True), HAnimDisplacer1526.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1392;
 begin
-{ ROUTE AnimationAdapter_JinSlit.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinSlit.set_weight }
-Group6.AddRoute(ScalarInterpolator33.AnyEvent('value_changed', True), HAnimDisplacer1526.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Right_upper_eyelid_MorphInterpolator_JinSlit.set_weight }
 Group6.AddRoute(ScalarInterpolator33.AnyEvent('value_changed', True), HAnimDisplacer1564.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSlit.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinSlit.set_weight }
@@ -82553,12 +82671,12 @@ Group6.AddRoute(ScalarInterpolator34.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator34.AnyEvent('value_changed', True), HAnimDisplacer237.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Left_temple_MorphInterpolator_JinSquint.set_weight }
 Group6.AddRoute(ScalarInterpolator34.AnyEvent('value_changed', True), HAnimDisplacer655.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinSquint.value_changed TO Mid_nasal_dorsum_MorphInterpolator_JinSquint.set_weight }
+Group6.AddRoute(ScalarInterpolator34.AnyEvent('value_changed', True), HAnimDisplacer847.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1393;
 begin
-{ ROUTE AnimationAdapter_JinSquint.value_changed TO Mid_nasal_dorsum_MorphInterpolator_JinSquint.set_weight }
-Group6.AddRoute(ScalarInterpolator34.AnyEvent('value_changed', True), HAnimDisplacer847.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Nasal_tip_MorphInterpolator_JinSquint.set_weight }
 Group6.AddRoute(ScalarInterpolator34.AnyEvent('value_changed', True), HAnimDisplacer923.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Left_nostril_MorphInterpolator_JinSquint.set_weight }
@@ -82597,12 +82715,12 @@ Group6.AddRoute(ScalarInterpolator34.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator34.AnyEvent('value_changed', True), HAnimDisplacer1303.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinSquint.set_weight }
 Group6.AddRoute(ScalarInterpolator34.AnyEvent('value_changed', True), HAnimDisplacer1375.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinSquint.value_changed TO Right_nostril_MorphInterpolator_JinSquint.set_weight }
+Group6.AddRoute(ScalarInterpolator34.AnyEvent('value_changed', True), HAnimDisplacer1413.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1394;
 begin
-{ ROUTE AnimationAdapter_JinSquint.value_changed TO Right_nostril_MorphInterpolator_JinSquint.set_weight }
-Group6.AddRoute(ScalarInterpolator34.AnyEvent('value_changed', True), HAnimDisplacer1413.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Right_pupil_MorphInterpolator_JinSquint.set_weight }
 Group6.AddRoute(ScalarInterpolator34.AnyEvent('value_changed', True), HAnimDisplacer1451.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinSquint.value_changed TO Right_temple_MorphInterpolator_JinSquint.set_weight }
@@ -82641,12 +82759,12 @@ Group6.AddRoute(ScalarInterpolator35.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator35.AnyEvent('value_changed', True), HAnimDisplacer504.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinUpperLidRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator35.AnyEvent('value_changed', True), HAnimDisplacer124.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Left_eyebrow_MorphInterpolator_JinUpperLidRaiser.set_weight }
+Group6.AddRoute(ScalarInterpolator35.AnyEvent('value_changed', True), HAnimDisplacer390.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1395;
 begin
-{ ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Left_eyebrow_MorphInterpolator_JinUpperLidRaiser.set_weight }
-Group6.AddRoute(ScalarInterpolator35.AnyEvent('value_changed', True), HAnimDisplacer390.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinUpperLidRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator35.AnyEvent('value_changed', True), HAnimDisplacer238.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Left_temple_MorphInterpolator_JinUpperLidRaiser.set_weight }
@@ -82685,12 +82803,12 @@ Group6.AddRoute(ScalarInterpolator35.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator35.AnyEvent('value_changed', True), HAnimDisplacer1114.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Right_dorsum_MorphInterpolator_JinUpperLidRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator35.AnyEvent('value_changed', True), HAnimDisplacer1152.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinUpperLidRaiser.set_weight }
+Group6.AddRoute(ScalarInterpolator35.AnyEvent('value_changed', True), HAnimDisplacer1076.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1396;
 begin
-{ ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinUpperLidRaiser.set_weight }
-Group6.AddRoute(ScalarInterpolator35.AnyEvent('value_changed', True), HAnimDisplacer1076.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Right_lower_eyelid_MorphInterpolator_JinUpperLidRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator35.AnyEvent('value_changed', True), HAnimDisplacer1304.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLidRaiser.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinUpperLidRaiser.set_weight }
@@ -82729,12 +82847,12 @@ Group6.AddRoute(ScalarInterpolator36.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator36.AnyEvent('value_changed', True), HAnimDisplacer429.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Glabella_MorphInterpolator_JinUpperLipRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator36.AnyEvent('value_changed', True), HAnimDisplacer201.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Chin_MorphInterpolator_JinUpperLipRaiser.set_weight }
+Group6.AddRoute(ScalarInterpolator36.AnyEvent('value_changed', True), HAnimDisplacer163.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1397;
 begin
-{ ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Chin_MorphInterpolator_JinUpperLipRaiser.set_weight }
-Group6.AddRoute(ScalarInterpolator36.AnyEvent('value_changed', True), HAnimDisplacer163.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinUpperLipRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator36.AnyEvent('value_changed', True), HAnimDisplacer505.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinUpperLipRaiser.set_weight }
@@ -82773,12 +82891,12 @@ Group6.AddRoute(ScalarInterpolator36.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator36.AnyEvent('value_changed', True), HAnimDisplacer467.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Left_pupil_MorphInterpolator_JinUpperLipRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator36.AnyEvent('value_changed', True), HAnimDisplacer619.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Right_ear_MorphInterpolator_JinUpperLipRaiser.set_weight }
+Group6.AddRoute(ScalarInterpolator36.AnyEvent('value_changed', True), HAnimDisplacer1191.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1398;
 begin
-{ ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Right_ear_MorphInterpolator_JinUpperLipRaiser.set_weight }
-Group6.AddRoute(ScalarInterpolator36.AnyEvent('value_changed', True), HAnimDisplacer1191.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Right_cheek_MorphInterpolator_JinUpperLipRaiser.set_weight }
 Group6.AddRoute(ScalarInterpolator36.AnyEvent('value_changed', True), HAnimDisplacer1115.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinUpperLipRaiser.value_changed TO Right_dorsum_MorphInterpolator_JinUpperLipRaiser.set_weight }
@@ -82817,12 +82935,12 @@ Group6.AddRoute(ScalarInterpolator37.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator37.AnyEvent('value_changed', True), HAnimDisplacer1002.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Left_ear_MorphInterpolator_JinWink.set_weight }
 Group6.AddRoute(ScalarInterpolator37.AnyEvent('value_changed', True), HAnimDisplacer354.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinWink.value_changed TO Mid_forehead_MorphInterpolator_JinWink.set_weight }
+Group6.AddRoute(ScalarInterpolator37.AnyEvent('value_changed', True), HAnimDisplacer812.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1399;
 begin
-{ ROUTE AnimationAdapter_JinWink.value_changed TO Mid_forehead_MorphInterpolator_JinWink.set_weight }
-Group6.AddRoute(ScalarInterpolator37.AnyEvent('value_changed', True), HAnimDisplacer812.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Left_forehead_MorphInterpolator_JinWink.set_weight }
 Group6.AddRoute(ScalarInterpolator37.AnyEvent('value_changed', True), HAnimDisplacer430.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Glabella_MorphInterpolator_JinWink.set_weight }
@@ -82861,12 +82979,12 @@ Group6.AddRoute(ScalarInterpolator37.AnyEvent('value_changed', True), HAnimDispl
 Group6.AddRoute(ScalarInterpolator37.AnyEvent('value_changed', True), HAnimDisplacer1268.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Right_eyebrow_MorphInterpolator_JinWink.set_weight }
 Group6.AddRoute(ScalarInterpolator37.AnyEvent('value_changed', True), HAnimDisplacer1230.FdWeight.EventIn);
+{ ROUTE AnimationAdapter_JinWink.value_changed TO Left_upper_eyelid_MorphInterpolator_JinWink.set_weight }
+Group6.AddRoute(ScalarInterpolator37.AnyEvent('value_changed', True), HAnimDisplacer734.FdWeight.EventIn);
 end;
 
 procedure InitRouteJinPart1400;
 begin
-{ ROUTE AnimationAdapter_JinWink.value_changed TO Left_upper_eyelid_MorphInterpolator_JinWink.set_weight }
-Group6.AddRoute(ScalarInterpolator37.AnyEvent('value_changed', True), HAnimDisplacer734.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Left_lower_eyelid_MorphInterpolator_JinWink.set_weight }
 Group6.AddRoute(ScalarInterpolator37.AnyEvent('value_changed', True), HAnimDisplacer468.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Left_pupil_MorphInterpolator_JinWink.set_weight }
@@ -82898,337 +83016,337 @@ Group6.AddRoute(ScalarInterpolator37.AnyEvent('value_changed', True), HAnimDispl
 { ROUTE AnimationAdapter_JinWink.value_changed TO __2_MorphInterpolator_JinWink.set_weight }
 Group6.AddRoute(ScalarInterpolator37.AnyEvent('value_changed', True), HAnimDisplacer93.FdWeight.EventIn);
 { ROUTE JinBlink_Sensor.touchTime TO Script0.inTime }
-Group6.AddRoute(TouchSensor1695.EventTouchTime, FieldVal1707);
+Group6.AddRoute(TouchSensor1693.EventTouchTime, FieldVal1705);
 { ROUTE JinBlink_Material.diffuseColor_changed TO Script0.set_diffuseColor }
-Group6.AddRoute(Material1703.AnyEvent('diffuseColor_changed', True), FieldVal1709.EventIn);
+Group6.AddRoute(Material1701.AnyEvent('diffuseColor_changed', True), FieldVal1707.EventIn);
 { ROUTE Script0.diffuseColor_changed TO JinBlink_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1709.EventOut, Material1703.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1707.EventOut, Material1701.FdDiffuseColor.EventIn);
 { ROUTE Script0.fraction_changed TO AnimationAdapter_JinBlink.set_fraction }
-Group6.AddRoute(FieldVal1708.EventOut, ScalarInterpolator8.EventSet_fraction);
+Group6.AddRoute(FieldVal1706.EventOut, ScalarInterpolator8.EventSet_fraction);
+{ ROUTE JinBlink_Sensor.touchTime TO Main_Clock.set_startTime }
+Group6.AddRoute(TouchSensor1693.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 end;
 
 procedure InitRouteJinPart1401;
 begin
-{ ROUTE JinBlink_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1695.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinBrowLowerer_Sensor.touchTime TO Script1.inTime }
-Group6.AddRoute(TouchSensor1712.EventTouchTime, FieldVal1724);
+Group6.AddRoute(TouchSensor1710.EventTouchTime, FieldVal1722);
 { ROUTE JinBrowLowerer_Material.diffuseColor_changed TO Script1.set_diffuseColor }
-Group6.AddRoute(Material1720.AnyEvent('diffuseColor_changed', True), FieldVal1726.EventIn);
+Group6.AddRoute(Material1718.AnyEvent('diffuseColor_changed', True), FieldVal1724.EventIn);
 { ROUTE Script1.diffuseColor_changed TO JinBrowLowerer_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1726.EventOut, Material1720.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1724.EventOut, Material1718.FdDiffuseColor.EventIn);
 { ROUTE Script1.fraction_changed TO AnimationAdapter_JinBrowLowerer.set_fraction }
-Group6.AddRoute(FieldVal1725.EventOut, ScalarInterpolator9.EventSet_fraction);
+Group6.AddRoute(FieldVal1723.EventOut, ScalarInterpolator9.EventSet_fraction);
 { ROUTE JinBrowLowerer_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1712.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor1710.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinCheekPuffer_Sensor.touchTime TO Script2.inTime }
-Group6.AddRoute(TouchSensor1729.EventTouchTime, FieldVal1741);
+Group6.AddRoute(TouchSensor1727.EventTouchTime, FieldVal1739);
 { ROUTE JinCheekPuffer_Material.diffuseColor_changed TO Script2.set_diffuseColor }
-Group6.AddRoute(Material1737.AnyEvent('diffuseColor_changed', True), FieldVal1743.EventIn);
+Group6.AddRoute(Material1735.AnyEvent('diffuseColor_changed', True), FieldVal1741.EventIn);
 { ROUTE Script2.diffuseColor_changed TO JinCheekPuffer_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1743.EventOut, Material1737.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1741.EventOut, Material1735.FdDiffuseColor.EventIn);
 { ROUTE Script2.fraction_changed TO AnimationAdapter_JinCheekPuffer.set_fraction }
-Group6.AddRoute(FieldVal1742.EventOut, ScalarInterpolator10.EventSet_fraction);
+Group6.AddRoute(FieldVal1740.EventOut, ScalarInterpolator10.EventSet_fraction);
 { ROUTE JinCheekPuffer_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1729.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor1727.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinCheekRaiser_Sensor.touchTime TO Script3.inTime }
-Group6.AddRoute(TouchSensor1746.EventTouchTime, FieldVal1758);
+Group6.AddRoute(TouchSensor1744.EventTouchTime, FieldVal1756);
 { ROUTE JinCheekRaiser_Material.diffuseColor_changed TO Script3.set_diffuseColor }
-Group6.AddRoute(Material1754.AnyEvent('diffuseColor_changed', True), FieldVal1760.EventIn);
+Group6.AddRoute(Material1752.AnyEvent('diffuseColor_changed', True), FieldVal1758.EventIn);
 { ROUTE Script3.diffuseColor_changed TO JinCheekRaiser_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1760.EventOut, Material1754.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1758.EventOut, Material1752.FdDiffuseColor.EventIn);
 { ROUTE Script3.fraction_changed TO AnimationAdapter_JinCheekRaiser.set_fraction }
-Group6.AddRoute(FieldVal1759.EventOut, ScalarInterpolator11.EventSet_fraction);
+Group6.AddRoute(FieldVal1757.EventOut, ScalarInterpolator11.EventSet_fraction);
 { ROUTE JinCheekRaiser_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1746.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor1744.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinChinRaiser_Sensor.touchTime TO Script4.inTime }
-Group6.AddRoute(TouchSensor1763.EventTouchTime, FieldVal1775);
+Group6.AddRoute(TouchSensor1761.EventTouchTime, FieldVal1773);
 { ROUTE JinChinRaiser_Material.diffuseColor_changed TO Script4.set_diffuseColor }
-Group6.AddRoute(Material1771.AnyEvent('diffuseColor_changed', True), FieldVal1777.EventIn);
+Group6.AddRoute(Material1769.AnyEvent('diffuseColor_changed', True), FieldVal1775.EventIn);
 { ROUTE Script4.diffuseColor_changed TO JinChinRaiser_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1777.EventOut, Material1771.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1775.EventOut, Material1769.FdDiffuseColor.EventIn);
 { ROUTE Script4.fraction_changed TO AnimationAdapter_JinChinRaiser.set_fraction }
-Group6.AddRoute(FieldVal1776.EventOut, ScalarInterpolator12.EventSet_fraction);
+Group6.AddRoute(FieldVal1774.EventOut, ScalarInterpolator12.EventSet_fraction);
+{ ROUTE JinChinRaiser_Sensor.touchTime TO Main_Clock.set_startTime }
+Group6.AddRoute(TouchSensor1761.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 end;
 
 procedure InitRouteJinPart1402;
 begin
-{ ROUTE JinChinRaiser_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1763.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinDimpler_Sensor.touchTime TO Script5.inTime }
-Group6.AddRoute(TouchSensor1780.EventTouchTime, FieldVal1792);
+Group6.AddRoute(TouchSensor1778.EventTouchTime, FieldVal1790);
 { ROUTE JinDimpler_Material.diffuseColor_changed TO Script5.set_diffuseColor }
-Group6.AddRoute(Material1788.AnyEvent('diffuseColor_changed', True), FieldVal1794.EventIn);
+Group6.AddRoute(Material1786.AnyEvent('diffuseColor_changed', True), FieldVal1792.EventIn);
 { ROUTE Script5.diffuseColor_changed TO JinDimpler_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1794.EventOut, Material1788.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1792.EventOut, Material1786.FdDiffuseColor.EventIn);
 { ROUTE Script5.fraction_changed TO AnimationAdapter_JinDimpler.set_fraction }
-Group6.AddRoute(FieldVal1793.EventOut, ScalarInterpolator13.EventSet_fraction);
+Group6.AddRoute(FieldVal1791.EventOut, ScalarInterpolator13.EventSet_fraction);
 { ROUTE JinDimpler_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1780.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor1778.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinEyesClosed_Sensor.touchTime TO Script6.inTime }
-Group6.AddRoute(TouchSensor1797.EventTouchTime, FieldVal1809);
+Group6.AddRoute(TouchSensor1795.EventTouchTime, FieldVal1807);
 { ROUTE JinEyesClosed_Material.diffuseColor_changed TO Script6.set_diffuseColor }
-Group6.AddRoute(Material1805.AnyEvent('diffuseColor_changed', True), FieldVal1811.EventIn);
+Group6.AddRoute(Material1803.AnyEvent('diffuseColor_changed', True), FieldVal1809.EventIn);
 { ROUTE Script6.diffuseColor_changed TO JinEyesClosed_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1811.EventOut, Material1805.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1809.EventOut, Material1803.FdDiffuseColor.EventIn);
 { ROUTE Script6.fraction_changed TO AnimationAdapter_JinEyesClosed.set_fraction }
-Group6.AddRoute(FieldVal1810.EventOut, ScalarInterpolator14.EventSet_fraction);
+Group6.AddRoute(FieldVal1808.EventOut, ScalarInterpolator14.EventSet_fraction);
 { ROUTE JinEyesClosed_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1797.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor1795.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinInnerBrowRaiser_Sensor.touchTime TO Script7.inTime }
-Group6.AddRoute(TouchSensor1814.EventTouchTime, FieldVal1826);
+Group6.AddRoute(TouchSensor1812.EventTouchTime, FieldVal1824);
 { ROUTE JinInnerBrowRaiser_Material.diffuseColor_changed TO Script7.set_diffuseColor }
-Group6.AddRoute(Material1822.AnyEvent('diffuseColor_changed', True), FieldVal1828.EventIn);
+Group6.AddRoute(Material1820.AnyEvent('diffuseColor_changed', True), FieldVal1826.EventIn);
 { ROUTE Script7.diffuseColor_changed TO JinInnerBrowRaiser_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1828.EventOut, Material1822.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1826.EventOut, Material1820.FdDiffuseColor.EventIn);
 { ROUTE Script7.fraction_changed TO AnimationAdapter_JinInnerBrowRaiser.set_fraction }
-Group6.AddRoute(FieldVal1827.EventOut, ScalarInterpolator15.EventSet_fraction);
+Group6.AddRoute(FieldVal1825.EventOut, ScalarInterpolator15.EventSet_fraction);
 { ROUTE JinInnerBrowRaiser_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1814.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor1812.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinJawDrop_Sensor.touchTime TO Script8.inTime }
-Group6.AddRoute(TouchSensor1831.EventTouchTime, FieldVal1843);
+Group6.AddRoute(TouchSensor1829.EventTouchTime, FieldVal1841);
 { ROUTE JinJawDrop_Material.diffuseColor_changed TO Script8.set_diffuseColor }
-Group6.AddRoute(Material1839.AnyEvent('diffuseColor_changed', True), FieldVal1845.EventIn);
+Group6.AddRoute(Material1837.AnyEvent('diffuseColor_changed', True), FieldVal1843.EventIn);
 { ROUTE Script8.diffuseColor_changed TO JinJawDrop_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1845.EventOut, Material1839.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1843.EventOut, Material1837.FdDiffuseColor.EventIn);
 { ROUTE Script8.fraction_changed TO AnimationAdapter_JinJawDrop.set_fraction }
-Group6.AddRoute(FieldVal1844.EventOut, ScalarInterpolator16.EventSet_fraction);
+Group6.AddRoute(FieldVal1842.EventOut, ScalarInterpolator16.EventSet_fraction);
+{ ROUTE JinJawDrop_Sensor.touchTime TO Main_Clock.set_startTime }
+Group6.AddRoute(TouchSensor1829.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 end;
 
 procedure InitRouteJinPart1403;
 begin
-{ ROUTE JinJawDrop_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1831.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinLidDroop_Sensor.touchTime TO Script9.inTime }
-Group6.AddRoute(TouchSensor1848.EventTouchTime, FieldVal1860);
+Group6.AddRoute(TouchSensor1846.EventTouchTime, FieldVal1858);
 { ROUTE JinLidDroop_Material.diffuseColor_changed TO Script9.set_diffuseColor }
-Group6.AddRoute(Material1856.AnyEvent('diffuseColor_changed', True), FieldVal1862.EventIn);
+Group6.AddRoute(Material1854.AnyEvent('diffuseColor_changed', True), FieldVal1860.EventIn);
 { ROUTE Script9.diffuseColor_changed TO JinLidDroop_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1862.EventOut, Material1856.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1860.EventOut, Material1854.FdDiffuseColor.EventIn);
 { ROUTE Script9.fraction_changed TO AnimationAdapter_JinLidDroop.set_fraction }
-Group6.AddRoute(FieldVal1861.EventOut, ScalarInterpolator17.EventSet_fraction);
+Group6.AddRoute(FieldVal1859.EventOut, ScalarInterpolator17.EventSet_fraction);
 { ROUTE JinLidDroop_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1848.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor1846.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinLidTightener_Sensor.touchTime TO Script10.inTime }
-Group6.AddRoute(TouchSensor1865.EventTouchTime, FieldVal1877);
+Group6.AddRoute(TouchSensor1863.EventTouchTime, FieldVal1875);
 { ROUTE JinLidTightener_Material.diffuseColor_changed TO Script10.set_diffuseColor }
-Group6.AddRoute(Material1873.AnyEvent('diffuseColor_changed', True), FieldVal1879.EventIn);
+Group6.AddRoute(Material1871.AnyEvent('diffuseColor_changed', True), FieldVal1877.EventIn);
 { ROUTE Script10.diffuseColor_changed TO JinLidTightener_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1879.EventOut, Material1873.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1877.EventOut, Material1871.FdDiffuseColor.EventIn);
 { ROUTE Script10.fraction_changed TO AnimationAdapter_JinLidTightener.set_fraction }
-Group6.AddRoute(FieldVal1878.EventOut, ScalarInterpolator18.EventSet_fraction);
+Group6.AddRoute(FieldVal1876.EventOut, ScalarInterpolator18.EventSet_fraction);
 { ROUTE JinLidTightener_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1865.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor1863.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinLipCornerDepressor_Sensor.touchTime TO Script11.inTime }
-Group6.AddRoute(TouchSensor1882.EventTouchTime, FieldVal1894);
+Group6.AddRoute(TouchSensor1880.EventTouchTime, FieldVal1892);
 { ROUTE JinLipCornerDepressor_Material.diffuseColor_changed TO Script11.set_diffuseColor }
-Group6.AddRoute(Material1890.AnyEvent('diffuseColor_changed', True), FieldVal1896.EventIn);
+Group6.AddRoute(Material1888.AnyEvent('diffuseColor_changed', True), FieldVal1894.EventIn);
 { ROUTE Script11.diffuseColor_changed TO JinLipCornerDepressor_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1896.EventOut, Material1890.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1894.EventOut, Material1888.FdDiffuseColor.EventIn);
 { ROUTE Script11.fraction_changed TO AnimationAdapter_JinLipCornerDepressor.set_fraction }
-Group6.AddRoute(FieldVal1895.EventOut, ScalarInterpolator19.EventSet_fraction);
+Group6.AddRoute(FieldVal1893.EventOut, ScalarInterpolator19.EventSet_fraction);
 { ROUTE JinLipCornerDepressor_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1882.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor1880.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinLipCornerPuller_Sensor.touchTime TO Script12.inTime }
-Group6.AddRoute(TouchSensor1899.EventTouchTime, FieldVal1911);
+Group6.AddRoute(TouchSensor1897.EventTouchTime, FieldVal1909);
 { ROUTE JinLipCornerPuller_Material.diffuseColor_changed TO Script12.set_diffuseColor }
-Group6.AddRoute(Material1907.AnyEvent('diffuseColor_changed', True), FieldVal1913.EventIn);
+Group6.AddRoute(Material1905.AnyEvent('diffuseColor_changed', True), FieldVal1911.EventIn);
 { ROUTE Script12.diffuseColor_changed TO JinLipCornerPuller_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1913.EventOut, Material1907.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1911.EventOut, Material1905.FdDiffuseColor.EventIn);
 { ROUTE Script12.fraction_changed TO AnimationAdapter_JinLipCornerPuller.set_fraction }
-Group6.AddRoute(FieldVal1912.EventOut, ScalarInterpolator20.EventSet_fraction);
+Group6.AddRoute(FieldVal1910.EventOut, ScalarInterpolator20.EventSet_fraction);
+{ ROUTE JinLipCornerPuller_Sensor.touchTime TO Main_Clock.set_startTime }
+Group6.AddRoute(TouchSensor1897.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 end;
 
 procedure InitRouteJinPart1404;
 begin
-{ ROUTE JinLipCornerPuller_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1899.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinLipFunneler_Sensor.touchTime TO Script13.inTime }
-Group6.AddRoute(TouchSensor1916.EventTouchTime, FieldVal1928);
+Group6.AddRoute(TouchSensor1914.EventTouchTime, FieldVal1926);
 { ROUTE JinLipFunneler_Material.diffuseColor_changed TO Script13.set_diffuseColor }
-Group6.AddRoute(Material1924.AnyEvent('diffuseColor_changed', True), FieldVal1930.EventIn);
+Group6.AddRoute(Material1922.AnyEvent('diffuseColor_changed', True), FieldVal1928.EventIn);
 { ROUTE Script13.diffuseColor_changed TO JinLipFunneler_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1930.EventOut, Material1924.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1928.EventOut, Material1922.FdDiffuseColor.EventIn);
 { ROUTE Script13.fraction_changed TO AnimationAdapter_JinLipFunneler.set_fraction }
-Group6.AddRoute(FieldVal1929.EventOut, ScalarInterpolator21.EventSet_fraction);
+Group6.AddRoute(FieldVal1927.EventOut, ScalarInterpolator21.EventSet_fraction);
 { ROUTE JinLipFunneler_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1916.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor1914.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinLipPressor_Sensor.touchTime TO Script14.inTime }
-Group6.AddRoute(TouchSensor1933.EventTouchTime, FieldVal1945);
+Group6.AddRoute(TouchSensor1931.EventTouchTime, FieldVal1943);
 { ROUTE JinLipPressor_Material.diffuseColor_changed TO Script14.set_diffuseColor }
-Group6.AddRoute(Material1941.AnyEvent('diffuseColor_changed', True), FieldVal1947.EventIn);
+Group6.AddRoute(Material1939.AnyEvent('diffuseColor_changed', True), FieldVal1945.EventIn);
 { ROUTE Script14.diffuseColor_changed TO JinLipPressor_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1947.EventOut, Material1941.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1945.EventOut, Material1939.FdDiffuseColor.EventIn);
 { ROUTE Script14.fraction_changed TO AnimationAdapter_JinLipPressor.set_fraction }
-Group6.AddRoute(FieldVal1946.EventOut, ScalarInterpolator22.EventSet_fraction);
+Group6.AddRoute(FieldVal1944.EventOut, ScalarInterpolator22.EventSet_fraction);
 { ROUTE JinLipPressor_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1933.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor1931.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinLipPuckerer_Sensor.touchTime TO Script15.inTime }
-Group6.AddRoute(TouchSensor1950.EventTouchTime, FieldVal1962);
+Group6.AddRoute(TouchSensor1948.EventTouchTime, FieldVal1960);
 { ROUTE JinLipPuckerer_Material.diffuseColor_changed TO Script15.set_diffuseColor }
-Group6.AddRoute(Material1958.AnyEvent('diffuseColor_changed', True), FieldVal1964.EventIn);
+Group6.AddRoute(Material1956.AnyEvent('diffuseColor_changed', True), FieldVal1962.EventIn);
 { ROUTE Script15.diffuseColor_changed TO JinLipPuckerer_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1964.EventOut, Material1958.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1962.EventOut, Material1956.FdDiffuseColor.EventIn);
 { ROUTE Script15.fraction_changed TO AnimationAdapter_JinLipPuckerer.set_fraction }
-Group6.AddRoute(FieldVal1963.EventOut, ScalarInterpolator23.EventSet_fraction);
+Group6.AddRoute(FieldVal1961.EventOut, ScalarInterpolator23.EventSet_fraction);
 { ROUTE JinLipPuckerer_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1950.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor1948.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinLipsPart_Sensor.touchTime TO Script16.inTime }
-Group6.AddRoute(TouchSensor1967.EventTouchTime, FieldVal1979);
+Group6.AddRoute(TouchSensor1965.EventTouchTime, FieldVal1977);
 { ROUTE JinLipsPart_Material.diffuseColor_changed TO Script16.set_diffuseColor }
-Group6.AddRoute(Material1975.AnyEvent('diffuseColor_changed', True), FieldVal1981.EventIn);
+Group6.AddRoute(Material1973.AnyEvent('diffuseColor_changed', True), FieldVal1979.EventIn);
 { ROUTE Script16.diffuseColor_changed TO JinLipsPart_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1981.EventOut, Material1975.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1979.EventOut, Material1973.FdDiffuseColor.EventIn);
 { ROUTE Script16.fraction_changed TO AnimationAdapter_JinLipsPart.set_fraction }
-Group6.AddRoute(FieldVal1980.EventOut, ScalarInterpolator24.EventSet_fraction);
+Group6.AddRoute(FieldVal1978.EventOut, ScalarInterpolator24.EventSet_fraction);
+{ ROUTE JinLipsPart_Sensor.touchTime TO Main_Clock.set_startTime }
+Group6.AddRoute(TouchSensor1965.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 end;
 
 procedure InitRouteJinPart1405;
 begin
-{ ROUTE JinLipsPart_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1967.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinLipStretcher_Sensor.touchTime TO Script17.inTime }
-Group6.AddRoute(TouchSensor1984.EventTouchTime, FieldVal1996);
+Group6.AddRoute(TouchSensor1982.EventTouchTime, FieldVal1994);
 { ROUTE JinLipStretcher_Material.diffuseColor_changed TO Script17.set_diffuseColor }
-Group6.AddRoute(Material1992.AnyEvent('diffuseColor_changed', True), FieldVal1998.EventIn);
+Group6.AddRoute(Material1990.AnyEvent('diffuseColor_changed', True), FieldVal1996.EventIn);
 { ROUTE Script17.diffuseColor_changed TO JinLipStretcher_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal1998.EventOut, Material1992.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal1996.EventOut, Material1990.FdDiffuseColor.EventIn);
 { ROUTE Script17.fraction_changed TO AnimationAdapter_JinLipStretcher.set_fraction }
-Group6.AddRoute(FieldVal1997.EventOut, ScalarInterpolator25.EventSet_fraction);
+Group6.AddRoute(FieldVal1995.EventOut, ScalarInterpolator25.EventSet_fraction);
 { ROUTE JinLipStretcher_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor1984.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor1982.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinLipSuck_Sensor.touchTime TO Script18.inTime }
-Group6.AddRoute(TouchSensor2001.EventTouchTime, FieldVal2013);
+Group6.AddRoute(TouchSensor1999.EventTouchTime, FieldVal2011);
 { ROUTE JinLipSuck_Material.diffuseColor_changed TO Script18.set_diffuseColor }
-Group6.AddRoute(Material2009.AnyEvent('diffuseColor_changed', True), FieldVal2015.EventIn);
+Group6.AddRoute(Material2007.AnyEvent('diffuseColor_changed', True), FieldVal2013.EventIn);
 { ROUTE Script18.diffuseColor_changed TO JinLipSuck_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal2015.EventOut, Material2009.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal2013.EventOut, Material2007.FdDiffuseColor.EventIn);
 { ROUTE Script18.fraction_changed TO AnimationAdapter_JinLipSuck.set_fraction }
-Group6.AddRoute(FieldVal2014.EventOut, ScalarInterpolator26.EventSet_fraction);
+Group6.AddRoute(FieldVal2012.EventOut, ScalarInterpolator26.EventSet_fraction);
 { ROUTE JinLipSuck_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor2001.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor1999.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinLipTightener_Sensor.touchTime TO Script19.inTime }
-Group6.AddRoute(TouchSensor2018.EventTouchTime, FieldVal2030);
+Group6.AddRoute(TouchSensor2016.EventTouchTime, FieldVal2028);
 { ROUTE JinLipTightener_Material.diffuseColor_changed TO Script19.set_diffuseColor }
-Group6.AddRoute(Material2026.AnyEvent('diffuseColor_changed', True), FieldVal2032.EventIn);
+Group6.AddRoute(Material2024.AnyEvent('diffuseColor_changed', True), FieldVal2030.EventIn);
 { ROUTE Script19.diffuseColor_changed TO JinLipTightener_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal2032.EventOut, Material2026.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal2030.EventOut, Material2024.FdDiffuseColor.EventIn);
 { ROUTE Script19.fraction_changed TO AnimationAdapter_JinLipTightener.set_fraction }
-Group6.AddRoute(FieldVal2031.EventOut, ScalarInterpolator27.EventSet_fraction);
+Group6.AddRoute(FieldVal2029.EventOut, ScalarInterpolator27.EventSet_fraction);
 { ROUTE JinLipTightener_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor2018.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor2016.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinLowerLipDepressor_Sensor.touchTime TO Script20.inTime }
-Group6.AddRoute(TouchSensor2035.EventTouchTime, FieldVal2047);
+Group6.AddRoute(TouchSensor2033.EventTouchTime, FieldVal2045);
 { ROUTE JinLowerLipDepressor_Material.diffuseColor_changed TO Script20.set_diffuseColor }
-Group6.AddRoute(Material2043.AnyEvent('diffuseColor_changed', True), FieldVal2049.EventIn);
+Group6.AddRoute(Material2041.AnyEvent('diffuseColor_changed', True), FieldVal2047.EventIn);
 { ROUTE Script20.diffuseColor_changed TO JinLowerLipDepressor_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal2049.EventOut, Material2043.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal2047.EventOut, Material2041.FdDiffuseColor.EventIn);
 { ROUTE Script20.fraction_changed TO AnimationAdapter_JinLowerLipDepressor.set_fraction }
-Group6.AddRoute(FieldVal2048.EventOut, ScalarInterpolator28.EventSet_fraction);
+Group6.AddRoute(FieldVal2046.EventOut, ScalarInterpolator28.EventSet_fraction);
+{ ROUTE JinLowerLipDepressor_Sensor.touchTime TO Main_Clock.set_startTime }
+Group6.AddRoute(TouchSensor2033.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 end;
 
 procedure InitRouteJinPart1406;
 begin
-{ ROUTE JinLowerLipDepressor_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor2035.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinMouthStretch_Sensor.touchTime TO Script21.inTime }
-Group6.AddRoute(TouchSensor2052.EventTouchTime, FieldVal2064);
+Group6.AddRoute(TouchSensor2050.EventTouchTime, FieldVal2062);
 { ROUTE JinMouthStretch_Material.diffuseColor_changed TO Script21.set_diffuseColor }
-Group6.AddRoute(Material2060.AnyEvent('diffuseColor_changed', True), FieldVal2066.EventIn);
+Group6.AddRoute(Material2058.AnyEvent('diffuseColor_changed', True), FieldVal2064.EventIn);
 { ROUTE Script21.diffuseColor_changed TO JinMouthStretch_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal2066.EventOut, Material2060.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal2064.EventOut, Material2058.FdDiffuseColor.EventIn);
 { ROUTE Script21.fraction_changed TO AnimationAdapter_JinMouthStretch.set_fraction }
-Group6.AddRoute(FieldVal2065.EventOut, ScalarInterpolator29.EventSet_fraction);
+Group6.AddRoute(FieldVal2063.EventOut, ScalarInterpolator29.EventSet_fraction);
 { ROUTE JinMouthStretch_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor2052.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor2050.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinNasolabialDeepener_Sensor.touchTime TO Script22.inTime }
-Group6.AddRoute(TouchSensor2069.EventTouchTime, FieldVal2081);
+Group6.AddRoute(TouchSensor2067.EventTouchTime, FieldVal2079);
 { ROUTE JinNasolabialDeepener_Material.diffuseColor_changed TO Script22.set_diffuseColor }
-Group6.AddRoute(Material2077.AnyEvent('diffuseColor_changed', True), FieldVal2083.EventIn);
+Group6.AddRoute(Material2075.AnyEvent('diffuseColor_changed', True), FieldVal2081.EventIn);
 { ROUTE Script22.diffuseColor_changed TO JinNasolabialDeepener_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal2083.EventOut, Material2077.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal2081.EventOut, Material2075.FdDiffuseColor.EventIn);
 { ROUTE Script22.fraction_changed TO AnimationAdapter_JinNasolabialDeepener.set_fraction }
-Group6.AddRoute(FieldVal2082.EventOut, ScalarInterpolator30.EventSet_fraction);
+Group6.AddRoute(FieldVal2080.EventOut, ScalarInterpolator30.EventSet_fraction);
 { ROUTE JinNasolabialDeepener_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor2069.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor2067.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinNoseWrinkler_Sensor.touchTime TO Script23.inTime }
-Group6.AddRoute(TouchSensor2086.EventTouchTime, FieldVal2098);
+Group6.AddRoute(TouchSensor2084.EventTouchTime, FieldVal2096);
 { ROUTE JinNoseWrinkler_Material.diffuseColor_changed TO Script23.set_diffuseColor }
-Group6.AddRoute(Material2094.AnyEvent('diffuseColor_changed', True), FieldVal2100.EventIn);
+Group6.AddRoute(Material2092.AnyEvent('diffuseColor_changed', True), FieldVal2098.EventIn);
 { ROUTE Script23.diffuseColor_changed TO JinNoseWrinkler_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal2100.EventOut, Material2094.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal2098.EventOut, Material2092.FdDiffuseColor.EventIn);
 { ROUTE Script23.fraction_changed TO AnimationAdapter_JinNoseWrinkler.set_fraction }
-Group6.AddRoute(FieldVal2099.EventOut, ScalarInterpolator31.EventSet_fraction);
+Group6.AddRoute(FieldVal2097.EventOut, ScalarInterpolator31.EventSet_fraction);
 { ROUTE JinNoseWrinkler_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor2086.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor2084.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinOuterBrowRaiser_Sensor.touchTime TO Script24.inTime }
-Group6.AddRoute(TouchSensor2103.EventTouchTime, FieldVal2115);
+Group6.AddRoute(TouchSensor2101.EventTouchTime, FieldVal2113);
 { ROUTE JinOuterBrowRaiser_Material.diffuseColor_changed TO Script24.set_diffuseColor }
-Group6.AddRoute(Material2111.AnyEvent('diffuseColor_changed', True), FieldVal2117.EventIn);
+Group6.AddRoute(Material2109.AnyEvent('diffuseColor_changed', True), FieldVal2115.EventIn);
 { ROUTE Script24.diffuseColor_changed TO JinOuterBrowRaiser_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal2117.EventOut, Material2111.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal2115.EventOut, Material2109.FdDiffuseColor.EventIn);
 { ROUTE Script24.fraction_changed TO AnimationAdapter_JinOuterBrowRaiser.set_fraction }
-Group6.AddRoute(FieldVal2116.EventOut, ScalarInterpolator32.EventSet_fraction);
+Group6.AddRoute(FieldVal2114.EventOut, ScalarInterpolator32.EventSet_fraction);
+{ ROUTE JinOuterBrowRaiser_Sensor.touchTime TO Main_Clock.set_startTime }
+Group6.AddRoute(TouchSensor2101.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 end;
 
 procedure InitRouteJinPart1407;
 begin
-{ ROUTE JinOuterBrowRaiser_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor2103.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinSlit_Sensor.touchTime TO Script25.inTime }
-Group6.AddRoute(TouchSensor2120.EventTouchTime, FieldVal2132);
+Group6.AddRoute(TouchSensor2118.EventTouchTime, FieldVal2130);
 { ROUTE JinSlit_Material.diffuseColor_changed TO Script25.set_diffuseColor }
-Group6.AddRoute(Material2128.AnyEvent('diffuseColor_changed', True), FieldVal2134.EventIn);
+Group6.AddRoute(Material2126.AnyEvent('diffuseColor_changed', True), FieldVal2132.EventIn);
 { ROUTE Script25.diffuseColor_changed TO JinSlit_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal2134.EventOut, Material2128.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal2132.EventOut, Material2126.FdDiffuseColor.EventIn);
 { ROUTE Script25.fraction_changed TO AnimationAdapter_JinSlit.set_fraction }
-Group6.AddRoute(FieldVal2133.EventOut, ScalarInterpolator33.EventSet_fraction);
+Group6.AddRoute(FieldVal2131.EventOut, ScalarInterpolator33.EventSet_fraction);
 { ROUTE JinSlit_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor2120.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor2118.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinSquint_Sensor.touchTime TO Script26.inTime }
-Group6.AddRoute(TouchSensor2137.EventTouchTime, FieldVal2149);
+Group6.AddRoute(TouchSensor2135.EventTouchTime, FieldVal2147);
 { ROUTE JinSquint_Material.diffuseColor_changed TO Script26.set_diffuseColor }
-Group6.AddRoute(Material2145.AnyEvent('diffuseColor_changed', True), FieldVal2151.EventIn);
+Group6.AddRoute(Material2143.AnyEvent('diffuseColor_changed', True), FieldVal2149.EventIn);
 { ROUTE Script26.diffuseColor_changed TO JinSquint_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal2151.EventOut, Material2145.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal2149.EventOut, Material2143.FdDiffuseColor.EventIn);
 { ROUTE Script26.fraction_changed TO AnimationAdapter_JinSquint.set_fraction }
-Group6.AddRoute(FieldVal2150.EventOut, ScalarInterpolator34.EventSet_fraction);
+Group6.AddRoute(FieldVal2148.EventOut, ScalarInterpolator34.EventSet_fraction);
 { ROUTE JinSquint_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor2137.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor2135.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinUpperLidRaiser_Sensor.touchTime TO Script27.inTime }
-Group6.AddRoute(TouchSensor2154.EventTouchTime, FieldVal2166);
+Group6.AddRoute(TouchSensor2152.EventTouchTime, FieldVal2164);
 { ROUTE JinUpperLidRaiser_Material.diffuseColor_changed TO Script27.set_diffuseColor }
-Group6.AddRoute(Material2162.AnyEvent('diffuseColor_changed', True), FieldVal2168.EventIn);
+Group6.AddRoute(Material2160.AnyEvent('diffuseColor_changed', True), FieldVal2166.EventIn);
 { ROUTE Script27.diffuseColor_changed TO JinUpperLidRaiser_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal2168.EventOut, Material2162.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal2166.EventOut, Material2160.FdDiffuseColor.EventIn);
 { ROUTE Script27.fraction_changed TO AnimationAdapter_JinUpperLidRaiser.set_fraction }
-Group6.AddRoute(FieldVal2167.EventOut, ScalarInterpolator35.EventSet_fraction);
+Group6.AddRoute(FieldVal2165.EventOut, ScalarInterpolator35.EventSet_fraction);
 { ROUTE JinUpperLidRaiser_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor2154.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor2152.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinUpperLipRaiser_Sensor.touchTime TO Script28.inTime }
-Group6.AddRoute(TouchSensor2171.EventTouchTime, FieldVal2183);
+Group6.AddRoute(TouchSensor2169.EventTouchTime, FieldVal2181);
 { ROUTE JinUpperLipRaiser_Material.diffuseColor_changed TO Script28.set_diffuseColor }
-Group6.AddRoute(Material2179.AnyEvent('diffuseColor_changed', True), FieldVal2185.EventIn);
+Group6.AddRoute(Material2177.AnyEvent('diffuseColor_changed', True), FieldVal2183.EventIn);
 { ROUTE Script28.diffuseColor_changed TO JinUpperLipRaiser_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal2185.EventOut, Material2179.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal2183.EventOut, Material2177.FdDiffuseColor.EventIn);
 { ROUTE Script28.fraction_changed TO AnimationAdapter_JinUpperLipRaiser.set_fraction }
-Group6.AddRoute(FieldVal2184.EventOut, ScalarInterpolator36.EventSet_fraction);
+Group6.AddRoute(FieldVal2182.EventOut, ScalarInterpolator36.EventSet_fraction);
+{ ROUTE JinUpperLipRaiser_Sensor.touchTime TO Main_Clock.set_startTime }
+Group6.AddRoute(TouchSensor2169.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 end;
 
 procedure InitRouteJinPart1408;
 begin
-{ ROUTE JinUpperLipRaiser_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor2171.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 { ROUTE JinWink_Sensor.touchTime TO Script29.inTime }
-Group6.AddRoute(TouchSensor2188.EventTouchTime, FieldVal2200);
+Group6.AddRoute(TouchSensor2186.EventTouchTime, FieldVal2198);
 { ROUTE JinWink_Material.diffuseColor_changed TO Script29.set_diffuseColor }
-Group6.AddRoute(Material2196.AnyEvent('diffuseColor_changed', True), FieldVal2202.EventIn);
+Group6.AddRoute(Material2194.AnyEvent('diffuseColor_changed', True), FieldVal2200.EventIn);
 { ROUTE Script29.diffuseColor_changed TO JinWink_Material.set_diffuseColor }
-Group6.AddRoute(FieldVal2202.EventOut, Material2196.FdDiffuseColor.EventIn);
+Group6.AddRoute(FieldVal2200.EventOut, Material2194.FdDiffuseColor.EventIn);
 { ROUTE Script29.fraction_changed TO AnimationAdapter_JinWink.set_fraction }
-Group6.AddRoute(FieldVal2201.EventOut, ScalarInterpolator37.EventSet_fraction);
+Group6.AddRoute(FieldVal2199.EventOut, ScalarInterpolator37.EventSet_fraction);
 { ROUTE JinWink_Sensor.touchTime TO Main_Clock.set_startTime }
-Group6.AddRoute(TouchSensor2188.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
+Group6.AddRoute(TouchSensor2186.EventTouchTime, TimeSensor7.FdStartTime.EventIn);
 X3D0.AddChildren([Group6]);
 end;
 
@@ -84790,96 +84908,96 @@ var
   Binder: TRouteJinScriptBinder;
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript1706List) do
-    FreeAndNil(CompiledScript1706List[_i]);
-  SetLength(CompiledScript1706List, 0);
-  for _i := 0 to High(CompiledScript1723List) do
-    FreeAndNil(CompiledScript1723List[_i]);
-  SetLength(CompiledScript1723List, 0);
-  for _i := 0 to High(CompiledScript1740List) do
-    FreeAndNil(CompiledScript1740List[_i]);
-  SetLength(CompiledScript1740List, 0);
-  for _i := 0 to High(CompiledScript1757List) do
-    FreeAndNil(CompiledScript1757List[_i]);
-  SetLength(CompiledScript1757List, 0);
-  for _i := 0 to High(CompiledScript1774List) do
-    FreeAndNil(CompiledScript1774List[_i]);
-  SetLength(CompiledScript1774List, 0);
-  for _i := 0 to High(CompiledScript1791List) do
-    FreeAndNil(CompiledScript1791List[_i]);
-  SetLength(CompiledScript1791List, 0);
-  for _i := 0 to High(CompiledScript1808List) do
-    FreeAndNil(CompiledScript1808List[_i]);
-  SetLength(CompiledScript1808List, 0);
-  for _i := 0 to High(CompiledScript1825List) do
-    FreeAndNil(CompiledScript1825List[_i]);
-  SetLength(CompiledScript1825List, 0);
-  for _i := 0 to High(CompiledScript1842List) do
-    FreeAndNil(CompiledScript1842List[_i]);
-  SetLength(CompiledScript1842List, 0);
-  for _i := 0 to High(CompiledScript1859List) do
-    FreeAndNil(CompiledScript1859List[_i]);
-  SetLength(CompiledScript1859List, 0);
-  for _i := 0 to High(CompiledScript1876List) do
-    FreeAndNil(CompiledScript1876List[_i]);
-  SetLength(CompiledScript1876List, 0);
-  for _i := 0 to High(CompiledScript1893List) do
-    FreeAndNil(CompiledScript1893List[_i]);
-  SetLength(CompiledScript1893List, 0);
-  for _i := 0 to High(CompiledScript1910List) do
-    FreeAndNil(CompiledScript1910List[_i]);
-  SetLength(CompiledScript1910List, 0);
-  for _i := 0 to High(CompiledScript1927List) do
-    FreeAndNil(CompiledScript1927List[_i]);
-  SetLength(CompiledScript1927List, 0);
-  for _i := 0 to High(CompiledScript1944List) do
-    FreeAndNil(CompiledScript1944List[_i]);
-  SetLength(CompiledScript1944List, 0);
-  for _i := 0 to High(CompiledScript1961List) do
-    FreeAndNil(CompiledScript1961List[_i]);
-  SetLength(CompiledScript1961List, 0);
-  for _i := 0 to High(CompiledScript1978List) do
-    FreeAndNil(CompiledScript1978List[_i]);
-  SetLength(CompiledScript1978List, 0);
-  for _i := 0 to High(CompiledScript1995List) do
-    FreeAndNil(CompiledScript1995List[_i]);
-  SetLength(CompiledScript1995List, 0);
-  for _i := 0 to High(CompiledScript2012List) do
-    FreeAndNil(CompiledScript2012List[_i]);
-  SetLength(CompiledScript2012List, 0);
-  for _i := 0 to High(CompiledScript2029List) do
-    FreeAndNil(CompiledScript2029List[_i]);
-  SetLength(CompiledScript2029List, 0);
-  for _i := 0 to High(CompiledScript2046List) do
-    FreeAndNil(CompiledScript2046List[_i]);
-  SetLength(CompiledScript2046List, 0);
-  for _i := 0 to High(CompiledScript2063List) do
-    FreeAndNil(CompiledScript2063List[_i]);
-  SetLength(CompiledScript2063List, 0);
-  for _i := 0 to High(CompiledScript2080List) do
-    FreeAndNil(CompiledScript2080List[_i]);
-  SetLength(CompiledScript2080List, 0);
-  for _i := 0 to High(CompiledScript2097List) do
-    FreeAndNil(CompiledScript2097List[_i]);
-  SetLength(CompiledScript2097List, 0);
-  for _i := 0 to High(CompiledScript2114List) do
-    FreeAndNil(CompiledScript2114List[_i]);
-  SetLength(CompiledScript2114List, 0);
-  for _i := 0 to High(CompiledScript2131List) do
-    FreeAndNil(CompiledScript2131List[_i]);
-  SetLength(CompiledScript2131List, 0);
-  for _i := 0 to High(CompiledScript2148List) do
-    FreeAndNil(CompiledScript2148List[_i]);
-  SetLength(CompiledScript2148List, 0);
-  for _i := 0 to High(CompiledScript2165List) do
-    FreeAndNil(CompiledScript2165List[_i]);
-  SetLength(CompiledScript2165List, 0);
-  for _i := 0 to High(CompiledScript2182List) do
-    FreeAndNil(CompiledScript2182List[_i]);
-  SetLength(CompiledScript2182List, 0);
-  for _i := 0 to High(CompiledScript2199List) do
-    FreeAndNil(CompiledScript2199List[_i]);
-  SetLength(CompiledScript2199List, 0);
+  for _i := 0 to High(CompiledScript1704List) do
+    FreeAndNil(CompiledScript1704List[_i]);
+  SetLength(CompiledScript1704List, 0);
+  for _i := 0 to High(CompiledScript1721List) do
+    FreeAndNil(CompiledScript1721List[_i]);
+  SetLength(CompiledScript1721List, 0);
+  for _i := 0 to High(CompiledScript1738List) do
+    FreeAndNil(CompiledScript1738List[_i]);
+  SetLength(CompiledScript1738List, 0);
+  for _i := 0 to High(CompiledScript1755List) do
+    FreeAndNil(CompiledScript1755List[_i]);
+  SetLength(CompiledScript1755List, 0);
+  for _i := 0 to High(CompiledScript1772List) do
+    FreeAndNil(CompiledScript1772List[_i]);
+  SetLength(CompiledScript1772List, 0);
+  for _i := 0 to High(CompiledScript1789List) do
+    FreeAndNil(CompiledScript1789List[_i]);
+  SetLength(CompiledScript1789List, 0);
+  for _i := 0 to High(CompiledScript1806List) do
+    FreeAndNil(CompiledScript1806List[_i]);
+  SetLength(CompiledScript1806List, 0);
+  for _i := 0 to High(CompiledScript1823List) do
+    FreeAndNil(CompiledScript1823List[_i]);
+  SetLength(CompiledScript1823List, 0);
+  for _i := 0 to High(CompiledScript1840List) do
+    FreeAndNil(CompiledScript1840List[_i]);
+  SetLength(CompiledScript1840List, 0);
+  for _i := 0 to High(CompiledScript1857List) do
+    FreeAndNil(CompiledScript1857List[_i]);
+  SetLength(CompiledScript1857List, 0);
+  for _i := 0 to High(CompiledScript1874List) do
+    FreeAndNil(CompiledScript1874List[_i]);
+  SetLength(CompiledScript1874List, 0);
+  for _i := 0 to High(CompiledScript1891List) do
+    FreeAndNil(CompiledScript1891List[_i]);
+  SetLength(CompiledScript1891List, 0);
+  for _i := 0 to High(CompiledScript1908List) do
+    FreeAndNil(CompiledScript1908List[_i]);
+  SetLength(CompiledScript1908List, 0);
+  for _i := 0 to High(CompiledScript1925List) do
+    FreeAndNil(CompiledScript1925List[_i]);
+  SetLength(CompiledScript1925List, 0);
+  for _i := 0 to High(CompiledScript1942List) do
+    FreeAndNil(CompiledScript1942List[_i]);
+  SetLength(CompiledScript1942List, 0);
+  for _i := 0 to High(CompiledScript1959List) do
+    FreeAndNil(CompiledScript1959List[_i]);
+  SetLength(CompiledScript1959List, 0);
+  for _i := 0 to High(CompiledScript1976List) do
+    FreeAndNil(CompiledScript1976List[_i]);
+  SetLength(CompiledScript1976List, 0);
+  for _i := 0 to High(CompiledScript1993List) do
+    FreeAndNil(CompiledScript1993List[_i]);
+  SetLength(CompiledScript1993List, 0);
+  for _i := 0 to High(CompiledScript2010List) do
+    FreeAndNil(CompiledScript2010List[_i]);
+  SetLength(CompiledScript2010List, 0);
+  for _i := 0 to High(CompiledScript2027List) do
+    FreeAndNil(CompiledScript2027List[_i]);
+  SetLength(CompiledScript2027List, 0);
+  for _i := 0 to High(CompiledScript2044List) do
+    FreeAndNil(CompiledScript2044List[_i]);
+  SetLength(CompiledScript2044List, 0);
+  for _i := 0 to High(CompiledScript2061List) do
+    FreeAndNil(CompiledScript2061List[_i]);
+  SetLength(CompiledScript2061List, 0);
+  for _i := 0 to High(CompiledScript2078List) do
+    FreeAndNil(CompiledScript2078List[_i]);
+  SetLength(CompiledScript2078List, 0);
+  for _i := 0 to High(CompiledScript2095List) do
+    FreeAndNil(CompiledScript2095List[_i]);
+  SetLength(CompiledScript2095List, 0);
+  for _i := 0 to High(CompiledScript2112List) do
+    FreeAndNil(CompiledScript2112List[_i]);
+  SetLength(CompiledScript2112List, 0);
+  for _i := 0 to High(CompiledScript2129List) do
+    FreeAndNil(CompiledScript2129List[_i]);
+  SetLength(CompiledScript2129List, 0);
+  for _i := 0 to High(CompiledScript2146List) do
+    FreeAndNil(CompiledScript2146List[_i]);
+  SetLength(CompiledScript2146List, 0);
+  for _i := 0 to High(CompiledScript2163List) do
+    FreeAndNil(CompiledScript2163List[_i]);
+  SetLength(CompiledScript2163List, 0);
+  for _i := 0 to High(CompiledScript2180List) do
+    FreeAndNil(CompiledScript2180List[_i]);
+  SetLength(CompiledScript2180List, 0);
+  for _i := 0 to High(CompiledScript2197List) do
+    FreeAndNil(CompiledScript2197List[_i]);
+  SetLength(CompiledScript2197List, 0);
   InitRouteJinGroup0;
   InitRouteJinGroup1;
   InitRouteJinGroup2;
@@ -84933,125 +85051,125 @@ var
 begin
   Randomize;
   if Scene <> nil then Scene.ListenPressRelease := True;
-  for _i := 0 to High(CompiledScript1706List) do
+  for _i := 0 to High(CompiledScript1704List) do
   begin
-    CompiledScript1706List[_i].RegisterHandlers(Scene);
+    CompiledScript1704List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1723List) do
+  for _i := 0 to High(CompiledScript1721List) do
   begin
-    CompiledScript1723List[_i].RegisterHandlers(Scene);
+    CompiledScript1721List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1740List) do
+  for _i := 0 to High(CompiledScript1738List) do
   begin
-    CompiledScript1740List[_i].RegisterHandlers(Scene);
+    CompiledScript1738List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1757List) do
+  for _i := 0 to High(CompiledScript1755List) do
   begin
-    CompiledScript1757List[_i].RegisterHandlers(Scene);
+    CompiledScript1755List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1774List) do
+  for _i := 0 to High(CompiledScript1772List) do
   begin
-    CompiledScript1774List[_i].RegisterHandlers(Scene);
+    CompiledScript1772List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1791List) do
+  for _i := 0 to High(CompiledScript1789List) do
   begin
-    CompiledScript1791List[_i].RegisterHandlers(Scene);
+    CompiledScript1789List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1808List) do
+  for _i := 0 to High(CompiledScript1806List) do
   begin
-    CompiledScript1808List[_i].RegisterHandlers(Scene);
+    CompiledScript1806List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1825List) do
+  for _i := 0 to High(CompiledScript1823List) do
   begin
-    CompiledScript1825List[_i].RegisterHandlers(Scene);
+    CompiledScript1823List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1842List) do
+  for _i := 0 to High(CompiledScript1840List) do
   begin
-    CompiledScript1842List[_i].RegisterHandlers(Scene);
+    CompiledScript1840List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1859List) do
+  for _i := 0 to High(CompiledScript1857List) do
   begin
-    CompiledScript1859List[_i].RegisterHandlers(Scene);
+    CompiledScript1857List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1876List) do
+  for _i := 0 to High(CompiledScript1874List) do
   begin
-    CompiledScript1876List[_i].RegisterHandlers(Scene);
+    CompiledScript1874List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1893List) do
+  for _i := 0 to High(CompiledScript1891List) do
   begin
-    CompiledScript1893List[_i].RegisterHandlers(Scene);
+    CompiledScript1891List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1910List) do
+  for _i := 0 to High(CompiledScript1908List) do
   begin
-    CompiledScript1910List[_i].RegisterHandlers(Scene);
+    CompiledScript1908List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1927List) do
+  for _i := 0 to High(CompiledScript1925List) do
   begin
-    CompiledScript1927List[_i].RegisterHandlers(Scene);
+    CompiledScript1925List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1944List) do
+  for _i := 0 to High(CompiledScript1942List) do
   begin
-    CompiledScript1944List[_i].RegisterHandlers(Scene);
+    CompiledScript1942List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1961List) do
+  for _i := 0 to High(CompiledScript1959List) do
   begin
-    CompiledScript1961List[_i].RegisterHandlers(Scene);
+    CompiledScript1959List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1978List) do
+  for _i := 0 to High(CompiledScript1976List) do
   begin
-    CompiledScript1978List[_i].RegisterHandlers(Scene);
+    CompiledScript1976List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript1995List) do
+  for _i := 0 to High(CompiledScript1993List) do
   begin
-    CompiledScript1995List[_i].RegisterHandlers(Scene);
+    CompiledScript1993List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript2012List) do
+  for _i := 0 to High(CompiledScript2010List) do
   begin
-    CompiledScript2012List[_i].RegisterHandlers(Scene);
+    CompiledScript2010List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript2029List) do
+  for _i := 0 to High(CompiledScript2027List) do
   begin
-    CompiledScript2029List[_i].RegisterHandlers(Scene);
+    CompiledScript2027List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript2046List) do
+  for _i := 0 to High(CompiledScript2044List) do
   begin
-    CompiledScript2046List[_i].RegisterHandlers(Scene);
+    CompiledScript2044List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript2063List) do
+  for _i := 0 to High(CompiledScript2061List) do
   begin
-    CompiledScript2063List[_i].RegisterHandlers(Scene);
+    CompiledScript2061List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript2080List) do
+  for _i := 0 to High(CompiledScript2078List) do
   begin
-    CompiledScript2080List[_i].RegisterHandlers(Scene);
+    CompiledScript2078List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript2097List) do
+  for _i := 0 to High(CompiledScript2095List) do
   begin
-    CompiledScript2097List[_i].RegisterHandlers(Scene);
+    CompiledScript2095List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript2114List) do
+  for _i := 0 to High(CompiledScript2112List) do
   begin
-    CompiledScript2114List[_i].RegisterHandlers(Scene);
+    CompiledScript2112List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript2131List) do
+  for _i := 0 to High(CompiledScript2129List) do
   begin
-    CompiledScript2131List[_i].RegisterHandlers(Scene);
+    CompiledScript2129List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript2148List) do
+  for _i := 0 to High(CompiledScript2146List) do
   begin
-    CompiledScript2148List[_i].RegisterHandlers(Scene);
+    CompiledScript2146List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript2165List) do
+  for _i := 0 to High(CompiledScript2163List) do
   begin
-    CompiledScript2165List[_i].RegisterHandlers(Scene);
+    CompiledScript2163List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript2182List) do
+  for _i := 0 to High(CompiledScript2180List) do
   begin
-    CompiledScript2182List[_i].RegisterHandlers(Scene);
+    CompiledScript2180List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript2199List) do
+  for _i := 0 to High(CompiledScript2197List) do
   begin
-    CompiledScript2199List[_i].RegisterHandlers(Scene);
+    CompiledScript2197List[_i].RegisterHandlers(Scene);
   end;
 end;
 
@@ -85059,252 +85177,252 @@ procedure DetachRouteJinScripts;
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript1706List) do
+  for _i := 0 to High(CompiledScript1704List) do
   begin
-    CompiledScript1706List[_i].Detach;
-    FreeAndNil(CompiledScript1706List[_i]);
+    CompiledScript1704List[_i].Detach;
+    FreeAndNil(CompiledScript1704List[_i]);
   end;
-  SetLength(CompiledScript1706List, 0);
-  for _i := 0 to High(CompiledScript1723List) do
+  SetLength(CompiledScript1704List, 0);
+  for _i := 0 to High(CompiledScript1721List) do
   begin
-    CompiledScript1723List[_i].Detach;
-    FreeAndNil(CompiledScript1723List[_i]);
+    CompiledScript1721List[_i].Detach;
+    FreeAndNil(CompiledScript1721List[_i]);
   end;
-  SetLength(CompiledScript1723List, 0);
-  for _i := 0 to High(CompiledScript1740List) do
+  SetLength(CompiledScript1721List, 0);
+  for _i := 0 to High(CompiledScript1738List) do
   begin
-    CompiledScript1740List[_i].Detach;
-    FreeAndNil(CompiledScript1740List[_i]);
+    CompiledScript1738List[_i].Detach;
+    FreeAndNil(CompiledScript1738List[_i]);
   end;
-  SetLength(CompiledScript1740List, 0);
-  for _i := 0 to High(CompiledScript1757List) do
+  SetLength(CompiledScript1738List, 0);
+  for _i := 0 to High(CompiledScript1755List) do
   begin
-    CompiledScript1757List[_i].Detach;
-    FreeAndNil(CompiledScript1757List[_i]);
+    CompiledScript1755List[_i].Detach;
+    FreeAndNil(CompiledScript1755List[_i]);
   end;
-  SetLength(CompiledScript1757List, 0);
-  for _i := 0 to High(CompiledScript1774List) do
+  SetLength(CompiledScript1755List, 0);
+  for _i := 0 to High(CompiledScript1772List) do
   begin
-    CompiledScript1774List[_i].Detach;
-    FreeAndNil(CompiledScript1774List[_i]);
+    CompiledScript1772List[_i].Detach;
+    FreeAndNil(CompiledScript1772List[_i]);
   end;
-  SetLength(CompiledScript1774List, 0);
-  for _i := 0 to High(CompiledScript1791List) do
+  SetLength(CompiledScript1772List, 0);
+  for _i := 0 to High(CompiledScript1789List) do
   begin
-    CompiledScript1791List[_i].Detach;
-    FreeAndNil(CompiledScript1791List[_i]);
+    CompiledScript1789List[_i].Detach;
+    FreeAndNil(CompiledScript1789List[_i]);
   end;
-  SetLength(CompiledScript1791List, 0);
-  for _i := 0 to High(CompiledScript1808List) do
+  SetLength(CompiledScript1789List, 0);
+  for _i := 0 to High(CompiledScript1806List) do
   begin
-    CompiledScript1808List[_i].Detach;
-    FreeAndNil(CompiledScript1808List[_i]);
+    CompiledScript1806List[_i].Detach;
+    FreeAndNil(CompiledScript1806List[_i]);
   end;
-  SetLength(CompiledScript1808List, 0);
-  for _i := 0 to High(CompiledScript1825List) do
+  SetLength(CompiledScript1806List, 0);
+  for _i := 0 to High(CompiledScript1823List) do
   begin
-    CompiledScript1825List[_i].Detach;
-    FreeAndNil(CompiledScript1825List[_i]);
+    CompiledScript1823List[_i].Detach;
+    FreeAndNil(CompiledScript1823List[_i]);
   end;
-  SetLength(CompiledScript1825List, 0);
-  for _i := 0 to High(CompiledScript1842List) do
+  SetLength(CompiledScript1823List, 0);
+  for _i := 0 to High(CompiledScript1840List) do
   begin
-    CompiledScript1842List[_i].Detach;
-    FreeAndNil(CompiledScript1842List[_i]);
+    CompiledScript1840List[_i].Detach;
+    FreeAndNil(CompiledScript1840List[_i]);
   end;
-  SetLength(CompiledScript1842List, 0);
-  for _i := 0 to High(CompiledScript1859List) do
+  SetLength(CompiledScript1840List, 0);
+  for _i := 0 to High(CompiledScript1857List) do
   begin
-    CompiledScript1859List[_i].Detach;
-    FreeAndNil(CompiledScript1859List[_i]);
+    CompiledScript1857List[_i].Detach;
+    FreeAndNil(CompiledScript1857List[_i]);
   end;
-  SetLength(CompiledScript1859List, 0);
-  for _i := 0 to High(CompiledScript1876List) do
+  SetLength(CompiledScript1857List, 0);
+  for _i := 0 to High(CompiledScript1874List) do
   begin
-    CompiledScript1876List[_i].Detach;
-    FreeAndNil(CompiledScript1876List[_i]);
+    CompiledScript1874List[_i].Detach;
+    FreeAndNil(CompiledScript1874List[_i]);
   end;
-  SetLength(CompiledScript1876List, 0);
-  for _i := 0 to High(CompiledScript1893List) do
+  SetLength(CompiledScript1874List, 0);
+  for _i := 0 to High(CompiledScript1891List) do
   begin
-    CompiledScript1893List[_i].Detach;
-    FreeAndNil(CompiledScript1893List[_i]);
+    CompiledScript1891List[_i].Detach;
+    FreeAndNil(CompiledScript1891List[_i]);
   end;
-  SetLength(CompiledScript1893List, 0);
-  for _i := 0 to High(CompiledScript1910List) do
+  SetLength(CompiledScript1891List, 0);
+  for _i := 0 to High(CompiledScript1908List) do
   begin
-    CompiledScript1910List[_i].Detach;
-    FreeAndNil(CompiledScript1910List[_i]);
+    CompiledScript1908List[_i].Detach;
+    FreeAndNil(CompiledScript1908List[_i]);
   end;
-  SetLength(CompiledScript1910List, 0);
-  for _i := 0 to High(CompiledScript1927List) do
+  SetLength(CompiledScript1908List, 0);
+  for _i := 0 to High(CompiledScript1925List) do
   begin
-    CompiledScript1927List[_i].Detach;
-    FreeAndNil(CompiledScript1927List[_i]);
+    CompiledScript1925List[_i].Detach;
+    FreeAndNil(CompiledScript1925List[_i]);
   end;
-  SetLength(CompiledScript1927List, 0);
-  for _i := 0 to High(CompiledScript1944List) do
+  SetLength(CompiledScript1925List, 0);
+  for _i := 0 to High(CompiledScript1942List) do
   begin
-    CompiledScript1944List[_i].Detach;
-    FreeAndNil(CompiledScript1944List[_i]);
+    CompiledScript1942List[_i].Detach;
+    FreeAndNil(CompiledScript1942List[_i]);
   end;
-  SetLength(CompiledScript1944List, 0);
-  for _i := 0 to High(CompiledScript1961List) do
+  SetLength(CompiledScript1942List, 0);
+  for _i := 0 to High(CompiledScript1959List) do
   begin
-    CompiledScript1961List[_i].Detach;
-    FreeAndNil(CompiledScript1961List[_i]);
+    CompiledScript1959List[_i].Detach;
+    FreeAndNil(CompiledScript1959List[_i]);
   end;
-  SetLength(CompiledScript1961List, 0);
-  for _i := 0 to High(CompiledScript1978List) do
+  SetLength(CompiledScript1959List, 0);
+  for _i := 0 to High(CompiledScript1976List) do
   begin
-    CompiledScript1978List[_i].Detach;
-    FreeAndNil(CompiledScript1978List[_i]);
+    CompiledScript1976List[_i].Detach;
+    FreeAndNil(CompiledScript1976List[_i]);
   end;
-  SetLength(CompiledScript1978List, 0);
-  for _i := 0 to High(CompiledScript1995List) do
+  SetLength(CompiledScript1976List, 0);
+  for _i := 0 to High(CompiledScript1993List) do
   begin
-    CompiledScript1995List[_i].Detach;
-    FreeAndNil(CompiledScript1995List[_i]);
+    CompiledScript1993List[_i].Detach;
+    FreeAndNil(CompiledScript1993List[_i]);
   end;
-  SetLength(CompiledScript1995List, 0);
-  for _i := 0 to High(CompiledScript2012List) do
+  SetLength(CompiledScript1993List, 0);
+  for _i := 0 to High(CompiledScript2010List) do
   begin
-    CompiledScript2012List[_i].Detach;
-    FreeAndNil(CompiledScript2012List[_i]);
+    CompiledScript2010List[_i].Detach;
+    FreeAndNil(CompiledScript2010List[_i]);
   end;
-  SetLength(CompiledScript2012List, 0);
-  for _i := 0 to High(CompiledScript2029List) do
+  SetLength(CompiledScript2010List, 0);
+  for _i := 0 to High(CompiledScript2027List) do
   begin
-    CompiledScript2029List[_i].Detach;
-    FreeAndNil(CompiledScript2029List[_i]);
+    CompiledScript2027List[_i].Detach;
+    FreeAndNil(CompiledScript2027List[_i]);
   end;
-  SetLength(CompiledScript2029List, 0);
-  for _i := 0 to High(CompiledScript2046List) do
+  SetLength(CompiledScript2027List, 0);
+  for _i := 0 to High(CompiledScript2044List) do
   begin
-    CompiledScript2046List[_i].Detach;
-    FreeAndNil(CompiledScript2046List[_i]);
+    CompiledScript2044List[_i].Detach;
+    FreeAndNil(CompiledScript2044List[_i]);
   end;
-  SetLength(CompiledScript2046List, 0);
-  for _i := 0 to High(CompiledScript2063List) do
+  SetLength(CompiledScript2044List, 0);
+  for _i := 0 to High(CompiledScript2061List) do
   begin
-    CompiledScript2063List[_i].Detach;
-    FreeAndNil(CompiledScript2063List[_i]);
+    CompiledScript2061List[_i].Detach;
+    FreeAndNil(CompiledScript2061List[_i]);
   end;
-  SetLength(CompiledScript2063List, 0);
-  for _i := 0 to High(CompiledScript2080List) do
+  SetLength(CompiledScript2061List, 0);
+  for _i := 0 to High(CompiledScript2078List) do
   begin
-    CompiledScript2080List[_i].Detach;
-    FreeAndNil(CompiledScript2080List[_i]);
+    CompiledScript2078List[_i].Detach;
+    FreeAndNil(CompiledScript2078List[_i]);
   end;
-  SetLength(CompiledScript2080List, 0);
-  for _i := 0 to High(CompiledScript2097List) do
+  SetLength(CompiledScript2078List, 0);
+  for _i := 0 to High(CompiledScript2095List) do
   begin
-    CompiledScript2097List[_i].Detach;
-    FreeAndNil(CompiledScript2097List[_i]);
+    CompiledScript2095List[_i].Detach;
+    FreeAndNil(CompiledScript2095List[_i]);
   end;
-  SetLength(CompiledScript2097List, 0);
-  for _i := 0 to High(CompiledScript2114List) do
+  SetLength(CompiledScript2095List, 0);
+  for _i := 0 to High(CompiledScript2112List) do
   begin
-    CompiledScript2114List[_i].Detach;
-    FreeAndNil(CompiledScript2114List[_i]);
+    CompiledScript2112List[_i].Detach;
+    FreeAndNil(CompiledScript2112List[_i]);
   end;
-  SetLength(CompiledScript2114List, 0);
-  for _i := 0 to High(CompiledScript2131List) do
+  SetLength(CompiledScript2112List, 0);
+  for _i := 0 to High(CompiledScript2129List) do
   begin
-    CompiledScript2131List[_i].Detach;
-    FreeAndNil(CompiledScript2131List[_i]);
+    CompiledScript2129List[_i].Detach;
+    FreeAndNil(CompiledScript2129List[_i]);
   end;
-  SetLength(CompiledScript2131List, 0);
-  for _i := 0 to High(CompiledScript2148List) do
+  SetLength(CompiledScript2129List, 0);
+  for _i := 0 to High(CompiledScript2146List) do
   begin
-    CompiledScript2148List[_i].Detach;
-    FreeAndNil(CompiledScript2148List[_i]);
+    CompiledScript2146List[_i].Detach;
+    FreeAndNil(CompiledScript2146List[_i]);
   end;
-  SetLength(CompiledScript2148List, 0);
-  for _i := 0 to High(CompiledScript2165List) do
+  SetLength(CompiledScript2146List, 0);
+  for _i := 0 to High(CompiledScript2163List) do
   begin
-    CompiledScript2165List[_i].Detach;
-    FreeAndNil(CompiledScript2165List[_i]);
+    CompiledScript2163List[_i].Detach;
+    FreeAndNil(CompiledScript2163List[_i]);
   end;
-  SetLength(CompiledScript2165List, 0);
-  for _i := 0 to High(CompiledScript2182List) do
+  SetLength(CompiledScript2163List, 0);
+  for _i := 0 to High(CompiledScript2180List) do
   begin
-    CompiledScript2182List[_i].Detach;
-    FreeAndNil(CompiledScript2182List[_i]);
+    CompiledScript2180List[_i].Detach;
+    FreeAndNil(CompiledScript2180List[_i]);
   end;
-  SetLength(CompiledScript2182List, 0);
-  for _i := 0 to High(CompiledScript2199List) do
+  SetLength(CompiledScript2180List, 0);
+  for _i := 0 to High(CompiledScript2197List) do
   begin
-    CompiledScript2199List[_i].Detach;
-    FreeAndNil(CompiledScript2199List[_i]);
+    CompiledScript2197List[_i].Detach;
+    FreeAndNil(CompiledScript2197List[_i]);
   end;
-  SetLength(CompiledScript2199List, 0);
+  SetLength(CompiledScript2197List, 0);
 end;
 
 procedure UpdateRouteJinScripts(const SecondsPassed: Single);
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript1706List) do
-    CompiledScript1706List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1723List) do
-    CompiledScript1723List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1740List) do
-    CompiledScript1740List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1757List) do
-    CompiledScript1757List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1774List) do
-    CompiledScript1774List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1791List) do
-    CompiledScript1791List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1808List) do
-    CompiledScript1808List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1825List) do
-    CompiledScript1825List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1842List) do
-    CompiledScript1842List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1859List) do
-    CompiledScript1859List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1876List) do
-    CompiledScript1876List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1893List) do
-    CompiledScript1893List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1910List) do
-    CompiledScript1910List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1927List) do
-    CompiledScript1927List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1944List) do
-    CompiledScript1944List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1961List) do
-    CompiledScript1961List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1978List) do
-    CompiledScript1978List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript1995List) do
-    CompiledScript1995List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript2012List) do
-    CompiledScript2012List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript2029List) do
-    CompiledScript2029List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript2046List) do
-    CompiledScript2046List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript2063List) do
-    CompiledScript2063List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript2080List) do
-    CompiledScript2080List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript2097List) do
-    CompiledScript2097List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript2114List) do
-    CompiledScript2114List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript2131List) do
-    CompiledScript2131List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript2148List) do
-    CompiledScript2148List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript2165List) do
-    CompiledScript2165List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript2182List) do
-    CompiledScript2182List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript2199List) do
-    CompiledScript2199List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1704List) do
+    CompiledScript1704List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1721List) do
+    CompiledScript1721List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1738List) do
+    CompiledScript1738List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1755List) do
+    CompiledScript1755List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1772List) do
+    CompiledScript1772List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1789List) do
+    CompiledScript1789List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1806List) do
+    CompiledScript1806List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1823List) do
+    CompiledScript1823List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1840List) do
+    CompiledScript1840List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1857List) do
+    CompiledScript1857List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1874List) do
+    CompiledScript1874List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1891List) do
+    CompiledScript1891List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1908List) do
+    CompiledScript1908List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1925List) do
+    CompiledScript1925List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1942List) do
+    CompiledScript1942List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1959List) do
+    CompiledScript1959List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1976List) do
+    CompiledScript1976List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript1993List) do
+    CompiledScript1993List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript2010List) do
+    CompiledScript2010List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript2027List) do
+    CompiledScript2027List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript2044List) do
+    CompiledScript2044List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript2061List) do
+    CompiledScript2061List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript2078List) do
+    CompiledScript2078List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript2095List) do
+    CompiledScript2095List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript2112List) do
+    CompiledScript2112List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript2129List) do
+    CompiledScript2129List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript2146List) do
+    CompiledScript2146List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript2163List) do
+    CompiledScript2163List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript2180List) do
+    CompiledScript2180List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript2197List) do
+    CompiledScript2197List[_i].Update(SecondsPassed);
 end;
 
 function HandleKeyRouteJinScripts(const AKey: String; const AShift: Boolean; const AAlt: Boolean; const ACtrl: Boolean): Boolean;
@@ -85313,154 +85431,154 @@ begin
 end;
 
 finalization
-  while Length(CompiledScript1706List) > 0 do
+  while Length(CompiledScript1704List) > 0 do
   begin
-    FreeAndNil(CompiledScript1706List[High(CompiledScript1706List)]);
-    SetLength(CompiledScript1706List, Length(CompiledScript1706List) - 1);
+    FreeAndNil(CompiledScript1704List[High(CompiledScript1704List)]);
+    SetLength(CompiledScript1704List, Length(CompiledScript1704List) - 1);
   end;
-  while Length(CompiledScript1723List) > 0 do
+  while Length(CompiledScript1721List) > 0 do
   begin
-    FreeAndNil(CompiledScript1723List[High(CompiledScript1723List)]);
-    SetLength(CompiledScript1723List, Length(CompiledScript1723List) - 1);
+    FreeAndNil(CompiledScript1721List[High(CompiledScript1721List)]);
+    SetLength(CompiledScript1721List, Length(CompiledScript1721List) - 1);
   end;
-  while Length(CompiledScript1740List) > 0 do
+  while Length(CompiledScript1738List) > 0 do
   begin
-    FreeAndNil(CompiledScript1740List[High(CompiledScript1740List)]);
-    SetLength(CompiledScript1740List, Length(CompiledScript1740List) - 1);
+    FreeAndNil(CompiledScript1738List[High(CompiledScript1738List)]);
+    SetLength(CompiledScript1738List, Length(CompiledScript1738List) - 1);
   end;
-  while Length(CompiledScript1757List) > 0 do
+  while Length(CompiledScript1755List) > 0 do
   begin
-    FreeAndNil(CompiledScript1757List[High(CompiledScript1757List)]);
-    SetLength(CompiledScript1757List, Length(CompiledScript1757List) - 1);
+    FreeAndNil(CompiledScript1755List[High(CompiledScript1755List)]);
+    SetLength(CompiledScript1755List, Length(CompiledScript1755List) - 1);
   end;
-  while Length(CompiledScript1774List) > 0 do
+  while Length(CompiledScript1772List) > 0 do
   begin
-    FreeAndNil(CompiledScript1774List[High(CompiledScript1774List)]);
-    SetLength(CompiledScript1774List, Length(CompiledScript1774List) - 1);
+    FreeAndNil(CompiledScript1772List[High(CompiledScript1772List)]);
+    SetLength(CompiledScript1772List, Length(CompiledScript1772List) - 1);
   end;
-  while Length(CompiledScript1791List) > 0 do
+  while Length(CompiledScript1789List) > 0 do
   begin
-    FreeAndNil(CompiledScript1791List[High(CompiledScript1791List)]);
-    SetLength(CompiledScript1791List, Length(CompiledScript1791List) - 1);
+    FreeAndNil(CompiledScript1789List[High(CompiledScript1789List)]);
+    SetLength(CompiledScript1789List, Length(CompiledScript1789List) - 1);
   end;
-  while Length(CompiledScript1808List) > 0 do
+  while Length(CompiledScript1806List) > 0 do
   begin
-    FreeAndNil(CompiledScript1808List[High(CompiledScript1808List)]);
-    SetLength(CompiledScript1808List, Length(CompiledScript1808List) - 1);
+    FreeAndNil(CompiledScript1806List[High(CompiledScript1806List)]);
+    SetLength(CompiledScript1806List, Length(CompiledScript1806List) - 1);
   end;
-  while Length(CompiledScript1825List) > 0 do
+  while Length(CompiledScript1823List) > 0 do
   begin
-    FreeAndNil(CompiledScript1825List[High(CompiledScript1825List)]);
-    SetLength(CompiledScript1825List, Length(CompiledScript1825List) - 1);
+    FreeAndNil(CompiledScript1823List[High(CompiledScript1823List)]);
+    SetLength(CompiledScript1823List, Length(CompiledScript1823List) - 1);
   end;
-  while Length(CompiledScript1842List) > 0 do
+  while Length(CompiledScript1840List) > 0 do
   begin
-    FreeAndNil(CompiledScript1842List[High(CompiledScript1842List)]);
-    SetLength(CompiledScript1842List, Length(CompiledScript1842List) - 1);
+    FreeAndNil(CompiledScript1840List[High(CompiledScript1840List)]);
+    SetLength(CompiledScript1840List, Length(CompiledScript1840List) - 1);
   end;
-  while Length(CompiledScript1859List) > 0 do
+  while Length(CompiledScript1857List) > 0 do
   begin
-    FreeAndNil(CompiledScript1859List[High(CompiledScript1859List)]);
-    SetLength(CompiledScript1859List, Length(CompiledScript1859List) - 1);
+    FreeAndNil(CompiledScript1857List[High(CompiledScript1857List)]);
+    SetLength(CompiledScript1857List, Length(CompiledScript1857List) - 1);
   end;
-  while Length(CompiledScript1876List) > 0 do
+  while Length(CompiledScript1874List) > 0 do
   begin
-    FreeAndNil(CompiledScript1876List[High(CompiledScript1876List)]);
-    SetLength(CompiledScript1876List, Length(CompiledScript1876List) - 1);
+    FreeAndNil(CompiledScript1874List[High(CompiledScript1874List)]);
+    SetLength(CompiledScript1874List, Length(CompiledScript1874List) - 1);
   end;
-  while Length(CompiledScript1893List) > 0 do
+  while Length(CompiledScript1891List) > 0 do
   begin
-    FreeAndNil(CompiledScript1893List[High(CompiledScript1893List)]);
-    SetLength(CompiledScript1893List, Length(CompiledScript1893List) - 1);
+    FreeAndNil(CompiledScript1891List[High(CompiledScript1891List)]);
+    SetLength(CompiledScript1891List, Length(CompiledScript1891List) - 1);
   end;
-  while Length(CompiledScript1910List) > 0 do
+  while Length(CompiledScript1908List) > 0 do
   begin
-    FreeAndNil(CompiledScript1910List[High(CompiledScript1910List)]);
-    SetLength(CompiledScript1910List, Length(CompiledScript1910List) - 1);
+    FreeAndNil(CompiledScript1908List[High(CompiledScript1908List)]);
+    SetLength(CompiledScript1908List, Length(CompiledScript1908List) - 1);
   end;
-  while Length(CompiledScript1927List) > 0 do
+  while Length(CompiledScript1925List) > 0 do
   begin
-    FreeAndNil(CompiledScript1927List[High(CompiledScript1927List)]);
-    SetLength(CompiledScript1927List, Length(CompiledScript1927List) - 1);
+    FreeAndNil(CompiledScript1925List[High(CompiledScript1925List)]);
+    SetLength(CompiledScript1925List, Length(CompiledScript1925List) - 1);
   end;
-  while Length(CompiledScript1944List) > 0 do
+  while Length(CompiledScript1942List) > 0 do
   begin
-    FreeAndNil(CompiledScript1944List[High(CompiledScript1944List)]);
-    SetLength(CompiledScript1944List, Length(CompiledScript1944List) - 1);
+    FreeAndNil(CompiledScript1942List[High(CompiledScript1942List)]);
+    SetLength(CompiledScript1942List, Length(CompiledScript1942List) - 1);
   end;
-  while Length(CompiledScript1961List) > 0 do
+  while Length(CompiledScript1959List) > 0 do
   begin
-    FreeAndNil(CompiledScript1961List[High(CompiledScript1961List)]);
-    SetLength(CompiledScript1961List, Length(CompiledScript1961List) - 1);
+    FreeAndNil(CompiledScript1959List[High(CompiledScript1959List)]);
+    SetLength(CompiledScript1959List, Length(CompiledScript1959List) - 1);
   end;
-  while Length(CompiledScript1978List) > 0 do
+  while Length(CompiledScript1976List) > 0 do
   begin
-    FreeAndNil(CompiledScript1978List[High(CompiledScript1978List)]);
-    SetLength(CompiledScript1978List, Length(CompiledScript1978List) - 1);
+    FreeAndNil(CompiledScript1976List[High(CompiledScript1976List)]);
+    SetLength(CompiledScript1976List, Length(CompiledScript1976List) - 1);
   end;
-  while Length(CompiledScript1995List) > 0 do
+  while Length(CompiledScript1993List) > 0 do
   begin
-    FreeAndNil(CompiledScript1995List[High(CompiledScript1995List)]);
-    SetLength(CompiledScript1995List, Length(CompiledScript1995List) - 1);
+    FreeAndNil(CompiledScript1993List[High(CompiledScript1993List)]);
+    SetLength(CompiledScript1993List, Length(CompiledScript1993List) - 1);
   end;
-  while Length(CompiledScript2012List) > 0 do
+  while Length(CompiledScript2010List) > 0 do
   begin
-    FreeAndNil(CompiledScript2012List[High(CompiledScript2012List)]);
-    SetLength(CompiledScript2012List, Length(CompiledScript2012List) - 1);
+    FreeAndNil(CompiledScript2010List[High(CompiledScript2010List)]);
+    SetLength(CompiledScript2010List, Length(CompiledScript2010List) - 1);
   end;
-  while Length(CompiledScript2029List) > 0 do
+  while Length(CompiledScript2027List) > 0 do
   begin
-    FreeAndNil(CompiledScript2029List[High(CompiledScript2029List)]);
-    SetLength(CompiledScript2029List, Length(CompiledScript2029List) - 1);
+    FreeAndNil(CompiledScript2027List[High(CompiledScript2027List)]);
+    SetLength(CompiledScript2027List, Length(CompiledScript2027List) - 1);
   end;
-  while Length(CompiledScript2046List) > 0 do
+  while Length(CompiledScript2044List) > 0 do
   begin
-    FreeAndNil(CompiledScript2046List[High(CompiledScript2046List)]);
-    SetLength(CompiledScript2046List, Length(CompiledScript2046List) - 1);
+    FreeAndNil(CompiledScript2044List[High(CompiledScript2044List)]);
+    SetLength(CompiledScript2044List, Length(CompiledScript2044List) - 1);
   end;
-  while Length(CompiledScript2063List) > 0 do
+  while Length(CompiledScript2061List) > 0 do
   begin
-    FreeAndNil(CompiledScript2063List[High(CompiledScript2063List)]);
-    SetLength(CompiledScript2063List, Length(CompiledScript2063List) - 1);
+    FreeAndNil(CompiledScript2061List[High(CompiledScript2061List)]);
+    SetLength(CompiledScript2061List, Length(CompiledScript2061List) - 1);
   end;
-  while Length(CompiledScript2080List) > 0 do
+  while Length(CompiledScript2078List) > 0 do
   begin
-    FreeAndNil(CompiledScript2080List[High(CompiledScript2080List)]);
-    SetLength(CompiledScript2080List, Length(CompiledScript2080List) - 1);
+    FreeAndNil(CompiledScript2078List[High(CompiledScript2078List)]);
+    SetLength(CompiledScript2078List, Length(CompiledScript2078List) - 1);
   end;
-  while Length(CompiledScript2097List) > 0 do
+  while Length(CompiledScript2095List) > 0 do
   begin
-    FreeAndNil(CompiledScript2097List[High(CompiledScript2097List)]);
-    SetLength(CompiledScript2097List, Length(CompiledScript2097List) - 1);
+    FreeAndNil(CompiledScript2095List[High(CompiledScript2095List)]);
+    SetLength(CompiledScript2095List, Length(CompiledScript2095List) - 1);
   end;
-  while Length(CompiledScript2114List) > 0 do
+  while Length(CompiledScript2112List) > 0 do
   begin
-    FreeAndNil(CompiledScript2114List[High(CompiledScript2114List)]);
-    SetLength(CompiledScript2114List, Length(CompiledScript2114List) - 1);
+    FreeAndNil(CompiledScript2112List[High(CompiledScript2112List)]);
+    SetLength(CompiledScript2112List, Length(CompiledScript2112List) - 1);
   end;
-  while Length(CompiledScript2131List) > 0 do
+  while Length(CompiledScript2129List) > 0 do
   begin
-    FreeAndNil(CompiledScript2131List[High(CompiledScript2131List)]);
-    SetLength(CompiledScript2131List, Length(CompiledScript2131List) - 1);
+    FreeAndNil(CompiledScript2129List[High(CompiledScript2129List)]);
+    SetLength(CompiledScript2129List, Length(CompiledScript2129List) - 1);
   end;
-  while Length(CompiledScript2148List) > 0 do
+  while Length(CompiledScript2146List) > 0 do
   begin
-    FreeAndNil(CompiledScript2148List[High(CompiledScript2148List)]);
-    SetLength(CompiledScript2148List, Length(CompiledScript2148List) - 1);
+    FreeAndNil(CompiledScript2146List[High(CompiledScript2146List)]);
+    SetLength(CompiledScript2146List, Length(CompiledScript2146List) - 1);
   end;
-  while Length(CompiledScript2165List) > 0 do
+  while Length(CompiledScript2163List) > 0 do
   begin
-    FreeAndNil(CompiledScript2165List[High(CompiledScript2165List)]);
-    SetLength(CompiledScript2165List, Length(CompiledScript2165List) - 1);
+    FreeAndNil(CompiledScript2163List[High(CompiledScript2163List)]);
+    SetLength(CompiledScript2163List, Length(CompiledScript2163List) - 1);
   end;
-  while Length(CompiledScript2182List) > 0 do
+  while Length(CompiledScript2180List) > 0 do
   begin
-    FreeAndNil(CompiledScript2182List[High(CompiledScript2182List)]);
-    SetLength(CompiledScript2182List, Length(CompiledScript2182List) - 1);
+    FreeAndNil(CompiledScript2180List[High(CompiledScript2180List)]);
+    SetLength(CompiledScript2180List, Length(CompiledScript2180List) - 1);
   end;
-  while Length(CompiledScript2199List) > 0 do
+  while Length(CompiledScript2197List) > 0 do
   begin
-    FreeAndNil(CompiledScript2199List[High(CompiledScript2199List)]);
-    SetLength(CompiledScript2199List, Length(CompiledScript2199List) - 1);
+    FreeAndNil(CompiledScript2197List[High(CompiledScript2197List)]);
+    SetLength(CompiledScript2197List, Length(CompiledScript2197List) - 1);
   end;
 end.

@@ -71,6 +71,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Ftranslation: TVector3;
     FField_translation: TSFVec3f;
     FBack_translation: TSFVec3f;
@@ -164,6 +165,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fstartnode: TX3DNode;
     FField_startnode: TSFNode;
     FBack_startnode: TSFNode;
@@ -318,6 +320,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Ftranslation := Vector3(0, 0, 0);
   FField_translation := nil;
   FBack_translation := TSFVec3f.Create(nil, False, 'translation', Vector3(0, 0, 0));
@@ -355,6 +358,7 @@ end;
 class function TScript17Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript17Script;
 begin
   Result := TScript17Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('translation') as TSFVec3f, AScriptNode.FieldOrEvent('old') as TSFVec3f, AScriptNode.FieldOrEvent('set_location') as TSFTime, AScriptNode.FieldOrEvent('keyValue') as TMFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript17Script.Destroy;
@@ -372,6 +376,7 @@ end;
 
 procedure TScript17Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_set_location <> nil then
   begin
     FField_set_location.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_location);
@@ -894,6 +899,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fstartnode := nil;
   FField_startnode := nil;
   FBack_startnode := TSFNode.CreateUndefined(nil, False, 'startnode');
@@ -941,6 +947,7 @@ end;
 class function TScript41Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript41Script;
 begin
   Result := TScript41Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('startnode') as TSFNode, AScriptNode.FieldOrEvent('endnode') as TSFNode, AScriptNode.FieldOrEvent('position') as TSFNode, AScriptNode.FieldOrEvent('rotscale') as TSFNode, AScriptNode.FieldOrEvent('set_startpoint') as TSFVec3f, AScriptNode.FieldOrEvent('set_endpoint') as TSFVec3f);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript41Script.Destroy;
@@ -960,6 +967,7 @@ end;
 
 procedure TScript41Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_set_startpoint <> nil then
   begin
     FField_set_startpoint.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_startpoint);
@@ -1811,30 +1819,30 @@ Background51.SetSkyColor([Vector3(0.4, 0.4, 0.4)]);
 Group6.FdChildren.Add(Background51);
 ProtoInstance52 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare7);
 ProtoInstance52.X3DName := 'G1';
-if ProtoInstance52.Field('translation') <> nil then (ProtoInstance52.Field('translation') as TSFVec3f).Value := Vector3(0, 1.92, 0);
+if ProtoInstance52.Field('translation') <> nil then (ProtoInstance52.Field('translation') as TSFVec3f).Value := Vector3(0, 4.313334, 0);
 ProtoInstance52Inst := ProtoInstance52.Instantiate;
 Group6.FdChildren.Add(ProtoInstance52Inst);
 ProtoInstance54 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare7);
 ProtoInstance54.X3DName := 'G2';
-if ProtoInstance54.Field('translation') <> nil then (ProtoInstance54.Field('translation') as TSFVec3f).Value := Vector3(0, 1.92, 0);
+if ProtoInstance54.Field('translation') <> nil then (ProtoInstance54.Field('translation') as TSFVec3f).Value := Vector3(0, 4.313334, 0);
 ProtoInstance54Inst := ProtoInstance54.Instantiate;
 Group6.FdChildren.Add(ProtoInstance54Inst);
 ProtoInstance56 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare7);
 ProtoInstance56.X3DName := 'G3';
-if ProtoInstance56.Field('translation') <> nil then (ProtoInstance56.Field('translation') as TSFVec3f).Value := Vector3(0, 1.92, 0);
+if ProtoInstance56.Field('translation') <> nil then (ProtoInstance56.Field('translation') as TSFVec3f).Value := Vector3(0, 4.313334, 0);
 ProtoInstance56Inst := ProtoInstance56.Instantiate;
 Group6.FdChildren.Add(ProtoInstance56Inst);
 ProtoInstance58 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare7);
 ProtoInstance58.X3DName := 'G4';
-if ProtoInstance58.Field('translation') <> nil then (ProtoInstance58.Field('translation') as TSFVec3f).Value := Vector3(0, 1.92, 0);
+if ProtoInstance58.Field('translation') <> nil then (ProtoInstance58.Field('translation') as TSFVec3f).Value := Vector3(0, 4.313334, 0);
 ProtoInstance58Inst := ProtoInstance58.Instantiate;
 Group6.FdChildren.Add(ProtoInstance58Inst);
 ProtoInstance60 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare27);
 ProtoInstance60.X3DName := 'connector1';
 if ProtoInstance60.Field('startnode') <> nil then (ProtoInstance60.Field('startnode') as TSFNode).Value := ProtoInstance52Inst;
 if ProtoInstance60.Field('endnode') <> nil then (ProtoInstance60.Field('endnode') as TSFNode).Value := ProtoInstance54Inst;
-if ProtoInstance60.Field('set_startpoint') <> nil then (ProtoInstance60.Field('set_startpoint') as TSFVec3f).Value := Vector3(0, 1.92, 0);
-if ProtoInstance60.Field('set_endpoint') <> nil then (ProtoInstance60.Field('set_endpoint') as TSFVec3f).Value := Vector3(0, 1.92, 0);
+if ProtoInstance60.Field('set_startpoint') <> nil then (ProtoInstance60.Field('set_startpoint') as TSFVec3f).Value := Vector3(0, 4.313334, 0);
+if ProtoInstance60.Field('set_endpoint') <> nil then (ProtoInstance60.Field('set_endpoint') as TSFVec3f).Value := Vector3(0, 4.313334, 0);
 ProtoInstance60Inst := ProtoInstance60.Instantiate;
 Group6.FdChildren.Add(ProtoInstance60Inst);
 end;
@@ -1845,16 +1853,16 @@ ProtoInstance67 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare27)
 ProtoInstance67.X3DName := 'connector2';
 if ProtoInstance67.Field('startnode') <> nil then (ProtoInstance67.Field('startnode') as TSFNode).Value := ProtoInstance52Inst;
 if ProtoInstance67.Field('endnode') <> nil then (ProtoInstance67.Field('endnode') as TSFNode).Value := ProtoInstance56Inst;
-if ProtoInstance67.Field('set_startpoint') <> nil then (ProtoInstance67.Field('set_startpoint') as TSFVec3f).Value := Vector3(0, 1.92, 0);
-if ProtoInstance67.Field('set_endpoint') <> nil then (ProtoInstance67.Field('set_endpoint') as TSFVec3f).Value := Vector3(0, 1.92, 0);
+if ProtoInstance67.Field('set_startpoint') <> nil then (ProtoInstance67.Field('set_startpoint') as TSFVec3f).Value := Vector3(0, 4.313334, 0);
+if ProtoInstance67.Field('set_endpoint') <> nil then (ProtoInstance67.Field('set_endpoint') as TSFVec3f).Value := Vector3(0, 4.313334, 0);
 ProtoInstance67Inst := ProtoInstance67.Instantiate;
 Group6.FdChildren.Add(ProtoInstance67Inst);
 ProtoInstance74 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare27);
 ProtoInstance74.X3DName := 'connector3';
 if ProtoInstance74.Field('startnode') <> nil then (ProtoInstance74.Field('startnode') as TSFNode).Value := ProtoInstance52Inst;
 if ProtoInstance74.Field('endnode') <> nil then (ProtoInstance74.Field('endnode') as TSFNode).Value := ProtoInstance58Inst;
-if ProtoInstance74.Field('set_startpoint') <> nil then (ProtoInstance74.Field('set_startpoint') as TSFVec3f).Value := Vector3(0, 1.92, 0);
-if ProtoInstance74.Field('set_endpoint') <> nil then (ProtoInstance74.Field('set_endpoint') as TSFVec3f).Value := Vector3(0, 1.92, 0);
+if ProtoInstance74.Field('set_startpoint') <> nil then (ProtoInstance74.Field('set_startpoint') as TSFVec3f).Value := Vector3(0, 4.313334, 0);
+if ProtoInstance74.Field('set_endpoint') <> nil then (ProtoInstance74.Field('set_endpoint') as TSFVec3f).Value := Vector3(0, 4.313334, 0);
 ProtoInstance74Inst := ProtoInstance74.Instantiate;
 Group6.FdChildren.Add(ProtoInstance74Inst);
 { ROUTE G1.translation_changed TO connector1.set_set_startpoint }

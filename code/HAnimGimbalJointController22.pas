@@ -20,10 +20,10 @@ implementation
 uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, X3DLoad, CastleWindow, CastleUriUtils, CastleFilesUtils, XMLRead, XMLWrite, CastleXmlUtils, CastleStringUtils;
 
 type
-  TScript3213Script_JsTimerKind = (TScript3213Script_tkSayLater, TScript3213Script_tkDelayedBeep, TScript3213Script_tkGeneric);
-  TScript3213Script_JsTimer = record
+  TScript3067Script_JsTimerKind = (TScript3067Script_tkSayLater, TScript3067Script_tkDelayedBeep, TScript3067Script_tkGeneric);
+  TScript3067Script_JsTimer = record
     Id: Integer;
-    Kind: TScript3213Script_JsTimerKind;
+    Kind: TScript3067Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -32,117 +32,125 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript3213Script_JsTimerArray = array of TScript3213Script_JsTimer;
-  TScript3213Script_JsKeyEvent = record
+  TScript3067Script_JsTimerArray = array of TScript3067Script_JsTimer;
+  TScript3067Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript3213Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript3213Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript3213Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript3213Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript3213Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript3213Script_MFNodeArray = array of TX3DNode;
-  TScript3213Script_MFStringArray = array of String;
-  TScript3213Script_MFInt32Array = array of Int32;
-  TScript3213Script_MFFloatArray = array of Single;
-  TScript3213Script_MFVec3Array = array of TVector3;
-  TScript3213Script_DomNodeArray = array of TDOMNode;
-  TScript3213Script_MF2DFloatArray = array of TScript3213Script_MFFloatArray;
-  TScript3213Script_MF2DInt32Array = array of TScript3213Script_MFInt32Array;
-  TScript3213Script_StrNodePair = record
+  TScript3067Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript3067Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript3067Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript3067Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript3067Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript3067Script_MFFloatArray = array of Single;
+  TScript3067Script_MFInt32Array = array of Int32;
+  TScript3067Script_MFStringArray = array of String;
+  TScript3067Script_MFNodeArray = array of TX3DNode;
+  TScript3067Script_MFVec3Array = array of TVector3;
+  TScript3067Script_DomNodeArray = array of TDOMNode;
+  TScript3067Script_MF2DFloatArray = array of TScript3067Script_MFFloatArray;
+  TScript3067Script_MF2DInt32Array = array of TScript3067Script_MFInt32Array;
+  TScript3067Script_StrNodePair = record
     Key: String;
     Val: TX3DNode;
   end;
-  TScript3213Script_StrNodeMap = array of TScript3213Script_StrNodePair;
-  TScript3213Script_IntBoolPair = record
+  TScript3067Script_StrNodeMap = array of TScript3067Script_StrNodePair;
+  TScript3067Script_IntBoolPair = record
     Key: Integer;
     Val: Boolean;
   end;
-  TScript3213Script_IntBoolMap = array of TScript3213Script_IntBoolPair;
-  TScript3213Script_StrIntPair = record
+  TScript3067Script_IntBoolMap = array of TScript3067Script_IntBoolPair;
+  TScript3067Script_StrIntPair = record
     Key: String;
     Val: Integer;
   end;
-  TScript3213Script_StrIntMap = array of TScript3213Script_StrIntPair;
-  TScript3213Script_StrDomNodePair = record
+  TScript3067Script_StrIntMap = array of TScript3067Script_StrIntPair;
+  TScript3067Script_StrDomNodePair = record
     Key: String;
     Val: TDOMNode;
   end;
-  TScript3213Script_StrDomNodeMap = array of TScript3213Script_StrDomNodePair;
-  TScript3213Script_InputEvent = record
+  TScript3067Script_StrDomNodeMap = array of TScript3067Script_StrDomNodePair;
+  TScript3067Script_InputEvent = record
     EventType, Key, Code, PointerType: String;
     KeyCode, Button, Buttons, DeltaMode, PointerId: Integer;
     Shift, Alt, Ctrl, Meta, Repeated: Boolean;
     ClientX, ClientY, MovementX, MovementY, DeltaX, DeltaY: Single;
   end;
-  TScript3213Script = class
+  TScript3067Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
-    Fjoints: TScript3213Script_MFNodeArray;
-    Flmats: TScript3213Script_MFNodeArray;
-    Fmats: TScript3213Script_MFNodeArray;
-    Fsensors: TScript3213Script_MFNodeArray;
-    FringXf: TScript3213Script_MFNodeArray;
-    FringMat: TScript3213Script_MFNodeArray;
+    FScriptNode: TScriptNode;
+    FImportUrl: String;
+    FFoundHumanoid: THAnimHumanoidNode;
+    FEnumJoints: array of THAnimJointNode;
+    FEnumSensors: array of TTouchSensorNode;
+    FImportNamedNodes: TScript3067Script_StrNodeMap;
+    FImportTouchSensors: array of TTouchSensorNode;
+    FImportTouchJointIdx: array of Integer;
+    Fjoints: TScript3067Script_MFNodeArray;
+    Flmats: TScript3067Script_MFNodeArray;
+    Fmats: TScript3067Script_MFNodeArray;
+    Fsensors: TScript3067Script_MFNodeArray;
+    FringXf: TScript3067Script_MFNodeArray;
+    FringMat: TScript3067Script_MFNodeArray;
     Flabel: TX3DNode;
     Fhumanoid: TX3DNode;
     FioText: TX3DNode;
-    Fjxf: TScript3213Script_MFNodeArray;
-    Flcoords: TScript3213Script_MFNodeArray;
-    FknobXf: TScript3213Script_MFNodeArray;
-    FplaneSens: TScript3213Script_MFNodeArray;
-    FinMat: TScript3213Script_MFNodeArray;
-    FinTxt: TScript3213Script_MFNodeArray;
-    FminTxt: TScript3213Script_MFNodeArray;
-    FmaxTxt: TScript3213Script_MFNodeArray;
+    Fjxf: TScript3067Script_MFNodeArray;
+    Flcoords: TScript3067Script_MFNodeArray;
+    FknobXf: TScript3067Script_MFNodeArray;
+    FplaneSens: TScript3067Script_MFNodeArray;
+    FinMat: TScript3067Script_MFNodeArray;
+    FinTxt: TScript3067Script_MFNodeArray;
+    FminTxt: TScript3067Script_MFNodeArray;
+    FmaxTxt: TScript3067Script_MFNodeArray;
     FoutTxt: TX3DNode;
-    FtknobXf: TScript3213Script_MFNodeArray;
-    FtplaneSens: TScript3213Script_MFNodeArray;
-    FtinMat: TScript3213Script_MFNodeArray;
-    FtinTxt: TScript3213Script_MFNodeArray;
+    FtknobXf: TScript3067Script_MFNodeArray;
+    FtplaneSens: TScript3067Script_MFNodeArray;
+    FtinMat: TScript3067Script_MFNodeArray;
+    FtinTxt: TScript3067Script_MFNodeArray;
     FstrSens: TX3DNode;
     FstrSensT: TX3DNode;
     FstatusText: TX3DNode;
     FhelpSwitch: TX3DNode;
-    FbtnMats: TScript3213Script_MFNodeArray;
-    FknobMats: TScript3213Script_MFNodeArray;
-    Fnames: TScript3213Script_MFStringArray;
-    FparentName: TScript3213Script_MFStringArray;
-    Fside: TScript3213Script_MFInt32Array;
-    FparentOf: TScript3213Script_MFInt32Array;
-    FfirstChild: TScript3213Script_MFInt32Array;
-    FnKids: TScript3213Script_MFInt32Array;
-    FprevSib: TScript3213Script_MFInt32Array;
-    FnextSib: TScript3213Script_MFInt32Array;
-    Ftitle: TScript3213Script_MFStringArray;
-    Fbase: TScript3213Script_MF2DFloatArray;
+    FbtnMats: TScript3067Script_MFNodeArray;
+    FknobMats: TScript3067Script_MFNodeArray;
+    Fnames: TScript3067Script_MFStringArray;
+    FparentName: TScript3067Script_MFStringArray;
+    Fside: TScript3067Script_MFInt32Array;
+    FparentOf: TScript3067Script_MFInt32Array;
+    FfirstChild: TScript3067Script_MFInt32Array;
+    FnKids: TScript3067Script_MFInt32Array;
+    FprevSib: TScript3067Script_MFInt32Array;
+    FnextSib: TScript3067Script_MFInt32Array;
+    Ftitle: TScript3067Script_MFStringArray;
+    Fbase: TScript3067Script_MF2DFloatArray;
     Fsel: Integer;
-    Fang: TScript3213Script_MF2DFloatArray;
+    Fang: TScript3067Script_MF2DFloatArray;
     FFREE: Single;
     FdragLogged: Boolean;
-    Flnames: TScript3213Script_MFStringArray;
-    FlmatOf: TScript3213Script_StrNodeMap;
+    Flnames: TScript3067Script_MFStringArray;
+    FlmatOf: TScript3067Script_StrNodeMap;
     FlastRot: TVector4;
     FuiSrc: Integer;
     FactiveIn: Integer;
     FtypedBuf: String;
     FSL: Single;
-    FlcStart: TScript3213Script_MFInt32Array;
+    FlcStart: TScript3067Script_MFInt32Array;
     FTR: Single;
-    ForigT: TScript3213Script_MFFloatArray;
+    ForigT: TScript3067Script_MFFloatArray;
     FactiveT: Integer;
     FtypedBufT: String;
     FuiSrcT: Integer;
-    FAXN: TScript3213Script_MFStringArray;
-    FAXF: TScript3213Script_MFInt32Array;
-    FAXW: TScript3213Script_MFStringArray;
-    FAXV: TScript3213Script_MFFloatArray;
-    FBTN: TScript3213Script_MFStringArray;
+    FAXN: TScript3067Script_MFStringArray;
+    FAXF: TScript3067Script_MFInt32Array;
+    FAXW: TScript3067Script_MFStringArray;
+    FAXV: TScript3067Script_MFFloatArray;
+    FBTN: TScript3067Script_MFStringArray;
     Fsnd: Boolean;
     Fvox: Boolean;
     FhelpOn: Boolean;
@@ -154,19 +162,20 @@ type
     FlastMoveSnd: Double;
     FhoverJ: Integer;
     FlastTypedLen: Integer;
-    FdepthOf: TScript3213Script_MFInt32Array;
+    FdepthOf: TScript3067Script_MFInt32Array;
     FMasterGain: Single;
-    FTimers: TScript3213Script_JsTimerArray;
+    FTimers: TScript3067Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript3213Script_JsBeepEvent;
-    FOnSpeak: TScript3213Script_JsSpeechEvent;
-    FOnStopSpeech: TScript3213Script_JsStopSpeechEvent;
-    FOnSaveText: TScript3213Script_JsSaveTextEvent;
-    FOnApplyImport: TScript3213Script_JsApplyImportEvent;
+    FOnBeep: TScript3067Script_JsBeepEvent;
+    FOnSpeak: TScript3067Script_JsSpeechEvent;
+    FOnStopSpeech: TScript3067Script_JsStopSpeechEvent;
+    FOnSaveText: TScript3067Script_JsSaveTextEvent;
+    FOnApplyImport: TScript3067Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
     FJsEventHandled: Boolean;
     FJsDomDocs: array of TXMLDocument;
     procedure FlushOutputs(const Time: TX3DTime);
@@ -176,11 +185,21 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript3213Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript3067Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+    procedure JsEnumHumanoidCb(Node: TX3DNode);
+    procedure JsEnumJointCb(Node: TX3DNode);
+    procedure JsEnumNamedNodeCb(Node: TX3DNode);
+    procedure JsEnumTouchSensorCb(Node: TX3DNode);
+    procedure JsDetachImportSensorHandlers;
+    procedure JsOnImportTouchTime(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+    procedure JsOnImportTouchIsOver(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+    function GetNodeString(const Node: TX3DNode; const FieldName: String): String;
+    function GetNodeVec4(const Node: TX3DNode; const FieldName: String): TVector4;
+    function JsArrayIndexOf(const Arr: array of String; const Val: String): Integer; overload;
     function JsToFixed(const V: Double; const Digits: Integer): String;
-    function GetNodeMFFloat(const Node: TX3DNode; const FieldName: String): TScript3213Script_MFFloatArray;
+    function GetNodeMFFloat(const Node: TX3DNode; const FieldName: String): TScript3067Script_MFFloatArray;
     procedure SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
     procedure SendNodeMFString(const Node: TX3DNode; const EventName: String; const Val: array of String; const Time: TX3DTime);
     function JsCharAt(const S: String; const Idx: Integer): String;
@@ -190,13 +209,13 @@ type
     procedure SendNodeBool(const Node: TX3DNode; const EventName: String; const Val: Boolean; const Time: TX3DTime);
     function GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
     function JsParseFloat(const S: String): Single;
-    function JsSplit(const S, Sep: String): TScript3213Script_MFStringArray;
+    function JsSplit(const S, Sep: String): TScript3067Script_MFStringArray;
     function JsJoin(const Arr: array of String; const Sep: String): String;
-    function Int32ArrayToFloatArray(const A: array of Int32): TScript3213Script_MFFloatArray;
+    function Int32ArrayToFloatArray(const A: array of Int32): TScript3067Script_MFFloatArray;
     function GetNodeVec3(const Node: TX3DNode; const FieldName: String): TVector3;
     procedure SendNodeMFVec3(const Node: TX3DNode; const EventName: String; const Val: array of TVector3; const Time: TX3DTime);
     function JsDomParse(const Text: String): TDOMNode;
-    function JsDomGetElementsByTagName(const N: TDOMNode; const Tag: String): TScript3213Script_DomNodeArray;
+    function JsDomGetElementsByTagName(const N: TDOMNode; const Tag: String): TScript3067Script_DomNodeArray;
     function JsDomGetAttribute(const N: TDOMNode; const AttrName: String): String;
     function JsDomHasAttribute(const N: TDOMNode; const AttrName: String): Boolean;
     procedure JsDomSetAttribute(const N: TDOMNode; const AttrName, AttrValue: String);
@@ -205,20 +224,19 @@ type
     function JsDomSerialize(const N: TDOMNode): String;
     function NodeToXmlString(const Node: TX3DNode): String;
     function CoalesceFloat(const A, B: Double): Double;
-    function JsRegexExec(const Pattern, Text: String): TScript3213Script_MFStringArray;
+    function JsRegexExec(const Pattern, Text: String): TScript3067Script_MFStringArray;
     function CoalesceInt(const A, B: Integer): Integer;
     function GetNodeBool(const Node: TX3DNode; const FieldName: String): Boolean;
     function JsNowMs: Double;
-    function JsArrayIndexOf(const Arr: array of String; const Val: String): Integer; overload;
     procedure JsDomFreeAll;
   public
     constructor Create(const AHandlerPrefix: String; const AField_joints: TMFNode = nil; const AField_lmats: TMFNode = nil; const AField_mats: TMFNode = nil; const AField_sensors: TMFNode = nil; const AField_ringXf: TMFNode = nil; const AField_ringMat: TMFNode = nil; const AField_label: TSFNode = nil; const AField_humanoid: TSFNode = nil; const AField_ioText: TSFNode = nil; const AField_jxf: TMFNode = nil; const AField_lcoords: TMFNode = nil; const AField_knobXf: TMFNode = nil; const AField_planeSens: TMFNode = nil; const AField_inMat: TMFNode = nil; const AField_inTxt: TMFNode = nil; const AField_minTxt: TMFNode = nil; const AField_maxTxt: TMFNode = nil; const AField_outTxt: TSFNode = nil; const AField_tknobXf: TMFNode = nil; const AField_tplaneSens: TMFNode = nil; const AField_tinMat: TMFNode = nil; const AField_tinTxt: TMFNode = nil; const AField_strSens: TSFNode = nil; const AField_strSensT: TSFNode = nil; const AField_statusText: TSFNode = nil; const AField_helpSwitch: TSFNode = nil; const AField_btnMats: TMFNode = nil; const AField_knobMats: TMFNode = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3213Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3067Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
-    function DispatchInputEvent(var Ev: TScript3213Script_InputEvent): Boolean;
+    function DispatchInputEvent(var Ev: TScript3067Script_InputEvent): Boolean;
     function HandleInputPress(const Event: TInputPressRelease; const ContainerHeight: Single): Boolean;
     function HandleInputRelease(const Event: TInputPressRelease; const ContainerHeight: Single): Boolean;
     function HandleInputMotion(const Event: TInputMotion; const ContainerHeight: Single): Boolean;
@@ -227,16 +245,16 @@ type
     function HandleKeyDown(const AKey: String; const AShift, AAlt, ACtrl: Boolean; const AKeyCode: Integer): Boolean;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript3213Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript3213Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript3213Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript3213Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript3213Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript3067Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript3067Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript3067Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript3067Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript3067Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Log(const m: String; const Time: TX3DTime);
     function RotAbout(const k: Integer; const a: Single; const name: String; const Time: TX3DTime): TVector4;
     function Clamp(const v: Single; const lo: Single; const hi: Single; const Time: TX3DTime): Single;
     function Deg(const r: Single; const Time: TX3DTime): Integer;
-    function Lim(const joint: TX3DNode; const k: Integer; const Time: TX3DTime): TScript3213Script_MFFloatArray;
+    function Lim(const joint: TX3DNode; const k: Integer; const Time: TX3DTime): TScript3067Script_MFFloatArray;
     procedure Paint(const j: Integer; const on: Boolean; const Time: TX3DTime);
     procedure ShowLabel(const Time: TX3DTime);
     procedure ApplyJoint(const Time: TX3DTime);
@@ -245,10 +263,10 @@ type
     procedure ClearSel(const Time: TX3DTime);
     procedure Toggle(const j: Integer; const Time: TX3DTime);
     procedure Drag(const k: Integer; const v: TVector4; const Time: TX3DTime);
-    function Fl(const v: TScript3213Script_MFFloatArray; const Time: TX3DTime): String;
+    function Fl(const v: TScript3067Script_MFFloatArray; const Time: TX3DTime): String;
     function Degf(const r: Single; const Time: TX3DTime): Single;
     function Fmt1(const v: Single; const Time: TX3DTime): String;
-    function Range(const k: Integer; const Time: TX3DTime): TScript3213Script_MFFloatArray;
+    function Range(const k: Integer; const Time: TX3DTime): TScript3067Script_MFFloatArray;
     function Trim(s: String; const Time: TX3DTime): String;
     procedure SetAxis(const k: Integer; a: Single; const Time: TX3DTime);
     procedure SyncUI(const Time: TX3DTime);
@@ -266,15 +284,15 @@ type
     procedure Typed(Value: TX3DField; const Time: TX3DTime);
     procedure TypedFinal(Value: TX3DField; const Time: TX3DTime);
     procedure SetIO(const m: String; const Time: TX3DTime);
-    function NumsOf(const str: String; const def: TScript3213Script_MFInt32Array; const n: Integer; const Time: TX3DTime): TScript3213Script_MFFloatArray;
-    function EulerOf(const r: TScript3213Script_MFFloatArray; const Time: TX3DTime): TScript3213Script_MFFloatArray;
+    function NumsOf(const str: String; const def: TScript3067Script_MFInt32Array; const n: Integer; const Time: TX3DTime): TScript3067Script_MFFloatArray;
+    function EulerOf(const r: TScript3067Script_MFFloatArray; const Time: TX3DTime): TScript3067Script_MFFloatArray;
     function V3s(const v: TVector3; const Time: TX3DTime): String;
-    function CenOf(const i: Integer; const Time: TX3DTime): TScript3213Script_MFFloatArray;
-    function Dist3(const a: TScript3213Script_MFFloatArray; const b: TScript3213Script_MFFloatArray; const Time: TX3DTime): Single;
-    procedure SetLine(const coord: TX3DNode; const a: TScript3213Script_MFFloatArray; const b: TScript3213Script_MFFloatArray; const Time: TX3DTime);
-    function LeafEnd(const i: Integer; const Time: TX3DTime): TScript3213Script_MFFloatArray;
+    function CenOf(const i: Integer; const Time: TX3DTime): TScript3067Script_MFFloatArray;
+    function Dist3(const a: TScript3067Script_MFFloatArray; const b: TScript3067Script_MFFloatArray; const Time: TX3DTime): Single;
+    procedure SetLine(const coord: TX3DNode; const a: TScript3067Script_MFFloatArray; const b: TScript3067Script_MFFloatArray; const Time: TX3DTime);
+    function LeafEnd(const i: Integer; const Time: TX3DTime): TScript3067Script_MFFloatArray;
     procedure UpdateLines(const i: Integer; const Time: TX3DTime);
-    procedure UpdateGeom(const changed: TScript3213Script_MFInt32Array; const Time: TX3DTime);
+    procedure UpdateGeom(const changed: TScript3067Script_MFInt32Array; const Time: TX3DTime);
     procedure SaveText(const fname: String; const text: String; const Time: TX3DTime);
     function NormalizeBody(const body: String; const Time: TX3DTime): String;
     procedure ExportNow(const Time: TX3DTime);
@@ -283,7 +301,7 @@ type
     procedure ExportHumanoid(Value: TX3DField; const Time: TX3DTime);
     procedure ImportHumanoid(Value: TX3DField; const Time: TX3DTime);
     function RootJ(const Time: TX3DTime): TX3DNode;
-    function GetT(const Time: TX3DTime): TScript3213Script_MFFloatArray;
+    function GetT(const Time: TX3DTime): TScript3067Script_MFFloatArray;
     function Fmt3(const v: Single; const Time: TX3DTime): String;
     procedure SetT(const k: Integer; v: Single; const Time: TX3DTime);
     procedure SyncT(const Time: TX3DTime);
@@ -306,7 +324,7 @@ type
     function Actx(const Time: TX3DTime): Single;
     procedure Unlock(const Time: TX3DTime);
     procedure Beep(const f: Single; const d: Single; const L_type: String; const v: Single; const pan: Single; const delay: Single; const Time: TX3DTime);
-    procedure Seq(const freqs: TScript3213Script_MFInt32Array; const step: Single; const L_type: String; const vol: Single; const pan: Integer; const Time: TX3DTime);
+    procedure Seq(const freqs: TScript3067Script_MFInt32Array; const step: Single; const L_type: String; const vol: Single; const pan: Integer; const Time: TX3DTime);
     procedure Pulses(const n: Integer; const f: Single; const L_type: String; const vol: Single; const pan: Integer; const delay: Single; const Time: TX3DTime);
     procedure Thud(const dir: Integer; const Time: TX3DTime);
     procedure ErrTone(const Time: TX3DTime);
@@ -347,7 +365,7 @@ type
     procedure EarTypedKey(const str: String; const Time: TX3DTime);
     procedure EarCommit(const grp: Integer; const Time: TX3DTime);
     procedure EarBad(const Time: TX3DTime);
-    procedure Consume(const e: TScript3213Script_InputEvent; const Time: TX3DTime);
+    procedure Consume(const e: TScript3067Script_InputEvent; const Time: TX3DTime);
     procedure SetMode(const m: String; const Time: TX3DTime);
     procedure FocusAxis(const k: Integer; const Time: TX3DTime);
     procedure AfterMove(const hit: Integer; const Time: TX3DTime);
@@ -355,8 +373,8 @@ type
     procedure Jump(const which: String; const Time: TX3DTime);
     procedure Describe(const Time: TX3DTime);
     procedure ToggleHelp(const Time: TX3DTime);
-    procedure TypingKey(const e: TScript3213Script_InputEvent; const key: String; const Time: TX3DTime);
-    procedure OnKey(const e: TScript3213Script_InputEvent; const Time: TX3DTime);
+    procedure TypingKey(const e: TScript3067Script_InputEvent; const key: String; const Time: TX3DTime);
+    procedure OnKey(const e: TScript3067Script_InputEvent; const Time: TX3DTime);
     procedure A11yInit(const Time: TX3DTime);
     procedure OvJ_humanoid_root(Value: TX3DField; const Time: TX3DTime);
     procedure OvJ_sacroiliac(Value: TX3DField; const Time: TX3DTime);
@@ -2983,73 +3001,219 @@ var
   Material2309: TMaterialNode;
   LineSet2310: TLineSetNode;
   Coordinate2311: TCoordinateNode;
-  Layer2604: TLayerNode;
-  Background2605: TBackgroundNode;
-  Transform2606: TTransformNode;
-  Group2607: TGroupNode;
-  CylinderSensor2608: TCylinderSensorNode;
-  Transform2609: TTransformNode;
-  Transform2610: TTransformNode;
-  Shape2611: TShapeNode;
-  Appearance2612: TAppearanceNode;
-  Material2613: TMaterialNode;
-  Extrusion2614: TExtrusionNode;
+  Layer2458: TLayerNode;
+  Background2459: TBackgroundNode;
+  Transform2460: TTransformNode;
+  Group2461: TGroupNode;
+  CylinderSensor2462: TCylinderSensorNode;
+  Transform2463: TTransformNode;
+  Transform2464: TTransformNode;
+  Shape2465: TShapeNode;
+  Appearance2466: TAppearanceNode;
+  Material2467: TMaterialNode;
+  Extrusion2468: TExtrusionNode;
+  Group2469: TGroupNode;
+  CylinderSensor2470: TCylinderSensorNode;
+  Transform2471: TTransformNode;
+  Transform2472: TTransformNode;
+  Shape2473: TShapeNode;
+  Appearance2474: TAppearanceNode;
+  Material2475: TMaterialNode;
+  Extrusion2476: TExtrusionNode;
+  Group2477: TGroupNode;
+  CylinderSensor2478: TCylinderSensorNode;
+  Transform2479: TTransformNode;
+  Transform2480: TTransformNode;
+  Shape2481: TShapeNode;
+  Appearance2482: TAppearanceNode;
+  Material2483: TMaterialNode;
+  Extrusion2484: TExtrusionNode;
+  Transform2485: TTransformNode;
+  Shape2486: TShapeNode;
+  Appearance2487: TAppearanceNode;
+  Material2488: TMaterialNode;
+  Cylinder2489: TCylinderNode;
+  Transform2490: TTransformNode;
+  Shape2491: TShapeNode;
+  Appearance2492: TAppearanceNode;
+  Material2493: TMaterialNode;
+  Cylinder2494: TCylinderNode;
+  Transform2495: TTransformNode;
+  Shape2496: TShapeNode;
+  Appearance2497: TAppearanceNode;
+  Material2498: TMaterialNode;
+  Cylinder2499: TCylinderNode;
+  Shape2500: TShapeNode;
+  Appearance2501: TAppearanceNode;
+  Material2502: TMaterialNode;
+  Sphere2503: TSphereNode;
+  Transform2504: TTransformNode;
+  Shape2505: TShapeNode;
+  Appearance2506: TAppearanceNode;
+  Material2507: TMaterialNode;
+  Text2508: TTextNode;
+  FontStyle2509: TFontStyleNode;
+  Group2510: TGroupNode;
+  TouchSensor2511: TTouchSensorNode;
+  Transform2512: TTransformNode;
+  Shape2513: TShapeNode;
+  Appearance2514: TAppearanceNode;
+  Material2515: TMaterialNode;
+  Box2516: TBoxNode;
+  Transform2517: TTransformNode;
+  Shape2518: TShapeNode;
+  Appearance2519: TAppearanceNode;
+  Material2520: TMaterialNode;
+  Text2521: TTextNode;
+  FontStyle2522: TFontStyleNode;
+  Group2523: TGroupNode;
+  TouchSensor2524: TTouchSensorNode;
+  Transform2525: TTransformNode;
+  Shape2526: TShapeNode;
+  Appearance2527: TAppearanceNode;
+  Material2528: TMaterialNode;
+  Box2529: TBoxNode;
+  Transform2530: TTransformNode;
+  Shape2531: TShapeNode;
+  Appearance2532: TAppearanceNode;
+  Material2533: TMaterialNode;
+  Text2534: TTextNode;
+  FontStyle2535: TFontStyleNode;
+  Group2536: TGroupNode;
+  TouchSensor2537: TTouchSensorNode;
+  Transform2538: TTransformNode;
+  Shape2539: TShapeNode;
+  Appearance2540: TAppearanceNode;
+  Material2541: TMaterialNode;
+  Box2542: TBoxNode;
+  Transform2543: TTransformNode;
+  Shape2544: TShapeNode;
+  Appearance2545: TAppearanceNode;
+  Material2546: TMaterialNode;
+  Text2547: TTextNode;
+  FontStyle2548: TFontStyleNode;
+  Group2549: TGroupNode;
+  TouchSensor2550: TTouchSensorNode;
+  Transform2551: TTransformNode;
+  Shape2552: TShapeNode;
+  Appearance2553: TAppearanceNode;
+  Material2554: TMaterialNode;
+  Box2555: TBoxNode;
+  Transform2556: TTransformNode;
+  Shape2557: TShapeNode;
+  Appearance2558: TAppearanceNode;
+  Material2559: TMaterialNode;
+  Text2560: TTextNode;
+  FontStyle2561: TFontStyleNode;
+  Group2562: TGroupNode;
+  TouchSensor2563: TTouchSensorNode;
+  Transform2564: TTransformNode;
+  Shape2565: TShapeNode;
+  Appearance2566: TAppearanceNode;
+  Material2567: TMaterialNode;
+  Box2568: TBoxNode;
+  Transform2569: TTransformNode;
+  Shape2570: TShapeNode;
+  Appearance2571: TAppearanceNode;
+  Material2572: TMaterialNode;
+  Text2573: TTextNode;
+  FontStyle2574: TFontStyleNode;
+  Group2575: TGroupNode;
+  TouchSensor2576: TTouchSensorNode;
+  Transform2577: TTransformNode;
+  Shape2578: TShapeNode;
+  Appearance2579: TAppearanceNode;
+  Material2580: TMaterialNode;
+  Box2581: TBoxNode;
+  Transform2582: TTransformNode;
+  Shape2583: TShapeNode;
+  Appearance2584: TAppearanceNode;
+  Material2585: TMaterialNode;
+  Text2586: TTextNode;
+  FontStyle2587: TFontStyleNode;
+  Group2588: TGroupNode;
+  TouchSensor2589: TTouchSensorNode;
+  Transform2590: TTransformNode;
+  Shape2591: TShapeNode;
+  Appearance2592: TAppearanceNode;
+  Material2593: TMaterialNode;
+  Box2594: TBoxNode;
+  Transform2595: TTransformNode;
+  Shape2596: TShapeNode;
+  Appearance2597: TAppearanceNode;
+  Material2598: TMaterialNode;
+  Text2599: TTextNode;
+  FontStyle2600: TFontStyleNode;
+  Group2601: TGroupNode;
+  TouchSensor2602: TTouchSensorNode;
+  Transform2603: TTransformNode;
+  Shape2604: TShapeNode;
+  Appearance2605: TAppearanceNode;
+  Material2606: TMaterialNode;
+  Box2607: TBoxNode;
+  Transform2608: TTransformNode;
+  Shape2609: TShapeNode;
+  Appearance2610: TAppearanceNode;
+  Material2611: TMaterialNode;
+  Text2612: TTextNode;
+  FontStyle2613: TFontStyleNode;
+  Transform2614: TTransformNode;
   Group2615: TGroupNode;
-  CylinderSensor2616: TCylinderSensorNode;
+  TouchSensor2616: TTouchSensorNode;
   Transform2617: TTransformNode;
-  Transform2618: TTransformNode;
-  Shape2619: TShapeNode;
-  Appearance2620: TAppearanceNode;
-  Material2621: TMaterialNode;
-  Extrusion2622: TExtrusionNode;
-  Group2623: TGroupNode;
-  CylinderSensor2624: TCylinderSensorNode;
-  Transform2625: TTransformNode;
-  Transform2626: TTransformNode;
-  Shape2627: TShapeNode;
-  Appearance2628: TAppearanceNode;
-  Material2629: TMaterialNode;
-  Extrusion2630: TExtrusionNode;
-  Transform2631: TTransformNode;
-  Shape2632: TShapeNode;
-  Appearance2633: TAppearanceNode;
-  Material2634: TMaterialNode;
-  Cylinder2635: TCylinderNode;
-  Transform2636: TTransformNode;
-  Shape2637: TShapeNode;
-  Appearance2638: TAppearanceNode;
-  Material2639: TMaterialNode;
-  Cylinder2640: TCylinderNode;
+  Shape2618: TShapeNode;
+  Appearance2619: TAppearanceNode;
+  Material2620: TMaterialNode;
+  Box2621: TBoxNode;
+  Transform2622: TTransformNode;
+  Shape2623: TShapeNode;
+  Appearance2624: TAppearanceNode;
+  Material2625: TMaterialNode;
+  Text2626: TTextNode;
+  FontStyle2627: TFontStyleNode;
+  Group2628: TGroupNode;
+  TouchSensor2629: TTouchSensorNode;
+  Transform2630: TTransformNode;
+  Shape2631: TShapeNode;
+  Appearance2632: TAppearanceNode;
+  Material2633: TMaterialNode;
+  Box2634: TBoxNode;
+  Transform2635: TTransformNode;
+  Shape2636: TShapeNode;
+  Appearance2637: TAppearanceNode;
+  Material2638: TMaterialNode;
+  Text2639: TTextNode;
+  FontStyle2640: TFontStyleNode;
   Transform2641: TTransformNode;
   Shape2642: TShapeNode;
   Appearance2643: TAppearanceNode;
   Material2644: TMaterialNode;
-  Cylinder2645: TCylinderNode;
-  Shape2646: TShapeNode;
-  Appearance2647: TAppearanceNode;
-  Material2648: TMaterialNode;
-  Sphere2649: TSphereNode;
-  Transform2650: TTransformNode;
-  Shape2651: TShapeNode;
-  Appearance2652: TAppearanceNode;
-  Material2653: TMaterialNode;
-  Text2654: TTextNode;
-  FontStyle2655: TFontStyleNode;
-  Group2656: TGroupNode;
-  TouchSensor2657: TTouchSensorNode;
-  Transform2658: TTransformNode;
-  Shape2659: TShapeNode;
-  Appearance2660: TAppearanceNode;
-  Material2661: TMaterialNode;
-  Box2662: TBoxNode;
-  Transform2663: TTransformNode;
-  Shape2664: TShapeNode;
-  Appearance2665: TAppearanceNode;
-  Material2666: TMaterialNode;
-  Text2667: TTextNode;
-  FontStyle2668: TFontStyleNode;
-  Group2669: TGroupNode;
-  TouchSensor2670: TTouchSensorNode;
+  Text2645: TTextNode;
+  FontStyle2646: TFontStyleNode;
+  Transform2647: TTransformNode;
+  Transform2648: TTransformNode;
+  Shape2649: TShapeNode;
+  Appearance2650: TAppearanceNode;
+  Material2651: TMaterialNode;
+  Box2652: TBoxNode;
+  Transform2653: TTransformNode;
+  Shape2654: TShapeNode;
+  Appearance2655: TAppearanceNode;
+  Material2656: TMaterialNode;
+  Text2657: TTextNode;
+  FontStyle2658: TFontStyleNode;
+  Transform2659: TTransformNode;
+  Transform2660: TTransformNode;
+  Shape2661: TShapeNode;
+  Appearance2662: TAppearanceNode;
+  Material2663: TMaterialNode;
+  Text2664: TTextNode;
+  FontStyle2665: TFontStyleNode;
+  Transform2666: TTransformNode;
+  Shape2667: TShapeNode;
+  Appearance2668: TAppearanceNode;
+  Material2669: TMaterialNode;
+  Box2670: TBoxNode;
   Transform2671: TTransformNode;
   Shape2672: TShapeNode;
   Appearance2673: TAppearanceNode;
@@ -3059,311 +3223,311 @@ var
   Shape2677: TShapeNode;
   Appearance2678: TAppearanceNode;
   Material2679: TMaterialNode;
-  Text2680: TTextNode;
-  FontStyle2681: TFontStyleNode;
-  Group2682: TGroupNode;
-  TouchSensor2683: TTouchSensorNode;
-  Transform2684: TTransformNode;
-  Shape2685: TShapeNode;
-  Appearance2686: TAppearanceNode;
-  Material2687: TMaterialNode;
-  Box2688: TBoxNode;
-  Transform2689: TTransformNode;
-  Shape2690: TShapeNode;
-  Appearance2691: TAppearanceNode;
-  Material2692: TMaterialNode;
-  Text2693: TTextNode;
-  FontStyle2694: TFontStyleNode;
-  Group2695: TGroupNode;
-  TouchSensor2696: TTouchSensorNode;
-  Transform2697: TTransformNode;
-  Shape2698: TShapeNode;
-  Appearance2699: TAppearanceNode;
-  Material2700: TMaterialNode;
-  Box2701: TBoxNode;
-  Transform2702: TTransformNode;
+  Box2680: TBoxNode;
+  Group2681: TGroupNode;
+  PlaneSensor2682: TPlaneSensorNode;
+  Transform2683: TTransformNode;
+  Shape2684: TShapeNode;
+  Appearance2685: TAppearanceNode;
+  Material2686: TMaterialNode;
+  Box2687: TBoxNode;
+  Transform2688: TTransformNode;
+  Shape2689: TShapeNode;
+  Appearance2690: TAppearanceNode;
+  Material2691: TMaterialNode;
+  Text2692: TTextNode;
+  FontStyle2693: TFontStyleNode;
+  Transform2694: TTransformNode;
+  Shape2695: TShapeNode;
+  Appearance2696: TAppearanceNode;
+  Material2697: TMaterialNode;
+  Text2698: TTextNode;
+  FontStyle2699: TFontStyleNode;
+  Transform2700: TTransformNode;
+  Group2701: TGroupNode;
+  TouchSensor2702: TTouchSensorNode;
   Shape2703: TShapeNode;
   Appearance2704: TAppearanceNode;
   Material2705: TMaterialNode;
-  Text2706: TTextNode;
-  FontStyle2707: TFontStyleNode;
-  Group2708: TGroupNode;
-  TouchSensor2709: TTouchSensorNode;
-  Transform2710: TTransformNode;
-  Shape2711: TShapeNode;
-  Appearance2712: TAppearanceNode;
-  Material2713: TMaterialNode;
-  Box2714: TBoxNode;
-  Transform2715: TTransformNode;
-  Shape2716: TShapeNode;
-  Appearance2717: TAppearanceNode;
-  Material2718: TMaterialNode;
-  Text2719: TTextNode;
-  FontStyle2720: TFontStyleNode;
-  Group2721: TGroupNode;
-  TouchSensor2722: TTouchSensorNode;
-  Transform2723: TTransformNode;
-  Shape2724: TShapeNode;
-  Appearance2725: TAppearanceNode;
-  Material2726: TMaterialNode;
-  Box2727: TBoxNode;
-  Transform2728: TTransformNode;
-  Shape2729: TShapeNode;
-  Appearance2730: TAppearanceNode;
-  Material2731: TMaterialNode;
-  Text2732: TTextNode;
-  FontStyle2733: TFontStyleNode;
-  Group2734: TGroupNode;
-  TouchSensor2735: TTouchSensorNode;
-  Transform2736: TTransformNode;
-  Shape2737: TShapeNode;
-  Appearance2738: TAppearanceNode;
-  Material2739: TMaterialNode;
-  Box2740: TBoxNode;
-  Transform2741: TTransformNode;
-  Shape2742: TShapeNode;
-  Appearance2743: TAppearanceNode;
-  Material2744: TMaterialNode;
-  Text2745: TTextNode;
-  FontStyle2746: TFontStyleNode;
-  Group2747: TGroupNode;
-  TouchSensor2748: TTouchSensorNode;
-  Transform2749: TTransformNode;
-  Shape2750: TShapeNode;
-  Appearance2751: TAppearanceNode;
-  Material2752: TMaterialNode;
-  Box2753: TBoxNode;
+  Box2706: TBoxNode;
+  Transform2707: TTransformNode;
+  Shape2708: TShapeNode;
+  Appearance2709: TAppearanceNode;
+  Material2710: TMaterialNode;
+  Text2711: TTextNode;
+  FontStyle2712: TFontStyleNode;
+  Transform2713: TTransformNode;
+  Transform2714: TTransformNode;
+  Shape2715: TShapeNode;
+  Appearance2716: TAppearanceNode;
+  Material2717: TMaterialNode;
+  Text2718: TTextNode;
+  FontStyle2719: TFontStyleNode;
+  Transform2720: TTransformNode;
+  Shape2721: TShapeNode;
+  Appearance2722: TAppearanceNode;
+  Material2723: TMaterialNode;
+  Box2724: TBoxNode;
+  Transform2725: TTransformNode;
+  Shape2726: TShapeNode;
+  Appearance2727: TAppearanceNode;
+  Material2728: TMaterialNode;
+  Box2729: TBoxNode;
+  Transform2730: TTransformNode;
+  Shape2731: TShapeNode;
+  Appearance2732: TAppearanceNode;
+  Material2733: TMaterialNode;
+  Box2734: TBoxNode;
+  Group2735: TGroupNode;
+  PlaneSensor2736: TPlaneSensorNode;
+  Transform2737: TTransformNode;
+  Shape2738: TShapeNode;
+  Appearance2739: TAppearanceNode;
+  Material2740: TMaterialNode;
+  Box2741: TBoxNode;
+  Transform2742: TTransformNode;
+  Shape2743: TShapeNode;
+  Appearance2744: TAppearanceNode;
+  Material2745: TMaterialNode;
+  Text2746: TTextNode;
+  FontStyle2747: TFontStyleNode;
+  Transform2748: TTransformNode;
+  Shape2749: TShapeNode;
+  Appearance2750: TAppearanceNode;
+  Material2751: TMaterialNode;
+  Text2752: TTextNode;
+  FontStyle2753: TFontStyleNode;
   Transform2754: TTransformNode;
-  Shape2755: TShapeNode;
-  Appearance2756: TAppearanceNode;
-  Material2757: TMaterialNode;
-  Text2758: TTextNode;
-  FontStyle2759: TFontStyleNode;
-  Transform2760: TTransformNode;
-  Group2761: TGroupNode;
-  TouchSensor2762: TTouchSensorNode;
-  Transform2763: TTransformNode;
-  Shape2764: TShapeNode;
-  Appearance2765: TAppearanceNode;
-  Material2766: TMaterialNode;
-  Box2767: TBoxNode;
+  Group2755: TGroupNode;
+  TouchSensor2756: TTouchSensorNode;
+  Shape2757: TShapeNode;
+  Appearance2758: TAppearanceNode;
+  Material2759: TMaterialNode;
+  Box2760: TBoxNode;
+  Transform2761: TTransformNode;
+  Shape2762: TShapeNode;
+  Appearance2763: TAppearanceNode;
+  Material2764: TMaterialNode;
+  Text2765: TTextNode;
+  FontStyle2766: TFontStyleNode;
+  Transform2767: TTransformNode;
   Transform2768: TTransformNode;
   Shape2769: TShapeNode;
   Appearance2770: TAppearanceNode;
   Material2771: TMaterialNode;
   Text2772: TTextNode;
   FontStyle2773: TFontStyleNode;
-  Group2774: TGroupNode;
-  TouchSensor2775: TTouchSensorNode;
-  Transform2776: TTransformNode;
-  Shape2777: TShapeNode;
-  Appearance2778: TAppearanceNode;
-  Material2779: TMaterialNode;
-  Box2780: TBoxNode;
-  Transform2781: TTransformNode;
-  Shape2782: TShapeNode;
-  Appearance2783: TAppearanceNode;
-  Material2784: TMaterialNode;
-  Text2785: TTextNode;
-  FontStyle2786: TFontStyleNode;
-  Transform2787: TTransformNode;
-  Shape2788: TShapeNode;
-  Appearance2789: TAppearanceNode;
-  Material2790: TMaterialNode;
-  Text2791: TTextNode;
-  FontStyle2792: TFontStyleNode;
-  Transform2793: TTransformNode;
-  Transform2794: TTransformNode;
-  Shape2795: TShapeNode;
-  Appearance2796: TAppearanceNode;
-  Material2797: TMaterialNode;
-  Box2798: TBoxNode;
-  Transform2799: TTransformNode;
-  Shape2800: TShapeNode;
-  Appearance2801: TAppearanceNode;
-  Material2802: TMaterialNode;
-  Text2803: TTextNode;
-  FontStyle2804: TFontStyleNode;
-  Transform2805: TTransformNode;
-  Transform2806: TTransformNode;
-  Shape2807: TShapeNode;
-  Appearance2808: TAppearanceNode;
-  Material2809: TMaterialNode;
-  Text2810: TTextNode;
-  FontStyle2811: TFontStyleNode;
-  Transform2812: TTransformNode;
-  Shape2813: TShapeNode;
-  Appearance2814: TAppearanceNode;
-  Material2815: TMaterialNode;
-  Box2816: TBoxNode;
-  Transform2817: TTransformNode;
-  Shape2818: TShapeNode;
-  Appearance2819: TAppearanceNode;
-  Material2820: TMaterialNode;
-  Box2821: TBoxNode;
-  Transform2822: TTransformNode;
-  Shape2823: TShapeNode;
-  Appearance2824: TAppearanceNode;
-  Material2825: TMaterialNode;
-  Box2826: TBoxNode;
-  Group2827: TGroupNode;
-  PlaneSensor2828: TPlaneSensorNode;
-  Transform2829: TTransformNode;
-  Shape2830: TShapeNode;
-  Appearance2831: TAppearanceNode;
-  Material2832: TMaterialNode;
-  Box2833: TBoxNode;
-  Transform2834: TTransformNode;
-  Shape2835: TShapeNode;
-  Appearance2836: TAppearanceNode;
-  Material2837: TMaterialNode;
-  Text2838: TTextNode;
-  FontStyle2839: TFontStyleNode;
-  Transform2840: TTransformNode;
-  Shape2841: TShapeNode;
-  Appearance2842: TAppearanceNode;
-  Material2843: TMaterialNode;
-  Text2844: TTextNode;
-  FontStyle2845: TFontStyleNode;
-  Transform2846: TTransformNode;
-  Group2847: TGroupNode;
-  TouchSensor2848: TTouchSensorNode;
-  Shape2849: TShapeNode;
-  Appearance2850: TAppearanceNode;
-  Material2851: TMaterialNode;
-  Box2852: TBoxNode;
-  Transform2853: TTransformNode;
-  Shape2854: TShapeNode;
-  Appearance2855: TAppearanceNode;
-  Material2856: TMaterialNode;
-  Text2857: TTextNode;
-  FontStyle2858: TFontStyleNode;
-  Transform2859: TTransformNode;
-  Transform2860: TTransformNode;
-  Shape2861: TShapeNode;
-  Appearance2862: TAppearanceNode;
-  Material2863: TMaterialNode;
-  Text2864: TTextNode;
-  FontStyle2865: TFontStyleNode;
-  Transform2866: TTransformNode;
-  Shape2867: TShapeNode;
-  Appearance2868: TAppearanceNode;
-  Material2869: TMaterialNode;
-  Box2870: TBoxNode;
-  Transform2871: TTransformNode;
-  Shape2872: TShapeNode;
-  Appearance2873: TAppearanceNode;
-  Material2874: TMaterialNode;
-  Box2875: TBoxNode;
-  Transform2876: TTransformNode;
-  Shape2877: TShapeNode;
-  Appearance2878: TAppearanceNode;
-  Material2879: TMaterialNode;
-  Box2880: TBoxNode;
-  Group2881: TGroupNode;
-  PlaneSensor2882: TPlaneSensorNode;
-  Transform2883: TTransformNode;
-  Shape2884: TShapeNode;
-  Appearance2885: TAppearanceNode;
-  Material2886: TMaterialNode;
-  Box2887: TBoxNode;
-  Transform2888: TTransformNode;
-  Shape2889: TShapeNode;
-  Appearance2890: TAppearanceNode;
-  Material2891: TMaterialNode;
-  Text2892: TTextNode;
-  FontStyle2893: TFontStyleNode;
-  Transform2894: TTransformNode;
-  Shape2895: TShapeNode;
-  Appearance2896: TAppearanceNode;
-  Material2897: TMaterialNode;
-  Text2898: TTextNode;
-  FontStyle2899: TFontStyleNode;
-  Transform2900: TTransformNode;
-  Group2901: TGroupNode;
-  TouchSensor2902: TTouchSensorNode;
-  Shape2903: TShapeNode;
-  Appearance2904: TAppearanceNode;
-  Material2905: TMaterialNode;
-  Box2906: TBoxNode;
-  Transform2907: TTransformNode;
-  Shape2908: TShapeNode;
-  Appearance2909: TAppearanceNode;
-  Material2910: TMaterialNode;
-  Text2911: TTextNode;
-  FontStyle2912: TFontStyleNode;
-  Transform2913: TTransformNode;
-  Transform2914: TTransformNode;
-  Shape2915: TShapeNode;
-  Appearance2916: TAppearanceNode;
-  Material2917: TMaterialNode;
-  Text2918: TTextNode;
-  FontStyle2919: TFontStyleNode;
-  Transform2920: TTransformNode;
-  Shape2921: TShapeNode;
-  Appearance2922: TAppearanceNode;
-  Material2923: TMaterialNode;
-  Box2924: TBoxNode;
-  Transform2925: TTransformNode;
-  Shape2926: TShapeNode;
-  Appearance2927: TAppearanceNode;
-  Material2928: TMaterialNode;
-  Box2929: TBoxNode;
-  Transform2930: TTransformNode;
-  Shape2931: TShapeNode;
-  Appearance2932: TAppearanceNode;
-  Material2933: TMaterialNode;
-  Box2934: TBoxNode;
-  Group2935: TGroupNode;
-  PlaneSensor2936: TPlaneSensorNode;
-  Transform2937: TTransformNode;
-  Shape2938: TShapeNode;
-  Appearance2939: TAppearanceNode;
-  Material2940: TMaterialNode;
-  Box2941: TBoxNode;
-  Transform2942: TTransformNode;
-  Shape2943: TShapeNode;
-  Appearance2944: TAppearanceNode;
-  Material2945: TMaterialNode;
-  Text2946: TTextNode;
-  FontStyle2947: TFontStyleNode;
-  Transform2948: TTransformNode;
-  Shape2949: TShapeNode;
-  Appearance2950: TAppearanceNode;
-  Material2951: TMaterialNode;
-  Text2952: TTextNode;
-  FontStyle2953: TFontStyleNode;
-  Transform2954: TTransformNode;
-  Group2955: TGroupNode;
-  TouchSensor2956: TTouchSensorNode;
-  Shape2957: TShapeNode;
-  Appearance2958: TAppearanceNode;
-  Material2959: TMaterialNode;
-  Box2960: TBoxNode;
-  Transform2961: TTransformNode;
-  Shape2962: TShapeNode;
-  Appearance2963: TAppearanceNode;
-  Material2964: TMaterialNode;
-  Text2965: TTextNode;
-  FontStyle2966: TFontStyleNode;
-  Transform2967: TTransformNode;
-  Shape2968: TShapeNode;
-  Appearance2969: TAppearanceNode;
-  Material2970: TMaterialNode;
-  Text2971: TTextNode;
-  FontStyle2972: TFontStyleNode;
-  Transform2973: TTransformNode;
-  Shape2974: TShapeNode;
-  Appearance2975: TAppearanceNode;
-  Material2976: TMaterialNode;
-  Box2977: TBoxNode;
-  Transform2978: TTransformNode;
-  Shape2979: TShapeNode;
-  Appearance2980: TAppearanceNode;
-  Material2981: TMaterialNode;
-  Text2982: TTextNode;
-  FontStyle2983: TFontStyleNode;
-  Transform2984: TTransformNode;
+  Transform2774: TTransformNode;
+  Shape2775: TShapeNode;
+  Appearance2776: TAppearanceNode;
+  Material2777: TMaterialNode;
+  Box2778: TBoxNode;
+  Transform2779: TTransformNode;
+  Shape2780: TShapeNode;
+  Appearance2781: TAppearanceNode;
+  Material2782: TMaterialNode;
+  Box2783: TBoxNode;
+  Transform2784: TTransformNode;
+  Shape2785: TShapeNode;
+  Appearance2786: TAppearanceNode;
+  Material2787: TMaterialNode;
+  Box2788: TBoxNode;
+  Group2789: TGroupNode;
+  PlaneSensor2790: TPlaneSensorNode;
+  Transform2791: TTransformNode;
+  Shape2792: TShapeNode;
+  Appearance2793: TAppearanceNode;
+  Material2794: TMaterialNode;
+  Box2795: TBoxNode;
+  Transform2796: TTransformNode;
+  Shape2797: TShapeNode;
+  Appearance2798: TAppearanceNode;
+  Material2799: TMaterialNode;
+  Text2800: TTextNode;
+  FontStyle2801: TFontStyleNode;
+  Transform2802: TTransformNode;
+  Shape2803: TShapeNode;
+  Appearance2804: TAppearanceNode;
+  Material2805: TMaterialNode;
+  Text2806: TTextNode;
+  FontStyle2807: TFontStyleNode;
+  Transform2808: TTransformNode;
+  Group2809: TGroupNode;
+  TouchSensor2810: TTouchSensorNode;
+  Shape2811: TShapeNode;
+  Appearance2812: TAppearanceNode;
+  Material2813: TMaterialNode;
+  Box2814: TBoxNode;
+  Transform2815: TTransformNode;
+  Shape2816: TShapeNode;
+  Appearance2817: TAppearanceNode;
+  Material2818: TMaterialNode;
+  Text2819: TTextNode;
+  FontStyle2820: TFontStyleNode;
+  Transform2821: TTransformNode;
+  Shape2822: TShapeNode;
+  Appearance2823: TAppearanceNode;
+  Material2824: TMaterialNode;
+  Text2825: TTextNode;
+  FontStyle2826: TFontStyleNode;
+  Transform2827: TTransformNode;
+  Shape2828: TShapeNode;
+  Appearance2829: TAppearanceNode;
+  Material2830: TMaterialNode;
+  Box2831: TBoxNode;
+  Transform2832: TTransformNode;
+  Shape2833: TShapeNode;
+  Appearance2834: TAppearanceNode;
+  Material2835: TMaterialNode;
+  Text2836: TTextNode;
+  FontStyle2837: TFontStyleNode;
+  Transform2838: TTransformNode;
+  Transform2839: TTransformNode;
+  Shape2840: TShapeNode;
+  Appearance2841: TAppearanceNode;
+  Material2842: TMaterialNode;
+  Box2843: TBoxNode;
+  Transform2844: TTransformNode;
+  Shape2845: TShapeNode;
+  Appearance2846: TAppearanceNode;
+  Material2847: TMaterialNode;
+  Text2848: TTextNode;
+  FontStyle2849: TFontStyleNode;
+  Transform2850: TTransformNode;
+  Transform2851: TTransformNode;
+  Shape2852: TShapeNode;
+  Appearance2853: TAppearanceNode;
+  Material2854: TMaterialNode;
+  Text2855: TTextNode;
+  FontStyle2856: TFontStyleNode;
+  Transform2857: TTransformNode;
+  Shape2858: TShapeNode;
+  Appearance2859: TAppearanceNode;
+  Material2860: TMaterialNode;
+  Box2861: TBoxNode;
+  Transform2862: TTransformNode;
+  Shape2863: TShapeNode;
+  Appearance2864: TAppearanceNode;
+  Material2865: TMaterialNode;
+  Box2866: TBoxNode;
+  Transform2867: TTransformNode;
+  Shape2868: TShapeNode;
+  Appearance2869: TAppearanceNode;
+  Material2870: TMaterialNode;
+  Box2871: TBoxNode;
+  Transform2872: TTransformNode;
+  Shape2873: TShapeNode;
+  Appearance2874: TAppearanceNode;
+  Material2875: TMaterialNode;
+  Box2876: TBoxNode;
+  Group2877: TGroupNode;
+  PlaneSensor2878: TPlaneSensorNode;
+  Transform2879: TTransformNode;
+  Shape2880: TShapeNode;
+  Appearance2881: TAppearanceNode;
+  Material2882: TMaterialNode;
+  Box2883: TBoxNode;
+  Transform2884: TTransformNode;
+  Shape2885: TShapeNode;
+  Appearance2886: TAppearanceNode;
+  Material2887: TMaterialNode;
+  Text2888: TTextNode;
+  FontStyle2889: TFontStyleNode;
+  Transform2890: TTransformNode;
+  Shape2891: TShapeNode;
+  Appearance2892: TAppearanceNode;
+  Material2893: TMaterialNode;
+  Text2894: TTextNode;
+  FontStyle2895: TFontStyleNode;
+  Transform2896: TTransformNode;
+  Group2897: TGroupNode;
+  TouchSensor2898: TTouchSensorNode;
+  Shape2899: TShapeNode;
+  Appearance2900: TAppearanceNode;
+  Material2901: TMaterialNode;
+  Box2902: TBoxNode;
+  Transform2903: TTransformNode;
+  Shape2904: TShapeNode;
+  Appearance2905: TAppearanceNode;
+  Material2906: TMaterialNode;
+  Text2907: TTextNode;
+  FontStyle2908: TFontStyleNode;
+  Transform2909: TTransformNode;
+  Transform2910: TTransformNode;
+  Shape2911: TShapeNode;
+  Appearance2912: TAppearanceNode;
+  Material2913: TMaterialNode;
+  Text2914: TTextNode;
+  FontStyle2915: TFontStyleNode;
+  Transform2916: TTransformNode;
+  Shape2917: TShapeNode;
+  Appearance2918: TAppearanceNode;
+  Material2919: TMaterialNode;
+  Box2920: TBoxNode;
+  Transform2921: TTransformNode;
+  Shape2922: TShapeNode;
+  Appearance2923: TAppearanceNode;
+  Material2924: TMaterialNode;
+  Box2925: TBoxNode;
+  Transform2926: TTransformNode;
+  Shape2927: TShapeNode;
+  Appearance2928: TAppearanceNode;
+  Material2929: TMaterialNode;
+  Box2930: TBoxNode;
+  Transform2931: TTransformNode;
+  Shape2932: TShapeNode;
+  Appearance2933: TAppearanceNode;
+  Material2934: TMaterialNode;
+  Box2935: TBoxNode;
+  Group2936: TGroupNode;
+  PlaneSensor2937: TPlaneSensorNode;
+  Transform2938: TTransformNode;
+  Shape2939: TShapeNode;
+  Appearance2940: TAppearanceNode;
+  Material2941: TMaterialNode;
+  Box2942: TBoxNode;
+  Transform2943: TTransformNode;
+  Shape2944: TShapeNode;
+  Appearance2945: TAppearanceNode;
+  Material2946: TMaterialNode;
+  Text2947: TTextNode;
+  FontStyle2948: TFontStyleNode;
+  Transform2949: TTransformNode;
+  Shape2950: TShapeNode;
+  Appearance2951: TAppearanceNode;
+  Material2952: TMaterialNode;
+  Text2953: TTextNode;
+  FontStyle2954: TFontStyleNode;
+  Transform2955: TTransformNode;
+  Group2956: TGroupNode;
+  TouchSensor2957: TTouchSensorNode;
+  Shape2958: TShapeNode;
+  Appearance2959: TAppearanceNode;
+  Material2960: TMaterialNode;
+  Box2961: TBoxNode;
+  Transform2962: TTransformNode;
+  Shape2963: TShapeNode;
+  Appearance2964: TAppearanceNode;
+  Material2965: TMaterialNode;
+  Text2966: TTextNode;
+  FontStyle2967: TFontStyleNode;
+  Transform2968: TTransformNode;
+  Transform2969: TTransformNode;
+  Shape2970: TShapeNode;
+  Appearance2971: TAppearanceNode;
+  Material2972: TMaterialNode;
+  Text2973: TTextNode;
+  FontStyle2974: TFontStyleNode;
+  Transform2975: TTransformNode;
+  Shape2976: TShapeNode;
+  Appearance2977: TAppearanceNode;
+  Material2978: TMaterialNode;
+  Box2979: TBoxNode;
+  Transform2980: TTransformNode;
+  Shape2981: TShapeNode;
+  Appearance2982: TAppearanceNode;
+  Material2983: TMaterialNode;
+  Box2984: TBoxNode;
   Transform2985: TTransformNode;
   Shape2986: TShapeNode;
   Appearance2987: TAppearanceNode;
@@ -3373,237 +3537,237 @@ var
   Shape2991: TShapeNode;
   Appearance2992: TAppearanceNode;
   Material2993: TMaterialNode;
-  Text2994: TTextNode;
-  FontStyle2995: TFontStyleNode;
-  Transform2996: TTransformNode;
+  Box2994: TBoxNode;
+  Group2995: TGroupNode;
+  PlaneSensor2996: TPlaneSensorNode;
   Transform2997: TTransformNode;
   Shape2998: TShapeNode;
   Appearance2999: TAppearanceNode;
   Material3000: TMaterialNode;
-  Text3001: TTextNode;
-  FontStyle3002: TFontStyleNode;
-  Transform3003: TTransformNode;
-  Shape3004: TShapeNode;
-  Appearance3005: TAppearanceNode;
-  Material3006: TMaterialNode;
-  Box3007: TBoxNode;
+  Box3001: TBoxNode;
+  Transform3002: TTransformNode;
+  Shape3003: TShapeNode;
+  Appearance3004: TAppearanceNode;
+  Material3005: TMaterialNode;
+  Text3006: TTextNode;
+  FontStyle3007: TFontStyleNode;
   Transform3008: TTransformNode;
   Shape3009: TShapeNode;
   Appearance3010: TAppearanceNode;
   Material3011: TMaterialNode;
-  Box3012: TBoxNode;
-  Transform3013: TTransformNode;
-  Shape3014: TShapeNode;
-  Appearance3015: TAppearanceNode;
-  Material3016: TMaterialNode;
-  Box3017: TBoxNode;
-  Transform3018: TTransformNode;
-  Shape3019: TShapeNode;
-  Appearance3020: TAppearanceNode;
-  Material3021: TMaterialNode;
-  Box3022: TBoxNode;
-  Group3023: TGroupNode;
-  PlaneSensor3024: TPlaneSensorNode;
-  Transform3025: TTransformNode;
-  Shape3026: TShapeNode;
-  Appearance3027: TAppearanceNode;
-  Material3028: TMaterialNode;
-  Box3029: TBoxNode;
-  Transform3030: TTransformNode;
-  Shape3031: TShapeNode;
-  Appearance3032: TAppearanceNode;
-  Material3033: TMaterialNode;
-  Text3034: TTextNode;
-  FontStyle3035: TFontStyleNode;
-  Transform3036: TTransformNode;
-  Shape3037: TShapeNode;
-  Appearance3038: TAppearanceNode;
-  Material3039: TMaterialNode;
-  Text3040: TTextNode;
-  FontStyle3041: TFontStyleNode;
-  Transform3042: TTransformNode;
-  Group3043: TGroupNode;
-  TouchSensor3044: TTouchSensorNode;
-  Shape3045: TShapeNode;
-  Appearance3046: TAppearanceNode;
-  Material3047: TMaterialNode;
-  Box3048: TBoxNode;
-  Transform3049: TTransformNode;
-  Shape3050: TShapeNode;
-  Appearance3051: TAppearanceNode;
-  Material3052: TMaterialNode;
-  Text3053: TTextNode;
-  FontStyle3054: TFontStyleNode;
-  Transform3055: TTransformNode;
-  Transform3056: TTransformNode;
-  Shape3057: TShapeNode;
-  Appearance3058: TAppearanceNode;
-  Material3059: TMaterialNode;
-  Text3060: TTextNode;
-  FontStyle3061: TFontStyleNode;
-  Transform3062: TTransformNode;
-  Shape3063: TShapeNode;
-  Appearance3064: TAppearanceNode;
-  Material3065: TMaterialNode;
-  Box3066: TBoxNode;
-  Transform3067: TTransformNode;
-  Shape3068: TShapeNode;
-  Appearance3069: TAppearanceNode;
-  Material3070: TMaterialNode;
-  Box3071: TBoxNode;
-  Transform3072: TTransformNode;
-  Shape3073: TShapeNode;
-  Appearance3074: TAppearanceNode;
-  Material3075: TMaterialNode;
-  Box3076: TBoxNode;
-  Transform3077: TTransformNode;
-  Shape3078: TShapeNode;
-  Appearance3079: TAppearanceNode;
-  Material3080: TMaterialNode;
-  Box3081: TBoxNode;
-  Group3082: TGroupNode;
-  PlaneSensor3083: TPlaneSensorNode;
-  Transform3084: TTransformNode;
-  Shape3085: TShapeNode;
-  Appearance3086: TAppearanceNode;
-  Material3087: TMaterialNode;
-  Box3088: TBoxNode;
-  Transform3089: TTransformNode;
-  Shape3090: TShapeNode;
-  Appearance3091: TAppearanceNode;
-  Material3092: TMaterialNode;
-  Text3093: TTextNode;
-  FontStyle3094: TFontStyleNode;
-  Transform3095: TTransformNode;
-  Shape3096: TShapeNode;
-  Appearance3097: TAppearanceNode;
-  Material3098: TMaterialNode;
-  Text3099: TTextNode;
-  FontStyle3100: TFontStyleNode;
-  Transform3101: TTransformNode;
-  Group3102: TGroupNode;
-  TouchSensor3103: TTouchSensorNode;
-  Shape3104: TShapeNode;
-  Appearance3105: TAppearanceNode;
-  Material3106: TMaterialNode;
-  Box3107: TBoxNode;
-  Transform3108: TTransformNode;
-  Shape3109: TShapeNode;
-  Appearance3110: TAppearanceNode;
-  Material3111: TMaterialNode;
-  Text3112: TTextNode;
-  FontStyle3113: TFontStyleNode;
-  Transform3114: TTransformNode;
-  Transform3115: TTransformNode;
-  Shape3116: TShapeNode;
-  Appearance3117: TAppearanceNode;
-  Material3118: TMaterialNode;
-  Text3119: TTextNode;
-  FontStyle3120: TFontStyleNode;
-  Transform3121: TTransformNode;
-  Shape3122: TShapeNode;
-  Appearance3123: TAppearanceNode;
-  Material3124: TMaterialNode;
-  Box3125: TBoxNode;
-  Transform3126: TTransformNode;
-  Shape3127: TShapeNode;
-  Appearance3128: TAppearanceNode;
-  Material3129: TMaterialNode;
-  Box3130: TBoxNode;
-  Transform3131: TTransformNode;
-  Shape3132: TShapeNode;
-  Appearance3133: TAppearanceNode;
-  Material3134: TMaterialNode;
-  Box3135: TBoxNode;
-  Transform3136: TTransformNode;
-  Shape3137: TShapeNode;
-  Appearance3138: TAppearanceNode;
-  Material3139: TMaterialNode;
-  Box3140: TBoxNode;
-  Group3141: TGroupNode;
-  PlaneSensor3142: TPlaneSensorNode;
-  Transform3143: TTransformNode;
-  Shape3144: TShapeNode;
-  Appearance3145: TAppearanceNode;
-  Material3146: TMaterialNode;
-  Box3147: TBoxNode;
-  Transform3148: TTransformNode;
-  Shape3149: TShapeNode;
-  Appearance3150: TAppearanceNode;
-  Material3151: TMaterialNode;
-  Text3152: TTextNode;
-  FontStyle3153: TFontStyleNode;
-  Transform3154: TTransformNode;
-  Shape3155: TShapeNode;
-  Appearance3156: TAppearanceNode;
-  Material3157: TMaterialNode;
-  Text3158: TTextNode;
-  FontStyle3159: TFontStyleNode;
-  Transform3160: TTransformNode;
-  Group3161: TGroupNode;
-  TouchSensor3162: TTouchSensorNode;
-  Shape3163: TShapeNode;
-  Appearance3164: TAppearanceNode;
-  Material3165: TMaterialNode;
-  Box3166: TBoxNode;
-  Transform3167: TTransformNode;
-  Shape3168: TShapeNode;
-  Appearance3169: TAppearanceNode;
-  Material3170: TMaterialNode;
-  Text3171: TTextNode;
-  FontStyle3172: TFontStyleNode;
-  Group3173: TGroupNode;
-  TouchSensor3174: TTouchSensorNode;
-  Transform3175: TTransformNode;
-  Shape3176: TShapeNode;
-  Appearance3177: TAppearanceNode;
-  Material3178: TMaterialNode;
-  Box3179: TBoxNode;
-  Transform3180: TTransformNode;
-  Shape3181: TShapeNode;
-  Appearance3182: TAppearanceNode;
-  Material3183: TMaterialNode;
-  Text3184: TTextNode;
-  FontStyle3185: TFontStyleNode;
-  Transform3186: TTransformNode;
-  Shape3187: TShapeNode;
-  Appearance3188: TAppearanceNode;
-  Material3189: TMaterialNode;
-  Text3190: TTextNode;
-  FontStyle3191: TFontStyleNode;
-  Transform3192: TTransformNode;
-  Shape3193: TShapeNode;
-  Appearance3194: TAppearanceNode;
-  Material3195: TMaterialNode;
-  Text3196: TTextNode;
-  FontStyle3197: TFontStyleNode;
-  Switch3198: TSwitchNode;
-  Transform3199: TTransformNode;
-  Transform3200: TTransformNode;
-  Shape3201: TShapeNode;
-  Appearance3202: TAppearanceNode;
-  Material3203: TMaterialNode;
-  Box3204: TBoxNode;
-  Transform3205: TTransformNode;
-  Shape3206: TShapeNode;
-  Appearance3207: TAppearanceNode;
-  Material3208: TMaterialNode;
-  Text3209: TTextNode;
-  FontStyle3210: TFontStyleNode;
-  StringSensor3211: TStringSensorNode;
-  StringSensor3212: TStringSensorNode;
-  Script3213: TScriptNode;
-  FieldVal3214: TMFNode;
-  FieldVal3361: TMFNode;
-  FieldVal3508: TMFNode;
-  FieldVal3655: TMFNode;
-  FieldVal3659: TMFNode;
-  FieldVal3663: TMFNode;
-  FieldVal3667: TSFNode;
-  FieldVal3669: TSFNode;
-  FieldVal3671: TSFNode;
-  FieldVal3673: TMFNode;
-  FieldVal3820: TMFNode;
+  Text3012: TTextNode;
+  FontStyle3013: TFontStyleNode;
+  Transform3014: TTransformNode;
+  Group3015: TGroupNode;
+  TouchSensor3016: TTouchSensorNode;
+  Shape3017: TShapeNode;
+  Appearance3018: TAppearanceNode;
+  Material3019: TMaterialNode;
+  Box3020: TBoxNode;
+  Transform3021: TTransformNode;
+  Shape3022: TShapeNode;
+  Appearance3023: TAppearanceNode;
+  Material3024: TMaterialNode;
+  Text3025: TTextNode;
+  FontStyle3026: TFontStyleNode;
+  Group3027: TGroupNode;
+  TouchSensor3028: TTouchSensorNode;
+  Transform3029: TTransformNode;
+  Shape3030: TShapeNode;
+  Appearance3031: TAppearanceNode;
+  Material3032: TMaterialNode;
+  Box3033: TBoxNode;
+  Transform3034: TTransformNode;
+  Shape3035: TShapeNode;
+  Appearance3036: TAppearanceNode;
+  Material3037: TMaterialNode;
+  Text3038: TTextNode;
+  FontStyle3039: TFontStyleNode;
+  Transform3040: TTransformNode;
+  Shape3041: TShapeNode;
+  Appearance3042: TAppearanceNode;
+  Material3043: TMaterialNode;
+  Text3044: TTextNode;
+  FontStyle3045: TFontStyleNode;
+  Transform3046: TTransformNode;
+  Shape3047: TShapeNode;
+  Appearance3048: TAppearanceNode;
+  Material3049: TMaterialNode;
+  Text3050: TTextNode;
+  FontStyle3051: TFontStyleNode;
+  Switch3052: TSwitchNode;
+  Transform3053: TTransformNode;
+  Transform3054: TTransformNode;
+  Shape3055: TShapeNode;
+  Appearance3056: TAppearanceNode;
+  Material3057: TMaterialNode;
+  Box3058: TBoxNode;
+  Transform3059: TTransformNode;
+  Shape3060: TShapeNode;
+  Appearance3061: TAppearanceNode;
+  Material3062: TMaterialNode;
+  Text3063: TTextNode;
+  FontStyle3064: TFontStyleNode;
+  StringSensor3065: TStringSensorNode;
+  StringSensor3066: TStringSensorNode;
+  Script3067: TScriptNode;
+  FieldVal3068: TMFNode;
+  FieldVal3215: TMFNode;
+  FieldVal3362: TMFNode;
+  FieldVal3509: TMFNode;
+  FieldVal3513: TMFNode;
+  FieldVal3517: TMFNode;
+  FieldVal3521: TSFNode;
+  FieldVal3523: TSFNode;
+  FieldVal3525: TSFNode;
+  FieldVal3527: TMFNode;
+  FieldVal3674: TMFNode;
+  FieldVal3847: TX3DEvent;
+  FieldVal3848: TX3DEvent;
+  FieldVal3849: TX3DEvent;
+  FieldVal3850: TX3DEvent;
+  FieldVal3851: TX3DEvent;
+  FieldVal3852: TX3DEvent;
+  FieldVal3853: TX3DEvent;
+  FieldVal3854: TX3DEvent;
+  FieldVal3855: TX3DEvent;
+  FieldVal3856: TX3DEvent;
+  FieldVal3857: TX3DEvent;
+  FieldVal3858: TX3DEvent;
+  FieldVal3859: TX3DEvent;
+  FieldVal3860: TX3DEvent;
+  FieldVal3861: TX3DEvent;
+  FieldVal3862: TX3DEvent;
+  FieldVal3863: TX3DEvent;
+  FieldVal3864: TX3DEvent;
+  FieldVal3865: TX3DEvent;
+  FieldVal3866: TX3DEvent;
+  FieldVal3867: TX3DEvent;
+  FieldVal3868: TX3DEvent;
+  FieldVal3869: TX3DEvent;
+  FieldVal3870: TX3DEvent;
+  FieldVal3871: TX3DEvent;
+  FieldVal3872: TX3DEvent;
+  FieldVal3873: TX3DEvent;
+  FieldVal3874: TX3DEvent;
+  FieldVal3875: TX3DEvent;
+  FieldVal3876: TX3DEvent;
+  FieldVal3877: TX3DEvent;
+  FieldVal3878: TX3DEvent;
+  FieldVal3879: TX3DEvent;
+  FieldVal3880: TX3DEvent;
+  FieldVal3881: TX3DEvent;
+  FieldVal3882: TX3DEvent;
+  FieldVal3883: TX3DEvent;
+  FieldVal3884: TX3DEvent;
+  FieldVal3885: TX3DEvent;
+  FieldVal3886: TX3DEvent;
+  FieldVal3887: TX3DEvent;
+  FieldVal3888: TX3DEvent;
+  FieldVal3889: TX3DEvent;
+  FieldVal3890: TX3DEvent;
+  FieldVal3891: TX3DEvent;
+  FieldVal3892: TX3DEvent;
+  FieldVal3893: TX3DEvent;
+  FieldVal3894: TX3DEvent;
+  FieldVal3895: TX3DEvent;
+  FieldVal3896: TX3DEvent;
+  FieldVal3897: TX3DEvent;
+  FieldVal3898: TX3DEvent;
+  FieldVal3899: TX3DEvent;
+  FieldVal3900: TX3DEvent;
+  FieldVal3901: TX3DEvent;
+  FieldVal3902: TX3DEvent;
+  FieldVal3903: TX3DEvent;
+  FieldVal3904: TX3DEvent;
+  FieldVal3905: TX3DEvent;
+  FieldVal3906: TX3DEvent;
+  FieldVal3907: TX3DEvent;
+  FieldVal3908: TX3DEvent;
+  FieldVal3909: TX3DEvent;
+  FieldVal3910: TX3DEvent;
+  FieldVal3911: TX3DEvent;
+  FieldVal3912: TX3DEvent;
+  FieldVal3913: TX3DEvent;
+  FieldVal3914: TX3DEvent;
+  FieldVal3915: TX3DEvent;
+  FieldVal3916: TX3DEvent;
+  FieldVal3917: TX3DEvent;
+  FieldVal3918: TX3DEvent;
+  FieldVal3919: TX3DEvent;
+  FieldVal3920: TX3DEvent;
+  FieldVal3921: TX3DEvent;
+  FieldVal3922: TX3DEvent;
+  FieldVal3923: TX3DEvent;
+  FieldVal3924: TX3DEvent;
+  FieldVal3925: TX3DEvent;
+  FieldVal3926: TX3DEvent;
+  FieldVal3927: TX3DEvent;
+  FieldVal3928: TX3DEvent;
+  FieldVal3929: TX3DEvent;
+  FieldVal3930: TX3DEvent;
+  FieldVal3931: TX3DEvent;
+  FieldVal3932: TX3DEvent;
+  FieldVal3933: TX3DEvent;
+  FieldVal3934: TX3DEvent;
+  FieldVal3935: TX3DEvent;
+  FieldVal3936: TX3DEvent;
+  FieldVal3937: TX3DEvent;
+  FieldVal3938: TX3DEvent;
+  FieldVal3939: TX3DEvent;
+  FieldVal3940: TX3DEvent;
+  FieldVal3941: TX3DEvent;
+  FieldVal3942: TX3DEvent;
+  FieldVal3943: TX3DEvent;
+  FieldVal3944: TX3DEvent;
+  FieldVal3945: TX3DEvent;
+  FieldVal3946: TX3DEvent;
+  FieldVal3947: TX3DEvent;
+  FieldVal3948: TX3DEvent;
+  FieldVal3949: TX3DEvent;
+  FieldVal3950: TX3DEvent;
+  FieldVal3951: TX3DEvent;
+  FieldVal3952: TX3DEvent;
+  FieldVal3953: TX3DEvent;
+  FieldVal3954: TX3DEvent;
+  FieldVal3955: TX3DEvent;
+  FieldVal3956: TX3DEvent;
+  FieldVal3957: TX3DEvent;
+  FieldVal3958: TX3DEvent;
+  FieldVal3959: TX3DEvent;
+  FieldVal3960: TX3DEvent;
+  FieldVal3961: TX3DEvent;
+  FieldVal3962: TX3DEvent;
+  FieldVal3963: TX3DEvent;
+  FieldVal3964: TX3DEvent;
+  FieldVal3965: TX3DEvent;
+  FieldVal3966: TX3DEvent;
+  FieldVal3967: TX3DEvent;
+  FieldVal3968: TX3DEvent;
+  FieldVal3969: TX3DEvent;
+  FieldVal3970: TX3DEvent;
+  FieldVal3971: TX3DEvent;
+  FieldVal3972: TX3DEvent;
+  FieldVal3973: TX3DEvent;
+  FieldVal3974: TX3DEvent;
+  FieldVal3975: TX3DEvent;
+  FieldVal3976: TX3DEvent;
+  FieldVal3977: TX3DEvent;
+  FieldVal3978: TX3DEvent;
+  FieldVal3979: TX3DEvent;
+  FieldVal3980: TX3DEvent;
+  FieldVal3981: TX3DEvent;
+  FieldVal3982: TX3DEvent;
+  FieldVal3983: TX3DEvent;
+  FieldVal3984: TX3DEvent;
+  FieldVal3985: TX3DEvent;
+  FieldVal3986: TX3DEvent;
+  FieldVal3987: TX3DEvent;
+  FieldVal3988: TX3DEvent;
+  FieldVal3989: TX3DEvent;
+  FieldVal3990: TX3DEvent;
+  FieldVal3991: TX3DEvent;
+  FieldVal3992: TX3DEvent;
   FieldVal3993: TX3DEvent;
   FieldVal3994: TX3DEvent;
   FieldVal3995: TX3DEvent;
@@ -3617,32 +3781,13 @@ var
   FieldVal4003: TX3DEvent;
   FieldVal4004: TX3DEvent;
   FieldVal4005: TX3DEvent;
-  FieldVal4006: TX3DEvent;
-  FieldVal4007: TX3DEvent;
-  FieldVal4008: TX3DEvent;
-  FieldVal4009: TX3DEvent;
-  FieldVal4010: TX3DEvent;
-  FieldVal4011: TX3DEvent;
-  FieldVal4012: TX3DEvent;
-  FieldVal4013: TX3DEvent;
-  FieldVal4014: TX3DEvent;
-  FieldVal4015: TX3DEvent;
-  FieldVal4016: TX3DEvent;
-  FieldVal4017: TX3DEvent;
-  FieldVal4018: TX3DEvent;
-  FieldVal4019: TX3DEvent;
-  FieldVal4020: TX3DEvent;
-  FieldVal4021: TX3DEvent;
-  FieldVal4022: TX3DEvent;
-  FieldVal4023: TX3DEvent;
-  FieldVal4024: TX3DEvent;
-  FieldVal4025: TX3DEvent;
-  FieldVal4026: TX3DEvent;
-  FieldVal4027: TX3DEvent;
-  FieldVal4028: TX3DEvent;
-  FieldVal4029: TX3DEvent;
-  FieldVal4030: TX3DEvent;
-  FieldVal4031: TX3DEvent;
+  FieldVal4006: TMFNode;
+  FieldVal4010: TMFNode;
+  FieldVal4014: TMFNode;
+  FieldVal4018: TMFNode;
+  FieldVal4022: TMFNode;
+  FieldVal4026: TMFNode;
+  FieldVal4030: TSFNode;
   FieldVal4032: TX3DEvent;
   FieldVal4033: TX3DEvent;
   FieldVal4034: TX3DEvent;
@@ -3651,22 +3796,10 @@ var
   FieldVal4037: TX3DEvent;
   FieldVal4038: TX3DEvent;
   FieldVal4039: TX3DEvent;
-  FieldVal4040: TX3DEvent;
-  FieldVal4041: TX3DEvent;
-  FieldVal4042: TX3DEvent;
-  FieldVal4043: TX3DEvent;
-  FieldVal4044: TX3DEvent;
-  FieldVal4045: TX3DEvent;
-  FieldVal4046: TX3DEvent;
-  FieldVal4047: TX3DEvent;
-  FieldVal4048: TX3DEvent;
-  FieldVal4049: TX3DEvent;
-  FieldVal4050: TX3DEvent;
-  FieldVal4051: TX3DEvent;
-  FieldVal4052: TX3DEvent;
-  FieldVal4053: TX3DEvent;
-  FieldVal4054: TX3DEvent;
-  FieldVal4055: TX3DEvent;
+  FieldVal4040: TMFNode;
+  FieldVal4044: TMFNode;
+  FieldVal4048: TMFNode;
+  FieldVal4052: TMFNode;
   FieldVal4056: TX3DEvent;
   FieldVal4057: TX3DEvent;
   FieldVal4058: TX3DEvent;
@@ -3676,33 +3809,12 @@ var
   FieldVal4062: TX3DEvent;
   FieldVal4063: TX3DEvent;
   FieldVal4064: TX3DEvent;
-  FieldVal4065: TX3DEvent;
-  FieldVal4066: TX3DEvent;
-  FieldVal4067: TX3DEvent;
-  FieldVal4068: TX3DEvent;
-  FieldVal4069: TX3DEvent;
-  FieldVal4070: TX3DEvent;
-  FieldVal4071: TX3DEvent;
-  FieldVal4072: TX3DEvent;
-  FieldVal4073: TX3DEvent;
-  FieldVal4074: TX3DEvent;
-  FieldVal4075: TX3DEvent;
-  FieldVal4076: TX3DEvent;
-  FieldVal4077: TX3DEvent;
-  FieldVal4078: TX3DEvent;
-  FieldVal4079: TX3DEvent;
-  FieldVal4080: TX3DEvent;
-  FieldVal4081: TX3DEvent;
-  FieldVal4082: TX3DEvent;
-  FieldVal4083: TX3DEvent;
-  FieldVal4084: TX3DEvent;
-  FieldVal4085: TX3DEvent;
-  FieldVal4086: TX3DEvent;
-  FieldVal4087: TX3DEvent;
-  FieldVal4088: TX3DEvent;
-  FieldVal4089: TX3DEvent;
-  FieldVal4090: TX3DEvent;
-  FieldVal4091: TX3DEvent;
+  FieldVal4065: TSFNode;
+  FieldVal4067: TSFNode;
+  FieldVal4069: TSFNode;
+  FieldVal4071: TSFNode;
+  FieldVal4073: TMFNode;
+  FieldVal4085: TMFNode;
   FieldVal4092: TX3DEvent;
   FieldVal4093: TX3DEvent;
   FieldVal4094: TX3DEvent;
@@ -3763,13 +3875,32 @@ var
   FieldVal4149: TX3DEvent;
   FieldVal4150: TX3DEvent;
   FieldVal4151: TX3DEvent;
-  FieldVal4152: TMFNode;
-  FieldVal4156: TMFNode;
-  FieldVal4160: TMFNode;
-  FieldVal4164: TMFNode;
-  FieldVal4168: TMFNode;
-  FieldVal4172: TMFNode;
-  FieldVal4176: TSFNode;
+  FieldVal4152: TX3DEvent;
+  FieldVal4153: TX3DEvent;
+  FieldVal4154: TX3DEvent;
+  FieldVal4155: TX3DEvent;
+  FieldVal4156: TX3DEvent;
+  FieldVal4157: TX3DEvent;
+  FieldVal4158: TX3DEvent;
+  FieldVal4159: TX3DEvent;
+  FieldVal4160: TX3DEvent;
+  FieldVal4161: TX3DEvent;
+  FieldVal4162: TX3DEvent;
+  FieldVal4163: TX3DEvent;
+  FieldVal4164: TX3DEvent;
+  FieldVal4165: TX3DEvent;
+  FieldVal4166: TX3DEvent;
+  FieldVal4167: TX3DEvent;
+  FieldVal4168: TX3DEvent;
+  FieldVal4169: TX3DEvent;
+  FieldVal4170: TX3DEvent;
+  FieldVal4171: TX3DEvent;
+  FieldVal4172: TX3DEvent;
+  FieldVal4173: TX3DEvent;
+  FieldVal4174: TX3DEvent;
+  FieldVal4175: TX3DEvent;
+  FieldVal4176: TX3DEvent;
+  FieldVal4177: TX3DEvent;
   FieldVal4178: TX3DEvent;
   FieldVal4179: TX3DEvent;
   FieldVal4180: TX3DEvent;
@@ -3778,10 +3909,22 @@ var
   FieldVal4183: TX3DEvent;
   FieldVal4184: TX3DEvent;
   FieldVal4185: TX3DEvent;
-  FieldVal4186: TMFNode;
-  FieldVal4190: TMFNode;
-  FieldVal4194: TMFNode;
-  FieldVal4198: TMFNode;
+  FieldVal4186: TX3DEvent;
+  FieldVal4187: TX3DEvent;
+  FieldVal4188: TX3DEvent;
+  FieldVal4189: TX3DEvent;
+  FieldVal4190: TX3DEvent;
+  FieldVal4191: TX3DEvent;
+  FieldVal4192: TX3DEvent;
+  FieldVal4193: TX3DEvent;
+  FieldVal4194: TX3DEvent;
+  FieldVal4195: TX3DEvent;
+  FieldVal4196: TX3DEvent;
+  FieldVal4197: TX3DEvent;
+  FieldVal4198: TX3DEvent;
+  FieldVal4199: TX3DEvent;
+  FieldVal4200: TX3DEvent;
+  FieldVal4201: TX3DEvent;
   FieldVal4202: TX3DEvent;
   FieldVal4203: TX3DEvent;
   FieldVal4204: TX3DEvent;
@@ -3791,12 +3934,33 @@ var
   FieldVal4208: TX3DEvent;
   FieldVal4209: TX3DEvent;
   FieldVal4210: TX3DEvent;
-  FieldVal4211: TSFNode;
-  FieldVal4213: TSFNode;
-  FieldVal4215: TSFNode;
-  FieldVal4217: TSFNode;
-  FieldVal4219: TMFNode;
-  FieldVal4231: TMFNode;
+  FieldVal4211: TX3DEvent;
+  FieldVal4212: TX3DEvent;
+  FieldVal4213: TX3DEvent;
+  FieldVal4214: TX3DEvent;
+  FieldVal4215: TX3DEvent;
+  FieldVal4216: TX3DEvent;
+  FieldVal4217: TX3DEvent;
+  FieldVal4218: TX3DEvent;
+  FieldVal4219: TX3DEvent;
+  FieldVal4220: TX3DEvent;
+  FieldVal4221: TX3DEvent;
+  FieldVal4222: TX3DEvent;
+  FieldVal4223: TX3DEvent;
+  FieldVal4224: TX3DEvent;
+  FieldVal4225: TX3DEvent;
+  FieldVal4226: TX3DEvent;
+  FieldVal4227: TX3DEvent;
+  FieldVal4228: TX3DEvent;
+  FieldVal4229: TX3DEvent;
+  FieldVal4230: TX3DEvent;
+  FieldVal4231: TX3DEvent;
+  FieldVal4232: TX3DEvent;
+  FieldVal4233: TX3DEvent;
+  FieldVal4234: TX3DEvent;
+  FieldVal4235: TX3DEvent;
+  FieldVal4236: TX3DEvent;
+  FieldVal4237: TX3DEvent;
   FieldVal4238: TX3DEvent;
   FieldVal4239: TX3DEvent;
   FieldVal4240: TX3DEvent;
@@ -3832,155 +3996,9 @@ var
   FieldVal4270: TX3DEvent;
   FieldVal4271: TX3DEvent;
   FieldVal4272: TX3DEvent;
-  FieldVal4273: TX3DEvent;
-  FieldVal4274: TX3DEvent;
-  FieldVal4275: TX3DEvent;
-  FieldVal4276: TX3DEvent;
-  FieldVal4277: TX3DEvent;
-  FieldVal4278: TX3DEvent;
-  FieldVal4279: TX3DEvent;
-  FieldVal4280: TX3DEvent;
-  FieldVal4281: TX3DEvent;
-  FieldVal4282: TX3DEvent;
-  FieldVal4283: TX3DEvent;
-  FieldVal4284: TX3DEvent;
-  FieldVal4285: TX3DEvent;
-  FieldVal4286: TX3DEvent;
-  FieldVal4287: TX3DEvent;
-  FieldVal4288: TX3DEvent;
-  FieldVal4289: TX3DEvent;
-  FieldVal4290: TX3DEvent;
-  FieldVal4291: TX3DEvent;
-  FieldVal4292: TX3DEvent;
-  FieldVal4293: TX3DEvent;
-  FieldVal4294: TX3DEvent;
-  FieldVal4295: TX3DEvent;
-  FieldVal4296: TX3DEvent;
-  FieldVal4297: TX3DEvent;
-  FieldVal4298: TX3DEvent;
-  FieldVal4299: TX3DEvent;
-  FieldVal4300: TX3DEvent;
-  FieldVal4301: TX3DEvent;
-  FieldVal4302: TX3DEvent;
-  FieldVal4303: TX3DEvent;
-  FieldVal4304: TX3DEvent;
-  FieldVal4305: TX3DEvent;
-  FieldVal4306: TX3DEvent;
-  FieldVal4307: TX3DEvent;
-  FieldVal4308: TX3DEvent;
-  FieldVal4309: TX3DEvent;
-  FieldVal4310: TX3DEvent;
-  FieldVal4311: TX3DEvent;
-  FieldVal4312: TX3DEvent;
-  FieldVal4313: TX3DEvent;
-  FieldVal4314: TX3DEvent;
-  FieldVal4315: TX3DEvent;
-  FieldVal4316: TX3DEvent;
-  FieldVal4317: TX3DEvent;
-  FieldVal4318: TX3DEvent;
-  FieldVal4319: TX3DEvent;
-  FieldVal4320: TX3DEvent;
-  FieldVal4321: TX3DEvent;
-  FieldVal4322: TX3DEvent;
-  FieldVal4323: TX3DEvent;
-  FieldVal4324: TX3DEvent;
-  FieldVal4325: TX3DEvent;
-  FieldVal4326: TX3DEvent;
-  FieldVal4327: TX3DEvent;
-  FieldVal4328: TX3DEvent;
-  FieldVal4329: TX3DEvent;
-  FieldVal4330: TX3DEvent;
-  FieldVal4331: TX3DEvent;
-  FieldVal4332: TX3DEvent;
-  FieldVal4333: TX3DEvent;
-  FieldVal4334: TX3DEvent;
-  FieldVal4335: TX3DEvent;
-  FieldVal4336: TX3DEvent;
-  FieldVal4337: TX3DEvent;
-  FieldVal4338: TX3DEvent;
-  FieldVal4339: TX3DEvent;
-  FieldVal4340: TX3DEvent;
-  FieldVal4341: TX3DEvent;
-  FieldVal4342: TX3DEvent;
-  FieldVal4343: TX3DEvent;
-  FieldVal4344: TX3DEvent;
-  FieldVal4345: TX3DEvent;
-  FieldVal4346: TX3DEvent;
-  FieldVal4347: TX3DEvent;
-  FieldVal4348: TX3DEvent;
-  FieldVal4349: TX3DEvent;
-  FieldVal4350: TX3DEvent;
-  FieldVal4351: TX3DEvent;
-  FieldVal4352: TX3DEvent;
-  FieldVal4353: TX3DEvent;
-  FieldVal4354: TX3DEvent;
-  FieldVal4355: TX3DEvent;
-  FieldVal4356: TX3DEvent;
-  FieldVal4357: TX3DEvent;
-  FieldVal4358: TX3DEvent;
-  FieldVal4359: TX3DEvent;
-  FieldVal4360: TX3DEvent;
-  FieldVal4361: TX3DEvent;
-  FieldVal4362: TX3DEvent;
-  FieldVal4363: TX3DEvent;
-  FieldVal4364: TX3DEvent;
-  FieldVal4365: TX3DEvent;
-  FieldVal4366: TX3DEvent;
-  FieldVal4367: TX3DEvent;
-  FieldVal4368: TX3DEvent;
-  FieldVal4369: TX3DEvent;
-  FieldVal4370: TX3DEvent;
-  FieldVal4371: TX3DEvent;
-  FieldVal4372: TX3DEvent;
-  FieldVal4373: TX3DEvent;
-  FieldVal4374: TX3DEvent;
-  FieldVal4375: TX3DEvent;
-  FieldVal4376: TX3DEvent;
-  FieldVal4377: TX3DEvent;
-  FieldVal4378: TX3DEvent;
-  FieldVal4379: TX3DEvent;
-  FieldVal4380: TX3DEvent;
-  FieldVal4381: TX3DEvent;
-  FieldVal4382: TX3DEvent;
-  FieldVal4383: TX3DEvent;
-  FieldVal4384: TX3DEvent;
-  FieldVal4385: TX3DEvent;
-  FieldVal4386: TX3DEvent;
-  FieldVal4387: TX3DEvent;
-  FieldVal4388: TX3DEvent;
-  FieldVal4389: TX3DEvent;
-  FieldVal4390: TX3DEvent;
-  FieldVal4391: TX3DEvent;
-  FieldVal4392: TX3DEvent;
-  FieldVal4393: TX3DEvent;
-  FieldVal4394: TX3DEvent;
-  FieldVal4395: TX3DEvent;
-  FieldVal4396: TX3DEvent;
-  FieldVal4397: TX3DEvent;
-  FieldVal4398: TX3DEvent;
-  FieldVal4399: TX3DEvent;
-  FieldVal4400: TX3DEvent;
-  FieldVal4401: TX3DEvent;
-  FieldVal4402: TX3DEvent;
-  FieldVal4403: TX3DEvent;
-  FieldVal4404: TX3DEvent;
-  FieldVal4405: TX3DEvent;
-  FieldVal4406: TX3DEvent;
-  FieldVal4407: TX3DEvent;
-  FieldVal4408: TX3DEvent;
-  FieldVal4409: TX3DEvent;
-  FieldVal4410: TX3DEvent;
-  FieldVal4411: TX3DEvent;
-  FieldVal4412: TX3DEvent;
-  FieldVal4413: TX3DEvent;
-  FieldVal4414: TX3DEvent;
-  FieldVal4415: TX3DEvent;
-  FieldVal4416: TX3DEvent;
-  FieldVal4417: TX3DEvent;
-  FieldVal4418: TX3DEvent;
-  CompiledScript3213List: array of TScript3213Script;
+  CompiledScript3067List: array of TScript3067Script;
 
-function JsStrNodeMapGet(const M: TScript3213Script_StrNodeMap; const K: String): TX3DNode; overload;
+function JsStrNodeMapGet(const M: TScript3067Script_StrNodeMap; const K: String): TX3DNode; overload;
 var
   _i: Integer;
 begin
@@ -3993,7 +4011,7 @@ begin
   Result := nil;
 end;
 
-procedure JsStrNodeMapSet(var M: TScript3213Script_StrNodeMap; const K: String; const V: TX3DNode); overload;
+procedure JsStrNodeMapSet(var M: TScript3067Script_StrNodeMap; const K: String; const V: TX3DNode); overload;
 var
   _i: Integer;
 begin
@@ -4008,7 +4026,7 @@ begin
   M[High(M)].Val := V;
 end;
 
-function JsIntBoolMapGet(const M: TScript3213Script_IntBoolMap; const K: Integer): Boolean; overload;
+function JsIntBoolMapGet(const M: TScript3067Script_IntBoolMap; const K: Integer): Boolean; overload;
 var
   _i: Integer;
 begin
@@ -4021,7 +4039,7 @@ begin
   Result := False;
 end;
 
-procedure JsIntBoolMapSet(var M: TScript3213Script_IntBoolMap; const K: Integer; const V: Boolean); overload;
+procedure JsIntBoolMapSet(var M: TScript3067Script_IntBoolMap; const K: Integer; const V: Boolean); overload;
 var
   _i: Integer;
 begin
@@ -4036,7 +4054,7 @@ begin
   M[High(M)].Val := V;
 end;
 
-function JsStrIntMapHas(const M: TScript3213Script_StrIntMap; const K: String): Boolean; overload;
+function JsStrIntMapHas(const M: TScript3067Script_StrIntMap; const K: String): Boolean; overload;
 var
   _i: Integer;
 begin
@@ -4049,7 +4067,7 @@ begin
   Result := False;
 end;
 
-function JsStrIntMapGet(const M: TScript3213Script_StrIntMap; const K: String): Integer; overload;
+function JsStrIntMapGet(const M: TScript3067Script_StrIntMap; const K: String): Integer; overload;
 var
   _i: Integer;
 begin
@@ -4062,7 +4080,7 @@ begin
   Result := 0;
 end;
 
-procedure JsStrIntMapSet(var M: TScript3213Script_StrIntMap; const K: String; const V: Integer); overload;
+procedure JsStrIntMapSet(var M: TScript3067Script_StrIntMap; const K: String; const V: Integer); overload;
 var
   _i: Integer;
 begin
@@ -4077,7 +4095,7 @@ begin
   M[High(M)].Val := V;
 end;
 
-function JsStrDomNodeMapHas(const M: TScript3213Script_StrDomNodeMap; const K: String): Boolean; overload;
+function JsStrDomNodeMapHas(const M: TScript3067Script_StrDomNodeMap; const K: String): Boolean; overload;
 var
   _i: Integer;
 begin
@@ -4090,7 +4108,7 @@ begin
   Result := False;
 end;
 
-function JsStrDomNodeMapGet(const M: TScript3213Script_StrDomNodeMap; const K: String): TDOMNode; overload;
+function JsStrDomNodeMapGet(const M: TScript3067Script_StrDomNodeMap; const K: String): TDOMNode; overload;
 var
   _i: Integer;
 begin
@@ -4103,7 +4121,7 @@ begin
   Result := nil;
 end;
 
-procedure JsStrDomNodeMapSet(var M: TScript3213Script_StrDomNodeMap; const K: String; const V: TDOMNode); overload;
+procedure JsStrDomNodeMapSet(var M: TScript3067Script_StrDomNodeMap; const K: String; const V: TDOMNode); overload;
 var
   _i: Integer;
 begin
@@ -4118,7 +4136,7 @@ begin
   M[High(M)].Val := V;
 end;
 
-constructor TScript3213Script.Create(const AHandlerPrefix: String; const AField_joints: TMFNode = nil; const AField_lmats: TMFNode = nil; const AField_mats: TMFNode = nil; const AField_sensors: TMFNode = nil; const AField_ringXf: TMFNode = nil; const AField_ringMat: TMFNode = nil; const AField_label: TSFNode = nil; const AField_humanoid: TSFNode = nil; const AField_ioText: TSFNode = nil; const AField_jxf: TMFNode = nil; const AField_lcoords: TMFNode = nil; const AField_knobXf: TMFNode = nil; const AField_planeSens: TMFNode = nil; const AField_inMat: TMFNode = nil; const AField_inTxt: TMFNode = nil; const AField_minTxt: TMFNode = nil; const AField_maxTxt: TMFNode = nil; const AField_outTxt: TSFNode = nil; const AField_tknobXf: TMFNode = nil; const AField_tplaneSens: TMFNode = nil; const AField_tinMat: TMFNode = nil; const AField_tinTxt: TMFNode = nil; const AField_strSens: TSFNode = nil; const AField_strSensT: TSFNode = nil; const AField_statusText: TSFNode = nil; const AField_helpSwitch: TSFNode = nil; const AField_btnMats: TMFNode = nil; const AField_knobMats: TMFNode = nil);
+constructor TScript3067Script.Create(const AHandlerPrefix: String; const AField_joints: TMFNode = nil; const AField_lmats: TMFNode = nil; const AField_mats: TMFNode = nil; const AField_sensors: TMFNode = nil; const AField_ringXf: TMFNode = nil; const AField_ringMat: TMFNode = nil; const AField_label: TSFNode = nil; const AField_humanoid: TSFNode = nil; const AField_ioText: TSFNode = nil; const AField_jxf: TMFNode = nil; const AField_lcoords: TMFNode = nil; const AField_knobXf: TMFNode = nil; const AField_planeSens: TMFNode = nil; const AField_inMat: TMFNode = nil; const AField_inTxt: TMFNode = nil; const AField_minTxt: TMFNode = nil; const AField_maxTxt: TMFNode = nil; const AField_outTxt: TSFNode = nil; const AField_tknobXf: TMFNode = nil; const AField_tplaneSens: TMFNode = nil; const AField_tinMat: TMFNode = nil; const AField_tinTxt: TMFNode = nil; const AField_strSens: TSFNode = nil; const AField_strSensT: TSFNode = nil; const AField_statusText: TSFNode = nil; const AField_helpSwitch: TSFNode = nil; const AField_btnMats: TMFNode = nil; const AField_knobMats: TMFNode = nil);
 var
   li: Integer;
   _i: Integer;
@@ -4128,6 +4146,14 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
+  FImportUrl := '';
+  FFoundHumanoid := nil;
+  FEnumJoints := nil;
+  FEnumSensors := nil;
+  FImportNamedNodes := nil;
+  FImportTouchSensors := nil;
+  FImportTouchJointIdx := nil;
   Fjoints := nil;
   Flmats := nil;
   Fmats := nil;
@@ -4200,6 +4226,7 @@ begin
   FhoverJ := 0;
   FlastTypedLen := 0;
   FdepthOf := nil;
+  FScene := nil;
   if AField_joints <> nil then
   begin
     SetLength(Fjoints, AField_joints.Count);
@@ -4862,13 +4889,19 @@ begin
   FdepthOf := nil;
 end;
 
-class function TScript3213Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3213Script;
+class function TScript3067Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3067Script;
 begin
-  Result := TScript3213Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('joints') as TMFNode, AScriptNode.FieldOrEvent('lmats') as TMFNode, AScriptNode.FieldOrEvent('mats') as TMFNode, AScriptNode.FieldOrEvent('sensors') as TMFNode, AScriptNode.FieldOrEvent('ringXf') as TMFNode, AScriptNode.FieldOrEvent('ringMat') as TMFNode, AScriptNode.FieldOrEvent('label') as TSFNode, AScriptNode.FieldOrEvent('humanoid') as TSFNode, AScriptNode.FieldOrEvent('ioText') as TSFNode, AScriptNode.FieldOrEvent('jxf') as TMFNode, AScriptNode.FieldOrEvent('lcoords') as TMFNode, AScriptNode.FieldOrEvent('knobXf') as TMFNode, AScriptNode.FieldOrEvent('planeSens') as TMFNode, AScriptNode.FieldOrEvent('inMat') as TMFNode, AScriptNode.FieldOrEvent('inTxt') as TMFNode, AScriptNode.FieldOrEvent('minTxt') as TMFNode, AScriptNode.FieldOrEvent('maxTxt') as TMFNode, AScriptNode.FieldOrEvent('outTxt') as TSFNode, AScriptNode.FieldOrEvent('tknobXf') as TMFNode, AScriptNode.FieldOrEvent('tplaneSens') as TMFNode, AScriptNode.FieldOrEvent('tinMat') as TMFNode, AScriptNode.FieldOrEvent('tinTxt') as TMFNode, AScriptNode.FieldOrEvent('strSens') as TSFNode, AScriptNode.FieldOrEvent('strSensT') as TSFNode, AScriptNode.FieldOrEvent('statusText') as TSFNode, AScriptNode.FieldOrEvent('helpSwitch') as TSFNode, AScriptNode.FieldOrEvent('btnMats') as TMFNode, AScriptNode.FieldOrEvent('knobMats') as TMFNode);
+  Result := TScript3067Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('joints') as TMFNode, AScriptNode.FieldOrEvent('lmats') as TMFNode, AScriptNode.FieldOrEvent('mats') as TMFNode, AScriptNode.FieldOrEvent('sensors') as TMFNode, AScriptNode.FieldOrEvent('ringXf') as TMFNode, AScriptNode.FieldOrEvent('ringMat') as TMFNode, AScriptNode.FieldOrEvent('label') as TSFNode, AScriptNode.FieldOrEvent('humanoid') as TSFNode, AScriptNode.FieldOrEvent('ioText') as TSFNode, AScriptNode.FieldOrEvent('jxf') as TMFNode, AScriptNode.FieldOrEvent('lcoords') as TMFNode, AScriptNode.FieldOrEvent('knobXf') as TMFNode, AScriptNode.FieldOrEvent('planeSens') as TMFNode, AScriptNode.FieldOrEvent('inMat') as TMFNode, AScriptNode.FieldOrEvent('inTxt') as TMFNode, AScriptNode.FieldOrEvent('minTxt') as TMFNode, AScriptNode.FieldOrEvent('maxTxt') as TMFNode, AScriptNode.FieldOrEvent('outTxt') as TSFNode, AScriptNode.FieldOrEvent('tknobXf') as TMFNode, AScriptNode.FieldOrEvent('tplaneSens') as TMFNode, AScriptNode.FieldOrEvent('tinMat') as TMFNode, AScriptNode.FieldOrEvent('tinTxt') as TMFNode, AScriptNode.FieldOrEvent('strSens') as TSFNode, AScriptNode.FieldOrEvent('strSensT') as TSFNode, AScriptNode.FieldOrEvent('statusText') as TSFNode, AScriptNode.FieldOrEvent('helpSwitch') as TSFNode, AScriptNode.FieldOrEvent('btnMats') as TMFNode, AScriptNode.FieldOrEvent('knobMats') as TMFNode);
+  Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript3213Script.Destroy;
+destructor TScript3067Script.Destroy;
 begin
+  SetLength(FEnumJoints, 0);
+  SetLength(FEnumSensors, 0);
+  SetLength(FImportNamedNodes, 0);
+  SetLength(FImportTouchSensors, 0);
+  SetLength(FImportTouchJointIdx, 0);
   JsDomFreeAll;
     SetLength(FTimers, 0);
     {$ifdef MSWINDOWS}
@@ -4877,7 +4910,7 @@ begin
   inherited Destroy;
 end;
 
-function TScript3213Script.DispatchInputEvent(var Ev: TScript3213Script_InputEvent): Boolean;
+function TScript3067Script.DispatchInputEvent(var Ev: TScript3067Script_InputEvent): Boolean;
 var
   Time: TX3DTime;
 begin
@@ -4888,9 +4921,9 @@ begin
   Result := FJsEventHandled;
 end;
 
-function TScript3213Script.HandleInputPress(const Event: TInputPressRelease; const ContainerHeight: Single): Boolean;
+function TScript3067Script.HandleInputPress(const Event: TInputPressRelease; const ContainerHeight: Single): Boolean;
 var
-  Ev: TScript3213Script_InputEvent;
+  Ev: TScript3067Script_InputEvent;
 begin
   Result := False;
   FillChar(Ev, SizeOf(Ev), 0);
@@ -4930,9 +4963,9 @@ begin
   end;
 end;
 
-function TScript3213Script.HandleInputRelease(const Event: TInputPressRelease; const ContainerHeight: Single): Boolean;
+function TScript3067Script.HandleInputRelease(const Event: TInputPressRelease; const ContainerHeight: Single): Boolean;
 var
-  Ev: TScript3213Script_InputEvent;
+  Ev: TScript3067Script_InputEvent;
 begin
   Result := False;
   FillChar(Ev, SizeOf(Ev), 0);
@@ -4973,9 +5006,9 @@ begin
   end;
 end;
 
-function TScript3213Script.HandleInputMotion(const Event: TInputMotion; const ContainerHeight: Single): Boolean;
+function TScript3067Script.HandleInputMotion(const Event: TInputMotion; const ContainerHeight: Single): Boolean;
 var
-  Ev: TScript3213Script_InputEvent;
+  Ev: TScript3067Script_InputEvent;
   B: TCastleMouseButton;
 begin
   FillChar(Ev, SizeOf(Ev), 0);
@@ -4990,7 +5023,7 @@ begin
   Result := DispatchInputEvent(Ev);
 end;
 
-function TScript3213Script.JsKeyName(const K: TKey; const KS: String): String;
+function TScript3067Script.JsKeyName(const K: TKey; const KS: String): String;
 begin
   case K of
     keyArrowUp: Result := 'ArrowUp';
@@ -5023,7 +5056,7 @@ begin
   end;
 end;
 
-function TScript3213Script.JsKeyCode(const K: TKey; const KS: String): String;
+function TScript3067Script.JsKeyCode(const K: TKey; const KS: String): String;
 begin
   if (K >= keyA) and (K <= keyZ) then Result := 'Key' + Chr(Ord('A') + Ord(K) - Ord(keyA))
   else if (K >= key0) and (K <= key9) then Result := 'Digit' + Chr(Ord('0') + Ord(K) - Ord(key0))
@@ -5031,9 +5064,9 @@ begin
   else Result := JsKeyName(K, KS);
 end;
 
-function TScript3213Script.HandleKeyDown(const AKey: String; const AShift, AAlt, ACtrl: Boolean; const AKeyCode: Integer): Boolean;
+function TScript3067Script.HandleKeyDown(const AKey: String; const AShift, AAlt, ACtrl: Boolean; const AKeyCode: Integer): Boolean;
 var
-  Ev: TScript3213Script_InputEvent;
+  Ev: TScript3067Script_InputEvent;
   NormKey: String;
 begin
   NormKey := AKey;
@@ -5059,16 +5092,19 @@ begin
   Result := DispatchInputEvent(Ev);
 end;
 
-procedure TScript3213Script.Detach;
+procedure TScript3067Script.Detach;
 begin
+  JsDetachImportSensorHandlers;
+  FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript3213Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript3067Script.FlushOutputs(const Time: TX3DTime);
 begin
 end;
 
-function TScript3213Script.JsAudioInit: Boolean;
+function TScript3067Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -5078,12 +5114,12 @@ begin
   end;
 end;
 
-procedure TScript3213Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript3067Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript3213Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript3067Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -5206,7 +5242,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript3067Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -5214,7 +5250,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript3213Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript3067Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -5224,7 +5260,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript3213Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript3067Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -5332,7 +5368,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.JsSpeechCancel;
+procedure TScript3067Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -5392,7 +5428,7 @@ begin
   {$endif}
 end;
 
-function TScript3213Script.JsSetTimeout(const AKind: TScript3213Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript3067Script.JsSetTimeout(const AKind: TScript3067Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -5411,7 +5447,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript3213Script.JsClearTimeout(const AId: Integer);
+procedure TScript3067Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -5428,15 +5464,15 @@ begin
   end;
 end;
 
-function TScript3213Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript3067Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript3213Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript3067Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript3213Script.Update(const SecondsPassed: Single);
+procedure TScript3067Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript3213Script_JsTimer;
+  _fired: array of TScript3067Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -5460,20 +5496,146 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript3213Script_tkSayLater:
+      TScript3067Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           Say(_fired[_i].Msg, TX3DTime.Oldest);
         end;
-      TScript3213Script_tkDelayedBeep:
+      TScript3067Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-function TScript3213Script.JsToFixed(const V: Double; const Digits: Integer): String;
+procedure TScript3067Script.JsEnumHumanoidCb(Node: TX3DNode);
+begin
+  if (FFoundHumanoid = nil) and (Node is THAnimHumanoidNode) then
+    FFoundHumanoid := THAnimHumanoidNode(Node);
+end;
+
+procedure TScript3067Script.JsEnumJointCb(Node: TX3DNode);
+var
+  _i, _n: Integer;
+begin
+  if not (Node is THAnimJointNode) then Exit;
+  if (Node.X3DName = '') and (SysUtils.Trim(GetNodeString(Node, 'name')) = '') then Exit;
+  for _i := 0 to High(FEnumJoints) do
+    if FEnumJoints[_i] = THAnimJointNode(Node) then Exit;
+  _n := Length(FEnumJoints);
+  SetLength(FEnumJoints, _n + 1);
+  FEnumJoints[_n] := THAnimJointNode(Node);
+end;
+
+procedure TScript3067Script.JsEnumNamedNodeCb(Node: TX3DNode);
+begin
+  if (Node <> nil) and (Node.X3DName <> '') then
+    JsStrNodeMapSet(FImportNamedNodes, Node.X3DName, Node);
+end;
+
+procedure TScript3067Script.JsEnumTouchSensorCb(Node: TX3DNode);
+var
+  _i, _n: Integer;
+begin
+  if not (Node is TTouchSensorNode) then Exit;
+  for _i := 0 to High(FEnumSensors) do
+    if FEnumSensors[_i] = TTouchSensorNode(Node) then Exit;
+  _n := Length(FEnumSensors);
+  SetLength(FEnumSensors, _n + 1);
+  FEnumSensors[_n] := TTouchSensorNode(Node);
+end;
+
+procedure TScript3067Script.JsDetachImportSensorHandlers;
+var
+  _i: Integer;
+begin
+  for _i := 0 to High(FImportTouchSensors) do
+  begin
+    if FImportTouchSensors[_i] <> nil then
+    begin
+      if FImportTouchSensors[_i].EventTouchTime <> nil then
+        FImportTouchSensors[_i].EventTouchTime.RemoveNotification({$ifdef FPC}@{$endif}JsOnImportTouchTime);
+      if FImportTouchSensors[_i].EventIsOver <> nil then
+        FImportTouchSensors[_i].EventIsOver.RemoveNotification({$ifdef FPC}@{$endif}JsOnImportTouchIsOver);
+    end;
+  end;
+  SetLength(FImportTouchSensors, 0);
+  SetLength(FImportTouchJointIdx, 0);
+end;
+
+procedure TScript3067Script.JsOnImportTouchTime(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+var
+  _i: Integer;
+begin
+  if Event = nil then Exit;
+  for _i := 0 to High(FImportTouchSensors) do
+  begin
+    if FImportTouchSensors[_i] = Event.ParentNode then
+    begin
+      try
+        Toggle(FImportTouchJointIdx[_i], Time);
+      except
+      end;
+      Exit;
+    end;
+  end;
+end;
+
+procedure TScript3067Script.JsOnImportTouchIsOver(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+var
+  _i: Integer;
+begin
+  if (Event = nil) or not (Value is TSFBool) then Exit;
+  for _i := 0 to High(FImportTouchSensors) do
+  begin
+    if FImportTouchSensors[_i] = Event.ParentNode then
+    begin
+      try
+        OverJoint(FImportTouchJointIdx[_i], TSFBool(Value).Value, Time);
+      except
+      end;
+      Exit;
+    end;
+  end;
+end;
+
+function TScript3067Script.GetNodeString(const Node: TX3DNode; const FieldName: String): String;
+var
+  FOE: TX3DFieldOrEvent;
+begin
+  Result := '';
+  if Node = nil then Exit;
+  FOE := Node.FieldOrEvent(FieldName);
+  if FOE is TSFString then Result := TSFString(FOE).Value;
+end;
+
+function TScript3067Script.GetNodeVec4(const Node: TX3DNode; const FieldName: String): TVector4;
+var
+  FOE: TX3DFieldOrEvent;
+begin
+  Result := Vector4(0, 0, 1, 0);
+  if Node = nil then Exit;
+  FOE := Node.FieldOrEvent(FieldName);
+  if FOE is TSFVec4f then Result := TSFVec4f(FOE).Value
+  else if FOE is TSFRotation then Result := TSFRotation(FOE).Value
+  else if FOE is TSFColorRGBA then Result := TSFColorRGBA(FOE).Value;
+end;
+
+function TScript3067Script.JsArrayIndexOf(const Arr: array of String; const Val: String): Integer;
+var
+  _i: Integer;
+begin
+  for _i := 0 to High(Arr) do
+    if Arr[_i] = Val then
+    begin
+      Result := _i;
+      Exit;
+    end;
+  Result := -1;
+end;
+
+function TScript3067Script.JsToFixed(const V: Double; const Digits: Integer): String;
 var
   FS: TFormatSettings;
   D: Integer;
@@ -5484,7 +5646,7 @@ begin
   Result := FloatToStrF(V, ffFixed, 18, D, FS);
 end;
 
-function TScript3213Script.GetNodeMFFloat(const Node: TX3DNode; const FieldName: String): TScript3213Script_MFFloatArray;
+function TScript3067Script.GetNodeMFFloat(const Node: TX3DNode; const FieldName: String): TScript3067Script_MFFloatArray;
 var
   FOE: TX3DFieldOrEvent;
   _i: Integer;
@@ -5500,7 +5662,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
+procedure TScript3067Script.SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   E: TX3DEvent;
@@ -5517,7 +5679,7 @@ begin
   else if E is TSFColorEvent then TSFColorEvent(E).Send(Val, Time);
 end;
 
-procedure TScript3213Script.SendNodeMFString(const Node: TX3DNode; const EventName: String; const Val: array of String; const Time: TX3DTime);
+procedure TScript3067Script.SendNodeMFString(const Node: TX3DNode; const EventName: String; const Val: array of String; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   E: TX3DEvent;
@@ -5549,7 +5711,7 @@ begin
   end;
 end;
 
-function TScript3213Script.JsCharAt(const S: String; const Idx: Integer): String;
+function TScript3067Script.JsCharAt(const S: String; const Idx: Integer): String;
 begin
   if (Idx >= 0) and (Idx < Length(S)) then
     Result := S[Idx + 1]
@@ -5557,7 +5719,7 @@ begin
     Result := '';
 end;
 
-function TScript3213Script.MultiplyRotation(const R1, R2: TVector4): TVector4;
+function TScript3067Script.MultiplyRotation(const R1, R2: TVector4): TVector4;
 var
   A1, A2: TVector3;
   S1, C1, S2, C2: Single;
@@ -5585,7 +5747,7 @@ begin
     Result := Vector4(RX / Den, RY / Den, RZ / Den, 2.0 * ArcCos(Min(1.0, Max(-1.0, RW))));
 end;
 
-procedure TScript3213Script.SendNodeVec4(const Node: TX3DNode; const EventName: String; const Val: TVector4; const Time: TX3DTime);
+procedure TScript3067Script.SendNodeVec4(const Node: TX3DNode; const EventName: String; const Val: TVector4; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   E: TX3DEvent;
@@ -5603,7 +5765,7 @@ begin
   else if E is TSFColorRGBAEvent then TSFColorRGBAEvent(E).Send(Val, Time);
 end;
 
-procedure TScript3213Script.SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
+procedure TScript3067Script.SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   E: TX3DEvent;
@@ -5623,7 +5785,7 @@ begin
   else if E is TSFBoolEvent then TSFBoolEvent(E).Send(Val <> 0, Time);
 end;
 
-procedure TScript3213Script.SendNodeBool(const Node: TX3DNode; const EventName: String; const Val: Boolean; const Time: TX3DTime);
+procedure TScript3067Script.SendNodeBool(const Node: TX3DNode; const EventName: String; const Val: Boolean; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   E: TX3DEvent;
@@ -5639,7 +5801,7 @@ begin
   if E is TSFBoolEvent then TSFBoolEvent(E).Send(Val, Time);
 end;
 
-function TScript3213Script.GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
+function TScript3067Script.GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
 var
   FOE: TX3DFieldOrEvent;
 begin
@@ -5651,7 +5813,7 @@ begin
   else if FOE is TSFTime then Result := TSFTime(FOE).Value;
 end;
 
-function TScript3213Script.JsParseFloat(const S: String): Single;
+function TScript3067Script.JsParseFloat(const S: String): Single;
 var
   T, NumPart: String;
   _i, _n: Integer;
@@ -5699,7 +5861,7 @@ begin
     Result := NaN;
 end;
 
-function TScript3213Script.JsSplit(const S, Sep: String): TScript3213Script_MFStringArray;
+function TScript3067Script.JsSplit(const S, Sep: String): TScript3067Script_MFStringArray;
 var
   CurPos, MatchPos, SepLen: Integer;
 begin
@@ -5727,7 +5889,7 @@ begin
   end;
 end;
 
-function TScript3213Script.JsJoin(const Arr: array of String; const Sep: String): String;
+function TScript3067Script.JsJoin(const Arr: array of String; const Sep: String): String;
 var
   _i: Integer;
 begin
@@ -5739,7 +5901,7 @@ begin
   end;
 end;
 
-function TScript3213Script.Int32ArrayToFloatArray(const A: array of Int32): TScript3213Script_MFFloatArray;
+function TScript3067Script.Int32ArrayToFloatArray(const A: array of Int32): TScript3067Script_MFFloatArray;
 var
   _i: Integer;
 begin
@@ -5748,7 +5910,7 @@ begin
     Result[_i] := A[_i];
 end;
 
-function TScript3213Script.GetNodeVec3(const Node: TX3DNode; const FieldName: String): TVector3;
+function TScript3067Script.GetNodeVec3(const Node: TX3DNode; const FieldName: String): TVector3;
 var
   FOE: TX3DFieldOrEvent;
 begin
@@ -5759,7 +5921,7 @@ begin
   else if FOE is TSFColor then Result := TSFColor(FOE).Value;
 end;
 
-procedure TScript3213Script.SendNodeMFVec3(const Node: TX3DNode; const EventName: String; const Val: array of TVector3; const Time: TX3DTime);
+procedure TScript3067Script.SendNodeMFVec3(const Node: TX3DNode; const EventName: String; const Val: array of TVector3; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   E: TX3DEvent;
@@ -5791,7 +5953,7 @@ begin
   end;
 end;
 
-function TScript3213Script.JsDomParse(const Text: String): TDOMNode;
+function TScript3067Script.JsDomParse(const Text: String): TDOMNode;
 var
   Doc: TXMLDocument;
   Stream: TStringStream;
@@ -5820,7 +5982,7 @@ begin
   Result := Doc;
 end;
 
-function TScript3213Script.JsDomGetElementsByTagName(const N: TDOMNode; const Tag: String): TScript3213Script_DomNodeArray;
+function TScript3067Script.JsDomGetElementsByTagName(const N: TDOMNode; const Tag: String): TScript3067Script_DomNodeArray;
 var
   L: TDOMNodeList;
   I: Integer;
@@ -5833,36 +5995,36 @@ begin
   for I := 0 to Integer(L.Count) - 1 do Result[I] := L[I];
 end;
 
-function TScript3213Script.JsDomGetAttribute(const N: TDOMNode; const AttrName: String): String;
+function TScript3067Script.JsDomGetAttribute(const N: TDOMNode; const AttrName: String): String;
 begin
   if N is TDOMElement then Result := TDOMElement(N).AttributeStringDef(AttrName, '') else Result := '';
 end;
 
-function TScript3213Script.JsDomHasAttribute(const N: TDOMNode; const AttrName: String): Boolean;
+function TScript3067Script.JsDomHasAttribute(const N: TDOMNode; const AttrName: String): Boolean;
 var
   Dummy: String;
 begin
   if N is TDOMElement then Result := TDOMElement(N).AttributeString(AttrName, Dummy) else Result := False;
 end;
 
-procedure TScript3213Script.JsDomSetAttribute(const N: TDOMNode; const AttrName, AttrValue: String);
+procedure TScript3067Script.JsDomSetAttribute(const N: TDOMNode; const AttrName, AttrValue: String);
 begin
   if N is TDOMElement then TDOMElement(N).AttributeSet(AttrName, AttrValue);
 end;
 
-function TScript3213Script.JsDomDocumentElement(const N: TDOMNode): TDOMNode;
+function TScript3067Script.JsDomDocumentElement(const N: TDOMNode): TDOMNode;
 begin
   Result := nil;
   if N is TDOMDocument then Result := TDOMDocument(N).DocumentElement
   else if N <> nil then Result := N.OwnerDocument.DocumentElement;
 end;
 
-function TScript3213Script.JsDomNodeName(const N: TDOMNode): String;
+function TScript3067Script.JsDomNodeName(const N: TDOMNode): String;
 begin
   if N = nil then Result := '' else Result := N.NodeName8;
 end;
 
-function TScript3213Script.JsDomSerialize(const N: TDOMNode): String;
+function TScript3067Script.JsDomSerialize(const N: TDOMNode): String;
 var
   Stream: TStringStream;
   Target: TDOMNode;
@@ -5888,7 +6050,7 @@ begin
   end;
 end;
 
-function TScript3213Script.NodeToXmlString(const Node: TX3DNode): String;
+function TScript3067Script.NodeToXmlString(const Node: TX3DNode): String;
 var
   TempRoot: TX3DRootNode;
   Cloned: TX3DNode;
@@ -5951,12 +6113,12 @@ begin
   end;
 end;
 
-function TScript3213Script.CoalesceFloat(const A, B: Double): Double;
+function TScript3067Script.CoalesceFloat(const A, B: Double): Double;
 begin
   if A <> 0 then Result := A else Result := B;
 end;
 
-function TScript3213Script.JsRegexExec(const Pattern, Text: String): TScript3213Script_MFStringArray;
+function TScript3067Script.JsRegexExec(const Pattern, Text: String): TScript3067Script_MFStringArray;
 var
   GroupStarts, GroupLens: array of Integer;
   PatLen, TxtLen, StartIdx, CapEnd: Integer;
@@ -6123,12 +6285,12 @@ begin
   end;
 end;
 
-function TScript3213Script.CoalesceInt(const A, B: Integer): Integer;
+function TScript3067Script.CoalesceInt(const A, B: Integer): Integer;
 begin
   if A <> 0 then Result := A else Result := B;
 end;
 
-function TScript3213Script.GetNodeBool(const Node: TX3DNode; const FieldName: String): Boolean;
+function TScript3067Script.GetNodeBool(const Node: TX3DNode; const FieldName: String): Boolean;
 var
   FOE: TX3DFieldOrEvent;
 begin
@@ -6138,25 +6300,12 @@ begin
   if FOE is TSFBool then Result := TSFBool(FOE).Value;
 end;
 
-function TScript3213Script.JsNowMs: Double;
+function TScript3067Script.JsNowMs: Double;
 begin
   Result := (Now - 25569.0) * 86400000.0;
 end;
 
-function TScript3213Script.JsArrayIndexOf(const Arr: array of String; const Val: String): Integer;
-var
-  _i: Integer;
-begin
-  for _i := 0 to High(Arr) do
-    if Arr[_i] = Val then
-    begin
-      Result := _i;
-      Exit;
-    end;
-  Result := -1;
-end;
-
-procedure TScript3213Script.JsDomFreeAll;
+procedure TScript3067Script.JsDomFreeAll;
 var
   I: Integer;
 begin
@@ -6165,10 +6314,11 @@ begin
   FJsDomDocs := nil;
 end;
 
-procedure TScript3213Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript3067Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'slideX', {$ifdef FPC}@{$endif}SlideX);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'slideY', {$ifdef FPC}@{$endif}SlideY);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'slideZ', {$ifdef FPC}@{$endif}SlideZ);
@@ -6529,7 +6679,7 @@ begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'pick_r_carpal_distal_interphalangeal_5', {$ifdef FPC}@{$endif}Pick_r_carpal_distal_interphalangeal_5);
 end;
 
-procedure TScript3213Script.Log(const m: String; const Time: TX3DTime);
+procedure TScript3067Script.Log(const m: String; const Time: TX3DTime);
 begin
   try
     WriteLn('[gimbal] ' + m);
@@ -6537,7 +6687,7 @@ begin
   end;
 end;
 
-function TScript3213Script.RotAbout(const k: Integer; const a: Single; const name: String; const Time: TX3DTime): TVector4;
+function TScript3067Script.RotAbout(const k: Integer; const a: Single; const name: String; const Time: TX3DTime): TVector4;
 var
   _cond0: Integer;
   _cond1: Integer;
@@ -6599,22 +6749,22 @@ begin
   Exit;
 end;
 
-function TScript3213Script.Clamp(const v: Single; const lo: Single; const hi: Single; const Time: TX3DTime): Single;
+function TScript3067Script.Clamp(const v: Single; const lo: Single; const hi: Single; const Time: TX3DTime): Single;
 begin
   Result := Max(lo, Min(hi, v));
   Exit;
 end;
 
-function TScript3213Script.Deg(const r: Single; const Time: TX3DTime): Integer;
+function TScript3067Script.Deg(const r: Single; const Time: TX3DTime): Integer;
 begin
   Result := Round(r * 180 / Pi);
   Exit;
 end;
 
-function TScript3213Script.Lim(const joint: TX3DNode; const k: Integer; const Time: TX3DTime): TScript3213Script_MFFloatArray;
+function TScript3067Script.Lim(const joint: TX3DNode; const k: Integer; const Time: TX3DTime): TScript3067Script_MFFloatArray;
 var
-  l: TScript3213Script_MFFloatArray;
-  u: TScript3213Script_MFFloatArray;
+  l: TScript3067Script_MFFloatArray;
+  u: TScript3067Script_MFFloatArray;
 begin
   l := GetNodeMFFloat(joint, 'llimit');
   u := GetNodeMFFloat(joint, 'ulimit');
@@ -6634,10 +6784,10 @@ begin
   Exit;
 end;
 
-procedure TScript3213Script.Paint(const j: Integer; const on: Boolean; const Time: TX3DTime);
+procedure TScript3067Script.Paint(const j: Integer; const on: Boolean; const Time: TX3DTime);
 var
   m: TX3DNode;
-  c: TScript3213Script_MFFloatArray;
+  c: TScript3067Script_MFFloatArray;
   lm: TX3DNode;
 begin
   m := Fmats[j];
@@ -6659,19 +6809,19 @@ begin
   end;
 end;
 
-procedure TScript3213Script.ShowLabel(const Time: TX3DTime);
+procedure TScript3067Script.ShowLabel(const Time: TX3DTime);
 var
-  a: TScript3213Script_MFFloatArray;
+  a: TScript3067Script_MFFloatArray;
   s2: String;
   s3: String;
   k: Integer;
-  r: TScript3213Script_MFFloatArray;
+  r: TScript3067Script_MFFloatArray;
   n: String;
   s4: String;
-  _mf6: TScript3213Script_MFStringArray;
+  _mf6: TScript3067Script_MFStringArray;
   _cond7: String;
   _cond8: String;
-  _mf9: TScript3213Script_MFStringArray;
+  _mf9: TScript3067Script_MFStringArray;
 begin
   if Fsel < 0 then
   begin
@@ -6719,9 +6869,9 @@ begin
   SyncUI(Time);
 end;
 
-procedure TScript3213Script.ApplyJoint(const Time: TX3DTime);
+procedure TScript3067Script.ApplyJoint(const Time: TX3DTime);
 var
-  a: TScript3213Script_MFFloatArray;
+  a: TScript3067Script_MFFloatArray;
 begin
   a := Fang[Fsel];
   FlastRot := MultiplyRotation(MultiplyRotation(RotAbout(0, a[0], Fnames[Fsel], Time), RotAbout(1, a[1], Fnames[Fsel], Time)), RotAbout(2, a[2], Fnames[Fsel], Time));
@@ -6729,13 +6879,13 @@ begin
   ShowLabel(Time);
 end;
 
-procedure TScript3213Script.LoadGimbal(const Time: TX3DTime);
+procedure TScript3067Script.LoadGimbal(const Time: TX3DTime);
 var
   joint: TX3DNode;
   info: String;
   k: Integer;
   s: TX3DNode;
-  r: TScript3213Script_MFFloatArray;
+  r: TScript3067Script_MFFloatArray;
   locked: Boolean;
   _cond10: Single;
   _cond11: String;
@@ -6794,7 +6944,7 @@ begin
   ApplyJoint(Time);
 end;
 
-procedure TScript3213Script.Select(const j: Integer; const Time: TX3DTime);
+procedure TScript3067Script.Select(const j: Integer; const Time: TX3DTime);
 begin
   if Fsel >= 0 then
     Paint(Fsel, False, Time);
@@ -6805,7 +6955,7 @@ begin
   EarSelect(j, Time);
 end;
 
-procedure TScript3213Script.ClearSel(const Time: TX3DTime);
+procedure TScript3067Script.ClearSel(const Time: TX3DTime);
 var
   k: Integer;
 begin
@@ -6830,7 +6980,7 @@ begin
   ShowLabel(Time);
 end;
 
-procedure TScript3213Script.Toggle(const j: Integer; const Time: TX3DTime);
+procedure TScript3067Script.Toggle(const j: Integer; const Time: TX3DTime);
 begin
   if j = Fsel then
   begin
@@ -6842,10 +6992,10 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Drag(const k: Integer; const v: TVector4; const Time: TX3DTime);
+procedure TScript3067Script.Drag(const k: Integer; const v: TVector4; const Time: TX3DTime);
 var
   a: Single;
-  r: TScript3213Script_MFFloatArray;
+  r: TScript3067Script_MFFloatArray;
   _cond12: Integer;
 begin
   if Fsel < 0 then
@@ -6874,7 +7024,7 @@ begin
   ApplyJoint(Time);
 end;
 
-function TScript3213Script.Fl(const v: TScript3213Script_MFFloatArray; const Time: TX3DTime): String;
+function TScript3067Script.Fl(const v: TScript3067Script_MFFloatArray; const Time: TX3DTime): String;
 var
   o: String;
   i: Integer;
@@ -6897,23 +7047,23 @@ begin
   Exit;
 end;
 
-function TScript3213Script.Degf(const r: Single; const Time: TX3DTime): Single;
+function TScript3067Script.Degf(const r: Single; const Time: TX3DTime): Single;
 begin
   Result := r * 180 / Pi;
   Exit;
 end;
 
-function TScript3213Script.Fmt1(const v: Single; const Time: TX3DTime): String;
+function TScript3067Script.Fmt1(const v: Single; const Time: TX3DTime): String;
 begin
   Result := JsToFixed(Round(v * 10) / 10, 1);
   Exit;
 end;
 
-function TScript3213Script.Range(const k: Integer; const Time: TX3DTime): TScript3213Script_MFFloatArray;
+function TScript3067Script.Range(const k: Integer; const Time: TX3DTime): TScript3067Script_MFFloatArray;
 var
-  r: TScript3213Script_MFFloatArray;
-  _cond14: TScript3213Script_MFFloatArray;
-  _arr15: TScript3213Script_MFFloatArray;
+  r: TScript3067Script_MFFloatArray;
+  _cond14: TScript3067Script_MFFloatArray;
+  _arr15: TScript3067Script_MFFloatArray;
 begin
   r := Lim(Fjoints[Fsel], k, Time);
   if (Length(r) > 0) then
@@ -6931,7 +7081,7 @@ begin
   Exit;
 end;
 
-function TScript3213Script.Trim(s: String; const Time: TX3DTime): String;
+function TScript3067Script.Trim(s: String; const Time: TX3DTime): String;
 begin
   s := '' + s;
   while (Length(s) > 0) and (JsCharAt(s, 0) = ' ') do
@@ -6946,9 +7096,9 @@ begin
   Exit;
 end;
 
-procedure TScript3213Script.SetAxis(const k: Integer; a: Single; const Time: TX3DTime);
+procedure TScript3067Script.SetAxis(const k: Integer; a: Single; const Time: TX3DTime);
 var
-  rg: TScript3213Script_MFFloatArray;
+  rg: TScript3067Script_MFFloatArray;
 begin
   rg := Range(k, Time);
   a := Clamp(a, rg[0], rg[1], Time);
@@ -6958,29 +7108,29 @@ begin
   SendNodeVec4(FringXf[k], 'rotation', RotAbout(k, a, Fnames[Fsel], Time), Time);
 end;
 
-procedure TScript3213Script.SyncUI(const Time: TX3DTime);
+procedure TScript3067Script.SyncUI(const Time: TX3DTime);
 var
   k: Integer;
-  a: TScript3213Script_MFFloatArray;
-  lines: TScript3213Script_MFFloatArray;
-  r: TScript3213Script_MFFloatArray;
-  rg: TScript3213Script_MFFloatArray;
+  a: TScript3067Script_MFFloatArray;
+  lines: TScript3067Script_MFFloatArray;
+  r: TScript3067Script_MFFloatArray;
+  rg: TScript3067Script_MFFloatArray;
   t: Single;
   x: Single;
   q: TVector4;
   rotStr: String;
-  _mf16: TScript3213Script_MFStringArray;
-  _mf17: TScript3213Script_MFStringArray;
-  _mf18: TScript3213Script_MFStringArray;
-  _mf19: TScript3213Script_MFStringArray;
+  _mf16: TScript3067Script_MFStringArray;
+  _mf17: TScript3067Script_MFStringArray;
+  _mf18: TScript3067Script_MFStringArray;
+  _mf19: TScript3067Script_MFStringArray;
   _cond20: String;
-  _mf21: TScript3213Script_MFStringArray;
+  _mf21: TScript3067Script_MFStringArray;
   _cond22: String;
-  _mf23: TScript3213Script_MFStringArray;
-  _mf24: TScript3213Script_MFStringArray;
-  _mf25: TScript3213Script_MFStringArray;
+  _mf23: TScript3067Script_MFStringArray;
+  _mf24: TScript3067Script_MFStringArray;
+  _mf25: TScript3067Script_MFStringArray;
   _cond26: String;
-  _mf27: TScript3213Script_MFStringArray;
+  _mf27: TScript3067Script_MFStringArray;
 begin
   A11ySync(Time);
   if Fsel < 0 then
@@ -7075,9 +7225,9 @@ begin
   SendNodeMFString(FoutTxt, 'string', _mf27, Time);
 end;
 
-procedure TScript3213Script.Slide(const k: Integer; const v: TVector3; const Time: TX3DTime);
+procedure TScript3067Script.Slide(const k: Integer; const v: TVector3; const Time: TX3DTime);
 var
-  rg: TScript3213Script_MFFloatArray;
+  rg: TScript3067Script_MFFloatArray;
   t: Single;
   a: Single;
 begin
@@ -7098,7 +7248,7 @@ begin
   FuiSrc := -1;
 end;
 
-procedure TScript3213Script.PickIn(const k: Integer; const Time: TX3DTime);
+procedure TScript3067Script.PickIn(const k: Integer; const Time: TX3DTime);
 begin
   if FactiveT >= 0 then
   begin
@@ -7114,7 +7264,7 @@ begin
   EarTypeStart(k, 0, Time);
 end;
 
-procedure TScript3213Script.TypedIn(const str: String; const Time: TX3DTime);
+procedure TScript3067Script.TypedIn(const str: String; const Time: TX3DTime);
 begin
   if (FactiveIn < 0) or (Fsel < 0) then
     Exit;
@@ -7123,7 +7273,7 @@ begin
   EarTypedKey(str, Time);
 end;
 
-function TScript3213Script.ParseAngle(tok: String; const Time: TX3DTime): Single;
+function TScript3067Script.ParseAngle(tok: String; const Time: TX3DTime): Single;
 var
   last: String;
   isRad: Boolean;
@@ -7156,14 +7306,14 @@ begin
   Exit;
 end;
 
-procedure TScript3213Script.TypedFinalIn(const str: String; const Time: TX3DTime);
+procedure TScript3067Script.TypedFinalIn(const str: String; const Time: TX3DTime);
 var
   s: String;
-  raw: TScript3213Script_MFStringArray;
-  toks: TScript3213Script_MFStringArray;
+  raw: TScript3067Script_MFStringArray;
+  toks: TScript3067Script_MFStringArray;
   i: Integer;
   k: Integer;
-  v: TScript3213Script_MFFloatArray;
+  v: TScript3067Script_MFFloatArray;
   j: Integer;
   a: Single;
 begin
@@ -7216,7 +7366,7 @@ begin
   SyncUI(Time);
 end;
 
-procedure TScript3213Script.SlideX(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.SlideX(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Slide(0, (TSFVec3f(Value)).Value, Time);
@@ -7228,7 +7378,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.SlideY(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.SlideY(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Slide(1, (TSFVec3f(Value)).Value, Time);
@@ -7240,7 +7390,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.SlideZ(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.SlideZ(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Slide(2, (TSFVec3f(Value)).Value, Time);
@@ -7252,7 +7402,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.PickInX(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.PickInX(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     PickIn(0, Time);
@@ -7264,7 +7414,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.PickInY(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.PickInY(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     PickIn(1, Time);
@@ -7276,7 +7426,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.PickInZ(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.PickInZ(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     PickIn(2, Time);
@@ -7288,7 +7438,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Typed(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Typed(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     TypedIn((TSFString(Value)).Value, Time);
@@ -7300,7 +7450,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.TypedFinal(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.TypedFinal(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     TypedFinalIn((TSFString(Value)).Value, Time);
@@ -7312,9 +7462,9 @@ begin
   end;
 end;
 
-procedure TScript3213Script.SetIO(const m: String; const Time: TX3DTime);
+procedure TScript3067Script.SetIO(const m: String; const Time: TX3DTime);
 var
-  _mf29: TScript3213Script_MFStringArray;
+  _mf29: TScript3067Script_MFStringArray;
 begin
   try
     SetLength(_mf29, 1);
@@ -7325,13 +7475,13 @@ begin
   Log(m, Time);
 end;
 
-function TScript3213Script.NumsOf(const str: String; const def: TScript3213Script_MFInt32Array; const n: Integer; const Time: TX3DTime): TScript3213Script_MFFloatArray;
+function TScript3067Script.NumsOf(const str: String; const def: TScript3067Script_MFInt32Array; const n: Integer; const Time: TX3DTime): TScript3067Script_MFFloatArray;
 var
-  raw: TScript3213Script_MFStringArray;
-  L_out: TScript3213Script_MFFloatArray;
+  raw: TScript3067Script_MFStringArray;
+  L_out: TScript3067Script_MFFloatArray;
   i: Integer;
   v: Single;
-  _cond30: TScript3213Script_MFFloatArray;
+  _cond30: TScript3067Script_MFFloatArray;
 begin
   if not (((str) <> '')) then
   begin
@@ -7366,7 +7516,7 @@ begin
   Exit;
 end;
 
-function TScript3213Script.EulerOf(const r: TScript3213Script_MFFloatArray; const Time: TX3DTime): TScript3213Script_MFFloatArray;
+function TScript3067Script.EulerOf(const r: TScript3067Script_MFFloatArray; const Time: TX3DTime): TScript3067Script_MFFloatArray;
 var
   x: Single;
   y: Single;
@@ -7427,7 +7577,7 @@ begin
   Exit;
 end;
 
-function TScript3213Script.V3s(const v: TVector3; const Time: TX3DTime): String;
+function TScript3067Script.V3s(const v: TVector3; const Time: TX3DTime): String;
   function q(const a: Single): String;
   begin
     Result := '' + FloatToStr(JsParseFloat(JsToFixed(a, 6)));
@@ -7438,7 +7588,7 @@ begin
   Exit;
 end;
 
-function TScript3213Script.CenOf(const i: Integer; const Time: TX3DTime): TScript3213Script_MFFloatArray;
+function TScript3067Script.CenOf(const i: Integer; const Time: TX3DTime): TScript3067Script_MFFloatArray;
 var
   c: TVector3;
 begin
@@ -7450,15 +7600,15 @@ begin
   Exit;
 end;
 
-function TScript3213Script.Dist3(const a: TScript3213Script_MFFloatArray; const b: TScript3213Script_MFFloatArray; const Time: TX3DTime): Single;
+function TScript3067Script.Dist3(const a: TScript3067Script_MFFloatArray; const b: TScript3067Script_MFFloatArray; const Time: TX3DTime): Single;
 begin
   Result := Sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2]));
   Exit;
 end;
 
-procedure TScript3213Script.SetLine(const coord: TX3DNode; const a: TScript3213Script_MFFloatArray; const b: TScript3213Script_MFFloatArray; const Time: TX3DTime);
+procedure TScript3067Script.SetLine(const coord: TX3DNode; const a: TScript3067Script_MFFloatArray; const b: TScript3067Script_MFFloatArray; const Time: TX3DTime);
 var
-  _mf31: TScript3213Script_MFVec3Array;
+  _mf31: TScript3067Script_MFVec3Array;
 begin
   SetLength(_mf31, 2);
   _mf31[0] := Vector3(a[0], a[1], a[2]);
@@ -7466,11 +7616,11 @@ begin
   SendNodeMFVec3(coord, 'point', _mf31, Time);
 end;
 
-function TScript3213Script.LeafEnd(const i: Integer; const Time: TX3DTime): TScript3213Script_MFFloatArray;
+function TScript3067Script.LeafEnd(const i: Integer; const Time: TX3DTime): TScript3067Script_MFFloatArray;
 var
-  c: TScript3213Script_MFFloatArray;
+  c: TScript3067Script_MFFloatArray;
   a: Int32;
-  pc: TScript3213Script_MFFloatArray;
+  pc: TScript3067Script_MFFloatArray;
   L: Single;
   ext: Single;
 begin
@@ -7498,11 +7648,11 @@ begin
   Exit;
 end;
 
-procedure TScript3213Script.UpdateLines(const i: Integer; const Time: TX3DTime);
+procedure TScript3067Script.UpdateLines(const i: Integer; const Time: TX3DTime);
 var
   n: Integer;
   q: Integer;
-  c: TScript3213Script_MFFloatArray;
+  c: TScript3067Script_MFFloatArray;
   k: Int32;
   m: Integer;
 begin
@@ -7533,13 +7683,13 @@ begin
   end;
 end;
 
-procedure TScript3213Script.UpdateGeom(const changed: TScript3213Script_MFInt32Array; const Time: TX3DTime);
+procedure TScript3067Script.UpdateGeom(const changed: TScript3067Script_MFInt32Array; const Time: TX3DTime);
 var
-  todo: TScript3213Script_IntBoolMap;
-  order: TScript3213Script_MFInt32Array;
+  todo: TScript3067Script_IntBoolMap;
+  order: TScript3067Script_MFInt32Array;
   a: Integer;
   i: Int32;
-  c: TScript3213Script_MFFloatArray;
+  c: TScript3067Script_MFFloatArray;
   k: Int32;
   b: Integer;
   procedure add(const i: Integer);
@@ -7574,7 +7724,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.SaveText(const fname: String; const text: String; const Time: TX3DTime);
+procedure TScript3067Script.SaveText(const fname: String; const text: String; const Time: TX3DTime);
 var
   _saveUrl: String;
 begin
@@ -7601,12 +7751,12 @@ begin
   end;
 end;
 
-function TScript3213Script.NormalizeBody(const body: String; const Time: TX3DTime): String;
+function TScript3067Script.NormalizeBody(const body: String; const Time: TX3DTime): String;
 var
   d: TDOMNode;
-  idx: TScript3213Script_StrIntMap;
+  idx: TScript3067Script_StrIntMap;
   i: Integer;
-  els: TScript3213Script_DomNodeArray;
+  els: TScript3067Script_DomNodeArray;
   e: Integer;
   el: TDOMNode;
   nm: String;
@@ -7658,7 +7808,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.ExportNow(const Time: TX3DTime);
+procedure TScript3067Script.ExportNow(const Time: TX3DTime);
 var
   wasSel: Integer;
   body: String;
@@ -7690,126 +7840,439 @@ begin
   SetIO('exported humanoid (' + IntToStr(Length(doc)) + ' chars, centers + translations) to HAnimHumanoid.x3d', Time);
 end;
 
-procedure TScript3213Script.ApplyImport(const text: String; const fname: String; const Time: TX3DTime);
+procedure TScript3067Script.ApplyImport(const text: String; const fname: String; const Time: TX3DTime);
 var
-  doc: TDOMNode;
-  els: TScript3213Script_DomNodeArray;
-  byName: TScript3213Script_StrDomNodeMap;
-  e: Integer;
-  nm: String;
-  count: Integer;
-  missing: Integer;
-  moved: TScript3213Script_MFInt32Array;
-  i: Integer;
-  el: TDOMNode;
-  j: TX3DNode;
-  rot: TScript3213Script_MFFloatArray;
-  tr: TScript3213Script_MFFloatArray;
-  sc: TScript3213Script_MFFloatArray;
-  so: TScript3213Script_MFFloatArray;
-  ce: TScript3213Script_MFFloatArray;
-  oc: TVector3;
-  _arr32: TScript3213Script_MFInt32Array;
-  _arr33: TScript3213Script_MFInt32Array;
-  _arr34: TScript3213Script_MFInt32Array;
-  _arr35: TScript3213Script_MFInt32Array;
-  _cond36: String;
-begin
-  doc := JsDomParse(text);
-  if Length(JsDomGetElementsByTagName(doc, 'parsererror')) > 0 then
+  _root: TX3DRootNode;
+  _newHumanoid: THAnimHumanoidNode;
+  _oldHumanoid, _ch, _matNode, _lmatNode, _jxfNode, _lcNode: TX3DNode;
+  _mem: TStringStream;
+  _mime, _ext, _baseUrl, _trimText, _prevSelName, _jName, _tsName: String;
+  _pfList: array of TX3DField;
+  _pf: TX3DField;
+  _mf: TMFNode;
+  _snap: array of TX3DNode;
+  _foe: TX3DFieldOrEvent;
+  _lastChild, _localParentOf, _localNKids: array of Int32;
+  _i, _j, _k, _n, _p, _d, _m, _pIdx, _sIdx, _newSelIdx, _tsIdx, _totalLines, _linePos, _jIdx: Integer;
+  _rot4: TVector4;
+  _rotArr: TScript3067Script_MFFloatArray;
+  _newTs: TTouchSensorNode;
+  _hasSegTs, _jHasInvalid: Boolean;
+  function FindParentJointIdx(const ANode: TX3DNode; const ADepth: Integer): Integer;
+  var
+    _pi, _ji, _r: Integer;
+    _pn: TX3DNode;
   begin
-    SetIO('import failed: ' + fname + ' is not well-formed X3D XML', Time);
-    Exit;
-  end;
-  els := JsDomGetElementsByTagName(doc, 'HAnimJoint');
-  byName := nil;
-  for e := 0 to (Length(els)) - 1 do
-  begin
-    nm := JsDomGetAttribute(els[e], 'name');
-    if (((nm) <> '')) and (not (((JsDomGetAttribute(els[e], 'USE')) <> ''))) then
-      JsStrDomNodeMapSet(byName, nm, els[e]);
-  end;
-  count := 0;
-  missing := 0;
-  moved := nil;
-  for i := 0 to (Length(Fnames)) - 1 do
-  begin
-    el := JsStrDomNodeMapGet(byName, Fnames[i]);
-    if not (((el) <> nil)) then
+    Result := -1;
+    if (ANode = nil) or (ADepth > 64) then Exit;
+    for _pi := 0 to ANode.ParentFieldsCount - 1 do
     begin
-      missing := missing + 1;
-      Continue;
-    end;
-    j := Fjoints[i];
-    SetLength(_arr32, 4);
-    _arr32[0] := 0;
-    _arr32[1] := 0;
-    _arr32[2] := 1;
-    _arr32[3] := 0;
-    rot := NumsOf(JsDomGetAttribute(el, 'rotation'), _arr32, 4, Time);
-    SetLength(_arr33, 3);
-    _arr33[0] := 0;
-    _arr33[1] := 0;
-    _arr33[2] := 0;
-    tr := NumsOf(JsDomGetAttribute(el, 'translation'), _arr33, 3, Time);
-    SetLength(_arr34, 3);
-    _arr34[0] := 1;
-    _arr34[1] := 1;
-    _arr34[2] := 1;
-    sc := NumsOf(JsDomGetAttribute(el, 'scale'), _arr34, 3, Time);
-    SetLength(_arr35, 4);
-    _arr35[0] := 0;
-    _arr35[1] := 0;
-    _arr35[2] := 1;
-    _arr35[3] := 0;
-    so := NumsOf(JsDomGetAttribute(el, 'scaleOrientation'), _arr35, 4, Time);
-    ce := NumsOf(JsDomGetAttribute(el, 'center'), nil, 3, Time);
-    if (Length(ce) > 0) then
-    begin
-      oc := GetNodeVec3(j, 'center');
-      if ((Abs(oc.X - ce[0]) > 1e-6) or (Abs(oc.Y - ce[1]) > 1e-6)) or (Abs(oc.Z - ce[2]) > 1e-6) then
+      _pn := ANode.ParentFieldsNode[_pi];
+      if (_pn = nil) or (_pn = _newHumanoid) or (_pn is THAnimHumanoidNode) then Continue;
+      if _pn is THAnimJointNode then
       begin
-        SendNodeVec3(j, 'center', Vector3(ce[0], ce[1], ce[2]), Time);
-        SetLength(moved, Length(moved) + 1);
-        moved[High(moved)] := i;
+        for _ji := 0 to High(FEnumJoints) do
+          if FEnumJoints[_ji] = THAnimJointNode(_pn) then
+          begin
+            Result := _ji;
+            Exit;
+          end;
+      end;
+      _r := FindParentJointIdx(_pn, ADepth + 1);
+      if _r >= 0 then
+      begin
+        Result := _r;
+        Exit;
       end;
     end;
-    SendNodeVec4(j, 'rotation', Vector4(rot[0], rot[1], rot[2], rot[3]), Time);
-    SendNodeVec3(j, 'translation', Vector3(tr[0], tr[1], tr[2]), Time);
-    SendNodeVec3(j, 'scale', Vector3(sc[0], sc[1], sc[2]), Time);
-    SendNodeVec4(j, 'scaleOrientation', Vector4(so[0], so[1], so[2], so[3]), Time);
-    if (i) >= Length(Fang) then SetLength(Fang, (i) + 1);
-    Fang[i] := EulerOf(rot, Time);
-    count := count + 1;
   end;
-  if count = 0 then
+
+  procedure SyncScriptMF(const AFieldName: String; const ANodes: array of TX3DNode);
+  var
+    _f: TX3DFieldOrEvent;
+    _mfField: TMFNode;
+    _idx: Integer;
   begin
-    SetIO('import: no matching HAnimJoint names in ' + fname, Time);
+    if FScriptNode = nil then Exit;
+    _f := FScriptNode.FieldOrEvent(AFieldName);
+    if _f is TMFNode then
+    begin
+      _mfField := TMFNode(_f);
+      _mfField.Clear;
+      for _idx := 0 to High(ANodes) do
+        if ANodes[_idx] <> nil then
+          _mfField.Add(ANodes[_idx]);
+    end;
+  end;
+begin
+  if (SysUtils.Trim(text) = '') and (FImportUrl = '') then
+  begin
+    SetIO('import failed: empty input for ' + fname, Time);
     Exit;
   end;
-  if Length(moved) > 0 then
-    UpdateGeom(moved, Time);
-  SyncT(Time);
+  _root := nil;
+  try
+    if FImportUrl <> '' then
+      _root := LoadNode(FImportUrl)
+    else
+    begin
+      _ext := LowerCase(ExtractFileExt(fname));
+      _trimText := SysUtils.Trim(text);
+      if (_ext = '.x3dv') or (Pos('#X3D', _trimText) = 1) then
+        _mime := 'model/x3d+vrml'
+      else if (_ext = '.wrl') or (Pos('#VRML', _trimText) = 1) then
+        _mime := 'model/vrml'
+      else if (_ext = '.x3dj') or (_ext = '.json') then
+        _mime := 'model/x3d+json'
+      else
+        _mime := 'model/x3d+xml';
+      _baseUrl := fname;
+      _mem := TStringStream.Create(text);
+      try
+        _root := LoadNode(_mem, _baseUrl, _mime);
+      finally
+        FreeAndNil(_mem);
+      end;
+    end;
+  except
+    on E: Exception do
+    begin
+      FreeAndNil(_root);
+    SetIO('import failed: ' + E.Message, Time);
+      Exit;
+    end;
+  end;
+  if _root = nil then
+  begin
+    SetIO('import failed: could not load ' + fname, Time);
+    Exit;
+  end;
+  FFoundHumanoid := nil;
+  _root.EnumerateNodes(THAnimHumanoidNode, {$ifdef FPC}@{$endif}JsEnumHumanoidCb, False);
+  if FFoundHumanoid = nil then
+  begin
+    FreeAndNil(_root);
+    SetIO('import: no HAnimHumanoid found in ' + fname, Time);
+    Exit;
+  end;
+  _newHumanoid := FFoundHumanoid.DeepCopy as THAnimHumanoidNode;
+  FFoundHumanoid := nil;
+  FreeAndNil(_root);
+  _jHasInvalid := False;
+  for _jIdx := 0 to _newHumanoid.FdJoints.Count - 1 do
+    if (_newHumanoid.FdJoints[_jIdx] = nil) or (_newHumanoid.FdJoints[_jIdx].X3DName = '') then
+    begin
+      _jHasInvalid := True;
+      Break;
+    end;
+  if _jHasInvalid then
+  begin
+    _newHumanoid.FdJoints.Clear;
+    _newHumanoid.FixJoints;
+  end
+  else if _newHumanoid.FdJoints.Count = 0 then
+    _newHumanoid.FixJoints;
+  _newHumanoid.ApplyRestPose;
+  SetLength(FEnumJoints, 0);
+  for _k := 0 to _newHumanoid.FdSkeleton.Count - 1 do
+    if _newHumanoid.FdSkeleton[_k] <> nil then
+      _newHumanoid.FdSkeleton[_k].EnumerateNodes(THAnimJointNode, {$ifdef FPC}@{$endif}JsEnumJointCb, False);
+  if Length(FEnumJoints) = 0 then
+    _newHumanoid.EnumerateNodes(THAnimJointNode, {$ifdef FPC}@{$endif}JsEnumJointCb, False);
+  _n := Length(FEnumJoints);
+  if _n = 0 then
+  begin
+    FreeAndNil(_newHumanoid);
+    SetIO('import: HAnimHumanoid has no HAnimJoint nodes in ' + fname, Time);
+    Exit;
+  end;
+  _prevSelName := '';
+  if (Fsel >= 0) and (Fsel < Length(Fnames)) then
+    _prevSelName := Fnames[Fsel];
+  ClearSayTimer(Time);
+  FhoverJ := -1;
+  FactiveIn := -1;
+  FtypedBuf := '';
+  FactiveT := -1;
+  FtypedBufT := '';
   if Fsel >= 0 then
+    ClearSel(Time);
+  JsDetachImportSensorHandlers;
+  _oldHumanoid := Fhumanoid;
+  if (_oldHumanoid = nil) and (FScene <> nil) and (FScene.RootNode <> nil) then
   begin
-    LoadGimbal(Time);
+    FFoundHumanoid := nil;
+    FScene.RootNode.EnumerateNodes(THAnimHumanoidNode, {$ifdef FPC}@{$endif}JsEnumHumanoidCb, False);
+    _oldHumanoid := FFoundHumanoid;
+    FFoundHumanoid := nil;
+  end;
+  if (FScene = nil) and (_oldHumanoid <> nil) and (_oldHumanoid.Scene is TCastleSceneCore) then
+    FScene := TCastleSceneCore(_oldHumanoid.Scene);
+  if _oldHumanoid <> nil then
+  begin
+    _oldHumanoid.KeepExistingBegin;
+    SetLength(_pfList, _oldHumanoid.ParentFieldsCount);
+    for _pIdx := 0 to _oldHumanoid.ParentFieldsCount - 1 do
+      _pfList[_pIdx] := _oldHumanoid.ParentFields[_pIdx];
+    for _pIdx := 0 to High(_pfList) do
+    begin
+      _pf := _pfList[_pIdx];
+      if _pf = nil then Continue;
+      if _pf is TSFNode then
+        TSFNode(_pf).Value := _newHumanoid
+      else if _pf is TMFNode then
+      begin
+        _mf := TMFNode(_pf);
+        SetLength(_snap, _mf.Count);
+        for _sIdx := 0 to _mf.Count - 1 do
+        begin
+          _snap[_sIdx] := _mf[_sIdx];
+          if _snap[_sIdx] <> nil then
+            _snap[_sIdx].KeepExistingBegin;
+        end;
+        _mf.Clear;
+        for _sIdx := 0 to High(_snap) do
+        begin
+          if _snap[_sIdx] = _oldHumanoid then
+            _mf.Add(_newHumanoid)
+          else
+            _mf.Add(_snap[_sIdx]);
+        end;
+        for _sIdx := 0 to High(_snap) do
+          if _snap[_sIdx] <> nil then
+            _snap[_sIdx].KeepExistingEnd;
+        SetLength(_snap, 0);
+      end;
+    end;
+    SetLength(_pfList, 0);
+  end
+  else if (FScene <> nil) and (FScene.RootNode <> nil) then
+    FScene.RootNode.AddChildren(_newHumanoid);
+  Fhumanoid := _newHumanoid;
+  if FScriptNode <> nil then
+  begin
+    _foe := FScriptNode.FieldOrEvent('humanoid');
+    if _foe is TSFNode then
+      TSFNode(_foe).Value := _newHumanoid;
+  end;
+  SetLength(FImportNamedNodes, 0);
+  _newHumanoid.EnumerateNodes(TX3DNode, {$ifdef FPC}@{$endif}JsEnumNamedNodeCb, False);
+  SetLength(Fjoints, _n);
+  for _i := 0 to _n - 1 do
+    Fjoints[_i] := FEnumJoints[_i];
+  SetLength(Fnames, _n);
+  for _i := 0 to _n - 1 do
+  begin
+    _jName := SysUtils.Trim(GetNodeString(FEnumJoints[_i], 'name'));
+    if _jName = '' then
+      _jName := FEnumJoints[_i].X3DName;
+    if _jName = '' then
+      _jName := 'joint_' + IntToStr(_i);
+    Fnames[_i] := _jName;
+  end;
+  SetLength(_localParentOf, _n);
+  SetLength(_localNKids, _n);
+  SetLength(_lastChild, _n);
+  SetLength(FparentOf, _n);
+  SetLength(FparentName, _n);
+  SetLength(Fside, _n);
+  SetLength(FfirstChild, _n);
+  SetLength(FnKids, _n);
+  SetLength(FprevSib, _n);
+  SetLength(FnextSib, _n);
+  for _i := 0 to _n - 1 do
+  begin
+    _localNKids[_i] := 0;
+    _lastChild[_i] := -1;
+    FfirstChild[_i] := -1;
+    FnKids[_i] := 0;
+    FprevSib[_i] := -1;
+    FnextSib[_i] := -1;
+    _p := FindParentJointIdx(FEnumJoints[_i], 0);
+    if _p = _i then _p := -1;
+    _localParentOf[_i] := _p;
+    FparentOf[_i] := _p;
+    if _p >= 0 then
+      FparentName[_i] := Fnames[_p]
+    else
+      FparentName[_i] := '';
+    if Pos('l_', Fnames[_i]) = 1 then
+      Fside[_i] := 0
+    else if Pos('r_', Fnames[_i]) = 1 then
+      Fside[_i] := 1
+    else
+      Fside[_i] := 2;
+  end;
+  for _i := 0 to _n - 1 do
+  begin
+    _p := _localParentOf[_i];
+    if _p >= 0 then
+    begin
+      Inc(_localNKids[_p]);
+      FnKids[_p] := _localNKids[_p];
+      if _lastChild[_p] < 0 then
+      begin
+        FfirstChild[_p] := _i;
+      end
+      else
+      begin
+        FnextSib[_lastChild[_p]] := _i;
+        FprevSib[_i] := _lastChild[_p];
+      end;
+      _lastChild[_p] := _i;
+    end;
+  end;
+  SetLength(_lastChild, 0);
+  SetLength(FdepthOf, _n);
+  for _i := 0 to _n - 1 do
+  begin
+    _d := 0;
+    _p := _localParentOf[_i];
+    while (_p >= 0) and (_d < _n) do
+    begin
+      Inc(_d);
+      _p := _localParentOf[_p];
+    end;
+    FdepthOf[_i] := _d;
+  end;
+  SetLength(_localParentOf, 0);
+  SetLength(Fang, _n);
+  SetLength(_rotArr, 4);
+  for _i := 0 to _n - 1 do
+  begin
+    _rot4 := GetNodeVec4(FEnumJoints[_i], 'rotation');
+    _rotArr[0] := _rot4.X;
+    _rotArr[1] := _rot4.Y;
+    _rotArr[2] := _rot4.Z;
+    _rotArr[3] := _rot4.W;
+    Fang[_i] := EulerOf(_rotArr, Time);
+  end;
+  SetLength(Fmats, _n);
+  SetLength(Flmats, _n);
+  SetLength(Flnames, _n);
+  SetLength(FlmatOf, 0);
+  SetLength(Fjxf, _n);
+  for _i := 0 to _n - 1 do
+  begin
+    _matNode := JsStrNodeMapGet(FImportNamedNodes, 'm_' + Fnames[_i]);
+    Fmats[_i] := _matNode;
+    _lmatNode := JsStrNodeMapGet(FImportNamedNodes, 'lm_' + Fnames[_i]);
+    Flmats[_i] := _lmatNode;
+    Flnames[_i] := Fnames[_i];
+    JsStrNodeMapSet(FlmatOf, Fnames[_i], _lmatNode);
+    _jxfNode := JsStrNodeMapGet(FImportNamedNodes, 'jx_' + Fnames[_i]);
+    Fjxf[_i] := _jxfNode;
+  end;
+  FlcStart := nil;
+  _totalLines := 0;
+  for _i := 0 to _n - 1 do
+    if _localNKids[_i] > 1 then
+      Inc(_totalLines, _localNKids[_i])
+    else
+      Inc(_totalLines);
+  SetLength(Flcoords, _totalLines);
+  _linePos := 0;
+  for _i := 0 to _n - 1 do
+  begin
+    _k := _localNKids[_i];
+    if _k < 1 then _k := 1;
+    for _m := 0 to _k - 1 do
+    begin
+      _lcNode := JsStrNodeMapGet(FImportNamedNodes, 'lc_' + Fnames[_i] + '_' + IntToStr(_m));
+      Flcoords[_linePos] := _lcNode;
+      Inc(_linePos);
+    end;
+  end;
+  SetLength(_localNKids, 0);
+  SyncScriptMF('joints', Fjoints);
+  SyncScriptMF('mats', Fmats);
+  SyncScriptMF('lmats', Flmats);
+  SyncScriptMF('jxf', Fjxf);
+  SyncScriptMF('lcoords', Flcoords);
+  SetLength(FEnumSensors, 0);
+  _newHumanoid.EnumerateNodes(TTouchSensorNode, {$ifdef FPC}@{$endif}JsEnumTouchSensorCb, False);
+  for _sIdx := 0 to High(FEnumSensors) do
+  begin
+    _j := FindParentJointIdx(FEnumSensors[_sIdx], 0);
+    if (_j < 0) and (Pos('ts_', FEnumSensors[_sIdx].X3DName) = 1) then
+    begin
+      _tsName := Copy(FEnumSensors[_sIdx].X3DName, 4, Length(FEnumSensors[_sIdx].X3DName) - 3);
+      _j := JsArrayIndexOf(Fnames, _tsName);
+    end;
+    if _j >= 0 then
+    begin
+      _tsIdx := Length(FImportTouchSensors);
+      SetLength(FImportTouchSensors, _tsIdx + 1);
+      SetLength(FImportTouchJointIdx, _tsIdx + 1);
+      FImportTouchSensors[_tsIdx] := FEnumSensors[_sIdx];
+      FImportTouchJointIdx[_tsIdx] := _j;
+      if FEnumSensors[_sIdx].EventTouchTime <> nil then
+        FEnumSensors[_sIdx].EventTouchTime.AddNotification({$ifdef FPC}@{$endif}JsOnImportTouchTime);
+      if FEnumSensors[_sIdx].EventIsOver <> nil then
+        FEnumSensors[_sIdx].EventIsOver.AddNotification({$ifdef FPC}@{$endif}JsOnImportTouchIsOver);
+    end;
+  end;
+  if Length(FImportTouchSensors) = 0 then
+  begin
+    for _i := 0 to _n - 1 do
+    begin
+      for _k := 0 to FEnumJoints[_i].FdChildren.Count - 1 do
+      begin
+        _ch := FEnumJoints[_i].FdChildren[_k];
+        if _ch is THAnimSegmentNode then
+        begin
+          _hasSegTs := False;
+          for _m := 0 to THAnimSegmentNode(_ch).FdChildren.Count - 1 do
+            if THAnimSegmentNode(_ch).FdChildren[_m] is TTouchSensorNode then
+            begin
+              _hasSegTs := True;
+              Break;
+            end;
+          if not _hasSegTs then
+          begin
+            _newTs := TTouchSensorNode.Create;
+            _newTs.X3DName := 'ts_' + Fnames[_i];
+            THAnimSegmentNode(_ch).FdChildren.Add(_newTs);
+            _tsIdx := Length(FImportTouchSensors);
+            SetLength(FImportTouchSensors, _tsIdx + 1);
+            SetLength(FImportTouchJointIdx, _tsIdx + 1);
+            FImportTouchSensors[_tsIdx] := _newTs;
+            FImportTouchJointIdx[_tsIdx] := _i;
+            if _newTs.EventTouchTime <> nil then
+              _newTs.EventTouchTime.AddNotification({$ifdef FPC}@{$endif}JsOnImportTouchTime);
+            if _newTs.EventIsOver <> nil then
+              _newTs.EventIsOver.AddNotification({$ifdef FPC}@{$endif}JsOnImportTouchIsOver);
+          end;
+        end;
+      end;
+    end;
+  end;
+  SetLength(FEnumSensors, 0);
+  SetLength(FEnumJoints, 0);
+  SetLength(FImportNamedNodes, 0);
+  if FScene <> nil then
+    FScene.ChangedAll;
+  if _oldHumanoid <> nil then
+  begin
+    _oldHumanoid.KeepExistingEnd;
+    FreeIfUnusedAndNil(_oldHumanoid);
+  end;
+  ForigT := GetT(Time);
+  SyncT(Time);
+  if _prevSelName <> '' then
+  begin
+    _newSelIdx := JsArrayIndexOf(Fnames, _prevSelName);
+    if _newSelIdx >= 0 then
+      Select(_newSelIdx, Time)
+    else
+      ShowLabel(Time);
   end
   else
-  begin
     ShowLabel(Time);
-  end;
-  if missing > 0 then
-  begin
-    _cond36 := ', ' + IntToStr(missing) + ' joints not found';
-  end
-  else
-  begin
-    _cond36 := '';
-  end;
-  SetIO('imported ' + IntToStr(count) + '/' + IntToStr(Length(Fnames)) + ' joints from ' + fname + ' (' + IntToStr(Length(moved)) + ' centers changed' + _cond36 + ')', Time);
+    SetIO('replaced humanoid (' + IntToStr(_n) + ' joints) from ' + fname, Time);
 end;
 
-procedure TScript3213Script.ImportNow(const Time: TX3DTime);
+procedure TScript3067Script.ImportNow(const Time: TX3DTime);
 var
   _openUrl, _fileName, _loadedText: String;
 begin
@@ -7817,7 +8280,7 @@ begin
   {$if not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS) and not defined(WASM)}
   if (Application <> nil) and (Application.MainWindow <> nil) then
   begin
-    if not Application.MainWindow.FileDialog('Open X3D File', _openUrl, True, '*X3D Files (*.x3d;*.xml)|*.x3d;*.xml|All Files (*)|*') then
+    if not Application.MainWindow.FileDialog('Open X3D File', _openUrl, True, '*X3D Files (*.x3d;*.xml;*.x3dv;*.wrl)|*.x3d;*.xml;*.x3dv;*.wrl|All Files (*)|*') then
       Exit;
   end;
   {$endif}
@@ -7827,19 +8290,29 @@ begin
       FOnApplyImport(Self, '', 'HAnimHumanoid.x3d');
     Exit;
   end;
-  _loadedText := FileToString(_openUrl);
+  _loadedText := '';
+  try
+    _loadedText := FileToString(_openUrl);
+  except
+    _loadedText := '';
+  end;
   _fileName := UriToFilenameSafe(_openUrl);
   if _fileName <> '' then
     _fileName := ExtractFileName(_fileName)
   else
     _fileName := ExtractFileName(_openUrl);
-  if Assigned(FOnApplyImport) then
-    FOnApplyImport(Self, _loadedText, _fileName)
-  else
-    ApplyImport(_loadedText, _fileName, Time);
+  FImportUrl := _openUrl;
+  try
+    if Assigned(FOnApplyImport) then
+      FOnApplyImport(Self, _loadedText, _fileName)
+    else
+      ApplyImport(_loadedText, _fileName, Time);
+  finally
+    FImportUrl := '';
+  end;
 end;
 
-procedure TScript3213Script.ExportHumanoid(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.ExportHumanoid(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     EarPress(Time);
@@ -7852,7 +8325,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.ImportHumanoid(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.ImportHumanoid(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     EarPress(Time);
@@ -7865,13 +8338,13 @@ begin
   end;
 end;
 
-function TScript3213Script.RootJ(const Time: TX3DTime): TX3DNode;
+function TScript3067Script.RootJ(const Time: TX3DTime): TX3DNode;
 begin
   Result := Fjoints[0];
   Exit;
 end;
 
-function TScript3213Script.GetT(const Time: TX3DTime): TScript3213Script_MFFloatArray;
+function TScript3067Script.GetT(const Time: TX3DTime): TScript3067Script_MFFloatArray;
 var
   t: TVector3;
 begin
@@ -7883,15 +8356,15 @@ begin
   Exit;
 end;
 
-function TScript3213Script.Fmt3(const v: Single; const Time: TX3DTime): String;
+function TScript3067Script.Fmt3(const v: Single; const Time: TX3DTime): String;
 begin
   Result := JsToFixed(Round(v * 1000) / 1000, 3);
   Exit;
 end;
 
-procedure TScript3213Script.SetT(const k: Integer; v: Single; const Time: TX3DTime);
+procedure TScript3067Script.SetT(const k: Integer; v: Single; const Time: TX3DTime);
 var
-  t: TScript3213Script_MFFloatArray;
+  t: TScript3067Script_MFFloatArray;
 begin
   v := Clamp(v, -FTR, FTR, Time);
   t := GetT(Time);
@@ -7900,13 +8373,13 @@ begin
   SendNodeVec3(RootJ(Time), 'translation', Vector3(t[0], t[1], t[2]), Time);
 end;
 
-procedure TScript3213Script.SyncT(const Time: TX3DTime);
+procedure TScript3067Script.SyncT(const Time: TX3DTime);
 var
-  t: TScript3213Script_MFFloatArray;
+  t: TScript3067Script_MFFloatArray;
   k: Integer;
   x: Single;
-  _mf37: TScript3213Script_MFStringArray;
-  _mf38: TScript3213Script_MFStringArray;
+  _mf37: TScript3067Script_MFStringArray;
+  _mf38: TScript3067Script_MFStringArray;
 begin
   A11ySync(Time);
   t := GetT(Time);
@@ -7933,14 +8406,14 @@ begin
   end;
 end;
 
-procedure TScript3213Script.InitT(const Time: TX3DTime);
+procedure TScript3067Script.InitT(const Time: TX3DTime);
 begin
   ForigT := GetT(Time);
   Log('root original translation ' + FloatToStr(ForigT[0]) + ' ' + FloatToStr(ForigT[1]) + ' ' + FloatToStr(ForigT[2]), Time);
   SyncT(Time);
 end;
 
-procedure TScript3213Script.SlideT(const k: Integer; const v: TVector3; const Time: TX3DTime);
+procedure TScript3067Script.SlideT(const k: Integer; const v: TVector3; const Time: TX3DTime);
 var
   a: Single;
 begin
@@ -7954,7 +8427,7 @@ begin
   FuiSrcT := -1;
 end;
 
-procedure TScript3213Script.PickT(const k: Integer; const Time: TX3DTime);
+procedure TScript3067Script.PickT(const k: Integer; const Time: TX3DTime);
 begin
   if FactiveIn >= 0 then
   begin
@@ -7969,7 +8442,7 @@ begin
   EarTypeStart(k, 1, Time);
 end;
 
-procedure TScript3213Script.TypedT_(const str: String; const Time: TX3DTime);
+procedure TScript3067Script.TypedT_(const str: String; const Time: TX3DTime);
 begin
   if FactiveT < 0 then
     Exit;
@@ -7978,7 +8451,7 @@ begin
   EarTypedKey(str, Time);
 end;
 
-function TScript3213Script.ParseMeters(tok: String; const Time: TX3DTime): Single;
+function TScript3067Script.ParseMeters(tok: String; const Time: TX3DTime): Single;
 begin
   tok := Trim(tok, Time);
   if Length(tok) = 0 then
@@ -7990,14 +8463,14 @@ begin
   Exit;
 end;
 
-procedure TScript3213Script.TypedFinalT_(const str: String; const Time: TX3DTime);
+procedure TScript3067Script.TypedFinalT_(const str: String; const Time: TX3DTime);
 var
   s: String;
-  raw: TScript3213Script_MFStringArray;
-  toks: TScript3213Script_MFStringArray;
+  raw: TScript3067Script_MFStringArray;
+  toks: TScript3067Script_MFStringArray;
   i: Integer;
   k: Integer;
-  v: TScript3213Script_MFFloatArray;
+  v: TScript3067Script_MFFloatArray;
   j: Integer;
   a: Single;
 begin
@@ -8050,7 +8523,7 @@ begin
   SyncT(Time);
 end;
 
-procedure TScript3213Script.ResetTranslation(const Time: TX3DTime);
+procedure TScript3067Script.ResetTranslation(const Time: TX3DTime);
 begin
   SendNodeVec3(RootJ(Time), 'translation', Vector3(0, 0, 0), Time);
   FactiveT := -1;
@@ -8060,7 +8533,7 @@ begin
   EarSay('Root position reset to zero', Time);
 end;
 
-procedure TScript3213Script.SlideTX(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.SlideTX(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     SlideT(0, (TSFVec3f(Value)).Value, Time);
@@ -8072,7 +8545,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.SlideTY(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.SlideTY(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     SlideT(1, (TSFVec3f(Value)).Value, Time);
@@ -8084,7 +8557,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.SlideTZ(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.SlideTZ(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     SlideT(2, (TSFVec3f(Value)).Value, Time);
@@ -8096,7 +8569,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.PickTInX(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.PickTInX(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     PickT(0, Time);
@@ -8108,7 +8581,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.PickTInY(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.PickTInY(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     PickT(1, Time);
@@ -8120,7 +8593,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.PickTInZ(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.PickTInZ(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     PickT(2, Time);
@@ -8132,7 +8605,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.TypedT(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.TypedT(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     TypedT_((TSFString(Value)).Value, Time);
@@ -8144,7 +8617,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.TypedFinalT(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.TypedFinalT(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     TypedFinalT_((TSFString(Value)).Value, Time);
@@ -8156,7 +8629,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.ResetT(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.ResetT(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     EarPress(Time);
@@ -8169,17 +8642,17 @@ begin
   end;
 end;
 
-function TScript3213Script.Actx(const Time: TX3DTime): Single;
+function TScript3067Script.Actx(const Time: TX3DTime): Single;
 begin
   if JsAudioInit then Result := 1.0 else Result := 0.0;
 end;
 
-procedure TScript3213Script.Unlock(const Time: TX3DTime);
+procedure TScript3067Script.Unlock(const Time: TX3DTime);
 begin
   JsAudioInit;
 end;
 
-procedure TScript3213Script.Beep(const f: Single; const d: Single; const L_type: String; const v: Single; const pan: Single; const delay: Single; const Time: TX3DTime);
+procedure TScript3067Script.Beep(const f: Single; const d: Single; const L_type: String; const v: Single; const pan: Single; const delay: Single; const Time: TX3DTime);
 begin
   if not (Fsnd) then Exit;
   if delay > 0.001 then
@@ -8190,7 +8663,7 @@ begin
   JsAudioBeep(f, d, L_type, v, pan, 0);
 end;
 
-procedure TScript3213Script.Seq(const freqs: TScript3213Script_MFInt32Array; const step: Single; const L_type: String; const vol: Single; const pan: Integer; const Time: TX3DTime);
+procedure TScript3067Script.Seq(const freqs: TScript3067Script_MFInt32Array; const step: Single; const L_type: String; const vol: Single; const pan: Integer; const Time: TX3DTime);
 var
   i: Integer;
 begin
@@ -8200,7 +8673,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pulses(const n: Integer; const f: Single; const L_type: String; const vol: Single; const pan: Integer; const delay: Single; const Time: TX3DTime);
+procedure TScript3067Script.Pulses(const n: Integer; const f: Single; const L_type: String; const vol: Single; const pan: Integer; const delay: Single; const Time: TX3DTime);
 var
   i: Integer;
 begin
@@ -8210,19 +8683,19 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Thud(const dir: Integer; const Time: TX3DTime);
+procedure TScript3067Script.Thud(const dir: Integer; const Time: TX3DTime);
 begin
   Beep(70, 0.22, 'sine', 0.6, dir * 0.8, 0.0, Time);
   Beep(140, 0.06, 'square', 0.12, dir * 0.8, 0.0, Time);
 end;
 
-procedure TScript3213Script.ErrTone(const Time: TX3DTime);
+procedure TScript3067Script.ErrTone(const Time: TX3DTime);
 begin
   Beep(150, 0.2, 'sawtooth', 0.15, 0, 0.0, Time);
   Beep(110, 0.2, 'sawtooth', 0.15, 0, 0.12, Time);
 end;
 
-function TScript3213Script.Trunc(s: String; const n: Integer; const Time: TX3DTime): String;
+function TScript3067Script.Trunc(s: String; const n: Integer; const Time: TX3DTime): String;
 var
   _cond39: String;
 begin
@@ -8239,7 +8712,7 @@ begin
   Exit;
 end;
 
-procedure TScript3213Script.Speak(const msg: String; const Time: TX3DTime);
+procedure TScript3067Script.Speak(const msg: String; const Time: TX3DTime);
 begin
   try
     JsSpeechSpeak(msg, 1.15);
@@ -8247,7 +8720,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Say(const msg: String; const Time: TX3DTime);
+procedure TScript3067Script.Say(const msg: String; const Time: TX3DTime);
 begin
   FlastSay := '' + msg;
   ShowStatus(Time);
@@ -8259,7 +8732,7 @@ begin
     Speak(msg, Time);
 end;
 
-procedure TScript3213Script.ClearSayTimer(const Time: TX3DTime);
+procedure TScript3067Script.ClearSayTimer(const Time: TX3DTime);
 begin
   if FSayTimer <> 0 then
   begin
@@ -8268,38 +8741,38 @@ begin
   end;
 end;
 
-procedure TScript3213Script.SayLater(const msg: String; const ms: Single; const Time: TX3DTime);
+procedure TScript3067Script.SayLater(const msg: String; const ms: Single; const Time: TX3DTime);
 begin
   ClearSayTimer(Time);
   FSayTimer := JsScheduleSay(msg, ms);
 end;
 
-procedure TScript3213Script.EarSay(const msg: String; const Time: TX3DTime);
+procedure TScript3067Script.EarSay(const msg: String; const Time: TX3DTime);
 begin
   if Fa11yReady then
     Say(msg, Time);
 end;
 
-procedure TScript3213Script.EarBlocked(const msg: String; const Time: TX3DTime);
+procedure TScript3067Script.EarBlocked(const msg: String; const Time: TX3DTime);
 begin
   ErrTone(Time);
   Say(msg, Time);
 end;
 
-procedure TScript3213Script.EarPress(const Time: TX3DTime);
+procedure TScript3067Script.EarPress(const Time: TX3DTime);
 begin
   if Fa11yReady then
     Beep(780, 0.05, 'square', 0.09, 0, 0.0, Time);
 end;
 
-procedure TScript3213Script.ShowStatus(const Time: TX3DTime);
+procedure TScript3067Script.ShowStatus(const Time: TX3DTime);
 var
   m: String;
   _cond41: String;
   _cond42: String;
   _cond43: String;
   _cond44: String;
-  _mf45: TScript3213Script_MFStringArray;
+  _mf45: TScript3067Script_MFStringArray;
 begin
   try
     if Fmode = 'J' then
@@ -8343,10 +8816,10 @@ begin
   end;
 end;
 
-function TScript3213Script.Pretty(const n: String; const Time: TX3DTime): String;
+function TScript3067Script.Pretty(const n: String; const Time: TX3DTime): String;
 var
   s: String;
-  m: TScript3213Script_MFStringArray;
+  m: TScript3067Script_MFStringArray;
   _cond46: String;
   _cond47: String;
 begin
@@ -8383,7 +8856,7 @@ begin
   Exit;
 end;
 
-function TScript3213Script.SidePan(const j: Integer; const Time: TX3DTime): Single;
+function TScript3067Script.SidePan(const j: Integer; const Time: TX3DTime): Single;
 var
   _cond48: Single;
   _cond49: Single;
@@ -8408,13 +8881,13 @@ begin
   Exit;
 end;
 
-function TScript3213Script.JointFreq(const j: Integer; const Time: TX3DTime): Single;
+function TScript3067Script.JointFreq(const j: Integer; const Time: TX3DTime): Single;
 begin
   Result := 262 * Power(2, Min(CoalesceInt(FdepthOf[j], 0), 18) / 9);
   Exit;
 end;
 
-function TScript3213Script.JointPhrase(const j: Integer; const Time: TX3DTime): String;
+function TScript3067Script.JointPhrase(const j: Integer; const Time: TX3DTime): String;
 var
   s: String;
   _cond50: String;
@@ -8443,11 +8916,11 @@ begin
   Exit;
 end;
 
-function TScript3213Script.LimitsPhrase(const j: Integer; const Time: TX3DTime): String;
+function TScript3067Script.LimitsPhrase(const j: Integer; const Time: TX3DTime): String;
 var
-  o: TScript3213Script_MFStringArray;
+  o: TScript3067Script_MFStringArray;
   k: Integer;
-  r: TScript3213Script_MFFloatArray;
+  r: TScript3067Script_MFFloatArray;
   _cond52: String;
 begin
   o := nil;
@@ -8469,9 +8942,9 @@ begin
   Exit;
 end;
 
-function TScript3213Script.AxisPhrase(const k: Integer; const Time: TX3DTime): String;
+function TScript3067Script.AxisPhrase(const k: Integer; const Time: TX3DTime): String;
 var
-  r: TScript3213Script_MFFloatArray;
+  r: TScript3067Script_MFFloatArray;
   _cond53: String;
 begin
   if Fsel < 0 then
@@ -8492,13 +8965,13 @@ begin
   Exit;
 end;
 
-function TScript3213Script.TransPhrase(const k: Integer; const Time: TX3DTime): String;
+function TScript3067Script.TransPhrase(const k: Integer; const Time: TX3DTime): String;
 begin
   Result := Fmt3(GetT(Time)[k], Time) + ' meters';
   Exit;
 end;
 
-function TScript3213Script.AxisSpeech(const Time: TX3DTime): String;
+function TScript3067Script.AxisSpeech(const Time: TX3DTime): String;
 var
   _cond54: String;
 begin
@@ -8514,7 +8987,7 @@ begin
   Exit;
 end;
 
-function TScript3213Script.ValueSpeech(const Time: TX3DTime): String;
+function TScript3067Script.ValueSpeech(const Time: TX3DTime): String;
 begin
   if Fmode = 'T' then
   begin
@@ -8525,7 +8998,7 @@ begin
   Exit;
 end;
 
-procedure TScript3213Script.HoverPaint(const j: Integer; const on: Boolean; const Time: TX3DTime);
+procedure TScript3067Script.HoverPaint(const j: Integer; const on: Boolean; const Time: TX3DTime);
 var
   lm: TX3DNode;
 begin
@@ -8548,7 +9021,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.PaintFocus(const Time: TX3DTime);
+procedure TScript3067Script.PaintFocus(const Time: TX3DTime);
 var
   k: Integer;
   _cond55: TVector3;
@@ -8580,7 +9053,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.A11ySync(const Time: TX3DTime);
+procedure TScript3067Script.A11ySync(const Time: TX3DTime);
 var
   typR: Boolean;
   typT: Boolean;
@@ -8619,7 +9092,7 @@ begin
   PaintFocus(Time);
 end;
 
-procedure TScript3213Script.EarSelect(const j: Integer; const Time: TX3DTime);
+procedure TScript3067Script.EarSelect(const j: Integer; const Time: TX3DTime);
 var
   f: Single;
   p: Single;
@@ -8633,7 +9106,7 @@ begin
   Say(JointPhrase(j, Time) + ', selected', Time);
 end;
 
-procedure TScript3213Script.EarDeselect(const Time: TX3DTime);
+procedure TScript3067Script.EarDeselect(const Time: TX3DTime);
 begin
   if not (Fa11yReady) then
     Exit;
@@ -8642,7 +9115,7 @@ begin
   Say('Joint deselected', Time);
 end;
 
-procedure TScript3213Script.OverJoint(const j: Integer; const b: Boolean; const Time: TX3DTime);
+procedure TScript3067Script.OverJoint(const j: Integer; const b: Boolean; const Time: TX3DTime);
 var
   f: Single;
   p: Single;
@@ -8678,7 +9151,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OverBtn(const i: Integer; const b: Boolean; const Time: TX3DTime);
+procedure TScript3067Script.OverBtn(const i: Integer; const b: Boolean; const Time: TX3DTime);
 var
   m: TX3DNode;
 begin
@@ -8703,7 +9176,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.KnobGlow(const idx: Integer; const on: Boolean; const Time: TX3DTime);
+procedure TScript3067Script.KnobGlow(const idx: Integer; const on: Boolean; const Time: TX3DTime);
 var
   m: TX3DNode;
   k: Integer;
@@ -8732,7 +9205,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OverSlider(const k: Integer; const grp: Integer; const ring: Boolean; const b: Boolean; const Time: TX3DTime);
+procedure TScript3067Script.OverSlider(const k: Integer; const grp: Integer; const ring: Boolean; const b: Boolean; const Time: TX3DTime);
 var
   d0: Single;
   what: String;
@@ -8787,7 +9260,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OverBox(const k: Integer; const grp: Integer; const b: Boolean; const Time: TX3DTime);
+procedure TScript3067Script.OverBox(const k: Integer; const grp: Integer; const b: Boolean; const Time: TX3DTime);
 var
   _cond64: String;
   _cond65: String;
@@ -8821,7 +9294,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.ActCtl(const k: Integer; const b: Boolean; const Time: TX3DTime);
+procedure TScript3067Script.ActCtl(const k: Integer; const b: Boolean; const Time: TX3DTime);
 begin
   if not (Fa11yReady) then
     Exit;
@@ -8835,7 +9308,7 @@ begin
   end;
 end;
 
-function TScript3213Script.MoveCue(const k: Integer; const grp: Integer; const old: Single; const a: Single; const lo: Single; const hi: Single; const src: String; const Time: TX3DTime): Integer;
+function TScript3067Script.MoveCue(const k: Integer; const grp: Integer; const old: Single; const a: Single; const lo: Single; const hi: Single; const src: String; const Time: TX3DTime): Integer;
 var
   span: Single;
   t: Single;
@@ -8904,22 +9377,22 @@ begin
   Exit;
 end;
 
-function TScript3213Script.EarMoveR(const k: Integer; const old: Single; const a: Single; const src: String; const Time: TX3DTime): Integer;
+function TScript3067Script.EarMoveR(const k: Integer; const old: Single; const a: Single; const src: String; const Time: TX3DTime): Integer;
 var
-  rg: TScript3213Script_MFFloatArray;
+  rg: TScript3067Script_MFFloatArray;
 begin
   rg := Range(k, Time);
   Result := MoveCue(k, 0, old, a, rg[0], rg[1], src, Time);
   Exit;
 end;
 
-function TScript3213Script.EarMoveT(const k: Integer; const old: Single; const a: Single; const src: String; const Time: TX3DTime): Integer;
+function TScript3067Script.EarMoveT(const k: Integer; const old: Single; const a: Single; const src: String; const Time: TX3DTime): Integer;
 begin
   Result := MoveCue(k, 1, old, a, -FTR, FTR, src, Time);
   Exit;
 end;
 
-function TScript3213Script.CharName(const c: String; const Time: TX3DTime): String;
+function TScript3067Script.CharName(const c: String; const Time: TX3DTime): String;
 begin
   if c = '.' then
   begin
@@ -8950,7 +9423,7 @@ begin
   Exit;
 end;
 
-procedure TScript3213Script.EarTypeStart(const k: Integer; const grp: Integer; const Time: TX3DTime);
+procedure TScript3067Script.EarTypeStart(const k: Integer; const grp: Integer; const Time: TX3DTime);
 var
   _cond69: String;
   _cond70: String;
@@ -8982,7 +9455,7 @@ begin
   Say('Typing ' + FAXN[k] + _cond70 + '. Type a number, then Enter. Enter on an empty box finishes. Escape cancels.', Time);
 end;
 
-procedure TScript3213Script.EarTypedKey(const str: String; const Time: TX3DTime);
+procedure TScript3067Script.EarTypedKey(const str: String; const Time: TX3DTime);
 var
   s: String;
   n: Integer;
@@ -9004,12 +9477,12 @@ begin
   FlastTypedLen := n;
 end;
 
-procedure TScript3213Script.EarCommit(const grp: Integer; const Time: TX3DTime);
+procedure TScript3067Script.EarCommit(const grp: Integer; const Time: TX3DTime);
 var
   s: String;
   k: Integer;
-  a: TScript3213Script_MFFloatArray;
-  t: TScript3213Script_MFFloatArray;
+  a: TScript3067Script_MFFloatArray;
+  t: TScript3067Script_MFFloatArray;
 begin
   FlastTypedLen := 0;
   if not (Fa11yReady) then
@@ -9037,7 +9510,7 @@ begin
   Say(s, Time);
 end;
 
-procedure TScript3213Script.EarBad(const Time: TX3DTime);
+procedure TScript3067Script.EarBad(const Time: TX3DTime);
 begin
   FlastTypedLen := 0;
   if not (Fa11yReady) then
@@ -9046,7 +9519,7 @@ begin
   Say('That is not a number. Try again, or press Escape.', Time);
 end;
 
-procedure TScript3213Script.Consume(const e: TScript3213Script_InputEvent; const Time: TX3DTime);
+procedure TScript3067Script.Consume(const e: TScript3067Script_InputEvent; const Time: TX3DTime);
 begin
   try
     FJsEventHandled := True;
@@ -9055,11 +9528,11 @@ begin
   end;
 end;
 
-procedure TScript3213Script.SetMode(const m: String; const Time: TX3DTime);
+procedure TScript3067Script.SetMode(const m: String; const Time: TX3DTime);
 var
-  _arr71: TScript3213Script_MFInt32Array;
-  _arr72: TScript3213Script_MFInt32Array;
-  _arr73: TScript3213Script_MFInt32Array;
+  _arr71: TScript3067Script_MFInt32Array;
+  _arr72: TScript3067Script_MFInt32Array;
+  _arr73: TScript3067Script_MFInt32Array;
 begin
   if (m = 'R') and (Fsel < 0) then
   begin
@@ -9105,7 +9578,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.FocusAxis(const k: Integer; const Time: TX3DTime);
+procedure TScript3067Script.FocusAxis(const k: Integer; const Time: TX3DTime);
 begin
   FkAx := (k + 3) mod 3;
   A11ySync(Time);
@@ -9113,7 +9586,7 @@ begin
   SayLater(AxisSpeech(Time), 200 + 130 * (FkAx + 1), Time);
 end;
 
-procedure TScript3213Script.AfterMove(const hit: Integer; const Time: TX3DTime);
+procedure TScript3067Script.AfterMove(const hit: Integer; const Time: TX3DTime);
 var
   _cond74: String;
   _cond75: String;
@@ -9137,12 +9610,12 @@ begin
   SayLater(ValueSpeech(Time) + _cond74, 110, Time);
 end;
 
-procedure TScript3213Script.Nudge(const dir: Integer; const mult: Integer; const Time: TX3DTime);
+procedure TScript3067Script.Nudge(const dir: Integer; const mult: Integer; const Time: TX3DTime);
 var
   k: Integer;
   old: Single;
   a: Single;
-  rg: TScript3213Script_MFFloatArray;
+  rg: TScript3067Script_MFFloatArray;
   hit: Integer;
   _cond76: Single;
   _cond77: Single;
@@ -9207,7 +9680,7 @@ begin
   AfterMove(hit, Time);
 end;
 
-procedure TScript3213Script.Jump(const which: String; const Time: TX3DTime);
+procedure TScript3067Script.Jump(const which: String; const Time: TX3DTime);
 var
   k: Integer;
   old: Single;
@@ -9215,7 +9688,7 @@ var
   lo: Single;
   hi: Single;
   hit: Integer;
-  rg: TScript3213Script_MFFloatArray;
+  rg: TScript3067Script_MFFloatArray;
   _cond80: Single;
   _cond81: Single;
   _cond82: Integer;
@@ -9280,11 +9753,11 @@ begin
   AfterMove(hit, Time);
 end;
 
-procedure TScript3213Script.Describe(const Time: TX3DTime);
+procedure TScript3067Script.Describe(const Time: TX3DTime);
 var
   s: String;
-  a: TScript3213Script_MFFloatArray;
-  t: TScript3213Script_MFFloatArray;
+  a: TScript3067Script_MFFloatArray;
+  t: TScript3067Script_MFFloatArray;
   _cond83: String;
   _cond84: String;
 begin
@@ -9319,7 +9792,7 @@ begin
   Say(s, Time);
 end;
 
-procedure TScript3213Script.ToggleHelp(const Time: TX3DTime);
+procedure TScript3067Script.ToggleHelp(const Time: TX3DTime);
 var
   _cond85: Integer;
 begin
@@ -9346,7 +9819,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.TypingKey(const e: TScript3213Script_InputEvent; const key: String; const Time: TX3DTime);
+procedure TScript3067Script.TypingKey(const e: TScript3067Script_InputEvent; const key: String; const Time: TX3DTime);
 var
   r: Boolean;
   buf: String;
@@ -9427,7 +9900,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OnKey(const e: TScript3213Script_InputEvent; const Time: TX3DTime);
+procedure TScript3067Script.OnKey(const e: TScript3067Script_InputEvent; const Time: TX3DTime);
 var
   key: String;
   mult: Integer;
@@ -9719,7 +10192,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.A11yInit(const Time: TX3DTime);
+procedure TScript3067Script.A11yInit(const Time: TX3DTime);
 var
   _i, _d, _p: Integer;
 begin
@@ -9741,7 +10214,7 @@ begin
   Say('Accessibility on. Press H for keyboard help. Press any key or click once to enable sound.', Time);
 end;
 
-procedure TScript3213Script.OvJ_humanoid_root(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_humanoid_root(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'humanoid_root'), (TSFBool(Value)).Value, Time);
@@ -9749,7 +10222,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_sacroiliac(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_sacroiliac(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'sacroiliac'), (TSFBool(Value)).Value, Time);
@@ -9757,7 +10230,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_hip(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_hip(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_hip'), (TSFBool(Value)).Value, Time);
@@ -9765,7 +10238,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_knee(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_knee(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_knee'), (TSFBool(Value)).Value, Time);
@@ -9773,7 +10246,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_talocrural(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_talocrural(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_talocrural'), (TSFBool(Value)).Value, Time);
@@ -9781,7 +10254,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_talocalcaneonavicular(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_talocalcaneonavicular(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_talocalcaneonavicular'), (TSFBool(Value)).Value, Time);
@@ -9789,7 +10262,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_cuneonavicular_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_cuneonavicular_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_cuneonavicular_1'), (TSFBool(Value)).Value, Time);
@@ -9797,7 +10270,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_tarsometatarsal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_tarsometatarsal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsometatarsal_1'), (TSFBool(Value)).Value, Time);
@@ -9805,7 +10278,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_metatarsophalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_metatarsophalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metatarsophalangeal_1'), (TSFBool(Value)).Value, Time);
@@ -9813,7 +10286,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_tarsal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_tarsal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_interphalangeal_1'), (TSFBool(Value)).Value, Time);
@@ -9821,7 +10294,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_cuneonavicular_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_cuneonavicular_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_cuneonavicular_2'), (TSFBool(Value)).Value, Time);
@@ -9829,7 +10302,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_tarsometatarsal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_tarsometatarsal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsometatarsal_2'), (TSFBool(Value)).Value, Time);
@@ -9837,7 +10310,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_metatarsophalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_metatarsophalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metatarsophalangeal_2'), (TSFBool(Value)).Value, Time);
@@ -9845,7 +10318,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_tarsal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_tarsal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_proximal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
@@ -9853,7 +10326,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_tarsal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_tarsal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_distal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
@@ -9861,7 +10334,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_cuneonavicular_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_cuneonavicular_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_cuneonavicular_3'), (TSFBool(Value)).Value, Time);
@@ -9869,7 +10342,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_tarsometatarsal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_tarsometatarsal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsometatarsal_3'), (TSFBool(Value)).Value, Time);
@@ -9877,7 +10350,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_metatarsophalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_metatarsophalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metatarsophalangeal_3'), (TSFBool(Value)).Value, Time);
@@ -9885,7 +10358,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_tarsal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_tarsal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_proximal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
@@ -9893,7 +10366,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_tarsal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_tarsal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_distal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
@@ -9901,7 +10374,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_calcaneocuboid(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_calcaneocuboid(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_calcaneocuboid'), (TSFBool(Value)).Value, Time);
@@ -9909,7 +10382,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_transversetarsal(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_transversetarsal(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_transversetarsal'), (TSFBool(Value)).Value, Time);
@@ -9917,7 +10390,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_tarsometatarsal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_tarsometatarsal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsometatarsal_4'), (TSFBool(Value)).Value, Time);
@@ -9925,7 +10398,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_metatarsophalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_metatarsophalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metatarsophalangeal_4'), (TSFBool(Value)).Value, Time);
@@ -9933,7 +10406,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_tarsal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_tarsal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_proximal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
@@ -9941,7 +10414,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_tarsal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_tarsal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_distal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
@@ -9949,7 +10422,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_tarsometatarsal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_tarsometatarsal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsometatarsal_5'), (TSFBool(Value)).Value, Time);
@@ -9957,7 +10430,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_metatarsophalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_metatarsophalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metatarsophalangeal_5'), (TSFBool(Value)).Value, Time);
@@ -9965,7 +10438,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_tarsal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_tarsal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_proximal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
@@ -9973,7 +10446,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_tarsal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_tarsal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_tarsal_distal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
@@ -9981,7 +10454,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_hip(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_hip(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_hip'), (TSFBool(Value)).Value, Time);
@@ -9989,7 +10462,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_knee(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_knee(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_knee'), (TSFBool(Value)).Value, Time);
@@ -9997,7 +10470,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_talocrural(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_talocrural(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_talocrural'), (TSFBool(Value)).Value, Time);
@@ -10005,7 +10478,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_talocalcaneonavicular(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_talocalcaneonavicular(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_talocalcaneonavicular'), (TSFBool(Value)).Value, Time);
@@ -10013,7 +10486,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_cuneonavicular_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_cuneonavicular_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_cuneonavicular_1'), (TSFBool(Value)).Value, Time);
@@ -10021,7 +10494,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_tarsometatarsal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_tarsometatarsal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsometatarsal_1'), (TSFBool(Value)).Value, Time);
@@ -10029,7 +10502,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_metatarsophalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_metatarsophalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metatarsophalangeal_1'), (TSFBool(Value)).Value, Time);
@@ -10037,7 +10510,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_tarsal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_tarsal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_interphalangeal_1'), (TSFBool(Value)).Value, Time);
@@ -10045,7 +10518,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_cuneonavicular_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_cuneonavicular_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_cuneonavicular_2'), (TSFBool(Value)).Value, Time);
@@ -10053,7 +10526,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_tarsometatarsal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_tarsometatarsal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsometatarsal_2'), (TSFBool(Value)).Value, Time);
@@ -10061,7 +10534,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_metatarsophalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_metatarsophalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metatarsophalangeal_2'), (TSFBool(Value)).Value, Time);
@@ -10069,7 +10542,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_tarsal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_tarsal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_proximal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
@@ -10077,7 +10550,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_tarsal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_tarsal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_distal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
@@ -10085,7 +10558,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_cuneonavicular_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_cuneonavicular_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_cuneonavicular_3'), (TSFBool(Value)).Value, Time);
@@ -10093,7 +10566,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_tarsometatarsal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_tarsometatarsal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsometatarsal_3'), (TSFBool(Value)).Value, Time);
@@ -10101,7 +10574,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_metatarsophalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_metatarsophalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metatarsophalangeal_3'), (TSFBool(Value)).Value, Time);
@@ -10109,7 +10582,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_tarsal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_tarsal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_proximal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
@@ -10117,7 +10590,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_tarsal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_tarsal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_distal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
@@ -10125,7 +10598,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_calcaneocuboid(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_calcaneocuboid(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_calcaneocuboid'), (TSFBool(Value)).Value, Time);
@@ -10133,7 +10606,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_transversetarsal(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_transversetarsal(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_transversetarsal'), (TSFBool(Value)).Value, Time);
@@ -10141,7 +10614,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_tarsometatarsal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_tarsometatarsal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsometatarsal_4'), (TSFBool(Value)).Value, Time);
@@ -10149,7 +10622,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_metatarsophalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_metatarsophalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metatarsophalangeal_4'), (TSFBool(Value)).Value, Time);
@@ -10157,7 +10630,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_tarsal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_tarsal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_proximal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
@@ -10165,7 +10638,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_tarsal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_tarsal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_distal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
@@ -10173,7 +10646,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_tarsometatarsal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_tarsometatarsal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsometatarsal_5'), (TSFBool(Value)).Value, Time);
@@ -10181,7 +10654,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_metatarsophalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_metatarsophalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metatarsophalangeal_5'), (TSFBool(Value)).Value, Time);
@@ -10189,7 +10662,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_tarsal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_tarsal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_proximal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
@@ -10197,7 +10670,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_tarsal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_tarsal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_tarsal_distal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
@@ -10205,7 +10678,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vl5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vl5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vl5'), (TSFBool(Value)).Value, Time);
@@ -10213,7 +10686,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vl4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vl4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vl4'), (TSFBool(Value)).Value, Time);
@@ -10221,7 +10694,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vl3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vl3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vl3'), (TSFBool(Value)).Value, Time);
@@ -10229,7 +10702,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vl2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vl2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vl2'), (TSFBool(Value)).Value, Time);
@@ -10237,7 +10710,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vl1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vl1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vl1'), (TSFBool(Value)).Value, Time);
@@ -10245,7 +10718,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vt12(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vt12(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt12'), (TSFBool(Value)).Value, Time);
@@ -10253,7 +10726,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vt11(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vt11(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt11'), (TSFBool(Value)).Value, Time);
@@ -10261,7 +10734,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vt10(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vt10(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt10'), (TSFBool(Value)).Value, Time);
@@ -10269,7 +10742,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vt9(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vt9(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt9'), (TSFBool(Value)).Value, Time);
@@ -10277,7 +10750,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vt8(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vt8(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt8'), (TSFBool(Value)).Value, Time);
@@ -10285,7 +10758,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vt7(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vt7(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt7'), (TSFBool(Value)).Value, Time);
@@ -10293,7 +10766,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vt6(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vt6(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt6'), (TSFBool(Value)).Value, Time);
@@ -10301,7 +10774,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vt5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vt5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt5'), (TSFBool(Value)).Value, Time);
@@ -10309,7 +10782,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vt4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vt4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt4'), (TSFBool(Value)).Value, Time);
@@ -10317,7 +10790,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vt3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vt3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt3'), (TSFBool(Value)).Value, Time);
@@ -10325,7 +10798,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vt2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vt2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt2'), (TSFBool(Value)).Value, Time);
@@ -10333,7 +10806,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vt1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vt1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vt1'), (TSFBool(Value)).Value, Time);
@@ -10341,7 +10814,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vc7(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vc7(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vc7'), (TSFBool(Value)).Value, Time);
@@ -10349,7 +10822,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vc6(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vc6(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vc6'), (TSFBool(Value)).Value, Time);
@@ -10357,7 +10830,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vc5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vc5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vc5'), (TSFBool(Value)).Value, Time);
@@ -10365,7 +10838,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vc4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vc4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vc4'), (TSFBool(Value)).Value, Time);
@@ -10373,7 +10846,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vc3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vc3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vc3'), (TSFBool(Value)).Value, Time);
@@ -10381,7 +10854,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vc2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vc2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vc2'), (TSFBool(Value)).Value, Time);
@@ -10389,7 +10862,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_vc1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_vc1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'vc1'), (TSFBool(Value)).Value, Time);
@@ -10397,7 +10870,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_skullbase(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_skullbase(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'skullbase'), (TSFBool(Value)).Value, Time);
@@ -10405,7 +10878,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_eyelid_joint(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_eyelid_joint(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_eyelid_joint'), (TSFBool(Value)).Value, Time);
@@ -10413,7 +10886,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_eyelid_joint(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_eyelid_joint(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_eyelid_joint'), (TSFBool(Value)).Value, Time);
@@ -10421,7 +10894,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_eyeball_joint(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_eyeball_joint(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_eyeball_joint'), (TSFBool(Value)).Value, Time);
@@ -10429,7 +10902,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_eyeball_joint(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_eyeball_joint(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_eyeball_joint'), (TSFBool(Value)).Value, Time);
@@ -10437,7 +10910,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_eyebrow_joint(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_eyebrow_joint(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_eyebrow_joint'), (TSFBool(Value)).Value, Time);
@@ -10445,7 +10918,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_eyebrow_joint(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_eyebrow_joint(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_eyebrow_joint'), (TSFBool(Value)).Value, Time);
@@ -10453,7 +10926,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_temporomandibular(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_temporomandibular(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'temporomandibular'), (TSFBool(Value)).Value, Time);
@@ -10461,7 +10934,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_sternoclavicular(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_sternoclavicular(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_sternoclavicular'), (TSFBool(Value)).Value, Time);
@@ -10469,7 +10942,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_acromioclavicular(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_acromioclavicular(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_acromioclavicular'), (TSFBool(Value)).Value, Time);
@@ -10477,7 +10950,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_shoulder(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_shoulder(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_shoulder'), (TSFBool(Value)).Value, Time);
@@ -10485,7 +10958,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_elbow(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_elbow(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_elbow'), (TSFBool(Value)).Value, Time);
@@ -10493,7 +10966,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_radiocarpal(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_radiocarpal(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_radiocarpal'), (TSFBool(Value)).Value, Time);
@@ -10501,7 +10974,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_midcarpal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_midcarpal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_midcarpal_1'), (TSFBool(Value)).Value, Time);
@@ -10509,7 +10982,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_carpometacarpal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_carpometacarpal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpometacarpal_1'), (TSFBool(Value)).Value, Time);
@@ -10517,7 +10990,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_metacarpophalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_metacarpophalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metacarpophalangeal_1'), (TSFBool(Value)).Value, Time);
@@ -10525,7 +10998,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_carpal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_carpal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_interphalangeal_1'), (TSFBool(Value)).Value, Time);
@@ -10533,7 +11006,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_midcarpal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_midcarpal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_midcarpal_2'), (TSFBool(Value)).Value, Time);
@@ -10541,7 +11014,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_carpometacarpal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_carpometacarpal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpometacarpal_2'), (TSFBool(Value)).Value, Time);
@@ -10549,7 +11022,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_metacarpophalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_metacarpophalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metacarpophalangeal_2'), (TSFBool(Value)).Value, Time);
@@ -10557,7 +11030,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_carpal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_carpal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_proximal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
@@ -10565,7 +11038,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_carpal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_carpal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_distal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
@@ -10573,7 +11046,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_midcarpal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_midcarpal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_midcarpal_3'), (TSFBool(Value)).Value, Time);
@@ -10581,7 +11054,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_carpometacarpal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_carpometacarpal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpometacarpal_3'), (TSFBool(Value)).Value, Time);
@@ -10589,7 +11062,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_metacarpophalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_metacarpophalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metacarpophalangeal_3'), (TSFBool(Value)).Value, Time);
@@ -10597,7 +11070,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_carpal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_carpal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_proximal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
@@ -10605,7 +11078,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_carpal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_carpal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_distal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
@@ -10613,7 +11086,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_midcarpal_4_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_midcarpal_4_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_midcarpal_4_5'), (TSFBool(Value)).Value, Time);
@@ -10621,7 +11094,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_carpometacarpal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_carpometacarpal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpometacarpal_4'), (TSFBool(Value)).Value, Time);
@@ -10629,7 +11102,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_metacarpophalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_metacarpophalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metacarpophalangeal_4'), (TSFBool(Value)).Value, Time);
@@ -10637,7 +11110,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_carpal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_carpal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_proximal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
@@ -10645,7 +11118,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_carpal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_carpal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_distal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
@@ -10653,7 +11126,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_carpometacarpal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_carpometacarpal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpometacarpal_5'), (TSFBool(Value)).Value, Time);
@@ -10661,7 +11134,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_metacarpophalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_metacarpophalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_metacarpophalangeal_5'), (TSFBool(Value)).Value, Time);
@@ -10669,7 +11142,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_carpal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_carpal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_proximal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
@@ -10677,7 +11150,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_l_carpal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_l_carpal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'l_carpal_distal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
@@ -10685,7 +11158,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_sternoclavicular(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_sternoclavicular(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_sternoclavicular'), (TSFBool(Value)).Value, Time);
@@ -10693,7 +11166,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_acromioclavicular(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_acromioclavicular(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_acromioclavicular'), (TSFBool(Value)).Value, Time);
@@ -10701,7 +11174,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_shoulder(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_shoulder(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_shoulder'), (TSFBool(Value)).Value, Time);
@@ -10709,7 +11182,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_elbow(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_elbow(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_elbow'), (TSFBool(Value)).Value, Time);
@@ -10717,7 +11190,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_radiocarpal(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_radiocarpal(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_radiocarpal'), (TSFBool(Value)).Value, Time);
@@ -10725,7 +11198,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_midcarpal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_midcarpal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_midcarpal_1'), (TSFBool(Value)).Value, Time);
@@ -10733,7 +11206,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_carpometacarpal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_carpometacarpal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpometacarpal_1'), (TSFBool(Value)).Value, Time);
@@ -10741,7 +11214,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_metacarpophalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_metacarpophalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metacarpophalangeal_1'), (TSFBool(Value)).Value, Time);
@@ -10749,7 +11222,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_carpal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_carpal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_interphalangeal_1'), (TSFBool(Value)).Value, Time);
@@ -10757,7 +11230,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_midcarpal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_midcarpal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_midcarpal_2'), (TSFBool(Value)).Value, Time);
@@ -10765,7 +11238,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_carpometacarpal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_carpometacarpal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpometacarpal_2'), (TSFBool(Value)).Value, Time);
@@ -10773,7 +11246,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_metacarpophalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_metacarpophalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metacarpophalangeal_2'), (TSFBool(Value)).Value, Time);
@@ -10781,7 +11254,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_carpal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_carpal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_proximal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
@@ -10789,7 +11262,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_carpal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_carpal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_distal_interphalangeal_2'), (TSFBool(Value)).Value, Time);
@@ -10797,7 +11270,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_midcarpal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_midcarpal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_midcarpal_3'), (TSFBool(Value)).Value, Time);
@@ -10805,7 +11278,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_carpometacarpal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_carpometacarpal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpometacarpal_3'), (TSFBool(Value)).Value, Time);
@@ -10813,7 +11286,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_metacarpophalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_metacarpophalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metacarpophalangeal_3'), (TSFBool(Value)).Value, Time);
@@ -10821,7 +11294,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_carpal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_carpal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_proximal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
@@ -10829,7 +11302,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_carpal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_carpal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_distal_interphalangeal_3'), (TSFBool(Value)).Value, Time);
@@ -10837,7 +11310,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_midcarpal_4_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_midcarpal_4_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_midcarpal_4_5'), (TSFBool(Value)).Value, Time);
@@ -10845,7 +11318,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_carpometacarpal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_carpometacarpal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpometacarpal_4'), (TSFBool(Value)).Value, Time);
@@ -10853,7 +11326,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_metacarpophalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_metacarpophalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metacarpophalangeal_4'), (TSFBool(Value)).Value, Time);
@@ -10861,7 +11334,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_carpal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_carpal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_proximal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
@@ -10869,7 +11342,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_carpal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_carpal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_distal_interphalangeal_4'), (TSFBool(Value)).Value, Time);
@@ -10877,7 +11350,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_carpometacarpal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_carpometacarpal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpometacarpal_5'), (TSFBool(Value)).Value, Time);
@@ -10885,7 +11358,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_metacarpophalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_metacarpophalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_metacarpophalangeal_5'), (TSFBool(Value)).Value, Time);
@@ -10893,7 +11366,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_carpal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_carpal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_proximal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
@@ -10901,7 +11374,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvJ_r_carpal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvJ_r_carpal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     OverJoint(JsArrayIndexOf(Fnames, 'r_carpal_distal_interphalangeal_5'), (TSFBool(Value)).Value, Time);
@@ -10909,188 +11382,188 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OvB0(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvB0(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBtn(0, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvB1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvB1(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBtn(1, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvB2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvB2(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBtn(2, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvB3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvB3(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBtn(3, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvB4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvB4(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBtn(4, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvB5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvB5(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBtn(5, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvB6(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvB6(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBtn(6, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvB7(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvB7(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBtn(7, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvB8(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvB8(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBtn(8, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvB9(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvB9(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBtn(9, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvB10(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvB10(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBtn(10, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvSl0(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvSl0(Value: TX3DField; const Time: TX3DTime);
 begin
   OverSlider(0, 0, False, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvTSl0(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvTSl0(Value: TX3DField; const Time: TX3DTime);
 begin
   OverSlider(0, 1, False, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvRg0(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvRg0(Value: TX3DField; const Time: TX3DTime);
 begin
   OverSlider(0, 0, True, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvIn0(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvIn0(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBox(0, 0, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvTIn0(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvTIn0(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBox(0, 1, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.AcSl0(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.AcSl0(Value: TX3DField; const Time: TX3DTime);
 begin
   ActCtl(0, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.AcTSl0(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.AcTSl0(Value: TX3DField; const Time: TX3DTime);
 begin
   ActCtl(0, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.AcRg0(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.AcRg0(Value: TX3DField; const Time: TX3DTime);
 begin
   ActCtl(0, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvSl1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvSl1(Value: TX3DField; const Time: TX3DTime);
 begin
   OverSlider(1, 0, False, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvTSl1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvTSl1(Value: TX3DField; const Time: TX3DTime);
 begin
   OverSlider(1, 1, False, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvRg1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvRg1(Value: TX3DField; const Time: TX3DTime);
 begin
   OverSlider(1, 0, True, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvIn1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvIn1(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBox(1, 0, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvTIn1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvTIn1(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBox(1, 1, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.AcSl1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.AcSl1(Value: TX3DField; const Time: TX3DTime);
 begin
   ActCtl(1, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.AcTSl1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.AcTSl1(Value: TX3DField; const Time: TX3DTime);
 begin
   ActCtl(1, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.AcRg1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.AcRg1(Value: TX3DField; const Time: TX3DTime);
 begin
   ActCtl(1, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvSl2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvSl2(Value: TX3DField; const Time: TX3DTime);
 begin
   OverSlider(2, 0, False, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvTSl2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvTSl2(Value: TX3DField; const Time: TX3DTime);
 begin
   OverSlider(2, 1, False, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvRg2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvRg2(Value: TX3DField; const Time: TX3DTime);
 begin
   OverSlider(2, 0, True, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvIn2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvIn2(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBox(2, 0, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.OvTIn2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.OvTIn2(Value: TX3DField; const Time: TX3DTime);
 begin
   OverBox(2, 1, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.AcSl2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.AcSl2(Value: TX3DField; const Time: TX3DTime);
 begin
   ActCtl(2, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.AcTSl2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.AcTSl2(Value: TX3DField; const Time: TX3DTime);
 begin
   ActCtl(2, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.AcRg2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.AcRg2(Value: TX3DField; const Time: TX3DTime);
 begin
   ActCtl(2, (TSFBool(Value)).Value, Time);
 end;
 
-procedure TScript3213Script.Initialize(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Initialize(Value: TX3DField; const Time: TX3DTime);
 var
-  children: TScript3213Script_MF2DInt32Array;
+  children: TScript3067Script_MF2DInt32Array;
   i: Integer;
   p: String;
   p2: Int32;
-  kids: TScript3213Script_MFInt32Array;
+  kids: TScript3067Script_MFInt32Array;
   k: Integer;
   c: Int32;
   _cond94: Integer;
@@ -11213,7 +11686,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.RotX(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.RotX(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Drag(0, (TSFRotation(Value)).Value, Time);
@@ -11225,7 +11698,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.RotY(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.RotY(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Drag(1, (TSFRotation(Value)).Value, Time);
@@ -11237,7 +11710,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.RotZ(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.RotZ(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Drag(2, (TSFRotation(Value)).Value, Time);
@@ -11249,7 +11722,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Next(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Next(Value: TX3DField; const Time: TX3DTime);
 var
   _cond98: Integer;
 begin
@@ -11272,7 +11745,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Prev(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Prev(Value: TX3DField; const Time: TX3DTime);
 var
   _cond99: Integer;
 begin
@@ -11295,7 +11768,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Up(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Up(Value: TX3DField; const Time: TX3DTime);
 var
   _cond100: String;
 begin
@@ -11325,7 +11798,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Down(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Down(Value: TX3DField; const Time: TX3DTime);
 var
   _cond101: String;
 begin
@@ -11355,7 +11828,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.SibPrev(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.SibPrev(Value: TX3DField; const Time: TX3DTime);
 var
   _cond102: String;
 begin
@@ -11385,7 +11858,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.SibNext(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.SibNext(Value: TX3DField; const Time: TX3DTime);
 var
   _cond103: String;
 begin
@@ -11415,7 +11888,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Reset(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Reset(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     EarPress(Time);
@@ -11437,7 +11910,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Deselect(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Deselect(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     EarPress(Time);
@@ -11450,7 +11923,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_humanoid_root(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_humanoid_root(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'humanoid_root'), Time);
@@ -11458,7 +11931,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_sacroiliac(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_sacroiliac(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'sacroiliac'), Time);
@@ -11466,7 +11939,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_hip(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_hip(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_hip'), Time);
@@ -11474,7 +11947,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_knee(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_knee(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_knee'), Time);
@@ -11482,7 +11955,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_talocrural(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_talocrural(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_talocrural'), Time);
@@ -11490,7 +11963,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_talocalcaneonavicular(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_talocalcaneonavicular(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_talocalcaneonavicular'), Time);
@@ -11498,7 +11971,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_cuneonavicular_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_cuneonavicular_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_cuneonavicular_1'), Time);
@@ -11506,7 +11979,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_tarsometatarsal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_tarsometatarsal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_tarsometatarsal_1'), Time);
@@ -11514,7 +11987,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_metatarsophalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_metatarsophalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_metatarsophalangeal_1'), Time);
@@ -11522,7 +11995,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_tarsal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_tarsal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_tarsal_interphalangeal_1'), Time);
@@ -11530,7 +12003,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_cuneonavicular_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_cuneonavicular_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_cuneonavicular_2'), Time);
@@ -11538,7 +12011,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_tarsometatarsal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_tarsometatarsal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_tarsometatarsal_2'), Time);
@@ -11546,7 +12019,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_metatarsophalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_metatarsophalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_metatarsophalangeal_2'), Time);
@@ -11554,7 +12027,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_tarsal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_tarsal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_tarsal_proximal_interphalangeal_2'), Time);
@@ -11562,7 +12035,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_tarsal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_tarsal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_tarsal_distal_interphalangeal_2'), Time);
@@ -11570,7 +12043,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_cuneonavicular_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_cuneonavicular_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_cuneonavicular_3'), Time);
@@ -11578,7 +12051,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_tarsometatarsal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_tarsometatarsal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_tarsometatarsal_3'), Time);
@@ -11586,7 +12059,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_metatarsophalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_metatarsophalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_metatarsophalangeal_3'), Time);
@@ -11594,7 +12067,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_tarsal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_tarsal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_tarsal_proximal_interphalangeal_3'), Time);
@@ -11602,7 +12075,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_tarsal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_tarsal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_tarsal_distal_interphalangeal_3'), Time);
@@ -11610,7 +12083,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_calcaneocuboid(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_calcaneocuboid(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_calcaneocuboid'), Time);
@@ -11618,7 +12091,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_transversetarsal(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_transversetarsal(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_transversetarsal'), Time);
@@ -11626,7 +12099,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_tarsometatarsal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_tarsometatarsal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_tarsometatarsal_4'), Time);
@@ -11634,7 +12107,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_metatarsophalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_metatarsophalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_metatarsophalangeal_4'), Time);
@@ -11642,7 +12115,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_tarsal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_tarsal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_tarsal_proximal_interphalangeal_4'), Time);
@@ -11650,7 +12123,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_tarsal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_tarsal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_tarsal_distal_interphalangeal_4'), Time);
@@ -11658,7 +12131,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_tarsometatarsal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_tarsometatarsal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_tarsometatarsal_5'), Time);
@@ -11666,7 +12139,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_metatarsophalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_metatarsophalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_metatarsophalangeal_5'), Time);
@@ -11674,7 +12147,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_tarsal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_tarsal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_tarsal_proximal_interphalangeal_5'), Time);
@@ -11682,7 +12155,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_tarsal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_tarsal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_tarsal_distal_interphalangeal_5'), Time);
@@ -11690,7 +12163,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_hip(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_hip(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_hip'), Time);
@@ -11698,7 +12171,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_knee(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_knee(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_knee'), Time);
@@ -11706,7 +12179,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_talocrural(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_talocrural(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_talocrural'), Time);
@@ -11714,7 +12187,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_talocalcaneonavicular(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_talocalcaneonavicular(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_talocalcaneonavicular'), Time);
@@ -11722,7 +12195,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_cuneonavicular_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_cuneonavicular_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_cuneonavicular_1'), Time);
@@ -11730,7 +12203,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_tarsometatarsal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_tarsometatarsal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_tarsometatarsal_1'), Time);
@@ -11738,7 +12211,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_metatarsophalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_metatarsophalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_metatarsophalangeal_1'), Time);
@@ -11746,7 +12219,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_tarsal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_tarsal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_tarsal_interphalangeal_1'), Time);
@@ -11754,7 +12227,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_cuneonavicular_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_cuneonavicular_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_cuneonavicular_2'), Time);
@@ -11762,7 +12235,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_tarsometatarsal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_tarsometatarsal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_tarsometatarsal_2'), Time);
@@ -11770,7 +12243,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_metatarsophalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_metatarsophalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_metatarsophalangeal_2'), Time);
@@ -11778,7 +12251,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_tarsal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_tarsal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_tarsal_proximal_interphalangeal_2'), Time);
@@ -11786,7 +12259,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_tarsal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_tarsal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_tarsal_distal_interphalangeal_2'), Time);
@@ -11794,7 +12267,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_cuneonavicular_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_cuneonavicular_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_cuneonavicular_3'), Time);
@@ -11802,7 +12275,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_tarsometatarsal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_tarsometatarsal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_tarsometatarsal_3'), Time);
@@ -11810,7 +12283,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_metatarsophalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_metatarsophalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_metatarsophalangeal_3'), Time);
@@ -11818,7 +12291,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_tarsal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_tarsal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_tarsal_proximal_interphalangeal_3'), Time);
@@ -11826,7 +12299,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_tarsal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_tarsal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_tarsal_distal_interphalangeal_3'), Time);
@@ -11834,7 +12307,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_calcaneocuboid(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_calcaneocuboid(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_calcaneocuboid'), Time);
@@ -11842,7 +12315,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_transversetarsal(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_transversetarsal(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_transversetarsal'), Time);
@@ -11850,7 +12323,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_tarsometatarsal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_tarsometatarsal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_tarsometatarsal_4'), Time);
@@ -11858,7 +12331,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_metatarsophalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_metatarsophalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_metatarsophalangeal_4'), Time);
@@ -11866,7 +12339,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_tarsal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_tarsal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_tarsal_proximal_interphalangeal_4'), Time);
@@ -11874,7 +12347,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_tarsal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_tarsal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_tarsal_distal_interphalangeal_4'), Time);
@@ -11882,7 +12355,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_tarsometatarsal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_tarsometatarsal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_tarsometatarsal_5'), Time);
@@ -11890,7 +12363,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_metatarsophalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_metatarsophalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_metatarsophalangeal_5'), Time);
@@ -11898,7 +12371,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_tarsal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_tarsal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_tarsal_proximal_interphalangeal_5'), Time);
@@ -11906,7 +12379,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_tarsal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_tarsal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_tarsal_distal_interphalangeal_5'), Time);
@@ -11914,7 +12387,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vl5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vl5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vl5'), Time);
@@ -11922,7 +12395,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vl4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vl4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vl4'), Time);
@@ -11930,7 +12403,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vl3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vl3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vl3'), Time);
@@ -11938,7 +12411,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vl2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vl2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vl2'), Time);
@@ -11946,7 +12419,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vl1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vl1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vl1'), Time);
@@ -11954,7 +12427,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vt12(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vt12(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vt12'), Time);
@@ -11962,7 +12435,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vt11(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vt11(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vt11'), Time);
@@ -11970,7 +12443,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vt10(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vt10(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vt10'), Time);
@@ -11978,7 +12451,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vt9(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vt9(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vt9'), Time);
@@ -11986,7 +12459,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vt8(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vt8(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vt8'), Time);
@@ -11994,7 +12467,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vt7(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vt7(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vt7'), Time);
@@ -12002,7 +12475,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vt6(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vt6(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vt6'), Time);
@@ -12010,7 +12483,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vt5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vt5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vt5'), Time);
@@ -12018,7 +12491,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vt4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vt4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vt4'), Time);
@@ -12026,7 +12499,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vt3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vt3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vt3'), Time);
@@ -12034,7 +12507,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vt2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vt2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vt2'), Time);
@@ -12042,7 +12515,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vt1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vt1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vt1'), Time);
@@ -12050,7 +12523,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vc7(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vc7(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vc7'), Time);
@@ -12058,7 +12531,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vc6(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vc6(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vc6'), Time);
@@ -12066,7 +12539,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vc5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vc5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vc5'), Time);
@@ -12074,7 +12547,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vc4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vc4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vc4'), Time);
@@ -12082,7 +12555,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vc3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vc3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vc3'), Time);
@@ -12090,7 +12563,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vc2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vc2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vc2'), Time);
@@ -12098,7 +12571,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_vc1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_vc1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'vc1'), Time);
@@ -12106,7 +12579,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_skullbase(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_skullbase(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'skullbase'), Time);
@@ -12114,7 +12587,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_eyelid_joint(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_eyelid_joint(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_eyelid_joint'), Time);
@@ -12122,7 +12595,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_eyelid_joint(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_eyelid_joint(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_eyelid_joint'), Time);
@@ -12130,7 +12603,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_eyeball_joint(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_eyeball_joint(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_eyeball_joint'), Time);
@@ -12138,7 +12611,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_eyeball_joint(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_eyeball_joint(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_eyeball_joint'), Time);
@@ -12146,7 +12619,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_eyebrow_joint(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_eyebrow_joint(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_eyebrow_joint'), Time);
@@ -12154,7 +12627,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_eyebrow_joint(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_eyebrow_joint(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_eyebrow_joint'), Time);
@@ -12162,7 +12635,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_temporomandibular(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_temporomandibular(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'temporomandibular'), Time);
@@ -12170,7 +12643,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_sternoclavicular(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_sternoclavicular(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_sternoclavicular'), Time);
@@ -12178,7 +12651,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_acromioclavicular(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_acromioclavicular(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_acromioclavicular'), Time);
@@ -12186,7 +12659,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_shoulder(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_shoulder(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_shoulder'), Time);
@@ -12194,7 +12667,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_elbow(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_elbow(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_elbow'), Time);
@@ -12202,7 +12675,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_radiocarpal(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_radiocarpal(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_radiocarpal'), Time);
@@ -12210,7 +12683,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_midcarpal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_midcarpal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_midcarpal_1'), Time);
@@ -12218,7 +12691,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_carpometacarpal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_carpometacarpal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_carpometacarpal_1'), Time);
@@ -12226,7 +12699,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_metacarpophalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_metacarpophalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_metacarpophalangeal_1'), Time);
@@ -12234,7 +12707,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_carpal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_carpal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_carpal_interphalangeal_1'), Time);
@@ -12242,7 +12715,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_midcarpal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_midcarpal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_midcarpal_2'), Time);
@@ -12250,7 +12723,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_carpometacarpal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_carpometacarpal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_carpometacarpal_2'), Time);
@@ -12258,7 +12731,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_metacarpophalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_metacarpophalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_metacarpophalangeal_2'), Time);
@@ -12266,7 +12739,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_carpal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_carpal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_carpal_proximal_interphalangeal_2'), Time);
@@ -12274,7 +12747,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_carpal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_carpal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_carpal_distal_interphalangeal_2'), Time);
@@ -12282,7 +12755,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_midcarpal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_midcarpal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_midcarpal_3'), Time);
@@ -12290,7 +12763,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_carpometacarpal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_carpometacarpal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_carpometacarpal_3'), Time);
@@ -12298,7 +12771,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_metacarpophalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_metacarpophalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_metacarpophalangeal_3'), Time);
@@ -12306,7 +12779,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_carpal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_carpal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_carpal_proximal_interphalangeal_3'), Time);
@@ -12314,7 +12787,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_carpal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_carpal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_carpal_distal_interphalangeal_3'), Time);
@@ -12322,7 +12795,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_midcarpal_4_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_midcarpal_4_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_midcarpal_4_5'), Time);
@@ -12330,7 +12803,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_carpometacarpal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_carpometacarpal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_carpometacarpal_4'), Time);
@@ -12338,7 +12811,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_metacarpophalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_metacarpophalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_metacarpophalangeal_4'), Time);
@@ -12346,7 +12819,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_carpal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_carpal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_carpal_proximal_interphalangeal_4'), Time);
@@ -12354,7 +12827,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_carpal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_carpal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_carpal_distal_interphalangeal_4'), Time);
@@ -12362,7 +12835,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_carpometacarpal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_carpometacarpal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_carpometacarpal_5'), Time);
@@ -12370,7 +12843,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_metacarpophalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_metacarpophalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_metacarpophalangeal_5'), Time);
@@ -12378,7 +12851,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_carpal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_carpal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_carpal_proximal_interphalangeal_5'), Time);
@@ -12386,7 +12859,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_l_carpal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_l_carpal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'l_carpal_distal_interphalangeal_5'), Time);
@@ -12394,7 +12867,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_sternoclavicular(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_sternoclavicular(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_sternoclavicular'), Time);
@@ -12402,7 +12875,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_acromioclavicular(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_acromioclavicular(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_acromioclavicular'), Time);
@@ -12410,7 +12883,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_shoulder(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_shoulder(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_shoulder'), Time);
@@ -12418,7 +12891,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_elbow(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_elbow(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_elbow'), Time);
@@ -12426,7 +12899,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_radiocarpal(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_radiocarpal(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_radiocarpal'), Time);
@@ -12434,7 +12907,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_midcarpal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_midcarpal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_midcarpal_1'), Time);
@@ -12442,7 +12915,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_carpometacarpal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_carpometacarpal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_carpometacarpal_1'), Time);
@@ -12450,7 +12923,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_metacarpophalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_metacarpophalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_metacarpophalangeal_1'), Time);
@@ -12458,7 +12931,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_carpal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_carpal_interphalangeal_1(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_carpal_interphalangeal_1'), Time);
@@ -12466,7 +12939,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_midcarpal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_midcarpal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_midcarpal_2'), Time);
@@ -12474,7 +12947,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_carpometacarpal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_carpometacarpal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_carpometacarpal_2'), Time);
@@ -12482,7 +12955,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_metacarpophalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_metacarpophalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_metacarpophalangeal_2'), Time);
@@ -12490,7 +12963,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_carpal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_carpal_proximal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_carpal_proximal_interphalangeal_2'), Time);
@@ -12498,7 +12971,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_carpal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_carpal_distal_interphalangeal_2(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_carpal_distal_interphalangeal_2'), Time);
@@ -12506,7 +12979,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_midcarpal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_midcarpal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_midcarpal_3'), Time);
@@ -12514,7 +12987,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_carpometacarpal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_carpometacarpal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_carpometacarpal_3'), Time);
@@ -12522,7 +12995,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_metacarpophalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_metacarpophalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_metacarpophalangeal_3'), Time);
@@ -12530,7 +13003,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_carpal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_carpal_proximal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_carpal_proximal_interphalangeal_3'), Time);
@@ -12538,7 +13011,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_carpal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_carpal_distal_interphalangeal_3(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_carpal_distal_interphalangeal_3'), Time);
@@ -12546,7 +13019,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_midcarpal_4_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_midcarpal_4_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_midcarpal_4_5'), Time);
@@ -12554,7 +13027,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_carpometacarpal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_carpometacarpal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_carpometacarpal_4'), Time);
@@ -12562,7 +13035,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_metacarpophalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_metacarpophalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_metacarpophalangeal_4'), Time);
@@ -12570,7 +13043,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_carpal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_carpal_proximal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_carpal_proximal_interphalangeal_4'), Time);
@@ -12578,7 +13051,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_carpal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_carpal_distal_interphalangeal_4(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_carpal_distal_interphalangeal_4'), Time);
@@ -12586,7 +13059,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_carpometacarpal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_carpometacarpal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_carpometacarpal_5'), Time);
@@ -12594,7 +13067,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_metacarpophalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_metacarpophalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_metacarpophalangeal_5'), Time);
@@ -12602,7 +13075,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_carpal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_carpal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_carpal_proximal_interphalangeal_5'), Time);
@@ -12610,7 +13083,7 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Pick_r_carpal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
+procedure TScript3067Script.Pick_r_carpal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
 begin
   try
     Toggle(JsArrayIndexOf(Fnames, 'r_carpal_distal_interphalangeal_5'), Time);
@@ -12631,10 +13104,10 @@ begin
   FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script3213_', UrlText) > 0 then
+  if Pos('=Script3067_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript3213List);
-    Prefix := 'Script3213_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript3067List);
+    Prefix := 'Script3067_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'slideX=' + Prefix + 'slideX' + LineEnding +
       'slideY=' + Prefix + 'slideY' + LineEnding +
@@ -12994,8 +13467,8 @@ begin
       'pick_r_metacarpophalangeal_5=' + Prefix + 'pick_r_metacarpophalangeal_5' + LineEnding +
       'pick_r_carpal_proximal_interphalangeal_5=' + Prefix + 'pick_r_carpal_proximal_interphalangeal_5' + LineEnding +
       'pick_r_carpal_distal_interphalangeal_5=' + Prefix + 'pick_r_carpal_distal_interphalangeal_5']);
-    SetLength(CompiledScript3213List, Idx + 1);
-    CompiledScript3213List[Idx] := TScript3213Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript3067List, Idx + 1);
+    CompiledScript3067List[Idx] := TScript3067Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -22197,164 +22670,6 @@ procedure InitHAnimGimbalJointController22Part206;
 begin
 HAnimJoint18.FdChildren.Add(HAnimJoint928);
 HAnimHumanoid17.FdSkeleton.Add(HAnimJoint18);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint18);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint37);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint56);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint71);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint86);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint105);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint128);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint143);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint158);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint173);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint188);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint203);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint218);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint233);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint248);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint263);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint278);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint293);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint308);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint323);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint338);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint353);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint372);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint387);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint402);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint417);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint432);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint447);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint462);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint477);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint492);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint507);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint522);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint541);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint564);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint579);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint594);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint609);
-end;
-
-procedure InitHAnimGimbalJointController22Part207;
-begin
-HAnimHumanoid17.FdJoints.Add(HAnimJoint624);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint639);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint654);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint669);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint684);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint699);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint714);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint729);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint744);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint759);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint774);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint789);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint808);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint823);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint838);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint853);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint868);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint883);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint898);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint913);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint928);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint943);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint958);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint973);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint988);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1003);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1018);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1033);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1048);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1063);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1078);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1093);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1108);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1123);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1138);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1153);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1168);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1191);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1206);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1221);
-end;
-
-procedure InitHAnimGimbalJointController22Part208;
-begin
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1236);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1251);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1266);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1281);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1296);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1335);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1350);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1365);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1380);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1395);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1410);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1425);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1440);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1455);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1470);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1485);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1500);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1527);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1542);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1557);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1572);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1587);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1602);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1617);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1632);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1647);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1662);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1677);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1692);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1707);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1722);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1737);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1756);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1771);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1786);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1801);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1816);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1831);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1846);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1861);
-end;
-
-procedure InitHAnimGimbalJointController22Part209;
-begin
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1876);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1891);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1906);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1921);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1936);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1963);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1978);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint1993);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2008);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2023);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2038);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2053);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2068);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2083);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2098);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2113);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2128);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2143);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2158);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2173);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2192);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2207);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2222);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2237);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2252);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2267);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2282);
-HAnimHumanoid17.FdJoints.Add(HAnimJoint2297);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment19);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment38);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment57);
@@ -22367,10 +22682,6 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment159);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment174);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment189);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment204);
-end;
-
-procedure InitHAnimGimbalJointController22Part210;
-begin
 HAnimHumanoid17.FdSegments.Add(HAnimSegment219);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment234);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment249);
@@ -22397,6 +22708,10 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment565);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment580);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment595);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment610);
+end;
+
+procedure InitHAnimGimbalJointController22Part207;
+begin
 HAnimHumanoid17.FdSegments.Add(HAnimSegment625);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment640);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment655);
@@ -22411,10 +22726,6 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment775);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment790);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment809);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment824);
-end;
-
-procedure InitHAnimGimbalJointController22Part211;
-begin
 HAnimHumanoid17.FdSegments.Add(HAnimSegment839);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment854);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment869);
@@ -22441,6 +22752,10 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment1169);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1192);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1207);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1222);
+end;
+
+procedure InitHAnimGimbalJointController22Part208;
+begin
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1237);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1252);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1267);
@@ -22455,10 +22770,6 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment1411);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1426);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1441);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1456);
-end;
-
-procedure InitHAnimGimbalJointController22Part212;
-begin
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1471);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1486);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1501);
@@ -22485,6 +22796,10 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment1817);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1832);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1847);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1862);
+end;
+
+procedure InitHAnimGimbalJointController22Part209;
+begin
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1877);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1892);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1907);
@@ -22499,10 +22814,6 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment2039);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2054);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2069);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2084);
-end;
-
-procedure InitHAnimGimbalJointController22Part213;
-begin
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2099);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2114);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2129);
@@ -22519,4959 +22830,4963 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment2283);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2298);
 Layer14.FdChildren.Add(HAnimHumanoid17);
 LayerSet13.FdLayers.Add(Layer14);
-Layer2604 := TLayerNode.Create;
-Background2605 := TBackgroundNode.Create;
-Layer2604.FdChildren.Add(Background2605);
-Transform2606 := TTransformNode.Create;
-Transform2606.X3DName := 'gimbalG';
-Transform2606.Translation := Vector3(4.1, 1.1, 0);
-Transform2606.Scale := Vector3(2.9, 2.9, 1);
-Group2607 := TGroupNode.Create;
-CylinderSensor2608 := TCylinderSensorNode.Create;
-CylinderSensor2608.X3DName := 'csGX';
-CylinderSensor2608.Description := 'X ring';
-CylinderSensor2608.AxisRotation := Vector4(0, 0, 1, -1.5708);
-Group2607.FdChildren.Add(CylinderSensor2608);
-Transform2609 := TTransformNode.Create;
-Transform2609.X3DName := 'ringGX';
-Transform2610 := TTransformNode.Create;
-Transform2610.Rotation := Vector4(0, 0, 1, 1.5708);
-Shape2611 := TShapeNode.Create;
-Appearance2612 := TAppearanceNode.Create;
-Material2613 := TMaterialNode.Create;
-Material2613.X3DName := 'rmGX';
-Material2613.DiffuseColor := Vector3(1, 0.2, 0.2);
-Material2613.EmissiveColor := Vector3(0.3, 0.06, 0.06);
-Appearance2612.Material := Material2613;
+Layer2458 := TLayerNode.Create;
+Background2459 := TBackgroundNode.Create;
+Layer2458.FdChildren.Add(Background2459);
+Transform2460 := TTransformNode.Create;
+Transform2460.X3DName := 'gimbalG';
+Transform2460.Translation := Vector3(4.1, 1.1, 0);
+Transform2460.Scale := Vector3(2.9, 2.9, 1);
+Group2461 := TGroupNode.Create;
+CylinderSensor2462 := TCylinderSensorNode.Create;
+CylinderSensor2462.X3DName := 'csGX';
+end;
+
+procedure InitHAnimGimbalJointController22Part210;
+begin
+CylinderSensor2462.Description := 'X ring';
+CylinderSensor2462.AxisRotation := Vector4(0, 0, 1, -1.5708);
+Group2461.FdChildren.Add(CylinderSensor2462);
+Transform2463 := TTransformNode.Create;
+Transform2463.X3DName := 'ringGX';
+Transform2464 := TTransformNode.Create;
+Transform2464.Rotation := Vector4(0, 0, 1, 1.5708);
+Shape2465 := TShapeNode.Create;
+Appearance2466 := TAppearanceNode.Create;
+Material2467 := TMaterialNode.Create;
+Material2467.X3DName := 'rmGX';
+Material2467.DiffuseColor := Vector3(1, 0.2, 0.2);
+Material2467.EmissiveColor := Vector3(0.3, 0.06, 0.06);
+Appearance2466.Material := Material2467;
+Shape2465.Appearance := Appearance2466;
+Extrusion2468 := TExtrusionNode.Create;
+Extrusion2468.BeginCap := False;
+Extrusion2468.EndCap := False;
+Extrusion2468.Solid := False;
+Extrusion2468.CreaseAngle := 1.57;
+Extrusion2468.SetCrossSection([Vector2(0.045, 0), Vector2(0.0318, 0.0318), Vector2(0, 0.045), Vector2(-0.0318, 0.0318), Vector2(-0.045, 0), Vector2(-0.0318, -0.0318), Vector2(0, -0.045), Vector2(0.0318, -0.0318), Vector2(0.045, 0)]);
+Extrusion2468.SetSpine([Vector3(0.6, 0, 0), Vector3(0.5949, 0, 0.0783), Vector3(0.5796, 0, 0.1553), Vector3(0.5543, 0, 0.2296), Vector3(0.5196, 0, 0.3), Vector3(0.476, 0, 0.3653), Vector3(0.4243, 0, 0.4243), Vector3(0.3653, 0, 0.476), Vector3(0.3, 0, 0.5196), Vector3(0.2296, 0, 0.5543), Vector3(0.1553, 0, 0.5796), Vector3(0.0783, 0, 0.5949), Vector3(0, 0, 0.6), Vector3(-0.0783, 0, 0.5949), Vector3(-0.1553, 0, 0.5796), Vector3(-0.2296, 0, 0.5543), Vector3(-0.3, 0, 0.5196), Vector3(-0.3653, 0, 0.476), Vector3(-0.4243, 0, 0.4243), Vector3(-0.476, 0, 0.3653), Vector3(-0.5196, 0, 0.3), Vector3(-0.5543, 0, 0.2296), Vector3(-0.5796, 0, 0.1553), Vector3(-0.5949, 0, 0.0783), Vector3(-0.6, 0, 0), Vector3(-0.5949, 0, -0.0783), Vector3(-0.5796, 0, -0.1553), Vector3(-0.5543, 0, -0.2296), Vector3(-0.5196, 0, -0.3), Vector3(-0.476, 0, -0.3653), Vector3(-0.4243, 0, -0.4243), Vector3(-0.3653, 0, -0.476), Vector3(-0.3, 0, -0.5196), Vector3(-0.2296, 0, -0.5543), Vector3(-0.1553, 0, -0.5796), Vector3(-0.0783, 0, -0.5949), Vector3(0, 0, -0.6), Vector3(0.0783, 0, -0.5949), Vector3(0.1553, 0, -0.5796), Vector3(0.2296, 0, -0.5543), Vector3(0.3, 0, -0.5196), Vector3(0.3653, 0, -0.476), Vector3(0.4243, 0, -0.4243), Vector3(0.476, 0, -0.3653), Vector3(0.5196, 0, -0.3), Vector3(0.5543, 0, -0.2296), Vector3(0.5796, 0, -0.1553), Vector3(0.5949, 0, -0.0783), Vector3(0.6, 0, 0)]);
+Shape2465.Geometry := Extrusion2468;
+Transform2464.FdChildren.Add(Shape2465);
+Transform2463.FdChildren.Add(Transform2464);
+Group2469 := TGroupNode.Create;
+CylinderSensor2470 := TCylinderSensorNode.Create;
+CylinderSensor2470.X3DName := 'csGY';
+CylinderSensor2470.Description := 'Y ring';
+Group2469.FdChildren.Add(CylinderSensor2470);
+Transform2471 := TTransformNode.Create;
+Transform2471.X3DName := 'ringGY';
+Transform2472 := TTransformNode.Create;
+Shape2473 := TShapeNode.Create;
+Appearance2474 := TAppearanceNode.Create;
+Material2475 := TMaterialNode.Create;
+Material2475.X3DName := 'rmGY';
+Material2475.DiffuseColor := Vector3(0.2, 0.9, 0.2);
+Material2475.EmissiveColor := Vector3(0.06, 0.27, 0.06);
+Appearance2474.Material := Material2475;
+end;
+
+procedure InitHAnimGimbalJointController22Part211;
+begin
+Shape2473.Appearance := Appearance2474;
+Extrusion2476 := TExtrusionNode.Create;
+Extrusion2476.BeginCap := False;
+Extrusion2476.EndCap := False;
+Extrusion2476.Solid := False;
+Extrusion2476.CreaseAngle := 1.57;
+Extrusion2476.SetCrossSection([Vector2(0.045, 0), Vector2(0.0318, 0.0318), Vector2(0, 0.045), Vector2(-0.0318, 0.0318), Vector2(-0.045, 0), Vector2(-0.0318, -0.0318), Vector2(0, -0.045), Vector2(0.0318, -0.0318), Vector2(0.045, 0)]);
+Extrusion2476.SetSpine([Vector3(0.48, 0, 0), Vector3(0.4759, 0, 0.0627), Vector3(0.4636, 0, 0.1242), Vector3(0.4435, 0, 0.1837), Vector3(0.4157, 0, 0.24), Vector3(0.3808, 0, 0.2922), Vector3(0.3394, 0, 0.3394), Vector3(0.2922, 0, 0.3808), Vector3(0.24, 0, 0.4157), Vector3(0.1837, 0, 0.4435), Vector3(0.1242, 0, 0.4636), Vector3(0.0627, 0, 0.4759), Vector3(0, 0, 0.48), Vector3(-0.0627, 0, 0.4759), Vector3(-0.1242, 0, 0.4636), Vector3(-0.1837, 0, 0.4435), Vector3(-0.24, 0, 0.4157), Vector3(-0.2922, 0, 0.3808), Vector3(-0.3394, 0, 0.3394), Vector3(-0.3808, 0, 0.2922), Vector3(-0.4157, 0, 0.24), Vector3(-0.4435, 0, 0.1837), Vector3(-0.4636, 0, 0.1242), Vector3(-0.4759, 0, 0.0627), Vector3(-0.48, 0, 0), Vector3(-0.4759, 0, -0.0627), Vector3(-0.4636, 0, -0.1242), Vector3(-0.4435, 0, -0.1837), Vector3(-0.4157, 0, -0.24), Vector3(-0.3808, 0, -0.2922), Vector3(-0.3394, 0, -0.3394), Vector3(-0.2922, 0, -0.3808), Vector3(-0.24, 0, -0.4157), Vector3(-0.1837, 0, -0.4435), Vector3(-0.1242, 0, -0.4636), Vector3(-0.0627, 0, -0.4759), Vector3(0, 0, -0.48), Vector3(0.0627, 0, -0.4759), Vector3(0.1242, 0, -0.4636), Vector3(0.1837, 0, -0.4435), Vector3(0.24, 0, -0.4157), Vector3(0.2922, 0, -0.3808), Vector3(0.3394, 0, -0.3394), Vector3(0.3808, 0, -0.2922), Vector3(0.4157, 0, -0.24), Vector3(0.4435, 0, -0.1837), Vector3(0.4636, 0, -0.1242), Vector3(0.4759, 0, -0.0627), Vector3(0.48, 0, 0)]);
+Shape2473.Geometry := Extrusion2476;
+Transform2472.FdChildren.Add(Shape2473);
+Transform2471.FdChildren.Add(Transform2472);
+Group2477 := TGroupNode.Create;
+CylinderSensor2478 := TCylinderSensorNode.Create;
+CylinderSensor2478.X3DName := 'csGZ';
+CylinderSensor2478.Description := 'Z ring';
+CylinderSensor2478.AxisRotation := Vector4(1, 0, 0, 1.5708);
+Group2477.FdChildren.Add(CylinderSensor2478);
+Transform2479 := TTransformNode.Create;
+Transform2479.X3DName := 'ringGZ';
+Transform2480 := TTransformNode.Create;
+Transform2480.Rotation := Vector4(1, 0, 0, 1.5708);
+Shape2481 := TShapeNode.Create;
+Appearance2482 := TAppearanceNode.Create;
+Material2483 := TMaterialNode.Create;
+Material2483.X3DName := 'rmGZ';
+Material2483.DiffuseColor := Vector3(0.3, 0.5, 1);
+Material2483.EmissiveColor := Vector3(0.09, 0.15, 0.3);
+Appearance2482.Material := Material2483;
+Shape2481.Appearance := Appearance2482;
+Extrusion2484 := TExtrusionNode.Create;
+Extrusion2484.BeginCap := False;
+Extrusion2484.EndCap := False;
+Extrusion2484.Solid := False;
+Extrusion2484.CreaseAngle := 1.57;
+Extrusion2484.SetCrossSection([Vector2(0.045, 0), Vector2(0.0318, 0.0318), Vector2(0, 0.045), Vector2(-0.0318, 0.0318), Vector2(-0.045, 0), Vector2(-0.0318, -0.0318), Vector2(0, -0.045), Vector2(0.0318, -0.0318), Vector2(0.045, 0)]);
+Extrusion2484.SetSpine([Vector3(0.36, 0, 0), Vector3(0.3569, 0, 0.047), Vector3(0.3477, 0, 0.0932), Vector3(0.3326, 0, 0.1378), Vector3(0.3118, 0, 0.18), Vector3(0.2856, 0, 0.2192), Vector3(0.2546, 0, 0.2546), Vector3(0.2192, 0, 0.2856), Vector3(0.18, 0, 0.3118), Vector3(0.1378, 0, 0.3326), Vector3(0.0932, 0, 0.3477), Vector3(0.047, 0, 0.3569), Vector3(0, 0, 0.36), Vector3(-0.047, 0, 0.3569), Vector3(-0.0932, 0, 0.3477), Vector3(-0.1378, 0, 0.3326), Vector3(-0.18, 0, 0.3118), Vector3(-0.2192, 0, 0.2856), Vector3(-0.2546, 0, 0.2546), Vector3(-0.2856, 0, 0.2192), Vector3(-0.3118, 0, 0.18), Vector3(-0.3326, 0, 0.1378), Vector3(-0.3477, 0, 0.0932), Vector3(-0.3569, 0, 0.047), Vector3(-0.36, 0, 0), Vector3(-0.3569, 0, -0.047), Vector3(-0.3477, 0, -0.0932), Vector3(-0.3326, 0, -0.1378), Vector3(-0.3118, 0, -0.18), Vector3(-0.2856, 0, -0.2192), Vector3(-0.2546, 0, -0.2546), Vector3(-0.2192, 0, -0.2856), Vector3(-0.18, 0, -0.3118), Vector3(-0.1378, 0, -0.3326), Vector3(-0.0932, 0, -0.3477), Vector3(-0.047, 0, -0.3569), Vector3(0, 0, -0.36), Vector3(0.047, 0, -0.3569), Vector3(0.0932, 0, -0.3477), Vector3(0.1378, 0, -0.3326), Vector3(0.18, 0, -0.3118), Vector3(0.2192, 0, -0.2856), Vector3(0.2546, 0, -0.2546), Vector3(0.2856, 0, -0.2192), Vector3(0.3118, 0, -0.18), Vector3(0.3326, 0, -0.1378), Vector3(0.3477, 0, -0.0932), Vector3(0.3569, 0, -0.047), Vector3(0.36, 0, 0)]);
+Shape2481.Geometry := Extrusion2484;
+Transform2480.FdChildren.Add(Shape2481);
+Transform2479.FdChildren.Add(Transform2480);
+Transform2485 := TTransformNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part212;
+begin
+Transform2485.Translation := Vector3(0.15, 0, 0);
+Transform2485.Rotation := Vector4(0, 0, 1, -1.5708);
+Shape2486 := TShapeNode.Create;
+Appearance2487 := TAppearanceNode.Create;
+Material2488 := TMaterialNode.Create;
+Material2488.X3DName := 'm_axis_x';
+Material2488.DiffuseColor := Vector3(1, 0, 0);
+Material2488.EmissiveColor := Vector3(1, 0, 0);
+Appearance2487.Material := Material2488;
+Shape2486.Appearance := Appearance2487;
+Cylinder2489 := TCylinderNode.Create;
+Cylinder2489.Height := 0.3;
+Cylinder2489.Radius := 0.015;
+Shape2486.Geometry := Cylinder2489;
+Transform2485.FdChildren.Add(Shape2486);
+Transform2479.FdChildren.Add(Transform2485);
+Transform2490 := TTransformNode.Create;
+Transform2490.Translation := Vector3(0, 0.15, 0);
+Shape2491 := TShapeNode.Create;
+Appearance2492 := TAppearanceNode.Create;
+Material2493 := TMaterialNode.Create;
+Material2493.X3DName := 'm_axis_y';
+Material2493.DiffuseColor := Vector3(0, 1, 0);
+Material2493.EmissiveColor := Vector3(0, 1, 0);
+Appearance2492.Material := Material2493;
+Shape2491.Appearance := Appearance2492;
+Cylinder2494 := TCylinderNode.Create;
+Cylinder2494.Height := 0.3;
+Cylinder2494.Radius := 0.015;
+Shape2491.Geometry := Cylinder2494;
+Transform2490.FdChildren.Add(Shape2491);
+Transform2479.FdChildren.Add(Transform2490);
+Transform2495 := TTransformNode.Create;
+Transform2495.Translation := Vector3(0, 0, 0.15);
+Transform2495.Rotation := Vector4(1, 0, 0, 1.5708);
+Shape2496 := TShapeNode.Create;
+Appearance2497 := TAppearanceNode.Create;
+Material2498 := TMaterialNode.Create;
+Material2498.X3DName := 'm_axis_z';
+Material2498.DiffuseColor := Vector3(0, 0, 1);
+end;
+
+procedure InitHAnimGimbalJointController22Part213;
+begin
+Material2498.EmissiveColor := Vector3(0, 0, 1);
+Appearance2497.Material := Material2498;
+Shape2496.Appearance := Appearance2497;
+Cylinder2499 := TCylinderNode.Create;
+Cylinder2499.Height := 0.3;
+Cylinder2499.Radius := 0.015;
+Shape2496.Geometry := Cylinder2499;
+Transform2495.FdChildren.Add(Shape2496);
+Transform2479.FdChildren.Add(Transform2495);
+Group2477.FdChildren.Add(Transform2479);
+Transform2471.FdChildren.Add(Group2477);
+Group2469.FdChildren.Add(Transform2471);
+Transform2463.FdChildren.Add(Group2469);
+Group2461.FdChildren.Add(Transform2463);
+Transform2460.FdChildren.Add(Group2461);
+Shape2500 := TShapeNode.Create;
+Appearance2501 := TAppearanceNode.Create;
+Material2502 := TMaterialNode.Create;
+Material2502.X3DName := 'm_gimbal_center';
+Appearance2501.Material := Material2502;
+Shape2500.Appearance := Appearance2501;
+Sphere2503 := TSphereNode.Create;
+Sphere2503.Radius := 0.05;
+Shape2500.Geometry := Sphere2503;
+Transform2460.FdChildren.Add(Shape2500);
+Transform2504 := TTransformNode.Create;
+Transform2504.Translation := Vector3(0, -0.85, 0);
+Shape2505 := TShapeNode.Create;
+Appearance2506 := TAppearanceNode.Create;
+Material2507 := TMaterialNode.Create;
+Material2507.X3DName := 'm_txtG';
+Material2507.DiffuseColor := Vector3(1, 1, 1);
+Material2507.EmissiveColor := Vector3(1, 1, 1);
+Appearance2506.Material := Material2507;
+Shape2505.Appearance := Appearance2506;
+Text2508 := TTextNode.Create;
+Text2508.X3DName := 'txtG';
+Text2508.SetText(['GIMBAL']);
+FontStyle2509 := TFontStyleNode.Create;
+FontStyle2509.Size := 0.075;
 end;
 
 procedure InitHAnimGimbalJointController22Part214;
 begin
-Shape2611.Appearance := Appearance2612;
-Extrusion2614 := TExtrusionNode.Create;
-Extrusion2614.BeginCap := False;
-Extrusion2614.EndCap := False;
-Extrusion2614.Solid := False;
-Extrusion2614.CreaseAngle := 1.57;
-Extrusion2614.SetCrossSection([Vector2(0.045, 0), Vector2(0.0318, 0.0318), Vector2(0, 0.045), Vector2(-0.0318, 0.0318), Vector2(-0.045, 0), Vector2(-0.0318, -0.0318), Vector2(0, -0.045), Vector2(0.0318, -0.0318), Vector2(0.045, 0)]);
-Extrusion2614.SetSpine([Vector3(0.6, 0, 0), Vector3(0.5949, 0, 0.0783), Vector3(0.5796, 0, 0.1553), Vector3(0.5543, 0, 0.2296), Vector3(0.5196, 0, 0.3), Vector3(0.476, 0, 0.3653), Vector3(0.4243, 0, 0.4243), Vector3(0.3653, 0, 0.476), Vector3(0.3, 0, 0.5196), Vector3(0.2296, 0, 0.5543), Vector3(0.1553, 0, 0.5796), Vector3(0.0783, 0, 0.5949), Vector3(0, 0, 0.6), Vector3(-0.0783, 0, 0.5949), Vector3(-0.1553, 0, 0.5796), Vector3(-0.2296, 0, 0.5543), Vector3(-0.3, 0, 0.5196), Vector3(-0.3653, 0, 0.476), Vector3(-0.4243, 0, 0.4243), Vector3(-0.476, 0, 0.3653), Vector3(-0.5196, 0, 0.3), Vector3(-0.5543, 0, 0.2296), Vector3(-0.5796, 0, 0.1553), Vector3(-0.5949, 0, 0.0783), Vector3(-0.6, 0, 0), Vector3(-0.5949, 0, -0.0783), Vector3(-0.5796, 0, -0.1553), Vector3(-0.5543, 0, -0.2296), Vector3(-0.5196, 0, -0.3), Vector3(-0.476, 0, -0.3653), Vector3(-0.4243, 0, -0.4243), Vector3(-0.3653, 0, -0.476), Vector3(-0.3, 0, -0.5196), Vector3(-0.2296, 0, -0.5543), Vector3(-0.1553, 0, -0.5796), Vector3(-0.0783, 0, -0.5949), Vector3(0, 0, -0.6), Vector3(0.0783, 0, -0.5949), Vector3(0.1553, 0, -0.5796), Vector3(0.2296, 0, -0.5543), Vector3(0.3, 0, -0.5196), Vector3(0.3653, 0, -0.476), Vector3(0.4243, 0, -0.4243), Vector3(0.476, 0, -0.3653), Vector3(0.5196, 0, -0.3), Vector3(0.5543, 0, -0.2296), Vector3(0.5796, 0, -0.1553), Vector3(0.5949, 0, -0.0783), Vector3(0.6, 0, 0)]);
-Shape2611.Geometry := Extrusion2614;
-Transform2610.FdChildren.Add(Shape2611);
-Transform2609.FdChildren.Add(Transform2610);
-Group2615 := TGroupNode.Create;
-CylinderSensor2616 := TCylinderSensorNode.Create;
-CylinderSensor2616.X3DName := 'csGY';
-CylinderSensor2616.Description := 'Y ring';
-Group2615.FdChildren.Add(CylinderSensor2616);
-Transform2617 := TTransformNode.Create;
-Transform2617.X3DName := 'ringGY';
-Transform2618 := TTransformNode.Create;
-Shape2619 := TShapeNode.Create;
-Appearance2620 := TAppearanceNode.Create;
-Material2621 := TMaterialNode.Create;
-Material2621.X3DName := 'rmGY';
-Material2621.DiffuseColor := Vector3(0.2, 0.9, 0.2);
-Material2621.EmissiveColor := Vector3(0.06, 0.27, 0.06);
-Appearance2620.Material := Material2621;
-Shape2619.Appearance := Appearance2620;
-Extrusion2622 := TExtrusionNode.Create;
-Extrusion2622.BeginCap := False;
-Extrusion2622.EndCap := False;
-Extrusion2622.Solid := False;
-Extrusion2622.CreaseAngle := 1.57;
-Extrusion2622.SetCrossSection([Vector2(0.045, 0), Vector2(0.0318, 0.0318), Vector2(0, 0.045), Vector2(-0.0318, 0.0318), Vector2(-0.045, 0), Vector2(-0.0318, -0.0318), Vector2(0, -0.045), Vector2(0.0318, -0.0318), Vector2(0.045, 0)]);
-Extrusion2622.SetSpine([Vector3(0.48, 0, 0), Vector3(0.4759, 0, 0.0627), Vector3(0.4636, 0, 0.1242), Vector3(0.4435, 0, 0.1837), Vector3(0.4157, 0, 0.24), Vector3(0.3808, 0, 0.2922), Vector3(0.3394, 0, 0.3394), Vector3(0.2922, 0, 0.3808), Vector3(0.24, 0, 0.4157), Vector3(0.1837, 0, 0.4435), Vector3(0.1242, 0, 0.4636), Vector3(0.0627, 0, 0.4759), Vector3(0, 0, 0.48), Vector3(-0.0627, 0, 0.4759), Vector3(-0.1242, 0, 0.4636), Vector3(-0.1837, 0, 0.4435), Vector3(-0.24, 0, 0.4157), Vector3(-0.2922, 0, 0.3808), Vector3(-0.3394, 0, 0.3394), Vector3(-0.3808, 0, 0.2922), Vector3(-0.4157, 0, 0.24), Vector3(-0.4435, 0, 0.1837), Vector3(-0.4636, 0, 0.1242), Vector3(-0.4759, 0, 0.0627), Vector3(-0.48, 0, 0), Vector3(-0.4759, 0, -0.0627), Vector3(-0.4636, 0, -0.1242), Vector3(-0.4435, 0, -0.1837), Vector3(-0.4157, 0, -0.24), Vector3(-0.3808, 0, -0.2922), Vector3(-0.3394, 0, -0.3394), Vector3(-0.2922, 0, -0.3808), Vector3(-0.24, 0, -0.4157), Vector3(-0.1837, 0, -0.4435), Vector3(-0.1242, 0, -0.4636), Vector3(-0.0627, 0, -0.4759), Vector3(0, 0, -0.48), Vector3(0.0627, 0, -0.4759), Vector3(0.1242, 0, -0.4636), Vector3(0.1837, 0, -0.4435), Vector3(0.24, 0, -0.4157), Vector3(0.2922, 0, -0.3808), Vector3(0.3394, 0, -0.3394), Vector3(0.3808, 0, -0.2922), Vector3(0.4157, 0, -0.24), Vector3(0.4435, 0, -0.1837), Vector3(0.4636, 0, -0.1242), Vector3(0.4759, 0, -0.0627), Vector3(0.48, 0, 0)]);
-Shape2619.Geometry := Extrusion2622;
-Transform2618.FdChildren.Add(Shape2619);
-Transform2617.FdChildren.Add(Transform2618);
-Group2623 := TGroupNode.Create;
-CylinderSensor2624 := TCylinderSensorNode.Create;
-CylinderSensor2624.X3DName := 'csGZ';
+FontStyle2509.Spacing := 1.2;
+FontStyle2509.Justify := fjMiddle;
+FontStyle2509.JustifyMinor := fjFirst;
+Text2508.FontStyle := FontStyle2509;
+Shape2505.Geometry := Text2508;
+Transform2504.FdChildren.Add(Shape2505);
+Transform2460.FdChildren.Add(Transform2504);
+Group2510 := TGroupNode.Create;
+TouchSensor2511 := TTouchSensorNode.Create;
+TouchSensor2511.X3DName := 'tsPrev';
+TouchSensor2511.Description := 'previous joint (depth-first)';
+Group2510.FdChildren.Add(TouchSensor2511);
+Transform2512 := TTransformNode.Create;
+Transform2512.Translation := Vector3(-0.69, -1.5, 0);
+Shape2513 := TShapeNode.Create;
+Appearance2514 := TAppearanceNode.Create;
+Material2515 := TMaterialNode.Create;
+Material2515.X3DName := 'm_btn_prev';
+Material2515.DiffuseColor := Vector3(0.2, 0.2, 0.28);
+Material2515.EmissiveColor := Vector3(0.08, 0.08, 0.14);
+Appearance2514.Material := Material2515;
+Shape2513.Appearance := Appearance2514;
+Box2516 := TBoxNode.Create;
+Box2516.Size := Vector3(0.42, 0.14, 0.04);
+Shape2513.Geometry := Box2516;
+Transform2512.FdChildren.Add(Shape2513);
+Transform2517 := TTransformNode.Create;
+Transform2517.Translation := Vector3(0, 0, 0.03);
+Shape2518 := TShapeNode.Create;
+Appearance2519 := TAppearanceNode.Create;
+Material2520 := TMaterialNode.Create;
+Material2520.X3DName := 'm_txt_prev';
+Material2520.DiffuseColor := Vector3(1, 1, 1);
+Material2520.EmissiveColor := Vector3(1, 1, 1);
+Appearance2519.Material := Material2520;
+Shape2518.Appearance := Appearance2519;
+Text2521 := TTextNode.Create;
+Text2521.SetText(['PREV']);
+FontStyle2522 := TFontStyleNode.Create;
+FontStyle2522.Size := 0.06;
 end;
 
 procedure InitHAnimGimbalJointController22Part215;
 begin
-CylinderSensor2624.Description := 'Z ring';
-CylinderSensor2624.AxisRotation := Vector4(1, 0, 0, 1.5708);
-Group2623.FdChildren.Add(CylinderSensor2624);
-Transform2625 := TTransformNode.Create;
-Transform2625.X3DName := 'ringGZ';
-Transform2626 := TTransformNode.Create;
-Transform2626.Rotation := Vector4(1, 0, 0, 1.5708);
-Shape2627 := TShapeNode.Create;
-Appearance2628 := TAppearanceNode.Create;
-Material2629 := TMaterialNode.Create;
-Material2629.X3DName := 'rmGZ';
-Material2629.DiffuseColor := Vector3(0.3, 0.5, 1);
-Material2629.EmissiveColor := Vector3(0.09, 0.15, 0.3);
-Appearance2628.Material := Material2629;
-Shape2627.Appearance := Appearance2628;
-Extrusion2630 := TExtrusionNode.Create;
-Extrusion2630.BeginCap := False;
-Extrusion2630.EndCap := False;
-Extrusion2630.Solid := False;
-Extrusion2630.CreaseAngle := 1.57;
-Extrusion2630.SetCrossSection([Vector2(0.045, 0), Vector2(0.0318, 0.0318), Vector2(0, 0.045), Vector2(-0.0318, 0.0318), Vector2(-0.045, 0), Vector2(-0.0318, -0.0318), Vector2(0, -0.045), Vector2(0.0318, -0.0318), Vector2(0.045, 0)]);
-Extrusion2630.SetSpine([Vector3(0.36, 0, 0), Vector3(0.3569, 0, 0.047), Vector3(0.3477, 0, 0.0932), Vector3(0.3326, 0, 0.1378), Vector3(0.3118, 0, 0.18), Vector3(0.2856, 0, 0.2192), Vector3(0.2546, 0, 0.2546), Vector3(0.2192, 0, 0.2856), Vector3(0.18, 0, 0.3118), Vector3(0.1378, 0, 0.3326), Vector3(0.0932, 0, 0.3477), Vector3(0.047, 0, 0.3569), Vector3(0, 0, 0.36), Vector3(-0.047, 0, 0.3569), Vector3(-0.0932, 0, 0.3477), Vector3(-0.1378, 0, 0.3326), Vector3(-0.18, 0, 0.3118), Vector3(-0.2192, 0, 0.2856), Vector3(-0.2546, 0, 0.2546), Vector3(-0.2856, 0, 0.2192), Vector3(-0.3118, 0, 0.18), Vector3(-0.3326, 0, 0.1378), Vector3(-0.3477, 0, 0.0932), Vector3(-0.3569, 0, 0.047), Vector3(-0.36, 0, 0), Vector3(-0.3569, 0, -0.047), Vector3(-0.3477, 0, -0.0932), Vector3(-0.3326, 0, -0.1378), Vector3(-0.3118, 0, -0.18), Vector3(-0.2856, 0, -0.2192), Vector3(-0.2546, 0, -0.2546), Vector3(-0.2192, 0, -0.2856), Vector3(-0.18, 0, -0.3118), Vector3(-0.1378, 0, -0.3326), Vector3(-0.0932, 0, -0.3477), Vector3(-0.047, 0, -0.3569), Vector3(0, 0, -0.36), Vector3(0.047, 0, -0.3569), Vector3(0.0932, 0, -0.3477), Vector3(0.1378, 0, -0.3326), Vector3(0.18, 0, -0.3118), Vector3(0.2192, 0, -0.2856), Vector3(0.2546, 0, -0.2546), Vector3(0.2856, 0, -0.2192), Vector3(0.3118, 0, -0.18), Vector3(0.3326, 0, -0.1378), Vector3(0.3477, 0, -0.0932), Vector3(0.3569, 0, -0.047), Vector3(0.36, 0, 0)]);
-Shape2627.Geometry := Extrusion2630;
-Transform2626.FdChildren.Add(Shape2627);
-Transform2625.FdChildren.Add(Transform2626);
-Transform2631 := TTransformNode.Create;
-Transform2631.Translation := Vector3(0.15, 0, 0);
-Transform2631.Rotation := Vector4(0, 0, 1, -1.5708);
-Shape2632 := TShapeNode.Create;
-Appearance2633 := TAppearanceNode.Create;
-Material2634 := TMaterialNode.Create;
-Material2634.X3DName := 'm_axis_x';
-Material2634.DiffuseColor := Vector3(1, 0, 0);
-Material2634.EmissiveColor := Vector3(1, 0, 0);
-Appearance2633.Material := Material2634;
-Shape2632.Appearance := Appearance2633;
-Cylinder2635 := TCylinderNode.Create;
-Cylinder2635.Height := 0.3;
-Cylinder2635.Radius := 0.015;
-Shape2632.Geometry := Cylinder2635;
+FontStyle2522.Justify := fjMiddle;
+FontStyle2522.JustifyMinor := fjMiddle;
+Text2521.FontStyle := FontStyle2522;
+Shape2518.Geometry := Text2521;
+Transform2517.FdChildren.Add(Shape2518);
+Transform2512.FdChildren.Add(Transform2517);
+Group2510.FdChildren.Add(Transform2512);
+Transform2460.FdChildren.Add(Group2510);
+Group2523 := TGroupNode.Create;
+TouchSensor2524 := TTouchSensorNode.Create;
+TouchSensor2524.X3DName := 'tsNext';
+TouchSensor2524.Description := 'next joint (depth-first)';
+Group2523.FdChildren.Add(TouchSensor2524);
+Transform2525 := TTransformNode.Create;
+Transform2525.Translation := Vector3(-0.23, -1.5, 0);
+Shape2526 := TShapeNode.Create;
+Appearance2527 := TAppearanceNode.Create;
+Material2528 := TMaterialNode.Create;
+Material2528.X3DName := 'm_btn_next';
+Material2528.DiffuseColor := Vector3(0.2, 0.2, 0.28);
+Material2528.EmissiveColor := Vector3(0.08, 0.08, 0.14);
+Appearance2527.Material := Material2528;
+Shape2526.Appearance := Appearance2527;
+Box2529 := TBoxNode.Create;
+Box2529.Size := Vector3(0.42, 0.14, 0.04);
+Shape2526.Geometry := Box2529;
+Transform2525.FdChildren.Add(Shape2526);
+Transform2530 := TTransformNode.Create;
+Transform2530.Translation := Vector3(0, 0, 0.03);
+Shape2531 := TShapeNode.Create;
+Appearance2532 := TAppearanceNode.Create;
+Material2533 := TMaterialNode.Create;
+Material2533.X3DName := 'm_txt_next';
+Material2533.DiffuseColor := Vector3(1, 1, 1);
+Material2533.EmissiveColor := Vector3(1, 1, 1);
+Appearance2532.Material := Material2533;
+Shape2531.Appearance := Appearance2532;
+Text2534 := TTextNode.Create;
+Text2534.SetText(['NEXT']);
+FontStyle2535 := TFontStyleNode.Create;
 end;
 
 procedure InitHAnimGimbalJointController22Part216;
 begin
-Transform2631.FdChildren.Add(Shape2632);
-Transform2625.FdChildren.Add(Transform2631);
-Transform2636 := TTransformNode.Create;
-Transform2636.Translation := Vector3(0, 0.15, 0);
-Shape2637 := TShapeNode.Create;
-Appearance2638 := TAppearanceNode.Create;
-Material2639 := TMaterialNode.Create;
-Material2639.X3DName := 'm_axis_y';
-Material2639.DiffuseColor := Vector3(0, 1, 0);
-Material2639.EmissiveColor := Vector3(0, 1, 0);
-Appearance2638.Material := Material2639;
-Shape2637.Appearance := Appearance2638;
-Cylinder2640 := TCylinderNode.Create;
-Cylinder2640.Height := 0.3;
-Cylinder2640.Radius := 0.015;
-Shape2637.Geometry := Cylinder2640;
-Transform2636.FdChildren.Add(Shape2637);
-Transform2625.FdChildren.Add(Transform2636);
-Transform2641 := TTransformNode.Create;
-Transform2641.Translation := Vector3(0, 0, 0.15);
-Transform2641.Rotation := Vector4(1, 0, 0, 1.5708);
-Shape2642 := TShapeNode.Create;
-Appearance2643 := TAppearanceNode.Create;
-Material2644 := TMaterialNode.Create;
-Material2644.X3DName := 'm_axis_z';
-Material2644.DiffuseColor := Vector3(0, 0, 1);
-Material2644.EmissiveColor := Vector3(0, 0, 1);
-Appearance2643.Material := Material2644;
-Shape2642.Appearance := Appearance2643;
-Cylinder2645 := TCylinderNode.Create;
-Cylinder2645.Height := 0.3;
-Cylinder2645.Radius := 0.015;
-Shape2642.Geometry := Cylinder2645;
-Transform2641.FdChildren.Add(Shape2642);
-Transform2625.FdChildren.Add(Transform2641);
-Group2623.FdChildren.Add(Transform2625);
-Transform2617.FdChildren.Add(Group2623);
-Group2615.FdChildren.Add(Transform2617);
-Transform2609.FdChildren.Add(Group2615);
-Group2607.FdChildren.Add(Transform2609);
+FontStyle2535.Size := 0.06;
+FontStyle2535.Justify := fjMiddle;
+FontStyle2535.JustifyMinor := fjMiddle;
+Text2534.FontStyle := FontStyle2535;
+Shape2531.Geometry := Text2534;
+Transform2530.FdChildren.Add(Shape2531);
+Transform2525.FdChildren.Add(Transform2530);
+Group2523.FdChildren.Add(Transform2525);
+Transform2460.FdChildren.Add(Group2523);
+Group2536 := TGroupNode.Create;
+TouchSensor2537 := TTouchSensorNode.Create;
+TouchSensor2537.X3DName := 'tsUp';
+TouchSensor2537.Description := 'up: parent joint';
+Group2536.FdChildren.Add(TouchSensor2537);
+Transform2538 := TTransformNode.Create;
+Transform2538.Translation := Vector3(0.23, -1.5, 0);
+Shape2539 := TShapeNode.Create;
+Appearance2540 := TAppearanceNode.Create;
+Material2541 := TMaterialNode.Create;
+Material2541.X3DName := 'm_btn_up';
+Material2541.DiffuseColor := Vector3(0.2, 0.2, 0.28);
+Material2541.EmissiveColor := Vector3(0.08, 0.08, 0.14);
+Appearance2540.Material := Material2541;
+Shape2539.Appearance := Appearance2540;
+Box2542 := TBoxNode.Create;
+Box2542.Size := Vector3(0.42, 0.14, 0.04);
+Shape2539.Geometry := Box2542;
+Transform2538.FdChildren.Add(Shape2539);
+Transform2543 := TTransformNode.Create;
+Transform2543.Translation := Vector3(0, 0, 0.03);
+Shape2544 := TShapeNode.Create;
+Appearance2545 := TAppearanceNode.Create;
+Material2546 := TMaterialNode.Create;
+Material2546.X3DName := 'm_txt_up';
+Material2546.DiffuseColor := Vector3(1, 1, 1);
+Material2546.EmissiveColor := Vector3(1, 1, 1);
+Appearance2545.Material := Material2546;
+Shape2544.Appearance := Appearance2545;
+Text2547 := TTextNode.Create;
+Text2547.SetText(['PARENT']);
 end;
 
 procedure InitHAnimGimbalJointController22Part217;
 begin
-Transform2606.FdChildren.Add(Group2607);
-Shape2646 := TShapeNode.Create;
-Appearance2647 := TAppearanceNode.Create;
-Material2648 := TMaterialNode.Create;
-Material2648.X3DName := 'm_gimbal_center';
-Appearance2647.Material := Material2648;
-Shape2646.Appearance := Appearance2647;
-Sphere2649 := TSphereNode.Create;
-Sphere2649.Radius := 0.05;
-Shape2646.Geometry := Sphere2649;
-Transform2606.FdChildren.Add(Shape2646);
-Transform2650 := TTransformNode.Create;
-Transform2650.Translation := Vector3(0, -0.85, 0);
-Shape2651 := TShapeNode.Create;
-Appearance2652 := TAppearanceNode.Create;
-Material2653 := TMaterialNode.Create;
-Material2653.X3DName := 'm_txtG';
-Material2653.DiffuseColor := Vector3(1, 1, 1);
-Material2653.EmissiveColor := Vector3(1, 1, 1);
-Appearance2652.Material := Material2653;
-Shape2651.Appearance := Appearance2652;
-Text2654 := TTextNode.Create;
-Text2654.X3DName := 'txtG';
-Text2654.SetText(['GIMBAL']);
-FontStyle2655 := TFontStyleNode.Create;
-FontStyle2655.Size := 0.075;
-FontStyle2655.Spacing := 1.2;
-FontStyle2655.Justify := fjMiddle;
-FontStyle2655.JustifyMinor := fjFirst;
-Text2654.FontStyle := FontStyle2655;
-Shape2651.Geometry := Text2654;
-Transform2650.FdChildren.Add(Shape2651);
-Transform2606.FdChildren.Add(Transform2650);
-Group2656 := TGroupNode.Create;
-TouchSensor2657 := TTouchSensorNode.Create;
-TouchSensor2657.X3DName := 'tsPrev';
-TouchSensor2657.Description := 'previous joint (depth-first)';
-Group2656.FdChildren.Add(TouchSensor2657);
-Transform2658 := TTransformNode.Create;
-Transform2658.Translation := Vector3(-0.69, -1.5, 0);
+FontStyle2548 := TFontStyleNode.Create;
+FontStyle2548.Size := 0.06;
+FontStyle2548.Justify := fjMiddle;
+FontStyle2548.JustifyMinor := fjMiddle;
+Text2547.FontStyle := FontStyle2548;
+Shape2544.Geometry := Text2547;
+Transform2543.FdChildren.Add(Shape2544);
+Transform2538.FdChildren.Add(Transform2543);
+Group2536.FdChildren.Add(Transform2538);
+Transform2460.FdChildren.Add(Group2536);
+Group2549 := TGroupNode.Create;
+TouchSensor2550 := TTouchSensorNode.Create;
+TouchSensor2550.X3DName := 'tsDown';
+TouchSensor2550.Description := 'down: first child joint';
+Group2549.FdChildren.Add(TouchSensor2550);
+Transform2551 := TTransformNode.Create;
+Transform2551.Translation := Vector3(0.69, -1.5, 0);
+Shape2552 := TShapeNode.Create;
+Appearance2553 := TAppearanceNode.Create;
+Material2554 := TMaterialNode.Create;
+Material2554.X3DName := 'm_btn_down';
+Material2554.DiffuseColor := Vector3(0.2, 0.2, 0.28);
+Material2554.EmissiveColor := Vector3(0.08, 0.08, 0.14);
+Appearance2553.Material := Material2554;
+Shape2552.Appearance := Appearance2553;
+Box2555 := TBoxNode.Create;
+Box2555.Size := Vector3(0.42, 0.14, 0.04);
+Shape2552.Geometry := Box2555;
+Transform2551.FdChildren.Add(Shape2552);
+Transform2556 := TTransformNode.Create;
+Transform2556.Translation := Vector3(0, 0, 0.03);
+Shape2557 := TShapeNode.Create;
+Appearance2558 := TAppearanceNode.Create;
+Material2559 := TMaterialNode.Create;
+Material2559.X3DName := 'm_txt_down';
+Material2559.DiffuseColor := Vector3(1, 1, 1);
+Material2559.EmissiveColor := Vector3(1, 1, 1);
+Appearance2558.Material := Material2559;
+Shape2557.Appearance := Appearance2558;
+Text2560 := TTextNode.Create;
 end;
 
 procedure InitHAnimGimbalJointController22Part218;
 begin
-Shape2659 := TShapeNode.Create;
-Appearance2660 := TAppearanceNode.Create;
-Material2661 := TMaterialNode.Create;
-Material2661.X3DName := 'm_btn_prev';
-Material2661.DiffuseColor := Vector3(0.2, 0.2, 0.28);
-Material2661.EmissiveColor := Vector3(0.08, 0.08, 0.14);
-Appearance2660.Material := Material2661;
-Shape2659.Appearance := Appearance2660;
-Box2662 := TBoxNode.Create;
-Box2662.Size := Vector3(0.42, 0.14, 0.04);
-Shape2659.Geometry := Box2662;
-Transform2658.FdChildren.Add(Shape2659);
-Transform2663 := TTransformNode.Create;
-Transform2663.Translation := Vector3(0, 0, 0.03);
-Shape2664 := TShapeNode.Create;
-Appearance2665 := TAppearanceNode.Create;
-Material2666 := TMaterialNode.Create;
-Material2666.X3DName := 'm_txt_prev';
-Material2666.DiffuseColor := Vector3(1, 1, 1);
-Material2666.EmissiveColor := Vector3(1, 1, 1);
-Appearance2665.Material := Material2666;
-Shape2664.Appearance := Appearance2665;
-Text2667 := TTextNode.Create;
-Text2667.SetText(['PREV']);
-FontStyle2668 := TFontStyleNode.Create;
-FontStyle2668.Size := 0.06;
-FontStyle2668.Justify := fjMiddle;
-FontStyle2668.JustifyMinor := fjMiddle;
-Text2667.FontStyle := FontStyle2668;
-Shape2664.Geometry := Text2667;
-Transform2663.FdChildren.Add(Shape2664);
-Transform2658.FdChildren.Add(Transform2663);
-Group2656.FdChildren.Add(Transform2658);
-Transform2606.FdChildren.Add(Group2656);
-Group2669 := TGroupNode.Create;
-TouchSensor2670 := TTouchSensorNode.Create;
-TouchSensor2670.X3DName := 'tsNext';
-TouchSensor2670.Description := 'next joint (depth-first)';
-Group2669.FdChildren.Add(TouchSensor2670);
-Transform2671 := TTransformNode.Create;
+Text2560.SetText(['CHILD']);
+FontStyle2561 := TFontStyleNode.Create;
+FontStyle2561.Size := 0.06;
+FontStyle2561.Justify := fjMiddle;
+FontStyle2561.JustifyMinor := fjMiddle;
+Text2560.FontStyle := FontStyle2561;
+Shape2557.Geometry := Text2560;
+Transform2556.FdChildren.Add(Shape2557);
+Transform2551.FdChildren.Add(Transform2556);
+Group2549.FdChildren.Add(Transform2551);
+Transform2460.FdChildren.Add(Group2549);
+Group2562 := TGroupNode.Create;
+TouchSensor2563 := TTouchSensorNode.Create;
+TouchSensor2563.X3DName := 'tsSibPrev';
+TouchSensor2563.Description := 'previous sibling joint';
+Group2562.FdChildren.Add(TouchSensor2563);
+Transform2564 := TTransformNode.Create;
+Transform2564.Translation := Vector3(-0.69, -1.72, 0);
+Shape2565 := TShapeNode.Create;
+Appearance2566 := TAppearanceNode.Create;
+Material2567 := TMaterialNode.Create;
+Material2567.X3DName := 'm_btn_sibprev';
+Material2567.DiffuseColor := Vector3(0.2, 0.2, 0.28);
+Material2567.EmissiveColor := Vector3(0.08, 0.08, 0.14);
+Appearance2566.Material := Material2567;
+Shape2565.Appearance := Appearance2566;
+Box2568 := TBoxNode.Create;
+Box2568.Size := Vector3(0.42, 0.14, 0.04);
+Shape2565.Geometry := Box2568;
+Transform2564.FdChildren.Add(Shape2565);
+Transform2569 := TTransformNode.Create;
+Transform2569.Translation := Vector3(0, 0, 0.03);
+Shape2570 := TShapeNode.Create;
+Appearance2571 := TAppearanceNode.Create;
+Material2572 := TMaterialNode.Create;
+Material2572.X3DName := 'm_txt_sibprev';
+Material2572.DiffuseColor := Vector3(1, 1, 1);
+Material2572.EmissiveColor := Vector3(1, 1, 1);
+Appearance2571.Material := Material2572;
+Shape2570.Appearance := Appearance2571;
 end;
 
 procedure InitHAnimGimbalJointController22Part219;
 begin
-Transform2671.Translation := Vector3(-0.23, -1.5, 0);
-Shape2672 := TShapeNode.Create;
-Appearance2673 := TAppearanceNode.Create;
-Material2674 := TMaterialNode.Create;
-Material2674.X3DName := 'm_btn_next';
-Material2674.DiffuseColor := Vector3(0.2, 0.2, 0.28);
-Material2674.EmissiveColor := Vector3(0.08, 0.08, 0.14);
-Appearance2673.Material := Material2674;
-Shape2672.Appearance := Appearance2673;
-Box2675 := TBoxNode.Create;
-Box2675.Size := Vector3(0.42, 0.14, 0.04);
-Shape2672.Geometry := Box2675;
-Transform2671.FdChildren.Add(Shape2672);
-Transform2676 := TTransformNode.Create;
-Transform2676.Translation := Vector3(0, 0, 0.03);
-Shape2677 := TShapeNode.Create;
-Appearance2678 := TAppearanceNode.Create;
-Material2679 := TMaterialNode.Create;
-Material2679.X3DName := 'm_txt_next';
-Material2679.DiffuseColor := Vector3(1, 1, 1);
-Material2679.EmissiveColor := Vector3(1, 1, 1);
-Appearance2678.Material := Material2679;
-Shape2677.Appearance := Appearance2678;
-Text2680 := TTextNode.Create;
-Text2680.SetText(['NEXT']);
-FontStyle2681 := TFontStyleNode.Create;
-FontStyle2681.Size := 0.06;
-FontStyle2681.Justify := fjMiddle;
-FontStyle2681.JustifyMinor := fjMiddle;
-Text2680.FontStyle := FontStyle2681;
-Shape2677.Geometry := Text2680;
-Transform2676.FdChildren.Add(Shape2677);
-Transform2671.FdChildren.Add(Transform2676);
-Group2669.FdChildren.Add(Transform2671);
-Transform2606.FdChildren.Add(Group2669);
-Group2682 := TGroupNode.Create;
-TouchSensor2683 := TTouchSensorNode.Create;
-TouchSensor2683.X3DName := 'tsUp';
-TouchSensor2683.Description := 'up: parent joint';
-Group2682.FdChildren.Add(TouchSensor2683);
+Text2573 := TTextNode.Create;
+Text2573.SetText(['SIB -']);
+FontStyle2574 := TFontStyleNode.Create;
+FontStyle2574.Size := 0.06;
+FontStyle2574.Justify := fjMiddle;
+FontStyle2574.JustifyMinor := fjMiddle;
+Text2573.FontStyle := FontStyle2574;
+Shape2570.Geometry := Text2573;
+Transform2569.FdChildren.Add(Shape2570);
+Transform2564.FdChildren.Add(Transform2569);
+Group2562.FdChildren.Add(Transform2564);
+Transform2460.FdChildren.Add(Group2562);
+Group2575 := TGroupNode.Create;
+TouchSensor2576 := TTouchSensorNode.Create;
+TouchSensor2576.X3DName := 'tsSibNext';
+TouchSensor2576.Description := 'next sibling joint';
+Group2575.FdChildren.Add(TouchSensor2576);
+Transform2577 := TTransformNode.Create;
+Transform2577.Translation := Vector3(-0.23, -1.72, 0);
+Shape2578 := TShapeNode.Create;
+Appearance2579 := TAppearanceNode.Create;
+Material2580 := TMaterialNode.Create;
+Material2580.X3DName := 'm_btn_sibnext';
+Material2580.DiffuseColor := Vector3(0.2, 0.2, 0.28);
+Material2580.EmissiveColor := Vector3(0.08, 0.08, 0.14);
+Appearance2579.Material := Material2580;
+Shape2578.Appearance := Appearance2579;
+Box2581 := TBoxNode.Create;
+Box2581.Size := Vector3(0.42, 0.14, 0.04);
+Shape2578.Geometry := Box2581;
+Transform2577.FdChildren.Add(Shape2578);
+Transform2582 := TTransformNode.Create;
+Transform2582.Translation := Vector3(0, 0, 0.03);
+Shape2583 := TShapeNode.Create;
+Appearance2584 := TAppearanceNode.Create;
+Material2585 := TMaterialNode.Create;
+Material2585.X3DName := 'm_txt_sibnext';
+Material2585.DiffuseColor := Vector3(1, 1, 1);
+Material2585.EmissiveColor := Vector3(1, 1, 1);
+Appearance2584.Material := Material2585;
 end;
 
 procedure InitHAnimGimbalJointController22Part220;
 begin
-Transform2684 := TTransformNode.Create;
-Transform2684.Translation := Vector3(0.23, -1.5, 0);
-Shape2685 := TShapeNode.Create;
-Appearance2686 := TAppearanceNode.Create;
-Material2687 := TMaterialNode.Create;
-Material2687.X3DName := 'm_btn_up';
-Material2687.DiffuseColor := Vector3(0.2, 0.2, 0.28);
-Material2687.EmissiveColor := Vector3(0.08, 0.08, 0.14);
-Appearance2686.Material := Material2687;
-Shape2685.Appearance := Appearance2686;
-Box2688 := TBoxNode.Create;
-Box2688.Size := Vector3(0.42, 0.14, 0.04);
-Shape2685.Geometry := Box2688;
-Transform2684.FdChildren.Add(Shape2685);
-Transform2689 := TTransformNode.Create;
-Transform2689.Translation := Vector3(0, 0, 0.03);
-Shape2690 := TShapeNode.Create;
-Appearance2691 := TAppearanceNode.Create;
-Material2692 := TMaterialNode.Create;
-Material2692.X3DName := 'm_txt_up';
-Material2692.DiffuseColor := Vector3(1, 1, 1);
-Material2692.EmissiveColor := Vector3(1, 1, 1);
-Appearance2691.Material := Material2692;
-Shape2690.Appearance := Appearance2691;
-Text2693 := TTextNode.Create;
-Text2693.SetText(['PARENT']);
-FontStyle2694 := TFontStyleNode.Create;
-FontStyle2694.Size := 0.06;
-FontStyle2694.Justify := fjMiddle;
-FontStyle2694.JustifyMinor := fjMiddle;
-Text2693.FontStyle := FontStyle2694;
-Shape2690.Geometry := Text2693;
-Transform2689.FdChildren.Add(Shape2690);
-Transform2684.FdChildren.Add(Transform2689);
-Group2682.FdChildren.Add(Transform2684);
-Transform2606.FdChildren.Add(Group2682);
-Group2695 := TGroupNode.Create;
-TouchSensor2696 := TTouchSensorNode.Create;
-TouchSensor2696.X3DName := 'tsDown';
-TouchSensor2696.Description := 'down: first child joint';
+Shape2583.Appearance := Appearance2584;
+Text2586 := TTextNode.Create;
+Text2586.SetText(['SIB +']);
+FontStyle2587 := TFontStyleNode.Create;
+FontStyle2587.Size := 0.06;
+FontStyle2587.Justify := fjMiddle;
+FontStyle2587.JustifyMinor := fjMiddle;
+Text2586.FontStyle := FontStyle2587;
+Shape2583.Geometry := Text2586;
+Transform2582.FdChildren.Add(Shape2583);
+Transform2577.FdChildren.Add(Transform2582);
+Group2575.FdChildren.Add(Transform2577);
+Transform2460.FdChildren.Add(Group2575);
+Group2588 := TGroupNode.Create;
+TouchSensor2589 := TTouchSensorNode.Create;
+TouchSensor2589.X3DName := 'tsReset';
+TouchSensor2589.Description := 'reset selected joint';
+Group2588.FdChildren.Add(TouchSensor2589);
+Transform2590 := TTransformNode.Create;
+Transform2590.Translation := Vector3(0.23, -1.72, 0);
+Shape2591 := TShapeNode.Create;
+Appearance2592 := TAppearanceNode.Create;
+Material2593 := TMaterialNode.Create;
+Material2593.X3DName := 'm_btn_reset';
+Material2593.DiffuseColor := Vector3(0.2, 0.2, 0.28);
+Material2593.EmissiveColor := Vector3(0.08, 0.08, 0.14);
+Appearance2592.Material := Material2593;
+Shape2591.Appearance := Appearance2592;
+Box2594 := TBoxNode.Create;
+Box2594.Size := Vector3(0.42, 0.14, 0.04);
+Shape2591.Geometry := Box2594;
+Transform2590.FdChildren.Add(Shape2591);
+Transform2595 := TTransformNode.Create;
+Transform2595.Translation := Vector3(0, 0, 0.03);
+Shape2596 := TShapeNode.Create;
+Appearance2597 := TAppearanceNode.Create;
+Material2598 := TMaterialNode.Create;
+Material2598.X3DName := 'm_txt_reset';
+Material2598.DiffuseColor := Vector3(1, 1, 1);
+Material2598.EmissiveColor := Vector3(1, 1, 1);
 end;
 
 procedure InitHAnimGimbalJointController22Part221;
 begin
-Group2695.FdChildren.Add(TouchSensor2696);
-Transform2697 := TTransformNode.Create;
-Transform2697.Translation := Vector3(0.69, -1.5, 0);
-Shape2698 := TShapeNode.Create;
-Appearance2699 := TAppearanceNode.Create;
-Material2700 := TMaterialNode.Create;
-Material2700.X3DName := 'm_btn_down';
-Material2700.DiffuseColor := Vector3(0.2, 0.2, 0.28);
-Material2700.EmissiveColor := Vector3(0.08, 0.08, 0.14);
-Appearance2699.Material := Material2700;
-Shape2698.Appearance := Appearance2699;
-Box2701 := TBoxNode.Create;
-Box2701.Size := Vector3(0.42, 0.14, 0.04);
-Shape2698.Geometry := Box2701;
-Transform2697.FdChildren.Add(Shape2698);
-Transform2702 := TTransformNode.Create;
-Transform2702.Translation := Vector3(0, 0, 0.03);
-Shape2703 := TShapeNode.Create;
-Appearance2704 := TAppearanceNode.Create;
-Material2705 := TMaterialNode.Create;
-Material2705.X3DName := 'm_txt_down';
-Material2705.DiffuseColor := Vector3(1, 1, 1);
-Material2705.EmissiveColor := Vector3(1, 1, 1);
-Appearance2704.Material := Material2705;
-Shape2703.Appearance := Appearance2704;
-Text2706 := TTextNode.Create;
-Text2706.SetText(['CHILD']);
-FontStyle2707 := TFontStyleNode.Create;
-FontStyle2707.Size := 0.06;
-FontStyle2707.Justify := fjMiddle;
-FontStyle2707.JustifyMinor := fjMiddle;
-Text2706.FontStyle := FontStyle2707;
-Shape2703.Geometry := Text2706;
-Transform2702.FdChildren.Add(Shape2703);
-Transform2697.FdChildren.Add(Transform2702);
-Group2695.FdChildren.Add(Transform2697);
-Transform2606.FdChildren.Add(Group2695);
-Group2708 := TGroupNode.Create;
-TouchSensor2709 := TTouchSensorNode.Create;
-TouchSensor2709.X3DName := 'tsSibPrev';
+Appearance2597.Material := Material2598;
+Shape2596.Appearance := Appearance2597;
+Text2599 := TTextNode.Create;
+Text2599.SetText(['RESET']);
+FontStyle2600 := TFontStyleNode.Create;
+FontStyle2600.Size := 0.06;
+FontStyle2600.Justify := fjMiddle;
+FontStyle2600.JustifyMinor := fjMiddle;
+Text2599.FontStyle := FontStyle2600;
+Shape2596.Geometry := Text2599;
+Transform2595.FdChildren.Add(Shape2596);
+Transform2590.FdChildren.Add(Transform2595);
+Group2588.FdChildren.Add(Transform2590);
+Transform2460.FdChildren.Add(Group2588);
+Group2601 := TGroupNode.Create;
+TouchSensor2602 := TTouchSensorNode.Create;
+TouchSensor2602.X3DName := 'tsDeselect';
+TouchSensor2602.Description := 'deselect joint';
+Group2601.FdChildren.Add(TouchSensor2602);
+Transform2603 := TTransformNode.Create;
+Transform2603.Translation := Vector3(0.69, -1.72, 0);
+Shape2604 := TShapeNode.Create;
+Appearance2605 := TAppearanceNode.Create;
+Material2606 := TMaterialNode.Create;
+Material2606.X3DName := 'm_btn_deselect';
+Material2606.DiffuseColor := Vector3(0.2, 0.2, 0.28);
+Material2606.EmissiveColor := Vector3(0.08, 0.08, 0.14);
+Appearance2605.Material := Material2606;
+Shape2604.Appearance := Appearance2605;
+Box2607 := TBoxNode.Create;
+Box2607.Size := Vector3(0.42, 0.14, 0.04);
+Shape2604.Geometry := Box2607;
+Transform2603.FdChildren.Add(Shape2604);
+Transform2608 := TTransformNode.Create;
+Transform2608.Translation := Vector3(0, 0, 0.03);
+Shape2609 := TShapeNode.Create;
+Appearance2610 := TAppearanceNode.Create;
+Material2611 := TMaterialNode.Create;
+Material2611.X3DName := 'm_txt_deselect';
+Material2611.DiffuseColor := Vector3(1, 1, 1);
 end;
 
 procedure InitHAnimGimbalJointController22Part222;
 begin
-TouchSensor2709.Description := 'previous sibling joint';
-Group2708.FdChildren.Add(TouchSensor2709);
-Transform2710 := TTransformNode.Create;
-Transform2710.Translation := Vector3(-0.69, -1.72, 0);
-Shape2711 := TShapeNode.Create;
-Appearance2712 := TAppearanceNode.Create;
-Material2713 := TMaterialNode.Create;
-Material2713.X3DName := 'm_btn_sibprev';
-Material2713.DiffuseColor := Vector3(0.2, 0.2, 0.28);
-Material2713.EmissiveColor := Vector3(0.08, 0.08, 0.14);
-Appearance2712.Material := Material2713;
-Shape2711.Appearance := Appearance2712;
-Box2714 := TBoxNode.Create;
-Box2714.Size := Vector3(0.42, 0.14, 0.04);
-Shape2711.Geometry := Box2714;
-Transform2710.FdChildren.Add(Shape2711);
-Transform2715 := TTransformNode.Create;
-Transform2715.Translation := Vector3(0, 0, 0.03);
-Shape2716 := TShapeNode.Create;
-Appearance2717 := TAppearanceNode.Create;
-Material2718 := TMaterialNode.Create;
-Material2718.X3DName := 'm_txt_sibprev';
-Material2718.DiffuseColor := Vector3(1, 1, 1);
-Material2718.EmissiveColor := Vector3(1, 1, 1);
-Appearance2717.Material := Material2718;
-Shape2716.Appearance := Appearance2717;
-Text2719 := TTextNode.Create;
-Text2719.SetText(['SIB -']);
-FontStyle2720 := TFontStyleNode.Create;
-FontStyle2720.Size := 0.06;
-FontStyle2720.Justify := fjMiddle;
-FontStyle2720.JustifyMinor := fjMiddle;
-Text2719.FontStyle := FontStyle2720;
-Shape2716.Geometry := Text2719;
-Transform2715.FdChildren.Add(Shape2716);
-Transform2710.FdChildren.Add(Transform2715);
-Group2708.FdChildren.Add(Transform2710);
-Transform2606.FdChildren.Add(Group2708);
-Group2721 := TGroupNode.Create;
-TouchSensor2722 := TTouchSensorNode.Create;
+Material2611.EmissiveColor := Vector3(1, 1, 1);
+Appearance2610.Material := Material2611;
+Shape2609.Appearance := Appearance2610;
+Text2612 := TTextNode.Create;
+Text2612.SetText(['DESELECT']);
+FontStyle2613 := TFontStyleNode.Create;
+FontStyle2613.Size := 0.06;
+FontStyle2613.Justify := fjMiddle;
+FontStyle2613.JustifyMinor := fjMiddle;
+Text2612.FontStyle := FontStyle2613;
+Shape2609.Geometry := Text2612;
+Transform2608.FdChildren.Add(Shape2609);
+Transform2603.FdChildren.Add(Transform2608);
+Group2601.FdChildren.Add(Transform2603);
+Transform2460.FdChildren.Add(Group2601);
+Layer2458.FdChildren.Add(Transform2460);
+Transform2614 := TTransformNode.Create;
+Transform2614.X3DName := 'ioPanel';
+Transform2614.Translation := Vector3(4.1, 3.5, 0);
+Transform2614.Scale := Vector3(2.9, 2.9, 1);
+Group2615 := TGroupNode.Create;
+TouchSensor2616 := TTouchSensorNode.Create;
+TouchSensor2616.X3DName := 'tsExport';
+TouchSensor2616.Description := 'export entire humanoid as X3D scene';
+Group2615.FdChildren.Add(TouchSensor2616);
+Transform2617 := TTransformNode.Create;
+Transform2617.Translation := Vector3(0.23, 0, 0);
+Shape2618 := TShapeNode.Create;
+Appearance2619 := TAppearanceNode.Create;
+Material2620 := TMaterialNode.Create;
+Material2620.X3DName := 'm_btn_export';
+Material2620.DiffuseColor := Vector3(0.2, 0.2, 0.28);
+Material2620.EmissiveColor := Vector3(0.08, 0.08, 0.14);
+Appearance2619.Material := Material2620;
+Shape2618.Appearance := Appearance2619;
+Box2621 := TBoxNode.Create;
+Box2621.Size := Vector3(0.42, 0.14, 0.04);
+Shape2618.Geometry := Box2621;
+Transform2617.FdChildren.Add(Shape2618);
+Transform2622 := TTransformNode.Create;
 end;
 
 procedure InitHAnimGimbalJointController22Part223;
 begin
-TouchSensor2722.X3DName := 'tsSibNext';
-TouchSensor2722.Description := 'next sibling joint';
-Group2721.FdChildren.Add(TouchSensor2722);
-Transform2723 := TTransformNode.Create;
-Transform2723.Translation := Vector3(-0.23, -1.72, 0);
-Shape2724 := TShapeNode.Create;
-Appearance2725 := TAppearanceNode.Create;
-Material2726 := TMaterialNode.Create;
-Material2726.X3DName := 'm_btn_sibnext';
-Material2726.DiffuseColor := Vector3(0.2, 0.2, 0.28);
-Material2726.EmissiveColor := Vector3(0.08, 0.08, 0.14);
-Appearance2725.Material := Material2726;
-Shape2724.Appearance := Appearance2725;
-Box2727 := TBoxNode.Create;
-Box2727.Size := Vector3(0.42, 0.14, 0.04);
-Shape2724.Geometry := Box2727;
-Transform2723.FdChildren.Add(Shape2724);
-Transform2728 := TTransformNode.Create;
-Transform2728.Translation := Vector3(0, 0, 0.03);
-Shape2729 := TShapeNode.Create;
-Appearance2730 := TAppearanceNode.Create;
-Material2731 := TMaterialNode.Create;
-Material2731.X3DName := 'm_txt_sibnext';
-Material2731.DiffuseColor := Vector3(1, 1, 1);
-Material2731.EmissiveColor := Vector3(1, 1, 1);
-Appearance2730.Material := Material2731;
-Shape2729.Appearance := Appearance2730;
-Text2732 := TTextNode.Create;
-Text2732.SetText(['SIB +']);
-FontStyle2733 := TFontStyleNode.Create;
-FontStyle2733.Size := 0.06;
-FontStyle2733.Justify := fjMiddle;
-FontStyle2733.JustifyMinor := fjMiddle;
-Text2732.FontStyle := FontStyle2733;
-Shape2729.Geometry := Text2732;
-Transform2728.FdChildren.Add(Shape2729);
-Transform2723.FdChildren.Add(Transform2728);
-Group2721.FdChildren.Add(Transform2723);
-Transform2606.FdChildren.Add(Group2721);
-Group2734 := TGroupNode.Create;
+Transform2622.Translation := Vector3(0, 0, 0.03);
+Shape2623 := TShapeNode.Create;
+Appearance2624 := TAppearanceNode.Create;
+Material2625 := TMaterialNode.Create;
+Material2625.X3DName := 'm_txt_export';
+Material2625.DiffuseColor := Vector3(1, 1, 1);
+Material2625.EmissiveColor := Vector3(1, 1, 1);
+Appearance2624.Material := Material2625;
+Shape2623.Appearance := Appearance2624;
+Text2626 := TTextNode.Create;
+Text2626.SetText(['EXPORT']);
+FontStyle2627 := TFontStyleNode.Create;
+FontStyle2627.Size := 0.06;
+FontStyle2627.Justify := fjMiddle;
+FontStyle2627.JustifyMinor := fjMiddle;
+Text2626.FontStyle := FontStyle2627;
+Shape2623.Geometry := Text2626;
+Transform2622.FdChildren.Add(Shape2623);
+Transform2617.FdChildren.Add(Transform2622);
+Group2615.FdChildren.Add(Transform2617);
+Transform2614.FdChildren.Add(Group2615);
+Group2628 := TGroupNode.Create;
+TouchSensor2629 := TTouchSensorNode.Create;
+TouchSensor2629.X3DName := 'tsImport';
+TouchSensor2629.Description := 'import humanoid pose from X3D scene';
+Group2628.FdChildren.Add(TouchSensor2629);
+Transform2630 := TTransformNode.Create;
+Transform2630.Translation := Vector3(-0.23, 0, 0);
+Shape2631 := TShapeNode.Create;
+Appearance2632 := TAppearanceNode.Create;
+Material2633 := TMaterialNode.Create;
+Material2633.X3DName := 'm_btn_import';
+Material2633.DiffuseColor := Vector3(0.2, 0.2, 0.28);
+Material2633.EmissiveColor := Vector3(0.08, 0.08, 0.14);
+Appearance2632.Material := Material2633;
+Shape2631.Appearance := Appearance2632;
+Box2634 := TBoxNode.Create;
+Box2634.Size := Vector3(0.42, 0.14, 0.04);
+Shape2631.Geometry := Box2634;
+Transform2630.FdChildren.Add(Shape2631);
 end;
 
 procedure InitHAnimGimbalJointController22Part224;
 begin
-TouchSensor2735 := TTouchSensorNode.Create;
-TouchSensor2735.X3DName := 'tsReset';
-TouchSensor2735.Description := 'reset selected joint';
-Group2734.FdChildren.Add(TouchSensor2735);
-Transform2736 := TTransformNode.Create;
-Transform2736.Translation := Vector3(0.23, -1.72, 0);
-Shape2737 := TShapeNode.Create;
-Appearance2738 := TAppearanceNode.Create;
-Material2739 := TMaterialNode.Create;
-Material2739.X3DName := 'm_btn_reset';
-Material2739.DiffuseColor := Vector3(0.2, 0.2, 0.28);
-Material2739.EmissiveColor := Vector3(0.08, 0.08, 0.14);
-Appearance2738.Material := Material2739;
-Shape2737.Appearance := Appearance2738;
-Box2740 := TBoxNode.Create;
-Box2740.Size := Vector3(0.42, 0.14, 0.04);
-Shape2737.Geometry := Box2740;
-Transform2736.FdChildren.Add(Shape2737);
-Transform2741 := TTransformNode.Create;
-Transform2741.Translation := Vector3(0, 0, 0.03);
-Shape2742 := TShapeNode.Create;
-Appearance2743 := TAppearanceNode.Create;
-Material2744 := TMaterialNode.Create;
-Material2744.X3DName := 'm_txt_reset';
-Material2744.DiffuseColor := Vector3(1, 1, 1);
-Material2744.EmissiveColor := Vector3(1, 1, 1);
-Appearance2743.Material := Material2744;
-Shape2742.Appearance := Appearance2743;
-Text2745 := TTextNode.Create;
-Text2745.SetText(['RESET']);
-FontStyle2746 := TFontStyleNode.Create;
-FontStyle2746.Size := 0.06;
-FontStyle2746.Justify := fjMiddle;
-FontStyle2746.JustifyMinor := fjMiddle;
-Text2745.FontStyle := FontStyle2746;
-Shape2742.Geometry := Text2745;
-Transform2741.FdChildren.Add(Shape2742);
-Transform2736.FdChildren.Add(Transform2741);
-Group2734.FdChildren.Add(Transform2736);
-Transform2606.FdChildren.Add(Group2734);
+Transform2635 := TTransformNode.Create;
+Transform2635.Translation := Vector3(0, 0, 0.03);
+Shape2636 := TShapeNode.Create;
+Appearance2637 := TAppearanceNode.Create;
+Material2638 := TMaterialNode.Create;
+Material2638.X3DName := 'm_txt_import';
+Material2638.DiffuseColor := Vector3(1, 1, 1);
+Material2638.EmissiveColor := Vector3(1, 1, 1);
+Appearance2637.Material := Material2638;
+Shape2636.Appearance := Appearance2637;
+Text2639 := TTextNode.Create;
+Text2639.SetText(['IMPORT']);
+FontStyle2640 := TFontStyleNode.Create;
+FontStyle2640.Size := 0.06;
+FontStyle2640.Justify := fjMiddle;
+FontStyle2640.JustifyMinor := fjMiddle;
+Text2639.FontStyle := FontStyle2640;
+Shape2636.Geometry := Text2639;
+Transform2635.FdChildren.Add(Shape2636);
+Transform2630.FdChildren.Add(Transform2635);
+Group2628.FdChildren.Add(Transform2630);
+Transform2614.FdChildren.Add(Group2628);
+Transform2641 := TTransformNode.Create;
+Transform2641.Translation := Vector3(0, -0.14, 0);
+Shape2642 := TShapeNode.Create;
+Appearance2643 := TAppearanceNode.Create;
+Material2644 := TMaterialNode.Create;
+Material2644.X3DName := 'm_txt_io';
+Material2644.EmissiveColor := Vector3(0.8, 0.8, 0.8);
+Appearance2643.Material := Material2644;
+Shape2642.Appearance := Appearance2643;
+Text2645 := TTextNode.Create;
+Text2645.X3DName := 'txtIO';
+Text2645.SetText(['humanoid X3D import / export']);
+FontStyle2646 := TFontStyleNode.Create;
+FontStyle2646.Size := 0.045;
+FontStyle2646.Justify := fjMiddle;
+FontStyle2646.JustifyMinor := fjMiddle;
+Text2645.FontStyle := FontStyle2646;
+Shape2642.Geometry := Text2645;
 end;
 
 procedure InitHAnimGimbalJointController22Part225;
 begin
-Group2747 := TGroupNode.Create;
-TouchSensor2748 := TTouchSensorNode.Create;
-TouchSensor2748.X3DName := 'tsDeselect';
-TouchSensor2748.Description := 'deselect joint';
-Group2747.FdChildren.Add(TouchSensor2748);
-Transform2749 := TTransformNode.Create;
-Transform2749.Translation := Vector3(0.69, -1.72, 0);
-Shape2750 := TShapeNode.Create;
-Appearance2751 := TAppearanceNode.Create;
-Material2752 := TMaterialNode.Create;
-Material2752.X3DName := 'm_btn_deselect';
-Material2752.DiffuseColor := Vector3(0.2, 0.2, 0.28);
-Material2752.EmissiveColor := Vector3(0.08, 0.08, 0.14);
-Appearance2751.Material := Material2752;
-Shape2750.Appearance := Appearance2751;
-Box2753 := TBoxNode.Create;
-Box2753.Size := Vector3(0.42, 0.14, 0.04);
-Shape2750.Geometry := Box2753;
-Transform2749.FdChildren.Add(Shape2750);
-Transform2754 := TTransformNode.Create;
-Transform2754.Translation := Vector3(0, 0, 0.03);
-Shape2755 := TShapeNode.Create;
-Appearance2756 := TAppearanceNode.Create;
-Material2757 := TMaterialNode.Create;
-Material2757.X3DName := 'm_txt_deselect';
-Material2757.DiffuseColor := Vector3(1, 1, 1);
-Material2757.EmissiveColor := Vector3(1, 1, 1);
-Appearance2756.Material := Material2757;
-Shape2755.Appearance := Appearance2756;
-Text2758 := TTextNode.Create;
-Text2758.SetText(['DESELECT']);
-FontStyle2759 := TFontStyleNode.Create;
-FontStyle2759.Size := 0.06;
-FontStyle2759.Justify := fjMiddle;
-FontStyle2759.JustifyMinor := fjMiddle;
-Text2758.FontStyle := FontStyle2759;
-Shape2755.Geometry := Text2758;
-Transform2754.FdChildren.Add(Shape2755);
-Transform2749.FdChildren.Add(Transform2754);
-Group2747.FdChildren.Add(Transform2749);
+Transform2641.FdChildren.Add(Shape2642);
+Transform2614.FdChildren.Add(Transform2641);
+Layer2458.FdChildren.Add(Transform2614);
+Transform2647 := TTransformNode.Create;
+Transform2647.X3DName := 'sliderPanel';
+Transform2647.Translation := Vector3(-4.6, 3.2, 0);
+Transform2647.Scale := Vector3(1.6, 1.6, 0.8);
+Transform2648 := TTransformNode.Create;
+Transform2648.Translation := Vector3(0, -2.2, -0.03);
+Shape2649 := TShapeNode.Create;
+Appearance2650 := TAppearanceNode.Create;
+Material2651 := TMaterialNode.Create;
+Material2651.DiffuseColor := Vector3(0.05, 0.06, 0.1);
+Material2651.Transparency := 0.25;
+Appearance2650.Material := Material2651;
+Shape2649.Appearance := Appearance2650;
+Box2652 := TBoxNode.Create;
+Box2652.Size := Vector3(3.2, 4.5, 0.01);
+Shape2649.Geometry := Box2652;
+Transform2648.FdChildren.Add(Shape2649);
+Transform2647.FdChildren.Add(Transform2648);
+Transform2653 := TTransformNode.Create;
+Transform2653.Translation := Vector3(0, -0.22, 0.01);
+Shape2654 := TShapeNode.Create;
+Appearance2655 := TAppearanceNode.Create;
+Material2656 := TMaterialNode.Create;
+Material2656.DiffuseColor := Vector3(1, 1, 1);
+Material2656.EmissiveColor := Vector3(1, 1, 1);
+Appearance2655.Material := Material2656;
+Shape2654.Appearance := Appearance2655;
+Text2657 := TTextNode.Create;
+Text2657.SetText(['JOINT ROTATION (degrees)']);
+FontStyle2658 := TFontStyleNode.Create;
+FontStyle2658.Size := 0.16;
+FontStyle2658.Justify := fjMiddle;
+FontStyle2658.JustifyMinor := fjMiddle;
+Text2657.FontStyle := FontStyle2658;
+Shape2654.Geometry := Text2657;
+Transform2653.FdChildren.Add(Shape2654);
+Transform2647.FdChildren.Add(Transform2653);
 end;
 
 procedure InitHAnimGimbalJointController22Part226;
 begin
-Transform2606.FdChildren.Add(Group2747);
-Layer2604.FdChildren.Add(Transform2606);
-Transform2760 := TTransformNode.Create;
-Transform2760.X3DName := 'ioPanel';
-Transform2760.Translation := Vector3(4.1, 3.5, 0);
-Transform2760.Scale := Vector3(2.9, 2.9, 1);
-Group2761 := TGroupNode.Create;
-TouchSensor2762 := TTouchSensorNode.Create;
-TouchSensor2762.X3DName := 'tsExport';
-TouchSensor2762.Description := 'export entire humanoid as X3D scene';
-Group2761.FdChildren.Add(TouchSensor2762);
-Transform2763 := TTransformNode.Create;
-Transform2763.Translation := Vector3(0.23, 0, 0);
-Shape2764 := TShapeNode.Create;
-Appearance2765 := TAppearanceNode.Create;
-Material2766 := TMaterialNode.Create;
-Material2766.X3DName := 'm_btn_export';
-Material2766.DiffuseColor := Vector3(0.2, 0.2, 0.28);
-Material2766.EmissiveColor := Vector3(0.08, 0.08, 0.14);
-Appearance2765.Material := Material2766;
-Shape2764.Appearance := Appearance2765;
-Box2767 := TBoxNode.Create;
-Box2767.Size := Vector3(0.42, 0.14, 0.04);
-Shape2764.Geometry := Box2767;
-Transform2763.FdChildren.Add(Shape2764);
-Transform2768 := TTransformNode.Create;
-Transform2768.Translation := Vector3(0, 0, 0.03);
-Shape2769 := TShapeNode.Create;
-Appearance2770 := TAppearanceNode.Create;
-Material2771 := TMaterialNode.Create;
-Material2771.X3DName := 'm_txt_export';
-Material2771.DiffuseColor := Vector3(1, 1, 1);
-Material2771.EmissiveColor := Vector3(1, 1, 1);
-Appearance2770.Material := Material2771;
-Shape2769.Appearance := Appearance2770;
-Text2772 := TTextNode.Create;
-Text2772.SetText(['EXPORT']);
-FontStyle2773 := TFontStyleNode.Create;
-FontStyle2773.Size := 0.06;
-FontStyle2773.Justify := fjMiddle;
+Transform2659 := TTransformNode.Create;
+Transform2659.Translation := Vector3(0, -0.8, 0);
+Transform2660 := TTransformNode.Create;
+Transform2660.Translation := Vector3(-1.25, 0, 0.01);
+Shape2661 := TShapeNode.Create;
+Appearance2662 := TAppearanceNode.Create;
+Material2663 := TMaterialNode.Create;
+Material2663.DiffuseColor := Vector3(1, 0.2, 0.2);
+Material2663.EmissiveColor := Vector3(1, 0.2, 0.2);
+Appearance2662.Material := Material2663;
+Shape2661.Appearance := Appearance2662;
+Text2664 := TTextNode.Create;
+Text2664.SetText(['X']);
+FontStyle2665 := TFontStyleNode.Create;
+FontStyle2665.Size := 0.26;
+FontStyle2665.Justify := fjMiddle;
+FontStyle2665.JustifyMinor := fjMiddle;
+Text2664.FontStyle := FontStyle2665;
+Shape2661.Geometry := Text2664;
+Transform2660.FdChildren.Add(Shape2661);
+Transform2659.FdChildren.Add(Transform2660);
+Transform2666 := TTransformNode.Create;
+Transform2666.Translation := Vector3(-0.1, 0, 0);
+Shape2667 := TShapeNode.Create;
+Appearance2668 := TAppearanceNode.Create;
+Material2669 := TMaterialNode.Create;
+Material2669.DiffuseColor := Vector3(0.55, 0.55, 0.6);
+Material2669.EmissiveColor := Vector3(0.15, 0.15, 0.2);
+Appearance2668.Material := Material2669;
+Shape2667.Appearance := Appearance2668;
+Box2670 := TBoxNode.Create;
+Box2670.Size := Vector3(1.5, 0.04, 0.03);
+Shape2667.Geometry := Box2670;
+Transform2666.FdChildren.Add(Shape2667);
+Transform2671 := TTransformNode.Create;
+Transform2671.Translation := Vector3(-0.75, 0, 0);
+Shape2672 := TShapeNode.Create;
+Appearance2673 := TAppearanceNode.Create;
+Material2674 := TMaterialNode.Create;
+Appearance2673.Material := Material2674;
 end;
 
 procedure InitHAnimGimbalJointController22Part227;
 begin
-FontStyle2773.JustifyMinor := fjMiddle;
-Text2772.FontStyle := FontStyle2773;
-Shape2769.Geometry := Text2772;
-Transform2768.FdChildren.Add(Shape2769);
-Transform2763.FdChildren.Add(Transform2768);
-Group2761.FdChildren.Add(Transform2763);
-Transform2760.FdChildren.Add(Group2761);
-Group2774 := TGroupNode.Create;
-TouchSensor2775 := TTouchSensorNode.Create;
-TouchSensor2775.X3DName := 'tsImport';
-TouchSensor2775.Description := 'import humanoid pose from X3D scene';
-Group2774.FdChildren.Add(TouchSensor2775);
-Transform2776 := TTransformNode.Create;
-Transform2776.Translation := Vector3(-0.23, 0, 0);
-Shape2777 := TShapeNode.Create;
-Appearance2778 := TAppearanceNode.Create;
-Material2779 := TMaterialNode.Create;
-Material2779.X3DName := 'm_btn_import';
-Material2779.DiffuseColor := Vector3(0.2, 0.2, 0.28);
-Material2779.EmissiveColor := Vector3(0.08, 0.08, 0.14);
-Appearance2778.Material := Material2779;
-Shape2777.Appearance := Appearance2778;
-Box2780 := TBoxNode.Create;
-Box2780.Size := Vector3(0.42, 0.14, 0.04);
-Shape2777.Geometry := Box2780;
-Transform2776.FdChildren.Add(Shape2777);
-Transform2781 := TTransformNode.Create;
-Transform2781.Translation := Vector3(0, 0, 0.03);
-Shape2782 := TShapeNode.Create;
-Appearance2783 := TAppearanceNode.Create;
-Material2784 := TMaterialNode.Create;
-Material2784.X3DName := 'm_txt_import';
-Material2784.DiffuseColor := Vector3(1, 1, 1);
-Material2784.EmissiveColor := Vector3(1, 1, 1);
-Appearance2783.Material := Material2784;
-Shape2782.Appearance := Appearance2783;
-Text2785 := TTextNode.Create;
-Text2785.SetText(['IMPORT']);
-FontStyle2786 := TFontStyleNode.Create;
-FontStyle2786.Size := 0.06;
+Shape2672.Appearance := Appearance2673;
+Box2675 := TBoxNode.Create;
+Box2675.Size := Vector3(0.02, 0.2, 0.03);
+Shape2672.Geometry := Box2675;
+Transform2671.FdChildren.Add(Shape2672);
+Transform2666.FdChildren.Add(Transform2671);
+Transform2676 := TTransformNode.Create;
+Transform2676.Translation := Vector3(0.75, 0, 0);
+Shape2677 := TShapeNode.Create;
+Appearance2678 := TAppearanceNode.Create;
+Material2679 := TMaterialNode.Create;
+Appearance2678.Material := Material2679;
+Shape2677.Appearance := Appearance2678;
+Box2680 := TBoxNode.Create;
+Box2680.Size := Vector3(0.02, 0.2, 0.03);
+Shape2677.Geometry := Box2680;
+Transform2676.FdChildren.Add(Shape2677);
+Transform2666.FdChildren.Add(Transform2676);
+Group2681 := TGroupNode.Create;
+PlaneSensor2682 := TPlaneSensorNode.Create;
+PlaneSensor2682.X3DName := 'psX';
+PlaneSensor2682.Description := 'X rotation slider';
+PlaneSensor2682.MinPosition := Vector2(-0.75, 0);
+PlaneSensor2682.MaxPosition := Vector2(0.75, 0);
+Group2681.FdChildren.Add(PlaneSensor2682);
+Transform2683 := TTransformNode.Create;
+Transform2683.X3DName := 'knobX';
+Shape2684 := TShapeNode.Create;
+Appearance2685 := TAppearanceNode.Create;
+Material2686 := TMaterialNode.Create;
+Material2686.X3DName := 'mat_knobX';
+Material2686.DiffuseColor := Vector3(1, 0.2, 0.2);
+Material2686.EmissiveColor := Vector3(0.5, 0.1, 0.1);
+Appearance2685.Material := Material2686;
+Shape2684.Appearance := Appearance2685;
+Box2687 := TBoxNode.Create;
+Box2687.Size := Vector3(0.12, 0.3, 0.08);
+Shape2684.Geometry := Box2687;
+Transform2683.FdChildren.Add(Shape2684);
+Group2681.FdChildren.Add(Transform2683);
 end;
 
 procedure InitHAnimGimbalJointController22Part228;
 begin
-FontStyle2786.Justify := fjMiddle;
-FontStyle2786.JustifyMinor := fjMiddle;
-Text2785.FontStyle := FontStyle2786;
-Shape2782.Geometry := Text2785;
-Transform2781.FdChildren.Add(Shape2782);
-Transform2776.FdChildren.Add(Transform2781);
-Group2774.FdChildren.Add(Transform2776);
-Transform2760.FdChildren.Add(Group2774);
-Transform2787 := TTransformNode.Create;
-Transform2787.Translation := Vector3(0, -0.14, 0);
-Shape2788 := TShapeNode.Create;
-Appearance2789 := TAppearanceNode.Create;
-Material2790 := TMaterialNode.Create;
-Material2790.X3DName := 'm_txt_io';
-Material2790.EmissiveColor := Vector3(0.8, 0.8, 0.8);
-Appearance2789.Material := Material2790;
-Shape2788.Appearance := Appearance2789;
-Text2791 := TTextNode.Create;
-Text2791.X3DName := 'txtIO';
-Text2791.SetText(['humanoid X3D import / export']);
-FontStyle2792 := TFontStyleNode.Create;
-FontStyle2792.Size := 0.045;
-FontStyle2792.Justify := fjMiddle;
-FontStyle2792.JustifyMinor := fjMiddle;
-Text2791.FontStyle := FontStyle2792;
-Shape2788.Geometry := Text2791;
-Transform2787.FdChildren.Add(Shape2788);
-Transform2760.FdChildren.Add(Transform2787);
-Layer2604.FdChildren.Add(Transform2760);
-Transform2793 := TTransformNode.Create;
-Transform2793.X3DName := 'sliderPanel';
-Transform2793.Translation := Vector3(-4.6, 3.2, 0);
-Transform2793.Scale := Vector3(1.6, 1.6, 0.8);
-Transform2794 := TTransformNode.Create;
-Transform2794.Translation := Vector3(0, -2.2, -0.03);
-Shape2795 := TShapeNode.Create;
-Appearance2796 := TAppearanceNode.Create;
-Material2797 := TMaterialNode.Create;
-Material2797.DiffuseColor := Vector3(0.05, 0.06, 0.1);
-Material2797.Transparency := 0.25;
+Transform2666.FdChildren.Add(Group2681);
+Transform2688 := TTransformNode.Create;
+Transform2688.Translation := Vector3(-0.75, -0.26, 0.01);
+Shape2689 := TShapeNode.Create;
+Appearance2690 := TAppearanceNode.Create;
+Material2691 := TMaterialNode.Create;
+Material2691.EmissiveColor := Vector3(0.8, 0.8, 0.8);
+Appearance2690.Material := Material2691;
+Shape2689.Appearance := Appearance2690;
+Text2692 := TTextNode.Create;
+Text2692.X3DName := 'txtMinX';
+Text2692.SetText(['-']);
+FontStyle2693 := TFontStyleNode.Create;
+FontStyle2693.Size := 0.1;
+FontStyle2693.Justify := fjMiddle;
+FontStyle2693.JustifyMinor := fjMiddle;
+Text2692.FontStyle := FontStyle2693;
+Shape2689.Geometry := Text2692;
+Transform2688.FdChildren.Add(Shape2689);
+Transform2666.FdChildren.Add(Transform2688);
+Transform2694 := TTransformNode.Create;
+Transform2694.Translation := Vector3(0.75, -0.26, 0.01);
+Shape2695 := TShapeNode.Create;
+Appearance2696 := TAppearanceNode.Create;
+Material2697 := TMaterialNode.Create;
+Material2697.EmissiveColor := Vector3(0.8, 0.8, 0.8);
+Appearance2696.Material := Material2697;
+Shape2695.Appearance := Appearance2696;
+Text2698 := TTextNode.Create;
+Text2698.X3DName := 'txtMaxX';
+Text2698.SetText(['-']);
+FontStyle2699 := TFontStyleNode.Create;
+FontStyle2699.Size := 0.1;
+FontStyle2699.Justify := fjMiddle;
+FontStyle2699.JustifyMinor := fjMiddle;
+Text2698.FontStyle := FontStyle2699;
+Shape2695.Geometry := Text2698;
+Transform2694.FdChildren.Add(Shape2695);
+Transform2666.FdChildren.Add(Transform2694);
+Transform2659.FdChildren.Add(Transform2666);
 end;
 
 procedure InitHAnimGimbalJointController22Part229;
 begin
-Appearance2796.Material := Material2797;
-Shape2795.Appearance := Appearance2796;
-Box2798 := TBoxNode.Create;
-Box2798.Size := Vector3(3.2, 4.5, 0.01);
-Shape2795.Geometry := Box2798;
-Transform2794.FdChildren.Add(Shape2795);
-Transform2793.FdChildren.Add(Transform2794);
-Transform2799 := TTransformNode.Create;
-Transform2799.Translation := Vector3(0, -0.22, 0.01);
-Shape2800 := TShapeNode.Create;
-Appearance2801 := TAppearanceNode.Create;
-Material2802 := TMaterialNode.Create;
-Material2802.DiffuseColor := Vector3(1, 1, 1);
-Material2802.EmissiveColor := Vector3(1, 1, 1);
-Appearance2801.Material := Material2802;
-Shape2800.Appearance := Appearance2801;
-Text2803 := TTextNode.Create;
-Text2803.SetText(['JOINT ROTATION (degrees)']);
-FontStyle2804 := TFontStyleNode.Create;
-FontStyle2804.Size := 0.16;
-FontStyle2804.Justify := fjMiddle;
-FontStyle2804.JustifyMinor := fjMiddle;
-Text2803.FontStyle := FontStyle2804;
-Shape2800.Geometry := Text2803;
-Transform2799.FdChildren.Add(Shape2800);
-Transform2793.FdChildren.Add(Transform2799);
-Transform2805 := TTransformNode.Create;
-Transform2805.Translation := Vector3(0, -0.8, 0);
-Transform2806 := TTransformNode.Create;
-Transform2806.Translation := Vector3(-1.25, 0, 0.01);
-Shape2807 := TShapeNode.Create;
-Appearance2808 := TAppearanceNode.Create;
-Material2809 := TMaterialNode.Create;
-Material2809.DiffuseColor := Vector3(1, 0.2, 0.2);
-Material2809.EmissiveColor := Vector3(1, 0.2, 0.2);
-Appearance2808.Material := Material2809;
-Shape2807.Appearance := Appearance2808;
-Text2810 := TTextNode.Create;
-Text2810.SetText(['X']);
-FontStyle2811 := TFontStyleNode.Create;
+Transform2700 := TTransformNode.Create;
+Transform2700.Translation := Vector3(1.1, 0, 0);
+Group2701 := TGroupNode.Create;
+TouchSensor2702 := TTouchSensorNode.Create;
+TouchSensor2702.X3DName := 'tsInX';
+TouchSensor2702.Description := 'click, type degrees, press Enter';
+Group2701.FdChildren.Add(TouchSensor2702);
+Shape2703 := TShapeNode.Create;
+Appearance2704 := TAppearanceNode.Create;
+Material2705 := TMaterialNode.Create;
+Material2705.X3DName := 'matInX';
+Material2705.DiffuseColor := Vector3(0.12, 0.12, 0.18);
+Appearance2704.Material := Material2705;
+Shape2703.Appearance := Appearance2704;
+Box2706 := TBoxNode.Create;
+Box2706.Size := Vector3(0.8, 0.34, 0.02);
+Shape2703.Geometry := Box2706;
+Group2701.FdChildren.Add(Shape2703);
+Transform2700.FdChildren.Add(Group2701);
+Transform2707 := TTransformNode.Create;
+Transform2707.Translation := Vector3(0, 0, 0.02);
+Shape2708 := TShapeNode.Create;
+Appearance2709 := TAppearanceNode.Create;
+Material2710 := TMaterialNode.Create;
+Material2710.DiffuseColor := Vector3(1, 1, 0.8);
+Material2710.EmissiveColor := Vector3(1, 1, 0.8);
+Appearance2709.Material := Material2710;
+Shape2708.Appearance := Appearance2709;
+Text2711 := TTextNode.Create;
+Text2711.X3DName := 'txtInX';
+Text2711.SetText(['-']);
+FontStyle2712 := TFontStyleNode.Create;
+FontStyle2712.Size := 0.14;
+FontStyle2712.Justify := fjMiddle;
+FontStyle2712.JustifyMinor := fjMiddle;
+Text2711.FontStyle := FontStyle2712;
+Shape2708.Geometry := Text2711;
+Transform2707.FdChildren.Add(Shape2708);
+Transform2700.FdChildren.Add(Transform2707);
+Transform2659.FdChildren.Add(Transform2700);
 end;
 
 procedure InitHAnimGimbalJointController22Part230;
 begin
-FontStyle2811.Size := 0.26;
-FontStyle2811.Justify := fjMiddle;
-FontStyle2811.JustifyMinor := fjMiddle;
-Text2810.FontStyle := FontStyle2811;
-Shape2807.Geometry := Text2810;
-Transform2806.FdChildren.Add(Shape2807);
-Transform2805.FdChildren.Add(Transform2806);
-Transform2812 := TTransformNode.Create;
-Transform2812.Translation := Vector3(-0.1, 0, 0);
-Shape2813 := TShapeNode.Create;
-Appearance2814 := TAppearanceNode.Create;
-Material2815 := TMaterialNode.Create;
-Material2815.DiffuseColor := Vector3(0.55, 0.55, 0.6);
-Material2815.EmissiveColor := Vector3(0.15, 0.15, 0.2);
-Appearance2814.Material := Material2815;
-Shape2813.Appearance := Appearance2814;
-Box2816 := TBoxNode.Create;
-Box2816.Size := Vector3(1.5, 0.04, 0.03);
-Shape2813.Geometry := Box2816;
-Transform2812.FdChildren.Add(Shape2813);
-Transform2817 := TTransformNode.Create;
-Transform2817.Translation := Vector3(-0.75, 0, 0);
-Shape2818 := TShapeNode.Create;
-Appearance2819 := TAppearanceNode.Create;
-Material2820 := TMaterialNode.Create;
-Appearance2819.Material := Material2820;
-Shape2818.Appearance := Appearance2819;
-Box2821 := TBoxNode.Create;
-Box2821.Size := Vector3(0.02, 0.2, 0.03);
-Shape2818.Geometry := Box2821;
-Transform2817.FdChildren.Add(Shape2818);
-Transform2812.FdChildren.Add(Transform2817);
-Transform2822 := TTransformNode.Create;
-Transform2822.Translation := Vector3(0.75, 0, 0);
-Shape2823 := TShapeNode.Create;
-Appearance2824 := TAppearanceNode.Create;
-Material2825 := TMaterialNode.Create;
-Appearance2824.Material := Material2825;
-Shape2823.Appearance := Appearance2824;
-Box2826 := TBoxNode.Create;
+Transform2647.FdChildren.Add(Transform2659);
+Transform2713 := TTransformNode.Create;
+Transform2713.Translation := Vector3(0, -1.55, 0);
+Transform2714 := TTransformNode.Create;
+Transform2714.Translation := Vector3(-1.25, 0, 0.01);
+Shape2715 := TShapeNode.Create;
+Appearance2716 := TAppearanceNode.Create;
+Material2717 := TMaterialNode.Create;
+Material2717.DiffuseColor := Vector3(0.2, 0.9, 0.2);
+Material2717.EmissiveColor := Vector3(0.2, 0.9, 0.2);
+Appearance2716.Material := Material2717;
+Shape2715.Appearance := Appearance2716;
+Text2718 := TTextNode.Create;
+Text2718.SetText(['Y']);
+FontStyle2719 := TFontStyleNode.Create;
+FontStyle2719.Size := 0.26;
+FontStyle2719.Justify := fjMiddle;
+FontStyle2719.JustifyMinor := fjMiddle;
+Text2718.FontStyle := FontStyle2719;
+Shape2715.Geometry := Text2718;
+Transform2714.FdChildren.Add(Shape2715);
+Transform2713.FdChildren.Add(Transform2714);
+Transform2720 := TTransformNode.Create;
+Transform2720.Translation := Vector3(-0.1, 0, 0);
+Shape2721 := TShapeNode.Create;
+Appearance2722 := TAppearanceNode.Create;
+Material2723 := TMaterialNode.Create;
+Material2723.DiffuseColor := Vector3(0.55, 0.55, 0.6);
+Material2723.EmissiveColor := Vector3(0.15, 0.15, 0.2);
+Appearance2722.Material := Material2723;
+Shape2721.Appearance := Appearance2722;
+Box2724 := TBoxNode.Create;
+Box2724.Size := Vector3(1.5, 0.04, 0.03);
+Shape2721.Geometry := Box2724;
+Transform2720.FdChildren.Add(Shape2721);
+Transform2725 := TTransformNode.Create;
+Transform2725.Translation := Vector3(-0.75, 0, 0);
+Shape2726 := TShapeNode.Create;
+Appearance2727 := TAppearanceNode.Create;
+Material2728 := TMaterialNode.Create;
 end;
 
 procedure InitHAnimGimbalJointController22Part231;
 begin
-Box2826.Size := Vector3(0.02, 0.2, 0.03);
-Shape2823.Geometry := Box2826;
-Transform2822.FdChildren.Add(Shape2823);
-Transform2812.FdChildren.Add(Transform2822);
-Group2827 := TGroupNode.Create;
-PlaneSensor2828 := TPlaneSensorNode.Create;
-PlaneSensor2828.X3DName := 'psX';
-PlaneSensor2828.Description := 'X rotation slider';
-PlaneSensor2828.MinPosition := Vector2(-0.75, 0);
-PlaneSensor2828.MaxPosition := Vector2(0.75, 0);
-Group2827.FdChildren.Add(PlaneSensor2828);
-Transform2829 := TTransformNode.Create;
-Transform2829.X3DName := 'knobX';
-Shape2830 := TShapeNode.Create;
-Appearance2831 := TAppearanceNode.Create;
-Material2832 := TMaterialNode.Create;
-Material2832.X3DName := 'mat_knobX';
-Material2832.DiffuseColor := Vector3(1, 0.2, 0.2);
-Material2832.EmissiveColor := Vector3(0.5, 0.1, 0.1);
-Appearance2831.Material := Material2832;
-Shape2830.Appearance := Appearance2831;
-Box2833 := TBoxNode.Create;
-Box2833.Size := Vector3(0.12, 0.3, 0.08);
-Shape2830.Geometry := Box2833;
-Transform2829.FdChildren.Add(Shape2830);
-Group2827.FdChildren.Add(Transform2829);
-Transform2812.FdChildren.Add(Group2827);
-Transform2834 := TTransformNode.Create;
-Transform2834.Translation := Vector3(-0.75, -0.26, 0.01);
-Shape2835 := TShapeNode.Create;
-Appearance2836 := TAppearanceNode.Create;
-Material2837 := TMaterialNode.Create;
-Material2837.EmissiveColor := Vector3(0.8, 0.8, 0.8);
-Appearance2836.Material := Material2837;
-Shape2835.Appearance := Appearance2836;
-Text2838 := TTextNode.Create;
-Text2838.X3DName := 'txtMinX';
-Text2838.SetText(['-']);
-FontStyle2839 := TFontStyleNode.Create;
-FontStyle2839.Size := 0.1;
+Appearance2727.Material := Material2728;
+Shape2726.Appearance := Appearance2727;
+Box2729 := TBoxNode.Create;
+Box2729.Size := Vector3(0.02, 0.2, 0.03);
+Shape2726.Geometry := Box2729;
+Transform2725.FdChildren.Add(Shape2726);
+Transform2720.FdChildren.Add(Transform2725);
+Transform2730 := TTransformNode.Create;
+Transform2730.Translation := Vector3(0.75, 0, 0);
+Shape2731 := TShapeNode.Create;
+Appearance2732 := TAppearanceNode.Create;
+Material2733 := TMaterialNode.Create;
+Appearance2732.Material := Material2733;
+Shape2731.Appearance := Appearance2732;
+Box2734 := TBoxNode.Create;
+Box2734.Size := Vector3(0.02, 0.2, 0.03);
+Shape2731.Geometry := Box2734;
+Transform2730.FdChildren.Add(Shape2731);
+Transform2720.FdChildren.Add(Transform2730);
+Group2735 := TGroupNode.Create;
+PlaneSensor2736 := TPlaneSensorNode.Create;
+PlaneSensor2736.X3DName := 'psY';
+PlaneSensor2736.Description := 'Y rotation slider';
+PlaneSensor2736.MinPosition := Vector2(-0.75, 0);
+PlaneSensor2736.MaxPosition := Vector2(0.75, 0);
+Group2735.FdChildren.Add(PlaneSensor2736);
+Transform2737 := TTransformNode.Create;
+Transform2737.X3DName := 'knobY';
+Shape2738 := TShapeNode.Create;
+Appearance2739 := TAppearanceNode.Create;
+Material2740 := TMaterialNode.Create;
+Material2740.X3DName := 'mat_knobY';
+Material2740.DiffuseColor := Vector3(0.2, 0.9, 0.2);
+Material2740.EmissiveColor := Vector3(0.1, 0.45, 0.1);
+Appearance2739.Material := Material2740;
+Shape2738.Appearance := Appearance2739;
+Box2741 := TBoxNode.Create;
+Box2741.Size := Vector3(0.12, 0.3, 0.08);
+Shape2738.Geometry := Box2741;
+Transform2737.FdChildren.Add(Shape2738);
 end;
 
 procedure InitHAnimGimbalJointController22Part232;
 begin
-FontStyle2839.Justify := fjMiddle;
-FontStyle2839.JustifyMinor := fjMiddle;
-Text2838.FontStyle := FontStyle2839;
-Shape2835.Geometry := Text2838;
-Transform2834.FdChildren.Add(Shape2835);
-Transform2812.FdChildren.Add(Transform2834);
-Transform2840 := TTransformNode.Create;
-Transform2840.Translation := Vector3(0.75, -0.26, 0.01);
-Shape2841 := TShapeNode.Create;
-Appearance2842 := TAppearanceNode.Create;
-Material2843 := TMaterialNode.Create;
-Material2843.EmissiveColor := Vector3(0.8, 0.8, 0.8);
-Appearance2842.Material := Material2843;
-Shape2841.Appearance := Appearance2842;
-Text2844 := TTextNode.Create;
-Text2844.X3DName := 'txtMaxX';
-Text2844.SetText(['-']);
-FontStyle2845 := TFontStyleNode.Create;
-FontStyle2845.Size := 0.1;
-FontStyle2845.Justify := fjMiddle;
-FontStyle2845.JustifyMinor := fjMiddle;
-Text2844.FontStyle := FontStyle2845;
-Shape2841.Geometry := Text2844;
-Transform2840.FdChildren.Add(Shape2841);
-Transform2812.FdChildren.Add(Transform2840);
-Transform2805.FdChildren.Add(Transform2812);
-Transform2846 := TTransformNode.Create;
-Transform2846.Translation := Vector3(1.1, 0, 0);
-Group2847 := TGroupNode.Create;
-TouchSensor2848 := TTouchSensorNode.Create;
-TouchSensor2848.X3DName := 'tsInX';
-TouchSensor2848.Description := 'click, type degrees, press Enter';
-Group2847.FdChildren.Add(TouchSensor2848);
-Shape2849 := TShapeNode.Create;
-Appearance2850 := TAppearanceNode.Create;
-Material2851 := TMaterialNode.Create;
-Material2851.X3DName := 'matInX';
-Material2851.DiffuseColor := Vector3(0.12, 0.12, 0.18);
-Appearance2850.Material := Material2851;
-Shape2849.Appearance := Appearance2850;
+Group2735.FdChildren.Add(Transform2737);
+Transform2720.FdChildren.Add(Group2735);
+Transform2742 := TTransformNode.Create;
+Transform2742.Translation := Vector3(-0.75, -0.26, 0.01);
+Shape2743 := TShapeNode.Create;
+Appearance2744 := TAppearanceNode.Create;
+Material2745 := TMaterialNode.Create;
+Material2745.EmissiveColor := Vector3(0.8, 0.8, 0.8);
+Appearance2744.Material := Material2745;
+Shape2743.Appearance := Appearance2744;
+Text2746 := TTextNode.Create;
+Text2746.X3DName := 'txtMinY';
+Text2746.SetText(['-']);
+FontStyle2747 := TFontStyleNode.Create;
+FontStyle2747.Size := 0.1;
+FontStyle2747.Justify := fjMiddle;
+FontStyle2747.JustifyMinor := fjMiddle;
+Text2746.FontStyle := FontStyle2747;
+Shape2743.Geometry := Text2746;
+Transform2742.FdChildren.Add(Shape2743);
+Transform2720.FdChildren.Add(Transform2742);
+Transform2748 := TTransformNode.Create;
+Transform2748.Translation := Vector3(0.75, -0.26, 0.01);
+Shape2749 := TShapeNode.Create;
+Appearance2750 := TAppearanceNode.Create;
+Material2751 := TMaterialNode.Create;
+Material2751.EmissiveColor := Vector3(0.8, 0.8, 0.8);
+Appearance2750.Material := Material2751;
+Shape2749.Appearance := Appearance2750;
+Text2752 := TTextNode.Create;
+Text2752.X3DName := 'txtMaxY';
+Text2752.SetText(['-']);
+FontStyle2753 := TFontStyleNode.Create;
+FontStyle2753.Size := 0.1;
+FontStyle2753.Justify := fjMiddle;
+FontStyle2753.JustifyMinor := fjMiddle;
+Text2752.FontStyle := FontStyle2753;
+Shape2749.Geometry := Text2752;
+Transform2748.FdChildren.Add(Shape2749);
+Transform2720.FdChildren.Add(Transform2748);
 end;
 
 procedure InitHAnimGimbalJointController22Part233;
 begin
-Box2852 := TBoxNode.Create;
-Box2852.Size := Vector3(0.8, 0.34, 0.02);
-Shape2849.Geometry := Box2852;
-Group2847.FdChildren.Add(Shape2849);
-Transform2846.FdChildren.Add(Group2847);
-Transform2853 := TTransformNode.Create;
-Transform2853.Translation := Vector3(0, 0, 0.02);
-Shape2854 := TShapeNode.Create;
-Appearance2855 := TAppearanceNode.Create;
-Material2856 := TMaterialNode.Create;
-Material2856.DiffuseColor := Vector3(1, 1, 0.8);
-Material2856.EmissiveColor := Vector3(1, 1, 0.8);
-Appearance2855.Material := Material2856;
-Shape2854.Appearance := Appearance2855;
-Text2857 := TTextNode.Create;
-Text2857.X3DName := 'txtInX';
-Text2857.SetText(['-']);
-FontStyle2858 := TFontStyleNode.Create;
-FontStyle2858.Size := 0.14;
-FontStyle2858.Justify := fjMiddle;
-FontStyle2858.JustifyMinor := fjMiddle;
-Text2857.FontStyle := FontStyle2858;
-Shape2854.Geometry := Text2857;
-Transform2853.FdChildren.Add(Shape2854);
-Transform2846.FdChildren.Add(Transform2853);
-Transform2805.FdChildren.Add(Transform2846);
-Transform2793.FdChildren.Add(Transform2805);
-Transform2859 := TTransformNode.Create;
-Transform2859.Translation := Vector3(0, -1.55, 0);
-Transform2860 := TTransformNode.Create;
-Transform2860.Translation := Vector3(-1.25, 0, 0.01);
-Shape2861 := TShapeNode.Create;
-Appearance2862 := TAppearanceNode.Create;
-Material2863 := TMaterialNode.Create;
-Material2863.DiffuseColor := Vector3(0.2, 0.9, 0.2);
-Material2863.EmissiveColor := Vector3(0.2, 0.9, 0.2);
-Appearance2862.Material := Material2863;
-Shape2861.Appearance := Appearance2862;
-Text2864 := TTextNode.Create;
-Text2864.SetText(['Y']);
+Transform2713.FdChildren.Add(Transform2720);
+Transform2754 := TTransformNode.Create;
+Transform2754.Translation := Vector3(1.1, 0, 0);
+Group2755 := TGroupNode.Create;
+TouchSensor2756 := TTouchSensorNode.Create;
+TouchSensor2756.X3DName := 'tsInY';
+TouchSensor2756.Description := 'click, type degrees, press Enter';
+Group2755.FdChildren.Add(TouchSensor2756);
+Shape2757 := TShapeNode.Create;
+Appearance2758 := TAppearanceNode.Create;
+Material2759 := TMaterialNode.Create;
+Material2759.X3DName := 'matInY';
+Material2759.DiffuseColor := Vector3(0.12, 0.12, 0.18);
+Appearance2758.Material := Material2759;
+Shape2757.Appearance := Appearance2758;
+Box2760 := TBoxNode.Create;
+Box2760.Size := Vector3(0.8, 0.34, 0.02);
+Shape2757.Geometry := Box2760;
+Group2755.FdChildren.Add(Shape2757);
+Transform2754.FdChildren.Add(Group2755);
+Transform2761 := TTransformNode.Create;
+Transform2761.Translation := Vector3(0, 0, 0.02);
+Shape2762 := TShapeNode.Create;
+Appearance2763 := TAppearanceNode.Create;
+Material2764 := TMaterialNode.Create;
+Material2764.DiffuseColor := Vector3(1, 1, 0.8);
+Material2764.EmissiveColor := Vector3(1, 1, 0.8);
+Appearance2763.Material := Material2764;
+Shape2762.Appearance := Appearance2763;
+Text2765 := TTextNode.Create;
+Text2765.X3DName := 'txtInY';
+Text2765.SetText(['-']);
+FontStyle2766 := TFontStyleNode.Create;
+FontStyle2766.Size := 0.14;
+FontStyle2766.Justify := fjMiddle;
+FontStyle2766.JustifyMinor := fjMiddle;
+Text2765.FontStyle := FontStyle2766;
+Shape2762.Geometry := Text2765;
+Transform2761.FdChildren.Add(Shape2762);
+Transform2754.FdChildren.Add(Transform2761);
 end;
 
 procedure InitHAnimGimbalJointController22Part234;
 begin
-FontStyle2865 := TFontStyleNode.Create;
-FontStyle2865.Size := 0.26;
-FontStyle2865.Justify := fjMiddle;
-FontStyle2865.JustifyMinor := fjMiddle;
-Text2864.FontStyle := FontStyle2865;
-Shape2861.Geometry := Text2864;
-Transform2860.FdChildren.Add(Shape2861);
-Transform2859.FdChildren.Add(Transform2860);
-Transform2866 := TTransformNode.Create;
-Transform2866.Translation := Vector3(-0.1, 0, 0);
-Shape2867 := TShapeNode.Create;
-Appearance2868 := TAppearanceNode.Create;
-Material2869 := TMaterialNode.Create;
-Material2869.DiffuseColor := Vector3(0.55, 0.55, 0.6);
-Material2869.EmissiveColor := Vector3(0.15, 0.15, 0.2);
-Appearance2868.Material := Material2869;
-Shape2867.Appearance := Appearance2868;
-Box2870 := TBoxNode.Create;
-Box2870.Size := Vector3(1.5, 0.04, 0.03);
-Shape2867.Geometry := Box2870;
-Transform2866.FdChildren.Add(Shape2867);
-Transform2871 := TTransformNode.Create;
-Transform2871.Translation := Vector3(-0.75, 0, 0);
-Shape2872 := TShapeNode.Create;
-Appearance2873 := TAppearanceNode.Create;
-Material2874 := TMaterialNode.Create;
-Appearance2873.Material := Material2874;
-Shape2872.Appearance := Appearance2873;
-Box2875 := TBoxNode.Create;
-Box2875.Size := Vector3(0.02, 0.2, 0.03);
-Shape2872.Geometry := Box2875;
-Transform2871.FdChildren.Add(Shape2872);
-Transform2866.FdChildren.Add(Transform2871);
-Transform2876 := TTransformNode.Create;
-Transform2876.Translation := Vector3(0.75, 0, 0);
-Shape2877 := TShapeNode.Create;
-Appearance2878 := TAppearanceNode.Create;
-Material2879 := TMaterialNode.Create;
-Appearance2878.Material := Material2879;
-Shape2877.Appearance := Appearance2878;
+Transform2713.FdChildren.Add(Transform2754);
+Transform2647.FdChildren.Add(Transform2713);
+Transform2767 := TTransformNode.Create;
+Transform2767.Translation := Vector3(0, -2.3, 0);
+Transform2768 := TTransformNode.Create;
+Transform2768.Translation := Vector3(-1.25, 0, 0.01);
+Shape2769 := TShapeNode.Create;
+Appearance2770 := TAppearanceNode.Create;
+Material2771 := TMaterialNode.Create;
+Material2771.DiffuseColor := Vector3(0.3, 0.5, 1);
+Material2771.EmissiveColor := Vector3(0.3, 0.5, 1);
+Appearance2770.Material := Material2771;
+Shape2769.Appearance := Appearance2770;
+Text2772 := TTextNode.Create;
+Text2772.SetText(['Z']);
+FontStyle2773 := TFontStyleNode.Create;
+FontStyle2773.Size := 0.26;
+FontStyle2773.Justify := fjMiddle;
+FontStyle2773.JustifyMinor := fjMiddle;
+Text2772.FontStyle := FontStyle2773;
+Shape2769.Geometry := Text2772;
+Transform2768.FdChildren.Add(Shape2769);
+Transform2767.FdChildren.Add(Transform2768);
+Transform2774 := TTransformNode.Create;
+Transform2774.Translation := Vector3(-0.1, 0, 0);
+Shape2775 := TShapeNode.Create;
+Appearance2776 := TAppearanceNode.Create;
+Material2777 := TMaterialNode.Create;
+Material2777.DiffuseColor := Vector3(0.55, 0.55, 0.6);
+Material2777.EmissiveColor := Vector3(0.15, 0.15, 0.2);
+Appearance2776.Material := Material2777;
+Shape2775.Appearance := Appearance2776;
+Box2778 := TBoxNode.Create;
+Box2778.Size := Vector3(1.5, 0.04, 0.03);
+Shape2775.Geometry := Box2778;
+Transform2774.FdChildren.Add(Shape2775);
+Transform2779 := TTransformNode.Create;
+Transform2779.Translation := Vector3(-0.75, 0, 0);
+Shape2780 := TShapeNode.Create;
+Appearance2781 := TAppearanceNode.Create;
 end;
 
 procedure InitHAnimGimbalJointController22Part235;
 begin
-Box2880 := TBoxNode.Create;
-Box2880.Size := Vector3(0.02, 0.2, 0.03);
-Shape2877.Geometry := Box2880;
-Transform2876.FdChildren.Add(Shape2877);
-Transform2866.FdChildren.Add(Transform2876);
-Group2881 := TGroupNode.Create;
-PlaneSensor2882 := TPlaneSensorNode.Create;
-PlaneSensor2882.X3DName := 'psY';
-PlaneSensor2882.Description := 'Y rotation slider';
-PlaneSensor2882.MinPosition := Vector2(-0.75, 0);
-PlaneSensor2882.MaxPosition := Vector2(0.75, 0);
-Group2881.FdChildren.Add(PlaneSensor2882);
-Transform2883 := TTransformNode.Create;
-Transform2883.X3DName := 'knobY';
-Shape2884 := TShapeNode.Create;
-Appearance2885 := TAppearanceNode.Create;
-Material2886 := TMaterialNode.Create;
-Material2886.X3DName := 'mat_knobY';
-Material2886.DiffuseColor := Vector3(0.2, 0.9, 0.2);
-Material2886.EmissiveColor := Vector3(0.1, 0.45, 0.1);
-Appearance2885.Material := Material2886;
-Shape2884.Appearance := Appearance2885;
-Box2887 := TBoxNode.Create;
-Box2887.Size := Vector3(0.12, 0.3, 0.08);
-Shape2884.Geometry := Box2887;
-Transform2883.FdChildren.Add(Shape2884);
-Group2881.FdChildren.Add(Transform2883);
-Transform2866.FdChildren.Add(Group2881);
-Transform2888 := TTransformNode.Create;
-Transform2888.Translation := Vector3(-0.75, -0.26, 0.01);
-Shape2889 := TShapeNode.Create;
-Appearance2890 := TAppearanceNode.Create;
-Material2891 := TMaterialNode.Create;
-Material2891.EmissiveColor := Vector3(0.8, 0.8, 0.8);
-Appearance2890.Material := Material2891;
-Shape2889.Appearance := Appearance2890;
-Text2892 := TTextNode.Create;
-Text2892.X3DName := 'txtMinY';
-Text2892.SetText(['-']);
-FontStyle2893 := TFontStyleNode.Create;
+Material2782 := TMaterialNode.Create;
+Appearance2781.Material := Material2782;
+Shape2780.Appearance := Appearance2781;
+Box2783 := TBoxNode.Create;
+Box2783.Size := Vector3(0.02, 0.2, 0.03);
+Shape2780.Geometry := Box2783;
+Transform2779.FdChildren.Add(Shape2780);
+Transform2774.FdChildren.Add(Transform2779);
+Transform2784 := TTransformNode.Create;
+Transform2784.Translation := Vector3(0.75, 0, 0);
+Shape2785 := TShapeNode.Create;
+Appearance2786 := TAppearanceNode.Create;
+Material2787 := TMaterialNode.Create;
+Appearance2786.Material := Material2787;
+Shape2785.Appearance := Appearance2786;
+Box2788 := TBoxNode.Create;
+Box2788.Size := Vector3(0.02, 0.2, 0.03);
+Shape2785.Geometry := Box2788;
+Transform2784.FdChildren.Add(Shape2785);
+Transform2774.FdChildren.Add(Transform2784);
+Group2789 := TGroupNode.Create;
+PlaneSensor2790 := TPlaneSensorNode.Create;
+PlaneSensor2790.X3DName := 'psZ';
+PlaneSensor2790.Description := 'Z rotation slider';
+PlaneSensor2790.MinPosition := Vector2(-0.75, 0);
+PlaneSensor2790.MaxPosition := Vector2(0.75, 0);
+Group2789.FdChildren.Add(PlaneSensor2790);
+Transform2791 := TTransformNode.Create;
+Transform2791.X3DName := 'knobZ';
+Shape2792 := TShapeNode.Create;
+Appearance2793 := TAppearanceNode.Create;
+Material2794 := TMaterialNode.Create;
+Material2794.X3DName := 'mat_knobZ';
+Material2794.DiffuseColor := Vector3(0.3, 0.5, 1);
+Material2794.EmissiveColor := Vector3(0.15, 0.25, 0.5);
+Appearance2793.Material := Material2794;
+Shape2792.Appearance := Appearance2793;
+Box2795 := TBoxNode.Create;
+Box2795.Size := Vector3(0.12, 0.3, 0.08);
+Shape2792.Geometry := Box2795;
 end;
 
 procedure InitHAnimGimbalJointController22Part236;
 begin
-FontStyle2893.Size := 0.1;
-FontStyle2893.Justify := fjMiddle;
-FontStyle2893.JustifyMinor := fjMiddle;
-Text2892.FontStyle := FontStyle2893;
-Shape2889.Geometry := Text2892;
-Transform2888.FdChildren.Add(Shape2889);
-Transform2866.FdChildren.Add(Transform2888);
-Transform2894 := TTransformNode.Create;
-Transform2894.Translation := Vector3(0.75, -0.26, 0.01);
-Shape2895 := TShapeNode.Create;
-Appearance2896 := TAppearanceNode.Create;
-Material2897 := TMaterialNode.Create;
-Material2897.EmissiveColor := Vector3(0.8, 0.8, 0.8);
-Appearance2896.Material := Material2897;
-Shape2895.Appearance := Appearance2896;
-Text2898 := TTextNode.Create;
-Text2898.X3DName := 'txtMaxY';
-Text2898.SetText(['-']);
-FontStyle2899 := TFontStyleNode.Create;
-FontStyle2899.Size := 0.1;
-FontStyle2899.Justify := fjMiddle;
-FontStyle2899.JustifyMinor := fjMiddle;
-Text2898.FontStyle := FontStyle2899;
-Shape2895.Geometry := Text2898;
-Transform2894.FdChildren.Add(Shape2895);
-Transform2866.FdChildren.Add(Transform2894);
-Transform2859.FdChildren.Add(Transform2866);
-Transform2900 := TTransformNode.Create;
-Transform2900.Translation := Vector3(1.1, 0, 0);
-Group2901 := TGroupNode.Create;
-TouchSensor2902 := TTouchSensorNode.Create;
-TouchSensor2902.X3DName := 'tsInY';
-TouchSensor2902.Description := 'click, type degrees, press Enter';
-Group2901.FdChildren.Add(TouchSensor2902);
-Shape2903 := TShapeNode.Create;
-Appearance2904 := TAppearanceNode.Create;
-Material2905 := TMaterialNode.Create;
-Material2905.X3DName := 'matInY';
-Material2905.DiffuseColor := Vector3(0.12, 0.12, 0.18);
-Appearance2904.Material := Material2905;
+Transform2791.FdChildren.Add(Shape2792);
+Group2789.FdChildren.Add(Transform2791);
+Transform2774.FdChildren.Add(Group2789);
+Transform2796 := TTransformNode.Create;
+Transform2796.Translation := Vector3(-0.75, -0.26, 0.01);
+Shape2797 := TShapeNode.Create;
+Appearance2798 := TAppearanceNode.Create;
+Material2799 := TMaterialNode.Create;
+Material2799.EmissiveColor := Vector3(0.8, 0.8, 0.8);
+Appearance2798.Material := Material2799;
+Shape2797.Appearance := Appearance2798;
+Text2800 := TTextNode.Create;
+Text2800.X3DName := 'txtMinZ';
+Text2800.SetText(['-']);
+FontStyle2801 := TFontStyleNode.Create;
+FontStyle2801.Size := 0.1;
+FontStyle2801.Justify := fjMiddle;
+FontStyle2801.JustifyMinor := fjMiddle;
+Text2800.FontStyle := FontStyle2801;
+Shape2797.Geometry := Text2800;
+Transform2796.FdChildren.Add(Shape2797);
+Transform2774.FdChildren.Add(Transform2796);
+Transform2802 := TTransformNode.Create;
+Transform2802.Translation := Vector3(0.75, -0.26, 0.01);
+Shape2803 := TShapeNode.Create;
+Appearance2804 := TAppearanceNode.Create;
+Material2805 := TMaterialNode.Create;
+Material2805.EmissiveColor := Vector3(0.8, 0.8, 0.8);
+Appearance2804.Material := Material2805;
+Shape2803.Appearance := Appearance2804;
+Text2806 := TTextNode.Create;
+Text2806.X3DName := 'txtMaxZ';
+Text2806.SetText(['-']);
+FontStyle2807 := TFontStyleNode.Create;
+FontStyle2807.Size := 0.1;
+FontStyle2807.Justify := fjMiddle;
+FontStyle2807.JustifyMinor := fjMiddle;
+Text2806.FontStyle := FontStyle2807;
+Shape2803.Geometry := Text2806;
+Transform2802.FdChildren.Add(Shape2803);
 end;
 
 procedure InitHAnimGimbalJointController22Part237;
 begin
-Shape2903.Appearance := Appearance2904;
-Box2906 := TBoxNode.Create;
-Box2906.Size := Vector3(0.8, 0.34, 0.02);
-Shape2903.Geometry := Box2906;
-Group2901.FdChildren.Add(Shape2903);
-Transform2900.FdChildren.Add(Group2901);
-Transform2907 := TTransformNode.Create;
-Transform2907.Translation := Vector3(0, 0, 0.02);
-Shape2908 := TShapeNode.Create;
-Appearance2909 := TAppearanceNode.Create;
-Material2910 := TMaterialNode.Create;
-Material2910.DiffuseColor := Vector3(1, 1, 0.8);
-Material2910.EmissiveColor := Vector3(1, 1, 0.8);
-Appearance2909.Material := Material2910;
-Shape2908.Appearance := Appearance2909;
-Text2911 := TTextNode.Create;
-Text2911.X3DName := 'txtInY';
-Text2911.SetText(['-']);
-FontStyle2912 := TFontStyleNode.Create;
-FontStyle2912.Size := 0.14;
-FontStyle2912.Justify := fjMiddle;
-FontStyle2912.JustifyMinor := fjMiddle;
-Text2911.FontStyle := FontStyle2912;
-Shape2908.Geometry := Text2911;
-Transform2907.FdChildren.Add(Shape2908);
-Transform2900.FdChildren.Add(Transform2907);
-Transform2859.FdChildren.Add(Transform2900);
-Transform2793.FdChildren.Add(Transform2859);
-Transform2913 := TTransformNode.Create;
-Transform2913.Translation := Vector3(0, -2.3, 0);
-Transform2914 := TTransformNode.Create;
-Transform2914.Translation := Vector3(-1.25, 0, 0.01);
-Shape2915 := TShapeNode.Create;
-Appearance2916 := TAppearanceNode.Create;
-Material2917 := TMaterialNode.Create;
-Material2917.DiffuseColor := Vector3(0.3, 0.5, 1);
-Material2917.EmissiveColor := Vector3(0.3, 0.5, 1);
-Appearance2916.Material := Material2917;
-Shape2915.Appearance := Appearance2916;
-Text2918 := TTextNode.Create;
+Transform2774.FdChildren.Add(Transform2802);
+Transform2767.FdChildren.Add(Transform2774);
+Transform2808 := TTransformNode.Create;
+Transform2808.Translation := Vector3(1.1, 0, 0);
+Group2809 := TGroupNode.Create;
+TouchSensor2810 := TTouchSensorNode.Create;
+TouchSensor2810.X3DName := 'tsInZ';
+TouchSensor2810.Description := 'click, type degrees, press Enter';
+Group2809.FdChildren.Add(TouchSensor2810);
+Shape2811 := TShapeNode.Create;
+Appearance2812 := TAppearanceNode.Create;
+Material2813 := TMaterialNode.Create;
+Material2813.X3DName := 'matInZ';
+Material2813.DiffuseColor := Vector3(0.12, 0.12, 0.18);
+Appearance2812.Material := Material2813;
+Shape2811.Appearance := Appearance2812;
+Box2814 := TBoxNode.Create;
+Box2814.Size := Vector3(0.8, 0.34, 0.02);
+Shape2811.Geometry := Box2814;
+Group2809.FdChildren.Add(Shape2811);
+Transform2808.FdChildren.Add(Group2809);
+Transform2815 := TTransformNode.Create;
+Transform2815.Translation := Vector3(0, 0, 0.02);
+Shape2816 := TShapeNode.Create;
+Appearance2817 := TAppearanceNode.Create;
+Material2818 := TMaterialNode.Create;
+Material2818.DiffuseColor := Vector3(1, 1, 0.8);
+Material2818.EmissiveColor := Vector3(1, 1, 0.8);
+Appearance2817.Material := Material2818;
+Shape2816.Appearance := Appearance2817;
+Text2819 := TTextNode.Create;
+Text2819.X3DName := 'txtInZ';
+Text2819.SetText(['-']);
+FontStyle2820 := TFontStyleNode.Create;
+FontStyle2820.Size := 0.14;
+FontStyle2820.Justify := fjMiddle;
+FontStyle2820.JustifyMinor := fjMiddle;
+Text2819.FontStyle := FontStyle2820;
+Shape2816.Geometry := Text2819;
+Transform2815.FdChildren.Add(Shape2816);
 end;
 
 procedure InitHAnimGimbalJointController22Part238;
 begin
-Text2918.SetText(['Z']);
-FontStyle2919 := TFontStyleNode.Create;
-FontStyle2919.Size := 0.26;
-FontStyle2919.Justify := fjMiddle;
-FontStyle2919.JustifyMinor := fjMiddle;
-Text2918.FontStyle := FontStyle2919;
-Shape2915.Geometry := Text2918;
-Transform2914.FdChildren.Add(Shape2915);
-Transform2913.FdChildren.Add(Transform2914);
-Transform2920 := TTransformNode.Create;
-Transform2920.Translation := Vector3(-0.1, 0, 0);
-Shape2921 := TShapeNode.Create;
-Appearance2922 := TAppearanceNode.Create;
-Material2923 := TMaterialNode.Create;
-Material2923.DiffuseColor := Vector3(0.55, 0.55, 0.6);
-Material2923.EmissiveColor := Vector3(0.15, 0.15, 0.2);
-Appearance2922.Material := Material2923;
-Shape2921.Appearance := Appearance2922;
-Box2924 := TBoxNode.Create;
-Box2924.Size := Vector3(1.5, 0.04, 0.03);
-Shape2921.Geometry := Box2924;
-Transform2920.FdChildren.Add(Shape2921);
-Transform2925 := TTransformNode.Create;
-Transform2925.Translation := Vector3(-0.75, 0, 0);
-Shape2926 := TShapeNode.Create;
-Appearance2927 := TAppearanceNode.Create;
-Material2928 := TMaterialNode.Create;
-Appearance2927.Material := Material2928;
-Shape2926.Appearance := Appearance2927;
-Box2929 := TBoxNode.Create;
-Box2929.Size := Vector3(0.02, 0.2, 0.03);
-Shape2926.Geometry := Box2929;
-Transform2925.FdChildren.Add(Shape2926);
-Transform2920.FdChildren.Add(Transform2925);
-Transform2930 := TTransformNode.Create;
-Transform2930.Translation := Vector3(0.75, 0, 0);
-Shape2931 := TShapeNode.Create;
-Appearance2932 := TAppearanceNode.Create;
-Material2933 := TMaterialNode.Create;
-Appearance2932.Material := Material2933;
+Transform2808.FdChildren.Add(Transform2815);
+Transform2767.FdChildren.Add(Transform2808);
+Transform2647.FdChildren.Add(Transform2767);
+Transform2821 := TTransformNode.Create;
+Transform2821.Translation := Vector3(0, -2.9, 0.01);
+Shape2822 := TShapeNode.Create;
+Appearance2823 := TAppearanceNode.Create;
+Material2824 := TMaterialNode.Create;
+Material2824.DiffuseColor := Vector3(0.7, 0.7, 0.7);
+Material2824.EmissiveColor := Vector3(0.7, 0.7, 0.7);
+Appearance2823.Material := Material2824;
+Shape2822.Appearance := Appearance2823;
+Text2825 := TTextNode.Create;
+Text2825.SetText(['INPUT: click a box, type degrees, Enter', '(45r = radians, or type: x y z)']);
+FontStyle2826 := TFontStyleNode.Create;
+FontStyle2826.Size := 0.08;
+FontStyle2826.Spacing := 1.4;
+FontStyle2826.Justify := fjMiddle;
+FontStyle2826.JustifyMinor := fjMiddle;
+Text2825.FontStyle := FontStyle2826;
+Shape2822.Geometry := Text2825;
+Transform2821.FdChildren.Add(Shape2822);
+Transform2647.FdChildren.Add(Transform2821);
+Transform2827 := TTransformNode.Create;
+Transform2827.Translation := Vector3(0, -3.82, -0.01);
+Shape2828 := TShapeNode.Create;
+Appearance2829 := TAppearanceNode.Create;
+Material2830 := TMaterialNode.Create;
+Material2830.DiffuseColor := Vector3(0.02, 0.03, 0.06);
+Appearance2829.Material := Material2830;
+Shape2828.Appearance := Appearance2829;
+Box2831 := TBoxNode.Create;
+Box2831.Size := Vector3(3, 1.1, 0.01);
+Shape2828.Geometry := Box2831;
+Transform2827.FdChildren.Add(Shape2828);
+Transform2647.FdChildren.Add(Transform2827);
+Transform2832 := TTransformNode.Create;
+Transform2832.Translation := Vector3(-1.43, -3.4, 0.01);
+Shape2833 := TShapeNode.Create;
+Appearance2834 := TAppearanceNode.Create;
 end;
 
 procedure InitHAnimGimbalJointController22Part239;
 begin
-Shape2931.Appearance := Appearance2932;
-Box2934 := TBoxNode.Create;
-Box2934.Size := Vector3(0.02, 0.2, 0.03);
-Shape2931.Geometry := Box2934;
-Transform2930.FdChildren.Add(Shape2931);
-Transform2920.FdChildren.Add(Transform2930);
-Group2935 := TGroupNode.Create;
-PlaneSensor2936 := TPlaneSensorNode.Create;
-PlaneSensor2936.X3DName := 'psZ';
-PlaneSensor2936.Description := 'Z rotation slider';
-PlaneSensor2936.MinPosition := Vector2(-0.75, 0);
-PlaneSensor2936.MaxPosition := Vector2(0.75, 0);
-Group2935.FdChildren.Add(PlaneSensor2936);
-Transform2937 := TTransformNode.Create;
-Transform2937.X3DName := 'knobZ';
-Shape2938 := TShapeNode.Create;
-Appearance2939 := TAppearanceNode.Create;
-Material2940 := TMaterialNode.Create;
-Material2940.X3DName := 'mat_knobZ';
-Material2940.DiffuseColor := Vector3(0.3, 0.5, 1);
-Material2940.EmissiveColor := Vector3(0.15, 0.25, 0.5);
-Appearance2939.Material := Material2940;
-Shape2938.Appearance := Appearance2939;
-Box2941 := TBoxNode.Create;
-Box2941.Size := Vector3(0.12, 0.3, 0.08);
-Shape2938.Geometry := Box2941;
-Transform2937.FdChildren.Add(Shape2938);
-Group2935.FdChildren.Add(Transform2937);
-Transform2920.FdChildren.Add(Group2935);
-Transform2942 := TTransformNode.Create;
-Transform2942.Translation := Vector3(-0.75, -0.26, 0.01);
-Shape2943 := TShapeNode.Create;
-Appearance2944 := TAppearanceNode.Create;
-Material2945 := TMaterialNode.Create;
-Material2945.EmissiveColor := Vector3(0.8, 0.8, 0.8);
-Appearance2944.Material := Material2945;
-Shape2943.Appearance := Appearance2944;
-Text2946 := TTextNode.Create;
-Text2946.X3DName := 'txtMinZ';
-Text2946.SetText(['-']);
+Material2835 := TMaterialNode.Create;
+Material2835.DiffuseColor := Vector3(0.6, 1, 0.6);
+Material2835.EmissiveColor := Vector3(0.6, 1, 0.6);
+Appearance2834.Material := Material2835;
+Shape2833.Appearance := Appearance2834;
+Text2836 := TTextNode.Create;
+Text2836.X3DName := 'txtOut';
+Text2836.SetText(['OUTPUT']);
+FontStyle2837 := TFontStyleNode.Create;
+FontStyle2837.Size := 0.104;
+FontStyle2837.Spacing := 1.3;
+FontStyle2837.Justify := fjBegin;
+FontStyle2837.JustifyMinor := fjFirst;
+Text2836.FontStyle := FontStyle2837;
+Shape2833.Geometry := Text2836;
+Transform2832.FdChildren.Add(Shape2833);
+Transform2647.FdChildren.Add(Transform2832);
+Layer2458.FdChildren.Add(Transform2647);
+Transform2838 := TTransformNode.Create;
+Transform2838.X3DName := 'translatePanel';
+Transform2838.Translation := Vector3(0.2, 3.9, 0);
+Transform2839 := TTransformNode.Create;
+Transform2839.Translation := Vector3(0, -1.5, -0.03);
+Shape2840 := TShapeNode.Create;
+Appearance2841 := TAppearanceNode.Create;
+Material2842 := TMaterialNode.Create;
+Material2842.DiffuseColor := Vector3(0.05, 0.06, 0.1);
+Material2842.Transparency := 0.25;
+Appearance2841.Material := Material2842;
+Shape2840.Appearance := Appearance2841;
+Box2843 := TBoxNode.Create;
+Box2843.Size := Vector3(3.2, 3.2, 0.01);
+Shape2840.Geometry := Box2843;
+Transform2839.FdChildren.Add(Shape2840);
+Transform2838.FdChildren.Add(Transform2839);
+Transform2844 := TTransformNode.Create;
+Transform2844.Translation := Vector3(0, -0.25, 0.01);
+Shape2845 := TShapeNode.Create;
+Appearance2846 := TAppearanceNode.Create;
+Material2847 := TMaterialNode.Create;
 end;
 
 procedure InitHAnimGimbalJointController22Part240;
 begin
-FontStyle2947 := TFontStyleNode.Create;
-FontStyle2947.Size := 0.1;
-FontStyle2947.Justify := fjMiddle;
-FontStyle2947.JustifyMinor := fjMiddle;
-Text2946.FontStyle := FontStyle2947;
-Shape2943.Geometry := Text2946;
-Transform2942.FdChildren.Add(Shape2943);
-Transform2920.FdChildren.Add(Transform2942);
-Transform2948 := TTransformNode.Create;
-Transform2948.Translation := Vector3(0.75, -0.26, 0.01);
-Shape2949 := TShapeNode.Create;
-Appearance2950 := TAppearanceNode.Create;
-Material2951 := TMaterialNode.Create;
-Material2951.EmissiveColor := Vector3(0.8, 0.8, 0.8);
-Appearance2950.Material := Material2951;
-Shape2949.Appearance := Appearance2950;
-Text2952 := TTextNode.Create;
-Text2952.X3DName := 'txtMaxZ';
-Text2952.SetText(['-']);
-FontStyle2953 := TFontStyleNode.Create;
-FontStyle2953.Size := 0.1;
-FontStyle2953.Justify := fjMiddle;
-FontStyle2953.JustifyMinor := fjMiddle;
-Text2952.FontStyle := FontStyle2953;
-Shape2949.Geometry := Text2952;
-Transform2948.FdChildren.Add(Shape2949);
-Transform2920.FdChildren.Add(Transform2948);
-Transform2913.FdChildren.Add(Transform2920);
-Transform2954 := TTransformNode.Create;
-Transform2954.Translation := Vector3(1.1, 0, 0);
-Group2955 := TGroupNode.Create;
-TouchSensor2956 := TTouchSensorNode.Create;
-TouchSensor2956.X3DName := 'tsInZ';
-TouchSensor2956.Description := 'click, type degrees, press Enter';
-Group2955.FdChildren.Add(TouchSensor2956);
-Shape2957 := TShapeNode.Create;
-Appearance2958 := TAppearanceNode.Create;
-Material2959 := TMaterialNode.Create;
-Material2959.X3DName := 'matInZ';
-Material2959.DiffuseColor := Vector3(0.12, 0.12, 0.18);
+Material2847.DiffuseColor := Vector3(1, 1, 1);
+Material2847.EmissiveColor := Vector3(1, 1, 1);
+Appearance2846.Material := Material2847;
+Shape2845.Appearance := Appearance2846;
+Text2848 := TTextNode.Create;
+Text2848.SetText(['ROOT TRANSLATION (meters)']);
+FontStyle2849 := TFontStyleNode.Create;
+FontStyle2849.Size := 0.17;
+FontStyle2849.Justify := fjMiddle;
+FontStyle2849.JustifyMinor := fjMiddle;
+Text2848.FontStyle := FontStyle2849;
+Shape2845.Geometry := Text2848;
+Transform2844.FdChildren.Add(Shape2845);
+Transform2838.FdChildren.Add(Transform2844);
+Transform2850 := TTransformNode.Create;
+Transform2850.Translation := Vector3(0, -0.75, 0);
+Transform2851 := TTransformNode.Create;
+Transform2851.Translation := Vector3(-1.25, 0, 0.01);
+Shape2852 := TShapeNode.Create;
+Appearance2853 := TAppearanceNode.Create;
+Material2854 := TMaterialNode.Create;
+Material2854.DiffuseColor := Vector3(1, 0.2, 0.2);
+Material2854.EmissiveColor := Vector3(1, 0.2, 0.2);
+Appearance2853.Material := Material2854;
+Shape2852.Appearance := Appearance2853;
+Text2855 := TTextNode.Create;
+Text2855.SetText(['X']);
+FontStyle2856 := TFontStyleNode.Create;
+FontStyle2856.Size := 0.26;
+FontStyle2856.Justify := fjMiddle;
+FontStyle2856.JustifyMinor := fjMiddle;
+Text2855.FontStyle := FontStyle2856;
+Shape2852.Geometry := Text2855;
+Transform2851.FdChildren.Add(Shape2852);
+Transform2850.FdChildren.Add(Transform2851);
+Transform2857 := TTransformNode.Create;
+Transform2857.Translation := Vector3(-0.1, 0, 0);
+Shape2858 := TShapeNode.Create;
+Appearance2859 := TAppearanceNode.Create;
+Material2860 := TMaterialNode.Create;
 end;
 
 procedure InitHAnimGimbalJointController22Part241;
 begin
-Appearance2958.Material := Material2959;
-Shape2957.Appearance := Appearance2958;
-Box2960 := TBoxNode.Create;
-Box2960.Size := Vector3(0.8, 0.34, 0.02);
-Shape2957.Geometry := Box2960;
-Group2955.FdChildren.Add(Shape2957);
-Transform2954.FdChildren.Add(Group2955);
-Transform2961 := TTransformNode.Create;
-Transform2961.Translation := Vector3(0, 0, 0.02);
-Shape2962 := TShapeNode.Create;
-Appearance2963 := TAppearanceNode.Create;
-Material2964 := TMaterialNode.Create;
-Material2964.DiffuseColor := Vector3(1, 1, 0.8);
-Material2964.EmissiveColor := Vector3(1, 1, 0.8);
-Appearance2963.Material := Material2964;
-Shape2962.Appearance := Appearance2963;
-Text2965 := TTextNode.Create;
-Text2965.X3DName := 'txtInZ';
-Text2965.SetText(['-']);
-FontStyle2966 := TFontStyleNode.Create;
-FontStyle2966.Size := 0.14;
-FontStyle2966.Justify := fjMiddle;
-FontStyle2966.JustifyMinor := fjMiddle;
-Text2965.FontStyle := FontStyle2966;
-Shape2962.Geometry := Text2965;
-Transform2961.FdChildren.Add(Shape2962);
-Transform2954.FdChildren.Add(Transform2961);
-Transform2913.FdChildren.Add(Transform2954);
-Transform2793.FdChildren.Add(Transform2913);
-Transform2967 := TTransformNode.Create;
-Transform2967.Translation := Vector3(0, -2.9, 0.01);
-Shape2968 := TShapeNode.Create;
-Appearance2969 := TAppearanceNode.Create;
-Material2970 := TMaterialNode.Create;
-Material2970.DiffuseColor := Vector3(0.7, 0.7, 0.7);
-Material2970.EmissiveColor := Vector3(0.7, 0.7, 0.7);
-Appearance2969.Material := Material2970;
-Shape2968.Appearance := Appearance2969;
-Text2971 := TTextNode.Create;
-Text2971.SetText(['INPUT: click a box, type degrees, Enter', '(45r = radians, or type: x y z)']);
+Material2860.DiffuseColor := Vector3(0.55, 0.55, 0.6);
+Material2860.EmissiveColor := Vector3(0.15, 0.15, 0.2);
+Appearance2859.Material := Material2860;
+Shape2858.Appearance := Appearance2859;
+Box2861 := TBoxNode.Create;
+Box2861.Size := Vector3(1.5, 0.04, 0.03);
+Shape2858.Geometry := Box2861;
+Transform2857.FdChildren.Add(Shape2858);
+Transform2862 := TTransformNode.Create;
+Transform2862.Translation := Vector3(-0.75, 0, 0);
+Shape2863 := TShapeNode.Create;
+Appearance2864 := TAppearanceNode.Create;
+Material2865 := TMaterialNode.Create;
+Appearance2864.Material := Material2865;
+Shape2863.Appearance := Appearance2864;
+Box2866 := TBoxNode.Create;
+Box2866.Size := Vector3(0.02, 0.2, 0.03);
+Shape2863.Geometry := Box2866;
+Transform2862.FdChildren.Add(Shape2863);
+Transform2857.FdChildren.Add(Transform2862);
+Transform2867 := TTransformNode.Create;
+Shape2868 := TShapeNode.Create;
+Appearance2869 := TAppearanceNode.Create;
+Material2870 := TMaterialNode.Create;
+Material2870.DiffuseColor := Vector3(0.6, 0.6, 0.6);
+Appearance2869.Material := Material2870;
+Shape2868.Appearance := Appearance2869;
+Box2871 := TBoxNode.Create;
+Box2871.Size := Vector3(0.015, 0.14, 0.03);
+Shape2868.Geometry := Box2871;
+Transform2867.FdChildren.Add(Shape2868);
+Transform2857.FdChildren.Add(Transform2867);
+Transform2872 := TTransformNode.Create;
+Transform2872.Translation := Vector3(0.75, 0, 0);
+Shape2873 := TShapeNode.Create;
+Appearance2874 := TAppearanceNode.Create;
+Material2875 := TMaterialNode.Create;
+Appearance2874.Material := Material2875;
+Shape2873.Appearance := Appearance2874;
+Box2876 := TBoxNode.Create;
 end;
 
 procedure InitHAnimGimbalJointController22Part242;
 begin
-FontStyle2972 := TFontStyleNode.Create;
-FontStyle2972.Size := 0.08;
-FontStyle2972.Spacing := 1.4;
-FontStyle2972.Justify := fjMiddle;
-FontStyle2972.JustifyMinor := fjMiddle;
-Text2971.FontStyle := FontStyle2972;
-Shape2968.Geometry := Text2971;
-Transform2967.FdChildren.Add(Shape2968);
-Transform2793.FdChildren.Add(Transform2967);
-Transform2973 := TTransformNode.Create;
-Transform2973.Translation := Vector3(0, -3.82, -0.01);
-Shape2974 := TShapeNode.Create;
-Appearance2975 := TAppearanceNode.Create;
-Material2976 := TMaterialNode.Create;
-Material2976.DiffuseColor := Vector3(0.02, 0.03, 0.06);
-Appearance2975.Material := Material2976;
-Shape2974.Appearance := Appearance2975;
-Box2977 := TBoxNode.Create;
-Box2977.Size := Vector3(3, 1.1, 0.01);
-Shape2974.Geometry := Box2977;
-Transform2973.FdChildren.Add(Shape2974);
-Transform2793.FdChildren.Add(Transform2973);
-Transform2978 := TTransformNode.Create;
-Transform2978.Translation := Vector3(-1.43, -3.4, 0.01);
-Shape2979 := TShapeNode.Create;
-Appearance2980 := TAppearanceNode.Create;
-Material2981 := TMaterialNode.Create;
-Material2981.DiffuseColor := Vector3(0.6, 1, 0.6);
-Material2981.EmissiveColor := Vector3(0.6, 1, 0.6);
-Appearance2980.Material := Material2981;
-Shape2979.Appearance := Appearance2980;
-Text2982 := TTextNode.Create;
-Text2982.X3DName := 'txtOut';
-Text2982.SetText(['OUTPUT']);
-FontStyle2983 := TFontStyleNode.Create;
-FontStyle2983.Size := 0.104;
-FontStyle2983.Spacing := 1.3;
-FontStyle2983.Justify := fjBegin;
-FontStyle2983.JustifyMinor := fjFirst;
-Text2982.FontStyle := FontStyle2983;
+Box2876.Size := Vector3(0.02, 0.2, 0.03);
+Shape2873.Geometry := Box2876;
+Transform2872.FdChildren.Add(Shape2873);
+Transform2857.FdChildren.Add(Transform2872);
+Group2877 := TGroupNode.Create;
+PlaneSensor2878 := TPlaneSensorNode.Create;
+PlaneSensor2878.X3DName := 'psTX';
+PlaneSensor2878.Description := 'X translation slider';
+PlaneSensor2878.MinPosition := Vector2(-0.75, 0);
+PlaneSensor2878.MaxPosition := Vector2(0.75, 0);
+Group2877.FdChildren.Add(PlaneSensor2878);
+Transform2879 := TTransformNode.Create;
+Transform2879.X3DName := 'knobTX';
+Shape2880 := TShapeNode.Create;
+Appearance2881 := TAppearanceNode.Create;
+Material2882 := TMaterialNode.Create;
+Material2882.X3DName := 'mat_knobTX';
+Material2882.DiffuseColor := Vector3(1, 0.2, 0.2);
+Material2882.EmissiveColor := Vector3(0.5, 0.1, 0.1);
+Appearance2881.Material := Material2882;
+Shape2880.Appearance := Appearance2881;
+Box2883 := TBoxNode.Create;
+Box2883.Size := Vector3(0.12, 0.3, 0.08);
+Shape2880.Geometry := Box2883;
+Transform2879.FdChildren.Add(Shape2880);
+Group2877.FdChildren.Add(Transform2879);
+Transform2857.FdChildren.Add(Group2877);
+Transform2884 := TTransformNode.Create;
+Transform2884.Translation := Vector3(-0.75, -0.22, 0.01);
+Shape2885 := TShapeNode.Create;
+Appearance2886 := TAppearanceNode.Create;
+Material2887 := TMaterialNode.Create;
+Material2887.EmissiveColor := Vector3(0.8, 0.8, 0.8);
+Appearance2886.Material := Material2887;
+Shape2885.Appearance := Appearance2886;
+Text2888 := TTextNode.Create;
+Text2888.SetText(['-6']);
+FontStyle2889 := TFontStyleNode.Create;
+FontStyle2889.Size := 0.1;
+FontStyle2889.Justify := fjMiddle;
 end;
 
 procedure InitHAnimGimbalJointController22Part243;
 begin
-Shape2979.Geometry := Text2982;
-Transform2978.FdChildren.Add(Shape2979);
-Transform2793.FdChildren.Add(Transform2978);
-Layer2604.FdChildren.Add(Transform2793);
-Transform2984 := TTransformNode.Create;
-Transform2984.X3DName := 'translatePanel';
-Transform2984.Translation := Vector3(0.2, 3.9, 0);
-Transform2985 := TTransformNode.Create;
-Transform2985.Translation := Vector3(0, -1.5, -0.03);
-Shape2986 := TShapeNode.Create;
-Appearance2987 := TAppearanceNode.Create;
-Material2988 := TMaterialNode.Create;
-Material2988.DiffuseColor := Vector3(0.05, 0.06, 0.1);
-Material2988.Transparency := 0.25;
-Appearance2987.Material := Material2988;
-Shape2986.Appearance := Appearance2987;
-Box2989 := TBoxNode.Create;
-Box2989.Size := Vector3(3.2, 3.2, 0.01);
-Shape2986.Geometry := Box2989;
-Transform2985.FdChildren.Add(Shape2986);
-Transform2984.FdChildren.Add(Transform2985);
-Transform2990 := TTransformNode.Create;
-Transform2990.Translation := Vector3(0, -0.25, 0.01);
-Shape2991 := TShapeNode.Create;
-Appearance2992 := TAppearanceNode.Create;
-Material2993 := TMaterialNode.Create;
-Material2993.DiffuseColor := Vector3(1, 1, 1);
-Material2993.EmissiveColor := Vector3(1, 1, 1);
-Appearance2992.Material := Material2993;
-Shape2991.Appearance := Appearance2992;
-Text2994 := TTextNode.Create;
-Text2994.SetText(['ROOT TRANSLATION (meters)']);
-FontStyle2995 := TFontStyleNode.Create;
-FontStyle2995.Size := 0.17;
-FontStyle2995.Justify := fjMiddle;
-FontStyle2995.JustifyMinor := fjMiddle;
-Text2994.FontStyle := FontStyle2995;
-Shape2991.Geometry := Text2994;
-Transform2990.FdChildren.Add(Shape2991);
-Transform2984.FdChildren.Add(Transform2990);
+FontStyle2889.JustifyMinor := fjMiddle;
+Text2888.FontStyle := FontStyle2889;
+Shape2885.Geometry := Text2888;
+Transform2884.FdChildren.Add(Shape2885);
+Transform2857.FdChildren.Add(Transform2884);
+Transform2890 := TTransformNode.Create;
+Transform2890.Translation := Vector3(0.75, -0.22, 0.01);
+Shape2891 := TShapeNode.Create;
+Appearance2892 := TAppearanceNode.Create;
+Material2893 := TMaterialNode.Create;
+Material2893.EmissiveColor := Vector3(0.8, 0.8, 0.8);
+Appearance2892.Material := Material2893;
+Shape2891.Appearance := Appearance2892;
+Text2894 := TTextNode.Create;
+Text2894.SetText(['+6']);
+FontStyle2895 := TFontStyleNode.Create;
+FontStyle2895.Size := 0.1;
+FontStyle2895.Justify := fjMiddle;
+FontStyle2895.JustifyMinor := fjMiddle;
+Text2894.FontStyle := FontStyle2895;
+Shape2891.Geometry := Text2894;
+Transform2890.FdChildren.Add(Shape2891);
+Transform2857.FdChildren.Add(Transform2890);
+Transform2850.FdChildren.Add(Transform2857);
+Transform2896 := TTransformNode.Create;
+Transform2896.Translation := Vector3(1.1, 0, 0);
+Group2897 := TGroupNode.Create;
+TouchSensor2898 := TTouchSensorNode.Create;
+TouchSensor2898.X3DName := 'tsTInX';
+TouchSensor2898.Description := 'click, type meters, press Enter';
+Group2897.FdChildren.Add(TouchSensor2898);
+Shape2899 := TShapeNode.Create;
+Appearance2900 := TAppearanceNode.Create;
+Material2901 := TMaterialNode.Create;
+Material2901.X3DName := 'matTInX';
+Material2901.DiffuseColor := Vector3(0.12, 0.12, 0.18);
+Appearance2900.Material := Material2901;
+Shape2899.Appearance := Appearance2900;
+Box2902 := TBoxNode.Create;
+Box2902.Size := Vector3(0.8, 0.34, 0.02);
 end;
 
 procedure InitHAnimGimbalJointController22Part244;
 begin
-Transform2996 := TTransformNode.Create;
-Transform2996.Translation := Vector3(0, -0.75, 0);
-Transform2997 := TTransformNode.Create;
-Transform2997.Translation := Vector3(-1.25, 0, 0.01);
-Shape2998 := TShapeNode.Create;
-Appearance2999 := TAppearanceNode.Create;
-Material3000 := TMaterialNode.Create;
-Material3000.DiffuseColor := Vector3(1, 0.2, 0.2);
-Material3000.EmissiveColor := Vector3(1, 0.2, 0.2);
-Appearance2999.Material := Material3000;
-Shape2998.Appearance := Appearance2999;
-Text3001 := TTextNode.Create;
-Text3001.SetText(['X']);
-FontStyle3002 := TFontStyleNode.Create;
-FontStyle3002.Size := 0.26;
-FontStyle3002.Justify := fjMiddle;
-FontStyle3002.JustifyMinor := fjMiddle;
-Text3001.FontStyle := FontStyle3002;
-Shape2998.Geometry := Text3001;
-Transform2997.FdChildren.Add(Shape2998);
-Transform2996.FdChildren.Add(Transform2997);
-Transform3003 := TTransformNode.Create;
-Transform3003.Translation := Vector3(-0.1, 0, 0);
-Shape3004 := TShapeNode.Create;
-Appearance3005 := TAppearanceNode.Create;
-Material3006 := TMaterialNode.Create;
-Material3006.DiffuseColor := Vector3(0.55, 0.55, 0.6);
-Material3006.EmissiveColor := Vector3(0.15, 0.15, 0.2);
-Appearance3005.Material := Material3006;
-Shape3004.Appearance := Appearance3005;
-Box3007 := TBoxNode.Create;
-Box3007.Size := Vector3(1.5, 0.04, 0.03);
-Shape3004.Geometry := Box3007;
-Transform3003.FdChildren.Add(Shape3004);
-Transform3008 := TTransformNode.Create;
-Transform3008.Translation := Vector3(-0.75, 0, 0);
-Shape3009 := TShapeNode.Create;
-Appearance3010 := TAppearanceNode.Create;
-Material3011 := TMaterialNode.Create;
-Appearance3010.Material := Material3011;
+Shape2899.Geometry := Box2902;
+Group2897.FdChildren.Add(Shape2899);
+Transform2896.FdChildren.Add(Group2897);
+Transform2903 := TTransformNode.Create;
+Transform2903.Translation := Vector3(0, 0, 0.02);
+Shape2904 := TShapeNode.Create;
+Appearance2905 := TAppearanceNode.Create;
+Material2906 := TMaterialNode.Create;
+Material2906.DiffuseColor := Vector3(1, 1, 0.8);
+Material2906.EmissiveColor := Vector3(1, 1, 0.8);
+Appearance2905.Material := Material2906;
+Shape2904.Appearance := Appearance2905;
+Text2907 := TTextNode.Create;
+Text2907.X3DName := 'txtTInX';
+Text2907.SetText(['0.000']);
+FontStyle2908 := TFontStyleNode.Create;
+FontStyle2908.Size := 0.14;
+FontStyle2908.Justify := fjMiddle;
+FontStyle2908.JustifyMinor := fjMiddle;
+Text2907.FontStyle := FontStyle2908;
+Shape2904.Geometry := Text2907;
+Transform2903.FdChildren.Add(Shape2904);
+Transform2896.FdChildren.Add(Transform2903);
+Transform2850.FdChildren.Add(Transform2896);
+Transform2838.FdChildren.Add(Transform2850);
+Transform2909 := TTransformNode.Create;
+Transform2909.Translation := Vector3(0, -1.3, 0);
+Transform2910 := TTransformNode.Create;
+Transform2910.Translation := Vector3(-1.25, 0, 0.01);
+Shape2911 := TShapeNode.Create;
+Appearance2912 := TAppearanceNode.Create;
+Material2913 := TMaterialNode.Create;
+Material2913.DiffuseColor := Vector3(0.2, 0.9, 0.2);
+Material2913.EmissiveColor := Vector3(0.2, 0.9, 0.2);
+Appearance2912.Material := Material2913;
+Shape2911.Appearance := Appearance2912;
+Text2914 := TTextNode.Create;
+Text2914.SetText(['Y']);
+FontStyle2915 := TFontStyleNode.Create;
+FontStyle2915.Size := 0.26;
 end;
 
 procedure InitHAnimGimbalJointController22Part245;
 begin
-Shape3009.Appearance := Appearance3010;
-Box3012 := TBoxNode.Create;
-Box3012.Size := Vector3(0.02, 0.2, 0.03);
-Shape3009.Geometry := Box3012;
-Transform3008.FdChildren.Add(Shape3009);
-Transform3003.FdChildren.Add(Transform3008);
-Transform3013 := TTransformNode.Create;
-Shape3014 := TShapeNode.Create;
-Appearance3015 := TAppearanceNode.Create;
-Material3016 := TMaterialNode.Create;
-Material3016.DiffuseColor := Vector3(0.6, 0.6, 0.6);
-Appearance3015.Material := Material3016;
-Shape3014.Appearance := Appearance3015;
-Box3017 := TBoxNode.Create;
-Box3017.Size := Vector3(0.015, 0.14, 0.03);
-Shape3014.Geometry := Box3017;
-Transform3013.FdChildren.Add(Shape3014);
-Transform3003.FdChildren.Add(Transform3013);
-Transform3018 := TTransformNode.Create;
-Transform3018.Translation := Vector3(0.75, 0, 0);
-Shape3019 := TShapeNode.Create;
-Appearance3020 := TAppearanceNode.Create;
-Material3021 := TMaterialNode.Create;
-Appearance3020.Material := Material3021;
-Shape3019.Appearance := Appearance3020;
-Box3022 := TBoxNode.Create;
-Box3022.Size := Vector3(0.02, 0.2, 0.03);
-Shape3019.Geometry := Box3022;
-Transform3018.FdChildren.Add(Shape3019);
-Transform3003.FdChildren.Add(Transform3018);
-Group3023 := TGroupNode.Create;
-PlaneSensor3024 := TPlaneSensorNode.Create;
-PlaneSensor3024.X3DName := 'psTX';
-PlaneSensor3024.Description := 'X translation slider';
-PlaneSensor3024.MinPosition := Vector2(-0.75, 0);
-PlaneSensor3024.MaxPosition := Vector2(0.75, 0);
-Group3023.FdChildren.Add(PlaneSensor3024);
-Transform3025 := TTransformNode.Create;
-Transform3025.X3DName := 'knobTX';
-Shape3026 := TShapeNode.Create;
+FontStyle2915.Justify := fjMiddle;
+FontStyle2915.JustifyMinor := fjMiddle;
+Text2914.FontStyle := FontStyle2915;
+Shape2911.Geometry := Text2914;
+Transform2910.FdChildren.Add(Shape2911);
+Transform2909.FdChildren.Add(Transform2910);
+Transform2916 := TTransformNode.Create;
+Transform2916.Translation := Vector3(-0.1, 0, 0);
+Shape2917 := TShapeNode.Create;
+Appearance2918 := TAppearanceNode.Create;
+Material2919 := TMaterialNode.Create;
+Material2919.DiffuseColor := Vector3(0.55, 0.55, 0.6);
+Material2919.EmissiveColor := Vector3(0.15, 0.15, 0.2);
+Appearance2918.Material := Material2919;
+Shape2917.Appearance := Appearance2918;
+Box2920 := TBoxNode.Create;
+Box2920.Size := Vector3(1.5, 0.04, 0.03);
+Shape2917.Geometry := Box2920;
+Transform2916.FdChildren.Add(Shape2917);
+Transform2921 := TTransformNode.Create;
+Transform2921.Translation := Vector3(-0.75, 0, 0);
+Shape2922 := TShapeNode.Create;
+Appearance2923 := TAppearanceNode.Create;
+Material2924 := TMaterialNode.Create;
+Appearance2923.Material := Material2924;
+Shape2922.Appearance := Appearance2923;
+Box2925 := TBoxNode.Create;
+Box2925.Size := Vector3(0.02, 0.2, 0.03);
+Shape2922.Geometry := Box2925;
+Transform2921.FdChildren.Add(Shape2922);
+Transform2916.FdChildren.Add(Transform2921);
+Transform2926 := TTransformNode.Create;
+Shape2927 := TShapeNode.Create;
+Appearance2928 := TAppearanceNode.Create;
+Material2929 := TMaterialNode.Create;
+Material2929.DiffuseColor := Vector3(0.6, 0.6, 0.6);
+Appearance2928.Material := Material2929;
+Shape2927.Appearance := Appearance2928;
+Box2930 := TBoxNode.Create;
+Box2930.Size := Vector3(0.015, 0.14, 0.03);
 end;
 
 procedure InitHAnimGimbalJointController22Part246;
 begin
-Appearance3027 := TAppearanceNode.Create;
-Material3028 := TMaterialNode.Create;
-Material3028.X3DName := 'mat_knobTX';
-Material3028.DiffuseColor := Vector3(1, 0.2, 0.2);
-Material3028.EmissiveColor := Vector3(0.5, 0.1, 0.1);
-Appearance3027.Material := Material3028;
-Shape3026.Appearance := Appearance3027;
-Box3029 := TBoxNode.Create;
-Box3029.Size := Vector3(0.12, 0.3, 0.08);
-Shape3026.Geometry := Box3029;
-Transform3025.FdChildren.Add(Shape3026);
-Group3023.FdChildren.Add(Transform3025);
-Transform3003.FdChildren.Add(Group3023);
-Transform3030 := TTransformNode.Create;
-Transform3030.Translation := Vector3(-0.75, -0.22, 0.01);
-Shape3031 := TShapeNode.Create;
-Appearance3032 := TAppearanceNode.Create;
-Material3033 := TMaterialNode.Create;
-Material3033.EmissiveColor := Vector3(0.8, 0.8, 0.8);
-Appearance3032.Material := Material3033;
-Shape3031.Appearance := Appearance3032;
-Text3034 := TTextNode.Create;
-Text3034.SetText(['-6']);
-FontStyle3035 := TFontStyleNode.Create;
-FontStyle3035.Size := 0.1;
-FontStyle3035.Justify := fjMiddle;
-FontStyle3035.JustifyMinor := fjMiddle;
-Text3034.FontStyle := FontStyle3035;
-Shape3031.Geometry := Text3034;
-Transform3030.FdChildren.Add(Shape3031);
-Transform3003.FdChildren.Add(Transform3030);
-Transform3036 := TTransformNode.Create;
-Transform3036.Translation := Vector3(0.75, -0.22, 0.01);
-Shape3037 := TShapeNode.Create;
-Appearance3038 := TAppearanceNode.Create;
-Material3039 := TMaterialNode.Create;
-Material3039.EmissiveColor := Vector3(0.8, 0.8, 0.8);
-Appearance3038.Material := Material3039;
-Shape3037.Appearance := Appearance3038;
-Text3040 := TTextNode.Create;
+Shape2927.Geometry := Box2930;
+Transform2926.FdChildren.Add(Shape2927);
+Transform2916.FdChildren.Add(Transform2926);
+Transform2931 := TTransformNode.Create;
+Transform2931.Translation := Vector3(0.75, 0, 0);
+Shape2932 := TShapeNode.Create;
+Appearance2933 := TAppearanceNode.Create;
+Material2934 := TMaterialNode.Create;
+Appearance2933.Material := Material2934;
+Shape2932.Appearance := Appearance2933;
+Box2935 := TBoxNode.Create;
+Box2935.Size := Vector3(0.02, 0.2, 0.03);
+Shape2932.Geometry := Box2935;
+Transform2931.FdChildren.Add(Shape2932);
+Transform2916.FdChildren.Add(Transform2931);
+Group2936 := TGroupNode.Create;
+PlaneSensor2937 := TPlaneSensorNode.Create;
+PlaneSensor2937.X3DName := 'psTY';
+PlaneSensor2937.Description := 'Y translation slider';
+PlaneSensor2937.MinPosition := Vector2(-0.75, 0);
+PlaneSensor2937.MaxPosition := Vector2(0.75, 0);
+Group2936.FdChildren.Add(PlaneSensor2937);
+Transform2938 := TTransformNode.Create;
+Transform2938.X3DName := 'knobTY';
+Shape2939 := TShapeNode.Create;
+Appearance2940 := TAppearanceNode.Create;
+Material2941 := TMaterialNode.Create;
+Material2941.X3DName := 'mat_knobTY';
+Material2941.DiffuseColor := Vector3(0.2, 0.9, 0.2);
+Material2941.EmissiveColor := Vector3(0.1, 0.45, 0.1);
+Appearance2940.Material := Material2941;
+Shape2939.Appearance := Appearance2940;
+Box2942 := TBoxNode.Create;
+Box2942.Size := Vector3(0.12, 0.3, 0.08);
+Shape2939.Geometry := Box2942;
+Transform2938.FdChildren.Add(Shape2939);
+Group2936.FdChildren.Add(Transform2938);
+Transform2916.FdChildren.Add(Group2936);
+Transform2943 := TTransformNode.Create;
+Transform2943.Translation := Vector3(-0.75, -0.22, 0.01);
 end;
 
 procedure InitHAnimGimbalJointController22Part247;
 begin
-Text3040.SetText(['+6']);
-FontStyle3041 := TFontStyleNode.Create;
-FontStyle3041.Size := 0.1;
-FontStyle3041.Justify := fjMiddle;
-FontStyle3041.JustifyMinor := fjMiddle;
-Text3040.FontStyle := FontStyle3041;
-Shape3037.Geometry := Text3040;
-Transform3036.FdChildren.Add(Shape3037);
-Transform3003.FdChildren.Add(Transform3036);
-Transform2996.FdChildren.Add(Transform3003);
-Transform3042 := TTransformNode.Create;
-Transform3042.Translation := Vector3(1.1, 0, 0);
-Group3043 := TGroupNode.Create;
-TouchSensor3044 := TTouchSensorNode.Create;
-TouchSensor3044.X3DName := 'tsTInX';
-TouchSensor3044.Description := 'click, type meters, press Enter';
-Group3043.FdChildren.Add(TouchSensor3044);
-Shape3045 := TShapeNode.Create;
-Appearance3046 := TAppearanceNode.Create;
-Material3047 := TMaterialNode.Create;
-Material3047.X3DName := 'matTInX';
-Material3047.DiffuseColor := Vector3(0.12, 0.12, 0.18);
-Appearance3046.Material := Material3047;
-Shape3045.Appearance := Appearance3046;
-Box3048 := TBoxNode.Create;
-Box3048.Size := Vector3(0.8, 0.34, 0.02);
-Shape3045.Geometry := Box3048;
-Group3043.FdChildren.Add(Shape3045);
-Transform3042.FdChildren.Add(Group3043);
-Transform3049 := TTransformNode.Create;
-Transform3049.Translation := Vector3(0, 0, 0.02);
-Shape3050 := TShapeNode.Create;
-Appearance3051 := TAppearanceNode.Create;
-Material3052 := TMaterialNode.Create;
-Material3052.DiffuseColor := Vector3(1, 1, 0.8);
-Material3052.EmissiveColor := Vector3(1, 1, 0.8);
-Appearance3051.Material := Material3052;
-Shape3050.Appearance := Appearance3051;
-Text3053 := TTextNode.Create;
-Text3053.X3DName := 'txtTInX';
+Shape2944 := TShapeNode.Create;
+Appearance2945 := TAppearanceNode.Create;
+Material2946 := TMaterialNode.Create;
+Material2946.EmissiveColor := Vector3(0.8, 0.8, 0.8);
+Appearance2945.Material := Material2946;
+Shape2944.Appearance := Appearance2945;
+Text2947 := TTextNode.Create;
+Text2947.SetText(['-6']);
+FontStyle2948 := TFontStyleNode.Create;
+FontStyle2948.Size := 0.1;
+FontStyle2948.Justify := fjMiddle;
+FontStyle2948.JustifyMinor := fjMiddle;
+Text2947.FontStyle := FontStyle2948;
+Shape2944.Geometry := Text2947;
+Transform2943.FdChildren.Add(Shape2944);
+Transform2916.FdChildren.Add(Transform2943);
+Transform2949 := TTransformNode.Create;
+Transform2949.Translation := Vector3(0.75, -0.22, 0.01);
+Shape2950 := TShapeNode.Create;
+Appearance2951 := TAppearanceNode.Create;
+Material2952 := TMaterialNode.Create;
+Material2952.EmissiveColor := Vector3(0.8, 0.8, 0.8);
+Appearance2951.Material := Material2952;
+Shape2950.Appearance := Appearance2951;
+Text2953 := TTextNode.Create;
+Text2953.SetText(['+6']);
+FontStyle2954 := TFontStyleNode.Create;
+FontStyle2954.Size := 0.1;
+FontStyle2954.Justify := fjMiddle;
+FontStyle2954.JustifyMinor := fjMiddle;
+Text2953.FontStyle := FontStyle2954;
+Shape2950.Geometry := Text2953;
+Transform2949.FdChildren.Add(Shape2950);
+Transform2916.FdChildren.Add(Transform2949);
+Transform2909.FdChildren.Add(Transform2916);
+Transform2955 := TTransformNode.Create;
+Transform2955.Translation := Vector3(1.1, 0, 0);
+Group2956 := TGroupNode.Create;
+TouchSensor2957 := TTouchSensorNode.Create;
+TouchSensor2957.X3DName := 'tsTInY';
 end;
 
 procedure InitHAnimGimbalJointController22Part248;
 begin
-Text3053.SetText(['0.000']);
-FontStyle3054 := TFontStyleNode.Create;
-FontStyle3054.Size := 0.14;
-FontStyle3054.Justify := fjMiddle;
-FontStyle3054.JustifyMinor := fjMiddle;
-Text3053.FontStyle := FontStyle3054;
-Shape3050.Geometry := Text3053;
-Transform3049.FdChildren.Add(Shape3050);
-Transform3042.FdChildren.Add(Transform3049);
-Transform2996.FdChildren.Add(Transform3042);
-Transform2984.FdChildren.Add(Transform2996);
-Transform3055 := TTransformNode.Create;
-Transform3055.Translation := Vector3(0, -1.3, 0);
-Transform3056 := TTransformNode.Create;
-Transform3056.Translation := Vector3(-1.25, 0, 0.01);
-Shape3057 := TShapeNode.Create;
-Appearance3058 := TAppearanceNode.Create;
-Material3059 := TMaterialNode.Create;
-Material3059.DiffuseColor := Vector3(0.2, 0.9, 0.2);
-Material3059.EmissiveColor := Vector3(0.2, 0.9, 0.2);
-Appearance3058.Material := Material3059;
-Shape3057.Appearance := Appearance3058;
-Text3060 := TTextNode.Create;
-Text3060.SetText(['Y']);
-FontStyle3061 := TFontStyleNode.Create;
-FontStyle3061.Size := 0.26;
-FontStyle3061.Justify := fjMiddle;
-FontStyle3061.JustifyMinor := fjMiddle;
-Text3060.FontStyle := FontStyle3061;
-Shape3057.Geometry := Text3060;
-Transform3056.FdChildren.Add(Shape3057);
-Transform3055.FdChildren.Add(Transform3056);
-Transform3062 := TTransformNode.Create;
-Transform3062.Translation := Vector3(-0.1, 0, 0);
-Shape3063 := TShapeNode.Create;
-Appearance3064 := TAppearanceNode.Create;
-Material3065 := TMaterialNode.Create;
-Material3065.DiffuseColor := Vector3(0.55, 0.55, 0.6);
-Material3065.EmissiveColor := Vector3(0.15, 0.15, 0.2);
-Appearance3064.Material := Material3065;
+TouchSensor2957.Description := 'click, type meters, press Enter';
+Group2956.FdChildren.Add(TouchSensor2957);
+Shape2958 := TShapeNode.Create;
+Appearance2959 := TAppearanceNode.Create;
+Material2960 := TMaterialNode.Create;
+Material2960.X3DName := 'matTInY';
+Material2960.DiffuseColor := Vector3(0.12, 0.12, 0.18);
+Appearance2959.Material := Material2960;
+Shape2958.Appearance := Appearance2959;
+Box2961 := TBoxNode.Create;
+Box2961.Size := Vector3(0.8, 0.34, 0.02);
+Shape2958.Geometry := Box2961;
+Group2956.FdChildren.Add(Shape2958);
+Transform2955.FdChildren.Add(Group2956);
+Transform2962 := TTransformNode.Create;
+Transform2962.Translation := Vector3(0, 0, 0.02);
+Shape2963 := TShapeNode.Create;
+Appearance2964 := TAppearanceNode.Create;
+Material2965 := TMaterialNode.Create;
+Material2965.DiffuseColor := Vector3(1, 1, 0.8);
+Material2965.EmissiveColor := Vector3(1, 1, 0.8);
+Appearance2964.Material := Material2965;
+Shape2963.Appearance := Appearance2964;
+Text2966 := TTextNode.Create;
+Text2966.X3DName := 'txtTInY';
+Text2966.SetText(['0.000']);
+FontStyle2967 := TFontStyleNode.Create;
+FontStyle2967.Size := 0.14;
+FontStyle2967.Justify := fjMiddle;
+FontStyle2967.JustifyMinor := fjMiddle;
+Text2966.FontStyle := FontStyle2967;
+Shape2963.Geometry := Text2966;
+Transform2962.FdChildren.Add(Shape2963);
+Transform2955.FdChildren.Add(Transform2962);
+Transform2909.FdChildren.Add(Transform2955);
+Transform2838.FdChildren.Add(Transform2909);
+Transform2968 := TTransformNode.Create;
+Transform2968.Translation := Vector3(0, -1.85, 0);
+Transform2969 := TTransformNode.Create;
+Transform2969.Translation := Vector3(-1.25, 0, 0.01);
 end;
 
 procedure InitHAnimGimbalJointController22Part249;
 begin
-Shape3063.Appearance := Appearance3064;
-Box3066 := TBoxNode.Create;
-Box3066.Size := Vector3(1.5, 0.04, 0.03);
-Shape3063.Geometry := Box3066;
-Transform3062.FdChildren.Add(Shape3063);
-Transform3067 := TTransformNode.Create;
-Transform3067.Translation := Vector3(-0.75, 0, 0);
-Shape3068 := TShapeNode.Create;
-Appearance3069 := TAppearanceNode.Create;
-Material3070 := TMaterialNode.Create;
-Appearance3069.Material := Material3070;
-Shape3068.Appearance := Appearance3069;
-Box3071 := TBoxNode.Create;
-Box3071.Size := Vector3(0.02, 0.2, 0.03);
-Shape3068.Geometry := Box3071;
-Transform3067.FdChildren.Add(Shape3068);
-Transform3062.FdChildren.Add(Transform3067);
-Transform3072 := TTransformNode.Create;
-Shape3073 := TShapeNode.Create;
-Appearance3074 := TAppearanceNode.Create;
-Material3075 := TMaterialNode.Create;
-Material3075.DiffuseColor := Vector3(0.6, 0.6, 0.6);
-Appearance3074.Material := Material3075;
-Shape3073.Appearance := Appearance3074;
-Box3076 := TBoxNode.Create;
-Box3076.Size := Vector3(0.015, 0.14, 0.03);
-Shape3073.Geometry := Box3076;
-Transform3072.FdChildren.Add(Shape3073);
-Transform3062.FdChildren.Add(Transform3072);
-Transform3077 := TTransformNode.Create;
-Transform3077.Translation := Vector3(0.75, 0, 0);
-Shape3078 := TShapeNode.Create;
-Appearance3079 := TAppearanceNode.Create;
-Material3080 := TMaterialNode.Create;
-Appearance3079.Material := Material3080;
-Shape3078.Appearance := Appearance3079;
-Box3081 := TBoxNode.Create;
-Box3081.Size := Vector3(0.02, 0.2, 0.03);
-Shape3078.Geometry := Box3081;
-Transform3077.FdChildren.Add(Shape3078);
+Shape2970 := TShapeNode.Create;
+Appearance2971 := TAppearanceNode.Create;
+Material2972 := TMaterialNode.Create;
+Material2972.DiffuseColor := Vector3(0.3, 0.5, 1);
+Material2972.EmissiveColor := Vector3(0.3, 0.5, 1);
+Appearance2971.Material := Material2972;
+Shape2970.Appearance := Appearance2971;
+Text2973 := TTextNode.Create;
+Text2973.SetText(['Z']);
+FontStyle2974 := TFontStyleNode.Create;
+FontStyle2974.Size := 0.26;
+FontStyle2974.Justify := fjMiddle;
+FontStyle2974.JustifyMinor := fjMiddle;
+Text2973.FontStyle := FontStyle2974;
+Shape2970.Geometry := Text2973;
+Transform2969.FdChildren.Add(Shape2970);
+Transform2968.FdChildren.Add(Transform2969);
+Transform2975 := TTransformNode.Create;
+Transform2975.Translation := Vector3(-0.1, 0, 0);
+Shape2976 := TShapeNode.Create;
+Appearance2977 := TAppearanceNode.Create;
+Material2978 := TMaterialNode.Create;
+Material2978.DiffuseColor := Vector3(0.55, 0.55, 0.6);
+Material2978.EmissiveColor := Vector3(0.15, 0.15, 0.2);
+Appearance2977.Material := Material2978;
+Shape2976.Appearance := Appearance2977;
+Box2979 := TBoxNode.Create;
+Box2979.Size := Vector3(1.5, 0.04, 0.03);
+Shape2976.Geometry := Box2979;
+Transform2975.FdChildren.Add(Shape2976);
+Transform2980 := TTransformNode.Create;
+Transform2980.Translation := Vector3(-0.75, 0, 0);
+Shape2981 := TShapeNode.Create;
+Appearance2982 := TAppearanceNode.Create;
+Material2983 := TMaterialNode.Create;
+Appearance2982.Material := Material2983;
+Shape2981.Appearance := Appearance2982;
+Box2984 := TBoxNode.Create;
+Box2984.Size := Vector3(0.02, 0.2, 0.03);
+Shape2981.Geometry := Box2984;
 end;
 
 procedure InitHAnimGimbalJointController22Part250;
 begin
-Transform3062.FdChildren.Add(Transform3077);
-Group3082 := TGroupNode.Create;
-PlaneSensor3083 := TPlaneSensorNode.Create;
-PlaneSensor3083.X3DName := 'psTY';
-PlaneSensor3083.Description := 'Y translation slider';
-PlaneSensor3083.MinPosition := Vector2(-0.75, 0);
-PlaneSensor3083.MaxPosition := Vector2(0.75, 0);
-Group3082.FdChildren.Add(PlaneSensor3083);
-Transform3084 := TTransformNode.Create;
-Transform3084.X3DName := 'knobTY';
-Shape3085 := TShapeNode.Create;
-Appearance3086 := TAppearanceNode.Create;
-Material3087 := TMaterialNode.Create;
-Material3087.X3DName := 'mat_knobTY';
-Material3087.DiffuseColor := Vector3(0.2, 0.9, 0.2);
-Material3087.EmissiveColor := Vector3(0.1, 0.45, 0.1);
-Appearance3086.Material := Material3087;
-Shape3085.Appearance := Appearance3086;
-Box3088 := TBoxNode.Create;
-Box3088.Size := Vector3(0.12, 0.3, 0.08);
-Shape3085.Geometry := Box3088;
-Transform3084.FdChildren.Add(Shape3085);
-Group3082.FdChildren.Add(Transform3084);
-Transform3062.FdChildren.Add(Group3082);
-Transform3089 := TTransformNode.Create;
-Transform3089.Translation := Vector3(-0.75, -0.22, 0.01);
-Shape3090 := TShapeNode.Create;
-Appearance3091 := TAppearanceNode.Create;
-Material3092 := TMaterialNode.Create;
-Material3092.EmissiveColor := Vector3(0.8, 0.8, 0.8);
-Appearance3091.Material := Material3092;
-Shape3090.Appearance := Appearance3091;
-Text3093 := TTextNode.Create;
-Text3093.SetText(['-6']);
-FontStyle3094 := TFontStyleNode.Create;
-FontStyle3094.Size := 0.1;
-FontStyle3094.Justify := fjMiddle;
-FontStyle3094.JustifyMinor := fjMiddle;
-Text3093.FontStyle := FontStyle3094;
-Shape3090.Geometry := Text3093;
+Transform2980.FdChildren.Add(Shape2981);
+Transform2975.FdChildren.Add(Transform2980);
+Transform2985 := TTransformNode.Create;
+Shape2986 := TShapeNode.Create;
+Appearance2987 := TAppearanceNode.Create;
+Material2988 := TMaterialNode.Create;
+Material2988.DiffuseColor := Vector3(0.6, 0.6, 0.6);
+Appearance2987.Material := Material2988;
+Shape2986.Appearance := Appearance2987;
+Box2989 := TBoxNode.Create;
+Box2989.Size := Vector3(0.015, 0.14, 0.03);
+Shape2986.Geometry := Box2989;
+Transform2985.FdChildren.Add(Shape2986);
+Transform2975.FdChildren.Add(Transform2985);
+Transform2990 := TTransformNode.Create;
+Transform2990.Translation := Vector3(0.75, 0, 0);
+Shape2991 := TShapeNode.Create;
+Appearance2992 := TAppearanceNode.Create;
+Material2993 := TMaterialNode.Create;
+Appearance2992.Material := Material2993;
+Shape2991.Appearance := Appearance2992;
+Box2994 := TBoxNode.Create;
+Box2994.Size := Vector3(0.02, 0.2, 0.03);
+Shape2991.Geometry := Box2994;
+Transform2990.FdChildren.Add(Shape2991);
+Transform2975.FdChildren.Add(Transform2990);
+Group2995 := TGroupNode.Create;
+PlaneSensor2996 := TPlaneSensorNode.Create;
+PlaneSensor2996.X3DName := 'psTZ';
+PlaneSensor2996.Description := 'Z translation slider';
+PlaneSensor2996.MinPosition := Vector2(-0.75, 0);
+PlaneSensor2996.MaxPosition := Vector2(0.75, 0);
+Group2995.FdChildren.Add(PlaneSensor2996);
+Transform2997 := TTransformNode.Create;
+Transform2997.X3DName := 'knobTZ';
+Shape2998 := TShapeNode.Create;
+Appearance2999 := TAppearanceNode.Create;
+Material3000 := TMaterialNode.Create;
+Material3000.X3DName := 'mat_knobTZ';
+Material3000.DiffuseColor := Vector3(0.3, 0.5, 1);
 end;
 
 procedure InitHAnimGimbalJointController22Part251;
 begin
-Transform3089.FdChildren.Add(Shape3090);
-Transform3062.FdChildren.Add(Transform3089);
-Transform3095 := TTransformNode.Create;
-Transform3095.Translation := Vector3(0.75, -0.22, 0.01);
-Shape3096 := TShapeNode.Create;
-Appearance3097 := TAppearanceNode.Create;
-Material3098 := TMaterialNode.Create;
-Material3098.EmissiveColor := Vector3(0.8, 0.8, 0.8);
-Appearance3097.Material := Material3098;
-Shape3096.Appearance := Appearance3097;
-Text3099 := TTextNode.Create;
-Text3099.SetText(['+6']);
-FontStyle3100 := TFontStyleNode.Create;
-FontStyle3100.Size := 0.1;
-FontStyle3100.Justify := fjMiddle;
-FontStyle3100.JustifyMinor := fjMiddle;
-Text3099.FontStyle := FontStyle3100;
-Shape3096.Geometry := Text3099;
-Transform3095.FdChildren.Add(Shape3096);
-Transform3062.FdChildren.Add(Transform3095);
-Transform3055.FdChildren.Add(Transform3062);
-Transform3101 := TTransformNode.Create;
-Transform3101.Translation := Vector3(1.1, 0, 0);
-Group3102 := TGroupNode.Create;
-TouchSensor3103 := TTouchSensorNode.Create;
-TouchSensor3103.X3DName := 'tsTInY';
-TouchSensor3103.Description := 'click, type meters, press Enter';
-Group3102.FdChildren.Add(TouchSensor3103);
-Shape3104 := TShapeNode.Create;
-Appearance3105 := TAppearanceNode.Create;
-Material3106 := TMaterialNode.Create;
-Material3106.X3DName := 'matTInY';
-Material3106.DiffuseColor := Vector3(0.12, 0.12, 0.18);
-Appearance3105.Material := Material3106;
-Shape3104.Appearance := Appearance3105;
-Box3107 := TBoxNode.Create;
-Box3107.Size := Vector3(0.8, 0.34, 0.02);
-Shape3104.Geometry := Box3107;
-Group3102.FdChildren.Add(Shape3104);
-Transform3101.FdChildren.Add(Group3102);
+Material3000.EmissiveColor := Vector3(0.15, 0.25, 0.5);
+Appearance2999.Material := Material3000;
+Shape2998.Appearance := Appearance2999;
+Box3001 := TBoxNode.Create;
+Box3001.Size := Vector3(0.12, 0.3, 0.08);
+Shape2998.Geometry := Box3001;
+Transform2997.FdChildren.Add(Shape2998);
+Group2995.FdChildren.Add(Transform2997);
+Transform2975.FdChildren.Add(Group2995);
+Transform3002 := TTransformNode.Create;
+Transform3002.Translation := Vector3(-0.75, -0.22, 0.01);
+Shape3003 := TShapeNode.Create;
+Appearance3004 := TAppearanceNode.Create;
+Material3005 := TMaterialNode.Create;
+Material3005.EmissiveColor := Vector3(0.8, 0.8, 0.8);
+Appearance3004.Material := Material3005;
+Shape3003.Appearance := Appearance3004;
+Text3006 := TTextNode.Create;
+Text3006.SetText(['-6']);
+FontStyle3007 := TFontStyleNode.Create;
+FontStyle3007.Size := 0.1;
+FontStyle3007.Justify := fjMiddle;
+FontStyle3007.JustifyMinor := fjMiddle;
+Text3006.FontStyle := FontStyle3007;
+Shape3003.Geometry := Text3006;
+Transform3002.FdChildren.Add(Shape3003);
+Transform2975.FdChildren.Add(Transform3002);
+Transform3008 := TTransformNode.Create;
+Transform3008.Translation := Vector3(0.75, -0.22, 0.01);
+Shape3009 := TShapeNode.Create;
+Appearance3010 := TAppearanceNode.Create;
+Material3011 := TMaterialNode.Create;
+Material3011.EmissiveColor := Vector3(0.8, 0.8, 0.8);
+Appearance3010.Material := Material3011;
+Shape3009.Appearance := Appearance3010;
+Text3012 := TTextNode.Create;
+Text3012.SetText(['+6']);
+FontStyle3013 := TFontStyleNode.Create;
+FontStyle3013.Size := 0.1;
+FontStyle3013.Justify := fjMiddle;
 end;
 
 procedure InitHAnimGimbalJointController22Part252;
 begin
-Transform3108 := TTransformNode.Create;
-Transform3108.Translation := Vector3(0, 0, 0.02);
-Shape3109 := TShapeNode.Create;
-Appearance3110 := TAppearanceNode.Create;
-Material3111 := TMaterialNode.Create;
-Material3111.DiffuseColor := Vector3(1, 1, 0.8);
-Material3111.EmissiveColor := Vector3(1, 1, 0.8);
-Appearance3110.Material := Material3111;
-Shape3109.Appearance := Appearance3110;
-Text3112 := TTextNode.Create;
-Text3112.X3DName := 'txtTInY';
-Text3112.SetText(['0.000']);
-FontStyle3113 := TFontStyleNode.Create;
-FontStyle3113.Size := 0.14;
-FontStyle3113.Justify := fjMiddle;
-FontStyle3113.JustifyMinor := fjMiddle;
-Text3112.FontStyle := FontStyle3113;
-Shape3109.Geometry := Text3112;
-Transform3108.FdChildren.Add(Shape3109);
-Transform3101.FdChildren.Add(Transform3108);
-Transform3055.FdChildren.Add(Transform3101);
-Transform2984.FdChildren.Add(Transform3055);
-Transform3114 := TTransformNode.Create;
-Transform3114.Translation := Vector3(0, -1.85, 0);
-Transform3115 := TTransformNode.Create;
-Transform3115.Translation := Vector3(-1.25, 0, 0.01);
-Shape3116 := TShapeNode.Create;
-Appearance3117 := TAppearanceNode.Create;
-Material3118 := TMaterialNode.Create;
-Material3118.DiffuseColor := Vector3(0.3, 0.5, 1);
-Material3118.EmissiveColor := Vector3(0.3, 0.5, 1);
-Appearance3117.Material := Material3118;
-Shape3116.Appearance := Appearance3117;
-Text3119 := TTextNode.Create;
-Text3119.SetText(['Z']);
-FontStyle3120 := TFontStyleNode.Create;
-FontStyle3120.Size := 0.26;
-FontStyle3120.Justify := fjMiddle;
-FontStyle3120.JustifyMinor := fjMiddle;
-Text3119.FontStyle := FontStyle3120;
+FontStyle3013.JustifyMinor := fjMiddle;
+Text3012.FontStyle := FontStyle3013;
+Shape3009.Geometry := Text3012;
+Transform3008.FdChildren.Add(Shape3009);
+Transform2975.FdChildren.Add(Transform3008);
+Transform2968.FdChildren.Add(Transform2975);
+Transform3014 := TTransformNode.Create;
+Transform3014.Translation := Vector3(1.1, 0, 0);
+Group3015 := TGroupNode.Create;
+TouchSensor3016 := TTouchSensorNode.Create;
+TouchSensor3016.X3DName := 'tsTInZ';
+TouchSensor3016.Description := 'click, type meters, press Enter';
+Group3015.FdChildren.Add(TouchSensor3016);
+Shape3017 := TShapeNode.Create;
+Appearance3018 := TAppearanceNode.Create;
+Material3019 := TMaterialNode.Create;
+Material3019.X3DName := 'matTInZ';
+Material3019.DiffuseColor := Vector3(0.12, 0.12, 0.18);
+Appearance3018.Material := Material3019;
+Shape3017.Appearance := Appearance3018;
+Box3020 := TBoxNode.Create;
+Box3020.Size := Vector3(0.8, 0.34, 0.02);
+Shape3017.Geometry := Box3020;
+Group3015.FdChildren.Add(Shape3017);
+Transform3014.FdChildren.Add(Group3015);
+Transform3021 := TTransformNode.Create;
+Transform3021.Translation := Vector3(0, 0, 0.02);
+Shape3022 := TShapeNode.Create;
+Appearance3023 := TAppearanceNode.Create;
+Material3024 := TMaterialNode.Create;
+Material3024.DiffuseColor := Vector3(1, 1, 0.8);
+Material3024.EmissiveColor := Vector3(1, 1, 0.8);
+Appearance3023.Material := Material3024;
+Shape3022.Appearance := Appearance3023;
+Text3025 := TTextNode.Create;
+Text3025.X3DName := 'txtTInZ';
+Text3025.SetText(['0.000']);
+FontStyle3026 := TFontStyleNode.Create;
+FontStyle3026.Size := 0.14;
+FontStyle3026.Justify := fjMiddle;
 end;
 
 procedure InitHAnimGimbalJointController22Part253;
 begin
-Shape3116.Geometry := Text3119;
-Transform3115.FdChildren.Add(Shape3116);
-Transform3114.FdChildren.Add(Transform3115);
-Transform3121 := TTransformNode.Create;
-Transform3121.Translation := Vector3(-0.1, 0, 0);
-Shape3122 := TShapeNode.Create;
-Appearance3123 := TAppearanceNode.Create;
-Material3124 := TMaterialNode.Create;
-Material3124.DiffuseColor := Vector3(0.55, 0.55, 0.6);
-Material3124.EmissiveColor := Vector3(0.15, 0.15, 0.2);
-Appearance3123.Material := Material3124;
-Shape3122.Appearance := Appearance3123;
-Box3125 := TBoxNode.Create;
-Box3125.Size := Vector3(1.5, 0.04, 0.03);
-Shape3122.Geometry := Box3125;
-Transform3121.FdChildren.Add(Shape3122);
-Transform3126 := TTransformNode.Create;
-Transform3126.Translation := Vector3(-0.75, 0, 0);
-Shape3127 := TShapeNode.Create;
-Appearance3128 := TAppearanceNode.Create;
-Material3129 := TMaterialNode.Create;
-Appearance3128.Material := Material3129;
-Shape3127.Appearance := Appearance3128;
-Box3130 := TBoxNode.Create;
-Box3130.Size := Vector3(0.02, 0.2, 0.03);
-Shape3127.Geometry := Box3130;
-Transform3126.FdChildren.Add(Shape3127);
-Transform3121.FdChildren.Add(Transform3126);
-Transform3131 := TTransformNode.Create;
-Shape3132 := TShapeNode.Create;
-Appearance3133 := TAppearanceNode.Create;
-Material3134 := TMaterialNode.Create;
-Material3134.DiffuseColor := Vector3(0.6, 0.6, 0.6);
-Appearance3133.Material := Material3134;
-Shape3132.Appearance := Appearance3133;
-Box3135 := TBoxNode.Create;
-Box3135.Size := Vector3(0.015, 0.14, 0.03);
-Shape3132.Geometry := Box3135;
-Transform3131.FdChildren.Add(Shape3132);
-Transform3121.FdChildren.Add(Transform3131);
+FontStyle3026.JustifyMinor := fjMiddle;
+Text3025.FontStyle := FontStyle3026;
+Shape3022.Geometry := Text3025;
+Transform3021.FdChildren.Add(Shape3022);
+Transform3014.FdChildren.Add(Transform3021);
+Transform2968.FdChildren.Add(Transform3014);
+Transform2838.FdChildren.Add(Transform2968);
+Group3027 := TGroupNode.Create;
+TouchSensor3028 := TTouchSensorNode.Create;
+TouchSensor3028.X3DName := 'tsTReset';
+TouchSensor3028.Description := 'reset humanoid_root translation to original position';
+Group3027.FdChildren.Add(TouchSensor3028);
+Transform3029 := TTransformNode.Create;
+Transform3029.Translation := Vector3(0, -2.4, 0);
+Shape3030 := TShapeNode.Create;
+Appearance3031 := TAppearanceNode.Create;
+Material3032 := TMaterialNode.Create;
+Material3032.X3DName := 'm_btn_treset';
+Material3032.DiffuseColor := Vector3(0.2, 0.2, 0.28);
+Material3032.EmissiveColor := Vector3(0.08, 0.08, 0.14);
+Appearance3031.Material := Material3032;
+Shape3030.Appearance := Appearance3031;
+Box3033 := TBoxNode.Create;
+Box3033.Size := Vector3(1.6, 0.3, 0.04);
+Shape3030.Geometry := Box3033;
+Transform3029.FdChildren.Add(Shape3030);
+Transform3034 := TTransformNode.Create;
+Transform3034.Translation := Vector3(0, 0, 0.03);
+Shape3035 := TShapeNode.Create;
+Appearance3036 := TAppearanceNode.Create;
+Material3037 := TMaterialNode.Create;
+Material3037.DiffuseColor := Vector3(1, 1, 1);
+Material3037.EmissiveColor := Vector3(1, 1, 1);
+Appearance3036.Material := Material3037;
+Shape3035.Appearance := Appearance3036;
+Text3038 := TTextNode.Create;
+Text3038.SetText(['RESET POSITION']);
+FontStyle3039 := TFontStyleNode.Create;
+FontStyle3039.Size := 0.12;
+FontStyle3039.Justify := fjMiddle;
 end;
 
 procedure InitHAnimGimbalJointController22Part254;
 begin
-Transform3136 := TTransformNode.Create;
-Transform3136.Translation := Vector3(0.75, 0, 0);
-Shape3137 := TShapeNode.Create;
-Appearance3138 := TAppearanceNode.Create;
-Material3139 := TMaterialNode.Create;
-Appearance3138.Material := Material3139;
-Shape3137.Appearance := Appearance3138;
-Box3140 := TBoxNode.Create;
-Box3140.Size := Vector3(0.02, 0.2, 0.03);
-Shape3137.Geometry := Box3140;
-Transform3136.FdChildren.Add(Shape3137);
-Transform3121.FdChildren.Add(Transform3136);
-Group3141 := TGroupNode.Create;
-PlaneSensor3142 := TPlaneSensorNode.Create;
-PlaneSensor3142.X3DName := 'psTZ';
-PlaneSensor3142.Description := 'Z translation slider';
-PlaneSensor3142.MinPosition := Vector2(-0.75, 0);
-PlaneSensor3142.MaxPosition := Vector2(0.75, 0);
-Group3141.FdChildren.Add(PlaneSensor3142);
-Transform3143 := TTransformNode.Create;
-Transform3143.X3DName := 'knobTZ';
-Shape3144 := TShapeNode.Create;
-Appearance3145 := TAppearanceNode.Create;
-Material3146 := TMaterialNode.Create;
-Material3146.X3DName := 'mat_knobTZ';
-Material3146.DiffuseColor := Vector3(0.3, 0.5, 1);
-Material3146.EmissiveColor := Vector3(0.15, 0.25, 0.5);
-Appearance3145.Material := Material3146;
-Shape3144.Appearance := Appearance3145;
-Box3147 := TBoxNode.Create;
-Box3147.Size := Vector3(0.12, 0.3, 0.08);
-Shape3144.Geometry := Box3147;
-Transform3143.FdChildren.Add(Shape3144);
-Group3141.FdChildren.Add(Transform3143);
-Transform3121.FdChildren.Add(Group3141);
-Transform3148 := TTransformNode.Create;
-Transform3148.Translation := Vector3(-0.75, -0.22, 0.01);
-Shape3149 := TShapeNode.Create;
-Appearance3150 := TAppearanceNode.Create;
-Material3151 := TMaterialNode.Create;
+FontStyle3039.JustifyMinor := fjMiddle;
+Text3038.FontStyle := FontStyle3039;
+Shape3035.Geometry := Text3038;
+Transform3034.FdChildren.Add(Shape3035);
+Transform3029.FdChildren.Add(Transform3034);
+Group3027.FdChildren.Add(Transform3029);
+Transform2838.FdChildren.Add(Group3027);
+Transform3040 := TTransformNode.Create;
+Transform3040.Translation := Vector3(0, -2.85, 0.01);
+Shape3041 := TShapeNode.Create;
+Appearance3042 := TAppearanceNode.Create;
+Material3043 := TMaterialNode.Create;
+Material3043.DiffuseColor := Vector3(0.7, 0.7, 0.7);
+Material3043.EmissiveColor := Vector3(0.7, 0.7, 0.7);
+Appearance3042.Material := Material3043;
+Shape3041.Appearance := Appearance3042;
+Text3044 := TTextNode.Create;
+Text3044.SetText(['INPUT: click a box, type meters, Enter', '(or type: x y z)  range -6 to +6']);
+FontStyle3045 := TFontStyleNode.Create;
+FontStyle3045.Size := 0.08;
+FontStyle3045.Spacing := 1.4;
+FontStyle3045.Justify := fjMiddle;
+FontStyle3045.JustifyMinor := fjMiddle;
+Text3044.FontStyle := FontStyle3045;
+Shape3041.Geometry := Text3044;
+Transform3040.FdChildren.Add(Shape3041);
+Transform2838.FdChildren.Add(Transform3040);
+Layer2458.FdChildren.Add(Transform2838);
+Transform3046 := TTransformNode.Create;
+Transform3046.Translation := Vector3(0.15, -2.45, 0.05);
+Shape3047 := TShapeNode.Create;
+Appearance3048 := TAppearanceNode.Create;
+Material3049 := TMaterialNode.Create;
+Material3049.DiffuseColor := Vector3(1, 1, 1);
+Material3049.EmissiveColor := Vector3(1, 1, 1);
+Appearance3048.Material := Material3049;
+Shape3047.Appearance := Appearance3048;
+Text3050 := TTextNode.Create;
+Text3050.X3DName := 'txtStatus';
+Text3050.SetText(['MODE JOINT  |  H keys']);
 end;
 
 procedure InitHAnimGimbalJointController22Part255;
 begin
-Material3151.EmissiveColor := Vector3(0.8, 0.8, 0.8);
-Appearance3150.Material := Material3151;
-Shape3149.Appearance := Appearance3150;
-Text3152 := TTextNode.Create;
-Text3152.SetText(['-6']);
-FontStyle3153 := TFontStyleNode.Create;
-FontStyle3153.Size := 0.1;
-FontStyle3153.Justify := fjMiddle;
-FontStyle3153.JustifyMinor := fjMiddle;
-Text3152.FontStyle := FontStyle3153;
-Shape3149.Geometry := Text3152;
-Transform3148.FdChildren.Add(Shape3149);
-Transform3121.FdChildren.Add(Transform3148);
-Transform3154 := TTransformNode.Create;
-Transform3154.Translation := Vector3(0.75, -0.22, 0.01);
-Shape3155 := TShapeNode.Create;
-Appearance3156 := TAppearanceNode.Create;
-Material3157 := TMaterialNode.Create;
-Material3157.EmissiveColor := Vector3(0.8, 0.8, 0.8);
-Appearance3156.Material := Material3157;
-Shape3155.Appearance := Appearance3156;
-Text3158 := TTextNode.Create;
-Text3158.SetText(['+6']);
-FontStyle3159 := TFontStyleNode.Create;
-FontStyle3159.Size := 0.1;
-FontStyle3159.Justify := fjMiddle;
-FontStyle3159.JustifyMinor := fjMiddle;
-Text3158.FontStyle := FontStyle3159;
-Shape3155.Geometry := Text3158;
-Transform3154.FdChildren.Add(Shape3155);
-Transform3121.FdChildren.Add(Transform3154);
-Transform3114.FdChildren.Add(Transform3121);
-Transform3160 := TTransformNode.Create;
-Transform3160.Translation := Vector3(1.1, 0, 0);
-Group3161 := TGroupNode.Create;
-TouchSensor3162 := TTouchSensorNode.Create;
-TouchSensor3162.X3DName := 'tsTInZ';
-TouchSensor3162.Description := 'click, type meters, press Enter';
-Group3161.FdChildren.Add(TouchSensor3162);
-Shape3163 := TShapeNode.Create;
+FontStyle3051 := TFontStyleNode.Create;
+FontStyle3051.Size := 0.12;
+FontStyle3051.Spacing := 1.25;
+FontStyle3051.Justify := fjMiddle;
+FontStyle3051.JustifyMinor := fjFirst;
+Text3050.FontStyle := FontStyle3051;
+Shape3047.Geometry := Text3050;
+Transform3046.FdChildren.Add(Shape3047);
+Layer2458.FdChildren.Add(Transform3046);
+Switch3052 := TSwitchNode.Create;
+Switch3052.X3DName := 'swHelp';
+Transform3053 := TTransformNode.Create;
+Transform3054 := TTransformNode.Create;
+Transform3054.Translation := Vector3(0.15, -3.4, 0.02);
+Shape3055 := TShapeNode.Create;
+Appearance3056 := TAppearanceNode.Create;
+Material3057 := TMaterialNode.Create;
+Material3057.DiffuseColor := Vector3(0.02, 0.03, 0.08);
+Material3057.Transparency := 0.1;
+Appearance3056.Material := Material3057;
+Shape3055.Appearance := Appearance3056;
+Box3058 := TBoxNode.Create;
+Box3058.Size := Vector3(4.5, 1.3, 0.01);
+Shape3055.Geometry := Box3058;
+Transform3054.FdChildren.Add(Shape3055);
+Transform3053.FdChildren.Add(Transform3054);
+Transform3059 := TTransformNode.Create;
+Transform3059.Translation := Vector3(-2.05, -2.82, 0.06);
+Shape3060 := TShapeNode.Create;
+Appearance3061 := TAppearanceNode.Create;
+Material3062 := TMaterialNode.Create;
+Material3062.DiffuseColor := Vector3(1, 1, 1);
+Material3062.EmissiveColor := Vector3(0.95, 0.95, 0.85);
+Appearance3061.Material := Material3062;
+Shape3060.Appearance := Appearance3061;
+Text3063 := TTextNode.Create;
+Text3063.SetText(['KEYBOARD   H closes help, I says where you are, Esc = joint mode', 'J joint mode: Up parent, Down child, Left/Right sibling,', '   PgUp/PgDn or P/N previous/next joint, Home/End first/last', 'R rotate mode: X Y Z or Up/Down choose axis, Left/Right adjust', '   Shift = 10 degrees, Alt = 0.1, Home/End = limits, 0 = zero axis', '   Delete = reset joint, Enter = type a value (Enter again applies)', 'T translate mode: same keys, moves the humanoid root in meters', 'D deselect   E export   L import   M sound on/off   V voice on/off', 'Mouse: hover gives sounds. Axis tones: X low, Y mid, Z high.', '   X = 1 pulse, Y = 2 pulses, Z = 3 pulses. Pitch rises with value.']);
+FontStyle3064 := TFontStyleNode.Create;
+FontStyle3064.Size := 0.085;
+FontStyle3064.Spacing := 1.2;
 end;
 
 procedure InitHAnimGimbalJointController22Part256;
 begin
-Appearance3164 := TAppearanceNode.Create;
-Material3165 := TMaterialNode.Create;
-Material3165.X3DName := 'matTInZ';
-Material3165.DiffuseColor := Vector3(0.12, 0.12, 0.18);
-Appearance3164.Material := Material3165;
-Shape3163.Appearance := Appearance3164;
-Box3166 := TBoxNode.Create;
-Box3166.Size := Vector3(0.8, 0.34, 0.02);
-Shape3163.Geometry := Box3166;
-Group3161.FdChildren.Add(Shape3163);
-Transform3160.FdChildren.Add(Group3161);
-Transform3167 := TTransformNode.Create;
-Transform3167.Translation := Vector3(0, 0, 0.02);
-Shape3168 := TShapeNode.Create;
-Appearance3169 := TAppearanceNode.Create;
-Material3170 := TMaterialNode.Create;
-Material3170.DiffuseColor := Vector3(1, 1, 0.8);
-Material3170.EmissiveColor := Vector3(1, 1, 0.8);
-Appearance3169.Material := Material3170;
-Shape3168.Appearance := Appearance3169;
-Text3171 := TTextNode.Create;
-Text3171.X3DName := 'txtTInZ';
-Text3171.SetText(['0.000']);
-FontStyle3172 := TFontStyleNode.Create;
-FontStyle3172.Size := 0.14;
-FontStyle3172.Justify := fjMiddle;
-FontStyle3172.JustifyMinor := fjMiddle;
-Text3171.FontStyle := FontStyle3172;
-Shape3168.Geometry := Text3171;
-Transform3167.FdChildren.Add(Shape3168);
-Transform3160.FdChildren.Add(Transform3167);
-Transform3114.FdChildren.Add(Transform3160);
-Transform2984.FdChildren.Add(Transform3114);
-Group3173 := TGroupNode.Create;
-TouchSensor3174 := TTouchSensorNode.Create;
-TouchSensor3174.X3DName := 'tsTReset';
-TouchSensor3174.Description := 'reset humanoid_root translation to original position';
-Group3173.FdChildren.Add(TouchSensor3174);
-Transform3175 := TTransformNode.Create;
-Transform3175.Translation := Vector3(0, -2.4, 0);
+FontStyle3064.Justify := fjBegin;
+FontStyle3064.JustifyMinor := fjFirst;
+Text3063.FontStyle := FontStyle3064;
+Shape3060.Geometry := Text3063;
+Transform3059.FdChildren.Add(Shape3060);
+Transform3053.FdChildren.Add(Transform3059);
+Switch3052.FdChildren.Add(Transform3053);
+Layer2458.FdChildren.Add(Switch3052);
+StringSensor3065 := TStringSensorNode.Create;
+StringSensor3065.X3DName := 'strSens';
+Layer2458.FdChildren.Add(StringSensor3065);
+StringSensor3066 := TStringSensorNode.Create;
+StringSensor3066.X3DName := 'strSensT';
+Layer2458.FdChildren.Add(StringSensor3066);
+Script3067 := TScriptNode.Create;
+Script3067.X3DName := 'controller';
+Script3067.DirectOutput := True;
+FieldVal3068 := TMFNode.CreateUndefined(Script3067, False, 'joints');
+Script3067.AddCustomFieldOrEvent(FieldVal3068);
+FieldVal3068.Add(HAnimJoint18);
+FieldVal3068.Add(HAnimJoint37);
+FieldVal3068.Add(HAnimJoint56);
+FieldVal3068.Add(HAnimJoint71);
+FieldVal3068.Add(HAnimJoint86);
+FieldVal3068.Add(HAnimJoint105);
+FieldVal3068.Add(HAnimJoint128);
+FieldVal3068.Add(HAnimJoint143);
+FieldVal3068.Add(HAnimJoint158);
+FieldVal3068.Add(HAnimJoint173);
+FieldVal3068.Add(HAnimJoint188);
+FieldVal3068.Add(HAnimJoint203);
+FieldVal3068.Add(HAnimJoint218);
+FieldVal3068.Add(HAnimJoint233);
+FieldVal3068.Add(HAnimJoint248);
+FieldVal3068.Add(HAnimJoint263);
+FieldVal3068.Add(HAnimJoint278);
+FieldVal3068.Add(HAnimJoint293);
+FieldVal3068.Add(HAnimJoint308);
+FieldVal3068.Add(HAnimJoint323);
+FieldVal3068.Add(HAnimJoint338);
 end;
 
 procedure InitHAnimGimbalJointController22Part257;
 begin
-Shape3176 := TShapeNode.Create;
-Appearance3177 := TAppearanceNode.Create;
-Material3178 := TMaterialNode.Create;
-Material3178.X3DName := 'm_btn_treset';
-Material3178.DiffuseColor := Vector3(0.2, 0.2, 0.28);
-Material3178.EmissiveColor := Vector3(0.08, 0.08, 0.14);
-Appearance3177.Material := Material3178;
-Shape3176.Appearance := Appearance3177;
-Box3179 := TBoxNode.Create;
-Box3179.Size := Vector3(1.6, 0.3, 0.04);
-Shape3176.Geometry := Box3179;
-Transform3175.FdChildren.Add(Shape3176);
-Transform3180 := TTransformNode.Create;
-Transform3180.Translation := Vector3(0, 0, 0.03);
-Shape3181 := TShapeNode.Create;
-Appearance3182 := TAppearanceNode.Create;
-Material3183 := TMaterialNode.Create;
-Material3183.DiffuseColor := Vector3(1, 1, 1);
-Material3183.EmissiveColor := Vector3(1, 1, 1);
-Appearance3182.Material := Material3183;
-Shape3181.Appearance := Appearance3182;
-Text3184 := TTextNode.Create;
-Text3184.SetText(['RESET POSITION']);
-FontStyle3185 := TFontStyleNode.Create;
-FontStyle3185.Size := 0.12;
-FontStyle3185.Justify := fjMiddle;
-FontStyle3185.JustifyMinor := fjMiddle;
-Text3184.FontStyle := FontStyle3185;
-Shape3181.Geometry := Text3184;
-Transform3180.FdChildren.Add(Shape3181);
-Transform3175.FdChildren.Add(Transform3180);
-Group3173.FdChildren.Add(Transform3175);
-Transform2984.FdChildren.Add(Group3173);
-Transform3186 := TTransformNode.Create;
-Transform3186.Translation := Vector3(0, -2.85, 0.01);
-Shape3187 := TShapeNode.Create;
-Appearance3188 := TAppearanceNode.Create;
-Material3189 := TMaterialNode.Create;
-Material3189.DiffuseColor := Vector3(0.7, 0.7, 0.7);
-Material3189.EmissiveColor := Vector3(0.7, 0.7, 0.7);
+FieldVal3068.Add(HAnimJoint353);
+FieldVal3068.Add(HAnimJoint372);
+FieldVal3068.Add(HAnimJoint387);
+FieldVal3068.Add(HAnimJoint402);
+FieldVal3068.Add(HAnimJoint417);
+FieldVal3068.Add(HAnimJoint432);
+FieldVal3068.Add(HAnimJoint447);
+FieldVal3068.Add(HAnimJoint462);
+FieldVal3068.Add(HAnimJoint477);
+FieldVal3068.Add(HAnimJoint492);
+FieldVal3068.Add(HAnimJoint507);
+FieldVal3068.Add(HAnimJoint522);
+FieldVal3068.Add(HAnimJoint541);
+FieldVal3068.Add(HAnimJoint564);
+FieldVal3068.Add(HAnimJoint579);
+FieldVal3068.Add(HAnimJoint594);
+FieldVal3068.Add(HAnimJoint609);
+FieldVal3068.Add(HAnimJoint624);
+FieldVal3068.Add(HAnimJoint639);
+FieldVal3068.Add(HAnimJoint654);
+FieldVal3068.Add(HAnimJoint669);
+FieldVal3068.Add(HAnimJoint684);
+FieldVal3068.Add(HAnimJoint699);
+FieldVal3068.Add(HAnimJoint714);
+FieldVal3068.Add(HAnimJoint729);
+FieldVal3068.Add(HAnimJoint744);
+FieldVal3068.Add(HAnimJoint759);
+FieldVal3068.Add(HAnimJoint774);
+FieldVal3068.Add(HAnimJoint789);
+FieldVal3068.Add(HAnimJoint808);
+FieldVal3068.Add(HAnimJoint823);
+FieldVal3068.Add(HAnimJoint838);
+FieldVal3068.Add(HAnimJoint853);
+FieldVal3068.Add(HAnimJoint868);
+FieldVal3068.Add(HAnimJoint883);
+FieldVal3068.Add(HAnimJoint898);
+FieldVal3068.Add(HAnimJoint913);
+FieldVal3068.Add(HAnimJoint928);
+FieldVal3068.Add(HAnimJoint943);
+FieldVal3068.Add(HAnimJoint958);
 end;
 
 procedure InitHAnimGimbalJointController22Part258;
 begin
-Appearance3188.Material := Material3189;
-Shape3187.Appearance := Appearance3188;
-Text3190 := TTextNode.Create;
-Text3190.SetText(['INPUT: click a box, type meters, Enter', '(or type: x y z)  range -6 to +6']);
-FontStyle3191 := TFontStyleNode.Create;
-FontStyle3191.Size := 0.08;
-FontStyle3191.Spacing := 1.4;
-FontStyle3191.Justify := fjMiddle;
-FontStyle3191.JustifyMinor := fjMiddle;
-Text3190.FontStyle := FontStyle3191;
-Shape3187.Geometry := Text3190;
-Transform3186.FdChildren.Add(Shape3187);
-Transform2984.FdChildren.Add(Transform3186);
-Layer2604.FdChildren.Add(Transform2984);
-Transform3192 := TTransformNode.Create;
-Transform3192.Translation := Vector3(0.15, -2.45, 0.05);
-Shape3193 := TShapeNode.Create;
-Appearance3194 := TAppearanceNode.Create;
-Material3195 := TMaterialNode.Create;
-Material3195.DiffuseColor := Vector3(1, 1, 1);
-Material3195.EmissiveColor := Vector3(1, 1, 1);
-Appearance3194.Material := Material3195;
-Shape3193.Appearance := Appearance3194;
-Text3196 := TTextNode.Create;
-Text3196.X3DName := 'txtStatus';
-Text3196.SetText(['MODE JOINT  |  H keys']);
-FontStyle3197 := TFontStyleNode.Create;
-FontStyle3197.Size := 0.12;
-FontStyle3197.Spacing := 1.25;
-FontStyle3197.Justify := fjMiddle;
-FontStyle3197.JustifyMinor := fjFirst;
-Text3196.FontStyle := FontStyle3197;
-Shape3193.Geometry := Text3196;
-Transform3192.FdChildren.Add(Shape3193);
-Layer2604.FdChildren.Add(Transform3192);
-Switch3198 := TSwitchNode.Create;
-Switch3198.X3DName := 'swHelp';
-Transform3199 := TTransformNode.Create;
-Transform3200 := TTransformNode.Create;
-Transform3200.Translation := Vector3(0.15, -3.4, 0.02);
+FieldVal3068.Add(HAnimJoint973);
+FieldVal3068.Add(HAnimJoint988);
+FieldVal3068.Add(HAnimJoint1003);
+FieldVal3068.Add(HAnimJoint1018);
+FieldVal3068.Add(HAnimJoint1033);
+FieldVal3068.Add(HAnimJoint1048);
+FieldVal3068.Add(HAnimJoint1063);
+FieldVal3068.Add(HAnimJoint1078);
+FieldVal3068.Add(HAnimJoint1093);
+FieldVal3068.Add(HAnimJoint1108);
+FieldVal3068.Add(HAnimJoint1123);
+FieldVal3068.Add(HAnimJoint1138);
+FieldVal3068.Add(HAnimJoint1153);
+FieldVal3068.Add(HAnimJoint1168);
+FieldVal3068.Add(HAnimJoint1191);
+FieldVal3068.Add(HAnimJoint1206);
+FieldVal3068.Add(HAnimJoint1221);
+FieldVal3068.Add(HAnimJoint1236);
+FieldVal3068.Add(HAnimJoint1251);
+FieldVal3068.Add(HAnimJoint1266);
+FieldVal3068.Add(HAnimJoint1281);
+FieldVal3068.Add(HAnimJoint1296);
+FieldVal3068.Add(HAnimJoint1335);
+FieldVal3068.Add(HAnimJoint1350);
+FieldVal3068.Add(HAnimJoint1365);
+FieldVal3068.Add(HAnimJoint1380);
+FieldVal3068.Add(HAnimJoint1395);
+FieldVal3068.Add(HAnimJoint1410);
+FieldVal3068.Add(HAnimJoint1425);
+FieldVal3068.Add(HAnimJoint1440);
+FieldVal3068.Add(HAnimJoint1455);
+FieldVal3068.Add(HAnimJoint1470);
+FieldVal3068.Add(HAnimJoint1485);
+FieldVal3068.Add(HAnimJoint1500);
+FieldVal3068.Add(HAnimJoint1527);
+FieldVal3068.Add(HAnimJoint1542);
+FieldVal3068.Add(HAnimJoint1557);
+FieldVal3068.Add(HAnimJoint1572);
+FieldVal3068.Add(HAnimJoint1587);
+FieldVal3068.Add(HAnimJoint1602);
 end;
 
 procedure InitHAnimGimbalJointController22Part259;
 begin
-Shape3201 := TShapeNode.Create;
-Appearance3202 := TAppearanceNode.Create;
-Material3203 := TMaterialNode.Create;
-Material3203.DiffuseColor := Vector3(0.02, 0.03, 0.08);
-Material3203.Transparency := 0.1;
-Appearance3202.Material := Material3203;
-Shape3201.Appearance := Appearance3202;
-Box3204 := TBoxNode.Create;
-Box3204.Size := Vector3(4.5, 1.3, 0.01);
-Shape3201.Geometry := Box3204;
-Transform3200.FdChildren.Add(Shape3201);
-Transform3199.FdChildren.Add(Transform3200);
-Transform3205 := TTransformNode.Create;
-Transform3205.Translation := Vector3(-2.05, -2.82, 0.06);
-Shape3206 := TShapeNode.Create;
-Appearance3207 := TAppearanceNode.Create;
-Material3208 := TMaterialNode.Create;
-Material3208.DiffuseColor := Vector3(1, 1, 1);
-Material3208.EmissiveColor := Vector3(0.95, 0.95, 0.85);
-Appearance3207.Material := Material3208;
-Shape3206.Appearance := Appearance3207;
-Text3209 := TTextNode.Create;
-Text3209.SetText(['KEYBOARD   H closes help, I says where you are, Esc = joint mode', 'J joint mode: Up parent, Down child, Left/Right sibling,', '   PgUp/PgDn or P/N previous/next joint, Home/End first/last', 'R rotate mode: X Y Z or Up/Down choose axis, Left/Right adjust', '   Shift = 10 degrees, Alt = 0.1, Home/End = limits, 0 = zero axis', '   Delete = reset joint, Enter = type a value (Enter again applies)', 'T translate mode: same keys, moves the humanoid root in meters', 'D deselect   E export   L import   M sound on/off   V voice on/off', 'Mouse: hover gives sounds. Axis tones: X low, Y mid, Z high.', '   X = 1 pulse, Y = 2 pulses, Z = 3 pulses. Pitch rises with value.']);
-FontStyle3210 := TFontStyleNode.Create;
-FontStyle3210.Size := 0.085;
-FontStyle3210.Spacing := 1.2;
-FontStyle3210.Justify := fjBegin;
-FontStyle3210.JustifyMinor := fjFirst;
-Text3209.FontStyle := FontStyle3210;
-Shape3206.Geometry := Text3209;
-Transform3205.FdChildren.Add(Shape3206);
-Transform3199.FdChildren.Add(Transform3205);
-Switch3198.FdChildren.Add(Transform3199);
-Layer2604.FdChildren.Add(Switch3198);
-StringSensor3211 := TStringSensorNode.Create;
-StringSensor3211.X3DName := 'strSens';
-Layer2604.FdChildren.Add(StringSensor3211);
-StringSensor3212 := TStringSensorNode.Create;
-StringSensor3212.X3DName := 'strSensT';
-Layer2604.FdChildren.Add(StringSensor3212);
+FieldVal3068.Add(HAnimJoint1617);
+FieldVal3068.Add(HAnimJoint1632);
+FieldVal3068.Add(HAnimJoint1647);
+FieldVal3068.Add(HAnimJoint1662);
+FieldVal3068.Add(HAnimJoint1677);
+FieldVal3068.Add(HAnimJoint1692);
+FieldVal3068.Add(HAnimJoint1707);
+FieldVal3068.Add(HAnimJoint1722);
+FieldVal3068.Add(HAnimJoint1737);
+FieldVal3068.Add(HAnimJoint1756);
+FieldVal3068.Add(HAnimJoint1771);
+FieldVal3068.Add(HAnimJoint1786);
+FieldVal3068.Add(HAnimJoint1801);
+FieldVal3068.Add(HAnimJoint1816);
+FieldVal3068.Add(HAnimJoint1831);
+FieldVal3068.Add(HAnimJoint1846);
+FieldVal3068.Add(HAnimJoint1861);
+FieldVal3068.Add(HAnimJoint1876);
+FieldVal3068.Add(HAnimJoint1891);
+FieldVal3068.Add(HAnimJoint1906);
+FieldVal3068.Add(HAnimJoint1921);
+FieldVal3068.Add(HAnimJoint1936);
+FieldVal3068.Add(HAnimJoint1963);
+FieldVal3068.Add(HAnimJoint1978);
+FieldVal3068.Add(HAnimJoint1993);
+FieldVal3068.Add(HAnimJoint2008);
+FieldVal3068.Add(HAnimJoint2023);
+FieldVal3068.Add(HAnimJoint2038);
+FieldVal3068.Add(HAnimJoint2053);
+FieldVal3068.Add(HAnimJoint2068);
+FieldVal3068.Add(HAnimJoint2083);
+FieldVal3068.Add(HAnimJoint2098);
+FieldVal3068.Add(HAnimJoint2113);
+FieldVal3068.Add(HAnimJoint2128);
+FieldVal3068.Add(HAnimJoint2143);
+FieldVal3068.Add(HAnimJoint2158);
+FieldVal3068.Add(HAnimJoint2173);
+FieldVal3068.Add(HAnimJoint2192);
+FieldVal3068.Add(HAnimJoint2207);
+FieldVal3068.Add(HAnimJoint2222);
 end;
 
 procedure InitHAnimGimbalJointController22Part260;
 begin
-Script3213 := TScriptNode.Create;
-Script3213.X3DName := 'controller';
-Script3213.DirectOutput := True;
-FieldVal3214 := TMFNode.CreateUndefined(Script3213, False, 'joints');
-Script3213.AddCustomFieldOrEvent(FieldVal3214);
-FieldVal3214.Add(HAnimJoint18);
-FieldVal3214.Add(HAnimJoint37);
-FieldVal3214.Add(HAnimJoint56);
-FieldVal3214.Add(HAnimJoint71);
-FieldVal3214.Add(HAnimJoint86);
-FieldVal3214.Add(HAnimJoint105);
-FieldVal3214.Add(HAnimJoint128);
-FieldVal3214.Add(HAnimJoint143);
-FieldVal3214.Add(HAnimJoint158);
-FieldVal3214.Add(HAnimJoint173);
-FieldVal3214.Add(HAnimJoint188);
-FieldVal3214.Add(HAnimJoint203);
-FieldVal3214.Add(HAnimJoint218);
-FieldVal3214.Add(HAnimJoint233);
-FieldVal3214.Add(HAnimJoint248);
-FieldVal3214.Add(HAnimJoint263);
-FieldVal3214.Add(HAnimJoint278);
-FieldVal3214.Add(HAnimJoint293);
-FieldVal3214.Add(HAnimJoint308);
-FieldVal3214.Add(HAnimJoint323);
-FieldVal3214.Add(HAnimJoint338);
-FieldVal3214.Add(HAnimJoint353);
-FieldVal3214.Add(HAnimJoint372);
-FieldVal3214.Add(HAnimJoint387);
-FieldVal3214.Add(HAnimJoint402);
-FieldVal3214.Add(HAnimJoint417);
-FieldVal3214.Add(HAnimJoint432);
-FieldVal3214.Add(HAnimJoint447);
-FieldVal3214.Add(HAnimJoint462);
-FieldVal3214.Add(HAnimJoint477);
-FieldVal3214.Add(HAnimJoint492);
-FieldVal3214.Add(HAnimJoint507);
-FieldVal3214.Add(HAnimJoint522);
-FieldVal3214.Add(HAnimJoint541);
-FieldVal3214.Add(HAnimJoint564);
+FieldVal3068.Add(HAnimJoint2237);
+FieldVal3068.Add(HAnimJoint2252);
+FieldVal3068.Add(HAnimJoint2267);
+FieldVal3068.Add(HAnimJoint2282);
+FieldVal3068.Add(HAnimJoint2297);
+FieldVal3215 := TMFNode.CreateUndefined(Script3067, False, 'lmats');
+Script3067.AddCustomFieldOrEvent(FieldVal3215);
+FieldVal3215.Add(Material30);
+FieldVal3215.Add(Material49);
+FieldVal3215.Add(Material68);
+FieldVal3215.Add(Material83);
+FieldVal3215.Add(Material98);
+FieldVal3215.Add(Material117);
+FieldVal3215.Add(Material140);
+FieldVal3215.Add(Material155);
+FieldVal3215.Add(Material170);
+FieldVal3215.Add(Material185);
+FieldVal3215.Add(Material200);
+FieldVal3215.Add(Material215);
+FieldVal3215.Add(Material230);
+FieldVal3215.Add(Material245);
+FieldVal3215.Add(Material260);
+FieldVal3215.Add(Material275);
+FieldVal3215.Add(Material290);
+FieldVal3215.Add(Material305);
+FieldVal3215.Add(Material320);
+FieldVal3215.Add(Material335);
+FieldVal3215.Add(Material350);
+FieldVal3215.Add(Material365);
+FieldVal3215.Add(Material384);
+FieldVal3215.Add(Material399);
+FieldVal3215.Add(Material414);
+FieldVal3215.Add(Material429);
+FieldVal3215.Add(Material444);
+FieldVal3215.Add(Material459);
+FieldVal3215.Add(Material474);
+FieldVal3215.Add(Material489);
+FieldVal3215.Add(Material504);
+FieldVal3215.Add(Material519);
+FieldVal3215.Add(Material534);
 end;
 
 procedure InitHAnimGimbalJointController22Part261;
 begin
-FieldVal3214.Add(HAnimJoint579);
-FieldVal3214.Add(HAnimJoint594);
-FieldVal3214.Add(HAnimJoint609);
-FieldVal3214.Add(HAnimJoint624);
-FieldVal3214.Add(HAnimJoint639);
-FieldVal3214.Add(HAnimJoint654);
-FieldVal3214.Add(HAnimJoint669);
-FieldVal3214.Add(HAnimJoint684);
-FieldVal3214.Add(HAnimJoint699);
-FieldVal3214.Add(HAnimJoint714);
-FieldVal3214.Add(HAnimJoint729);
-FieldVal3214.Add(HAnimJoint744);
-FieldVal3214.Add(HAnimJoint759);
-FieldVal3214.Add(HAnimJoint774);
-FieldVal3214.Add(HAnimJoint789);
-FieldVal3214.Add(HAnimJoint808);
-FieldVal3214.Add(HAnimJoint823);
-FieldVal3214.Add(HAnimJoint838);
-FieldVal3214.Add(HAnimJoint853);
-FieldVal3214.Add(HAnimJoint868);
-FieldVal3214.Add(HAnimJoint883);
-FieldVal3214.Add(HAnimJoint898);
-FieldVal3214.Add(HAnimJoint913);
-FieldVal3214.Add(HAnimJoint928);
-FieldVal3214.Add(HAnimJoint943);
-FieldVal3214.Add(HAnimJoint958);
-FieldVal3214.Add(HAnimJoint973);
-FieldVal3214.Add(HAnimJoint988);
-FieldVal3214.Add(HAnimJoint1003);
-FieldVal3214.Add(HAnimJoint1018);
-FieldVal3214.Add(HAnimJoint1033);
-FieldVal3214.Add(HAnimJoint1048);
-FieldVal3214.Add(HAnimJoint1063);
-FieldVal3214.Add(HAnimJoint1078);
-FieldVal3214.Add(HAnimJoint1093);
-FieldVal3214.Add(HAnimJoint1108);
-FieldVal3214.Add(HAnimJoint1123);
-FieldVal3214.Add(HAnimJoint1138);
-FieldVal3214.Add(HAnimJoint1153);
-FieldVal3214.Add(HAnimJoint1168);
+FieldVal3215.Add(Material553);
+FieldVal3215.Add(Material576);
+FieldVal3215.Add(Material591);
+FieldVal3215.Add(Material606);
+FieldVal3215.Add(Material621);
+FieldVal3215.Add(Material636);
+FieldVal3215.Add(Material651);
+FieldVal3215.Add(Material666);
+FieldVal3215.Add(Material681);
+FieldVal3215.Add(Material696);
+FieldVal3215.Add(Material711);
+FieldVal3215.Add(Material726);
+FieldVal3215.Add(Material741);
+FieldVal3215.Add(Material756);
+FieldVal3215.Add(Material771);
+FieldVal3215.Add(Material786);
+FieldVal3215.Add(Material801);
+FieldVal3215.Add(Material820);
+FieldVal3215.Add(Material835);
+FieldVal3215.Add(Material850);
+FieldVal3215.Add(Material865);
+FieldVal3215.Add(Material880);
+FieldVal3215.Add(Material895);
+FieldVal3215.Add(Material910);
+FieldVal3215.Add(Material925);
+FieldVal3215.Add(Material940);
+FieldVal3215.Add(Material955);
+FieldVal3215.Add(Material970);
+FieldVal3215.Add(Material985);
+FieldVal3215.Add(Material1000);
+FieldVal3215.Add(Material1015);
+FieldVal3215.Add(Material1030);
+FieldVal3215.Add(Material1045);
+FieldVal3215.Add(Material1060);
+FieldVal3215.Add(Material1075);
+FieldVal3215.Add(Material1090);
+FieldVal3215.Add(Material1105);
+FieldVal3215.Add(Material1120);
+FieldVal3215.Add(Material1135);
+FieldVal3215.Add(Material1150);
 end;
 
 procedure InitHAnimGimbalJointController22Part262;
 begin
-FieldVal3214.Add(HAnimJoint1191);
-FieldVal3214.Add(HAnimJoint1206);
-FieldVal3214.Add(HAnimJoint1221);
-FieldVal3214.Add(HAnimJoint1236);
-FieldVal3214.Add(HAnimJoint1251);
-FieldVal3214.Add(HAnimJoint1266);
-FieldVal3214.Add(HAnimJoint1281);
-FieldVal3214.Add(HAnimJoint1296);
-FieldVal3214.Add(HAnimJoint1335);
-FieldVal3214.Add(HAnimJoint1350);
-FieldVal3214.Add(HAnimJoint1365);
-FieldVal3214.Add(HAnimJoint1380);
-FieldVal3214.Add(HAnimJoint1395);
-FieldVal3214.Add(HAnimJoint1410);
-FieldVal3214.Add(HAnimJoint1425);
-FieldVal3214.Add(HAnimJoint1440);
-FieldVal3214.Add(HAnimJoint1455);
-FieldVal3214.Add(HAnimJoint1470);
-FieldVal3214.Add(HAnimJoint1485);
-FieldVal3214.Add(HAnimJoint1500);
-FieldVal3214.Add(HAnimJoint1527);
-FieldVal3214.Add(HAnimJoint1542);
-FieldVal3214.Add(HAnimJoint1557);
-FieldVal3214.Add(HAnimJoint1572);
-FieldVal3214.Add(HAnimJoint1587);
-FieldVal3214.Add(HAnimJoint1602);
-FieldVal3214.Add(HAnimJoint1617);
-FieldVal3214.Add(HAnimJoint1632);
-FieldVal3214.Add(HAnimJoint1647);
-FieldVal3214.Add(HAnimJoint1662);
-FieldVal3214.Add(HAnimJoint1677);
-FieldVal3214.Add(HAnimJoint1692);
-FieldVal3214.Add(HAnimJoint1707);
-FieldVal3214.Add(HAnimJoint1722);
-FieldVal3214.Add(HAnimJoint1737);
-FieldVal3214.Add(HAnimJoint1756);
-FieldVal3214.Add(HAnimJoint1771);
-FieldVal3214.Add(HAnimJoint1786);
-FieldVal3214.Add(HAnimJoint1801);
-FieldVal3214.Add(HAnimJoint1816);
+FieldVal3215.Add(Material1165);
+FieldVal3215.Add(Material1180);
+FieldVal3215.Add(Material1203);
+FieldVal3215.Add(Material1218);
+FieldVal3215.Add(Material1233);
+FieldVal3215.Add(Material1248);
+FieldVal3215.Add(Material1263);
+FieldVal3215.Add(Material1278);
+FieldVal3215.Add(Material1293);
+FieldVal3215.Add(Material1308);
+FieldVal3215.Add(Material1347);
+FieldVal3215.Add(Material1362);
+FieldVal3215.Add(Material1377);
+FieldVal3215.Add(Material1392);
+FieldVal3215.Add(Material1407);
+FieldVal3215.Add(Material1422);
+FieldVal3215.Add(Material1437);
+FieldVal3215.Add(Material1452);
+FieldVal3215.Add(Material1467);
+FieldVal3215.Add(Material1482);
+FieldVal3215.Add(Material1497);
+FieldVal3215.Add(Material1512);
+FieldVal3215.Add(Material1539);
+FieldVal3215.Add(Material1554);
+FieldVal3215.Add(Material1569);
+FieldVal3215.Add(Material1584);
+FieldVal3215.Add(Material1599);
+FieldVal3215.Add(Material1614);
+FieldVal3215.Add(Material1629);
+FieldVal3215.Add(Material1644);
+FieldVal3215.Add(Material1659);
+FieldVal3215.Add(Material1674);
+FieldVal3215.Add(Material1689);
+FieldVal3215.Add(Material1704);
+FieldVal3215.Add(Material1719);
+FieldVal3215.Add(Material1734);
+FieldVal3215.Add(Material1749);
+FieldVal3215.Add(Material1768);
+FieldVal3215.Add(Material1783);
+FieldVal3215.Add(Material1798);
 end;
 
 procedure InitHAnimGimbalJointController22Part263;
 begin
-FieldVal3214.Add(HAnimJoint1831);
-FieldVal3214.Add(HAnimJoint1846);
-FieldVal3214.Add(HAnimJoint1861);
-FieldVal3214.Add(HAnimJoint1876);
-FieldVal3214.Add(HAnimJoint1891);
-FieldVal3214.Add(HAnimJoint1906);
-FieldVal3214.Add(HAnimJoint1921);
-FieldVal3214.Add(HAnimJoint1936);
-FieldVal3214.Add(HAnimJoint1963);
-FieldVal3214.Add(HAnimJoint1978);
-FieldVal3214.Add(HAnimJoint1993);
-FieldVal3214.Add(HAnimJoint2008);
-FieldVal3214.Add(HAnimJoint2023);
-FieldVal3214.Add(HAnimJoint2038);
-FieldVal3214.Add(HAnimJoint2053);
-FieldVal3214.Add(HAnimJoint2068);
-FieldVal3214.Add(HAnimJoint2083);
-FieldVal3214.Add(HAnimJoint2098);
-FieldVal3214.Add(HAnimJoint2113);
-FieldVal3214.Add(HAnimJoint2128);
-FieldVal3214.Add(HAnimJoint2143);
-FieldVal3214.Add(HAnimJoint2158);
-FieldVal3214.Add(HAnimJoint2173);
-FieldVal3214.Add(HAnimJoint2192);
-FieldVal3214.Add(HAnimJoint2207);
-FieldVal3214.Add(HAnimJoint2222);
-FieldVal3214.Add(HAnimJoint2237);
-FieldVal3214.Add(HAnimJoint2252);
-FieldVal3214.Add(HAnimJoint2267);
-FieldVal3214.Add(HAnimJoint2282);
-FieldVal3214.Add(HAnimJoint2297);
-FieldVal3361 := TMFNode.CreateUndefined(Script3213, False, 'lmats');
-Script3213.AddCustomFieldOrEvent(FieldVal3361);
-FieldVal3361.Add(Material30);
-FieldVal3361.Add(Material49);
-FieldVal3361.Add(Material68);
-FieldVal3361.Add(Material83);
-FieldVal3361.Add(Material98);
-FieldVal3361.Add(Material117);
-FieldVal3361.Add(Material140);
+FieldVal3215.Add(Material1813);
+FieldVal3215.Add(Material1828);
+FieldVal3215.Add(Material1843);
+FieldVal3215.Add(Material1858);
+FieldVal3215.Add(Material1873);
+FieldVal3215.Add(Material1888);
+FieldVal3215.Add(Material1903);
+FieldVal3215.Add(Material1918);
+FieldVal3215.Add(Material1933);
+FieldVal3215.Add(Material1948);
+FieldVal3215.Add(Material1975);
+FieldVal3215.Add(Material1990);
+FieldVal3215.Add(Material2005);
+FieldVal3215.Add(Material2020);
+FieldVal3215.Add(Material2035);
+FieldVal3215.Add(Material2050);
+FieldVal3215.Add(Material2065);
+FieldVal3215.Add(Material2080);
+FieldVal3215.Add(Material2095);
+FieldVal3215.Add(Material2110);
+FieldVal3215.Add(Material2125);
+FieldVal3215.Add(Material2140);
+FieldVal3215.Add(Material2155);
+FieldVal3215.Add(Material2170);
+FieldVal3215.Add(Material2185);
+FieldVal3215.Add(Material2204);
+FieldVal3215.Add(Material2219);
+FieldVal3215.Add(Material2234);
+FieldVal3215.Add(Material2249);
+FieldVal3215.Add(Material2264);
+FieldVal3215.Add(Material2279);
+FieldVal3215.Add(Material2294);
+FieldVal3215.Add(Material2309);
+FieldVal3362 := TMFNode.CreateUndefined(Script3067, False, 'mats');
+Script3067.AddCustomFieldOrEvent(FieldVal3362);
+FieldVal3362.Add(Material25);
+FieldVal3362.Add(Material44);
+FieldVal3362.Add(Material63);
+FieldVal3362.Add(Material78);
+FieldVal3362.Add(Material93);
 end;
 
 procedure InitHAnimGimbalJointController22Part264;
 begin
-FieldVal3361.Add(Material155);
-FieldVal3361.Add(Material170);
-FieldVal3361.Add(Material185);
-FieldVal3361.Add(Material200);
-FieldVal3361.Add(Material215);
-FieldVal3361.Add(Material230);
-FieldVal3361.Add(Material245);
-FieldVal3361.Add(Material260);
-FieldVal3361.Add(Material275);
-FieldVal3361.Add(Material290);
-FieldVal3361.Add(Material305);
-FieldVal3361.Add(Material320);
-FieldVal3361.Add(Material335);
-FieldVal3361.Add(Material350);
-FieldVal3361.Add(Material365);
-FieldVal3361.Add(Material384);
-FieldVal3361.Add(Material399);
-FieldVal3361.Add(Material414);
-FieldVal3361.Add(Material429);
-FieldVal3361.Add(Material444);
-FieldVal3361.Add(Material459);
-FieldVal3361.Add(Material474);
-FieldVal3361.Add(Material489);
-FieldVal3361.Add(Material504);
-FieldVal3361.Add(Material519);
-FieldVal3361.Add(Material534);
-FieldVal3361.Add(Material553);
-FieldVal3361.Add(Material576);
-FieldVal3361.Add(Material591);
-FieldVal3361.Add(Material606);
-FieldVal3361.Add(Material621);
-FieldVal3361.Add(Material636);
-FieldVal3361.Add(Material651);
-FieldVal3361.Add(Material666);
-FieldVal3361.Add(Material681);
-FieldVal3361.Add(Material696);
-FieldVal3361.Add(Material711);
-FieldVal3361.Add(Material726);
-FieldVal3361.Add(Material741);
-FieldVal3361.Add(Material756);
+FieldVal3362.Add(Material112);
+FieldVal3362.Add(Material135);
+FieldVal3362.Add(Material150);
+FieldVal3362.Add(Material165);
+FieldVal3362.Add(Material180);
+FieldVal3362.Add(Material195);
+FieldVal3362.Add(Material210);
+FieldVal3362.Add(Material225);
+FieldVal3362.Add(Material240);
+FieldVal3362.Add(Material255);
+FieldVal3362.Add(Material270);
+FieldVal3362.Add(Material285);
+FieldVal3362.Add(Material300);
+FieldVal3362.Add(Material315);
+FieldVal3362.Add(Material330);
+FieldVal3362.Add(Material345);
+FieldVal3362.Add(Material360);
+FieldVal3362.Add(Material379);
+FieldVal3362.Add(Material394);
+FieldVal3362.Add(Material409);
+FieldVal3362.Add(Material424);
+FieldVal3362.Add(Material439);
+FieldVal3362.Add(Material454);
+FieldVal3362.Add(Material469);
+FieldVal3362.Add(Material484);
+FieldVal3362.Add(Material499);
+FieldVal3362.Add(Material514);
+FieldVal3362.Add(Material529);
+FieldVal3362.Add(Material548);
+FieldVal3362.Add(Material571);
+FieldVal3362.Add(Material586);
+FieldVal3362.Add(Material601);
+FieldVal3362.Add(Material616);
+FieldVal3362.Add(Material631);
+FieldVal3362.Add(Material646);
+FieldVal3362.Add(Material661);
+FieldVal3362.Add(Material676);
+FieldVal3362.Add(Material691);
+FieldVal3362.Add(Material706);
+FieldVal3362.Add(Material721);
 end;
 
 procedure InitHAnimGimbalJointController22Part265;
 begin
-FieldVal3361.Add(Material771);
-FieldVal3361.Add(Material786);
-FieldVal3361.Add(Material801);
-FieldVal3361.Add(Material820);
-FieldVal3361.Add(Material835);
-FieldVal3361.Add(Material850);
-FieldVal3361.Add(Material865);
-FieldVal3361.Add(Material880);
-FieldVal3361.Add(Material895);
-FieldVal3361.Add(Material910);
-FieldVal3361.Add(Material925);
-FieldVal3361.Add(Material940);
-FieldVal3361.Add(Material955);
-FieldVal3361.Add(Material970);
-FieldVal3361.Add(Material985);
-FieldVal3361.Add(Material1000);
-FieldVal3361.Add(Material1015);
-FieldVal3361.Add(Material1030);
-FieldVal3361.Add(Material1045);
-FieldVal3361.Add(Material1060);
-FieldVal3361.Add(Material1075);
-FieldVal3361.Add(Material1090);
-FieldVal3361.Add(Material1105);
-FieldVal3361.Add(Material1120);
-FieldVal3361.Add(Material1135);
-FieldVal3361.Add(Material1150);
-FieldVal3361.Add(Material1165);
-FieldVal3361.Add(Material1180);
-FieldVal3361.Add(Material1203);
-FieldVal3361.Add(Material1218);
-FieldVal3361.Add(Material1233);
-FieldVal3361.Add(Material1248);
-FieldVal3361.Add(Material1263);
-FieldVal3361.Add(Material1278);
-FieldVal3361.Add(Material1293);
-FieldVal3361.Add(Material1308);
-FieldVal3361.Add(Material1347);
-FieldVal3361.Add(Material1362);
-FieldVal3361.Add(Material1377);
-FieldVal3361.Add(Material1392);
+FieldVal3362.Add(Material736);
+FieldVal3362.Add(Material751);
+FieldVal3362.Add(Material766);
+FieldVal3362.Add(Material781);
+FieldVal3362.Add(Material796);
+FieldVal3362.Add(Material815);
+FieldVal3362.Add(Material830);
+FieldVal3362.Add(Material845);
+FieldVal3362.Add(Material860);
+FieldVal3362.Add(Material875);
+FieldVal3362.Add(Material890);
+FieldVal3362.Add(Material905);
+FieldVal3362.Add(Material920);
+FieldVal3362.Add(Material935);
+FieldVal3362.Add(Material950);
+FieldVal3362.Add(Material965);
+FieldVal3362.Add(Material980);
+FieldVal3362.Add(Material995);
+FieldVal3362.Add(Material1010);
+FieldVal3362.Add(Material1025);
+FieldVal3362.Add(Material1040);
+FieldVal3362.Add(Material1055);
+FieldVal3362.Add(Material1070);
+FieldVal3362.Add(Material1085);
+FieldVal3362.Add(Material1100);
+FieldVal3362.Add(Material1115);
+FieldVal3362.Add(Material1130);
+FieldVal3362.Add(Material1145);
+FieldVal3362.Add(Material1160);
+FieldVal3362.Add(Material1175);
+FieldVal3362.Add(Material1198);
+FieldVal3362.Add(Material1213);
+FieldVal3362.Add(Material1228);
+FieldVal3362.Add(Material1243);
+FieldVal3362.Add(Material1258);
+FieldVal3362.Add(Material1273);
+FieldVal3362.Add(Material1288);
+FieldVal3362.Add(Material1303);
+FieldVal3362.Add(Material1342);
+FieldVal3362.Add(Material1357);
 end;
 
 procedure InitHAnimGimbalJointController22Part266;
 begin
-FieldVal3361.Add(Material1407);
-FieldVal3361.Add(Material1422);
-FieldVal3361.Add(Material1437);
-FieldVal3361.Add(Material1452);
-FieldVal3361.Add(Material1467);
-FieldVal3361.Add(Material1482);
-FieldVal3361.Add(Material1497);
-FieldVal3361.Add(Material1512);
-FieldVal3361.Add(Material1539);
-FieldVal3361.Add(Material1554);
-FieldVal3361.Add(Material1569);
-FieldVal3361.Add(Material1584);
-FieldVal3361.Add(Material1599);
-FieldVal3361.Add(Material1614);
-FieldVal3361.Add(Material1629);
-FieldVal3361.Add(Material1644);
-FieldVal3361.Add(Material1659);
-FieldVal3361.Add(Material1674);
-FieldVal3361.Add(Material1689);
-FieldVal3361.Add(Material1704);
-FieldVal3361.Add(Material1719);
-FieldVal3361.Add(Material1734);
-FieldVal3361.Add(Material1749);
-FieldVal3361.Add(Material1768);
-FieldVal3361.Add(Material1783);
-FieldVal3361.Add(Material1798);
-FieldVal3361.Add(Material1813);
-FieldVal3361.Add(Material1828);
-FieldVal3361.Add(Material1843);
-FieldVal3361.Add(Material1858);
-FieldVal3361.Add(Material1873);
-FieldVal3361.Add(Material1888);
-FieldVal3361.Add(Material1903);
-FieldVal3361.Add(Material1918);
-FieldVal3361.Add(Material1933);
-FieldVal3361.Add(Material1948);
-FieldVal3361.Add(Material1975);
-FieldVal3361.Add(Material1990);
-FieldVal3361.Add(Material2005);
-FieldVal3361.Add(Material2020);
+FieldVal3362.Add(Material1372);
+FieldVal3362.Add(Material1387);
+FieldVal3362.Add(Material1402);
+FieldVal3362.Add(Material1417);
+FieldVal3362.Add(Material1432);
+FieldVal3362.Add(Material1447);
+FieldVal3362.Add(Material1462);
+FieldVal3362.Add(Material1477);
+FieldVal3362.Add(Material1492);
+FieldVal3362.Add(Material1507);
+FieldVal3362.Add(Material1534);
+FieldVal3362.Add(Material1549);
+FieldVal3362.Add(Material1564);
+FieldVal3362.Add(Material1579);
+FieldVal3362.Add(Material1594);
+FieldVal3362.Add(Material1609);
+FieldVal3362.Add(Material1624);
+FieldVal3362.Add(Material1639);
+FieldVal3362.Add(Material1654);
+FieldVal3362.Add(Material1669);
+FieldVal3362.Add(Material1684);
+FieldVal3362.Add(Material1699);
+FieldVal3362.Add(Material1714);
+FieldVal3362.Add(Material1729);
+FieldVal3362.Add(Material1744);
+FieldVal3362.Add(Material1763);
+FieldVal3362.Add(Material1778);
+FieldVal3362.Add(Material1793);
+FieldVal3362.Add(Material1808);
+FieldVal3362.Add(Material1823);
+FieldVal3362.Add(Material1838);
+FieldVal3362.Add(Material1853);
+FieldVal3362.Add(Material1868);
+FieldVal3362.Add(Material1883);
+FieldVal3362.Add(Material1898);
+FieldVal3362.Add(Material1913);
+FieldVal3362.Add(Material1928);
+FieldVal3362.Add(Material1943);
+FieldVal3362.Add(Material1970);
+FieldVal3362.Add(Material1985);
 end;
 
 procedure InitHAnimGimbalJointController22Part267;
 begin
-FieldVal3361.Add(Material2035);
-FieldVal3361.Add(Material2050);
-FieldVal3361.Add(Material2065);
-FieldVal3361.Add(Material2080);
-FieldVal3361.Add(Material2095);
-FieldVal3361.Add(Material2110);
-FieldVal3361.Add(Material2125);
-FieldVal3361.Add(Material2140);
-FieldVal3361.Add(Material2155);
-FieldVal3361.Add(Material2170);
-FieldVal3361.Add(Material2185);
-FieldVal3361.Add(Material2204);
-FieldVal3361.Add(Material2219);
-FieldVal3361.Add(Material2234);
-FieldVal3361.Add(Material2249);
-FieldVal3361.Add(Material2264);
-FieldVal3361.Add(Material2279);
-FieldVal3361.Add(Material2294);
-FieldVal3361.Add(Material2309);
-FieldVal3508 := TMFNode.CreateUndefined(Script3213, False, 'mats');
-Script3213.AddCustomFieldOrEvent(FieldVal3508);
-FieldVal3508.Add(Material25);
-FieldVal3508.Add(Material44);
-FieldVal3508.Add(Material63);
-FieldVal3508.Add(Material78);
-FieldVal3508.Add(Material93);
-FieldVal3508.Add(Material112);
-FieldVal3508.Add(Material135);
-FieldVal3508.Add(Material150);
-FieldVal3508.Add(Material165);
-FieldVal3508.Add(Material180);
-FieldVal3508.Add(Material195);
-FieldVal3508.Add(Material210);
-FieldVal3508.Add(Material225);
-FieldVal3508.Add(Material240);
-FieldVal3508.Add(Material255);
-FieldVal3508.Add(Material270);
-FieldVal3508.Add(Material285);
-FieldVal3508.Add(Material300);
-FieldVal3508.Add(Material315);
+FieldVal3362.Add(Material2000);
+FieldVal3362.Add(Material2015);
+FieldVal3362.Add(Material2030);
+FieldVal3362.Add(Material2045);
+FieldVal3362.Add(Material2060);
+FieldVal3362.Add(Material2075);
+FieldVal3362.Add(Material2090);
+FieldVal3362.Add(Material2105);
+FieldVal3362.Add(Material2120);
+FieldVal3362.Add(Material2135);
+FieldVal3362.Add(Material2150);
+FieldVal3362.Add(Material2165);
+FieldVal3362.Add(Material2180);
+FieldVal3362.Add(Material2199);
+FieldVal3362.Add(Material2214);
+FieldVal3362.Add(Material2229);
+FieldVal3362.Add(Material2244);
+FieldVal3362.Add(Material2259);
+FieldVal3362.Add(Material2274);
+FieldVal3362.Add(Material2289);
+FieldVal3362.Add(Material2304);
+FieldVal3509 := TMFNode.CreateUndefined(Script3067, False, 'sensors');
+Script3067.AddCustomFieldOrEvent(FieldVal3509);
+FieldVal3509.Add(CylinderSensor2462);
+FieldVal3509.Add(CylinderSensor2470);
+FieldVal3509.Add(CylinderSensor2478);
+FieldVal3513 := TMFNode.CreateUndefined(Script3067, False, 'ringXf');
+Script3067.AddCustomFieldOrEvent(FieldVal3513);
+FieldVal3513.Add(Transform2463);
+FieldVal3513.Add(Transform2471);
+FieldVal3513.Add(Transform2479);
+FieldVal3517 := TMFNode.CreateUndefined(Script3067, False, 'ringMat');
+Script3067.AddCustomFieldOrEvent(FieldVal3517);
+FieldVal3517.Add(Material2467);
+FieldVal3517.Add(Material2475);
+FieldVal3517.Add(Material2483);
+FieldVal3521 := TSFNode.CreateUndefined(Script3067, False, 'label');
+Script3067.AddCustomFieldOrEvent(FieldVal3521);
+FieldVal3521.Value := Text2508;
+FieldVal3523 := TSFNode.CreateUndefined(Script3067, False, 'humanoid');
 end;
 
 procedure InitHAnimGimbalJointController22Part268;
 begin
-FieldVal3508.Add(Material330);
-FieldVal3508.Add(Material345);
-FieldVal3508.Add(Material360);
-FieldVal3508.Add(Material379);
-FieldVal3508.Add(Material394);
-FieldVal3508.Add(Material409);
-FieldVal3508.Add(Material424);
-FieldVal3508.Add(Material439);
-FieldVal3508.Add(Material454);
-FieldVal3508.Add(Material469);
-FieldVal3508.Add(Material484);
-FieldVal3508.Add(Material499);
-FieldVal3508.Add(Material514);
-FieldVal3508.Add(Material529);
-FieldVal3508.Add(Material548);
-FieldVal3508.Add(Material571);
-FieldVal3508.Add(Material586);
-FieldVal3508.Add(Material601);
-FieldVal3508.Add(Material616);
-FieldVal3508.Add(Material631);
-FieldVal3508.Add(Material646);
-FieldVal3508.Add(Material661);
-FieldVal3508.Add(Material676);
-FieldVal3508.Add(Material691);
-FieldVal3508.Add(Material706);
-FieldVal3508.Add(Material721);
-FieldVal3508.Add(Material736);
-FieldVal3508.Add(Material751);
-FieldVal3508.Add(Material766);
-FieldVal3508.Add(Material781);
-FieldVal3508.Add(Material796);
-FieldVal3508.Add(Material815);
-FieldVal3508.Add(Material830);
-FieldVal3508.Add(Material845);
-FieldVal3508.Add(Material860);
-FieldVal3508.Add(Material875);
-FieldVal3508.Add(Material890);
-FieldVal3508.Add(Material905);
-FieldVal3508.Add(Material920);
-FieldVal3508.Add(Material935);
+Script3067.AddCustomFieldOrEvent(FieldVal3523);
+FieldVal3523.Value := HAnimHumanoid17;
+FieldVal3525 := TSFNode.CreateUndefined(Script3067, False, 'ioText');
+Script3067.AddCustomFieldOrEvent(FieldVal3525);
+FieldVal3525.Value := Text2645;
+FieldVal3527 := TMFNode.CreateUndefined(Script3067, False, 'jxf');
+Script3067.AddCustomFieldOrEvent(FieldVal3527);
+FieldVal3527.Add(Transform21);
+FieldVal3527.Add(Transform40);
+FieldVal3527.Add(Transform59);
+FieldVal3527.Add(Transform74);
+FieldVal3527.Add(Transform89);
+FieldVal3527.Add(Transform108);
+FieldVal3527.Add(Transform131);
+FieldVal3527.Add(Transform146);
+FieldVal3527.Add(Transform161);
+FieldVal3527.Add(Transform177);
+FieldVal3527.Add(Transform191);
+FieldVal3527.Add(Transform206);
+FieldVal3527.Add(Transform221);
+FieldVal3527.Add(Transform236);
+FieldVal3527.Add(Transform252);
+FieldVal3527.Add(Transform266);
+FieldVal3527.Add(Transform281);
+FieldVal3527.Add(Transform296);
+FieldVal3527.Add(Transform311);
+FieldVal3527.Add(Transform327);
+FieldVal3527.Add(Transform341);
+FieldVal3527.Add(Transform356);
+FieldVal3527.Add(Transform375);
+FieldVal3527.Add(Transform390);
+FieldVal3527.Add(Transform405);
+FieldVal3527.Add(Transform421);
+FieldVal3527.Add(Transform435);
+FieldVal3527.Add(Transform450);
+FieldVal3527.Add(Transform465);
+FieldVal3527.Add(Transform481);
+FieldVal3527.Add(Transform495);
+FieldVal3527.Add(Transform510);
+FieldVal3527.Add(Transform525);
 end;
 
 procedure InitHAnimGimbalJointController22Part269;
 begin
-FieldVal3508.Add(Material950);
-FieldVal3508.Add(Material965);
-FieldVal3508.Add(Material980);
-FieldVal3508.Add(Material995);
-FieldVal3508.Add(Material1010);
-FieldVal3508.Add(Material1025);
-FieldVal3508.Add(Material1040);
-FieldVal3508.Add(Material1055);
-FieldVal3508.Add(Material1070);
-FieldVal3508.Add(Material1085);
-FieldVal3508.Add(Material1100);
-FieldVal3508.Add(Material1115);
-FieldVal3508.Add(Material1130);
-FieldVal3508.Add(Material1145);
-FieldVal3508.Add(Material1160);
-FieldVal3508.Add(Material1175);
-FieldVal3508.Add(Material1198);
-FieldVal3508.Add(Material1213);
-FieldVal3508.Add(Material1228);
-FieldVal3508.Add(Material1243);
-FieldVal3508.Add(Material1258);
-FieldVal3508.Add(Material1273);
-FieldVal3508.Add(Material1288);
-FieldVal3508.Add(Material1303);
-FieldVal3508.Add(Material1342);
-FieldVal3508.Add(Material1357);
-FieldVal3508.Add(Material1372);
-FieldVal3508.Add(Material1387);
-FieldVal3508.Add(Material1402);
-FieldVal3508.Add(Material1417);
-FieldVal3508.Add(Material1432);
-FieldVal3508.Add(Material1447);
-FieldVal3508.Add(Material1462);
-FieldVal3508.Add(Material1477);
-FieldVal3508.Add(Material1492);
-FieldVal3508.Add(Material1507);
-FieldVal3508.Add(Material1534);
-FieldVal3508.Add(Material1549);
-FieldVal3508.Add(Material1564);
-FieldVal3508.Add(Material1579);
+FieldVal3527.Add(Transform544);
+FieldVal3527.Add(Transform567);
+FieldVal3527.Add(Transform582);
+FieldVal3527.Add(Transform597);
+FieldVal3527.Add(Transform613);
+FieldVal3527.Add(Transform627);
+FieldVal3527.Add(Transform642);
+FieldVal3527.Add(Transform657);
+FieldVal3527.Add(Transform672);
+FieldVal3527.Add(Transform688);
+FieldVal3527.Add(Transform702);
+FieldVal3527.Add(Transform717);
+FieldVal3527.Add(Transform732);
+FieldVal3527.Add(Transform747);
+FieldVal3527.Add(Transform763);
+FieldVal3527.Add(Transform777);
+FieldVal3527.Add(Transform792);
+FieldVal3527.Add(Transform811);
+FieldVal3527.Add(Transform826);
+FieldVal3527.Add(Transform841);
+FieldVal3527.Add(Transform857);
+FieldVal3527.Add(Transform871);
+FieldVal3527.Add(Transform886);
+FieldVal3527.Add(Transform901);
+FieldVal3527.Add(Transform917);
+FieldVal3527.Add(Transform931);
+FieldVal3527.Add(Transform946);
+FieldVal3527.Add(Transform961);
+FieldVal3527.Add(Transform976);
+FieldVal3527.Add(Transform991);
+FieldVal3527.Add(Transform1006);
+FieldVal3527.Add(Transform1021);
+FieldVal3527.Add(Transform1036);
+FieldVal3527.Add(Transform1051);
+FieldVal3527.Add(Transform1066);
+FieldVal3527.Add(Transform1081);
+FieldVal3527.Add(Transform1096);
+FieldVal3527.Add(Transform1111);
+FieldVal3527.Add(Transform1126);
+FieldVal3527.Add(Transform1141);
 end;
 
 procedure InitHAnimGimbalJointController22Part270;
 begin
-FieldVal3508.Add(Material1594);
-FieldVal3508.Add(Material1609);
-FieldVal3508.Add(Material1624);
-FieldVal3508.Add(Material1639);
-FieldVal3508.Add(Material1654);
-FieldVal3508.Add(Material1669);
-FieldVal3508.Add(Material1684);
-FieldVal3508.Add(Material1699);
-FieldVal3508.Add(Material1714);
-FieldVal3508.Add(Material1729);
-FieldVal3508.Add(Material1744);
-FieldVal3508.Add(Material1763);
-FieldVal3508.Add(Material1778);
-FieldVal3508.Add(Material1793);
-FieldVal3508.Add(Material1808);
-FieldVal3508.Add(Material1823);
-FieldVal3508.Add(Material1838);
-FieldVal3508.Add(Material1853);
-FieldVal3508.Add(Material1868);
-FieldVal3508.Add(Material1883);
-FieldVal3508.Add(Material1898);
-FieldVal3508.Add(Material1913);
-FieldVal3508.Add(Material1928);
-FieldVal3508.Add(Material1943);
-FieldVal3508.Add(Material1970);
-FieldVal3508.Add(Material1985);
-FieldVal3508.Add(Material2000);
-FieldVal3508.Add(Material2015);
-FieldVal3508.Add(Material2030);
-FieldVal3508.Add(Material2045);
-FieldVal3508.Add(Material2060);
-FieldVal3508.Add(Material2075);
-FieldVal3508.Add(Material2090);
-FieldVal3508.Add(Material2105);
-FieldVal3508.Add(Material2120);
-FieldVal3508.Add(Material2135);
-FieldVal3508.Add(Material2150);
-FieldVal3508.Add(Material2165);
-FieldVal3508.Add(Material2180);
-FieldVal3508.Add(Material2199);
+FieldVal3527.Add(Transform1156);
+FieldVal3527.Add(Transform1171);
+FieldVal3527.Add(Transform1194);
+FieldVal3527.Add(Transform1209);
+FieldVal3527.Add(Transform1224);
+FieldVal3527.Add(Transform1239);
+FieldVal3527.Add(Transform1254);
+FieldVal3527.Add(Transform1269);
+FieldVal3527.Add(Transform1284);
+FieldVal3527.Add(Transform1299);
+FieldVal3527.Add(Transform1339);
+FieldVal3527.Add(Transform1354);
+FieldVal3527.Add(Transform1369);
+FieldVal3527.Add(Transform1384);
+FieldVal3527.Add(Transform1399);
+FieldVal3527.Add(Transform1414);
+FieldVal3527.Add(Transform1429);
+FieldVal3527.Add(Transform1443);
+FieldVal3527.Add(Transform1458);
+FieldVal3527.Add(Transform1473);
+FieldVal3527.Add(Transform1488);
+FieldVal3527.Add(Transform1503);
+FieldVal3527.Add(Transform1530);
+FieldVal3527.Add(Transform1545);
+FieldVal3527.Add(Transform1560);
+FieldVal3527.Add(Transform1576);
+FieldVal3527.Add(Transform1590);
+FieldVal3527.Add(Transform1605);
+FieldVal3527.Add(Transform1620);
+FieldVal3527.Add(Transform1635);
+FieldVal3527.Add(Transform1651);
+FieldVal3527.Add(Transform1665);
+FieldVal3527.Add(Transform1680);
+FieldVal3527.Add(Transform1695);
+FieldVal3527.Add(Transform1710);
+FieldVal3527.Add(Transform1726);
+FieldVal3527.Add(Transform1740);
+FieldVal3527.Add(Transform1759);
+FieldVal3527.Add(Transform1774);
+FieldVal3527.Add(Transform1789);
 end;
 
 procedure InitHAnimGimbalJointController22Part271;
 begin
-FieldVal3508.Add(Material2214);
-FieldVal3508.Add(Material2229);
-FieldVal3508.Add(Material2244);
-FieldVal3508.Add(Material2259);
-FieldVal3508.Add(Material2274);
-FieldVal3508.Add(Material2289);
-FieldVal3508.Add(Material2304);
-FieldVal3655 := TMFNode.CreateUndefined(Script3213, False, 'sensors');
-Script3213.AddCustomFieldOrEvent(FieldVal3655);
-FieldVal3655.Add(CylinderSensor2608);
-FieldVal3655.Add(CylinderSensor2616);
-FieldVal3655.Add(CylinderSensor2624);
-FieldVal3659 := TMFNode.CreateUndefined(Script3213, False, 'ringXf');
-Script3213.AddCustomFieldOrEvent(FieldVal3659);
-FieldVal3659.Add(Transform2609);
-FieldVal3659.Add(Transform2617);
-FieldVal3659.Add(Transform2625);
-FieldVal3663 := TMFNode.CreateUndefined(Script3213, False, 'ringMat');
-Script3213.AddCustomFieldOrEvent(FieldVal3663);
-FieldVal3663.Add(Material2613);
-FieldVal3663.Add(Material2621);
-FieldVal3663.Add(Material2629);
-FieldVal3667 := TSFNode.CreateUndefined(Script3213, False, 'label');
-Script3213.AddCustomFieldOrEvent(FieldVal3667);
-FieldVal3667.Value := Text2654;
-FieldVal3669 := TSFNode.CreateUndefined(Script3213, False, 'humanoid');
-Script3213.AddCustomFieldOrEvent(FieldVal3669);
-FieldVal3669.Value := HAnimHumanoid17;
-FieldVal3671 := TSFNode.CreateUndefined(Script3213, False, 'ioText');
-Script3213.AddCustomFieldOrEvent(FieldVal3671);
-FieldVal3671.Value := Text2791;
-FieldVal3673 := TMFNode.CreateUndefined(Script3213, False, 'jxf');
-Script3213.AddCustomFieldOrEvent(FieldVal3673);
-FieldVal3673.Add(Transform21);
-FieldVal3673.Add(Transform40);
-FieldVal3673.Add(Transform59);
-FieldVal3673.Add(Transform74);
-FieldVal3673.Add(Transform89);
-FieldVal3673.Add(Transform108);
-FieldVal3673.Add(Transform131);
+FieldVal3527.Add(Transform1805);
+FieldVal3527.Add(Transform1819);
+FieldVal3527.Add(Transform1834);
+FieldVal3527.Add(Transform1849);
+FieldVal3527.Add(Transform1865);
+FieldVal3527.Add(Transform1879);
+FieldVal3527.Add(Transform1894);
+FieldVal3527.Add(Transform1909);
+FieldVal3527.Add(Transform1924);
+FieldVal3527.Add(Transform1939);
+FieldVal3527.Add(Transform1966);
+FieldVal3527.Add(Transform1981);
+FieldVal3527.Add(Transform1996);
+FieldVal3527.Add(Transform2012);
+FieldVal3527.Add(Transform2026);
+FieldVal3527.Add(Transform2041);
+FieldVal3527.Add(Transform2056);
+FieldVal3527.Add(Transform2071);
+FieldVal3527.Add(Transform2087);
+FieldVal3527.Add(Transform2101);
+FieldVal3527.Add(Transform2116);
+FieldVal3527.Add(Transform2131);
+FieldVal3527.Add(Transform2146);
+FieldVal3527.Add(Transform2162);
+FieldVal3527.Add(Transform2176);
+FieldVal3527.Add(Transform2195);
+FieldVal3527.Add(Transform2210);
+FieldVal3527.Add(Transform2225);
+FieldVal3527.Add(Transform2241);
+FieldVal3527.Add(Transform2255);
+FieldVal3527.Add(Transform2270);
+FieldVal3527.Add(Transform2285);
+FieldVal3527.Add(Transform2301);
+FieldVal3674 := TMFNode.CreateUndefined(Script3067, False, 'lcoords');
+Script3067.AddCustomFieldOrEvent(FieldVal3674);
+FieldVal3674.Add(Coordinate32);
+FieldVal3674.Add(Coordinate36);
+FieldVal3674.Add(Coordinate51);
+FieldVal3674.Add(Coordinate55);
+FieldVal3674.Add(Coordinate70);
 end;
 
 procedure InitHAnimGimbalJointController22Part272;
 begin
-FieldVal3673.Add(Transform146);
-FieldVal3673.Add(Transform161);
-FieldVal3673.Add(Transform177);
-FieldVal3673.Add(Transform191);
-FieldVal3673.Add(Transform206);
-FieldVal3673.Add(Transform221);
-FieldVal3673.Add(Transform236);
-FieldVal3673.Add(Transform252);
-FieldVal3673.Add(Transform266);
-FieldVal3673.Add(Transform281);
-FieldVal3673.Add(Transform296);
-FieldVal3673.Add(Transform311);
-FieldVal3673.Add(Transform327);
-FieldVal3673.Add(Transform341);
-FieldVal3673.Add(Transform356);
-FieldVal3673.Add(Transform375);
-FieldVal3673.Add(Transform390);
-FieldVal3673.Add(Transform405);
-FieldVal3673.Add(Transform421);
-FieldVal3673.Add(Transform435);
-FieldVal3673.Add(Transform450);
-FieldVal3673.Add(Transform465);
-FieldVal3673.Add(Transform481);
-FieldVal3673.Add(Transform495);
-FieldVal3673.Add(Transform510);
-FieldVal3673.Add(Transform525);
-FieldVal3673.Add(Transform544);
-FieldVal3673.Add(Transform567);
-FieldVal3673.Add(Transform582);
-FieldVal3673.Add(Transform597);
-FieldVal3673.Add(Transform613);
-FieldVal3673.Add(Transform627);
-FieldVal3673.Add(Transform642);
-FieldVal3673.Add(Transform657);
-FieldVal3673.Add(Transform672);
-FieldVal3673.Add(Transform688);
-FieldVal3673.Add(Transform702);
-FieldVal3673.Add(Transform717);
-FieldVal3673.Add(Transform732);
-FieldVal3673.Add(Transform747);
+FieldVal3674.Add(Coordinate85);
+FieldVal3674.Add(Coordinate100);
+FieldVal3674.Add(Coordinate104);
+FieldVal3674.Add(Coordinate119);
+FieldVal3674.Add(Coordinate123);
+FieldVal3674.Add(Coordinate127);
+FieldVal3674.Add(Coordinate142);
+FieldVal3674.Add(Coordinate157);
+FieldVal3674.Add(Coordinate172);
+FieldVal3674.Add(Coordinate187);
+FieldVal3674.Add(Coordinate202);
+FieldVal3674.Add(Coordinate217);
+FieldVal3674.Add(Coordinate232);
+FieldVal3674.Add(Coordinate247);
+FieldVal3674.Add(Coordinate262);
+FieldVal3674.Add(Coordinate277);
+FieldVal3674.Add(Coordinate292);
+FieldVal3674.Add(Coordinate307);
+FieldVal3674.Add(Coordinate322);
+FieldVal3674.Add(Coordinate337);
+FieldVal3674.Add(Coordinate352);
+FieldVal3674.Add(Coordinate367);
+FieldVal3674.Add(Coordinate371);
+FieldVal3674.Add(Coordinate386);
+FieldVal3674.Add(Coordinate401);
+FieldVal3674.Add(Coordinate416);
+FieldVal3674.Add(Coordinate431);
+FieldVal3674.Add(Coordinate446);
+FieldVal3674.Add(Coordinate461);
+FieldVal3674.Add(Coordinate476);
+FieldVal3674.Add(Coordinate491);
+FieldVal3674.Add(Coordinate506);
+FieldVal3674.Add(Coordinate521);
+FieldVal3674.Add(Coordinate536);
+FieldVal3674.Add(Coordinate540);
+FieldVal3674.Add(Coordinate555);
+FieldVal3674.Add(Coordinate559);
+FieldVal3674.Add(Coordinate563);
+FieldVal3674.Add(Coordinate578);
+FieldVal3674.Add(Coordinate593);
 end;
 
 procedure InitHAnimGimbalJointController22Part273;
 begin
-FieldVal3673.Add(Transform763);
-FieldVal3673.Add(Transform777);
-FieldVal3673.Add(Transform792);
-FieldVal3673.Add(Transform811);
-FieldVal3673.Add(Transform826);
-FieldVal3673.Add(Transform841);
-FieldVal3673.Add(Transform857);
-FieldVal3673.Add(Transform871);
-FieldVal3673.Add(Transform886);
-FieldVal3673.Add(Transform901);
-FieldVal3673.Add(Transform917);
-FieldVal3673.Add(Transform931);
-FieldVal3673.Add(Transform946);
-FieldVal3673.Add(Transform961);
-FieldVal3673.Add(Transform976);
-FieldVal3673.Add(Transform991);
-FieldVal3673.Add(Transform1006);
-FieldVal3673.Add(Transform1021);
-FieldVal3673.Add(Transform1036);
-FieldVal3673.Add(Transform1051);
-FieldVal3673.Add(Transform1066);
-FieldVal3673.Add(Transform1081);
-FieldVal3673.Add(Transform1096);
-FieldVal3673.Add(Transform1111);
-FieldVal3673.Add(Transform1126);
-FieldVal3673.Add(Transform1141);
-FieldVal3673.Add(Transform1156);
-FieldVal3673.Add(Transform1171);
-FieldVal3673.Add(Transform1194);
-FieldVal3673.Add(Transform1209);
-FieldVal3673.Add(Transform1224);
-FieldVal3673.Add(Transform1239);
-FieldVal3673.Add(Transform1254);
-FieldVal3673.Add(Transform1269);
-FieldVal3673.Add(Transform1284);
-FieldVal3673.Add(Transform1299);
-FieldVal3673.Add(Transform1339);
-FieldVal3673.Add(Transform1354);
-FieldVal3673.Add(Transform1369);
-FieldVal3673.Add(Transform1384);
+FieldVal3674.Add(Coordinate608);
+FieldVal3674.Add(Coordinate623);
+FieldVal3674.Add(Coordinate638);
+FieldVal3674.Add(Coordinate653);
+FieldVal3674.Add(Coordinate668);
+FieldVal3674.Add(Coordinate683);
+FieldVal3674.Add(Coordinate698);
+FieldVal3674.Add(Coordinate713);
+FieldVal3674.Add(Coordinate728);
+FieldVal3674.Add(Coordinate743);
+FieldVal3674.Add(Coordinate758);
+FieldVal3674.Add(Coordinate773);
+FieldVal3674.Add(Coordinate788);
+FieldVal3674.Add(Coordinate803);
+FieldVal3674.Add(Coordinate807);
+FieldVal3674.Add(Coordinate822);
+FieldVal3674.Add(Coordinate837);
+FieldVal3674.Add(Coordinate852);
+FieldVal3674.Add(Coordinate867);
+FieldVal3674.Add(Coordinate882);
+FieldVal3674.Add(Coordinate897);
+FieldVal3674.Add(Coordinate912);
+FieldVal3674.Add(Coordinate927);
+FieldVal3674.Add(Coordinate942);
+FieldVal3674.Add(Coordinate957);
+FieldVal3674.Add(Coordinate972);
+FieldVal3674.Add(Coordinate987);
+FieldVal3674.Add(Coordinate1002);
+FieldVal3674.Add(Coordinate1017);
+FieldVal3674.Add(Coordinate1032);
+FieldVal3674.Add(Coordinate1047);
+FieldVal3674.Add(Coordinate1062);
+FieldVal3674.Add(Coordinate1077);
+FieldVal3674.Add(Coordinate1092);
+FieldVal3674.Add(Coordinate1107);
+FieldVal3674.Add(Coordinate1122);
+FieldVal3674.Add(Coordinate1137);
+FieldVal3674.Add(Coordinate1152);
+FieldVal3674.Add(Coordinate1167);
+FieldVal3674.Add(Coordinate1182);
 end;
 
 procedure InitHAnimGimbalJointController22Part274;
 begin
-FieldVal3673.Add(Transform1399);
-FieldVal3673.Add(Transform1414);
-FieldVal3673.Add(Transform1429);
-FieldVal3673.Add(Transform1443);
-FieldVal3673.Add(Transform1458);
-FieldVal3673.Add(Transform1473);
-FieldVal3673.Add(Transform1488);
-FieldVal3673.Add(Transform1503);
-FieldVal3673.Add(Transform1530);
-FieldVal3673.Add(Transform1545);
-FieldVal3673.Add(Transform1560);
-FieldVal3673.Add(Transform1576);
-FieldVal3673.Add(Transform1590);
-FieldVal3673.Add(Transform1605);
-FieldVal3673.Add(Transform1620);
-FieldVal3673.Add(Transform1635);
-FieldVal3673.Add(Transform1651);
-FieldVal3673.Add(Transform1665);
-FieldVal3673.Add(Transform1680);
-FieldVal3673.Add(Transform1695);
-FieldVal3673.Add(Transform1710);
-FieldVal3673.Add(Transform1726);
-FieldVal3673.Add(Transform1740);
-FieldVal3673.Add(Transform1759);
-FieldVal3673.Add(Transform1774);
-FieldVal3673.Add(Transform1789);
-FieldVal3673.Add(Transform1805);
-FieldVal3673.Add(Transform1819);
-FieldVal3673.Add(Transform1834);
-FieldVal3673.Add(Transform1849);
-FieldVal3673.Add(Transform1865);
-FieldVal3673.Add(Transform1879);
-FieldVal3673.Add(Transform1894);
-FieldVal3673.Add(Transform1909);
-FieldVal3673.Add(Transform1924);
-FieldVal3673.Add(Transform1939);
-FieldVal3673.Add(Transform1966);
-FieldVal3673.Add(Transform1981);
-FieldVal3673.Add(Transform1996);
-FieldVal3673.Add(Transform2012);
+FieldVal3674.Add(Coordinate1186);
+FieldVal3674.Add(Coordinate1190);
+FieldVal3674.Add(Coordinate1205);
+FieldVal3674.Add(Coordinate1220);
+FieldVal3674.Add(Coordinate1235);
+FieldVal3674.Add(Coordinate1250);
+FieldVal3674.Add(Coordinate1265);
+FieldVal3674.Add(Coordinate1280);
+FieldVal3674.Add(Coordinate1295);
+FieldVal3674.Add(Coordinate1310);
+FieldVal3674.Add(Coordinate1314);
+FieldVal3674.Add(Coordinate1318);
+FieldVal3674.Add(Coordinate1322);
+FieldVal3674.Add(Coordinate1326);
+FieldVal3674.Add(Coordinate1330);
+FieldVal3674.Add(Coordinate1334);
+FieldVal3674.Add(Coordinate1349);
+FieldVal3674.Add(Coordinate1364);
+FieldVal3674.Add(Coordinate1379);
+FieldVal3674.Add(Coordinate1394);
+FieldVal3674.Add(Coordinate1409);
+FieldVal3674.Add(Coordinate1424);
+FieldVal3674.Add(Coordinate1439);
+FieldVal3674.Add(Coordinate1454);
+FieldVal3674.Add(Coordinate1469);
+FieldVal3674.Add(Coordinate1484);
+FieldVal3674.Add(Coordinate1499);
+FieldVal3674.Add(Coordinate1514);
+FieldVal3674.Add(Coordinate1518);
+FieldVal3674.Add(Coordinate1522);
+FieldVal3674.Add(Coordinate1526);
+FieldVal3674.Add(Coordinate1541);
+FieldVal3674.Add(Coordinate1556);
+FieldVal3674.Add(Coordinate1571);
+FieldVal3674.Add(Coordinate1586);
+FieldVal3674.Add(Coordinate1601);
+FieldVal3674.Add(Coordinate1616);
+FieldVal3674.Add(Coordinate1631);
+FieldVal3674.Add(Coordinate1646);
+FieldVal3674.Add(Coordinate1661);
 end;
 
 procedure InitHAnimGimbalJointController22Part275;
 begin
-FieldVal3673.Add(Transform2026);
-FieldVal3673.Add(Transform2041);
-FieldVal3673.Add(Transform2056);
-FieldVal3673.Add(Transform2071);
-FieldVal3673.Add(Transform2087);
-FieldVal3673.Add(Transform2101);
-FieldVal3673.Add(Transform2116);
-FieldVal3673.Add(Transform2131);
-FieldVal3673.Add(Transform2146);
-FieldVal3673.Add(Transform2162);
-FieldVal3673.Add(Transform2176);
-FieldVal3673.Add(Transform2195);
-FieldVal3673.Add(Transform2210);
-FieldVal3673.Add(Transform2225);
-FieldVal3673.Add(Transform2241);
-FieldVal3673.Add(Transform2255);
-FieldVal3673.Add(Transform2270);
-FieldVal3673.Add(Transform2285);
-FieldVal3673.Add(Transform2301);
-FieldVal3820 := TMFNode.CreateUndefined(Script3213, False, 'lcoords');
-Script3213.AddCustomFieldOrEvent(FieldVal3820);
-FieldVal3820.Add(Coordinate32);
-FieldVal3820.Add(Coordinate36);
-FieldVal3820.Add(Coordinate51);
-FieldVal3820.Add(Coordinate55);
-FieldVal3820.Add(Coordinate70);
-FieldVal3820.Add(Coordinate85);
-FieldVal3820.Add(Coordinate100);
-FieldVal3820.Add(Coordinate104);
-FieldVal3820.Add(Coordinate119);
-FieldVal3820.Add(Coordinate123);
-FieldVal3820.Add(Coordinate127);
-FieldVal3820.Add(Coordinate142);
-FieldVal3820.Add(Coordinate157);
-FieldVal3820.Add(Coordinate172);
-FieldVal3820.Add(Coordinate187);
-FieldVal3820.Add(Coordinate202);
-FieldVal3820.Add(Coordinate217);
-FieldVal3820.Add(Coordinate232);
-FieldVal3820.Add(Coordinate247);
+FieldVal3674.Add(Coordinate1676);
+FieldVal3674.Add(Coordinate1691);
+FieldVal3674.Add(Coordinate1706);
+FieldVal3674.Add(Coordinate1721);
+FieldVal3674.Add(Coordinate1736);
+FieldVal3674.Add(Coordinate1751);
+FieldVal3674.Add(Coordinate1755);
+FieldVal3674.Add(Coordinate1770);
+FieldVal3674.Add(Coordinate1785);
+FieldVal3674.Add(Coordinate1800);
+FieldVal3674.Add(Coordinate1815);
+FieldVal3674.Add(Coordinate1830);
+FieldVal3674.Add(Coordinate1845);
+FieldVal3674.Add(Coordinate1860);
+FieldVal3674.Add(Coordinate1875);
+FieldVal3674.Add(Coordinate1890);
+FieldVal3674.Add(Coordinate1905);
+FieldVal3674.Add(Coordinate1920);
+FieldVal3674.Add(Coordinate1935);
+FieldVal3674.Add(Coordinate1950);
+FieldVal3674.Add(Coordinate1954);
+FieldVal3674.Add(Coordinate1958);
+FieldVal3674.Add(Coordinate1962);
+FieldVal3674.Add(Coordinate1977);
+FieldVal3674.Add(Coordinate1992);
+FieldVal3674.Add(Coordinate2007);
+FieldVal3674.Add(Coordinate2022);
+FieldVal3674.Add(Coordinate2037);
+FieldVal3674.Add(Coordinate2052);
+FieldVal3674.Add(Coordinate2067);
+FieldVal3674.Add(Coordinate2082);
+FieldVal3674.Add(Coordinate2097);
+FieldVal3674.Add(Coordinate2112);
+FieldVal3674.Add(Coordinate2127);
+FieldVal3674.Add(Coordinate2142);
+FieldVal3674.Add(Coordinate2157);
+FieldVal3674.Add(Coordinate2172);
+FieldVal3674.Add(Coordinate2187);
+FieldVal3674.Add(Coordinate2191);
+FieldVal3674.Add(Coordinate2206);
 end;
 
 procedure InitHAnimGimbalJointController22Part276;
 begin
-FieldVal3820.Add(Coordinate262);
-FieldVal3820.Add(Coordinate277);
-FieldVal3820.Add(Coordinate292);
-FieldVal3820.Add(Coordinate307);
-FieldVal3820.Add(Coordinate322);
-FieldVal3820.Add(Coordinate337);
-FieldVal3820.Add(Coordinate352);
-FieldVal3820.Add(Coordinate367);
-FieldVal3820.Add(Coordinate371);
-FieldVal3820.Add(Coordinate386);
-FieldVal3820.Add(Coordinate401);
-FieldVal3820.Add(Coordinate416);
-FieldVal3820.Add(Coordinate431);
-FieldVal3820.Add(Coordinate446);
-FieldVal3820.Add(Coordinate461);
-FieldVal3820.Add(Coordinate476);
-FieldVal3820.Add(Coordinate491);
-FieldVal3820.Add(Coordinate506);
-FieldVal3820.Add(Coordinate521);
-FieldVal3820.Add(Coordinate536);
-FieldVal3820.Add(Coordinate540);
-FieldVal3820.Add(Coordinate555);
-FieldVal3820.Add(Coordinate559);
-FieldVal3820.Add(Coordinate563);
-FieldVal3820.Add(Coordinate578);
-FieldVal3820.Add(Coordinate593);
-FieldVal3820.Add(Coordinate608);
-FieldVal3820.Add(Coordinate623);
-FieldVal3820.Add(Coordinate638);
-FieldVal3820.Add(Coordinate653);
-FieldVal3820.Add(Coordinate668);
-FieldVal3820.Add(Coordinate683);
-FieldVal3820.Add(Coordinate698);
-FieldVal3820.Add(Coordinate713);
-FieldVal3820.Add(Coordinate728);
-FieldVal3820.Add(Coordinate743);
-FieldVal3820.Add(Coordinate758);
-FieldVal3820.Add(Coordinate773);
-FieldVal3820.Add(Coordinate788);
-FieldVal3820.Add(Coordinate803);
+FieldVal3674.Add(Coordinate2221);
+FieldVal3674.Add(Coordinate2236);
+FieldVal3674.Add(Coordinate2251);
+FieldVal3674.Add(Coordinate2266);
+FieldVal3674.Add(Coordinate2281);
+FieldVal3674.Add(Coordinate2296);
+FieldVal3674.Add(Coordinate2311);
+FieldVal3847 := TSFTime.CreateEvent(Script3067, 'exportHumanoid', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3847);
+FieldVal3848 := TSFTime.CreateEvent(Script3067, 'importHumanoid', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3848);
+FieldVal3849 := TSFRotation.CreateEvent(Script3067, 'rotX', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3849);
+FieldVal3850 := TSFRotation.CreateEvent(Script3067, 'rotY', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3850);
+FieldVal3851 := TSFRotation.CreateEvent(Script3067, 'rotZ', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3851);
+FieldVal3852 := TSFTime.CreateEvent(Script3067, 'next', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3852);
+FieldVal3853 := TSFTime.CreateEvent(Script3067, 'prev', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3853);
+FieldVal3854 := TSFTime.CreateEvent(Script3067, 'up', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3854);
+FieldVal3855 := TSFTime.CreateEvent(Script3067, 'down', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3855);
+FieldVal3856 := TSFTime.CreateEvent(Script3067, 'sibPrev', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3856);
+FieldVal3857 := TSFTime.CreateEvent(Script3067, 'sibNext', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3857);
+FieldVal3858 := TSFTime.CreateEvent(Script3067, 'reset', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3858);
+FieldVal3859 := TSFTime.CreateEvent(Script3067, 'deselect', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3859);
+FieldVal3860 := TSFTime.CreateEvent(Script3067, 'pick_humanoid_root', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3860);
+FieldVal3861 := TSFTime.CreateEvent(Script3067, 'pick_sacroiliac', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3861);
+FieldVal3862 := TSFTime.CreateEvent(Script3067, 'pick_l_hip', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3862);
+FieldVal3863 := TSFTime.CreateEvent(Script3067, 'pick_l_knee', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part277;
 begin
-FieldVal3820.Add(Coordinate807);
-FieldVal3820.Add(Coordinate822);
-FieldVal3820.Add(Coordinate837);
-FieldVal3820.Add(Coordinate852);
-FieldVal3820.Add(Coordinate867);
-FieldVal3820.Add(Coordinate882);
-FieldVal3820.Add(Coordinate897);
-FieldVal3820.Add(Coordinate912);
-FieldVal3820.Add(Coordinate927);
-FieldVal3820.Add(Coordinate942);
-FieldVal3820.Add(Coordinate957);
-FieldVal3820.Add(Coordinate972);
-FieldVal3820.Add(Coordinate987);
-FieldVal3820.Add(Coordinate1002);
-FieldVal3820.Add(Coordinate1017);
-FieldVal3820.Add(Coordinate1032);
-FieldVal3820.Add(Coordinate1047);
-FieldVal3820.Add(Coordinate1062);
-FieldVal3820.Add(Coordinate1077);
-FieldVal3820.Add(Coordinate1092);
-FieldVal3820.Add(Coordinate1107);
-FieldVal3820.Add(Coordinate1122);
-FieldVal3820.Add(Coordinate1137);
-FieldVal3820.Add(Coordinate1152);
-FieldVal3820.Add(Coordinate1167);
-FieldVal3820.Add(Coordinate1182);
-FieldVal3820.Add(Coordinate1186);
-FieldVal3820.Add(Coordinate1190);
-FieldVal3820.Add(Coordinate1205);
-FieldVal3820.Add(Coordinate1220);
-FieldVal3820.Add(Coordinate1235);
-FieldVal3820.Add(Coordinate1250);
-FieldVal3820.Add(Coordinate1265);
-FieldVal3820.Add(Coordinate1280);
-FieldVal3820.Add(Coordinate1295);
-FieldVal3820.Add(Coordinate1310);
-FieldVal3820.Add(Coordinate1314);
-FieldVal3820.Add(Coordinate1318);
-FieldVal3820.Add(Coordinate1322);
-FieldVal3820.Add(Coordinate1326);
+Script3067.AddCustomFieldOrEvent(FieldVal3863);
+FieldVal3864 := TSFTime.CreateEvent(Script3067, 'pick_l_talocrural', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3864);
+FieldVal3865 := TSFTime.CreateEvent(Script3067, 'pick_l_talocalcaneonavicular', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3865);
+FieldVal3866 := TSFTime.CreateEvent(Script3067, 'pick_l_cuneonavicular_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3866);
+FieldVal3867 := TSFTime.CreateEvent(Script3067, 'pick_l_tarsometatarsal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3867);
+FieldVal3868 := TSFTime.CreateEvent(Script3067, 'pick_l_metatarsophalangeal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3868);
+FieldVal3869 := TSFTime.CreateEvent(Script3067, 'pick_l_tarsal_interphalangeal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3869);
+FieldVal3870 := TSFTime.CreateEvent(Script3067, 'pick_l_cuneonavicular_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3870);
+FieldVal3871 := TSFTime.CreateEvent(Script3067, 'pick_l_tarsometatarsal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3871);
+FieldVal3872 := TSFTime.CreateEvent(Script3067, 'pick_l_metatarsophalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3872);
+FieldVal3873 := TSFTime.CreateEvent(Script3067, 'pick_l_tarsal_proximal_interphalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3873);
+FieldVal3874 := TSFTime.CreateEvent(Script3067, 'pick_l_tarsal_distal_interphalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3874);
+FieldVal3875 := TSFTime.CreateEvent(Script3067, 'pick_l_cuneonavicular_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3875);
+FieldVal3876 := TSFTime.CreateEvent(Script3067, 'pick_l_tarsometatarsal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3876);
+FieldVal3877 := TSFTime.CreateEvent(Script3067, 'pick_l_metatarsophalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3877);
+FieldVal3878 := TSFTime.CreateEvent(Script3067, 'pick_l_tarsal_proximal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3878);
+FieldVal3879 := TSFTime.CreateEvent(Script3067, 'pick_l_tarsal_distal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3879);
+FieldVal3880 := TSFTime.CreateEvent(Script3067, 'pick_l_calcaneocuboid', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3880);
+FieldVal3881 := TSFTime.CreateEvent(Script3067, 'pick_l_transversetarsal', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3881);
+FieldVal3882 := TSFTime.CreateEvent(Script3067, 'pick_l_tarsometatarsal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3882);
+FieldVal3883 := TSFTime.CreateEvent(Script3067, 'pick_l_metatarsophalangeal_4', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part278;
 begin
-FieldVal3820.Add(Coordinate1330);
-FieldVal3820.Add(Coordinate1334);
-FieldVal3820.Add(Coordinate1349);
-FieldVal3820.Add(Coordinate1364);
-FieldVal3820.Add(Coordinate1379);
-FieldVal3820.Add(Coordinate1394);
-FieldVal3820.Add(Coordinate1409);
-FieldVal3820.Add(Coordinate1424);
-FieldVal3820.Add(Coordinate1439);
-FieldVal3820.Add(Coordinate1454);
-FieldVal3820.Add(Coordinate1469);
-FieldVal3820.Add(Coordinate1484);
-FieldVal3820.Add(Coordinate1499);
-FieldVal3820.Add(Coordinate1514);
-FieldVal3820.Add(Coordinate1518);
-FieldVal3820.Add(Coordinate1522);
-FieldVal3820.Add(Coordinate1526);
-FieldVal3820.Add(Coordinate1541);
-FieldVal3820.Add(Coordinate1556);
-FieldVal3820.Add(Coordinate1571);
-FieldVal3820.Add(Coordinate1586);
-FieldVal3820.Add(Coordinate1601);
-FieldVal3820.Add(Coordinate1616);
-FieldVal3820.Add(Coordinate1631);
-FieldVal3820.Add(Coordinate1646);
-FieldVal3820.Add(Coordinate1661);
-FieldVal3820.Add(Coordinate1676);
-FieldVal3820.Add(Coordinate1691);
-FieldVal3820.Add(Coordinate1706);
-FieldVal3820.Add(Coordinate1721);
-FieldVal3820.Add(Coordinate1736);
-FieldVal3820.Add(Coordinate1751);
-FieldVal3820.Add(Coordinate1755);
-FieldVal3820.Add(Coordinate1770);
-FieldVal3820.Add(Coordinate1785);
-FieldVal3820.Add(Coordinate1800);
-FieldVal3820.Add(Coordinate1815);
-FieldVal3820.Add(Coordinate1830);
-FieldVal3820.Add(Coordinate1845);
-FieldVal3820.Add(Coordinate1860);
+Script3067.AddCustomFieldOrEvent(FieldVal3883);
+FieldVal3884 := TSFTime.CreateEvent(Script3067, 'pick_l_tarsal_proximal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3884);
+FieldVal3885 := TSFTime.CreateEvent(Script3067, 'pick_l_tarsal_distal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3885);
+FieldVal3886 := TSFTime.CreateEvent(Script3067, 'pick_l_tarsometatarsal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3886);
+FieldVal3887 := TSFTime.CreateEvent(Script3067, 'pick_l_metatarsophalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3887);
+FieldVal3888 := TSFTime.CreateEvent(Script3067, 'pick_l_tarsal_proximal_interphalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3888);
+FieldVal3889 := TSFTime.CreateEvent(Script3067, 'pick_l_tarsal_distal_interphalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3889);
+FieldVal3890 := TSFTime.CreateEvent(Script3067, 'pick_r_hip', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3890);
+FieldVal3891 := TSFTime.CreateEvent(Script3067, 'pick_r_knee', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3891);
+FieldVal3892 := TSFTime.CreateEvent(Script3067, 'pick_r_talocrural', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3892);
+FieldVal3893 := TSFTime.CreateEvent(Script3067, 'pick_r_talocalcaneonavicular', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3893);
+FieldVal3894 := TSFTime.CreateEvent(Script3067, 'pick_r_cuneonavicular_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3894);
+FieldVal3895 := TSFTime.CreateEvent(Script3067, 'pick_r_tarsometatarsal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3895);
+FieldVal3896 := TSFTime.CreateEvent(Script3067, 'pick_r_metatarsophalangeal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3896);
+FieldVal3897 := TSFTime.CreateEvent(Script3067, 'pick_r_tarsal_interphalangeal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3897);
+FieldVal3898 := TSFTime.CreateEvent(Script3067, 'pick_r_cuneonavicular_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3898);
+FieldVal3899 := TSFTime.CreateEvent(Script3067, 'pick_r_tarsometatarsal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3899);
+FieldVal3900 := TSFTime.CreateEvent(Script3067, 'pick_r_metatarsophalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3900);
+FieldVal3901 := TSFTime.CreateEvent(Script3067, 'pick_r_tarsal_proximal_interphalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3901);
+FieldVal3902 := TSFTime.CreateEvent(Script3067, 'pick_r_tarsal_distal_interphalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3902);
+FieldVal3903 := TSFTime.CreateEvent(Script3067, 'pick_r_cuneonavicular_3', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part279;
 begin
-FieldVal3820.Add(Coordinate1875);
-FieldVal3820.Add(Coordinate1890);
-FieldVal3820.Add(Coordinate1905);
-FieldVal3820.Add(Coordinate1920);
-FieldVal3820.Add(Coordinate1935);
-FieldVal3820.Add(Coordinate1950);
-FieldVal3820.Add(Coordinate1954);
-FieldVal3820.Add(Coordinate1958);
-FieldVal3820.Add(Coordinate1962);
-FieldVal3820.Add(Coordinate1977);
-FieldVal3820.Add(Coordinate1992);
-FieldVal3820.Add(Coordinate2007);
-FieldVal3820.Add(Coordinate2022);
-FieldVal3820.Add(Coordinate2037);
-FieldVal3820.Add(Coordinate2052);
-FieldVal3820.Add(Coordinate2067);
-FieldVal3820.Add(Coordinate2082);
-FieldVal3820.Add(Coordinate2097);
-FieldVal3820.Add(Coordinate2112);
-FieldVal3820.Add(Coordinate2127);
-FieldVal3820.Add(Coordinate2142);
-FieldVal3820.Add(Coordinate2157);
-FieldVal3820.Add(Coordinate2172);
-FieldVal3820.Add(Coordinate2187);
-FieldVal3820.Add(Coordinate2191);
-FieldVal3820.Add(Coordinate2206);
-FieldVal3820.Add(Coordinate2221);
-FieldVal3820.Add(Coordinate2236);
-FieldVal3820.Add(Coordinate2251);
-FieldVal3820.Add(Coordinate2266);
-FieldVal3820.Add(Coordinate2281);
-FieldVal3820.Add(Coordinate2296);
-FieldVal3820.Add(Coordinate2311);
-FieldVal3993 := TSFTime.CreateEvent(Script3213, 'exportHumanoid', True);
-Script3213.AddCustomFieldOrEvent(FieldVal3993);
-FieldVal3994 := TSFTime.CreateEvent(Script3213, 'importHumanoid', True);
-Script3213.AddCustomFieldOrEvent(FieldVal3994);
-FieldVal3995 := TSFRotation.CreateEvent(Script3213, 'rotX', True);
-Script3213.AddCustomFieldOrEvent(FieldVal3995);
-FieldVal3996 := TSFRotation.CreateEvent(Script3213, 'rotY', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3903);
+FieldVal3904 := TSFTime.CreateEvent(Script3067, 'pick_r_tarsometatarsal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3904);
+FieldVal3905 := TSFTime.CreateEvent(Script3067, 'pick_r_metatarsophalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3905);
+FieldVal3906 := TSFTime.CreateEvent(Script3067, 'pick_r_tarsal_proximal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3906);
+FieldVal3907 := TSFTime.CreateEvent(Script3067, 'pick_r_tarsal_distal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3907);
+FieldVal3908 := TSFTime.CreateEvent(Script3067, 'pick_r_calcaneocuboid', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3908);
+FieldVal3909 := TSFTime.CreateEvent(Script3067, 'pick_r_transversetarsal', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3909);
+FieldVal3910 := TSFTime.CreateEvent(Script3067, 'pick_r_tarsometatarsal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3910);
+FieldVal3911 := TSFTime.CreateEvent(Script3067, 'pick_r_metatarsophalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3911);
+FieldVal3912 := TSFTime.CreateEvent(Script3067, 'pick_r_tarsal_proximal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3912);
+FieldVal3913 := TSFTime.CreateEvent(Script3067, 'pick_r_tarsal_distal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3913);
+FieldVal3914 := TSFTime.CreateEvent(Script3067, 'pick_r_tarsometatarsal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3914);
+FieldVal3915 := TSFTime.CreateEvent(Script3067, 'pick_r_metatarsophalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3915);
+FieldVal3916 := TSFTime.CreateEvent(Script3067, 'pick_r_tarsal_proximal_interphalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3916);
+FieldVal3917 := TSFTime.CreateEvent(Script3067, 'pick_r_tarsal_distal_interphalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3917);
+FieldVal3918 := TSFTime.CreateEvent(Script3067, 'pick_vl5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3918);
+FieldVal3919 := TSFTime.CreateEvent(Script3067, 'pick_vl4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3919);
+FieldVal3920 := TSFTime.CreateEvent(Script3067, 'pick_vl3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3920);
+FieldVal3921 := TSFTime.CreateEvent(Script3067, 'pick_vl2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3921);
+FieldVal3922 := TSFTime.CreateEvent(Script3067, 'pick_vl1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3922);
+FieldVal3923 := TSFTime.CreateEvent(Script3067, 'pick_vt12', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part280;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal3996);
-FieldVal3997 := TSFRotation.CreateEvent(Script3213, 'rotZ', True);
-Script3213.AddCustomFieldOrEvent(FieldVal3997);
-FieldVal3998 := TSFTime.CreateEvent(Script3213, 'next', True);
-Script3213.AddCustomFieldOrEvent(FieldVal3998);
-FieldVal3999 := TSFTime.CreateEvent(Script3213, 'prev', True);
-Script3213.AddCustomFieldOrEvent(FieldVal3999);
-FieldVal4000 := TSFTime.CreateEvent(Script3213, 'up', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4000);
-FieldVal4001 := TSFTime.CreateEvent(Script3213, 'down', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4001);
-FieldVal4002 := TSFTime.CreateEvent(Script3213, 'sibPrev', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4002);
-FieldVal4003 := TSFTime.CreateEvent(Script3213, 'sibNext', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4003);
-FieldVal4004 := TSFTime.CreateEvent(Script3213, 'reset', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4004);
-FieldVal4005 := TSFTime.CreateEvent(Script3213, 'deselect', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4005);
-FieldVal4006 := TSFTime.CreateEvent(Script3213, 'pick_humanoid_root', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4006);
-FieldVal4007 := TSFTime.CreateEvent(Script3213, 'pick_sacroiliac', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4007);
-FieldVal4008 := TSFTime.CreateEvent(Script3213, 'pick_l_hip', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4008);
-FieldVal4009 := TSFTime.CreateEvent(Script3213, 'pick_l_knee', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4009);
-FieldVal4010 := TSFTime.CreateEvent(Script3213, 'pick_l_talocrural', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4010);
-FieldVal4011 := TSFTime.CreateEvent(Script3213, 'pick_l_talocalcaneonavicular', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4011);
-FieldVal4012 := TSFTime.CreateEvent(Script3213, 'pick_l_cuneonavicular_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4012);
-FieldVal4013 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsometatarsal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4013);
-FieldVal4014 := TSFTime.CreateEvent(Script3213, 'pick_l_metatarsophalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4014);
-FieldVal4015 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsal_interphalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4015);
-FieldVal4016 := TSFTime.CreateEvent(Script3213, 'pick_l_cuneonavicular_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3923);
+FieldVal3924 := TSFTime.CreateEvent(Script3067, 'pick_vt11', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3924);
+FieldVal3925 := TSFTime.CreateEvent(Script3067, 'pick_vt10', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3925);
+FieldVal3926 := TSFTime.CreateEvent(Script3067, 'pick_vt9', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3926);
+FieldVal3927 := TSFTime.CreateEvent(Script3067, 'pick_vt8', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3927);
+FieldVal3928 := TSFTime.CreateEvent(Script3067, 'pick_vt7', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3928);
+FieldVal3929 := TSFTime.CreateEvent(Script3067, 'pick_vt6', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3929);
+FieldVal3930 := TSFTime.CreateEvent(Script3067, 'pick_vt5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3930);
+FieldVal3931 := TSFTime.CreateEvent(Script3067, 'pick_vt4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3931);
+FieldVal3932 := TSFTime.CreateEvent(Script3067, 'pick_vt3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3932);
+FieldVal3933 := TSFTime.CreateEvent(Script3067, 'pick_vt2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3933);
+FieldVal3934 := TSFTime.CreateEvent(Script3067, 'pick_vt1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3934);
+FieldVal3935 := TSFTime.CreateEvent(Script3067, 'pick_vc7', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3935);
+FieldVal3936 := TSFTime.CreateEvent(Script3067, 'pick_vc6', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3936);
+FieldVal3937 := TSFTime.CreateEvent(Script3067, 'pick_vc5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3937);
+FieldVal3938 := TSFTime.CreateEvent(Script3067, 'pick_vc4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3938);
+FieldVal3939 := TSFTime.CreateEvent(Script3067, 'pick_vc3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3939);
+FieldVal3940 := TSFTime.CreateEvent(Script3067, 'pick_vc2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3940);
+FieldVal3941 := TSFTime.CreateEvent(Script3067, 'pick_vc1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3941);
+FieldVal3942 := TSFTime.CreateEvent(Script3067, 'pick_skullbase', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3942);
+FieldVal3943 := TSFTime.CreateEvent(Script3067, 'pick_l_eyelid_joint', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part281;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4016);
-FieldVal4017 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsometatarsal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4017);
-FieldVal4018 := TSFTime.CreateEvent(Script3213, 'pick_l_metatarsophalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4018);
-FieldVal4019 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsal_proximal_interphalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4019);
-FieldVal4020 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsal_distal_interphalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4020);
-FieldVal4021 := TSFTime.CreateEvent(Script3213, 'pick_l_cuneonavicular_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4021);
-FieldVal4022 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsometatarsal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4022);
-FieldVal4023 := TSFTime.CreateEvent(Script3213, 'pick_l_metatarsophalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4023);
-FieldVal4024 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsal_proximal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4024);
-FieldVal4025 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsal_distal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4025);
-FieldVal4026 := TSFTime.CreateEvent(Script3213, 'pick_l_calcaneocuboid', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4026);
-FieldVal4027 := TSFTime.CreateEvent(Script3213, 'pick_l_transversetarsal', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4027);
-FieldVal4028 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsometatarsal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4028);
-FieldVal4029 := TSFTime.CreateEvent(Script3213, 'pick_l_metatarsophalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4029);
-FieldVal4030 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsal_proximal_interphalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4030);
-FieldVal4031 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsal_distal_interphalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4031);
-FieldVal4032 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsometatarsal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4032);
-FieldVal4033 := TSFTime.CreateEvent(Script3213, 'pick_l_metatarsophalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4033);
-FieldVal4034 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsal_proximal_interphalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4034);
-FieldVal4035 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsal_distal_interphalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4035);
-FieldVal4036 := TSFTime.CreateEvent(Script3213, 'pick_r_hip', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3943);
+FieldVal3944 := TSFTime.CreateEvent(Script3067, 'pick_r_eyelid_joint', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3944);
+FieldVal3945 := TSFTime.CreateEvent(Script3067, 'pick_l_eyeball_joint', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3945);
+FieldVal3946 := TSFTime.CreateEvent(Script3067, 'pick_r_eyeball_joint', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3946);
+FieldVal3947 := TSFTime.CreateEvent(Script3067, 'pick_l_eyebrow_joint', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3947);
+FieldVal3948 := TSFTime.CreateEvent(Script3067, 'pick_r_eyebrow_joint', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3948);
+FieldVal3949 := TSFTime.CreateEvent(Script3067, 'pick_temporomandibular', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3949);
+FieldVal3950 := TSFTime.CreateEvent(Script3067, 'pick_l_sternoclavicular', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3950);
+FieldVal3951 := TSFTime.CreateEvent(Script3067, 'pick_l_acromioclavicular', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3951);
+FieldVal3952 := TSFTime.CreateEvent(Script3067, 'pick_l_shoulder', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3952);
+FieldVal3953 := TSFTime.CreateEvent(Script3067, 'pick_l_elbow', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3953);
+FieldVal3954 := TSFTime.CreateEvent(Script3067, 'pick_l_radiocarpal', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3954);
+FieldVal3955 := TSFTime.CreateEvent(Script3067, 'pick_l_midcarpal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3955);
+FieldVal3956 := TSFTime.CreateEvent(Script3067, 'pick_l_carpometacarpal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3956);
+FieldVal3957 := TSFTime.CreateEvent(Script3067, 'pick_l_metacarpophalangeal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3957);
+FieldVal3958 := TSFTime.CreateEvent(Script3067, 'pick_l_carpal_interphalangeal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3958);
+FieldVal3959 := TSFTime.CreateEvent(Script3067, 'pick_l_midcarpal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3959);
+FieldVal3960 := TSFTime.CreateEvent(Script3067, 'pick_l_carpometacarpal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3960);
+FieldVal3961 := TSFTime.CreateEvent(Script3067, 'pick_l_metacarpophalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3961);
+FieldVal3962 := TSFTime.CreateEvent(Script3067, 'pick_l_carpal_proximal_interphalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3962);
+FieldVal3963 := TSFTime.CreateEvent(Script3067, 'pick_l_carpal_distal_interphalangeal_2', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part282;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4036);
-FieldVal4037 := TSFTime.CreateEvent(Script3213, 'pick_r_knee', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4037);
-FieldVal4038 := TSFTime.CreateEvent(Script3213, 'pick_r_talocrural', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4038);
-FieldVal4039 := TSFTime.CreateEvent(Script3213, 'pick_r_talocalcaneonavicular', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4039);
-FieldVal4040 := TSFTime.CreateEvent(Script3213, 'pick_r_cuneonavicular_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4040);
-FieldVal4041 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsometatarsal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4041);
-FieldVal4042 := TSFTime.CreateEvent(Script3213, 'pick_r_metatarsophalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4042);
-FieldVal4043 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsal_interphalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4043);
-FieldVal4044 := TSFTime.CreateEvent(Script3213, 'pick_r_cuneonavicular_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4044);
-FieldVal4045 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsometatarsal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4045);
-FieldVal4046 := TSFTime.CreateEvent(Script3213, 'pick_r_metatarsophalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4046);
-FieldVal4047 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsal_proximal_interphalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4047);
-FieldVal4048 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsal_distal_interphalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4048);
-FieldVal4049 := TSFTime.CreateEvent(Script3213, 'pick_r_cuneonavicular_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4049);
-FieldVal4050 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsometatarsal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4050);
-FieldVal4051 := TSFTime.CreateEvent(Script3213, 'pick_r_metatarsophalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4051);
-FieldVal4052 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsal_proximal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4052);
-FieldVal4053 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsal_distal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4053);
-FieldVal4054 := TSFTime.CreateEvent(Script3213, 'pick_r_calcaneocuboid', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4054);
-FieldVal4055 := TSFTime.CreateEvent(Script3213, 'pick_r_transversetarsal', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4055);
-FieldVal4056 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsometatarsal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3963);
+FieldVal3964 := TSFTime.CreateEvent(Script3067, 'pick_l_midcarpal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3964);
+FieldVal3965 := TSFTime.CreateEvent(Script3067, 'pick_l_carpometacarpal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3965);
+FieldVal3966 := TSFTime.CreateEvent(Script3067, 'pick_l_metacarpophalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3966);
+FieldVal3967 := TSFTime.CreateEvent(Script3067, 'pick_l_carpal_proximal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3967);
+FieldVal3968 := TSFTime.CreateEvent(Script3067, 'pick_l_carpal_distal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3968);
+FieldVal3969 := TSFTime.CreateEvent(Script3067, 'pick_l_midcarpal_4_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3969);
+FieldVal3970 := TSFTime.CreateEvent(Script3067, 'pick_l_carpometacarpal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3970);
+FieldVal3971 := TSFTime.CreateEvent(Script3067, 'pick_l_metacarpophalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3971);
+FieldVal3972 := TSFTime.CreateEvent(Script3067, 'pick_l_carpal_proximal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3972);
+FieldVal3973 := TSFTime.CreateEvent(Script3067, 'pick_l_carpal_distal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3973);
+FieldVal3974 := TSFTime.CreateEvent(Script3067, 'pick_l_carpometacarpal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3974);
+FieldVal3975 := TSFTime.CreateEvent(Script3067, 'pick_l_metacarpophalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3975);
+FieldVal3976 := TSFTime.CreateEvent(Script3067, 'pick_l_carpal_proximal_interphalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3976);
+FieldVal3977 := TSFTime.CreateEvent(Script3067, 'pick_l_carpal_distal_interphalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3977);
+FieldVal3978 := TSFTime.CreateEvent(Script3067, 'pick_r_sternoclavicular', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3978);
+FieldVal3979 := TSFTime.CreateEvent(Script3067, 'pick_r_acromioclavicular', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3979);
+FieldVal3980 := TSFTime.CreateEvent(Script3067, 'pick_r_shoulder', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3980);
+FieldVal3981 := TSFTime.CreateEvent(Script3067, 'pick_r_elbow', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3981);
+FieldVal3982 := TSFTime.CreateEvent(Script3067, 'pick_r_radiocarpal', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3982);
+FieldVal3983 := TSFTime.CreateEvent(Script3067, 'pick_r_midcarpal_1', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part283;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4056);
-FieldVal4057 := TSFTime.CreateEvent(Script3213, 'pick_r_metatarsophalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4057);
-FieldVal4058 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsal_proximal_interphalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4058);
-FieldVal4059 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsal_distal_interphalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4059);
-FieldVal4060 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsometatarsal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4060);
-FieldVal4061 := TSFTime.CreateEvent(Script3213, 'pick_r_metatarsophalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4061);
-FieldVal4062 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsal_proximal_interphalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4062);
-FieldVal4063 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsal_distal_interphalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4063);
-FieldVal4064 := TSFTime.CreateEvent(Script3213, 'pick_vl5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4064);
-FieldVal4065 := TSFTime.CreateEvent(Script3213, 'pick_vl4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4065);
-FieldVal4066 := TSFTime.CreateEvent(Script3213, 'pick_vl3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4066);
-FieldVal4067 := TSFTime.CreateEvent(Script3213, 'pick_vl2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4067);
-FieldVal4068 := TSFTime.CreateEvent(Script3213, 'pick_vl1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4068);
-FieldVal4069 := TSFTime.CreateEvent(Script3213, 'pick_vt12', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4069);
-FieldVal4070 := TSFTime.CreateEvent(Script3213, 'pick_vt11', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4070);
-FieldVal4071 := TSFTime.CreateEvent(Script3213, 'pick_vt10', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4071);
-FieldVal4072 := TSFTime.CreateEvent(Script3213, 'pick_vt9', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4072);
-FieldVal4073 := TSFTime.CreateEvent(Script3213, 'pick_vt8', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4073);
-FieldVal4074 := TSFTime.CreateEvent(Script3213, 'pick_vt7', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4074);
-FieldVal4075 := TSFTime.CreateEvent(Script3213, 'pick_vt6', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4075);
-FieldVal4076 := TSFTime.CreateEvent(Script3213, 'pick_vt5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3983);
+FieldVal3984 := TSFTime.CreateEvent(Script3067, 'pick_r_carpometacarpal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3984);
+FieldVal3985 := TSFTime.CreateEvent(Script3067, 'pick_r_metacarpophalangeal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3985);
+FieldVal3986 := TSFTime.CreateEvent(Script3067, 'pick_r_carpal_interphalangeal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3986);
+FieldVal3987 := TSFTime.CreateEvent(Script3067, 'pick_r_midcarpal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3987);
+FieldVal3988 := TSFTime.CreateEvent(Script3067, 'pick_r_carpometacarpal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3988);
+FieldVal3989 := TSFTime.CreateEvent(Script3067, 'pick_r_metacarpophalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3989);
+FieldVal3990 := TSFTime.CreateEvent(Script3067, 'pick_r_carpal_proximal_interphalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3990);
+FieldVal3991 := TSFTime.CreateEvent(Script3067, 'pick_r_carpal_distal_interphalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3991);
+FieldVal3992 := TSFTime.CreateEvent(Script3067, 'pick_r_midcarpal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3992);
+FieldVal3993 := TSFTime.CreateEvent(Script3067, 'pick_r_carpometacarpal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3993);
+FieldVal3994 := TSFTime.CreateEvent(Script3067, 'pick_r_metacarpophalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3994);
+FieldVal3995 := TSFTime.CreateEvent(Script3067, 'pick_r_carpal_proximal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3995);
+FieldVal3996 := TSFTime.CreateEvent(Script3067, 'pick_r_carpal_distal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3996);
+FieldVal3997 := TSFTime.CreateEvent(Script3067, 'pick_r_midcarpal_4_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3997);
+FieldVal3998 := TSFTime.CreateEvent(Script3067, 'pick_r_carpometacarpal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3998);
+FieldVal3999 := TSFTime.CreateEvent(Script3067, 'pick_r_metacarpophalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal3999);
+FieldVal4000 := TSFTime.CreateEvent(Script3067, 'pick_r_carpal_proximal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4000);
+FieldVal4001 := TSFTime.CreateEvent(Script3067, 'pick_r_carpal_distal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4001);
+FieldVal4002 := TSFTime.CreateEvent(Script3067, 'pick_r_carpometacarpal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4002);
+FieldVal4003 := TSFTime.CreateEvent(Script3067, 'pick_r_metacarpophalangeal_5', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part284;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4076);
-FieldVal4077 := TSFTime.CreateEvent(Script3213, 'pick_vt4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4077);
-FieldVal4078 := TSFTime.CreateEvent(Script3213, 'pick_vt3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4078);
-FieldVal4079 := TSFTime.CreateEvent(Script3213, 'pick_vt2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4079);
-FieldVal4080 := TSFTime.CreateEvent(Script3213, 'pick_vt1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4080);
-FieldVal4081 := TSFTime.CreateEvent(Script3213, 'pick_vc7', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4081);
-FieldVal4082 := TSFTime.CreateEvent(Script3213, 'pick_vc6', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4082);
-FieldVal4083 := TSFTime.CreateEvent(Script3213, 'pick_vc5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4083);
-FieldVal4084 := TSFTime.CreateEvent(Script3213, 'pick_vc4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4084);
-FieldVal4085 := TSFTime.CreateEvent(Script3213, 'pick_vc3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4085);
-FieldVal4086 := TSFTime.CreateEvent(Script3213, 'pick_vc2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4086);
-FieldVal4087 := TSFTime.CreateEvent(Script3213, 'pick_vc1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4087);
-FieldVal4088 := TSFTime.CreateEvent(Script3213, 'pick_skullbase', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4088);
-FieldVal4089 := TSFTime.CreateEvent(Script3213, 'pick_l_eyelid_joint', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4089);
-FieldVal4090 := TSFTime.CreateEvent(Script3213, 'pick_r_eyelid_joint', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4090);
-FieldVal4091 := TSFTime.CreateEvent(Script3213, 'pick_l_eyeball_joint', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4091);
-FieldVal4092 := TSFTime.CreateEvent(Script3213, 'pick_r_eyeball_joint', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4092);
-FieldVal4093 := TSFTime.CreateEvent(Script3213, 'pick_l_eyebrow_joint', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4093);
-FieldVal4094 := TSFTime.CreateEvent(Script3213, 'pick_r_eyebrow_joint', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4094);
-FieldVal4095 := TSFTime.CreateEvent(Script3213, 'pick_temporomandibular', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4095);
-FieldVal4096 := TSFTime.CreateEvent(Script3213, 'pick_l_sternoclavicular', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4003);
+FieldVal4004 := TSFTime.CreateEvent(Script3067, 'pick_r_carpal_proximal_interphalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4004);
+FieldVal4005 := TSFTime.CreateEvent(Script3067, 'pick_r_carpal_distal_interphalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4005);
+FieldVal4006 := TMFNode.CreateUndefined(Script3067, False, 'knobXf');
+Script3067.AddCustomFieldOrEvent(FieldVal4006);
+FieldVal4006.Add(Transform2683);
+FieldVal4006.Add(Transform2737);
+FieldVal4006.Add(Transform2791);
+FieldVal4010 := TMFNode.CreateUndefined(Script3067, False, 'planeSens');
+Script3067.AddCustomFieldOrEvent(FieldVal4010);
+FieldVal4010.Add(PlaneSensor2682);
+FieldVal4010.Add(PlaneSensor2736);
+FieldVal4010.Add(PlaneSensor2790);
+FieldVal4014 := TMFNode.CreateUndefined(Script3067, False, 'inMat');
+Script3067.AddCustomFieldOrEvent(FieldVal4014);
+FieldVal4014.Add(Material2705);
+FieldVal4014.Add(Material2759);
+FieldVal4014.Add(Material2813);
+FieldVal4018 := TMFNode.CreateUndefined(Script3067, False, 'inTxt');
+Script3067.AddCustomFieldOrEvent(FieldVal4018);
+FieldVal4018.Add(Text2711);
+FieldVal4018.Add(Text2765);
+FieldVal4018.Add(Text2819);
+FieldVal4022 := TMFNode.CreateUndefined(Script3067, False, 'minTxt');
+Script3067.AddCustomFieldOrEvent(FieldVal4022);
+FieldVal4022.Add(Text2692);
+FieldVal4022.Add(Text2746);
+FieldVal4022.Add(Text2800);
+FieldVal4026 := TMFNode.CreateUndefined(Script3067, False, 'maxTxt');
+Script3067.AddCustomFieldOrEvent(FieldVal4026);
+FieldVal4026.Add(Text2698);
+FieldVal4026.Add(Text2752);
+FieldVal4026.Add(Text2806);
+FieldVal4030 := TSFNode.CreateUndefined(Script3067, False, 'outTxt');
+Script3067.AddCustomFieldOrEvent(FieldVal4030);
+FieldVal4030.Value := Text2836;
+FieldVal4032 := TSFVec3f.CreateEvent(Script3067, 'slideX', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4032);
 end;
 
 procedure InitHAnimGimbalJointController22Part285;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4096);
-FieldVal4097 := TSFTime.CreateEvent(Script3213, 'pick_l_acromioclavicular', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4097);
-FieldVal4098 := TSFTime.CreateEvent(Script3213, 'pick_l_shoulder', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4098);
-FieldVal4099 := TSFTime.CreateEvent(Script3213, 'pick_l_elbow', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4099);
-FieldVal4100 := TSFTime.CreateEvent(Script3213, 'pick_l_radiocarpal', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4100);
-FieldVal4101 := TSFTime.CreateEvent(Script3213, 'pick_l_midcarpal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4101);
-FieldVal4102 := TSFTime.CreateEvent(Script3213, 'pick_l_carpometacarpal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4102);
-FieldVal4103 := TSFTime.CreateEvent(Script3213, 'pick_l_metacarpophalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4103);
-FieldVal4104 := TSFTime.CreateEvent(Script3213, 'pick_l_carpal_interphalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4104);
-FieldVal4105 := TSFTime.CreateEvent(Script3213, 'pick_l_midcarpal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4105);
-FieldVal4106 := TSFTime.CreateEvent(Script3213, 'pick_l_carpometacarpal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4106);
-FieldVal4107 := TSFTime.CreateEvent(Script3213, 'pick_l_metacarpophalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4107);
-FieldVal4108 := TSFTime.CreateEvent(Script3213, 'pick_l_carpal_proximal_interphalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4108);
-FieldVal4109 := TSFTime.CreateEvent(Script3213, 'pick_l_carpal_distal_interphalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4109);
-FieldVal4110 := TSFTime.CreateEvent(Script3213, 'pick_l_midcarpal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4110);
-FieldVal4111 := TSFTime.CreateEvent(Script3213, 'pick_l_carpometacarpal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4111);
-FieldVal4112 := TSFTime.CreateEvent(Script3213, 'pick_l_metacarpophalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4112);
-FieldVal4113 := TSFTime.CreateEvent(Script3213, 'pick_l_carpal_proximal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4113);
-FieldVal4114 := TSFTime.CreateEvent(Script3213, 'pick_l_carpal_distal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4114);
-FieldVal4115 := TSFTime.CreateEvent(Script3213, 'pick_l_midcarpal_4_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4115);
-FieldVal4116 := TSFTime.CreateEvent(Script3213, 'pick_l_carpometacarpal_4', True);
+FieldVal4033 := TSFTime.CreateEvent(Script3067, 'pickInX', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4033);
+FieldVal4034 := TSFVec3f.CreateEvent(Script3067, 'slideY', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4034);
+FieldVal4035 := TSFTime.CreateEvent(Script3067, 'pickInY', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4035);
+FieldVal4036 := TSFVec3f.CreateEvent(Script3067, 'slideZ', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4036);
+FieldVal4037 := TSFTime.CreateEvent(Script3067, 'pickInZ', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4037);
+FieldVal4038 := TSFString.CreateEvent(Script3067, 'typed', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4038);
+FieldVal4039 := TSFString.CreateEvent(Script3067, 'typedFinal', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4039);
+FieldVal4040 := TMFNode.CreateUndefined(Script3067, False, 'tknobXf');
+Script3067.AddCustomFieldOrEvent(FieldVal4040);
+FieldVal4040.Add(Transform2879);
+FieldVal4040.Add(Transform2938);
+FieldVal4040.Add(Transform2997);
+FieldVal4044 := TMFNode.CreateUndefined(Script3067, False, 'tplaneSens');
+Script3067.AddCustomFieldOrEvent(FieldVal4044);
+FieldVal4044.Add(PlaneSensor2878);
+FieldVal4044.Add(PlaneSensor2937);
+FieldVal4044.Add(PlaneSensor2996);
+FieldVal4048 := TMFNode.CreateUndefined(Script3067, False, 'tinMat');
+Script3067.AddCustomFieldOrEvent(FieldVal4048);
+FieldVal4048.Add(Material2901);
+FieldVal4048.Add(Material2960);
+FieldVal4048.Add(Material3019);
+FieldVal4052 := TMFNode.CreateUndefined(Script3067, False, 'tinTxt');
+Script3067.AddCustomFieldOrEvent(FieldVal4052);
+FieldVal4052.Add(Text2907);
+FieldVal4052.Add(Text2966);
+FieldVal4052.Add(Text3025);
+FieldVal4056 := TSFVec3f.CreateEvent(Script3067, 'slideTX', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4056);
+FieldVal4057 := TSFVec3f.CreateEvent(Script3067, 'slideTY', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4057);
+FieldVal4058 := TSFVec3f.CreateEvent(Script3067, 'slideTZ', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4058);
 end;
 
 procedure InitHAnimGimbalJointController22Part286;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4116);
-FieldVal4117 := TSFTime.CreateEvent(Script3213, 'pick_l_metacarpophalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4117);
-FieldVal4118 := TSFTime.CreateEvent(Script3213, 'pick_l_carpal_proximal_interphalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4118);
-FieldVal4119 := TSFTime.CreateEvent(Script3213, 'pick_l_carpal_distal_interphalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4119);
-FieldVal4120 := TSFTime.CreateEvent(Script3213, 'pick_l_carpometacarpal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4120);
-FieldVal4121 := TSFTime.CreateEvent(Script3213, 'pick_l_metacarpophalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4121);
-FieldVal4122 := TSFTime.CreateEvent(Script3213, 'pick_l_carpal_proximal_interphalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4122);
-FieldVal4123 := TSFTime.CreateEvent(Script3213, 'pick_l_carpal_distal_interphalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4123);
-FieldVal4124 := TSFTime.CreateEvent(Script3213, 'pick_r_sternoclavicular', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4124);
-FieldVal4125 := TSFTime.CreateEvent(Script3213, 'pick_r_acromioclavicular', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4125);
-FieldVal4126 := TSFTime.CreateEvent(Script3213, 'pick_r_shoulder', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4126);
-FieldVal4127 := TSFTime.CreateEvent(Script3213, 'pick_r_elbow', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4127);
-FieldVal4128 := TSFTime.CreateEvent(Script3213, 'pick_r_radiocarpal', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4128);
-FieldVal4129 := TSFTime.CreateEvent(Script3213, 'pick_r_midcarpal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4129);
-FieldVal4130 := TSFTime.CreateEvent(Script3213, 'pick_r_carpometacarpal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4130);
-FieldVal4131 := TSFTime.CreateEvent(Script3213, 'pick_r_metacarpophalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4131);
-FieldVal4132 := TSFTime.CreateEvent(Script3213, 'pick_r_carpal_interphalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4132);
-FieldVal4133 := TSFTime.CreateEvent(Script3213, 'pick_r_midcarpal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4133);
-FieldVal4134 := TSFTime.CreateEvent(Script3213, 'pick_r_carpometacarpal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4134);
-FieldVal4135 := TSFTime.CreateEvent(Script3213, 'pick_r_metacarpophalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4135);
-FieldVal4136 := TSFTime.CreateEvent(Script3213, 'pick_r_carpal_proximal_interphalangeal_2', True);
+FieldVal4059 := TSFTime.CreateEvent(Script3067, 'pickTInX', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4059);
+FieldVal4060 := TSFTime.CreateEvent(Script3067, 'pickTInY', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4060);
+FieldVal4061 := TSFTime.CreateEvent(Script3067, 'pickTInZ', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4061);
+FieldVal4062 := TSFString.CreateEvent(Script3067, 'typedT', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4062);
+FieldVal4063 := TSFString.CreateEvent(Script3067, 'typedFinalT', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4063);
+FieldVal4064 := TSFTime.CreateEvent(Script3067, 'resetT', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4064);
+FieldVal4065 := TSFNode.CreateUndefined(Script3067, False, 'strSens');
+Script3067.AddCustomFieldOrEvent(FieldVal4065);
+FieldVal4065.Value := StringSensor3065;
+FieldVal4067 := TSFNode.CreateUndefined(Script3067, False, 'strSensT');
+Script3067.AddCustomFieldOrEvent(FieldVal4067);
+FieldVal4067.Value := StringSensor3066;
+FieldVal4069 := TSFNode.CreateUndefined(Script3067, False, 'statusText');
+Script3067.AddCustomFieldOrEvent(FieldVal4069);
+FieldVal4069.Value := Text3050;
+FieldVal4071 := TSFNode.CreateUndefined(Script3067, False, 'helpSwitch');
+Script3067.AddCustomFieldOrEvent(FieldVal4071);
+FieldVal4071.Value := Switch3052;
+FieldVal4073 := TMFNode.CreateUndefined(Script3067, False, 'btnMats');
+Script3067.AddCustomFieldOrEvent(FieldVal4073);
+FieldVal4073.Add(Material2515);
+FieldVal4073.Add(Material2528);
+FieldVal4073.Add(Material2541);
+FieldVal4073.Add(Material2554);
+FieldVal4073.Add(Material2567);
+FieldVal4073.Add(Material2580);
+FieldVal4073.Add(Material2593);
+FieldVal4073.Add(Material2606);
+FieldVal4073.Add(Material2620);
+FieldVal4073.Add(Material2633);
+FieldVal4073.Add(Material3032);
+FieldVal4085 := TMFNode.CreateUndefined(Script3067, False, 'knobMats');
+Script3067.AddCustomFieldOrEvent(FieldVal4085);
+FieldVal4085.Add(Material2686);
 end;
 
 procedure InitHAnimGimbalJointController22Part287;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4136);
-FieldVal4137 := TSFTime.CreateEvent(Script3213, 'pick_r_carpal_distal_interphalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4137);
-FieldVal4138 := TSFTime.CreateEvent(Script3213, 'pick_r_midcarpal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4138);
-FieldVal4139 := TSFTime.CreateEvent(Script3213, 'pick_r_carpometacarpal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4139);
-FieldVal4140 := TSFTime.CreateEvent(Script3213, 'pick_r_metacarpophalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4140);
-FieldVal4141 := TSFTime.CreateEvent(Script3213, 'pick_r_carpal_proximal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4141);
-FieldVal4142 := TSFTime.CreateEvent(Script3213, 'pick_r_carpal_distal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4142);
-FieldVal4143 := TSFTime.CreateEvent(Script3213, 'pick_r_midcarpal_4_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4143);
-FieldVal4144 := TSFTime.CreateEvent(Script3213, 'pick_r_carpometacarpal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4144);
-FieldVal4145 := TSFTime.CreateEvent(Script3213, 'pick_r_metacarpophalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4145);
-FieldVal4146 := TSFTime.CreateEvent(Script3213, 'pick_r_carpal_proximal_interphalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4146);
-FieldVal4147 := TSFTime.CreateEvent(Script3213, 'pick_r_carpal_distal_interphalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4147);
-FieldVal4148 := TSFTime.CreateEvent(Script3213, 'pick_r_carpometacarpal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4148);
-FieldVal4149 := TSFTime.CreateEvent(Script3213, 'pick_r_metacarpophalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4149);
-FieldVal4150 := TSFTime.CreateEvent(Script3213, 'pick_r_carpal_proximal_interphalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4150);
-FieldVal4151 := TSFTime.CreateEvent(Script3213, 'pick_r_carpal_distal_interphalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4151);
-FieldVal4152 := TMFNode.CreateUndefined(Script3213, False, 'knobXf');
-Script3213.AddCustomFieldOrEvent(FieldVal4152);
-FieldVal4152.Add(Transform2829);
-FieldVal4152.Add(Transform2883);
-FieldVal4152.Add(Transform2937);
-FieldVal4156 := TMFNode.CreateUndefined(Script3213, False, 'planeSens');
-Script3213.AddCustomFieldOrEvent(FieldVal4156);
-FieldVal4156.Add(PlaneSensor2828);
-FieldVal4156.Add(PlaneSensor2882);
+FieldVal4085.Add(Material2740);
+FieldVal4085.Add(Material2794);
+FieldVal4085.Add(Material2882);
+FieldVal4085.Add(Material2941);
+FieldVal4085.Add(Material3000);
+FieldVal4092 := TSFBool.CreateEvent(Script3067, 'ovJ_humanoid_root', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4092);
+FieldVal4093 := TSFBool.CreateEvent(Script3067, 'ovJ_sacroiliac', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4093);
+FieldVal4094 := TSFBool.CreateEvent(Script3067, 'ovJ_l_hip', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4094);
+FieldVal4095 := TSFBool.CreateEvent(Script3067, 'ovJ_l_knee', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4095);
+FieldVal4096 := TSFBool.CreateEvent(Script3067, 'ovJ_l_talocrural', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4096);
+FieldVal4097 := TSFBool.CreateEvent(Script3067, 'ovJ_l_talocalcaneonavicular', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4097);
+FieldVal4098 := TSFBool.CreateEvent(Script3067, 'ovJ_l_cuneonavicular_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4098);
+FieldVal4099 := TSFBool.CreateEvent(Script3067, 'ovJ_l_tarsometatarsal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4099);
+FieldVal4100 := TSFBool.CreateEvent(Script3067, 'ovJ_l_metatarsophalangeal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4100);
+FieldVal4101 := TSFBool.CreateEvent(Script3067, 'ovJ_l_tarsal_interphalangeal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4101);
+FieldVal4102 := TSFBool.CreateEvent(Script3067, 'ovJ_l_cuneonavicular_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4102);
+FieldVal4103 := TSFBool.CreateEvent(Script3067, 'ovJ_l_tarsometatarsal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4103);
+FieldVal4104 := TSFBool.CreateEvent(Script3067, 'ovJ_l_metatarsophalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4104);
+FieldVal4105 := TSFBool.CreateEvent(Script3067, 'ovJ_l_tarsal_proximal_interphalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4105);
+FieldVal4106 := TSFBool.CreateEvent(Script3067, 'ovJ_l_tarsal_distal_interphalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4106);
+FieldVal4107 := TSFBool.CreateEvent(Script3067, 'ovJ_l_cuneonavicular_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4107);
+FieldVal4108 := TSFBool.CreateEvent(Script3067, 'ovJ_l_tarsometatarsal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4108);
+FieldVal4109 := TSFBool.CreateEvent(Script3067, 'ovJ_l_metatarsophalangeal_3', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part288;
 begin
-FieldVal4156.Add(PlaneSensor2936);
-FieldVal4160 := TMFNode.CreateUndefined(Script3213, False, 'inMat');
-Script3213.AddCustomFieldOrEvent(FieldVal4160);
-FieldVal4160.Add(Material2851);
-FieldVal4160.Add(Material2905);
-FieldVal4160.Add(Material2959);
-FieldVal4164 := TMFNode.CreateUndefined(Script3213, False, 'inTxt');
-Script3213.AddCustomFieldOrEvent(FieldVal4164);
-FieldVal4164.Add(Text2857);
-FieldVal4164.Add(Text2911);
-FieldVal4164.Add(Text2965);
-FieldVal4168 := TMFNode.CreateUndefined(Script3213, False, 'minTxt');
-Script3213.AddCustomFieldOrEvent(FieldVal4168);
-FieldVal4168.Add(Text2838);
-FieldVal4168.Add(Text2892);
-FieldVal4168.Add(Text2946);
-FieldVal4172 := TMFNode.CreateUndefined(Script3213, False, 'maxTxt');
-Script3213.AddCustomFieldOrEvent(FieldVal4172);
-FieldVal4172.Add(Text2844);
-FieldVal4172.Add(Text2898);
-FieldVal4172.Add(Text2952);
-FieldVal4176 := TSFNode.CreateUndefined(Script3213, False, 'outTxt');
-Script3213.AddCustomFieldOrEvent(FieldVal4176);
-FieldVal4176.Value := Text2982;
-FieldVal4178 := TSFVec3f.CreateEvent(Script3213, 'slideX', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4178);
-FieldVal4179 := TSFTime.CreateEvent(Script3213, 'pickInX', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4179);
-FieldVal4180 := TSFVec3f.CreateEvent(Script3213, 'slideY', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4180);
-FieldVal4181 := TSFTime.CreateEvent(Script3213, 'pickInY', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4181);
-FieldVal4182 := TSFVec3f.CreateEvent(Script3213, 'slideZ', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4182);
-FieldVal4183 := TSFTime.CreateEvent(Script3213, 'pickInZ', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4183);
-FieldVal4184 := TSFString.CreateEvent(Script3213, 'typed', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4184);
-FieldVal4185 := TSFString.CreateEvent(Script3213, 'typedFinal', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4185);
+Script3067.AddCustomFieldOrEvent(FieldVal4109);
+FieldVal4110 := TSFBool.CreateEvent(Script3067, 'ovJ_l_tarsal_proximal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4110);
+FieldVal4111 := TSFBool.CreateEvent(Script3067, 'ovJ_l_tarsal_distal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4111);
+FieldVal4112 := TSFBool.CreateEvent(Script3067, 'ovJ_l_calcaneocuboid', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4112);
+FieldVal4113 := TSFBool.CreateEvent(Script3067, 'ovJ_l_transversetarsal', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4113);
+FieldVal4114 := TSFBool.CreateEvent(Script3067, 'ovJ_l_tarsometatarsal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4114);
+FieldVal4115 := TSFBool.CreateEvent(Script3067, 'ovJ_l_metatarsophalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4115);
+FieldVal4116 := TSFBool.CreateEvent(Script3067, 'ovJ_l_tarsal_proximal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4116);
+FieldVal4117 := TSFBool.CreateEvent(Script3067, 'ovJ_l_tarsal_distal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4117);
+FieldVal4118 := TSFBool.CreateEvent(Script3067, 'ovJ_l_tarsometatarsal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4118);
+FieldVal4119 := TSFBool.CreateEvent(Script3067, 'ovJ_l_metatarsophalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4119);
+FieldVal4120 := TSFBool.CreateEvent(Script3067, 'ovJ_l_tarsal_proximal_interphalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4120);
+FieldVal4121 := TSFBool.CreateEvent(Script3067, 'ovJ_l_tarsal_distal_interphalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4121);
+FieldVal4122 := TSFBool.CreateEvent(Script3067, 'ovJ_r_hip', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4122);
+FieldVal4123 := TSFBool.CreateEvent(Script3067, 'ovJ_r_knee', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4123);
+FieldVal4124 := TSFBool.CreateEvent(Script3067, 'ovJ_r_talocrural', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4124);
+FieldVal4125 := TSFBool.CreateEvent(Script3067, 'ovJ_r_talocalcaneonavicular', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4125);
+FieldVal4126 := TSFBool.CreateEvent(Script3067, 'ovJ_r_cuneonavicular_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4126);
+FieldVal4127 := TSFBool.CreateEvent(Script3067, 'ovJ_r_tarsometatarsal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4127);
+FieldVal4128 := TSFBool.CreateEvent(Script3067, 'ovJ_r_metatarsophalangeal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4128);
+FieldVal4129 := TSFBool.CreateEvent(Script3067, 'ovJ_r_tarsal_interphalangeal_1', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part289;
 begin
-FieldVal4186 := TMFNode.CreateUndefined(Script3213, False, 'tknobXf');
-Script3213.AddCustomFieldOrEvent(FieldVal4186);
-FieldVal4186.Add(Transform3025);
-FieldVal4186.Add(Transform3084);
-FieldVal4186.Add(Transform3143);
-FieldVal4190 := TMFNode.CreateUndefined(Script3213, False, 'tplaneSens');
-Script3213.AddCustomFieldOrEvent(FieldVal4190);
-FieldVal4190.Add(PlaneSensor3024);
-FieldVal4190.Add(PlaneSensor3083);
-FieldVal4190.Add(PlaneSensor3142);
-FieldVal4194 := TMFNode.CreateUndefined(Script3213, False, 'tinMat');
-Script3213.AddCustomFieldOrEvent(FieldVal4194);
-FieldVal4194.Add(Material3047);
-FieldVal4194.Add(Material3106);
-FieldVal4194.Add(Material3165);
-FieldVal4198 := TMFNode.CreateUndefined(Script3213, False, 'tinTxt');
-Script3213.AddCustomFieldOrEvent(FieldVal4198);
-FieldVal4198.Add(Text3053);
-FieldVal4198.Add(Text3112);
-FieldVal4198.Add(Text3171);
-FieldVal4202 := TSFVec3f.CreateEvent(Script3213, 'slideTX', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4202);
-FieldVal4203 := TSFVec3f.CreateEvent(Script3213, 'slideTY', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4203);
-FieldVal4204 := TSFVec3f.CreateEvent(Script3213, 'slideTZ', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4204);
-FieldVal4205 := TSFTime.CreateEvent(Script3213, 'pickTInX', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4205);
-FieldVal4206 := TSFTime.CreateEvent(Script3213, 'pickTInY', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4206);
-FieldVal4207 := TSFTime.CreateEvent(Script3213, 'pickTInZ', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4207);
-FieldVal4208 := TSFString.CreateEvent(Script3213, 'typedT', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4208);
-FieldVal4209 := TSFString.CreateEvent(Script3213, 'typedFinalT', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4209);
-FieldVal4210 := TSFTime.CreateEvent(Script3213, 'resetT', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4210);
-FieldVal4211 := TSFNode.CreateUndefined(Script3213, False, 'strSens');
-Script3213.AddCustomFieldOrEvent(FieldVal4211);
+Script3067.AddCustomFieldOrEvent(FieldVal4129);
+FieldVal4130 := TSFBool.CreateEvent(Script3067, 'ovJ_r_cuneonavicular_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4130);
+FieldVal4131 := TSFBool.CreateEvent(Script3067, 'ovJ_r_tarsometatarsal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4131);
+FieldVal4132 := TSFBool.CreateEvent(Script3067, 'ovJ_r_metatarsophalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4132);
+FieldVal4133 := TSFBool.CreateEvent(Script3067, 'ovJ_r_tarsal_proximal_interphalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4133);
+FieldVal4134 := TSFBool.CreateEvent(Script3067, 'ovJ_r_tarsal_distal_interphalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4134);
+FieldVal4135 := TSFBool.CreateEvent(Script3067, 'ovJ_r_cuneonavicular_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4135);
+FieldVal4136 := TSFBool.CreateEvent(Script3067, 'ovJ_r_tarsometatarsal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4136);
+FieldVal4137 := TSFBool.CreateEvent(Script3067, 'ovJ_r_metatarsophalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4137);
+FieldVal4138 := TSFBool.CreateEvent(Script3067, 'ovJ_r_tarsal_proximal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4138);
+FieldVal4139 := TSFBool.CreateEvent(Script3067, 'ovJ_r_tarsal_distal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4139);
+FieldVal4140 := TSFBool.CreateEvent(Script3067, 'ovJ_r_calcaneocuboid', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4140);
+FieldVal4141 := TSFBool.CreateEvent(Script3067, 'ovJ_r_transversetarsal', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4141);
+FieldVal4142 := TSFBool.CreateEvent(Script3067, 'ovJ_r_tarsometatarsal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4142);
+FieldVal4143 := TSFBool.CreateEvent(Script3067, 'ovJ_r_metatarsophalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4143);
+FieldVal4144 := TSFBool.CreateEvent(Script3067, 'ovJ_r_tarsal_proximal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4144);
+FieldVal4145 := TSFBool.CreateEvent(Script3067, 'ovJ_r_tarsal_distal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4145);
+FieldVal4146 := TSFBool.CreateEvent(Script3067, 'ovJ_r_tarsometatarsal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4146);
+FieldVal4147 := TSFBool.CreateEvent(Script3067, 'ovJ_r_metatarsophalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4147);
+FieldVal4148 := TSFBool.CreateEvent(Script3067, 'ovJ_r_tarsal_proximal_interphalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4148);
+FieldVal4149 := TSFBool.CreateEvent(Script3067, 'ovJ_r_tarsal_distal_interphalangeal_5', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part290;
 begin
-FieldVal4211.Value := StringSensor3211;
-FieldVal4213 := TSFNode.CreateUndefined(Script3213, False, 'strSensT');
-Script3213.AddCustomFieldOrEvent(FieldVal4213);
-FieldVal4213.Value := StringSensor3212;
-FieldVal4215 := TSFNode.CreateUndefined(Script3213, False, 'statusText');
-Script3213.AddCustomFieldOrEvent(FieldVal4215);
-FieldVal4215.Value := Text3196;
-FieldVal4217 := TSFNode.CreateUndefined(Script3213, False, 'helpSwitch');
-Script3213.AddCustomFieldOrEvent(FieldVal4217);
-FieldVal4217.Value := Switch3198;
-FieldVal4219 := TMFNode.CreateUndefined(Script3213, False, 'btnMats');
-Script3213.AddCustomFieldOrEvent(FieldVal4219);
-FieldVal4219.Add(Material2661);
-FieldVal4219.Add(Material2674);
-FieldVal4219.Add(Material2687);
-FieldVal4219.Add(Material2700);
-FieldVal4219.Add(Material2713);
-FieldVal4219.Add(Material2726);
-FieldVal4219.Add(Material2739);
-FieldVal4219.Add(Material2752);
-FieldVal4219.Add(Material2766);
-FieldVal4219.Add(Material2779);
-FieldVal4219.Add(Material3178);
-FieldVal4231 := TMFNode.CreateUndefined(Script3213, False, 'knobMats');
-Script3213.AddCustomFieldOrEvent(FieldVal4231);
-FieldVal4231.Add(Material2832);
-FieldVal4231.Add(Material2886);
-FieldVal4231.Add(Material2940);
-FieldVal4231.Add(Material3028);
-FieldVal4231.Add(Material3087);
-FieldVal4231.Add(Material3146);
-FieldVal4238 := TSFBool.CreateEvent(Script3213, 'ovJ_humanoid_root', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4238);
-FieldVal4239 := TSFBool.CreateEvent(Script3213, 'ovJ_sacroiliac', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4239);
-FieldVal4240 := TSFBool.CreateEvent(Script3213, 'ovJ_l_hip', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4240);
-FieldVal4241 := TSFBool.CreateEvent(Script3213, 'ovJ_l_knee', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4241);
-FieldVal4242 := TSFBool.CreateEvent(Script3213, 'ovJ_l_talocrural', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4149);
+FieldVal4150 := TSFBool.CreateEvent(Script3067, 'ovJ_vl5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4150);
+FieldVal4151 := TSFBool.CreateEvent(Script3067, 'ovJ_vl4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4151);
+FieldVal4152 := TSFBool.CreateEvent(Script3067, 'ovJ_vl3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4152);
+FieldVal4153 := TSFBool.CreateEvent(Script3067, 'ovJ_vl2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4153);
+FieldVal4154 := TSFBool.CreateEvent(Script3067, 'ovJ_vl1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4154);
+FieldVal4155 := TSFBool.CreateEvent(Script3067, 'ovJ_vt12', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4155);
+FieldVal4156 := TSFBool.CreateEvent(Script3067, 'ovJ_vt11', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4156);
+FieldVal4157 := TSFBool.CreateEvent(Script3067, 'ovJ_vt10', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4157);
+FieldVal4158 := TSFBool.CreateEvent(Script3067, 'ovJ_vt9', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4158);
+FieldVal4159 := TSFBool.CreateEvent(Script3067, 'ovJ_vt8', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4159);
+FieldVal4160 := TSFBool.CreateEvent(Script3067, 'ovJ_vt7', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4160);
+FieldVal4161 := TSFBool.CreateEvent(Script3067, 'ovJ_vt6', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4161);
+FieldVal4162 := TSFBool.CreateEvent(Script3067, 'ovJ_vt5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4162);
+FieldVal4163 := TSFBool.CreateEvent(Script3067, 'ovJ_vt4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4163);
+FieldVal4164 := TSFBool.CreateEvent(Script3067, 'ovJ_vt3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4164);
+FieldVal4165 := TSFBool.CreateEvent(Script3067, 'ovJ_vt2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4165);
+FieldVal4166 := TSFBool.CreateEvent(Script3067, 'ovJ_vt1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4166);
+FieldVal4167 := TSFBool.CreateEvent(Script3067, 'ovJ_vc7', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4167);
+FieldVal4168 := TSFBool.CreateEvent(Script3067, 'ovJ_vc6', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4168);
+FieldVal4169 := TSFBool.CreateEvent(Script3067, 'ovJ_vc5', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part291;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4242);
-FieldVal4243 := TSFBool.CreateEvent(Script3213, 'ovJ_l_talocalcaneonavicular', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4243);
-FieldVal4244 := TSFBool.CreateEvent(Script3213, 'ovJ_l_cuneonavicular_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4244);
-FieldVal4245 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsometatarsal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4245);
-FieldVal4246 := TSFBool.CreateEvent(Script3213, 'ovJ_l_metatarsophalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4246);
-FieldVal4247 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsal_interphalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4247);
-FieldVal4248 := TSFBool.CreateEvent(Script3213, 'ovJ_l_cuneonavicular_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4248);
-FieldVal4249 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsometatarsal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4249);
-FieldVal4250 := TSFBool.CreateEvent(Script3213, 'ovJ_l_metatarsophalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4250);
-FieldVal4251 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsal_proximal_interphalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4251);
-FieldVal4252 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsal_distal_interphalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4252);
-FieldVal4253 := TSFBool.CreateEvent(Script3213, 'ovJ_l_cuneonavicular_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4253);
-FieldVal4254 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsometatarsal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4254);
-FieldVal4255 := TSFBool.CreateEvent(Script3213, 'ovJ_l_metatarsophalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4255);
-FieldVal4256 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsal_proximal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4256);
-FieldVal4257 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsal_distal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4257);
-FieldVal4258 := TSFBool.CreateEvent(Script3213, 'ovJ_l_calcaneocuboid', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4258);
-FieldVal4259 := TSFBool.CreateEvent(Script3213, 'ovJ_l_transversetarsal', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4259);
-FieldVal4260 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsometatarsal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4260);
-FieldVal4261 := TSFBool.CreateEvent(Script3213, 'ovJ_l_metatarsophalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4261);
-FieldVal4262 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsal_proximal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4169);
+FieldVal4170 := TSFBool.CreateEvent(Script3067, 'ovJ_vc4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4170);
+FieldVal4171 := TSFBool.CreateEvent(Script3067, 'ovJ_vc3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4171);
+FieldVal4172 := TSFBool.CreateEvent(Script3067, 'ovJ_vc2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4172);
+FieldVal4173 := TSFBool.CreateEvent(Script3067, 'ovJ_vc1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4173);
+FieldVal4174 := TSFBool.CreateEvent(Script3067, 'ovJ_skullbase', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4174);
+FieldVal4175 := TSFBool.CreateEvent(Script3067, 'ovJ_l_eyelid_joint', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4175);
+FieldVal4176 := TSFBool.CreateEvent(Script3067, 'ovJ_r_eyelid_joint', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4176);
+FieldVal4177 := TSFBool.CreateEvent(Script3067, 'ovJ_l_eyeball_joint', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4177);
+FieldVal4178 := TSFBool.CreateEvent(Script3067, 'ovJ_r_eyeball_joint', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4178);
+FieldVal4179 := TSFBool.CreateEvent(Script3067, 'ovJ_l_eyebrow_joint', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4179);
+FieldVal4180 := TSFBool.CreateEvent(Script3067, 'ovJ_r_eyebrow_joint', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4180);
+FieldVal4181 := TSFBool.CreateEvent(Script3067, 'ovJ_temporomandibular', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4181);
+FieldVal4182 := TSFBool.CreateEvent(Script3067, 'ovJ_l_sternoclavicular', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4182);
+FieldVal4183 := TSFBool.CreateEvent(Script3067, 'ovJ_l_acromioclavicular', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4183);
+FieldVal4184 := TSFBool.CreateEvent(Script3067, 'ovJ_l_shoulder', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4184);
+FieldVal4185 := TSFBool.CreateEvent(Script3067, 'ovJ_l_elbow', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4185);
+FieldVal4186 := TSFBool.CreateEvent(Script3067, 'ovJ_l_radiocarpal', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4186);
+FieldVal4187 := TSFBool.CreateEvent(Script3067, 'ovJ_l_midcarpal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4187);
+FieldVal4188 := TSFBool.CreateEvent(Script3067, 'ovJ_l_carpometacarpal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4188);
+FieldVal4189 := TSFBool.CreateEvent(Script3067, 'ovJ_l_metacarpophalangeal_1', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part292;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4262);
-FieldVal4263 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsal_distal_interphalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4263);
-FieldVal4264 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsometatarsal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4264);
-FieldVal4265 := TSFBool.CreateEvent(Script3213, 'ovJ_l_metatarsophalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4265);
-FieldVal4266 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsal_proximal_interphalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4266);
-FieldVal4267 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsal_distal_interphalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4267);
-FieldVal4268 := TSFBool.CreateEvent(Script3213, 'ovJ_r_hip', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4268);
-FieldVal4269 := TSFBool.CreateEvent(Script3213, 'ovJ_r_knee', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4269);
-FieldVal4270 := TSFBool.CreateEvent(Script3213, 'ovJ_r_talocrural', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4270);
-FieldVal4271 := TSFBool.CreateEvent(Script3213, 'ovJ_r_talocalcaneonavicular', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4271);
-FieldVal4272 := TSFBool.CreateEvent(Script3213, 'ovJ_r_cuneonavicular_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4272);
-FieldVal4273 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsometatarsal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4273);
-FieldVal4274 := TSFBool.CreateEvent(Script3213, 'ovJ_r_metatarsophalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4274);
-FieldVal4275 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsal_interphalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4275);
-FieldVal4276 := TSFBool.CreateEvent(Script3213, 'ovJ_r_cuneonavicular_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4276);
-FieldVal4277 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsometatarsal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4277);
-FieldVal4278 := TSFBool.CreateEvent(Script3213, 'ovJ_r_metatarsophalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4278);
-FieldVal4279 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsal_proximal_interphalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4279);
-FieldVal4280 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsal_distal_interphalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4280);
-FieldVal4281 := TSFBool.CreateEvent(Script3213, 'ovJ_r_cuneonavicular_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4281);
-FieldVal4282 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsometatarsal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4189);
+FieldVal4190 := TSFBool.CreateEvent(Script3067, 'ovJ_l_carpal_interphalangeal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4190);
+FieldVal4191 := TSFBool.CreateEvent(Script3067, 'ovJ_l_midcarpal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4191);
+FieldVal4192 := TSFBool.CreateEvent(Script3067, 'ovJ_l_carpometacarpal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4192);
+FieldVal4193 := TSFBool.CreateEvent(Script3067, 'ovJ_l_metacarpophalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4193);
+FieldVal4194 := TSFBool.CreateEvent(Script3067, 'ovJ_l_carpal_proximal_interphalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4194);
+FieldVal4195 := TSFBool.CreateEvent(Script3067, 'ovJ_l_carpal_distal_interphalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4195);
+FieldVal4196 := TSFBool.CreateEvent(Script3067, 'ovJ_l_midcarpal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4196);
+FieldVal4197 := TSFBool.CreateEvent(Script3067, 'ovJ_l_carpometacarpal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4197);
+FieldVal4198 := TSFBool.CreateEvent(Script3067, 'ovJ_l_metacarpophalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4198);
+FieldVal4199 := TSFBool.CreateEvent(Script3067, 'ovJ_l_carpal_proximal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4199);
+FieldVal4200 := TSFBool.CreateEvent(Script3067, 'ovJ_l_carpal_distal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4200);
+FieldVal4201 := TSFBool.CreateEvent(Script3067, 'ovJ_l_midcarpal_4_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4201);
+FieldVal4202 := TSFBool.CreateEvent(Script3067, 'ovJ_l_carpometacarpal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4202);
+FieldVal4203 := TSFBool.CreateEvent(Script3067, 'ovJ_l_metacarpophalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4203);
+FieldVal4204 := TSFBool.CreateEvent(Script3067, 'ovJ_l_carpal_proximal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4204);
+FieldVal4205 := TSFBool.CreateEvent(Script3067, 'ovJ_l_carpal_distal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4205);
+FieldVal4206 := TSFBool.CreateEvent(Script3067, 'ovJ_l_carpometacarpal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4206);
+FieldVal4207 := TSFBool.CreateEvent(Script3067, 'ovJ_l_metacarpophalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4207);
+FieldVal4208 := TSFBool.CreateEvent(Script3067, 'ovJ_l_carpal_proximal_interphalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4208);
+FieldVal4209 := TSFBool.CreateEvent(Script3067, 'ovJ_l_carpal_distal_interphalangeal_5', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part293;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4282);
-FieldVal4283 := TSFBool.CreateEvent(Script3213, 'ovJ_r_metatarsophalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4283);
-FieldVal4284 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsal_proximal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4284);
-FieldVal4285 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsal_distal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4285);
-FieldVal4286 := TSFBool.CreateEvent(Script3213, 'ovJ_r_calcaneocuboid', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4286);
-FieldVal4287 := TSFBool.CreateEvent(Script3213, 'ovJ_r_transversetarsal', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4287);
-FieldVal4288 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsometatarsal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4288);
-FieldVal4289 := TSFBool.CreateEvent(Script3213, 'ovJ_r_metatarsophalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4289);
-FieldVal4290 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsal_proximal_interphalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4290);
-FieldVal4291 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsal_distal_interphalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4291);
-FieldVal4292 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsometatarsal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4292);
-FieldVal4293 := TSFBool.CreateEvent(Script3213, 'ovJ_r_metatarsophalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4293);
-FieldVal4294 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsal_proximal_interphalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4294);
-FieldVal4295 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsal_distal_interphalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4295);
-FieldVal4296 := TSFBool.CreateEvent(Script3213, 'ovJ_vl5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4296);
-FieldVal4297 := TSFBool.CreateEvent(Script3213, 'ovJ_vl4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4297);
-FieldVal4298 := TSFBool.CreateEvent(Script3213, 'ovJ_vl3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4298);
-FieldVal4299 := TSFBool.CreateEvent(Script3213, 'ovJ_vl2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4299);
-FieldVal4300 := TSFBool.CreateEvent(Script3213, 'ovJ_vl1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4300);
-FieldVal4301 := TSFBool.CreateEvent(Script3213, 'ovJ_vt12', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4301);
-FieldVal4302 := TSFBool.CreateEvent(Script3213, 'ovJ_vt11', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4209);
+FieldVal4210 := TSFBool.CreateEvent(Script3067, 'ovJ_r_sternoclavicular', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4210);
+FieldVal4211 := TSFBool.CreateEvent(Script3067, 'ovJ_r_acromioclavicular', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4211);
+FieldVal4212 := TSFBool.CreateEvent(Script3067, 'ovJ_r_shoulder', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4212);
+FieldVal4213 := TSFBool.CreateEvent(Script3067, 'ovJ_r_elbow', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4213);
+FieldVal4214 := TSFBool.CreateEvent(Script3067, 'ovJ_r_radiocarpal', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4214);
+FieldVal4215 := TSFBool.CreateEvent(Script3067, 'ovJ_r_midcarpal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4215);
+FieldVal4216 := TSFBool.CreateEvent(Script3067, 'ovJ_r_carpometacarpal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4216);
+FieldVal4217 := TSFBool.CreateEvent(Script3067, 'ovJ_r_metacarpophalangeal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4217);
+FieldVal4218 := TSFBool.CreateEvent(Script3067, 'ovJ_r_carpal_interphalangeal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4218);
+FieldVal4219 := TSFBool.CreateEvent(Script3067, 'ovJ_r_midcarpal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4219);
+FieldVal4220 := TSFBool.CreateEvent(Script3067, 'ovJ_r_carpometacarpal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4220);
+FieldVal4221 := TSFBool.CreateEvent(Script3067, 'ovJ_r_metacarpophalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4221);
+FieldVal4222 := TSFBool.CreateEvent(Script3067, 'ovJ_r_carpal_proximal_interphalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4222);
+FieldVal4223 := TSFBool.CreateEvent(Script3067, 'ovJ_r_carpal_distal_interphalangeal_2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4223);
+FieldVal4224 := TSFBool.CreateEvent(Script3067, 'ovJ_r_midcarpal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4224);
+FieldVal4225 := TSFBool.CreateEvent(Script3067, 'ovJ_r_carpometacarpal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4225);
+FieldVal4226 := TSFBool.CreateEvent(Script3067, 'ovJ_r_metacarpophalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4226);
+FieldVal4227 := TSFBool.CreateEvent(Script3067, 'ovJ_r_carpal_proximal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4227);
+FieldVal4228 := TSFBool.CreateEvent(Script3067, 'ovJ_r_carpal_distal_interphalangeal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4228);
+FieldVal4229 := TSFBool.CreateEvent(Script3067, 'ovJ_r_midcarpal_4_5', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part294;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4302);
-FieldVal4303 := TSFBool.CreateEvent(Script3213, 'ovJ_vt10', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4303);
-FieldVal4304 := TSFBool.CreateEvent(Script3213, 'ovJ_vt9', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4304);
-FieldVal4305 := TSFBool.CreateEvent(Script3213, 'ovJ_vt8', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4305);
-FieldVal4306 := TSFBool.CreateEvent(Script3213, 'ovJ_vt7', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4306);
-FieldVal4307 := TSFBool.CreateEvent(Script3213, 'ovJ_vt6', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4307);
-FieldVal4308 := TSFBool.CreateEvent(Script3213, 'ovJ_vt5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4308);
-FieldVal4309 := TSFBool.CreateEvent(Script3213, 'ovJ_vt4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4309);
-FieldVal4310 := TSFBool.CreateEvent(Script3213, 'ovJ_vt3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4310);
-FieldVal4311 := TSFBool.CreateEvent(Script3213, 'ovJ_vt2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4311);
-FieldVal4312 := TSFBool.CreateEvent(Script3213, 'ovJ_vt1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4312);
-FieldVal4313 := TSFBool.CreateEvent(Script3213, 'ovJ_vc7', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4313);
-FieldVal4314 := TSFBool.CreateEvent(Script3213, 'ovJ_vc6', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4314);
-FieldVal4315 := TSFBool.CreateEvent(Script3213, 'ovJ_vc5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4315);
-FieldVal4316 := TSFBool.CreateEvent(Script3213, 'ovJ_vc4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4316);
-FieldVal4317 := TSFBool.CreateEvent(Script3213, 'ovJ_vc3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4317);
-FieldVal4318 := TSFBool.CreateEvent(Script3213, 'ovJ_vc2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4318);
-FieldVal4319 := TSFBool.CreateEvent(Script3213, 'ovJ_vc1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4319);
-FieldVal4320 := TSFBool.CreateEvent(Script3213, 'ovJ_skullbase', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4320);
-FieldVal4321 := TSFBool.CreateEvent(Script3213, 'ovJ_l_eyelid_joint', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4321);
-FieldVal4322 := TSFBool.CreateEvent(Script3213, 'ovJ_r_eyelid_joint', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4229);
+FieldVal4230 := TSFBool.CreateEvent(Script3067, 'ovJ_r_carpometacarpal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4230);
+FieldVal4231 := TSFBool.CreateEvent(Script3067, 'ovJ_r_metacarpophalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4231);
+FieldVal4232 := TSFBool.CreateEvent(Script3067, 'ovJ_r_carpal_proximal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4232);
+FieldVal4233 := TSFBool.CreateEvent(Script3067, 'ovJ_r_carpal_distal_interphalangeal_4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4233);
+FieldVal4234 := TSFBool.CreateEvent(Script3067, 'ovJ_r_carpometacarpal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4234);
+FieldVal4235 := TSFBool.CreateEvent(Script3067, 'ovJ_r_metacarpophalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4235);
+FieldVal4236 := TSFBool.CreateEvent(Script3067, 'ovJ_r_carpal_proximal_interphalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4236);
+FieldVal4237 := TSFBool.CreateEvent(Script3067, 'ovJ_r_carpal_distal_interphalangeal_5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4237);
+FieldVal4238 := TSFBool.CreateEvent(Script3067, 'ovB0', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4238);
+FieldVal4239 := TSFBool.CreateEvent(Script3067, 'ovB1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4239);
+FieldVal4240 := TSFBool.CreateEvent(Script3067, 'ovB2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4240);
+FieldVal4241 := TSFBool.CreateEvent(Script3067, 'ovB3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4241);
+FieldVal4242 := TSFBool.CreateEvent(Script3067, 'ovB4', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4242);
+FieldVal4243 := TSFBool.CreateEvent(Script3067, 'ovB5', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4243);
+FieldVal4244 := TSFBool.CreateEvent(Script3067, 'ovB6', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4244);
+FieldVal4245 := TSFBool.CreateEvent(Script3067, 'ovB7', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4245);
+FieldVal4246 := TSFBool.CreateEvent(Script3067, 'ovB8', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4246);
+FieldVal4247 := TSFBool.CreateEvent(Script3067, 'ovB9', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4247);
+FieldVal4248 := TSFBool.CreateEvent(Script3067, 'ovB10', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4248);
+FieldVal4249 := TSFBool.CreateEvent(Script3067, 'ovSl0', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part295;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4322);
-FieldVal4323 := TSFBool.CreateEvent(Script3213, 'ovJ_l_eyeball_joint', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4323);
-FieldVal4324 := TSFBool.CreateEvent(Script3213, 'ovJ_r_eyeball_joint', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4324);
-FieldVal4325 := TSFBool.CreateEvent(Script3213, 'ovJ_l_eyebrow_joint', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4325);
-FieldVal4326 := TSFBool.CreateEvent(Script3213, 'ovJ_r_eyebrow_joint', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4326);
-FieldVal4327 := TSFBool.CreateEvent(Script3213, 'ovJ_temporomandibular', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4327);
-FieldVal4328 := TSFBool.CreateEvent(Script3213, 'ovJ_l_sternoclavicular', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4328);
-FieldVal4329 := TSFBool.CreateEvent(Script3213, 'ovJ_l_acromioclavicular', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4329);
-FieldVal4330 := TSFBool.CreateEvent(Script3213, 'ovJ_l_shoulder', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4330);
-FieldVal4331 := TSFBool.CreateEvent(Script3213, 'ovJ_l_elbow', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4331);
-FieldVal4332 := TSFBool.CreateEvent(Script3213, 'ovJ_l_radiocarpal', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4332);
-FieldVal4333 := TSFBool.CreateEvent(Script3213, 'ovJ_l_midcarpal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4333);
-FieldVal4334 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpometacarpal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4334);
-FieldVal4335 := TSFBool.CreateEvent(Script3213, 'ovJ_l_metacarpophalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4335);
-FieldVal4336 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpal_interphalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4336);
-FieldVal4337 := TSFBool.CreateEvent(Script3213, 'ovJ_l_midcarpal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4337);
-FieldVal4338 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpometacarpal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4338);
-FieldVal4339 := TSFBool.CreateEvent(Script3213, 'ovJ_l_metacarpophalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4339);
-FieldVal4340 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpal_proximal_interphalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4340);
-FieldVal4341 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpal_distal_interphalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4341);
-FieldVal4342 := TSFBool.CreateEvent(Script3213, 'ovJ_l_midcarpal_3', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4249);
+FieldVal4250 := TSFBool.CreateEvent(Script3067, 'ovTSl0', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4250);
+FieldVal4251 := TSFBool.CreateEvent(Script3067, 'ovRg0', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4251);
+FieldVal4252 := TSFBool.CreateEvent(Script3067, 'ovIn0', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4252);
+FieldVal4253 := TSFBool.CreateEvent(Script3067, 'ovTIn0', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4253);
+FieldVal4254 := TSFBool.CreateEvent(Script3067, 'acSl0', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4254);
+FieldVal4255 := TSFBool.CreateEvent(Script3067, 'acTSl0', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4255);
+FieldVal4256 := TSFBool.CreateEvent(Script3067, 'acRg0', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4256);
+FieldVal4257 := TSFBool.CreateEvent(Script3067, 'ovSl1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4257);
+FieldVal4258 := TSFBool.CreateEvent(Script3067, 'ovTSl1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4258);
+FieldVal4259 := TSFBool.CreateEvent(Script3067, 'ovRg1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4259);
+FieldVal4260 := TSFBool.CreateEvent(Script3067, 'ovIn1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4260);
+FieldVal4261 := TSFBool.CreateEvent(Script3067, 'ovTIn1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4261);
+FieldVal4262 := TSFBool.CreateEvent(Script3067, 'acSl1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4262);
+FieldVal4263 := TSFBool.CreateEvent(Script3067, 'acTSl1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4263);
+FieldVal4264 := TSFBool.CreateEvent(Script3067, 'acRg1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4264);
+FieldVal4265 := TSFBool.CreateEvent(Script3067, 'ovSl2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4265);
+FieldVal4266 := TSFBool.CreateEvent(Script3067, 'ovTSl2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4266);
+FieldVal4267 := TSFBool.CreateEvent(Script3067, 'ovRg2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4267);
+FieldVal4268 := TSFBool.CreateEvent(Script3067, 'ovIn2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4268);
+FieldVal4269 := TSFBool.CreateEvent(Script3067, 'ovTIn2', True);
 end;
 
 procedure InitHAnimGimbalJointController22Part296;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4342);
-FieldVal4343 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpometacarpal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4343);
-FieldVal4344 := TSFBool.CreateEvent(Script3213, 'ovJ_l_metacarpophalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4344);
-FieldVal4345 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpal_proximal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4345);
-FieldVal4346 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpal_distal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4346);
-FieldVal4347 := TSFBool.CreateEvent(Script3213, 'ovJ_l_midcarpal_4_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4347);
-FieldVal4348 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpometacarpal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4348);
-FieldVal4349 := TSFBool.CreateEvent(Script3213, 'ovJ_l_metacarpophalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4349);
-FieldVal4350 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpal_proximal_interphalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4350);
-FieldVal4351 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpal_distal_interphalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4351);
-FieldVal4352 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpometacarpal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4352);
-FieldVal4353 := TSFBool.CreateEvent(Script3213, 'ovJ_l_metacarpophalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4353);
-FieldVal4354 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpal_proximal_interphalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4354);
-FieldVal4355 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpal_distal_interphalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4355);
-FieldVal4356 := TSFBool.CreateEvent(Script3213, 'ovJ_r_sternoclavicular', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4356);
-FieldVal4357 := TSFBool.CreateEvent(Script3213, 'ovJ_r_acromioclavicular', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4357);
-FieldVal4358 := TSFBool.CreateEvent(Script3213, 'ovJ_r_shoulder', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4358);
-FieldVal4359 := TSFBool.CreateEvent(Script3213, 'ovJ_r_elbow', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4359);
-FieldVal4360 := TSFBool.CreateEvent(Script3213, 'ovJ_r_radiocarpal', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4360);
-FieldVal4361 := TSFBool.CreateEvent(Script3213, 'ovJ_r_midcarpal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4361);
-FieldVal4362 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpometacarpal_1', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4269);
+FieldVal4270 := TSFBool.CreateEvent(Script3067, 'acSl2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4270);
+FieldVal4271 := TSFBool.CreateEvent(Script3067, 'acTSl2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4271);
+FieldVal4272 := TSFBool.CreateEvent(Script3067, 'acRg2', True);
+Script3067.AddCustomFieldOrEvent(FieldVal4272);
 end;
 
 procedure InitHAnimGimbalJointController22Part297;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4362);
-FieldVal4363 := TSFBool.CreateEvent(Script3213, 'ovJ_r_metacarpophalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4363);
-FieldVal4364 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpal_interphalangeal_1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4364);
-FieldVal4365 := TSFBool.CreateEvent(Script3213, 'ovJ_r_midcarpal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4365);
-FieldVal4366 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpometacarpal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4366);
-FieldVal4367 := TSFBool.CreateEvent(Script3213, 'ovJ_r_metacarpophalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4367);
-FieldVal4368 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpal_proximal_interphalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4368);
-FieldVal4369 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpal_distal_interphalangeal_2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4369);
-FieldVal4370 := TSFBool.CreateEvent(Script3213, 'ovJ_r_midcarpal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4370);
-FieldVal4371 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpometacarpal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4371);
-FieldVal4372 := TSFBool.CreateEvent(Script3213, 'ovJ_r_metacarpophalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4372);
-FieldVal4373 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpal_proximal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4373);
-FieldVal4374 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpal_distal_interphalangeal_3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4374);
-FieldVal4375 := TSFBool.CreateEvent(Script3213, 'ovJ_r_midcarpal_4_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4375);
-FieldVal4376 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpometacarpal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4376);
-FieldVal4377 := TSFBool.CreateEvent(Script3213, 'ovJ_r_metacarpophalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4377);
-FieldVal4378 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpal_proximal_interphalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4378);
-FieldVal4379 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpal_distal_interphalangeal_4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4379);
-FieldVal4380 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpometacarpal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4380);
-FieldVal4381 := TSFBool.CreateEvent(Script3213, 'ovJ_r_metacarpophalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4381);
-FieldVal4382 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpal_proximal_interphalangeal_5', True);
+Script3067.SetUrl(['compiled:' + LineEnding +
+  'slideX=Script3067_slideX' + LineEnding +
+  'slideY=Script3067_slideY' + LineEnding +
+  'slideZ=Script3067_slideZ' + LineEnding +
+  'pickInX=Script3067_pickInX' + LineEnding +
+  'pickInY=Script3067_pickInY' + LineEnding +
+  'pickInZ=Script3067_pickInZ' + LineEnding +
+  'typed=Script3067_typed' + LineEnding +
+  'typedFinal=Script3067_typedFinal' + LineEnding +
+  'exportHumanoid=Script3067_exportHumanoid' + LineEnding +
+  'importHumanoid=Script3067_importHumanoid' + LineEnding +
+  'slideTX=Script3067_slideTX' + LineEnding +
+  'slideTY=Script3067_slideTY' + LineEnding +
+  'slideTZ=Script3067_slideTZ' + LineEnding +
+  'pickTInX=Script3067_pickTInX' + LineEnding +
+  'pickTInY=Script3067_pickTInY' + LineEnding +
+  'pickTInZ=Script3067_pickTInZ' + LineEnding +
+  'typedT=Script3067_typedT' + LineEnding +
+  'typedFinalT=Script3067_typedFinalT' + LineEnding +
+  'resetT=Script3067_resetT' + LineEnding +
+  'ovJ_humanoid_root=Script3067_ovJ_humanoid_root' + LineEnding +
+  'ovJ_sacroiliac=Script3067_ovJ_sacroiliac' + LineEnding +
+  'ovJ_l_hip=Script3067_ovJ_l_hip' + LineEnding +
+  'ovJ_l_knee=Script3067_ovJ_l_knee' + LineEnding +
+  'ovJ_l_talocrural=Script3067_ovJ_l_talocrural' + LineEnding +
+  'ovJ_l_talocalcaneonavicular=Script3067_ovJ_l_talocalcaneonavicular' + LineEnding +
+  'ovJ_l_cuneonavicular_1=Script3067_ovJ_l_cuneonavicular_1' + LineEnding +
+  'ovJ_l_tarsometatarsal_1=Script3067_ovJ_l_tarsometatarsal_1' + LineEnding +
+  'ovJ_l_metatarsophalangeal_1=Script3067_ovJ_l_metatarsophalangeal_1' + LineEnding +
+  'ovJ_l_tarsal_interphalangeal_1=Script3067_ovJ_l_tarsal_interphalangeal_1' + LineEnding +
+  'ovJ_l_cuneonavicular_2=Script3067_ovJ_l_cuneonavicular_2' + LineEnding +
+  'ovJ_l_tarsometatarsal_2=Script3067_ovJ_l_tarsometatarsal_2' + LineEnding +
+  'ovJ_l_metatarsophalangeal_2=Script3067_ovJ_l_metatarsophalangeal_2' + LineEnding +
+  'ovJ_l_tarsal_proximal_interphalangeal_2=Script3067_ovJ_l_tarsal_proximal_interphalangeal_2' + LineEnding +
+  'ovJ_l_tarsal_distal_interphalangeal_2=Script3067_ovJ_l_tarsal_distal_interphalangeal_2' + LineEnding +
+  'ovJ_l_cuneonavicular_3=Script3067_ovJ_l_cuneonavicular_3' + LineEnding +
+  'ovJ_l_tarsometatarsal_3=Script3067_ovJ_l_tarsometatarsal_3' + LineEnding +
+  'ovJ_l_metatarsophalangeal_3=Script3067_ovJ_l_metatarsophalangeal_3' + LineEnding +
+  'ovJ_l_tarsal_proximal_interphalangeal_3=Script3067_ovJ_l_tarsal_proximal_interphalangeal_3' + LineEnding +
+  'ovJ_l_tarsal_distal_interphalangeal_3=Script3067_ovJ_l_tarsal_distal_interphalangeal_3' + LineEnding +
+  'ovJ_l_calcaneocuboid=Script3067_ovJ_l_calcaneocuboid' + LineEnding +
+  'ovJ_l_transversetarsal=Script3067_ovJ_l_transversetarsal' + LineEnding +
+  'ovJ_l_tarsometatarsal_4=Script3067_ovJ_l_tarsometatarsal_4' + LineEnding +
+  'ovJ_l_metatarsophalangeal_4=Script3067_ovJ_l_metatarsophalangeal_4' + LineEnding +
+  'ovJ_l_tarsal_proximal_interphalangeal_4=Script3067_ovJ_l_tarsal_proximal_interphalangeal_4' + LineEnding +
+  'ovJ_l_tarsal_distal_interphalangeal_4=Script3067_ovJ_l_tarsal_distal_interphalangeal_4' + LineEnding +
+  'ovJ_l_tarsometatarsal_5=Script3067_ovJ_l_tarsometatarsal_5' + LineEnding +
+  'ovJ_l_metatarsophalangeal_5=Script3067_ovJ_l_metatarsophalangeal_5' + LineEnding +
+  'ovJ_l_tarsal_proximal_interphalangeal_5=Script3067_ovJ_l_tarsal_proximal_interphalangeal_5' + LineEnding +
+  'ovJ_l_tarsal_distal_interphalangeal_5=Script3067_ovJ_l_tarsal_distal_interphalangeal_5' + LineEnding +
+  'ovJ_r_hip=Script3067_ovJ_r_hip' + LineEnding +
+  'ovJ_r_knee=Script3067_ovJ_r_knee' + LineEnding +
+  'ovJ_r_talocrural=Script3067_ovJ_r_talocrural' + LineEnding +
+  'ovJ_r_talocalcaneonavicular=Script3067_ovJ_r_talocalcaneonavicular' + LineEnding +
+  'ovJ_r_cuneonavicular_1=Script3067_ovJ_r_cuneonavicular_1' + LineEnding +
+  'ovJ_r_tarsometatarsal_1=Script3067_ovJ_r_tarsometatarsal_1' + LineEnding +
+  'ovJ_r_metatarsophalangeal_1=Script3067_ovJ_r_metatarsophalangeal_1' + LineEnding +
+  'ovJ_r_tarsal_interphalangeal_1=Script3067_ovJ_r_tarsal_interphalangeal_1' + LineEnding +
+  'ovJ_r_cuneonavicular_2=Script3067_ovJ_r_cuneonavicular_2' + LineEnding +
+  'ovJ_r_tarsometatarsal_2=Script3067_ovJ_r_tarsometatarsal_2' + LineEnding +
+  'ovJ_r_metatarsophalangeal_2=Script3067_ovJ_r_metatarsophalangeal_2' + LineEnding +
+  'ovJ_r_tarsal_proximal_interphalangeal_2=Script3067_ovJ_r_tarsal_proximal_interphalangeal_2' + LineEnding +
+  'ovJ_r_tarsal_distal_interphalangeal_2=Script3067_ovJ_r_tarsal_distal_interphalangeal_2' + LineEnding +
+  'ovJ_r_cuneonavicular_3=Script3067_ovJ_r_cuneonavicular_3' + LineEnding +
+  'ovJ_r_tarsometatarsal_3=Script3067_ovJ_r_tarsometatarsal_3' + LineEnding +
+  'ovJ_r_metatarsophalangeal_3=Script3067_ovJ_r_metatarsophalangeal_3' + LineEnding +
+  'ovJ_r_tarsal_proximal_interphalangeal_3=Script3067_ovJ_r_tarsal_proximal_interphalangeal_3' + LineEnding +
+  'ovJ_r_tarsal_distal_interphalangeal_3=Script3067_ovJ_r_tarsal_distal_interphalangeal_3' + LineEnding +
+  'ovJ_r_calcaneocuboid=Script3067_ovJ_r_calcaneocuboid' + LineEnding +
+  'ovJ_r_transversetarsal=Script3067_ovJ_r_transversetarsal' + LineEnding +
+  'ovJ_r_tarsometatarsal_4=Script3067_ovJ_r_tarsometatarsal_4' + LineEnding +
+  'ovJ_r_metatarsophalangeal_4=Script3067_ovJ_r_metatarsophalangeal_4' + LineEnding +
+  'ovJ_r_tarsal_proximal_interphalangeal_4=Script3067_ovJ_r_tarsal_proximal_interphalangeal_4' + LineEnding +
+  'ovJ_r_tarsal_distal_interphalangeal_4=Script3067_ovJ_r_tarsal_distal_interphalangeal_4' + LineEnding +
+  'ovJ_r_tarsometatarsal_5=Script3067_ovJ_r_tarsometatarsal_5' + LineEnding +
+  'ovJ_r_metatarsophalangeal_5=Script3067_ovJ_r_metatarsophalangeal_5' + LineEnding +
+  'ovJ_r_tarsal_proximal_interphalangeal_5=Script3067_ovJ_r_tarsal_proximal_interphalangeal_5' + LineEnding +
+  'ovJ_r_tarsal_distal_interphalangeal_5=Script3067_ovJ_r_tarsal_distal_interphalangeal_5' + LineEnding +
+  'ovJ_vl5=Script3067_ovJ_vl5' + LineEnding +
+  'ovJ_vl4=Script3067_ovJ_vl4' + LineEnding +
+  'ovJ_vl3=Script3067_ovJ_vl3' + LineEnding +
+  'ovJ_vl2=Script3067_ovJ_vl2' + LineEnding +
+  'ovJ_vl1=Script3067_ovJ_vl1' + LineEnding +
+  'ovJ_vt12=Script3067_ovJ_vt12' + LineEnding +
+  'ovJ_vt11=Script3067_ovJ_vt11' + LineEnding +
+  'ovJ_vt10=Script3067_ovJ_vt10' + LineEnding +
+  'ovJ_vt9=Script3067_ovJ_vt9' + LineEnding +
+  'ovJ_vt8=Script3067_ovJ_vt8' + LineEnding +
+  'ovJ_vt7=Script3067_ovJ_vt7' + LineEnding +
+  'ovJ_vt6=Script3067_ovJ_vt6' + LineEnding +
+  'ovJ_vt5=Script3067_ovJ_vt5' + LineEnding +
+  'ovJ_vt4=Script3067_ovJ_vt4' + LineEnding +
+  'ovJ_vt3=Script3067_ovJ_vt3' + LineEnding +
+  'ovJ_vt2=Script3067_ovJ_vt2' + LineEnding +
+  'ovJ_vt1=Script3067_ovJ_vt1' + LineEnding +
+  'ovJ_vc7=Script3067_ovJ_vc7' + LineEnding +
+  'ovJ_vc6=Script3067_ovJ_vc6' + LineEnding +
+  'ovJ_vc5=Script3067_ovJ_vc5' + LineEnding +
+  'ovJ_vc4=Script3067_ovJ_vc4' + LineEnding +
+  'ovJ_vc3=Script3067_ovJ_vc3' + LineEnding +
+  'ovJ_vc2=Script3067_ovJ_vc2' + LineEnding +
+  'ovJ_vc1=Script3067_ovJ_vc1' + LineEnding +
+  'ovJ_skullbase=Script3067_ovJ_skullbase' + LineEnding +
+  'ovJ_l_eyelid_joint=Script3067_ovJ_l_eyelid_joint' + LineEnding +
+  'ovJ_r_eyelid_joint=Script3067_ovJ_r_eyelid_joint' + LineEnding +
+  'ovJ_l_eyeball_joint=Script3067_ovJ_l_eyeball_joint' + LineEnding +
+  'ovJ_r_eyeball_joint=Script3067_ovJ_r_eyeball_joint' + LineEnding +
+  'ovJ_l_eyebrow_joint=Script3067_ovJ_l_eyebrow_joint' + LineEnding +
+  'ovJ_r_eyebrow_joint=Script3067_ovJ_r_eyebrow_joint' + LineEnding +
+  'ovJ_temporomandibular=Script3067_ovJ_temporomandibular' + LineEnding +
+  'ovJ_l_sternoclavicular=Script3067_ovJ_l_sternoclavicular' + LineEnding +
+  'ovJ_l_acromioclavicular=Script3067_ovJ_l_acromioclavicular' + LineEnding +
+  'ovJ_l_shoulder=Script3067_ovJ_l_shoulder' + LineEnding +
+  'ovJ_l_elbow=Script3067_ovJ_l_elbow' + LineEnding +
+  'ovJ_l_radiocarpal=Script3067_ovJ_l_radiocarpal' + LineEnding +
+  'ovJ_l_midcarpal_1=Script3067_ovJ_l_midcarpal_1' + LineEnding +
+  'ovJ_l_carpometacarpal_1=Script3067_ovJ_l_carpometacarpal_1' + LineEnding +
+  'ovJ_l_metacarpophalangeal_1=Script3067_ovJ_l_metacarpophalangeal_1' + LineEnding +
+  'ovJ_l_carpal_interphalangeal_1=Script3067_ovJ_l_carpal_interphalangeal_1' + LineEnding +
+  'ovJ_l_midcarpal_2=Script3067_ovJ_l_midcarpal_2' + LineEnding +
+  'ovJ_l_carpometacarpal_2=Script3067_ovJ_l_carpometacarpal_2' + LineEnding +
+  'ovJ_l_metacarpophalangeal_2=Script3067_ovJ_l_metacarpophalangeal_2' + LineEnding +
+  'ovJ_l_carpal_proximal_interphalangeal_2=Script3067_ovJ_l_carpal_proximal_interphalangeal_2' + LineEnding +
+  'ovJ_l_carpal_distal_interphalangeal_2=Script3067_ovJ_l_carpal_distal_interphalangeal_2' + LineEnding +
+  'ovJ_l_midcarpal_3=Script3067_ovJ_l_midcarpal_3' + LineEnding +
+  'ovJ_l_carpometacarpal_3=Script3067_ovJ_l_carpometacarpal_3' + LineEnding +
+  'ovJ_l_metacarpophalangeal_3=Script3067_ovJ_l_metacarpophalangeal_3' + LineEnding +
+  'ovJ_l_carpal_proximal_interphalangeal_3=Script3067_ovJ_l_carpal_proximal_interphalangeal_3' + LineEnding +
+  'ovJ_l_carpal_distal_interphalangeal_3=Script3067_ovJ_l_carpal_distal_interphalangeal_3' + LineEnding +
+  'ovJ_l_midcarpal_4_5=Script3067_ovJ_l_midcarpal_4_5' + LineEnding +
+  'ovJ_l_carpometacarpal_4=Script3067_ovJ_l_carpometacarpal_4' + LineEnding +
+  'ovJ_l_metacarpophalangeal_4=Script3067_ovJ_l_metacarpophalangeal_4' + LineEnding +
+  'ovJ_l_carpal_proximal_interphalangeal_4=Script3067_ovJ_l_carpal_proximal_interphalangeal_4' + LineEnding +
+  'ovJ_l_carpal_distal_interphalangeal_4=Script3067_ovJ_l_carpal_distal_interphalangeal_4' + LineEnding +
+  'ovJ_l_carpometacarpal_5=Script3067_ovJ_l_carpometacarpal_5' + LineEnding +
+  'ovJ_l_metacarpophalangeal_5=Script3067_ovJ_l_metacarpophalangeal_5' + LineEnding +
+  'ovJ_l_carpal_proximal_interphalangeal_5=Script3067_ovJ_l_carpal_proximal_interphalangeal_5' + LineEnding +
+  'ovJ_l_carpal_distal_interphalangeal_5=Script3067_ovJ_l_carpal_distal_interphalangeal_5' + LineEnding +
+  'ovJ_r_sternoclavicular=Script3067_ovJ_r_sternoclavicular' + LineEnding +
+  'ovJ_r_acromioclavicular=Script3067_ovJ_r_acromioclavicular' + LineEnding +
+  'ovJ_r_shoulder=Script3067_ovJ_r_shoulder' + LineEnding +
+  'ovJ_r_elbow=Script3067_ovJ_r_elbow' + LineEnding +
+  'ovJ_r_radiocarpal=Script3067_ovJ_r_radiocarpal' + LineEnding +
+  'ovJ_r_midcarpal_1=Script3067_ovJ_r_midcarpal_1' + LineEnding +
+  'ovJ_r_carpometacarpal_1=Script3067_ovJ_r_carpometacarpal_1' + LineEnding +
+  'ovJ_r_metacarpophalangeal_1=Script3067_ovJ_r_metacarpophalangeal_1' + LineEnding +
+  'ovJ_r_carpal_interphalangeal_1=Script3067_ovJ_r_carpal_interphalangeal_1' + LineEnding +
+  'ovJ_r_midcarpal_2=Script3067_ovJ_r_midcarpal_2' + LineEnding +
+  'ovJ_r_carpometacarpal_2=Script3067_ovJ_r_carpometacarpal_2' + LineEnding +
+  'ovJ_r_metacarpophalangeal_2=Script3067_ovJ_r_metacarpophalangeal_2' + LineEnding +
+  'ovJ_r_carpal_proximal_interphalangeal_2=Script3067_ovJ_r_carpal_proximal_interphalangeal_2' + LineEnding +
+  'ovJ_r_carpal_distal_interphalangeal_2=Script3067_ovJ_r_carpal_distal_interphalangeal_2' + LineEnding +
+  'ovJ_r_midcarpal_3=Script3067_ovJ_r_midcarpal_3' + LineEnding +
+  'ovJ_r_carpometacarpal_3=Script3067_ovJ_r_carpometacarpal_3' + LineEnding +
+  'ovJ_r_metacarpophalangeal_3=Script3067_ovJ_r_metacarpophalangeal_3' + LineEnding +
+  'ovJ_r_carpal_proximal_interphalangeal_3=Script3067_ovJ_r_carpal_proximal_interphalangeal_3' + LineEnding +
+  'ovJ_r_carpal_distal_interphalangeal_3=Script3067_ovJ_r_carpal_distal_interphalangeal_3' + LineEnding +
+  'ovJ_r_midcarpal_4_5=Script3067_ovJ_r_midcarpal_4_5' + LineEnding +
+  'ovJ_r_carpometacarpal_4=Script3067_ovJ_r_carpometacarpal_4' + LineEnding +
+  'ovJ_r_metacarpophalangeal_4=Script3067_ovJ_r_metacarpophalangeal_4' + LineEnding +
+  'ovJ_r_carpal_proximal_interphalangeal_4=Script3067_ovJ_r_carpal_proximal_interphalangeal_4' + LineEnding +
+  'ovJ_r_carpal_distal_interphalangeal_4=Script3067_ovJ_r_carpal_distal_interphalangeal_4' + LineEnding +
+  'ovJ_r_carpometacarpal_5=Script3067_ovJ_r_carpometacarpal_5' + LineEnding +
+  'ovJ_r_metacarpophalangeal_5=Script3067_ovJ_r_metacarpophalangeal_5' + LineEnding +
+  'ovJ_r_carpal_proximal_interphalangeal_5=Script3067_ovJ_r_carpal_proximal_interphalangeal_5' + LineEnding +
+  'ovJ_r_carpal_distal_interphalangeal_5=Script3067_ovJ_r_carpal_distal_interphalangeal_5' + LineEnding +
+  'ovB0=Script3067_ovB0' + LineEnding +
+  'ovB1=Script3067_ovB1' + LineEnding +
+  'ovB2=Script3067_ovB2' + LineEnding +
+  'ovB3=Script3067_ovB3' + LineEnding +
+  'ovB4=Script3067_ovB4' + LineEnding +
+  'ovB5=Script3067_ovB5' + LineEnding +
+  'ovB6=Script3067_ovB6' + LineEnding +
+  'ovB7=Script3067_ovB7' + LineEnding +
+  'ovB8=Script3067_ovB8' + LineEnding +
+  'ovB9=Script3067_ovB9' + LineEnding +
+  'ovB10=Script3067_ovB10' + LineEnding +
+  'ovSl0=Script3067_ovSl0' + LineEnding +
+  'ovTSl0=Script3067_ovTSl0' + LineEnding +
+  'ovRg0=Script3067_ovRg0' + LineEnding +
+  'ovIn0=Script3067_ovIn0' + LineEnding +
+  'ovTIn0=Script3067_ovTIn0' + LineEnding +
+  'acSl0=Script3067_acSl0' + LineEnding +
+  'acTSl0=Script3067_acTSl0' + LineEnding +
+  'acRg0=Script3067_acRg0' + LineEnding +
+  'ovSl1=Script3067_ovSl1' + LineEnding +
+  'ovTSl1=Script3067_ovTSl1' + LineEnding +
+  'ovRg1=Script3067_ovRg1' + LineEnding +
+  'ovIn1=Script3067_ovIn1' + LineEnding +
+  'ovTIn1=Script3067_ovTIn1' + LineEnding +
+  'acSl1=Script3067_acSl1' + LineEnding +
+  'acTSl1=Script3067_acTSl1' + LineEnding +
+  'acRg1=Script3067_acRg1' + LineEnding +
+  'ovSl2=Script3067_ovSl2' + LineEnding +
+  'ovTSl2=Script3067_ovTSl2' + LineEnding +
+  'ovRg2=Script3067_ovRg2' + LineEnding +
+  'ovIn2=Script3067_ovIn2' + LineEnding +
+  'ovTIn2=Script3067_ovTIn2' + LineEnding +
+  'acSl2=Script3067_acSl2' + LineEnding +
+  'acTSl2=Script3067_acTSl2' + LineEnding +
+  'acRg2=Script3067_acRg2' + LineEnding +
+  'initialize=Script3067_initialize' + LineEnding +
+  'rotX=Script3067_rotX' + LineEnding +
+  'rotY=Script3067_rotY' + LineEnding +
+  'rotZ=Script3067_rotZ' + LineEnding +
+  'next=Script3067_next' + LineEnding +
+  'prev=Script3067_prev' + LineEnding +
+  'up=Script3067_up' + LineEnding +
+  'down=Script3067_down' + LineEnding +
+  'sibPrev=Script3067_sibPrev' + LineEnding +
+  'sibNext=Script3067_sibNext' + LineEnding +
+  'reset=Script3067_reset' + LineEnding +
+  'deselect=Script3067_deselect' + LineEnding +
+  'pick_humanoid_root=Script3067_pick_humanoid_root' + LineEnding +
+  'pick_sacroiliac=Script3067_pick_sacroiliac' + LineEnding +
+  'pick_l_hip=Script3067_pick_l_hip' + LineEnding +
+  'pick_l_knee=Script3067_pick_l_knee' + LineEnding +
+  'pick_l_talocrural=Script3067_pick_l_talocrural' + LineEnding +
+  'pick_l_talocalcaneonavicular=Script3067_pick_l_talocalcaneonavicular' + LineEnding +
+  'pick_l_cuneonavicular_1=Script3067_pick_l_cuneonavicular_1' + LineEnding +
+  'pick_l_tarsometatarsal_1=Script3067_pick_l_tarsometatarsal_1' + LineEnding +
+  'pick_l_metatarsophalangeal_1=Script3067_pick_l_metatarsophalangeal_1' + LineEnding +
+  'pick_l_tarsal_interphalangeal_1=Script3067_pick_l_tarsal_interphalangeal_1' + LineEnding +
+  'pick_l_cuneonavicular_2=Script3067_pick_l_cuneonavicular_2' + LineEnding +
+  'pick_l_tarsometatarsal_2=Script3067_pick_l_tarsometatarsal_2' + LineEnding +
+  'pick_l_metatarsophalangeal_2=Script3067_pick_l_metatarsophalangeal_2' + LineEnding +
+  'pick_l_tarsal_proximal_interphalangeal_2=Script3067_pick_l_tarsal_proximal_interphalangeal_2' + LineEnding +
+  'pick_l_tarsal_distal_interphalangeal_2=Script3067_pick_l_tarsal_distal_interphalangeal_2' + LineEnding +
+  'pick_l_cuneonavicular_3=Script3067_pick_l_cuneonavicular_3' + LineEnding +
+  'pick_l_tarsometatarsal_3=Script3067_pick_l_tarsometatarsal_3' + LineEnding +
+  'pick_l_metatarsophalangeal_3=Script3067_pick_l_metatarsophalangeal_3' + LineEnding +
+  'pick_l_tarsal_proximal_interphalangeal_3=Script3067_pick_l_tarsal_proximal_interphalangeal_3' + LineEnding +
+  'pick_l_tarsal_distal_interphalangeal_3=Script3067_pick_l_tarsal_distal_interphalangeal_3' + LineEnding +
+  'pick_l_calcaneocuboid=Script3067_pick_l_calcaneocuboid' + LineEnding +
+  'pick_l_transversetarsal=Script3067_pick_l_transversetarsal' + LineEnding +
+  'pick_l_tarsometatarsal_4=Script3067_pick_l_tarsometatarsal_4' + LineEnding +
+  'pick_l_metatarsophalangeal_4=Script3067_pick_l_metatarsophalangeal_4' + LineEnding +
+  'pick_l_tarsal_proximal_interphalangeal_4=Script3067_pick_l_tarsal_proximal_interphalangeal_4' + LineEnding +
+  'pick_l_tarsal_distal_interphalangeal_4=Script3067_pick_l_tarsal_distal_interphalangeal_4' + LineEnding +
+  'pick_l_tarsometatarsal_5=Script3067_pick_l_tarsometatarsal_5' + LineEnding +
+  'pick_l_metatarsophalangeal_5=Script3067_pick_l_metatarsophalangeal_5' + LineEnding +
+  'pick_l_tarsal_proximal_interphalangeal_5=Script3067_pick_l_tarsal_proximal_interphalangeal_5' + LineEnding +
+  'pick_l_tarsal_distal_interphalangeal_5=Script3067_pick_l_tarsal_distal_interphalangeal_5' + LineEnding +
+  'pick_r_hip=Script3067_pick_r_hip' + LineEnding +
+  'pick_r_knee=Script3067_pick_r_knee' + LineEnding +
+  'pick_r_talocrural=Script3067_pick_r_talocrural' + LineEnding +
+  'pick_r_talocalcaneonavicular=Script3067_pick_r_talocalcaneonavicular' + LineEnding +
+  'pick_r_cuneonavicular_1=Script3067_pick_r_cuneonavicular_1' + LineEnding +
+  'pick_r_tarsometatarsal_1=Script3067_pick_r_tarsometatarsal_1' + LineEnding +
+  'pick_r_metatarsophalangeal_1=Script3067_pick_r_metatarsophalangeal_1' + LineEnding +
+  'pick_r_tarsal_interphalangeal_1=Script3067_pick_r_tarsal_interphalangeal_1' + LineEnding +
+  'pick_r_cuneonavicular_2=Script3067_pick_r_cuneonavicular_2' + LineEnding +
+  'pick_r_tarsometatarsal_2=Script3067_pick_r_tarsometatarsal_2' + LineEnding +
+  'pick_r_metatarsophalangeal_2=Script3067_pick_r_metatarsophalangeal_2' + LineEnding +
+  'pick_r_tarsal_proximal_interphalangeal_2=Script3067_pick_r_tarsal_proximal_interphalangeal_2' + LineEnding +
+  'pick_r_tarsal_distal_interphalangeal_2=Script3067_pick_r_tarsal_distal_interphalangeal_2' + LineEnding +
+  'pick_r_cuneonavicular_3=Script3067_pick_r_cuneonavicular_3' + LineEnding +
+  'pick_r_tarsometatarsal_3=Script3067_pick_r_tarsometatarsal_3' + LineEnding +
+  'pick_r_metatarsophalangeal_3=Script3067_pick_r_metatarsophalangeal_3' + LineEnding +
+  'pick_r_tarsal_proximal_interphalangeal_3=Script3067_pick_r_tarsal_proximal_interphalangeal_3' + LineEnding +
+  'pick_r_tarsal_distal_interphalangeal_3=Script3067_pick_r_tarsal_distal_interphalangeal_3' + LineEnding +
+  'pick_r_calcaneocuboid=Script3067_pick_r_calcaneocuboid' + LineEnding +
+  'pick_r_transversetarsal=Script3067_pick_r_transversetarsal' + LineEnding +
+  'pick_r_tarsometatarsal_4=Script3067_pick_r_tarsometatarsal_4' + LineEnding +
+  'pick_r_metatarsophalangeal_4=Script3067_pick_r_metatarsophalangeal_4' + LineEnding +
+  'pick_r_tarsal_proximal_interphalangeal_4=Script3067_pick_r_tarsal_proximal_interphalangeal_4' + LineEnding +
+  'pick_r_tarsal_distal_interphalangeal_4=Script3067_pick_r_tarsal_distal_interphalangeal_4' + LineEnding +
+  'pick_r_tarsometatarsal_5=Script3067_pick_r_tarsometatarsal_5' + LineEnding +
+  'pick_r_metatarsophalangeal_5=Script3067_pick_r_metatarsophalangeal_5' + LineEnding +
+  'pick_r_tarsal_proximal_interphalangeal_5=Script3067_pick_r_tarsal_proximal_interphalangeal_5' + LineEnding +
+  'pick_r_tarsal_distal_interphalangeal_5=Script3067_pick_r_tarsal_distal_interphalangeal_5' + LineEnding +
+  'pick_vl5=Script3067_pick_vl5' + LineEnding +
+  'pick_vl4=Script3067_pick_vl4' + LineEnding +
+  'pick_vl3=Script3067_pick_vl3' + LineEnding +
+  'pick_vl2=Script3067_pick_vl2' + LineEnding +
+  'pick_vl1=Script3067_pick_vl1' + LineEnding +
+  'pick_vt12=Script3067_pick_vt12' + LineEnding +
+  'pick_vt11=Script3067_pick_vt11' + LineEnding +
+  'pick_vt10=Script3067_pick_vt10' + LineEnding +
+  'pick_vt9=Script3067_pick_vt9' + LineEnding +
+  'pick_vt8=Script3067_pick_vt8' + LineEnding +
+  'pick_vt7=Script3067_pick_vt7' + LineEnding +
+  'pick_vt6=Script3067_pick_vt6' + LineEnding +
+  'pick_vt5=Script3067_pick_vt5' + LineEnding +
+  'pick_vt4=Script3067_pick_vt4' + LineEnding +
+  'pick_vt3=Script3067_pick_vt3' + LineEnding +
+  'pick_vt2=Script3067_pick_vt2' + LineEnding +
+  'pick_vt1=Script3067_pick_vt1' + LineEnding +
+  'pick_vc7=Script3067_pick_vc7' + LineEnding +
+  'pick_vc6=Script3067_pick_vc6' + LineEnding +
+  'pick_vc5=Script3067_pick_vc5' + LineEnding +
+  'pick_vc4=Script3067_pick_vc4' + LineEnding +
+  'pick_vc3=Script3067_pick_vc3' + LineEnding +
+  'pick_vc2=Script3067_pick_vc2' + LineEnding +
+  'pick_vc1=Script3067_pick_vc1' + LineEnding +
+  'pick_skullbase=Script3067_pick_skullbase' + LineEnding +
+  'pick_l_eyelid_joint=Script3067_pick_l_eyelid_joint' + LineEnding +
+  'pick_r_eyelid_joint=Script3067_pick_r_eyelid_joint' + LineEnding +
+  'pick_l_eyeball_joint=Script3067_pick_l_eyeball_joint' + LineEnding +
+  'pick_r_eyeball_joint=Script3067_pick_r_eyeball_joint' + LineEnding +
+  'pick_l_eyebrow_joint=Script3067_pick_l_eyebrow_joint' + LineEnding +
+  'pick_r_eyebrow_joint=Script3067_pick_r_eyebrow_joint' + LineEnding +
+  'pick_temporomandibular=Script3067_pick_temporomandibular' + LineEnding +
+  'pick_l_sternoclavicular=Script3067_pick_l_sternoclavicular' + LineEnding +
+  'pick_l_acromioclavicular=Script3067_pick_l_acromioclavicular' + LineEnding +
+  'pick_l_shoulder=Script3067_pick_l_shoulder' + LineEnding +
+  'pick_l_elbow=Script3067_pick_l_elbow' + LineEnding +
+  'pick_l_radiocarpal=Script3067_pick_l_radiocarpal' + LineEnding +
+  'pick_l_midcarpal_1=Script3067_pick_l_midcarpal_1' + LineEnding +
+  'pick_l_carpometacarpal_1=Script3067_pick_l_carpometacarpal_1' + LineEnding +
+  'pick_l_metacarpophalangeal_1=Script3067_pick_l_metacarpophalangeal_1' + LineEnding +
+  'pick_l_carpal_interphalangeal_1=Script3067_pick_l_carpal_interphalangeal_1' + LineEnding +
+  'pick_l_midcarpal_2=Script3067_pick_l_midcarpal_2' + LineEnding +
+  'pick_l_carpometacarpal_2=Script3067_pick_l_carpometacarpal_2' + LineEnding +
+  'pick_l_metacarpophalangeal_2=Script3067_pick_l_metacarpophalangeal_2' + LineEnding +
+  'pick_l_carpal_proximal_interphalangeal_2=Script3067_pick_l_carpal_proximal_interphalangeal_2' + LineEnding +
+  'pick_l_carpal_distal_interphalangeal_2=Script3067_pick_l_carpal_distal_interphalangeal_2' + LineEnding +
+  'pick_l_midcarpal_3=Script3067_pick_l_midcarpal_3' + LineEnding +
+  'pick_l_carpometacarpal_3=Script3067_pick_l_carpometacarpal_3' + LineEnding +
+  'pick_l_metacarpophalangeal_3=Script3067_pick_l_metacarpophalangeal_3' + LineEnding +
+  'pick_l_carpal_proximal_interphalangeal_3=Script3067_pick_l_carpal_proximal_interphalangeal_3' + LineEnding +
+  'pick_l_carpal_distal_interphalangeal_3=Script3067_pick_l_carpal_distal_interphalangeal_3' + LineEnding +
+  'pick_l_midcarpal_4_5=Script3067_pick_l_midcarpal_4_5' + LineEnding +
+  'pick_l_carpometacarpal_4=Script3067_pick_l_carpometacarpal_4' + LineEnding +
+  'pick_l_metacarpophalangeal_4=Script3067_pick_l_metacarpophalangeal_4' + LineEnding +
+  'pick_l_carpal_proximal_interphalangeal_4=Script3067_pick_l_carpal_proximal_interphalangeal_4' + LineEnding +
+  'pick_l_carpal_distal_interphalangeal_4=Script3067_pick_l_carpal_distal_interphalangeal_4' + LineEnding +
+  'pick_l_carpometacarpal_5=Script3067_pick_l_carpometacarpal_5' + LineEnding +
+  'pick_l_metacarpophalangeal_5=Script3067_pick_l_metacarpophalangeal_5' + LineEnding +
+  'pick_l_carpal_proximal_interphalangeal_5=Script3067_pick_l_carpal_proximal_interphalangeal_5' + LineEnding +
+  'pick_l_carpal_distal_interphalangeal_5=Script3067_pick_l_carpal_distal_interphalangeal_5' + LineEnding +
+  'pick_r_sternoclavicular=Script3067_pick_r_sternoclavicular' + LineEnding +
+  'pick_r_acromioclavicular=Script3067_pick_r_acromioclavicular' + LineEnding +
+  'pick_r_shoulder=Script3067_pick_r_shoulder' + LineEnding +
+  'pick_r_elbow=Script3067_pick_r_elbow' + LineEnding +
+  'pick_r_radiocarpal=Script3067_pick_r_radiocarpal' + LineEnding +
+  'pick_r_midcarpal_1=Script3067_pick_r_midcarpal_1' + LineEnding +
+  'pick_r_carpometacarpal_1=Script3067_pick_r_carpometacarpal_1' + LineEnding +
+  'pick_r_metacarpophalangeal_1=Script3067_pick_r_metacarpophalangeal_1' + LineEnding +
+  'pick_r_carpal_interphalangeal_1=Script3067_pick_r_carpal_interphalangeal_1' + LineEnding +
+  'pick_r_midcarpal_2=Script3067_pick_r_midcarpal_2' + LineEnding +
+  'pick_r_carpometacarpal_2=Script3067_pick_r_carpometacarpal_2' + LineEnding +
+  'pick_r_metacarpophalangeal_2=Script3067_pick_r_metacarpophalangeal_2' + LineEnding +
+  'pick_r_carpal_proximal_interphalangeal_2=Script3067_pick_r_carpal_proximal_interphalangeal_2' + LineEnding +
+  'pick_r_carpal_distal_interphalangeal_2=Script3067_pick_r_carpal_distal_interphalangeal_2' + LineEnding +
+  'pick_r_midcarpal_3=Script3067_pick_r_midcarpal_3' + LineEnding +
+  'pick_r_carpometacarpal_3=Script3067_pick_r_carpometacarpal_3' + LineEnding +
+  'pick_r_metacarpophalangeal_3=Script3067_pick_r_metacarpophalangeal_3' + LineEnding +
+  'pick_r_carpal_proximal_interphalangeal_3=Script3067_pick_r_carpal_proximal_interphalangeal_3' + LineEnding +
+  'pick_r_carpal_distal_interphalangeal_3=Script3067_pick_r_carpal_distal_interphalangeal_3' + LineEnding +
+  'pick_r_midcarpal_4_5=Script3067_pick_r_midcarpal_4_5' + LineEnding +
+  'pick_r_carpometacarpal_4=Script3067_pick_r_carpometacarpal_4' + LineEnding +
+  'pick_r_metacarpophalangeal_4=Script3067_pick_r_metacarpophalangeal_4' + LineEnding +
+  'pick_r_carpal_proximal_interphalangeal_4=Script3067_pick_r_carpal_proximal_interphalangeal_4' + LineEnding +
+  'pick_r_carpal_distal_interphalangeal_4=Script3067_pick_r_carpal_distal_interphalangeal_4' + LineEnding +
+  'pick_r_carpometacarpal_5=Script3067_pick_r_carpometacarpal_5' + LineEnding +
+  'pick_r_metacarpophalangeal_5=Script3067_pick_r_metacarpophalangeal_5' + LineEnding +
+  'pick_r_carpal_proximal_interphalangeal_5=Script3067_pick_r_carpal_proximal_interphalangeal_5' + LineEnding +
+  'pick_r_carpal_distal_interphalangeal_5=Script3067_pick_r_carpal_distal_interphalangeal_5']);
 end;
 
 procedure InitHAnimGimbalJointController22Part298;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4382);
-FieldVal4383 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpal_distal_interphalangeal_5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4383);
-FieldVal4384 := TSFBool.CreateEvent(Script3213, 'ovB0', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4384);
-FieldVal4385 := TSFBool.CreateEvent(Script3213, 'ovB1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4385);
-FieldVal4386 := TSFBool.CreateEvent(Script3213, 'ovB2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4386);
-FieldVal4387 := TSFBool.CreateEvent(Script3213, 'ovB3', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4387);
-FieldVal4388 := TSFBool.CreateEvent(Script3213, 'ovB4', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4388);
-FieldVal4389 := TSFBool.CreateEvent(Script3213, 'ovB5', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4389);
-FieldVal4390 := TSFBool.CreateEvent(Script3213, 'ovB6', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4390);
-FieldVal4391 := TSFBool.CreateEvent(Script3213, 'ovB7', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4391);
-FieldVal4392 := TSFBool.CreateEvent(Script3213, 'ovB8', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4392);
-FieldVal4393 := TSFBool.CreateEvent(Script3213, 'ovB9', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4393);
-FieldVal4394 := TSFBool.CreateEvent(Script3213, 'ovB10', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4394);
-FieldVal4395 := TSFBool.CreateEvent(Script3213, 'ovSl0', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4395);
-FieldVal4396 := TSFBool.CreateEvent(Script3213, 'ovTSl0', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4396);
-FieldVal4397 := TSFBool.CreateEvent(Script3213, 'ovRg0', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4397);
-FieldVal4398 := TSFBool.CreateEvent(Script3213, 'ovIn0', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4398);
-FieldVal4399 := TSFBool.CreateEvent(Script3213, 'ovTIn0', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4399);
-FieldVal4400 := TSFBool.CreateEvent(Script3213, 'acSl0', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4400);
-FieldVal4401 := TSFBool.CreateEvent(Script3213, 'acTSl0', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4401);
-FieldVal4402 := TSFBool.CreateEvent(Script3213, 'acRg0', True);
+Layer2458.FdChildren.Add(Script3067);
+LayerSet13.FdLayers.Add(Layer2458);
+Group11.FdChildren.Add(LayerSet13);
+{ ROUTE csGX.rotation_changed TO controller.rotX }
+Group11.AddRoute(CylinderSensor2462.AnyEvent('rotation_changed', True), FieldVal3849);
+{ ROUTE csGY.rotation_changed TO controller.rotY }
+Group11.AddRoute(CylinderSensor2470.AnyEvent('rotation_changed', True), FieldVal3850);
+{ ROUTE csGZ.rotation_changed TO controller.rotZ }
+Group11.AddRoute(CylinderSensor2478.AnyEvent('rotation_changed', True), FieldVal3851);
+{ ROUTE tsNext.touchTime TO controller.next }
+Group11.AddRoute(TouchSensor2524.EventTouchTime, FieldVal3852);
+{ ROUTE tsPrev.touchTime TO controller.prev }
+Group11.AddRoute(TouchSensor2511.EventTouchTime, FieldVal3853);
+{ ROUTE tsUp.touchTime TO controller.up }
+Group11.AddRoute(TouchSensor2537.EventTouchTime, FieldVal3854);
+{ ROUTE tsDown.touchTime TO controller.down }
+Group11.AddRoute(TouchSensor2550.EventTouchTime, FieldVal3855);
+{ ROUTE tsSibPrev.touchTime TO controller.sibPrev }
+Group11.AddRoute(TouchSensor2563.EventTouchTime, FieldVal3856);
+{ ROUTE tsSibNext.touchTime TO controller.sibNext }
+Group11.AddRoute(TouchSensor2576.EventTouchTime, FieldVal3857);
+{ ROUTE tsReset.touchTime TO controller.reset }
+Group11.AddRoute(TouchSensor2589.EventTouchTime, FieldVal3858);
+{ ROUTE tsDeselect.touchTime TO controller.deselect }
+Group11.AddRoute(TouchSensor2602.EventTouchTime, FieldVal3859);
+{ ROUTE tsExport.touchTime TO controller.exportHumanoid }
+Group11.AddRoute(TouchSensor2616.EventTouchTime, FieldVal3847);
+{ ROUTE tsImport.touchTime TO controller.importHumanoid }
+Group11.AddRoute(TouchSensor2629.EventTouchTime, FieldVal3848);
+{ ROUTE ts_humanoid_root.touchTime TO controller.pick_humanoid_root }
+Group11.AddRoute(TouchSensor20.EventTouchTime, FieldVal3860);
+{ ROUTE ts_sacroiliac.touchTime TO controller.pick_sacroiliac }
+Group11.AddRoute(TouchSensor39.EventTouchTime, FieldVal3861);
+{ ROUTE ts_l_hip.touchTime TO controller.pick_l_hip }
+Group11.AddRoute(TouchSensor58.EventTouchTime, FieldVal3862);
+{ ROUTE ts_l_knee.touchTime TO controller.pick_l_knee }
+Group11.AddRoute(TouchSensor73.EventTouchTime, FieldVal3863);
+{ ROUTE ts_l_talocrural.touchTime TO controller.pick_l_talocrural }
+Group11.AddRoute(TouchSensor88.EventTouchTime, FieldVal3864);
+{ ROUTE ts_l_talocalcaneonavicular.touchTime TO controller.pick_l_talocalcaneonavicular }
 end;
 
 procedure InitHAnimGimbalJointController22Part299;
 begin
-Script3213.AddCustomFieldOrEvent(FieldVal4402);
-FieldVal4403 := TSFBool.CreateEvent(Script3213, 'ovSl1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4403);
-FieldVal4404 := TSFBool.CreateEvent(Script3213, 'ovTSl1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4404);
-FieldVal4405 := TSFBool.CreateEvent(Script3213, 'ovRg1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4405);
-FieldVal4406 := TSFBool.CreateEvent(Script3213, 'ovIn1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4406);
-FieldVal4407 := TSFBool.CreateEvent(Script3213, 'ovTIn1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4407);
-FieldVal4408 := TSFBool.CreateEvent(Script3213, 'acSl1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4408);
-FieldVal4409 := TSFBool.CreateEvent(Script3213, 'acTSl1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4409);
-FieldVal4410 := TSFBool.CreateEvent(Script3213, 'acRg1', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4410);
-FieldVal4411 := TSFBool.CreateEvent(Script3213, 'ovSl2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4411);
-FieldVal4412 := TSFBool.CreateEvent(Script3213, 'ovTSl2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4412);
-FieldVal4413 := TSFBool.CreateEvent(Script3213, 'ovRg2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4413);
-FieldVal4414 := TSFBool.CreateEvent(Script3213, 'ovIn2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4414);
-FieldVal4415 := TSFBool.CreateEvent(Script3213, 'ovTIn2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4415);
-FieldVal4416 := TSFBool.CreateEvent(Script3213, 'acSl2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4416);
-FieldVal4417 := TSFBool.CreateEvent(Script3213, 'acTSl2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4417);
-FieldVal4418 := TSFBool.CreateEvent(Script3213, 'acRg2', True);
-Script3213.AddCustomFieldOrEvent(FieldVal4418);
+Group11.AddRoute(TouchSensor107.EventTouchTime, FieldVal3865);
+{ ROUTE ts_l_cuneonavicular_1.touchTime TO controller.pick_l_cuneonavicular_1 }
+Group11.AddRoute(TouchSensor130.EventTouchTime, FieldVal3866);
+{ ROUTE ts_l_tarsometatarsal_1.touchTime TO controller.pick_l_tarsometatarsal_1 }
+Group11.AddRoute(TouchSensor145.EventTouchTime, FieldVal3867);
+{ ROUTE ts_l_metatarsophalangeal_1.touchTime TO controller.pick_l_metatarsophalangeal_1 }
+Group11.AddRoute(TouchSensor160.EventTouchTime, FieldVal3868);
+{ ROUTE ts_l_tarsal_interphalangeal_1.touchTime TO controller.pick_l_tarsal_interphalangeal_1 }
+Group11.AddRoute(TouchSensor176.EventTouchTime, FieldVal3869);
+{ ROUTE ts_l_cuneonavicular_2.touchTime TO controller.pick_l_cuneonavicular_2 }
+Group11.AddRoute(TouchSensor190.EventTouchTime, FieldVal3870);
+{ ROUTE ts_l_tarsometatarsal_2.touchTime TO controller.pick_l_tarsometatarsal_2 }
+Group11.AddRoute(TouchSensor205.EventTouchTime, FieldVal3871);
+{ ROUTE ts_l_metatarsophalangeal_2.touchTime TO controller.pick_l_metatarsophalangeal_2 }
+Group11.AddRoute(TouchSensor220.EventTouchTime, FieldVal3872);
+{ ROUTE ts_l_tarsal_proximal_interphalangeal_2.touchTime TO controller.pick_l_tarsal_proximal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor235.EventTouchTime, FieldVal3873);
+{ ROUTE ts_l_tarsal_distal_interphalangeal_2.touchTime TO controller.pick_l_tarsal_distal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor251.EventTouchTime, FieldVal3874);
+{ ROUTE ts_l_cuneonavicular_3.touchTime TO controller.pick_l_cuneonavicular_3 }
+Group11.AddRoute(TouchSensor265.EventTouchTime, FieldVal3875);
+{ ROUTE ts_l_tarsometatarsal_3.touchTime TO controller.pick_l_tarsometatarsal_3 }
+Group11.AddRoute(TouchSensor280.EventTouchTime, FieldVal3876);
+{ ROUTE ts_l_metatarsophalangeal_3.touchTime TO controller.pick_l_metatarsophalangeal_3 }
+Group11.AddRoute(TouchSensor295.EventTouchTime, FieldVal3877);
+{ ROUTE ts_l_tarsal_proximal_interphalangeal_3.touchTime TO controller.pick_l_tarsal_proximal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor310.EventTouchTime, FieldVal3878);
+{ ROUTE ts_l_tarsal_distal_interphalangeal_3.touchTime TO controller.pick_l_tarsal_distal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor326.EventTouchTime, FieldVal3879);
+{ ROUTE ts_l_calcaneocuboid.touchTime TO controller.pick_l_calcaneocuboid }
+Group11.AddRoute(TouchSensor340.EventTouchTime, FieldVal3880);
+{ ROUTE ts_l_transversetarsal.touchTime TO controller.pick_l_transversetarsal }
+Group11.AddRoute(TouchSensor355.EventTouchTime, FieldVal3881);
+{ ROUTE ts_l_tarsometatarsal_4.touchTime TO controller.pick_l_tarsometatarsal_4 }
+Group11.AddRoute(TouchSensor374.EventTouchTime, FieldVal3882);
+{ ROUTE ts_l_metatarsophalangeal_4.touchTime TO controller.pick_l_metatarsophalangeal_4 }
+Group11.AddRoute(TouchSensor389.EventTouchTime, FieldVal3883);
+{ ROUTE ts_l_tarsal_proximal_interphalangeal_4.touchTime TO controller.pick_l_tarsal_proximal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor404.EventTouchTime, FieldVal3884);
+{ ROUTE ts_l_tarsal_distal_interphalangeal_4.touchTime TO controller.pick_l_tarsal_distal_interphalangeal_4 }
 end;
 
 procedure InitHAnimGimbalJointController22Part300;
 begin
-Script3213.SetUrl(['compiled:' + LineEnding +
-  'slideX=Script3213_slideX' + LineEnding +
-  'slideY=Script3213_slideY' + LineEnding +
-  'slideZ=Script3213_slideZ' + LineEnding +
-  'pickInX=Script3213_pickInX' + LineEnding +
-  'pickInY=Script3213_pickInY' + LineEnding +
-  'pickInZ=Script3213_pickInZ' + LineEnding +
-  'typed=Script3213_typed' + LineEnding +
-  'typedFinal=Script3213_typedFinal' + LineEnding +
-  'exportHumanoid=Script3213_exportHumanoid' + LineEnding +
-  'importHumanoid=Script3213_importHumanoid' + LineEnding +
-  'slideTX=Script3213_slideTX' + LineEnding +
-  'slideTY=Script3213_slideTY' + LineEnding +
-  'slideTZ=Script3213_slideTZ' + LineEnding +
-  'pickTInX=Script3213_pickTInX' + LineEnding +
-  'pickTInY=Script3213_pickTInY' + LineEnding +
-  'pickTInZ=Script3213_pickTInZ' + LineEnding +
-  'typedT=Script3213_typedT' + LineEnding +
-  'typedFinalT=Script3213_typedFinalT' + LineEnding +
-  'resetT=Script3213_resetT' + LineEnding +
-  'ovJ_humanoid_root=Script3213_ovJ_humanoid_root' + LineEnding +
-  'ovJ_sacroiliac=Script3213_ovJ_sacroiliac' + LineEnding +
-  'ovJ_l_hip=Script3213_ovJ_l_hip' + LineEnding +
-  'ovJ_l_knee=Script3213_ovJ_l_knee' + LineEnding +
-  'ovJ_l_talocrural=Script3213_ovJ_l_talocrural' + LineEnding +
-  'ovJ_l_talocalcaneonavicular=Script3213_ovJ_l_talocalcaneonavicular' + LineEnding +
-  'ovJ_l_cuneonavicular_1=Script3213_ovJ_l_cuneonavicular_1' + LineEnding +
-  'ovJ_l_tarsometatarsal_1=Script3213_ovJ_l_tarsometatarsal_1' + LineEnding +
-  'ovJ_l_metatarsophalangeal_1=Script3213_ovJ_l_metatarsophalangeal_1' + LineEnding +
-  'ovJ_l_tarsal_interphalangeal_1=Script3213_ovJ_l_tarsal_interphalangeal_1' + LineEnding +
-  'ovJ_l_cuneonavicular_2=Script3213_ovJ_l_cuneonavicular_2' + LineEnding +
-  'ovJ_l_tarsometatarsal_2=Script3213_ovJ_l_tarsometatarsal_2' + LineEnding +
-  'ovJ_l_metatarsophalangeal_2=Script3213_ovJ_l_metatarsophalangeal_2' + LineEnding +
-  'ovJ_l_tarsal_proximal_interphalangeal_2=Script3213_ovJ_l_tarsal_proximal_interphalangeal_2' + LineEnding +
-  'ovJ_l_tarsal_distal_interphalangeal_2=Script3213_ovJ_l_tarsal_distal_interphalangeal_2' + LineEnding +
-  'ovJ_l_cuneonavicular_3=Script3213_ovJ_l_cuneonavicular_3' + LineEnding +
-  'ovJ_l_tarsometatarsal_3=Script3213_ovJ_l_tarsometatarsal_3' + LineEnding +
-  'ovJ_l_metatarsophalangeal_3=Script3213_ovJ_l_metatarsophalangeal_3' + LineEnding +
-  'ovJ_l_tarsal_proximal_interphalangeal_3=Script3213_ovJ_l_tarsal_proximal_interphalangeal_3' + LineEnding +
-  'ovJ_l_tarsal_distal_interphalangeal_3=Script3213_ovJ_l_tarsal_distal_interphalangeal_3' + LineEnding +
-  'ovJ_l_calcaneocuboid=Script3213_ovJ_l_calcaneocuboid' + LineEnding +
-  'ovJ_l_transversetarsal=Script3213_ovJ_l_transversetarsal' + LineEnding +
-  'ovJ_l_tarsometatarsal_4=Script3213_ovJ_l_tarsometatarsal_4' + LineEnding +
-  'ovJ_l_metatarsophalangeal_4=Script3213_ovJ_l_metatarsophalangeal_4' + LineEnding +
-  'ovJ_l_tarsal_proximal_interphalangeal_4=Script3213_ovJ_l_tarsal_proximal_interphalangeal_4' + LineEnding +
-  'ovJ_l_tarsal_distal_interphalangeal_4=Script3213_ovJ_l_tarsal_distal_interphalangeal_4' + LineEnding +
-  'ovJ_l_tarsometatarsal_5=Script3213_ovJ_l_tarsometatarsal_5' + LineEnding +
-  'ovJ_l_metatarsophalangeal_5=Script3213_ovJ_l_metatarsophalangeal_5' + LineEnding +
-  'ovJ_l_tarsal_proximal_interphalangeal_5=Script3213_ovJ_l_tarsal_proximal_interphalangeal_5' + LineEnding +
-  'ovJ_l_tarsal_distal_interphalangeal_5=Script3213_ovJ_l_tarsal_distal_interphalangeal_5' + LineEnding +
-  'ovJ_r_hip=Script3213_ovJ_r_hip' + LineEnding +
-  'ovJ_r_knee=Script3213_ovJ_r_knee' + LineEnding +
-  'ovJ_r_talocrural=Script3213_ovJ_r_talocrural' + LineEnding +
-  'ovJ_r_talocalcaneonavicular=Script3213_ovJ_r_talocalcaneonavicular' + LineEnding +
-  'ovJ_r_cuneonavicular_1=Script3213_ovJ_r_cuneonavicular_1' + LineEnding +
-  'ovJ_r_tarsometatarsal_1=Script3213_ovJ_r_tarsometatarsal_1' + LineEnding +
-  'ovJ_r_metatarsophalangeal_1=Script3213_ovJ_r_metatarsophalangeal_1' + LineEnding +
-  'ovJ_r_tarsal_interphalangeal_1=Script3213_ovJ_r_tarsal_interphalangeal_1' + LineEnding +
-  'ovJ_r_cuneonavicular_2=Script3213_ovJ_r_cuneonavicular_2' + LineEnding +
-  'ovJ_r_tarsometatarsal_2=Script3213_ovJ_r_tarsometatarsal_2' + LineEnding +
-  'ovJ_r_metatarsophalangeal_2=Script3213_ovJ_r_metatarsophalangeal_2' + LineEnding +
-  'ovJ_r_tarsal_proximal_interphalangeal_2=Script3213_ovJ_r_tarsal_proximal_interphalangeal_2' + LineEnding +
-  'ovJ_r_tarsal_distal_interphalangeal_2=Script3213_ovJ_r_tarsal_distal_interphalangeal_2' + LineEnding +
-  'ovJ_r_cuneonavicular_3=Script3213_ovJ_r_cuneonavicular_3' + LineEnding +
-  'ovJ_r_tarsometatarsal_3=Script3213_ovJ_r_tarsometatarsal_3' + LineEnding +
-  'ovJ_r_metatarsophalangeal_3=Script3213_ovJ_r_metatarsophalangeal_3' + LineEnding +
-  'ovJ_r_tarsal_proximal_interphalangeal_3=Script3213_ovJ_r_tarsal_proximal_interphalangeal_3' + LineEnding +
-  'ovJ_r_tarsal_distal_interphalangeal_3=Script3213_ovJ_r_tarsal_distal_interphalangeal_3' + LineEnding +
-  'ovJ_r_calcaneocuboid=Script3213_ovJ_r_calcaneocuboid' + LineEnding +
-  'ovJ_r_transversetarsal=Script3213_ovJ_r_transversetarsal' + LineEnding +
-  'ovJ_r_tarsometatarsal_4=Script3213_ovJ_r_tarsometatarsal_4' + LineEnding +
-  'ovJ_r_metatarsophalangeal_4=Script3213_ovJ_r_metatarsophalangeal_4' + LineEnding +
-  'ovJ_r_tarsal_proximal_interphalangeal_4=Script3213_ovJ_r_tarsal_proximal_interphalangeal_4' + LineEnding +
-  'ovJ_r_tarsal_distal_interphalangeal_4=Script3213_ovJ_r_tarsal_distal_interphalangeal_4' + LineEnding +
-  'ovJ_r_tarsometatarsal_5=Script3213_ovJ_r_tarsometatarsal_5' + LineEnding +
-  'ovJ_r_metatarsophalangeal_5=Script3213_ovJ_r_metatarsophalangeal_5' + LineEnding +
-  'ovJ_r_tarsal_proximal_interphalangeal_5=Script3213_ovJ_r_tarsal_proximal_interphalangeal_5' + LineEnding +
-  'ovJ_r_tarsal_distal_interphalangeal_5=Script3213_ovJ_r_tarsal_distal_interphalangeal_5' + LineEnding +
-  'ovJ_vl5=Script3213_ovJ_vl5' + LineEnding +
-  'ovJ_vl4=Script3213_ovJ_vl4' + LineEnding +
-  'ovJ_vl3=Script3213_ovJ_vl3' + LineEnding +
-  'ovJ_vl2=Script3213_ovJ_vl2' + LineEnding +
-  'ovJ_vl1=Script3213_ovJ_vl1' + LineEnding +
-  'ovJ_vt12=Script3213_ovJ_vt12' + LineEnding +
-  'ovJ_vt11=Script3213_ovJ_vt11' + LineEnding +
-  'ovJ_vt10=Script3213_ovJ_vt10' + LineEnding +
-  'ovJ_vt9=Script3213_ovJ_vt9' + LineEnding +
-  'ovJ_vt8=Script3213_ovJ_vt8' + LineEnding +
-  'ovJ_vt7=Script3213_ovJ_vt7' + LineEnding +
-  'ovJ_vt6=Script3213_ovJ_vt6' + LineEnding +
-  'ovJ_vt5=Script3213_ovJ_vt5' + LineEnding +
-  'ovJ_vt4=Script3213_ovJ_vt4' + LineEnding +
-  'ovJ_vt3=Script3213_ovJ_vt3' + LineEnding +
-  'ovJ_vt2=Script3213_ovJ_vt2' + LineEnding +
-  'ovJ_vt1=Script3213_ovJ_vt1' + LineEnding +
-  'ovJ_vc7=Script3213_ovJ_vc7' + LineEnding +
-  'ovJ_vc6=Script3213_ovJ_vc6' + LineEnding +
-  'ovJ_vc5=Script3213_ovJ_vc5' + LineEnding +
-  'ovJ_vc4=Script3213_ovJ_vc4' + LineEnding +
-  'ovJ_vc3=Script3213_ovJ_vc3' + LineEnding +
-  'ovJ_vc2=Script3213_ovJ_vc2' + LineEnding +
-  'ovJ_vc1=Script3213_ovJ_vc1' + LineEnding +
-  'ovJ_skullbase=Script3213_ovJ_skullbase' + LineEnding +
-  'ovJ_l_eyelid_joint=Script3213_ovJ_l_eyelid_joint' + LineEnding +
-  'ovJ_r_eyelid_joint=Script3213_ovJ_r_eyelid_joint' + LineEnding +
-  'ovJ_l_eyeball_joint=Script3213_ovJ_l_eyeball_joint' + LineEnding +
-  'ovJ_r_eyeball_joint=Script3213_ovJ_r_eyeball_joint' + LineEnding +
-  'ovJ_l_eyebrow_joint=Script3213_ovJ_l_eyebrow_joint' + LineEnding +
-  'ovJ_r_eyebrow_joint=Script3213_ovJ_r_eyebrow_joint' + LineEnding +
-  'ovJ_temporomandibular=Script3213_ovJ_temporomandibular' + LineEnding +
-  'ovJ_l_sternoclavicular=Script3213_ovJ_l_sternoclavicular' + LineEnding +
-  'ovJ_l_acromioclavicular=Script3213_ovJ_l_acromioclavicular' + LineEnding +
-  'ovJ_l_shoulder=Script3213_ovJ_l_shoulder' + LineEnding +
-  'ovJ_l_elbow=Script3213_ovJ_l_elbow' + LineEnding +
-  'ovJ_l_radiocarpal=Script3213_ovJ_l_radiocarpal' + LineEnding +
-  'ovJ_l_midcarpal_1=Script3213_ovJ_l_midcarpal_1' + LineEnding +
-  'ovJ_l_carpometacarpal_1=Script3213_ovJ_l_carpometacarpal_1' + LineEnding +
-  'ovJ_l_metacarpophalangeal_1=Script3213_ovJ_l_metacarpophalangeal_1' + LineEnding +
-  'ovJ_l_carpal_interphalangeal_1=Script3213_ovJ_l_carpal_interphalangeal_1' + LineEnding +
-  'ovJ_l_midcarpal_2=Script3213_ovJ_l_midcarpal_2' + LineEnding +
-  'ovJ_l_carpometacarpal_2=Script3213_ovJ_l_carpometacarpal_2' + LineEnding +
-  'ovJ_l_metacarpophalangeal_2=Script3213_ovJ_l_metacarpophalangeal_2' + LineEnding +
-  'ovJ_l_carpal_proximal_interphalangeal_2=Script3213_ovJ_l_carpal_proximal_interphalangeal_2' + LineEnding +
-  'ovJ_l_carpal_distal_interphalangeal_2=Script3213_ovJ_l_carpal_distal_interphalangeal_2' + LineEnding +
-  'ovJ_l_midcarpal_3=Script3213_ovJ_l_midcarpal_3' + LineEnding +
-  'ovJ_l_carpometacarpal_3=Script3213_ovJ_l_carpometacarpal_3' + LineEnding +
-  'ovJ_l_metacarpophalangeal_3=Script3213_ovJ_l_metacarpophalangeal_3' + LineEnding +
-  'ovJ_l_carpal_proximal_interphalangeal_3=Script3213_ovJ_l_carpal_proximal_interphalangeal_3' + LineEnding +
-  'ovJ_l_carpal_distal_interphalangeal_3=Script3213_ovJ_l_carpal_distal_interphalangeal_3' + LineEnding +
-  'ovJ_l_midcarpal_4_5=Script3213_ovJ_l_midcarpal_4_5' + LineEnding +
-  'ovJ_l_carpometacarpal_4=Script3213_ovJ_l_carpometacarpal_4' + LineEnding +
-  'ovJ_l_metacarpophalangeal_4=Script3213_ovJ_l_metacarpophalangeal_4' + LineEnding +
-  'ovJ_l_carpal_proximal_interphalangeal_4=Script3213_ovJ_l_carpal_proximal_interphalangeal_4' + LineEnding +
-  'ovJ_l_carpal_distal_interphalangeal_4=Script3213_ovJ_l_carpal_distal_interphalangeal_4' + LineEnding +
-  'ovJ_l_carpometacarpal_5=Script3213_ovJ_l_carpometacarpal_5' + LineEnding +
-  'ovJ_l_metacarpophalangeal_5=Script3213_ovJ_l_metacarpophalangeal_5' + LineEnding +
-  'ovJ_l_carpal_proximal_interphalangeal_5=Script3213_ovJ_l_carpal_proximal_interphalangeal_5' + LineEnding +
-  'ovJ_l_carpal_distal_interphalangeal_5=Script3213_ovJ_l_carpal_distal_interphalangeal_5' + LineEnding +
-  'ovJ_r_sternoclavicular=Script3213_ovJ_r_sternoclavicular' + LineEnding +
-  'ovJ_r_acromioclavicular=Script3213_ovJ_r_acromioclavicular' + LineEnding +
-  'ovJ_r_shoulder=Script3213_ovJ_r_shoulder' + LineEnding +
-  'ovJ_r_elbow=Script3213_ovJ_r_elbow' + LineEnding +
-  'ovJ_r_radiocarpal=Script3213_ovJ_r_radiocarpal' + LineEnding +
-  'ovJ_r_midcarpal_1=Script3213_ovJ_r_midcarpal_1' + LineEnding +
-  'ovJ_r_carpometacarpal_1=Script3213_ovJ_r_carpometacarpal_1' + LineEnding +
-  'ovJ_r_metacarpophalangeal_1=Script3213_ovJ_r_metacarpophalangeal_1' + LineEnding +
-  'ovJ_r_carpal_interphalangeal_1=Script3213_ovJ_r_carpal_interphalangeal_1' + LineEnding +
-  'ovJ_r_midcarpal_2=Script3213_ovJ_r_midcarpal_2' + LineEnding +
-  'ovJ_r_carpometacarpal_2=Script3213_ovJ_r_carpometacarpal_2' + LineEnding +
-  'ovJ_r_metacarpophalangeal_2=Script3213_ovJ_r_metacarpophalangeal_2' + LineEnding +
-  'ovJ_r_carpal_proximal_interphalangeal_2=Script3213_ovJ_r_carpal_proximal_interphalangeal_2' + LineEnding +
-  'ovJ_r_carpal_distal_interphalangeal_2=Script3213_ovJ_r_carpal_distal_interphalangeal_2' + LineEnding +
-  'ovJ_r_midcarpal_3=Script3213_ovJ_r_midcarpal_3' + LineEnding +
-  'ovJ_r_carpometacarpal_3=Script3213_ovJ_r_carpometacarpal_3' + LineEnding +
-  'ovJ_r_metacarpophalangeal_3=Script3213_ovJ_r_metacarpophalangeal_3' + LineEnding +
-  'ovJ_r_carpal_proximal_interphalangeal_3=Script3213_ovJ_r_carpal_proximal_interphalangeal_3' + LineEnding +
-  'ovJ_r_carpal_distal_interphalangeal_3=Script3213_ovJ_r_carpal_distal_interphalangeal_3' + LineEnding +
-  'ovJ_r_midcarpal_4_5=Script3213_ovJ_r_midcarpal_4_5' + LineEnding +
-  'ovJ_r_carpometacarpal_4=Script3213_ovJ_r_carpometacarpal_4' + LineEnding +
-  'ovJ_r_metacarpophalangeal_4=Script3213_ovJ_r_metacarpophalangeal_4' + LineEnding +
-  'ovJ_r_carpal_proximal_interphalangeal_4=Script3213_ovJ_r_carpal_proximal_interphalangeal_4' + LineEnding +
-  'ovJ_r_carpal_distal_interphalangeal_4=Script3213_ovJ_r_carpal_distal_interphalangeal_4' + LineEnding +
-  'ovJ_r_carpometacarpal_5=Script3213_ovJ_r_carpometacarpal_5' + LineEnding +
-  'ovJ_r_metacarpophalangeal_5=Script3213_ovJ_r_metacarpophalangeal_5' + LineEnding +
-  'ovJ_r_carpal_proximal_interphalangeal_5=Script3213_ovJ_r_carpal_proximal_interphalangeal_5' + LineEnding +
-  'ovJ_r_carpal_distal_interphalangeal_5=Script3213_ovJ_r_carpal_distal_interphalangeal_5' + LineEnding +
-  'ovB0=Script3213_ovB0' + LineEnding +
-  'ovB1=Script3213_ovB1' + LineEnding +
-  'ovB2=Script3213_ovB2' + LineEnding +
-  'ovB3=Script3213_ovB3' + LineEnding +
-  'ovB4=Script3213_ovB4' + LineEnding +
-  'ovB5=Script3213_ovB5' + LineEnding +
-  'ovB6=Script3213_ovB6' + LineEnding +
-  'ovB7=Script3213_ovB7' + LineEnding +
-  'ovB8=Script3213_ovB8' + LineEnding +
-  'ovB9=Script3213_ovB9' + LineEnding +
-  'ovB10=Script3213_ovB10' + LineEnding +
-  'ovSl0=Script3213_ovSl0' + LineEnding +
-  'ovTSl0=Script3213_ovTSl0' + LineEnding +
-  'ovRg0=Script3213_ovRg0' + LineEnding +
-  'ovIn0=Script3213_ovIn0' + LineEnding +
-  'ovTIn0=Script3213_ovTIn0' + LineEnding +
-  'acSl0=Script3213_acSl0' + LineEnding +
-  'acTSl0=Script3213_acTSl0' + LineEnding +
-  'acRg0=Script3213_acRg0' + LineEnding +
-  'ovSl1=Script3213_ovSl1' + LineEnding +
-  'ovTSl1=Script3213_ovTSl1' + LineEnding +
-  'ovRg1=Script3213_ovRg1' + LineEnding +
-  'ovIn1=Script3213_ovIn1' + LineEnding +
-  'ovTIn1=Script3213_ovTIn1' + LineEnding +
-  'acSl1=Script3213_acSl1' + LineEnding +
-  'acTSl1=Script3213_acTSl1' + LineEnding +
-  'acRg1=Script3213_acRg1' + LineEnding +
-  'ovSl2=Script3213_ovSl2' + LineEnding +
-  'ovTSl2=Script3213_ovTSl2' + LineEnding +
-  'ovRg2=Script3213_ovRg2' + LineEnding +
-  'ovIn2=Script3213_ovIn2' + LineEnding +
-  'ovTIn2=Script3213_ovTIn2' + LineEnding +
-  'acSl2=Script3213_acSl2' + LineEnding +
-  'acTSl2=Script3213_acTSl2' + LineEnding +
-  'acRg2=Script3213_acRg2' + LineEnding +
-  'initialize=Script3213_initialize' + LineEnding +
-  'rotX=Script3213_rotX' + LineEnding +
-  'rotY=Script3213_rotY' + LineEnding +
-  'rotZ=Script3213_rotZ' + LineEnding +
-  'next=Script3213_next' + LineEnding +
-  'prev=Script3213_prev' + LineEnding +
-  'up=Script3213_up' + LineEnding +
-  'down=Script3213_down' + LineEnding +
-  'sibPrev=Script3213_sibPrev' + LineEnding +
-  'sibNext=Script3213_sibNext' + LineEnding +
-  'reset=Script3213_reset' + LineEnding +
-  'deselect=Script3213_deselect' + LineEnding +
-  'pick_humanoid_root=Script3213_pick_humanoid_root' + LineEnding +
-  'pick_sacroiliac=Script3213_pick_sacroiliac' + LineEnding +
-  'pick_l_hip=Script3213_pick_l_hip' + LineEnding +
-  'pick_l_knee=Script3213_pick_l_knee' + LineEnding +
-  'pick_l_talocrural=Script3213_pick_l_talocrural' + LineEnding +
-  'pick_l_talocalcaneonavicular=Script3213_pick_l_talocalcaneonavicular' + LineEnding +
-  'pick_l_cuneonavicular_1=Script3213_pick_l_cuneonavicular_1' + LineEnding +
-  'pick_l_tarsometatarsal_1=Script3213_pick_l_tarsometatarsal_1' + LineEnding +
-  'pick_l_metatarsophalangeal_1=Script3213_pick_l_metatarsophalangeal_1' + LineEnding +
-  'pick_l_tarsal_interphalangeal_1=Script3213_pick_l_tarsal_interphalangeal_1' + LineEnding +
-  'pick_l_cuneonavicular_2=Script3213_pick_l_cuneonavicular_2' + LineEnding +
-  'pick_l_tarsometatarsal_2=Script3213_pick_l_tarsometatarsal_2' + LineEnding +
-  'pick_l_metatarsophalangeal_2=Script3213_pick_l_metatarsophalangeal_2' + LineEnding +
-  'pick_l_tarsal_proximal_interphalangeal_2=Script3213_pick_l_tarsal_proximal_interphalangeal_2' + LineEnding +
-  'pick_l_tarsal_distal_interphalangeal_2=Script3213_pick_l_tarsal_distal_interphalangeal_2' + LineEnding +
-  'pick_l_cuneonavicular_3=Script3213_pick_l_cuneonavicular_3' + LineEnding +
-  'pick_l_tarsometatarsal_3=Script3213_pick_l_tarsometatarsal_3' + LineEnding +
-  'pick_l_metatarsophalangeal_3=Script3213_pick_l_metatarsophalangeal_3' + LineEnding +
-  'pick_l_tarsal_proximal_interphalangeal_3=Script3213_pick_l_tarsal_proximal_interphalangeal_3' + LineEnding +
-  'pick_l_tarsal_distal_interphalangeal_3=Script3213_pick_l_tarsal_distal_interphalangeal_3' + LineEnding +
-  'pick_l_calcaneocuboid=Script3213_pick_l_calcaneocuboid' + LineEnding +
-  'pick_l_transversetarsal=Script3213_pick_l_transversetarsal' + LineEnding +
-  'pick_l_tarsometatarsal_4=Script3213_pick_l_tarsometatarsal_4' + LineEnding +
-  'pick_l_metatarsophalangeal_4=Script3213_pick_l_metatarsophalangeal_4' + LineEnding +
-  'pick_l_tarsal_proximal_interphalangeal_4=Script3213_pick_l_tarsal_proximal_interphalangeal_4' + LineEnding +
-  'pick_l_tarsal_distal_interphalangeal_4=Script3213_pick_l_tarsal_distal_interphalangeal_4' + LineEnding +
-  'pick_l_tarsometatarsal_5=Script3213_pick_l_tarsometatarsal_5' + LineEnding +
-  'pick_l_metatarsophalangeal_5=Script3213_pick_l_metatarsophalangeal_5' + LineEnding +
-  'pick_l_tarsal_proximal_interphalangeal_5=Script3213_pick_l_tarsal_proximal_interphalangeal_5' + LineEnding +
-  'pick_l_tarsal_distal_interphalangeal_5=Script3213_pick_l_tarsal_distal_interphalangeal_5' + LineEnding +
-  'pick_r_hip=Script3213_pick_r_hip' + LineEnding +
-  'pick_r_knee=Script3213_pick_r_knee' + LineEnding +
-  'pick_r_talocrural=Script3213_pick_r_talocrural' + LineEnding +
-  'pick_r_talocalcaneonavicular=Script3213_pick_r_talocalcaneonavicular' + LineEnding +
-  'pick_r_cuneonavicular_1=Script3213_pick_r_cuneonavicular_1' + LineEnding +
-  'pick_r_tarsometatarsal_1=Script3213_pick_r_tarsometatarsal_1' + LineEnding +
-  'pick_r_metatarsophalangeal_1=Script3213_pick_r_metatarsophalangeal_1' + LineEnding +
-  'pick_r_tarsal_interphalangeal_1=Script3213_pick_r_tarsal_interphalangeal_1' + LineEnding +
-  'pick_r_cuneonavicular_2=Script3213_pick_r_cuneonavicular_2' + LineEnding +
-  'pick_r_tarsometatarsal_2=Script3213_pick_r_tarsometatarsal_2' + LineEnding +
-  'pick_r_metatarsophalangeal_2=Script3213_pick_r_metatarsophalangeal_2' + LineEnding +
-  'pick_r_tarsal_proximal_interphalangeal_2=Script3213_pick_r_tarsal_proximal_interphalangeal_2' + LineEnding +
-  'pick_r_tarsal_distal_interphalangeal_2=Script3213_pick_r_tarsal_distal_interphalangeal_2' + LineEnding +
-  'pick_r_cuneonavicular_3=Script3213_pick_r_cuneonavicular_3' + LineEnding +
-  'pick_r_tarsometatarsal_3=Script3213_pick_r_tarsometatarsal_3' + LineEnding +
-  'pick_r_metatarsophalangeal_3=Script3213_pick_r_metatarsophalangeal_3' + LineEnding +
-  'pick_r_tarsal_proximal_interphalangeal_3=Script3213_pick_r_tarsal_proximal_interphalangeal_3' + LineEnding +
-  'pick_r_tarsal_distal_interphalangeal_3=Script3213_pick_r_tarsal_distal_interphalangeal_3' + LineEnding +
-  'pick_r_calcaneocuboid=Script3213_pick_r_calcaneocuboid' + LineEnding +
-  'pick_r_transversetarsal=Script3213_pick_r_transversetarsal' + LineEnding +
-  'pick_r_tarsometatarsal_4=Script3213_pick_r_tarsometatarsal_4' + LineEnding +
-  'pick_r_metatarsophalangeal_4=Script3213_pick_r_metatarsophalangeal_4' + LineEnding +
-  'pick_r_tarsal_proximal_interphalangeal_4=Script3213_pick_r_tarsal_proximal_interphalangeal_4' + LineEnding +
-  'pick_r_tarsal_distal_interphalangeal_4=Script3213_pick_r_tarsal_distal_interphalangeal_4' + LineEnding +
-  'pick_r_tarsometatarsal_5=Script3213_pick_r_tarsometatarsal_5' + LineEnding +
-  'pick_r_metatarsophalangeal_5=Script3213_pick_r_metatarsophalangeal_5' + LineEnding +
-  'pick_r_tarsal_proximal_interphalangeal_5=Script3213_pick_r_tarsal_proximal_interphalangeal_5' + LineEnding +
-  'pick_r_tarsal_distal_interphalangeal_5=Script3213_pick_r_tarsal_distal_interphalangeal_5' + LineEnding +
-  'pick_vl5=Script3213_pick_vl5' + LineEnding +
-  'pick_vl4=Script3213_pick_vl4' + LineEnding +
-  'pick_vl3=Script3213_pick_vl3' + LineEnding +
-  'pick_vl2=Script3213_pick_vl2' + LineEnding +
-  'pick_vl1=Script3213_pick_vl1' + LineEnding +
-  'pick_vt12=Script3213_pick_vt12' + LineEnding +
-  'pick_vt11=Script3213_pick_vt11' + LineEnding +
-  'pick_vt10=Script3213_pick_vt10' + LineEnding +
-  'pick_vt9=Script3213_pick_vt9' + LineEnding +
-  'pick_vt8=Script3213_pick_vt8' + LineEnding +
-  'pick_vt7=Script3213_pick_vt7' + LineEnding +
-  'pick_vt6=Script3213_pick_vt6' + LineEnding +
-  'pick_vt5=Script3213_pick_vt5' + LineEnding +
-  'pick_vt4=Script3213_pick_vt4' + LineEnding +
-  'pick_vt3=Script3213_pick_vt3' + LineEnding +
-  'pick_vt2=Script3213_pick_vt2' + LineEnding +
-  'pick_vt1=Script3213_pick_vt1' + LineEnding +
-  'pick_vc7=Script3213_pick_vc7' + LineEnding +
-  'pick_vc6=Script3213_pick_vc6' + LineEnding +
-  'pick_vc5=Script3213_pick_vc5' + LineEnding +
-  'pick_vc4=Script3213_pick_vc4' + LineEnding +
-  'pick_vc3=Script3213_pick_vc3' + LineEnding +
-  'pick_vc2=Script3213_pick_vc2' + LineEnding +
-  'pick_vc1=Script3213_pick_vc1' + LineEnding +
-  'pick_skullbase=Script3213_pick_skullbase' + LineEnding +
-  'pick_l_eyelid_joint=Script3213_pick_l_eyelid_joint' + LineEnding +
-  'pick_r_eyelid_joint=Script3213_pick_r_eyelid_joint' + LineEnding +
-  'pick_l_eyeball_joint=Script3213_pick_l_eyeball_joint' + LineEnding +
-  'pick_r_eyeball_joint=Script3213_pick_r_eyeball_joint' + LineEnding +
-  'pick_l_eyebrow_joint=Script3213_pick_l_eyebrow_joint' + LineEnding +
-  'pick_r_eyebrow_joint=Script3213_pick_r_eyebrow_joint' + LineEnding +
-  'pick_temporomandibular=Script3213_pick_temporomandibular' + LineEnding +
-  'pick_l_sternoclavicular=Script3213_pick_l_sternoclavicular' + LineEnding +
-  'pick_l_acromioclavicular=Script3213_pick_l_acromioclavicular' + LineEnding +
-  'pick_l_shoulder=Script3213_pick_l_shoulder' + LineEnding +
-  'pick_l_elbow=Script3213_pick_l_elbow' + LineEnding +
-  'pick_l_radiocarpal=Script3213_pick_l_radiocarpal' + LineEnding +
-  'pick_l_midcarpal_1=Script3213_pick_l_midcarpal_1' + LineEnding +
-  'pick_l_carpometacarpal_1=Script3213_pick_l_carpometacarpal_1' + LineEnding +
-  'pick_l_metacarpophalangeal_1=Script3213_pick_l_metacarpophalangeal_1' + LineEnding +
-  'pick_l_carpal_interphalangeal_1=Script3213_pick_l_carpal_interphalangeal_1' + LineEnding +
-  'pick_l_midcarpal_2=Script3213_pick_l_midcarpal_2' + LineEnding +
-  'pick_l_carpometacarpal_2=Script3213_pick_l_carpometacarpal_2' + LineEnding +
-  'pick_l_metacarpophalangeal_2=Script3213_pick_l_metacarpophalangeal_2' + LineEnding +
-  'pick_l_carpal_proximal_interphalangeal_2=Script3213_pick_l_carpal_proximal_interphalangeal_2' + LineEnding +
-  'pick_l_carpal_distal_interphalangeal_2=Script3213_pick_l_carpal_distal_interphalangeal_2' + LineEnding +
-  'pick_l_midcarpal_3=Script3213_pick_l_midcarpal_3' + LineEnding +
-  'pick_l_carpometacarpal_3=Script3213_pick_l_carpometacarpal_3' + LineEnding +
-  'pick_l_metacarpophalangeal_3=Script3213_pick_l_metacarpophalangeal_3' + LineEnding +
-  'pick_l_carpal_proximal_interphalangeal_3=Script3213_pick_l_carpal_proximal_interphalangeal_3' + LineEnding +
-  'pick_l_carpal_distal_interphalangeal_3=Script3213_pick_l_carpal_distal_interphalangeal_3' + LineEnding +
-  'pick_l_midcarpal_4_5=Script3213_pick_l_midcarpal_4_5' + LineEnding +
-  'pick_l_carpometacarpal_4=Script3213_pick_l_carpometacarpal_4' + LineEnding +
-  'pick_l_metacarpophalangeal_4=Script3213_pick_l_metacarpophalangeal_4' + LineEnding +
-  'pick_l_carpal_proximal_interphalangeal_4=Script3213_pick_l_carpal_proximal_interphalangeal_4' + LineEnding +
-  'pick_l_carpal_distal_interphalangeal_4=Script3213_pick_l_carpal_distal_interphalangeal_4' + LineEnding +
-  'pick_l_carpometacarpal_5=Script3213_pick_l_carpometacarpal_5' + LineEnding +
-  'pick_l_metacarpophalangeal_5=Script3213_pick_l_metacarpophalangeal_5' + LineEnding +
-  'pick_l_carpal_proximal_interphalangeal_5=Script3213_pick_l_carpal_proximal_interphalangeal_5' + LineEnding +
-  'pick_l_carpal_distal_interphalangeal_5=Script3213_pick_l_carpal_distal_interphalangeal_5' + LineEnding +
-  'pick_r_sternoclavicular=Script3213_pick_r_sternoclavicular' + LineEnding +
-  'pick_r_acromioclavicular=Script3213_pick_r_acromioclavicular' + LineEnding +
-  'pick_r_shoulder=Script3213_pick_r_shoulder' + LineEnding +
-  'pick_r_elbow=Script3213_pick_r_elbow' + LineEnding +
-  'pick_r_radiocarpal=Script3213_pick_r_radiocarpal' + LineEnding +
-  'pick_r_midcarpal_1=Script3213_pick_r_midcarpal_1' + LineEnding +
-  'pick_r_carpometacarpal_1=Script3213_pick_r_carpometacarpal_1' + LineEnding +
-  'pick_r_metacarpophalangeal_1=Script3213_pick_r_metacarpophalangeal_1' + LineEnding +
-  'pick_r_carpal_interphalangeal_1=Script3213_pick_r_carpal_interphalangeal_1' + LineEnding +
-  'pick_r_midcarpal_2=Script3213_pick_r_midcarpal_2' + LineEnding +
-  'pick_r_carpometacarpal_2=Script3213_pick_r_carpometacarpal_2' + LineEnding +
-  'pick_r_metacarpophalangeal_2=Script3213_pick_r_metacarpophalangeal_2' + LineEnding +
-  'pick_r_carpal_proximal_interphalangeal_2=Script3213_pick_r_carpal_proximal_interphalangeal_2' + LineEnding +
-  'pick_r_carpal_distal_interphalangeal_2=Script3213_pick_r_carpal_distal_interphalangeal_2' + LineEnding +
-  'pick_r_midcarpal_3=Script3213_pick_r_midcarpal_3' + LineEnding +
-  'pick_r_carpometacarpal_3=Script3213_pick_r_carpometacarpal_3' + LineEnding +
-  'pick_r_metacarpophalangeal_3=Script3213_pick_r_metacarpophalangeal_3' + LineEnding +
-  'pick_r_carpal_proximal_interphalangeal_3=Script3213_pick_r_carpal_proximal_interphalangeal_3' + LineEnding +
-  'pick_r_carpal_distal_interphalangeal_3=Script3213_pick_r_carpal_distal_interphalangeal_3' + LineEnding +
-  'pick_r_midcarpal_4_5=Script3213_pick_r_midcarpal_4_5' + LineEnding +
-  'pick_r_carpometacarpal_4=Script3213_pick_r_carpometacarpal_4' + LineEnding +
-  'pick_r_metacarpophalangeal_4=Script3213_pick_r_metacarpophalangeal_4' + LineEnding +
-  'pick_r_carpal_proximal_interphalangeal_4=Script3213_pick_r_carpal_proximal_interphalangeal_4' + LineEnding +
-  'pick_r_carpal_distal_interphalangeal_4=Script3213_pick_r_carpal_distal_interphalangeal_4' + LineEnding +
-  'pick_r_carpometacarpal_5=Script3213_pick_r_carpometacarpal_5' + LineEnding +
-  'pick_r_metacarpophalangeal_5=Script3213_pick_r_metacarpophalangeal_5' + LineEnding +
-  'pick_r_carpal_proximal_interphalangeal_5=Script3213_pick_r_carpal_proximal_interphalangeal_5' + LineEnding +
-  'pick_r_carpal_distal_interphalangeal_5=Script3213_pick_r_carpal_distal_interphalangeal_5']);
+Group11.AddRoute(TouchSensor420.EventTouchTime, FieldVal3885);
+{ ROUTE ts_l_tarsometatarsal_5.touchTime TO controller.pick_l_tarsometatarsal_5 }
+Group11.AddRoute(TouchSensor434.EventTouchTime, FieldVal3886);
+{ ROUTE ts_l_metatarsophalangeal_5.touchTime TO controller.pick_l_metatarsophalangeal_5 }
+Group11.AddRoute(TouchSensor449.EventTouchTime, FieldVal3887);
+{ ROUTE ts_l_tarsal_proximal_interphalangeal_5.touchTime TO controller.pick_l_tarsal_proximal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor464.EventTouchTime, FieldVal3888);
+{ ROUTE ts_l_tarsal_distal_interphalangeal_5.touchTime TO controller.pick_l_tarsal_distal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor480.EventTouchTime, FieldVal3889);
+{ ROUTE ts_r_hip.touchTime TO controller.pick_r_hip }
+Group11.AddRoute(TouchSensor494.EventTouchTime, FieldVal3890);
+{ ROUTE ts_r_knee.touchTime TO controller.pick_r_knee }
+Group11.AddRoute(TouchSensor509.EventTouchTime, FieldVal3891);
+{ ROUTE ts_r_talocrural.touchTime TO controller.pick_r_talocrural }
+Group11.AddRoute(TouchSensor524.EventTouchTime, FieldVal3892);
+{ ROUTE ts_r_talocalcaneonavicular.touchTime TO controller.pick_r_talocalcaneonavicular }
+Group11.AddRoute(TouchSensor543.EventTouchTime, FieldVal3893);
+{ ROUTE ts_r_cuneonavicular_1.touchTime TO controller.pick_r_cuneonavicular_1 }
+Group11.AddRoute(TouchSensor566.EventTouchTime, FieldVal3894);
+{ ROUTE ts_r_tarsometatarsal_1.touchTime TO controller.pick_r_tarsometatarsal_1 }
+Group11.AddRoute(TouchSensor581.EventTouchTime, FieldVal3895);
+{ ROUTE ts_r_metatarsophalangeal_1.touchTime TO controller.pick_r_metatarsophalangeal_1 }
+Group11.AddRoute(TouchSensor596.EventTouchTime, FieldVal3896);
+{ ROUTE ts_r_tarsal_interphalangeal_1.touchTime TO controller.pick_r_tarsal_interphalangeal_1 }
+Group11.AddRoute(TouchSensor612.EventTouchTime, FieldVal3897);
+{ ROUTE ts_r_cuneonavicular_2.touchTime TO controller.pick_r_cuneonavicular_2 }
+Group11.AddRoute(TouchSensor626.EventTouchTime, FieldVal3898);
+{ ROUTE ts_r_tarsometatarsal_2.touchTime TO controller.pick_r_tarsometatarsal_2 }
+Group11.AddRoute(TouchSensor641.EventTouchTime, FieldVal3899);
+{ ROUTE ts_r_metatarsophalangeal_2.touchTime TO controller.pick_r_metatarsophalangeal_2 }
+Group11.AddRoute(TouchSensor656.EventTouchTime, FieldVal3900);
+{ ROUTE ts_r_tarsal_proximal_interphalangeal_2.touchTime TO controller.pick_r_tarsal_proximal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor671.EventTouchTime, FieldVal3901);
+{ ROUTE ts_r_tarsal_distal_interphalangeal_2.touchTime TO controller.pick_r_tarsal_distal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor687.EventTouchTime, FieldVal3902);
+{ ROUTE ts_r_cuneonavicular_3.touchTime TO controller.pick_r_cuneonavicular_3 }
+Group11.AddRoute(TouchSensor701.EventTouchTime, FieldVal3903);
+{ ROUTE ts_r_tarsometatarsal_3.touchTime TO controller.pick_r_tarsometatarsal_3 }
+Group11.AddRoute(TouchSensor716.EventTouchTime, FieldVal3904);
+{ ROUTE ts_r_metatarsophalangeal_3.touchTime TO controller.pick_r_metatarsophalangeal_3 }
 end;
 
 procedure InitHAnimGimbalJointController22Part301;
 begin
-Layer2604.FdChildren.Add(Script3213);
-LayerSet13.FdLayers.Add(Layer2604);
-Group11.FdChildren.Add(LayerSet13);
-{ ROUTE csGX.rotation_changed TO controller.rotX }
-Group11.AddRoute(CylinderSensor2608.AnyEvent('rotation_changed', True), FieldVal3995);
-{ ROUTE csGY.rotation_changed TO controller.rotY }
-Group11.AddRoute(CylinderSensor2616.AnyEvent('rotation_changed', True), FieldVal3996);
-{ ROUTE csGZ.rotation_changed TO controller.rotZ }
-Group11.AddRoute(CylinderSensor2624.AnyEvent('rotation_changed', True), FieldVal3997);
-{ ROUTE tsNext.touchTime TO controller.next }
-Group11.AddRoute(TouchSensor2670.EventTouchTime, FieldVal3998);
-{ ROUTE tsPrev.touchTime TO controller.prev }
-Group11.AddRoute(TouchSensor2657.EventTouchTime, FieldVal3999);
-{ ROUTE tsUp.touchTime TO controller.up }
-Group11.AddRoute(TouchSensor2683.EventTouchTime, FieldVal4000);
-{ ROUTE tsDown.touchTime TO controller.down }
-Group11.AddRoute(TouchSensor2696.EventTouchTime, FieldVal4001);
-{ ROUTE tsSibPrev.touchTime TO controller.sibPrev }
-Group11.AddRoute(TouchSensor2709.EventTouchTime, FieldVal4002);
-{ ROUTE tsSibNext.touchTime TO controller.sibNext }
-Group11.AddRoute(TouchSensor2722.EventTouchTime, FieldVal4003);
-{ ROUTE tsReset.touchTime TO controller.reset }
-Group11.AddRoute(TouchSensor2735.EventTouchTime, FieldVal4004);
-{ ROUTE tsDeselect.touchTime TO controller.deselect }
-Group11.AddRoute(TouchSensor2748.EventTouchTime, FieldVal4005);
-{ ROUTE tsExport.touchTime TO controller.exportHumanoid }
-Group11.AddRoute(TouchSensor2762.EventTouchTime, FieldVal3993);
-{ ROUTE tsImport.touchTime TO controller.importHumanoid }
-Group11.AddRoute(TouchSensor2775.EventTouchTime, FieldVal3994);
-{ ROUTE ts_humanoid_root.touchTime TO controller.pick_humanoid_root }
-Group11.AddRoute(TouchSensor20.EventTouchTime, FieldVal4006);
-{ ROUTE ts_sacroiliac.touchTime TO controller.pick_sacroiliac }
-Group11.AddRoute(TouchSensor39.EventTouchTime, FieldVal4007);
-{ ROUTE ts_l_hip.touchTime TO controller.pick_l_hip }
-Group11.AddRoute(TouchSensor58.EventTouchTime, FieldVal4008);
-{ ROUTE ts_l_knee.touchTime TO controller.pick_l_knee }
-Group11.AddRoute(TouchSensor73.EventTouchTime, FieldVal4009);
-{ ROUTE ts_l_talocrural.touchTime TO controller.pick_l_talocrural }
-Group11.AddRoute(TouchSensor88.EventTouchTime, FieldVal4010);
-{ ROUTE ts_l_talocalcaneonavicular.touchTime TO controller.pick_l_talocalcaneonavicular }
+Group11.AddRoute(TouchSensor731.EventTouchTime, FieldVal3905);
+{ ROUTE ts_r_tarsal_proximal_interphalangeal_3.touchTime TO controller.pick_r_tarsal_proximal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor746.EventTouchTime, FieldVal3906);
+{ ROUTE ts_r_tarsal_distal_interphalangeal_3.touchTime TO controller.pick_r_tarsal_distal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor762.EventTouchTime, FieldVal3907);
+{ ROUTE ts_r_calcaneocuboid.touchTime TO controller.pick_r_calcaneocuboid }
+Group11.AddRoute(TouchSensor776.EventTouchTime, FieldVal3908);
+{ ROUTE ts_r_transversetarsal.touchTime TO controller.pick_r_transversetarsal }
+Group11.AddRoute(TouchSensor791.EventTouchTime, FieldVal3909);
+{ ROUTE ts_r_tarsometatarsal_4.touchTime TO controller.pick_r_tarsometatarsal_4 }
+Group11.AddRoute(TouchSensor810.EventTouchTime, FieldVal3910);
+{ ROUTE ts_r_metatarsophalangeal_4.touchTime TO controller.pick_r_metatarsophalangeal_4 }
+Group11.AddRoute(TouchSensor825.EventTouchTime, FieldVal3911);
+{ ROUTE ts_r_tarsal_proximal_interphalangeal_4.touchTime TO controller.pick_r_tarsal_proximal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor840.EventTouchTime, FieldVal3912);
+{ ROUTE ts_r_tarsal_distal_interphalangeal_4.touchTime TO controller.pick_r_tarsal_distal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor856.EventTouchTime, FieldVal3913);
+{ ROUTE ts_r_tarsometatarsal_5.touchTime TO controller.pick_r_tarsometatarsal_5 }
+Group11.AddRoute(TouchSensor870.EventTouchTime, FieldVal3914);
+{ ROUTE ts_r_metatarsophalangeal_5.touchTime TO controller.pick_r_metatarsophalangeal_5 }
+Group11.AddRoute(TouchSensor885.EventTouchTime, FieldVal3915);
+{ ROUTE ts_r_tarsal_proximal_interphalangeal_5.touchTime TO controller.pick_r_tarsal_proximal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor900.EventTouchTime, FieldVal3916);
+{ ROUTE ts_r_tarsal_distal_interphalangeal_5.touchTime TO controller.pick_r_tarsal_distal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor916.EventTouchTime, FieldVal3917);
+{ ROUTE ts_vl5.touchTime TO controller.pick_vl5 }
+Group11.AddRoute(TouchSensor930.EventTouchTime, FieldVal3918);
+{ ROUTE ts_vl4.touchTime TO controller.pick_vl4 }
+Group11.AddRoute(TouchSensor945.EventTouchTime, FieldVal3919);
+{ ROUTE ts_vl3.touchTime TO controller.pick_vl3 }
+Group11.AddRoute(TouchSensor960.EventTouchTime, FieldVal3920);
+{ ROUTE ts_vl2.touchTime TO controller.pick_vl2 }
+Group11.AddRoute(TouchSensor975.EventTouchTime, FieldVal3921);
+{ ROUTE ts_vl1.touchTime TO controller.pick_vl1 }
+Group11.AddRoute(TouchSensor990.EventTouchTime, FieldVal3922);
+{ ROUTE ts_vt12.touchTime TO controller.pick_vt12 }
+Group11.AddRoute(TouchSensor1005.EventTouchTime, FieldVal3923);
+{ ROUTE ts_vt11.touchTime TO controller.pick_vt11 }
+Group11.AddRoute(TouchSensor1020.EventTouchTime, FieldVal3924);
+{ ROUTE ts_vt10.touchTime TO controller.pick_vt10 }
 end;
 
 procedure InitHAnimGimbalJointController22Part302;
 begin
-Group11.AddRoute(TouchSensor107.EventTouchTime, FieldVal4011);
-{ ROUTE ts_l_cuneonavicular_1.touchTime TO controller.pick_l_cuneonavicular_1 }
-Group11.AddRoute(TouchSensor130.EventTouchTime, FieldVal4012);
-{ ROUTE ts_l_tarsometatarsal_1.touchTime TO controller.pick_l_tarsometatarsal_1 }
-Group11.AddRoute(TouchSensor145.EventTouchTime, FieldVal4013);
-{ ROUTE ts_l_metatarsophalangeal_1.touchTime TO controller.pick_l_metatarsophalangeal_1 }
-Group11.AddRoute(TouchSensor160.EventTouchTime, FieldVal4014);
-{ ROUTE ts_l_tarsal_interphalangeal_1.touchTime TO controller.pick_l_tarsal_interphalangeal_1 }
-Group11.AddRoute(TouchSensor176.EventTouchTime, FieldVal4015);
-{ ROUTE ts_l_cuneonavicular_2.touchTime TO controller.pick_l_cuneonavicular_2 }
-Group11.AddRoute(TouchSensor190.EventTouchTime, FieldVal4016);
-{ ROUTE ts_l_tarsometatarsal_2.touchTime TO controller.pick_l_tarsometatarsal_2 }
-Group11.AddRoute(TouchSensor205.EventTouchTime, FieldVal4017);
-{ ROUTE ts_l_metatarsophalangeal_2.touchTime TO controller.pick_l_metatarsophalangeal_2 }
-Group11.AddRoute(TouchSensor220.EventTouchTime, FieldVal4018);
-{ ROUTE ts_l_tarsal_proximal_interphalangeal_2.touchTime TO controller.pick_l_tarsal_proximal_interphalangeal_2 }
-Group11.AddRoute(TouchSensor235.EventTouchTime, FieldVal4019);
-{ ROUTE ts_l_tarsal_distal_interphalangeal_2.touchTime TO controller.pick_l_tarsal_distal_interphalangeal_2 }
-Group11.AddRoute(TouchSensor251.EventTouchTime, FieldVal4020);
-{ ROUTE ts_l_cuneonavicular_3.touchTime TO controller.pick_l_cuneonavicular_3 }
-Group11.AddRoute(TouchSensor265.EventTouchTime, FieldVal4021);
-{ ROUTE ts_l_tarsometatarsal_3.touchTime TO controller.pick_l_tarsometatarsal_3 }
-Group11.AddRoute(TouchSensor280.EventTouchTime, FieldVal4022);
-{ ROUTE ts_l_metatarsophalangeal_3.touchTime TO controller.pick_l_metatarsophalangeal_3 }
-Group11.AddRoute(TouchSensor295.EventTouchTime, FieldVal4023);
-{ ROUTE ts_l_tarsal_proximal_interphalangeal_3.touchTime TO controller.pick_l_tarsal_proximal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor310.EventTouchTime, FieldVal4024);
-{ ROUTE ts_l_tarsal_distal_interphalangeal_3.touchTime TO controller.pick_l_tarsal_distal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor326.EventTouchTime, FieldVal4025);
-{ ROUTE ts_l_calcaneocuboid.touchTime TO controller.pick_l_calcaneocuboid }
-Group11.AddRoute(TouchSensor340.EventTouchTime, FieldVal4026);
-{ ROUTE ts_l_transversetarsal.touchTime TO controller.pick_l_transversetarsal }
-Group11.AddRoute(TouchSensor355.EventTouchTime, FieldVal4027);
-{ ROUTE ts_l_tarsometatarsal_4.touchTime TO controller.pick_l_tarsometatarsal_4 }
-Group11.AddRoute(TouchSensor374.EventTouchTime, FieldVal4028);
-{ ROUTE ts_l_metatarsophalangeal_4.touchTime TO controller.pick_l_metatarsophalangeal_4 }
-Group11.AddRoute(TouchSensor389.EventTouchTime, FieldVal4029);
-{ ROUTE ts_l_tarsal_proximal_interphalangeal_4.touchTime TO controller.pick_l_tarsal_proximal_interphalangeal_4 }
-Group11.AddRoute(TouchSensor404.EventTouchTime, FieldVal4030);
-{ ROUTE ts_l_tarsal_distal_interphalangeal_4.touchTime TO controller.pick_l_tarsal_distal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor1035.EventTouchTime, FieldVal3925);
+{ ROUTE ts_vt9.touchTime TO controller.pick_vt9 }
+Group11.AddRoute(TouchSensor1050.EventTouchTime, FieldVal3926);
+{ ROUTE ts_vt8.touchTime TO controller.pick_vt8 }
+Group11.AddRoute(TouchSensor1065.EventTouchTime, FieldVal3927);
+{ ROUTE ts_vt7.touchTime TO controller.pick_vt7 }
+Group11.AddRoute(TouchSensor1080.EventTouchTime, FieldVal3928);
+{ ROUTE ts_vt6.touchTime TO controller.pick_vt6 }
+Group11.AddRoute(TouchSensor1095.EventTouchTime, FieldVal3929);
+{ ROUTE ts_vt5.touchTime TO controller.pick_vt5 }
+Group11.AddRoute(TouchSensor1110.EventTouchTime, FieldVal3930);
+{ ROUTE ts_vt4.touchTime TO controller.pick_vt4 }
+Group11.AddRoute(TouchSensor1125.EventTouchTime, FieldVal3931);
+{ ROUTE ts_vt3.touchTime TO controller.pick_vt3 }
+Group11.AddRoute(TouchSensor1140.EventTouchTime, FieldVal3932);
+{ ROUTE ts_vt2.touchTime TO controller.pick_vt2 }
+Group11.AddRoute(TouchSensor1155.EventTouchTime, FieldVal3933);
+{ ROUTE ts_vt1.touchTime TO controller.pick_vt1 }
+Group11.AddRoute(TouchSensor1170.EventTouchTime, FieldVal3934);
+{ ROUTE ts_vc7.touchTime TO controller.pick_vc7 }
+Group11.AddRoute(TouchSensor1193.EventTouchTime, FieldVal3935);
+{ ROUTE ts_vc6.touchTime TO controller.pick_vc6 }
+Group11.AddRoute(TouchSensor1208.EventTouchTime, FieldVal3936);
+{ ROUTE ts_vc5.touchTime TO controller.pick_vc5 }
+Group11.AddRoute(TouchSensor1223.EventTouchTime, FieldVal3937);
+{ ROUTE ts_vc4.touchTime TO controller.pick_vc4 }
+Group11.AddRoute(TouchSensor1238.EventTouchTime, FieldVal3938);
+{ ROUTE ts_vc3.touchTime TO controller.pick_vc3 }
+Group11.AddRoute(TouchSensor1253.EventTouchTime, FieldVal3939);
+{ ROUTE ts_vc2.touchTime TO controller.pick_vc2 }
+Group11.AddRoute(TouchSensor1268.EventTouchTime, FieldVal3940);
+{ ROUTE ts_vc1.touchTime TO controller.pick_vc1 }
+Group11.AddRoute(TouchSensor1283.EventTouchTime, FieldVal3941);
+{ ROUTE ts_skullbase.touchTime TO controller.pick_skullbase }
+Group11.AddRoute(TouchSensor1298.EventTouchTime, FieldVal3942);
+{ ROUTE ts_l_eyelid_joint.touchTime TO controller.pick_l_eyelid_joint }
+Group11.AddRoute(TouchSensor1338.EventTouchTime, FieldVal3943);
+{ ROUTE ts_r_eyelid_joint.touchTime TO controller.pick_r_eyelid_joint }
+Group11.AddRoute(TouchSensor1353.EventTouchTime, FieldVal3944);
+{ ROUTE ts_l_eyeball_joint.touchTime TO controller.pick_l_eyeball_joint }
 end;
 
 procedure InitHAnimGimbalJointController22Part303;
 begin
-Group11.AddRoute(TouchSensor420.EventTouchTime, FieldVal4031);
-{ ROUTE ts_l_tarsometatarsal_5.touchTime TO controller.pick_l_tarsometatarsal_5 }
-Group11.AddRoute(TouchSensor434.EventTouchTime, FieldVal4032);
-{ ROUTE ts_l_metatarsophalangeal_5.touchTime TO controller.pick_l_metatarsophalangeal_5 }
-Group11.AddRoute(TouchSensor449.EventTouchTime, FieldVal4033);
-{ ROUTE ts_l_tarsal_proximal_interphalangeal_5.touchTime TO controller.pick_l_tarsal_proximal_interphalangeal_5 }
-Group11.AddRoute(TouchSensor464.EventTouchTime, FieldVal4034);
-{ ROUTE ts_l_tarsal_distal_interphalangeal_5.touchTime TO controller.pick_l_tarsal_distal_interphalangeal_5 }
-Group11.AddRoute(TouchSensor480.EventTouchTime, FieldVal4035);
-{ ROUTE ts_r_hip.touchTime TO controller.pick_r_hip }
-Group11.AddRoute(TouchSensor494.EventTouchTime, FieldVal4036);
-{ ROUTE ts_r_knee.touchTime TO controller.pick_r_knee }
-Group11.AddRoute(TouchSensor509.EventTouchTime, FieldVal4037);
-{ ROUTE ts_r_talocrural.touchTime TO controller.pick_r_talocrural }
-Group11.AddRoute(TouchSensor524.EventTouchTime, FieldVal4038);
-{ ROUTE ts_r_talocalcaneonavicular.touchTime TO controller.pick_r_talocalcaneonavicular }
-Group11.AddRoute(TouchSensor543.EventTouchTime, FieldVal4039);
-{ ROUTE ts_r_cuneonavicular_1.touchTime TO controller.pick_r_cuneonavicular_1 }
-Group11.AddRoute(TouchSensor566.EventTouchTime, FieldVal4040);
-{ ROUTE ts_r_tarsometatarsal_1.touchTime TO controller.pick_r_tarsometatarsal_1 }
-Group11.AddRoute(TouchSensor581.EventTouchTime, FieldVal4041);
-{ ROUTE ts_r_metatarsophalangeal_1.touchTime TO controller.pick_r_metatarsophalangeal_1 }
-Group11.AddRoute(TouchSensor596.EventTouchTime, FieldVal4042);
-{ ROUTE ts_r_tarsal_interphalangeal_1.touchTime TO controller.pick_r_tarsal_interphalangeal_1 }
-Group11.AddRoute(TouchSensor612.EventTouchTime, FieldVal4043);
-{ ROUTE ts_r_cuneonavicular_2.touchTime TO controller.pick_r_cuneonavicular_2 }
-Group11.AddRoute(TouchSensor626.EventTouchTime, FieldVal4044);
-{ ROUTE ts_r_tarsometatarsal_2.touchTime TO controller.pick_r_tarsometatarsal_2 }
-Group11.AddRoute(TouchSensor641.EventTouchTime, FieldVal4045);
-{ ROUTE ts_r_metatarsophalangeal_2.touchTime TO controller.pick_r_metatarsophalangeal_2 }
-Group11.AddRoute(TouchSensor656.EventTouchTime, FieldVal4046);
-{ ROUTE ts_r_tarsal_proximal_interphalangeal_2.touchTime TO controller.pick_r_tarsal_proximal_interphalangeal_2 }
-Group11.AddRoute(TouchSensor671.EventTouchTime, FieldVal4047);
-{ ROUTE ts_r_tarsal_distal_interphalangeal_2.touchTime TO controller.pick_r_tarsal_distal_interphalangeal_2 }
-Group11.AddRoute(TouchSensor687.EventTouchTime, FieldVal4048);
-{ ROUTE ts_r_cuneonavicular_3.touchTime TO controller.pick_r_cuneonavicular_3 }
-Group11.AddRoute(TouchSensor701.EventTouchTime, FieldVal4049);
-{ ROUTE ts_r_tarsometatarsal_3.touchTime TO controller.pick_r_tarsometatarsal_3 }
-Group11.AddRoute(TouchSensor716.EventTouchTime, FieldVal4050);
-{ ROUTE ts_r_metatarsophalangeal_3.touchTime TO controller.pick_r_metatarsophalangeal_3 }
+Group11.AddRoute(TouchSensor1368.EventTouchTime, FieldVal3945);
+{ ROUTE ts_r_eyeball_joint.touchTime TO controller.pick_r_eyeball_joint }
+Group11.AddRoute(TouchSensor1383.EventTouchTime, FieldVal3946);
+{ ROUTE ts_l_eyebrow_joint.touchTime TO controller.pick_l_eyebrow_joint }
+Group11.AddRoute(TouchSensor1398.EventTouchTime, FieldVal3947);
+{ ROUTE ts_r_eyebrow_joint.touchTime TO controller.pick_r_eyebrow_joint }
+Group11.AddRoute(TouchSensor1413.EventTouchTime, FieldVal3948);
+{ ROUTE ts_temporomandibular.touchTime TO controller.pick_temporomandibular }
+Group11.AddRoute(TouchSensor1428.EventTouchTime, FieldVal3949);
+{ ROUTE ts_l_sternoclavicular.touchTime TO controller.pick_l_sternoclavicular }
+Group11.AddRoute(TouchSensor1442.EventTouchTime, FieldVal3950);
+{ ROUTE ts_l_acromioclavicular.touchTime TO controller.pick_l_acromioclavicular }
+Group11.AddRoute(TouchSensor1457.EventTouchTime, FieldVal3951);
+{ ROUTE ts_l_shoulder.touchTime TO controller.pick_l_shoulder }
+Group11.AddRoute(TouchSensor1472.EventTouchTime, FieldVal3952);
+{ ROUTE ts_l_elbow.touchTime TO controller.pick_l_elbow }
+Group11.AddRoute(TouchSensor1487.EventTouchTime, FieldVal3953);
+{ ROUTE ts_l_radiocarpal.touchTime TO controller.pick_l_radiocarpal }
+Group11.AddRoute(TouchSensor1502.EventTouchTime, FieldVal3954);
+{ ROUTE ts_l_midcarpal_1.touchTime TO controller.pick_l_midcarpal_1 }
+Group11.AddRoute(TouchSensor1529.EventTouchTime, FieldVal3955);
+{ ROUTE ts_l_carpometacarpal_1.touchTime TO controller.pick_l_carpometacarpal_1 }
+Group11.AddRoute(TouchSensor1544.EventTouchTime, FieldVal3956);
+{ ROUTE ts_l_metacarpophalangeal_1.touchTime TO controller.pick_l_metacarpophalangeal_1 }
+Group11.AddRoute(TouchSensor1559.EventTouchTime, FieldVal3957);
+{ ROUTE ts_l_carpal_interphalangeal_1.touchTime TO controller.pick_l_carpal_interphalangeal_1 }
+Group11.AddRoute(TouchSensor1575.EventTouchTime, FieldVal3958);
+{ ROUTE ts_l_midcarpal_2.touchTime TO controller.pick_l_midcarpal_2 }
+Group11.AddRoute(TouchSensor1589.EventTouchTime, FieldVal3959);
+{ ROUTE ts_l_carpometacarpal_2.touchTime TO controller.pick_l_carpometacarpal_2 }
+Group11.AddRoute(TouchSensor1604.EventTouchTime, FieldVal3960);
+{ ROUTE ts_l_metacarpophalangeal_2.touchTime TO controller.pick_l_metacarpophalangeal_2 }
+Group11.AddRoute(TouchSensor1619.EventTouchTime, FieldVal3961);
+{ ROUTE ts_l_carpal_proximal_interphalangeal_2.touchTime TO controller.pick_l_carpal_proximal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor1634.EventTouchTime, FieldVal3962);
+{ ROUTE ts_l_carpal_distal_interphalangeal_2.touchTime TO controller.pick_l_carpal_distal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor1650.EventTouchTime, FieldVal3963);
+{ ROUTE ts_l_midcarpal_3.touchTime TO controller.pick_l_midcarpal_3 }
+Group11.AddRoute(TouchSensor1664.EventTouchTime, FieldVal3964);
+{ ROUTE ts_l_carpometacarpal_3.touchTime TO controller.pick_l_carpometacarpal_3 }
 end;
 
 procedure InitHAnimGimbalJointController22Part304;
 begin
-Group11.AddRoute(TouchSensor731.EventTouchTime, FieldVal4051);
-{ ROUTE ts_r_tarsal_proximal_interphalangeal_3.touchTime TO controller.pick_r_tarsal_proximal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor746.EventTouchTime, FieldVal4052);
-{ ROUTE ts_r_tarsal_distal_interphalangeal_3.touchTime TO controller.pick_r_tarsal_distal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor762.EventTouchTime, FieldVal4053);
-{ ROUTE ts_r_calcaneocuboid.touchTime TO controller.pick_r_calcaneocuboid }
-Group11.AddRoute(TouchSensor776.EventTouchTime, FieldVal4054);
-{ ROUTE ts_r_transversetarsal.touchTime TO controller.pick_r_transversetarsal }
-Group11.AddRoute(TouchSensor791.EventTouchTime, FieldVal4055);
-{ ROUTE ts_r_tarsometatarsal_4.touchTime TO controller.pick_r_tarsometatarsal_4 }
-Group11.AddRoute(TouchSensor810.EventTouchTime, FieldVal4056);
-{ ROUTE ts_r_metatarsophalangeal_4.touchTime TO controller.pick_r_metatarsophalangeal_4 }
-Group11.AddRoute(TouchSensor825.EventTouchTime, FieldVal4057);
-{ ROUTE ts_r_tarsal_proximal_interphalangeal_4.touchTime TO controller.pick_r_tarsal_proximal_interphalangeal_4 }
-Group11.AddRoute(TouchSensor840.EventTouchTime, FieldVal4058);
-{ ROUTE ts_r_tarsal_distal_interphalangeal_4.touchTime TO controller.pick_r_tarsal_distal_interphalangeal_4 }
-Group11.AddRoute(TouchSensor856.EventTouchTime, FieldVal4059);
-{ ROUTE ts_r_tarsometatarsal_5.touchTime TO controller.pick_r_tarsometatarsal_5 }
-Group11.AddRoute(TouchSensor870.EventTouchTime, FieldVal4060);
-{ ROUTE ts_r_metatarsophalangeal_5.touchTime TO controller.pick_r_metatarsophalangeal_5 }
-Group11.AddRoute(TouchSensor885.EventTouchTime, FieldVal4061);
-{ ROUTE ts_r_tarsal_proximal_interphalangeal_5.touchTime TO controller.pick_r_tarsal_proximal_interphalangeal_5 }
-Group11.AddRoute(TouchSensor900.EventTouchTime, FieldVal4062);
-{ ROUTE ts_r_tarsal_distal_interphalangeal_5.touchTime TO controller.pick_r_tarsal_distal_interphalangeal_5 }
-Group11.AddRoute(TouchSensor916.EventTouchTime, FieldVal4063);
-{ ROUTE ts_vl5.touchTime TO controller.pick_vl5 }
-Group11.AddRoute(TouchSensor930.EventTouchTime, FieldVal4064);
-{ ROUTE ts_vl4.touchTime TO controller.pick_vl4 }
-Group11.AddRoute(TouchSensor945.EventTouchTime, FieldVal4065);
-{ ROUTE ts_vl3.touchTime TO controller.pick_vl3 }
-Group11.AddRoute(TouchSensor960.EventTouchTime, FieldVal4066);
-{ ROUTE ts_vl2.touchTime TO controller.pick_vl2 }
-Group11.AddRoute(TouchSensor975.EventTouchTime, FieldVal4067);
-{ ROUTE ts_vl1.touchTime TO controller.pick_vl1 }
-Group11.AddRoute(TouchSensor990.EventTouchTime, FieldVal4068);
-{ ROUTE ts_vt12.touchTime TO controller.pick_vt12 }
-Group11.AddRoute(TouchSensor1005.EventTouchTime, FieldVal4069);
-{ ROUTE ts_vt11.touchTime TO controller.pick_vt11 }
-Group11.AddRoute(TouchSensor1020.EventTouchTime, FieldVal4070);
-{ ROUTE ts_vt10.touchTime TO controller.pick_vt10 }
+Group11.AddRoute(TouchSensor1679.EventTouchTime, FieldVal3965);
+{ ROUTE ts_l_metacarpophalangeal_3.touchTime TO controller.pick_l_metacarpophalangeal_3 }
+Group11.AddRoute(TouchSensor1694.EventTouchTime, FieldVal3966);
+{ ROUTE ts_l_carpal_proximal_interphalangeal_3.touchTime TO controller.pick_l_carpal_proximal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor1709.EventTouchTime, FieldVal3967);
+{ ROUTE ts_l_carpal_distal_interphalangeal_3.touchTime TO controller.pick_l_carpal_distal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor1725.EventTouchTime, FieldVal3968);
+{ ROUTE ts_l_midcarpal_4_5.touchTime TO controller.pick_l_midcarpal_4_5 }
+Group11.AddRoute(TouchSensor1739.EventTouchTime, FieldVal3969);
+{ ROUTE ts_l_carpometacarpal_4.touchTime TO controller.pick_l_carpometacarpal_4 }
+Group11.AddRoute(TouchSensor1758.EventTouchTime, FieldVal3970);
+{ ROUTE ts_l_metacarpophalangeal_4.touchTime TO controller.pick_l_metacarpophalangeal_4 }
+Group11.AddRoute(TouchSensor1773.EventTouchTime, FieldVal3971);
+{ ROUTE ts_l_carpal_proximal_interphalangeal_4.touchTime TO controller.pick_l_carpal_proximal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor1788.EventTouchTime, FieldVal3972);
+{ ROUTE ts_l_carpal_distal_interphalangeal_4.touchTime TO controller.pick_l_carpal_distal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor1804.EventTouchTime, FieldVal3973);
+{ ROUTE ts_l_carpometacarpal_5.touchTime TO controller.pick_l_carpometacarpal_5 }
+Group11.AddRoute(TouchSensor1818.EventTouchTime, FieldVal3974);
+{ ROUTE ts_l_metacarpophalangeal_5.touchTime TO controller.pick_l_metacarpophalangeal_5 }
+Group11.AddRoute(TouchSensor1833.EventTouchTime, FieldVal3975);
+{ ROUTE ts_l_carpal_proximal_interphalangeal_5.touchTime TO controller.pick_l_carpal_proximal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor1848.EventTouchTime, FieldVal3976);
+{ ROUTE ts_l_carpal_distal_interphalangeal_5.touchTime TO controller.pick_l_carpal_distal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor1864.EventTouchTime, FieldVal3977);
+{ ROUTE ts_r_sternoclavicular.touchTime TO controller.pick_r_sternoclavicular }
+Group11.AddRoute(TouchSensor1878.EventTouchTime, FieldVal3978);
+{ ROUTE ts_r_acromioclavicular.touchTime TO controller.pick_r_acromioclavicular }
+Group11.AddRoute(TouchSensor1893.EventTouchTime, FieldVal3979);
+{ ROUTE ts_r_shoulder.touchTime TO controller.pick_r_shoulder }
+Group11.AddRoute(TouchSensor1908.EventTouchTime, FieldVal3980);
+{ ROUTE ts_r_elbow.touchTime TO controller.pick_r_elbow }
+Group11.AddRoute(TouchSensor1923.EventTouchTime, FieldVal3981);
+{ ROUTE ts_r_radiocarpal.touchTime TO controller.pick_r_radiocarpal }
+Group11.AddRoute(TouchSensor1938.EventTouchTime, FieldVal3982);
+{ ROUTE ts_r_midcarpal_1.touchTime TO controller.pick_r_midcarpal_1 }
+Group11.AddRoute(TouchSensor1965.EventTouchTime, FieldVal3983);
+{ ROUTE ts_r_carpometacarpal_1.touchTime TO controller.pick_r_carpometacarpal_1 }
+Group11.AddRoute(TouchSensor1980.EventTouchTime, FieldVal3984);
+{ ROUTE ts_r_metacarpophalangeal_1.touchTime TO controller.pick_r_metacarpophalangeal_1 }
 end;
 
 procedure InitHAnimGimbalJointController22Part305;
 begin
-Group11.AddRoute(TouchSensor1035.EventTouchTime, FieldVal4071);
-{ ROUTE ts_vt9.touchTime TO controller.pick_vt9 }
-Group11.AddRoute(TouchSensor1050.EventTouchTime, FieldVal4072);
-{ ROUTE ts_vt8.touchTime TO controller.pick_vt8 }
-Group11.AddRoute(TouchSensor1065.EventTouchTime, FieldVal4073);
-{ ROUTE ts_vt7.touchTime TO controller.pick_vt7 }
-Group11.AddRoute(TouchSensor1080.EventTouchTime, FieldVal4074);
-{ ROUTE ts_vt6.touchTime TO controller.pick_vt6 }
-Group11.AddRoute(TouchSensor1095.EventTouchTime, FieldVal4075);
-{ ROUTE ts_vt5.touchTime TO controller.pick_vt5 }
-Group11.AddRoute(TouchSensor1110.EventTouchTime, FieldVal4076);
-{ ROUTE ts_vt4.touchTime TO controller.pick_vt4 }
-Group11.AddRoute(TouchSensor1125.EventTouchTime, FieldVal4077);
-{ ROUTE ts_vt3.touchTime TO controller.pick_vt3 }
-Group11.AddRoute(TouchSensor1140.EventTouchTime, FieldVal4078);
-{ ROUTE ts_vt2.touchTime TO controller.pick_vt2 }
-Group11.AddRoute(TouchSensor1155.EventTouchTime, FieldVal4079);
-{ ROUTE ts_vt1.touchTime TO controller.pick_vt1 }
-Group11.AddRoute(TouchSensor1170.EventTouchTime, FieldVal4080);
-{ ROUTE ts_vc7.touchTime TO controller.pick_vc7 }
-Group11.AddRoute(TouchSensor1193.EventTouchTime, FieldVal4081);
-{ ROUTE ts_vc6.touchTime TO controller.pick_vc6 }
-Group11.AddRoute(TouchSensor1208.EventTouchTime, FieldVal4082);
-{ ROUTE ts_vc5.touchTime TO controller.pick_vc5 }
-Group11.AddRoute(TouchSensor1223.EventTouchTime, FieldVal4083);
-{ ROUTE ts_vc4.touchTime TO controller.pick_vc4 }
-Group11.AddRoute(TouchSensor1238.EventTouchTime, FieldVal4084);
-{ ROUTE ts_vc3.touchTime TO controller.pick_vc3 }
-Group11.AddRoute(TouchSensor1253.EventTouchTime, FieldVal4085);
-{ ROUTE ts_vc2.touchTime TO controller.pick_vc2 }
-Group11.AddRoute(TouchSensor1268.EventTouchTime, FieldVal4086);
-{ ROUTE ts_vc1.touchTime TO controller.pick_vc1 }
-Group11.AddRoute(TouchSensor1283.EventTouchTime, FieldVal4087);
-{ ROUTE ts_skullbase.touchTime TO controller.pick_skullbase }
-Group11.AddRoute(TouchSensor1298.EventTouchTime, FieldVal4088);
-{ ROUTE ts_l_eyelid_joint.touchTime TO controller.pick_l_eyelid_joint }
-Group11.AddRoute(TouchSensor1338.EventTouchTime, FieldVal4089);
-{ ROUTE ts_r_eyelid_joint.touchTime TO controller.pick_r_eyelid_joint }
-Group11.AddRoute(TouchSensor1353.EventTouchTime, FieldVal4090);
-{ ROUTE ts_l_eyeball_joint.touchTime TO controller.pick_l_eyeball_joint }
+Group11.AddRoute(TouchSensor1995.EventTouchTime, FieldVal3985);
+{ ROUTE ts_r_carpal_interphalangeal_1.touchTime TO controller.pick_r_carpal_interphalangeal_1 }
+Group11.AddRoute(TouchSensor2011.EventTouchTime, FieldVal3986);
+{ ROUTE ts_r_midcarpal_2.touchTime TO controller.pick_r_midcarpal_2 }
+Group11.AddRoute(TouchSensor2025.EventTouchTime, FieldVal3987);
+{ ROUTE ts_r_carpometacarpal_2.touchTime TO controller.pick_r_carpometacarpal_2 }
+Group11.AddRoute(TouchSensor2040.EventTouchTime, FieldVal3988);
+{ ROUTE ts_r_metacarpophalangeal_2.touchTime TO controller.pick_r_metacarpophalangeal_2 }
+Group11.AddRoute(TouchSensor2055.EventTouchTime, FieldVal3989);
+{ ROUTE ts_r_carpal_proximal_interphalangeal_2.touchTime TO controller.pick_r_carpal_proximal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor2070.EventTouchTime, FieldVal3990);
+{ ROUTE ts_r_carpal_distal_interphalangeal_2.touchTime TO controller.pick_r_carpal_distal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor2086.EventTouchTime, FieldVal3991);
+{ ROUTE ts_r_midcarpal_3.touchTime TO controller.pick_r_midcarpal_3 }
+Group11.AddRoute(TouchSensor2100.EventTouchTime, FieldVal3992);
+{ ROUTE ts_r_carpometacarpal_3.touchTime TO controller.pick_r_carpometacarpal_3 }
+Group11.AddRoute(TouchSensor2115.EventTouchTime, FieldVal3993);
+{ ROUTE ts_r_metacarpophalangeal_3.touchTime TO controller.pick_r_metacarpophalangeal_3 }
+Group11.AddRoute(TouchSensor2130.EventTouchTime, FieldVal3994);
+{ ROUTE ts_r_carpal_proximal_interphalangeal_3.touchTime TO controller.pick_r_carpal_proximal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor2145.EventTouchTime, FieldVal3995);
+{ ROUTE ts_r_carpal_distal_interphalangeal_3.touchTime TO controller.pick_r_carpal_distal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor2161.EventTouchTime, FieldVal3996);
+{ ROUTE ts_r_midcarpal_4_5.touchTime TO controller.pick_r_midcarpal_4_5 }
+Group11.AddRoute(TouchSensor2175.EventTouchTime, FieldVal3997);
+{ ROUTE ts_r_carpometacarpal_4.touchTime TO controller.pick_r_carpometacarpal_4 }
+Group11.AddRoute(TouchSensor2194.EventTouchTime, FieldVal3998);
+{ ROUTE ts_r_metacarpophalangeal_4.touchTime TO controller.pick_r_metacarpophalangeal_4 }
+Group11.AddRoute(TouchSensor2209.EventTouchTime, FieldVal3999);
+{ ROUTE ts_r_carpal_proximal_interphalangeal_4.touchTime TO controller.pick_r_carpal_proximal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor2224.EventTouchTime, FieldVal4000);
+{ ROUTE ts_r_carpal_distal_interphalangeal_4.touchTime TO controller.pick_r_carpal_distal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor2240.EventTouchTime, FieldVal4001);
+{ ROUTE ts_r_carpometacarpal_5.touchTime TO controller.pick_r_carpometacarpal_5 }
+Group11.AddRoute(TouchSensor2254.EventTouchTime, FieldVal4002);
+{ ROUTE ts_r_metacarpophalangeal_5.touchTime TO controller.pick_r_metacarpophalangeal_5 }
+Group11.AddRoute(TouchSensor2269.EventTouchTime, FieldVal4003);
+{ ROUTE ts_r_carpal_proximal_interphalangeal_5.touchTime TO controller.pick_r_carpal_proximal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor2284.EventTouchTime, FieldVal4004);
+{ ROUTE ts_r_carpal_distal_interphalangeal_5.touchTime TO controller.pick_r_carpal_distal_interphalangeal_5 }
 end;
 
 procedure InitHAnimGimbalJointController22Part306;
 begin
-Group11.AddRoute(TouchSensor1368.EventTouchTime, FieldVal4091);
-{ ROUTE ts_r_eyeball_joint.touchTime TO controller.pick_r_eyeball_joint }
-Group11.AddRoute(TouchSensor1383.EventTouchTime, FieldVal4092);
-{ ROUTE ts_l_eyebrow_joint.touchTime TO controller.pick_l_eyebrow_joint }
-Group11.AddRoute(TouchSensor1398.EventTouchTime, FieldVal4093);
-{ ROUTE ts_r_eyebrow_joint.touchTime TO controller.pick_r_eyebrow_joint }
-Group11.AddRoute(TouchSensor1413.EventTouchTime, FieldVal4094);
-{ ROUTE ts_temporomandibular.touchTime TO controller.pick_temporomandibular }
-Group11.AddRoute(TouchSensor1428.EventTouchTime, FieldVal4095);
-{ ROUTE ts_l_sternoclavicular.touchTime TO controller.pick_l_sternoclavicular }
-Group11.AddRoute(TouchSensor1442.EventTouchTime, FieldVal4096);
-{ ROUTE ts_l_acromioclavicular.touchTime TO controller.pick_l_acromioclavicular }
-Group11.AddRoute(TouchSensor1457.EventTouchTime, FieldVal4097);
-{ ROUTE ts_l_shoulder.touchTime TO controller.pick_l_shoulder }
-Group11.AddRoute(TouchSensor1472.EventTouchTime, FieldVal4098);
-{ ROUTE ts_l_elbow.touchTime TO controller.pick_l_elbow }
-Group11.AddRoute(TouchSensor1487.EventTouchTime, FieldVal4099);
-{ ROUTE ts_l_radiocarpal.touchTime TO controller.pick_l_radiocarpal }
-Group11.AddRoute(TouchSensor1502.EventTouchTime, FieldVal4100);
-{ ROUTE ts_l_midcarpal_1.touchTime TO controller.pick_l_midcarpal_1 }
-Group11.AddRoute(TouchSensor1529.EventTouchTime, FieldVal4101);
-{ ROUTE ts_l_carpometacarpal_1.touchTime TO controller.pick_l_carpometacarpal_1 }
-Group11.AddRoute(TouchSensor1544.EventTouchTime, FieldVal4102);
-{ ROUTE ts_l_metacarpophalangeal_1.touchTime TO controller.pick_l_metacarpophalangeal_1 }
-Group11.AddRoute(TouchSensor1559.EventTouchTime, FieldVal4103);
-{ ROUTE ts_l_carpal_interphalangeal_1.touchTime TO controller.pick_l_carpal_interphalangeal_1 }
-Group11.AddRoute(TouchSensor1575.EventTouchTime, FieldVal4104);
-{ ROUTE ts_l_midcarpal_2.touchTime TO controller.pick_l_midcarpal_2 }
-Group11.AddRoute(TouchSensor1589.EventTouchTime, FieldVal4105);
-{ ROUTE ts_l_carpometacarpal_2.touchTime TO controller.pick_l_carpometacarpal_2 }
-Group11.AddRoute(TouchSensor1604.EventTouchTime, FieldVal4106);
-{ ROUTE ts_l_metacarpophalangeal_2.touchTime TO controller.pick_l_metacarpophalangeal_2 }
-Group11.AddRoute(TouchSensor1619.EventTouchTime, FieldVal4107);
-{ ROUTE ts_l_carpal_proximal_interphalangeal_2.touchTime TO controller.pick_l_carpal_proximal_interphalangeal_2 }
-Group11.AddRoute(TouchSensor1634.EventTouchTime, FieldVal4108);
-{ ROUTE ts_l_carpal_distal_interphalangeal_2.touchTime TO controller.pick_l_carpal_distal_interphalangeal_2 }
-Group11.AddRoute(TouchSensor1650.EventTouchTime, FieldVal4109);
-{ ROUTE ts_l_midcarpal_3.touchTime TO controller.pick_l_midcarpal_3 }
-Group11.AddRoute(TouchSensor1664.EventTouchTime, FieldVal4110);
-{ ROUTE ts_l_carpometacarpal_3.touchTime TO controller.pick_l_carpometacarpal_3 }
+Group11.AddRoute(TouchSensor2300.EventTouchTime, FieldVal4005);
+{ ROUTE psX.translation_changed TO controller.slideX }
+Group11.AddRoute(PlaneSensor2682.AnyEvent('translation_changed', True), FieldVal4032);
+{ ROUTE tsInX.touchTime TO controller.pickInX }
+Group11.AddRoute(TouchSensor2702.EventTouchTime, FieldVal4033);
+{ ROUTE psY.translation_changed TO controller.slideY }
+Group11.AddRoute(PlaneSensor2736.AnyEvent('translation_changed', True), FieldVal4034);
+{ ROUTE tsInY.touchTime TO controller.pickInY }
+Group11.AddRoute(TouchSensor2756.EventTouchTime, FieldVal4035);
+{ ROUTE psZ.translation_changed TO controller.slideZ }
+Group11.AddRoute(PlaneSensor2790.AnyEvent('translation_changed', True), FieldVal4036);
+{ ROUTE tsInZ.touchTime TO controller.pickInZ }
+Group11.AddRoute(TouchSensor2810.EventTouchTime, FieldVal4037);
+{ ROUTE strSens.enteredText TO controller.typed }
+Group11.AddRoute(StringSensor3065.EventEnteredText, FieldVal4038);
+{ ROUTE strSens.finalText TO controller.typedFinal }
+Group11.AddRoute(StringSensor3065.EventFinalText, FieldVal4039);
+{ ROUTE psTX.translation_changed TO controller.slideTX }
+Group11.AddRoute(PlaneSensor2878.AnyEvent('translation_changed', True), FieldVal4056);
+{ ROUTE psTY.translation_changed TO controller.slideTY }
+Group11.AddRoute(PlaneSensor2937.AnyEvent('translation_changed', True), FieldVal4057);
+{ ROUTE psTZ.translation_changed TO controller.slideTZ }
+Group11.AddRoute(PlaneSensor2996.AnyEvent('translation_changed', True), FieldVal4058);
+{ ROUTE tsTInX.touchTime TO controller.pickTInX }
+Group11.AddRoute(TouchSensor2898.EventTouchTime, FieldVal4059);
+{ ROUTE tsTInY.touchTime TO controller.pickTInY }
+Group11.AddRoute(TouchSensor2957.EventTouchTime, FieldVal4060);
+{ ROUTE tsTInZ.touchTime TO controller.pickTInZ }
+Group11.AddRoute(TouchSensor3016.EventTouchTime, FieldVal4061);
+{ ROUTE strSensT.enteredText TO controller.typedT }
+Group11.AddRoute(StringSensor3066.EventEnteredText, FieldVal4062);
+{ ROUTE strSensT.finalText TO controller.typedFinalT }
+Group11.AddRoute(StringSensor3066.EventFinalText, FieldVal4063);
+{ ROUTE tsTReset.touchTime TO controller.resetT }
+Group11.AddRoute(TouchSensor3028.EventTouchTime, FieldVal4064);
+{ ROUTE ts_humanoid_root.isOver TO controller.ovJ_humanoid_root }
+Group11.AddRoute(TouchSensor20.EventIsOver, FieldVal4092);
+{ ROUTE ts_sacroiliac.isOver TO controller.ovJ_sacroiliac }
+Group11.AddRoute(TouchSensor39.EventIsOver, FieldVal4093);
+{ ROUTE ts_l_hip.isOver TO controller.ovJ_l_hip }
 end;
 
 procedure InitHAnimGimbalJointController22Part307;
 begin
-Group11.AddRoute(TouchSensor1679.EventTouchTime, FieldVal4111);
-{ ROUTE ts_l_metacarpophalangeal_3.touchTime TO controller.pick_l_metacarpophalangeal_3 }
-Group11.AddRoute(TouchSensor1694.EventTouchTime, FieldVal4112);
-{ ROUTE ts_l_carpal_proximal_interphalangeal_3.touchTime TO controller.pick_l_carpal_proximal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor1709.EventTouchTime, FieldVal4113);
-{ ROUTE ts_l_carpal_distal_interphalangeal_3.touchTime TO controller.pick_l_carpal_distal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor1725.EventTouchTime, FieldVal4114);
-{ ROUTE ts_l_midcarpal_4_5.touchTime TO controller.pick_l_midcarpal_4_5 }
-Group11.AddRoute(TouchSensor1739.EventTouchTime, FieldVal4115);
-{ ROUTE ts_l_carpometacarpal_4.touchTime TO controller.pick_l_carpometacarpal_4 }
-Group11.AddRoute(TouchSensor1758.EventTouchTime, FieldVal4116);
-{ ROUTE ts_l_metacarpophalangeal_4.touchTime TO controller.pick_l_metacarpophalangeal_4 }
-Group11.AddRoute(TouchSensor1773.EventTouchTime, FieldVal4117);
-{ ROUTE ts_l_carpal_proximal_interphalangeal_4.touchTime TO controller.pick_l_carpal_proximal_interphalangeal_4 }
-Group11.AddRoute(TouchSensor1788.EventTouchTime, FieldVal4118);
-{ ROUTE ts_l_carpal_distal_interphalangeal_4.touchTime TO controller.pick_l_carpal_distal_interphalangeal_4 }
-Group11.AddRoute(TouchSensor1804.EventTouchTime, FieldVal4119);
-{ ROUTE ts_l_carpometacarpal_5.touchTime TO controller.pick_l_carpometacarpal_5 }
-Group11.AddRoute(TouchSensor1818.EventTouchTime, FieldVal4120);
-{ ROUTE ts_l_metacarpophalangeal_5.touchTime TO controller.pick_l_metacarpophalangeal_5 }
-Group11.AddRoute(TouchSensor1833.EventTouchTime, FieldVal4121);
-{ ROUTE ts_l_carpal_proximal_interphalangeal_5.touchTime TO controller.pick_l_carpal_proximal_interphalangeal_5 }
-Group11.AddRoute(TouchSensor1848.EventTouchTime, FieldVal4122);
-{ ROUTE ts_l_carpal_distal_interphalangeal_5.touchTime TO controller.pick_l_carpal_distal_interphalangeal_5 }
-Group11.AddRoute(TouchSensor1864.EventTouchTime, FieldVal4123);
-{ ROUTE ts_r_sternoclavicular.touchTime TO controller.pick_r_sternoclavicular }
-Group11.AddRoute(TouchSensor1878.EventTouchTime, FieldVal4124);
-{ ROUTE ts_r_acromioclavicular.touchTime TO controller.pick_r_acromioclavicular }
-Group11.AddRoute(TouchSensor1893.EventTouchTime, FieldVal4125);
-{ ROUTE ts_r_shoulder.touchTime TO controller.pick_r_shoulder }
-Group11.AddRoute(TouchSensor1908.EventTouchTime, FieldVal4126);
-{ ROUTE ts_r_elbow.touchTime TO controller.pick_r_elbow }
-Group11.AddRoute(TouchSensor1923.EventTouchTime, FieldVal4127);
-{ ROUTE ts_r_radiocarpal.touchTime TO controller.pick_r_radiocarpal }
-Group11.AddRoute(TouchSensor1938.EventTouchTime, FieldVal4128);
-{ ROUTE ts_r_midcarpal_1.touchTime TO controller.pick_r_midcarpal_1 }
-Group11.AddRoute(TouchSensor1965.EventTouchTime, FieldVal4129);
-{ ROUTE ts_r_carpometacarpal_1.touchTime TO controller.pick_r_carpometacarpal_1 }
-Group11.AddRoute(TouchSensor1980.EventTouchTime, FieldVal4130);
-{ ROUTE ts_r_metacarpophalangeal_1.touchTime TO controller.pick_r_metacarpophalangeal_1 }
+Group11.AddRoute(TouchSensor58.EventIsOver, FieldVal4094);
+{ ROUTE ts_l_knee.isOver TO controller.ovJ_l_knee }
+Group11.AddRoute(TouchSensor73.EventIsOver, FieldVal4095);
+{ ROUTE ts_l_talocrural.isOver TO controller.ovJ_l_talocrural }
+Group11.AddRoute(TouchSensor88.EventIsOver, FieldVal4096);
+{ ROUTE ts_l_talocalcaneonavicular.isOver TO controller.ovJ_l_talocalcaneonavicular }
+Group11.AddRoute(TouchSensor107.EventIsOver, FieldVal4097);
+{ ROUTE ts_l_cuneonavicular_1.isOver TO controller.ovJ_l_cuneonavicular_1 }
+Group11.AddRoute(TouchSensor130.EventIsOver, FieldVal4098);
+{ ROUTE ts_l_tarsometatarsal_1.isOver TO controller.ovJ_l_tarsometatarsal_1 }
+Group11.AddRoute(TouchSensor145.EventIsOver, FieldVal4099);
+{ ROUTE ts_l_metatarsophalangeal_1.isOver TO controller.ovJ_l_metatarsophalangeal_1 }
+Group11.AddRoute(TouchSensor160.EventIsOver, FieldVal4100);
+{ ROUTE ts_l_tarsal_interphalangeal_1.isOver TO controller.ovJ_l_tarsal_interphalangeal_1 }
+Group11.AddRoute(TouchSensor176.EventIsOver, FieldVal4101);
+{ ROUTE ts_l_cuneonavicular_2.isOver TO controller.ovJ_l_cuneonavicular_2 }
+Group11.AddRoute(TouchSensor190.EventIsOver, FieldVal4102);
+{ ROUTE ts_l_tarsometatarsal_2.isOver TO controller.ovJ_l_tarsometatarsal_2 }
+Group11.AddRoute(TouchSensor205.EventIsOver, FieldVal4103);
+{ ROUTE ts_l_metatarsophalangeal_2.isOver TO controller.ovJ_l_metatarsophalangeal_2 }
+Group11.AddRoute(TouchSensor220.EventIsOver, FieldVal4104);
+{ ROUTE ts_l_tarsal_proximal_interphalangeal_2.isOver TO controller.ovJ_l_tarsal_proximal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor235.EventIsOver, FieldVal4105);
+{ ROUTE ts_l_tarsal_distal_interphalangeal_2.isOver TO controller.ovJ_l_tarsal_distal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor251.EventIsOver, FieldVal4106);
+{ ROUTE ts_l_cuneonavicular_3.isOver TO controller.ovJ_l_cuneonavicular_3 }
+Group11.AddRoute(TouchSensor265.EventIsOver, FieldVal4107);
+{ ROUTE ts_l_tarsometatarsal_3.isOver TO controller.ovJ_l_tarsometatarsal_3 }
+Group11.AddRoute(TouchSensor280.EventIsOver, FieldVal4108);
+{ ROUTE ts_l_metatarsophalangeal_3.isOver TO controller.ovJ_l_metatarsophalangeal_3 }
+Group11.AddRoute(TouchSensor295.EventIsOver, FieldVal4109);
+{ ROUTE ts_l_tarsal_proximal_interphalangeal_3.isOver TO controller.ovJ_l_tarsal_proximal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor310.EventIsOver, FieldVal4110);
+{ ROUTE ts_l_tarsal_distal_interphalangeal_3.isOver TO controller.ovJ_l_tarsal_distal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor326.EventIsOver, FieldVal4111);
+{ ROUTE ts_l_calcaneocuboid.isOver TO controller.ovJ_l_calcaneocuboid }
+Group11.AddRoute(TouchSensor340.EventIsOver, FieldVal4112);
+{ ROUTE ts_l_transversetarsal.isOver TO controller.ovJ_l_transversetarsal }
+Group11.AddRoute(TouchSensor355.EventIsOver, FieldVal4113);
+{ ROUTE ts_l_tarsometatarsal_4.isOver TO controller.ovJ_l_tarsometatarsal_4 }
 end;
 
 procedure InitHAnimGimbalJointController22Part308;
 begin
-Group11.AddRoute(TouchSensor1995.EventTouchTime, FieldVal4131);
-{ ROUTE ts_r_carpal_interphalangeal_1.touchTime TO controller.pick_r_carpal_interphalangeal_1 }
-Group11.AddRoute(TouchSensor2011.EventTouchTime, FieldVal4132);
-{ ROUTE ts_r_midcarpal_2.touchTime TO controller.pick_r_midcarpal_2 }
-Group11.AddRoute(TouchSensor2025.EventTouchTime, FieldVal4133);
-{ ROUTE ts_r_carpometacarpal_2.touchTime TO controller.pick_r_carpometacarpal_2 }
-Group11.AddRoute(TouchSensor2040.EventTouchTime, FieldVal4134);
-{ ROUTE ts_r_metacarpophalangeal_2.touchTime TO controller.pick_r_metacarpophalangeal_2 }
-Group11.AddRoute(TouchSensor2055.EventTouchTime, FieldVal4135);
-{ ROUTE ts_r_carpal_proximal_interphalangeal_2.touchTime TO controller.pick_r_carpal_proximal_interphalangeal_2 }
-Group11.AddRoute(TouchSensor2070.EventTouchTime, FieldVal4136);
-{ ROUTE ts_r_carpal_distal_interphalangeal_2.touchTime TO controller.pick_r_carpal_distal_interphalangeal_2 }
-Group11.AddRoute(TouchSensor2086.EventTouchTime, FieldVal4137);
-{ ROUTE ts_r_midcarpal_3.touchTime TO controller.pick_r_midcarpal_3 }
-Group11.AddRoute(TouchSensor2100.EventTouchTime, FieldVal4138);
-{ ROUTE ts_r_carpometacarpal_3.touchTime TO controller.pick_r_carpometacarpal_3 }
-Group11.AddRoute(TouchSensor2115.EventTouchTime, FieldVal4139);
-{ ROUTE ts_r_metacarpophalangeal_3.touchTime TO controller.pick_r_metacarpophalangeal_3 }
-Group11.AddRoute(TouchSensor2130.EventTouchTime, FieldVal4140);
-{ ROUTE ts_r_carpal_proximal_interphalangeal_3.touchTime TO controller.pick_r_carpal_proximal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor2145.EventTouchTime, FieldVal4141);
-{ ROUTE ts_r_carpal_distal_interphalangeal_3.touchTime TO controller.pick_r_carpal_distal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor2161.EventTouchTime, FieldVal4142);
-{ ROUTE ts_r_midcarpal_4_5.touchTime TO controller.pick_r_midcarpal_4_5 }
-Group11.AddRoute(TouchSensor2175.EventTouchTime, FieldVal4143);
-{ ROUTE ts_r_carpometacarpal_4.touchTime TO controller.pick_r_carpometacarpal_4 }
-Group11.AddRoute(TouchSensor2194.EventTouchTime, FieldVal4144);
-{ ROUTE ts_r_metacarpophalangeal_4.touchTime TO controller.pick_r_metacarpophalangeal_4 }
-Group11.AddRoute(TouchSensor2209.EventTouchTime, FieldVal4145);
-{ ROUTE ts_r_carpal_proximal_interphalangeal_4.touchTime TO controller.pick_r_carpal_proximal_interphalangeal_4 }
-Group11.AddRoute(TouchSensor2224.EventTouchTime, FieldVal4146);
-{ ROUTE ts_r_carpal_distal_interphalangeal_4.touchTime TO controller.pick_r_carpal_distal_interphalangeal_4 }
-Group11.AddRoute(TouchSensor2240.EventTouchTime, FieldVal4147);
-{ ROUTE ts_r_carpometacarpal_5.touchTime TO controller.pick_r_carpometacarpal_5 }
-Group11.AddRoute(TouchSensor2254.EventTouchTime, FieldVal4148);
-{ ROUTE ts_r_metacarpophalangeal_5.touchTime TO controller.pick_r_metacarpophalangeal_5 }
-Group11.AddRoute(TouchSensor2269.EventTouchTime, FieldVal4149);
-{ ROUTE ts_r_carpal_proximal_interphalangeal_5.touchTime TO controller.pick_r_carpal_proximal_interphalangeal_5 }
-Group11.AddRoute(TouchSensor2284.EventTouchTime, FieldVal4150);
-{ ROUTE ts_r_carpal_distal_interphalangeal_5.touchTime TO controller.pick_r_carpal_distal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor374.EventIsOver, FieldVal4114);
+{ ROUTE ts_l_metatarsophalangeal_4.isOver TO controller.ovJ_l_metatarsophalangeal_4 }
+Group11.AddRoute(TouchSensor389.EventIsOver, FieldVal4115);
+{ ROUTE ts_l_tarsal_proximal_interphalangeal_4.isOver TO controller.ovJ_l_tarsal_proximal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor404.EventIsOver, FieldVal4116);
+{ ROUTE ts_l_tarsal_distal_interphalangeal_4.isOver TO controller.ovJ_l_tarsal_distal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor420.EventIsOver, FieldVal4117);
+{ ROUTE ts_l_tarsometatarsal_5.isOver TO controller.ovJ_l_tarsometatarsal_5 }
+Group11.AddRoute(TouchSensor434.EventIsOver, FieldVal4118);
+{ ROUTE ts_l_metatarsophalangeal_5.isOver TO controller.ovJ_l_metatarsophalangeal_5 }
+Group11.AddRoute(TouchSensor449.EventIsOver, FieldVal4119);
+{ ROUTE ts_l_tarsal_proximal_interphalangeal_5.isOver TO controller.ovJ_l_tarsal_proximal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor464.EventIsOver, FieldVal4120);
+{ ROUTE ts_l_tarsal_distal_interphalangeal_5.isOver TO controller.ovJ_l_tarsal_distal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor480.EventIsOver, FieldVal4121);
+{ ROUTE ts_r_hip.isOver TO controller.ovJ_r_hip }
+Group11.AddRoute(TouchSensor494.EventIsOver, FieldVal4122);
+{ ROUTE ts_r_knee.isOver TO controller.ovJ_r_knee }
+Group11.AddRoute(TouchSensor509.EventIsOver, FieldVal4123);
+{ ROUTE ts_r_talocrural.isOver TO controller.ovJ_r_talocrural }
+Group11.AddRoute(TouchSensor524.EventIsOver, FieldVal4124);
+{ ROUTE ts_r_talocalcaneonavicular.isOver TO controller.ovJ_r_talocalcaneonavicular }
+Group11.AddRoute(TouchSensor543.EventIsOver, FieldVal4125);
+{ ROUTE ts_r_cuneonavicular_1.isOver TO controller.ovJ_r_cuneonavicular_1 }
+Group11.AddRoute(TouchSensor566.EventIsOver, FieldVal4126);
+{ ROUTE ts_r_tarsometatarsal_1.isOver TO controller.ovJ_r_tarsometatarsal_1 }
+Group11.AddRoute(TouchSensor581.EventIsOver, FieldVal4127);
+{ ROUTE ts_r_metatarsophalangeal_1.isOver TO controller.ovJ_r_metatarsophalangeal_1 }
+Group11.AddRoute(TouchSensor596.EventIsOver, FieldVal4128);
+{ ROUTE ts_r_tarsal_interphalangeal_1.isOver TO controller.ovJ_r_tarsal_interphalangeal_1 }
+Group11.AddRoute(TouchSensor612.EventIsOver, FieldVal4129);
+{ ROUTE ts_r_cuneonavicular_2.isOver TO controller.ovJ_r_cuneonavicular_2 }
+Group11.AddRoute(TouchSensor626.EventIsOver, FieldVal4130);
+{ ROUTE ts_r_tarsometatarsal_2.isOver TO controller.ovJ_r_tarsometatarsal_2 }
+Group11.AddRoute(TouchSensor641.EventIsOver, FieldVal4131);
+{ ROUTE ts_r_metatarsophalangeal_2.isOver TO controller.ovJ_r_metatarsophalangeal_2 }
+Group11.AddRoute(TouchSensor656.EventIsOver, FieldVal4132);
+{ ROUTE ts_r_tarsal_proximal_interphalangeal_2.isOver TO controller.ovJ_r_tarsal_proximal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor671.EventIsOver, FieldVal4133);
+{ ROUTE ts_r_tarsal_distal_interphalangeal_2.isOver TO controller.ovJ_r_tarsal_distal_interphalangeal_2 }
 end;
 
 procedure InitHAnimGimbalJointController22Part309;
 begin
-Group11.AddRoute(TouchSensor2300.EventTouchTime, FieldVal4151);
-{ ROUTE psX.translation_changed TO controller.slideX }
-Group11.AddRoute(PlaneSensor2828.AnyEvent('translation_changed', True), FieldVal4178);
-{ ROUTE tsInX.touchTime TO controller.pickInX }
-Group11.AddRoute(TouchSensor2848.EventTouchTime, FieldVal4179);
-{ ROUTE psY.translation_changed TO controller.slideY }
-Group11.AddRoute(PlaneSensor2882.AnyEvent('translation_changed', True), FieldVal4180);
-{ ROUTE tsInY.touchTime TO controller.pickInY }
-Group11.AddRoute(TouchSensor2902.EventTouchTime, FieldVal4181);
-{ ROUTE psZ.translation_changed TO controller.slideZ }
-Group11.AddRoute(PlaneSensor2936.AnyEvent('translation_changed', True), FieldVal4182);
-{ ROUTE tsInZ.touchTime TO controller.pickInZ }
-Group11.AddRoute(TouchSensor2956.EventTouchTime, FieldVal4183);
-{ ROUTE strSens.enteredText TO controller.typed }
-Group11.AddRoute(StringSensor3211.EventEnteredText, FieldVal4184);
-{ ROUTE strSens.finalText TO controller.typedFinal }
-Group11.AddRoute(StringSensor3211.EventFinalText, FieldVal4185);
-{ ROUTE psTX.translation_changed TO controller.slideTX }
-Group11.AddRoute(PlaneSensor3024.AnyEvent('translation_changed', True), FieldVal4202);
-{ ROUTE psTY.translation_changed TO controller.slideTY }
-Group11.AddRoute(PlaneSensor3083.AnyEvent('translation_changed', True), FieldVal4203);
-{ ROUTE psTZ.translation_changed TO controller.slideTZ }
-Group11.AddRoute(PlaneSensor3142.AnyEvent('translation_changed', True), FieldVal4204);
-{ ROUTE tsTInX.touchTime TO controller.pickTInX }
-Group11.AddRoute(TouchSensor3044.EventTouchTime, FieldVal4205);
-{ ROUTE tsTInY.touchTime TO controller.pickTInY }
-Group11.AddRoute(TouchSensor3103.EventTouchTime, FieldVal4206);
-{ ROUTE tsTInZ.touchTime TO controller.pickTInZ }
-Group11.AddRoute(TouchSensor3162.EventTouchTime, FieldVal4207);
-{ ROUTE strSensT.enteredText TO controller.typedT }
-Group11.AddRoute(StringSensor3212.EventEnteredText, FieldVal4208);
-{ ROUTE strSensT.finalText TO controller.typedFinalT }
-Group11.AddRoute(StringSensor3212.EventFinalText, FieldVal4209);
-{ ROUTE tsTReset.touchTime TO controller.resetT }
-Group11.AddRoute(TouchSensor3174.EventTouchTime, FieldVal4210);
-{ ROUTE ts_humanoid_root.isOver TO controller.ovJ_humanoid_root }
-Group11.AddRoute(TouchSensor20.EventIsOver, FieldVal4238);
-{ ROUTE ts_sacroiliac.isOver TO controller.ovJ_sacroiliac }
-Group11.AddRoute(TouchSensor39.EventIsOver, FieldVal4239);
-{ ROUTE ts_l_hip.isOver TO controller.ovJ_l_hip }
+Group11.AddRoute(TouchSensor687.EventIsOver, FieldVal4134);
+{ ROUTE ts_r_cuneonavicular_3.isOver TO controller.ovJ_r_cuneonavicular_3 }
+Group11.AddRoute(TouchSensor701.EventIsOver, FieldVal4135);
+{ ROUTE ts_r_tarsometatarsal_3.isOver TO controller.ovJ_r_tarsometatarsal_3 }
+Group11.AddRoute(TouchSensor716.EventIsOver, FieldVal4136);
+{ ROUTE ts_r_metatarsophalangeal_3.isOver TO controller.ovJ_r_metatarsophalangeal_3 }
+Group11.AddRoute(TouchSensor731.EventIsOver, FieldVal4137);
+{ ROUTE ts_r_tarsal_proximal_interphalangeal_3.isOver TO controller.ovJ_r_tarsal_proximal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor746.EventIsOver, FieldVal4138);
+{ ROUTE ts_r_tarsal_distal_interphalangeal_3.isOver TO controller.ovJ_r_tarsal_distal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor762.EventIsOver, FieldVal4139);
+{ ROUTE ts_r_calcaneocuboid.isOver TO controller.ovJ_r_calcaneocuboid }
+Group11.AddRoute(TouchSensor776.EventIsOver, FieldVal4140);
+{ ROUTE ts_r_transversetarsal.isOver TO controller.ovJ_r_transversetarsal }
+Group11.AddRoute(TouchSensor791.EventIsOver, FieldVal4141);
+{ ROUTE ts_r_tarsometatarsal_4.isOver TO controller.ovJ_r_tarsometatarsal_4 }
+Group11.AddRoute(TouchSensor810.EventIsOver, FieldVal4142);
+{ ROUTE ts_r_metatarsophalangeal_4.isOver TO controller.ovJ_r_metatarsophalangeal_4 }
+Group11.AddRoute(TouchSensor825.EventIsOver, FieldVal4143);
+{ ROUTE ts_r_tarsal_proximal_interphalangeal_4.isOver TO controller.ovJ_r_tarsal_proximal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor840.EventIsOver, FieldVal4144);
+{ ROUTE ts_r_tarsal_distal_interphalangeal_4.isOver TO controller.ovJ_r_tarsal_distal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor856.EventIsOver, FieldVal4145);
+{ ROUTE ts_r_tarsometatarsal_5.isOver TO controller.ovJ_r_tarsometatarsal_5 }
+Group11.AddRoute(TouchSensor870.EventIsOver, FieldVal4146);
+{ ROUTE ts_r_metatarsophalangeal_5.isOver TO controller.ovJ_r_metatarsophalangeal_5 }
+Group11.AddRoute(TouchSensor885.EventIsOver, FieldVal4147);
+{ ROUTE ts_r_tarsal_proximal_interphalangeal_5.isOver TO controller.ovJ_r_tarsal_proximal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor900.EventIsOver, FieldVal4148);
+{ ROUTE ts_r_tarsal_distal_interphalangeal_5.isOver TO controller.ovJ_r_tarsal_distal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor916.EventIsOver, FieldVal4149);
+{ ROUTE ts_vl5.isOver TO controller.ovJ_vl5 }
+Group11.AddRoute(TouchSensor930.EventIsOver, FieldVal4150);
+{ ROUTE ts_vl4.isOver TO controller.ovJ_vl4 }
+Group11.AddRoute(TouchSensor945.EventIsOver, FieldVal4151);
+{ ROUTE ts_vl3.isOver TO controller.ovJ_vl3 }
+Group11.AddRoute(TouchSensor960.EventIsOver, FieldVal4152);
+{ ROUTE ts_vl2.isOver TO controller.ovJ_vl2 }
+Group11.AddRoute(TouchSensor975.EventIsOver, FieldVal4153);
+{ ROUTE ts_vl1.isOver TO controller.ovJ_vl1 }
 end;
 
 procedure InitHAnimGimbalJointController22Part310;
 begin
-Group11.AddRoute(TouchSensor58.EventIsOver, FieldVal4240);
-{ ROUTE ts_l_knee.isOver TO controller.ovJ_l_knee }
-Group11.AddRoute(TouchSensor73.EventIsOver, FieldVal4241);
-{ ROUTE ts_l_talocrural.isOver TO controller.ovJ_l_talocrural }
-Group11.AddRoute(TouchSensor88.EventIsOver, FieldVal4242);
-{ ROUTE ts_l_talocalcaneonavicular.isOver TO controller.ovJ_l_talocalcaneonavicular }
-Group11.AddRoute(TouchSensor107.EventIsOver, FieldVal4243);
-{ ROUTE ts_l_cuneonavicular_1.isOver TO controller.ovJ_l_cuneonavicular_1 }
-Group11.AddRoute(TouchSensor130.EventIsOver, FieldVal4244);
-{ ROUTE ts_l_tarsometatarsal_1.isOver TO controller.ovJ_l_tarsometatarsal_1 }
-Group11.AddRoute(TouchSensor145.EventIsOver, FieldVal4245);
-{ ROUTE ts_l_metatarsophalangeal_1.isOver TO controller.ovJ_l_metatarsophalangeal_1 }
-Group11.AddRoute(TouchSensor160.EventIsOver, FieldVal4246);
-{ ROUTE ts_l_tarsal_interphalangeal_1.isOver TO controller.ovJ_l_tarsal_interphalangeal_1 }
-Group11.AddRoute(TouchSensor176.EventIsOver, FieldVal4247);
-{ ROUTE ts_l_cuneonavicular_2.isOver TO controller.ovJ_l_cuneonavicular_2 }
-Group11.AddRoute(TouchSensor190.EventIsOver, FieldVal4248);
-{ ROUTE ts_l_tarsometatarsal_2.isOver TO controller.ovJ_l_tarsometatarsal_2 }
-Group11.AddRoute(TouchSensor205.EventIsOver, FieldVal4249);
-{ ROUTE ts_l_metatarsophalangeal_2.isOver TO controller.ovJ_l_metatarsophalangeal_2 }
-Group11.AddRoute(TouchSensor220.EventIsOver, FieldVal4250);
-{ ROUTE ts_l_tarsal_proximal_interphalangeal_2.isOver TO controller.ovJ_l_tarsal_proximal_interphalangeal_2 }
-Group11.AddRoute(TouchSensor235.EventIsOver, FieldVal4251);
-{ ROUTE ts_l_tarsal_distal_interphalangeal_2.isOver TO controller.ovJ_l_tarsal_distal_interphalangeal_2 }
-Group11.AddRoute(TouchSensor251.EventIsOver, FieldVal4252);
-{ ROUTE ts_l_cuneonavicular_3.isOver TO controller.ovJ_l_cuneonavicular_3 }
-Group11.AddRoute(TouchSensor265.EventIsOver, FieldVal4253);
-{ ROUTE ts_l_tarsometatarsal_3.isOver TO controller.ovJ_l_tarsometatarsal_3 }
-Group11.AddRoute(TouchSensor280.EventIsOver, FieldVal4254);
-{ ROUTE ts_l_metatarsophalangeal_3.isOver TO controller.ovJ_l_metatarsophalangeal_3 }
-Group11.AddRoute(TouchSensor295.EventIsOver, FieldVal4255);
-{ ROUTE ts_l_tarsal_proximal_interphalangeal_3.isOver TO controller.ovJ_l_tarsal_proximal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor310.EventIsOver, FieldVal4256);
-{ ROUTE ts_l_tarsal_distal_interphalangeal_3.isOver TO controller.ovJ_l_tarsal_distal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor326.EventIsOver, FieldVal4257);
-{ ROUTE ts_l_calcaneocuboid.isOver TO controller.ovJ_l_calcaneocuboid }
-Group11.AddRoute(TouchSensor340.EventIsOver, FieldVal4258);
-{ ROUTE ts_l_transversetarsal.isOver TO controller.ovJ_l_transversetarsal }
-Group11.AddRoute(TouchSensor355.EventIsOver, FieldVal4259);
-{ ROUTE ts_l_tarsometatarsal_4.isOver TO controller.ovJ_l_tarsometatarsal_4 }
+Group11.AddRoute(TouchSensor990.EventIsOver, FieldVal4154);
+{ ROUTE ts_vt12.isOver TO controller.ovJ_vt12 }
+Group11.AddRoute(TouchSensor1005.EventIsOver, FieldVal4155);
+{ ROUTE ts_vt11.isOver TO controller.ovJ_vt11 }
+Group11.AddRoute(TouchSensor1020.EventIsOver, FieldVal4156);
+{ ROUTE ts_vt10.isOver TO controller.ovJ_vt10 }
+Group11.AddRoute(TouchSensor1035.EventIsOver, FieldVal4157);
+{ ROUTE ts_vt9.isOver TO controller.ovJ_vt9 }
+Group11.AddRoute(TouchSensor1050.EventIsOver, FieldVal4158);
+{ ROUTE ts_vt8.isOver TO controller.ovJ_vt8 }
+Group11.AddRoute(TouchSensor1065.EventIsOver, FieldVal4159);
+{ ROUTE ts_vt7.isOver TO controller.ovJ_vt7 }
+Group11.AddRoute(TouchSensor1080.EventIsOver, FieldVal4160);
+{ ROUTE ts_vt6.isOver TO controller.ovJ_vt6 }
+Group11.AddRoute(TouchSensor1095.EventIsOver, FieldVal4161);
+{ ROUTE ts_vt5.isOver TO controller.ovJ_vt5 }
+Group11.AddRoute(TouchSensor1110.EventIsOver, FieldVal4162);
+{ ROUTE ts_vt4.isOver TO controller.ovJ_vt4 }
+Group11.AddRoute(TouchSensor1125.EventIsOver, FieldVal4163);
+{ ROUTE ts_vt3.isOver TO controller.ovJ_vt3 }
+Group11.AddRoute(TouchSensor1140.EventIsOver, FieldVal4164);
+{ ROUTE ts_vt2.isOver TO controller.ovJ_vt2 }
+Group11.AddRoute(TouchSensor1155.EventIsOver, FieldVal4165);
+{ ROUTE ts_vt1.isOver TO controller.ovJ_vt1 }
+Group11.AddRoute(TouchSensor1170.EventIsOver, FieldVal4166);
+{ ROUTE ts_vc7.isOver TO controller.ovJ_vc7 }
+Group11.AddRoute(TouchSensor1193.EventIsOver, FieldVal4167);
+{ ROUTE ts_vc6.isOver TO controller.ovJ_vc6 }
+Group11.AddRoute(TouchSensor1208.EventIsOver, FieldVal4168);
+{ ROUTE ts_vc5.isOver TO controller.ovJ_vc5 }
+Group11.AddRoute(TouchSensor1223.EventIsOver, FieldVal4169);
+{ ROUTE ts_vc4.isOver TO controller.ovJ_vc4 }
+Group11.AddRoute(TouchSensor1238.EventIsOver, FieldVal4170);
+{ ROUTE ts_vc3.isOver TO controller.ovJ_vc3 }
+Group11.AddRoute(TouchSensor1253.EventIsOver, FieldVal4171);
+{ ROUTE ts_vc2.isOver TO controller.ovJ_vc2 }
+Group11.AddRoute(TouchSensor1268.EventIsOver, FieldVal4172);
+{ ROUTE ts_vc1.isOver TO controller.ovJ_vc1 }
+Group11.AddRoute(TouchSensor1283.EventIsOver, FieldVal4173);
+{ ROUTE ts_skullbase.isOver TO controller.ovJ_skullbase }
 end;
 
 procedure InitHAnimGimbalJointController22Part311;
 begin
-Group11.AddRoute(TouchSensor374.EventIsOver, FieldVal4260);
-{ ROUTE ts_l_metatarsophalangeal_4.isOver TO controller.ovJ_l_metatarsophalangeal_4 }
-Group11.AddRoute(TouchSensor389.EventIsOver, FieldVal4261);
-{ ROUTE ts_l_tarsal_proximal_interphalangeal_4.isOver TO controller.ovJ_l_tarsal_proximal_interphalangeal_4 }
-Group11.AddRoute(TouchSensor404.EventIsOver, FieldVal4262);
-{ ROUTE ts_l_tarsal_distal_interphalangeal_4.isOver TO controller.ovJ_l_tarsal_distal_interphalangeal_4 }
-Group11.AddRoute(TouchSensor420.EventIsOver, FieldVal4263);
-{ ROUTE ts_l_tarsometatarsal_5.isOver TO controller.ovJ_l_tarsometatarsal_5 }
-Group11.AddRoute(TouchSensor434.EventIsOver, FieldVal4264);
-{ ROUTE ts_l_metatarsophalangeal_5.isOver TO controller.ovJ_l_metatarsophalangeal_5 }
-Group11.AddRoute(TouchSensor449.EventIsOver, FieldVal4265);
-{ ROUTE ts_l_tarsal_proximal_interphalangeal_5.isOver TO controller.ovJ_l_tarsal_proximal_interphalangeal_5 }
-Group11.AddRoute(TouchSensor464.EventIsOver, FieldVal4266);
-{ ROUTE ts_l_tarsal_distal_interphalangeal_5.isOver TO controller.ovJ_l_tarsal_distal_interphalangeal_5 }
-Group11.AddRoute(TouchSensor480.EventIsOver, FieldVal4267);
-{ ROUTE ts_r_hip.isOver TO controller.ovJ_r_hip }
-Group11.AddRoute(TouchSensor494.EventIsOver, FieldVal4268);
-{ ROUTE ts_r_knee.isOver TO controller.ovJ_r_knee }
-Group11.AddRoute(TouchSensor509.EventIsOver, FieldVal4269);
-{ ROUTE ts_r_talocrural.isOver TO controller.ovJ_r_talocrural }
-Group11.AddRoute(TouchSensor524.EventIsOver, FieldVal4270);
-{ ROUTE ts_r_talocalcaneonavicular.isOver TO controller.ovJ_r_talocalcaneonavicular }
-Group11.AddRoute(TouchSensor543.EventIsOver, FieldVal4271);
-{ ROUTE ts_r_cuneonavicular_1.isOver TO controller.ovJ_r_cuneonavicular_1 }
-Group11.AddRoute(TouchSensor566.EventIsOver, FieldVal4272);
-{ ROUTE ts_r_tarsometatarsal_1.isOver TO controller.ovJ_r_tarsometatarsal_1 }
-Group11.AddRoute(TouchSensor581.EventIsOver, FieldVal4273);
-{ ROUTE ts_r_metatarsophalangeal_1.isOver TO controller.ovJ_r_metatarsophalangeal_1 }
-Group11.AddRoute(TouchSensor596.EventIsOver, FieldVal4274);
-{ ROUTE ts_r_tarsal_interphalangeal_1.isOver TO controller.ovJ_r_tarsal_interphalangeal_1 }
-Group11.AddRoute(TouchSensor612.EventIsOver, FieldVal4275);
-{ ROUTE ts_r_cuneonavicular_2.isOver TO controller.ovJ_r_cuneonavicular_2 }
-Group11.AddRoute(TouchSensor626.EventIsOver, FieldVal4276);
-{ ROUTE ts_r_tarsometatarsal_2.isOver TO controller.ovJ_r_tarsometatarsal_2 }
-Group11.AddRoute(TouchSensor641.EventIsOver, FieldVal4277);
-{ ROUTE ts_r_metatarsophalangeal_2.isOver TO controller.ovJ_r_metatarsophalangeal_2 }
-Group11.AddRoute(TouchSensor656.EventIsOver, FieldVal4278);
-{ ROUTE ts_r_tarsal_proximal_interphalangeal_2.isOver TO controller.ovJ_r_tarsal_proximal_interphalangeal_2 }
-Group11.AddRoute(TouchSensor671.EventIsOver, FieldVal4279);
-{ ROUTE ts_r_tarsal_distal_interphalangeal_2.isOver TO controller.ovJ_r_tarsal_distal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor1298.EventIsOver, FieldVal4174);
+{ ROUTE ts_l_eyelid_joint.isOver TO controller.ovJ_l_eyelid_joint }
+Group11.AddRoute(TouchSensor1338.EventIsOver, FieldVal4175);
+{ ROUTE ts_r_eyelid_joint.isOver TO controller.ovJ_r_eyelid_joint }
+Group11.AddRoute(TouchSensor1353.EventIsOver, FieldVal4176);
+{ ROUTE ts_l_eyeball_joint.isOver TO controller.ovJ_l_eyeball_joint }
+Group11.AddRoute(TouchSensor1368.EventIsOver, FieldVal4177);
+{ ROUTE ts_r_eyeball_joint.isOver TO controller.ovJ_r_eyeball_joint }
+Group11.AddRoute(TouchSensor1383.EventIsOver, FieldVal4178);
+{ ROUTE ts_l_eyebrow_joint.isOver TO controller.ovJ_l_eyebrow_joint }
+Group11.AddRoute(TouchSensor1398.EventIsOver, FieldVal4179);
+{ ROUTE ts_r_eyebrow_joint.isOver TO controller.ovJ_r_eyebrow_joint }
+Group11.AddRoute(TouchSensor1413.EventIsOver, FieldVal4180);
+{ ROUTE ts_temporomandibular.isOver TO controller.ovJ_temporomandibular }
+Group11.AddRoute(TouchSensor1428.EventIsOver, FieldVal4181);
+{ ROUTE ts_l_sternoclavicular.isOver TO controller.ovJ_l_sternoclavicular }
+Group11.AddRoute(TouchSensor1442.EventIsOver, FieldVal4182);
+{ ROUTE ts_l_acromioclavicular.isOver TO controller.ovJ_l_acromioclavicular }
+Group11.AddRoute(TouchSensor1457.EventIsOver, FieldVal4183);
+{ ROUTE ts_l_shoulder.isOver TO controller.ovJ_l_shoulder }
+Group11.AddRoute(TouchSensor1472.EventIsOver, FieldVal4184);
+{ ROUTE ts_l_elbow.isOver TO controller.ovJ_l_elbow }
+Group11.AddRoute(TouchSensor1487.EventIsOver, FieldVal4185);
+{ ROUTE ts_l_radiocarpal.isOver TO controller.ovJ_l_radiocarpal }
+Group11.AddRoute(TouchSensor1502.EventIsOver, FieldVal4186);
+{ ROUTE ts_l_midcarpal_1.isOver TO controller.ovJ_l_midcarpal_1 }
+Group11.AddRoute(TouchSensor1529.EventIsOver, FieldVal4187);
+{ ROUTE ts_l_carpometacarpal_1.isOver TO controller.ovJ_l_carpometacarpal_1 }
+Group11.AddRoute(TouchSensor1544.EventIsOver, FieldVal4188);
+{ ROUTE ts_l_metacarpophalangeal_1.isOver TO controller.ovJ_l_metacarpophalangeal_1 }
+Group11.AddRoute(TouchSensor1559.EventIsOver, FieldVal4189);
+{ ROUTE ts_l_carpal_interphalangeal_1.isOver TO controller.ovJ_l_carpal_interphalangeal_1 }
+Group11.AddRoute(TouchSensor1575.EventIsOver, FieldVal4190);
+{ ROUTE ts_l_midcarpal_2.isOver TO controller.ovJ_l_midcarpal_2 }
+Group11.AddRoute(TouchSensor1589.EventIsOver, FieldVal4191);
+{ ROUTE ts_l_carpometacarpal_2.isOver TO controller.ovJ_l_carpometacarpal_2 }
+Group11.AddRoute(TouchSensor1604.EventIsOver, FieldVal4192);
+{ ROUTE ts_l_metacarpophalangeal_2.isOver TO controller.ovJ_l_metacarpophalangeal_2 }
+Group11.AddRoute(TouchSensor1619.EventIsOver, FieldVal4193);
+{ ROUTE ts_l_carpal_proximal_interphalangeal_2.isOver TO controller.ovJ_l_carpal_proximal_interphalangeal_2 }
 end;
 
 procedure InitHAnimGimbalJointController22Part312;
 begin
-Group11.AddRoute(TouchSensor687.EventIsOver, FieldVal4280);
-{ ROUTE ts_r_cuneonavicular_3.isOver TO controller.ovJ_r_cuneonavicular_3 }
-Group11.AddRoute(TouchSensor701.EventIsOver, FieldVal4281);
-{ ROUTE ts_r_tarsometatarsal_3.isOver TO controller.ovJ_r_tarsometatarsal_3 }
-Group11.AddRoute(TouchSensor716.EventIsOver, FieldVal4282);
-{ ROUTE ts_r_metatarsophalangeal_3.isOver TO controller.ovJ_r_metatarsophalangeal_3 }
-Group11.AddRoute(TouchSensor731.EventIsOver, FieldVal4283);
-{ ROUTE ts_r_tarsal_proximal_interphalangeal_3.isOver TO controller.ovJ_r_tarsal_proximal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor746.EventIsOver, FieldVal4284);
-{ ROUTE ts_r_tarsal_distal_interphalangeal_3.isOver TO controller.ovJ_r_tarsal_distal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor762.EventIsOver, FieldVal4285);
-{ ROUTE ts_r_calcaneocuboid.isOver TO controller.ovJ_r_calcaneocuboid }
-Group11.AddRoute(TouchSensor776.EventIsOver, FieldVal4286);
-{ ROUTE ts_r_transversetarsal.isOver TO controller.ovJ_r_transversetarsal }
-Group11.AddRoute(TouchSensor791.EventIsOver, FieldVal4287);
-{ ROUTE ts_r_tarsometatarsal_4.isOver TO controller.ovJ_r_tarsometatarsal_4 }
-Group11.AddRoute(TouchSensor810.EventIsOver, FieldVal4288);
-{ ROUTE ts_r_metatarsophalangeal_4.isOver TO controller.ovJ_r_metatarsophalangeal_4 }
-Group11.AddRoute(TouchSensor825.EventIsOver, FieldVal4289);
-{ ROUTE ts_r_tarsal_proximal_interphalangeal_4.isOver TO controller.ovJ_r_tarsal_proximal_interphalangeal_4 }
-Group11.AddRoute(TouchSensor840.EventIsOver, FieldVal4290);
-{ ROUTE ts_r_tarsal_distal_interphalangeal_4.isOver TO controller.ovJ_r_tarsal_distal_interphalangeal_4 }
-Group11.AddRoute(TouchSensor856.EventIsOver, FieldVal4291);
-{ ROUTE ts_r_tarsometatarsal_5.isOver TO controller.ovJ_r_tarsometatarsal_5 }
-Group11.AddRoute(TouchSensor870.EventIsOver, FieldVal4292);
-{ ROUTE ts_r_metatarsophalangeal_5.isOver TO controller.ovJ_r_metatarsophalangeal_5 }
-Group11.AddRoute(TouchSensor885.EventIsOver, FieldVal4293);
-{ ROUTE ts_r_tarsal_proximal_interphalangeal_5.isOver TO controller.ovJ_r_tarsal_proximal_interphalangeal_5 }
-Group11.AddRoute(TouchSensor900.EventIsOver, FieldVal4294);
-{ ROUTE ts_r_tarsal_distal_interphalangeal_5.isOver TO controller.ovJ_r_tarsal_distal_interphalangeal_5 }
-Group11.AddRoute(TouchSensor916.EventIsOver, FieldVal4295);
-{ ROUTE ts_vl5.isOver TO controller.ovJ_vl5 }
-Group11.AddRoute(TouchSensor930.EventIsOver, FieldVal4296);
-{ ROUTE ts_vl4.isOver TO controller.ovJ_vl4 }
-Group11.AddRoute(TouchSensor945.EventIsOver, FieldVal4297);
-{ ROUTE ts_vl3.isOver TO controller.ovJ_vl3 }
-Group11.AddRoute(TouchSensor960.EventIsOver, FieldVal4298);
-{ ROUTE ts_vl2.isOver TO controller.ovJ_vl2 }
-Group11.AddRoute(TouchSensor975.EventIsOver, FieldVal4299);
-{ ROUTE ts_vl1.isOver TO controller.ovJ_vl1 }
+Group11.AddRoute(TouchSensor1634.EventIsOver, FieldVal4194);
+{ ROUTE ts_l_carpal_distal_interphalangeal_2.isOver TO controller.ovJ_l_carpal_distal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor1650.EventIsOver, FieldVal4195);
+{ ROUTE ts_l_midcarpal_3.isOver TO controller.ovJ_l_midcarpal_3 }
+Group11.AddRoute(TouchSensor1664.EventIsOver, FieldVal4196);
+{ ROUTE ts_l_carpometacarpal_3.isOver TO controller.ovJ_l_carpometacarpal_3 }
+Group11.AddRoute(TouchSensor1679.EventIsOver, FieldVal4197);
+{ ROUTE ts_l_metacarpophalangeal_3.isOver TO controller.ovJ_l_metacarpophalangeal_3 }
+Group11.AddRoute(TouchSensor1694.EventIsOver, FieldVal4198);
+{ ROUTE ts_l_carpal_proximal_interphalangeal_3.isOver TO controller.ovJ_l_carpal_proximal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor1709.EventIsOver, FieldVal4199);
+{ ROUTE ts_l_carpal_distal_interphalangeal_3.isOver TO controller.ovJ_l_carpal_distal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor1725.EventIsOver, FieldVal4200);
+{ ROUTE ts_l_midcarpal_4_5.isOver TO controller.ovJ_l_midcarpal_4_5 }
+Group11.AddRoute(TouchSensor1739.EventIsOver, FieldVal4201);
+{ ROUTE ts_l_carpometacarpal_4.isOver TO controller.ovJ_l_carpometacarpal_4 }
+Group11.AddRoute(TouchSensor1758.EventIsOver, FieldVal4202);
+{ ROUTE ts_l_metacarpophalangeal_4.isOver TO controller.ovJ_l_metacarpophalangeal_4 }
+Group11.AddRoute(TouchSensor1773.EventIsOver, FieldVal4203);
+{ ROUTE ts_l_carpal_proximal_interphalangeal_4.isOver TO controller.ovJ_l_carpal_proximal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor1788.EventIsOver, FieldVal4204);
+{ ROUTE ts_l_carpal_distal_interphalangeal_4.isOver TO controller.ovJ_l_carpal_distal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor1804.EventIsOver, FieldVal4205);
+{ ROUTE ts_l_carpometacarpal_5.isOver TO controller.ovJ_l_carpometacarpal_5 }
+Group11.AddRoute(TouchSensor1818.EventIsOver, FieldVal4206);
+{ ROUTE ts_l_metacarpophalangeal_5.isOver TO controller.ovJ_l_metacarpophalangeal_5 }
+Group11.AddRoute(TouchSensor1833.EventIsOver, FieldVal4207);
+{ ROUTE ts_l_carpal_proximal_interphalangeal_5.isOver TO controller.ovJ_l_carpal_proximal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor1848.EventIsOver, FieldVal4208);
+{ ROUTE ts_l_carpal_distal_interphalangeal_5.isOver TO controller.ovJ_l_carpal_distal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor1864.EventIsOver, FieldVal4209);
+{ ROUTE ts_r_sternoclavicular.isOver TO controller.ovJ_r_sternoclavicular }
+Group11.AddRoute(TouchSensor1878.EventIsOver, FieldVal4210);
+{ ROUTE ts_r_acromioclavicular.isOver TO controller.ovJ_r_acromioclavicular }
+Group11.AddRoute(TouchSensor1893.EventIsOver, FieldVal4211);
+{ ROUTE ts_r_shoulder.isOver TO controller.ovJ_r_shoulder }
+Group11.AddRoute(TouchSensor1908.EventIsOver, FieldVal4212);
+{ ROUTE ts_r_elbow.isOver TO controller.ovJ_r_elbow }
+Group11.AddRoute(TouchSensor1923.EventIsOver, FieldVal4213);
+{ ROUTE ts_r_radiocarpal.isOver TO controller.ovJ_r_radiocarpal }
 end;
 
 procedure InitHAnimGimbalJointController22Part313;
 begin
-Group11.AddRoute(TouchSensor990.EventIsOver, FieldVal4300);
-{ ROUTE ts_vt12.isOver TO controller.ovJ_vt12 }
-Group11.AddRoute(TouchSensor1005.EventIsOver, FieldVal4301);
-{ ROUTE ts_vt11.isOver TO controller.ovJ_vt11 }
-Group11.AddRoute(TouchSensor1020.EventIsOver, FieldVal4302);
-{ ROUTE ts_vt10.isOver TO controller.ovJ_vt10 }
-Group11.AddRoute(TouchSensor1035.EventIsOver, FieldVal4303);
-{ ROUTE ts_vt9.isOver TO controller.ovJ_vt9 }
-Group11.AddRoute(TouchSensor1050.EventIsOver, FieldVal4304);
-{ ROUTE ts_vt8.isOver TO controller.ovJ_vt8 }
-Group11.AddRoute(TouchSensor1065.EventIsOver, FieldVal4305);
-{ ROUTE ts_vt7.isOver TO controller.ovJ_vt7 }
-Group11.AddRoute(TouchSensor1080.EventIsOver, FieldVal4306);
-{ ROUTE ts_vt6.isOver TO controller.ovJ_vt6 }
-Group11.AddRoute(TouchSensor1095.EventIsOver, FieldVal4307);
-{ ROUTE ts_vt5.isOver TO controller.ovJ_vt5 }
-Group11.AddRoute(TouchSensor1110.EventIsOver, FieldVal4308);
-{ ROUTE ts_vt4.isOver TO controller.ovJ_vt4 }
-Group11.AddRoute(TouchSensor1125.EventIsOver, FieldVal4309);
-{ ROUTE ts_vt3.isOver TO controller.ovJ_vt3 }
-Group11.AddRoute(TouchSensor1140.EventIsOver, FieldVal4310);
-{ ROUTE ts_vt2.isOver TO controller.ovJ_vt2 }
-Group11.AddRoute(TouchSensor1155.EventIsOver, FieldVal4311);
-{ ROUTE ts_vt1.isOver TO controller.ovJ_vt1 }
-Group11.AddRoute(TouchSensor1170.EventIsOver, FieldVal4312);
-{ ROUTE ts_vc7.isOver TO controller.ovJ_vc7 }
-Group11.AddRoute(TouchSensor1193.EventIsOver, FieldVal4313);
-{ ROUTE ts_vc6.isOver TO controller.ovJ_vc6 }
-Group11.AddRoute(TouchSensor1208.EventIsOver, FieldVal4314);
-{ ROUTE ts_vc5.isOver TO controller.ovJ_vc5 }
-Group11.AddRoute(TouchSensor1223.EventIsOver, FieldVal4315);
-{ ROUTE ts_vc4.isOver TO controller.ovJ_vc4 }
-Group11.AddRoute(TouchSensor1238.EventIsOver, FieldVal4316);
-{ ROUTE ts_vc3.isOver TO controller.ovJ_vc3 }
-Group11.AddRoute(TouchSensor1253.EventIsOver, FieldVal4317);
-{ ROUTE ts_vc2.isOver TO controller.ovJ_vc2 }
-Group11.AddRoute(TouchSensor1268.EventIsOver, FieldVal4318);
-{ ROUTE ts_vc1.isOver TO controller.ovJ_vc1 }
-Group11.AddRoute(TouchSensor1283.EventIsOver, FieldVal4319);
-{ ROUTE ts_skullbase.isOver TO controller.ovJ_skullbase }
+Group11.AddRoute(TouchSensor1938.EventIsOver, FieldVal4214);
+{ ROUTE ts_r_midcarpal_1.isOver TO controller.ovJ_r_midcarpal_1 }
+Group11.AddRoute(TouchSensor1965.EventIsOver, FieldVal4215);
+{ ROUTE ts_r_carpometacarpal_1.isOver TO controller.ovJ_r_carpometacarpal_1 }
+Group11.AddRoute(TouchSensor1980.EventIsOver, FieldVal4216);
+{ ROUTE ts_r_metacarpophalangeal_1.isOver TO controller.ovJ_r_metacarpophalangeal_1 }
+Group11.AddRoute(TouchSensor1995.EventIsOver, FieldVal4217);
+{ ROUTE ts_r_carpal_interphalangeal_1.isOver TO controller.ovJ_r_carpal_interphalangeal_1 }
+Group11.AddRoute(TouchSensor2011.EventIsOver, FieldVal4218);
+{ ROUTE ts_r_midcarpal_2.isOver TO controller.ovJ_r_midcarpal_2 }
+Group11.AddRoute(TouchSensor2025.EventIsOver, FieldVal4219);
+{ ROUTE ts_r_carpometacarpal_2.isOver TO controller.ovJ_r_carpometacarpal_2 }
+Group11.AddRoute(TouchSensor2040.EventIsOver, FieldVal4220);
+{ ROUTE ts_r_metacarpophalangeal_2.isOver TO controller.ovJ_r_metacarpophalangeal_2 }
+Group11.AddRoute(TouchSensor2055.EventIsOver, FieldVal4221);
+{ ROUTE ts_r_carpal_proximal_interphalangeal_2.isOver TO controller.ovJ_r_carpal_proximal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor2070.EventIsOver, FieldVal4222);
+{ ROUTE ts_r_carpal_distal_interphalangeal_2.isOver TO controller.ovJ_r_carpal_distal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor2086.EventIsOver, FieldVal4223);
+{ ROUTE ts_r_midcarpal_3.isOver TO controller.ovJ_r_midcarpal_3 }
+Group11.AddRoute(TouchSensor2100.EventIsOver, FieldVal4224);
+{ ROUTE ts_r_carpometacarpal_3.isOver TO controller.ovJ_r_carpometacarpal_3 }
+Group11.AddRoute(TouchSensor2115.EventIsOver, FieldVal4225);
+{ ROUTE ts_r_metacarpophalangeal_3.isOver TO controller.ovJ_r_metacarpophalangeal_3 }
+Group11.AddRoute(TouchSensor2130.EventIsOver, FieldVal4226);
+{ ROUTE ts_r_carpal_proximal_interphalangeal_3.isOver TO controller.ovJ_r_carpal_proximal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor2145.EventIsOver, FieldVal4227);
+{ ROUTE ts_r_carpal_distal_interphalangeal_3.isOver TO controller.ovJ_r_carpal_distal_interphalangeal_3 }
+Group11.AddRoute(TouchSensor2161.EventIsOver, FieldVal4228);
+{ ROUTE ts_r_midcarpal_4_5.isOver TO controller.ovJ_r_midcarpal_4_5 }
+Group11.AddRoute(TouchSensor2175.EventIsOver, FieldVal4229);
+{ ROUTE ts_r_carpometacarpal_4.isOver TO controller.ovJ_r_carpometacarpal_4 }
+Group11.AddRoute(TouchSensor2194.EventIsOver, FieldVal4230);
+{ ROUTE ts_r_metacarpophalangeal_4.isOver TO controller.ovJ_r_metacarpophalangeal_4 }
+Group11.AddRoute(TouchSensor2209.EventIsOver, FieldVal4231);
+{ ROUTE ts_r_carpal_proximal_interphalangeal_4.isOver TO controller.ovJ_r_carpal_proximal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor2224.EventIsOver, FieldVal4232);
+{ ROUTE ts_r_carpal_distal_interphalangeal_4.isOver TO controller.ovJ_r_carpal_distal_interphalangeal_4 }
+Group11.AddRoute(TouchSensor2240.EventIsOver, FieldVal4233);
+{ ROUTE ts_r_carpometacarpal_5.isOver TO controller.ovJ_r_carpometacarpal_5 }
 end;
 
 procedure InitHAnimGimbalJointController22Part314;
 begin
-Group11.AddRoute(TouchSensor1298.EventIsOver, FieldVal4320);
-{ ROUTE ts_l_eyelid_joint.isOver TO controller.ovJ_l_eyelid_joint }
-Group11.AddRoute(TouchSensor1338.EventIsOver, FieldVal4321);
-{ ROUTE ts_r_eyelid_joint.isOver TO controller.ovJ_r_eyelid_joint }
-Group11.AddRoute(TouchSensor1353.EventIsOver, FieldVal4322);
-{ ROUTE ts_l_eyeball_joint.isOver TO controller.ovJ_l_eyeball_joint }
-Group11.AddRoute(TouchSensor1368.EventIsOver, FieldVal4323);
-{ ROUTE ts_r_eyeball_joint.isOver TO controller.ovJ_r_eyeball_joint }
-Group11.AddRoute(TouchSensor1383.EventIsOver, FieldVal4324);
-{ ROUTE ts_l_eyebrow_joint.isOver TO controller.ovJ_l_eyebrow_joint }
-Group11.AddRoute(TouchSensor1398.EventIsOver, FieldVal4325);
-{ ROUTE ts_r_eyebrow_joint.isOver TO controller.ovJ_r_eyebrow_joint }
-Group11.AddRoute(TouchSensor1413.EventIsOver, FieldVal4326);
-{ ROUTE ts_temporomandibular.isOver TO controller.ovJ_temporomandibular }
-Group11.AddRoute(TouchSensor1428.EventIsOver, FieldVal4327);
-{ ROUTE ts_l_sternoclavicular.isOver TO controller.ovJ_l_sternoclavicular }
-Group11.AddRoute(TouchSensor1442.EventIsOver, FieldVal4328);
-{ ROUTE ts_l_acromioclavicular.isOver TO controller.ovJ_l_acromioclavicular }
-Group11.AddRoute(TouchSensor1457.EventIsOver, FieldVal4329);
-{ ROUTE ts_l_shoulder.isOver TO controller.ovJ_l_shoulder }
-Group11.AddRoute(TouchSensor1472.EventIsOver, FieldVal4330);
-{ ROUTE ts_l_elbow.isOver TO controller.ovJ_l_elbow }
-Group11.AddRoute(TouchSensor1487.EventIsOver, FieldVal4331);
-{ ROUTE ts_l_radiocarpal.isOver TO controller.ovJ_l_radiocarpal }
-Group11.AddRoute(TouchSensor1502.EventIsOver, FieldVal4332);
-{ ROUTE ts_l_midcarpal_1.isOver TO controller.ovJ_l_midcarpal_1 }
-Group11.AddRoute(TouchSensor1529.EventIsOver, FieldVal4333);
-{ ROUTE ts_l_carpometacarpal_1.isOver TO controller.ovJ_l_carpometacarpal_1 }
-Group11.AddRoute(TouchSensor1544.EventIsOver, FieldVal4334);
-{ ROUTE ts_l_metacarpophalangeal_1.isOver TO controller.ovJ_l_metacarpophalangeal_1 }
-Group11.AddRoute(TouchSensor1559.EventIsOver, FieldVal4335);
-{ ROUTE ts_l_carpal_interphalangeal_1.isOver TO controller.ovJ_l_carpal_interphalangeal_1 }
-Group11.AddRoute(TouchSensor1575.EventIsOver, FieldVal4336);
-{ ROUTE ts_l_midcarpal_2.isOver TO controller.ovJ_l_midcarpal_2 }
-Group11.AddRoute(TouchSensor1589.EventIsOver, FieldVal4337);
-{ ROUTE ts_l_carpometacarpal_2.isOver TO controller.ovJ_l_carpometacarpal_2 }
-Group11.AddRoute(TouchSensor1604.EventIsOver, FieldVal4338);
-{ ROUTE ts_l_metacarpophalangeal_2.isOver TO controller.ovJ_l_metacarpophalangeal_2 }
-Group11.AddRoute(TouchSensor1619.EventIsOver, FieldVal4339);
-{ ROUTE ts_l_carpal_proximal_interphalangeal_2.isOver TO controller.ovJ_l_carpal_proximal_interphalangeal_2 }
+Group11.AddRoute(TouchSensor2254.EventIsOver, FieldVal4234);
+{ ROUTE ts_r_metacarpophalangeal_5.isOver TO controller.ovJ_r_metacarpophalangeal_5 }
+Group11.AddRoute(TouchSensor2269.EventIsOver, FieldVal4235);
+{ ROUTE ts_r_carpal_proximal_interphalangeal_5.isOver TO controller.ovJ_r_carpal_proximal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor2284.EventIsOver, FieldVal4236);
+{ ROUTE ts_r_carpal_distal_interphalangeal_5.isOver TO controller.ovJ_r_carpal_distal_interphalangeal_5 }
+Group11.AddRoute(TouchSensor2300.EventIsOver, FieldVal4237);
+{ ROUTE tsPrev.isOver TO controller.ovB0 }
+Group11.AddRoute(TouchSensor2511.EventIsOver, FieldVal4238);
+{ ROUTE tsNext.isOver TO controller.ovB1 }
+Group11.AddRoute(TouchSensor2524.EventIsOver, FieldVal4239);
+{ ROUTE tsUp.isOver TO controller.ovB2 }
+Group11.AddRoute(TouchSensor2537.EventIsOver, FieldVal4240);
+{ ROUTE tsDown.isOver TO controller.ovB3 }
+Group11.AddRoute(TouchSensor2550.EventIsOver, FieldVal4241);
+{ ROUTE tsSibPrev.isOver TO controller.ovB4 }
+Group11.AddRoute(TouchSensor2563.EventIsOver, FieldVal4242);
+{ ROUTE tsSibNext.isOver TO controller.ovB5 }
+Group11.AddRoute(TouchSensor2576.EventIsOver, FieldVal4243);
+{ ROUTE tsReset.isOver TO controller.ovB6 }
+Group11.AddRoute(TouchSensor2589.EventIsOver, FieldVal4244);
+{ ROUTE tsDeselect.isOver TO controller.ovB7 }
+Group11.AddRoute(TouchSensor2602.EventIsOver, FieldVal4245);
+{ ROUTE tsExport.isOver TO controller.ovB8 }
+Group11.AddRoute(TouchSensor2616.EventIsOver, FieldVal4246);
+{ ROUTE tsImport.isOver TO controller.ovB9 }
+Group11.AddRoute(TouchSensor2629.EventIsOver, FieldVal4247);
+{ ROUTE tsTReset.isOver TO controller.ovB10 }
+Group11.AddRoute(TouchSensor3028.EventIsOver, FieldVal4248);
+{ ROUTE psX.isOver TO controller.ovSl0 }
+Group11.AddRoute(PlaneSensor2682.EventIsOver, FieldVal4249);
+{ ROUTE psX.isActive TO controller.acSl0 }
+Group11.AddRoute(PlaneSensor2682.EventIsActive, FieldVal4254);
+{ ROUTE psTX.isOver TO controller.ovTSl0 }
+Group11.AddRoute(PlaneSensor2878.EventIsOver, FieldVal4250);
+{ ROUTE psTX.isActive TO controller.acTSl0 }
+Group11.AddRoute(PlaneSensor2878.EventIsActive, FieldVal4255);
+{ ROUTE csGX.isOver TO controller.ovRg0 }
+Group11.AddRoute(CylinderSensor2462.EventIsOver, FieldVal4251);
+{ ROUTE csGX.isActive TO controller.acRg0 }
 end;
 
 procedure InitHAnimGimbalJointController22Part315;
 begin
-Group11.AddRoute(TouchSensor1634.EventIsOver, FieldVal4340);
-{ ROUTE ts_l_carpal_distal_interphalangeal_2.isOver TO controller.ovJ_l_carpal_distal_interphalangeal_2 }
-Group11.AddRoute(TouchSensor1650.EventIsOver, FieldVal4341);
-{ ROUTE ts_l_midcarpal_3.isOver TO controller.ovJ_l_midcarpal_3 }
-Group11.AddRoute(TouchSensor1664.EventIsOver, FieldVal4342);
-{ ROUTE ts_l_carpometacarpal_3.isOver TO controller.ovJ_l_carpometacarpal_3 }
-Group11.AddRoute(TouchSensor1679.EventIsOver, FieldVal4343);
-{ ROUTE ts_l_metacarpophalangeal_3.isOver TO controller.ovJ_l_metacarpophalangeal_3 }
-Group11.AddRoute(TouchSensor1694.EventIsOver, FieldVal4344);
-{ ROUTE ts_l_carpal_proximal_interphalangeal_3.isOver TO controller.ovJ_l_carpal_proximal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor1709.EventIsOver, FieldVal4345);
-{ ROUTE ts_l_carpal_distal_interphalangeal_3.isOver TO controller.ovJ_l_carpal_distal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor1725.EventIsOver, FieldVal4346);
-{ ROUTE ts_l_midcarpal_4_5.isOver TO controller.ovJ_l_midcarpal_4_5 }
-Group11.AddRoute(TouchSensor1739.EventIsOver, FieldVal4347);
-{ ROUTE ts_l_carpometacarpal_4.isOver TO controller.ovJ_l_carpometacarpal_4 }
-Group11.AddRoute(TouchSensor1758.EventIsOver, FieldVal4348);
-{ ROUTE ts_l_metacarpophalangeal_4.isOver TO controller.ovJ_l_metacarpophalangeal_4 }
-Group11.AddRoute(TouchSensor1773.EventIsOver, FieldVal4349);
-{ ROUTE ts_l_carpal_proximal_interphalangeal_4.isOver TO controller.ovJ_l_carpal_proximal_interphalangeal_4 }
-Group11.AddRoute(TouchSensor1788.EventIsOver, FieldVal4350);
-{ ROUTE ts_l_carpal_distal_interphalangeal_4.isOver TO controller.ovJ_l_carpal_distal_interphalangeal_4 }
-Group11.AddRoute(TouchSensor1804.EventIsOver, FieldVal4351);
-{ ROUTE ts_l_carpometacarpal_5.isOver TO controller.ovJ_l_carpometacarpal_5 }
-Group11.AddRoute(TouchSensor1818.EventIsOver, FieldVal4352);
-{ ROUTE ts_l_metacarpophalangeal_5.isOver TO controller.ovJ_l_metacarpophalangeal_5 }
-Group11.AddRoute(TouchSensor1833.EventIsOver, FieldVal4353);
-{ ROUTE ts_l_carpal_proximal_interphalangeal_5.isOver TO controller.ovJ_l_carpal_proximal_interphalangeal_5 }
-Group11.AddRoute(TouchSensor1848.EventIsOver, FieldVal4354);
-{ ROUTE ts_l_carpal_distal_interphalangeal_5.isOver TO controller.ovJ_l_carpal_distal_interphalangeal_5 }
-Group11.AddRoute(TouchSensor1864.EventIsOver, FieldVal4355);
-{ ROUTE ts_r_sternoclavicular.isOver TO controller.ovJ_r_sternoclavicular }
-Group11.AddRoute(TouchSensor1878.EventIsOver, FieldVal4356);
-{ ROUTE ts_r_acromioclavicular.isOver TO controller.ovJ_r_acromioclavicular }
-Group11.AddRoute(TouchSensor1893.EventIsOver, FieldVal4357);
-{ ROUTE ts_r_shoulder.isOver TO controller.ovJ_r_shoulder }
-Group11.AddRoute(TouchSensor1908.EventIsOver, FieldVal4358);
-{ ROUTE ts_r_elbow.isOver TO controller.ovJ_r_elbow }
-Group11.AddRoute(TouchSensor1923.EventIsOver, FieldVal4359);
-{ ROUTE ts_r_radiocarpal.isOver TO controller.ovJ_r_radiocarpal }
-end;
-
-procedure InitHAnimGimbalJointController22Part316;
-begin
-Group11.AddRoute(TouchSensor1938.EventIsOver, FieldVal4360);
-{ ROUTE ts_r_midcarpal_1.isOver TO controller.ovJ_r_midcarpal_1 }
-Group11.AddRoute(TouchSensor1965.EventIsOver, FieldVal4361);
-{ ROUTE ts_r_carpometacarpal_1.isOver TO controller.ovJ_r_carpometacarpal_1 }
-Group11.AddRoute(TouchSensor1980.EventIsOver, FieldVal4362);
-{ ROUTE ts_r_metacarpophalangeal_1.isOver TO controller.ovJ_r_metacarpophalangeal_1 }
-Group11.AddRoute(TouchSensor1995.EventIsOver, FieldVal4363);
-{ ROUTE ts_r_carpal_interphalangeal_1.isOver TO controller.ovJ_r_carpal_interphalangeal_1 }
-Group11.AddRoute(TouchSensor2011.EventIsOver, FieldVal4364);
-{ ROUTE ts_r_midcarpal_2.isOver TO controller.ovJ_r_midcarpal_2 }
-Group11.AddRoute(TouchSensor2025.EventIsOver, FieldVal4365);
-{ ROUTE ts_r_carpometacarpal_2.isOver TO controller.ovJ_r_carpometacarpal_2 }
-Group11.AddRoute(TouchSensor2040.EventIsOver, FieldVal4366);
-{ ROUTE ts_r_metacarpophalangeal_2.isOver TO controller.ovJ_r_metacarpophalangeal_2 }
-Group11.AddRoute(TouchSensor2055.EventIsOver, FieldVal4367);
-{ ROUTE ts_r_carpal_proximal_interphalangeal_2.isOver TO controller.ovJ_r_carpal_proximal_interphalangeal_2 }
-Group11.AddRoute(TouchSensor2070.EventIsOver, FieldVal4368);
-{ ROUTE ts_r_carpal_distal_interphalangeal_2.isOver TO controller.ovJ_r_carpal_distal_interphalangeal_2 }
-Group11.AddRoute(TouchSensor2086.EventIsOver, FieldVal4369);
-{ ROUTE ts_r_midcarpal_3.isOver TO controller.ovJ_r_midcarpal_3 }
-Group11.AddRoute(TouchSensor2100.EventIsOver, FieldVal4370);
-{ ROUTE ts_r_carpometacarpal_3.isOver TO controller.ovJ_r_carpometacarpal_3 }
-Group11.AddRoute(TouchSensor2115.EventIsOver, FieldVal4371);
-{ ROUTE ts_r_metacarpophalangeal_3.isOver TO controller.ovJ_r_metacarpophalangeal_3 }
-Group11.AddRoute(TouchSensor2130.EventIsOver, FieldVal4372);
-{ ROUTE ts_r_carpal_proximal_interphalangeal_3.isOver TO controller.ovJ_r_carpal_proximal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor2145.EventIsOver, FieldVal4373);
-{ ROUTE ts_r_carpal_distal_interphalangeal_3.isOver TO controller.ovJ_r_carpal_distal_interphalangeal_3 }
-Group11.AddRoute(TouchSensor2161.EventIsOver, FieldVal4374);
-{ ROUTE ts_r_midcarpal_4_5.isOver TO controller.ovJ_r_midcarpal_4_5 }
-Group11.AddRoute(TouchSensor2175.EventIsOver, FieldVal4375);
-{ ROUTE ts_r_carpometacarpal_4.isOver TO controller.ovJ_r_carpometacarpal_4 }
-Group11.AddRoute(TouchSensor2194.EventIsOver, FieldVal4376);
-{ ROUTE ts_r_metacarpophalangeal_4.isOver TO controller.ovJ_r_metacarpophalangeal_4 }
-Group11.AddRoute(TouchSensor2209.EventIsOver, FieldVal4377);
-{ ROUTE ts_r_carpal_proximal_interphalangeal_4.isOver TO controller.ovJ_r_carpal_proximal_interphalangeal_4 }
-Group11.AddRoute(TouchSensor2224.EventIsOver, FieldVal4378);
-{ ROUTE ts_r_carpal_distal_interphalangeal_4.isOver TO controller.ovJ_r_carpal_distal_interphalangeal_4 }
-Group11.AddRoute(TouchSensor2240.EventIsOver, FieldVal4379);
-{ ROUTE ts_r_carpometacarpal_5.isOver TO controller.ovJ_r_carpometacarpal_5 }
-end;
-
-procedure InitHAnimGimbalJointController22Part317;
-begin
-Group11.AddRoute(TouchSensor2254.EventIsOver, FieldVal4380);
-{ ROUTE ts_r_metacarpophalangeal_5.isOver TO controller.ovJ_r_metacarpophalangeal_5 }
-Group11.AddRoute(TouchSensor2269.EventIsOver, FieldVal4381);
-{ ROUTE ts_r_carpal_proximal_interphalangeal_5.isOver TO controller.ovJ_r_carpal_proximal_interphalangeal_5 }
-Group11.AddRoute(TouchSensor2284.EventIsOver, FieldVal4382);
-{ ROUTE ts_r_carpal_distal_interphalangeal_5.isOver TO controller.ovJ_r_carpal_distal_interphalangeal_5 }
-Group11.AddRoute(TouchSensor2300.EventIsOver, FieldVal4383);
-{ ROUTE tsPrev.isOver TO controller.ovB0 }
-Group11.AddRoute(TouchSensor2657.EventIsOver, FieldVal4384);
-{ ROUTE tsNext.isOver TO controller.ovB1 }
-Group11.AddRoute(TouchSensor2670.EventIsOver, FieldVal4385);
-{ ROUTE tsUp.isOver TO controller.ovB2 }
-Group11.AddRoute(TouchSensor2683.EventIsOver, FieldVal4386);
-{ ROUTE tsDown.isOver TO controller.ovB3 }
-Group11.AddRoute(TouchSensor2696.EventIsOver, FieldVal4387);
-{ ROUTE tsSibPrev.isOver TO controller.ovB4 }
-Group11.AddRoute(TouchSensor2709.EventIsOver, FieldVal4388);
-{ ROUTE tsSibNext.isOver TO controller.ovB5 }
-Group11.AddRoute(TouchSensor2722.EventIsOver, FieldVal4389);
-{ ROUTE tsReset.isOver TO controller.ovB6 }
-Group11.AddRoute(TouchSensor2735.EventIsOver, FieldVal4390);
-{ ROUTE tsDeselect.isOver TO controller.ovB7 }
-Group11.AddRoute(TouchSensor2748.EventIsOver, FieldVal4391);
-{ ROUTE tsExport.isOver TO controller.ovB8 }
-Group11.AddRoute(TouchSensor2762.EventIsOver, FieldVal4392);
-{ ROUTE tsImport.isOver TO controller.ovB9 }
-Group11.AddRoute(TouchSensor2775.EventIsOver, FieldVal4393);
-{ ROUTE tsTReset.isOver TO controller.ovB10 }
-Group11.AddRoute(TouchSensor3174.EventIsOver, FieldVal4394);
-{ ROUTE psX.isOver TO controller.ovSl0 }
-Group11.AddRoute(PlaneSensor2828.EventIsOver, FieldVal4395);
-{ ROUTE psX.isActive TO controller.acSl0 }
-Group11.AddRoute(PlaneSensor2828.EventIsActive, FieldVal4400);
-{ ROUTE psTX.isOver TO controller.ovTSl0 }
-Group11.AddRoute(PlaneSensor3024.EventIsOver, FieldVal4396);
-{ ROUTE psTX.isActive TO controller.acTSl0 }
-Group11.AddRoute(PlaneSensor3024.EventIsActive, FieldVal4401);
-{ ROUTE csGX.isOver TO controller.ovRg0 }
-Group11.AddRoute(CylinderSensor2608.EventIsOver, FieldVal4397);
-{ ROUTE csGX.isActive TO controller.acRg0 }
-end;
-
-procedure InitHAnimGimbalJointController22Part318;
-begin
-Group11.AddRoute(CylinderSensor2608.EventIsActive, FieldVal4402);
+Group11.AddRoute(CylinderSensor2462.EventIsActive, FieldVal4256);
 { ROUTE tsInX.isOver TO controller.ovIn0 }
-Group11.AddRoute(TouchSensor2848.EventIsOver, FieldVal4398);
+Group11.AddRoute(TouchSensor2702.EventIsOver, FieldVal4252);
 { ROUTE tsTInX.isOver TO controller.ovTIn0 }
-Group11.AddRoute(TouchSensor3044.EventIsOver, FieldVal4399);
+Group11.AddRoute(TouchSensor2898.EventIsOver, FieldVal4253);
 { ROUTE psY.isOver TO controller.ovSl1 }
-Group11.AddRoute(PlaneSensor2882.EventIsOver, FieldVal4403);
+Group11.AddRoute(PlaneSensor2736.EventIsOver, FieldVal4257);
 { ROUTE psY.isActive TO controller.acSl1 }
-Group11.AddRoute(PlaneSensor2882.EventIsActive, FieldVal4408);
+Group11.AddRoute(PlaneSensor2736.EventIsActive, FieldVal4262);
 { ROUTE psTY.isOver TO controller.ovTSl1 }
-Group11.AddRoute(PlaneSensor3083.EventIsOver, FieldVal4404);
+Group11.AddRoute(PlaneSensor2937.EventIsOver, FieldVal4258);
 { ROUTE psTY.isActive TO controller.acTSl1 }
-Group11.AddRoute(PlaneSensor3083.EventIsActive, FieldVal4409);
+Group11.AddRoute(PlaneSensor2937.EventIsActive, FieldVal4263);
 { ROUTE csGY.isOver TO controller.ovRg1 }
-Group11.AddRoute(CylinderSensor2616.EventIsOver, FieldVal4405);
+Group11.AddRoute(CylinderSensor2470.EventIsOver, FieldVal4259);
 { ROUTE csGY.isActive TO controller.acRg1 }
-Group11.AddRoute(CylinderSensor2616.EventIsActive, FieldVal4410);
+Group11.AddRoute(CylinderSensor2470.EventIsActive, FieldVal4264);
 { ROUTE tsInY.isOver TO controller.ovIn1 }
-Group11.AddRoute(TouchSensor2902.EventIsOver, FieldVal4406);
+Group11.AddRoute(TouchSensor2756.EventIsOver, FieldVal4260);
 { ROUTE tsTInY.isOver TO controller.ovTIn1 }
-Group11.AddRoute(TouchSensor3103.EventIsOver, FieldVal4407);
+Group11.AddRoute(TouchSensor2957.EventIsOver, FieldVal4261);
 { ROUTE psZ.isOver TO controller.ovSl2 }
-Group11.AddRoute(PlaneSensor2936.EventIsOver, FieldVal4411);
+Group11.AddRoute(PlaneSensor2790.EventIsOver, FieldVal4265);
 { ROUTE psZ.isActive TO controller.acSl2 }
-Group11.AddRoute(PlaneSensor2936.EventIsActive, FieldVal4416);
+Group11.AddRoute(PlaneSensor2790.EventIsActive, FieldVal4270);
 { ROUTE psTZ.isOver TO controller.ovTSl2 }
-Group11.AddRoute(PlaneSensor3142.EventIsOver, FieldVal4412);
+Group11.AddRoute(PlaneSensor2996.EventIsOver, FieldVal4266);
 { ROUTE psTZ.isActive TO controller.acTSl2 }
-Group11.AddRoute(PlaneSensor3142.EventIsActive, FieldVal4417);
+Group11.AddRoute(PlaneSensor2996.EventIsActive, FieldVal4271);
 { ROUTE csGZ.isOver TO controller.ovRg2 }
-Group11.AddRoute(CylinderSensor2624.EventIsOver, FieldVal4413);
+Group11.AddRoute(CylinderSensor2478.EventIsOver, FieldVal4267);
 { ROUTE csGZ.isActive TO controller.acRg2 }
-Group11.AddRoute(CylinderSensor2624.EventIsActive, FieldVal4418);
+Group11.AddRoute(CylinderSensor2478.EventIsActive, FieldVal4272);
 { ROUTE tsInZ.isOver TO controller.ovIn2 }
-Group11.AddRoute(TouchSensor2956.EventIsOver, FieldVal4414);
+Group11.AddRoute(TouchSensor2810.EventIsOver, FieldVal4268);
 { ROUTE tsTInZ.isOver TO controller.ovTIn2 }
-Group11.AddRoute(TouchSensor3162.EventIsOver, FieldVal4415);
+Group11.AddRoute(TouchSensor3016.EventIsOver, FieldVal4269);
 X3D0.AddChildren([Group11]);
 end;
 
@@ -27821,9 +28136,6 @@ begin
   InitHAnimGimbalJointController22Part313;
   InitHAnimGimbalJointController22Part314;
   InitHAnimGimbalJointController22Part315;
-  InitHAnimGimbalJointController22Part316;
-  InitHAnimGimbalJointController22Part317;
-  InitHAnimGimbalJointController22Part318;
 end;
 
 function CreateHAnimGimbalJointController22: TX3DRootNode;
@@ -27831,9 +28143,9 @@ var
   Binder: THAnimGimbalJointController22ScriptBinder;
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript3213List) do
-    FreeAndNil(CompiledScript3213List[_i]);
-  SetLength(CompiledScript3213List, 0);
+  for _i := 0 to High(CompiledScript3067List) do
+    FreeAndNil(CompiledScript3067List[_i]);
+  SetLength(CompiledScript3067List, 0);
   InitHAnimGimbalJointController22Group0;
   InitHAnimGimbalJointController22Group1;
   InitHAnimGimbalJointController22Group2;
@@ -27859,11 +28171,11 @@ var
 begin
   Randomize;
   if Scene <> nil then Scene.ListenPressRelease := True;
-  for _i := 0 to High(CompiledScript3213List) do
+  for _i := 0 to High(CompiledScript3067List) do
   begin
-    CompiledScript3213List[_i].RegisterHandlers(Scene);
-    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript3213List[_i].Initialized) then
-      CompiledScript3213List[_i].Initialize(nil, Scene.NextEventTime);
+    CompiledScript3067List[_i].RegisterHandlers(Scene);
+    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript3067List[_i].Initialized) then
+      CompiledScript3067List[_i].Initialize(nil, Scene.NextEventTime);
   end;
 end;
 
@@ -27871,20 +28183,20 @@ procedure DetachHAnimGimbalJointController22Scripts;
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript3213List) do
+  for _i := 0 to High(CompiledScript3067List) do
   begin
-    CompiledScript3213List[_i].Detach;
-    FreeAndNil(CompiledScript3213List[_i]);
+    CompiledScript3067List[_i].Detach;
+    FreeAndNil(CompiledScript3067List[_i]);
   end;
-  SetLength(CompiledScript3213List, 0);
+  SetLength(CompiledScript3067List, 0);
 end;
 
 procedure UpdateHAnimGimbalJointController22Scripts(const SecondsPassed: Single);
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript3213List) do
-    CompiledScript3213List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript3067List) do
+    CompiledScript3067List[_i].Update(SecondsPassed);
 end;
 
 function HandleKeyHAnimGimbalJointController22Scripts(const AKey: String; const AShift: Boolean; const AAlt: Boolean; const ACtrl: Boolean): Boolean;
@@ -27892,8 +28204,8 @@ var
   _i: Integer;
 begin
   Result := False;
-  for _i := 0 to High(CompiledScript3213List) do
-    if CompiledScript3213List[_i].HandleKeyDown(AKey, AShift, AAlt, ACtrl, 0) then
+  for _i := 0 to High(CompiledScript3067List) do
+    if CompiledScript3067List[_i].HandleKeyDown(AKey, AShift, AAlt, ACtrl, 0) then
     begin
       Result := True;
       Exit;
@@ -27905,8 +28217,8 @@ var
   _i: Integer;
 begin
   Result := False;
-  for _i := 0 to High(CompiledScript3213List) do
-    if CompiledScript3213List[_i].HandleInputPress(Event, ContainerHeight) then
+  for _i := 0 to High(CompiledScript3067List) do
+    if CompiledScript3067List[_i].HandleInputPress(Event, ContainerHeight) then
       Result := True;
 end;
 
@@ -27915,8 +28227,8 @@ var
   _i: Integer;
 begin
   Result := False;
-  for _i := 0 to High(CompiledScript3213List) do
-    if CompiledScript3213List[_i].HandleInputRelease(Event, ContainerHeight) then
+  for _i := 0 to High(CompiledScript3067List) do
+    if CompiledScript3067List[_i].HandleInputRelease(Event, ContainerHeight) then
       Result := True;
 end;
 
@@ -27925,15 +28237,15 @@ var
   _i: Integer;
 begin
   Result := False;
-  for _i := 0 to High(CompiledScript3213List) do
-    if CompiledScript3213List[_i].HandleInputMotion(Event, ContainerHeight) then
+  for _i := 0 to High(CompiledScript3067List) do
+    if CompiledScript3067List[_i].HandleInputMotion(Event, ContainerHeight) then
       Result := True;
 end;
 
 finalization
-  while Length(CompiledScript3213List) > 0 do
+  while Length(CompiledScript3067List) > 0 do
   begin
-    FreeAndNil(CompiledScript3213List[High(CompiledScript3213List)]);
-    SetLength(CompiledScript3213List, Length(CompiledScript3213List) - 1);
+    FreeAndNil(CompiledScript3067List[High(CompiledScript3067List)]);
+    SetLength(CompiledScript3067List, Length(CompiledScript3067List) - 1);
   end;
 end.

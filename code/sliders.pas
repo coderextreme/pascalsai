@@ -71,6 +71,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     FprotoScale: Single;
     FField_protoScale: TSFFloat;
     FBack_protoScale: TSFFloat;
@@ -181,6 +182,7 @@ type
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
+    FScriptNode: TScriptNode;
     Fcoordinates: TScript89Script_MFVec3Array;
     FField_coordinates: TMFVec3f;
     FBack_coordinates: TMFVec3f;
@@ -408,6 +410,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   FprotoScale := 0.0;
   FField_protoScale := nil;
   FBack_protoScale := TSFFloat.Create(nil, False, 'protoScale', 0.0);
@@ -463,6 +466,7 @@ end;
 class function TScript35Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript35Script;
 begin
   Result := TScript35Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('protoScale') as TSFFloat, AScriptNode.FieldOrEvent('protoParameterName') as TSFString, AScriptNode.FieldOrEvent('protoScript') as TSFNode, AScriptNode.FieldOrEvent('protoValue') as TSFFloat, AScriptNode.FieldOrEvent('protoText') as TMFString);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript35Script.Destroy;
@@ -481,6 +485,7 @@ end;
 
 procedure TScript35Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_protoScale <> nil then
   begin
     FField_protoScale.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_protoScale);
@@ -1153,6 +1158,7 @@ begin
     FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
+  FScriptNode := nil;
   Fcoordinates := nil;
   FField_coordinates := nil;
   FBack_coordinates := TMFVec3f.CreateUndefined(nil, False, 'coordinates');
@@ -1243,6 +1249,7 @@ end;
 class function TScript89Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript89Script;
 begin
   Result := TScript89Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('coordinates') as TMFVec3f, AScriptNode.FieldOrEvent('coordIndexes') as TMFInt32, AScriptNode.FieldOrEvent('a') as TSFFloat, AScriptNode.FieldOrEvent('b') as TSFFloat, AScriptNode.FieldOrEvent('c') as TSFFloat, AScriptNode.FieldOrEvent('d') as TSFFloat, AScriptNode.FieldOrEvent('pdelta') as TSFFloat, AScriptNode.FieldOrEvent('tdelta') as TSFFloat, AScriptNode.FieldOrEvent('resolution') as TSFInt32);
+  Result.FScriptNode := AScriptNode;
 end;
 
 destructor TScript89Script.Destroy;
@@ -1265,6 +1272,7 @@ end;
 
 procedure TScript89Script.Detach;
 begin
+  FScriptNode := nil;
   if FField_a <> nil then
   begin
     FField_a.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_a);
