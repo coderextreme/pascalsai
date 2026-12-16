@@ -1,5 +1,7 @@
 unit ViewFrustumPrototype;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -8,7 +10,7 @@ function CreateViewFrustumPrototype: TX3DRootNode;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, X3DTime;
+uses Classes, SysUtils, X3DLoad, CastleVectors, X3DTime, Math;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -43,60 +45,60 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group15: TGroupNode;
-  WorldInfo16: TWorldInfoNode;
-  ProtoDeclare17: TX3DPrototype;
+  Group13: TGroupNode;
+  ProtoDeclare14: TX3DPrototype;
+  FieldDecl16: TX3DInterfaceDeclaration;
+  FieldVal16: TSFNode;
+  FieldDecl17: TX3DInterfaceDeclaration;
+  FieldVal17: TSFNode;
+  FieldDecl18: TX3DInterfaceDeclaration;
+  FieldVal18: TSFBool;
   FieldDecl19: TX3DInterfaceDeclaration;
-  FieldVal19: TSFNode;
+  FieldVal19: TSFColor;
   FieldDecl20: TX3DInterfaceDeclaration;
-  FieldVal20: TSFNode;
+  FieldVal20: TSFColor;
   FieldDecl21: TX3DInterfaceDeclaration;
-  FieldVal21: TSFBool;
+  FieldVal21: TSFFloat;
   FieldDecl22: TX3DInterfaceDeclaration;
-  FieldVal22: TSFColor;
+  FieldVal22: TSFFloat;
   FieldDecl23: TX3DInterfaceDeclaration;
-  FieldVal23: TSFColor;
-  FieldDecl24: TX3DInterfaceDeclaration;
-  FieldVal24: TSFFloat;
-  FieldDecl25: TX3DInterfaceDeclaration;
-  FieldVal25: TSFFloat;
-  FieldDecl26: TX3DInterfaceDeclaration;
-  FieldVal26: TSFBool;
-  Switch28: TSwitchNode;
-  Transform29: TTransformNode;
-  Transform30: TTransformNode;
-  Shape31: TShapeNode;
-  IndexedLineSet32: TIndexedLineSetNode;
-  Coordinate33: TCoordinateNode;
+  FieldVal23: TSFBool;
+  Switch25: TSwitchNode;
+  Transform26: TTransformNode;
+  Transform27: TTransformNode;
+  Shape28: TShapeNode;
+  Appearance29: TAppearanceNode;
+  Material30: TMaterialNode;
+  IndexedLineSet31: TIndexedLineSetNode;
+  Coordinate32: TCoordinateNode;
+  Shape33: TShapeNode;
   Appearance34: TAppearanceNode;
   Material35: TMaterialNode;
-  Shape36: TShapeNode;
-  Extrusion37: TExtrusionNode;
-  Appearance38: TAppearanceNode;
-  Material39: TMaterialNode;
-  Shape40: TShapeNode;
-  Sphere41: TSphereNode;
-  Script43: TScriptNode;
-  FieldVal44: TSFBool;
-  FieldVal45: TX3DEvent;
-  FieldVal46: TSFNode;
+  Extrusion36: TExtrusionNode;
+  Shape37: TShapeNode;
+  Sphere39: TSphereNode;
+  Script40: TScriptNode;
+  FieldVal41: TSFBool;
+  FieldVal42: TX3DEvent;
+  FieldVal43: TSFNode;
+  FieldVal44: TSFNode;
+  FieldVal45: TSFNode;
   FieldVal47: TSFNode;
-  FieldVal48: TSFNode;
-  FieldVal50: TSFNode;
+  FieldVal49: TX3DEvent;
+  FieldVal50: TSFFloat;
+  FieldVal51: TX3DEvent;
   FieldVal52: TX3DEvent;
-  FieldVal53: TSFFloat;
+  FieldVal53: TX3DEvent;
   FieldVal54: TX3DEvent;
   FieldVal55: TX3DEvent;
-  FieldVal56: TX3DEvent;
-  FieldVal57: TX3DEvent;
-  FieldVal58: TX3DEvent;
-  FieldVal59: TSFBool;
-  Anchor66: TAnchorNode;
-  Shape67: TShapeNode;
-  Appearance68: TAppearanceNode;
-  Material69: TMaterialNode;
-  Text70: TTextNode;
-  FontStyle71: TFontStyleNode;
+  FieldVal56: TSFBool;
+  WorldInfo63: TWorldInfoNode;
+  Anchor64: TAnchorNode;
+  Shape65: TShapeNode;
+  Appearance66: TAppearanceNode;
+  Material67: TMaterialNode;
+  Text68: TTextNode;
+  FontStyle69: TFontStyleNode;
   CompiledViewFrustumPrototypeExtrusionHelper: TViewFrustumPrototypeExtrusionHelper;
 
 procedure TViewFrustumPrototypeExtrusionHelper.BindNode(Node: TX3DNode);
@@ -118,205 +120,331 @@ begin
   end;
 end;
 
+procedure AddLinePickGeometry(const AParent: TX3DNode; const AGeometry: TX3DNode);
+var
+  CoordNode: TCoordinateNode;
+  Pts: TMFVec3f;
+  VC, CoordIdx: TMFInt32;
+  PtIdx, Seg, Cnt, S, Idx1, Idx2, I: Integer;
+  ParentGroup: TAbstractGroupingNode;
+
+  procedure AddProxyCylinder(const Pt1, Pt2: TVector3);
+  var
+    D, M, RAxis: TVector3;
+    L, ALen, CA, RAng: Single;
+    R: TVector4;
+    TN: TTransformNode;
+    SN: TShapeNode;
+    CN: TCylinderNode;
+    AN: TAppearanceNode;
+    MN: TMaterialNode;
+  begin
+    D := Pt2 - Pt1;
+    L := Sqrt(Sqr(D.X) + Sqr(D.Y) + Sqr(D.Z));
+    if L < 0.0001 then Exit;
+    D := Vector3(D.X / L, D.Y / L, D.Z / L);
+    M := Vector3((Pt1.X + Pt2.X) * 0.5, (Pt1.Y + Pt2.Y) * 0.5, (Pt1.Z + Pt2.Z) * 0.5);
+
+    if D.Y > 0.9999 then
+      R := Vector4(0, 1, 0, 0)
+    else if D.Y < -0.9999 then
+      R := Vector4(1, 0, 0, Pi)
+    else
+    begin
+      RAxis := Vector3(D.Z, 0, -D.X);
+      ALen := Sqrt(Sqr(RAxis.X) + Sqr(RAxis.Y) + Sqr(RAxis.Z));
+      if ALen > 0.0001 then
+        RAxis := Vector3(RAxis.X / ALen, RAxis.Y / ALen, RAxis.Z / ALen)
+      else
+        RAxis := Vector3(1, 0, 0);
+      CA := D.Y;
+      if CA > 1.0 then CA := 1.0 else if CA < -1.0 then CA := -1.0;
+      RAng := ArcCos(CA);
+      R := Vector4(RAxis.X, RAxis.Y, RAxis.Z, RAng);
+    end;
+
+    TN := TTransformNode.Create;
+    TN.FdTranslation.Value := M;
+    TN.FdRotation.Value := R;
+
+    SN := TShapeNode.Create;
+    CN := TCylinderNode.Create;
+    CN.FdRadius.Value := 0.025;
+    CN.FdHeight.Value := L;
+    SN.FdGeometry.Value := CN;
+
+    AN := TAppearanceNode.Create;
+    MN := TMaterialNode.Create;
+    MN.FdTransparency.Value := 0.99;
+    AN.FdMaterial.Value := MN;
+    SN.FdAppearance.Value := AN;
+
+    TN.FdChildren.Add(SN);
+    ParentGroup.FdChildren.Add(TN);
+  end;
+
+begin
+  if (AParent = nil) or (AGeometry = nil) then Exit;
+  if not (AParent is TAbstractGroupingNode) then Exit;
+  ParentGroup := AParent as TAbstractGroupingNode;
+
+  if AGeometry is TLineSetNode then
+  begin
+    if TLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    VC := TLineSetNode(AGeometry).FdVertexCount;
+    PtIdx := 0;
+    if VC.Count > 0 then
+    begin
+      for Seg := 0 to VC.Count - 1 do
+      begin
+        Cnt := VC.Items[Seg];
+        if Cnt >= 2 then
+        begin
+          for S := 0 to Cnt - 2 do
+            if PtIdx + S + 1 < Pts.Count then
+              AddProxyCylinder(Pts.Items[PtIdx + S], Pts.Items[PtIdx + S + 1]);
+        end;
+        Inc(PtIdx, Cnt);
+      end;
+    end
+    else
+    begin
+      for S := 0 to Pts.Count - 2 do
+        AddProxyCylinder(Pts.Items[S], Pts.Items[S + 1]);
+    end;
+  end
+  else if AGeometry is TIndexedLineSetNode then
+  begin
+    if TIndexedLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TIndexedLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TIndexedLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    CoordIdx := TIndexedLineSetNode(AGeometry).FdCoordIndex;
+    I := 0;
+    while I < CoordIdx.Count - 1 do
+    begin
+      Idx1 := CoordIdx.Items[I];
+      if Idx1 = -1 then
+      begin
+        Inc(I);
+        Continue;
+      end;
+      Idx2 := CoordIdx.Items[I + 1];
+      if Idx2 = -1 then
+      begin
+        Inc(I, 2);
+        Continue;
+      end;
+      if (Idx1 >= 0) and (Idx1 < Pts.Count) and (Idx2 >= 0) and (Idx2 < Pts.Count) then
+        AddProxyCylinder(Pts.Items[Idx1], Pts.Items[Idx2]);
+      Inc(I);
+    end;
+  end;
+end;
+
 procedure InitViewFrustumPrototypePart0;
 begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 0;
+X3D0.ForceVersion.Minor := 1;
 X3D0.Meta['title'] := 'ViewFrustumPrototype.x3d';
 X3D0.Meta['description'] := 'Define a view frustum associated with a given pair of Viewpoint and NavigationInfo nodes, provided as a reusable prototype.';
 X3D0.Meta['creator'] := 'Don Brutzman';
 X3D0.Meta['translated'] := '16 August 2008';
-X3D0.Meta['modified'] := '20 October 2019';
+X3D0.Meta['modified'] := 'Fri, 11 Dec 2026 15:11:33 GMT';
 X3D0.Meta['reference'] := 'ViewFrustumExample.x3d';
 X3D0.Meta['drawing'] := 'ViewFrustumComputation.png';
 X3D0.Meta['Image'] := 'ViewFrustumOverheadView.png';
 X3D0.Meta['Image'] := 'ViewFrustumObliqueView.png';
 X3D0.Meta['subject'] := 'view culling frustum';
 X3D0.Meta['identifier'] := 'https://X3dGraphics.com/examples/X3dForWebAuthors/Chapter14Prototypes/ViewFrustumPrototype.x3d';
-X3D0.Meta['generator'] := 'X3D-Edit 3.3, https://savage.nps.edu/X3D-Edit';
-X3D0.Meta['license'] := '../license.html';
-Group15 := TGroupNode.Create;
-WorldInfo16 := TWorldInfoNode.Create;
-WorldInfo16.Title := 'ViewFrustumPrototype.x3d';
-Group15.FdChildren.Add(WorldInfo16);
-ProtoDeclare17 := CreateEmptyPrototype('ViewFrustum');
-ProtoDeclare17.X3DName := 'ViewFrustum';
-FieldVal19 := TSFNode.CreateUndefined(nil, False, 'ViewpointNode');
+Group13 := TGroupNode.Create;
+ProtoDeclare14 := CreateEmptyPrototype('ViewFrustum');
+ProtoDeclare14.X3DName := 'ViewFrustum';
+FieldVal16 := TSFNode.CreateUndefined(nil, False, 'ViewpointNode');
+FieldDecl16 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl16.FieldOrEvent := FieldVal16;
+FieldVal16.ParentInterfaceDeclaration := FieldDecl16;
+ProtoDeclare14.InterfaceDeclarations.Add(FieldDecl16);
+FieldVal17 := TSFNode.CreateUndefined(nil, False, 'NavigationInfoNode');
+FieldDecl17 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl17.FieldOrEvent := FieldVal17;
+FieldVal17.ParentInterfaceDeclaration := FieldDecl17;
+ProtoDeclare14.InterfaceDeclarations.Add(FieldDecl17);
+FieldVal18 := TSFBool.Create(nil, True, 'visible', True);
+FieldDecl18 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl18.FieldOrEvent := FieldVal18;
+FieldVal18.ParentInterfaceDeclaration := FieldDecl18;
+ProtoDeclare14.InterfaceDeclarations.Add(FieldDecl18);
+FieldVal19 := TSFColor.Create(nil, True, 'lineColor', Vector3(0.9, 0.9, 0.9));
 FieldDecl19 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl19.FieldOrEvent := FieldVal19;
 FieldVal19.ParentInterfaceDeclaration := FieldDecl19;
-ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl19);
-FieldVal20 := TSFNode.CreateUndefined(nil, False, 'NavigationInfoNode');
+ProtoDeclare14.InterfaceDeclarations.Add(FieldDecl19);
+FieldVal20 := TSFColor.Create(nil, True, 'frustumColor', Vector3(0.8, 0.8, 0.8));
 FieldDecl20 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl20.FieldOrEvent := FieldVal20;
-FieldVal20.ParentInterfaceDeclaration := FieldDecl20;
-ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl20);
-FieldVal21 := TSFBool.Create(nil, True, 'visible', True);
-FieldDecl21 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl21.FieldOrEvent := FieldVal21;
-FieldVal21.ParentInterfaceDeclaration := FieldDecl21;
-ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl21);
-FieldVal22 := TSFColor.Create(nil, True, 'lineColor', Vector3(0.9, 0.9, 0.9));
-FieldDecl22 := TX3DInterfaceDeclaration.Create(nil);
 end;
 
 procedure InitViewFrustumPrototypePart1;
 begin
+FieldDecl20.FieldOrEvent := FieldVal20;
+FieldVal20.ParentInterfaceDeclaration := FieldDecl20;
+ProtoDeclare14.InterfaceDeclarations.Add(FieldDecl20);
+FieldVal21 := TSFFloat.Create(nil, True, 'transparency', 0.5);
+FieldDecl21 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl21.FieldOrEvent := FieldVal21;
+FieldVal21.ParentInterfaceDeclaration := FieldDecl21;
+ProtoDeclare14.InterfaceDeclarations.Add(FieldDecl21);
+FieldVal22 := TSFFloat.Create(nil, True, 'aspectRatio', 0.75);
+FieldDecl22 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl22.FieldOrEvent := FieldVal22;
 FieldVal22.ParentInterfaceDeclaration := FieldDecl22;
-ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl22);
-FieldVal23 := TSFColor.Create(nil, True, 'frustumColor', Vector3(0.8, 0.8, 0.8));
+ProtoDeclare14.InterfaceDeclarations.Add(FieldDecl22);
+FieldVal23 := TSFBool.CreateUndefined(nil, False, 'trace');
 FieldDecl23 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl23.FieldOrEvent := FieldVal23;
 FieldVal23.ParentInterfaceDeclaration := FieldDecl23;
-ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl23);
-FieldVal24 := TSFFloat.Create(nil, True, 'transparency', 0.5);
-FieldDecl24 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl24.FieldOrEvent := FieldVal24;
-FieldVal24.ParentInterfaceDeclaration := FieldDecl24;
-ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl24);
-FieldVal25 := TSFFloat.Create(nil, True, 'aspectRatio', 0.75);
-FieldDecl25 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl25.FieldOrEvent := FieldVal25;
-FieldVal25.ParentInterfaceDeclaration := FieldDecl25;
-ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl25);
-FieldVal26 := TSFBool.Create(nil, False, 'trace', False);
-FieldDecl26 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl26.FieldOrEvent := FieldVal26;
-FieldVal26.ParentInterfaceDeclaration := FieldDecl26;
-ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl26);
-Switch28 := TSwitchNode.Create;
-Switch28.X3DName := 'VisibilitySwitch';
-Switch28.WhichChoice := -1;
-Transform29 := TTransformNode.Create;
-Transform29.X3DName := 'PositionTransform';
-Transform29.Rotation := Vector4(0, 1, 0, 3.14159);
-Transform30 := TTransformNode.Create;
-Transform30.X3DName := 'OrientationTransform';
-Shape31 := TShapeNode.Create;
-IndexedLineSet32 := TIndexedLineSetNode.Create;
-IndexedLineSet32.X3DName := 'FrustumLines';
-IndexedLineSet32.SetCoordIndex([0, 1, 2, 3, 0, -1, 4, 5, 6, 7, 4, -1, 0, 4, -1, 1, 5, -1, 2, 6, -1, 3, 7, -1]);
-Coordinate33 := TCoordinateNode.Create;
-Coordinate33.X3DName := 'FrustumCoordinate';
-Coordinate33.SetPoint([Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]);
-IndexedLineSet32.Coord := Coordinate33;
-Shape31.Geometry := IndexedLineSet32;
+ProtoDeclare14.InterfaceDeclarations.Add(FieldDecl23);
+Switch25 := TSwitchNode.Create;
+Switch25.X3DName := 'VisibilitySwitch';
+Transform26 := TTransformNode.Create;
+Transform26.X3DName := 'PositionTransform';
+Transform26.Rotation := Vector4(0, 1, 0, 3.14159);
+Transform27 := TTransformNode.Create;
+Transform27.X3DName := 'OrientationTransform';
+Shape28 := TShapeNode.Create;
+Appearance29 := TAppearanceNode.Create;
+Material30 := TMaterialNode.Create;
+Material30.FieldOrEvent('emissiveColor', True).IsClauseNamesAdd('lineColor');
+Appearance29.Material := Material30;
+Shape28.Appearance := Appearance29;
+IndexedLineSet31 := TIndexedLineSetNode.Create;
+IndexedLineSet31.X3DName := 'FrustumLines';
+IndexedLineSet31.SetCoordIndex([0, 1, 2, 3, 0, -1, 4, 5, 6, 7, 4, -1, 0, 4, -1, 1, 5, -1, 2, 6, -1, 3, 7, -1]);
+Coordinate32 := TCoordinateNode.Create;
+Coordinate32.X3DName := 'FrustumCoordinate';
+Coordinate32.SetPoint([Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]);
+IndexedLineSet31.Coord := Coordinate32;
+AddLinePickGeometry(Transform27, IndexedLineSet31);
+Shape28.Geometry := IndexedLineSet31;
 end;
 
 procedure InitViewFrustumPrototypePart2;
 begin
+Transform27.FdChildren.Add(Shape28);
+Shape33 := TShapeNode.Create;
 Appearance34 := TAppearanceNode.Create;
+Appearance34.X3DName := 'FrustumAppearance';
 Material35 := TMaterialNode.Create;
-Material35.FieldOrEvent('emissiveColor', True).IsClauseNamesAdd('lineColor');
+Material35.FieldOrEvent('diffuseColor', True).IsClauseNamesAdd('frustumColor');
+Material35.FieldOrEvent('transparency', True).IsClauseNamesAdd('transparency');
 Appearance34.Material := Material35;
-Shape31.Appearance := Appearance34;
-Transform30.FdChildren.Add(Shape31);
-Shape36 := TShapeNode.Create;
-Extrusion37 := TExtrusionNode.Create;
-Extrusion37.X3DName := 'FrustumExtrusion';
-Shape36.Geometry := Extrusion37;
-Appearance38 := TAppearanceNode.Create;
-Appearance38.X3DName := 'FrustumAppearance';
-Material39 := TMaterialNode.Create;
-Material39.FieldOrEvent('diffuseColor', True).IsClauseNamesAdd('frustumColor');
-Material39.FieldOrEvent('transparency', True).IsClauseNamesAdd('transparency');
-Appearance38.Material := Material39;
-Shape36.Appearance := Appearance38;
-Transform30.FdChildren.Add(Shape36);
-Shape40 := TShapeNode.Create;
-Sphere41 := TSphereNode.Create;
-Sphere41.Radius := 0.08;
-Shape40.Geometry := Sphere41;
-Shape40.Appearance := Appearance38;
-Transform30.FdChildren.Add(Shape40);
-Transform29.FdChildren.Add(Transform30);
-Switch28.FdChildren.Add(Transform29);
-ProtoDeclare17.Node.FdChildren.Add(Switch28);
-Script43 := TScriptNode.Create;
-Script43.X3DName := 'GeometryComputationScript';
-Script43.DirectOutput := True;
-Script43.SetUrl(['ViewFrustumPrototypeScript.js']);
-FieldVal44 := TSFBool.CreateUndefined(Script43, True, 'visible');
-Script43.AddCustomFieldOrEvent(FieldVal44);
-FieldVal45 := TSFInt32.CreateEvent(Script43, 'visibilitySwitchSelection', False);
-Script43.AddCustomFieldOrEvent(FieldVal45);
-FieldVal46 := TSFNode.CreateUndefined(Script43, False, 'ViewpointNode');
-Script43.AddCustomFieldOrEvent(FieldVal46);
-FieldVal47 := TSFNode.CreateUndefined(Script43, False, 'NavigationInfoNode');
-Script43.AddCustomFieldOrEvent(FieldVal47);
-FieldVal48 := TSFNode.CreateUndefined(Script43, False, 'FrustumCoordinate');
+Shape33.Appearance := Appearance34;
+Extrusion36 := TExtrusionNode.Create;
+Extrusion36.X3DName := 'FrustumExtrusion';
+Shape33.Geometry := Extrusion36;
+Transform27.FdChildren.Add(Shape33);
+Shape37 := TShapeNode.Create;
+Shape37.Appearance := Appearance34;
+Sphere39 := TSphereNode.Create;
+Sphere39.Radius := 0.08;
+Shape37.Geometry := Sphere39;
+Transform27.FdChildren.Add(Shape37);
+Transform26.FdChildren.Add(Transform27);
+Switch25.FdChildren.Add(Transform26);
+ProtoDeclare14.Node.FdChildren.Add(Switch25);
+Script40 := TScriptNode.Create;
+Script40.X3DName := 'GeometryComputationScript';
+Script40.SetUrl(['ViewFrustumPrototypeScript.js']);
+Script40.DirectOutput := True;
+FieldVal41 := TSFBool.CreateUndefined(Script40, True, 'visible');
+Script40.AddCustomFieldOrEvent(FieldVal41);
+FieldVal42 := TSFInt32.CreateEvent(Script40, 'visibilitySwitchSelection', False);
+Script40.AddCustomFieldOrEvent(FieldVal42);
+FieldVal43 := TSFNode.CreateUndefined(Script40, False, 'ViewpointNode');
+Script40.AddCustomFieldOrEvent(FieldVal43);
+FieldVal44 := TSFNode.CreateUndefined(Script40, False, 'NavigationInfoNode');
+Script40.AddCustomFieldOrEvent(FieldVal44);
+FieldVal45 := TSFNode.CreateUndefined(Script40, False, 'FrustumCoordinate');
+Script40.AddCustomFieldOrEvent(FieldVal45);
+FieldVal45.Value := Coordinate32;
+FieldVal47 := TSFNode.CreateUndefined(Script40, False, 'FrustumExtrusion');
+Script40.AddCustomFieldOrEvent(FieldVal47);
+FieldVal47.Value := Extrusion36;
 end;
 
 procedure InitViewFrustumPrototypePart3;
 begin
-Script43.AddCustomFieldOrEvent(FieldVal48);
-FieldVal48.Value := Coordinate33;
-FieldVal50 := TSFNode.CreateUndefined(Script43, False, 'FrustumExtrusion');
-Script43.AddCustomFieldOrEvent(FieldVal50);
-FieldVal50.Value := Extrusion37;
-FieldVal52 := TSFBool.CreateEvent(Script43, 'recompute', True);
-Script43.AddCustomFieldOrEvent(FieldVal52);
-FieldVal53 := TSFFloat.CreateUndefined(Script43, True, 'aspectRatio');
-Script43.AddCustomFieldOrEvent(FieldVal53);
-FieldVal54 := TSFVec3f.CreateEvent(Script43, 'position_changed', False);
-Script43.AddCustomFieldOrEvent(FieldVal54);
-FieldVal55 := TSFRotation.CreateEvent(Script43, 'orientation_changed', False);
-Script43.AddCustomFieldOrEvent(FieldVal55);
-FieldVal56 := TMFVec3f.CreateEvent(Script43, 'spine_changed', False);
-Script43.AddCustomFieldOrEvent(FieldVal56);
-FieldVal57 := TMFVec2f.CreateEvent(Script43, 'scale_changed', False);
-Script43.AddCustomFieldOrEvent(FieldVal57);
-FieldVal58 := TMFVec3f.CreateEvent(Script43, 'point_changed', False);
-Script43.AddCustomFieldOrEvent(FieldVal58);
-FieldVal59 := TSFBool.CreateUndefined(Script43, False, 'trace');
-Script43.AddCustomFieldOrEvent(FieldVal59);
-Script43.FieldOrEvent('visible', True).IsClauseNamesAdd('visible');
-Script43.FieldOrEvent('ViewpointNode', True).IsClauseNamesAdd('ViewpointNode');
-Script43.FieldOrEvent('NavigationInfoNode', True).IsClauseNamesAdd('NavigationInfoNode');
-Script43.FieldOrEvent('aspectRatio', True).IsClauseNamesAdd('aspectRatio');
-Script43.FieldOrEvent('trace', True).IsClauseNamesAdd('trace');
-ProtoDeclare17.Node.FdChildren.Add(Script43);
-{ ROUTE GeometryComputationScript.visibilitySwitchSelection TO VisibilitySwitch.whichChoice }
-ProtoDeclare17.Node.AddRoute(FieldVal45, Switch28.FdWhichChoice.EventIn);
-{ ROUTE GeometryComputationScript.position_changed TO PositionTransform.translation }
-ProtoDeclare17.Node.AddRoute(FieldVal54, Transform29.FdTranslation.EventIn);
-{ ROUTE GeometryComputationScript.orientation_changed TO OrientationTransform.rotation }
-ProtoDeclare17.Node.AddRoute(FieldVal55, Transform30.FdRotation.EventIn);
+FieldVal49 := TSFBool.CreateEvent(Script40, 'recompute', True);
+Script40.AddCustomFieldOrEvent(FieldVal49);
+FieldVal50 := TSFFloat.CreateUndefined(Script40, True, 'aspectRatio');
+Script40.AddCustomFieldOrEvent(FieldVal50);
+FieldVal51 := TSFVec3f.CreateEvent(Script40, 'position_changed', False);
+Script40.AddCustomFieldOrEvent(FieldVal51);
+FieldVal52 := TSFRotation.CreateEvent(Script40, 'orientation_changed', False);
+Script40.AddCustomFieldOrEvent(FieldVal52);
+FieldVal53 := TMFVec3f.CreateEvent(Script40, 'spine_changed', False);
+Script40.AddCustomFieldOrEvent(FieldVal53);
+FieldVal54 := TMFVec2f.CreateEvent(Script40, 'scale_changed', False);
+Script40.AddCustomFieldOrEvent(FieldVal54);
+FieldVal55 := TMFVec3f.CreateEvent(Script40, 'point_changed', False);
+Script40.AddCustomFieldOrEvent(FieldVal55);
+FieldVal56 := TSFBool.CreateUndefined(Script40, False, 'trace');
+Script40.AddCustomFieldOrEvent(FieldVal56);
+Script40.FieldOrEvent('visible', True).IsClauseNamesAdd('visible');
+Script40.FieldOrEvent('ViewpointNode', True).IsClauseNamesAdd('ViewpointNode');
+Script40.FieldOrEvent('NavigationInfoNode', True).IsClauseNamesAdd('NavigationInfoNode');
+Script40.FieldOrEvent('aspectRatio', True).IsClauseNamesAdd('aspectRatio');
+Script40.FieldOrEvent('trace', True).IsClauseNamesAdd('trace');
+ProtoDeclare14.Node.FdChildren.Add(Script40);
+{ ROUTE GeometryComputationScript.visibilitySwitchSelection TO VisibilitySwitch.set_whichChoice }
+ProtoDeclare14.Node.AddRoute(FieldVal42, Switch25.FdWhichChoice.EventIn);
+{ ROUTE GeometryComputationScript.position_changed TO PositionTransform.set_translation }
+ProtoDeclare14.Node.AddRoute(FieldVal51, Transform26.FdTranslation.EventIn);
+{ ROUTE GeometryComputationScript.orientation_changed TO OrientationTransform.set_rotation }
+ProtoDeclare14.Node.AddRoute(FieldVal52, Transform27.FdRotation.EventIn);
 { ROUTE GeometryComputationScript.spine_changed TO FrustumExtrusion.set_spine }
-ProtoDeclare17.Node.AddRoute(FieldVal56, Extrusion37.EventSet_spine);
+ProtoDeclare14.Node.AddRoute(FieldVal53, Extrusion36.EventSet_spine);
 { ROUTE GeometryComputationScript.scale_changed TO FrustumExtrusion.set_scale }
-ProtoDeclare17.Node.AddRoute(FieldVal57, Extrusion37.EventSet_scale);
-{ ROUTE GeometryComputationScript.point_changed TO FrustumCoordinate.point }
-ProtoDeclare17.Node.AddRoute(FieldVal58, Coordinate33.FdPoint.EventIn);
-X3D0.AddPrototype(ProtoDeclare17);
+ProtoDeclare14.Node.AddRoute(FieldVal54, Extrusion36.EventSet_scale);
+{ ROUTE GeometryComputationScript.point_changed TO FrustumCoordinate.set_point }
+ProtoDeclare14.Node.AddRoute(FieldVal55, Coordinate32.FdPoint.EventIn);
+X3D0.AddPrototype(ProtoDeclare14);
+WorldInfo63 := TWorldInfoNode.Create;
+WorldInfo63.Title := 'ViewFrustumPrototype.x3d';
+Group13.FdChildren.Add(WorldInfo63);
+Anchor64 := TAnchorNode.Create;
+Anchor64.Description := 'ViewFrustum Example';
 end;
 
 procedure InitViewFrustumPrototypePart4;
 begin
-{ Example use is in separate scene }
-Anchor66 := TAnchorNode.Create;
-Anchor66.Description := 'ViewFrustum Example';
-Anchor66.SetUrl(['ViewFrustumExample.x3d']);
-Shape67 := TShapeNode.Create;
-Appearance68 := TAppearanceNode.Create;
-Material69 := TMaterialNode.Create;
-Material69.DiffuseColor := Vector3(0.8, 0.4, 0);
-Appearance68.Material := Material69;
-Shape67.Appearance := Appearance68;
-Text70 := TTextNode.Create;
-Text70.SetText(['ViewFrustumPrototype.x3d', 'is a Prototype declaration file.', 'For an example scene using the prototype,', 'click this text and view', 'ViewFrustumExample.x3d']);
-FontStyle71 := TFontStyleNode.Create;
-FontStyle71.Justify := fjMiddle;
-FontStyle71.JustifyMinor := fjMiddle;
-FontStyle71.Size := 0.8;
-Text70.FontStyle := FontStyle71;
-Shape67.Geometry := Text70;
-Anchor66.FdChildren.Add(Shape67);
-Group15.FdChildren.Add(Anchor66);
-X3D0.AddChildren([Group15]);
+Anchor64.SetUrl(['ViewFrustumExample.x3d']);
+Shape65 := TShapeNode.Create;
+Appearance66 := TAppearanceNode.Create;
+Material67 := TMaterialNode.Create;
+Material67.DiffuseColor := Vector3(0.8, 0.4, 0);
+Appearance66.Material := Material67;
+Shape65.Appearance := Appearance66;
+Text68 := TTextNode.Create;
+Text68.SetText(['ViewFrustumPrototype.x3d', 'is a Prototype declaration file.', 'For an example scene using the prototype,', 'click this text and view', 'ViewFrustumExample.x3d']);
+FontStyle69 := TFontStyleNode.Create;
+FontStyle69.Size := 0.8;
+FontStyle69.Justify := fjMiddle;
+FontStyle69.JustifyMinor := fjMiddle;
+Text68.FontStyle := FontStyle69;
+Shape65.Geometry := Text68;
+Anchor64.FdChildren.Add(Shape65);
+Group13.FdChildren.Add(Anchor64);
+X3D0.AddChildren([Group13]);
 end;
 
 function CreateViewFrustumPrototype: TX3DRootNode;

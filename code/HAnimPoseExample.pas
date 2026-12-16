@@ -1,5 +1,7 @@
 unit HAnimPoseExample;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -169,7 +171,7 @@ Group15.FdChildren.Add(Viewpoint23);
 HAnimPose24 := THAnimPoseNode.Create;
 HAnimPose24.X3DName := 'T_Pose';
 HAnimPose24.Description := 'arms stretched outward and level similar to letter T';
-HAnimPose24.X3DName := 'T';
+HAnimPose24.FdName.Value := 'T';
 HAnimPose24.Loa := 1;
 HAnimPose24.TransitionDuration := 1.3;
 MetadataString25 := TMetadataStringNode.Create;
@@ -179,26 +181,26 @@ HAnimPose24.FdMetadata.Value := MetadataString25;
 HAnimJoint26 := THAnimJointNode.Create;
 HAnimJoint26.X3DName := 'PoseJoint_l_shoulder_1';
 HAnimJoint26.Description := 'left shoulder';
-HAnimJoint26.X3DName := 'l_shoulder';
+HAnimJoint26.FdName.Value := 'l_shoulder';
 HAnimJoint26.Rotation := Vector4(0, 0, 1, 1.57);
 HAnimPose24.FdChildren.Add(HAnimJoint26);
 HAnimJoint27 := THAnimJointNode.Create;
 HAnimJoint27.X3DName := 'PoseJoint_r_shoulder_1';
 HAnimJoint27.Description := 'right shoulder';
-HAnimJoint27.X3DName := 'r_shoulder';
+HAnimJoint27.FdName.Value := 'r_shoulder';
 HAnimJoint27.Rotation := Vector4(0, 0, -1, 1.57);
 HAnimPose24.FdChildren.Add(HAnimJoint27);
 Group15.FdChildren.Add(HAnimPose24);
 HAnimPose28 := THAnimPoseNode.Create;
 HAnimPose28.X3DName := 'A_Pose';
 HAnimPose28.Description := 'arms stretched outward and downward similar to letter A';
-HAnimPose28.X3DName := 'A';
+HAnimPose28.FdName.Value := 'A';
 HAnimPose28.Loa := 1;
 HAnimPose28.TransitionDuration := 1.2;
 HAnimJoint29 := THAnimJointNode.Create;
 HAnimJoint29.X3DName := 'PoseJoint_l_shoulder';
 HAnimJoint29.Description := 'left shoulder';
-HAnimJoint29.X3DName := 'l_shoulder';
+HAnimJoint29.FdName.Value := 'l_shoulder';
 HAnimJoint29.Rotation := Vector4(0, 0, 1, 0.5);
 HAnimPose28.FdChildren.Add(HAnimJoint29);
 end;
@@ -208,124 +210,144 @@ begin
 HAnimJoint30 := THAnimJointNode.Create;
 HAnimJoint30.X3DName := 'PoseJoint_r_shoulder';
 HAnimJoint30.Description := 'right shoulder';
-HAnimJoint30.X3DName := 'r_shoulder';
+HAnimJoint30.FdName.Value := 'r_shoulder';
 HAnimJoint30.Rotation := Vector4(0, 0, -1, 0.5);
 HAnimPose28.FdChildren.Add(HAnimJoint30);
 Group15.FdChildren.Add(HAnimPose28);
 HAnimPose31 := THAnimPoseNode.Create;
 HAnimPose31.X3DName := 'TouchDown_Pose';
 HAnimPose31.Description := 'arms and legs stretched outward providing a TouchDown gesture';
-HAnimPose31.X3DName := 'TouchDown';
+HAnimPose31.FdName.Value := 'TouchDown';
 HAnimPose31.Loa := 1;
 HAnimPose31.TransitionDuration := 1.2;
 HAnimJoint32 := THAnimJointNode.Create;
+HAnimJoint32.FdName.Value := 'humanoid_root';
 HAnimJoint32.X3DName := 'humanoid_root';
 HAnimJoint32.Rotation := Vector4(0, 1, 0, -0.698132);
 HAnimPose31.FdChildren.Add(HAnimJoint32);
 HAnimJoint33 := THAnimJointNode.Create;
+HAnimJoint33.FdName.Value := 'l_hip';
 HAnimJoint33.X3DName := 'l_hip';
 HAnimJoint33.Rotation := Vector4(-1, 1, 1, 1);
 HAnimPose31.FdChildren.Add(HAnimJoint33);
 HAnimJoint34 := THAnimJointNode.Create;
+HAnimJoint34.FdName.Value := 'l_knee';
 HAnimJoint34.X3DName := 'l_knee';
 HAnimJoint34.Rotation := Vector4(1, 0, 0, 1);
 HAnimPose31.FdChildren.Add(HAnimJoint34);
 HAnimJoint35 := THAnimJointNode.Create;
+HAnimJoint35.FdName.Value := 'l_talocrural';
 HAnimJoint35.X3DName := 'l_talocrural';
 HAnimJoint35.Rotation := Vector4(-0.2, 0, 0.1, 0.225);
 HAnimPose31.FdChildren.Add(HAnimJoint35);
 HAnimJoint36 := THAnimJointNode.Create;
+HAnimJoint36.FdName.Value := 'r_hip';
 HAnimJoint36.X3DName := 'r_hip';
 HAnimJoint36.Rotation := Vector4(-1, -1, -1, 1);
 HAnimPose31.FdChildren.Add(HAnimJoint36);
 HAnimJoint37 := THAnimJointNode.Create;
-HAnimJoint37.X3DName := 'r_knee';
-HAnimJoint37.Rotation := Vector4(1, 0, 0, 1);
-HAnimPose31.FdChildren.Add(HAnimJoint37);
-HAnimJoint38 := THAnimJointNode.Create;
-HAnimJoint38.X3DName := 'r_talocrural';
-HAnimJoint38.Rotation := Vector4(-0.2, 0, 0.1, 0.25);
+HAnimJoint37.FdName.Value := 'r_knee';
 end;
 
 procedure InitHAnimPoseExamplePart3;
 begin
+HAnimJoint37.X3DName := 'r_knee';
+HAnimJoint37.Rotation := Vector4(1, 0, 0, 1);
+HAnimPose31.FdChildren.Add(HAnimJoint37);
+HAnimJoint38 := THAnimJointNode.Create;
+HAnimJoint38.FdName.Value := 'r_talocrural';
+HAnimJoint38.X3DName := 'r_talocrural';
+HAnimJoint38.Rotation := Vector4(-0.2, 0, 0.1, 0.25);
 HAnimPose31.FdChildren.Add(HAnimJoint38);
 HAnimJoint39 := THAnimJointNode.Create;
+HAnimJoint39.FdName.Value := 'vl5';
 HAnimJoint39.X3DName := 'vl5';
 HAnimJoint39.Rotation := Vector4(0, 0, 0.01, 0.2);
 HAnimPose31.FdChildren.Add(HAnimJoint39);
 HAnimJoint40 := THAnimJointNode.Create;
+HAnimJoint40.FdName.Value := 'vt10';
 HAnimJoint40.X3DName := 'vt10';
 HAnimJoint40.Rotation := Vector4(0, 0, 0.01, 0.1);
 HAnimPose31.FdChildren.Add(HAnimJoint40);
 HAnimJoint41 := THAnimJointNode.Create;
+HAnimJoint41.FdName.Value := 'vc4';
 HAnimJoint41.X3DName := 'vc4';
 HAnimJoint41.Rotation := Vector4(0, 0, -0.01, 0.15);
 HAnimPose31.FdChildren.Add(HAnimJoint41);
 HAnimJoint42 := THAnimJointNode.Create;
+HAnimJoint42.FdName.Value := 'l_shoulder';
 HAnimJoint42.X3DName := 'l_shoulder';
 HAnimJoint42.Rotation := Vector4(-1, 0.5, 1, 2);
 HAnimPose31.FdChildren.Add(HAnimJoint42);
 HAnimJoint43 := THAnimJointNode.Create;
+HAnimJoint43.FdName.Value := 'l_elbow';
 HAnimJoint43.X3DName := 'l_elbow';
 HAnimJoint43.Rotation := Vector4(-1, 0, 0, 1);
 HAnimPose31.FdChildren.Add(HAnimJoint43);
 HAnimJoint44 := THAnimJointNode.Create;
+HAnimJoint44.FdName.Value := 'l_radiocarpal';
 HAnimJoint44.X3DName := 'l_radiocarpal';
 HAnimPose31.FdChildren.Add(HAnimJoint44);
 HAnimJoint45 := THAnimJointNode.Create;
+HAnimJoint45.FdName.Value := 'r_shoulder';
 HAnimJoint45.X3DName := 'r_shoulder';
+end;
+
+procedure InitHAnimPoseExamplePart4;
+begin
 HAnimJoint45.Rotation := Vector4(-1, -0.5, -1, 2.6);
 HAnimPose31.FdChildren.Add(HAnimJoint45);
 HAnimJoint46 := THAnimJointNode.Create;
+HAnimJoint46.FdName.Value := 'r_elbow';
 HAnimJoint46.X3DName := 'r_elbow';
 HAnimJoint46.Rotation := Vector4(-1, 0, 0, 1);
 HAnimPose31.FdChildren.Add(HAnimJoint46);
 HAnimJoint47 := THAnimJointNode.Create;
+HAnimJoint47.FdName.Value := 'r_radiocarpal';
 HAnimJoint47.X3DName := 'r_radiocarpal';
 HAnimPose31.FdChildren.Add(HAnimJoint47);
 Group15.FdChildren.Add(HAnimPose31);
 HAnimPose48 := THAnimPoseNode.Create;
 HAnimPose48.X3DName := 'I_Pose';
 HAnimPose48.Description := 'arms and legs straight down default binding pose for baseline Humanoid';
-HAnimPose48.X3DName := 'I';
-end;
-
-procedure InitHAnimPoseExamplePart4;
-begin
+HAnimPose48.FdName.Value := 'I';
 HAnimPose48.Loa := 1;
 HAnimPose48.TransitionDuration := 1.5;
 Group15.FdChildren.Add(HAnimPose48);
 HAnimPose49 := THAnimPoseNode.Create;
 HAnimPose49.X3DName := 'H_Pose';
 HAnimPose49.Description := 'TODO experimental pose not yet implemented';
-HAnimPose49.X3DName := 'H';
+HAnimPose49.FdName.Value := 'H';
 HAnimPose49.Enabled := False;
 HAnimPose49.TransitionDuration := 1.4;
 Group15.FdChildren.Add(HAnimPose49);
 HAnimPose50 := THAnimPoseNode.Create;
 HAnimPose50.X3DName := 'FaceLeft_Pose';
 HAnimPose50.Description := 'Only modify humanoid_root Joint node to face left';
-HAnimPose50.X3DName := 'FaceLeft';
+HAnimPose50.FdName.Value := 'FaceLeft';
 HAnimPose50.Loa := 0;
 HAnimPose50.TransitionDuration := 1.1;
 HAnimJoint51 := THAnimJointNode.Create;
 HAnimJoint51.X3DName := 'FaceLeft_humanoid_root';
 HAnimJoint51.Description := 'Only rotate the model';
-HAnimJoint51.X3DName := 'humanoid_root';
+HAnimJoint51.FdName.Value := 'humanoid_root';
 HAnimJoint51.Rotation := Vector4(0, 1, 0, 1.570796);
 HAnimPose50.FdChildren.Add(HAnimJoint51);
 Group15.FdChildren.Add(HAnimPose50);
 HAnimPose52 := THAnimPoseNode.Create;
+end;
+
+procedure InitHAnimPoseExamplePart5;
+begin
 HAnimPose52.X3DName := 'FaceRight_Pose';
 HAnimPose52.Description := 'Only modify humanoid_root Joint node to face right';
-HAnimPose52.X3DName := 'FaceRight';
+HAnimPose52.FdName.Value := 'FaceRight';
 HAnimPose52.Loa := 0;
 HAnimPose52.TransitionDuration := 1.1;
 HAnimJoint53 := THAnimJointNode.Create;
 HAnimJoint53.X3DName := 'FaceRight_humanoid_root';
 HAnimJoint53.Description := 'Only rotate the model';
-HAnimJoint53.X3DName := 'humanoid_root';
+HAnimJoint53.FdName.Value := 'humanoid_root';
 HAnimJoint53.Rotation := Vector4(0, 1, 0, -1.570796);
 HAnimPose52.FdChildren.Add(HAnimJoint53);
 Group15.FdChildren.Add(HAnimPose52);
@@ -333,10 +355,6 @@ Group54 := TGroupNode.Create;
 Group54.X3DName := 'InterfaceButtonsGroup';
 Transform55 := TTransformNode.Create;
 Transform55.X3DName := 'DisplayHeader';
-end;
-
-procedure InitHAnimPoseExamplePart5;
-begin
 Transform55.Translation := Vector3(0, 2, 0);
 Shape56 := TShapeNode.Create;
 Appearance57 := TAppearanceNode.Create;
@@ -361,6 +379,10 @@ Group54.FdChildren.Add(Transform55);
 Transform61 := TTransformNode.Create;
 Transform61.X3DName := 'T_PoseInterface';
 Transform61.Translation := Vector3(-1.5, 1.5, 0);
+end;
+
+procedure InitHAnimPoseExamplePart6;
+begin
 Shape62 := TShapeNode.Create;
 Shape62.Appearance := Appearance57;
 Text64 := TTextNode.Create;
@@ -377,10 +399,6 @@ Shape62.Geometry := Text64;
 Transform61.FdChildren.Add(Shape62);
 Shape66 := TShapeNode.Create;
 Appearance67 := TAppearanceNode.Create;
-end;
-
-procedure InitHAnimPoseExamplePart6;
-begin
 Appearance67.X3DName := 'TransparentAppearance';
 Material68 := TMaterialNode.Create;
 Material68.Transparency := 0.8;
@@ -405,6 +423,10 @@ Text74.SetText(['"A" Pose']);
 Text74.FontStyle := FontStyle65;
 Shape72.Geometry := Text74;
 Transform71.FdChildren.Add(Shape72);
+end;
+
+procedure InitHAnimPoseExamplePart7;
+begin
 Shape76 := TShapeNode.Create;
 Shape76.Appearance := Appearance67;
 Box78 := TBoxNode.Create;
@@ -421,10 +443,6 @@ Transform80.X3DName := 'TouchDown_PoseInterface';
 Transform80.Translation := Vector3(-1.5, 0.5, 0);
 Shape81 := TShapeNode.Create;
 Shape81.Appearance := Appearance57;
-end;
-
-procedure InitHAnimPoseExamplePart7;
-begin
 Text83 := TTextNode.Create;
 Text83.SetText(['TouchDown Pose']);
 Text83.FontStyle := FontStyle65;
@@ -449,6 +467,10 @@ Shape90.Appearance := Appearance57;
 Text92 := TTextNode.Create;
 Text92.SetText(['"I" Pose']);
 Text92.FontStyle := FontStyle65;
+end;
+
+procedure InitHAnimPoseExamplePart8;
+begin
 Shape90.Geometry := Text92;
 Transform89.FdChildren.Add(Shape90);
 Shape94 := TShapeNode.Create;
@@ -465,10 +487,6 @@ Group54.FdChildren.Add(Transform89);
 Transform98 := TTransformNode.Create;
 Transform98.X3DName := 'FaceLeftPoseInterface';
 Transform98.Translation := Vector3(1.5, 1.5, 0);
-end;
-
-procedure InitHAnimPoseExamplePart8;
-begin
 Shape99 := TShapeNode.Create;
 Shape99.Appearance := Appearance57;
 Text101 := TTextNode.Create;
@@ -493,6 +511,10 @@ Transform107.Translation := Vector3(1.5, 1, 0);
 Shape108 := TShapeNode.Create;
 Shape108.Appearance := Appearance57;
 Text110 := TTextNode.Create;
+end;
+
+procedure InitHAnimPoseExamplePart9;
+begin
 Text110.SetText(['Face Right Pose']);
 Text110.FontStyle := FontStyle65;
 Shape108.Geometry := Text110;
@@ -509,10 +531,6 @@ TouchSensor115.Description := 'select to rotate body and Face Right, leave other
 Transform107.FdChildren.Add(TouchSensor115);
 Group54.FdChildren.Add(Transform107);
 Transform116 := TTransformNode.Create;
-end;
-
-procedure InitHAnimPoseExamplePart9;
-begin
 Transform116.X3DName := 'AnimatePosesInterface';
 Transform116.Translation := Vector3(1.5, 0.5, 0);
 Shape117 := TShapeNode.Create;
@@ -537,6 +555,10 @@ TouchSensor125 := TTouchSensorNode.Create;
 TouchSensor125.X3DName := 'AnimatePosesTouchSensor';
 TouchSensor125.Description := 'select to animate current pose to "I" pose, then back to original pose, using TimeSensor events';
 Transform116.FdChildren.Add(TouchSensor125);
+end;
+
+procedure InitHAnimPoseExamplePart10;
+begin
 TimeSensor126 := TTimeSensorNode.Create;
 TimeSensor126.X3DName := 'AnimatePosesClock';
 TimeSensor126.Description := 'directly animate several poses';
@@ -553,10 +575,6 @@ Transform128.X3DName := 'ResetDefaultPoseInterface';
 Transform128.Translation := Vector3(1.5, 0, 0);
 Shape129 := TShapeNode.Create;
 Shape129.Appearance := Appearance118;
-end;
-
-procedure InitHAnimPoseExamplePart10;
-begin
 Text131 := TTextNode.Create;
 Text131.SetText(['Reset All Joints', 'to Default "I" Pose']);
 Text131.FontStyle := FontStyle65;
@@ -575,15 +593,20 @@ Transform128.FdChildren.Add(TouchSensor136);
 Group54.FdChildren.Add(Transform128);
 Group15.FdChildren.Add(Group54);
 HAnimHumanoid137 := THAnimHumanoidNode.Create;
+HAnimHumanoid137.FdName.Value := 'HumanoidStub';
 HAnimHumanoid137.X3DName := 'HumanoidStub';
 HAnimHumanoid137.SetInfo(['humanoidVersion=2.0']);
-HAnimHumanoid137.FdPoses.Add(HAnimPose28);
-HAnimHumanoid137.FdPoses.Add(HAnimPose24);
-HAnimHumanoid137.FdPoses.Add(HAnimPose48);
-HAnimHumanoid137.FdPoses.Add(HAnimPose49);
-HAnimHumanoid137.FdPoses.Add(HAnimPose50);
-HAnimHumanoid137.FdPoses.Add(HAnimPose52);
-HAnimHumanoid137.FdPoses.Add(HAnimPose31);
+HAnimHumanoid137.FdChildren.Add(HAnimPose28);
+HAnimHumanoid137.FdChildren.Add(HAnimPose24);
+HAnimHumanoid137.FdChildren.Add(HAnimPose48);
+end;
+
+procedure InitHAnimPoseExamplePart11;
+begin
+HAnimHumanoid137.FdChildren.Add(HAnimPose49);
+HAnimHumanoid137.FdChildren.Add(HAnimPose50);
+HAnimHumanoid137.FdChildren.Add(HAnimPose52);
+HAnimHumanoid137.FdChildren.Add(HAnimPose31);
 Group15.FdChildren.Add(HAnimHumanoid137);
 Import145 := TX3DImport.Create;
 Import145.InlineNodeName := 'HumanoidInline';
@@ -597,10 +620,6 @@ Group15.AddRoute(TouchSensor79.EventIsActive, HAnimPose28.EventCommencePose);
 { ROUTE TouchDown_PoseTouchSensor.isActive TO TouchDown_Pose.commencePose }
 Group15.AddRoute(TouchSensor88.EventIsActive, HAnimPose31.EventCommencePose);
 { ROUTE I_PoseTouchSensor.isActive TO I_Pose.commencePose }
-end;
-
-procedure InitHAnimPoseExamplePart11;
-begin
 Group15.AddRoute(TouchSensor97.EventIsActive, HAnimPose48.EventCommencePose);
 { ROUTE FaceLeftTouchSensor.isActive TO FaceLeft_Pose.commencePose }
 Group15.AddRoute(TouchSensor106.EventIsActive, HAnimPose50.EventCommencePose);
@@ -631,6 +650,8 @@ begin
   InitHAnimPoseExamplePart9;
   InitHAnimPoseExamplePart10;
   InitHAnimPoseExamplePart11;
+  HAnimHumanoid137.FixJoints;
+  HAnimHumanoid137.ApplyRestPose;
   Result := X3D0;
 end;
 

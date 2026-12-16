@@ -1,5 +1,7 @@
 unit Filters;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -74,7 +76,7 @@ X3D0.Meta['description'] := 'This X3D scene involves three sound sources. Each o
 X3D0.Meta['info'] := 'This work presents an innovative solution of the spatial sound in X3DOM framework, that based on a combinational methodology. Specifically, we suggested the enrichment of X3DOM with spatial sound features, using both the X3D sound nodes and the structure of Web Audio API.';
 X3D0.Meta['creator'] := 'Efi Lakka, Athanasios Malamos, Dick Puk, Don Brutzman';
 X3D0.Meta['created'] := '28 October 2020';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:55:20 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:46:38 GMT';
 X3D0.Meta['reference'] := 'CHANGELOG.txt';
 X3D0.Meta['TODO'] := 'credit for audio files';
 X3D0.Meta['reference'] := 'https://www.medialab.hmu.gr/minipages/x3domAudio';

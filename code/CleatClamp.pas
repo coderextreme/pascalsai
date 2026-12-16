@@ -1,5 +1,7 @@
 unit CleatClamp;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -40,7 +42,7 @@ X3D0.Meta['title'] := 'CleatClamp.x3d';
 X3D0.Meta['description'] := 'Printable cleat clamp from MakerBot Thingiverse model archive, converted to X3D.';
 X3D0.Meta['created'] := '31 August 2013';
 X3D0.Meta['translated'] := '18 July 2015';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:55:09 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:46:27 GMT';
 X3D0.Meta['warning'] := 'Do not use for climbing or yachting.';
 X3D0.Meta['creator'] := 'Moritz the Maker, mx5, http://www.thingiverse.com/mx5';
 X3D0.Meta['reference'] := 'Printable cleat, http://www.thingiverse.com/thing:143653';

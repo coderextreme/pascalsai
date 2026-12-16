@@ -1,5 +1,7 @@
 unit Jin20fSegmented;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -8,7 +10,7 @@ function CreateJin20fSegmented: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, Math;
 
 var
   X3D0: TX3DRootNode;
@@ -2391,6 +2393,135 @@ var
   Material2380: TMaterialNode;
   Sphere2381: TSphereNode;
 
+procedure AddLinePickGeometry(const AParent: TX3DNode; const AGeometry: TX3DNode);
+var
+  CoordNode: TCoordinateNode;
+  Pts: TMFVec3f;
+  VC, CoordIdx: TMFInt32;
+  PtIdx, Seg, Cnt, S, Idx1, Idx2, I: Integer;
+  ParentGroup: TAbstractGroupingNode;
+
+  procedure AddProxyCylinder(const Pt1, Pt2: TVector3);
+  var
+    D, M, RAxis: TVector3;
+    L, ALen, CA, RAng: Single;
+    R: TVector4;
+    TN: TTransformNode;
+    SN: TShapeNode;
+    CN: TCylinderNode;
+    AN: TAppearanceNode;
+    MN: TMaterialNode;
+  begin
+    D := Pt2 - Pt1;
+    L := Sqrt(Sqr(D.X) + Sqr(D.Y) + Sqr(D.Z));
+    if L < 0.0001 then Exit;
+    D := Vector3(D.X / L, D.Y / L, D.Z / L);
+    M := Vector3((Pt1.X + Pt2.X) * 0.5, (Pt1.Y + Pt2.Y) * 0.5, (Pt1.Z + Pt2.Z) * 0.5);
+
+    if D.Y > 0.9999 then
+      R := Vector4(0, 1, 0, 0)
+    else if D.Y < -0.9999 then
+      R := Vector4(1, 0, 0, Pi)
+    else
+    begin
+      RAxis := Vector3(D.Z, 0, -D.X);
+      ALen := Sqrt(Sqr(RAxis.X) + Sqr(RAxis.Y) + Sqr(RAxis.Z));
+      if ALen > 0.0001 then
+        RAxis := Vector3(RAxis.X / ALen, RAxis.Y / ALen, RAxis.Z / ALen)
+      else
+        RAxis := Vector3(1, 0, 0);
+      CA := D.Y;
+      if CA > 1.0 then CA := 1.0 else if CA < -1.0 then CA := -1.0;
+      RAng := ArcCos(CA);
+      R := Vector4(RAxis.X, RAxis.Y, RAxis.Z, RAng);
+    end;
+
+    TN := TTransformNode.Create;
+    TN.FdTranslation.Value := M;
+    TN.FdRotation.Value := R;
+
+    SN := TShapeNode.Create;
+    CN := TCylinderNode.Create;
+    CN.FdRadius.Value := 0.025;
+    CN.FdHeight.Value := L;
+    SN.FdGeometry.Value := CN;
+
+    AN := TAppearanceNode.Create;
+    MN := TMaterialNode.Create;
+    MN.FdTransparency.Value := 0.99;
+    AN.FdMaterial.Value := MN;
+    SN.FdAppearance.Value := AN;
+
+    TN.FdChildren.Add(SN);
+    ParentGroup.FdChildren.Add(TN);
+  end;
+
+begin
+  if (AParent = nil) or (AGeometry = nil) then Exit;
+  if not (AParent is TAbstractGroupingNode) then Exit;
+  ParentGroup := AParent as TAbstractGroupingNode;
+
+  if AGeometry is TLineSetNode then
+  begin
+    if TLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    VC := TLineSetNode(AGeometry).FdVertexCount;
+    PtIdx := 0;
+    if VC.Count > 0 then
+    begin
+      for Seg := 0 to VC.Count - 1 do
+      begin
+        Cnt := VC.Items[Seg];
+        if Cnt >= 2 then
+        begin
+          for S := 0 to Cnt - 2 do
+            if PtIdx + S + 1 < Pts.Count then
+              AddProxyCylinder(Pts.Items[PtIdx + S], Pts.Items[PtIdx + S + 1]);
+        end;
+        Inc(PtIdx, Cnt);
+      end;
+    end
+    else
+    begin
+      for S := 0 to Pts.Count - 2 do
+        AddProxyCylinder(Pts.Items[S], Pts.Items[S + 1]);
+    end;
+  end
+  else if AGeometry is TIndexedLineSetNode then
+  begin
+    if TIndexedLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TIndexedLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TIndexedLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    CoordIdx := TIndexedLineSetNode(AGeometry).FdCoordIndex;
+    I := 0;
+    while I < CoordIdx.Count - 1 do
+    begin
+      Idx1 := CoordIdx.Items[I];
+      if Idx1 = -1 then
+      begin
+        Inc(I);
+        Continue;
+      end;
+      Idx2 := CoordIdx.Items[I + 1];
+      if Idx2 = -1 then
+      begin
+        Inc(I, 2);
+        Continue;
+      end;
+      if (Idx1 >= 0) and (Idx1 < Pts.Count) and (Idx2 >= 0) and (Idx2 < Pts.Count) then
+        AddProxyCylinder(Pts.Items[Idx1], Pts.Items[Idx2]);
+      Inc(I);
+    end;
+  end;
+end;
+
 procedure InitJin20fSegmentedPart0;
 begin
 X3D0 := TX3DRootNode.Create;
@@ -2416,40 +2547,41 @@ IndexedLineSet7.Color := Color8;
 Coordinate9 := TCoordinateNode.Create;
 Coordinate9.SetPoint([Vector3(0, 0, 0), Vector3(0.1, 0, 0), Vector3(0, 0.1, 0), Vector3(0, 0, 0.1)]);
 IndexedLineSet7.Coord := Coordinate9;
+AddLinePickGeometry(Transform5, IndexedLineSet7);
 Shape6.Geometry := IndexedLineSet7;
 Transform5.FdChildren.Add(Shape6);
 Group3.FdChildren.Add(Transform5);
 HAnimHumanoid10 := THAnimHumanoidNode.Create;
 HAnimHumanoid10.X3DName := 'hanim_JinLOA4S';
-HAnimHumanoid10.X3DName := 'JinLOA4S';
+HAnimHumanoid10.FdName.Value := 'JinLOA4S';
 HAnimHumanoid10.Version := '2.0';
 HAnimHumanoid10.Loa := 4;
 HAnimJoint11 := THAnimJointNode.Create;
 HAnimJoint11.X3DName := 'hanim_humanoid_root';
-HAnimJoint11.X3DName := 'humanoid_root';
+HAnimJoint11.FdName.Value := 'humanoid_root';
 HAnimJoint11.Center := Vector3(0, 0.77, 0);
 HAnimSegment12 := THAnimSegmentNode.Create;
 HAnimSegment12.X3DName := 'hanim_sacrum';
-HAnimSegment12.X3DName := 'sacrum';
+HAnimSegment12.FdName.Value := 'sacrum';
 Transform13 := TTransformNode.Create;
-Transform13.X3DName := 'Humanoid000';
 end;
 
 procedure InitJin20fSegmentedPart1;
 begin
+Transform13.X3DName := 'Humanoid000';
 Transform13.FdChildren.Add(Shape6);
 HAnimSegment12.FdChildren.Add(Transform13);
 HAnimJoint11.FdChildren.Add(HAnimSegment12);
 HAnimJoint15 := THAnimJointNode.Create;
 HAnimJoint15.X3DName := 'hanim_sacroiliac';
-HAnimJoint15.X3DName := 'sacroiliac';
+HAnimJoint15.FdName.Value := 'sacroiliac';
 HAnimJoint15.Center := Vector3(0, 0.826, 0.02);
 HAnimSegment16 := THAnimSegmentNode.Create;
 HAnimSegment16.X3DName := 'hanim_pelvis';
-HAnimSegment16.X3DName := 'pelvis';
+HAnimSegment16.FdName.Value := 'pelvis';
 HAnimSite17 := THAnimSiteNode.Create;
 HAnimSite17.X3DName := 'hanim_l_iliocristale_pt';
-HAnimSite17.X3DName := 'l_iliocristale';
+HAnimSite17.FdName.Value := 'l_iliocristale';
 HAnimSite17.Translation := Vector3(0.13, 0.92, 0.0035);
 TouchSensor18 := TTouchSensorNode.Create;
 TouchSensor18.Description := 'HAnimSite 33 hanim_l_iliocristale_pt';
@@ -2476,11 +2608,11 @@ Billboard25 := TBillboardNode.Create;
 Billboard25.AxisOfRotation := Vector3(0, 0, 0);
 Shape26 := TShapeNode.Create;
 Text27 := TTextNode.Create;
-Text27.SetText(['33']);
 end;
 
 procedure InitJin20fSegmentedPart2;
 begin
+Text27.SetText(['33']);
 FontStyle28 := TFontStyleNode.Create;
 FontStyle28.Size := 0.035;
 Text27.FontStyle := FontStyle28;
@@ -2490,7 +2622,7 @@ HAnimSite17.FdChildren.Add(Billboard25);
 HAnimSegment16.FdChildren.Add(HAnimSite17);
 HAnimSite29 := THAnimSiteNode.Create;
 HAnimSite29.X3DName := 'hanim_r_iliocristale_pt';
-HAnimSite29.X3DName := 'r_iliocristale';
+HAnimSite29.FdName.Value := 'r_iliocristale';
 HAnimSite29.Translation := Vector3(-0.13, 0.92, 0.0035);
 TouchSensor30 := TTouchSensorNode.Create;
 TouchSensor30.Description := 'HAnimSite 36 hanim_r_iliocristale_pt';
@@ -2520,18 +2652,18 @@ Text39 := TTextNode.Create;
 Text39.SetText(['36']);
 FontStyle40 := TFontStyleNode.Create;
 FontStyle40.Size := 0.035;
-Text39.FontStyle := FontStyle40;
 end;
 
 procedure InitJin20fSegmentedPart3;
 begin
+Text39.FontStyle := FontStyle40;
 Shape38.Geometry := Text39;
 Billboard37.FdChildren.Add(Shape38);
 HAnimSite29.FdChildren.Add(Billboard37);
 HAnimSegment16.FdChildren.Add(HAnimSite29);
 HAnimSite41 := THAnimSiteNode.Create;
 HAnimSite41.X3DName := 'hanim_l_trochanterion_pt';
-HAnimSite41.X3DName := 'l_trochanterion';
+HAnimSite41.FdName.Value := 'l_trochanterion';
 HAnimSite41.Translation := Vector3(0.14, 0.8, 0.0035);
 TouchSensor42 := TTouchSensorNode.Create;
 TouchSensor42.Description := 'HAnimSite 42 hanim_l_trochanterion_pt';
@@ -2564,15 +2696,15 @@ FontStyle52.Size := 0.035;
 Text51.FontStyle := FontStyle52;
 Shape50.Geometry := Text51;
 Billboard49.FdChildren.Add(Shape50);
-HAnimSite41.FdChildren.Add(Billboard49);
 end;
 
 procedure InitJin20fSegmentedPart4;
 begin
+HAnimSite41.FdChildren.Add(Billboard49);
 HAnimSegment16.FdChildren.Add(HAnimSite41);
 HAnimSite53 := THAnimSiteNode.Create;
 HAnimSite53.X3DName := 'hanim_r_trochanterion_pt';
-HAnimSite53.X3DName := 'r_trochanterion';
+HAnimSite53.FdName.Value := 'r_trochanterion';
 HAnimSite53.Translation := Vector3(-0.14, 0.8, 0.0035);
 TouchSensor54 := TTouchSensorNode.Create;
 TouchSensor54.Description := 'HAnimSite 46 hanim_r_trochanterion_pt';
@@ -2608,12 +2740,12 @@ Billboard61.FdChildren.Add(Shape62);
 HAnimSite53.FdChildren.Add(Billboard61);
 HAnimSegment16.FdChildren.Add(HAnimSite53);
 HAnimSite65 := THAnimSiteNode.Create;
-HAnimSite65.X3DName := 'hanim_l_asis_pt';
 end;
 
 procedure InitJin20fSegmentedPart5;
 begin
-HAnimSite65.X3DName := 'l_asis';
+HAnimSite65.X3DName := 'hanim_l_asis_pt';
+HAnimSite65.FdName.Value := 'l_asis';
 HAnimSite65.Translation := Vector3(0.1, 0.86, 0.0035);
 TouchSensor66 := TTouchSensorNode.Create;
 TouchSensor66.Description := 'HAnimSite 32 hanim_l_asis_pt';
@@ -2650,13 +2782,13 @@ HAnimSite65.FdChildren.Add(Billboard73);
 HAnimSegment16.FdChildren.Add(HAnimSite65);
 HAnimSite77 := THAnimSiteNode.Create;
 HAnimSite77.X3DName := 'hanim_r_asis_pt';
-HAnimSite77.X3DName := 'r_asis';
+HAnimSite77.FdName.Value := 'r_asis';
 HAnimSite77.Translation := Vector3(-0.1, 0.86, 0.0035);
-TouchSensor78 := TTouchSensorNode.Create;
 end;
 
 procedure InitJin20fSegmentedPart6;
 begin
+TouchSensor78 := TTouchSensorNode.Create;
 TouchSensor78.Description := 'HAnimSite 35 hanim_r_asis_pt';
 HAnimSite77.FdChildren.Add(TouchSensor78);
 Shape79 := TShapeNode.Create;
@@ -2691,16 +2823,16 @@ HAnimSite77.FdChildren.Add(Billboard85);
 HAnimSegment16.FdChildren.Add(HAnimSite77);
 HAnimSite89 := THAnimSiteNode.Create;
 HAnimSite89.X3DName := 'hanim_l_psis_pt';
-HAnimSite89.X3DName := 'l_psis';
+HAnimSite89.FdName.Value := 'l_psis';
 HAnimSite89.Translation := Vector3(0.05, 0.84, -0.11);
 TouchSensor90 := TTouchSensorNode.Create;
 TouchSensor90.Description := 'HAnimSite 34 hanim_l_psis_pt';
 HAnimSite89.FdChildren.Add(TouchSensor90);
-Shape91 := TShapeNode.Create;
 end;
 
 procedure InitJin20fSegmentedPart7;
 begin
+Shape91 := TShapeNode.Create;
 Appearance92 := TAppearanceNode.Create;
 Material93 := TMaterialNode.Create;
 Material93.DiffuseColor := Vector3(1, 1, 1);
@@ -2732,7 +2864,7 @@ HAnimSite89.FdChildren.Add(Billboard97);
 HAnimSegment16.FdChildren.Add(HAnimSite89);
 HAnimSite101 := THAnimSiteNode.Create;
 HAnimSite101.X3DName := 'hanim_r_psis_pt';
-HAnimSite101.X3DName := 'r_psis';
+HAnimSite101.FdName.Value := 'r_psis';
 HAnimSite101.Translation := Vector3(-0.05, 0.84, -0.11);
 TouchSensor102 := TTouchSensorNode.Create;
 TouchSensor102.Description := 'HAnimSite 37 hanim_r_psis_pt';
@@ -2740,11 +2872,11 @@ HAnimSite101.FdChildren.Add(TouchSensor102);
 Shape103 := TShapeNode.Create;
 Appearance104 := TAppearanceNode.Create;
 Material105 := TMaterialNode.Create;
-Material105.DiffuseColor := Vector3(1, 1, 1);
 end;
 
 procedure InitJin20fSegmentedPart8;
 begin
+Material105.DiffuseColor := Vector3(1, 1, 1);
 Appearance104.Material := Material105;
 Shape103.Appearance := Appearance104;
 IndexedFaceSet106 := TIndexedFaceSetNode.Create;
@@ -2773,7 +2905,7 @@ HAnimSite101.FdChildren.Add(Billboard109);
 HAnimSegment16.FdChildren.Add(HAnimSite101);
 HAnimSite113 := THAnimSiteNode.Create;
 HAnimSite113.X3DName := 'hanim_crotch_pt';
-HAnimSite113.X3DName := 'crotch';
+HAnimSite113.FdName.Value := 'crotch';
 HAnimSite113.Translation := Vector3(0, 0.703, 0);
 TouchSensor114 := TTouchSensorNode.Create;
 TouchSensor114.Description := 'HAnimSite 38 hanim_crotch_pt';
@@ -2784,11 +2916,11 @@ Material117 := TMaterialNode.Create;
 Material117.DiffuseColor := Vector3(1, 1, 1);
 Appearance116.Material := Material117;
 Shape115.Appearance := Appearance116;
-IndexedFaceSet118 := TIndexedFaceSetNode.Create;
 end;
 
 procedure InitJin20fSegmentedPart9;
 begin
+IndexedFaceSet118 := TIndexedFaceSetNode.Create;
 IndexedFaceSet118.Solid := False;
 IndexedFaceSet118.CreaseAngle := 0.5;
 IndexedFaceSet118.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
@@ -2814,7 +2946,7 @@ HAnimSite113.FdChildren.Add(Billboard121);
 HAnimSegment16.FdChildren.Add(HAnimSite113);
 HAnimSite125 := THAnimSiteNode.Create;
 HAnimSite125.X3DName := 'hanim_buttocks_standing_wall_contact_point_pt';
-HAnimSite125.X3DName := 'buttocks_standing_wall_contact_point';
+HAnimSite125.FdName.Value := 'buttocks_standing_wall_contact_point';
 HAnimSite125.Translation := Vector3(0, 0.8, -0.15);
 TouchSensor126 := TTouchSensorNode.Create;
 TouchSensor126.Description := 'HAnimSite 93 hanim_buttocks_standing_wall_contact_point_pt';
@@ -2828,11 +2960,11 @@ Shape127.Appearance := Appearance128;
 IndexedFaceSet130 := TIndexedFaceSetNode.Create;
 IndexedFaceSet130.Solid := False;
 IndexedFaceSet130.CreaseAngle := 0.5;
-IndexedFaceSet130.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 end;
 
 procedure InitJin20fSegmentedPart10;
 begin
+IndexedFaceSet130.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA131 := TColorRGBANode.Create;
 ColorRGBA131.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet130.Color := ColorRGBA131;
@@ -2862,23 +2994,24 @@ LineSet138.Color := ColorRGBA139;
 Coordinate140 := TCoordinateNode.Create;
 Coordinate140.SetPoint([Vector3(0, 0.826, 0.02), Vector3(0, 0.77, 0)]);
 LineSet138.Coord := Coordinate140;
+AddLinePickGeometry(HAnimSegment16, LineSet138);
 Shape137.Geometry := LineSet138;
 HAnimSegment16.FdChildren.Add(Shape137);
 HAnimJoint15.FdChildren.Add(HAnimSegment16);
 HAnimJoint141 := THAnimJointNode.Create;
 HAnimJoint141.X3DName := 'hanim_l_hip';
-HAnimJoint141.X3DName := 'l_hip';
+HAnimJoint141.FdName.Value := 'l_hip';
 HAnimJoint141.Center := Vector3(0.095, 0.8266, -0.0183);
 HAnimSegment142 := THAnimSegmentNode.Create;
 HAnimSegment142.X3DName := 'hanim_l_thigh';
-HAnimSegment142.X3DName := 'l_thigh';
-HAnimSite143 := THAnimSiteNode.Create;
 end;
 
 procedure InitJin20fSegmentedPart11;
 begin
+HAnimSegment142.FdName.Value := 'l_thigh';
+HAnimSite143 := THAnimSiteNode.Create;
 HAnimSite143.X3DName := 'hanim_l_knee_crease_pt';
-HAnimSite143.X3DName := 'l_knee_crease';
+HAnimSite143.FdName.Value := 'l_knee_crease';
 HAnimSite143.Translation := Vector3(0.09, 0.41, -0.056);
 TouchSensor144 := TTouchSensorNode.Create;
 TouchSensor144.Description := 'HAnimSite 90 hanim_l_knee_crease_pt';
@@ -2915,12 +3048,12 @@ HAnimSite143.FdChildren.Add(Billboard151);
 HAnimSegment142.FdChildren.Add(HAnimSite143);
 HAnimSite155 := THAnimSiteNode.Create;
 HAnimSite155.X3DName := 'hanim_l_femoral_medial_epicondyle_pt';
-HAnimSite155.X3DName := 'l_femoral_medial_epicondyle';
-HAnimSite155.Translation := Vector3(0.039, 0.41, -0.01);
 end;
 
 procedure InitJin20fSegmentedPart12;
 begin
+HAnimSite155.FdName.Value := 'l_femoral_medial_epicondyle';
+HAnimSite155.Translation := Vector3(0.039, 0.41, -0.01);
 TouchSensor156 := TTouchSensorNode.Create;
 TouchSensor156.Description := 'HAnimSite 40 hanim_l_femoral_medial_epicondyle_pt';
 HAnimSite155.FdChildren.Add(TouchSensor156);
@@ -2956,15 +3089,15 @@ HAnimSite155.FdChildren.Add(Billboard163);
 HAnimSegment142.FdChildren.Add(HAnimSite155);
 HAnimSite167 := THAnimSiteNode.Create;
 HAnimSite167.X3DName := 'hanim_l_femoral_lateral_epicondyle_pt';
-HAnimSite167.X3DName := 'l_femoral_lateral_epicondyle';
+HAnimSite167.FdName.Value := 'l_femoral_lateral_epicondyle';
 HAnimSite167.Translation := Vector3(0.127, 0.41, -0.01);
 TouchSensor168 := TTouchSensorNode.Create;
-TouchSensor168.Description := 'HAnimSite 39 hanim_l_femoral_lateral_epicondyle_pt';
-HAnimSite167.FdChildren.Add(TouchSensor168);
 end;
 
 procedure InitJin20fSegmentedPart13;
 begin
+TouchSensor168.Description := 'HAnimSite 39 hanim_l_femoral_lateral_epicondyle_pt';
+HAnimSite167.FdChildren.Add(TouchSensor168);
 Shape169 := TShapeNode.Create;
 Appearance170 := TAppearanceNode.Create;
 Material171 := TMaterialNode.Create;
@@ -2997,18 +3130,18 @@ HAnimSite167.FdChildren.Add(Billboard175);
 HAnimSegment142.FdChildren.Add(HAnimSite167);
 HAnimSite179 := THAnimSiteNode.Create;
 HAnimSite179.X3DName := 'hanim_l_suprapatella_pt';
-HAnimSite179.X3DName := 'l_suprapatella';
+HAnimSite179.FdName.Value := 'l_suprapatella';
 HAnimSite179.Translation := Vector3(0.085, 0.41, 0.042);
 TouchSensor180 := TTouchSensorNode.Create;
 TouchSensor180.Description := 'HAnimSite 41 hanim_l_suprapatella_pt';
 HAnimSite179.FdChildren.Add(TouchSensor180);
 Shape181 := TShapeNode.Create;
-Appearance182 := TAppearanceNode.Create;
-Material183 := TMaterialNode.Create;
 end;
 
 procedure InitJin20fSegmentedPart14;
 begin
+Appearance182 := TAppearanceNode.Create;
+Material183 := TMaterialNode.Create;
 Material183.DiffuseColor := Vector3(1, 1, 1);
 Appearance182.Material := Material183;
 Shape181.Appearance := Appearance182;
@@ -3045,23 +3178,24 @@ LineSet192.Color := ColorRGBA193;
 Coordinate194 := TCoordinateNode.Create;
 Coordinate194.SetPoint([Vector3(0.095, 0.8266, -0.0183), Vector3(0, 0.826, 0.02)]);
 LineSet192.Coord := Coordinate194;
+AddLinePickGeometry(HAnimSegment142, LineSet192);
 Shape191.Geometry := LineSet192;
-HAnimSegment142.FdChildren.Add(Shape191);
-HAnimJoint141.FdChildren.Add(HAnimSegment142);
-HAnimJoint195 := THAnimJointNode.Create;
 end;
 
 procedure InitJin20fSegmentedPart15;
 begin
+HAnimSegment142.FdChildren.Add(Shape191);
+HAnimJoint141.FdChildren.Add(HAnimSegment142);
+HAnimJoint195 := THAnimJointNode.Create;
 HAnimJoint195.X3DName := 'hanim_l_knee';
-HAnimJoint195.X3DName := 'l_knee';
+HAnimJoint195.FdName.Value := 'l_knee';
 HAnimJoint195.Center := Vector3(0.0926, 0.4088, -0.01944);
 HAnimSegment196 := THAnimSegmentNode.Create;
 HAnimSegment196.X3DName := 'hanim_l_calf';
-HAnimSegment196.X3DName := 'l_calf';
+HAnimSegment196.FdName.Value := 'l_calf';
 HAnimSite197 := THAnimSiteNode.Create;
 HAnimSite197.X3DName := 'hanim_l_tibiale_pt';
-HAnimSite197.X3DName := 'l_tibiale';
+HAnimSite197.FdName.Value := 'l_tibiale';
 HAnimSite197.Translation := Vector3(0.09, 0.31, 0.038);
 TouchSensor198 := TTouchSensorNode.Create;
 TouchSensor198.Description := 'HAnimSite 47 hanim_l_tibiale_pt';
@@ -3090,19 +3224,19 @@ Shape206 := TShapeNode.Create;
 Text207 := TTextNode.Create;
 Text207.SetText(['47']);
 FontStyle208 := TFontStyleNode.Create;
-FontStyle208.Size := 0.035;
-Text207.FontStyle := FontStyle208;
-Shape206.Geometry := Text207;
 end;
 
 procedure InitJin20fSegmentedPart16;
 begin
+FontStyle208.Size := 0.035;
+Text207.FontStyle := FontStyle208;
+Shape206.Geometry := Text207;
 Billboard205.FdChildren.Add(Shape206);
 HAnimSite197.FdChildren.Add(Billboard205);
 HAnimSegment196.FdChildren.Add(HAnimSite197);
 HAnimSite209 := THAnimSiteNode.Create;
 HAnimSite209.X3DName := 'hanim_l_medial_malleolus_pt';
-HAnimSite209.X3DName := 'l_medial_malleolus';
+HAnimSite209.FdName.Value := 'l_medial_malleolus';
 HAnimSite209.Translation := Vector3(0.061, 0.095, -0.02);
 TouchSensor210 := TTouchSensorNode.Create;
 TouchSensor210.Description := 'HAnimSite 48 hanim_l_medial_malleolus_pt';
@@ -3134,16 +3268,16 @@ FontStyle220 := TFontStyleNode.Create;
 FontStyle220.Size := 0.035;
 Text219.FontStyle := FontStyle220;
 Shape218.Geometry := Text219;
-Billboard217.FdChildren.Add(Shape218);
-HAnimSite209.FdChildren.Add(Billboard217);
-HAnimSegment196.FdChildren.Add(HAnimSite209);
 end;
 
 procedure InitJin20fSegmentedPart17;
 begin
+Billboard217.FdChildren.Add(Shape218);
+HAnimSite209.FdChildren.Add(Billboard217);
+HAnimSegment196.FdChildren.Add(HAnimSite209);
 HAnimSite221 := THAnimSiteNode.Create;
 HAnimSite221.X3DName := 'hanim_l_lateral_malleolus_pt';
-HAnimSite221.X3DName := 'l_lateral_malleolus';
+HAnimSite221.FdName.Value := 'l_lateral_malleolus';
 HAnimSite221.Translation := Vector3(0.12, 0.095, -0.02);
 TouchSensor222 := TTouchSensorNode.Create;
 TouchSensor222.Description := 'HAnimSite 49 hanim_l_lateral_malleolus_pt';
@@ -3178,32 +3312,33 @@ Shape230.Geometry := Text231;
 Billboard229.FdChildren.Add(Shape230);
 HAnimSite221.FdChildren.Add(Billboard229);
 HAnimSegment196.FdChildren.Add(HAnimSite221);
-Shape233 := TShapeNode.Create;
-LineSet234 := TLineSetNode.Create;
-LineSet234.SetVertexCount([2]);
 end;
 
 procedure InitJin20fSegmentedPart18;
 begin
+Shape233 := TShapeNode.Create;
+LineSet234 := TLineSetNode.Create;
+LineSet234.SetVertexCount([2]);
 ColorRGBA235 := TColorRGBANode.Create;
 ColorRGBA235.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet234.Color := ColorRGBA235;
 Coordinate236 := TCoordinateNode.Create;
 Coordinate236.SetPoint([Vector3(0.0926, 0.4088, -0.01944), Vector3(0.095, 0.8266, -0.0183)]);
 LineSet234.Coord := Coordinate236;
+AddLinePickGeometry(HAnimSegment196, LineSet234);
 Shape233.Geometry := LineSet234;
 HAnimSegment196.FdChildren.Add(Shape233);
 HAnimJoint195.FdChildren.Add(HAnimSegment196);
 HAnimJoint237 := THAnimJointNode.Create;
 HAnimJoint237.X3DName := 'hanim_l_talocrural';
-HAnimJoint237.X3DName := 'l_talocrural';
+HAnimJoint237.FdName.Value := 'l_talocrural';
 HAnimJoint237.Center := Vector3(0.0888, 0.09545, -0.01045);
 HAnimSegment238 := THAnimSegmentNode.Create;
 HAnimSegment238.X3DName := 'hanim_l_talus';
-HAnimSegment238.X3DName := 'l_talus';
+HAnimSegment238.FdName.Value := 'l_talus';
 HAnimSite239 := THAnimSiteNode.Create;
 HAnimSite239.X3DName := 'hanim_l_sphyrion_pt';
-HAnimSite239.X3DName := 'l_sphyrion';
+HAnimSite239.FdName.Value := 'l_sphyrion';
 HAnimSite239.Translation := Vector3(0.054, 0.065, -0.02);
 TouchSensor240 := TTouchSensorNode.Create;
 TouchSensor240.Description := 'HAnimSite 50 hanim_l_sphyrion_pt';
@@ -3221,14 +3356,14 @@ IndexedFaceSet244.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1,
 ColorRGBA245 := TColorRGBANode.Create;
 ColorRGBA245.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet244.Color := ColorRGBA245;
-Coordinate246 := TCoordinateNode.Create;
-Coordinate246.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
-IndexedFaceSet244.Coord := Coordinate246;
-Shape241.Geometry := IndexedFaceSet244;
 end;
 
 procedure InitJin20fSegmentedPart19;
 begin
+Coordinate246 := TCoordinateNode.Create;
+Coordinate246.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
+IndexedFaceSet244.Coord := Coordinate246;
+Shape241.Geometry := IndexedFaceSet244;
 HAnimSite239.FdChildren.Add(Shape241);
 Billboard247 := TBillboardNode.Create;
 Billboard247.AxisOfRotation := Vector3(0, 0, 0);
@@ -3244,7 +3379,7 @@ HAnimSite239.FdChildren.Add(Billboard247);
 HAnimSegment238.FdChildren.Add(HAnimSite239);
 HAnimSite251 := THAnimSiteNode.Create;
 HAnimSite251.X3DName := 'hanim_l_calcaneus_posterior_pt';
-HAnimSite251.X3DName := 'l_calcaneus_posterior';
+HAnimSite251.FdName.Value := 'l_calcaneus_posterior';
 HAnimSite251.Translation := Vector3(0.09, 0.03, -0.06);
 TouchSensor252 := TTouchSensorNode.Create;
 TouchSensor252.Description := 'HAnimSite 58 hanim_l_calcaneus_posterior_pt';
@@ -3265,14 +3400,14 @@ IndexedFaceSet256.Color := ColorRGBA257;
 Coordinate258 := TCoordinateNode.Create;
 Coordinate258.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet256.Coord := Coordinate258;
-Shape253.Geometry := IndexedFaceSet256;
-HAnimSite251.FdChildren.Add(Shape253);
-Billboard259 := TBillboardNode.Create;
-Billboard259.AxisOfRotation := Vector3(0, 0, 0);
 end;
 
 procedure InitJin20fSegmentedPart20;
 begin
+Shape253.Geometry := IndexedFaceSet256;
+HAnimSite251.FdChildren.Add(Shape253);
+Billboard259 := TBillboardNode.Create;
+Billboard259.AxisOfRotation := Vector3(0, 0, 0);
 Shape260 := TShapeNode.Create;
 Text261 := TTextNode.Create;
 Text261.SetText(['58']);
@@ -3292,39 +3427,41 @@ LineSet264.Color := ColorRGBA265;
 Coordinate266 := TCoordinateNode.Create;
 Coordinate266.SetPoint([Vector3(0.0888, 0.09545, -0.01045), Vector3(0.0926, 0.4088, -0.01944)]);
 LineSet264.Coord := Coordinate266;
+AddLinePickGeometry(HAnimSegment238, LineSet264);
 Shape263.Geometry := LineSet264;
 HAnimSegment238.FdChildren.Add(Shape263);
 HAnimJoint237.FdChildren.Add(HAnimSegment238);
 HAnimJoint267 := THAnimJointNode.Create;
 HAnimJoint267.X3DName := 'hanim_l_talocalcaneonavicular';
-HAnimJoint267.X3DName := 'l_talocalcaneonavicular';
+HAnimJoint267.FdName.Value := 'l_talocalcaneonavicular';
 HAnimJoint267.Center := Vector3(0.0783, 0.0369, 0.0049);
 HAnimSegment268 := THAnimSegmentNode.Create;
 HAnimSegment268.X3DName := 'hanim_l_navicular';
-HAnimSegment268.X3DName := 'l_navicular';
+HAnimSegment268.FdName.Value := 'l_navicular';
 Shape269 := TShapeNode.Create;
 LineSet270 := TLineSetNode.Create;
 LineSet270.SetVertexCount([2]);
 ColorRGBA271 := TColorRGBANode.Create;
 ColorRGBA271.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet270.Color := ColorRGBA271;
-Coordinate272 := TCoordinateNode.Create;
-Coordinate272.SetPoint([Vector3(0.0783, 0.0369, 0.0049), Vector3(0.0888, 0.09545, -0.01045)]);
-LineSet270.Coord := Coordinate272;
-Shape269.Geometry := LineSet270;
-HAnimSegment268.FdChildren.Add(Shape269);
 end;
 
 procedure InitJin20fSegmentedPart21;
 begin
+Coordinate272 := TCoordinateNode.Create;
+Coordinate272.SetPoint([Vector3(0.0783, 0.0369, 0.0049), Vector3(0.0888, 0.09545, -0.01045)]);
+LineSet270.Coord := Coordinate272;
+AddLinePickGeometry(HAnimSegment268, LineSet270);
+Shape269.Geometry := LineSet270;
+HAnimSegment268.FdChildren.Add(Shape269);
 HAnimJoint267.FdChildren.Add(HAnimSegment268);
 HAnimJoint273 := THAnimJointNode.Create;
 HAnimJoint273.X3DName := 'hanim_l_cuneonavicular_1';
-HAnimJoint273.X3DName := 'l_cuneonavicular_1';
+HAnimJoint273.FdName.Value := 'l_cuneonavicular_1';
 HAnimJoint273.Center := Vector3(0.0674, 0.0321, 0.0184);
 HAnimSegment274 := THAnimSegmentNode.Create;
 HAnimSegment274.X3DName := 'hanim_l_cuneiform_1';
-HAnimSegment274.X3DName := 'l_cuneiform_1';
+HAnimSegment274.FdName.Value := 'l_cuneiform_1';
 Shape275 := TShapeNode.Create;
 LineSet276 := TLineSetNode.Create;
 LineSet276.SetVertexCount([2]);
@@ -3334,42 +3471,44 @@ LineSet276.Color := ColorRGBA277;
 Coordinate278 := TCoordinateNode.Create;
 Coordinate278.SetPoint([Vector3(0.0674, 0.0321, 0.0184), Vector3(0.0783, 0.0369, 0.0049)]);
 LineSet276.Coord := Coordinate278;
+AddLinePickGeometry(HAnimSegment274, LineSet276);
 Shape275.Geometry := LineSet276;
 HAnimSegment274.FdChildren.Add(Shape275);
 HAnimJoint273.FdChildren.Add(HAnimSegment274);
 HAnimJoint279 := THAnimJointNode.Create;
 HAnimJoint279.X3DName := 'hanim_l_tarsometatarsal_1';
-HAnimJoint279.X3DName := 'l_tarsometatarsal_1';
+HAnimJoint279.FdName.Value := 'l_tarsometatarsal_1';
 HAnimJoint279.Center := Vector3(0.0646, 0.02324, 0.0442);
 HAnimSegment280 := THAnimSegmentNode.Create;
 HAnimSegment280.X3DName := 'hanim_l_metatarsal_1';
-HAnimSegment280.X3DName := 'l_metatarsal_1';
+HAnimSegment280.FdName.Value := 'l_metatarsal_1';
 Shape281 := TShapeNode.Create;
 LineSet282 := TLineSetNode.Create;
 LineSet282.SetVertexCount([2]);
 ColorRGBA283 := TColorRGBANode.Create;
 ColorRGBA283.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet282.Color := ColorRGBA283;
-Coordinate284 := TCoordinateNode.Create;
-Coordinate284.SetPoint([Vector3(0.0646, 0.02324, 0.0442), Vector3(0.0674, 0.0321, 0.0184)]);
-LineSet282.Coord := Coordinate284;
-Shape281.Geometry := LineSet282;
-HAnimSegment280.FdChildren.Add(Shape281);
-HAnimJoint279.FdChildren.Add(HAnimSegment280);
-HAnimJoint285 := THAnimJointNode.Create;
 end;
 
 procedure InitJin20fSegmentedPart22;
 begin
+Coordinate284 := TCoordinateNode.Create;
+Coordinate284.SetPoint([Vector3(0.0646, 0.02324, 0.0442), Vector3(0.0674, 0.0321, 0.0184)]);
+LineSet282.Coord := Coordinate284;
+AddLinePickGeometry(HAnimSegment280, LineSet282);
+Shape281.Geometry := LineSet282;
+HAnimSegment280.FdChildren.Add(Shape281);
+HAnimJoint279.FdChildren.Add(HAnimSegment280);
+HAnimJoint285 := THAnimJointNode.Create;
 HAnimJoint285.X3DName := 'hanim_l_metatarsophalangeal_1';
-HAnimJoint285.X3DName := 'l_metatarsophalangeal_1';
+HAnimJoint285.FdName.Value := 'l_metatarsophalangeal_1';
 HAnimJoint285.Center := Vector3(0.0621, 0.01442, 0.0936);
 HAnimSegment286 := THAnimSegmentNode.Create;
 HAnimSegment286.X3DName := 'hanim_l_tarsal_proximal_phalanx_1';
-HAnimSegment286.X3DName := 'l_tarsal_proximal_phalanx_1';
+HAnimSegment286.FdName.Value := 'l_tarsal_proximal_phalanx_1';
 HAnimSite287 := THAnimSiteNode.Create;
 HAnimSite287.X3DName := 'hanim_l_metatarsal_phalanx_1_pt';
-HAnimSite287.X3DName := 'l_metatarsal_phalanx_1';
+HAnimSite287.FdName.Value := 'l_metatarsal_phalanx_1';
 HAnimSite287.Translation := Vector3(0.062, 0.012, 0.1);
 TouchSensor288 := TTouchSensorNode.Create;
 TouchSensor288.Description := 'HAnimSite 55 hanim_l_metatarsal_phalanx_1_pt';
@@ -3393,6 +3532,10 @@ IndexedFaceSet292.Coord := Coordinate294;
 Shape289.Geometry := IndexedFaceSet292;
 HAnimSite287.FdChildren.Add(Shape289);
 Billboard295 := TBillboardNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart23;
+begin
 Billboard295.AxisOfRotation := Vector3(0, 0, 0);
 Shape296 := TShapeNode.Create;
 Text297 := TTextNode.Create;
@@ -3401,10 +3544,6 @@ FontStyle298 := TFontStyleNode.Create;
 FontStyle298.Size := 0.035;
 Text297.FontStyle := FontStyle298;
 Shape296.Geometry := Text297;
-end;
-
-procedure InitJin20fSegmentedPart23;
-begin
 Billboard295.FdChildren.Add(Shape296);
 HAnimSite287.FdChildren.Add(Billboard295);
 HAnimSegment286.FdChildren.Add(HAnimSite287);
@@ -3417,25 +3556,30 @@ LineSet300.Color := ColorRGBA301;
 Coordinate302 := TCoordinateNode.Create;
 Coordinate302.SetPoint([Vector3(0.0621, 0.01442, 0.0936), Vector3(0.0646, 0.02324, 0.0442)]);
 LineSet300.Coord := Coordinate302;
+AddLinePickGeometry(HAnimSegment286, LineSet300);
 Shape299.Geometry := LineSet300;
 HAnimSegment286.FdChildren.Add(Shape299);
 HAnimJoint285.FdChildren.Add(HAnimSegment286);
 HAnimJoint303 := THAnimJointNode.Create;
 HAnimJoint303.X3DName := 'hanim_l_tarsal_interphalangeal_1';
-HAnimJoint303.X3DName := 'l_tarsal_interphalangeal_1';
+HAnimJoint303.FdName.Value := 'l_tarsal_interphalangeal_1';
 HAnimJoint303.Center := Vector3(0.062, 0.012, 0.115);
 HAnimSegment304 := THAnimSegmentNode.Create;
 HAnimSegment304.X3DName := 'hanim_l_tarsal_distal_phalanx_1';
-HAnimSegment304.X3DName := 'l_tarsal_distal_phalanx_1';
+HAnimSegment304.FdName.Value := 'l_tarsal_distal_phalanx_1';
 HAnimSite305 := THAnimSiteNode.Create;
 HAnimSite305.X3DName := 'hanim_l_tarsal_distal_phalanx_1_tip';
-HAnimSite305.X3DName := 'l_tarsal_distal_phalanx_1';
+HAnimSite305.FdName.Value := 'l_tarsal_distal_phalanx_1';
 HAnimSite305.Translation := Vector3(0.062, 0.012, 0.134);
 TouchSensor306 := TTouchSensorNode.Create;
 TouchSensor306.Description := 'HAnimSite 111 hanim_l_tarsal_distal_phalanx_1_tip';
 HAnimSite305.FdChildren.Add(TouchSensor306);
 Shape307 := TShapeNode.Create;
 Appearance308 := TAppearanceNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart24;
+begin
 Material309 := TMaterialNode.Create;
 Material309.DiffuseColor := Vector3(1, 1, 1);
 Appearance308.Material := Material309;
@@ -3445,10 +3589,6 @@ IndexedFaceSet310.Solid := False;
 IndexedFaceSet310.CreaseAngle := 0.5;
 IndexedFaceSet310.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA311 := TColorRGBANode.Create;
-end;
-
-procedure InitJin20fSegmentedPart24;
-begin
 ColorRGBA311.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet310.Color := ColorRGBA311;
 Coordinate312 := TCoordinateNode.Create;
@@ -3477,8 +3617,13 @@ LineSet318.Color := ColorRGBA319;
 Coordinate320 := TCoordinateNode.Create;
 Coordinate320.SetPoint([Vector3(0.062, 0.012, 0.115), Vector3(0.0621, 0.01442, 0.0936)]);
 LineSet318.Coord := Coordinate320;
+AddLinePickGeometry(HAnimSegment304, LineSet318);
 Shape317.Geometry := LineSet318;
 HAnimSegment304.FdChildren.Add(Shape317);
+end;
+
+procedure InitJin20fSegmentedPart25;
+begin
 HAnimJoint303.FdChildren.Add(HAnimSegment304);
 HAnimJoint285.FdChildren.Add(HAnimJoint303);
 HAnimJoint279.FdChildren.Add(HAnimJoint285);
@@ -3486,15 +3631,11 @@ HAnimJoint273.FdChildren.Add(HAnimJoint279);
 HAnimJoint267.FdChildren.Add(HAnimJoint273);
 HAnimJoint321 := THAnimJointNode.Create;
 HAnimJoint321.X3DName := 'hanim_l_cuneonavicular_2';
-HAnimJoint321.X3DName := 'l_cuneonavicular_2';
+HAnimJoint321.FdName.Value := 'l_cuneonavicular_2';
 HAnimJoint321.Center := Vector3(0.0814, 0.0335, 0.02143);
 HAnimSegment322 := THAnimSegmentNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart25;
-begin
 HAnimSegment322.X3DName := 'hanim_l_cuneiform_2';
-HAnimSegment322.X3DName := 'l_cuneiform_2';
+HAnimSegment322.FdName.Value := 'l_cuneiform_2';
 Shape323 := TShapeNode.Create;
 LineSet324 := TLineSetNode.Create;
 LineSet324.SetVertexCount([2]);
@@ -3504,16 +3645,17 @@ LineSet324.Color := ColorRGBA325;
 Coordinate326 := TCoordinateNode.Create;
 Coordinate326.SetPoint([Vector3(0.0814, 0.0335, 0.02143), Vector3(0.0783, 0.0369, 0.0049)]);
 LineSet324.Coord := Coordinate326;
+AddLinePickGeometry(HAnimSegment322, LineSet324);
 Shape323.Geometry := LineSet324;
 HAnimSegment322.FdChildren.Add(Shape323);
 HAnimJoint321.FdChildren.Add(HAnimSegment322);
 HAnimJoint327 := THAnimJointNode.Create;
 HAnimJoint327.X3DName := 'hanim_l_tarsometatarsal_2';
-HAnimJoint327.X3DName := 'l_tarsometatarsal_2';
+HAnimJoint327.FdName.Value := 'l_tarsometatarsal_2';
 HAnimJoint327.Center := Vector3(0.0802, 0.0261, 0.0411);
 HAnimSegment328 := THAnimSegmentNode.Create;
 HAnimSegment328.X3DName := 'hanim_l_metatarsal_2';
-HAnimSegment328.X3DName := 'l_metatarsal_2';
+HAnimSegment328.FdName.Value := 'l_metatarsal_2';
 Shape329 := TShapeNode.Create;
 LineSet330 := TLineSetNode.Create;
 LineSet330.SetVertexCount([2]);
@@ -3522,21 +3664,22 @@ ColorRGBA331.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet330.Color := ColorRGBA331;
 Coordinate332 := TCoordinateNode.Create;
 Coordinate332.SetPoint([Vector3(0.0802, 0.0261, 0.0411), Vector3(0.0814, 0.0335, 0.02143)]);
+end;
+
+procedure InitJin20fSegmentedPart26;
+begin
 LineSet330.Coord := Coordinate332;
+AddLinePickGeometry(HAnimSegment328, LineSet330);
 Shape329.Geometry := LineSet330;
 HAnimSegment328.FdChildren.Add(Shape329);
 HAnimJoint327.FdChildren.Add(HAnimSegment328);
 HAnimJoint333 := THAnimJointNode.Create;
 HAnimJoint333.X3DName := 'hanim_l_metatarsophalangeal_2';
-HAnimJoint333.X3DName := 'l_metatarsophalangeal_2';
+HAnimJoint333.FdName.Value := 'l_metatarsophalangeal_2';
 HAnimJoint333.Center := Vector3(0.0825, 0.01497, 0.09783);
 HAnimSegment334 := THAnimSegmentNode.Create;
 HAnimSegment334.X3DName := 'hanim_l_tarsal_proximal_phalanx_2';
-HAnimSegment334.X3DName := 'l_tarsal_proximal_phalanx_2';
-end;
-
-procedure InitJin20fSegmentedPart26;
-begin
+HAnimSegment334.FdName.Value := 'l_tarsal_proximal_phalanx_2';
 Shape335 := TShapeNode.Create;
 LineSet336 := TLineSetNode.Create;
 LineSet336.SetVertexCount([2]);
@@ -3546,16 +3689,17 @@ LineSet336.Color := ColorRGBA337;
 Coordinate338 := TCoordinateNode.Create;
 Coordinate338.SetPoint([Vector3(0.0825, 0.01497, 0.09783), Vector3(0.0802, 0.0261, 0.0411)]);
 LineSet336.Coord := Coordinate338;
+AddLinePickGeometry(HAnimSegment334, LineSet336);
 Shape335.Geometry := LineSet336;
 HAnimSegment334.FdChildren.Add(Shape335);
 HAnimJoint333.FdChildren.Add(HAnimSegment334);
 HAnimJoint339 := THAnimJointNode.Create;
 HAnimJoint339.X3DName := 'hanim_l_tarsal_proximal_interphalangeal_2';
-HAnimJoint339.X3DName := 'l_tarsal_proximal_interphalangeal_2';
+HAnimJoint339.FdName.Value := 'l_tarsal_proximal_interphalangeal_2';
 HAnimJoint339.Center := Vector3(0.0843, 0.01265, 0.114);
 HAnimSegment340 := THAnimSegmentNode.Create;
 HAnimSegment340.X3DName := 'hanim_l_tarsal_middle_phalanx_2';
-HAnimSegment340.X3DName := 'l_tarsal_middle_phalanx_2';
+HAnimSegment340.FdName.Value := 'l_tarsal_middle_phalanx_2';
 Shape341 := TShapeNode.Create;
 LineSet342 := TLineSetNode.Create;
 LineSet342.SetVertexCount([2]);
@@ -3564,24 +3708,25 @@ ColorRGBA343.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet342.Color := ColorRGBA343;
 Coordinate344 := TCoordinateNode.Create;
 Coordinate344.SetPoint([Vector3(0.0843, 0.01265, 0.114), Vector3(0.0825, 0.01497, 0.09783)]);
+end;
+
+procedure InitJin20fSegmentedPart27;
+begin
 LineSet342.Coord := Coordinate344;
+AddLinePickGeometry(HAnimSegment340, LineSet342);
 Shape341.Geometry := LineSet342;
 HAnimSegment340.FdChildren.Add(Shape341);
 HAnimJoint339.FdChildren.Add(HAnimSegment340);
 HAnimJoint345 := THAnimJointNode.Create;
 HAnimJoint345.X3DName := 'hanim_l_tarsal_distal_interphalangeal_2';
-HAnimJoint345.X3DName := 'l_tarsal_distal_interphalangeal_2';
+HAnimJoint345.FdName.Value := 'l_tarsal_distal_interphalangeal_2';
 HAnimJoint345.Center := Vector3(0.0843, 0.00982, 0.123435);
 HAnimSegment346 := THAnimSegmentNode.Create;
 HAnimSegment346.X3DName := 'hanim_l_tarsal_distal_phalanx_2';
-HAnimSegment346.X3DName := 'l_tarsal_distal_phalanx_2';
+HAnimSegment346.FdName.Value := 'l_tarsal_distal_phalanx_2';
 HAnimSite347 := THAnimSiteNode.Create;
 HAnimSite347.X3DName := 'hanim_l_tarsal_distal_phalanx_2_tip';
-end;
-
-procedure InitJin20fSegmentedPart27;
-begin
-HAnimSite347.X3DName := 'l_tarsal_distal_phalanx_2';
+HAnimSite347.FdName.Value := 'l_tarsal_distal_phalanx_2';
 HAnimSite347.Translation := Vector3(0.08, 0.016, 0.14);
 TouchSensor348 := TTouchSensorNode.Create;
 TouchSensor348.Description := 'HAnimSite 112 hanim_l_tarsal_distal_phalanx_2_tip';
@@ -3607,6 +3752,10 @@ HAnimSite347.FdChildren.Add(Shape349);
 Billboard355 := TBillboardNode.Create;
 Billboard355.AxisOfRotation := Vector3(0, 0, 0);
 Shape356 := TShapeNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart28;
+begin
 Text357 := TTextNode.Create;
 Text357.SetText(['112']);
 FontStyle358 := TFontStyleNode.Create;
@@ -3621,14 +3770,11 @@ LineSet360 := TLineSetNode.Create;
 LineSet360.SetVertexCount([2]);
 ColorRGBA361 := TColorRGBANode.Create;
 ColorRGBA361.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
-end;
-
-procedure InitJin20fSegmentedPart28;
-begin
 LineSet360.Color := ColorRGBA361;
 Coordinate362 := TCoordinateNode.Create;
 Coordinate362.SetPoint([Vector3(0.0843, 0.00982, 0.123435), Vector3(0.0843, 0.01265, 0.114)]);
 LineSet360.Coord := Coordinate362;
+AddLinePickGeometry(HAnimSegment346, LineSet360);
 Shape359.Geometry := LineSet360;
 HAnimSegment346.FdChildren.Add(Shape359);
 HAnimJoint345.FdChildren.Add(HAnimSegment346);
@@ -3639,36 +3785,37 @@ HAnimJoint321.FdChildren.Add(HAnimJoint327);
 HAnimJoint267.FdChildren.Add(HAnimJoint321);
 HAnimJoint363 := THAnimJointNode.Create;
 HAnimJoint363.X3DName := 'hanim_l_cuneonavicular_3';
-HAnimJoint363.X3DName := 'l_cuneonavicular_3';
+HAnimJoint363.FdName.Value := 'l_cuneonavicular_3';
 HAnimJoint363.Center := Vector3(0.09297, 0.0334, 0.01982);
 HAnimSegment364 := THAnimSegmentNode.Create;
 HAnimSegment364.X3DName := 'hanim_l_cuneiform_3';
-HAnimSegment364.X3DName := 'l_cuneiform_3';
+HAnimSegment364.FdName.Value := 'l_cuneiform_3';
 Shape365 := TShapeNode.Create;
 LineSet366 := TLineSetNode.Create;
 LineSet366.SetVertexCount([2]);
 ColorRGBA367 := TColorRGBANode.Create;
 ColorRGBA367.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet366.Color := ColorRGBA367;
+end;
+
+procedure InitJin20fSegmentedPart29;
+begin
 Coordinate368 := TCoordinateNode.Create;
 Coordinate368.SetPoint([Vector3(0.09297, 0.0334, 0.01982), Vector3(0.0783, 0.0369, 0.0049)]);
 LineSet366.Coord := Coordinate368;
+AddLinePickGeometry(HAnimSegment364, LineSet366);
 Shape365.Geometry := LineSet366;
 HAnimSegment364.FdChildren.Add(Shape365);
 HAnimJoint363.FdChildren.Add(HAnimSegment364);
 HAnimJoint369 := THAnimJointNode.Create;
 HAnimJoint369.X3DName := 'hanim_l_tarsometatarsal_3';
-HAnimJoint369.X3DName := 'l_tarsometatarsal_3';
+HAnimJoint369.FdName.Value := 'l_tarsometatarsal_3';
 HAnimJoint369.Center := Vector3(0.09459, 0.0261, 0.0394);
 HAnimSegment370 := THAnimSegmentNode.Create;
 HAnimSegment370.X3DName := 'hanim_l_metatarsal_3';
-HAnimSegment370.X3DName := 'l_metatarsal_3';
+HAnimSegment370.FdName.Value := 'l_metatarsal_3';
 Shape371 := TShapeNode.Create;
 LineSet372 := TLineSetNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart29;
-begin
 LineSet372.SetVertexCount([2]);
 ColorRGBA373 := TColorRGBANode.Create;
 ColorRGBA373.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
@@ -3676,64 +3823,71 @@ LineSet372.Color := ColorRGBA373;
 Coordinate374 := TCoordinateNode.Create;
 Coordinate374.SetPoint([Vector3(0.09459, 0.0261, 0.0394), Vector3(0.09297, 0.0334, 0.01982)]);
 LineSet372.Coord := Coordinate374;
+AddLinePickGeometry(HAnimSegment370, LineSet372);
 Shape371.Geometry := LineSet372;
 HAnimSegment370.FdChildren.Add(Shape371);
 HAnimJoint369.FdChildren.Add(HAnimSegment370);
 HAnimJoint375 := THAnimJointNode.Create;
 HAnimJoint375.X3DName := 'hanim_l_metatarsophalangeal_3';
-HAnimJoint375.X3DName := 'l_metatarsophalangeal_3';
+HAnimJoint375.FdName.Value := 'l_metatarsophalangeal_3';
 HAnimJoint375.Center := Vector3(0.0965, 0.01505, 0.0954);
 HAnimSegment376 := THAnimSegmentNode.Create;
 HAnimSegment376.X3DName := 'hanim_l_tarsal_proximal_phalanx_3';
-HAnimSegment376.X3DName := 'l_tarsal_proximal_phalanx_3';
+HAnimSegment376.FdName.Value := 'l_tarsal_proximal_phalanx_3';
 Shape377 := TShapeNode.Create;
 LineSet378 := TLineSetNode.Create;
 LineSet378.SetVertexCount([2]);
 ColorRGBA379 := TColorRGBANode.Create;
 ColorRGBA379.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet378.Color := ColorRGBA379;
+end;
+
+procedure InitJin20fSegmentedPart30;
+begin
 Coordinate380 := TCoordinateNode.Create;
 Coordinate380.SetPoint([Vector3(0.0965, 0.01505, 0.0954), Vector3(0.09459, 0.0261, 0.0394)]);
 LineSet378.Coord := Coordinate380;
+AddLinePickGeometry(HAnimSegment376, LineSet378);
 Shape377.Geometry := LineSet378;
 HAnimSegment376.FdChildren.Add(Shape377);
 HAnimJoint375.FdChildren.Add(HAnimSegment376);
 HAnimJoint381 := THAnimJointNode.Create;
 HAnimJoint381.X3DName := 'hanim_l_tarsal_proximal_interphalangeal_3';
-HAnimJoint381.X3DName := 'l_tarsal_proximal_interphalangeal_3';
+HAnimJoint381.FdName.Value := 'l_tarsal_proximal_interphalangeal_3';
 HAnimJoint381.Center := Vector3(0.09886, 0.01192, 0.11047);
 HAnimSegment382 := THAnimSegmentNode.Create;
 HAnimSegment382.X3DName := 'hanim_l_tarsal_middle_phalanx_3';
-HAnimSegment382.X3DName := 'l_tarsal_middle_phalanx_3';
+HAnimSegment382.FdName.Value := 'l_tarsal_middle_phalanx_3';
 Shape383 := TShapeNode.Create;
 LineSet384 := TLineSetNode.Create;
 LineSet384.SetVertexCount([2]);
 ColorRGBA385 := TColorRGBANode.Create;
-end;
-
-procedure InitJin20fSegmentedPart30;
-begin
 ColorRGBA385.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet384.Color := ColorRGBA385;
 Coordinate386 := TCoordinateNode.Create;
 Coordinate386.SetPoint([Vector3(0.09886, 0.01192, 0.11047), Vector3(0.0965, 0.01505, 0.0954)]);
 LineSet384.Coord := Coordinate386;
+AddLinePickGeometry(HAnimSegment382, LineSet384);
 Shape383.Geometry := LineSet384;
 HAnimSegment382.FdChildren.Add(Shape383);
 HAnimJoint381.FdChildren.Add(HAnimSegment382);
 HAnimJoint387 := THAnimJointNode.Create;
 HAnimJoint387.X3DName := 'hanim_l_tarsal_distal_interphalangeal_3';
-HAnimJoint387.X3DName := 'l_tarsal_distal_interphalangeal_3';
+HAnimJoint387.FdName.Value := 'l_tarsal_distal_interphalangeal_3';
 HAnimJoint387.Center := Vector3(0.1004, 0.00983, 0.1197);
 HAnimSegment388 := THAnimSegmentNode.Create;
 HAnimSegment388.X3DName := 'hanim_l_tarsal_distal_phalanx_3';
-HAnimSegment388.X3DName := 'l_tarsal_distal_phalanx_3';
+HAnimSegment388.FdName.Value := 'l_tarsal_distal_phalanx_3';
 HAnimSite389 := THAnimSiteNode.Create;
 HAnimSite389.X3DName := 'hanim_l_tarsal_distal_phalanx_3_tip';
-HAnimSite389.X3DName := 'l_tarsal_distal_phalanx_3';
+HAnimSite389.FdName.Value := 'l_tarsal_distal_phalanx_3';
 HAnimSite389.Translation := Vector3(0.1, 0.016, 0.14);
 TouchSensor390 := TTouchSensorNode.Create;
 TouchSensor390.Description := 'HAnimSite 113 hanim_l_tarsal_distal_phalanx_3_tip';
+end;
+
+procedure InitJin20fSegmentedPart31;
+begin
 HAnimSite389.FdChildren.Add(TouchSensor390);
 Shape391 := TShapeNode.Create;
 Appearance392 := TAppearanceNode.Create;
@@ -3753,10 +3907,6 @@ Coordinate396.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0,
 IndexedFaceSet394.Coord := Coordinate396;
 Shape391.Geometry := IndexedFaceSet394;
 HAnimSite389.FdChildren.Add(Shape391);
-end;
-
-procedure InitJin20fSegmentedPart31;
-begin
 Billboard397 := TBillboardNode.Create;
 Billboard397.AxisOfRotation := Vector3(0, 0, 0);
 Shape398 := TShapeNode.Create;
@@ -3778,6 +3928,11 @@ LineSet402.Color := ColorRGBA403;
 Coordinate404 := TCoordinateNode.Create;
 Coordinate404.SetPoint([Vector3(0.1004, 0.00983, 0.1197), Vector3(0.09886, 0.01192, 0.11047)]);
 LineSet402.Coord := Coordinate404;
+end;
+
+procedure InitJin20fSegmentedPart32;
+begin
+AddLinePickGeometry(HAnimSegment388, LineSet402);
 Shape401.Geometry := LineSet402;
 HAnimSegment388.FdChildren.Add(Shape401);
 HAnimJoint387.FdChildren.Add(HAnimSegment388);
@@ -3789,95 +3944,99 @@ HAnimJoint267.FdChildren.Add(HAnimJoint363);
 HAnimJoint237.FdChildren.Add(HAnimJoint267);
 HAnimJoint405 := THAnimJointNode.Create;
 HAnimJoint405.X3DName := 'hanim_l_calcaneocuboid';
-HAnimJoint405.X3DName := 'l_calcaneocuboid';
+HAnimJoint405.FdName.Value := 'l_calcaneocuboid';
 HAnimJoint405.Center := Vector3(0.0891, 0.05798, -0.0259);
 HAnimSegment406 := THAnimSegmentNode.Create;
 HAnimSegment406.X3DName := 'hanim_l_calcaneus';
-HAnimSegment406.X3DName := 'l_calcaneus';
+HAnimSegment406.FdName.Value := 'l_calcaneus';
 Shape407 := TShapeNode.Create;
 LineSet408 := TLineSetNode.Create;
 LineSet408.SetVertexCount([2]);
-end;
-
-procedure InitJin20fSegmentedPart32;
-begin
 ColorRGBA409 := TColorRGBANode.Create;
 ColorRGBA409.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet408.Color := ColorRGBA409;
 Coordinate410 := TCoordinateNode.Create;
 Coordinate410.SetPoint([Vector3(0.0891, 0.05798, -0.0259), Vector3(0.0888, 0.09545, -0.01045)]);
 LineSet408.Coord := Coordinate410;
+AddLinePickGeometry(HAnimSegment406, LineSet408);
 Shape407.Geometry := LineSet408;
 HAnimSegment406.FdChildren.Add(Shape407);
 HAnimJoint405.FdChildren.Add(HAnimSegment406);
 HAnimJoint411 := THAnimJointNode.Create;
 HAnimJoint411.X3DName := 'hanim_l_transversetarsal';
-HAnimJoint411.X3DName := 'l_transversetarsal';
+HAnimJoint411.FdName.Value := 'l_transversetarsal';
 HAnimJoint411.Center := Vector3(0.11063, 0.03528, 0.0021);
 HAnimSegment412 := THAnimSegmentNode.Create;
 HAnimSegment412.X3DName := 'hanim_l_cuboid';
-HAnimSegment412.X3DName := 'l_cuboid';
+HAnimSegment412.FdName.Value := 'l_cuboid';
 Shape413 := TShapeNode.Create;
 LineSet414 := TLineSetNode.Create;
 LineSet414.SetVertexCount([2]);
+end;
+
+procedure InitJin20fSegmentedPart33;
+begin
 ColorRGBA415 := TColorRGBANode.Create;
 ColorRGBA415.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet414.Color := ColorRGBA415;
 Coordinate416 := TCoordinateNode.Create;
 Coordinate416.SetPoint([Vector3(0.11063, 0.03528, 0.0021), Vector3(0.0891, 0.05798, -0.0259)]);
 LineSet414.Coord := Coordinate416;
+AddLinePickGeometry(HAnimSegment412, LineSet414);
 Shape413.Geometry := LineSet414;
 HAnimSegment412.FdChildren.Add(Shape413);
 HAnimJoint411.FdChildren.Add(HAnimSegment412);
 HAnimJoint417 := THAnimJointNode.Create;
 HAnimJoint417.X3DName := 'hanim_l_tarsometatarsal_4';
-HAnimJoint417.X3DName := 'l_tarsometatarsal_4';
+HAnimJoint417.FdName.Value := 'l_tarsometatarsal_4';
 HAnimJoint417.Center := Vector3(0.10649, 0.02454, 0.03843);
 HAnimSegment418 := THAnimSegmentNode.Create;
 HAnimSegment418.X3DName := 'hanim_l_metatarsal_4';
-HAnimSegment418.X3DName := 'l_metatarsal_4';
+HAnimSegment418.FdName.Value := 'l_metatarsal_4';
 Shape419 := TShapeNode.Create;
 LineSet420 := TLineSetNode.Create;
 LineSet420.SetVertexCount([2]);
 ColorRGBA421 := TColorRGBANode.Create;
 ColorRGBA421.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
-end;
-
-procedure InitJin20fSegmentedPart33;
-begin
 LineSet420.Color := ColorRGBA421;
 Coordinate422 := TCoordinateNode.Create;
 Coordinate422.SetPoint([Vector3(0.10649, 0.02454, 0.03843), Vector3(0.11063, 0.03528, 0.0021)]);
 LineSet420.Coord := Coordinate422;
+AddLinePickGeometry(HAnimSegment418, LineSet420);
 Shape419.Geometry := LineSet420;
 HAnimSegment418.FdChildren.Add(Shape419);
 HAnimJoint417.FdChildren.Add(HAnimSegment418);
 HAnimJoint423 := THAnimJointNode.Create;
 HAnimJoint423.X3DName := 'hanim_l_metatarsophalangeal_4';
-HAnimJoint423.X3DName := 'l_metatarsophalangeal_4';
+HAnimJoint423.FdName.Value := 'l_metatarsophalangeal_4';
 HAnimJoint423.Center := Vector3(0.109867, 0.01435, 0.09117);
 HAnimSegment424 := THAnimSegmentNode.Create;
 HAnimSegment424.X3DName := 'hanim_l_tarsal_proximal_phalanx_4';
-HAnimSegment424.X3DName := 'l_tarsal_proximal_phalanx_4';
+HAnimSegment424.FdName.Value := 'l_tarsal_proximal_phalanx_4';
 Shape425 := TShapeNode.Create;
 LineSet426 := TLineSetNode.Create;
 LineSet426.SetVertexCount([2]);
+end;
+
+procedure InitJin20fSegmentedPart34;
+begin
 ColorRGBA427 := TColorRGBANode.Create;
 ColorRGBA427.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet426.Color := ColorRGBA427;
 Coordinate428 := TCoordinateNode.Create;
 Coordinate428.SetPoint([Vector3(0.109867, 0.01435, 0.09117), Vector3(0.10649, 0.02454, 0.03843)]);
 LineSet426.Coord := Coordinate428;
+AddLinePickGeometry(HAnimSegment424, LineSet426);
 Shape425.Geometry := LineSet426;
 HAnimSegment424.FdChildren.Add(Shape425);
 HAnimJoint423.FdChildren.Add(HAnimSegment424);
 HAnimJoint429 := THAnimJointNode.Create;
 HAnimJoint429.X3DName := 'hanim_l_tarsal_proximal_interphalangeal_4';
-HAnimJoint429.X3DName := 'l_tarsal_proximal_interphalangeal_4';
+HAnimJoint429.FdName.Value := 'l_tarsal_proximal_interphalangeal_4';
 HAnimJoint429.Center := Vector3(0.11416, 0.01224, 0.10631);
 HAnimSegment430 := THAnimSegmentNode.Create;
 HAnimSegment430.X3DName := 'hanim_l_tarsal_middle_phalanx_4';
-HAnimSegment430.X3DName := 'l_tarsal_middle_phalanx_4';
+HAnimSegment430.FdName.Value := 'l_tarsal_middle_phalanx_4';
 Shape431 := TShapeNode.Create;
 LineSet432 := TLineSetNode.Create;
 LineSet432.SetVertexCount([2]);
@@ -3885,25 +4044,26 @@ ColorRGBA433 := TColorRGBANode.Create;
 ColorRGBA433.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet432.Color := ColorRGBA433;
 Coordinate434 := TCoordinateNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart34;
-begin
 Coordinate434.SetPoint([Vector3(0.11416, 0.01224, 0.10631), Vector3(0.109867, 0.01435, 0.09117)]);
 LineSet432.Coord := Coordinate434;
+AddLinePickGeometry(HAnimSegment430, LineSet432);
 Shape431.Geometry := LineSet432;
 HAnimSegment430.FdChildren.Add(Shape431);
 HAnimJoint429.FdChildren.Add(HAnimSegment430);
 HAnimJoint435 := THAnimJointNode.Create;
 HAnimJoint435.X3DName := 'hanim_l_tarsal_distal_interphalangeal_4';
-HAnimJoint435.X3DName := 'l_tarsal_distal_interphalangeal_4';
+HAnimJoint435.FdName.Value := 'l_tarsal_distal_interphalangeal_4';
 HAnimJoint435.Center := Vector3(0.11567, 0.00936, 0.11369);
 HAnimSegment436 := THAnimSegmentNode.Create;
 HAnimSegment436.X3DName := 'hanim_l_tarsal_distal_phalanx_4';
-HAnimSegment436.X3DName := 'l_tarsal_distal_phalanx_4';
+HAnimSegment436.FdName.Value := 'l_tarsal_distal_phalanx_4';
 HAnimSite437 := THAnimSiteNode.Create;
 HAnimSite437.X3DName := 'hanim_l_tarsal_distal_phalanx_4_tip';
-HAnimSite437.X3DName := 'l_tarsal_distal_phalanx_4';
+HAnimSite437.FdName.Value := 'l_tarsal_distal_phalanx_4';
+end;
+
+procedure InitJin20fSegmentedPart35;
+begin
 HAnimSite437.Translation := Vector3(0.115, 0.016, 0.13);
 TouchSensor438 := TTouchSensorNode.Create;
 TouchSensor438.Description := 'HAnimSite 114 hanim_l_tarsal_distal_phalanx_4_tip';
@@ -3929,10 +4089,6 @@ HAnimSite437.FdChildren.Add(Shape439);
 Billboard445 := TBillboardNode.Create;
 Billboard445.AxisOfRotation := Vector3(0, 0, 0);
 Shape446 := TShapeNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart35;
-begin
 Text447 := TTextNode.Create;
 Text447.SetText(['114']);
 FontStyle448 := TFontStyleNode.Create;
@@ -3948,9 +4104,14 @@ LineSet450.SetVertexCount([2]);
 ColorRGBA451 := TColorRGBANode.Create;
 ColorRGBA451.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet450.Color := ColorRGBA451;
+end;
+
+procedure InitJin20fSegmentedPart36;
+begin
 Coordinate452 := TCoordinateNode.Create;
 Coordinate452.SetPoint([Vector3(0.11567, 0.00936, 0.11369), Vector3(0.11416, 0.01224, 0.10631)]);
 LineSet450.Coord := Coordinate452;
+AddLinePickGeometry(HAnimSegment436, LineSet450);
 Shape449.Geometry := LineSet450;
 HAnimSegment436.FdChildren.Add(Shape449);
 HAnimJoint435.FdChildren.Add(HAnimSegment436);
@@ -3960,11 +4121,11 @@ HAnimJoint417.FdChildren.Add(HAnimJoint423);
 HAnimJoint411.FdChildren.Add(HAnimJoint417);
 HAnimJoint453 := THAnimJointNode.Create;
 HAnimJoint453.X3DName := 'hanim_l_tarsometatarsal_5';
-HAnimJoint453.X3DName := 'l_tarsometatarsal_5';
+HAnimJoint453.FdName.Value := 'l_tarsometatarsal_5';
 HAnimJoint453.Center := Vector3(0.1208, 0.02094, 0.03474);
 HAnimSegment454 := THAnimSegmentNode.Create;
 HAnimSegment454.X3DName := 'hanim_l_metatarsal_5';
-HAnimSegment454.X3DName := 'l_metatarsal_5';
+HAnimSegment454.FdName.Value := 'l_metatarsal_5';
 Shape455 := TShapeNode.Create;
 LineSet456 := TLineSetNode.Create;
 LineSet456.SetVertexCount([2]);
@@ -3973,23 +4134,24 @@ ColorRGBA457.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet456.Color := ColorRGBA457;
 Coordinate458 := TCoordinateNode.Create;
 Coordinate458.SetPoint([Vector3(0.1208, 0.02094, 0.03474), Vector3(0.11063, 0.03528, 0.0021)]);
-end;
-
-procedure InitJin20fSegmentedPart36;
-begin
 LineSet456.Coord := Coordinate458;
+AddLinePickGeometry(HAnimSegment454, LineSet456);
 Shape455.Geometry := LineSet456;
 HAnimSegment454.FdChildren.Add(Shape455);
 HAnimJoint453.FdChildren.Add(HAnimSegment454);
 HAnimJoint459 := THAnimJointNode.Create;
 HAnimJoint459.X3DName := 'hanim_l_metatarsophalangeal_5';
-HAnimJoint459.X3DName := 'l_metatarsophalangeal_5';
+HAnimJoint459.FdName.Value := 'l_metatarsophalangeal_5';
 HAnimJoint459.Center := Vector3(0.124065, 0.01367, 0.08656);
 HAnimSegment460 := THAnimSegmentNode.Create;
 HAnimSegment460.X3DName := 'hanim_l_tarsal_proximal_phalanx_5';
-HAnimSegment460.X3DName := 'l_tarsal_proximal_phalanx_5';
+HAnimSegment460.FdName.Value := 'l_tarsal_proximal_phalanx_5';
 Shape461 := TShapeNode.Create;
 LineSet462 := TLineSetNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart37;
+begin
 LineSet462.SetVertexCount([2]);
 ColorRGBA463 := TColorRGBANode.Create;
 ColorRGBA463.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
@@ -3997,19 +4159,20 @@ LineSet462.Color := ColorRGBA463;
 Coordinate464 := TCoordinateNode.Create;
 Coordinate464.SetPoint([Vector3(0.124065, 0.01367, 0.08656), Vector3(0.1208, 0.02094, 0.03474)]);
 LineSet462.Coord := Coordinate464;
+AddLinePickGeometry(HAnimSegment460, LineSet462);
 Shape461.Geometry := LineSet462;
 HAnimSegment460.FdChildren.Add(Shape461);
 HAnimJoint459.FdChildren.Add(HAnimSegment460);
 HAnimJoint465 := THAnimJointNode.Create;
 HAnimJoint465.X3DName := 'hanim_l_tarsal_proximal_interphalangeal_5';
-HAnimJoint465.X3DName := 'l_tarsal_proximal_interphalangeal_5';
+HAnimJoint465.FdName.Value := 'l_tarsal_proximal_interphalangeal_5';
 HAnimJoint465.Center := Vector3(0.12638, 0.01086, 0.09414);
 HAnimSegment466 := THAnimSegmentNode.Create;
 HAnimSegment466.X3DName := 'hanim_l_tarsal_middle_phalanx_5';
-HAnimSegment466.X3DName := 'l_tarsal_middle_phalanx_5';
+HAnimSegment466.FdName.Value := 'l_tarsal_middle_phalanx_5';
 HAnimSite467 := THAnimSiteNode.Create;
 HAnimSite467.X3DName := 'hanim_l_metatarsal_phalanx_5_pt';
-HAnimSite467.X3DName := 'l_metatarsal_phalanx_5';
+HAnimSite467.FdName.Value := 'l_metatarsal_phalanx_5';
 HAnimSite467.Translation := Vector3(0.12, 0.02, 0.04);
 TouchSensor468 := TTouchSensorNode.Create;
 TouchSensor468.Description := 'HAnimSite 56 hanim_l_metatarsal_phalanx_5_pt';
@@ -4017,10 +4180,6 @@ HAnimSite467.FdChildren.Add(TouchSensor468);
 Shape469 := TShapeNode.Create;
 Appearance470 := TAppearanceNode.Create;
 Material471 := TMaterialNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart37;
-begin
 Material471.DiffuseColor := Vector3(1, 1, 1);
 Appearance470.Material := Material471;
 Shape469.Appearance := Appearance470;
@@ -4033,6 +4192,10 @@ ColorRGBA473.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1,
 IndexedFaceSet472.Color := ColorRGBA473;
 Coordinate474 := TCoordinateNode.Create;
 Coordinate474.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
+end;
+
+procedure InitJin20fSegmentedPart38;
+begin
 IndexedFaceSet472.Coord := Coordinate474;
 Shape469.Geometry := IndexedFaceSet472;
 HAnimSite467.FdChildren.Add(Shape469);
@@ -4057,25 +4220,26 @@ LineSet480.Color := ColorRGBA481;
 Coordinate482 := TCoordinateNode.Create;
 Coordinate482.SetPoint([Vector3(0.12638, 0.01086, 0.09414), Vector3(0.124065, 0.01367, 0.08656)]);
 LineSet480.Coord := Coordinate482;
+AddLinePickGeometry(HAnimSegment466, LineSet480);
 Shape479.Geometry := LineSet480;
 HAnimSegment466.FdChildren.Add(Shape479);
 HAnimJoint465.FdChildren.Add(HAnimSegment466);
 HAnimJoint483 := THAnimJointNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart38;
-begin
 HAnimJoint483.X3DName := 'hanim_l_tarsal_distal_interphalangeal_5';
-HAnimJoint483.X3DName := 'l_tarsal_distal_interphalangeal_5';
+HAnimJoint483.FdName.Value := 'l_tarsal_distal_interphalangeal_5';
 HAnimJoint483.Center := Vector3(0.12728, 0.00856, 0.10188);
 HAnimSegment484 := THAnimSegmentNode.Create;
 HAnimSegment484.X3DName := 'hanim_l_tarsal_distal_phalanx_5';
-HAnimSegment484.X3DName := 'l_tarsal_distal_phalanx_5';
+HAnimSegment484.FdName.Value := 'l_tarsal_distal_phalanx_5';
 HAnimSite485 := THAnimSiteNode.Create;
 HAnimSite485.X3DName := 'hanim_l_tarsal_distal_phalanx_5_tip';
-HAnimSite485.X3DName := 'l_tarsal_distal_phalanx_5';
+HAnimSite485.FdName.Value := 'l_tarsal_distal_phalanx_5';
 HAnimSite485.Translation := Vector3(0.125, 0.016, 0.115);
 TouchSensor486 := TTouchSensorNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart39;
+begin
 TouchSensor486.Description := 'HAnimSite 115 hanim_l_tarsal_distal_phalanx_5_tip';
 HAnimSite485.FdChildren.Add(TouchSensor486);
 Shape487 := TShapeNode.Create;
@@ -4105,10 +4269,6 @@ FontStyle496 := TFontStyleNode.Create;
 FontStyle496.Size := 0.035;
 Text495.FontStyle := FontStyle496;
 Shape494.Geometry := Text495;
-end;
-
-procedure InitJin20fSegmentedPart39;
-begin
 Billboard493.FdChildren.Add(Shape494);
 HAnimSite485.FdChildren.Add(Billboard493);
 HAnimSegment484.FdChildren.Add(HAnimSite485);
@@ -4120,7 +4280,12 @@ ColorRGBA499.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet498.Color := ColorRGBA499;
 Coordinate500 := TCoordinateNode.Create;
 Coordinate500.SetPoint([Vector3(0.12728, 0.00856, 0.10188), Vector3(0.12638, 0.01086, 0.09414)]);
+end;
+
+procedure InitJin20fSegmentedPart40;
+begin
 LineSet498.Coord := Coordinate500;
+AddLinePickGeometry(HAnimSegment484, LineSet498);
 Shape497.Geometry := LineSet498;
 HAnimSegment484.FdChildren.Add(Shape497);
 HAnimJoint483.FdChildren.Add(HAnimSegment484);
@@ -4135,24 +4300,20 @@ HAnimJoint141.FdChildren.Add(HAnimJoint195);
 HAnimJoint15.FdChildren.Add(HAnimJoint141);
 HAnimJoint501 := THAnimJointNode.Create;
 HAnimJoint501.X3DName := 'hanim_r_hip';
-HAnimJoint501.X3DName := 'r_hip';
+HAnimJoint501.FdName.Value := 'r_hip';
 HAnimJoint501.Center := Vector3(-0.09466, 0.82665, -0.01835);
 HAnimSegment502 := THAnimSegmentNode.Create;
 HAnimSegment502.X3DName := 'hanim_r_thigh';
-HAnimSegment502.X3DName := 'r_thigh';
+HAnimSegment502.FdName.Value := 'r_thigh';
 HAnimSite503 := THAnimSiteNode.Create;
 HAnimSite503.X3DName := 'hanim_r_knee_crease_pt';
-HAnimSite503.X3DName := 'r_knee_crease';
+HAnimSite503.FdName.Value := 'r_knee_crease';
 HAnimSite503.Translation := Vector3(-0.09, 0.41, -0.056);
 TouchSensor504 := TTouchSensorNode.Create;
 TouchSensor504.Description := 'HAnimSite 91 hanim_r_knee_crease_pt';
 HAnimSite503.FdChildren.Add(TouchSensor504);
 Shape505 := TShapeNode.Create;
 Appearance506 := TAppearanceNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart40;
-begin
 Material507 := TMaterialNode.Create;
 Material507.DiffuseColor := Vector3(1, 1, 1);
 Appearance506.Material := Material507;
@@ -4163,6 +4324,10 @@ IndexedFaceSet508.CreaseAngle := 0.5;
 IndexedFaceSet508.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA509 := TColorRGBANode.Create;
 ColorRGBA509.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
+end;
+
+procedure InitJin20fSegmentedPart41;
+begin
 IndexedFaceSet508.Color := ColorRGBA509;
 Coordinate510 := TCoordinateNode.Create;
 Coordinate510.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
@@ -4183,7 +4348,7 @@ HAnimSite503.FdChildren.Add(Billboard511);
 HAnimSegment502.FdChildren.Add(HAnimSite503);
 HAnimSite515 := THAnimSiteNode.Create;
 HAnimSite515.X3DName := 'hanim_r_femoral_medial_epicondyle_pt';
-HAnimSite515.X3DName := 'r_femoral_medial_epicondyle';
+HAnimSite515.FdName.Value := 'r_femoral_medial_epicondyle';
 HAnimSite515.Translation := Vector3(-0.039, 0.41, -0.01);
 TouchSensor516 := TTouchSensorNode.Create;
 TouchSensor516.Description := 'HAnimSite 44 hanim_r_femoral_medial_epicondyle_pt';
@@ -4193,10 +4358,6 @@ Appearance518 := TAppearanceNode.Create;
 Material519 := TMaterialNode.Create;
 Material519.DiffuseColor := Vector3(1, 1, 1);
 Appearance518.Material := Material519;
-end;
-
-procedure InitJin20fSegmentedPart41;
-begin
 Shape517.Appearance := Appearance518;
 IndexedFaceSet520 := TIndexedFaceSetNode.Create;
 IndexedFaceSet520.Solid := False;
@@ -4207,6 +4368,10 @@ ColorRGBA521.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1,
 IndexedFaceSet520.Color := ColorRGBA521;
 Coordinate522 := TCoordinateNode.Create;
 Coordinate522.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
+end;
+
+procedure InitJin20fSegmentedPart42;
+begin
 IndexedFaceSet520.Coord := Coordinate522;
 Shape517.Geometry := IndexedFaceSet520;
 HAnimSite515.FdChildren.Add(Shape517);
@@ -4224,7 +4389,7 @@ HAnimSite515.FdChildren.Add(Billboard523);
 HAnimSegment502.FdChildren.Add(HAnimSite515);
 HAnimSite527 := THAnimSiteNode.Create;
 HAnimSite527.X3DName := 'hanim_r_femoral_lateral_epicondyle_pt';
-HAnimSite527.X3DName := 'r_femoral_lateral_epicondyle';
+HAnimSite527.FdName.Value := 'r_femoral_lateral_epicondyle';
 HAnimSite527.Translation := Vector3(-0.127, 0.41, -0.01);
 TouchSensor528 := TTouchSensorNode.Create;
 TouchSensor528.Description := 'HAnimSite 43 hanim_r_femoral_lateral_epicondyle_pt';
@@ -4237,10 +4402,6 @@ Appearance530.Material := Material531;
 Shape529.Appearance := Appearance530;
 IndexedFaceSet532 := TIndexedFaceSetNode.Create;
 IndexedFaceSet532.Solid := False;
-end;
-
-procedure InitJin20fSegmentedPart42;
-begin
 IndexedFaceSet532.CreaseAngle := 0.5;
 IndexedFaceSet532.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA533 := TColorRGBANode.Create;
@@ -4251,6 +4412,10 @@ Coordinate534.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0,
 IndexedFaceSet532.Coord := Coordinate534;
 Shape529.Geometry := IndexedFaceSet532;
 HAnimSite527.FdChildren.Add(Shape529);
+end;
+
+procedure InitJin20fSegmentedPart43;
+begin
 Billboard535 := TBillboardNode.Create;
 Billboard535.AxisOfRotation := Vector3(0, 0, 0);
 Shape536 := TShapeNode.Create;
@@ -4265,7 +4430,7 @@ HAnimSite527.FdChildren.Add(Billboard535);
 HAnimSegment502.FdChildren.Add(HAnimSite527);
 HAnimSite539 := THAnimSiteNode.Create;
 HAnimSite539.X3DName := 'hanim_r_suprapatella_pt';
-HAnimSite539.X3DName := 'r_suprapatella';
+HAnimSite539.FdName.Value := 'r_suprapatella';
 HAnimSite539.Translation := Vector3(-0.085, 0.41, 0.042);
 TouchSensor540 := TTouchSensorNode.Create;
 TouchSensor540.Description := 'HAnimSite 45 hanim_r_suprapatella_pt';
@@ -4281,10 +4446,6 @@ IndexedFaceSet544.Solid := False;
 IndexedFaceSet544.CreaseAngle := 0.5;
 IndexedFaceSet544.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA545 := TColorRGBANode.Create;
-end;
-
-procedure InitJin20fSegmentedPart43;
-begin
 ColorRGBA545.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet544.Color := ColorRGBA545;
 Coordinate546 := TCoordinateNode.Create;
@@ -4295,6 +4456,10 @@ HAnimSite539.FdChildren.Add(Shape541);
 Billboard547 := TBillboardNode.Create;
 Billboard547.AxisOfRotation := Vector3(0, 0, 0);
 Shape548 := TShapeNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart44;
+begin
 Text549 := TTextNode.Create;
 Text549.SetText(['45']);
 FontStyle550 := TFontStyleNode.Create;
@@ -4313,23 +4478,20 @@ LineSet552.Color := ColorRGBA553;
 Coordinate554 := TCoordinateNode.Create;
 Coordinate554.SetPoint([Vector3(-0.09466, 0.82665, -0.01835), Vector3(0, 0.826, 0.02)]);
 LineSet552.Coord := Coordinate554;
+AddLinePickGeometry(HAnimSegment502, LineSet552);
 Shape551.Geometry := LineSet552;
 HAnimSegment502.FdChildren.Add(Shape551);
 HAnimJoint501.FdChildren.Add(HAnimSegment502);
 HAnimJoint555 := THAnimJointNode.Create;
 HAnimJoint555.X3DName := 'hanim_r_knee';
-HAnimJoint555.X3DName := 'r_knee';
+HAnimJoint555.FdName.Value := 'r_knee';
 HAnimJoint555.Center := Vector3(-0.0926, 0.408825, -0.01944);
 HAnimSegment556 := THAnimSegmentNode.Create;
 HAnimSegment556.X3DName := 'hanim_r_calf';
-HAnimSegment556.X3DName := 'r_calf';
+HAnimSegment556.FdName.Value := 'r_calf';
 HAnimSite557 := THAnimSiteNode.Create;
 HAnimSite557.X3DName := 'hanim_r_tibiale_pt';
-end;
-
-procedure InitJin20fSegmentedPart44;
-begin
-HAnimSite557.X3DName := 'r_tibiale';
+HAnimSite557.FdName.Value := 'r_tibiale';
 HAnimSite557.Translation := Vector3(-0.09, 0.31, 0.038);
 TouchSensor558 := TTouchSensorNode.Create;
 TouchSensor558.Description := 'HAnimSite 51 hanim_r_tibiale_pt';
@@ -4338,6 +4500,10 @@ Shape559 := TShapeNode.Create;
 Appearance560 := TAppearanceNode.Create;
 Material561 := TMaterialNode.Create;
 Material561.DiffuseColor := Vector3(1, 1, 1);
+end;
+
+procedure InitJin20fSegmentedPart45;
+begin
 Appearance560.Material := Material561;
 Shape559.Appearance := Appearance560;
 IndexedFaceSet562 := TIndexedFaceSetNode.Create;
@@ -4366,13 +4532,9 @@ HAnimSite557.FdChildren.Add(Billboard565);
 HAnimSegment556.FdChildren.Add(HAnimSite557);
 HAnimSite569 := THAnimSiteNode.Create;
 HAnimSite569.X3DName := 'hanim_r_medial_malleolus_pt';
-HAnimSite569.X3DName := 'r_medial_malleolus';
+HAnimSite569.FdName.Value := 'r_medial_malleolus';
 HAnimSite569.Translation := Vector3(-0.061, 0.095, -0.02);
 TouchSensor570 := TTouchSensorNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart45;
-begin
 TouchSensor570.Description := 'HAnimSite 52 hanim_r_medial_malleolus_pt';
 HAnimSite569.FdChildren.Add(TouchSensor570);
 Shape571 := TShapeNode.Create;
@@ -4382,6 +4544,10 @@ Material573.DiffuseColor := Vector3(1, 1, 1);
 Appearance572.Material := Material573;
 Shape571.Appearance := Appearance572;
 IndexedFaceSet574 := TIndexedFaceSetNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart46;
+begin
 IndexedFaceSet574.Solid := False;
 IndexedFaceSet574.CreaseAngle := 0.5;
 IndexedFaceSet574.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
@@ -4407,16 +4573,12 @@ HAnimSite569.FdChildren.Add(Billboard577);
 HAnimSegment556.FdChildren.Add(HAnimSite569);
 HAnimSite581 := THAnimSiteNode.Create;
 HAnimSite581.X3DName := 'hanim_r_lateral_malleolus_pt';
-HAnimSite581.X3DName := 'r_lateral_malleolus';
+HAnimSite581.FdName.Value := 'r_lateral_malleolus';
 HAnimSite581.Translation := Vector3(-0.12, 0.095, -0.02);
 TouchSensor582 := TTouchSensorNode.Create;
 TouchSensor582.Description := 'HAnimSite 53 hanim_r_lateral_malleolus_pt';
 HAnimSite581.FdChildren.Add(TouchSensor582);
 Shape583 := TShapeNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart46;
-begin
 Appearance584 := TAppearanceNode.Create;
 Material585 := TMaterialNode.Create;
 Material585.DiffuseColor := Vector3(1, 1, 1);
@@ -4426,6 +4588,10 @@ IndexedFaceSet586 := TIndexedFaceSetNode.Create;
 IndexedFaceSet586.Solid := False;
 IndexedFaceSet586.CreaseAngle := 0.5;
 IndexedFaceSet586.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
+end;
+
+procedure InitJin20fSegmentedPart47;
+begin
 ColorRGBA587 := TColorRGBANode.Create;
 ColorRGBA587.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet586.Color := ColorRGBA587;
@@ -4455,23 +4621,24 @@ LineSet594.Color := ColorRGBA595;
 Coordinate596 := TCoordinateNode.Create;
 Coordinate596.SetPoint([Vector3(-0.0926, 0.408825, -0.01944), Vector3(-0.09466, 0.82665, -0.01835)]);
 LineSet594.Coord := Coordinate596;
+AddLinePickGeometry(HAnimSegment556, LineSet594);
 Shape593.Geometry := LineSet594;
 HAnimSegment556.FdChildren.Add(Shape593);
-end;
-
-procedure InitJin20fSegmentedPart47;
-begin
 HAnimJoint555.FdChildren.Add(HAnimSegment556);
 HAnimJoint597 := THAnimJointNode.Create;
 HAnimJoint597.X3DName := 'hanim_r_talocrural';
-HAnimJoint597.X3DName := 'r_talocrural';
+HAnimJoint597.FdName.Value := 'r_talocrural';
 HAnimJoint597.Center := Vector3(-0.08845, 0.09544, -0.01045);
 HAnimSegment598 := THAnimSegmentNode.Create;
 HAnimSegment598.X3DName := 'hanim_r_talus';
-HAnimSegment598.X3DName := 'r_talus';
+HAnimSegment598.FdName.Value := 'r_talus';
+end;
+
+procedure InitJin20fSegmentedPart48;
+begin
 HAnimSite599 := THAnimSiteNode.Create;
 HAnimSite599.X3DName := 'hanim_r_sphyrion_pt';
-HAnimSite599.X3DName := 'r_sphyrion';
+HAnimSite599.FdName.Value := 'r_sphyrion';
 HAnimSite599.Translation := Vector3(-0.054, 0.065, -0.02);
 TouchSensor600 := TTouchSensorNode.Create;
 TouchSensor600.Description := 'HAnimSite 54 hanim_r_sphyrion_pt';
@@ -4501,10 +4668,6 @@ Text609 := TTextNode.Create;
 Text609.SetText(['54']);
 FontStyle610 := TFontStyleNode.Create;
 FontStyle610.Size := 0.035;
-end;
-
-procedure InitJin20fSegmentedPart48;
-begin
 Text609.FontStyle := FontStyle610;
 Shape608.Geometry := Text609;
 Billboard607.FdChildren.Add(Shape608);
@@ -4512,7 +4675,11 @@ HAnimSite599.FdChildren.Add(Billboard607);
 HAnimSegment598.FdChildren.Add(HAnimSite599);
 HAnimSite611 := THAnimSiteNode.Create;
 HAnimSite611.X3DName := 'hanim_r_calcaneus_posterior_pt';
-HAnimSite611.X3DName := 'r_calcaneus_posterior';
+HAnimSite611.FdName.Value := 'r_calcaneus_posterior';
+end;
+
+procedure InitJin20fSegmentedPart49;
+begin
 HAnimSite611.Translation := Vector3(-0.09, 0.03, -0.06);
 TouchSensor612 := TTouchSensorNode.Create;
 TouchSensor612.Description := 'HAnimSite 62 hanim_r_calcaneus_posterior_pt';
@@ -4545,10 +4712,6 @@ FontStyle622.Size := 0.035;
 Text621.FontStyle := FontStyle622;
 Shape620.Geometry := Text621;
 Billboard619.FdChildren.Add(Shape620);
-end;
-
-procedure InitJin20fSegmentedPart49;
-begin
 HAnimSite611.FdChildren.Add(Billboard619);
 HAnimSegment598.FdChildren.Add(HAnimSite611);
 Shape623 := TShapeNode.Create;
@@ -4557,19 +4720,24 @@ LineSet624.SetVertexCount([2]);
 ColorRGBA625 := TColorRGBANode.Create;
 ColorRGBA625.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet624.Color := ColorRGBA625;
+end;
+
+procedure InitJin20fSegmentedPart50;
+begin
 Coordinate626 := TCoordinateNode.Create;
 Coordinate626.SetPoint([Vector3(-0.08845, 0.09544, -0.01045), Vector3(-0.0926, 0.408825, -0.01944)]);
 LineSet624.Coord := Coordinate626;
+AddLinePickGeometry(HAnimSegment598, LineSet624);
 Shape623.Geometry := LineSet624;
 HAnimSegment598.FdChildren.Add(Shape623);
 HAnimJoint597.FdChildren.Add(HAnimSegment598);
 HAnimJoint627 := THAnimJointNode.Create;
 HAnimJoint627.X3DName := 'hanim_r_talocalcaneonavicular';
-HAnimJoint627.X3DName := 'r_talocalcaneonavicular';
+HAnimJoint627.FdName.Value := 'r_talocalcaneonavicular';
 HAnimJoint627.Center := Vector3(-0.07794, 0.0369, 0.00486);
 HAnimSegment628 := THAnimSegmentNode.Create;
 HAnimSegment628.X3DName := 'hanim_r_navicular';
-HAnimSegment628.X3DName := 'r_navicular';
+HAnimSegment628.FdName.Value := 'r_navicular';
 Shape629 := TShapeNode.Create;
 LineSet630 := TLineSetNode.Create;
 LineSet630.SetVertexCount([2]);
@@ -4579,39 +4747,41 @@ LineSet630.Color := ColorRGBA631;
 Coordinate632 := TCoordinateNode.Create;
 Coordinate632.SetPoint([Vector3(-0.07794, 0.0369, 0.00486), Vector3(-0.08845, 0.09544, -0.01045)]);
 LineSet630.Coord := Coordinate632;
+AddLinePickGeometry(HAnimSegment628, LineSet630);
 Shape629.Geometry := LineSet630;
 HAnimSegment628.FdChildren.Add(Shape629);
 HAnimJoint627.FdChildren.Add(HAnimSegment628);
 HAnimJoint633 := THAnimJointNode.Create;
 HAnimJoint633.X3DName := 'hanim_r_cuneonavicular_1';
-HAnimJoint633.X3DName := 'r_cuneonavicular_1';
+HAnimJoint633.FdName.Value := 'r_cuneonavicular_1';
 HAnimJoint633.Center := Vector3(-0.06698, 0.032107, 0.01839);
 HAnimSegment634 := THAnimSegmentNode.Create;
 HAnimSegment634.X3DName := 'hanim_r_cuneiform_1';
-HAnimSegment634.X3DName := 'r_cuneiform_1';
-end;
-
-procedure InitJin20fSegmentedPart50;
-begin
+HAnimSegment634.FdName.Value := 'r_cuneiform_1';
 Shape635 := TShapeNode.Create;
 LineSet636 := TLineSetNode.Create;
 LineSet636.SetVertexCount([2]);
 ColorRGBA637 := TColorRGBANode.Create;
 ColorRGBA637.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet636.Color := ColorRGBA637;
+end;
+
+procedure InitJin20fSegmentedPart51;
+begin
 Coordinate638 := TCoordinateNode.Create;
 Coordinate638.SetPoint([Vector3(-0.06698, 0.032107, 0.01839), Vector3(-0.07794, 0.0369, 0.00486)]);
 LineSet636.Coord := Coordinate638;
+AddLinePickGeometry(HAnimSegment634, LineSet636);
 Shape635.Geometry := LineSet636;
 HAnimSegment634.FdChildren.Add(Shape635);
 HAnimJoint633.FdChildren.Add(HAnimSegment634);
 HAnimJoint639 := THAnimJointNode.Create;
 HAnimJoint639.X3DName := 'hanim_r_tarsometatarsal_1';
-HAnimJoint639.X3DName := 'r_tarsometatarsal_1';
+HAnimJoint639.FdName.Value := 'r_tarsometatarsal_1';
 HAnimJoint639.Center := Vector3(-0.064, 0.02324, 0.04419);
 HAnimSegment640 := THAnimSegmentNode.Create;
 HAnimSegment640.X3DName := 'hanim_r_metatarsal_1';
-HAnimSegment640.X3DName := 'r_metatarsal_1';
+HAnimSegment640.FdName.Value := 'r_metatarsal_1';
 Shape641 := TShapeNode.Create;
 LineSet642 := TLineSetNode.Create;
 LineSet642.SetVertexCount([2]);
@@ -4621,26 +4791,27 @@ LineSet642.Color := ColorRGBA643;
 Coordinate644 := TCoordinateNode.Create;
 Coordinate644.SetPoint([Vector3(-0.064, 0.02324, 0.04419), Vector3(-0.06698, 0.032107, 0.01839)]);
 LineSet642.Coord := Coordinate644;
+AddLinePickGeometry(HAnimSegment640, LineSet642);
 Shape641.Geometry := LineSet642;
 HAnimSegment640.FdChildren.Add(Shape641);
 HAnimJoint639.FdChildren.Add(HAnimSegment640);
 HAnimJoint645 := THAnimJointNode.Create;
 HAnimJoint645.X3DName := 'hanim_r_metatarsophalangeal_1';
-HAnimJoint645.X3DName := 'r_metatarsophalangeal_1';
+HAnimJoint645.FdName.Value := 'r_metatarsophalangeal_1';
 HAnimJoint645.Center := Vector3(-0.06176, 0.014425, 0.09362);
 HAnimSegment646 := THAnimSegmentNode.Create;
 HAnimSegment646.X3DName := 'hanim_r_tarsal_proximal_phalanx_1';
-HAnimSegment646.X3DName := 'r_tarsal_proximal_phalanx_1';
+HAnimSegment646.FdName.Value := 'r_tarsal_proximal_phalanx_1';
 HAnimSite647 := THAnimSiteNode.Create;
 HAnimSite647.X3DName := 'hanim_r_metatarsal_phalanx_1_pt';
-end;
-
-procedure InitJin20fSegmentedPart51;
-begin
-HAnimSite647.X3DName := 'r_metatarsal_phalanx_1';
+HAnimSite647.FdName.Value := 'r_metatarsal_phalanx_1';
 HAnimSite647.Translation := Vector3(-0.062, 0.012, 0.1);
 TouchSensor648 := TTouchSensorNode.Create;
 TouchSensor648.Description := 'HAnimSite 59 hanim_r_metatarsal_phalanx_1_pt';
+end;
+
+procedure InitJin20fSegmentedPart52;
+begin
 HAnimSite647.FdChildren.Add(TouchSensor648);
 Shape649 := TShapeNode.Create;
 Appearance650 := TAppearanceNode.Create;
@@ -4677,27 +4848,28 @@ LineSet660 := TLineSetNode.Create;
 LineSet660.SetVertexCount([2]);
 ColorRGBA661 := TColorRGBANode.Create;
 ColorRGBA661.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
-end;
-
-procedure InitJin20fSegmentedPart52;
-begin
 LineSet660.Color := ColorRGBA661;
 Coordinate662 := TCoordinateNode.Create;
 Coordinate662.SetPoint([Vector3(-0.06176, 0.014425, 0.09362), Vector3(-0.064, 0.02324, 0.04419)]);
 LineSet660.Coord := Coordinate662;
+end;
+
+procedure InitJin20fSegmentedPart53;
+begin
+AddLinePickGeometry(HAnimSegment646, LineSet660);
 Shape659.Geometry := LineSet660;
 HAnimSegment646.FdChildren.Add(Shape659);
 HAnimJoint645.FdChildren.Add(HAnimSegment646);
 HAnimJoint663 := THAnimJointNode.Create;
 HAnimJoint663.X3DName := 'hanim_r_tarsal_interphalangeal_1';
-HAnimJoint663.X3DName := 'r_tarsal_interphalangeal_1';
+HAnimJoint663.FdName.Value := 'r_tarsal_interphalangeal_1';
 HAnimJoint663.Center := Vector3(-0.06174, 0.0121, 0.1153);
 HAnimSegment664 := THAnimSegmentNode.Create;
 HAnimSegment664.X3DName := 'hanim_r_tarsal_distal_phalanx_1';
-HAnimSegment664.X3DName := 'r_tarsal_distal_phalanx_1';
+HAnimSegment664.FdName.Value := 'r_tarsal_distal_phalanx_1';
 HAnimSite665 := THAnimSiteNode.Create;
 HAnimSite665.X3DName := 'hanim_r_tarsal_distal_phalanx_1_tip';
-HAnimSite665.X3DName := 'r_tarsal_distal_phalanx_1';
+HAnimSite665.FdName.Value := 'r_tarsal_distal_phalanx_1';
 HAnimSite665.Translation := Vector3(-0.06, 0.012, 0.14);
 TouchSensor666 := TTouchSensorNode.Create;
 TouchSensor666.Description := 'HAnimSite 116 hanim_r_tarsal_distal_phalanx_1_tip';
@@ -4721,13 +4893,13 @@ IndexedFaceSet670.Coord := Coordinate672;
 Shape667.Geometry := IndexedFaceSet670;
 HAnimSite665.FdChildren.Add(Shape667);
 Billboard673 := TBillboardNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart53;
-begin
 Billboard673.AxisOfRotation := Vector3(0, 0, 0);
 Shape674 := TShapeNode.Create;
 Text675 := TTextNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart54;
+begin
 Text675.SetText(['116']);
 FontStyle676 := TFontStyleNode.Create;
 FontStyle676.Size := 0.035;
@@ -4745,6 +4917,7 @@ LineSet678.Color := ColorRGBA679;
 Coordinate680 := TCoordinateNode.Create;
 Coordinate680.SetPoint([Vector3(-0.06174, 0.0121, 0.1153), Vector3(-0.06176, 0.014425, 0.09362)]);
 LineSet678.Coord := Coordinate680;
+AddLinePickGeometry(HAnimSegment664, LineSet678);
 Shape677.Geometry := LineSet678;
 HAnimSegment664.FdChildren.Add(Shape677);
 HAnimJoint663.FdChildren.Add(HAnimSegment664);
@@ -4754,34 +4927,35 @@ HAnimJoint633.FdChildren.Add(HAnimJoint639);
 HAnimJoint627.FdChildren.Add(HAnimJoint633);
 HAnimJoint681 := THAnimJointNode.Create;
 HAnimJoint681.X3DName := 'hanim_r_cuneonavicular_2';
-HAnimJoint681.X3DName := 'r_cuneonavicular_2';
+HAnimJoint681.FdName.Value := 'r_cuneonavicular_2';
 HAnimJoint681.Center := Vector3(-0.081, 0.0335, 0.02142);
 HAnimSegment682 := THAnimSegmentNode.Create;
 HAnimSegment682.X3DName := 'hanim_r_cuneiform_2';
-HAnimSegment682.X3DName := 'r_cuneiform_2';
+HAnimSegment682.FdName.Value := 'r_cuneiform_2';
 Shape683 := TShapeNode.Create;
 LineSet684 := TLineSetNode.Create;
 LineSet684.SetVertexCount([2]);
 ColorRGBA685 := TColorRGBANode.Create;
 ColorRGBA685.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet684.Color := ColorRGBA685;
-end;
-
-procedure InitJin20fSegmentedPart54;
-begin
 Coordinate686 := TCoordinateNode.Create;
 Coordinate686.SetPoint([Vector3(-0.081, 0.0335, 0.02142), Vector3(-0.07794, 0.0369, 0.00486)]);
+end;
+
+procedure InitJin20fSegmentedPart55;
+begin
 LineSet684.Coord := Coordinate686;
+AddLinePickGeometry(HAnimSegment682, LineSet684);
 Shape683.Geometry := LineSet684;
 HAnimSegment682.FdChildren.Add(Shape683);
 HAnimJoint681.FdChildren.Add(HAnimSegment682);
 HAnimJoint687 := THAnimJointNode.Create;
 HAnimJoint687.X3DName := 'hanim_r_tarsometatarsal_2';
-HAnimJoint687.X3DName := 'r_tarsometatarsal_2';
+HAnimJoint687.FdName.Value := 'r_tarsometatarsal_2';
 HAnimJoint687.Center := Vector3(-0.07983, 0.0261, 0.04106);
 HAnimSegment688 := THAnimSegmentNode.Create;
 HAnimSegment688.X3DName := 'hanim_r_metatarsal_2';
-HAnimSegment688.X3DName := 'r_metatarsal_2';
+HAnimSegment688.FdName.Value := 'r_metatarsal_2';
 Shape689 := TShapeNode.Create;
 LineSet690 := TLineSetNode.Create;
 LineSet690.SetVertexCount([2]);
@@ -4791,16 +4965,17 @@ LineSet690.Color := ColorRGBA691;
 Coordinate692 := TCoordinateNode.Create;
 Coordinate692.SetPoint([Vector3(-0.07983, 0.0261, 0.04106), Vector3(-0.081, 0.0335, 0.02142)]);
 LineSet690.Coord := Coordinate692;
+AddLinePickGeometry(HAnimSegment688, LineSet690);
 Shape689.Geometry := LineSet690;
 HAnimSegment688.FdChildren.Add(Shape689);
 HAnimJoint687.FdChildren.Add(HAnimSegment688);
 HAnimJoint693 := THAnimJointNode.Create;
 HAnimJoint693.X3DName := 'hanim_r_metatarsophalangeal_2';
-HAnimJoint693.X3DName := 'r_metatarsophalangeal_2';
+HAnimJoint693.FdName.Value := 'r_metatarsophalangeal_2';
 HAnimJoint693.Center := Vector3(-0.0821, 0.01497, 0.09783);
 HAnimSegment694 := THAnimSegmentNode.Create;
 HAnimSegment694.X3DName := 'hanim_r_tarsal_proximal_phalanx_2';
-HAnimSegment694.X3DName := 'r_tarsal_proximal_phalanx_2';
+HAnimSegment694.FdName.Value := 'r_tarsal_proximal_phalanx_2';
 Shape695 := TShapeNode.Create;
 LineSet696 := TLineSetNode.Create;
 LineSet696.SetVertexCount([2]);
@@ -4811,19 +4986,20 @@ Coordinate698 := TCoordinateNode.Create;
 Coordinate698.SetPoint([Vector3(-0.0821, 0.01497, 0.09783), Vector3(-0.07983, 0.0261, 0.04106)]);
 end;
 
-procedure InitJin20fSegmentedPart55;
+procedure InitJin20fSegmentedPart56;
 begin
 LineSet696.Coord := Coordinate698;
+AddLinePickGeometry(HAnimSegment694, LineSet696);
 Shape695.Geometry := LineSet696;
 HAnimSegment694.FdChildren.Add(Shape695);
 HAnimJoint693.FdChildren.Add(HAnimSegment694);
 HAnimJoint699 := THAnimJointNode.Create;
 HAnimJoint699.X3DName := 'hanim_r_tarsal_proximal_interphalangeal_2';
-HAnimJoint699.X3DName := 'r_tarsal_proximal_interphalangeal_2';
+HAnimJoint699.FdName.Value := 'r_tarsal_proximal_interphalangeal_2';
 HAnimJoint699.Center := Vector3(-0.0839, 0.012647, 0.114);
 HAnimSegment700 := THAnimSegmentNode.Create;
 HAnimSegment700.X3DName := 'hanim_r_tarsal_middle_phalanx_2';
-HAnimSegment700.X3DName := 'r_tarsal_middle_phalanx_2';
+HAnimSegment700.FdName.Value := 'r_tarsal_middle_phalanx_2';
 Shape701 := TShapeNode.Create;
 LineSet702 := TLineSetNode.Create;
 LineSet702.SetVertexCount([2]);
@@ -4833,30 +5009,31 @@ LineSet702.Color := ColorRGBA703;
 Coordinate704 := TCoordinateNode.Create;
 Coordinate704.SetPoint([Vector3(-0.0839, 0.012647, 0.114), Vector3(-0.0821, 0.01497, 0.09783)]);
 LineSet702.Coord := Coordinate704;
+AddLinePickGeometry(HAnimSegment700, LineSet702);
 Shape701.Geometry := LineSet702;
 HAnimSegment700.FdChildren.Add(Shape701);
 HAnimJoint699.FdChildren.Add(HAnimSegment700);
 HAnimJoint705 := THAnimJointNode.Create;
 HAnimJoint705.X3DName := 'hanim_r_tarsal_distal_interphalangeal_2';
-HAnimJoint705.X3DName := 'r_tarsal_distal_interphalangeal_2';
+HAnimJoint705.FdName.Value := 'r_tarsal_distal_interphalangeal_2';
 HAnimJoint705.Center := Vector3(-0.0839, 0.009825, 0.123435);
 HAnimSegment706 := THAnimSegmentNode.Create;
 HAnimSegment706.X3DName := 'hanim_r_tarsal_distal_phalanx_2';
-HAnimSegment706.X3DName := 'r_tarsal_distal_phalanx_2';
+HAnimSegment706.FdName.Value := 'r_tarsal_distal_phalanx_2';
 HAnimSite707 := THAnimSiteNode.Create;
 HAnimSite707.X3DName := 'hanim_r_tarsal_distal_phalanx_2_tip';
-HAnimSite707.X3DName := 'r_tarsal_distal_phalanx_2';
+HAnimSite707.FdName.Value := 'r_tarsal_distal_phalanx_2';
 HAnimSite707.Translation := Vector3(-0.08, 0.016, 0.14);
 TouchSensor708 := TTouchSensorNode.Create;
 TouchSensor708.Description := 'HAnimSite 117 hanim_r_tarsal_distal_phalanx_2_tip';
 HAnimSite707.FdChildren.Add(TouchSensor708);
 Shape709 := TShapeNode.Create;
-Appearance710 := TAppearanceNode.Create;
-Material711 := TMaterialNode.Create;
 end;
 
-procedure InitJin20fSegmentedPart56;
+procedure InitJin20fSegmentedPart57;
 begin
+Appearance710 := TAppearanceNode.Create;
+Material711 := TMaterialNode.Create;
 Material711.DiffuseColor := Vector3(1, 1, 1);
 Appearance710.Material := Material711;
 Shape709.Appearance := Appearance710;
@@ -4893,25 +5070,26 @@ LineSet720.Color := ColorRGBA721;
 Coordinate722 := TCoordinateNode.Create;
 Coordinate722.SetPoint([Vector3(-0.0839, 0.009825, 0.123435), Vector3(-0.0839, 0.012647, 0.114)]);
 LineSet720.Coord := Coordinate722;
+AddLinePickGeometry(HAnimSegment706, LineSet720);
 Shape719.Geometry := LineSet720;
+end;
+
+procedure InitJin20fSegmentedPart58;
+begin
 HAnimSegment706.FdChildren.Add(Shape719);
 HAnimJoint705.FdChildren.Add(HAnimSegment706);
 HAnimJoint699.FdChildren.Add(HAnimJoint705);
-end;
-
-procedure InitJin20fSegmentedPart57;
-begin
 HAnimJoint693.FdChildren.Add(HAnimJoint699);
 HAnimJoint687.FdChildren.Add(HAnimJoint693);
 HAnimJoint681.FdChildren.Add(HAnimJoint687);
 HAnimJoint627.FdChildren.Add(HAnimJoint681);
 HAnimJoint723 := THAnimJointNode.Create;
 HAnimJoint723.X3DName := 'hanim_r_cuneonavicular_3';
-HAnimJoint723.X3DName := 'r_cuneonavicular_3';
+HAnimJoint723.FdName.Value := 'r_cuneonavicular_3';
 HAnimJoint723.Center := Vector3(-0.09261, 0.03339, 0.01982);
 HAnimSegment724 := THAnimSegmentNode.Create;
 HAnimSegment724.X3DName := 'hanim_r_cuneiform_3';
-HAnimSegment724.X3DName := 'r_cuneiform_3';
+HAnimSegment724.FdName.Value := 'r_cuneiform_3';
 Shape725 := TShapeNode.Create;
 LineSet726 := TLineSetNode.Create;
 LineSet726.SetVertexCount([2]);
@@ -4921,39 +5099,41 @@ LineSet726.Color := ColorRGBA727;
 Coordinate728 := TCoordinateNode.Create;
 Coordinate728.SetPoint([Vector3(-0.09261, 0.03339, 0.01982), Vector3(-0.07794, 0.0369, 0.00486)]);
 LineSet726.Coord := Coordinate728;
+AddLinePickGeometry(HAnimSegment724, LineSet726);
 Shape725.Geometry := LineSet726;
 HAnimSegment724.FdChildren.Add(Shape725);
 HAnimJoint723.FdChildren.Add(HAnimSegment724);
 HAnimJoint729 := THAnimJointNode.Create;
 HAnimJoint729.X3DName := 'hanim_r_tarsometatarsal_3';
-HAnimJoint729.X3DName := 'r_tarsometatarsal_3';
+HAnimJoint729.FdName.Value := 'r_tarsometatarsal_3';
 HAnimJoint729.Center := Vector3(-0.09423, 0.0261, 0.0394);
 HAnimSegment730 := THAnimSegmentNode.Create;
 HAnimSegment730.X3DName := 'hanim_r_metatarsal_3';
-HAnimSegment730.X3DName := 'r_metatarsal_3';
+HAnimSegment730.FdName.Value := 'r_metatarsal_3';
 Shape731 := TShapeNode.Create;
 LineSet732 := TLineSetNode.Create;
 LineSet732.SetVertexCount([2]);
 ColorRGBA733 := TColorRGBANode.Create;
 ColorRGBA733.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet732.Color := ColorRGBA733;
+end;
+
+procedure InitJin20fSegmentedPart59;
+begin
 Coordinate734 := TCoordinateNode.Create;
 Coordinate734.SetPoint([Vector3(-0.09423, 0.0261, 0.0394), Vector3(-0.09261, 0.03339, 0.01982)]);
 LineSet732.Coord := Coordinate734;
+AddLinePickGeometry(HAnimSegment730, LineSet732);
 Shape731.Geometry := LineSet732;
-end;
-
-procedure InitJin20fSegmentedPart58;
-begin
 HAnimSegment730.FdChildren.Add(Shape731);
 HAnimJoint729.FdChildren.Add(HAnimSegment730);
 HAnimJoint735 := THAnimJointNode.Create;
 HAnimJoint735.X3DName := 'hanim_r_metatarsophalangeal_3';
-HAnimJoint735.X3DName := 'r_metatarsophalangeal_3';
+HAnimJoint735.FdName.Value := 'r_metatarsophalangeal_3';
 HAnimJoint735.Center := Vector3(-0.0961, 0.01505, 0.09542);
 HAnimSegment736 := THAnimSegmentNode.Create;
 HAnimSegment736.X3DName := 'hanim_r_tarsal_proximal_phalanx_3';
-HAnimSegment736.X3DName := 'r_tarsal_proximal_phalanx_3';
+HAnimSegment736.FdName.Value := 'r_tarsal_proximal_phalanx_3';
 Shape737 := TShapeNode.Create;
 LineSet738 := TLineSetNode.Create;
 LineSet738.SetVertexCount([2]);
@@ -4963,42 +5143,44 @@ LineSet738.Color := ColorRGBA739;
 Coordinate740 := TCoordinateNode.Create;
 Coordinate740.SetPoint([Vector3(-0.0961, 0.01505, 0.09542), Vector3(-0.09423, 0.0261, 0.0394)]);
 LineSet738.Coord := Coordinate740;
+AddLinePickGeometry(HAnimSegment736, LineSet738);
 Shape737.Geometry := LineSet738;
 HAnimSegment736.FdChildren.Add(Shape737);
 HAnimJoint735.FdChildren.Add(HAnimSegment736);
 HAnimJoint741 := THAnimJointNode.Create;
 HAnimJoint741.X3DName := 'hanim_r_tarsal_proximal_interphalangeal_3';
-HAnimJoint741.X3DName := 'r_tarsal_proximal_interphalangeal_3';
+HAnimJoint741.FdName.Value := 'r_tarsal_proximal_interphalangeal_3';
 HAnimJoint741.Center := Vector3(-0.0985, 0.01192, 0.11047);
 HAnimSegment742 := THAnimSegmentNode.Create;
 HAnimSegment742.X3DName := 'hanim_r_tarsal_middle_phalanx_3';
-HAnimSegment742.X3DName := 'r_tarsal_middle_phalanx_3';
+HAnimSegment742.FdName.Value := 'r_tarsal_middle_phalanx_3';
 Shape743 := TShapeNode.Create;
 LineSet744 := TLineSetNode.Create;
 LineSet744.SetVertexCount([2]);
 ColorRGBA745 := TColorRGBANode.Create;
 ColorRGBA745.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet744.Color := ColorRGBA745;
+end;
+
+procedure InitJin20fSegmentedPart60;
+begin
 Coordinate746 := TCoordinateNode.Create;
 Coordinate746.SetPoint([Vector3(-0.0985, 0.01192, 0.11047), Vector3(-0.0961, 0.01505, 0.09542)]);
 LineSet744.Coord := Coordinate746;
+AddLinePickGeometry(HAnimSegment742, LineSet744);
 Shape743.Geometry := LineSet744;
 HAnimSegment742.FdChildren.Add(Shape743);
 HAnimJoint741.FdChildren.Add(HAnimSegment742);
-end;
-
-procedure InitJin20fSegmentedPart59;
-begin
 HAnimJoint747 := THAnimJointNode.Create;
 HAnimJoint747.X3DName := 'hanim_r_tarsal_distal_interphalangeal_3';
-HAnimJoint747.X3DName := 'r_tarsal_distal_interphalangeal_3';
+HAnimJoint747.FdName.Value := 'r_tarsal_distal_interphalangeal_3';
 HAnimJoint747.Center := Vector3(-0.100035, 0.00982, 0.1197);
 HAnimSegment748 := THAnimSegmentNode.Create;
 HAnimSegment748.X3DName := 'hanim_r_tarsal_distal_phalanx_3';
-HAnimSegment748.X3DName := 'r_tarsal_distal_phalanx_3';
+HAnimSegment748.FdName.Value := 'r_tarsal_distal_phalanx_3';
 HAnimSite749 := THAnimSiteNode.Create;
 HAnimSite749.X3DName := 'hanim_r_tarsal_distal_phalanx_3_tip';
-HAnimSite749.X3DName := 'r_tarsal_distal_phalanx_3';
+HAnimSite749.FdName.Value := 'r_tarsal_distal_phalanx_3';
 HAnimSite749.Translation := Vector3(-0.1, 0.016, 0.14);
 TouchSensor750 := TTouchSensorNode.Create;
 TouchSensor750.Description := 'HAnimSite 118 hanim_r_tarsal_distal_phalanx_3_tip';
@@ -5022,6 +5204,10 @@ IndexedFaceSet754.Coord := Coordinate756;
 Shape751.Geometry := IndexedFaceSet754;
 HAnimSite749.FdChildren.Add(Shape751);
 Billboard757 := TBillboardNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart61;
+begin
 Billboard757.AxisOfRotation := Vector3(0, 0, 0);
 Shape758 := TShapeNode.Create;
 Text759 := TTextNode.Create;
@@ -5029,10 +5215,6 @@ Text759.SetText(['118']);
 FontStyle760 := TFontStyleNode.Create;
 FontStyle760.Size := 0.035;
 Text759.FontStyle := FontStyle760;
-end;
-
-procedure InitJin20fSegmentedPart60;
-begin
 Shape758.Geometry := Text759;
 Billboard757.FdChildren.Add(Shape758);
 HAnimSite749.FdChildren.Add(Billboard757);
@@ -5046,6 +5228,7 @@ LineSet762.Color := ColorRGBA763;
 Coordinate764 := TCoordinateNode.Create;
 Coordinate764.SetPoint([Vector3(-0.100035, 0.00982, 0.1197), Vector3(-0.0985, 0.01192, 0.11047)]);
 LineSet762.Coord := Coordinate764;
+AddLinePickGeometry(HAnimSegment748, LineSet762);
 Shape761.Geometry := LineSet762;
 HAnimSegment748.FdChildren.Add(Shape761);
 HAnimJoint747.FdChildren.Add(HAnimSegment748);
@@ -5057,34 +5240,35 @@ HAnimJoint627.FdChildren.Add(HAnimJoint723);
 HAnimJoint597.FdChildren.Add(HAnimJoint627);
 HAnimJoint765 := THAnimJointNode.Create;
 HAnimJoint765.X3DName := 'hanim_r_calcaneocuboid';
-HAnimJoint765.X3DName := 'r_calcaneocuboid';
+HAnimJoint765.FdName.Value := 'r_calcaneocuboid';
 HAnimJoint765.Center := Vector3(-0.088717, 0.05798, -0.025965);
 HAnimSegment766 := THAnimSegmentNode.Create;
 HAnimSegment766.X3DName := 'hanim_r_calcaneus';
-HAnimSegment766.X3DName := 'r_calcaneus';
+HAnimSegment766.FdName.Value := 'r_calcaneus';
 Shape767 := TShapeNode.Create;
 LineSet768 := TLineSetNode.Create;
 LineSet768.SetVertexCount([2]);
+end;
+
+procedure InitJin20fSegmentedPart62;
+begin
 ColorRGBA769 := TColorRGBANode.Create;
 ColorRGBA769.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet768.Color := ColorRGBA769;
 Coordinate770 := TCoordinateNode.Create;
 Coordinate770.SetPoint([Vector3(-0.088717, 0.05798, -0.025965), Vector3(-0.08845, 0.09544, -0.01045)]);
 LineSet768.Coord := Coordinate770;
+AddLinePickGeometry(HAnimSegment766, LineSet768);
 Shape767.Geometry := LineSet768;
 HAnimSegment766.FdChildren.Add(Shape767);
-end;
-
-procedure InitJin20fSegmentedPart61;
-begin
 HAnimJoint765.FdChildren.Add(HAnimSegment766);
 HAnimJoint771 := THAnimJointNode.Create;
 HAnimJoint771.X3DName := 'hanim_r_transversetarsal';
-HAnimJoint771.X3DName := 'r_transversetarsal';
+HAnimJoint771.FdName.Value := 'r_transversetarsal';
 HAnimJoint771.Center := Vector3(-0.11027, 0.03528, 0.0021);
 HAnimSegment772 := THAnimSegmentNode.Create;
 HAnimSegment772.X3DName := 'hanim_r_cuboid';
-HAnimSegment772.X3DName := 'r_cuboid';
+HAnimSegment772.FdName.Value := 'r_cuboid';
 Shape773 := TShapeNode.Create;
 LineSet774 := TLineSetNode.Create;
 LineSet774.SetVertexCount([2]);
@@ -5094,39 +5278,41 @@ LineSet774.Color := ColorRGBA775;
 Coordinate776 := TCoordinateNode.Create;
 Coordinate776.SetPoint([Vector3(-0.11027, 0.03528, 0.0021), Vector3(-0.088717, 0.05798, -0.025965)]);
 LineSet774.Coord := Coordinate776;
+AddLinePickGeometry(HAnimSegment772, LineSet774);
 Shape773.Geometry := LineSet774;
 HAnimSegment772.FdChildren.Add(Shape773);
 HAnimJoint771.FdChildren.Add(HAnimSegment772);
 HAnimJoint777 := THAnimJointNode.Create;
 HAnimJoint777.X3DName := 'hanim_r_tarsometatarsal_4';
-HAnimJoint777.X3DName := 'r_tarsometatarsal_4';
+HAnimJoint777.FdName.Value := 'r_tarsometatarsal_4';
 HAnimJoint777.Center := Vector3(-0.10613, 0.02454, 0.03843);
 HAnimSegment778 := THAnimSegmentNode.Create;
 HAnimSegment778.X3DName := 'hanim_r_metatarsal_4';
-HAnimSegment778.X3DName := 'r_metatarsal_4';
+HAnimSegment778.FdName.Value := 'r_metatarsal_4';
 Shape779 := TShapeNode.Create;
 LineSet780 := TLineSetNode.Create;
 LineSet780.SetVertexCount([2]);
+end;
+
+procedure InitJin20fSegmentedPart63;
+begin
 ColorRGBA781 := TColorRGBANode.Create;
 ColorRGBA781.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet780.Color := ColorRGBA781;
 Coordinate782 := TCoordinateNode.Create;
 Coordinate782.SetPoint([Vector3(-0.10613, 0.02454, 0.03843), Vector3(-0.11027, 0.03528, 0.0021)]);
 LineSet780.Coord := Coordinate782;
+AddLinePickGeometry(HAnimSegment778, LineSet780);
 Shape779.Geometry := LineSet780;
 HAnimSegment778.FdChildren.Add(Shape779);
 HAnimJoint777.FdChildren.Add(HAnimSegment778);
 HAnimJoint783 := THAnimJointNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart62;
-begin
 HAnimJoint783.X3DName := 'hanim_r_metatarsophalangeal_4';
-HAnimJoint783.X3DName := 'r_metatarsophalangeal_4';
+HAnimJoint783.FdName.Value := 'r_metatarsophalangeal_4';
 HAnimJoint783.Center := Vector3(-0.1095, 0.01435, 0.09117);
 HAnimSegment784 := THAnimSegmentNode.Create;
 HAnimSegment784.X3DName := 'hanim_r_tarsal_proximal_phalanx_4';
-HAnimSegment784.X3DName := 'r_tarsal_proximal_phalanx_4';
+HAnimSegment784.FdName.Value := 'r_tarsal_proximal_phalanx_4';
 Shape785 := TShapeNode.Create;
 LineSet786 := TLineSetNode.Create;
 LineSet786.SetVertexCount([2]);
@@ -5136,42 +5322,44 @@ LineSet786.Color := ColorRGBA787;
 Coordinate788 := TCoordinateNode.Create;
 Coordinate788.SetPoint([Vector3(-0.1095, 0.01435, 0.09117), Vector3(-0.10613, 0.02454, 0.03843)]);
 LineSet786.Coord := Coordinate788;
+AddLinePickGeometry(HAnimSegment784, LineSet786);
 Shape785.Geometry := LineSet786;
 HAnimSegment784.FdChildren.Add(Shape785);
 HAnimJoint783.FdChildren.Add(HAnimSegment784);
 HAnimJoint789 := THAnimJointNode.Create;
 HAnimJoint789.X3DName := 'hanim_r_tarsal_proximal_interphalangeal_4';
-HAnimJoint789.X3DName := 'r_tarsal_proximal_interphalangeal_4';
+HAnimJoint789.FdName.Value := 'r_tarsal_proximal_interphalangeal_4';
 HAnimJoint789.Center := Vector3(-0.11378, 0.01224, 0.1063);
 HAnimSegment790 := THAnimSegmentNode.Create;
 HAnimSegment790.X3DName := 'hanim_r_tarsal_middle_phalanx_4';
-HAnimSegment790.X3DName := 'r_tarsal_middle_phalanx_4';
+HAnimSegment790.FdName.Value := 'r_tarsal_middle_phalanx_4';
 Shape791 := TShapeNode.Create;
 LineSet792 := TLineSetNode.Create;
 LineSet792.SetVertexCount([2]);
+end;
+
+procedure InitJin20fSegmentedPart64;
+begin
 ColorRGBA793 := TColorRGBANode.Create;
 ColorRGBA793.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet792.Color := ColorRGBA793;
 Coordinate794 := TCoordinateNode.Create;
 Coordinate794.SetPoint([Vector3(-0.11378, 0.01224, 0.1063), Vector3(-0.1095, 0.01435, 0.09117)]);
 LineSet792.Coord := Coordinate794;
+AddLinePickGeometry(HAnimSegment790, LineSet792);
 Shape791.Geometry := LineSet792;
 HAnimSegment790.FdChildren.Add(Shape791);
 HAnimJoint789.FdChildren.Add(HAnimSegment790);
 HAnimJoint795 := THAnimJointNode.Create;
 HAnimJoint795.X3DName := 'hanim_r_tarsal_distal_interphalangeal_4';
-HAnimJoint795.X3DName := 'r_tarsal_distal_interphalangeal_4';
-end;
-
-procedure InitJin20fSegmentedPart63;
-begin
+HAnimJoint795.FdName.Value := 'r_tarsal_distal_interphalangeal_4';
 HAnimJoint795.Center := Vector3(-0.1153, 0.00937, 0.11369);
 HAnimSegment796 := THAnimSegmentNode.Create;
 HAnimSegment796.X3DName := 'hanim_r_tarsal_distal_phalanx_4';
-HAnimSegment796.X3DName := 'r_tarsal_distal_phalanx_4';
+HAnimSegment796.FdName.Value := 'r_tarsal_distal_phalanx_4';
 HAnimSite797 := THAnimSiteNode.Create;
 HAnimSite797.X3DName := 'hanim_r_tarsal_distal_phalanx_4_tip';
-HAnimSite797.X3DName := 'r_tarsal_distal_phalanx_4';
+HAnimSite797.FdName.Value := 'r_tarsal_distal_phalanx_4';
 HAnimSite797.Translation := Vector3(-0.115, 0.016, 0.13);
 TouchSensor798 := TTouchSensorNode.Create;
 TouchSensor798.Description := 'HAnimSite 119 hanim_r_tarsal_distal_phalanx_4_tip';
@@ -5192,6 +5380,10 @@ IndexedFaceSet802.Color := ColorRGBA803;
 Coordinate804 := TCoordinateNode.Create;
 Coordinate804.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet802.Coord := Coordinate804;
+end;
+
+procedure InitJin20fSegmentedPart65;
+begin
 Shape799.Geometry := IndexedFaceSet802;
 HAnimSite797.FdChildren.Add(Shape799);
 Billboard805 := TBillboardNode.Create;
@@ -5205,10 +5397,6 @@ Text807.FontStyle := FontStyle808;
 Shape806.Geometry := Text807;
 Billboard805.FdChildren.Add(Shape806);
 HAnimSite797.FdChildren.Add(Billboard805);
-end;
-
-procedure InitJin20fSegmentedPart64;
-begin
 HAnimSegment796.FdChildren.Add(HAnimSite797);
 Shape809 := TShapeNode.Create;
 LineSet810 := TLineSetNode.Create;
@@ -5219,6 +5407,7 @@ LineSet810.Color := ColorRGBA811;
 Coordinate812 := TCoordinateNode.Create;
 Coordinate812.SetPoint([Vector3(-0.1153, 0.00937, 0.11369), Vector3(-0.11378, 0.01224, 0.1063)]);
 LineSet810.Coord := Coordinate812;
+AddLinePickGeometry(HAnimSegment796, LineSet810);
 Shape809.Geometry := LineSet810;
 HAnimSegment796.FdChildren.Add(Shape809);
 HAnimJoint795.FdChildren.Add(HAnimSegment796);
@@ -5228,13 +5417,17 @@ HAnimJoint777.FdChildren.Add(HAnimJoint783);
 HAnimJoint771.FdChildren.Add(HAnimJoint777);
 HAnimJoint813 := THAnimJointNode.Create;
 HAnimJoint813.X3DName := 'hanim_r_tarsometatarsal_5';
-HAnimJoint813.X3DName := 'r_tarsometatarsal_5';
+HAnimJoint813.FdName.Value := 'r_tarsometatarsal_5';
 HAnimJoint813.Center := Vector3(-0.12044, 0.020945, 0.03474);
 HAnimSegment814 := THAnimSegmentNode.Create;
 HAnimSegment814.X3DName := 'hanim_r_metatarsal_5';
-HAnimSegment814.X3DName := 'r_metatarsal_5';
+HAnimSegment814.FdName.Value := 'r_metatarsal_5';
 Shape815 := TShapeNode.Create;
 LineSet816 := TLineSetNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart66;
+begin
 LineSet816.SetVertexCount([2]);
 ColorRGBA817 := TColorRGBANode.Create;
 ColorRGBA817.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
@@ -5242,20 +5435,17 @@ LineSet816.Color := ColorRGBA817;
 Coordinate818 := TCoordinateNode.Create;
 Coordinate818.SetPoint([Vector3(-0.12044, 0.020945, 0.03474), Vector3(-0.11027, 0.03528, 0.0021)]);
 LineSet816.Coord := Coordinate818;
+AddLinePickGeometry(HAnimSegment814, LineSet816);
 Shape815.Geometry := LineSet816;
 HAnimSegment814.FdChildren.Add(Shape815);
 HAnimJoint813.FdChildren.Add(HAnimSegment814);
 HAnimJoint819 := THAnimJointNode.Create;
 HAnimJoint819.X3DName := 'hanim_r_metatarsophalangeal_5';
-HAnimJoint819.X3DName := 'r_metatarsophalangeal_5';
+HAnimJoint819.FdName.Value := 'r_metatarsophalangeal_5';
 HAnimJoint819.Center := Vector3(-0.12368, 0.01367, 0.08656);
-end;
-
-procedure InitJin20fSegmentedPart65;
-begin
 HAnimSegment820 := THAnimSegmentNode.Create;
 HAnimSegment820.X3DName := 'hanim_r_tarsal_proximal_phalanx_5';
-HAnimSegment820.X3DName := 'r_tarsal_proximal_phalanx_5';
+HAnimSegment820.FdName.Value := 'r_tarsal_proximal_phalanx_5';
 Shape821 := TShapeNode.Create;
 LineSet822 := TLineSetNode.Create;
 LineSet822.SetVertexCount([2]);
@@ -5265,19 +5455,24 @@ LineSet822.Color := ColorRGBA823;
 Coordinate824 := TCoordinateNode.Create;
 Coordinate824.SetPoint([Vector3(-0.12368, 0.01367, 0.08656), Vector3(-0.12044, 0.020945, 0.03474)]);
 LineSet822.Coord := Coordinate824;
+AddLinePickGeometry(HAnimSegment820, LineSet822);
 Shape821.Geometry := LineSet822;
 HAnimSegment820.FdChildren.Add(Shape821);
 HAnimJoint819.FdChildren.Add(HAnimSegment820);
 HAnimJoint825 := THAnimJointNode.Create;
 HAnimJoint825.X3DName := 'hanim_r_tarsal_proximal_interphalangeal_5';
-HAnimJoint825.X3DName := 'r_tarsal_proximal_interphalangeal_5';
+HAnimJoint825.FdName.Value := 'r_tarsal_proximal_interphalangeal_5';
 HAnimJoint825.Center := Vector3(-0.126, 0.01086, 0.09414);
 HAnimSegment826 := THAnimSegmentNode.Create;
 HAnimSegment826.X3DName := 'hanim_r_tarsal_middle_phalanx_5';
-HAnimSegment826.X3DName := 'r_tarsal_middle_phalanx_5';
+HAnimSegment826.FdName.Value := 'r_tarsal_middle_phalanx_5';
 HAnimSite827 := THAnimSiteNode.Create;
 HAnimSite827.X3DName := 'hanim_r_metatarsal_phalanx_5_pt';
-HAnimSite827.X3DName := 'r_metatarsal_phalanx_5';
+end;
+
+procedure InitJin20fSegmentedPart67;
+begin
+HAnimSite827.FdName.Value := 'r_metatarsal_phalanx_5';
 HAnimSite827.Translation := Vector3(-0.12, 0.02, 0.04);
 TouchSensor828 := TTouchSensorNode.Create;
 TouchSensor828.Description := 'HAnimSite 60 hanim_r_metatarsal_phalanx_5_pt';
@@ -5293,10 +5488,6 @@ IndexedFaceSet832.Solid := False;
 IndexedFaceSet832.CreaseAngle := 0.5;
 IndexedFaceSet832.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA833 := TColorRGBANode.Create;
-end;
-
-procedure InitJin20fSegmentedPart66;
-begin
 ColorRGBA833.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet832.Color := ColorRGBA833;
 Coordinate834 := TCoordinateNode.Create;
@@ -5321,27 +5512,28 @@ LineSet840 := TLineSetNode.Create;
 LineSet840.SetVertexCount([2]);
 ColorRGBA841 := TColorRGBANode.Create;
 ColorRGBA841.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
+end;
+
+procedure InitJin20fSegmentedPart68;
+begin
 LineSet840.Color := ColorRGBA841;
 Coordinate842 := TCoordinateNode.Create;
 Coordinate842.SetPoint([Vector3(-0.126, 0.01086, 0.09414), Vector3(-0.12368, 0.01367, 0.08656)]);
 LineSet840.Coord := Coordinate842;
+AddLinePickGeometry(HAnimSegment826, LineSet840);
 Shape839.Geometry := LineSet840;
 HAnimSegment826.FdChildren.Add(Shape839);
 HAnimJoint825.FdChildren.Add(HAnimSegment826);
 HAnimJoint843 := THAnimJointNode.Create;
 HAnimJoint843.X3DName := 'hanim_r_tarsal_distal_interphalangeal_5';
-HAnimJoint843.X3DName := 'r_tarsal_distal_interphalangeal_5';
+HAnimJoint843.FdName.Value := 'r_tarsal_distal_interphalangeal_5';
 HAnimJoint843.Center := Vector3(-0.1269, 0.00856, 0.10188);
 HAnimSegment844 := THAnimSegmentNode.Create;
 HAnimSegment844.X3DName := 'hanim_r_tarsal_distal_phalanx_5';
-HAnimSegment844.X3DName := 'r_tarsal_distal_phalanx_5';
+HAnimSegment844.FdName.Value := 'r_tarsal_distal_phalanx_5';
 HAnimSite845 := THAnimSiteNode.Create;
 HAnimSite845.X3DName := 'hanim_r_tarsal_distal_phalanx_5_tip';
-end;
-
-procedure InitJin20fSegmentedPart67;
-begin
-HAnimSite845.X3DName := 'r_tarsal_distal_phalanx_5';
+HAnimSite845.FdName.Value := 'r_tarsal_distal_phalanx_5';
 HAnimSite845.Translation := Vector3(-0.125, 0.016, 0.115);
 TouchSensor846 := TTouchSensorNode.Create;
 TouchSensor846.Description := 'HAnimSite 120 hanim_r_tarsal_distal_phalanx_5_tip';
@@ -5364,6 +5556,10 @@ Coordinate852.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0,
 IndexedFaceSet850.Coord := Coordinate852;
 Shape847.Geometry := IndexedFaceSet850;
 HAnimSite845.FdChildren.Add(Shape847);
+end;
+
+procedure InitJin20fSegmentedPart69;
+begin
 Billboard853 := TBillboardNode.Create;
 Billboard853.AxisOfRotation := Vector3(0, 0, 0);
 Shape854 := TShapeNode.Create;
@@ -5381,14 +5577,11 @@ LineSet858 := TLineSetNode.Create;
 LineSet858.SetVertexCount([2]);
 ColorRGBA859 := TColorRGBANode.Create;
 ColorRGBA859.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
-end;
-
-procedure InitJin20fSegmentedPart68;
-begin
 LineSet858.Color := ColorRGBA859;
 Coordinate860 := TCoordinateNode.Create;
 Coordinate860.SetPoint([Vector3(-0.1269, 0.00856, 0.10188), Vector3(-0.126, 0.01086, 0.09414)]);
 LineSet858.Coord := Coordinate860;
+AddLinePickGeometry(HAnimSegment844, LineSet858);
 Shape857.Geometry := LineSet858;
 HAnimSegment844.FdChildren.Add(Shape857);
 HAnimJoint843.FdChildren.Add(HAnimSegment844);
@@ -5404,14 +5597,18 @@ HAnimJoint15.FdChildren.Add(HAnimJoint501);
 HAnimJoint11.FdChildren.Add(HAnimJoint15);
 HAnimJoint861 := THAnimJointNode.Create;
 HAnimJoint861.X3DName := 'hanim_vl5';
-HAnimJoint861.X3DName := 'vl5';
+HAnimJoint861.FdName.Value := 'vl5';
 HAnimJoint861.Center := Vector3(0, 0.9254, -0.01376);
 HAnimSegment862 := THAnimSegmentNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart70;
+begin
 HAnimSegment862.X3DName := 'hanim_l5';
-HAnimSegment862.X3DName := 'l5';
+HAnimSegment862.FdName.Value := 'l5';
 HAnimSite863 := THAnimSiteNode.Create;
 HAnimSite863.X3DName := 'hanim_spine_1_middle_back_pt';
-HAnimSite863.X3DName := 'spine_1_middle_back';
+HAnimSite863.FdName.Value := 'spine_1_middle_back';
 HAnimSite863.Translation := Vector3(0, 1, -0.1);
 TouchSensor864 := TTouchSensorNode.Create;
 TouchSensor864.Description := 'HAnimSite 24 hanim_spine_1_middle_back_pt';
@@ -5425,10 +5622,6 @@ Shape865.Appearance := Appearance866;
 IndexedFaceSet868 := TIndexedFaceSetNode.Create;
 IndexedFaceSet868.Solid := False;
 IndexedFaceSet868.CreaseAngle := 0.5;
-end;
-
-procedure InitJin20fSegmentedPart69;
-begin
 IndexedFaceSet868.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA869 := TColorRGBANode.Create;
 ColorRGBA869.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
@@ -5451,8 +5644,12 @@ Billboard871.FdChildren.Add(Shape872);
 HAnimSite863.FdChildren.Add(Billboard871);
 HAnimSegment862.FdChildren.Add(HAnimSite863);
 HAnimSite875 := THAnimSiteNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart71;
+begin
 HAnimSite875.X3DName := 'hanim_spine_2_lower_back_pt';
-HAnimSite875.X3DName := 'spine_2_lower_back';
+HAnimSite875.FdName.Value := 'spine_2_lower_back';
 HAnimSite875.Translation := Vector3(0, 0.95, -0.1);
 TouchSensor876 := TTouchSensorNode.Create;
 TouchSensor876.Description := 'HAnimSite 25 hanim_spine_2_lower_back_pt';
@@ -5469,10 +5666,6 @@ IndexedFaceSet880.CreaseAngle := 0.5;
 IndexedFaceSet880.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA881 := TColorRGBANode.Create;
 ColorRGBA881.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
-end;
-
-procedure InitJin20fSegmentedPart70;
-begin
 IndexedFaceSet880.Color := ColorRGBA881;
 Coordinate882 := TCoordinateNode.Create;
 Coordinate882.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
@@ -5493,8 +5686,12 @@ HAnimSite875.FdChildren.Add(Billboard883);
 HAnimSegment862.FdChildren.Add(HAnimSite875);
 HAnimSite887 := THAnimSiteNode.Create;
 HAnimSite887.X3DName := 'hanim_waist_preferred_anterior_pt';
-HAnimSite887.X3DName := 'waist_preferred_anterior';
+HAnimSite887.FdName.Value := 'waist_preferred_anterior';
 HAnimSite887.Translation := Vector3(0, 0.9, 0.1);
+end;
+
+procedure InitJin20fSegmentedPart72;
+begin
 TouchSensor888 := TTouchSensorNode.Create;
 TouchSensor888.Description := 'HAnimSite 26 hanim_waist_preferred_anterior_pt';
 HAnimSite887.FdChildren.Add(TouchSensor888);
@@ -5513,10 +5710,6 @@ ColorRGBA893.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1,
 IndexedFaceSet892.Color := ColorRGBA893;
 Coordinate894 := TCoordinateNode.Create;
 Coordinate894.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
-end;
-
-procedure InitJin20fSegmentedPart71;
-begin
 IndexedFaceSet892.Coord := Coordinate894;
 Shape889.Geometry := IndexedFaceSet892;
 HAnimSite887.FdChildren.Add(Shape889);
@@ -5534,11 +5727,15 @@ HAnimSite887.FdChildren.Add(Billboard895);
 HAnimSegment862.FdChildren.Add(HAnimSite887);
 HAnimSite899 := THAnimSiteNode.Create;
 HAnimSite899.X3DName := 'hanim_waist_preferred_posterior_pt';
-HAnimSite899.X3DName := 'waist_preferred_posterior';
+HAnimSite899.FdName.Value := 'waist_preferred_posterior';
 HAnimSite899.Translation := Vector3(0, 0.9, -0.1);
 TouchSensor900 := TTouchSensorNode.Create;
 TouchSensor900.Description := 'HAnimSite 27 hanim_waist_preferred_posterior_pt';
 HAnimSite899.FdChildren.Add(TouchSensor900);
+end;
+
+procedure InitJin20fSegmentedPart73;
+begin
 Shape901 := TShapeNode.Create;
 Appearance902 := TAppearanceNode.Create;
 Material903 := TMaterialNode.Create;
@@ -5557,10 +5754,6 @@ Coordinate906.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0,
 IndexedFaceSet904.Coord := Coordinate906;
 Shape901.Geometry := IndexedFaceSet904;
 HAnimSite899.FdChildren.Add(Shape901);
-end;
-
-procedure InitJin20fSegmentedPart72;
-begin
 Billboard907 := TBillboardNode.Create;
 Billboard907.AxisOfRotation := Vector3(0, 0, 0);
 Shape908 := TShapeNode.Create;
@@ -5575,7 +5768,7 @@ HAnimSite899.FdChildren.Add(Billboard907);
 HAnimSegment862.FdChildren.Add(HAnimSite899);
 HAnimSite911 := THAnimSiteNode.Create;
 HAnimSite911.X3DName := 'hanim_navel_pt';
-HAnimSite911.X3DName := 'navel';
+HAnimSite911.FdName.Value := 'navel';
 HAnimSite911.Translation := Vector3(0, 0.9, -0.1);
 TouchSensor912 := TTouchSensorNode.Create;
 TouchSensor912.Description := 'HAnimSite 84 hanim_navel_pt';
@@ -5583,6 +5776,10 @@ HAnimSite911.FdChildren.Add(TouchSensor912);
 Shape913 := TShapeNode.Create;
 Appearance914 := TAppearanceNode.Create;
 Material915 := TMaterialNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart74;
+begin
 Material915.DiffuseColor := Vector3(1, 1, 1);
 Appearance914.Material := Material915;
 Shape913.Appearance := Appearance914;
@@ -5601,10 +5798,6 @@ HAnimSite911.FdChildren.Add(Shape913);
 Billboard919 := TBillboardNode.Create;
 Billboard919.AxisOfRotation := Vector3(0, 0, 0);
 Shape920 := TShapeNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart73;
-begin
 Text921 := TTextNode.Create;
 Text921.SetText(['84']);
 FontStyle922 := TFontStyleNode.Create;
@@ -5623,16 +5816,21 @@ LineSet924.Color := ColorRGBA925;
 Coordinate926 := TCoordinateNode.Create;
 Coordinate926.SetPoint([Vector3(0, 0.9254, -0.01376), Vector3(0, 0.77, 0)]);
 LineSet924.Coord := Coordinate926;
+AddLinePickGeometry(HAnimSegment862, LineSet924);
 Shape923.Geometry := LineSet924;
 HAnimSegment862.FdChildren.Add(Shape923);
 HAnimJoint861.FdChildren.Add(HAnimSegment862);
+end;
+
+procedure InitJin20fSegmentedPart75;
+begin
 HAnimJoint927 := THAnimJointNode.Create;
 HAnimJoint927.X3DName := 'hanim_vl4';
-HAnimJoint927.X3DName := 'vl4';
+HAnimJoint927.FdName.Value := 'vl4';
 HAnimJoint927.Center := Vector3(0, 0.9497, -0.01376);
 HAnimSegment928 := THAnimSegmentNode.Create;
 HAnimSegment928.X3DName := 'hanim_l4';
-HAnimSegment928.X3DName := 'l4';
+HAnimSegment928.FdName.Value := 'l4';
 Shape929 := TShapeNode.Create;
 LineSet930 := TLineSetNode.Create;
 LineSet930.SetVertexCount([2]);
@@ -5642,20 +5840,17 @@ LineSet930.Color := ColorRGBA931;
 Coordinate932 := TCoordinateNode.Create;
 Coordinate932.SetPoint([Vector3(0, 0.9497, -0.01376), Vector3(0, 0.9254, -0.01376)]);
 LineSet930.Coord := Coordinate932;
+AddLinePickGeometry(HAnimSegment928, LineSet930);
 Shape929.Geometry := LineSet930;
 HAnimSegment928.FdChildren.Add(Shape929);
 HAnimJoint927.FdChildren.Add(HAnimSegment928);
-end;
-
-procedure InitJin20fSegmentedPart74;
-begin
 HAnimJoint933 := THAnimJointNode.Create;
 HAnimJoint933.X3DName := 'hanim_vl3';
-HAnimJoint933.X3DName := 'vl3';
+HAnimJoint933.FdName.Value := 'vl3';
 HAnimJoint933.Center := Vector3(0, 0.9659, -0.01376);
 HAnimSegment934 := THAnimSegmentNode.Create;
 HAnimSegment934.X3DName := 'hanim_l3';
-HAnimSegment934.X3DName := 'l3';
+HAnimSegment934.FdName.Value := 'l3';
 Shape935 := TShapeNode.Create;
 LineSet936 := TLineSetNode.Create;
 LineSet936.SetVertexCount([2]);
@@ -5665,19 +5860,24 @@ LineSet936.Color := ColorRGBA937;
 Coordinate938 := TCoordinateNode.Create;
 Coordinate938.SetPoint([Vector3(0, 0.9659, -0.01376), Vector3(0, 0.9497, -0.01376)]);
 LineSet936.Coord := Coordinate938;
+AddLinePickGeometry(HAnimSegment934, LineSet936);
 Shape935.Geometry := LineSet936;
 HAnimSegment934.FdChildren.Add(Shape935);
 HAnimJoint933.FdChildren.Add(HAnimSegment934);
+end;
+
+procedure InitJin20fSegmentedPart76;
+begin
 HAnimJoint939 := THAnimJointNode.Create;
 HAnimJoint939.X3DName := 'hanim_vl2';
-HAnimJoint939.X3DName := 'vl2';
+HAnimJoint939.FdName.Value := 'vl2';
 HAnimJoint939.Center := Vector3(0, 0.98235, -0.01376);
 HAnimSegment940 := THAnimSegmentNode.Create;
 HAnimSegment940.X3DName := 'hanim_l2';
-HAnimSegment940.X3DName := 'l2';
+HAnimSegment940.FdName.Value := 'l2';
 HAnimSite941 := THAnimSiteNode.Create;
 HAnimSite941.X3DName := 'hanim_l_rib10_pt';
-HAnimSite941.X3DName := 'l_rib10';
+HAnimSite941.FdName.Value := 'l_rib10';
 HAnimSite941.Translation := Vector3(0.09, 1, 0.04);
 TouchSensor942 := TTouchSensorNode.Create;
 TouchSensor942.Description := 'HAnimSite 28 hanim_l_rib10_pt';
@@ -5689,10 +5889,6 @@ Material945.DiffuseColor := Vector3(1, 1, 1);
 Appearance944.Material := Material945;
 Shape943.Appearance := Appearance944;
 IndexedFaceSet946 := TIndexedFaceSetNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart75;
-begin
 IndexedFaceSet946.Solid := False;
 IndexedFaceSet946.CreaseAngle := 0.5;
 IndexedFaceSet946.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
@@ -5712,13 +5908,17 @@ Text951.SetText(['28']);
 FontStyle952 := TFontStyleNode.Create;
 FontStyle952.Size := 0.035;
 Text951.FontStyle := FontStyle952;
+end;
+
+procedure InitJin20fSegmentedPart77;
+begin
 Shape950.Geometry := Text951;
 Billboard949.FdChildren.Add(Shape950);
 HAnimSite941.FdChildren.Add(Billboard949);
 HAnimSegment940.FdChildren.Add(HAnimSite941);
 HAnimSite953 := THAnimSiteNode.Create;
 HAnimSite953.X3DName := 'hanim_r_rib10_pt';
-HAnimSite953.X3DName := 'r_rib10';
+HAnimSite953.FdName.Value := 'r_rib10';
 HAnimSite953.Translation := Vector3(-0.09, 1, 0.04);
 TouchSensor954 := TTouchSensorNode.Create;
 TouchSensor954.Description := 'HAnimSite 30 hanim_r_rib10_pt';
@@ -5733,10 +5933,6 @@ IndexedFaceSet958 := TIndexedFaceSetNode.Create;
 IndexedFaceSet958.Solid := False;
 IndexedFaceSet958.CreaseAngle := 0.5;
 IndexedFaceSet958.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
-end;
-
-procedure InitJin20fSegmentedPart76;
-begin
 ColorRGBA959 := TColorRGBANode.Create;
 ColorRGBA959.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet958.Color := ColorRGBA959;
@@ -5756,6 +5952,10 @@ Text963.FontStyle := FontStyle964;
 Shape962.Geometry := Text963;
 Billboard961.FdChildren.Add(Shape962);
 HAnimSite953.FdChildren.Add(Billboard961);
+end;
+
+procedure InitJin20fSegmentedPart78;
+begin
 HAnimSegment940.FdChildren.Add(HAnimSite953);
 Shape965 := TShapeNode.Create;
 LineSet966 := TLineSetNode.Create;
@@ -5766,21 +5966,18 @@ LineSet966.Color := ColorRGBA967;
 Coordinate968 := TCoordinateNode.Create;
 Coordinate968.SetPoint([Vector3(0, 0.98235, -0.01376), Vector3(0, 0.9659, -0.01376)]);
 LineSet966.Coord := Coordinate968;
+AddLinePickGeometry(HAnimSegment940, LineSet966);
 Shape965.Geometry := LineSet966;
 HAnimSegment940.FdChildren.Add(Shape965);
 HAnimJoint939.FdChildren.Add(HAnimSegment940);
 HAnimJoint969 := THAnimJointNode.Create;
 HAnimJoint969.X3DName := 'hanim_vl1';
-HAnimJoint969.X3DName := 'vl1';
+HAnimJoint969.FdName.Value := 'vl1';
 HAnimJoint969.Center := Vector3(0, 0.99967, -0.01376);
 HAnimSegment970 := THAnimSegmentNode.Create;
 HAnimSegment970.X3DName := 'hanim_l1';
-HAnimSegment970.X3DName := 'l1';
+HAnimSegment970.FdName.Value := 'l1';
 Shape971 := TShapeNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart77;
-begin
 LineSet972 := TLineSetNode.Create;
 LineSet972.SetVertexCount([2]);
 ColorRGBA973 := TColorRGBANode.Create;
@@ -5789,16 +5986,21 @@ LineSet972.Color := ColorRGBA973;
 Coordinate974 := TCoordinateNode.Create;
 Coordinate974.SetPoint([Vector3(0, 0.99967, -0.01376), Vector3(0, 0.98235, -0.01376)]);
 LineSet972.Coord := Coordinate974;
+AddLinePickGeometry(HAnimSegment970, LineSet972);
 Shape971.Geometry := LineSet972;
 HAnimSegment970.FdChildren.Add(Shape971);
 HAnimJoint969.FdChildren.Add(HAnimSegment970);
 HAnimJoint975 := THAnimJointNode.Create;
 HAnimJoint975.X3DName := 'hanim_vt12';
-HAnimJoint975.X3DName := 'vt12';
+HAnimJoint975.FdName.Value := 'vt12';
 HAnimJoint975.Center := Vector3(0, 1.0231, -0.01376);
 HAnimSegment976 := THAnimSegmentNode.Create;
 HAnimSegment976.X3DName := 'hanim_t12';
-HAnimSegment976.X3DName := 't12';
+end;
+
+procedure InitJin20fSegmentedPart79;
+begin
+HAnimSegment976.FdName.Value := 't12';
 Shape977 := TShapeNode.Create;
 LineSet978 := TLineSetNode.Create;
 LineSet978.SetVertexCount([2]);
@@ -5808,42 +6010,44 @@ LineSet978.Color := ColorRGBA979;
 Coordinate980 := TCoordinateNode.Create;
 Coordinate980.SetPoint([Vector3(0, 1.0231, -0.01376), Vector3(0, 0.99967, -0.01376)]);
 LineSet978.Coord := Coordinate980;
+AddLinePickGeometry(HAnimSegment976, LineSet978);
 Shape977.Geometry := LineSet978;
 HAnimSegment976.FdChildren.Add(Shape977);
 HAnimJoint975.FdChildren.Add(HAnimSegment976);
 HAnimJoint981 := THAnimJointNode.Create;
 HAnimJoint981.X3DName := 'hanim_vt11';
-HAnimJoint981.X3DName := 'vt11';
+HAnimJoint981.FdName.Value := 'vt11';
 HAnimJoint981.Center := Vector3(0, 1.0467, -0.01376);
 HAnimSegment982 := THAnimSegmentNode.Create;
 HAnimSegment982.X3DName := 'hanim_t11';
-HAnimSegment982.X3DName := 't11';
+HAnimSegment982.FdName.Value := 't11';
 Shape983 := TShapeNode.Create;
 LineSet984 := TLineSetNode.Create;
 LineSet984.SetVertexCount([2]);
-end;
-
-procedure InitJin20fSegmentedPart78;
-begin
 ColorRGBA985 := TColorRGBANode.Create;
 ColorRGBA985.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet984.Color := ColorRGBA985;
 Coordinate986 := TCoordinateNode.Create;
 Coordinate986.SetPoint([Vector3(0, 1.0467, -0.01376), Vector3(0, 1.0231, -0.01376)]);
 LineSet984.Coord := Coordinate986;
+AddLinePickGeometry(HAnimSegment982, LineSet984);
 Shape983.Geometry := LineSet984;
 HAnimSegment982.FdChildren.Add(Shape983);
 HAnimJoint981.FdChildren.Add(HAnimSegment982);
 HAnimJoint987 := THAnimJointNode.Create;
 HAnimJoint987.X3DName := 'hanim_vt10';
-HAnimJoint987.X3DName := 'vt10';
+HAnimJoint987.FdName.Value := 'vt10';
 HAnimJoint987.Center := Vector3(0, 1.0638, -0.01378);
 HAnimSegment988 := THAnimSegmentNode.Create;
 HAnimSegment988.X3DName := 'hanim_t10';
-HAnimSegment988.X3DName := 't10';
+end;
+
+procedure InitJin20fSegmentedPart80;
+begin
+HAnimSegment988.FdName.Value := 't10';
 HAnimSite989 := THAnimSiteNode.Create;
 HAnimSite989.X3DName := 'hanim_substernale_pt';
-HAnimSite989.X3DName := 'substernale';
+HAnimSite989.FdName.Value := 'substernale';
 HAnimSite989.Translation := Vector3(0, 1.08, 0.076);
 TouchSensor990 := TTouchSensorNode.Create;
 TouchSensor990.Description := 'HAnimSite 13 hanim_substernale_pt';
@@ -5865,10 +6069,6 @@ Coordinate996 := TCoordinateNode.Create;
 Coordinate996.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet994.Coord := Coordinate996;
 Shape991.Geometry := IndexedFaceSet994;
-end;
-
-procedure InitJin20fSegmentedPart79;
-begin
 HAnimSite989.FdChildren.Add(Shape991);
 Billboard997 := TBillboardNode.Create;
 Billboard997.AxisOfRotation := Vector3(0, 0, 0);
@@ -5884,7 +6084,11 @@ HAnimSite989.FdChildren.Add(Billboard997);
 HAnimSegment988.FdChildren.Add(HAnimSite989);
 HAnimSite1001 := THAnimSiteNode.Create;
 HAnimSite1001.X3DName := 'hanim_mesosternale_pt';
-HAnimSite1001.X3DName := 'mesosternale';
+end;
+
+procedure InitJin20fSegmentedPart81;
+begin
+HAnimSite1001.FdName.Value := 'mesosternale';
 HAnimSite1001.Translation := Vector3(0, 1.15, 0.076);
 TouchSensor1002 := TTouchSensorNode.Create;
 TouchSensor1002.Description := 'HAnimSite 88 hanim_mesosternale_pt';
@@ -5909,10 +6113,6 @@ Shape1003.Geometry := IndexedFaceSet1006;
 HAnimSite1001.FdChildren.Add(Shape1003);
 Billboard1009 := TBillboardNode.Create;
 Billboard1009.AxisOfRotation := Vector3(0, 0, 0);
-end;
-
-procedure InitJin20fSegmentedPart80;
-begin
 Shape1010 := TShapeNode.Create;
 Text1011 := TTextNode.Create;
 Text1011.SetText(['88']);
@@ -5928,23 +6128,28 @@ LineSet1014 := TLineSetNode.Create;
 LineSet1014.SetVertexCount([2]);
 ColorRGBA1015 := TColorRGBANode.Create;
 ColorRGBA1015.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
+end;
+
+procedure InitJin20fSegmentedPart82;
+begin
 LineSet1014.Color := ColorRGBA1015;
 Coordinate1016 := TCoordinateNode.Create;
 Coordinate1016.SetPoint([Vector3(0, 1.0638, -0.01378), Vector3(0, 1.0467, -0.01376)]);
 LineSet1014.Coord := Coordinate1016;
+AddLinePickGeometry(HAnimSegment988, LineSet1014);
 Shape1013.Geometry := LineSet1014;
 HAnimSegment988.FdChildren.Add(Shape1013);
 HAnimJoint987.FdChildren.Add(HAnimSegment988);
 HAnimJoint1017 := THAnimJointNode.Create;
 HAnimJoint1017.X3DName := 'hanim_vt9';
-HAnimJoint1017.X3DName := 'vt9';
+HAnimJoint1017.FdName.Value := 'vt9';
 HAnimJoint1017.Center := Vector3(0, 1.0784, -0.01376);
 HAnimSegment1018 := THAnimSegmentNode.Create;
 HAnimSegment1018.X3DName := 'hanim_t9';
-HAnimSegment1018.X3DName := 't9';
+HAnimSegment1018.FdName.Value := 't9';
 HAnimSite1019 := THAnimSiteNode.Create;
 HAnimSite1019.X3DName := 'hanim_l_thelion_pt';
-HAnimSite1019.X3DName := 'l_thelion';
+HAnimSite1019.FdName.Value := 'l_thelion';
 HAnimSite1019.Translation := Vector3(0.07, 1.12, 0.09);
 TouchSensor1020 := TTouchSensorNode.Create;
 TouchSensor1020.Description := 'HAnimSite 29 hanim_l_thelion_pt';
@@ -5953,10 +6158,6 @@ Shape1021 := TShapeNode.Create;
 Appearance1022 := TAppearanceNode.Create;
 Material1023 := TMaterialNode.Create;
 Material1023.DiffuseColor := Vector3(1, 1, 1);
-end;
-
-procedure InitJin20fSegmentedPart81;
-begin
 Appearance1022.Material := Material1023;
 Shape1021.Appearance := Appearance1022;
 IndexedFaceSet1024 := TIndexedFaceSetNode.Create;
@@ -5971,6 +6172,10 @@ Coordinate1026.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0
 IndexedFaceSet1024.Coord := Coordinate1026;
 Shape1021.Geometry := IndexedFaceSet1024;
 HAnimSite1019.FdChildren.Add(Shape1021);
+end;
+
+procedure InitJin20fSegmentedPart83;
+begin
 Billboard1027 := TBillboardNode.Create;
 Billboard1027.AxisOfRotation := Vector3(0, 0, 0);
 Shape1028 := TShapeNode.Create;
@@ -5985,7 +6190,7 @@ HAnimSite1019.FdChildren.Add(Billboard1027);
 HAnimSegment1018.FdChildren.Add(HAnimSite1019);
 HAnimSite1031 := THAnimSiteNode.Create;
 HAnimSite1031.X3DName := 'hanim_r_thelion_pt';
-HAnimSite1031.X3DName := 'r_thelion';
+HAnimSite1031.FdName.Value := 'r_thelion';
 HAnimSite1031.Translation := Vector3(-0.07, 1.12, 0.09);
 TouchSensor1032 := TTouchSensorNode.Create;
 TouchSensor1032.Description := 'HAnimSite 31 hanim_r_thelion_pt';
@@ -5997,10 +6202,6 @@ Material1035.DiffuseColor := Vector3(1, 1, 1);
 Appearance1034.Material := Material1035;
 Shape1033.Appearance := Appearance1034;
 IndexedFaceSet1036 := TIndexedFaceSetNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart82;
-begin
 IndexedFaceSet1036.Solid := False;
 IndexedFaceSet1036.CreaseAngle := 0.5;
 IndexedFaceSet1036.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
@@ -6015,6 +6216,10 @@ HAnimSite1031.FdChildren.Add(Shape1033);
 Billboard1039 := TBillboardNode.Create;
 Billboard1039.AxisOfRotation := Vector3(0, 0, 0);
 Shape1040 := TShapeNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart84;
+begin
 Text1041 := TTextNode.Create;
 Text1041.SetText(['31']);
 FontStyle1042 := TFontStyleNode.Create;
@@ -6026,7 +6231,7 @@ HAnimSite1031.FdChildren.Add(Billboard1039);
 HAnimSegment1018.FdChildren.Add(HAnimSite1031);
 HAnimSite1043 := THAnimSiteNode.Create;
 HAnimSite1043.X3DName := 'hanim_rear_center_midsagittal_plane_pt';
-HAnimSite1043.X3DName := 'rear_center_midsagittal_plane';
+HAnimSite1043.FdName.Value := 'rear_center_midsagittal_plane';
 HAnimSite1043.Translation := Vector3(0, 1.1, -0.1);
 TouchSensor1044 := TTouchSensorNode.Create;
 TouchSensor1044.Description := 'HAnimSite 92 hanim_rear_center_midsagittal_plane_pt';
@@ -6041,10 +6246,6 @@ IndexedFaceSet1048 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1048.Solid := False;
 IndexedFaceSet1048.CreaseAngle := 0.5;
 IndexedFaceSet1048.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
-end;
-
-procedure InitJin20fSegmentedPart83;
-begin
 ColorRGBA1049 := TColorRGBANode.Create;
 ColorRGBA1049.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet1048.Color := ColorRGBA1049;
@@ -6059,6 +6260,10 @@ Shape1052 := TShapeNode.Create;
 Text1053 := TTextNode.Create;
 Text1053.SetText(['92']);
 FontStyle1054 := TFontStyleNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart85;
+begin
 FontStyle1054.Size := 0.035;
 Text1053.FontStyle := FontStyle1054;
 Shape1052.Geometry := Text1053;
@@ -6067,7 +6272,7 @@ HAnimSite1043.FdChildren.Add(Billboard1051);
 HAnimSegment1018.FdChildren.Add(HAnimSite1043);
 HAnimSite1055 := THAnimSiteNode.Create;
 HAnimSite1055.X3DName := 'hanim_l_chest_midsagittal_plane_pt';
-HAnimSite1055.X3DName := 'l_chest_midsagittal_plane';
+HAnimSite1055.FdName.Value := 'l_chest_midsagittal_plane';
 HAnimSite1055.Translation := Vector3(0.13, 1.12, 0);
 TouchSensor1056 := TTouchSensorNode.Create;
 TouchSensor1056.Description := 'HAnimSite 94 hanim_l_chest_midsagittal_plane_pt';
@@ -6085,10 +6290,6 @@ IndexedFaceSet1060.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1
 ColorRGBA1061 := TColorRGBANode.Create;
 ColorRGBA1061.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet1060.Color := ColorRGBA1061;
-end;
-
-procedure InitJin20fSegmentedPart84;
-begin
 Coordinate1062 := TCoordinateNode.Create;
 Coordinate1062.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet1060.Coord := Coordinate1062;
@@ -6103,12 +6304,16 @@ FontStyle1066 := TFontStyleNode.Create;
 FontStyle1066.Size := 0.035;
 Text1065.FontStyle := FontStyle1066;
 Shape1064.Geometry := Text1065;
+end;
+
+procedure InitJin20fSegmentedPart86;
+begin
 Billboard1063.FdChildren.Add(Shape1064);
 HAnimSite1055.FdChildren.Add(Billboard1063);
 HAnimSegment1018.FdChildren.Add(HAnimSite1055);
 HAnimSite1067 := THAnimSiteNode.Create;
 HAnimSite1067.X3DName := 'hanim_r_chest_midsagittal_plane_pt';
-HAnimSite1067.X3DName := 'r_chest_midsagittal_plane';
+HAnimSite1067.FdName.Value := 'r_chest_midsagittal_plane';
 HAnimSite1067.Translation := Vector3(-0.13, 1.12, 0);
 TouchSensor1068 := TTouchSensorNode.Create;
 TouchSensor1068.Description := 'HAnimSite 95 hanim_r_chest_midsagittal_plane_pt';
@@ -6129,10 +6334,6 @@ IndexedFaceSet1072.Color := ColorRGBA1073;
 Coordinate1074 := TCoordinateNode.Create;
 Coordinate1074.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet1072.Coord := Coordinate1074;
-end;
-
-procedure InitJin20fSegmentedPart85;
-begin
 Shape1069.Geometry := IndexedFaceSet1072;
 HAnimSite1067.FdChildren.Add(Shape1069);
 Billboard1075 := TBillboardNode.Create;
@@ -6147,6 +6348,10 @@ Shape1076.Geometry := Text1077;
 Billboard1075.FdChildren.Add(Shape1076);
 HAnimSite1067.FdChildren.Add(Billboard1075);
 HAnimSegment1018.FdChildren.Add(HAnimSite1067);
+end;
+
+procedure InitJin20fSegmentedPart87;
+begin
 Shape1079 := TShapeNode.Create;
 LineSet1080 := TLineSetNode.Create;
 LineSet1080.SetVertexCount([2]);
@@ -6156,16 +6361,17 @@ LineSet1080.Color := ColorRGBA1081;
 Coordinate1082 := TCoordinateNode.Create;
 Coordinate1082.SetPoint([Vector3(0, 1.0784, -0.01376), Vector3(0, 1.0638, -0.01378)]);
 LineSet1080.Coord := Coordinate1082;
+AddLinePickGeometry(HAnimSegment1018, LineSet1080);
 Shape1079.Geometry := LineSet1080;
 HAnimSegment1018.FdChildren.Add(Shape1079);
 HAnimJoint1017.FdChildren.Add(HAnimSegment1018);
 HAnimJoint1083 := THAnimJointNode.Create;
 HAnimJoint1083.X3DName := 'hanim_vt8';
-HAnimJoint1083.X3DName := 'vt8';
+HAnimJoint1083.FdName.Value := 'vt8';
 HAnimJoint1083.Center := Vector3(0, 1.093, -0.01376);
 HAnimSegment1084 := THAnimSegmentNode.Create;
 HAnimSegment1084.X3DName := 'hanim_t8';
-HAnimSegment1084.X3DName := 't8';
+HAnimSegment1084.FdName.Value := 't8';
 Shape1085 := TShapeNode.Create;
 LineSet1086 := TLineSetNode.Create;
 LineSet1086.SetVertexCount([2]);
@@ -6173,22 +6379,23 @@ ColorRGBA1087 := TColorRGBANode.Create;
 ColorRGBA1087.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet1086.Color := ColorRGBA1087;
 Coordinate1088 := TCoordinateNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart86;
-begin
 Coordinate1088.SetPoint([Vector3(0, 1.093, -0.01376), Vector3(0, 1.0784, -0.01376)]);
 LineSet1086.Coord := Coordinate1088;
+AddLinePickGeometry(HAnimSegment1084, LineSet1086);
 Shape1085.Geometry := LineSet1086;
 HAnimSegment1084.FdChildren.Add(Shape1085);
 HAnimJoint1083.FdChildren.Add(HAnimSegment1084);
 HAnimJoint1089 := THAnimJointNode.Create;
 HAnimJoint1089.X3DName := 'hanim_vt7';
-HAnimJoint1089.X3DName := 'vt7';
+HAnimJoint1089.FdName.Value := 'vt7';
 HAnimJoint1089.Center := Vector3(0, 1.1088, -0.01376);
 HAnimSegment1090 := THAnimSegmentNode.Create;
 HAnimSegment1090.X3DName := 'hanim_t7';
-HAnimSegment1090.X3DName := 't7';
+HAnimSegment1090.FdName.Value := 't7';
+end;
+
+procedure InitJin20fSegmentedPart88;
+begin
 Shape1091 := TShapeNode.Create;
 LineSet1092 := TLineSetNode.Create;
 LineSet1092.SetVertexCount([2]);
@@ -6198,16 +6405,17 @@ LineSet1092.Color := ColorRGBA1093;
 Coordinate1094 := TCoordinateNode.Create;
 Coordinate1094.SetPoint([Vector3(0, 1.1088, -0.01376), Vector3(0, 1.093, -0.01376)]);
 LineSet1092.Coord := Coordinate1094;
+AddLinePickGeometry(HAnimSegment1090, LineSet1092);
 Shape1091.Geometry := LineSet1092;
 HAnimSegment1090.FdChildren.Add(Shape1091);
 HAnimJoint1089.FdChildren.Add(HAnimSegment1090);
 HAnimJoint1095 := THAnimJointNode.Create;
 HAnimJoint1095.X3DName := 'hanim_vt6';
-HAnimJoint1095.X3DName := 'vt6';
+HAnimJoint1095.FdName.Value := 'vt6';
 HAnimJoint1095.Center := Vector3(0, 1.1216, -0.01376);
 HAnimSegment1096 := THAnimSegmentNode.Create;
 HAnimSegment1096.X3DName := 'hanim_t6';
-HAnimSegment1096.X3DName := 't6';
+HAnimSegment1096.FdName.Value := 't6';
 Shape1097 := TShapeNode.Create;
 LineSet1098 := TLineSetNode.Create;
 LineSet1098.SetVertexCount([2]);
@@ -6217,20 +6425,21 @@ LineSet1098.Color := ColorRGBA1099;
 Coordinate1100 := TCoordinateNode.Create;
 Coordinate1100.SetPoint([Vector3(0, 1.1216, -0.01376), Vector3(0, 1.1088, -0.01376)]);
 LineSet1098.Coord := Coordinate1100;
-end;
-
-procedure InitJin20fSegmentedPart87;
-begin
+AddLinePickGeometry(HAnimSegment1096, LineSet1098);
 Shape1097.Geometry := LineSet1098;
 HAnimSegment1096.FdChildren.Add(Shape1097);
 HAnimJoint1095.FdChildren.Add(HAnimSegment1096);
 HAnimJoint1101 := THAnimJointNode.Create;
 HAnimJoint1101.X3DName := 'hanim_vt5';
-HAnimJoint1101.X3DName := 'vt5';
+HAnimJoint1101.FdName.Value := 'vt5';
 HAnimJoint1101.Center := Vector3(0, 1.137, -0.01376);
 HAnimSegment1102 := THAnimSegmentNode.Create;
 HAnimSegment1102.X3DName := 'hanim_t5';
-HAnimSegment1102.X3DName := 't5';
+HAnimSegment1102.FdName.Value := 't5';
+end;
+
+procedure InitJin20fSegmentedPart89;
+begin
 Shape1103 := TShapeNode.Create;
 LineSet1104 := TLineSetNode.Create;
 LineSet1104.SetVertexCount([2]);
@@ -6240,16 +6449,17 @@ LineSet1104.Color := ColorRGBA1105;
 Coordinate1106 := TCoordinateNode.Create;
 Coordinate1106.SetPoint([Vector3(0, 1.137, -0.01376), Vector3(0, 1.1216, -0.01376)]);
 LineSet1104.Coord := Coordinate1106;
+AddLinePickGeometry(HAnimSegment1102, LineSet1104);
 Shape1103.Geometry := LineSet1104;
 HAnimSegment1102.FdChildren.Add(Shape1103);
 HAnimJoint1101.FdChildren.Add(HAnimSegment1102);
 HAnimJoint1107 := THAnimJointNode.Create;
 HAnimJoint1107.X3DName := 'hanim_vt4';
-HAnimJoint1107.X3DName := 'vt4';
+HAnimJoint1107.FdName.Value := 'vt4';
 HAnimJoint1107.Center := Vector3(0, 1.1524, -0.01376);
 HAnimSegment1108 := THAnimSegmentNode.Create;
 HAnimSegment1108.X3DName := 'hanim_t4';
-HAnimSegment1108.X3DName := 't4';
+HAnimSegment1108.FdName.Value := 't4';
 Shape1109 := TShapeNode.Create;
 LineSet1110 := TLineSetNode.Create;
 LineSet1110.SetVertexCount([2]);
@@ -6259,20 +6469,21 @@ LineSet1110.Color := ColorRGBA1111;
 Coordinate1112 := TCoordinateNode.Create;
 Coordinate1112.SetPoint([Vector3(0, 1.1524, -0.01376), Vector3(0, 1.137, -0.01376)]);
 LineSet1110.Coord := Coordinate1112;
+AddLinePickGeometry(HAnimSegment1108, LineSet1110);
 Shape1109.Geometry := LineSet1110;
 HAnimSegment1108.FdChildren.Add(Shape1109);
-end;
-
-procedure InitJin20fSegmentedPart88;
-begin
 HAnimJoint1107.FdChildren.Add(HAnimSegment1108);
 HAnimJoint1113 := THAnimJointNode.Create;
 HAnimJoint1113.X3DName := 'hanim_vt3';
-HAnimJoint1113.X3DName := 'vt3';
+HAnimJoint1113.FdName.Value := 'vt3';
 HAnimJoint1113.Center := Vector3(0, 1.1709, -0.01376);
 HAnimSegment1114 := THAnimSegmentNode.Create;
 HAnimSegment1114.X3DName := 'hanim_t3';
-HAnimSegment1114.X3DName := 't3';
+HAnimSegment1114.FdName.Value := 't3';
+end;
+
+procedure InitJin20fSegmentedPart90;
+begin
 Shape1115 := TShapeNode.Create;
 LineSet1116 := TLineSetNode.Create;
 LineSet1116.SetVertexCount([2]);
@@ -6282,16 +6493,17 @@ LineSet1116.Color := ColorRGBA1117;
 Coordinate1118 := TCoordinateNode.Create;
 Coordinate1118.SetPoint([Vector3(0, 1.1709, -0.01376), Vector3(0, 1.1524, -0.01376)]);
 LineSet1116.Coord := Coordinate1118;
+AddLinePickGeometry(HAnimSegment1114, LineSet1116);
 Shape1115.Geometry := LineSet1116;
 HAnimSegment1114.FdChildren.Add(Shape1115);
 HAnimJoint1113.FdChildren.Add(HAnimSegment1114);
 HAnimJoint1119 := THAnimJointNode.Create;
 HAnimJoint1119.X3DName := 'hanim_vt2';
-HAnimJoint1119.X3DName := 'vt2';
+HAnimJoint1119.FdName.Value := 'vt2';
 HAnimJoint1119.Center := Vector3(0, 1.1956, -0.01378);
 HAnimSegment1120 := THAnimSegmentNode.Create;
 HAnimSegment1120.X3DName := 'hanim_t2';
-HAnimSegment1120.X3DName := 't2';
+HAnimSegment1120.FdName.Value := 't2';
 Shape1121 := TShapeNode.Create;
 LineSet1122 := TLineSetNode.Create;
 LineSet1122.SetVertexCount([2]);
@@ -6301,23 +6513,24 @@ LineSet1122.Color := ColorRGBA1123;
 Coordinate1124 := TCoordinateNode.Create;
 Coordinate1124.SetPoint([Vector3(0, 1.1956, -0.01378), Vector3(0, 1.1709, -0.01376)]);
 LineSet1122.Coord := Coordinate1124;
+AddLinePickGeometry(HAnimSegment1120, LineSet1122);
 Shape1121.Geometry := LineSet1122;
 HAnimSegment1120.FdChildren.Add(Shape1121);
 HAnimJoint1119.FdChildren.Add(HAnimSegment1120);
 HAnimJoint1125 := THAnimJointNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart89;
-begin
 HAnimJoint1125.X3DName := 'hanim_vt1';
-HAnimJoint1125.X3DName := 'vt1';
+HAnimJoint1125.FdName.Value := 'vt1';
 HAnimJoint1125.Center := Vector3(0, 1.22, -0.0138);
 HAnimSegment1126 := THAnimSegmentNode.Create;
 HAnimSegment1126.X3DName := 'hanim_t1';
-HAnimSegment1126.X3DName := 't1';
+HAnimSegment1126.FdName.Value := 't1';
+end;
+
+procedure InitJin20fSegmentedPart91;
+begin
 HAnimSite1127 := THAnimSiteNode.Create;
 HAnimSite1127.X3DName := 'hanim_suprasternale_pt';
-HAnimSite1127.X3DName := 'suprasternale';
+HAnimSite1127.FdName.Value := 'suprasternale';
 HAnimSite1127.Translation := Vector3(0, 1.22, 0.08);
 TouchSensor1128 := TTouchSensorNode.Create;
 TouchSensor1128.Description := 'HAnimSite 12 hanim_suprasternale_pt';
@@ -6349,16 +6562,16 @@ FontStyle1138 := TFontStyleNode.Create;
 FontStyle1138.Size := 0.035;
 Text1137.FontStyle := FontStyle1138;
 Shape1136.Geometry := Text1137;
-end;
-
-procedure InitJin20fSegmentedPart90;
-begin
 Billboard1135.FdChildren.Add(Shape1136);
 HAnimSite1127.FdChildren.Add(Billboard1135);
 HAnimSegment1126.FdChildren.Add(HAnimSite1127);
 HAnimSite1139 := THAnimSiteNode.Create;
 HAnimSite1139.X3DName := 'hanim_cervicale_pt';
-HAnimSite1139.X3DName := 'cervicale';
+HAnimSite1139.FdName.Value := 'cervicale';
+end;
+
+procedure InitJin20fSegmentedPart92;
+begin
 HAnimSite1139.Translation := Vector3(0, 1.22, -0.08);
 TouchSensor1140 := TTouchSensorNode.Create;
 TouchSensor1140.Description := 'HAnimSite 10 hanim_cervicale_pt';
@@ -6393,32 +6606,33 @@ Shape1148.Geometry := Text1149;
 Billboard1147.FdChildren.Add(Shape1148);
 HAnimSite1139.FdChildren.Add(Billboard1147);
 HAnimSegment1126.FdChildren.Add(HAnimSite1139);
-end;
-
-procedure InitJin20fSegmentedPart91;
-begin
 Shape1151 := TShapeNode.Create;
 LineSet1152 := TLineSetNode.Create;
 LineSet1152.SetVertexCount([2]);
 ColorRGBA1153 := TColorRGBANode.Create;
 ColorRGBA1153.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet1152.Color := ColorRGBA1153;
+end;
+
+procedure InitJin20fSegmentedPart93;
+begin
 Coordinate1154 := TCoordinateNode.Create;
 Coordinate1154.SetPoint([Vector3(0, 1.22, -0.0138), Vector3(0, 1.1956, -0.01378)]);
 LineSet1152.Coord := Coordinate1154;
+AddLinePickGeometry(HAnimSegment1126, LineSet1152);
 Shape1151.Geometry := LineSet1152;
 HAnimSegment1126.FdChildren.Add(Shape1151);
 HAnimJoint1125.FdChildren.Add(HAnimSegment1126);
 HAnimJoint1155 := THAnimJointNode.Create;
 HAnimJoint1155.X3DName := 'hanim_vc7';
-HAnimJoint1155.X3DName := 'vc7';
+HAnimJoint1155.FdName.Value := 'vc7';
 HAnimJoint1155.Center := Vector3(0, 1.2453, -0.01506);
 HAnimSegment1156 := THAnimSegmentNode.Create;
 HAnimSegment1156.X3DName := 'hanim_c7';
-HAnimSegment1156.X3DName := 'c7';
+HAnimSegment1156.FdName.Value := 'c7';
 HAnimSite1157 := THAnimSiteNode.Create;
 HAnimSite1157.X3DName := 'hanim_l_neck_base_pt';
-HAnimSite1157.X3DName := 'l_neck_base';
+HAnimSite1157.FdName.Value := 'l_neck_base';
 HAnimSite1157.Translation := Vector3(0.06, 1.26, 0);
 TouchSensor1158 := TTouchSensorNode.Create;
 TouchSensor1158.Description := 'HAnimSite 82 hanim_l_neck_base_pt';
@@ -6437,15 +6651,15 @@ ColorRGBA1163 := TColorRGBANode.Create;
 ColorRGBA1163.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet1162.Color := ColorRGBA1163;
 Coordinate1164 := TCoordinateNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart92;
-begin
 Coordinate1164.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet1162.Coord := Coordinate1164;
 Shape1159.Geometry := IndexedFaceSet1162;
 HAnimSite1157.FdChildren.Add(Shape1159);
 Billboard1165 := TBillboardNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart94;
+begin
 Billboard1165.AxisOfRotation := Vector3(0, 0, 0);
 Shape1166 := TShapeNode.Create;
 Text1167 := TTextNode.Create;
@@ -6459,7 +6673,7 @@ HAnimSite1157.FdChildren.Add(Billboard1165);
 HAnimSegment1156.FdChildren.Add(HAnimSite1157);
 HAnimSite1169 := THAnimSiteNode.Create;
 HAnimSite1169.X3DName := 'hanim_r_neck_base_pt';
-HAnimSite1169.X3DName := 'r_neck_base';
+HAnimSite1169.FdName.Value := 'r_neck_base';
 HAnimSite1169.Translation := Vector3(-0.06, 1.26, 0);
 TouchSensor1170 := TTouchSensorNode.Create;
 TouchSensor1170.Description := 'HAnimSite 83 hanim_r_neck_base_pt';
@@ -6481,15 +6695,15 @@ Coordinate1176 := TCoordinateNode.Create;
 Coordinate1176.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet1174.Coord := Coordinate1176;
 Shape1171.Geometry := IndexedFaceSet1174;
-end;
-
-procedure InitJin20fSegmentedPart93;
-begin
 HAnimSite1169.FdChildren.Add(Shape1171);
 Billboard1177 := TBillboardNode.Create;
 Billboard1177.AxisOfRotation := Vector3(0, 0, 0);
 Shape1178 := TShapeNode.Create;
 Text1179 := TTextNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart95;
+begin
 Text1179.SetText(['83']);
 FontStyle1180 := TFontStyleNode.Create;
 FontStyle1180.Size := 0.035;
@@ -6507,16 +6721,17 @@ LineSet1182.Color := ColorRGBA1183;
 Coordinate1184 := TCoordinateNode.Create;
 Coordinate1184.SetPoint([Vector3(0, 1.2453, -0.01506), Vector3(0, 1.22, -0.0138)]);
 LineSet1182.Coord := Coordinate1184;
+AddLinePickGeometry(HAnimSegment1156, LineSet1182);
 Shape1181.Geometry := LineSet1182;
 HAnimSegment1156.FdChildren.Add(Shape1181);
 HAnimJoint1155.FdChildren.Add(HAnimSegment1156);
 HAnimJoint1185 := THAnimJointNode.Create;
 HAnimJoint1185.X3DName := 'hanim_vc6';
-HAnimJoint1185.X3DName := 'vc6';
+HAnimJoint1185.FdName.Value := 'vc6';
 HAnimJoint1185.Center := Vector3(0, 1.2575, -0.01506);
 HAnimSegment1186 := THAnimSegmentNode.Create;
 HAnimSegment1186.X3DName := 'hanim_c6';
-HAnimSegment1186.X3DName := 'c6';
+HAnimSegment1186.FdName.Value := 'c6';
 Shape1187 := TShapeNode.Create;
 LineSet1188 := TLineSetNode.Create;
 LineSet1188.SetVertexCount([2]);
@@ -6525,21 +6740,22 @@ ColorRGBA1189.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet1188.Color := ColorRGBA1189;
 Coordinate1190 := TCoordinateNode.Create;
 Coordinate1190.SetPoint([Vector3(0, 1.2575, -0.01506), Vector3(0, 1.2453, -0.01506)]);
-end;
-
-procedure InitJin20fSegmentedPart94;
-begin
 LineSet1188.Coord := Coordinate1190;
+AddLinePickGeometry(HAnimSegment1186, LineSet1188);
 Shape1187.Geometry := LineSet1188;
 HAnimSegment1186.FdChildren.Add(Shape1187);
+end;
+
+procedure InitJin20fSegmentedPart96;
+begin
 HAnimJoint1185.FdChildren.Add(HAnimSegment1186);
 HAnimJoint1191 := THAnimJointNode.Create;
 HAnimJoint1191.X3DName := 'hanim_vc5';
-HAnimJoint1191.X3DName := 'vc5';
+HAnimJoint1191.FdName.Value := 'vc5';
 HAnimJoint1191.Center := Vector3(0, 1.2699, -0.01506);
 HAnimSegment1192 := THAnimSegmentNode.Create;
 HAnimSegment1192.X3DName := 'hanim_c5';
-HAnimSegment1192.X3DName := 'c5';
+HAnimSegment1192.FdName.Value := 'c5';
 Shape1193 := TShapeNode.Create;
 LineSet1194 := TLineSetNode.Create;
 LineSet1194.SetVertexCount([2]);
@@ -6549,16 +6765,17 @@ LineSet1194.Color := ColorRGBA1195;
 Coordinate1196 := TCoordinateNode.Create;
 Coordinate1196.SetPoint([Vector3(0, 1.2699, -0.01506), Vector3(0, 1.2575, -0.01506)]);
 LineSet1194.Coord := Coordinate1196;
+AddLinePickGeometry(HAnimSegment1192, LineSet1194);
 Shape1193.Geometry := LineSet1194;
 HAnimSegment1192.FdChildren.Add(Shape1193);
 HAnimJoint1191.FdChildren.Add(HAnimSegment1192);
 HAnimJoint1197 := THAnimJointNode.Create;
 HAnimJoint1197.X3DName := 'hanim_vc4';
-HAnimJoint1197.X3DName := 'vc4';
+HAnimJoint1197.FdName.Value := 'vc4';
 HAnimJoint1197.Center := Vector3(0, 1.28227, -0.01506);
 HAnimSegment1198 := THAnimSegmentNode.Create;
 HAnimSegment1198.X3DName := 'hanim_c4';
-HAnimSegment1198.X3DName := 'c4';
+HAnimSegment1198.FdName.Value := 'c4';
 Shape1199 := TShapeNode.Create;
 LineSet1200 := TLineSetNode.Create;
 LineSet1200.SetVertexCount([2]);
@@ -6568,20 +6785,21 @@ LineSet1200.Color := ColorRGBA1201;
 Coordinate1202 := TCoordinateNode.Create;
 Coordinate1202.SetPoint([Vector3(0, 1.28227, -0.01506), Vector3(0, 1.2699, -0.01506)]);
 LineSet1200.Coord := Coordinate1202;
+AddLinePickGeometry(HAnimSegment1198, LineSet1200);
 Shape1199.Geometry := LineSet1200;
+HAnimSegment1198.FdChildren.Add(Shape1199);
 end;
 
-procedure InitJin20fSegmentedPart95;
+procedure InitJin20fSegmentedPart97;
 begin
-HAnimSegment1198.FdChildren.Add(Shape1199);
 HAnimJoint1197.FdChildren.Add(HAnimSegment1198);
 HAnimJoint1203 := THAnimJointNode.Create;
 HAnimJoint1203.X3DName := 'hanim_vc3';
-HAnimJoint1203.X3DName := 'vc3';
+HAnimJoint1203.FdName.Value := 'vc3';
 HAnimJoint1203.Center := Vector3(0, 1.2951, -0.01506);
 HAnimSegment1204 := THAnimSegmentNode.Create;
 HAnimSegment1204.X3DName := 'hanim_c3';
-HAnimSegment1204.X3DName := 'c3';
+HAnimSegment1204.FdName.Value := 'c3';
 Shape1205 := TShapeNode.Create;
 LineSet1206 := TLineSetNode.Create;
 LineSet1206.SetVertexCount([2]);
@@ -6591,19 +6809,20 @@ LineSet1206.Color := ColorRGBA1207;
 Coordinate1208 := TCoordinateNode.Create;
 Coordinate1208.SetPoint([Vector3(0, 1.2951, -0.01506), Vector3(0, 1.28227, -0.01506)]);
 LineSet1206.Coord := Coordinate1208;
+AddLinePickGeometry(HAnimSegment1204, LineSet1206);
 Shape1205.Geometry := LineSet1206;
 HAnimSegment1204.FdChildren.Add(Shape1205);
 HAnimJoint1203.FdChildren.Add(HAnimSegment1204);
 HAnimJoint1209 := THAnimJointNode.Create;
 HAnimJoint1209.X3DName := 'hanim_vc2';
-HAnimJoint1209.X3DName := 'vc2';
+HAnimJoint1209.FdName.Value := 'vc2';
 HAnimJoint1209.Center := Vector3(0, 1.307, -0.015);
 HAnimSegment1210 := THAnimSegmentNode.Create;
 HAnimSegment1210.X3DName := 'hanim_c2';
-HAnimSegment1210.X3DName := 'c2';
+HAnimSegment1210.FdName.Value := 'c2';
 HAnimSite1211 := THAnimSiteNode.Create;
 HAnimSite1211.X3DName := 'hanim_adams_apple_pt';
-HAnimSite1211.X3DName := 'adams_apple';
+HAnimSite1211.FdName.Value := 'adams_apple';
 HAnimSite1211.Translation := Vector3(0, 1.29, 0.04);
 TouchSensor1212 := TTouchSensorNode.Create;
 TouchSensor1212.Description := 'HAnimSite 11 hanim_adams_apple_pt';
@@ -6615,7 +6834,7 @@ Material1215.DiffuseColor := Vector3(1, 1, 1);
 Appearance1214.Material := Material1215;
 end;
 
-procedure InitJin20fSegmentedPart96;
+procedure InitJin20fSegmentedPart98;
 begin
 Shape1213.Appearance := Appearance1214;
 IndexedFaceSet1216 := TIndexedFaceSetNode.Create;
@@ -6651,20 +6870,21 @@ LineSet1224.Color := ColorRGBA1225;
 Coordinate1226 := TCoordinateNode.Create;
 Coordinate1226.SetPoint([Vector3(0, 1.307, -0.015), Vector3(0, 1.2951, -0.01506)]);
 LineSet1224.Coord := Coordinate1226;
+AddLinePickGeometry(HAnimSegment1210, LineSet1224);
 Shape1223.Geometry := LineSet1224;
 HAnimSegment1210.FdChildren.Add(Shape1223);
 HAnimJoint1209.FdChildren.Add(HAnimSegment1210);
 HAnimJoint1227 := THAnimJointNode.Create;
 HAnimJoint1227.X3DName := 'hanim_vc1';
-HAnimJoint1227.X3DName := 'vc1';
 end;
 
-procedure InitJin20fSegmentedPart97;
+procedure InitJin20fSegmentedPart99;
 begin
+HAnimJoint1227.FdName.Value := 'vc1';
 HAnimJoint1227.Center := Vector3(0, 1.3185, -0.0151);
 HAnimSegment1228 := THAnimSegmentNode.Create;
 HAnimSegment1228.X3DName := 'hanim_c1';
-HAnimSegment1228.X3DName := 'c1';
+HAnimSegment1228.FdName.Value := 'c1';
 Shape1229 := TShapeNode.Create;
 LineSet1230 := TLineSetNode.Create;
 LineSet1230.SetVertexCount([2]);
@@ -6674,19 +6894,20 @@ LineSet1230.Color := ColorRGBA1231;
 Coordinate1232 := TCoordinateNode.Create;
 Coordinate1232.SetPoint([Vector3(0, 1.3185, -0.0151), Vector3(0, 1.307, -0.015)]);
 LineSet1230.Coord := Coordinate1232;
+AddLinePickGeometry(HAnimSegment1228, LineSet1230);
 Shape1229.Geometry := LineSet1230;
 HAnimSegment1228.FdChildren.Add(Shape1229);
 HAnimJoint1227.FdChildren.Add(HAnimSegment1228);
 HAnimJoint1233 := THAnimJointNode.Create;
 HAnimJoint1233.X3DName := 'hanim_skullbase';
-HAnimJoint1233.X3DName := 'skullbase';
+HAnimJoint1233.FdName.Value := 'skullbase';
 HAnimJoint1233.Center := Vector3(0, 1.3126, -0.0154);
 HAnimSegment1234 := THAnimSegmentNode.Create;
 HAnimSegment1234.X3DName := 'hanim_skull';
-HAnimSegment1234.X3DName := 'skull';
+HAnimSegment1234.FdName.Value := 'skull';
 HAnimSite1235 := THAnimSiteNode.Create;
 HAnimSite1235.X3DName := 'hanim_skull_vertex_pt';
-HAnimSite1235.X3DName := 'skull_vertex';
+HAnimSite1235.FdName.Value := 'skull_vertex';
 HAnimSite1235.Translation := Vector3(0, 1.612, -0.03);
 TouchSensor1236 := TTouchSensorNode.Create;
 TouchSensor1236.Description := 'HAnimSite 0 hanim_skull_vertex_pt';
@@ -6699,12 +6920,12 @@ Appearance1238.Material := Material1239;
 Shape1237.Appearance := Appearance1238;
 IndexedFaceSet1240 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1240.Solid := False;
-IndexedFaceSet1240.CreaseAngle := 0.5;
-IndexedFaceSet1240.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 end;
 
-procedure InitJin20fSegmentedPart98;
+procedure InitJin20fSegmentedPart100;
 begin
+IndexedFaceSet1240.CreaseAngle := 0.5;
+IndexedFaceSet1240.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA1241 := TColorRGBANode.Create;
 ColorRGBA1241.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet1240.Color := ColorRGBA1241;
@@ -6727,7 +6948,7 @@ HAnimSite1235.FdChildren.Add(Billboard1243);
 HAnimSegment1234.FdChildren.Add(HAnimSite1235);
 HAnimSite1247 := THAnimSiteNode.Create;
 HAnimSite1247.X3DName := 'hanim_glabella_pt';
-HAnimSite1247.X3DName := 'glabella';
+HAnimSite1247.FdName.Value := 'glabella';
 HAnimSite1247.Translation := Vector3(0, 1.454, 0.128);
 TouchSensor1248 := TTouchSensorNode.Create;
 TouchSensor1248.Description := 'HAnimSite 1 hanim_glabella_pt';
@@ -6743,12 +6964,12 @@ IndexedFaceSet1252.Solid := False;
 IndexedFaceSet1252.CreaseAngle := 0.5;
 IndexedFaceSet1252.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA1253 := TColorRGBANode.Create;
-ColorRGBA1253.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
-IndexedFaceSet1252.Color := ColorRGBA1253;
 end;
 
-procedure InitJin20fSegmentedPart99;
+procedure InitJin20fSegmentedPart101;
 begin
+ColorRGBA1253.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
+IndexedFaceSet1252.Color := ColorRGBA1253;
 Coordinate1254 := TCoordinateNode.Create;
 Coordinate1254.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet1252.Coord := Coordinate1254;
@@ -6768,7 +6989,7 @@ HAnimSite1247.FdChildren.Add(Billboard1255);
 HAnimSegment1234.FdChildren.Add(HAnimSite1247);
 HAnimSite1259 := THAnimSiteNode.Create;
 HAnimSite1259.X3DName := 'hanim_sellion_pt';
-HAnimSite1259.X3DName := 'sellion';
+HAnimSite1259.FdName.Value := 'sellion';
 HAnimSite1259.Translation := Vector3(0, 1.4, 0.12);
 TouchSensor1260 := TTouchSensorNode.Create;
 TouchSensor1260.Description := 'HAnimSite 2 hanim_sellion_pt';
@@ -6787,12 +7008,12 @@ ColorRGBA1265 := TColorRGBANode.Create;
 ColorRGBA1265.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet1264.Color := ColorRGBA1265;
 Coordinate1266 := TCoordinateNode.Create;
-Coordinate1266.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
-IndexedFaceSet1264.Coord := Coordinate1266;
 end;
 
-procedure InitJin20fSegmentedPart100;
+procedure InitJin20fSegmentedPart102;
 begin
+Coordinate1266.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
+IndexedFaceSet1264.Coord := Coordinate1266;
 Shape1261.Geometry := IndexedFaceSet1264;
 HAnimSite1259.FdChildren.Add(Shape1261);
 Billboard1267 := TBillboardNode.Create;
@@ -6809,7 +7030,7 @@ HAnimSite1259.FdChildren.Add(Billboard1267);
 HAnimSegment1234.FdChildren.Add(HAnimSite1259);
 HAnimSite1271 := THAnimSiteNode.Create;
 HAnimSite1271.X3DName := 'hanim_l_infraorbitale_pt';
-HAnimSite1271.X3DName := 'l_infraorbitale';
+HAnimSite1271.FdName.Value := 'l_infraorbitale';
 HAnimSite1271.Translation := Vector3(0.039, 1.38, 0.09);
 TouchSensor1272 := TTouchSensorNode.Create;
 TouchSensor1272.Description := 'HAnimSite 3 hanim_l_infraorbitale_pt';
@@ -6831,12 +7052,12 @@ Coordinate1278 := TCoordinateNode.Create;
 Coordinate1278.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet1276.Coord := Coordinate1278;
 Shape1273.Geometry := IndexedFaceSet1276;
-HAnimSite1271.FdChildren.Add(Shape1273);
-Billboard1279 := TBillboardNode.Create;
 end;
 
-procedure InitJin20fSegmentedPart101;
+procedure InitJin20fSegmentedPart103;
 begin
+HAnimSite1271.FdChildren.Add(Shape1273);
+Billboard1279 := TBillboardNode.Create;
 Billboard1279.AxisOfRotation := Vector3(0, 0, 0);
 Shape1280 := TShapeNode.Create;
 Text1281 := TTextNode.Create;
@@ -6850,7 +7071,7 @@ HAnimSite1271.FdChildren.Add(Billboard1279);
 HAnimSegment1234.FdChildren.Add(HAnimSite1271);
 HAnimSite1283 := THAnimSiteNode.Create;
 HAnimSite1283.X3DName := 'hanim_l_tragion_pt';
-HAnimSite1283.X3DName := 'l_tragion';
+HAnimSite1283.FdName.Value := 'l_tragion';
 HAnimSite1283.Translation := Vector3(0.1, 1.38, 0.0282);
 TouchSensor1284 := TTouchSensorNode.Create;
 TouchSensor1284.Description := 'HAnimSite 4 hanim_l_tragion_pt';
@@ -6875,12 +7096,12 @@ Shape1285.Geometry := IndexedFaceSet1288;
 HAnimSite1283.FdChildren.Add(Shape1285);
 Billboard1291 := TBillboardNode.Create;
 Billboard1291.AxisOfRotation := Vector3(0, 0, 0);
-Shape1292 := TShapeNode.Create;
-Text1293 := TTextNode.Create;
 end;
 
-procedure InitJin20fSegmentedPart102;
+procedure InitJin20fSegmentedPart104;
 begin
+Shape1292 := TShapeNode.Create;
+Text1293 := TTextNode.Create;
 Text1293.SetText(['4']);
 FontStyle1294 := TFontStyleNode.Create;
 FontStyle1294.Size := 0.035;
@@ -6891,7 +7112,7 @@ HAnimSite1283.FdChildren.Add(Billboard1291);
 HAnimSegment1234.FdChildren.Add(HAnimSite1283);
 HAnimSite1295 := THAnimSiteNode.Create;
 HAnimSite1295.X3DName := 'hanim_r_infraorbitale_pt';
-HAnimSite1295.X3DName := 'r_infraorbitale';
+HAnimSite1295.FdName.Value := 'r_infraorbitale';
 HAnimSite1295.Translation := Vector3(-0.039, 1.38, 0.09);
 TouchSensor1296 := TTouchSensorNode.Create;
 TouchSensor1296.Description := 'HAnimSite 6 hanim_r_infraorbitale_pt';
@@ -6919,12 +7140,12 @@ Billboard1303.AxisOfRotation := Vector3(0, 0, 0);
 Shape1304 := TShapeNode.Create;
 Text1305 := TTextNode.Create;
 Text1305.SetText(['6']);
-FontStyle1306 := TFontStyleNode.Create;
-FontStyle1306.Size := 0.035;
 end;
 
-procedure InitJin20fSegmentedPart103;
+procedure InitJin20fSegmentedPart105;
 begin
+FontStyle1306 := TFontStyleNode.Create;
+FontStyle1306.Size := 0.035;
 Text1305.FontStyle := FontStyle1306;
 Shape1304.Geometry := Text1305;
 Billboard1303.FdChildren.Add(Shape1304);
@@ -6932,7 +7153,7 @@ HAnimSite1295.FdChildren.Add(Billboard1303);
 HAnimSegment1234.FdChildren.Add(HAnimSite1295);
 HAnimSite1307 := THAnimSiteNode.Create;
 HAnimSite1307.X3DName := 'hanim_r_tragion_pt';
-HAnimSite1307.X3DName := 'r_tragion';
+HAnimSite1307.FdName.Value := 'r_tragion';
 HAnimSite1307.Translation := Vector3(-0.1, 1.38, 0.0282);
 TouchSensor1308 := TTouchSensorNode.Create;
 TouchSensor1308.Description := 'HAnimSite 7 hanim_r_tragion_pt';
@@ -6963,17 +7184,17 @@ Text1317.SetText(['7']);
 FontStyle1318 := TFontStyleNode.Create;
 FontStyle1318.Size := 0.035;
 Text1317.FontStyle := FontStyle1318;
-Shape1316.Geometry := Text1317;
-Billboard1315.FdChildren.Add(Shape1316);
 end;
 
-procedure InitJin20fSegmentedPart104;
+procedure InitJin20fSegmentedPart106;
 begin
+Shape1316.Geometry := Text1317;
+Billboard1315.FdChildren.Add(Shape1316);
 HAnimSite1307.FdChildren.Add(Billboard1315);
 HAnimSegment1234.FdChildren.Add(HAnimSite1307);
 HAnimSite1319 := THAnimSiteNode.Create;
 HAnimSite1319.X3DName := 'hanim_nuchale_pt';
-HAnimSite1319.X3DName := 'nuchale';
+HAnimSite1319.FdName.Value := 'nuchale';
 HAnimSite1319.Translation := Vector3(0.0039, 1.35, -0.16);
 TouchSensor1320 := TTouchSensorNode.Create;
 TouchSensor1320.Description := 'HAnimSite 81 hanim_nuchale_pt';
@@ -7007,14 +7228,14 @@ Text1329.FontStyle := FontStyle1330;
 Shape1328.Geometry := Text1329;
 Billboard1327.FdChildren.Add(Shape1328);
 HAnimSite1319.FdChildren.Add(Billboard1327);
-HAnimSegment1234.FdChildren.Add(HAnimSite1319);
-HAnimSite1331 := THAnimSiteNode.Create;
 end;
 
-procedure InitJin20fSegmentedPart105;
+procedure InitJin20fSegmentedPart107;
 begin
+HAnimSegment1234.FdChildren.Add(HAnimSite1319);
+HAnimSite1331 := THAnimSiteNode.Create;
 HAnimSite1331.X3DName := 'hanim_opisthocranion_pt';
-HAnimSite1331.X3DName := 'opisthocranion';
+HAnimSite1331.FdName.Value := 'opisthocranion';
 HAnimSite1331.Translation := Vector3(0.0039, 1.4588, -0.18);
 TouchSensor1332 := TTouchSensorNode.Create;
 TouchSensor1332.Description := 'HAnimSite 89 hanim_opisthocranion_pt';
@@ -7051,12 +7272,12 @@ HAnimSite1331.FdChildren.Add(Billboard1339);
 HAnimSegment1234.FdChildren.Add(HAnimSite1331);
 HAnimSite1343 := THAnimSiteNode.Create;
 HAnimSite1343.X3DName := 'hanim_l_ectocanthus_pt';
-HAnimSite1343.X3DName := 'l_ectocanthus';
-HAnimSite1343.Translation := Vector3(0.086, 1.399, 0.074);
 end;
 
-procedure InitJin20fSegmentedPart106;
+procedure InitJin20fSegmentedPart108;
 begin
+HAnimSite1343.FdName.Value := 'l_ectocanthus';
+HAnimSite1343.Translation := Vector3(0.086, 1.399, 0.074);
 TouchSensor1344 := TTouchSensorNode.Create;
 TouchSensor1344.Description := 'HAnimSite 85 hanim_l_ectocanthus_pt';
 HAnimSite1343.FdChildren.Add(TouchSensor1344);
@@ -7092,15 +7313,15 @@ HAnimSite1343.FdChildren.Add(Billboard1351);
 HAnimSegment1234.FdChildren.Add(HAnimSite1343);
 HAnimSite1355 := THAnimSiteNode.Create;
 HAnimSite1355.X3DName := 'hanim_r_ectocanthus_pt';
-HAnimSite1355.X3DName := 'r_ectocanthus';
+HAnimSite1355.FdName.Value := 'r_ectocanthus';
 HAnimSite1355.Translation := Vector3(-0.086, 1.399, 0.074);
 TouchSensor1356 := TTouchSensorNode.Create;
-TouchSensor1356.Description := 'HAnimSite 86 hanim_r_ectocanthus_pt';
-HAnimSite1355.FdChildren.Add(TouchSensor1356);
 end;
 
-procedure InitJin20fSegmentedPart107;
+procedure InitJin20fSegmentedPart109;
 begin
+TouchSensor1356.Description := 'HAnimSite 86 hanim_r_ectocanthus_pt';
+HAnimSite1355.FdChildren.Add(TouchSensor1356);
 Shape1357 := TShapeNode.Create;
 Appearance1358 := TAppearanceNode.Create;
 Material1359 := TMaterialNode.Create;
@@ -7139,24 +7360,25 @@ ColorRGBA1369.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet1368.Color := ColorRGBA1369;
 Coordinate1370 := TCoordinateNode.Create;
 Coordinate1370.SetPoint([Vector3(0, 1.3126, -0.0154), Vector3(0, 1.3185, -0.0151)]);
-LineSet1368.Coord := Coordinate1370;
-Shape1367.Geometry := LineSet1368;
 end;
 
-procedure InitJin20fSegmentedPart108;
+procedure InitJin20fSegmentedPart110;
 begin
+LineSet1368.Coord := Coordinate1370;
+AddLinePickGeometry(HAnimSegment1234, LineSet1368);
+Shape1367.Geometry := LineSet1368;
 HAnimSegment1234.FdChildren.Add(Shape1367);
 HAnimJoint1233.FdChildren.Add(HAnimSegment1234);
 HAnimJoint1371 := THAnimJointNode.Create;
 HAnimJoint1371.X3DName := 'hanim_l_eyelid_joint';
-HAnimJoint1371.X3DName := 'l_eyelid_joint';
+HAnimJoint1371.FdName.Value := 'l_eyelid_joint';
 HAnimJoint1371.Center := Vector3(0.0505, 1.42425, 0.03294);
 HAnimSegment1372 := THAnimSegmentNode.Create;
 HAnimSegment1372.X3DName := 'hanim_l_eyelid';
-HAnimSegment1372.X3DName := 'l_eyelid';
+HAnimSegment1372.FdName.Value := 'l_eyelid';
 HAnimSite1373 := THAnimSiteNode.Create;
 HAnimSite1373.X3DName := 'hanim_l_eyelid_tip';
-HAnimSite1373.X3DName := 'l_eyelid_tip';
+HAnimSite1373.FdName.Value := 'l_eyelid_tip';
 HAnimSite1373.Translation := Vector3(0, 2.64, 0);
 TouchSensor1374 := TTouchSensorNode.Create;
 TouchSensor1374.Description := 'HAnimSite l_eyelid_tip hanim_l_eyelid_tip';
@@ -7182,13 +7404,13 @@ HAnimSite1373.FdChildren.Add(Shape1375);
 Billboard1381 := TBillboardNode.Create;
 Billboard1381.AxisOfRotation := Vector3(0, 0, 0);
 Shape1382 := TShapeNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart111;
+begin
 Text1383 := TTextNode.Create;
 Text1383.SetText(['l_eyelid_tip']);
 FontStyle1384 := TFontStyleNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart109;
-begin
 FontStyle1384.Size := 0.035;
 Text1383.FontStyle := FontStyle1384;
 Shape1382.Geometry := Text1383;
@@ -7204,20 +7426,21 @@ LineSet1386.Color := ColorRGBA1387;
 Coordinate1388 := TCoordinateNode.Create;
 Coordinate1388.SetPoint([Vector3(0.0505, 1.42425, 0.03294), Vector3(0, 1.3126, -0.0154)]);
 LineSet1386.Coord := Coordinate1388;
+AddLinePickGeometry(HAnimSegment1372, LineSet1386);
 Shape1385.Geometry := LineSet1386;
 HAnimSegment1372.FdChildren.Add(Shape1385);
 HAnimJoint1371.FdChildren.Add(HAnimSegment1372);
 HAnimJoint1233.FdChildren.Add(HAnimJoint1371);
 HAnimJoint1389 := THAnimJointNode.Create;
 HAnimJoint1389.X3DName := 'hanim_r_eyelid_joint';
-HAnimJoint1389.X3DName := 'r_eyelid_joint';
+HAnimJoint1389.FdName.Value := 'r_eyelid_joint';
 HAnimJoint1389.Center := Vector3(-0.0505, 1.42425, 0.03294);
 HAnimSegment1390 := THAnimSegmentNode.Create;
 HAnimSegment1390.X3DName := 'hanim_r_eyelid';
-HAnimSegment1390.X3DName := 'r_eyelid';
+HAnimSegment1390.FdName.Value := 'r_eyelid';
 HAnimSite1391 := THAnimSiteNode.Create;
 HAnimSite1391.X3DName := 'hanim_r_eyelid_tip';
-HAnimSite1391.X3DName := 'r_eyelid_tip';
+HAnimSite1391.FdName.Value := 'r_eyelid_tip';
 HAnimSite1391.Translation := Vector3(0, 2.68, 0);
 TouchSensor1392 := TTouchSensorNode.Create;
 TouchSensor1392.Description := 'HAnimSite r_eyelid_tip hanim_r_eyelid_tip';
@@ -7225,14 +7448,14 @@ HAnimSite1391.FdChildren.Add(TouchSensor1392);
 Shape1393 := TShapeNode.Create;
 Appearance1394 := TAppearanceNode.Create;
 Material1395 := TMaterialNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart112;
+begin
 Material1395.DiffuseColor := Vector3(1, 1, 1);
 Appearance1394.Material := Material1395;
 Shape1393.Appearance := Appearance1394;
 IndexedFaceSet1396 := TIndexedFaceSetNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart110;
-begin
 IndexedFaceSet1396.Solid := False;
 IndexedFaceSet1396.CreaseAngle := 0.5;
 IndexedFaceSet1396.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
@@ -7265,24 +7488,25 @@ LineSet1404.Color := ColorRGBA1405;
 Coordinate1406 := TCoordinateNode.Create;
 Coordinate1406.SetPoint([Vector3(-0.0505, 1.42425, 0.03294), Vector3(0, 1.3126, -0.0154)]);
 LineSet1404.Coord := Coordinate1406;
+AddLinePickGeometry(HAnimSegment1390, LineSet1404);
 Shape1403.Geometry := LineSet1404;
 HAnimSegment1390.FdChildren.Add(Shape1403);
 HAnimJoint1389.FdChildren.Add(HAnimSegment1390);
+end;
+
+procedure InitJin20fSegmentedPart113;
+begin
 HAnimJoint1233.FdChildren.Add(HAnimJoint1389);
 HAnimJoint1407 := THAnimJointNode.Create;
 HAnimJoint1407.X3DName := 'hanim_l_eyeball_joint';
-HAnimJoint1407.X3DName := 'l_eyeball_joint';
+HAnimJoint1407.FdName.Value := 'l_eyeball_joint';
 HAnimJoint1407.Center := Vector3(0.048127, 1.4049, 0.08305);
-end;
-
-procedure InitJin20fSegmentedPart111;
-begin
 HAnimSegment1408 := THAnimSegmentNode.Create;
 HAnimSegment1408.X3DName := 'hanim_l_eyeball';
-HAnimSegment1408.X3DName := 'l_eyeball';
+HAnimSegment1408.FdName.Value := 'l_eyeball';
 HAnimSite1409 := THAnimSiteNode.Create;
 HAnimSite1409.X3DName := 'hanim_l_eyeball_tip';
-HAnimSite1409.X3DName := 'l_eyeball_tip';
+HAnimSite1409.FdName.Value := 'l_eyeball_tip';
 HAnimSite1409.Translation := Vector3(0, 2.72, 0);
 TouchSensor1410 := TTouchSensorNode.Create;
 TouchSensor1410.Description := 'HAnimSite l_eyeball_tip hanim_l_eyeball_tip';
@@ -7312,15 +7536,15 @@ Text1419 := TTextNode.Create;
 Text1419.SetText(['l_eyeball_tip']);
 FontStyle1420 := TFontStyleNode.Create;
 FontStyle1420.Size := 0.035;
+end;
+
+procedure InitJin20fSegmentedPart114;
+begin
 Text1419.FontStyle := FontStyle1420;
 Shape1418.Geometry := Text1419;
 Billboard1417.FdChildren.Add(Shape1418);
 HAnimSite1409.FdChildren.Add(Billboard1417);
 HAnimSegment1408.FdChildren.Add(HAnimSite1409);
-end;
-
-procedure InitJin20fSegmentedPart112;
-begin
 Shape1421 := TShapeNode.Create;
 LineSet1422 := TLineSetNode.Create;
 LineSet1422.SetVertexCount([2]);
@@ -7330,20 +7554,21 @@ LineSet1422.Color := ColorRGBA1423;
 Coordinate1424 := TCoordinateNode.Create;
 Coordinate1424.SetPoint([Vector3(0.048127, 1.4049, 0.08305), Vector3(0, 1.3126, -0.0154)]);
 LineSet1422.Coord := Coordinate1424;
+AddLinePickGeometry(HAnimSegment1408, LineSet1422);
 Shape1421.Geometry := LineSet1422;
 HAnimSegment1408.FdChildren.Add(Shape1421);
 HAnimJoint1407.FdChildren.Add(HAnimSegment1408);
 HAnimJoint1233.FdChildren.Add(HAnimJoint1407);
 HAnimJoint1425 := THAnimJointNode.Create;
 HAnimJoint1425.X3DName := 'hanim_r_eyeball_joint';
-HAnimJoint1425.X3DName := 'r_eyeball_joint';
+HAnimJoint1425.FdName.Value := 'r_eyeball_joint';
 HAnimJoint1425.Center := Vector3(-0.04813, 1.4049, 0.08305);
 HAnimSegment1426 := THAnimSegmentNode.Create;
 HAnimSegment1426.X3DName := 'hanim_r_eyeball';
-HAnimSegment1426.X3DName := 'r_eyeball';
+HAnimSegment1426.FdName.Value := 'r_eyeball';
 HAnimSite1427 := THAnimSiteNode.Create;
 HAnimSite1427.X3DName := 'hanim_r_eyeball_tip';
-HAnimSite1427.X3DName := 'r_eyeball_tip';
+HAnimSite1427.FdName.Value := 'r_eyeball_tip';
 HAnimSite1427.Translation := Vector3(0, 2.76, 0);
 TouchSensor1428 := TTouchSensorNode.Create;
 TouchSensor1428.Description := 'HAnimSite r_eyeball_tip hanim_r_eyeball_tip';
@@ -7355,16 +7580,16 @@ Material1431.DiffuseColor := Vector3(1, 1, 1);
 Appearance1430.Material := Material1431;
 Shape1429.Appearance := Appearance1430;
 IndexedFaceSet1432 := TIndexedFaceSetNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart115;
+begin
 IndexedFaceSet1432.Solid := False;
 IndexedFaceSet1432.CreaseAngle := 0.5;
 IndexedFaceSet1432.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA1433 := TColorRGBANode.Create;
 ColorRGBA1433.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet1432.Color := ColorRGBA1433;
-end;
-
-procedure InitJin20fSegmentedPart113;
-begin
 Coordinate1434 := TCoordinateNode.Create;
 Coordinate1434.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet1432.Coord := Coordinate1434;
@@ -7391,24 +7616,25 @@ LineSet1440.Color := ColorRGBA1441;
 Coordinate1442 := TCoordinateNode.Create;
 Coordinate1442.SetPoint([Vector3(-0.04813, 1.4049, 0.08305), Vector3(0, 1.3126, -0.0154)]);
 LineSet1440.Coord := Coordinate1442;
+AddLinePickGeometry(HAnimSegment1426, LineSet1440);
 Shape1439.Geometry := LineSet1440;
 HAnimSegment1426.FdChildren.Add(Shape1439);
 HAnimJoint1425.FdChildren.Add(HAnimSegment1426);
 HAnimJoint1233.FdChildren.Add(HAnimJoint1425);
 HAnimJoint1443 := THAnimJointNode.Create;
 HAnimJoint1443.X3DName := 'hanim_l_eyebrow_joint';
-HAnimJoint1443.X3DName := 'l_eyebrow_joint';
+HAnimJoint1443.FdName.Value := 'l_eyebrow_joint';
+end;
+
+procedure InitJin20fSegmentedPart116;
+begin
 HAnimJoint1443.Center := Vector3(0.02175, 1.4139, 0.1069);
 HAnimSegment1444 := THAnimSegmentNode.Create;
 HAnimSegment1444.X3DName := 'hanim_l_eyebrow';
-HAnimSegment1444.X3DName := 'l_eyebrow';
+HAnimSegment1444.FdName.Value := 'l_eyebrow';
 HAnimSite1445 := THAnimSiteNode.Create;
 HAnimSite1445.X3DName := 'hanim_l_eyebrow_tip';
-HAnimSite1445.X3DName := 'l_eyebrow_tip';
-end;
-
-procedure InitJin20fSegmentedPart114;
-begin
+HAnimSite1445.FdName.Value := 'l_eyebrow_tip';
 HAnimSite1445.Translation := Vector3(0, 2.8, 0);
 TouchSensor1446 := TTouchSensorNode.Create;
 TouchSensor1446.Description := 'HAnimSite l_eyebrow_tip hanim_l_eyebrow_tip';
@@ -7442,6 +7668,10 @@ Text1455.FontStyle := FontStyle1456;
 Shape1454.Geometry := Text1455;
 Billboard1453.FdChildren.Add(Shape1454);
 HAnimSite1445.FdChildren.Add(Billboard1453);
+end;
+
+procedure InitJin20fSegmentedPart117;
+begin
 HAnimSegment1444.FdChildren.Add(HAnimSite1445);
 Shape1457 := TShapeNode.Create;
 LineSet1458 := TLineSetNode.Create;
@@ -7449,27 +7679,24 @@ LineSet1458.SetVertexCount([2]);
 ColorRGBA1459 := TColorRGBANode.Create;
 ColorRGBA1459.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet1458.Color := ColorRGBA1459;
-end;
-
-procedure InitJin20fSegmentedPart115;
-begin
 Coordinate1460 := TCoordinateNode.Create;
 Coordinate1460.SetPoint([Vector3(0.02175, 1.4139, 0.1069), Vector3(0, 1.3126, -0.0154)]);
 LineSet1458.Coord := Coordinate1460;
+AddLinePickGeometry(HAnimSegment1444, LineSet1458);
 Shape1457.Geometry := LineSet1458;
 HAnimSegment1444.FdChildren.Add(Shape1457);
 HAnimJoint1443.FdChildren.Add(HAnimSegment1444);
 HAnimJoint1233.FdChildren.Add(HAnimJoint1443);
 HAnimJoint1461 := THAnimJointNode.Create;
 HAnimJoint1461.X3DName := 'hanim_r_eyebrow_joint';
-HAnimJoint1461.X3DName := 'r_eyebrow_joint';
+HAnimJoint1461.FdName.Value := 'r_eyebrow_joint';
 HAnimJoint1461.Center := Vector3(-0.02175, 1.4139, 0.10694);
 HAnimSegment1462 := THAnimSegmentNode.Create;
 HAnimSegment1462.X3DName := 'hanim_r_eyebrow';
-HAnimSegment1462.X3DName := 'r_eyebrow';
+HAnimSegment1462.FdName.Value := 'r_eyebrow';
 HAnimSite1463 := THAnimSiteNode.Create;
 HAnimSite1463.X3DName := 'hanim_r_eyebrow_tip';
-HAnimSite1463.X3DName := 'r_eyebrow_tip';
+HAnimSite1463.FdName.Value := 'r_eyebrow_tip';
 HAnimSite1463.Translation := Vector3(0, 2.84, 0);
 TouchSensor1464 := TTouchSensorNode.Create;
 TouchSensor1464.Description := 'HAnimSite r_eyebrow_tip hanim_r_eyebrow_tip';
@@ -7485,6 +7712,10 @@ IndexedFaceSet1468.Solid := False;
 IndexedFaceSet1468.CreaseAngle := 0.5;
 IndexedFaceSet1468.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA1469 := TColorRGBANode.Create;
+end;
+
+procedure InitJin20fSegmentedPart118;
+begin
 ColorRGBA1469.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet1468.Color := ColorRGBA1469;
 Coordinate1470 := TCoordinateNode.Create;
@@ -7493,10 +7724,6 @@ IndexedFaceSet1468.Coord := Coordinate1470;
 Shape1465.Geometry := IndexedFaceSet1468;
 HAnimSite1463.FdChildren.Add(Shape1465);
 Billboard1471 := TBillboardNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart116;
-begin
 Billboard1471.AxisOfRotation := Vector3(0, 0, 0);
 Shape1472 := TShapeNode.Create;
 Text1473 := TTextNode.Create;
@@ -7517,30 +7744,31 @@ LineSet1476.Color := ColorRGBA1477;
 Coordinate1478 := TCoordinateNode.Create;
 Coordinate1478.SetPoint([Vector3(-0.02175, 1.4139, 0.10694), Vector3(0, 1.3126, -0.0154)]);
 LineSet1476.Coord := Coordinate1478;
+AddLinePickGeometry(HAnimSegment1462, LineSet1476);
 Shape1475.Geometry := LineSet1476;
 HAnimSegment1462.FdChildren.Add(Shape1475);
 HAnimJoint1461.FdChildren.Add(HAnimSegment1462);
 HAnimJoint1233.FdChildren.Add(HAnimJoint1461);
 HAnimJoint1479 := THAnimJointNode.Create;
 HAnimJoint1479.X3DName := 'hanim_temporomandibular';
-HAnimJoint1479.X3DName := 'temporomandibular';
+HAnimJoint1479.FdName.Value := 'temporomandibular';
 HAnimJoint1479.Center := Vector3(0, 1.3128, 0.01538);
 HAnimSegment1480 := THAnimSegmentNode.Create;
 HAnimSegment1480.X3DName := 'hanim_jaw';
-HAnimSegment1480.X3DName := 'jaw';
+HAnimSegment1480.FdName.Value := 'jaw';
+end;
+
+procedure InitJin20fSegmentedPart119;
+begin
 HAnimSite1481 := THAnimSiteNode.Create;
 HAnimSite1481.X3DName := 'hanim_l_gonion_pt';
-HAnimSite1481.X3DName := 'l_gonion';
+HAnimSite1481.FdName.Value := 'l_gonion';
 HAnimSite1481.Translation := Vector3(0.068, 1.346, 0.033);
 TouchSensor1482 := TTouchSensorNode.Create;
 TouchSensor1482.Description := 'HAnimSite 5 hanim_l_gonion_pt';
 HAnimSite1481.FdChildren.Add(TouchSensor1482);
 Shape1483 := TShapeNode.Create;
 Appearance1484 := TAppearanceNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart117;
-begin
 Material1485 := TMaterialNode.Create;
 Material1485.DiffuseColor := Vector3(1, 1, 1);
 Appearance1484.Material := Material1485;
@@ -7571,7 +7799,11 @@ HAnimSite1481.FdChildren.Add(Billboard1489);
 HAnimSegment1480.FdChildren.Add(HAnimSite1481);
 HAnimSite1493 := THAnimSiteNode.Create;
 HAnimSite1493.X3DName := 'hanim_r_gonion_pt';
-HAnimSite1493.X3DName := 'r_gonion';
+HAnimSite1493.FdName.Value := 'r_gonion';
+end;
+
+procedure InitJin20fSegmentedPart120;
+begin
 HAnimSite1493.Translation := Vector3(-0.068, 1.346, 0.033);
 TouchSensor1494 := TTouchSensorNode.Create;
 TouchSensor1494.Description := 'HAnimSite 8 hanim_r_gonion_pt';
@@ -7581,10 +7813,6 @@ Appearance1496 := TAppearanceNode.Create;
 Material1497 := TMaterialNode.Create;
 Material1497.DiffuseColor := Vector3(1, 1, 1);
 Appearance1496.Material := Material1497;
-end;
-
-procedure InitJin20fSegmentedPart118;
-begin
 Shape1495.Appearance := Appearance1496;
 IndexedFaceSet1498 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1498.Solid := False;
@@ -7612,10 +7840,14 @@ HAnimSite1493.FdChildren.Add(Billboard1501);
 HAnimSegment1480.FdChildren.Add(HAnimSite1493);
 HAnimSite1505 := THAnimSiteNode.Create;
 HAnimSite1505.X3DName := 'hanim_supramenton_pt';
-HAnimSite1505.X3DName := 'supramenton';
+HAnimSite1505.FdName.Value := 'supramenton';
 HAnimSite1505.Translation := Vector3(0, 1.32, 0.086);
 TouchSensor1506 := TTouchSensorNode.Create;
 TouchSensor1506.Description := 'HAnimSite 9 hanim_supramenton_pt';
+end;
+
+procedure InitJin20fSegmentedPart121;
+begin
 HAnimSite1505.FdChildren.Add(TouchSensor1506);
 Shape1507 := TShapeNode.Create;
 Appearance1508 := TAppearanceNode.Create;
@@ -7625,10 +7857,6 @@ Appearance1508.Material := Material1509;
 Shape1507.Appearance := Appearance1508;
 IndexedFaceSet1510 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1510.Solid := False;
-end;
-
-procedure InitJin20fSegmentedPart119;
-begin
 IndexedFaceSet1510.CreaseAngle := 0.5;
 IndexedFaceSet1510.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA1511 := TColorRGBANode.Create;
@@ -7653,13 +7881,17 @@ HAnimSite1505.FdChildren.Add(Billboard1513);
 HAnimSegment1480.FdChildren.Add(HAnimSite1505);
 HAnimSite1517 := THAnimSiteNode.Create;
 HAnimSite1517.X3DName := 'hanim_menton_pt';
-HAnimSite1517.X3DName := 'menton';
+HAnimSite1517.FdName.Value := 'menton';
 HAnimSite1517.Translation := Vector3(0, 1.3, 0.08);
 TouchSensor1518 := TTouchSensorNode.Create;
 TouchSensor1518.Description := 'HAnimSite 87 hanim_menton_pt';
 HAnimSite1517.FdChildren.Add(TouchSensor1518);
 Shape1519 := TShapeNode.Create;
 Appearance1520 := TAppearanceNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart122;
+begin
 Material1521 := TMaterialNode.Create;
 Material1521.DiffuseColor := Vector3(1, 1, 1);
 Appearance1520.Material := Material1521;
@@ -7669,10 +7901,6 @@ IndexedFaceSet1522.Solid := False;
 IndexedFaceSet1522.CreaseAngle := 0.5;
 IndexedFaceSet1522.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA1523 := TColorRGBANode.Create;
-end;
-
-procedure InitJin20fSegmentedPart120;
-begin
 ColorRGBA1523.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet1522.Color := ColorRGBA1523;
 Coordinate1524 := TCoordinateNode.Create;
@@ -7701,8 +7929,13 @@ LineSet1530.Color := ColorRGBA1531;
 Coordinate1532 := TCoordinateNode.Create;
 Coordinate1532.SetPoint([Vector3(0, 1.3128, 0.01538), Vector3(0, 1.3126, -0.0154)]);
 LineSet1530.Coord := Coordinate1532;
+AddLinePickGeometry(HAnimSegment1480, LineSet1530);
 Shape1529.Geometry := LineSet1530;
 HAnimSegment1480.FdChildren.Add(Shape1529);
+end;
+
+procedure InitJin20fSegmentedPart123;
+begin
 HAnimJoint1479.FdChildren.Add(HAnimSegment1480);
 HAnimJoint1233.FdChildren.Add(HAnimJoint1479);
 HAnimJoint1227.FdChildren.Add(HAnimJoint1233);
@@ -7713,20 +7946,16 @@ HAnimJoint1191.FdChildren.Add(HAnimJoint1197);
 HAnimJoint1185.FdChildren.Add(HAnimJoint1191);
 HAnimJoint1155.FdChildren.Add(HAnimJoint1185);
 HAnimJoint1125.FdChildren.Add(HAnimJoint1155);
-end;
-
-procedure InitJin20fSegmentedPart121;
-begin
 HAnimJoint1533 := THAnimJointNode.Create;
 HAnimJoint1533.X3DName := 'hanim_l_sternoclavicular';
-HAnimJoint1533.X3DName := 'l_sternoclavicular';
+HAnimJoint1533.FdName.Value := 'l_sternoclavicular';
 HAnimJoint1533.Center := Vector3(0.03847, 1.2087, -0.01378);
 HAnimSegment1534 := THAnimSegmentNode.Create;
 HAnimSegment1534.X3DName := 'hanim_l_clavicle';
-HAnimSegment1534.X3DName := 'l_clavicle';
+HAnimSegment1534.FdName.Value := 'l_clavicle';
 HAnimSite1535 := THAnimSiteNode.Create;
 HAnimSite1535.X3DName := 'hanim_l_clavicale_pt';
-HAnimSite1535.X3DName := 'l_clavicale';
+HAnimSite1535.FdName.Value := 'l_clavicale';
 HAnimSite1535.Translation := Vector3(0.03, 1.2, 0.04);
 TouchSensor1536 := TTouchSensorNode.Create;
 TouchSensor1536.Description := 'HAnimSite l_clavicale hanim_l_clavicale_pt';
@@ -7747,6 +7976,10 @@ IndexedFaceSet1540.Color := ColorRGBA1541;
 Coordinate1542 := TCoordinateNode.Create;
 Coordinate1542.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet1540.Coord := Coordinate1542;
+end;
+
+procedure InitJin20fSegmentedPart124;
+begin
 Shape1537.Geometry := IndexedFaceSet1540;
 HAnimSite1535.FdChildren.Add(Shape1537);
 Billboard1543 := TBillboardNode.Create;
@@ -7757,10 +7990,6 @@ Text1545.SetText(['l_clavicale']);
 FontStyle1546 := TFontStyleNode.Create;
 FontStyle1546.Size := 0.035;
 Text1545.FontStyle := FontStyle1546;
-end;
-
-procedure InitJin20fSegmentedPart122;
-begin
 Shape1544.Geometry := Text1545;
 Billboard1543.FdChildren.Add(Shape1544);
 HAnimSite1535.FdChildren.Add(Billboard1543);
@@ -7774,22 +8003,27 @@ LineSet1548.Color := ColorRGBA1549;
 Coordinate1550 := TCoordinateNode.Create;
 Coordinate1550.SetPoint([Vector3(0.03847, 1.2087, -0.01378), Vector3(0, 1.22, -0.0138)]);
 LineSet1548.Coord := Coordinate1550;
+AddLinePickGeometry(HAnimSegment1534, LineSet1548);
 Shape1547.Geometry := LineSet1548;
 HAnimSegment1534.FdChildren.Add(Shape1547);
 HAnimJoint1533.FdChildren.Add(HAnimSegment1534);
 HAnimJoint1551 := THAnimJointNode.Create;
 HAnimJoint1551.X3DName := 'hanim_l_acromioclavicular';
-HAnimJoint1551.X3DName := 'l_acromioclavicular';
+HAnimJoint1551.FdName.Value := 'l_acromioclavicular';
 HAnimJoint1551.Center := Vector3(0.12294, 1.191825, -0.0129);
 HAnimSegment1552 := THAnimSegmentNode.Create;
 HAnimSegment1552.X3DName := 'hanim_l_scapula';
-HAnimSegment1552.X3DName := 'l_scapula';
+HAnimSegment1552.FdName.Value := 'l_scapula';
 HAnimSite1553 := THAnimSiteNode.Create;
 HAnimSite1553.X3DName := 'hanim_l_acromion_pt';
-HAnimSite1553.X3DName := 'l_acromion';
+HAnimSite1553.FdName.Value := 'l_acromion';
 HAnimSite1553.Translation := Vector3(0.15, 1.222, -0.02);
 TouchSensor1554 := TTouchSensorNode.Create;
 TouchSensor1554.Description := 'HAnimSite 15 hanim_l_acromion_pt';
+end;
+
+procedure InitJin20fSegmentedPart125;
+begin
 HAnimSite1553.FdChildren.Add(TouchSensor1554);
 Shape1555 := TShapeNode.Create;
 Appearance1556 := TAppearanceNode.Create;
@@ -7801,10 +8035,6 @@ IndexedFaceSet1558 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1558.Solid := False;
 IndexedFaceSet1558.CreaseAngle := 0.5;
 IndexedFaceSet1558.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
-end;
-
-procedure InitJin20fSegmentedPart123;
-begin
 ColorRGBA1559 := TColorRGBANode.Create;
 ColorRGBA1559.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet1558.Color := ColorRGBA1559;
@@ -7827,13 +8057,17 @@ HAnimSite1553.FdChildren.Add(Billboard1561);
 HAnimSegment1552.FdChildren.Add(HAnimSite1553);
 HAnimSite1565 := THAnimSiteNode.Create;
 HAnimSite1565.X3DName := 'hanim_l_axilla_proximal_pt';
-HAnimSite1565.X3DName := 'l_axilla_proximal';
+HAnimSite1565.FdName.Value := 'l_axilla_proximal';
 HAnimSite1565.Translation := Vector3(0.15, 1.16, 0.04);
 TouchSensor1566 := TTouchSensorNode.Create;
 TouchSensor1566.Description := 'HAnimSite 16 hanim_l_axilla_proximal_pt';
 HAnimSite1565.FdChildren.Add(TouchSensor1566);
 Shape1567 := TShapeNode.Create;
 Appearance1568 := TAppearanceNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart126;
+begin
 Material1569 := TMaterialNode.Create;
 Material1569.DiffuseColor := Vector3(1, 1, 1);
 Appearance1568.Material := Material1569;
@@ -7845,10 +8079,6 @@ IndexedFaceSet1570.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1
 ColorRGBA1571 := TColorRGBANode.Create;
 ColorRGBA1571.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet1570.Color := ColorRGBA1571;
-end;
-
-procedure InitJin20fSegmentedPart124;
-begin
 Coordinate1572 := TCoordinateNode.Create;
 Coordinate1572.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet1570.Coord := Coordinate1572;
@@ -7868,7 +8098,7 @@ HAnimSite1565.FdChildren.Add(Billboard1573);
 HAnimSegment1552.FdChildren.Add(HAnimSite1565);
 HAnimSite1577 := THAnimSiteNode.Create;
 HAnimSite1577.X3DName := 'hanim_l_axilla_distal_pt';
-HAnimSite1577.X3DName := 'l_axilla_distal';
+HAnimSite1577.FdName.Value := 'l_axilla_distal';
 HAnimSite1577.Translation := Vector3(0.17, 1.14, 0);
 TouchSensor1578 := TTouchSensorNode.Create;
 TouchSensor1578.Description := 'HAnimSite 17 hanim_l_axilla_distal_pt';
@@ -7878,6 +8108,10 @@ Appearance1580 := TAppearanceNode.Create;
 Material1581 := TMaterialNode.Create;
 Material1581.DiffuseColor := Vector3(1, 1, 1);
 Appearance1580.Material := Material1581;
+end;
+
+procedure InitJin20fSegmentedPart127;
+begin
 Shape1579.Appearance := Appearance1580;
 IndexedFaceSet1582 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1582.Solid := False;
@@ -7889,10 +8123,6 @@ IndexedFaceSet1582.Color := ColorRGBA1583;
 Coordinate1584 := TCoordinateNode.Create;
 Coordinate1584.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet1582.Coord := Coordinate1584;
-end;
-
-procedure InitJin20fSegmentedPart125;
-begin
 Shape1579.Geometry := IndexedFaceSet1582;
 HAnimSite1577.FdChildren.Add(Shape1579);
 Billboard1585 := TBillboardNode.Create;
@@ -7909,7 +8139,7 @@ HAnimSite1577.FdChildren.Add(Billboard1585);
 HAnimSegment1552.FdChildren.Add(HAnimSite1577);
 HAnimSite1589 := THAnimSiteNode.Create;
 HAnimSite1589.X3DName := 'hanim_l_axilla_posterior_folds_pt';
-HAnimSite1589.X3DName := 'l_axilla_posterior_folds';
+HAnimSite1589.FdName.Value := 'l_axilla_posterior_folds';
 HAnimSite1589.Translation := Vector3(0.15, 1.145, -0.04);
 TouchSensor1590 := TTouchSensorNode.Create;
 TouchSensor1590.Description := 'HAnimSite 18 hanim_l_axilla_posterior_folds_pt';
@@ -7922,6 +8152,10 @@ Appearance1592.Material := Material1593;
 Shape1591.Appearance := Appearance1592;
 IndexedFaceSet1594 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1594.Solid := False;
+end;
+
+procedure InitJin20fSegmentedPart128;
+begin
 IndexedFaceSet1594.CreaseAngle := 0.5;
 IndexedFaceSet1594.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA1595 := TColorRGBANode.Create;
@@ -7933,10 +8167,6 @@ IndexedFaceSet1594.Coord := Coordinate1596;
 Shape1591.Geometry := IndexedFaceSet1594;
 HAnimSite1589.FdChildren.Add(Shape1591);
 Billboard1597 := TBillboardNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart126;
-begin
 Billboard1597.AxisOfRotation := Vector3(0, 0, 0);
 Shape1598 := TShapeNode.Create;
 Text1599 := TTextNode.Create;
@@ -7957,19 +8187,24 @@ LineSet1602.Color := ColorRGBA1603;
 Coordinate1604 := TCoordinateNode.Create;
 Coordinate1604.SetPoint([Vector3(0.12294, 1.191825, -0.0129), Vector3(0.03847, 1.2087, -0.01378)]);
 LineSet1602.Coord := Coordinate1604;
+AddLinePickGeometry(HAnimSegment1552, LineSet1602);
 Shape1601.Geometry := LineSet1602;
 HAnimSegment1552.FdChildren.Add(Shape1601);
 HAnimJoint1551.FdChildren.Add(HAnimSegment1552);
 HAnimJoint1605 := THAnimJointNode.Create;
 HAnimJoint1605.X3DName := 'hanim_l_shoulder';
-HAnimJoint1605.X3DName := 'l_shoulder';
+HAnimJoint1605.FdName.Value := 'l_shoulder';
 HAnimJoint1605.Center := Vector3(0.16506, 1.17855, -0.00327);
 HAnimSegment1606 := THAnimSegmentNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart129;
+begin
 HAnimSegment1606.X3DName := 'hanim_l_upperarm';
-HAnimSegment1606.X3DName := 'l_upperarm';
+HAnimSegment1606.FdName.Value := 'l_upperarm';
 HAnimSite1607 := THAnimSiteNode.Create;
 HAnimSite1607.X3DName := 'hanim_l_humeral_lateral_epicondyle_pt';
-HAnimSite1607.X3DName := 'l_humeral_lateral_epicondyle';
+HAnimSite1607.FdName.Value := 'l_humeral_lateral_epicondyle';
 HAnimSite1607.Translation := Vector3(0.2, 0.95, -0.03);
 TouchSensor1608 := TTouchSensorNode.Create;
 TouchSensor1608.Description := 'HAnimSite 63 hanim_l_humeral_lateral_epicondyle_pt';
@@ -7977,10 +8212,6 @@ HAnimSite1607.FdChildren.Add(TouchSensor1608);
 Shape1609 := TShapeNode.Create;
 Appearance1610 := TAppearanceNode.Create;
 Material1611 := TMaterialNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart127;
-begin
 Material1611.DiffuseColor := Vector3(1, 1, 1);
 Appearance1610.Material := Material1611;
 Shape1609.Appearance := Appearance1610;
@@ -8009,8 +8240,12 @@ Billboard1615.FdChildren.Add(Shape1616);
 HAnimSite1607.FdChildren.Add(Billboard1615);
 HAnimSegment1606.FdChildren.Add(HAnimSite1607);
 HAnimSite1619 := THAnimSiteNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart130;
+begin
 HAnimSite1619.X3DName := 'hanim_l_humeral_medial_epicondyle_pt';
-HAnimSite1619.X3DName := 'l_humeral_medial_epicondyle';
+HAnimSite1619.FdName.Value := 'l_humeral_medial_epicondyle';
 HAnimSite1619.Translation := Vector3(0.18, 0.93, -0.03);
 TouchSensor1620 := TTouchSensorNode.Create;
 TouchSensor1620.Description := 'HAnimSite 64 hanim_l_humeral_medial_epicondyle_pt';
@@ -8021,10 +8256,6 @@ Material1623 := TMaterialNode.Create;
 Material1623.DiffuseColor := Vector3(1, 1, 1);
 Appearance1622.Material := Material1623;
 Shape1621.Appearance := Appearance1622;
-end;
-
-procedure InitJin20fSegmentedPart128;
-begin
 IndexedFaceSet1624 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1624.Solid := False;
 IndexedFaceSet1624.CreaseAngle := 0.5;
@@ -8051,8 +8282,12 @@ HAnimSite1619.FdChildren.Add(Billboard1627);
 HAnimSegment1606.FdChildren.Add(HAnimSite1619);
 HAnimSite1631 := THAnimSiteNode.Create;
 HAnimSite1631.X3DName := 'hanim_l_radiale_pt';
-HAnimSite1631.X3DName := 'l_radiale';
+HAnimSite1631.FdName.Value := 'l_radiale';
 HAnimSite1631.Translation := Vector3(0.2, 0.91, -0.03);
+end;
+
+procedure InitJin20fSegmentedPart131;
+begin
 TouchSensor1632 := TTouchSensorNode.Create;
 TouchSensor1632.Description := 'HAnimSite 69 hanim_l_radiale_pt';
 HAnimSite1631.FdChildren.Add(TouchSensor1632);
@@ -8065,10 +8300,6 @@ Shape1633.Appearance := Appearance1634;
 IndexedFaceSet1636 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1636.Solid := False;
 IndexedFaceSet1636.CreaseAngle := 0.5;
-end;
-
-procedure InitJin20fSegmentedPart129;
-begin
 IndexedFaceSet1636.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA1637 := TColorRGBANode.Create;
 ColorRGBA1637.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
@@ -8092,11 +8323,15 @@ HAnimSite1631.FdChildren.Add(Billboard1639);
 HAnimSegment1606.FdChildren.Add(HAnimSite1631);
 HAnimSite1643 := THAnimSiteNode.Create;
 HAnimSite1643.X3DName := 'hanim_l_bideltoid_pt';
-HAnimSite1643.X3DName := 'l_bideltoid';
+HAnimSite1643.FdName.Value := 'l_bideltoid';
 HAnimSite1643.Translation := Vector3(0.225, 1.185, 0);
 TouchSensor1644 := TTouchSensorNode.Create;
 TouchSensor1644.Description := 'HAnimSite 96 hanim_l_bideltoid_pt';
 HAnimSite1643.FdChildren.Add(TouchSensor1644);
+end;
+
+procedure InitJin20fSegmentedPart132;
+begin
 Shape1645 := TShapeNode.Create;
 Appearance1646 := TAppearanceNode.Create;
 Material1647 := TMaterialNode.Create;
@@ -8109,10 +8344,6 @@ IndexedFaceSet1648.CreaseAngle := 0.5;
 IndexedFaceSet1648.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA1649 := TColorRGBANode.Create;
 ColorRGBA1649.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
-end;
-
-procedure InitJin20fSegmentedPart130;
-begin
 IndexedFaceSet1648.Color := ColorRGBA1649;
 Coordinate1650 := TCoordinateNode.Create;
 Coordinate1650.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
@@ -8140,23 +8371,24 @@ LineSet1656.Color := ColorRGBA1657;
 Coordinate1658 := TCoordinateNode.Create;
 Coordinate1658.SetPoint([Vector3(0.16506, 1.17855, -0.00327), Vector3(0.12294, 1.191825, -0.0129)]);
 LineSet1656.Coord := Coordinate1658;
+AddLinePickGeometry(HAnimSegment1606, LineSet1656);
+end;
+
+procedure InitJin20fSegmentedPart133;
+begin
 Shape1655.Geometry := LineSet1656;
 HAnimSegment1606.FdChildren.Add(Shape1655);
 HAnimJoint1605.FdChildren.Add(HAnimSegment1606);
 HAnimJoint1659 := THAnimJointNode.Create;
 HAnimJoint1659.X3DName := 'hanim_l_elbow';
-HAnimJoint1659.X3DName := 'l_elbow';
+HAnimJoint1659.FdName.Value := 'l_elbow';
 HAnimJoint1659.Center := Vector3(0.18209, 0.9288, -0.00563);
 HAnimSegment1660 := THAnimSegmentNode.Create;
 HAnimSegment1660.X3DName := 'hanim_l_forearm';
-HAnimSegment1660.X3DName := 'l_forearm';
+HAnimSegment1660.FdName.Value := 'l_forearm';
 HAnimSite1661 := THAnimSiteNode.Create;
 HAnimSite1661.X3DName := 'hanim_l_radial_styloid_pt';
-HAnimSite1661.X3DName := 'l_radial_styloid';
-end;
-
-procedure InitJin20fSegmentedPart131;
-begin
+HAnimSite1661.FdName.Value := 'l_radial_styloid';
 HAnimSite1661.Translation := Vector3(0.18, 0.725, 0.025);
 TouchSensor1662 := TTouchSensorNode.Create;
 TouchSensor1662.Description := 'HAnimSite 71 hanim_l_radial_styloid_pt';
@@ -8184,6 +8416,10 @@ Billboard1669.AxisOfRotation := Vector3(0, 0, 0);
 Shape1670 := TShapeNode.Create;
 Text1671 := TTextNode.Create;
 Text1671.SetText(['71']);
+end;
+
+procedure InitJin20fSegmentedPart134;
+begin
 FontStyle1672 := TFontStyleNode.Create;
 FontStyle1672.Size := 0.035;
 Text1671.FontStyle := FontStyle1672;
@@ -8193,14 +8429,10 @@ HAnimSite1661.FdChildren.Add(Billboard1669);
 HAnimSegment1660.FdChildren.Add(HAnimSite1661);
 HAnimSite1673 := THAnimSiteNode.Create;
 HAnimSite1673.X3DName := 'hanim_l_olecranon_pt';
-HAnimSite1673.X3DName := 'l_olecranon';
+HAnimSite1673.FdName.Value := 'l_olecranon';
 HAnimSite1673.Translation := Vector3(0.2, 0.92, -0.03);
 TouchSensor1674 := TTouchSensorNode.Create;
 TouchSensor1674.Description := 'HAnimSite 65 hanim_l_olecranon_pt';
-end;
-
-procedure InitJin20fSegmentedPart132;
-begin
 HAnimSite1673.FdChildren.Add(TouchSensor1674);
 Shape1675 := TShapeNode.Create;
 Appearance1676 := TAppearanceNode.Create;
@@ -8228,6 +8460,10 @@ Text1683.SetText(['65']);
 FontStyle1684 := TFontStyleNode.Create;
 FontStyle1684.Size := 0.035;
 Text1683.FontStyle := FontStyle1684;
+end;
+
+procedure InitJin20fSegmentedPart135;
+begin
 Shape1682.Geometry := Text1683;
 Billboard1681.FdChildren.Add(Shape1682);
 HAnimSite1673.FdChildren.Add(Billboard1681);
@@ -8241,23 +8477,20 @@ LineSet1686.Color := ColorRGBA1687;
 Coordinate1688 := TCoordinateNode.Create;
 Coordinate1688.SetPoint([Vector3(0.18209, 0.9288, -0.00563), Vector3(0.16506, 1.17855, -0.00327)]);
 LineSet1686.Coord := Coordinate1688;
-end;
-
-procedure InitJin20fSegmentedPart133;
-begin
+AddLinePickGeometry(HAnimSegment1660, LineSet1686);
 Shape1685.Geometry := LineSet1686;
 HAnimSegment1660.FdChildren.Add(Shape1685);
 HAnimJoint1659.FdChildren.Add(HAnimSegment1660);
 HAnimJoint1689 := THAnimJointNode.Create;
 HAnimJoint1689.X3DName := 'hanim_l_radiocarpal';
-HAnimJoint1689.X3DName := 'l_radiocarpal';
+HAnimJoint1689.FdName.Value := 'l_radiocarpal';
 HAnimJoint1689.Center := Vector3(0.1819, 0.72427, -0.005);
 HAnimSegment1690 := THAnimSegmentNode.Create;
 HAnimSegment1690.X3DName := 'hanim_l_carpal';
-HAnimSegment1690.X3DName := 'l_carpal';
+HAnimSegment1690.FdName.Value := 'l_carpal';
 HAnimSite1691 := THAnimSiteNode.Create;
 HAnimSite1691.X3DName := 'hanim_l_ulnar_styloid_pt';
-HAnimSite1691.X3DName := 'l_ulnar_styloid';
+HAnimSite1691.FdName.Value := 'l_ulnar_styloid';
 HAnimSite1691.Translation := Vector3(0.2, 0.725, 0);
 TouchSensor1692 := TTouchSensorNode.Create;
 TouchSensor1692.Description := 'HAnimSite 70 hanim_l_ulnar_styloid_pt';
@@ -8271,6 +8504,10 @@ Shape1693.Appearance := Appearance1694;
 IndexedFaceSet1696 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1696.Solid := False;
 IndexedFaceSet1696.CreaseAngle := 0.5;
+end;
+
+procedure InitJin20fSegmentedPart136;
+begin
 IndexedFaceSet1696.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA1697 := TColorRGBANode.Create;
 ColorRGBA1697.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
@@ -8285,10 +8522,6 @@ Billboard1699.AxisOfRotation := Vector3(0, 0, 0);
 Shape1700 := TShapeNode.Create;
 Text1701 := TTextNode.Create;
 Text1701.SetText(['70']);
-end;
-
-procedure InitJin20fSegmentedPart134;
-begin
 FontStyle1702 := TFontStyleNode.Create;
 FontStyle1702.Size := 0.035;
 Text1701.FontStyle := FontStyle1702;
@@ -8305,16 +8538,21 @@ LineSet1704.Color := ColorRGBA1705;
 Coordinate1706 := TCoordinateNode.Create;
 Coordinate1706.SetPoint([Vector3(0.1819, 0.72427, -0.005), Vector3(0.18209, 0.9288, -0.00563)]);
 LineSet1704.Coord := Coordinate1706;
+AddLinePickGeometry(HAnimSegment1690, LineSet1704);
 Shape1703.Geometry := LineSet1704;
 HAnimSegment1690.FdChildren.Add(Shape1703);
 HAnimJoint1689.FdChildren.Add(HAnimSegment1690);
 HAnimJoint1707 := THAnimJointNode.Create;
 HAnimJoint1707.X3DName := 'hanim_l_midcarpal_1';
-HAnimJoint1707.X3DName := 'l_midcarpal_1';
+HAnimJoint1707.FdName.Value := 'l_midcarpal_1';
 HAnimJoint1707.Center := Vector3(0.1813, 0.706, 0.0193);
 HAnimSegment1708 := THAnimSegmentNode.Create;
 HAnimSegment1708.X3DName := 'hanim_l_trapezium';
-HAnimSegment1708.X3DName := 'l_trapezium';
+end;
+
+procedure InitJin20fSegmentedPart137;
+begin
+HAnimSegment1708.FdName.Value := 'l_trapezium';
 Shape1709 := TShapeNode.Create;
 LineSet1710 := TLineSetNode.Create;
 LineSet1710.SetVertexCount([2]);
@@ -8324,23 +8562,20 @@ LineSet1710.Color := ColorRGBA1711;
 Coordinate1712 := TCoordinateNode.Create;
 Coordinate1712.SetPoint([Vector3(0.1813, 0.706, 0.0193), Vector3(0.1819, 0.72427, -0.005)]);
 LineSet1710.Coord := Coordinate1712;
+AddLinePickGeometry(HAnimSegment1708, LineSet1710);
 Shape1709.Geometry := LineSet1710;
 HAnimSegment1708.FdChildren.Add(Shape1709);
 HAnimJoint1707.FdChildren.Add(HAnimSegment1708);
 HAnimJoint1713 := THAnimJointNode.Create;
 HAnimJoint1713.X3DName := 'hanim_l_carpometacarpal_1';
-end;
-
-procedure InitJin20fSegmentedPart135;
-begin
-HAnimJoint1713.X3DName := 'l_carpometacarpal_1';
+HAnimJoint1713.FdName.Value := 'l_carpometacarpal_1';
 HAnimJoint1713.Center := Vector3(0.1805, 0.69255, 0.026);
 HAnimSegment1714 := THAnimSegmentNode.Create;
 HAnimSegment1714.X3DName := 'hanim_l_metacarpal_1';
-HAnimSegment1714.X3DName := 'l_metacarpal_1';
+HAnimSegment1714.FdName.Value := 'l_metacarpal_1';
 HAnimSite1715 := THAnimSiteNode.Create;
 HAnimSite1715.X3DName := 'hanim_l_metacarpal_phalanx_2_pt';
-HAnimSite1715.X3DName := 'l_metacarpal_phalanx_2';
+HAnimSite1715.FdName.Value := 'l_metacarpal_phalanx_2';
 HAnimSite1715.Translation := Vector3(0.2, 0.665, 0.012);
 TouchSensor1716 := TTouchSensorNode.Create;
 TouchSensor1716.Description := 'HAnimSite 75 hanim_l_metacarpal_phalanx_2_pt';
@@ -8357,6 +8592,10 @@ IndexedFaceSet1720.CreaseAngle := 0.5;
 IndexedFaceSet1720.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA1721 := TColorRGBANode.Create;
 ColorRGBA1721.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
+end;
+
+procedure InitJin20fSegmentedPart138;
+begin
 IndexedFaceSet1720.Color := ColorRGBA1721;
 Coordinate1722 := TCoordinateNode.Create;
 Coordinate1722.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
@@ -8373,10 +8612,6 @@ FontStyle1726.Size := 0.035;
 Text1725.FontStyle := FontStyle1726;
 Shape1724.Geometry := Text1725;
 Billboard1723.FdChildren.Add(Shape1724);
-end;
-
-procedure InitJin20fSegmentedPart136;
-begin
 HAnimSite1715.FdChildren.Add(Billboard1723);
 HAnimSegment1714.FdChildren.Add(HAnimSite1715);
 Shape1727 := TShapeNode.Create;
@@ -8388,18 +8623,23 @@ LineSet1728.Color := ColorRGBA1729;
 Coordinate1730 := TCoordinateNode.Create;
 Coordinate1730.SetPoint([Vector3(0.1805, 0.69255, 0.026), Vector3(0.1813, 0.706, 0.0193)]);
 LineSet1728.Coord := Coordinate1730;
+AddLinePickGeometry(HAnimSegment1714, LineSet1728);
 Shape1727.Geometry := LineSet1728;
 HAnimSegment1714.FdChildren.Add(Shape1727);
 HAnimJoint1713.FdChildren.Add(HAnimSegment1714);
 HAnimJoint1731 := THAnimJointNode.Create;
 HAnimJoint1731.X3DName := 'hanim_l_metacarpophalangeal_1';
-HAnimJoint1731.X3DName := 'l_metacarpophalangeal_1';
+HAnimJoint1731.FdName.Value := 'l_metacarpophalangeal_1';
 HAnimJoint1731.Center := Vector3(0.181, 0.6727, 0.03577);
 HAnimSegment1732 := THAnimSegmentNode.Create;
 HAnimSegment1732.X3DName := 'hanim_l_carpal_proximal_phalanx_1';
-HAnimSegment1732.X3DName := 'l_carpal_proximal_phalanx_1';
+HAnimSegment1732.FdName.Value := 'l_carpal_proximal_phalanx_1';
 Shape1733 := TShapeNode.Create;
 LineSet1734 := TLineSetNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart139;
+begin
 LineSet1734.SetVertexCount([2]);
 ColorRGBA1735 := TColorRGBANode.Create;
 ColorRGBA1735.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
@@ -8407,23 +8647,20 @@ LineSet1734.Color := ColorRGBA1735;
 Coordinate1736 := TCoordinateNode.Create;
 Coordinate1736.SetPoint([Vector3(0.181, 0.6727, 0.03577), Vector3(0.1805, 0.69255, 0.026)]);
 LineSet1734.Coord := Coordinate1736;
+AddLinePickGeometry(HAnimSegment1732, LineSet1734);
 Shape1733.Geometry := LineSet1734;
 HAnimSegment1732.FdChildren.Add(Shape1733);
 HAnimJoint1731.FdChildren.Add(HAnimSegment1732);
 HAnimJoint1737 := THAnimJointNode.Create;
 HAnimJoint1737.X3DName := 'hanim_l_carpal_interphalangeal_1';
-HAnimJoint1737.X3DName := 'l_carpal_interphalangeal_1';
+HAnimJoint1737.FdName.Value := 'l_carpal_interphalangeal_1';
 HAnimJoint1737.Center := Vector3(0.1826, 0.654, 0.04966);
 HAnimSegment1738 := THAnimSegmentNode.Create;
 HAnimSegment1738.X3DName := 'hanim_l_carpal_distal_phalanx_1';
-HAnimSegment1738.X3DName := 'l_carpal_distal_phalanx_1';
-end;
-
-procedure InitJin20fSegmentedPart137;
-begin
+HAnimSegment1738.FdName.Value := 'l_carpal_distal_phalanx_1';
 HAnimSite1739 := THAnimSiteNode.Create;
 HAnimSite1739.X3DName := 'hanim_l_carpal_distal_phalanx_1_tip';
-HAnimSite1739.X3DName := 'l_carpal_distal_phalanx_1';
+HAnimSite1739.FdName.Value := 'l_carpal_distal_phalanx_1';
 HAnimSite1739.Translation := Vector3(0.18, 0.64, 0.06);
 TouchSensor1740 := TTouchSensorNode.Create;
 TouchSensor1740.Description := 'HAnimSite 101 hanim_l_carpal_distal_phalanx_1_tip';
@@ -8443,6 +8680,10 @@ ColorRGBA1745.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1
 IndexedFaceSet1744.Color := ColorRGBA1745;
 Coordinate1746 := TCoordinateNode.Create;
 Coordinate1746.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
+end;
+
+procedure InitJin20fSegmentedPart140;
+begin
 IndexedFaceSet1744.Coord := Coordinate1746;
 Shape1741.Geometry := IndexedFaceSet1744;
 HAnimSite1739.FdChildren.Add(Shape1741);
@@ -8461,16 +8702,13 @@ HAnimSegment1738.FdChildren.Add(HAnimSite1739);
 Shape1751 := TShapeNode.Create;
 LineSet1752 := TLineSetNode.Create;
 LineSet1752.SetVertexCount([2]);
-end;
-
-procedure InitJin20fSegmentedPart138;
-begin
 ColorRGBA1753 := TColorRGBANode.Create;
 ColorRGBA1753.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet1752.Color := ColorRGBA1753;
 Coordinate1754 := TCoordinateNode.Create;
 Coordinate1754.SetPoint([Vector3(0.1826, 0.654, 0.04966), Vector3(0.181, 0.6727, 0.03577)]);
 LineSet1752.Coord := Coordinate1754;
+AddLinePickGeometry(HAnimSegment1738, LineSet1752);
 Shape1751.Geometry := LineSet1752;
 HAnimSegment1738.FdChildren.Add(Shape1751);
 HAnimJoint1737.FdChildren.Add(HAnimSegment1738);
@@ -8480,12 +8718,16 @@ HAnimJoint1707.FdChildren.Add(HAnimJoint1713);
 HAnimJoint1689.FdChildren.Add(HAnimJoint1707);
 HAnimJoint1755 := THAnimJointNode.Create;
 HAnimJoint1755.X3DName := 'hanim_l_midcarpal_2';
-HAnimJoint1755.X3DName := 'l_midcarpal_2';
+HAnimJoint1755.FdName.Value := 'l_midcarpal_2';
 HAnimJoint1755.Center := Vector3(0.18128, 0.70695, 0.00842);
 HAnimSegment1756 := THAnimSegmentNode.Create;
 HAnimSegment1756.X3DName := 'hanim_l_trapezoid';
-HAnimSegment1756.X3DName := 'l_trapezoid';
+HAnimSegment1756.FdName.Value := 'l_trapezoid';
 Shape1757 := TShapeNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart141;
+begin
 LineSet1758 := TLineSetNode.Create;
 LineSet1758.SetVertexCount([2]);
 ColorRGBA1759 := TColorRGBANode.Create;
@@ -8494,21 +8736,18 @@ LineSet1758.Color := ColorRGBA1759;
 Coordinate1760 := TCoordinateNode.Create;
 Coordinate1760.SetPoint([Vector3(0.18128, 0.70695, 0.00842), Vector3(0.1819, 0.72427, -0.005)]);
 LineSet1758.Coord := Coordinate1760;
+AddLinePickGeometry(HAnimSegment1756, LineSet1758);
 Shape1757.Geometry := LineSet1758;
 HAnimSegment1756.FdChildren.Add(Shape1757);
 HAnimJoint1755.FdChildren.Add(HAnimSegment1756);
 HAnimJoint1761 := THAnimJointNode.Create;
 HAnimJoint1761.X3DName := 'hanim_l_carpometacarpal_2';
-HAnimJoint1761.X3DName := 'l_carpometacarpal_2';
+HAnimJoint1761.FdName.Value := 'l_carpometacarpal_2';
 HAnimJoint1761.Center := Vector3(0.18128, 0.6876, 0.0098);
 HAnimSegment1762 := THAnimSegmentNode.Create;
 HAnimSegment1762.X3DName := 'hanim_l_metacarpal_2';
-HAnimSegment1762.X3DName := 'l_metacarpal_2';
+HAnimSegment1762.FdName.Value := 'l_metacarpal_2';
 Shape1763 := TShapeNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart139;
-begin
 LineSet1764 := TLineSetNode.Create;
 LineSet1764.SetVertexCount([2]);
 ColorRGBA1765 := TColorRGBANode.Create;
@@ -8517,17 +8756,22 @@ LineSet1764.Color := ColorRGBA1765;
 Coordinate1766 := TCoordinateNode.Create;
 Coordinate1766.SetPoint([Vector3(0.18128, 0.6876, 0.0098), Vector3(0.18128, 0.70695, 0.00842)]);
 LineSet1764.Coord := Coordinate1766;
+AddLinePickGeometry(HAnimSegment1762, LineSet1764);
 Shape1763.Geometry := LineSet1764;
 HAnimSegment1762.FdChildren.Add(Shape1763);
 HAnimJoint1761.FdChildren.Add(HAnimSegment1762);
 HAnimJoint1767 := THAnimJointNode.Create;
 HAnimJoint1767.X3DName := 'hanim_l_metacarpophalangeal_2';
-HAnimJoint1767.X3DName := 'l_metacarpophalangeal_2';
+HAnimJoint1767.FdName.Value := 'l_metacarpophalangeal_2';
 HAnimJoint1767.Center := Vector3(0.1837, 0.6372, 0.01507);
 HAnimSegment1768 := THAnimSegmentNode.Create;
 HAnimSegment1768.X3DName := 'hanim_l_carpal_proximal_phalanx_2';
-HAnimSegment1768.X3DName := 'l_carpal_proximal_phalanx_2';
+HAnimSegment1768.FdName.Value := 'l_carpal_proximal_phalanx_2';
 Shape1769 := TShapeNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart142;
+begin
 LineSet1770 := TLineSetNode.Create;
 LineSet1770.SetVertexCount([2]);
 ColorRGBA1771 := TColorRGBANode.Create;
@@ -8536,42 +8780,44 @@ LineSet1770.Color := ColorRGBA1771;
 Coordinate1772 := TCoordinateNode.Create;
 Coordinate1772.SetPoint([Vector3(0.1837, 0.6372, 0.01507), Vector3(0.18128, 0.6876, 0.0098)]);
 LineSet1770.Coord := Coordinate1772;
+AddLinePickGeometry(HAnimSegment1768, LineSet1770);
 Shape1769.Geometry := LineSet1770;
 HAnimSegment1768.FdChildren.Add(Shape1769);
 HAnimJoint1767.FdChildren.Add(HAnimSegment1768);
 HAnimJoint1773 := THAnimJointNode.Create;
 HAnimJoint1773.X3DName := 'hanim_l_carpal_proximal_interphalangeal_2';
-HAnimJoint1773.X3DName := 'l_carpal_proximal_interphalangeal_2';
+HAnimJoint1773.FdName.Value := 'l_carpal_proximal_interphalangeal_2';
 HAnimJoint1773.Center := Vector3(0.18171, 0.6068, 0.01418);
 HAnimSegment1774 := THAnimSegmentNode.Create;
 HAnimSegment1774.X3DName := 'hanim_l_carpal_middle_phalanx_2';
-HAnimSegment1774.X3DName := 'l_carpal_middle_phalanx_2';
+HAnimSegment1774.FdName.Value := 'l_carpal_middle_phalanx_2';
 Shape1775 := TShapeNode.Create;
 LineSet1776 := TLineSetNode.Create;
 LineSet1776.SetVertexCount([2]);
-end;
-
-procedure InitJin20fSegmentedPart140;
-begin
 ColorRGBA1777 := TColorRGBANode.Create;
 ColorRGBA1777.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet1776.Color := ColorRGBA1777;
 Coordinate1778 := TCoordinateNode.Create;
 Coordinate1778.SetPoint([Vector3(0.18171, 0.6068, 0.01418), Vector3(0.1837, 0.6372, 0.01507)]);
 LineSet1776.Coord := Coordinate1778;
+AddLinePickGeometry(HAnimSegment1774, LineSet1776);
 Shape1775.Geometry := LineSet1776;
 HAnimSegment1774.FdChildren.Add(Shape1775);
 HAnimJoint1773.FdChildren.Add(HAnimSegment1774);
 HAnimJoint1779 := THAnimJointNode.Create;
 HAnimJoint1779.X3DName := 'hanim_l_carpal_distal_interphalangeal_2';
-HAnimJoint1779.X3DName := 'l_carpal_distal_interphalangeal_2';
+HAnimJoint1779.FdName.Value := 'l_carpal_distal_interphalangeal_2';
 HAnimJoint1779.Center := Vector3(0.18067, 0.5816, 0.01338);
 HAnimSegment1780 := THAnimSegmentNode.Create;
 HAnimSegment1780.X3DName := 'hanim_l_carpal_distal_phalanx_2';
-HAnimSegment1780.X3DName := 'l_carpal_distal_phalanx_2';
+HAnimSegment1780.FdName.Value := 'l_carpal_distal_phalanx_2';
 HAnimSite1781 := THAnimSiteNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart143;
+begin
 HAnimSite1781.X3DName := 'hanim_l_dactylion_pt';
-HAnimSite1781.X3DName := 'l_dactylion';
+HAnimSite1781.FdName.Value := 'l_dactylion';
 HAnimSite1781.Translation := Vector3(0.17, 0.558, 0.017);
 TouchSensor1782 := TTouchSensorNode.Create;
 TouchSensor1782.Description := 'HAnimSite 57 hanim_l_dactylion_pt';
@@ -8593,10 +8839,6 @@ Coordinate1788 := TCoordinateNode.Create;
 Coordinate1788.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet1786.Coord := Coordinate1788;
 Shape1783.Geometry := IndexedFaceSet1786;
-end;
-
-procedure InitJin20fSegmentedPart141;
-begin
 HAnimSite1781.FdChildren.Add(Shape1783);
 Billboard1789 := TBillboardNode.Create;
 Billboard1789.AxisOfRotation := Vector3(0, 0, 0);
@@ -8612,8 +8854,12 @@ HAnimSite1781.FdChildren.Add(Billboard1789);
 HAnimSegment1780.FdChildren.Add(HAnimSite1781);
 HAnimSite1793 := THAnimSiteNode.Create;
 HAnimSite1793.X3DName := 'hanim_l_carpal_distal_phalanx_2_tip';
-HAnimSite1793.X3DName := 'l_carpal_distal_phalanx_2';
+HAnimSite1793.FdName.Value := 'l_carpal_distal_phalanx_2';
 HAnimSite1793.Translation := Vector3(0.172, 0.558, 0.017);
+end;
+
+procedure InitJin20fSegmentedPart144;
+begin
 TouchSensor1794 := TTouchSensorNode.Create;
 TouchSensor1794.Description := 'HAnimSite 102 hanim_l_carpal_distal_phalanx_2_tip';
 HAnimSite1793.FdChildren.Add(TouchSensor1794);
@@ -8637,10 +8883,6 @@ Shape1795.Geometry := IndexedFaceSet1798;
 HAnimSite1793.FdChildren.Add(Shape1795);
 Billboard1801 := TBillboardNode.Create;
 Billboard1801.AxisOfRotation := Vector3(0, 0, 0);
-end;
-
-procedure InitJin20fSegmentedPart142;
-begin
 Shape1802 := TShapeNode.Create;
 Text1803 := TTextNode.Create;
 Text1803.SetText(['102']);
@@ -8658,8 +8900,13 @@ ColorRGBA1807 := TColorRGBANode.Create;
 ColorRGBA1807.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet1806.Color := ColorRGBA1807;
 Coordinate1808 := TCoordinateNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart145;
+begin
 Coordinate1808.SetPoint([Vector3(0.18067, 0.5816, 0.01338), Vector3(0.18171, 0.6068, 0.01418)]);
 LineSet1806.Coord := Coordinate1808;
+AddLinePickGeometry(HAnimSegment1780, LineSet1806);
 Shape1805.Geometry := LineSet1806;
 HAnimSegment1780.FdChildren.Add(Shape1805);
 HAnimJoint1779.FdChildren.Add(HAnimSegment1780);
@@ -8670,37 +8917,38 @@ HAnimJoint1755.FdChildren.Add(HAnimJoint1761);
 HAnimJoint1689.FdChildren.Add(HAnimJoint1755);
 HAnimJoint1809 := THAnimJointNode.Create;
 HAnimJoint1809.X3DName := 'hanim_l_midcarpal_3';
-HAnimJoint1809.X3DName := 'l_midcarpal_3';
+HAnimJoint1809.FdName.Value := 'l_midcarpal_3';
 HAnimJoint1809.Center := Vector3(0.18108, 0.708525, -0.0048);
 HAnimSegment1810 := THAnimSegmentNode.Create;
 HAnimSegment1810.X3DName := 'hanim_l_capitate';
-HAnimSegment1810.X3DName := 'l_capitate';
+HAnimSegment1810.FdName.Value := 'l_capitate';
 Shape1811 := TShapeNode.Create;
 LineSet1812 := TLineSetNode.Create;
 LineSet1812.SetVertexCount([2]);
 ColorRGBA1813 := TColorRGBANode.Create;
 ColorRGBA1813.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet1812.Color := ColorRGBA1813;
-end;
-
-procedure InitJin20fSegmentedPart143;
-begin
 Coordinate1814 := TCoordinateNode.Create;
 Coordinate1814.SetPoint([Vector3(0.18108, 0.708525, -0.0048), Vector3(0.1819, 0.72427, -0.005)]);
 LineSet1812.Coord := Coordinate1814;
+AddLinePickGeometry(HAnimSegment1810, LineSet1812);
 Shape1811.Geometry := LineSet1812;
 HAnimSegment1810.FdChildren.Add(Shape1811);
 HAnimJoint1809.FdChildren.Add(HAnimSegment1810);
 HAnimJoint1815 := THAnimJointNode.Create;
 HAnimJoint1815.X3DName := 'hanim_l_carpometacarpal_3';
-HAnimJoint1815.X3DName := 'l_carpometacarpal_3';
+HAnimJoint1815.FdName.Value := 'l_carpometacarpal_3';
 HAnimJoint1815.Center := Vector3(0.18108, 0.6858, -0.00625);
 HAnimSegment1816 := THAnimSegmentNode.Create;
 HAnimSegment1816.X3DName := 'hanim_l_metacarpal_3';
-HAnimSegment1816.X3DName := 'l_metacarpal_3';
+HAnimSegment1816.FdName.Value := 'l_metacarpal_3';
 HAnimSite1817 := THAnimSiteNode.Create;
 HAnimSite1817.X3DName := 'hanim_l_metacarpal_phalanx_3_pt';
-HAnimSite1817.X3DName := 'l_metacarpal_phalanx_3';
+end;
+
+procedure InitJin20fSegmentedPart146;
+begin
+HAnimSite1817.FdName.Value := 'l_metacarpal_phalanx_3';
 HAnimSite1817.Translation := Vector3(0.2, 0.665, -0.039);
 TouchSensor1818 := TTouchSensorNode.Create;
 TouchSensor1818.Description := 'HAnimSite 76 hanim_l_metacarpal_phalanx_3_pt';
@@ -8725,10 +8973,6 @@ Shape1819.Geometry := IndexedFaceSet1822;
 HAnimSite1817.FdChildren.Add(Shape1819);
 Billboard1825 := TBillboardNode.Create;
 Billboard1825.AxisOfRotation := Vector3(0, 0, 0);
-end;
-
-procedure InitJin20fSegmentedPart144;
-begin
 Shape1826 := TShapeNode.Create;
 Text1827 := TTextNode.Create;
 Text1827.SetText(['76']);
@@ -8744,20 +8988,25 @@ LineSet1830 := TLineSetNode.Create;
 LineSet1830.SetVertexCount([2]);
 ColorRGBA1831 := TColorRGBANode.Create;
 ColorRGBA1831.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
+end;
+
+procedure InitJin20fSegmentedPart147;
+begin
 LineSet1830.Color := ColorRGBA1831;
 Coordinate1832 := TCoordinateNode.Create;
 Coordinate1832.SetPoint([Vector3(0.18108, 0.6858, -0.00625), Vector3(0.18108, 0.708525, -0.0048)]);
 LineSet1830.Coord := Coordinate1832;
+AddLinePickGeometry(HAnimSegment1816, LineSet1830);
 Shape1829.Geometry := LineSet1830;
 HAnimSegment1816.FdChildren.Add(Shape1829);
 HAnimJoint1815.FdChildren.Add(HAnimSegment1816);
 HAnimJoint1833 := THAnimJointNode.Create;
 HAnimJoint1833.X3DName := 'hanim_l_metacarpophalangeal_3';
-HAnimJoint1833.X3DName := 'l_metacarpophalangeal_3';
+HAnimJoint1833.FdName.Value := 'l_metacarpophalangeal_3';
 HAnimJoint1833.Center := Vector3(0.18369, 0.6349, -0.0039);
 HAnimSegment1834 := THAnimSegmentNode.Create;
 HAnimSegment1834.X3DName := 'hanim_l_carpal_proximal_phalanx_3';
-HAnimSegment1834.X3DName := 'l_carpal_proximal_phalanx_3';
+HAnimSegment1834.FdName.Value := 'l_carpal_proximal_phalanx_3';
 Shape1835 := TShapeNode.Create;
 LineSet1836 := TLineSetNode.Create;
 LineSet1836.SetVertexCount([2]);
@@ -8767,42 +9016,44 @@ LineSet1836.Color := ColorRGBA1837;
 Coordinate1838 := TCoordinateNode.Create;
 Coordinate1838.SetPoint([Vector3(0.18369, 0.6349, -0.0039), Vector3(0.18108, 0.6858, -0.00625)]);
 LineSet1836.Coord := Coordinate1838;
+AddLinePickGeometry(HAnimSegment1834, LineSet1836);
 Shape1835.Geometry := LineSet1836;
 HAnimSegment1834.FdChildren.Add(Shape1835);
-end;
-
-procedure InitJin20fSegmentedPart145;
-begin
 HAnimJoint1833.FdChildren.Add(HAnimSegment1834);
 HAnimJoint1839 := THAnimJointNode.Create;
 HAnimJoint1839.X3DName := 'hanim_l_carpal_proximal_interphalangeal_3';
-HAnimJoint1839.X3DName := 'l_carpal_proximal_interphalangeal_3';
+HAnimJoint1839.FdName.Value := 'l_carpal_proximal_interphalangeal_3';
 HAnimJoint1839.Center := Vector3(0.18171, 0.6032, -0.0035);
 HAnimSegment1840 := THAnimSegmentNode.Create;
 HAnimSegment1840.X3DName := 'hanim_l_carpal_middle_phalanx_3';
-HAnimSegment1840.X3DName := 'l_carpal_middle_phalanx_3';
+HAnimSegment1840.FdName.Value := 'l_carpal_middle_phalanx_3';
 Shape1841 := TShapeNode.Create;
 LineSet1842 := TLineSetNode.Create;
 LineSet1842.SetVertexCount([2]);
 ColorRGBA1843 := TColorRGBANode.Create;
 ColorRGBA1843.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
+end;
+
+procedure InitJin20fSegmentedPart148;
+begin
 LineSet1842.Color := ColorRGBA1843;
 Coordinate1844 := TCoordinateNode.Create;
 Coordinate1844.SetPoint([Vector3(0.18171, 0.6032, -0.0035), Vector3(0.18369, 0.6349, -0.0039)]);
 LineSet1842.Coord := Coordinate1844;
+AddLinePickGeometry(HAnimSegment1840, LineSet1842);
 Shape1841.Geometry := LineSet1842;
 HAnimSegment1840.FdChildren.Add(Shape1841);
 HAnimJoint1839.FdChildren.Add(HAnimSegment1840);
 HAnimJoint1845 := THAnimJointNode.Create;
 HAnimJoint1845.X3DName := 'hanim_l_carpal_distal_interphalangeal_3';
-HAnimJoint1845.X3DName := 'l_carpal_distal_interphalangeal_3';
+HAnimJoint1845.FdName.Value := 'l_carpal_distal_interphalangeal_3';
 HAnimJoint1845.Center := Vector3(0.1807, 0.5753, -0.0037);
 HAnimSegment1846 := THAnimSegmentNode.Create;
 HAnimSegment1846.X3DName := 'hanim_l_carpal_distal_phalanx_3';
-HAnimSegment1846.X3DName := 'l_carpal_distal_phalanx_3';
+HAnimSegment1846.FdName.Value := 'l_carpal_distal_phalanx_3';
 HAnimSite1847 := THAnimSiteNode.Create;
 HAnimSite1847.X3DName := 'hanim_l_carpal_distal_phalanx_3_tip';
-HAnimSite1847.X3DName := 'l_carpal_distal_phalanx_3';
+HAnimSite1847.FdName.Value := 'l_carpal_distal_phalanx_3';
 HAnimSite1847.Translation := Vector3(0.172, 0.555, -0.006);
 TouchSensor1848 := TTouchSensorNode.Create;
 TouchSensor1848.Description := 'HAnimSite 103 hanim_l_carpal_distal_phalanx_3_tip';
@@ -8813,10 +9064,6 @@ Material1851 := TMaterialNode.Create;
 Material1851.DiffuseColor := Vector3(1, 1, 1);
 Appearance1850.Material := Material1851;
 Shape1849.Appearance := Appearance1850;
-end;
-
-procedure InitJin20fSegmentedPart146;
-begin
 IndexedFaceSet1852 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1852.Solid := False;
 IndexedFaceSet1852.CreaseAngle := 0.5;
@@ -8829,6 +9076,10 @@ Coordinate1854.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0
 IndexedFaceSet1852.Coord := Coordinate1854;
 Shape1849.Geometry := IndexedFaceSet1852;
 HAnimSite1847.FdChildren.Add(Shape1849);
+end;
+
+procedure InitJin20fSegmentedPart149;
+begin
 Billboard1855 := TBillboardNode.Create;
 Billboard1855.AxisOfRotation := Vector3(0, 0, 0);
 Shape1856 := TShapeNode.Create;
@@ -8850,6 +9101,7 @@ LineSet1860.Color := ColorRGBA1861;
 Coordinate1862 := TCoordinateNode.Create;
 Coordinate1862.SetPoint([Vector3(0.1807, 0.5753, -0.0037), Vector3(0.18171, 0.6032, -0.0035)]);
 LineSet1860.Coord := Coordinate1862;
+AddLinePickGeometry(HAnimSegment1846, LineSet1860);
 Shape1859.Geometry := LineSet1860;
 HAnimSegment1846.FdChildren.Add(Shape1859);
 HAnimJoint1845.FdChildren.Add(HAnimSegment1846);
@@ -8857,37 +9109,38 @@ HAnimJoint1839.FdChildren.Add(HAnimJoint1845);
 HAnimJoint1833.FdChildren.Add(HAnimJoint1839);
 HAnimJoint1815.FdChildren.Add(HAnimJoint1833);
 HAnimJoint1809.FdChildren.Add(HAnimJoint1815);
-end;
-
-procedure InitJin20fSegmentedPart147;
-begin
 HAnimJoint1689.FdChildren.Add(HAnimJoint1809);
 HAnimJoint1863 := THAnimJointNode.Create;
 HAnimJoint1863.X3DName := 'hanim_l_midcarpal_4_5';
-HAnimJoint1863.X3DName := 'l_midcarpal_4_5';
+HAnimJoint1863.FdName.Value := 'l_midcarpal_4_5';
 HAnimJoint1863.Center := Vector3(0.18108, 0.70582, -0.02574);
 HAnimSegment1864 := THAnimSegmentNode.Create;
 HAnimSegment1864.X3DName := 'hanim_l_hamate';
-HAnimSegment1864.X3DName := 'l_hamate';
+HAnimSegment1864.FdName.Value := 'l_hamate';
 Shape1865 := TShapeNode.Create;
 LineSet1866 := TLineSetNode.Create;
 LineSet1866.SetVertexCount([2]);
+end;
+
+procedure InitJin20fSegmentedPart150;
+begin
 ColorRGBA1867 := TColorRGBANode.Create;
 ColorRGBA1867.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet1866.Color := ColorRGBA1867;
 Coordinate1868 := TCoordinateNode.Create;
 Coordinate1868.SetPoint([Vector3(0.18108, 0.70582, -0.02574), Vector3(0.1819, 0.72427, -0.005)]);
 LineSet1866.Coord := Coordinate1868;
+AddLinePickGeometry(HAnimSegment1864, LineSet1866);
 Shape1865.Geometry := LineSet1866;
 HAnimSegment1864.FdChildren.Add(Shape1865);
 HAnimJoint1863.FdChildren.Add(HAnimSegment1864);
 HAnimJoint1869 := THAnimJointNode.Create;
 HAnimJoint1869.X3DName := 'hanim_l_carpometacarpal_4';
-HAnimJoint1869.X3DName := 'l_carpometacarpal_4';
+HAnimJoint1869.FdName.Value := 'l_carpometacarpal_4';
 HAnimJoint1869.Center := Vector3(0.1811, 0.68625, -0.0199);
 HAnimSegment1870 := THAnimSegmentNode.Create;
 HAnimSegment1870.X3DName := 'hanim_l_metacarpal_4';
-HAnimSegment1870.X3DName := 'l_metacarpal_4';
+HAnimSegment1870.FdName.Value := 'l_metacarpal_4';
 Shape1871 := TShapeNode.Create;
 LineSet1872 := TLineSetNode.Create;
 LineSet1872.SetVertexCount([2]);
@@ -8897,39 +9150,41 @@ LineSet1872.Color := ColorRGBA1873;
 Coordinate1874 := TCoordinateNode.Create;
 Coordinate1874.SetPoint([Vector3(0.1811, 0.68625, -0.0199), Vector3(0.18108, 0.70582, -0.02574)]);
 LineSet1872.Coord := Coordinate1874;
+AddLinePickGeometry(HAnimSegment1870, LineSet1872);
 Shape1871.Geometry := LineSet1872;
 HAnimSegment1870.FdChildren.Add(Shape1871);
 HAnimJoint1869.FdChildren.Add(HAnimSegment1870);
 HAnimJoint1875 := THAnimJointNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart148;
-begin
 HAnimJoint1875.X3DName := 'hanim_l_metacarpophalangeal_4';
-HAnimJoint1875.X3DName := 'l_metacarpophalangeal_4';
+HAnimJoint1875.FdName.Value := 'l_metacarpophalangeal_4';
 HAnimJoint1875.Center := Vector3(0.18369, 0.63405, -0.02144);
 HAnimSegment1876 := THAnimSegmentNode.Create;
 HAnimSegment1876.X3DName := 'hanim_l_carpal_proximal_phalanx_4';
-HAnimSegment1876.X3DName := 'l_carpal_proximal_phalanx_4';
+HAnimSegment1876.FdName.Value := 'l_carpal_proximal_phalanx_4';
 Shape1877 := TShapeNode.Create;
 LineSet1878 := TLineSetNode.Create;
 LineSet1878.SetVertexCount([2]);
+end;
+
+procedure InitJin20fSegmentedPart151;
+begin
 ColorRGBA1879 := TColorRGBANode.Create;
 ColorRGBA1879.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet1878.Color := ColorRGBA1879;
 Coordinate1880 := TCoordinateNode.Create;
 Coordinate1880.SetPoint([Vector3(0.18369, 0.63405, -0.02144), Vector3(0.1811, 0.68625, -0.0199)]);
 LineSet1878.Coord := Coordinate1880;
+AddLinePickGeometry(HAnimSegment1876, LineSet1878);
 Shape1877.Geometry := LineSet1878;
 HAnimSegment1876.FdChildren.Add(Shape1877);
 HAnimJoint1875.FdChildren.Add(HAnimSegment1876);
 HAnimJoint1881 := THAnimJointNode.Create;
 HAnimJoint1881.X3DName := 'hanim_l_carpal_proximal_interphalangeal_4';
-HAnimJoint1881.X3DName := 'l_carpal_proximal_interphalangeal_4';
+HAnimJoint1881.FdName.Value := 'l_carpal_proximal_interphalangeal_4';
 HAnimJoint1881.Center := Vector3(0.1817, 0.6066, -0.02064);
 HAnimSegment1882 := THAnimSegmentNode.Create;
 HAnimSegment1882.X3DName := 'hanim_l_carpal_middle_phalanx_4';
-HAnimSegment1882.X3DName := 'l_carpal_middle_phalanx_4';
+HAnimSegment1882.FdName.Value := 'l_carpal_middle_phalanx_4';
 Shape1883 := TShapeNode.Create;
 LineSet1884 := TLineSetNode.Create;
 LineSet1884.SetVertexCount([2]);
@@ -8939,23 +9194,24 @@ LineSet1884.Color := ColorRGBA1885;
 Coordinate1886 := TCoordinateNode.Create;
 Coordinate1886.SetPoint([Vector3(0.1817, 0.6066, -0.02064), Vector3(0.18369, 0.63405, -0.02144)]);
 LineSet1884.Coord := Coordinate1886;
+AddLinePickGeometry(HAnimSegment1882, LineSet1884);
 Shape1883.Geometry := LineSet1884;
 HAnimSegment1882.FdChildren.Add(Shape1883);
 HAnimJoint1881.FdChildren.Add(HAnimSegment1882);
 HAnimJoint1887 := THAnimJointNode.Create;
 HAnimJoint1887.X3DName := 'hanim_l_carpal_distal_interphalangeal_4';
-HAnimJoint1887.X3DName := 'l_carpal_distal_interphalangeal_4';
-end;
-
-procedure InitJin20fSegmentedPart149;
-begin
+HAnimJoint1887.FdName.Value := 'l_carpal_distal_interphalangeal_4';
 HAnimJoint1887.Center := Vector3(0.18067, 0.580725, -0.01977);
 HAnimSegment1888 := THAnimSegmentNode.Create;
 HAnimSegment1888.X3DName := 'hanim_l_carpal_distal_phalanx_4';
-HAnimSegment1888.X3DName := 'l_carpal_distal_phalanx_4';
+HAnimSegment1888.FdName.Value := 'l_carpal_distal_phalanx_4';
 HAnimSite1889 := THAnimSiteNode.Create;
 HAnimSite1889.X3DName := 'hanim_l_carpal_distal_phalanx_4_tip';
-HAnimSite1889.X3DName := 'l_carpal_distal_phalanx_4';
+HAnimSite1889.FdName.Value := 'l_carpal_distal_phalanx_4';
+end;
+
+procedure InitJin20fSegmentedPart152;
+begin
 HAnimSite1889.Translation := Vector3(0.172, 0.559, -0.024);
 TouchSensor1890 := TTouchSensorNode.Create;
 TouchSensor1890.Description := 'HAnimSite 104 hanim_l_carpal_distal_phalanx_4_tip';
@@ -8989,10 +9245,6 @@ Text1899.FontStyle := FontStyle1900;
 Shape1898.Geometry := Text1899;
 Billboard1897.FdChildren.Add(Shape1898);
 HAnimSite1889.FdChildren.Add(Billboard1897);
-end;
-
-procedure InitJin20fSegmentedPart150;
-begin
 HAnimSegment1888.FdChildren.Add(HAnimSite1889);
 Shape1901 := TShapeNode.Create;
 LineSet1902 := TLineSetNode.Create;
@@ -9000,9 +9252,14 @@ LineSet1902.SetVertexCount([2]);
 ColorRGBA1903 := TColorRGBANode.Create;
 ColorRGBA1903.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet1902.Color := ColorRGBA1903;
+end;
+
+procedure InitJin20fSegmentedPart153;
+begin
 Coordinate1904 := TCoordinateNode.Create;
 Coordinate1904.SetPoint([Vector3(0.18067, 0.580725, -0.01977), Vector3(0.1817, 0.6066, -0.02064)]);
 LineSet1902.Coord := Coordinate1904;
+AddLinePickGeometry(HAnimSegment1888, LineSet1902);
 Shape1901.Geometry := LineSet1902;
 HAnimSegment1888.FdChildren.Add(Shape1901);
 HAnimJoint1887.FdChildren.Add(HAnimSegment1888);
@@ -9013,14 +9270,14 @@ HAnimJoint1863.FdChildren.Add(HAnimJoint1869);
 HAnimJoint1689.FdChildren.Add(HAnimJoint1863);
 HAnimJoint1905 := THAnimJointNode.Create;
 HAnimJoint1905.X3DName := 'hanim_l_carpometacarpal_5';
-HAnimJoint1905.X3DName := 'l_carpometacarpal_5';
+HAnimJoint1905.FdName.Value := 'l_carpometacarpal_5';
 HAnimJoint1905.Center := Vector3(0.18164, 0.68827, -0.03278);
 HAnimSegment1906 := THAnimSegmentNode.Create;
 HAnimSegment1906.X3DName := 'hanim_l_metacarpal_5';
-HAnimSegment1906.X3DName := 'l_metacarpal_5';
+HAnimSegment1906.FdName.Value := 'l_metacarpal_5';
 HAnimSite1907 := THAnimSiteNode.Create;
 HAnimSite1907.X3DName := 'hanim_l_metacarpal_phalanx_5_pt';
-HAnimSite1907.X3DName := 'l_metacarpal_phalanx_5';
+HAnimSite1907.FdName.Value := 'l_metacarpal_phalanx_5';
 HAnimSite1907.Translation := Vector3(0.2, 0.665, -0.036);
 TouchSensor1908 := TTouchSensorNode.Create;
 TouchSensor1908.Description := 'HAnimSite 77 hanim_l_metacarpal_phalanx_5_pt';
@@ -9033,16 +9290,16 @@ Appearance1910.Material := Material1911;
 Shape1909.Appearance := Appearance1910;
 IndexedFaceSet1912 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1912.Solid := False;
-end;
-
-procedure InitJin20fSegmentedPart151;
-begin
 IndexedFaceSet1912.CreaseAngle := 0.5;
 IndexedFaceSet1912.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA1913 := TColorRGBANode.Create;
 ColorRGBA1913.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet1912.Color := ColorRGBA1913;
 Coordinate1914 := TCoordinateNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart154;
+begin
 Coordinate1914.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet1912.Coord := Coordinate1914;
 Shape1909.Geometry := IndexedFaceSet1912;
@@ -9068,39 +9325,41 @@ LineSet1920.Color := ColorRGBA1921;
 Coordinate1922 := TCoordinateNode.Create;
 Coordinate1922.SetPoint([Vector3(0.18164, 0.68827, -0.03278), Vector3(0.1819, 0.72427, -0.005)]);
 LineSet1920.Coord := Coordinate1922;
+AddLinePickGeometry(HAnimSegment1906, LineSet1920);
 Shape1919.Geometry := LineSet1920;
 HAnimSegment1906.FdChildren.Add(Shape1919);
 HAnimJoint1905.FdChildren.Add(HAnimSegment1906);
 HAnimJoint1923 := THAnimJointNode.Create;
 HAnimJoint1923.X3DName := 'hanim_l_metacarpophalangeal_5';
-HAnimJoint1923.X3DName := 'l_metacarpophalangeal_5';
+HAnimJoint1923.FdName.Value := 'l_metacarpophalangeal_5';
 HAnimJoint1923.Center := Vector3(0.1833, 0.6381, -0.037);
 HAnimSegment1924 := THAnimSegmentNode.Create;
 HAnimSegment1924.X3DName := 'hanim_l_carpal_proximal_phalanx_5';
-end;
-
-procedure InitJin20fSegmentedPart152;
-begin
-HAnimSegment1924.X3DName := 'l_carpal_proximal_phalanx_5';
+HAnimSegment1924.FdName.Value := 'l_carpal_proximal_phalanx_5';
 Shape1925 := TShapeNode.Create;
 LineSet1926 := TLineSetNode.Create;
 LineSet1926.SetVertexCount([2]);
 ColorRGBA1927 := TColorRGBANode.Create;
+end;
+
+procedure InitJin20fSegmentedPart155;
+begin
 ColorRGBA1927.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet1926.Color := ColorRGBA1927;
 Coordinate1928 := TCoordinateNode.Create;
 Coordinate1928.SetPoint([Vector3(0.1833, 0.6381, -0.037), Vector3(0.18164, 0.68827, -0.03278)]);
 LineSet1926.Coord := Coordinate1928;
+AddLinePickGeometry(HAnimSegment1924, LineSet1926);
 Shape1925.Geometry := LineSet1926;
 HAnimSegment1924.FdChildren.Add(Shape1925);
 HAnimJoint1923.FdChildren.Add(HAnimSegment1924);
 HAnimJoint1929 := THAnimJointNode.Create;
 HAnimJoint1929.X3DName := 'hanim_l_carpal_proximal_interphalangeal_5';
-HAnimJoint1929.X3DName := 'l_carpal_proximal_interphalangeal_5';
+HAnimJoint1929.FdName.Value := 'l_carpal_proximal_interphalangeal_5';
 HAnimJoint1929.Center := Vector3(0.18166, 0.621, -0.03715);
 HAnimSegment1930 := THAnimSegmentNode.Create;
 HAnimSegment1930.X3DName := 'hanim_l_carpal_middle_phalanx_5';
-HAnimSegment1930.X3DName := 'l_carpal_middle_phalanx_5';
+HAnimSegment1930.FdName.Value := 'l_carpal_middle_phalanx_5';
 Shape1931 := TShapeNode.Create;
 LineSet1932 := TLineSetNode.Create;
 LineSet1932.SetVertexCount([2]);
@@ -9110,24 +9369,25 @@ LineSet1932.Color := ColorRGBA1933;
 Coordinate1934 := TCoordinateNode.Create;
 Coordinate1934.SetPoint([Vector3(0.18166, 0.621, -0.03715), Vector3(0.1833, 0.6381, -0.037)]);
 LineSet1932.Coord := Coordinate1934;
+AddLinePickGeometry(HAnimSegment1930, LineSet1932);
 Shape1931.Geometry := LineSet1932;
 HAnimSegment1930.FdChildren.Add(Shape1931);
 HAnimJoint1929.FdChildren.Add(HAnimSegment1930);
 HAnimJoint1935 := THAnimJointNode.Create;
 HAnimJoint1935.X3DName := 'hanim_l_carpal_distal_interphalangeal_5';
-HAnimJoint1935.X3DName := 'l_carpal_distal_interphalangeal_5';
+HAnimJoint1935.FdName.Value := 'l_carpal_distal_interphalangeal_5';
 HAnimJoint1935.Center := Vector3(0.1808, 0.6023, -0.0369);
 HAnimSegment1936 := THAnimSegmentNode.Create;
 HAnimSegment1936.X3DName := 'hanim_l_carpal_distal_phalanx_5';
-HAnimSegment1936.X3DName := 'l_carpal_distal_phalanx_5';
+HAnimSegment1936.FdName.Value := 'l_carpal_distal_phalanx_5';
 HAnimSite1937 := THAnimSiteNode.Create;
+HAnimSite1937.X3DName := 'hanim_l_carpal_distal_phalanx_5_tip';
+HAnimSite1937.FdName.Value := 'l_carpal_distal_phalanx_5';
+HAnimSite1937.Translation := Vector3(0.172, 0.58, -0.039);
 end;
 
-procedure InitJin20fSegmentedPart153;
+procedure InitJin20fSegmentedPart156;
 begin
-HAnimSite1937.X3DName := 'hanim_l_carpal_distal_phalanx_5_tip';
-HAnimSite1937.X3DName := 'l_carpal_distal_phalanx_5';
-HAnimSite1937.Translation := Vector3(0.172, 0.58, -0.039);
 TouchSensor1938 := TTouchSensorNode.Create;
 TouchSensor1938.Description := 'HAnimSite 105 hanim_l_carpal_distal_phalanx_5_tip';
 HAnimSite1937.FdChildren.Add(TouchSensor1938);
@@ -9165,15 +9425,16 @@ Shape1949 := TShapeNode.Create;
 LineSet1950 := TLineSetNode.Create;
 LineSet1950.SetVertexCount([2]);
 ColorRGBA1951 := TColorRGBANode.Create;
-end;
-
-procedure InitJin20fSegmentedPart154;
-begin
 ColorRGBA1951.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet1950.Color := ColorRGBA1951;
 Coordinate1952 := TCoordinateNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart157;
+begin
 Coordinate1952.SetPoint([Vector3(0.1808, 0.6023, -0.0369), Vector3(0.18166, 0.621, -0.03715)]);
 LineSet1950.Coord := Coordinate1952;
+AddLinePickGeometry(HAnimSegment1936, LineSet1950);
 Shape1949.Geometry := LineSet1950;
 HAnimSegment1936.FdChildren.Add(Shape1949);
 HAnimJoint1935.FdChildren.Add(HAnimSegment1936);
@@ -9188,14 +9449,14 @@ HAnimJoint1533.FdChildren.Add(HAnimJoint1551);
 HAnimJoint1125.FdChildren.Add(HAnimJoint1533);
 HAnimJoint1953 := THAnimJointNode.Create;
 HAnimJoint1953.X3DName := 'hanim_r_sternoclavicular';
-HAnimJoint1953.X3DName := 'r_sternoclavicular';
+HAnimJoint1953.FdName.Value := 'r_sternoclavicular';
 HAnimJoint1953.Center := Vector3(-0.03847, 1.2087, -0.0138);
 HAnimSegment1954 := THAnimSegmentNode.Create;
 HAnimSegment1954.X3DName := 'hanim_r_clavicle';
-HAnimSegment1954.X3DName := 'r_clavicle';
+HAnimSegment1954.FdName.Value := 'r_clavicle';
 HAnimSite1955 := THAnimSiteNode.Create;
 HAnimSite1955.X3DName := 'hanim_r_clavicale_pt';
-HAnimSite1955.X3DName := 'r_clavicale';
+HAnimSite1955.FdName.Value := 'r_clavicale';
 HAnimSite1955.Translation := Vector3(-0.03, 1.2, 0.04);
 TouchSensor1956 := TTouchSensorNode.Create;
 TouchSensor1956.Description := 'HAnimSite r_clavicale hanim_r_clavicale_pt';
@@ -9209,12 +9470,12 @@ Shape1957.Appearance := Appearance1958;
 IndexedFaceSet1960 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1960.Solid := False;
 IndexedFaceSet1960.CreaseAngle := 0.5;
-end;
-
-procedure InitJin20fSegmentedPart155;
-begin
 IndexedFaceSet1960.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA1961 := TColorRGBANode.Create;
+end;
+
+procedure InitJin20fSegmentedPart158;
+begin
 ColorRGBA1961.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet1960.Color := ColorRGBA1961;
 Coordinate1962 := TCoordinateNode.Create;
@@ -9243,23 +9504,24 @@ LineSet1968.Color := ColorRGBA1969;
 Coordinate1970 := TCoordinateNode.Create;
 Coordinate1970.SetPoint([Vector3(-0.03847, 1.2087, -0.0138), Vector3(0, 1.22, -0.0138)]);
 LineSet1968.Coord := Coordinate1970;
+AddLinePickGeometry(HAnimSegment1954, LineSet1968);
 Shape1967.Geometry := LineSet1968;
 HAnimSegment1954.FdChildren.Add(Shape1967);
 HAnimJoint1953.FdChildren.Add(HAnimSegment1954);
 HAnimJoint1971 := THAnimJointNode.Create;
 HAnimJoint1971.X3DName := 'hanim_r_acromioclavicular';
-HAnimJoint1971.X3DName := 'r_acromioclavicular';
+HAnimJoint1971.FdName.Value := 'r_acromioclavicular';
 HAnimJoint1971.Center := Vector3(-0.1229, 1.19182, -0.0129);
 HAnimSegment1972 := THAnimSegmentNode.Create;
 HAnimSegment1972.X3DName := 'hanim_r_scapula';
-HAnimSegment1972.X3DName := 'r_scapula';
+HAnimSegment1972.FdName.Value := 'r_scapula';
+HAnimSite1973 := THAnimSiteNode.Create;
 end;
 
-procedure InitJin20fSegmentedPart156;
+procedure InitJin20fSegmentedPart159;
 begin
-HAnimSite1973 := THAnimSiteNode.Create;
 HAnimSite1973.X3DName := 'hanim_r_acromion_pt';
-HAnimSite1973.X3DName := 'r_acromion';
+HAnimSite1973.FdName.Value := 'r_acromion';
 HAnimSite1973.Translation := Vector3(-0.15, 1.222, -0.02);
 TouchSensor1974 := TTouchSensorNode.Create;
 TouchSensor1974.Description := 'HAnimSite 20 hanim_r_acromion_pt';
@@ -9296,12 +9558,12 @@ HAnimSite1973.FdChildren.Add(Billboard1981);
 HAnimSegment1972.FdChildren.Add(HAnimSite1973);
 HAnimSite1985 := THAnimSiteNode.Create;
 HAnimSite1985.X3DName := 'hanim_r_axilla_proximal_pt';
-HAnimSite1985.X3DName := 'r_axilla_proximal';
+HAnimSite1985.FdName.Value := 'r_axilla_proximal';
+HAnimSite1985.Translation := Vector3(-0.15, 1.16, 0.04);
 end;
 
-procedure InitJin20fSegmentedPart157;
+procedure InitJin20fSegmentedPart160;
 begin
-HAnimSite1985.Translation := Vector3(-0.15, 1.16, 0.04);
 TouchSensor1986 := TTouchSensorNode.Create;
 TouchSensor1986.Description := 'HAnimSite 21 hanim_r_axilla_proximal_pt';
 HAnimSite1985.FdChildren.Add(TouchSensor1986);
@@ -9337,15 +9599,15 @@ HAnimSite1985.FdChildren.Add(Billboard1993);
 HAnimSegment1972.FdChildren.Add(HAnimSite1985);
 HAnimSite1997 := THAnimSiteNode.Create;
 HAnimSite1997.X3DName := 'hanim_r_axilla_distal_pt';
-HAnimSite1997.X3DName := 'r_axilla_distal';
+HAnimSite1997.FdName.Value := 'r_axilla_distal';
 HAnimSite1997.Translation := Vector3(-0.17, 1.14, 0);
 TouchSensor1998 := TTouchSensorNode.Create;
 TouchSensor1998.Description := 'HAnimSite 22 hanim_r_axilla_distal_pt';
+HAnimSite1997.FdChildren.Add(TouchSensor1998);
 end;
 
-procedure InitJin20fSegmentedPart158;
+procedure InitJin20fSegmentedPart161;
 begin
-HAnimSite1997.FdChildren.Add(TouchSensor1998);
 Shape1999 := TShapeNode.Create;
 Appearance2000 := TAppearanceNode.Create;
 Material2001 := TMaterialNode.Create;
@@ -9378,18 +9640,18 @@ HAnimSite1997.FdChildren.Add(Billboard2005);
 HAnimSegment1972.FdChildren.Add(HAnimSite1997);
 HAnimSite2009 := THAnimSiteNode.Create;
 HAnimSite2009.X3DName := 'hanim_r_axilla_posterior_folds_pt';
-HAnimSite2009.X3DName := 'r_axilla_posterior_folds';
+HAnimSite2009.FdName.Value := 'r_axilla_posterior_folds';
 HAnimSite2009.Translation := Vector3(-0.15, 1.145, -0.04);
 TouchSensor2010 := TTouchSensorNode.Create;
 TouchSensor2010.Description := 'HAnimSite 23 hanim_r_axilla_posterior_folds_pt';
 HAnimSite2009.FdChildren.Add(TouchSensor2010);
 Shape2011 := TShapeNode.Create;
 Appearance2012 := TAppearanceNode.Create;
+Material2013 := TMaterialNode.Create;
 end;
 
-procedure InitJin20fSegmentedPart159;
+procedure InitJin20fSegmentedPart162;
 begin
-Material2013 := TMaterialNode.Create;
 Material2013.DiffuseColor := Vector3(1, 1, 1);
 Appearance2012.Material := Material2013;
 Shape2011.Appearance := Appearance2012;
@@ -9426,23 +9688,24 @@ LineSet2022.Color := ColorRGBA2023;
 Coordinate2024 := TCoordinateNode.Create;
 Coordinate2024.SetPoint([Vector3(-0.1229, 1.19182, -0.0129), Vector3(-0.03847, 1.2087, -0.0138)]);
 LineSet2022.Coord := Coordinate2024;
+AddLinePickGeometry(HAnimSegment1972, LineSet2022);
 Shape2021.Geometry := LineSet2022;
 HAnimSegment1972.FdChildren.Add(Shape2021);
 HAnimJoint1971.FdChildren.Add(HAnimSegment1972);
 end;
 
-procedure InitJin20fSegmentedPart160;
+procedure InitJin20fSegmentedPart163;
 begin
 HAnimJoint2025 := THAnimJointNode.Create;
 HAnimJoint2025.X3DName := 'hanim_r_shoulder';
-HAnimJoint2025.X3DName := 'r_shoulder';
+HAnimJoint2025.FdName.Value := 'r_shoulder';
 HAnimJoint2025.Center := Vector3(-0.1647, 1.17855, -0.00327);
 HAnimSegment2026 := THAnimSegmentNode.Create;
 HAnimSegment2026.X3DName := 'hanim_r_upperarm';
-HAnimSegment2026.X3DName := 'r_upperarm';
+HAnimSegment2026.FdName.Value := 'r_upperarm';
 HAnimSite2027 := THAnimSiteNode.Create;
 HAnimSite2027.X3DName := 'hanim_r_humeral_lateral_epicondyle_pt';
-HAnimSite2027.X3DName := 'r_humeral_lateral_epicondyle';
+HAnimSite2027.FdName.Value := 'r_humeral_lateral_epicondyle';
 HAnimSite2027.Translation := Vector3(-0.2, 0.95, -0.03);
 TouchSensor2028 := TTouchSensorNode.Create;
 TouchSensor2028.Description := 'HAnimSite 66 hanim_r_humeral_lateral_epicondyle_pt';
@@ -9475,7 +9738,7 @@ FontStyle2038.Size := 0.035;
 Text2037.FontStyle := FontStyle2038;
 end;
 
-procedure InitJin20fSegmentedPart161;
+procedure InitJin20fSegmentedPart164;
 begin
 Shape2036.Geometry := Text2037;
 Billboard2035.FdChildren.Add(Shape2036);
@@ -9483,7 +9746,7 @@ HAnimSite2027.FdChildren.Add(Billboard2035);
 HAnimSegment2026.FdChildren.Add(HAnimSite2027);
 HAnimSite2039 := THAnimSiteNode.Create;
 HAnimSite2039.X3DName := 'hanim_r_humeral_medial_epicondyle_pt';
-HAnimSite2039.X3DName := 'r_humeral_medial_epicondyle';
+HAnimSite2039.FdName.Value := 'r_humeral_medial_epicondyle';
 HAnimSite2039.Translation := Vector3(-0.18, 0.93, -0.03);
 TouchSensor2040 := TTouchSensorNode.Create;
 TouchSensor2040.Description := 'HAnimSite 67 hanim_r_humeral_medial_epicondyle_pt';
@@ -9519,12 +9782,12 @@ Billboard2047.FdChildren.Add(Shape2048);
 HAnimSite2039.FdChildren.Add(Billboard2047);
 end;
 
-procedure InitJin20fSegmentedPart162;
+procedure InitJin20fSegmentedPart165;
 begin
 HAnimSegment2026.FdChildren.Add(HAnimSite2039);
 HAnimSite2051 := THAnimSiteNode.Create;
 HAnimSite2051.X3DName := 'hanim_r_radiale_pt';
-HAnimSite2051.X3DName := 'r_radiale';
+HAnimSite2051.FdName.Value := 'r_radiale';
 HAnimSite2051.Translation := Vector3(-0.2, 0.91, -0.03);
 TouchSensor2052 := TTouchSensorNode.Create;
 TouchSensor2052.Description := 'HAnimSite 72 hanim_r_radiale_pt';
@@ -9563,9 +9826,9 @@ HAnimSite2063 := THAnimSiteNode.Create;
 HAnimSite2063.X3DName := 'hanim_r_bideltoid_pt';
 end;
 
-procedure InitJin20fSegmentedPart163;
+procedure InitJin20fSegmentedPart166;
 begin
-HAnimSite2063.X3DName := 'r_bideltoid';
+HAnimSite2063.FdName.Value := 'r_bideltoid';
 HAnimSite2063.Translation := Vector3(-0.225, 1.185, 0);
 TouchSensor2064 := TTouchSensorNode.Create;
 TouchSensor2064.Description := 'HAnimSite 97 hanim_r_bideltoid_pt';
@@ -9607,25 +9870,26 @@ ColorRGBA2077 := TColorRGBANode.Create;
 ColorRGBA2077.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 end;
 
-procedure InitJin20fSegmentedPart164;
+procedure InitJin20fSegmentedPart167;
 begin
 LineSet2076.Color := ColorRGBA2077;
 Coordinate2078 := TCoordinateNode.Create;
 Coordinate2078.SetPoint([Vector3(-0.1647, 1.17855, -0.00327), Vector3(-0.1229, 1.19182, -0.0129)]);
 LineSet2076.Coord := Coordinate2078;
+AddLinePickGeometry(HAnimSegment2026, LineSet2076);
 Shape2075.Geometry := LineSet2076;
 HAnimSegment2026.FdChildren.Add(Shape2075);
 HAnimJoint2025.FdChildren.Add(HAnimSegment2026);
 HAnimJoint2079 := THAnimJointNode.Create;
 HAnimJoint2079.X3DName := 'hanim_r_elbow';
-HAnimJoint2079.X3DName := 'r_elbow';
+HAnimJoint2079.FdName.Value := 'r_elbow';
 HAnimJoint2079.Center := Vector3(-0.1817, 0.9288, -0.00564);
 HAnimSegment2080 := THAnimSegmentNode.Create;
 HAnimSegment2080.X3DName := 'hanim_r_forearm';
-HAnimSegment2080.X3DName := 'r_forearm';
+HAnimSegment2080.FdName.Value := 'r_forearm';
 HAnimSite2081 := THAnimSiteNode.Create;
 HAnimSite2081.X3DName := 'hanim_r_radial_styloid_pt';
-HAnimSite2081.X3DName := 'r_radial_styloid';
+HAnimSite2081.FdName.Value := 'r_radial_styloid';
 HAnimSite2081.Translation := Vector3(-0.18, 0.725, 0.025);
 TouchSensor2082 := TTouchSensorNode.Create;
 TouchSensor2082.Description := 'HAnimSite 74 hanim_r_radial_styloid_pt';
@@ -9648,11 +9912,11 @@ Coordinate2088.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0
 IndexedFaceSet2086.Coord := Coordinate2088;
 Shape2083.Geometry := IndexedFaceSet2086;
 HAnimSite2081.FdChildren.Add(Shape2083);
-Billboard2089 := TBillboardNode.Create;
 end;
 
-procedure InitJin20fSegmentedPart165;
+procedure InitJin20fSegmentedPart168;
 begin
+Billboard2089 := TBillboardNode.Create;
 Billboard2089.AxisOfRotation := Vector3(0, 0, 0);
 Shape2090 := TShapeNode.Create;
 Text2091 := TTextNode.Create;
@@ -9666,7 +9930,7 @@ HAnimSite2081.FdChildren.Add(Billboard2089);
 HAnimSegment2080.FdChildren.Add(HAnimSite2081);
 HAnimSite2093 := THAnimSiteNode.Create;
 HAnimSite2093.X3DName := 'hanim_r_olecranon_pt';
-HAnimSite2093.X3DName := 'r_olecranon';
+HAnimSite2093.FdName.Value := 'r_olecranon';
 HAnimSite2093.Translation := Vector3(-0.2, 0.92, -0.03);
 TouchSensor2094 := TTouchSensorNode.Create;
 TouchSensor2094.Description := 'HAnimSite 68 hanim_r_olecranon_pt';
@@ -9692,11 +9956,11 @@ HAnimSite2093.FdChildren.Add(Shape2095);
 Billboard2101 := TBillboardNode.Create;
 Billboard2101.AxisOfRotation := Vector3(0, 0, 0);
 Shape2102 := TShapeNode.Create;
-Text2103 := TTextNode.Create;
 end;
 
-procedure InitJin20fSegmentedPart166;
+procedure InitJin20fSegmentedPart169;
 begin
+Text2103 := TTextNode.Create;
 Text2103.SetText(['68']);
 FontStyle2104 := TFontStyleNode.Create;
 FontStyle2104.Size := 0.035;
@@ -9714,19 +9978,20 @@ LineSet2106.Color := ColorRGBA2107;
 Coordinate2108 := TCoordinateNode.Create;
 Coordinate2108.SetPoint([Vector3(-0.1817, 0.9288, -0.00564), Vector3(-0.1647, 1.17855, -0.00327)]);
 LineSet2106.Coord := Coordinate2108;
+AddLinePickGeometry(HAnimSegment2080, LineSet2106);
 Shape2105.Geometry := LineSet2106;
 HAnimSegment2080.FdChildren.Add(Shape2105);
 HAnimJoint2079.FdChildren.Add(HAnimSegment2080);
 HAnimJoint2109 := THAnimJointNode.Create;
 HAnimJoint2109.X3DName := 'hanim_r_radiocarpal';
-HAnimJoint2109.X3DName := 'r_radiocarpal';
+HAnimJoint2109.FdName.Value := 'r_radiocarpal';
 HAnimJoint2109.Center := Vector3(-0.1816, 0.7242, -0.005);
 HAnimSegment2110 := THAnimSegmentNode.Create;
 HAnimSegment2110.X3DName := 'hanim_r_carpal';
-HAnimSegment2110.X3DName := 'r_carpal';
+HAnimSegment2110.FdName.Value := 'r_carpal';
 HAnimSite2111 := THAnimSiteNode.Create;
 HAnimSite2111.X3DName := 'hanim_r_ulnar_styloid_pt';
-HAnimSite2111.X3DName := 'r_ulnar_styloid';
+HAnimSite2111.FdName.Value := 'r_ulnar_styloid';
 HAnimSite2111.Translation := Vector3(-0.2, 0.725, 0);
 TouchSensor2112 := TTouchSensorNode.Create;
 TouchSensor2112.Description := 'HAnimSite 73 hanim_r_ulnar_styloid_pt';
@@ -9735,12 +10000,12 @@ Shape2113 := TShapeNode.Create;
 Appearance2114 := TAppearanceNode.Create;
 Material2115 := TMaterialNode.Create;
 Material2115.DiffuseColor := Vector3(1, 1, 1);
-Appearance2114.Material := Material2115;
-Shape2113.Appearance := Appearance2114;
 end;
 
-procedure InitJin20fSegmentedPart167;
+procedure InitJin20fSegmentedPart170;
 begin
+Appearance2114.Material := Material2115;
+Shape2113.Appearance := Appearance2114;
 IndexedFaceSet2116 := TIndexedFaceSetNode.Create;
 IndexedFaceSet2116.Solid := False;
 IndexedFaceSet2116.CreaseAngle := 0.5;
@@ -9774,20 +10039,21 @@ LineSet2124.Color := ColorRGBA2125;
 Coordinate2126 := TCoordinateNode.Create;
 Coordinate2126.SetPoint([Vector3(-0.1816, 0.7242, -0.005), Vector3(-0.1817, 0.9288, -0.00564)]);
 LineSet2124.Coord := Coordinate2126;
+AddLinePickGeometry(HAnimSegment2110, LineSet2124);
 Shape2123.Geometry := LineSet2124;
 HAnimSegment2110.FdChildren.Add(Shape2123);
 HAnimJoint2109.FdChildren.Add(HAnimSegment2110);
 HAnimJoint2127 := THAnimJointNode.Create;
-HAnimJoint2127.X3DName := 'hanim_r_midcarpal_1';
-HAnimJoint2127.X3DName := 'r_midcarpal_1';
-HAnimJoint2127.Center := Vector3(-0.18097, 0.70605, 0.0193);
 end;
 
-procedure InitJin20fSegmentedPart168;
+procedure InitJin20fSegmentedPart171;
 begin
+HAnimJoint2127.X3DName := 'hanim_r_midcarpal_1';
+HAnimJoint2127.FdName.Value := 'r_midcarpal_1';
+HAnimJoint2127.Center := Vector3(-0.18097, 0.70605, 0.0193);
 HAnimSegment2128 := THAnimSegmentNode.Create;
 HAnimSegment2128.X3DName := 'hanim_r_trapezium';
-HAnimSegment2128.X3DName := 'r_trapezium';
+HAnimSegment2128.FdName.Value := 'r_trapezium';
 Shape2129 := TShapeNode.Create;
 LineSet2130 := TLineSetNode.Create;
 LineSet2130.SetVertexCount([2]);
@@ -9797,19 +10063,20 @@ LineSet2130.Color := ColorRGBA2131;
 Coordinate2132 := TCoordinateNode.Create;
 Coordinate2132.SetPoint([Vector3(-0.18097, 0.70605, 0.0193), Vector3(-0.1816, 0.7242, -0.005)]);
 LineSet2130.Coord := Coordinate2132;
+AddLinePickGeometry(HAnimSegment2128, LineSet2130);
 Shape2129.Geometry := LineSet2130;
 HAnimSegment2128.FdChildren.Add(Shape2129);
 HAnimJoint2127.FdChildren.Add(HAnimSegment2128);
 HAnimJoint2133 := THAnimJointNode.Create;
 HAnimJoint2133.X3DName := 'hanim_r_carpometacarpal_1';
-HAnimJoint2133.X3DName := 'r_carpometacarpal_1';
+HAnimJoint2133.FdName.Value := 'r_carpometacarpal_1';
 HAnimJoint2133.Center := Vector3(-0.18, 0.69255, 0.02598);
 HAnimSegment2134 := THAnimSegmentNode.Create;
 HAnimSegment2134.X3DName := 'hanim_r_metacarpal_1';
-HAnimSegment2134.X3DName := 'r_metacarpal_1';
+HAnimSegment2134.FdName.Value := 'r_metacarpal_1';
 HAnimSite2135 := THAnimSiteNode.Create;
 HAnimSite2135.X3DName := 'hanim_r_metacarpal_phalanx_2_pt';
-HAnimSite2135.X3DName := 'r_metacarpal_phalanx_2';
+HAnimSite2135.FdName.Value := 'r_metacarpal_phalanx_2';
 HAnimSite2135.Translation := Vector3(-0.2, 0.665, 0.012);
 TouchSensor2136 := TTouchSensorNode.Create;
 TouchSensor2136.Description := 'HAnimSite 78 hanim_r_metacarpal_phalanx_2_pt';
@@ -9821,14 +10088,14 @@ Material2139.DiffuseColor := Vector3(1, 1, 1);
 Appearance2138.Material := Material2139;
 Shape2137.Appearance := Appearance2138;
 IndexedFaceSet2140 := TIndexedFaceSetNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart172;
+begin
 IndexedFaceSet2140.Solid := False;
 IndexedFaceSet2140.CreaseAngle := 0.5;
 IndexedFaceSet2140.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA2141 := TColorRGBANode.Create;
-end;
-
-procedure InitJin20fSegmentedPart169;
-begin
 ColorRGBA2141.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet2140.Color := ColorRGBA2141;
 Coordinate2142 := TCoordinateNode.Create;
@@ -9857,22 +10124,23 @@ LineSet2148.Color := ColorRGBA2149;
 Coordinate2150 := TCoordinateNode.Create;
 Coordinate2150.SetPoint([Vector3(-0.18, 0.69255, 0.02598), Vector3(-0.18097, 0.70605, 0.0193)]);
 LineSet2148.Coord := Coordinate2150;
+AddLinePickGeometry(HAnimSegment2134, LineSet2148);
 Shape2147.Geometry := LineSet2148;
 HAnimSegment2134.FdChildren.Add(Shape2147);
 HAnimJoint2133.FdChildren.Add(HAnimSegment2134);
 HAnimJoint2151 := THAnimJointNode.Create;
 HAnimJoint2151.X3DName := 'hanim_r_metacarpophalangeal_1';
-HAnimJoint2151.X3DName := 'r_metacarpophalangeal_1';
+HAnimJoint2151.FdName.Value := 'r_metacarpophalangeal_1';
 HAnimJoint2151.Center := Vector3(-0.18065, 0.67275, 0.03577);
-HAnimSegment2152 := THAnimSegmentNode.Create;
-HAnimSegment2152.X3DName := 'hanim_r_carpal_proximal_phalanx_1';
-HAnimSegment2152.X3DName := 'r_carpal_proximal_phalanx_1';
-Shape2153 := TShapeNode.Create;
-LineSet2154 := TLineSetNode.Create;
 end;
 
-procedure InitJin20fSegmentedPart170;
+procedure InitJin20fSegmentedPart173;
 begin
+HAnimSegment2152 := THAnimSegmentNode.Create;
+HAnimSegment2152.X3DName := 'hanim_r_carpal_proximal_phalanx_1';
+HAnimSegment2152.FdName.Value := 'r_carpal_proximal_phalanx_1';
+Shape2153 := TShapeNode.Create;
+LineSet2154 := TLineSetNode.Create;
 LineSet2154.SetVertexCount([2]);
 ColorRGBA2155 := TColorRGBANode.Create;
 ColorRGBA2155.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
@@ -9880,19 +10148,20 @@ LineSet2154.Color := ColorRGBA2155;
 Coordinate2156 := TCoordinateNode.Create;
 Coordinate2156.SetPoint([Vector3(-0.18065, 0.67275, 0.03577), Vector3(-0.18, 0.69255, 0.02598)]);
 LineSet2154.Coord := Coordinate2156;
+AddLinePickGeometry(HAnimSegment2152, LineSet2154);
 Shape2153.Geometry := LineSet2154;
 HAnimSegment2152.FdChildren.Add(Shape2153);
 HAnimJoint2151.FdChildren.Add(HAnimSegment2152);
 HAnimJoint2157 := THAnimJointNode.Create;
 HAnimJoint2157.X3DName := 'hanim_r_carpal_interphalangeal_1';
-HAnimJoint2157.X3DName := 'r_carpal_interphalangeal_1';
+HAnimJoint2157.FdName.Value := 'r_carpal_interphalangeal_1';
 HAnimJoint2157.Center := Vector3(-0.18227, 0.654, 0.0496);
 HAnimSegment2158 := THAnimSegmentNode.Create;
 HAnimSegment2158.X3DName := 'hanim_r_carpal_distal_phalanx_1';
-HAnimSegment2158.X3DName := 'r_carpal_distal_phalanx_1';
+HAnimSegment2158.FdName.Value := 'r_carpal_distal_phalanx_1';
 HAnimSite2159 := THAnimSiteNode.Create;
 HAnimSite2159.X3DName := 'hanim_r_carpal_distal_phalanx_1_tip';
-HAnimSite2159.X3DName := 'r_carpal_distal_phalanx_1';
+HAnimSite2159.FdName.Value := 'r_carpal_distal_phalanx_1';
 HAnimSite2159.Translation := Vector3(-0.18, 0.64, 0.06);
 TouchSensor2160 := TTouchSensorNode.Create;
 TouchSensor2160.Description := 'HAnimSite 106 hanim_r_carpal_distal_phalanx_1_tip';
@@ -9907,16 +10176,16 @@ IndexedFaceSet2164 := TIndexedFaceSetNode.Create;
 IndexedFaceSet2164.Solid := False;
 IndexedFaceSet2164.CreaseAngle := 0.5;
 IndexedFaceSet2164.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
+end;
+
+procedure InitJin20fSegmentedPart174;
+begin
 ColorRGBA2165 := TColorRGBANode.Create;
 ColorRGBA2165.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet2164.Color := ColorRGBA2165;
 Coordinate2166 := TCoordinateNode.Create;
 Coordinate2166.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet2164.Coord := Coordinate2166;
-end;
-
-procedure InitJin20fSegmentedPart171;
-begin
 Shape2161.Geometry := IndexedFaceSet2164;
 HAnimSite2159.FdChildren.Add(Shape2161);
 Billboard2167 := TBillboardNode.Create;
@@ -9940,6 +10209,7 @@ LineSet2172.Color := ColorRGBA2173;
 Coordinate2174 := TCoordinateNode.Create;
 Coordinate2174.SetPoint([Vector3(-0.18227, 0.654, 0.0496), Vector3(-0.18065, 0.67275, 0.03577)]);
 LineSet2172.Coord := Coordinate2174;
+AddLinePickGeometry(HAnimSegment2158, LineSet2172);
 Shape2171.Geometry := LineSet2172;
 HAnimSegment2158.FdChildren.Add(Shape2171);
 HAnimJoint2157.FdChildren.Add(HAnimSegment2158);
@@ -9949,34 +10219,35 @@ HAnimJoint2127.FdChildren.Add(HAnimJoint2133);
 HAnimJoint2109.FdChildren.Add(HAnimJoint2127);
 HAnimJoint2175 := THAnimJointNode.Create;
 HAnimJoint2175.X3DName := 'hanim_r_midcarpal_2';
-HAnimJoint2175.X3DName := 'r_midcarpal_2';
+HAnimJoint2175.FdName.Value := 'r_midcarpal_2';
+end;
+
+procedure InitJin20fSegmentedPart175;
+begin
 HAnimJoint2175.Center := Vector3(-0.18097, 0.70695, 0.0084);
 HAnimSegment2176 := THAnimSegmentNode.Create;
 HAnimSegment2176.X3DName := 'hanim_r_trapezoid';
-HAnimSegment2176.X3DName := 'r_trapezoid';
+HAnimSegment2176.FdName.Value := 'r_trapezoid';
 Shape2177 := TShapeNode.Create;
 LineSet2178 := TLineSetNode.Create;
 LineSet2178.SetVertexCount([2]);
-end;
-
-procedure InitJin20fSegmentedPart172;
-begin
 ColorRGBA2179 := TColorRGBANode.Create;
 ColorRGBA2179.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet2178.Color := ColorRGBA2179;
 Coordinate2180 := TCoordinateNode.Create;
 Coordinate2180.SetPoint([Vector3(-0.18097, 0.70695, 0.0084), Vector3(-0.1816, 0.7242, -0.005)]);
 LineSet2178.Coord := Coordinate2180;
+AddLinePickGeometry(HAnimSegment2176, LineSet2178);
 Shape2177.Geometry := LineSet2178;
 HAnimSegment2176.FdChildren.Add(Shape2177);
 HAnimJoint2175.FdChildren.Add(HAnimSegment2176);
 HAnimJoint2181 := THAnimJointNode.Create;
 HAnimJoint2181.X3DName := 'hanim_r_carpometacarpal_2';
-HAnimJoint2181.X3DName := 'r_carpometacarpal_2';
+HAnimJoint2181.FdName.Value := 'r_carpometacarpal_2';
 HAnimJoint2181.Center := Vector3(-0.1809, 0.6876, 0.0097);
 HAnimSegment2182 := THAnimSegmentNode.Create;
 HAnimSegment2182.X3DName := 'hanim_r_metacarpal_2';
-HAnimSegment2182.X3DName := 'r_metacarpal_2';
+HAnimSegment2182.FdName.Value := 'r_metacarpal_2';
 Shape2183 := TShapeNode.Create;
 LineSet2184 := TLineSetNode.Create;
 LineSet2184.SetVertexCount([2]);
@@ -9986,39 +10257,41 @@ LineSet2184.Color := ColorRGBA2185;
 Coordinate2186 := TCoordinateNode.Create;
 Coordinate2186.SetPoint([Vector3(-0.1809, 0.6876, 0.0097), Vector3(-0.18097, 0.70695, 0.0084)]);
 LineSet2184.Coord := Coordinate2186;
+AddLinePickGeometry(HAnimSegment2182, LineSet2184);
 Shape2183.Geometry := LineSet2184;
 HAnimSegment2182.FdChildren.Add(Shape2183);
 HAnimJoint2181.FdChildren.Add(HAnimSegment2182);
 HAnimJoint2187 := THAnimJointNode.Create;
 HAnimJoint2187.X3DName := 'hanim_r_metacarpophalangeal_2';
-HAnimJoint2187.X3DName := 'r_metacarpophalangeal_2';
+HAnimJoint2187.FdName.Value := 'r_metacarpophalangeal_2';
+end;
+
+procedure InitJin20fSegmentedPart176;
+begin
 HAnimJoint2187.Center := Vector3(-0.18335, 0.6372, 0.01507);
 HAnimSegment2188 := THAnimSegmentNode.Create;
 HAnimSegment2188.X3DName := 'hanim_r_carpal_proximal_phalanx_2';
-HAnimSegment2188.X3DName := 'r_carpal_proximal_phalanx_2';
+HAnimSegment2188.FdName.Value := 'r_carpal_proximal_phalanx_2';
 Shape2189 := TShapeNode.Create;
 LineSet2190 := TLineSetNode.Create;
 LineSet2190.SetVertexCount([2]);
 ColorRGBA2191 := TColorRGBANode.Create;
 ColorRGBA2191.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
-end;
-
-procedure InitJin20fSegmentedPart173;
-begin
 LineSet2190.Color := ColorRGBA2191;
 Coordinate2192 := TCoordinateNode.Create;
 Coordinate2192.SetPoint([Vector3(-0.18335, 0.6372, 0.01507), Vector3(-0.1809, 0.6876, 0.0097)]);
 LineSet2190.Coord := Coordinate2192;
+AddLinePickGeometry(HAnimSegment2188, LineSet2190);
 Shape2189.Geometry := LineSet2190;
 HAnimSegment2188.FdChildren.Add(Shape2189);
 HAnimJoint2187.FdChildren.Add(HAnimSegment2188);
 HAnimJoint2193 := THAnimJointNode.Create;
 HAnimJoint2193.X3DName := 'hanim_r_carpal_proximal_interphalangeal_2';
-HAnimJoint2193.X3DName := 'r_carpal_proximal_interphalangeal_2';
+HAnimJoint2193.FdName.Value := 'r_carpal_proximal_interphalangeal_2';
 HAnimJoint2193.Center := Vector3(-0.1813, 0.6068, 0.01418);
 HAnimSegment2194 := THAnimSegmentNode.Create;
 HAnimSegment2194.X3DName := 'hanim_r_carpal_middle_phalanx_2';
-HAnimSegment2194.X3DName := 'r_carpal_middle_phalanx_2';
+HAnimSegment2194.FdName.Value := 'r_carpal_middle_phalanx_2';
 Shape2195 := TShapeNode.Create;
 LineSet2196 := TLineSetNode.Create;
 LineSet2196.SetVertexCount([2]);
@@ -10028,27 +10301,28 @@ LineSet2196.Color := ColorRGBA2197;
 Coordinate2198 := TCoordinateNode.Create;
 Coordinate2198.SetPoint([Vector3(-0.1813, 0.6068, 0.01418), Vector3(-0.18335, 0.6372, 0.01507)]);
 LineSet2196.Coord := Coordinate2198;
+AddLinePickGeometry(HAnimSegment2194, LineSet2196);
 Shape2195.Geometry := LineSet2196;
 HAnimSegment2194.FdChildren.Add(Shape2195);
 HAnimJoint2193.FdChildren.Add(HAnimSegment2194);
 HAnimJoint2199 := THAnimJointNode.Create;
 HAnimJoint2199.X3DName := 'hanim_r_carpal_distal_interphalangeal_2';
-HAnimJoint2199.X3DName := 'r_carpal_distal_interphalangeal_2';
+HAnimJoint2199.FdName.Value := 'r_carpal_distal_interphalangeal_2';
+end;
+
+procedure InitJin20fSegmentedPart177;
+begin
 HAnimJoint2199.Center := Vector3(-0.1803, 0.5816, 0.01338);
 HAnimSegment2200 := THAnimSegmentNode.Create;
 HAnimSegment2200.X3DName := 'hanim_r_carpal_distal_phalanx_2';
-HAnimSegment2200.X3DName := 'r_carpal_distal_phalanx_2';
+HAnimSegment2200.FdName.Value := 'r_carpal_distal_phalanx_2';
 HAnimSite2201 := THAnimSiteNode.Create;
 HAnimSite2201.X3DName := 'hanim_r_dactylion_pt';
-HAnimSite2201.X3DName := 'r_dactylion';
+HAnimSite2201.FdName.Value := 'r_dactylion';
 HAnimSite2201.Translation := Vector3(-0.17, 0.558, 0.017);
 TouchSensor2202 := TTouchSensorNode.Create;
 TouchSensor2202.Description := 'HAnimSite 61 hanim_r_dactylion_pt';
 HAnimSite2201.FdChildren.Add(TouchSensor2202);
-end;
-
-procedure InitJin20fSegmentedPart174;
-begin
 Shape2203 := TShapeNode.Create;
 Appearance2204 := TAppearanceNode.Create;
 Material2205 := TMaterialNode.Create;
@@ -10078,10 +10352,14 @@ Text2211.FontStyle := FontStyle2212;
 Shape2210.Geometry := Text2211;
 Billboard2209.FdChildren.Add(Shape2210);
 HAnimSite2201.FdChildren.Add(Billboard2209);
+end;
+
+procedure InitJin20fSegmentedPart178;
+begin
 HAnimSegment2200.FdChildren.Add(HAnimSite2201);
 HAnimSite2213 := THAnimSiteNode.Create;
 HAnimSite2213.X3DName := 'hanim_r_carpal_distal_phalanx_2_tip';
-HAnimSite2213.X3DName := 'r_carpal_distal_phalanx_2';
+HAnimSite2213.FdName.Value := 'r_carpal_distal_phalanx_2';
 HAnimSite2213.Translation := Vector3(-0.172, 0.558, 0.017);
 TouchSensor2214 := TTouchSensorNode.Create;
 TouchSensor2214.Description := 'HAnimSite 107 hanim_r_carpal_distal_phalanx_2_tip';
@@ -10089,10 +10367,6 @@ HAnimSite2213.FdChildren.Add(TouchSensor2214);
 Shape2215 := TShapeNode.Create;
 Appearance2216 := TAppearanceNode.Create;
 Material2217 := TMaterialNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart175;
-begin
 Material2217.DiffuseColor := Vector3(1, 1, 1);
 Appearance2216.Material := Material2217;
 Shape2215.Appearance := Appearance2216;
@@ -10122,6 +10396,10 @@ HAnimSite2213.FdChildren.Add(Billboard2221);
 HAnimSegment2200.FdChildren.Add(HAnimSite2213);
 Shape2225 := TShapeNode.Create;
 LineSet2226 := TLineSetNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart179;
+begin
 LineSet2226.SetVertexCount([2]);
 ColorRGBA2227 := TColorRGBANode.Create;
 ColorRGBA2227.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
@@ -10129,25 +10407,22 @@ LineSet2226.Color := ColorRGBA2227;
 Coordinate2228 := TCoordinateNode.Create;
 Coordinate2228.SetPoint([Vector3(-0.1803, 0.5816, 0.01338), Vector3(-0.1813, 0.6068, 0.01418)]);
 LineSet2226.Coord := Coordinate2228;
+AddLinePickGeometry(HAnimSegment2200, LineSet2226);
 Shape2225.Geometry := LineSet2226;
 HAnimSegment2200.FdChildren.Add(Shape2225);
 HAnimJoint2199.FdChildren.Add(HAnimSegment2200);
 HAnimJoint2193.FdChildren.Add(HAnimJoint2199);
-end;
-
-procedure InitJin20fSegmentedPart176;
-begin
 HAnimJoint2187.FdChildren.Add(HAnimJoint2193);
 HAnimJoint2181.FdChildren.Add(HAnimJoint2187);
 HAnimJoint2175.FdChildren.Add(HAnimJoint2181);
 HAnimJoint2109.FdChildren.Add(HAnimJoint2175);
 HAnimJoint2229 := THAnimJointNode.Create;
 HAnimJoint2229.X3DName := 'hanim_r_midcarpal_3';
-HAnimJoint2229.X3DName := 'r_midcarpal_3';
+HAnimJoint2229.FdName.Value := 'r_midcarpal_3';
 HAnimJoint2229.Center := Vector3(-0.18072, 0.708525, -0.004797);
 HAnimSegment2230 := THAnimSegmentNode.Create;
 HAnimSegment2230.X3DName := 'hanim_r_capitate';
-HAnimSegment2230.X3DName := 'r_capitate';
+HAnimSegment2230.FdName.Value := 'r_capitate';
 Shape2231 := TShapeNode.Create;
 LineSet2232 := TLineSetNode.Create;
 LineSet2232.SetVertexCount([2]);
@@ -10157,19 +10432,24 @@ LineSet2232.Color := ColorRGBA2233;
 Coordinate2234 := TCoordinateNode.Create;
 Coordinate2234.SetPoint([Vector3(-0.18072, 0.708525, -0.004797), Vector3(-0.1816, 0.7242, -0.005)]);
 LineSet2232.Coord := Coordinate2234;
+AddLinePickGeometry(HAnimSegment2230, LineSet2232);
 Shape2231.Geometry := LineSet2232;
 HAnimSegment2230.FdChildren.Add(Shape2231);
 HAnimJoint2229.FdChildren.Add(HAnimSegment2230);
 HAnimJoint2235 := THAnimJointNode.Create;
 HAnimJoint2235.X3DName := 'hanim_r_carpometacarpal_3';
-HAnimJoint2235.X3DName := 'r_carpometacarpal_3';
+HAnimJoint2235.FdName.Value := 'r_carpometacarpal_3';
 HAnimJoint2235.Center := Vector3(-0.18072, 0.6858, -0.00625);
+end;
+
+procedure InitJin20fSegmentedPart180;
+begin
 HAnimSegment2236 := THAnimSegmentNode.Create;
 HAnimSegment2236.X3DName := 'hanim_r_metacarpal_3';
-HAnimSegment2236.X3DName := 'r_metacarpal_3';
+HAnimSegment2236.FdName.Value := 'r_metacarpal_3';
 HAnimSite2237 := THAnimSiteNode.Create;
 HAnimSite2237.X3DName := 'hanim_r_metacarpal_phalanx_3_pt';
-HAnimSite2237.X3DName := 'r_metacarpal_phalanx_3';
+HAnimSite2237.FdName.Value := 'r_metacarpal_phalanx_3';
 HAnimSite2237.Translation := Vector3(-0.2, 0.665, 0.016);
 TouchSensor2238 := TTouchSensorNode.Create;
 TouchSensor2238.Description := 'HAnimSite 79 hanim_r_metacarpal_phalanx_3_pt';
@@ -10177,10 +10457,6 @@ HAnimSite2237.FdChildren.Add(TouchSensor2238);
 Shape2239 := TShapeNode.Create;
 Appearance2240 := TAppearanceNode.Create;
 Material2241 := TMaterialNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart177;
-begin
 Material2241.DiffuseColor := Vector3(1, 1, 1);
 Appearance2240.Material := Material2241;
 Shape2239.Appearance := Appearance2240;
@@ -10208,6 +10484,10 @@ Shape2246.Geometry := Text2247;
 Billboard2245.FdChildren.Add(Shape2246);
 HAnimSite2237.FdChildren.Add(Billboard2245);
 HAnimSegment2236.FdChildren.Add(HAnimSite2237);
+end;
+
+procedure InitJin20fSegmentedPart181;
+begin
 Shape2249 := TShapeNode.Create;
 LineSet2250 := TLineSetNode.Create;
 LineSet2250.SetVertexCount([2]);
@@ -10217,20 +10497,17 @@ LineSet2250.Color := ColorRGBA2251;
 Coordinate2252 := TCoordinateNode.Create;
 Coordinate2252.SetPoint([Vector3(-0.18072, 0.6858, -0.00625), Vector3(-0.18072, 0.708525, -0.004797)]);
 LineSet2250.Coord := Coordinate2252;
+AddLinePickGeometry(HAnimSegment2236, LineSet2250);
 Shape2249.Geometry := LineSet2250;
 HAnimSegment2236.FdChildren.Add(Shape2249);
 HAnimJoint2235.FdChildren.Add(HAnimSegment2236);
 HAnimJoint2253 := THAnimJointNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart178;
-begin
 HAnimJoint2253.X3DName := 'hanim_r_metacarpophalangeal_3';
-HAnimJoint2253.X3DName := 'r_metacarpophalangeal_3';
+HAnimJoint2253.FdName.Value := 'r_metacarpophalangeal_3';
 HAnimJoint2253.Center := Vector3(-0.1833, 0.63495, -0.0039);
 HAnimSegment2254 := THAnimSegmentNode.Create;
 HAnimSegment2254.X3DName := 'hanim_r_carpal_proximal_phalanx_3';
-HAnimSegment2254.X3DName := 'r_carpal_proximal_phalanx_3';
+HAnimSegment2254.FdName.Value := 'r_carpal_proximal_phalanx_3';
 Shape2255 := TShapeNode.Create;
 LineSet2256 := TLineSetNode.Create;
 LineSet2256.SetVertexCount([2]);
@@ -10240,16 +10517,21 @@ LineSet2256.Color := ColorRGBA2257;
 Coordinate2258 := TCoordinateNode.Create;
 Coordinate2258.SetPoint([Vector3(-0.1833, 0.63495, -0.0039), Vector3(-0.18072, 0.6858, -0.00625)]);
 LineSet2256.Coord := Coordinate2258;
+AddLinePickGeometry(HAnimSegment2254, LineSet2256);
 Shape2255.Geometry := LineSet2256;
 HAnimSegment2254.FdChildren.Add(Shape2255);
 HAnimJoint2253.FdChildren.Add(HAnimSegment2254);
 HAnimJoint2259 := THAnimJointNode.Create;
 HAnimJoint2259.X3DName := 'hanim_r_carpal_proximal_interphalangeal_3';
-HAnimJoint2259.X3DName := 'r_carpal_proximal_interphalangeal_3';
+HAnimJoint2259.FdName.Value := 'r_carpal_proximal_interphalangeal_3';
 HAnimJoint2259.Center := Vector3(-0.1813, 0.6032, -0.0035);
 HAnimSegment2260 := THAnimSegmentNode.Create;
 HAnimSegment2260.X3DName := 'hanim_r_carpal_middle_phalanx_3';
-HAnimSegment2260.X3DName := 'r_carpal_middle_phalanx_3';
+HAnimSegment2260.FdName.Value := 'r_carpal_middle_phalanx_3';
+end;
+
+procedure InitJin20fSegmentedPart182;
+begin
 Shape2261 := TShapeNode.Create;
 LineSet2262 := TLineSetNode.Create;
 LineSet2262.SetVertexCount([2]);
@@ -10259,23 +10541,20 @@ LineSet2262.Color := ColorRGBA2263;
 Coordinate2264 := TCoordinateNode.Create;
 Coordinate2264.SetPoint([Vector3(-0.1813, 0.6032, -0.0035), Vector3(-0.1833, 0.63495, -0.0039)]);
 LineSet2262.Coord := Coordinate2264;
+AddLinePickGeometry(HAnimSegment2260, LineSet2262);
 Shape2261.Geometry := LineSet2262;
 HAnimSegment2260.FdChildren.Add(Shape2261);
 HAnimJoint2259.FdChildren.Add(HAnimSegment2260);
 HAnimJoint2265 := THAnimJointNode.Create;
 HAnimJoint2265.X3DName := 'hanim_r_carpal_distal_interphalangeal_3';
-HAnimJoint2265.X3DName := 'r_carpal_distal_interphalangeal_3';
-end;
-
-procedure InitJin20fSegmentedPart179;
-begin
+HAnimJoint2265.FdName.Value := 'r_carpal_distal_interphalangeal_3';
 HAnimJoint2265.Center := Vector3(-0.18029, 0.5753, -0.00375);
 HAnimSegment2266 := THAnimSegmentNode.Create;
 HAnimSegment2266.X3DName := 'hanim_r_carpal_distal_phalanx_3';
-HAnimSegment2266.X3DName := 'r_carpal_distal_phalanx_3';
+HAnimSegment2266.FdName.Value := 'r_carpal_distal_phalanx_3';
 HAnimSite2267 := THAnimSiteNode.Create;
 HAnimSite2267.X3DName := 'hanim_r_carpal_distal_phalanx_3_tip';
-HAnimSite2267.X3DName := 'r_carpal_distal_phalanx_3';
+HAnimSite2267.FdName.Value := 'r_carpal_distal_phalanx_3';
 HAnimSite2267.Translation := Vector3(-0.17, 0.555, -0.006);
 TouchSensor2268 := TTouchSensorNode.Create;
 TouchSensor2268.Description := 'HAnimSite 108 hanim_r_carpal_distal_phalanx_3_tip';
@@ -10293,6 +10572,10 @@ IndexedFaceSet2272.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1
 ColorRGBA2273 := TColorRGBANode.Create;
 ColorRGBA2273.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
 IndexedFaceSet2272.Color := ColorRGBA2273;
+end;
+
+procedure InitJin20fSegmentedPart183;
+begin
 Coordinate2274 := TCoordinateNode.Create;
 Coordinate2274.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet2272.Coord := Coordinate2274;
@@ -10309,10 +10592,6 @@ Text2277.FontStyle := FontStyle2278;
 Shape2276.Geometry := Text2277;
 Billboard2275.FdChildren.Add(Shape2276);
 HAnimSite2267.FdChildren.Add(Billboard2275);
-end;
-
-procedure InitJin20fSegmentedPart180;
-begin
 HAnimSegment2266.FdChildren.Add(HAnimSite2267);
 Shape2279 := TShapeNode.Create;
 LineSet2280 := TLineSetNode.Create;
@@ -10323,6 +10602,7 @@ LineSet2280.Color := ColorRGBA2281;
 Coordinate2282 := TCoordinateNode.Create;
 Coordinate2282.SetPoint([Vector3(-0.18029, 0.5753, -0.00375), Vector3(-0.1813, 0.6032, -0.0035)]);
 LineSet2280.Coord := Coordinate2282;
+AddLinePickGeometry(HAnimSegment2266, LineSet2280);
 Shape2279.Geometry := LineSet2280;
 HAnimSegment2266.FdChildren.Add(Shape2279);
 HAnimJoint2265.FdChildren.Add(HAnimSegment2266);
@@ -10333,11 +10613,15 @@ HAnimJoint2229.FdChildren.Add(HAnimJoint2235);
 HAnimJoint2109.FdChildren.Add(HAnimJoint2229);
 HAnimJoint2283 := THAnimJointNode.Create;
 HAnimJoint2283.X3DName := 'hanim_r_midcarpal_4_5';
-HAnimJoint2283.X3DName := 'r_midcarpal_4_5';
+HAnimJoint2283.FdName.Value := 'r_midcarpal_4_5';
 HAnimJoint2283.Center := Vector3(-0.18072, 0.70583, -0.02574);
 HAnimSegment2284 := THAnimSegmentNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart184;
+begin
 HAnimSegment2284.X3DName := 'hanim_r_hamate';
-HAnimSegment2284.X3DName := 'r_hamate';
+HAnimSegment2284.FdName.Value := 'r_hamate';
 Shape2285 := TShapeNode.Create;
 LineSet2286 := TLineSetNode.Create;
 LineSet2286.SetVertexCount([2]);
@@ -10347,20 +10631,17 @@ LineSet2286.Color := ColorRGBA2287;
 Coordinate2288 := TCoordinateNode.Create;
 Coordinate2288.SetPoint([Vector3(-0.18072, 0.70583, -0.02574), Vector3(-0.1816, 0.7242, -0.005)]);
 LineSet2286.Coord := Coordinate2288;
+AddLinePickGeometry(HAnimSegment2284, LineSet2286);
 Shape2285.Geometry := LineSet2286;
 HAnimSegment2284.FdChildren.Add(Shape2285);
 HAnimJoint2283.FdChildren.Add(HAnimSegment2284);
 HAnimJoint2289 := THAnimJointNode.Create;
 HAnimJoint2289.X3DName := 'hanim_r_carpometacarpal_4';
-HAnimJoint2289.X3DName := 'r_carpometacarpal_4';
-end;
-
-procedure InitJin20fSegmentedPart181;
-begin
+HAnimJoint2289.FdName.Value := 'r_carpometacarpal_4';
 HAnimJoint2289.Center := Vector3(-0.18072, 0.68625, -0.01992);
 HAnimSegment2290 := THAnimSegmentNode.Create;
 HAnimSegment2290.X3DName := 'hanim_r_metacarpal_4';
-HAnimSegment2290.X3DName := 'r_metacarpal_4';
+HAnimSegment2290.FdName.Value := 'r_metacarpal_4';
 Shape2291 := TShapeNode.Create;
 LineSet2292 := TLineSetNode.Create;
 LineSet2292.SetVertexCount([2]);
@@ -10370,16 +10651,21 @@ LineSet2292.Color := ColorRGBA2293;
 Coordinate2294 := TCoordinateNode.Create;
 Coordinate2294.SetPoint([Vector3(-0.18072, 0.68625, -0.01992), Vector3(-0.18072, 0.70583, -0.02574)]);
 LineSet2292.Coord := Coordinate2294;
+AddLinePickGeometry(HAnimSegment2290, LineSet2292);
 Shape2291.Geometry := LineSet2292;
 HAnimSegment2290.FdChildren.Add(Shape2291);
 HAnimJoint2289.FdChildren.Add(HAnimSegment2290);
 HAnimJoint2295 := THAnimJointNode.Create;
 HAnimJoint2295.X3DName := 'hanim_r_metacarpophalangeal_4';
-HAnimJoint2295.X3DName := 'r_metacarpophalangeal_4';
+HAnimJoint2295.FdName.Value := 'r_metacarpophalangeal_4';
 HAnimJoint2295.Center := Vector3(-0.1833, 0.63405, -0.02144);
 HAnimSegment2296 := THAnimSegmentNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart185;
+begin
 HAnimSegment2296.X3DName := 'hanim_r_carpal_proximal_phalanx_4';
-HAnimSegment2296.X3DName := 'r_carpal_proximal_phalanx_4';
+HAnimSegment2296.FdName.Value := 'r_carpal_proximal_phalanx_4';
 Shape2297 := TShapeNode.Create;
 LineSet2298 := TLineSetNode.Create;
 LineSet2298.SetVertexCount([2]);
@@ -10389,20 +10675,17 @@ LineSet2298.Color := ColorRGBA2299;
 Coordinate2300 := TCoordinateNode.Create;
 Coordinate2300.SetPoint([Vector3(-0.1833, 0.63405, -0.02144), Vector3(-0.18072, 0.68625, -0.01992)]);
 LineSet2298.Coord := Coordinate2300;
+AddLinePickGeometry(HAnimSegment2296, LineSet2298);
 Shape2297.Geometry := LineSet2298;
 HAnimSegment2296.FdChildren.Add(Shape2297);
 HAnimJoint2295.FdChildren.Add(HAnimSegment2296);
 HAnimJoint2301 := THAnimJointNode.Create;
 HAnimJoint2301.X3DName := 'hanim_r_carpal_proximal_interphalangeal_4';
-HAnimJoint2301.X3DName := 'r_carpal_proximal_interphalangeal_4';
+HAnimJoint2301.FdName.Value := 'r_carpal_proximal_interphalangeal_4';
 HAnimJoint2301.Center := Vector3(-0.1813, 0.6066, -0.02064);
 HAnimSegment2302 := THAnimSegmentNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart182;
-begin
 HAnimSegment2302.X3DName := 'hanim_r_carpal_middle_phalanx_4';
-HAnimSegment2302.X3DName := 'r_carpal_middle_phalanx_4';
+HAnimSegment2302.FdName.Value := 'r_carpal_middle_phalanx_4';
 Shape2303 := TShapeNode.Create;
 LineSet2304 := TLineSetNode.Create;
 LineSet2304.SetVertexCount([2]);
@@ -10412,19 +10695,24 @@ LineSet2304.Color := ColorRGBA2305;
 Coordinate2306 := TCoordinateNode.Create;
 Coordinate2306.SetPoint([Vector3(-0.1813, 0.6066, -0.02064), Vector3(-0.1833, 0.63405, -0.02144)]);
 LineSet2304.Coord := Coordinate2306;
+AddLinePickGeometry(HAnimSegment2302, LineSet2304);
 Shape2303.Geometry := LineSet2304;
 HAnimSegment2302.FdChildren.Add(Shape2303);
 HAnimJoint2301.FdChildren.Add(HAnimSegment2302);
 HAnimJoint2307 := THAnimJointNode.Create;
 HAnimJoint2307.X3DName := 'hanim_r_carpal_distal_interphalangeal_4';
-HAnimJoint2307.X3DName := 'r_carpal_distal_interphalangeal_4';
+HAnimJoint2307.FdName.Value := 'r_carpal_distal_interphalangeal_4';
 HAnimJoint2307.Center := Vector3(-0.18029, 0.5807, -0.01978);
 HAnimSegment2308 := THAnimSegmentNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart186;
+begin
 HAnimSegment2308.X3DName := 'hanim_r_carpal_distal_phalanx_4';
-HAnimSegment2308.X3DName := 'r_carpal_distal_phalanx_4';
+HAnimSegment2308.FdName.Value := 'r_carpal_distal_phalanx_4';
 HAnimSite2309 := THAnimSiteNode.Create;
 HAnimSite2309.X3DName := 'hanim_r_carpal_distal_phalanx_4_tip';
-HAnimSite2309.X3DName := 'r_carpal_distal_phalanx_4';
+HAnimSite2309.FdName.Value := 'r_carpal_distal_phalanx_4';
 HAnimSite2309.Translation := Vector3(-0.172, 0.559, -0.024);
 TouchSensor2310 := TTouchSensorNode.Create;
 TouchSensor2310.Description := 'HAnimSite 109 hanim_r_carpal_distal_phalanx_4_tip';
@@ -10441,10 +10729,6 @@ IndexedFaceSet2314.CreaseAngle := 0.5;
 IndexedFaceSet2314.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA2315 := TColorRGBANode.Create;
 ColorRGBA2315.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
-end;
-
-procedure InitJin20fSegmentedPart183;
-begin
 IndexedFaceSet2314.Color := ColorRGBA2315;
 Coordinate2316 := TCoordinateNode.Create;
 Coordinate2316.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
@@ -10464,6 +10748,10 @@ Billboard2317.FdChildren.Add(Shape2318);
 HAnimSite2309.FdChildren.Add(Billboard2317);
 HAnimSegment2308.FdChildren.Add(HAnimSite2309);
 Shape2321 := TShapeNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart187;
+begin
 LineSet2322 := TLineSetNode.Create;
 LineSet2322.SetVertexCount([2]);
 ColorRGBA2323 := TColorRGBANode.Create;
@@ -10472,6 +10760,7 @@ LineSet2322.Color := ColorRGBA2323;
 Coordinate2324 := TCoordinateNode.Create;
 Coordinate2324.SetPoint([Vector3(-0.18029, 0.5807, -0.01978), Vector3(-0.1813, 0.6066, -0.02064)]);
 LineSet2322.Coord := Coordinate2324;
+AddLinePickGeometry(HAnimSegment2308, LineSet2322);
 Shape2321.Geometry := LineSet2322;
 HAnimSegment2308.FdChildren.Add(Shape2321);
 HAnimJoint2307.FdChildren.Add(HAnimSegment2308);
@@ -10482,18 +10771,14 @@ HAnimJoint2283.FdChildren.Add(HAnimJoint2289);
 HAnimJoint2109.FdChildren.Add(HAnimJoint2283);
 HAnimJoint2325 := THAnimJointNode.Create;
 HAnimJoint2325.X3DName := 'hanim_r_carpometacarpal_5';
-HAnimJoint2325.X3DName := 'r_carpometacarpal_5';
+HAnimJoint2325.FdName.Value := 'r_carpometacarpal_5';
 HAnimJoint2325.Center := Vector3(-0.18126, 0.68827, -0.03278);
 HAnimSegment2326 := THAnimSegmentNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart184;
-begin
 HAnimSegment2326.X3DName := 'hanim_r_metacarpal_5';
-HAnimSegment2326.X3DName := 'r_metacarpal_5';
+HAnimSegment2326.FdName.Value := 'r_metacarpal_5';
 HAnimSite2327 := THAnimSiteNode.Create;
 HAnimSite2327.X3DName := 'hanim_r_metacarpal_phalanx_5_pt';
-HAnimSite2327.X3DName := 'r_metacarpal_phalanx_5';
+HAnimSite2327.FdName.Value := 'r_metacarpal_phalanx_5';
 HAnimSite2327.Translation := Vector3(-0.2, 0.665, -0.036);
 TouchSensor2328 := TTouchSensorNode.Create;
 TouchSensor2328.Description := 'HAnimSite 80 hanim_r_metacarpal_phalanx_5_pt';
@@ -10507,6 +10792,10 @@ Shape2329.Appearance := Appearance2330;
 IndexedFaceSet2332 := TIndexedFaceSetNode.Create;
 IndexedFaceSet2332.Solid := False;
 IndexedFaceSet2332.CreaseAngle := 0.5;
+end;
+
+procedure InitJin20fSegmentedPart188;
+begin
 IndexedFaceSet2332.SetCoordIndex([0, 1, 2, -1, 0, 2, 3, -1, 0, 3, 4, -1, 0, 4, 1, -1, 5, 2, 1, -1, 5, 3, 2, -1, 5, 4, 3, -1, 5, 1, 4, -1]);
 ColorRGBA2333 := TColorRGBANode.Create;
 ColorRGBA2333.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1), Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 0.1)]);
@@ -10529,10 +10818,6 @@ Billboard2335.FdChildren.Add(Shape2336);
 HAnimSite2327.FdChildren.Add(Billboard2335);
 HAnimSegment2326.FdChildren.Add(HAnimSite2327);
 Shape2339 := TShapeNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart185;
-begin
 LineSet2340 := TLineSetNode.Create;
 LineSet2340.SetVertexCount([2]);
 ColorRGBA2341 := TColorRGBANode.Create;
@@ -10541,16 +10826,21 @@ LineSet2340.Color := ColorRGBA2341;
 Coordinate2342 := TCoordinateNode.Create;
 Coordinate2342.SetPoint([Vector3(-0.18126, 0.68827, -0.03278), Vector3(-0.1816, 0.7242, -0.005)]);
 LineSet2340.Coord := Coordinate2342;
+AddLinePickGeometry(HAnimSegment2326, LineSet2340);
 Shape2339.Geometry := LineSet2340;
 HAnimSegment2326.FdChildren.Add(Shape2339);
 HAnimJoint2325.FdChildren.Add(HAnimSegment2326);
 HAnimJoint2343 := THAnimJointNode.Create;
 HAnimJoint2343.X3DName := 'hanim_r_metacarpophalangeal_5';
-HAnimJoint2343.X3DName := 'r_metacarpophalangeal_5';
+HAnimJoint2343.FdName.Value := 'r_metacarpophalangeal_5';
 HAnimJoint2343.Center := Vector3(-0.18297, 0.6381, -0.0371);
 HAnimSegment2344 := THAnimSegmentNode.Create;
 HAnimSegment2344.X3DName := 'hanim_r_carpal_proximal_phalanx_5';
-HAnimSegment2344.X3DName := 'r_carpal_proximal_phalanx_5';
+end;
+
+procedure InitJin20fSegmentedPart189;
+begin
+HAnimSegment2344.FdName.Value := 'r_carpal_proximal_phalanx_5';
 Shape2345 := TShapeNode.Create;
 LineSet2346 := TLineSetNode.Create;
 LineSet2346.SetVertexCount([2]);
@@ -10560,42 +10850,44 @@ LineSet2346.Color := ColorRGBA2347;
 Coordinate2348 := TCoordinateNode.Create;
 Coordinate2348.SetPoint([Vector3(-0.18297, 0.6381, -0.0371), Vector3(-0.18126, 0.68827, -0.03278)]);
 LineSet2346.Coord := Coordinate2348;
+AddLinePickGeometry(HAnimSegment2344, LineSet2346);
 Shape2345.Geometry := LineSet2346;
 HAnimSegment2344.FdChildren.Add(Shape2345);
 HAnimJoint2343.FdChildren.Add(HAnimSegment2344);
 HAnimJoint2349 := THAnimJointNode.Create;
 HAnimJoint2349.X3DName := 'hanim_r_carpal_proximal_interphalangeal_5';
-HAnimJoint2349.X3DName := 'r_carpal_proximal_interphalangeal_5';
+HAnimJoint2349.FdName.Value := 'r_carpal_proximal_interphalangeal_5';
 HAnimJoint2349.Center := Vector3(-0.1813, 0.621, -0.03715);
 HAnimSegment2350 := THAnimSegmentNode.Create;
 HAnimSegment2350.X3DName := 'hanim_r_carpal_middle_phalanx_5';
-HAnimSegment2350.X3DName := 'r_carpal_middle_phalanx_5';
+HAnimSegment2350.FdName.Value := 'r_carpal_middle_phalanx_5';
 Shape2351 := TShapeNode.Create;
 LineSet2352 := TLineSetNode.Create;
 LineSet2352.SetVertexCount([2]);
-end;
-
-procedure InitJin20fSegmentedPart186;
-begin
 ColorRGBA2353 := TColorRGBANode.Create;
 ColorRGBA2353.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
 LineSet2352.Color := ColorRGBA2353;
 Coordinate2354 := TCoordinateNode.Create;
 Coordinate2354.SetPoint([Vector3(-0.1813, 0.621, -0.03715), Vector3(-0.18297, 0.6381, -0.0371)]);
 LineSet2352.Coord := Coordinate2354;
+AddLinePickGeometry(HAnimSegment2350, LineSet2352);
 Shape2351.Geometry := LineSet2352;
 HAnimSegment2350.FdChildren.Add(Shape2351);
 HAnimJoint2349.FdChildren.Add(HAnimSegment2350);
 HAnimJoint2355 := THAnimJointNode.Create;
 HAnimJoint2355.X3DName := 'hanim_r_carpal_distal_interphalangeal_5';
-HAnimJoint2355.X3DName := 'r_carpal_distal_interphalangeal_5';
+HAnimJoint2355.FdName.Value := 'r_carpal_distal_interphalangeal_5';
 HAnimJoint2355.Center := Vector3(-0.18045, 0.602325, -0.03697);
 HAnimSegment2356 := THAnimSegmentNode.Create;
 HAnimSegment2356.X3DName := 'hanim_r_carpal_distal_phalanx_5';
-HAnimSegment2356.X3DName := 'r_carpal_distal_phalanx_5';
+end;
+
+procedure InitJin20fSegmentedPart190;
+begin
+HAnimSegment2356.FdName.Value := 'r_carpal_distal_phalanx_5';
 HAnimSite2357 := THAnimSiteNode.Create;
 HAnimSite2357.X3DName := 'hanim_r_carpal_distal_phalanx_5_tip';
-HAnimSite2357.X3DName := 'r_carpal_distal_phalanx_5';
+HAnimSite2357.FdName.Value := 'r_carpal_distal_phalanx_5';
 HAnimSite2357.Translation := Vector3(-0.172, 0.58, -0.039);
 TouchSensor2358 := TTouchSensorNode.Create;
 TouchSensor2358.Description := 'HAnimSite 110 hanim_r_carpal_distal_phalanx_5_tip';
@@ -10617,10 +10909,6 @@ Coordinate2364 := TCoordinateNode.Create;
 Coordinate2364.SetPoint([Vector3(0, 0.01, 0), Vector3(-0.01, 0, 0), Vector3(0, 0, 0.01), Vector3(0.01, 0, 0), Vector3(0, 0, -0.01), Vector3(0, -0.01, 0)]);
 IndexedFaceSet2362.Coord := Coordinate2364;
 Shape2359.Geometry := IndexedFaceSet2362;
-end;
-
-procedure InitJin20fSegmentedPart187;
-begin
 HAnimSite2357.FdChildren.Add(Shape2359);
 Billboard2365 := TBillboardNode.Create;
 Billboard2365.AxisOfRotation := Vector3(0, 0, 0);
@@ -10636,6 +10924,10 @@ HAnimSite2357.FdChildren.Add(Billboard2365);
 HAnimSegment2356.FdChildren.Add(HAnimSite2357);
 Shape2369 := TShapeNode.Create;
 LineSet2370 := TLineSetNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart191;
+begin
 LineSet2370.SetVertexCount([2]);
 ColorRGBA2371 := TColorRGBANode.Create;
 ColorRGBA2371.SetColor([Vector4(1, 1, 0, 1), Vector4(1, 1, 0, 1)]);
@@ -10643,6 +10935,7 @@ LineSet2370.Color := ColorRGBA2371;
 Coordinate2372 := TCoordinateNode.Create;
 Coordinate2372.SetPoint([Vector3(-0.18045, 0.602325, -0.03697), Vector3(-0.1813, 0.621, -0.03715)]);
 LineSet2370.Coord := Coordinate2372;
+AddLinePickGeometry(HAnimSegment2356, LineSet2370);
 Shape2369.Geometry := LineSet2370;
 HAnimSegment2356.FdChildren.Add(Shape2369);
 HAnimJoint2355.FdChildren.Add(HAnimSegment2356);
@@ -10661,10 +10954,6 @@ HAnimJoint1107.FdChildren.Add(HAnimJoint1113);
 HAnimJoint1101.FdChildren.Add(HAnimJoint1107);
 HAnimJoint1095.FdChildren.Add(HAnimJoint1101);
 HAnimJoint1089.FdChildren.Add(HAnimJoint1095);
-end;
-
-procedure InitJin20fSegmentedPart188;
-begin
 HAnimJoint1083.FdChildren.Add(HAnimJoint1089);
 HAnimJoint1017.FdChildren.Add(HAnimJoint1083);
 HAnimJoint987.FdChildren.Add(HAnimJoint1017);
@@ -10679,6 +10968,10 @@ HAnimJoint11.FdChildren.Add(HAnimJoint861);
 HAnimHumanoid10.FdSkeleton.Add(HAnimJoint11);
 Group3.FdChildren.Add(HAnimHumanoid10);
 NavigationInfo2373 := TNavigationInfoNode.Create;
+end;
+
+procedure InitJin20fSegmentedPart192;
+begin
 NavigationInfo2373.Headlight := False;
 Group3.FdChildren.Add(NavigationInfo2373);
 Background2374 := TBackgroundNode.Create;
@@ -10705,10 +10998,6 @@ Material2380.EmissiveColor := Vector3(0, 1, 0);
 Appearance2379.Material := Material2380;
 Shape2378.Appearance := Appearance2379;
 Sphere2381 := TSphereNode.Create;
-end;
-
-procedure InitJin20fSegmentedPart189;
-begin
 Sphere2381.Radius := 0.01;
 Shape2378.Geometry := Sphere2381;
 Transform2377.FdChildren.Add(Shape2378);
@@ -10924,6 +11213,9 @@ begin
   InitJin20fSegmentedPart187;
   InitJin20fSegmentedPart188;
   InitJin20fSegmentedPart189;
+  InitJin20fSegmentedPart190;
+  InitJin20fSegmentedPart191;
+  InitJin20fSegmentedPart192;
 end;
 
 function CreateJin20fSegmented: TX3DRootNode;
@@ -10933,6 +11225,8 @@ begin
   InitJin20fSegmentedGroup2;
   InitJin20fSegmentedGroup3;
   InitJin20fSegmentedGroup4;
+  HAnimHumanoid10.FixJoints;
+  HAnimHumanoid10.ApplyRestPose;
   Result := X3D0;
 end;
 

@@ -1,5 +1,7 @@
 unit HalloweenPumpkinLanternKnight;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -164,7 +166,7 @@ X3D0.Meta['title'] := 'HalloweenPumpkinLanternKnight.x3d';
 X3D0.Meta['description'] := 'Converted glTF model showing use of Tangent node for advanced Physically Based Modeling (PBR) effects. Tangent is developmental in X3D version 4.1 draft specification.';
 X3D0.Meta['created'] := '22 October 2019';
 X3D0.Meta['converted'] := '10 July 2025';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:55:23 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:46:42 GMT';
 X3D0.Meta['creator'] := 'outcast945 https://sketchfab.com/outcast945';
 X3D0.Meta['reference'] := 'https://sketchfab.com/3d-models/halloween-pumpkin-lantern-knight-13b06d0843d94b179c1d9dc2c67e5ed4';
 X3D0.Meta['source'] := 'HalloweenPumpkinLanternKnightScene.gltf';

@@ -4,24 +4,53 @@ unit HAnimGimbalJointController22;
 
 interface
 
-uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported, CastleSceneCore;
+uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported, CastleSceneCore{$ifdef MSWINDOWS}, Variants{$endif}, DOM, CastleKeysMouse;
 
 function CreateHAnimGimbalJointController22: TX3DRootNode;
 procedure RegisterHAnimGimbalJointController22Scripts(const Scene: TCastleSceneCore);
 procedure DetachHAnimGimbalJointController22Scripts;
 procedure UpdateHAnimGimbalJointController22Scripts(const SecondsPassed: Single);
 function HandleKeyHAnimGimbalJointController22Scripts(const AKey: String; const AShift: Boolean = False; const AAlt: Boolean = False; const ACtrl: Boolean = False): Boolean;
+function HandlePressHAnimGimbalJointController22Scripts(const Event: TInputPressRelease; const ContainerHeight: Single): Boolean;
+function HandleReleaseHAnimGimbalJointController22Scripts(const Event: TInputPressRelease; const ContainerHeight: Single): Boolean;
+function HandleMotionHAnimGimbalJointController22Scripts(const Event: TInputMotion; const ContainerHeight: Single): Boolean;
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif};
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, X3DLoad, CastleWindow, CastleUriUtils, CastleFilesUtils, XMLRead, XMLWrite, CastleXmlUtils, CastleStringUtils;
 
 type
+  TScript3213Script_JsTimerKind = (TScript3213Script_tkSayLater, TScript3213Script_tkDelayedBeep, TScript3213Script_tkGeneric);
+  TScript3213Script_JsTimer = record
+    Id: Integer;
+    Kind: TScript3213Script_JsTimerKind;
+    RemainingSec: Single;
+    Msg: String;
+    Freq: Single;
+    Dur: Single;
+    Vol: Single;
+    Pan: Single;
+    WaveType: String;
+  end;
+  TScript3213Script_JsTimerArray = array of TScript3213Script_JsTimer;
+  TScript3213Script_JsKeyEvent = record
+    Key: String;
+    ShiftKey: Boolean;
+    AltKey: Boolean;
+    CtrlKey: Boolean;
+    MetaKey: Boolean;
+  end;
+  TScript3213Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript3213Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript3213Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript3213Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript3213Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
   TScript3213Script_MFNodeArray = array of TX3DNode;
   TScript3213Script_MFStringArray = array of String;
   TScript3213Script_MFInt32Array = array of Int32;
   TScript3213Script_MFFloatArray = array of Single;
   TScript3213Script_MFVec3Array = array of TVector3;
+  TScript3213Script_DomNodeArray = array of TDOMNode;
   TScript3213Script_MF2DFloatArray = array of TScript3213Script_MFFloatArray;
   TScript3213Script_MF2DInt32Array = array of TScript3213Script_MFInt32Array;
   TScript3213Script_StrNodePair = record
@@ -39,9 +68,19 @@ type
     Val: Integer;
   end;
   TScript3213Script_StrIntMap = array of TScript3213Script_StrIntPair;
+  TScript3213Script_StrDomNodePair = record
+    Key: String;
+    Val: TDOMNode;
+  end;
+  TScript3213Script_StrDomNodeMap = array of TScript3213Script_StrDomNodePair;
+  TScript3213Script_InputEvent = record
+    EventType, Key, Code, PointerType: String;
+    KeyCode, Button, Buttons, DeltaMode, PointerId: Integer;
+    Shift, Alt, Ctrl, Meta, Repeated: Boolean;
+    ClientX, ClientY, MovementX, MovementY, DeltaX, DeltaY: Single;
+  end;
   TScript3213Script = class
   private
-    FCurrentTime: TFloatTime;
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
     Fjoints: TScript3213Script_MFNodeArray;
@@ -88,7 +127,6 @@ type
     FdragLogged: Boolean;
     Flnames: TScript3213Script_MFStringArray;
     FlmatOf: TScript3213Script_StrNodeMap;
-    Fli: Integer;
     FlastRot: TVector4;
     FuiSrc: Integer;
     FactiveIn: Integer;
@@ -117,7 +155,30 @@ type
     FhoverJ: Integer;
     FlastTypedLen: Integer;
     FdepthOf: TScript3213Script_MFInt32Array;
+    FMasterGain: Single;
+    FTimers: TScript3213Script_JsTimerArray;
+    FNextTimerId: Integer;
+    FSayTimer: Integer;
+    {$ifdef MSWINDOWS}
+    FSapiVoice: Variant;
+    {$endif}
+    FOnBeep: TScript3213Script_JsBeepEvent;
+    FOnSpeak: TScript3213Script_JsSpeechEvent;
+    FOnStopSpeech: TScript3213Script_JsStopSpeechEvent;
+    FOnSaveText: TScript3213Script_JsSaveTextEvent;
+    FOnApplyImport: TScript3213Script_JsApplyImportEvent;
+    FJsEventHandled: Boolean;
+    FJsDomDocs: array of TXMLDocument;
     procedure FlushOutputs(const Time: TX3DTime);
+    function JsAudioInit: Boolean;
+    procedure JsAudioSetMasterGain(const AGain: Single);
+    procedure JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+    procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+    procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
+    procedure JsSpeechCancel;
+    function JsSetTimeout(const AKind: TScript3213Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    procedure JsClearTimeout(const AId: Integer);
+    function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     function JsToFixed(const V: Double; const Digits: Integer): String;
     function GetNodeMFFloat(const Node: TX3DNode; const FieldName: String): TScript3213Script_MFFloatArray;
     procedure SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
@@ -134,13 +195,22 @@ type
     function Int32ArrayToFloatArray(const A: array of Int32): TScript3213Script_MFFloatArray;
     function GetNodeVec3(const Node: TX3DNode; const FieldName: String): TVector3;
     procedure SendNodeMFVec3(const Node: TX3DNode; const EventName: String; const Val: array of TVector3; const Time: TX3DTime);
-    function NodeToStr(const Node: TX3DNode): String;
+    function JsDomParse(const Text: String): TDOMNode;
+    function JsDomGetElementsByTagName(const N: TDOMNode; const Tag: String): TScript3213Script_DomNodeArray;
+    function JsDomGetAttribute(const N: TDOMNode; const AttrName: String): String;
+    function JsDomHasAttribute(const N: TDOMNode; const AttrName: String): Boolean;
+    procedure JsDomSetAttribute(const N: TDOMNode; const AttrName, AttrValue: String);
+    function JsDomDocumentElement(const N: TDOMNode): TDOMNode;
+    function JsDomNodeName(const N: TDOMNode): String;
+    function JsDomSerialize(const N: TDOMNode): String;
+    function NodeToXmlString(const Node: TX3DNode): String;
     function CoalesceFloat(const A, B: Double): Double;
     function JsRegexExec(const Pattern, Text: String): TScript3213Script_MFStringArray;
     function CoalesceInt(const A, B: Integer): Integer;
     function GetNodeBool(const Node: TX3DNode; const FieldName: String): Boolean;
     function JsNowMs: Double;
     function JsArrayIndexOf(const Arr: array of String; const Val: String): Integer; overload;
+    procedure JsDomFreeAll;
   public
     constructor Create(const AHandlerPrefix: String; const AField_joints: TMFNode = nil; const AField_lmats: TMFNode = nil; const AField_mats: TMFNode = nil; const AField_sensors: TMFNode = nil; const AField_ringXf: TMFNode = nil; const AField_ringMat: TMFNode = nil; const AField_label: TSFNode = nil; const AField_humanoid: TSFNode = nil; const AField_ioText: TSFNode = nil; const AField_jxf: TMFNode = nil; const AField_lcoords: TMFNode = nil; const AField_knobXf: TMFNode = nil; const AField_planeSens: TMFNode = nil; const AField_inMat: TMFNode = nil; const AField_inTxt: TMFNode = nil; const AField_minTxt: TMFNode = nil; const AField_maxTxt: TMFNode = nil; const AField_outTxt: TSFNode = nil; const AField_tknobXf: TMFNode = nil; const AField_tplaneSens: TMFNode = nil; const AField_tinMat: TMFNode = nil; const AField_tinTxt: TMFNode = nil; const AField_strSens: TSFNode = nil; const AField_strSensT: TSFNode = nil; const AField_statusText: TSFNode = nil; const AField_helpSwitch: TSFNode = nil; const AField_btnMats: TMFNode = nil; const AField_knobMats: TMFNode = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3213Script;
@@ -148,6 +218,20 @@ type
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
+    function DispatchInputEvent(var Ev: TScript3213Script_InputEvent): Boolean;
+    function HandleInputPress(const Event: TInputPressRelease; const ContainerHeight: Single): Boolean;
+    function HandleInputRelease(const Event: TInputPressRelease; const ContainerHeight: Single): Boolean;
+    function HandleInputMotion(const Event: TInputMotion; const ContainerHeight: Single): Boolean;
+    function JsKeyName(const K: TKey; const KS: String): String;
+    function JsKeyCode(const K: TKey; const KS: String): String;
+    function HandleKeyDown(const AKey: String; const AShift, AAlt, ACtrl: Boolean; const AKeyCode: Integer): Boolean;
+    procedure Update(const SecondsPassed: Single);
+    property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
+    property OnBeep: TScript3213Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript3213Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript3213Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript3213Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript3213Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Log(const m: String; const Time: TX3DTime);
     function RotAbout(const k: Integer; const a: Single; const name: String; const Time: TX3DTime): TVector4;
     function Clamp(const v: Single; const lo: Single; const hi: Single; const Time: TX3DTime): Single;
@@ -194,7 +278,7 @@ type
     procedure SaveText(const fname: String; const text: String; const Time: TX3DTime);
     function NormalizeBody(const body: String; const Time: TX3DTime): String;
     procedure ExportNow(const Time: TX3DTime);
-    procedure ApplyImport(const text: String; const fname: Single; const Time: TX3DTime);
+    procedure ApplyImport(const text: String; const fname: String; const Time: TX3DTime);
     procedure ImportNow(const Time: TX3DTime);
     procedure ExportHumanoid(Value: TX3DField; const Time: TX3DTime);
     procedure ImportHumanoid(Value: TX3DField; const Time: TX3DTime);
@@ -263,16 +347,16 @@ type
     procedure EarTypedKey(const str: String; const Time: TX3DTime);
     procedure EarCommit(const grp: Integer; const Time: TX3DTime);
     procedure EarBad(const Time: TX3DTime);
-    procedure Consume(const e: TX3DNode; const Time: TX3DTime);
+    procedure Consume(const e: TScript3213Script_InputEvent; const Time: TX3DTime);
     procedure SetMode(const m: String; const Time: TX3DTime);
     procedure FocusAxis(const k: Integer; const Time: TX3DTime);
     procedure AfterMove(const hit: Integer; const Time: TX3DTime);
-    procedure Nudge(const dir: Integer; const mult: Single; const Time: TX3DTime);
+    procedure Nudge(const dir: Integer; const mult: Integer; const Time: TX3DTime);
     procedure Jump(const which: String; const Time: TX3DTime);
     procedure Describe(const Time: TX3DTime);
     procedure ToggleHelp(const Time: TX3DTime);
-    procedure TypingKey(const e: TX3DNode; const key: String; const Time: TX3DTime);
-    procedure OnKey(const e: TX3DNode; const Time: TX3DTime);
+    procedure TypingKey(const e: TScript3213Script_InputEvent; const key: String; const Time: TX3DTime);
+    procedure OnKey(const e: TScript3213Script_InputEvent; const Time: TX3DTime);
     procedure A11yInit(const Time: TX3DTime);
     procedure OvJ_humanoid_root(Value: TX3DField; const Time: TX3DTime);
     procedure OvJ_sacroiliac(Value: TX3DField; const Time: TX3DTime);
@@ -613,7 +697,6 @@ type
     procedure Pick_r_metacarpophalangeal_5(Value: TX3DField; const Time: TX3DTime);
     procedure Pick_r_carpal_proximal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
     procedure Pick_r_carpal_distal_interphalangeal_5(Value: TX3DField; const Time: TX3DTime);
-    procedure Update(const SecondsPassed: Single);
   end;
 
   THAnimGimbalJointController22ScriptBinder = class
@@ -3994,11 +4077,55 @@ begin
   M[High(M)].Val := V;
 end;
 
-constructor TScript3213Script.Create(const AHandlerPrefix: String; const AField_joints: TMFNode = nil; const AField_lmats: TMFNode = nil; const AField_mats: TMFNode = nil; const AField_sensors: TMFNode = nil; const AField_ringXf: TMFNode = nil; const AField_ringMat: TMFNode = nil; const AField_label: TSFNode = nil; const AField_humanoid: TSFNode = nil; const AField_ioText: TSFNode = nil; const AField_jxf: TMFNode = nil; const AField_lcoords: TMFNode = nil; const AField_knobXf: TMFNode = nil; const AField_planeSens: TMFNode = nil; const AField_inMat: TMFNode = nil; const AField_inTxt: TMFNode = nil; const AField_minTxt: TMFNode = nil; const AField_maxTxt: TMFNode = nil; const AField_outTxt: TSFNode = nil; const AField_tknobXf: TMFNode = nil; const AField_tplaneSens: TMFNode = nil; const AField_tinMat: TMFNode = nil; const AField_tinTxt: TMFNode = nil; const AField_strSens: TSFNode = nil; const AField_strSensT: TSFNode = nil; const AField_statusText: TSFNode = nil; const AField_helpSwitch: TSFNode = nil; const AField_btnMats: TMFNode = nil; const AField_knobMats: TMFNode = nil);
+function JsStrDomNodeMapHas(const M: TScript3213Script_StrDomNodeMap; const K: String): Boolean; overload;
 var
   _i: Integer;
 begin
+  for _i := 0 to High(M) do
+    if M[_i].Key = K then
+    begin
+      Result := True;
+      Exit;
+    end;
+  Result := False;
+end;
+
+function JsStrDomNodeMapGet(const M: TScript3213Script_StrDomNodeMap; const K: String): TDOMNode; overload;
+var
+  _i: Integer;
+begin
+  for _i := 0 to High(M) do
+    if M[_i].Key = K then
+    begin
+      Result := M[_i].Val;
+      Exit;
+    end;
+  Result := nil;
+end;
+
+procedure JsStrDomNodeMapSet(var M: TScript3213Script_StrDomNodeMap; const K: String; const V: TDOMNode); overload;
+var
+  _i: Integer;
+begin
+  for _i := 0 to High(M) do
+    if M[_i].Key = K then
+    begin
+      M[_i].Val := V;
+      Exit;
+    end;
+  SetLength(M, Length(M) + 1);
+  M[High(M)].Key := K;
+  M[High(M)].Val := V;
+end;
+
+constructor TScript3213Script.Create(const AHandlerPrefix: String; const AField_joints: TMFNode = nil; const AField_lmats: TMFNode = nil; const AField_mats: TMFNode = nil; const AField_sensors: TMFNode = nil; const AField_ringXf: TMFNode = nil; const AField_ringMat: TMFNode = nil; const AField_label: TSFNode = nil; const AField_humanoid: TSFNode = nil; const AField_ioText: TSFNode = nil; const AField_jxf: TMFNode = nil; const AField_lcoords: TMFNode = nil; const AField_knobXf: TMFNode = nil; const AField_planeSens: TMFNode = nil; const AField_inMat: TMFNode = nil; const AField_inTxt: TMFNode = nil; const AField_minTxt: TMFNode = nil; const AField_maxTxt: TMFNode = nil; const AField_outTxt: TSFNode = nil; const AField_tknobXf: TMFNode = nil; const AField_tplaneSens: TMFNode = nil; const AField_tinMat: TMFNode = nil; const AField_tinTxt: TMFNode = nil; const AField_strSens: TSFNode = nil; const AField_strSensT: TSFNode = nil; const AField_statusText: TSFNode = nil; const AField_helpSwitch: TSFNode = nil; const AField_btnMats: TMFNode = nil; const AField_knobMats: TMFNode = nil);
+var
+  li: Integer;
+  _i: Integer;
+begin
   inherited Create;
+    FMasterGain := 0.6;
+    FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
   Fjoints := nil;
@@ -4045,7 +4172,6 @@ begin
   FdragLogged := False;
   Flnames := nil;
   FlmatOf := nil;
-  Fli := 0;
   FlastRot := Vector4(0, 0, 0, 0);
   FuiSrc := 0;
   FactiveIn := 0;
@@ -4671,11 +4797,9 @@ begin
   Flnames[144] := 'r_carpal_proximal_interphalangeal_5';
   Flnames[145] := 'r_carpal_distal_interphalangeal_5';
   FlmatOf := nil;
-  Fli := 0;
-  while Fli <= Length(Flnames) - 1 do
+  for li := 0 to (Length(Flnames)) - 1 do
   begin
-    JsStrNodeMapSet(FlmatOf, Flnames[Fli], Flmats[Fli]);
-    Inc(Fli);
+    JsStrNodeMapSet(FlmatOf, Flnames[li], Flmats[li]);
   end;
   FlastRot := Vector4(0, 0, 0, 0);
   FuiSrc := -1;
@@ -4745,17 +4869,610 @@ end;
 
 destructor TScript3213Script.Destroy;
 begin
+  JsDomFreeAll;
+    SetLength(FTimers, 0);
+    {$ifdef MSWINDOWS}
+    FSapiVoice := Unassigned;
+    {$endif}
   inherited Destroy;
+end;
+
+function TScript3213Script.DispatchInputEvent(var Ev: TScript3213Script_InputEvent): Boolean;
+var
+  Time: TX3DTime;
+begin
+  FJsEventHandled := False;
+  Time := TX3DTime.Oldest;
+  if Ev.EventType = 'keydown' then OnKey(Ev, Time);
+  if Ev.EventType = 'mousedown' then Unlock(Time);
+  Result := FJsEventHandled;
+end;
+
+function TScript3213Script.HandleInputPress(const Event: TInputPressRelease; const ContainerHeight: Single): Boolean;
+var
+  Ev: TScript3213Script_InputEvent;
+begin
+  Result := False;
+  FillChar(Ev, SizeOf(Ev), 0);
+  Ev.Shift := mkShift in Event.ModifiersDown;
+  Ev.Alt := mkAlt in Event.ModifiersDown;
+  Ev.Ctrl := mkCtrl in Event.ModifiersDown;
+  Ev.ClientX := Event.Position.X;
+  Ev.ClientY := ContainerHeight - Event.Position.Y;
+  case Event.EventType of
+    itKey:
+      begin
+        Ev.EventType := 'keydown';
+        Ev.Key := JsKeyName(Event.Key, Event.KeyString);
+        Ev.Code := JsKeyCode(Event.Key, Event.KeyString);
+        Ev.KeyCode := Ord(Event.Key);
+        Ev.Repeated := Event.KeyRepeated;
+      end;
+    itMouseButton:
+      begin
+        Ev.EventType := 'mousedown';
+        Ev.Button := Ord(Event.MouseButton);
+        Ev.Buttons := 1 shl Ord(Event.MouseButton);
+        Ev.PointerId := Event.FingerIndex;
+      end;
+    itMouseWheel:
+      begin
+        Ev.EventType := 'wheel';
+        if Event.MouseWheelVertical then Ev.DeltaY := -Event.MouseWheelScroll * 100
+        else Ev.DeltaX := -Event.MouseWheelScroll * 100;
+      end;
+    else Exit;
+  end;
+  Result := DispatchInputEvent(Ev);
+  if Result and (Event.EventType = itKey) and (Ev.Key <> 'Escape') then
+  begin
+    if (FactiveIn >= 0) or (FactiveT >= 0) then Result := False;
+  end;
+end;
+
+function TScript3213Script.HandleInputRelease(const Event: TInputPressRelease; const ContainerHeight: Single): Boolean;
+var
+  Ev: TScript3213Script_InputEvent;
+begin
+  Result := False;
+  FillChar(Ev, SizeOf(Ev), 0);
+  Ev.Shift := mkShift in Event.ModifiersDown;
+  Ev.Alt := mkAlt in Event.ModifiersDown;
+  Ev.Ctrl := mkCtrl in Event.ModifiersDown;
+  Ev.ClientX := Event.Position.X;
+  Ev.ClientY := ContainerHeight - Event.Position.Y;
+  case Event.EventType of
+    itKey:
+      begin
+        Ev.EventType := 'keyup';
+        Ev.Key := JsKeyName(Event.Key, Event.KeyString);
+        Ev.Code := JsKeyCode(Event.Key, Event.KeyString);
+        Ev.KeyCode := Ord(Event.Key);
+        Ev.Repeated := Event.KeyRepeated;
+      end;
+    itMouseButton:
+      begin
+        Ev.EventType := 'mouseup';
+        Ev.Button := Ord(Event.MouseButton);
+        Ev.Buttons := 1 shl Ord(Event.MouseButton);
+        Ev.PointerId := Event.FingerIndex;
+      end;
+    itMouseWheel:
+      begin
+        Ev.EventType := 'wheel';
+        if Event.MouseWheelVertical then Ev.DeltaY := -Event.MouseWheelScroll * 100
+        else Ev.DeltaX := -Event.MouseWheelScroll * 100;
+      end;
+    else Exit;
+  end;
+  Result := DispatchInputEvent(Ev);
+  if Ev.EventType = 'mouseup' then
+  begin
+    Ev.EventType := 'click';
+    if DispatchInputEvent(Ev) then Result := True;
+  end;
+end;
+
+function TScript3213Script.HandleInputMotion(const Event: TInputMotion; const ContainerHeight: Single): Boolean;
+var
+  Ev: TScript3213Script_InputEvent;
+  B: TCastleMouseButton;
+begin
+  FillChar(Ev, SizeOf(Ev), 0);
+  Ev.EventType := 'mousemove';
+  Ev.ClientX := Event.Position.X;
+  Ev.ClientY := ContainerHeight - Event.Position.Y;
+  Ev.MovementX := Event.Delta.X;
+  Ev.MovementY := -Event.Delta.Y;
+  Ev.PointerId := Event.FingerIndex;
+  for B := Low(TCastleMouseButton) to High(TCastleMouseButton) do
+    if B in Event.Pressed then Ev.Buttons := Ev.Buttons or (1 shl Ord(B));
+  Result := DispatchInputEvent(Ev);
+end;
+
+function TScript3213Script.JsKeyName(const K: TKey; const KS: String): String;
+begin
+  case K of
+    keyArrowUp: Result := 'ArrowUp';
+    keyArrowDown: Result := 'ArrowDown';
+    keyArrowLeft: Result := 'ArrowLeft';
+    keyArrowRight: Result := 'ArrowRight';
+    keyEnter: Result := 'Enter';
+    keyEscape: Result := 'Escape';
+    keyBackSpace: Result := 'Backspace';
+    keyTab: Result := 'Tab';
+    keyDelete: Result := 'Delete';
+    keyInsert: Result := 'Insert';
+    keyHome: Result := 'Home';
+    keyEnd: Result := 'End';
+    keyPageUp: Result := 'PageUp';
+    keyPageDown: Result := 'PageDown';
+    keyShift: Result := 'Shift';
+    keyCtrl: Result := 'Control';
+    keyAlt: Result := 'Alt';
+    keySpace: Result := ' ';
+    key0..key9: Result := Chr(Ord('0') + Ord(K) - Ord(key0));
+    keyA..keyZ:
+      begin
+        if Length(KS) = 1 then Result := KS
+        else Result := Chr(Ord('a') + Ord(K) - Ord(keyA));
+      end;
+    keyF1..keyF12: Result := 'F' + IntToStr(Ord(K) - Ord(keyF1) + 1);
+    else
+      if Length(KS) > 0 then Result := KS else Result := KeyToStr(K);
+  end;
+end;
+
+function TScript3213Script.JsKeyCode(const K: TKey; const KS: String): String;
+begin
+  if (K >= keyA) and (K <= keyZ) then Result := 'Key' + Chr(Ord('A') + Ord(K) - Ord(keyA))
+  else if (K >= key0) and (K <= key9) then Result := 'Digit' + Chr(Ord('0') + Ord(K) - Ord(key0))
+  else if K = keySpace then Result := 'Space'
+  else Result := JsKeyName(K, KS);
+end;
+
+function TScript3213Script.HandleKeyDown(const AKey: String; const AShift, AAlt, ACtrl: Boolean; const AKeyCode: Integer): Boolean;
+var
+  Ev: TScript3213Script_InputEvent;
+  NormKey: String;
+begin
+  NormKey := AKey;
+  if (NormKey = 'Return') or (NormKey = 'Enter') then NormKey := 'Enter'
+  else if (NormKey = 'BackSpace') or (NormKey = 'Backspace') then NormKey := 'Backspace'
+  else if (NormKey = 'Space') or (NormKey = 'space') then NormKey := ' '
+  else if (NormKey = 'Del') or (NormKey = 'Delete') then NormKey := 'Delete'
+  else if (NormKey = 'Up') or (NormKey = 'ArrowUp') then NormKey := 'ArrowUp'
+  else if (NormKey = 'Down') or (NormKey = 'ArrowDown') then NormKey := 'ArrowDown'
+  else if (NormKey = 'Left') or (NormKey = 'ArrowLeft') then NormKey := 'ArrowLeft'
+  else if (NormKey = 'Right') or (NormKey = 'ArrowRight') then NormKey := 'ArrowRight'
+  else if (NormKey = 'Page Up') or (NormKey = 'PageUp') then NormKey := 'PageUp'
+  else if (NormKey = 'Page Down') or (NormKey = 'PageDown') then NormKey := 'PageDown'
+  else if (NormKey = 'Esc') or (NormKey = 'Escape') then NormKey := 'Escape';
+  FillChar(Ev, SizeOf(Ev), 0);
+  Ev.EventType := 'keydown';
+  Ev.Key := NormKey;
+  Ev.Code := NormKey;
+  Ev.KeyCode := AKeyCode;
+  Ev.Shift := AShift;
+  Ev.Alt := AAlt;
+  Ev.Ctrl := ACtrl;
+  Result := DispatchInputEvent(Ev);
 end;
 
 procedure TScript3213Script.Detach;
 begin
+    SetLength(FTimers, 0);
 end;
 
 procedure TScript3213Script.FlushOutputs(const Time: TX3DTime);
 begin
 end;
 
+function TScript3213Script.JsAudioInit: Boolean;
+begin
+  try
+    SoundEngine.Enabled := True;
+    Result := SoundEngine.Enabled;
+  except
+    Result := False;
+  end;
+end;
+
+procedure TScript3213Script.JsAudioSetMasterGain(const AGain: Single);
+begin
+  FMasterGain := AGain;
+end;
+
+procedure TScript3213Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+const
+  RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
+  WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
+  FMT_HDR:  array[0..3] of Byte = ($66, $6D, $74, $20);
+  DATA_HDR: array[0..3] of Byte = ($64, $61, $74, $61);
+var
+  SampleRate, TotalSamples, DataBytes, i: Integer;
+  LeftSample, RightSample: Integer;
+  PeakVol, LeftGain, RightGain, T, Env, Phase, SVal, SampleVal: Single;
+  Attack: Single;
+  Mem: TMemoryStream;
+  Sound: TCastleSound;
+  Playing: TCastlePlayingSound;
+  U16: Word;
+  U32: Cardinal;
+  I16: SmallInt;
+begin
+  if Assigned(FOnBeep) then
+    FOnBeep(Self, AFreq, ADur, AType, AVol, APan, ADelay);
+
+  if FMasterGain <= 0.001 then
+    FMasterGain := 0.6;
+  PeakVol := AVol * FMasterGain;
+  if PeakVol < 0.0 then PeakVol := 0.0 else if PeakVol > 1.0 then PeakVol := 1.0;
+  if (PeakVol <= 0.0001) or (ADur <= 0.001) or (AFreq <= 1.0) then Exit;
+
+  SoundEngine.Enabled := True;
+  SampleRate := 22050;
+  TotalSamples := Round(ADur * Single(SampleRate));
+  if TotalSamples < 1 then TotalSamples := 1;
+  DataBytes := TotalSamples * 4;
+
+  LeftGain := Sqrt(Max(0.0, 0.5 * (1.0 - APan)));
+  RightGain := Sqrt(Max(0.0, 0.5 * (1.0 + APan)));
+
+  Attack := Min(0.008, ADur * 0.2);
+
+  Mem := TMemoryStream.Create;
+  try
+    Mem.WriteBuffer(RIFF_HDR, 4);
+    U32 := 36 + Cardinal(DataBytes);
+    Mem.WriteBuffer(U32, 4);
+    Mem.WriteBuffer(WAVE_HDR, 4);
+    Mem.WriteBuffer(FMT_HDR, 4);
+    U32 := 16;
+    Mem.WriteBuffer(U32, 4);
+    U16 := 1;
+    Mem.WriteBuffer(U16, 2);
+    U16 := 2;
+    Mem.WriteBuffer(U16, 2);
+    U32 := Cardinal(SampleRate);
+    Mem.WriteBuffer(U32, 4);
+    U32 := Cardinal(SampleRate * 4);
+    Mem.WriteBuffer(U32, 4);
+    U16 := 4;
+    Mem.WriteBuffer(U16, 2);
+    U16 := 16;
+    Mem.WriteBuffer(U16, 2);
+    Mem.WriteBuffer(DATA_HDR, 4);
+    U32 := Cardinal(DataBytes);
+    Mem.WriteBuffer(U32, 4);
+
+    for i := 0 to TotalSamples - 1 do
+    begin
+      T := i / Single(SampleRate);
+      if (Attack > 0.0001) and (T < Attack) then
+        Env := T / Attack
+      else if ADur > Attack then
+        Env := Power(0.01, (T - Attack) / (ADur - Attack))
+      else
+        Env := 1.0;
+      if (ADur - T) < 0.002 then
+        Env := Env * Max(0.0, (ADur - T) / 0.002);
+
+      Phase := 2.0 * Pi * AFreq * T;
+      if (AType = 'square') or (AType = 'sq') then
+      begin
+        if Sin(Phase) >= 0.0 then SVal := 1.0 else SVal := -1.0;
+      end
+      else if (AType = 'sawtooth') or (AType = 'saw') then
+      begin
+        SVal := 2.0 * Frac(AFreq * T + 0.5) - 1.0;
+      end
+      else if (AType = 'triangle') or (AType = 'tri') then
+      begin
+        SVal := 2.0 * Abs(2.0 * Frac(AFreq * T + 0.75) - 1.0) - 1.0;
+      end
+      else
+      begin
+        SVal := Sin(Phase);
+      end;
+
+      SampleVal := SVal * PeakVol * Env;
+      LeftSample := Round(SampleVal * LeftGain * 32760.0);
+      RightSample := Round(SampleVal * RightGain * 32760.0);
+      if LeftSample < -32767 then LeftSample := -32767 else if LeftSample > 32767 then LeftSample := 32767;
+      if RightSample < -32767 then RightSample := -32767 else if RightSample > 32767 then RightSample := 32767;
+
+      I16 := SmallInt(LeftSample);
+      Mem.WriteBuffer(I16, 2);
+      I16 := SmallInt(RightSample);
+      Mem.WriteBuffer(I16, 2);
+    end;
+
+    Mem.Position := 0;
+    Playing := nil;
+    try
+      Playing := TCastlePlayingSound.Create(nil);
+      Playing.Volume := 1.0;
+      Sound := TCastleSound.Create(Playing);
+      Sound.LoadFromStream(Mem, 'audio/wav');
+      Playing.Sound := Sound;
+      Playing.FreeOnStop := True;
+      SoundEngine.Play(Playing);
+    except
+      FreeAndNil(Playing);
+    end;
+  finally
+    Mem.Free;
+  end;
+end;
+
+procedure TScript3213Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+var
+  Idx: Integer;
+begin
+  Inc(FNextTimerId);
+  Idx := Length(FTimers);
+  SetLength(FTimers, Idx + 1);
+  FTimers[Idx].Id := FNextTimerId;
+  FTimers[Idx].Kind := TScript3213Script_tkDelayedBeep;
+  FTimers[Idx].RemainingSec := Max(0.0, ADelay);
+  FTimers[Idx].Msg := '';
+  FTimers[Idx].Freq := AFreq;
+  FTimers[Idx].Dur := ADur;
+  FTimers[Idx].WaveType := AType;
+  FTimers[Idx].Vol := AVol;
+  FTimers[Idx].Pan := APan;
+end;
+
+procedure TScript3213Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+{$ifdef MSWINDOWS}
+var
+  SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
+  SapiRate: Integer;
+{$endif}
+{$if defined(FPC) and defined(UNIX) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+var
+  P: TProcess;
+  {$if not defined(DARWIN)}
+  Spoken: Boolean;
+  {$endif}
+{$endif}
+begin
+  if Assigned(FOnSpeak) then
+    FOnSpeak(Self, AMsg, ARate);
+  try
+    {$ifdef MSWINDOWS}
+    SavedMask := GetExceptionMask;
+    try
+      SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]);
+      if VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice) then
+        FSapiVoice := CreateOleObject('SAPI.SpVoice');
+      if not (VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice)) then
+      begin
+        SapiRate := Round((ARate - 1.0) * 5.0);
+        if SapiRate < -10 then SapiRate := -10 else if SapiRate > 10 then SapiRate := 10;
+        FSapiVoice.Rate := SapiRate;
+        FSapiVoice.Speak(WideString(AMsg), 3);
+      end;
+    finally
+      SetExceptionMask(SavedMask);
+    end;
+    {$endif}
+    {$if defined(DARWIN) and not defined(IOS) and not defined(CASTLE_IOS)}
+    {$ifdef FPC}
+    P := TProcess.Create(nil);
+    try
+      P.Executable := '/usr/bin/say';
+      P.Parameters.Add('-r');
+      P.Parameters.Add(IntToStr(Round(ARate * 175)));
+      P.Parameters.Add(AMsg);
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+    {$endif}
+    {$endif}
+    {$if defined(UNIX) and not defined(DARWIN) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+    {$ifdef FPC}
+    Spoken := False;
+    try
+      P := TProcess.Create(nil);
+      try
+        P.Executable := 'spd-say';
+        P.Parameters.Add('-r');
+        P.Parameters.Add(IntToStr(Round((ARate - 1.0) * 50)));
+        P.Parameters.Add(AMsg);
+        P.Options := [];
+        P.Execute;
+        Spoken := True;
+      finally
+        P.Free;
+      end;
+    except
+    end;
+    if not Spoken then
+    begin
+      try
+        P := TProcess.Create(nil);
+        try
+          P.Executable := 'espeak-ng';
+          P.Parameters.Add('-s');
+          P.Parameters.Add(IntToStr(Round(ARate * 175)));
+          P.Parameters.Add(AMsg);
+          P.Options := [];
+          P.Execute;
+          Spoken := True;
+        finally
+          P.Free;
+        end;
+      except
+      end;
+    end;
+    if not Spoken then
+    begin
+      P := TProcess.Create(nil);
+      try
+        P.Executable := 'espeak';
+        P.Parameters.Add('-s');
+        P.Parameters.Add(IntToStr(Round(ARate * 175)));
+        P.Parameters.Add(AMsg);
+        P.Options := [];
+        P.Execute;
+      finally
+        P.Free;
+      end;
+    end;
+    {$endif}
+    {$endif}
+    {$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}
+    Messaging.Send(['speech-speak', AMsg, FloatToStr(ARate)]);
+    {$endif}
+  except
+  end;
+end;
+
+procedure TScript3213Script.JsSpeechCancel;
+{$ifdef MSWINDOWS}
+var
+  SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
+{$endif}
+{$if defined(FPC) and defined(UNIX) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+var
+  P: TProcess;
+{$endif}
+begin
+  if Assigned(FOnStopSpeech) then
+    FOnStopSpeech(Self);
+  {$ifdef MSWINDOWS}
+  try
+    if not (VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice)) then
+    begin
+      SavedMask := GetExceptionMask;
+      try
+        SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]);
+        FSapiVoice.Speak(WideString(''), 2);
+      finally
+        SetExceptionMask(SavedMask);
+      end;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(DARWIN) and not defined(IOS) and not defined(CASTLE_IOS) and defined(FPC)}
+  try
+    P := TProcess.Create(nil);
+    try
+      P.Executable := '/usr/bin/killall';
+      P.Parameters.Add('say');
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(UNIX) and not defined(DARWIN) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS) and defined(FPC)}
+  try
+    P := TProcess.Create(nil);
+    try
+      P.Executable := 'spd-say';
+      P.Parameters.Add('-C');
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}
+  Messaging.Send(['speech-cancel']);
+  {$endif}
+end;
+
+function TScript3213Script.JsSetTimeout(const AKind: TScript3213Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+var
+  Idx: Integer;
+begin
+  Inc(FNextTimerId);
+  Result := FNextTimerId;
+  Idx := Length(FTimers);
+  SetLength(FTimers, Idx + 1);
+  FTimers[Idx].Id := Result;
+  FTimers[Idx].Kind := AKind;
+  FTimers[Idx].RemainingSec := Max(0.0, AMilliseconds) / 1000.0;
+  FTimers[Idx].Msg := AMsg;
+  FTimers[Idx].Freq := 0;
+  FTimers[Idx].Dur := 0;
+  FTimers[Idx].Vol := 0;
+  FTimers[Idx].Pan := 0;
+  FTimers[Idx].WaveType := '';
+end;
+
+procedure TScript3213Script.JsClearTimeout(const AId: Integer);
+var
+  _i, _j: Integer;
+begin
+  if AId = 0 then Exit;
+  for _i := 0 to High(FTimers) do
+  begin
+    if FTimers[_i].Id = AId then
+    begin
+      for _j := _i to High(FTimers) - 1 do
+        FTimers[_j] := FTimers[_j + 1];
+      SetLength(FTimers, Length(FTimers) - 1);
+      Break;
+    end;
+  end;
+end;
+
+function TScript3213Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+begin
+  Result := JsSetTimeout(TScript3213Script_tkSayLater, AMilliseconds, AMsg);
+end;
+
+procedure TScript3213Script.Update(const SecondsPassed: Single);
+var
+  _i, _newLen: Integer;
+  _fired: array of TScript3213Script_JsTimer;
+begin
+  if Length(FTimers) = 0 then Exit;
+  SetLength(_fired, 0);
+  _newLen := 0;
+  for _i := 0 to High(FTimers) do
+  begin
+    FTimers[_i].RemainingSec := FTimers[_i].RemainingSec - SecondsPassed;
+    if FTimers[_i].RemainingSec <= 0.0001 then
+    begin
+      SetLength(_fired, Length(_fired) + 1);
+      _fired[High(_fired)] := FTimers[_i];
+    end
+    else
+    begin
+      FTimers[_newLen] := FTimers[_i];
+      Inc(_newLen);
+    end;
+  end;
+  SetLength(FTimers, _newLen);
+
+  for _i := 0 to High(_fired) do
+  begin
+    case _fired[_i].Kind of
+      TScript3213Script_tkSayLater:
+        begin
+          if FSayTimer = _fired[_i].Id then
+            FSayTimer := 0;
+          Say(_fired[_i].Msg, TX3DTime.Oldest);
+        end;
+      TScript3213Script_tkDelayedBeep:
+        begin
+          JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
+        end;
+    end;
+  end;
+end;
 function TScript3213Script.JsToFixed(const V: Double; const Digits: Integer): String;
 var
   FS: TFormatSettings;
@@ -4902,7 +5619,7 @@ begin
   if E is TSFFloatEvent then TSFFloatEvent(E).Send(Val, Time)
   else if E is TSFDoubleEvent then TSFDoubleEvent(E).Send(Val, Time)
   else if E is TSFTimeEvent then TSFTimeEvent(E).Send(Val, Time)
-  else if E is TSFInt32Event then TSFInt32Event(E).Send(Round(Val), Time)
+  else if E is TSFInt32Event then TSFInt32Event(E).Send(System.Round(Val), Time)
   else if E is TSFBoolEvent then TSFBoolEvent(E).Send(Val <> 0, Time);
 end;
 
@@ -4973,7 +5690,7 @@ begin
     Result := NaN;
     Exit;
   end;
-  NumPart := Copy(T, 1, _i - 1);
+  NumPart := System.Copy(T, 1, _i - 1);
   FillChar(FS, SizeOf(FS), 0);
   FS.DecimalSeparator := '.';
   if TryStrToFloat(NumPart, V, FS) then
@@ -5074,9 +5791,164 @@ begin
   end;
 end;
 
-function TScript3213Script.NodeToStr(const Node: TX3DNode): String;
+function TScript3213Script.JsDomParse(const Text: String): TDOMNode;
+var
+  Doc: TXMLDocument;
+  Stream: TStringStream;
+  Root: TDOMElement;
 begin
-  if Node = nil then Result := 'nil' else Result := Node.X3DName;
+  Doc := nil;
+  Stream := TStringStream.Create(Text);
+  try
+    try
+      ReadXMLFile(Doc, Stream);
+    except
+      on E: Exception do
+      begin
+        FreeAndNil(Doc);
+        Doc := TXMLDocument.Create;
+        Root := Doc.CreateElement('parsererror');
+        Doc.AppendChild(Root);
+        Root.AppendChild(Doc.CreateTextNode(StringToUtf16(E.Message)));
+      end;
+    end;
+  finally
+    FreeAndNil(Stream);
+  end;
+  SetLength(FJsDomDocs, Length(FJsDomDocs) + 1);
+  FJsDomDocs[High(FJsDomDocs)] := Doc;
+  Result := Doc;
+end;
+
+function TScript3213Script.JsDomGetElementsByTagName(const N: TDOMNode; const Tag: String): TScript3213Script_DomNodeArray;
+var
+  L: TDOMNodeList;
+  I: Integer;
+begin
+  Result := nil;
+  if N is TDOMElement then L := TDOMElement(N).GetElementsByTagName(StringToUtf16(Tag))
+  else if N is TDOMDocument then L := TDOMDocument(N).GetElementsByTagName(StringToUtf16(Tag))
+  else Exit;
+  SetLength(Result, L.Count);
+  for I := 0 to Integer(L.Count) - 1 do Result[I] := L[I];
+end;
+
+function TScript3213Script.JsDomGetAttribute(const N: TDOMNode; const AttrName: String): String;
+begin
+  if N is TDOMElement then Result := TDOMElement(N).AttributeStringDef(AttrName, '') else Result := '';
+end;
+
+function TScript3213Script.JsDomHasAttribute(const N: TDOMNode; const AttrName: String): Boolean;
+var
+  Dummy: String;
+begin
+  if N is TDOMElement then Result := TDOMElement(N).AttributeString(AttrName, Dummy) else Result := False;
+end;
+
+procedure TScript3213Script.JsDomSetAttribute(const N: TDOMNode; const AttrName, AttrValue: String);
+begin
+  if N is TDOMElement then TDOMElement(N).AttributeSet(AttrName, AttrValue);
+end;
+
+function TScript3213Script.JsDomDocumentElement(const N: TDOMNode): TDOMNode;
+begin
+  Result := nil;
+  if N is TDOMDocument then Result := TDOMDocument(N).DocumentElement
+  else if N <> nil then Result := N.OwnerDocument.DocumentElement;
+end;
+
+function TScript3213Script.JsDomNodeName(const N: TDOMNode): String;
+begin
+  if N = nil then Result := '' else Result := N.NodeName8;
+end;
+
+function TScript3213Script.JsDomSerialize(const N: TDOMNode): String;
+var
+  Stream: TStringStream;
+  Target: TDOMNode;
+  PDeclEnd: Integer;
+begin
+  Result := '';
+  if N = nil then Exit;
+  Target := N;
+  if N is TDOMDocument then Target := TDOMDocument(N).DocumentElement;
+  if Target = nil then Exit;
+  Stream := TStringStream.Create('');
+  try
+    WriteXML(Target, Stream);
+    Result := SysUtils.Trim(Stream.DataString);
+    if Pos('<?xml', Result) = 1 then
+    begin
+      PDeclEnd := Pos('?>', Result);
+      if PDeclEnd > 0 then
+        Result := SysUtils.Trim(Copy(Result, PDeclEnd + 2, Length(Result) - PDeclEnd - 1));
+    end;
+  finally
+    FreeAndNil(Stream);
+  end;
+end;
+
+function TScript3213Script.NodeToXmlString(const Node: TX3DNode): String;
+var
+  TempRoot: TX3DRootNode;
+  Cloned: TX3DNode;
+  Mem: TStringStream;
+  FullXml, AfterScene: String;
+  PScene, PClose, PEnd: Integer;
+begin
+  Result := '';
+  if Node = nil then Exit;
+  Mem := TStringStream.Create('');
+  try
+    if Node is TX3DRootNode then
+    begin
+      SaveNode(TX3DRootNode(Node), Mem, 'model/x3d+xml');
+      Result := Mem.DataString;
+      Exit;
+    end;
+    TempRoot := TX3DRootNode.Create;
+    try
+      Cloned := Node.DeepCopy;
+      if Cloned is TAbstractChildNode then
+        TempRoot.AddChildren(TAbstractChildNode(Cloned))
+      else
+      begin
+        FreeAndNil(Cloned);
+        Result := Node.X3DName;
+        Exit;
+      end;
+      SaveNode(TempRoot, Mem, 'model/x3d+xml');
+    finally
+      FreeAndNil(TempRoot);
+    end;
+    FullXml := Mem.DataString;
+    PScene := Pos('<Scene', FullXml);
+    if PScene > 0 then
+    begin
+      AfterScene := Copy(FullXml, PScene, Length(FullXml) - PScene + 1);
+      PClose := Pos('>', AfterScene);
+      if (PClose > 1) and (AfterScene[PClose - 1] = '/') then
+      begin
+        Result := '';
+        Exit;
+      end;
+      if PClose > 0 then
+      begin
+        AfterScene := Copy(AfterScene, PClose + 1, Length(AfterScene) - PClose);
+        PEnd := Pos('</Scene>', AfterScene);
+        if PEnd > 0 then
+          Result := SysUtils.Trim(Copy(AfterScene, 1, PEnd - 1))
+        else
+          Result := FullXml;
+      end
+      else
+        Result := FullXml;
+    end
+    else
+      Result := FullXml;
+  finally
+    FreeAndNil(Mem);
+  end;
 end;
 
 function TScript3213Script.CoalesceFloat(const A, B: Double): Double;
@@ -5093,7 +5965,7 @@ var
   var
     SavedP, SavedT, GIdx, SubEnd, RepMin, RepMax, RepCount, CurT, StepT: Integer;
     Ch: Char;
-    IsClass, Negated, MatchedChar: Boolean;
+    Negated, MatchedChar: Boolean;
     CStart, CEnd, ScanP: Integer;
     Quant: Char;
     function AtomMatches(const APos, AtT: Integer): Boolean;
@@ -5203,7 +6075,6 @@ var
         RepCount := 0;
         while (RepCount < RepMax) and AtomMatches(CStart, CurT + RepCount) do Inc(RepCount);
         if RepCount < RepMin then begin Result := False; Exit; end;
-        IsClass := True;
         SavedP := PPos;
         while RepCount >= RepMin do
         begin
@@ -5285,8 +6156,19 @@ begin
   Result := -1;
 end;
 
+procedure TScript3213Script.JsDomFreeAll;
+var
+  I: Integer;
+begin
+  for I := 0 to High(FJsDomDocs) do
+    FreeAndNil(FJsDomDocs[I]);
+  FJsDomDocs := nil;
+end;
+
 procedure TScript3213Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
+  if Scene <> nil then
+    Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'slideX', {$ifdef FPC}@{$endif}SlideX);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'slideY', {$ifdef FPC}@{$endif}SlideY);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'slideZ', {$ifdef FPC}@{$endif}SlideZ);
@@ -5807,7 +6689,7 @@ begin
   for k := 0 to (3) - 1 do
   begin
     r := Lim(Fjoints[Fsel], k, Time);
-    n := Self.JsCharAt('XYZ', k);
+    n := JsCharAt('XYZ', k);
     s2 := s2 + (n + ' ' + IntToStr(Deg(a[k], Time)) + '   ');
     if (Length(r) > 0) then
     begin
@@ -5899,7 +6781,7 @@ begin
       begin
         _cond11 := ' ';
       end;
-      info := info + (Self.JsCharAt('XYZ', k) + '[' + JsToFixed(GetNodeFloat(s, 'minAngle'), 2) + ',' + JsToFixed(GetNodeFloat(s, 'maxAngle'), 2) + ']' + _cond11);
+      info := info + (JsCharAt('XYZ', k) + '[' + JsToFixed(GetNodeFloat(s, 'minAngle'), 2) + ',' + JsToFixed(GetNodeFloat(s, 'maxAngle'), 2) + ']' + _cond11);
     except
       on _E0: Exception do
       begin
@@ -5971,7 +6853,7 @@ begin
   if not (FdragLogged) then
   begin
     FdragLogged := True;
-    Log('drag ' + Self.JsCharAt('XYZ', k) + ' on ' + Fnames[Fsel] + ' angle ' + FloatToStr(v.W), Time);
+    Log('drag ' + JsCharAt('XYZ', k) + ' on ' + Fnames[Fsel] + ' angle ' + FloatToStr(v.W), Time);
   end;
   if v.X + v.Y + v.Z < 0 then
   begin
@@ -6254,7 +7136,7 @@ begin
     Result := NaN;
     Exit;
   end;
-  last := Self.JsCharAt(tok, Length(tok) - 1);
+  last := JsCharAt(tok, Length(tok) - 1);
   isRad := (last = 'r') or (last = 'R');
   v := JsParseFloat(tok);
   if IsNan(v) then
@@ -6693,37 +7575,78 @@ begin
 end;
 
 procedure TScript3213Script.SaveText(const fname: String; const text: String; const Time: TX3DTime);
+var
+  _saveUrl: String;
 begin
-  { Browser/DOM variable omitted: blob }
-  { Browser/DOM variable omitted: url }
-  { Browser/DOM variable omitted: a }
-  { Browser/DOM statement omitted }
-  { Browser/DOM statement omitted }
-  { Browser/DOM statement omitted }
-  { Browser/DOM statement omitted }
-  { Browser/DOM statement omitted }
-  { Browser/DOM statement omitted }
+  if Assigned(FOnSaveText) then
+  begin
+    FOnSaveText(Self, fname, text);
+    Exit;
+  end;
+  try
+    _saveUrl := fname;
+    if (_saveUrl <> '') and (UriProtocol(_saveUrl) = '') then
+      _saveUrl := FilenameToURISafe(ExpandFileName(_saveUrl));
+    {$if not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS) and not defined(WASM)}
+    if (Application <> nil) and (Application.MainWindow <> nil) then
+    begin
+      if not Application.MainWindow.FileDialog('Save X3D File', _saveUrl, False, '*X3D Files (*.x3d;*.xml)|*.x3d;*.xml|All Files (*)|*') then
+        Exit;
+    end;
+    {$endif}
+    if (ExtractFileExt(_saveUrl) = '') and (ExtractFileExt(fname) <> '') then
+      _saveUrl := _saveUrl + ExtractFileExt(fname);
+    StringToFile(_saveUrl, text);
+  except
+  end;
 end;
 
 function TScript3213Script.NormalizeBody(const body: String; const Time: TX3DTime): String;
 var
+  d: TDOMNode;
   idx: TScript3213Script_StrIntMap;
   i: Integer;
+  els: TScript3213Script_DomNodeArray;
   e: Integer;
+  el: TDOMNode;
+  nm: String;
+  j: TX3DNode;
+  r: TDOMNode;
 begin
   try
-    { Browser/DOM variable omitted: d }
-    { Browser/DOM conditional omitted }
+    d := JsDomParse(body);
+    if Length(JsDomGetElementsByTagName(d, 'parsererror')) > 0 then
+    begin
+      Result := body;
+      Exit;
+    end;
     idx := nil;
     for i := 0 to (Length(Fnames)) - 1 do
     begin
       JsStrIntMapSet(idx, Fnames[i], i);
     end;
-    { Browser/DOM variable omitted: els }
-    { Browser/DOM loop omitted }
-    { Browser/DOM variable omitted: r }
-    { Browser/DOM conditional omitted }
-    Result := body;
+    els := JsDomGetElementsByTagName(d, 'HAnimJoint');
+    for e := 0 to (Length(els)) - 1 do
+    begin
+      el := els[e];
+      nm := JsDomGetAttribute(el, 'name');
+      if ((((JsDomGetAttribute(el, 'USE')) <> '')) or (not (((nm) <> '')))) or (not JsStrIntMapHas(idx, nm)) then
+        Continue;
+      j := Fjoints[JsStrIntMapGet(idx, nm)];
+      if not (JsDomHasAttribute(el, 'center')) then
+        JsDomSetAttribute(el, 'center', V3s(GetNodeVec3(j, 'center'), Time));
+      if not (JsDomHasAttribute(el, 'translation')) then
+        JsDomSetAttribute(el, 'translation', V3s(GetNodeVec3(j, 'translation'), Time));
+    end;
+    r := JsDomDocumentElement(d);
+    if JsDomNodeName(r) = 'HAnimHumanoid' then
+    begin
+      if not (JsDomHasAttribute(r, 'center')) then
+        JsDomSetAttribute(r, 'center', V3s(GetNodeVec3(Fhumanoid, 'center'), Time));
+      if not (JsDomHasAttribute(r, 'translation')) then
+        JsDomSetAttribute(r, 'translation', V3s(GetNodeVec3(Fhumanoid, 'translation'), Time));
+    end;
+    Result := JsDomSerialize(r);
     Exit;
   except
     on _E0: Exception do
@@ -6748,7 +7671,7 @@ begin
   if wasSel >= 0 then
     Paint(wasSel, False, Time);
   try
-    body := NodeToStr(Fhumanoid);
+    body := NodeToXmlString(Fhumanoid);
   finally
     if wasSel >= 0 then
       Paint(wasSel, True, Time);
@@ -6767,47 +7690,101 @@ begin
   SetIO('exported humanoid (' + IntToStr(Length(doc)) + ' chars, centers + translations) to HAnimHumanoid.x3d', Time);
 end;
 
-procedure TScript3213Script.ApplyImport(const text: String; const fname: Single; const Time: TX3DTime);
+procedure TScript3213Script.ApplyImport(const text: String; const fname: String; const Time: TX3DTime);
 var
-  byName: TScript3213Script_StrIntMap;
+  doc: TDOMNode;
+  els: TScript3213Script_DomNodeArray;
+  byName: TScript3213Script_StrDomNodeMap;
   e: Integer;
+  nm: String;
   count: Integer;
   missing: Integer;
   moved: TScript3213Script_MFInt32Array;
   i: Integer;
+  el: TDOMNode;
   j: TX3DNode;
+  rot: TScript3213Script_MFFloatArray;
+  tr: TScript3213Script_MFFloatArray;
+  sc: TScript3213Script_MFFloatArray;
+  so: TScript3213Script_MFFloatArray;
+  ce: TScript3213Script_MFFloatArray;
   oc: TVector3;
-  _cond32: String;
+  _arr32: TScript3213Script_MFInt32Array;
+  _arr33: TScript3213Script_MFInt32Array;
+  _arr34: TScript3213Script_MFInt32Array;
+  _arr35: TScript3213Script_MFInt32Array;
+  _cond36: String;
 begin
-  { Browser/DOM variable omitted: doc }
-  { Browser/DOM conditional omitted }
-  { Browser/DOM variable omitted: els }
+  doc := JsDomParse(text);
+  if Length(JsDomGetElementsByTagName(doc, 'parsererror')) > 0 then
+  begin
+    SetIO('import failed: ' + fname + ' is not well-formed X3D XML', Time);
+    Exit;
+  end;
+  els := JsDomGetElementsByTagName(doc, 'HAnimJoint');
   byName := nil;
-  { Browser/DOM loop omitted }
+  for e := 0 to (Length(els)) - 1 do
+  begin
+    nm := JsDomGetAttribute(els[e], 'name');
+    if (((nm) <> '')) and (not (((JsDomGetAttribute(els[e], 'USE')) <> ''))) then
+      JsStrDomNodeMapSet(byName, nm, els[e]);
+  end;
   count := 0;
   missing := 0;
   moved := nil;
   for i := 0 to (Length(Fnames)) - 1 do
   begin
-    { Browser/DOM variable omitted: el }
-    { Browser/DOM conditional omitted }
+    el := JsStrDomNodeMapGet(byName, Fnames[i]);
+    if not (((el) <> nil)) then
+    begin
+      missing := missing + 1;
+      Continue;
+    end;
     j := Fjoints[i];
-    { Browser/DOM variable omitted: rot }
-    { Browser/DOM variable omitted: tr }
-    { Browser/DOM variable omitted: sc }
-    { Browser/DOM variable omitted: so }
-    { Browser/DOM variable omitted: ce }
-    { Browser/DOM conditional omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
+    SetLength(_arr32, 4);
+    _arr32[0] := 0;
+    _arr32[1] := 0;
+    _arr32[2] := 1;
+    _arr32[3] := 0;
+    rot := NumsOf(JsDomGetAttribute(el, 'rotation'), _arr32, 4, Time);
+    SetLength(_arr33, 3);
+    _arr33[0] := 0;
+    _arr33[1] := 0;
+    _arr33[2] := 0;
+    tr := NumsOf(JsDomGetAttribute(el, 'translation'), _arr33, 3, Time);
+    SetLength(_arr34, 3);
+    _arr34[0] := 1;
+    _arr34[1] := 1;
+    _arr34[2] := 1;
+    sc := NumsOf(JsDomGetAttribute(el, 'scale'), _arr34, 3, Time);
+    SetLength(_arr35, 4);
+    _arr35[0] := 0;
+    _arr35[1] := 0;
+    _arr35[2] := 1;
+    _arr35[3] := 0;
+    so := NumsOf(JsDomGetAttribute(el, 'scaleOrientation'), _arr35, 4, Time);
+    ce := NumsOf(JsDomGetAttribute(el, 'center'), nil, 3, Time);
+    if (Length(ce) > 0) then
+    begin
+      oc := GetNodeVec3(j, 'center');
+      if ((Abs(oc.X - ce[0]) > 1e-6) or (Abs(oc.Y - ce[1]) > 1e-6)) or (Abs(oc.Z - ce[2]) > 1e-6) then
+      begin
+        SendNodeVec3(j, 'center', Vector3(ce[0], ce[1], ce[2]), Time);
+        SetLength(moved, Length(moved) + 1);
+        moved[High(moved)] := i;
+      end;
+    end;
+    SendNodeVec4(j, 'rotation', Vector4(rot[0], rot[1], rot[2], rot[3]), Time);
+    SendNodeVec3(j, 'translation', Vector3(tr[0], tr[1], tr[2]), Time);
+    SendNodeVec3(j, 'scale', Vector3(sc[0], sc[1], sc[2]), Time);
+    SendNodeVec4(j, 'scaleOrientation', Vector4(so[0], so[1], so[2], so[3]), Time);
+    if (i) >= Length(Fang) then SetLength(Fang, (i) + 1);
+    Fang[i] := EulerOf(rot, Time);
     count := count + 1;
   end;
   if count = 0 then
   begin
-    SetIO('import: no matching HAnimJoint names in ' + FloatToStr(fname), Time);
+    SetIO('import: no matching HAnimJoint names in ' + fname, Time);
     Exit;
   end;
   if Length(moved) > 0 then
@@ -6823,22 +7800,43 @@ begin
   end;
   if missing > 0 then
   begin
-    _cond32 := ', ' + IntToStr(missing) + ' joints not found';
+    _cond36 := ', ' + IntToStr(missing) + ' joints not found';
   end
   else
   begin
-    _cond32 := '';
+    _cond36 := '';
   end;
-  SetIO('imported ' + IntToStr(count) + '/' + IntToStr(Length(Fnames)) + ' joints from ' + FloatToStr(fname) + ' (' + IntToStr(Length(moved)) + ' centers changed' + _cond32 + ')', Time);
+  SetIO('imported ' + IntToStr(count) + '/' + IntToStr(Length(Fnames)) + ' joints from ' + fname + ' (' + IntToStr(Length(moved)) + ' centers changed' + _cond36 + ')', Time);
 end;
 
 procedure TScript3213Script.ImportNow(const Time: TX3DTime);
+var
+  _openUrl, _fileName, _loadedText: String;
 begin
-  { Browser/DOM statement omitted }
-  { Browser/DOM statement omitted }
-  { Browser/DOM statement omitted }
-  { Browser/DOM statement omitted }
-  { Browser/DOM statement omitted }
+  _openUrl := '';
+  {$if not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS) and not defined(WASM)}
+  if (Application <> nil) and (Application.MainWindow <> nil) then
+  begin
+    if not Application.MainWindow.FileDialog('Open X3D File', _openUrl, True, '*X3D Files (*.x3d;*.xml)|*.x3d;*.xml|All Files (*)|*') then
+      Exit;
+  end;
+  {$endif}
+  if _openUrl = '' then
+  begin
+    if Assigned(FOnApplyImport) then
+      FOnApplyImport(Self, '', 'HAnimHumanoid.x3d');
+    Exit;
+  end;
+  _loadedText := FileToString(_openUrl);
+  _fileName := UriToFilenameSafe(_openUrl);
+  if _fileName <> '' then
+    _fileName := ExtractFileName(_fileName)
+  else
+    _fileName := ExtractFileName(_openUrl);
+  if Assigned(FOnApplyImport) then
+    FOnApplyImport(Self, _loadedText, _fileName)
+  else
+    ApplyImport(_loadedText, _fileName, Time);
 end;
 
 procedure TScript3213Script.ExportHumanoid(Value: TX3DField; const Time: TX3DTime);
@@ -6907,8 +7905,8 @@ var
   t: TScript3213Script_MFFloatArray;
   k: Integer;
   x: Single;
-  _mf33: TScript3213Script_MFStringArray;
-  _mf34: TScript3213Script_MFStringArray;
+  _mf37: TScript3213Script_MFStringArray;
+  _mf38: TScript3213Script_MFStringArray;
 begin
   A11ySync(Time);
   t := GetT(Time);
@@ -6920,16 +7918,16 @@ begin
       SendNodeVec3(FtplaneSens[k], 'offset', Vector3(x, 0, 0), Time);
     if k = FactiveT then
     begin
-      SetLength(_mf34, 1);
-      _mf34[0] := FtypedBufT + '_';
-      SendNodeMFString(FtinTxt[k], 'string', _mf34, Time);
+      SetLength(_mf38, 1);
+      _mf38[0] := FtypedBufT + '_';
+      SendNodeMFString(FtinTxt[k], 'string', _mf38, Time);
       SendNodeVec3(FtinMat[k], 'diffuseColor', Vector3(0.5, 0.45, 0.1), Time);
     end
     else
     begin
-      SetLength(_mf33, 1);
-      _mf33[0] := Fmt3(t[k], Time);
-      SendNodeMFString(FtinTxt[k], 'string', _mf33, Time);
+      SetLength(_mf37, 1);
+      _mf37[0] := Fmt3(t[k], Time);
+      SendNodeMFString(FtinTxt[k], 'string', _mf37, Time);
       SendNodeVec3(FtinMat[k], 'diffuseColor', Vector3(0.12, 0.12, 0.18), Time);
     end;
   end;
@@ -7173,43 +8171,23 @@ end;
 
 function TScript3213Script.Actx(const Time: TX3DTime): Single;
 begin
-  try
-    { Browser/DOM conditional omitted }
-    { Browser/DOM conditional omitted }
-    Result := 0.0;
-    Exit;
-  except
-    Result := 0.0;
-    Exit;
-  end;
+  if JsAudioInit then Result := 1.0 else Result := 0.0;
 end;
 
 procedure TScript3213Script.Unlock(const Time: TX3DTime);
 begin
-  { Browser/DOM statement omitted }
+  JsAudioInit;
 end;
 
 procedure TScript3213Script.Beep(const f: Single; const d: Single; const L_type: String; const v: Single; const pan: Single; const delay: Single; const Time: TX3DTime);
 begin
-  if not (Fsnd) then
+  if not (Fsnd) then Exit;
+  if delay > 0.001 then
+  begin
+    JsScheduleBeep(f, d, L_type, v, pan, delay);
     Exit;
-  { Browser/DOM variable omitted: ac }
-  { Browser/DOM conditional omitted }
-  try
-    { Browser/DOM variable omitted: t0 }
-    { Browser/DOM variable omitted: o }
-    { Browser/DOM variable omitted: g }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM conditional omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-  except
   end;
+  JsAudioBeep(f, d, L_type, v, pan, 0);
 end;
 
 procedure TScript3213Script.Seq(const freqs: TScript3213Script_MFInt32Array; const step: Single; const L_type: String; const vol: Single; const pan: Integer; const Time: TX3DTime);
@@ -7246,30 +8224,25 @@ end;
 
 function TScript3213Script.Trunc(s: String; const n: Integer; const Time: TX3DTime): String;
 var
-  _cond35: String;
+  _cond39: String;
 begin
   s := '' + s;
   if Length(s) > n then
   begin
-    _cond35 := Copy(s, (0) + 1, (n - 1) - (0)) + '...';
+    _cond39 := Copy(s, (0) + 1, (n - 1) - (0)) + '...';
   end
   else
   begin
-    _cond35 := s;
+    _cond39 := s;
   end;
-  Result := _cond35;
+  Result := _cond39;
   Exit;
 end;
 
 procedure TScript3213Script.Speak(const msg: String; const Time: TX3DTime);
 begin
   try
-    { Browser/DOM variable omitted: ss }
-    { Browser/DOM conditional omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM variable omitted: u }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
+    JsSpeechSpeak(msg, 1.15);
   except
   end;
 end;
@@ -7288,13 +8261,17 @@ end;
 
 procedure TScript3213Script.ClearSayTimer(const Time: TX3DTime);
 begin
-  { Browser/DOM conditional omitted }
+  if FSayTimer <> 0 then
+  begin
+    JsClearTimeout(FSayTimer);
+    FSayTimer := 0;
+  end;
 end;
 
 procedure TScript3213Script.SayLater(const msg: String; const ms: Single; const Time: TX3DTime);
 begin
   ClearSayTimer(Time);
-  { Browser/DOM statement omitted }
+  FSayTimer := JsScheduleSay(msg, ms);
 end;
 
 procedure TScript3213Script.EarSay(const msg: String; const Time: TX3DTime);
@@ -7318,50 +8295,50 @@ end;
 procedure TScript3213Script.ShowStatus(const Time: TX3DTime);
 var
   m: String;
-  _cond36: String;
-  _cond37: String;
-  _cond38: String;
-  _cond39: String;
-  _mf40: TScript3213Script_MFStringArray;
+  _cond41: String;
+  _cond42: String;
+  _cond43: String;
+  _cond44: String;
+  _mf45: TScript3213Script_MFStringArray;
 begin
   try
     if Fmode = 'J' then
     begin
-      _cond36 := 'JOINT';
+      _cond41 := 'JOINT';
     end
     else
     begin
       if Fmode = 'R' then
       begin
-        _cond37 := 'ROTATE ' + FAXN[FkAx];
+        _cond42 := 'ROTATE ' + FAXN[FkAx];
       end
       else
       begin
-        _cond37 := 'TRANSLATE ' + FAXN[FkAx];
+        _cond42 := 'TRANSLATE ' + FAXN[FkAx];
       end;
-      _cond36 := _cond37;
+      _cond41 := _cond42;
     end;
-    m := _cond36;
+    m := _cond41;
     if Fsnd then
     begin
-      _cond38 := 'on';
+      _cond43 := 'on';
     end
     else
     begin
-      _cond38 := 'off';
+      _cond43 := 'off';
     end;
     if Fvox then
     begin
-      _cond39 := 'on';
+      _cond44 := 'on';
     end
     else
     begin
-      _cond39 := 'off';
+      _cond44 := 'off';
     end;
-    SetLength(_mf40, 2);
-    _mf40[0] := 'MODE ' + m + '  |  H keys  |  sound ' + _cond38 + '  voice ' + _cond39;
-    _mf40[1] := Trunc(FlastSay, 62, Time);
-    SendNodeMFString(FstatusText, 'string', _mf40, Time);
+    SetLength(_mf45, 2);
+    _mf45[0] := 'MODE ' + m + '  |  H keys  |  sound ' + _cond43 + '  voice ' + _cond44;
+    _mf45[1] := Trunc(FlastSay, 62, Time);
+    SendNodeMFString(FstatusText, 'string', _mf45, Time);
   except
   end;
 end;
@@ -7370,8 +8347,8 @@ function TScript3213Script.Pretty(const n: String; const Time: TX3DTime): String
 var
   s: String;
   m: TScript3213Script_MFStringArray;
-  _cond41: String;
-  _cond42: String;
+  _cond46: String;
+  _cond47: String;
 begin
   s := '' + n;
   if (Pos('l_', s) - 1) = 0 then
@@ -7385,21 +8362,21 @@ begin
   begin
     if m[1] = 'c' then
     begin
-      _cond41 := 'cervical';
+      _cond46 := 'cervical';
     end
     else
     begin
       if m[1] = 't' then
       begin
-        _cond42 := 'thoracic';
+        _cond47 := 'thoracic';
       end
       else
       begin
-        _cond42 := 'lumbar';
+        _cond47 := 'lumbar';
       end;
-      _cond41 := _cond42;
+      _cond46 := _cond47;
     end;
-    Result := _cond41 + ' vertebra ' + m[2];
+    Result := _cond46 + ' vertebra ' + m[2];
     Exit;
   end;
   Result := JsJoin(JsSplit(s, '_'), ' ');
@@ -7408,26 +8385,26 @@ end;
 
 function TScript3213Script.SidePan(const j: Integer; const Time: TX3DTime): Single;
 var
-  _cond43: Single;
-  _cond44: Single;
+  _cond48: Single;
+  _cond49: Single;
 begin
   if Fside[j] = 0 then
   begin
-    _cond43 := -0.8;
+    _cond48 := -0.8;
   end
   else
   begin
     if Fside[j] = 1 then
     begin
-      _cond44 := 0.8;
+      _cond49 := 0.8;
     end
     else
     begin
-      _cond44 := 0;
+      _cond49 := 0;
     end;
-    _cond43 := _cond44;
+    _cond48 := _cond49;
   end;
-  Result := _cond43;
+  Result := _cond48;
   Exit;
 end;
 
@@ -7440,28 +8417,28 @@ end;
 function TScript3213Script.JointPhrase(const j: Integer; const Time: TX3DTime): String;
 var
   s: String;
-  _cond45: String;
-  _cond46: String;
+  _cond50: String;
+  _cond51: String;
 begin
   s := Pretty(Fnames[j], Time) + ', ' + IntToStr(j + 1) + ' of ' + IntToStr(Length(Fnames));
   if FparentOf[j] >= 0 then
   begin
-    _cond45 := ', parent ' + Pretty(Fnames[FparentOf[j]], Time);
+    _cond50 := ', parent ' + Pretty(Fnames[FparentOf[j]], Time);
   end
   else
   begin
-    _cond45 := ', root joint';
+    _cond50 := ', root joint';
   end;
-  s := s + (_cond45);
+  s := s + (_cond50);
   if FnKids[j] = 1 then
   begin
-    _cond46 := ' child';
+    _cond51 := ' child';
   end
   else
   begin
-    _cond46 := ' children';
+    _cond51 := ' children';
   end;
-  s := s + (', ' + IntToStr(FnKids[j]) + _cond46);
+  s := s + (', ' + IntToStr(FnKids[j]) + _cond51);
   Result := s;
   Exit;
 end;
@@ -7471,7 +8448,7 @@ var
   o: TScript3213Script_MFStringArray;
   k: Integer;
   r: TScript3213Script_MFFloatArray;
-  _cond47: String;
+  _cond52: String;
 begin
   o := nil;
   for k := 0 to (3) - 1 do
@@ -7479,14 +8456,14 @@ begin
     r := Lim(Fjoints[j], k, Time);
     if (Length(r) > 0) then
     begin
-      _cond47 := ' ' + IntToStr(Deg(r[0], Time)) + ' to ' + IntToStr(Deg(r[1], Time));
+      _cond52 := ' ' + IntToStr(Deg(r[0], Time)) + ' to ' + IntToStr(Deg(r[1], Time));
     end
     else
     begin
-      _cond47 := ' free';
+      _cond52 := ' free';
     end;
     SetLength(o, Length(o) + 1);
-    o[High(o)] := FAXN[k] + _cond47;
+    o[High(o)] := FAXN[k] + _cond52;
   end;
   Result := 'limits in degrees: ' + JsJoin(o, ', ');
   Exit;
@@ -7495,7 +8472,7 @@ end;
 function TScript3213Script.AxisPhrase(const k: Integer; const Time: TX3DTime): String;
 var
   r: TScript3213Script_MFFloatArray;
-  _cond48: String;
+  _cond53: String;
 begin
   if Fsel < 0 then
   begin
@@ -7505,13 +8482,13 @@ begin
   r := Lim(Fjoints[Fsel], k, Time);
   if (Length(r) > 0) then
   begin
-    _cond48 := 'limits ' + IntToStr(Deg(r[0], Time)) + ' to ' + IntToStr(Deg(r[1], Time));
+    _cond53 := 'limits ' + IntToStr(Deg(r[0], Time)) + ' to ' + IntToStr(Deg(r[1], Time));
   end
   else
   begin
-    _cond48 := 'free';
+    _cond53 := 'free';
   end;
-  Result := Fmt1(Degf(Fang[Fsel][k], Time), Time) + ' degrees, ' + _cond48;
+  Result := Fmt1(Degf(Fang[Fsel][k], Time), Time) + ' degrees, ' + _cond53;
   Exit;
 end;
 
@@ -7523,17 +8500,17 @@ end;
 
 function TScript3213Script.AxisSpeech(const Time: TX3DTime): String;
 var
-  _cond49: String;
+  _cond54: String;
 begin
   if Fmode = 'T' then
   begin
-    _cond49 := FAXN[FkAx] + ' translation, ' + TransPhrase(FkAx, Time);
+    _cond54 := FAXN[FkAx] + ' translation, ' + TransPhrase(FkAx, Time);
   end
   else
   begin
-    _cond49 := FAXN[FkAx] + ' rotation, ' + AxisPhrase(FkAx, Time);
+    _cond54 := FAXN[FkAx] + ' rotation, ' + AxisPhrase(FkAx, Time);
   end;
-  Result := _cond49;
+  Result := _cond54;
   Exit;
 end;
 
@@ -7574,30 +8551,30 @@ end;
 procedure TScript3213Script.PaintFocus(const Time: TX3DTime);
 var
   k: Integer;
-  _cond50: TVector3;
-  _cond51: TVector3;
+  _cond55: TVector3;
+  _cond56: TVector3;
 begin
   try
     for k := 0 to (3) - 1 do
     begin
       if ((Fmode = 'R') and (k = FkAx)) and (Fsel >= 0) then
       begin
-        _cond50 := Vector3(0, 0.22, 0.35);
+        _cond55 := Vector3(0, 0.22, 0.35);
       end
       else
       begin
-        _cond50 := Vector3(0, 0, 0);
+        _cond55 := Vector3(0, 0, 0);
       end;
-      SendNodeVec3(FinMat[k], 'emissiveColor', _cond50, Time);
+      SendNodeVec3(FinMat[k], 'emissiveColor', _cond55, Time);
       if (Fmode = 'T') and (k = FkAx) then
       begin
-        _cond51 := Vector3(0, 0.22, 0.35);
+        _cond56 := Vector3(0, 0.22, 0.35);
       end
       else
       begin
-        _cond51 := Vector3(0, 0, 0);
+        _cond56 := Vector3(0, 0, 0);
       end;
-      SendNodeVec3(FtinMat[k], 'emissiveColor', _cond51, Time);
+      SendNodeVec3(FtinMat[k], 'emissiveColor', _cond56, Time);
     end;
   except
   end;
@@ -7609,30 +8586,30 @@ var
   typT: Boolean;
   wantR: Boolean;
   wantT: Boolean;
-  _cond52: Boolean;
-  _cond53: Boolean;
+  _cond57: Boolean;
+  _cond58: Boolean;
 begin
   try
     typR := FactiveIn >= 0;
     typT := FactiveT >= 0;
     if FdomKeys then
     begin
-      _cond52 := False;
+      _cond57 := False;
     end
     else
     begin
-      _cond52 := typR;
+      _cond57 := typR;
     end;
-    wantR := _cond52;
+    wantR := _cond57;
     if FdomKeys then
     begin
-      _cond53 := False;
+      _cond58 := False;
     end
     else
     begin
-      _cond53 := typT;
+      _cond58 := typT;
     end;
-    wantT := _cond53;
+    wantT := _cond58;
     if GetNodeBool(FstrSens, 'enabled') <> wantR then
       SendNodeBool(FstrSens, 'enabled', wantR, Time);
     if GetNodeBool(FstrSensT, 'enabled') <> wantT then
@@ -7669,7 +8646,7 @@ procedure TScript3213Script.OverJoint(const j: Integer; const b: Boolean; const 
 var
   f: Single;
   p: Single;
-  _cond54: String;
+  _cond59: String;
 begin
   if (j < 0) or (not (Fa11yReady)) then
     Exit;
@@ -7684,13 +8661,13 @@ begin
       Beep(f * 2, 0.05, 'sine', 0.1, p, 0.07, Time);
     if j = Fsel then
     begin
-      _cond54 := ', selected';
+      _cond59 := ', selected';
     end
     else
     begin
-      _cond54 := '';
+      _cond59 := '';
     end;
-    SayLater(Pretty(Fnames[j], Time) + _cond54, 220, Time);
+    SayLater(Pretty(Fnames[j], Time) + _cond59, 220, Time);
   end
   else
   begin
@@ -7730,19 +8707,19 @@ procedure TScript3213Script.KnobGlow(const idx: Integer; const on: Boolean; cons
 var
   m: TX3DNode;
   k: Integer;
-  _cond55: TVector3;
+  _cond60: TVector3;
 begin
   try
     m := FknobMats[idx];
     if on then
     begin
-      _cond55 := Vector3(0.95, 0.95, 0.95);
+      _cond60 := Vector3(0.95, 0.95, 0.95);
     end
     else
     begin
-      _cond55 := Vector3(0.5, 0.1, 0.1);
+      _cond60 := Vector3(0.5, 0.1, 0.1);
     end;
-    SendNodeVec3(m, 'emissiveColor', _cond55, Time);
+    SendNodeVec3(m, 'emissiveColor', _cond60, Time);
     if not (on) then
     begin
       k := idx mod 3;
@@ -7759,9 +8736,9 @@ procedure TScript3213Script.OverSlider(const k: Integer; const grp: Integer; con
 var
   d0: Single;
   what: String;
-  _cond56: Single;
-  _cond57: String;
-  _cond58: String;
+  _cond61: Single;
+  _cond62: String;
+  _cond63: String;
 begin
   if not (Fa11yReady) then
     Exit;
@@ -7769,13 +8746,13 @@ begin
   begin
     if grp = 1 then
     begin
-      _cond56 := 0.14;
+      _cond61 := 0.14;
     end
     else
     begin
-      _cond56 := 0;
+      _cond61 := 0;
     end;
-    d0 := _cond56;
+    d0 := _cond61;
     if grp = 1 then
       Beep(82, 0.09, 'sine', 0.3, 0, 0.0, Time);
     Pulses(k + 1, FAXF[k], FAXW[k], FAXV[k], 0, d0, Time);
@@ -7785,21 +8762,21 @@ begin
       KnobGlow(grp * 3 + k, True, Time);
     if grp = 1 then
     begin
-      _cond57 := ' translation slider, ' + TransPhrase(k, Time);
+      _cond62 := ' translation slider, ' + TransPhrase(k, Time);
     end
     else
     begin
       if ring then
       begin
-        _cond58 := ' rotation ring, ' + AxisPhrase(k, Time);
+        _cond63 := ' rotation ring, ' + AxisPhrase(k, Time);
       end
       else
       begin
-        _cond58 := ' rotation slider, ' + AxisPhrase(k, Time);
+        _cond63 := ' rotation slider, ' + AxisPhrase(k, Time);
       end;
-      _cond57 := _cond58;
+      _cond62 := _cond63;
     end;
-    what := _cond57;
+    what := _cond62;
     SayLater(FAXN[k] + what, 200 + 130 * (k + 1) + d0 * 1000, Time);
   end
   else
@@ -7812,8 +8789,8 @@ end;
 
 procedure TScript3213Script.OverBox(const k: Integer; const grp: Integer; const b: Boolean; const Time: TX3DTime);
 var
-  _cond59: String;
-  _cond60: String;
+  _cond64: String;
+  _cond65: String;
 begin
   if not (Fa11yReady) then
     Exit;
@@ -7822,21 +8799,21 @@ begin
     Beep(FAXF[k] * 2, 0.05, 'sine', 0.1, 0, 0.0, Time);
     if grp = 1 then
     begin
-      _cond59 := ' translation input box, ' + TransPhrase(k, Time);
+      _cond64 := ' translation input box, ' + TransPhrase(k, Time);
     end
     else
     begin
       if Fsel < 0 then
       begin
-        _cond60 := 'no joint selected';
+        _cond65 := 'no joint selected';
       end
       else
       begin
-        _cond60 := Fmt1(Degf(Fang[Fsel][k], Time), Time) + ' degrees';
+        _cond65 := Fmt1(Degf(Fang[Fsel][k], Time), Time) + ' degrees';
       end;
-      _cond59 := ' rotation input box, ' + _cond60;
+      _cond64 := ' rotation input box, ' + _cond65;
     end;
-    SayLater(FAXN[k] + _cond59 + '. Click to type a value', 260, Time);
+    SayLater(FAXN[k] + _cond64 + '. Click to type a value', 260, Time);
   end
   else
   begin
@@ -7868,9 +8845,9 @@ var
   wasMin: Boolean;
   hit: Integer;
   now: Double;
-  _cond61: Single;
-  _cond62: Integer;
-  _cond63: Integer;
+  _cond66: Single;
+  _cond67: Integer;
+  _cond68: Integer;
 begin
   if not (Fa11yReady) then
   begin
@@ -7880,34 +8857,34 @@ begin
   span := hi - lo;
   if span > 0 then
   begin
-    _cond61 := Clamp((a - lo) / span, 0, 1, Time);
+    _cond66 := Clamp((a - lo) / span, 0, 1, Time);
   end
   else
   begin
-    _cond61 := 0.5;
+    _cond66 := 0.5;
   end;
-  t := _cond61;
+  t := _cond66;
   atMax := a >= hi - 0.000001;
   atMin := a <= lo + 0.000001;
   wasMax := old >= hi - 0.000001;
   wasMin := old <= lo + 0.000001;
   if atMax then
   begin
-    _cond62 := 1;
+    _cond67 := 1;
   end
   else
   begin
     if atMin then
     begin
-      _cond63 := -1;
+      _cond68 := -1;
     end
     else
     begin
-      _cond63 := 0;
+      _cond68 := 0;
     end;
-    _cond62 := _cond63;
+    _cond67 := _cond68;
   end;
-  hit := _cond62;
+  hit := _cond67;
   if hit <> 0 then
   begin
     if ((src = 'key') or ((atMax) and (not (wasMax)))) or ((atMin) and (not (wasMin))) then
@@ -7975,19 +8952,19 @@ end;
 
 procedure TScript3213Script.EarTypeStart(const k: Integer; const grp: Integer; const Time: TX3DTime);
 var
-  _cond64: String;
-  _cond65: String;
+  _cond69: String;
+  _cond70: String;
 begin
   FkAx := k;
   if grp = 0 then
   begin
-    _cond64 := 'R';
+    _cond69 := 'R';
   end
   else
   begin
-    _cond64 := 'T';
+    _cond69 := 'T';
   end;
-  Fmode := _cond64;
+  Fmode := _cond69;
   FlastTypedLen := 0;
   PaintFocus(Time);
   if not (Fa11yReady) then
@@ -7996,13 +8973,13 @@ begin
   Beep(1200, 0.05, 'sine', 0.15, 0, 0.06, Time);
   if grp = 0 then
   begin
-    _cond65 := ' rotation in degrees';
+    _cond70 := ' rotation in degrees';
   end
   else
   begin
-    _cond65 := ' translation in meters';
+    _cond70 := ' translation in meters';
   end;
-  Say('Typing ' + FAXN[k] + _cond65 + '. Type a number, then Enter. Enter on an empty box finishes. Escape cancels.', Time);
+  Say('Typing ' + FAXN[k] + _cond70 + '. Type a number, then Enter. Enter on an empty box finishes. Escape cancels.', Time);
 end;
 
 procedure TScript3213Script.EarTypedKey(const str: String; const Time: TX3DTime);
@@ -8017,7 +8994,7 @@ begin
   if n > FlastTypedLen then
   begin
     Beep(700 + n * 20, 0.025, 'square', 0.07, 0, 0.0, Time);
-    Speak(CharName(Self.JsCharAt(s, n - 1), Time), Time);
+    Speak(CharName(JsCharAt(s, n - 1), Time), Time);
   end
   else
   begin
@@ -8069,20 +9046,20 @@ begin
   Say('That is not a number. Try again, or press Escape.', Time);
 end;
 
-procedure TScript3213Script.Consume(const e: TX3DNode; const Time: TX3DTime);
+procedure TScript3213Script.Consume(const e: TScript3213Script_InputEvent; const Time: TX3DTime);
 begin
   try
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
+    FJsEventHandled := True;
+    FJsEventHandled := True;
   except
   end;
 end;
 
 procedure TScript3213Script.SetMode(const m: String; const Time: TX3DTime);
 var
-  _arr66: TScript3213Script_MFInt32Array;
-  _arr67: TScript3213Script_MFInt32Array;
-  _arr68: TScript3213Script_MFInt32Array;
+  _arr71: TScript3213Script_MFInt32Array;
+  _arr72: TScript3213Script_MFInt32Array;
+  _arr73: TScript3213Script_MFInt32Array;
 begin
   if (m = 'R') and (Fsel < 0) then
   begin
@@ -8092,26 +9069,26 @@ begin
   Fmode := m;
   if m = 'J' then
   begin
-    SetLength(_arr68, 2);
-    _arr68[0] := 392;
-    _arr68[1] := 523;
-    Seq(_arr68, 0.09, 'triangle', 0.2, 0, Time);
+    SetLength(_arr73, 2);
+    _arr73[0] := 392;
+    _arr73[1] := 523;
+    Seq(_arr73, 0.09, 'triangle', 0.2, 0, Time);
   end
   else if m = 'R' then
   begin
-    SetLength(_arr67, 3);
-    _arr67[0] := 330;
-    _arr67[1] := 415;
-    _arr67[2] := 523;
-    Seq(_arr67, 0.08, 'triangle', 0.2, 0, Time);
+    SetLength(_arr72, 3);
+    _arr72[0] := 330;
+    _arr72[1] := 415;
+    _arr72[2] := 523;
+    Seq(_arr72, 0.08, 'triangle', 0.2, 0, Time);
   end
   else
   begin
-    SetLength(_arr66, 3);
-    _arr66[0] := 523;
-    _arr66[1] := 415;
-    _arr66[2] := 330;
-    Seq(_arr66, 0.08, 'triangle', 0.2, 0, Time);
+    SetLength(_arr71, 3);
+    _arr71[0] := 523;
+    _arr71[1] := 415;
+    _arr71[2] := 330;
+    Seq(_arr71, 0.08, 'triangle', 0.2, 0, Time);
   end;
   A11ySync(Time);
   if m = 'J' then
@@ -8138,39 +9115,39 @@ end;
 
 procedure TScript3213Script.AfterMove(const hit: Integer; const Time: TX3DTime);
 var
-  _cond69: String;
-  _cond70: String;
+  _cond74: String;
+  _cond75: String;
 begin
   if hit > 0 then
   begin
-    _cond69 := ', maximum';
+    _cond74 := ', maximum';
   end
   else
   begin
     if hit < 0 then
     begin
-      _cond70 := ', minimum';
+      _cond75 := ', minimum';
     end
     else
     begin
-      _cond70 := '';
+      _cond75 := '';
     end;
-    _cond69 := _cond70;
+    _cond74 := _cond75;
   end;
-  SayLater(ValueSpeech(Time) + _cond69, 110, Time);
+  SayLater(ValueSpeech(Time) + _cond74, 110, Time);
 end;
 
-procedure TScript3213Script.Nudge(const dir: Integer; const mult: Single; const Time: TX3DTime);
+procedure TScript3213Script.Nudge(const dir: Integer; const mult: Integer; const Time: TX3DTime);
 var
   k: Integer;
   old: Single;
   a: Single;
   rg: TScript3213Script_MFFloatArray;
   hit: Integer;
-  _cond71: Single;
-  _cond72: Single;
-  _cond73: Single;
-  _cond74: Single;
+  _cond76: Single;
+  _cond77: Single;
+  _cond78: Single;
+  _cond79: Single;
 begin
   k := FkAx;
   if Fmode = 'R' then
@@ -8184,21 +9161,21 @@ begin
     old := Fang[Fsel][k];
     if mult = 2 then
     begin
-      _cond73 := 10;
+      _cond78 := 10;
     end
     else
     begin
       if mult = 0 then
       begin
-        _cond74 := 0.1;
+        _cond79 := 0.1;
       end
       else
       begin
-        _cond74 := 1;
+        _cond79 := 1;
       end;
-      _cond73 := _cond74;
+      _cond78 := _cond79;
     end;
-    a := Clamp(old + dir * _cond73 * Pi / 180, rg[0], rg[1], Time);
+    a := Clamp(old + dir * _cond78 * Pi / 180, rg[0], rg[1], Time);
     hit := EarMoveR(k, old, a, 'key', Time);
     SetAxis(k, a, Time);
     ApplyJoint(Time);
@@ -8208,21 +9185,21 @@ begin
     old := GetT(Time)[k];
     if mult = 2 then
     begin
-      _cond71 := 0.1;
+      _cond76 := 0.1;
     end
     else
     begin
       if mult = 0 then
       begin
-        _cond72 := 0.001;
+        _cond77 := 0.001;
       end
       else
       begin
-        _cond72 := 0.01;
+        _cond77 := 0.01;
       end;
-      _cond71 := _cond72;
+      _cond76 := _cond77;
     end;
-    a := Clamp(old + dir * _cond71, -FTR, FTR, Time);
+    a := Clamp(old + dir * _cond76, -FTR, FTR, Time);
     hit := EarMoveT(k, old, a, 'key', Time);
     SetT(k, a, Time);
     SyncT(Time);
@@ -8239,9 +9216,9 @@ var
   hi: Single;
   hit: Integer;
   rg: TScript3213Script_MFFloatArray;
-  _cond75: Single;
-  _cond76: Single;
-  _cond77: Integer;
+  _cond80: Single;
+  _cond81: Single;
+  _cond82: Integer;
 begin
   k := FkAx;
   if Fmode = 'R' then
@@ -8264,30 +9241,30 @@ begin
   end;
   if which = 'min' then
   begin
-    _cond75 := lo;
+    _cond80 := lo;
   end
   else
   begin
     if which = 'max' then
     begin
-      _cond76 := hi;
+      _cond81 := hi;
     end
     else
     begin
-      _cond76 := Clamp(0, lo, hi, Time);
+      _cond81 := Clamp(0, lo, hi, Time);
     end;
-    _cond75 := _cond76;
+    _cond80 := _cond81;
   end;
-  a := _cond75;
+  a := _cond80;
   if Fmode = 'R' then
   begin
-    _cond77 := EarMoveR(k, old, a, 'key', Time);
+    _cond82 := EarMoveR(k, old, a, 'key', Time);
   end
   else
   begin
-    _cond77 := EarMoveT(k, old, a, 'key', Time);
+    _cond82 := EarMoveT(k, old, a, 'key', Time);
   end;
-  hit := _cond77;
+  hit := _cond82;
   if which = 'zero' then
     Beep(1320, 0.05, 'square', 0.12, 0, 0.0, Time);
   if Fmode = 'R' then
@@ -8308,26 +9285,26 @@ var
   s: String;
   a: TScript3213Script_MFFloatArray;
   t: TScript3213Script_MFFloatArray;
-  _cond78: String;
-  _cond79: String;
+  _cond83: String;
+  _cond84: String;
 begin
   if Fmode = 'J' then
   begin
-    _cond78 := 'joint';
+    _cond83 := 'joint';
   end
   else
   begin
     if Fmode = 'R' then
     begin
-      _cond79 := 'rotate, axis ' + FAXN[FkAx];
+      _cond84 := 'rotate, axis ' + FAXN[FkAx];
     end
     else
     begin
-      _cond79 := 'translate, axis ' + FAXN[FkAx];
+      _cond84 := 'translate, axis ' + FAXN[FkAx];
     end;
-    _cond78 := _cond79;
+    _cond83 := _cond84;
   end;
-  s := 'Mode ' + _cond78 + '. ';
+  s := 'Mode ' + _cond83 + '. ';
   if Fsel < 0 then
   begin
     s := s + ('No joint selected. ');
@@ -8344,19 +9321,19 @@ end;
 
 procedure TScript3213Script.ToggleHelp(const Time: TX3DTime);
 var
-  _cond80: Integer;
+  _cond85: Integer;
 begin
   FhelpOn := not (FhelpOn);
   try
     if FhelpOn then
     begin
-      _cond80 := 0;
+      _cond85 := 0;
     end
     else
     begin
-      _cond80 := -1;
+      _cond85 := -1;
     end;
-    SendNodeFloat(FhelpSwitch, 'whichChoice', _cond80, Time);
+    SendNodeFloat(FhelpSwitch, 'whichChoice', _cond85, Time);
   except
   end;
   if FhelpOn then
@@ -8369,22 +9346,22 @@ begin
   end;
 end;
 
-procedure TScript3213Script.TypingKey(const e: TX3DNode; const key: String; const Time: TX3DTime);
+procedure TScript3213Script.TypingKey(const e: TScript3213Script_InputEvent; const key: String; const Time: TX3DTime);
 var
   r: Boolean;
   buf: String;
-  _cond81: String;
+  _cond86: String;
 begin
   r := FactiveIn >= 0;
   if r then
   begin
-    _cond81 := FtypedBuf;
+    _cond86 := FtypedBuf;
   end
   else
   begin
-    _cond81 := FtypedBufT;
+    _cond86 := FtypedBufT;
   end;
-  buf := _cond81;
+  buf := _cond86;
   if key = 'Escape' then
   begin
     FactiveIn := -1;
@@ -8450,28 +9427,290 @@ begin
   end;
 end;
 
-procedure TScript3213Script.OnKey(const e: TX3DNode; const Time: TX3DTime);
+procedure TScript3213Script.OnKey(const e: TScript3213Script_InputEvent; const Time: TX3DTime);
 var
+  key: String;
+  mult: Integer;
+  low: String;
   axisMode: Boolean;
+  _cond87: Integer;
+  _cond88: Integer;
+  _cond89: String;
+  _sw90: String;
+  _cond91: String;
+  _cond92: Integer;
+  _cond93: Integer;
 begin
   try
     { Browser/DOM variable omitted: tg }
     { Browser/DOM variable omitted: tn }
     { Browser/DOM conditional omitted }
-    { Browser/DOM conditional omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM variable omitted: key }
-    { Browser/DOM conditional omitted }
+    if (e.Ctrl) or (e.Meta) then
+      Exit;
+    Actx(Time);
+    key := e.Key;
+    if not (((key) <> '')) then
+      Exit;
     if (FactiveIn >= 0) or (FactiveT >= 0) then
     begin
-      { Browser/DOM statement omitted }
+      TypingKey(e, key, Time);
       Exit;
     end;
-    { Browser/DOM variable omitted: mult }
-    { Browser/DOM variable omitted: low }
+    if e.Shift then
+    begin
+      _cond87 := 2;
+    end
+    else
+    begin
+      if e.Alt then
+      begin
+        _cond88 := 0;
+      end
+      else
+      begin
+        _cond88 := 1;
+      end;
+      _cond87 := _cond88;
+    end;
+    mult := _cond87;
+    if Length(key) = 1 then
+    begin
+      _cond89 := LowerCase(key);
+    end
+    else
+    begin
+      _cond89 := key;
+    end;
+    low := _cond89;
     axisMode := (Fmode = 'R') or (Fmode = 'T');
-    { Browser/DOM switch omitted }
-    { Browser/DOM statement omitted }
+    _sw90 := low;
+    if (_sw90 = 'h') or (_sw90 = '?') then
+    begin
+      ToggleHelp(Time);
+    end
+    else if (_sw90 = 'i') then
+    begin
+      Describe(Time);
+    end
+    else if (_sw90 = 'm') then
+    begin
+      Fsnd := not (Fsnd);
+      if Fsnd then
+        Beep(660, 0.08, 'triangle', 0.2, 0, 0.0, Time);
+      if Fsnd then
+      begin
+        _cond91 := 'Sound on';
+      end
+      else
+      begin
+        _cond91 := 'Sound off';
+      end;
+      Say(_cond91, Time);
+    end
+    else if (_sw90 = 'v') then
+    begin
+      if Fvox then
+      begin
+        Say('Speech off', Time);
+        Fvox := False;
+      end
+      else
+      begin
+        Fvox := True;
+        Say('Speech on', Time);
+      end;
+      ShowStatus(Time);
+    end
+    else if (_sw90 = 'j') then
+    begin
+      SetMode('J', Time);
+    end
+    else if (_sw90 = 'r') then
+    begin
+      SetMode('R', Time);
+    end
+    else if (_sw90 = 't') then
+    begin
+      SetMode('T', Time);
+    end
+    else if (_sw90 = 'Escape') then
+    begin
+      if FhelpOn then
+        ToggleHelp(Time);
+      SetMode('J', Time);
+    end
+    else if (_sw90 = 'd') then
+    begin
+      if Fsel >= 0 then
+      begin
+        ClearSel(Time);
+      end
+      else
+      begin
+        EarBlocked('No joint selected', Time);
+      end;
+    end
+    else if (_sw90 = 'e') then
+    begin
+      ExportHumanoid(nil, Time);
+    end
+    else if (_sw90 = 'l') then
+    begin
+      ImportHumanoid(nil, Time);
+    end
+    else if (_sw90 = 'n') or (_sw90 = 'PageDown') then
+    begin
+      Next(nil, Time);
+    end
+    else if (_sw90 = 'p') or (_sw90 = 'PageUp') then
+    begin
+      Prev(nil, Time);
+    end
+    else if (_sw90 = 'x') or (_sw90 = 'y') or (_sw90 = 'z') then
+    begin
+      if axisMode then
+      begin
+        if low = 'x' then
+        begin
+          _cond92 := 0;
+        end
+        else
+        begin
+          if low = 'y' then
+          begin
+            _cond93 := 1;
+          end
+          else
+          begin
+            _cond93 := 2;
+          end;
+          _cond92 := _cond93;
+        end;
+        FocusAxis(_cond92, Time);
+      end
+      else
+      begin
+        EarBlocked('Press R for rotate mode or T for translate mode first', Time);
+      end;
+    end
+    else if (_sw90 = 'ArrowUp') then
+    begin
+      if axisMode then
+      begin
+        FocusAxis(FkAx - 1, Time);
+      end
+      else
+      begin
+        Up(nil, Time);
+      end;
+    end
+    else if (_sw90 = 'ArrowDown') then
+    begin
+      if axisMode then
+      begin
+        FocusAxis(FkAx + 1, Time);
+      end
+      else
+      begin
+        Down(nil, Time);
+      end;
+    end
+    else if (_sw90 = 'ArrowLeft') then
+    begin
+      if axisMode then
+      begin
+        Nudge(-1, mult, Time);
+      end
+      else
+      begin
+        SibPrev(nil, Time);
+      end;
+    end
+    else if (_sw90 = 'ArrowRight') then
+    begin
+      if axisMode then
+      begin
+        Nudge(1, mult, Time);
+      end
+      else
+      begin
+        SibNext(nil, Time);
+      end;
+    end
+    else if (_sw90 = 'Home') then
+    begin
+      if axisMode then
+      begin
+        Jump('min', Time);
+      end
+      else
+      begin
+        Select(0, Time);
+      end;
+    end
+    else if (_sw90 = 'End') then
+    begin
+      if axisMode then
+      begin
+        Jump('max', Time);
+      end
+      else
+      begin
+        Select(Length(Fnames) - 1, Time);
+      end;
+    end
+    else if (_sw90 = '0') then
+    begin
+      if axisMode then
+      begin
+        Jump('zero', Time);
+      end
+      else
+      begin
+        Exit;
+      end;
+    end
+    else if (_sw90 = 'Delete') or (_sw90 = 'Backspace') then
+    begin
+      if Fmode = 'R' then
+      begin
+        Reset(nil, Time);
+      end
+      else if Fmode = 'T' then
+      begin
+        ResetT(nil, Time);
+      end
+      else
+      begin
+        Exit;
+      end;
+    end
+    else if (_sw90 = 'Enter') or (_sw90 = ' ') then
+    begin
+      if Fmode = 'R' then
+      begin
+        if Fsel < 0 then
+        begin
+          EarBlocked('No joint selected', Time);
+        end
+        else
+        begin
+          PickIn(FkAx, Time);
+        end;
+      end
+      else if Fmode = 'T' then
+      begin
+        PickT(FkAx, Time);
+      end
+      else
+      begin
+        Describe(Time);
+      end;
+    end
+    else begin
+      Exit;
+    end;
+    Consume(e, Time);
   except
     on _E0: Exception do
     begin
@@ -8482,49 +9721,19 @@ end;
 
 procedure TScript3213Script.A11yInit(const Time: TX3DTime);
 var
-  i: Integer;
-  d: Integer;
-  p: Int32;
+  _i, _d, _p: Integer;
 begin
-  for i := 0 to (Length(Fnames)) - 1 do
+  SetLength(FdepthOf, Length(Fnames));
+  for _i := 0 to High(Fnames) do
   begin
-    d := 0;
-    p := FparentOf[i];
-    while p >= 0 do
+    _d := 0;
+    _p := FparentOf[_i];
+    while _p >= 0 do
     begin
-      d := d + 1;
-      p := FparentOf[p];
+      Inc(_d);
+      _p := FparentOf[_p];
     end;
-    if (i) >= Length(FdepthOf) then SetLength(FdepthOf, (i) + 1);
-    FdepthOf[i] := d;
-  end;
-  try
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-  except
-    on _E0: Exception do
-    begin
-      Log('live region unavailable: ' + _E0.Message, Time);
-    end;
-  end;
-  try
-    { Browser/DOM conditional omitted }
-    { Browser/DOM conditional omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-    { Browser/DOM statement omitted }
-    FdomKeys := True;
-  except
-    on _E1: Exception do
-    begin
-      FdomKeys := False;
-      Log('keyboard modes unavailable: ' + _E1.Message, Time);
-    end;
+    FdepthOf[_i] := _d;
   end;
   Fa11yReady := True;
   A11ySync(Time);
@@ -9884,10 +11093,10 @@ var
   kids: TScript3213Script_MFInt32Array;
   k: Integer;
   c: Int32;
-  _cond82: Integer;
-  _cond83: Integer;
-  _cond84: Integer;
-  _cond85: Int32;
+  _cond94: Integer;
+  _cond95: Integer;
+  _cond96: Integer;
+  _cond97: Int32;
 begin
   FScriptInitialized := True;
   Log('controller initialize', Time);
@@ -9905,31 +11114,31 @@ begin
     if (i) >= Length(FparentOf) then SetLength(FparentOf, (i) + 1);
     if ((p) <> '') then
     begin
-      _cond82 := JsArrayIndexOf(Fnames, p);
+      _cond94 := JsArrayIndexOf(Fnames, p);
     end
     else
     begin
-      _cond82 := -1;
+      _cond94 := -1;
     end;
-    FparentOf[i] := _cond82;
+    FparentOf[i] := _cond94;
     if (i) >= Length(Fside) then SetLength(Fside, (i) + 1);
     if (Pos('l_', Fnames[i]) - 1) = 0 then
     begin
-      _cond83 := 0;
+      _cond95 := 0;
     end
     else
     begin
       if (Pos('r_', Fnames[i]) - 1) = 0 then
       begin
-        _cond84 := 1;
+        _cond96 := 1;
       end
       else
       begin
-        _cond84 := 2;
+        _cond96 := 2;
       end;
-      _cond83 := _cond84;
+      _cond95 := _cond96;
     end;
-    Fside[i] := _cond83;
+    Fside[i] := _cond95;
   end;
   for i := 0 to (Length(Fnames)) - 1 do
   begin
@@ -9948,13 +11157,13 @@ begin
     if (i) >= Length(FfirstChild) then SetLength(FfirstChild, (i) + 1);
     if Length(kids) > 0 then
     begin
-      _cond85 := kids[0];
+      _cond97 := kids[0];
     end
     else
     begin
-      _cond85 := -1;
+      _cond97 := -1;
     end;
-    FfirstChild[i] := _cond85;
+    FfirstChild[i] := _cond97;
     if (i) >= Length(FprevSib) then SetLength(FprevSib, (i) + 1);
     FprevSib[i] := -1;
     if (i) >= Length(FnextSib) then SetLength(FnextSib, (i) + 1);
@@ -10042,19 +11251,19 @@ end;
 
 procedure TScript3213Script.Next(Value: TX3DField; const Time: TX3DTime);
 var
-  _cond86: Integer;
+  _cond98: Integer;
 begin
   try
     EarPress(Time);
     if Fsel < 0 then
     begin
-      _cond86 := 0;
+      _cond98 := 0;
     end
     else
     begin
-      _cond86 := (Fsel + 1) mod Length(Fnames);
+      _cond98 := (Fsel + 1) mod Length(Fnames);
     end;
-    Select(_cond86, Time);
+    Select(_cond98, Time);
   except
     on _E0: Exception do
     begin
@@ -10065,19 +11274,19 @@ end;
 
 procedure TScript3213Script.Prev(Value: TX3DField; const Time: TX3DTime);
 var
-  _cond87: Integer;
+  _cond99: Integer;
 begin
   try
     EarPress(Time);
     if Fsel < 0 then
     begin
-      _cond87 := Length(Fnames) - 1;
+      _cond99 := Length(Fnames) - 1;
     end
     else
     begin
-      _cond87 := (Fsel + Length(Fnames) - 1) mod Length(Fnames);
+      _cond99 := (Fsel + Length(Fnames) - 1) mod Length(Fnames);
     end;
-    Select(_cond87, Time);
+    Select(_cond99, Time);
   except
     on _E0: Exception do
     begin
@@ -10088,7 +11297,7 @@ end;
 
 procedure TScript3213Script.Up(Value: TX3DField; const Time: TX3DTime);
 var
-  _cond88: String;
+  _cond100: String;
 begin
   try
     EarPress(Time);
@@ -10100,13 +11309,13 @@ begin
     begin
       if Fsel < 0 then
       begin
-        _cond88 := 'No joint selected';
+        _cond100 := 'No joint selected';
       end
       else
       begin
-        _cond88 := 'No parent, this is the root joint';
+        _cond100 := 'No parent, this is the root joint';
       end;
-      EarBlocked(_cond88, Time);
+      EarBlocked(_cond100, Time);
     end;
   except
     on _E0: Exception do
@@ -10118,7 +11327,7 @@ end;
 
 procedure TScript3213Script.Down(Value: TX3DField; const Time: TX3DTime);
 var
-  _cond89: String;
+  _cond101: String;
 begin
   try
     EarPress(Time);
@@ -10130,13 +11339,13 @@ begin
     begin
       if Fsel < 0 then
       begin
-        _cond89 := 'No joint selected';
+        _cond101 := 'No joint selected';
       end
       else
       begin
-        _cond89 := 'No child, this joint is a leaf';
+        _cond101 := 'No child, this joint is a leaf';
       end;
-      EarBlocked(_cond89, Time);
+      EarBlocked(_cond101, Time);
     end;
   except
     on _E0: Exception do
@@ -10148,7 +11357,7 @@ end;
 
 procedure TScript3213Script.SibPrev(Value: TX3DField; const Time: TX3DTime);
 var
-  _cond90: String;
+  _cond102: String;
 begin
   try
     EarPress(Time);
@@ -10160,13 +11369,13 @@ begin
     begin
       if Fsel < 0 then
       begin
-        _cond90 := 'No joint selected';
+        _cond102 := 'No joint selected';
       end
       else
       begin
-        _cond90 := 'No previous sibling';
+        _cond102 := 'No previous sibling';
       end;
-      EarBlocked(_cond90, Time);
+      EarBlocked(_cond102, Time);
     end;
   except
     on _E0: Exception do
@@ -10178,7 +11387,7 @@ end;
 
 procedure TScript3213Script.SibNext(Value: TX3DField; const Time: TX3DTime);
 var
-  _cond91: String;
+  _cond103: String;
 begin
   try
     EarPress(Time);
@@ -10190,13 +11399,13 @@ begin
     begin
       if Fsel < 0 then
       begin
-        _cond91 := 'No joint selected';
+        _cond103 := 'No joint selected';
       end
       else
       begin
-        _cond91 := 'No next sibling';
+        _cond103 := 'No next sibling';
       end;
-      EarBlocked(_cond91, Time);
+      EarBlocked(_cond103, Time);
     end;
   except
     on _E0: Exception do
@@ -11409,14 +12618,6 @@ begin
   end;
 end;
 
-procedure TScript3213Script.Update(const SecondsPassed: Single);
-begin
-  FCurrentTime := FCurrentTime + SecondsPassed;
-  // TODO fill in what X3D''s prepareEvents() does
-  // prepareEvents(FCurrentTime);
-end;
-
-
 procedure THAnimGimbalJointController22ScriptBinder.BindNode(Node: TX3DNode);
 var
   S: TScriptNode;
@@ -11799,6 +13000,135 @@ begin
   end;
 end;
 
+procedure AddLinePickGeometry(const AParent: TX3DNode; const AGeometry: TX3DNode);
+var
+  CoordNode: TCoordinateNode;
+  Pts: TMFVec3f;
+  VC, CoordIdx: TMFInt32;
+  PtIdx, Seg, Cnt, S, Idx1, Idx2, I: Integer;
+  ParentGroup: TAbstractGroupingNode;
+
+  procedure AddProxyCylinder(const Pt1, Pt2: TVector3);
+  var
+    D, M, RAxis: TVector3;
+    L, ALen, CA, RAng: Single;
+    R: TVector4;
+    TN: TTransformNode;
+    SN: TShapeNode;
+    CN: TCylinderNode;
+    AN: TAppearanceNode;
+    MN: TMaterialNode;
+  begin
+    D := Pt2 - Pt1;
+    L := Sqrt(Sqr(D.X) + Sqr(D.Y) + Sqr(D.Z));
+    if L < 0.0001 then Exit;
+    D := Vector3(D.X / L, D.Y / L, D.Z / L);
+    M := Vector3((Pt1.X + Pt2.X) * 0.5, (Pt1.Y + Pt2.Y) * 0.5, (Pt1.Z + Pt2.Z) * 0.5);
+
+    if D.Y > 0.9999 then
+      R := Vector4(0, 1, 0, 0)
+    else if D.Y < -0.9999 then
+      R := Vector4(1, 0, 0, Pi)
+    else
+    begin
+      RAxis := Vector3(D.Z, 0, -D.X);
+      ALen := Sqrt(Sqr(RAxis.X) + Sqr(RAxis.Y) + Sqr(RAxis.Z));
+      if ALen > 0.0001 then
+        RAxis := Vector3(RAxis.X / ALen, RAxis.Y / ALen, RAxis.Z / ALen)
+      else
+        RAxis := Vector3(1, 0, 0);
+      CA := D.Y;
+      if CA > 1.0 then CA := 1.0 else if CA < -1.0 then CA := -1.0;
+      RAng := ArcCos(CA);
+      R := Vector4(RAxis.X, RAxis.Y, RAxis.Z, RAng);
+    end;
+
+    TN := TTransformNode.Create;
+    TN.FdTranslation.Value := M;
+    TN.FdRotation.Value := R;
+
+    SN := TShapeNode.Create;
+    CN := TCylinderNode.Create;
+    CN.FdRadius.Value := 0.025;
+    CN.FdHeight.Value := L;
+    SN.FdGeometry.Value := CN;
+
+    AN := TAppearanceNode.Create;
+    MN := TMaterialNode.Create;
+    MN.FdTransparency.Value := 0.99;
+    AN.FdMaterial.Value := MN;
+    SN.FdAppearance.Value := AN;
+
+    TN.FdChildren.Add(SN);
+    ParentGroup.FdChildren.Add(TN);
+  end;
+
+begin
+  if (AParent = nil) or (AGeometry = nil) then Exit;
+  if not (AParent is TAbstractGroupingNode) then Exit;
+  ParentGroup := AParent as TAbstractGroupingNode;
+
+  if AGeometry is TLineSetNode then
+  begin
+    if TLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    VC := TLineSetNode(AGeometry).FdVertexCount;
+    PtIdx := 0;
+    if VC.Count > 0 then
+    begin
+      for Seg := 0 to VC.Count - 1 do
+      begin
+        Cnt := VC.Items[Seg];
+        if Cnt >= 2 then
+        begin
+          for S := 0 to Cnt - 2 do
+            if PtIdx + S + 1 < Pts.Count then
+              AddProxyCylinder(Pts.Items[PtIdx + S], Pts.Items[PtIdx + S + 1]);
+        end;
+        Inc(PtIdx, Cnt);
+      end;
+    end
+    else
+    begin
+      for S := 0 to Pts.Count - 2 do
+        AddProxyCylinder(Pts.Items[S], Pts.Items[S + 1]);
+    end;
+  end
+  else if AGeometry is TIndexedLineSetNode then
+  begin
+    if TIndexedLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TIndexedLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TIndexedLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    CoordIdx := TIndexedLineSetNode(AGeometry).FdCoordIndex;
+    I := 0;
+    while I < CoordIdx.Count - 1 do
+    begin
+      Idx1 := CoordIdx.Items[I];
+      if Idx1 = -1 then
+      begin
+        Inc(I);
+        Continue;
+      end;
+      Idx2 := CoordIdx.Items[I + 1];
+      if Idx2 = -1 then
+      begin
+        Inc(I, 2);
+        Continue;
+      end;
+      if (Idx1 >= 0) and (Idx1 < Pts.Count) and (Idx2 >= 0) and (Idx2 < Pts.Count) then
+        AddProxyCylinder(Pts.Items[Idx1], Pts.Items[Idx2]);
+      Inc(I);
+    end;
+  end;
+end;
+
 procedure InitHAnimGimbalJointController22Part0;
 begin
 X3D0 := TX3DRootNode.Create;
@@ -11833,12 +13163,12 @@ Viewpoint16.Position := Vector3(0.9, 1.1, 5.8);
 Layer14.FdChildren.Add(Viewpoint16);
 HAnimHumanoid17 := THAnimHumanoidNode.Create;
 HAnimHumanoid17.X3DName := 'humanoid';
-HAnimHumanoid17.X3DName := 'GimbalDemo';
+HAnimHumanoid17.FdName.Value := 'GimbalDemo';
 HAnimHumanoid17.Version := '2.0';
 HAnimHumanoid17.Loa := 4;
 HAnimJoint18 := THAnimJointNode.Create;
 HAnimJoint18.X3DName := 'hanim_humanoid_root';
-HAnimJoint18.X3DName := 'humanoid_root';
+HAnimJoint18.FdName.Value := 'humanoid_root';
 HAnimJoint18.Center := Vector3(0, 0.824, 0.0277);
 HAnimJoint18.SetLlimit([-0.7854, -3.1416, -0.7854]);
 end;
@@ -11848,7 +13178,7 @@ begin
 HAnimJoint18.SetUlimit([0.7854, 3.1416, 0.7854]);
 HAnimSegment19 := THAnimSegmentNode.Create;
 HAnimSegment19.X3DName := 'hanim_sacrum';
-HAnimSegment19.X3DName := 'sacrum';
+HAnimSegment19.FdName.Value := 'sacrum';
 TouchSensor20 := TTouchSensorNode.Create;
 TouchSensor20.X3DName := 'ts_humanoid_root';
 TouchSensor20.Description := 'humanoid_root';
@@ -11893,6 +13223,7 @@ Coordinate32 := TCoordinateNode.Create;
 Coordinate32.X3DName := 'lc_humanoid_root_0';
 Coordinate32.SetPoint([Vector3(0, 0.824, 0.0277), Vector3(0, 0.9149, 0.0016)]);
 LineSet31.Coord := Coordinate32;
+AddLinePickGeometry(HAnimSegment19, LineSet31);
 Shape27.Geometry := LineSet31;
 HAnimSegment19.FdChildren.Add(Shape27);
 Shape33 := TShapeNode.Create;
@@ -11903,18 +13234,19 @@ Coordinate36 := TCoordinateNode.Create;
 Coordinate36.X3DName := 'lc_humanoid_root_1';
 Coordinate36.SetPoint([Vector3(0, 0.824, 0.0277), Vector3(0.0028, 1.0568, -0.0776)]);
 LineSet35.Coord := Coordinate36;
+AddLinePickGeometry(HAnimSegment19, LineSet35);
 Shape33.Geometry := LineSet35;
 HAnimSegment19.FdChildren.Add(Shape33);
 HAnimJoint18.FdChildren.Add(HAnimSegment19);
 HAnimJoint37 := THAnimJointNode.Create;
 HAnimJoint37.X3DName := 'hanim_sacroiliac';
-HAnimJoint37.X3DName := 'sacroiliac';
+HAnimJoint37.FdName.Value := 'sacroiliac';
 HAnimJoint37.Center := Vector3(0, 0.9149, 0.0016);
 HAnimJoint37.SetLlimit([-0.1745, -0.1745, -0.1745]);
 HAnimJoint37.SetUlimit([0.2618, 0.1745, 0.1745]);
 HAnimSegment38 := THAnimSegmentNode.Create;
 HAnimSegment38.X3DName := 'hanim_pelvis';
-HAnimSegment38.X3DName := 'pelvis';
+HAnimSegment38.FdName.Value := 'pelvis';
 TouchSensor39 := TTouchSensorNode.Create;
 TouchSensor39.X3DName := 'ts_sacroiliac';
 TouchSensor39.Description := 'sacroiliac';
@@ -11927,12 +13259,12 @@ Shape42 := TShapeNode.Create;
 Appearance43 := TAppearanceNode.Create;
 Appearance43.X3DName := 'ap_sacroiliac';
 Material44 := TMaterialNode.Create;
-Material44.X3DName := 'm_sacroiliac';
-Material44.DiffuseColor := Vector3(0.4, 0.8, 0.4);
 end;
 
 procedure InitHAnimGimbalJointController22Part3;
 begin
+Material44.X3DName := 'm_sacroiliac';
+Material44.DiffuseColor := Vector3(0.4, 0.8, 0.4);
 Appearance43.Material := Material44;
 Shape42.Appearance := Appearance43;
 Sphere45 := TSphereNode.Create;
@@ -11959,6 +13291,7 @@ Coordinate51 := TCoordinateNode.Create;
 Coordinate51.X3DName := 'lc_sacroiliac_0';
 Coordinate51.SetPoint([Vector3(0, 0.9149, 0.0016), Vector3(0.0961, 0.9124, -0.0001)]);
 LineSet50.Coord := Coordinate51;
+AddLinePickGeometry(HAnimSegment38, LineSet50);
 Shape46.Geometry := LineSet50;
 HAnimSegment38.FdChildren.Add(Shape46);
 Shape52 := TShapeNode.Create;
@@ -11969,22 +13302,23 @@ Coordinate55 := TCoordinateNode.Create;
 Coordinate55.X3DName := 'lc_sacroiliac_1';
 Coordinate55.SetPoint([Vector3(0, 0.9149, 0.0016), Vector3(-0.095, 0.9171, 0.0029)]);
 LineSet54.Coord := Coordinate55;
-Shape52.Geometry := LineSet54;
-HAnimSegment38.FdChildren.Add(Shape52);
-HAnimJoint37.FdChildren.Add(HAnimSegment38);
-HAnimJoint56 := THAnimJointNode.Create;
+AddLinePickGeometry(HAnimSegment38, LineSet54);
 end;
 
 procedure InitHAnimGimbalJointController22Part4;
 begin
+Shape52.Geometry := LineSet54;
+HAnimSegment38.FdChildren.Add(Shape52);
+HAnimJoint37.FdChildren.Add(HAnimSegment38);
+HAnimJoint56 := THAnimJointNode.Create;
 HAnimJoint56.X3DName := 'hanim_l_hip';
-HAnimJoint56.X3DName := 'l_hip';
+HAnimJoint56.FdName.Value := 'l_hip';
 HAnimJoint56.Center := Vector3(0.0961, 0.9124, -0.0001);
 HAnimJoint56.SetLlimit([-2.0944, -0.7854, -0.5236]);
 HAnimJoint56.SetUlimit([0.5236, 0.7854, 0.7854]);
 HAnimSegment57 := THAnimSegmentNode.Create;
 HAnimSegment57.X3DName := 'hanim_l_thigh';
-HAnimSegment57.X3DName := 'l_thigh';
+HAnimSegment57.FdName.Value := 'l_thigh';
 TouchSensor58 := TTouchSensorNode.Create;
 TouchSensor58.X3DName := 'ts_l_hip';
 TouchSensor58.Description := 'l_hip';
@@ -12013,14 +13347,14 @@ Appearance66.X3DName := 'apl_l_hip';
 LineProperties67 := TLinePropertiesNode.Create;
 LineProperties67.LinewidthScaleFactor := 6;
 Appearance66.FdLineProperties.Value := LineProperties67;
-Material68 := TMaterialNode.Create;
-Material68.X3DName := 'lm_l_hip';
-Material68.DiffuseColor := Vector3(0, 0, 0);
-Material68.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 end;
 
 procedure InitHAnimGimbalJointController22Part5;
 begin
+Material68 := TMaterialNode.Create;
+Material68.X3DName := 'lm_l_hip';
+Material68.DiffuseColor := Vector3(0, 0, 0);
+Material68.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 Appearance66.Material := Material68;
 Shape65.Appearance := Appearance66;
 LineSet69 := TLineSetNode.Create;
@@ -12029,18 +13363,19 @@ Coordinate70 := TCoordinateNode.Create;
 Coordinate70.X3DName := 'lc_l_hip_0';
 Coordinate70.SetPoint([Vector3(0.0961, 0.9124, -0.0001), Vector3(0.104, 0.4867, 0.0308)]);
 LineSet69.Coord := Coordinate70;
+AddLinePickGeometry(HAnimSegment57, LineSet69);
 Shape65.Geometry := LineSet69;
 HAnimSegment57.FdChildren.Add(Shape65);
 HAnimJoint56.FdChildren.Add(HAnimSegment57);
 HAnimJoint71 := THAnimJointNode.Create;
 HAnimJoint71.X3DName := 'hanim_l_knee';
-HAnimJoint71.X3DName := 'l_knee';
+HAnimJoint71.FdName.Value := 'l_knee';
 HAnimJoint71.Center := Vector3(0.104, 0.4867, 0.0308);
 HAnimJoint71.SetLlimit([0, -0.0873, -0.0175]);
 HAnimJoint71.SetUlimit([2.3562, 0.0873, 0.0175]);
 HAnimSegment72 := THAnimSegmentNode.Create;
 HAnimSegment72.X3DName := 'hanim_l_calf';
-HAnimSegment72.X3DName := 'l_calf';
+HAnimSegment72.FdName.Value := 'l_calf';
 TouchSensor73 := TTouchSensorNode.Create;
 TouchSensor73.X3DName := 'ts_l_knee';
 TouchSensor73.Description := 'l_knee';
@@ -12056,15 +13391,15 @@ Material78 := TMaterialNode.Create;
 Material78.X3DName := 'm_l_knee';
 Material78.DiffuseColor := Vector3(0.35, 0.55, 0.95);
 Appearance77.Material := Material78;
+end;
+
+procedure InitHAnimGimbalJointController22Part6;
+begin
 Shape76.Appearance := Appearance77;
 Sphere79 := TSphereNode.Create;
 Sphere79.Radius := 0.03;
 Shape76.Geometry := Sphere79;
 Transform75.FdChildren.Add(Shape76);
-end;
-
-procedure InitHAnimGimbalJointController22Part6;
-begin
 Transform74.FdChildren.Add(Transform75);
 HAnimSegment72.FdChildren.Add(Transform74);
 Shape80 := TShapeNode.Create;
@@ -12085,30 +13420,31 @@ Coordinate85 := TCoordinateNode.Create;
 Coordinate85.X3DName := 'lc_l_knee_0';
 Coordinate85.SetPoint([Vector3(0.104, 0.4867, 0.0308), Vector3(0.1101, 0.0656, -0.0736)]);
 LineSet84.Coord := Coordinate85;
+AddLinePickGeometry(HAnimSegment72, LineSet84);
 Shape80.Geometry := LineSet84;
 HAnimSegment72.FdChildren.Add(Shape80);
 HAnimJoint71.FdChildren.Add(HAnimSegment72);
 HAnimJoint86 := THAnimJointNode.Create;
 HAnimJoint86.X3DName := 'hanim_l_talocrural';
-HAnimJoint86.X3DName := 'l_talocrural';
+HAnimJoint86.FdName.Value := 'l_talocrural';
 HAnimJoint86.Center := Vector3(0.1101, 0.0656, -0.0736);
 HAnimJoint86.SetLlimit([-0.4363, -0.2618, -0.1745]);
 HAnimJoint86.SetUlimit([0.8727, 0.2618, 0.1745]);
 HAnimSegment87 := THAnimSegmentNode.Create;
 HAnimSegment87.X3DName := 'hanim_l_talus';
-HAnimSegment87.X3DName := 'l_talus';
+HAnimSegment87.FdName.Value := 'l_talus';
 TouchSensor88 := TTouchSensorNode.Create;
 TouchSensor88.X3DName := 'ts_l_talocrural';
+end;
+
+procedure InitHAnimGimbalJointController22Part7;
+begin
 TouchSensor88.Description := 'l_talocrural';
 HAnimSegment87.FdChildren.Add(TouchSensor88);
 Transform89 := TTransformNode.Create;
 Transform89.X3DName := 'jx_l_talocrural';
 Transform89.Translation := Vector3(0.08, 0.06, -0.025);
 Transform89.Rotation := Vector4(1, 0, 0, -1.57);
-end;
-
-procedure InitHAnimGimbalJointController22Part7;
-begin
 Transform89.Scale := Vector3(0.15, 0.15, 0.15);
 Transform90 := TTransformNode.Create;
 Shape91 := TShapeNode.Create;
@@ -12143,32 +13479,34 @@ Coordinate100 := TCoordinateNode.Create;
 Coordinate100.X3DName := 'lc_l_talocrural_0';
 Coordinate100.SetPoint([Vector3(0.1101, 0.0656, -0.0736), Vector3(0.0781, 0.0283, -0.097)]);
 LineSet99.Coord := Coordinate100;
+end;
+
+procedure InitHAnimGimbalJointController22Part8;
+begin
+AddLinePickGeometry(HAnimSegment87, LineSet99);
 Shape95.Geometry := LineSet99;
 HAnimSegment87.FdChildren.Add(Shape95);
 Shape101 := TShapeNode.Create;
 Shape101.Appearance := Appearance96;
 LineSet103 := TLineSetNode.Create;
 LineSet103.SetVertexCount([2]);
-end;
-
-procedure InitHAnimGimbalJointController22Part8;
-begin
 Coordinate104 := TCoordinateNode.Create;
 Coordinate104.X3DName := 'lc_l_talocrural_1';
 Coordinate104.SetPoint([Vector3(0.1101, 0.0656, -0.0736), Vector3(0.0889, 0.0494, -0.1278)]);
 LineSet103.Coord := Coordinate104;
+AddLinePickGeometry(HAnimSegment87, LineSet103);
 Shape101.Geometry := LineSet103;
 HAnimSegment87.FdChildren.Add(Shape101);
 HAnimJoint86.FdChildren.Add(HAnimSegment87);
 HAnimJoint105 := THAnimJointNode.Create;
 HAnimJoint105.X3DName := 'hanim_l_talocalcaneonavicular';
-HAnimJoint105.X3DName := 'l_talocalcaneonavicular';
+HAnimJoint105.FdName.Value := 'l_talocalcaneonavicular';
 HAnimJoint105.Center := Vector3(0.0781, 0.0283, -0.097);
 HAnimJoint105.SetLlimit([-0.1745, -0.1396, -0.1396]);
 HAnimJoint105.SetUlimit([0.1745, 0.1396, 0.1396]);
 HAnimSegment106 := THAnimSegmentNode.Create;
 HAnimSegment106.X3DName := 'hanim_l_navicular';
-HAnimSegment106.X3DName := 'l_navicular';
+HAnimSegment106.FdName.Value := 'l_navicular';
 TouchSensor107 := TTouchSensorNode.Create;
 TouchSensor107.X3DName := 'ts_l_talocalcaneonavicular';
 TouchSensor107.Description := 'l_talocalcaneonavicular';
@@ -12185,6 +13523,10 @@ Material112.X3DName := 'm_l_talocalcaneonavicular';
 Material112.DiffuseColor := Vector3(0.35, 0.55, 0.95);
 Appearance111.Material := Material112;
 Shape110.Appearance := Appearance111;
+end;
+
+procedure InitHAnimGimbalJointController22Part9;
+begin
 Sphere113 := TSphereNode.Create;
 Sphere113.Radius := 0.03;
 Shape110.Geometry := Sphere113;
@@ -12193,10 +13535,6 @@ Transform108.FdChildren.Add(Transform109);
 HAnimSegment106.FdChildren.Add(Transform108);
 Shape114 := TShapeNode.Create;
 Appearance115 := TAppearanceNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part9;
-begin
 Appearance115.X3DName := 'apl_l_talocalcaneonavicular';
 LineProperties116 := TLinePropertiesNode.Create;
 LineProperties116.LinewidthScaleFactor := 6;
@@ -12213,6 +13551,7 @@ Coordinate119 := TCoordinateNode.Create;
 Coordinate119.X3DName := 'lc_l_talocalcaneonavicular_0';
 Coordinate119.SetPoint([Vector3(0.0781, 0.0283, -0.097), Vector3(0.0672, 0.0235, -0.0835)]);
 LineSet118.Coord := Coordinate119;
+AddLinePickGeometry(HAnimSegment106, LineSet118);
 Shape114.Geometry := LineSet118;
 HAnimSegment106.FdChildren.Add(Shape114);
 Shape120 := TShapeNode.Create;
@@ -12223,32 +13562,34 @@ Coordinate123 := TCoordinateNode.Create;
 Coordinate123.X3DName := 'lc_l_talocalcaneonavicular_1';
 Coordinate123.SetPoint([Vector3(0.0781, 0.0283, -0.097), Vector3(0.0812, 0.025, -0.0805)]);
 LineSet122.Coord := Coordinate123;
+AddLinePickGeometry(HAnimSegment106, LineSet122);
 Shape120.Geometry := LineSet122;
 HAnimSegment106.FdChildren.Add(Shape120);
 Shape124 := TShapeNode.Create;
 Shape124.Appearance := Appearance115;
+end;
+
+procedure InitHAnimGimbalJointController22Part10;
+begin
 LineSet126 := TLineSetNode.Create;
 LineSet126.SetVertexCount([2]);
 Coordinate127 := TCoordinateNode.Create;
 Coordinate127.X3DName := 'lc_l_talocalcaneonavicular_2';
 Coordinate127.SetPoint([Vector3(0.0781, 0.0283, -0.097), Vector3(0.0928, 0.0248, -0.0821)]);
 LineSet126.Coord := Coordinate127;
+AddLinePickGeometry(HAnimSegment106, LineSet126);
 Shape124.Geometry := LineSet126;
 HAnimSegment106.FdChildren.Add(Shape124);
 HAnimJoint105.FdChildren.Add(HAnimSegment106);
 HAnimJoint128 := THAnimJointNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part10;
-begin
 HAnimJoint128.X3DName := 'hanim_l_cuneonavicular_1';
-HAnimJoint128.X3DName := 'l_cuneonavicular_1';
+HAnimJoint128.FdName.Value := 'l_cuneonavicular_1';
 HAnimJoint128.Center := Vector3(0.0672, 0.0235, -0.0835);
 HAnimJoint128.SetLlimit([-0.1745, -0.1396, -0.1396]);
 HAnimJoint128.SetUlimit([0.1745, 0.1396, 0.1396]);
 HAnimSegment129 := THAnimSegmentNode.Create;
 HAnimSegment129.X3DName := 'hanim_l_cuneiform_1';
-HAnimSegment129.X3DName := 'l_cuneiform_1';
+HAnimSegment129.FdName.Value := 'l_cuneiform_1';
 TouchSensor130 := TTouchSensorNode.Create;
 TouchSensor130.X3DName := 'ts_l_cuneonavicular_1';
 TouchSensor130.Description := 'l_cuneonavicular_1';
@@ -12270,6 +13611,10 @@ Sphere136.Radius := 0.03;
 Shape133.Geometry := Sphere136;
 Transform132.FdChildren.Add(Shape133);
 Transform131.FdChildren.Add(Transform132);
+end;
+
+procedure InitHAnimGimbalJointController22Part11;
+begin
 HAnimSegment129.FdChildren.Add(Transform131);
 Shape137 := TShapeNode.Create;
 Appearance138 := TAppearanceNode.Create;
@@ -12281,10 +13626,6 @@ Material140 := TMaterialNode.Create;
 Material140.X3DName := 'lm_l_cuneonavicular_1';
 Material140.DiffuseColor := Vector3(0, 0, 0);
 Material140.EmissiveColor := Vector3(0.35, 0.55, 0.95);
-end;
-
-procedure InitHAnimGimbalJointController22Part11;
-begin
 Appearance138.Material := Material140;
 Shape137.Appearance := Appearance138;
 LineSet141 := TLineSetNode.Create;
@@ -12293,18 +13634,19 @@ Coordinate142 := TCoordinateNode.Create;
 Coordinate142.X3DName := 'lc_l_cuneonavicular_1_0';
 Coordinate142.SetPoint([Vector3(0.0672, 0.0235, -0.0835), Vector3(0.0644, 0.0147, -0.0577)]);
 LineSet141.Coord := Coordinate142;
+AddLinePickGeometry(HAnimSegment129, LineSet141);
 Shape137.Geometry := LineSet141;
 HAnimSegment129.FdChildren.Add(Shape137);
 HAnimJoint128.FdChildren.Add(HAnimSegment129);
 HAnimJoint143 := THAnimJointNode.Create;
 HAnimJoint143.X3DName := 'hanim_l_tarsometatarsal_1';
-HAnimJoint143.X3DName := 'l_tarsometatarsal_1';
+HAnimJoint143.FdName.Value := 'l_tarsometatarsal_1';
 HAnimJoint143.Center := Vector3(0.0644, 0.0147, -0.0577);
 HAnimJoint143.SetLlimit([-0.1396, -0.0698, -0.0175]);
 HAnimJoint143.SetUlimit([0.1396, 0.0698, 0.0175]);
 HAnimSegment144 := THAnimSegmentNode.Create;
 HAnimSegment144.X3DName := 'hanim_l_metatarsal_1';
-HAnimSegment144.X3DName := 'l_metatarsal_1';
+HAnimSegment144.FdName.Value := 'l_metatarsal_1';
 TouchSensor145 := TTouchSensorNode.Create;
 TouchSensor145.X3DName := 'ts_l_tarsometatarsal_1';
 TouchSensor145.Description := 'l_tarsometatarsal_1';
@@ -12313,6 +13655,10 @@ Transform146 := TTransformNode.Create;
 Transform146.X3DName := 'jx_l_tarsometatarsal_1';
 Transform146.Translation := Vector3(0.0644, 0.0147, -0.0577);
 Transform147 := TTransformNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part12;
+begin
 Shape148 := TShapeNode.Create;
 Appearance149 := TAppearanceNode.Create;
 Appearance149.X3DName := 'ap_l_tarsometatarsal_1';
@@ -12325,10 +13671,6 @@ Sphere151 := TSphereNode.Create;
 Sphere151.Radius := 0.03;
 Shape148.Geometry := Sphere151;
 Transform147.FdChildren.Add(Shape148);
-end;
-
-procedure InitHAnimGimbalJointController22Part12;
-begin
 Transform146.FdChildren.Add(Transform147);
 HAnimSegment144.FdChildren.Add(Transform146);
 Shape152 := TShapeNode.Create;
@@ -12349,18 +13691,23 @@ Coordinate157 := TCoordinateNode.Create;
 Coordinate157.X3DName := 'lc_l_tarsometatarsal_1_0';
 Coordinate157.SetPoint([Vector3(0.0644, 0.0147, -0.0577), Vector3(0.1086, 0.0001, 0.0368)]);
 LineSet156.Coord := Coordinate157;
+AddLinePickGeometry(HAnimSegment144, LineSet156);
 Shape152.Geometry := LineSet156;
 HAnimSegment144.FdChildren.Add(Shape152);
 HAnimJoint143.FdChildren.Add(HAnimSegment144);
 HAnimJoint158 := THAnimJointNode.Create;
 HAnimJoint158.X3DName := 'hanim_l_metatarsophalangeal_1';
-HAnimJoint158.X3DName := 'l_metatarsophalangeal_1';
+HAnimJoint158.FdName.Value := 'l_metatarsophalangeal_1';
 HAnimJoint158.Center := Vector3(0.1086, 0.0001, 0.0368);
+end;
+
+procedure InitHAnimGimbalJointController22Part13;
+begin
 HAnimJoint158.SetLlimit([-1.0472, -0.1745, -0.0175]);
 HAnimJoint158.SetUlimit([0.6981, 0.1745, 0.0175]);
 HAnimSegment159 := THAnimSegmentNode.Create;
 HAnimSegment159.X3DName := 'hanim_l_tarsal_proximal_phalanx_1';
-HAnimSegment159.X3DName := 'l_tarsal_proximal_phalanx_1';
+HAnimSegment159.FdName.Value := 'l_tarsal_proximal_phalanx_1';
 TouchSensor160 := TTouchSensorNode.Create;
 TouchSensor160.X3DName := 'ts_l_metatarsophalangeal_1';
 TouchSensor160.Description := 'l_metatarsophalangeal_1';
@@ -12369,10 +13716,6 @@ Transform161 := TTransformNode.Create;
 Transform161.X3DName := 'jx_l_metatarsophalangeal_1';
 Transform161.Translation := Vector3(0.1086, 0.0001, 0.0368);
 Transform162 := TTransformNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part13;
-begin
 Shape163 := TShapeNode.Create;
 Appearance164 := TAppearanceNode.Create;
 Appearance164.X3DName := 'ap_l_metatarsophalangeal_1';
@@ -12400,27 +13743,28 @@ Material170.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 Appearance168.Material := Material170;
 Shape167.Appearance := Appearance168;
 LineSet171 := TLineSetNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part14;
+begin
 LineSet171.SetVertexCount([2]);
 Coordinate172 := TCoordinateNode.Create;
 Coordinate172.X3DName := 'lc_l_metatarsophalangeal_1_0';
 Coordinate172.SetPoint([Vector3(0.1086, 0.0001, 0.0368), Vector3(0.1086, 0, 0.0762)]);
 LineSet171.Coord := Coordinate172;
+AddLinePickGeometry(HAnimSegment159, LineSet171);
 Shape167.Geometry := LineSet171;
 HAnimSegment159.FdChildren.Add(Shape167);
 HAnimJoint158.FdChildren.Add(HAnimSegment159);
 HAnimJoint173 := THAnimJointNode.Create;
 HAnimJoint173.X3DName := 'hanim_l_tarsal_interphalangeal_1';
-HAnimJoint173.X3DName := 'l_tarsal_interphalangeal_1';
+HAnimJoint173.FdName.Value := 'l_tarsal_interphalangeal_1';
 HAnimJoint173.Center := Vector3(0.1086, 0, 0.0762);
 HAnimJoint173.SetLlimit([-0.1745, -0.0175, -0.0175]);
-end;
-
-procedure InitHAnimGimbalJointController22Part14;
-begin
 HAnimJoint173.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment174 := THAnimSegmentNode.Create;
 HAnimSegment174.X3DName := 'hanim_l_tarsal_distal_phalanx_1';
-HAnimSegment174.X3DName := 'l_tarsal_distal_phalanx_1';
+HAnimSegment174.FdName.Value := 'l_tarsal_distal_phalanx_1';
 Group175 := TGroupNode.Create;
 Group175.X3DName := 'jg_l_tarsal_interphalangeal_1';
 TouchSensor176 := TTouchSensorNode.Create;
@@ -12443,6 +13787,10 @@ Sphere181.Radius := 0.03;
 Shape178.Geometry := Sphere181;
 Transform177.FdChildren.Add(Shape178);
 Group175.FdChildren.Add(Transform177);
+end;
+
+procedure InitHAnimGimbalJointController22Part15;
+begin
 Shape182 := TShapeNode.Create;
 Appearance183 := TAppearanceNode.Create;
 Appearance183.X3DName := 'apl_l_tarsal_interphalangeal_1';
@@ -12457,14 +13805,11 @@ Appearance183.Material := Material185;
 Shape182.Appearance := Appearance183;
 LineSet186 := TLineSetNode.Create;
 LineSet186.SetVertexCount([2]);
-end;
-
-procedure InitHAnimGimbalJointController22Part15;
-begin
 Coordinate187 := TCoordinateNode.Create;
 Coordinate187.X3DName := 'lc_l_tarsal_interphalangeal_1_0';
 Coordinate187.SetPoint([Vector3(0.1086, 0, 0.0762), Vector3(0.1086, -0.0001, 0.1156)]);
 LineSet186.Coord := Coordinate187;
+AddLinePickGeometry(Group175, LineSet186);
 Shape182.Geometry := LineSet186;
 Group175.FdChildren.Add(Shape182);
 HAnimSegment174.FdChildren.Add(Group175);
@@ -12475,17 +13820,21 @@ HAnimJoint128.FdChildren.Add(HAnimJoint143);
 HAnimJoint105.FdChildren.Add(HAnimJoint128);
 HAnimJoint188 := THAnimJointNode.Create;
 HAnimJoint188.X3DName := 'hanim_l_cuneonavicular_2';
-HAnimJoint188.X3DName := 'l_cuneonavicular_2';
+HAnimJoint188.FdName.Value := 'l_cuneonavicular_2';
 HAnimJoint188.Center := Vector3(0.0812, 0.025, -0.0805);
 HAnimJoint188.SetLlimit([-0.1745, -0.1396, -0.1396]);
 HAnimJoint188.SetUlimit([0.1745, 0.1396, 0.1396]);
 HAnimSegment189 := THAnimSegmentNode.Create;
 HAnimSegment189.X3DName := 'hanim_l_cuneiform_2';
-HAnimSegment189.X3DName := 'l_cuneiform_2';
+HAnimSegment189.FdName.Value := 'l_cuneiform_2';
 TouchSensor190 := TTouchSensorNode.Create;
 TouchSensor190.X3DName := 'ts_l_cuneonavicular_2';
 TouchSensor190.Description := 'l_cuneonavicular_2';
 HAnimSegment189.FdChildren.Add(TouchSensor190);
+end;
+
+procedure InitHAnimGimbalJointController22Part16;
+begin
 Transform191 := TTransformNode.Create;
 Transform191.X3DName := 'jx_l_cuneonavicular_2';
 Transform191.Translation := Vector3(0.0812, 0.025, -0.0805);
@@ -12501,10 +13850,6 @@ Shape193.Appearance := Appearance194;
 Sphere196 := TSphereNode.Create;
 Sphere196.Radius := 0.03;
 Shape193.Geometry := Sphere196;
-end;
-
-procedure InitHAnimGimbalJointController22Part16;
-begin
 Transform192.FdChildren.Add(Shape193);
 Transform191.FdChildren.Add(Transform192);
 HAnimSegment189.FdChildren.Add(Transform191);
@@ -12526,18 +13871,23 @@ Coordinate202 := TCoordinateNode.Create;
 Coordinate202.X3DName := 'lc_l_cuneonavicular_2_0';
 Coordinate202.SetPoint([Vector3(0.0812, 0.025, -0.0805), Vector3(0.08, 0.0175, -0.0608)]);
 LineSet201.Coord := Coordinate202;
+AddLinePickGeometry(HAnimSegment189, LineSet201);
 Shape197.Geometry := LineSet201;
 HAnimSegment189.FdChildren.Add(Shape197);
 HAnimJoint188.FdChildren.Add(HAnimSegment189);
+end;
+
+procedure InitHAnimGimbalJointController22Part17;
+begin
 HAnimJoint203 := THAnimJointNode.Create;
 HAnimJoint203.X3DName := 'hanim_l_tarsometatarsal_2';
-HAnimJoint203.X3DName := 'l_tarsometatarsal_2';
+HAnimJoint203.FdName.Value := 'l_tarsometatarsal_2';
 HAnimJoint203.Center := Vector3(0.08, 0.0175, -0.0608);
 HAnimJoint203.SetLlimit([-0.1396, -0.0698, -0.0175]);
 HAnimJoint203.SetUlimit([0.1396, 0.0698, 0.0175]);
 HAnimSegment204 := THAnimSegmentNode.Create;
 HAnimSegment204.X3DName := 'hanim_l_metatarsal_2';
-HAnimSegment204.X3DName := 'l_metatarsal_2';
+HAnimSegment204.FdName.Value := 'l_metatarsal_2';
 TouchSensor205 := TTouchSensorNode.Create;
 TouchSensor205.X3DName := 'ts_l_tarsometatarsal_2';
 TouchSensor205.Description := 'l_tarsometatarsal_2';
@@ -12545,10 +13895,6 @@ HAnimSegment204.FdChildren.Add(TouchSensor205);
 Transform206 := TTransformNode.Create;
 Transform206.X3DName := 'jx_l_tarsometatarsal_2';
 Transform206.Translation := Vector3(0.08, 0.0175, -0.0608);
-end;
-
-procedure InitHAnimGimbalJointController22Part17;
-begin
 Transform207 := TTransformNode.Create;
 Shape208 := TShapeNode.Create;
 Appearance209 := TAppearanceNode.Create;
@@ -12573,6 +13919,10 @@ Appearance213.FdLineProperties.Value := LineProperties214;
 Material215 := TMaterialNode.Create;
 Material215.X3DName := 'lm_l_tarsometatarsal_2';
 Material215.DiffuseColor := Vector3(0, 0, 0);
+end;
+
+procedure InitHAnimGimbalJointController22Part18;
+begin
 Material215.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 Appearance213.Material := Material215;
 Shape212.Appearance := Appearance213;
@@ -12582,22 +13932,19 @@ Coordinate217 := TCoordinateNode.Create;
 Coordinate217.X3DName := 'lc_l_tarsometatarsal_2_0';
 Coordinate217.SetPoint([Vector3(0.08, 0.0175, -0.0608), Vector3(0.0824, 0.0064, -0.004)]);
 LineSet216.Coord := Coordinate217;
+AddLinePickGeometry(HAnimSegment204, LineSet216);
 Shape212.Geometry := LineSet216;
 HAnimSegment204.FdChildren.Add(Shape212);
 HAnimJoint203.FdChildren.Add(HAnimSegment204);
 HAnimJoint218 := THAnimJointNode.Create;
 HAnimJoint218.X3DName := 'hanim_l_metatarsophalangeal_2';
-HAnimJoint218.X3DName := 'l_metatarsophalangeal_2';
+HAnimJoint218.FdName.Value := 'l_metatarsophalangeal_2';
 HAnimJoint218.Center := Vector3(0.0824, 0.0064, -0.004);
-end;
-
-procedure InitHAnimGimbalJointController22Part18;
-begin
 HAnimJoint218.SetLlimit([-1.0472, -0.1745, -0.0175]);
 HAnimJoint218.SetUlimit([0.6981, 0.1745, 0.0175]);
 HAnimSegment219 := THAnimSegmentNode.Create;
 HAnimSegment219.X3DName := 'hanim_l_tarsal_proximal_phalanx_2';
-HAnimSegment219.X3DName := 'l_tarsal_proximal_phalanx_2';
+HAnimSegment219.FdName.Value := 'l_tarsal_proximal_phalanx_2';
 TouchSensor220 := TTouchSensorNode.Create;
 TouchSensor220.X3DName := 'ts_l_metatarsophalangeal_2';
 TouchSensor220.Description := 'l_metatarsophalangeal_2';
@@ -12616,6 +13963,10 @@ Appearance224.Material := Material225;
 Shape223.Appearance := Appearance224;
 Sphere226 := TSphereNode.Create;
 Sphere226.Radius := 0.03;
+end;
+
+procedure InitHAnimGimbalJointController22Part19;
+begin
 Shape223.Geometry := Sphere226;
 Transform222.FdChildren.Add(Shape223);
 Transform221.FdChildren.Add(Transform222);
@@ -12633,32 +13984,33 @@ Material230.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 Appearance228.Material := Material230;
 Shape227.Appearance := Appearance228;
 LineSet231 := TLineSetNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part19;
-begin
 LineSet231.SetVertexCount([2]);
 Coordinate232 := TCoordinateNode.Create;
 Coordinate232.X3DName := 'lc_l_metatarsophalangeal_2_0';
 Coordinate232.SetPoint([Vector3(0.0824, 0.0064, -0.004), Vector3(0.0841, 0.0041, 0.0121)]);
 LineSet231.Coord := Coordinate232;
+AddLinePickGeometry(HAnimSegment219, LineSet231);
 Shape227.Geometry := LineSet231;
 HAnimSegment219.FdChildren.Add(Shape227);
 HAnimJoint218.FdChildren.Add(HAnimSegment219);
 HAnimJoint233 := THAnimJointNode.Create;
 HAnimJoint233.X3DName := 'hanim_l_tarsal_proximal_interphalangeal_2';
-HAnimJoint233.X3DName := 'l_tarsal_proximal_interphalangeal_2';
+HAnimJoint233.FdName.Value := 'l_tarsal_proximal_interphalangeal_2';
 HAnimJoint233.Center := Vector3(0.0841, 0.0041, 0.0121);
 HAnimJoint233.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint233.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment234 := THAnimSegmentNode.Create;
 HAnimSegment234.X3DName := 'hanim_l_tarsal_middle_phalanx_2';
-HAnimSegment234.X3DName := 'l_tarsal_middle_phalanx_2';
+HAnimSegment234.FdName.Value := 'l_tarsal_middle_phalanx_2';
 TouchSensor235 := TTouchSensorNode.Create;
 TouchSensor235.X3DName := 'ts_l_tarsal_proximal_interphalangeal_2';
 TouchSensor235.Description := 'l_tarsal_proximal_interphalangeal_2';
 HAnimSegment234.FdChildren.Add(TouchSensor235);
 Transform236 := TTransformNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part20;
+begin
 Transform236.X3DName := 'jx_l_tarsal_proximal_interphalangeal_2';
 Transform236.Translation := Vector3(0.0841, 0.0041, 0.0121);
 Transform237 := TTransformNode.Create;
@@ -12677,10 +14029,6 @@ Transform237.FdChildren.Add(Shape238);
 Transform236.FdChildren.Add(Transform237);
 HAnimSegment234.FdChildren.Add(Transform236);
 Shape242 := TShapeNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part20;
-begin
 Appearance243 := TAppearanceNode.Create;
 Appearance243.X3DName := 'apl_l_tarsal_proximal_interphalangeal_2';
 LineProperties244 := TLinePropertiesNode.Create;
@@ -12698,18 +14046,23 @@ Coordinate247 := TCoordinateNode.Create;
 Coordinate247.X3DName := 'lc_l_tarsal_proximal_interphalangeal_2_0';
 Coordinate247.SetPoint([Vector3(0.0841, 0.0041, 0.0121), Vector3(0.0841, 0.0013, 0.0216)]);
 LineSet246.Coord := Coordinate247;
+AddLinePickGeometry(HAnimSegment234, LineSet246);
 Shape242.Geometry := LineSet246;
 HAnimSegment234.FdChildren.Add(Shape242);
 HAnimJoint233.FdChildren.Add(HAnimSegment234);
 HAnimJoint248 := THAnimJointNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part21;
+begin
 HAnimJoint248.X3DName := 'hanim_l_tarsal_distal_interphalangeal_2';
-HAnimJoint248.X3DName := 'l_tarsal_distal_interphalangeal_2';
+HAnimJoint248.FdName.Value := 'l_tarsal_distal_interphalangeal_2';
 HAnimJoint248.Center := Vector3(0.0841, 0.0013, 0.0216);
 HAnimJoint248.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint248.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment249 := THAnimSegmentNode.Create;
 HAnimSegment249.X3DName := 'hanim_l_tarsal_distal_phalanx_2';
-HAnimSegment249.X3DName := 'l_tarsal_distal_phalanx_2';
+HAnimSegment249.FdName.Value := 'l_tarsal_distal_phalanx_2';
 Group250 := TGroupNode.Create;
 Group250.X3DName := 'jg_l_tarsal_distal_interphalangeal_2';
 TouchSensor251 := TTouchSensorNode.Create;
@@ -12721,10 +14074,6 @@ Transform252.X3DName := 'jx_l_tarsal_distal_interphalangeal_2';
 Transform252.Translation := Vector3(0.0841, 0.0013, 0.0216);
 Shape253 := TShapeNode.Create;
 Appearance254 := TAppearanceNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part21;
-begin
 Appearance254.X3DName := 'ap_l_tarsal_distal_interphalangeal_2';
 Material255 := TMaterialNode.Create;
 Material255.X3DName := 'm_l_tarsal_distal_interphalangeal_2';
@@ -12746,6 +14095,10 @@ Material260 := TMaterialNode.Create;
 Material260.X3DName := 'lm_l_tarsal_distal_interphalangeal_2';
 Material260.DiffuseColor := Vector3(0, 0, 0);
 Material260.EmissiveColor := Vector3(0.35, 0.55, 0.95);
+end;
+
+procedure InitHAnimGimbalJointController22Part22;
+begin
 Appearance258.Material := Material260;
 Shape257.Appearance := Appearance258;
 LineSet261 := TLineSetNode.Create;
@@ -12754,6 +14107,7 @@ Coordinate262 := TCoordinateNode.Create;
 Coordinate262.X3DName := 'lc_l_tarsal_distal_interphalangeal_2_0';
 Coordinate262.SetPoint([Vector3(0.0841, 0.0013, 0.0216), Vector3(0.0841, -0.0029, 0.036)]);
 LineSet261.Coord := Coordinate262;
+AddLinePickGeometry(Group250, LineSet261);
 Shape257.Geometry := LineSet261;
 Group250.FdChildren.Add(Shape257);
 HAnimSegment249.FdChildren.Add(Group250);
@@ -12765,17 +14119,13 @@ HAnimJoint188.FdChildren.Add(HAnimJoint203);
 HAnimJoint105.FdChildren.Add(HAnimJoint188);
 HAnimJoint263 := THAnimJointNode.Create;
 HAnimJoint263.X3DName := 'hanim_l_cuneonavicular_3';
-end;
-
-procedure InitHAnimGimbalJointController22Part22;
-begin
-HAnimJoint263.X3DName := 'l_cuneonavicular_3';
+HAnimJoint263.FdName.Value := 'l_cuneonavicular_3';
 HAnimJoint263.Center := Vector3(0.0928, 0.0248, -0.0821);
 HAnimJoint263.SetLlimit([-0.1745, -0.1396, -0.1396]);
 HAnimJoint263.SetUlimit([0.1745, 0.1396, 0.1396]);
 HAnimSegment264 := THAnimSegmentNode.Create;
 HAnimSegment264.X3DName := 'hanim_l_cuneiform_3';
-HAnimSegment264.X3DName := 'l_cuneiform_3';
+HAnimSegment264.FdName.Value := 'l_cuneiform_3';
 TouchSensor265 := TTouchSensorNode.Create;
 TouchSensor265.X3DName := 'ts_l_cuneonavicular_3';
 TouchSensor265.Description := 'l_cuneonavicular_3';
@@ -12789,6 +14139,10 @@ Appearance269 := TAppearanceNode.Create;
 Appearance269.X3DName := 'ap_l_cuneonavicular_3';
 Material270 := TMaterialNode.Create;
 Material270.X3DName := 'm_l_cuneonavicular_3';
+end;
+
+procedure InitHAnimGimbalJointController22Part23;
+begin
 Material270.DiffuseColor := Vector3(0.35, 0.55, 0.95);
 Appearance269.Material := Material270;
 Shape268.Appearance := Appearance269;
@@ -12809,10 +14163,6 @@ Material275.X3DName := 'lm_l_cuneonavicular_3';
 Material275.DiffuseColor := Vector3(0, 0, 0);
 Material275.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 Appearance273.Material := Material275;
-end;
-
-procedure InitHAnimGimbalJointController22Part23;
-begin
 Shape272.Appearance := Appearance273;
 LineSet276 := TLineSetNode.Create;
 LineSet276.SetVertexCount([2]);
@@ -12820,18 +14170,23 @@ Coordinate277 := TCoordinateNode.Create;
 Coordinate277.X3DName := 'lc_l_cuneonavicular_3_0';
 Coordinate277.SetPoint([Vector3(0.0928, 0.0248, -0.0821), Vector3(0.0944, 0.0175, -0.0625)]);
 LineSet276.Coord := Coordinate277;
+AddLinePickGeometry(HAnimSegment264, LineSet276);
 Shape272.Geometry := LineSet276;
 HAnimSegment264.FdChildren.Add(Shape272);
 HAnimJoint263.FdChildren.Add(HAnimSegment264);
 HAnimJoint278 := THAnimJointNode.Create;
 HAnimJoint278.X3DName := 'hanim_l_tarsometatarsal_3';
-HAnimJoint278.X3DName := 'l_tarsometatarsal_3';
+HAnimJoint278.FdName.Value := 'l_tarsometatarsal_3';
 HAnimJoint278.Center := Vector3(0.0944, 0.0175, -0.0625);
 HAnimJoint278.SetLlimit([-0.1396, -0.0698, -0.0175]);
 HAnimJoint278.SetUlimit([0.1396, 0.0698, 0.0175]);
 HAnimSegment279 := THAnimSegmentNode.Create;
 HAnimSegment279.X3DName := 'hanim_l_metatarsal_3';
-HAnimSegment279.X3DName := 'l_metatarsal_3';
+HAnimSegment279.FdName.Value := 'l_metatarsal_3';
+end;
+
+procedure InitHAnimGimbalJointController22Part24;
+begin
 TouchSensor280 := TTouchSensorNode.Create;
 TouchSensor280.X3DName := 'ts_l_tarsometatarsal_3';
 TouchSensor280.Description := 'l_tarsometatarsal_3';
@@ -12853,10 +14208,6 @@ Sphere286.Radius := 0.03;
 Shape283.Geometry := Sphere286;
 Transform282.FdChildren.Add(Shape283);
 Transform281.FdChildren.Add(Transform282);
-end;
-
-procedure InitHAnimGimbalJointController22Part24;
-begin
 HAnimSegment279.FdChildren.Add(Transform281);
 Shape287 := TShapeNode.Create;
 Appearance288 := TAppearanceNode.Create;
@@ -12876,18 +14227,23 @@ Coordinate292 := TCoordinateNode.Create;
 Coordinate292.X3DName := 'lc_l_tarsometatarsal_3_0';
 Coordinate292.SetPoint([Vector3(0.0944, 0.0175, -0.0625), Vector3(0.0963, 0.0065, -0.0065)]);
 LineSet291.Coord := Coordinate292;
+end;
+
+procedure InitHAnimGimbalJointController22Part25;
+begin
+AddLinePickGeometry(HAnimSegment279, LineSet291);
 Shape287.Geometry := LineSet291;
 HAnimSegment279.FdChildren.Add(Shape287);
 HAnimJoint278.FdChildren.Add(HAnimSegment279);
 HAnimJoint293 := THAnimJointNode.Create;
 HAnimJoint293.X3DName := 'hanim_l_metatarsophalangeal_3';
-HAnimJoint293.X3DName := 'l_metatarsophalangeal_3';
+HAnimJoint293.FdName.Value := 'l_metatarsophalangeal_3';
 HAnimJoint293.Center := Vector3(0.0963, 0.0065, -0.0065);
 HAnimJoint293.SetLlimit([-1.0472, -0.1745, -0.0175]);
 HAnimJoint293.SetUlimit([0.6981, 0.1745, 0.0175]);
 HAnimSegment294 := THAnimSegmentNode.Create;
 HAnimSegment294.X3DName := 'hanim_l_tarsal_proximal_phalanx_3';
-HAnimSegment294.X3DName := 'l_tarsal_proximal_phalanx_3';
+HAnimSegment294.FdName.Value := 'l_tarsal_proximal_phalanx_3';
 TouchSensor295 := TTouchSensorNode.Create;
 TouchSensor295.X3DName := 'ts_l_metatarsophalangeal_3';
 TouchSensor295.Description := 'l_metatarsophalangeal_3';
@@ -12897,10 +14253,6 @@ Transform296.X3DName := 'jx_l_metatarsophalangeal_3';
 Transform296.Translation := Vector3(0.0963, 0.0065, -0.0065);
 Transform297 := TTransformNode.Create;
 Shape298 := TShapeNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part25;
-begin
 Appearance299 := TAppearanceNode.Create;
 Appearance299.X3DName := 'ap_l_metatarsophalangeal_3';
 Material300 := TMaterialNode.Create;
@@ -12919,6 +14271,10 @@ Appearance303 := TAppearanceNode.Create;
 Appearance303.X3DName := 'apl_l_metatarsophalangeal_3';
 LineProperties304 := TLinePropertiesNode.Create;
 LineProperties304.LinewidthScaleFactor := 6;
+end;
+
+procedure InitHAnimGimbalJointController22Part26;
+begin
 Appearance303.FdLineProperties.Value := LineProperties304;
 Material305 := TMaterialNode.Create;
 Material305.X3DName := 'lm_l_metatarsophalangeal_3';
@@ -12932,22 +14288,19 @@ Coordinate307 := TCoordinateNode.Create;
 Coordinate307.X3DName := 'lc_l_metatarsophalangeal_3_0';
 Coordinate307.SetPoint([Vector3(0.0963, 0.0065, -0.0065), Vector3(0.0987, 0.0034, 0.0086)]);
 LineSet306.Coord := Coordinate307;
+AddLinePickGeometry(HAnimSegment294, LineSet306);
 Shape302.Geometry := LineSet306;
 HAnimSegment294.FdChildren.Add(Shape302);
 HAnimJoint293.FdChildren.Add(HAnimSegment294);
 HAnimJoint308 := THAnimJointNode.Create;
 HAnimJoint308.X3DName := 'hanim_l_tarsal_proximal_interphalangeal_3';
-HAnimJoint308.X3DName := 'l_tarsal_proximal_interphalangeal_3';
+HAnimJoint308.FdName.Value := 'l_tarsal_proximal_interphalangeal_3';
 HAnimJoint308.Center := Vector3(0.0987, 0.0034, 0.0086);
 HAnimJoint308.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint308.SetUlimit([1.2217, 0.0175, 0.0175]);
-end;
-
-procedure InitHAnimGimbalJointController22Part26;
-begin
 HAnimSegment309 := THAnimSegmentNode.Create;
 HAnimSegment309.X3DName := 'hanim_l_tarsal_middle_phalanx_3';
-HAnimSegment309.X3DName := 'l_tarsal_middle_phalanx_3';
+HAnimSegment309.FdName.Value := 'l_tarsal_middle_phalanx_3';
 TouchSensor310 := TTouchSensorNode.Create;
 TouchSensor310.X3DName := 'ts_l_tarsal_proximal_interphalangeal_3';
 TouchSensor310.Description := 'l_tarsal_proximal_interphalangeal_3';
@@ -12962,6 +14315,10 @@ Appearance314.X3DName := 'ap_l_tarsal_proximal_interphalangeal_3';
 Material315 := TMaterialNode.Create;
 Material315.X3DName := 'm_l_tarsal_proximal_interphalangeal_3';
 Material315.DiffuseColor := Vector3(0.35, 0.55, 0.95);
+end;
+
+procedure InitHAnimGimbalJointController22Part27;
+begin
 Appearance314.Material := Material315;
 Shape313.Appearance := Appearance314;
 Sphere316 := TSphereNode.Create;
@@ -12985,26 +14342,27 @@ Shape317.Appearance := Appearance318;
 LineSet321 := TLineSetNode.Create;
 LineSet321.SetVertexCount([2]);
 Coordinate322 := TCoordinateNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part27;
-begin
 Coordinate322.X3DName := 'lc_l_tarsal_proximal_interphalangeal_3_0';
 Coordinate322.SetPoint([Vector3(0.0987, 0.0034, 0.0086), Vector3(0.1002, 0.0013, 0.0178)]);
 LineSet321.Coord := Coordinate322;
+AddLinePickGeometry(HAnimSegment309, LineSet321);
 Shape317.Geometry := LineSet321;
 HAnimSegment309.FdChildren.Add(Shape317);
 HAnimJoint308.FdChildren.Add(HAnimSegment309);
 HAnimJoint323 := THAnimJointNode.Create;
 HAnimJoint323.X3DName := 'hanim_l_tarsal_distal_interphalangeal_3';
-HAnimJoint323.X3DName := 'l_tarsal_distal_interphalangeal_3';
+HAnimJoint323.FdName.Value := 'l_tarsal_distal_interphalangeal_3';
 HAnimJoint323.Center := Vector3(0.1002, 0.0013, 0.0178);
 HAnimJoint323.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint323.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment324 := THAnimSegmentNode.Create;
 HAnimSegment324.X3DName := 'hanim_l_tarsal_distal_phalanx_3';
-HAnimSegment324.X3DName := 'l_tarsal_distal_phalanx_3';
+HAnimSegment324.FdName.Value := 'l_tarsal_distal_phalanx_3';
 Group325 := TGroupNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part28;
+begin
 Group325.X3DName := 'jg_l_tarsal_distal_interphalangeal_3';
 TouchSensor326 := TTouchSensorNode.Create;
 TouchSensor326.X3DName := 'ts_l_tarsal_distal_interphalangeal_3';
@@ -13029,10 +14387,6 @@ Group325.FdChildren.Add(Transform327);
 Shape332 := TShapeNode.Create;
 Appearance333 := TAppearanceNode.Create;
 Appearance333.X3DName := 'apl_l_tarsal_distal_interphalangeal_3';
-end;
-
-procedure InitHAnimGimbalJointController22Part28;
-begin
 LineProperties334 := TLinePropertiesNode.Create;
 LineProperties334.LinewidthScaleFactor := 6;
 Appearance333.FdLineProperties.Value := LineProperties334;
@@ -13048,6 +14402,11 @@ Coordinate337 := TCoordinateNode.Create;
 Coordinate337.X3DName := 'lc_l_tarsal_distal_interphalangeal_3_0';
 Coordinate337.SetPoint([Vector3(0.1002, 0.0013, 0.0178), Vector3(0.1026, -0.002, 0.0322)]);
 LineSet336.Coord := Coordinate337;
+AddLinePickGeometry(Group325, LineSet336);
+end;
+
+procedure InitHAnimGimbalJointController22Part29;
+begin
 Shape332.Geometry := LineSet336;
 Group325.FdChildren.Add(Shape332);
 HAnimSegment324.FdChildren.Add(Group325);
@@ -13060,23 +14419,19 @@ HAnimJoint105.FdChildren.Add(HAnimJoint263);
 HAnimJoint86.FdChildren.Add(HAnimJoint105);
 HAnimJoint338 := THAnimJointNode.Create;
 HAnimJoint338.X3DName := 'hanim_l_calcaneocuboid';
-HAnimJoint338.X3DName := 'l_calcaneocuboid';
+HAnimJoint338.FdName.Value := 'l_calcaneocuboid';
 HAnimJoint338.Center := Vector3(0.0889, 0.0494, -0.1278);
 HAnimJoint338.SetLlimit([-0.1745, -0.1396, -0.1396]);
 HAnimJoint338.SetUlimit([0.1745, 0.1396, 0.1396]);
 HAnimSegment339 := THAnimSegmentNode.Create;
 HAnimSegment339.X3DName := 'hanim_l_calcaneus';
-HAnimSegment339.X3DName := 'l_calcaneus';
+HAnimSegment339.FdName.Value := 'l_calcaneus';
 TouchSensor340 := TTouchSensorNode.Create;
 TouchSensor340.X3DName := 'ts_l_calcaneocuboid';
 TouchSensor340.Description := 'l_calcaneocuboid';
 HAnimSegment339.FdChildren.Add(TouchSensor340);
 Transform341 := TTransformNode.Create;
 Transform341.X3DName := 'jx_l_calcaneocuboid';
-end;
-
-procedure InitHAnimGimbalJointController22Part29;
-begin
 Transform341.Translation := Vector3(0.0889, 0.0494, -0.1278);
 Transform342 := TTransformNode.Create;
 Shape343 := TShapeNode.Create;
@@ -13092,6 +14447,10 @@ Sphere346.Radius := 0.03;
 Shape343.Geometry := Sphere346;
 Transform342.FdChildren.Add(Shape343);
 Transform341.FdChildren.Add(Transform342);
+end;
+
+procedure InitHAnimGimbalJointController22Part30;
+begin
 HAnimSegment339.FdChildren.Add(Transform341);
 Shape347 := TShapeNode.Create;
 Appearance348 := TAppearanceNode.Create;
@@ -13111,22 +14470,19 @@ Coordinate352 := TCoordinateNode.Create;
 Coordinate352.X3DName := 'lc_l_calcaneocuboid_0';
 Coordinate352.SetPoint([Vector3(0.0889, 0.0494, -0.1278), Vector3(0.1105, 0.0267, -0.0998)]);
 LineSet351.Coord := Coordinate352;
+AddLinePickGeometry(HAnimSegment339, LineSet351);
 Shape347.Geometry := LineSet351;
 HAnimSegment339.FdChildren.Add(Shape347);
 HAnimJoint338.FdChildren.Add(HAnimSegment339);
 HAnimJoint353 := THAnimJointNode.Create;
 HAnimJoint353.X3DName := 'hanim_l_transversetarsal';
-HAnimJoint353.X3DName := 'l_transversetarsal';
-end;
-
-procedure InitHAnimGimbalJointController22Part30;
-begin
+HAnimJoint353.FdName.Value := 'l_transversetarsal';
 HAnimJoint353.Center := Vector3(0.1105, 0.0267, -0.0998);
 HAnimJoint353.SetLlimit([-0.1745, -0.1396, -0.1396]);
 HAnimJoint353.SetUlimit([0.1745, 0.1396, 0.1396]);
 HAnimSegment354 := THAnimSegmentNode.Create;
 HAnimSegment354.X3DName := 'hanim_l_cuboid';
-HAnimSegment354.X3DName := 'l_cuboid';
+HAnimSegment354.FdName.Value := 'l_cuboid';
 TouchSensor355 := TTouchSensorNode.Create;
 TouchSensor355.X3DName := 'ts_l_transversetarsal';
 TouchSensor355.Description := 'l_transversetarsal';
@@ -13135,6 +14491,10 @@ Transform356 := TTransformNode.Create;
 Transform356.X3DName := 'jx_l_transversetarsal';
 Transform356.Translation := Vector3(0.1105, 0.0267, -0.0998);
 Transform357 := TTransformNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part31;
+begin
 Shape358 := TShapeNode.Create;
 Appearance359 := TAppearanceNode.Create;
 Appearance359.X3DName := 'ap_l_transversetarsal';
@@ -13161,16 +14521,13 @@ Material365.DiffuseColor := Vector3(0, 0, 0);
 Material365.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 Appearance363.Material := Material365;
 Shape362.Appearance := Appearance363;
-end;
-
-procedure InitHAnimGimbalJointController22Part31;
-begin
 LineSet366 := TLineSetNode.Create;
 LineSet366.SetVertexCount([2]);
 Coordinate367 := TCoordinateNode.Create;
 Coordinate367.X3DName := 'lc_l_transversetarsal_0';
 Coordinate367.SetPoint([Vector3(0.1105, 0.0267, -0.0998), Vector3(0.1063, 0.016, -0.0634)]);
 LineSet366.Coord := Coordinate367;
+AddLinePickGeometry(HAnimSegment354, LineSet366);
 Shape362.Geometry := LineSet366;
 HAnimSegment354.FdChildren.Add(Shape362);
 Shape368 := TShapeNode.Create;
@@ -13178,21 +14535,26 @@ Shape368.Appearance := Appearance363;
 LineSet370 := TLineSetNode.Create;
 LineSet370.SetVertexCount([2]);
 Coordinate371 := TCoordinateNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part32;
+begin
 Coordinate371.X3DName := 'lc_l_transversetarsal_1';
 Coordinate371.SetPoint([Vector3(0.1105, 0.0267, -0.0998), Vector3(0.1206, 0.0124, -0.0671)]);
 LineSet370.Coord := Coordinate371;
+AddLinePickGeometry(HAnimSegment354, LineSet370);
 Shape368.Geometry := LineSet370;
 HAnimSegment354.FdChildren.Add(Shape368);
 HAnimJoint353.FdChildren.Add(HAnimSegment354);
 HAnimJoint372 := THAnimJointNode.Create;
 HAnimJoint372.X3DName := 'hanim_l_tarsometatarsal_4';
-HAnimJoint372.X3DName := 'l_tarsometatarsal_4';
+HAnimJoint372.FdName.Value := 'l_tarsometatarsal_4';
 HAnimJoint372.Center := Vector3(0.1063, 0.016, -0.0634);
 HAnimJoint372.SetLlimit([-0.1396, -0.0698, -0.0175]);
 HAnimJoint372.SetUlimit([0.1396, 0.0698, 0.0175]);
 HAnimSegment373 := THAnimSegmentNode.Create;
 HAnimSegment373.X3DName := 'hanim_l_metatarsal_4';
-HAnimSegment373.X3DName := 'l_metatarsal_4';
+HAnimSegment373.FdName.Value := 'l_metatarsal_4';
 TouchSensor374 := TTouchSensorNode.Create;
 TouchSensor374.X3DName := 'ts_l_tarsometatarsal_4';
 TouchSensor374.Description := 'l_tarsometatarsal_4';
@@ -13205,10 +14567,6 @@ Shape377 := TShapeNode.Create;
 Appearance378 := TAppearanceNode.Create;
 Appearance378.X3DName := 'ap_l_tarsometatarsal_4';
 Material379 := TMaterialNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part32;
-begin
 Material379.X3DName := 'm_l_tarsometatarsal_4';
 Material379.DiffuseColor := Vector3(0.35, 0.55, 0.95);
 Appearance378.Material := Material379;
@@ -13221,6 +14579,10 @@ Transform375.FdChildren.Add(Transform376);
 HAnimSegment373.FdChildren.Add(Transform375);
 Shape381 := TShapeNode.Create;
 Appearance382 := TAppearanceNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part33;
+begin
 Appearance382.X3DName := 'apl_l_tarsometatarsal_4';
 LineProperties383 := TLinePropertiesNode.Create;
 LineProperties383.LinewidthScaleFactor := 6;
@@ -13237,22 +14599,19 @@ Coordinate386 := TCoordinateNode.Create;
 Coordinate386.X3DName := 'lc_l_tarsometatarsal_4_0';
 Coordinate386.SetPoint([Vector3(0.1063, 0.016, -0.0634), Vector3(0.1097, 0.0058, -0.0107)]);
 LineSet385.Coord := Coordinate386;
+AddLinePickGeometry(HAnimSegment373, LineSet385);
 Shape381.Geometry := LineSet385;
 HAnimSegment373.FdChildren.Add(Shape381);
 HAnimJoint372.FdChildren.Add(HAnimSegment373);
 HAnimJoint387 := THAnimJointNode.Create;
 HAnimJoint387.X3DName := 'hanim_l_metatarsophalangeal_4';
-HAnimJoint387.X3DName := 'l_metatarsophalangeal_4';
+HAnimJoint387.FdName.Value := 'l_metatarsophalangeal_4';
 HAnimJoint387.Center := Vector3(0.1097, 0.0058, -0.0107);
 HAnimJoint387.SetLlimit([-1.0472, -0.1745, -0.0175]);
 HAnimJoint387.SetUlimit([0.6981, 0.1745, 0.0175]);
 HAnimSegment388 := THAnimSegmentNode.Create;
 HAnimSegment388.X3DName := 'hanim_l_tarsal_proximal_phalanx_4';
-HAnimSegment388.X3DName := 'l_tarsal_proximal_phalanx_4';
-end;
-
-procedure InitHAnimGimbalJointController22Part33;
-begin
+HAnimSegment388.FdName.Value := 'l_tarsal_proximal_phalanx_4';
 TouchSensor389 := TTouchSensorNode.Create;
 TouchSensor389.X3DName := 'ts_l_metatarsophalangeal_4';
 TouchSensor389.Description := 'l_metatarsophalangeal_4';
@@ -13264,6 +14623,10 @@ Transform391 := TTransformNode.Create;
 Shape392 := TShapeNode.Create;
 Appearance393 := TAppearanceNode.Create;
 Appearance393.X3DName := 'ap_l_metatarsophalangeal_4';
+end;
+
+procedure InitHAnimGimbalJointController22Part34;
+begin
 Material394 := TMaterialNode.Create;
 Material394.X3DName := 'm_l_metatarsophalangeal_4';
 Material394.DiffuseColor := Vector3(0.35, 0.55, 0.95);
@@ -13293,22 +14656,23 @@ Coordinate401 := TCoordinateNode.Create;
 Coordinate401.X3DName := 'lc_l_metatarsophalangeal_4_0';
 Coordinate401.SetPoint([Vector3(0.1097, 0.0058, -0.0107), Vector3(0.114, 0.0037, 0.0044)]);
 LineSet400.Coord := Coordinate401;
-end;
-
-procedure InitHAnimGimbalJointController22Part34;
-begin
+AddLinePickGeometry(HAnimSegment388, LineSet400);
 Shape396.Geometry := LineSet400;
 HAnimSegment388.FdChildren.Add(Shape396);
 HAnimJoint387.FdChildren.Add(HAnimSegment388);
 HAnimJoint402 := THAnimJointNode.Create;
 HAnimJoint402.X3DName := 'hanim_l_tarsal_proximal_interphalangeal_4';
-HAnimJoint402.X3DName := 'l_tarsal_proximal_interphalangeal_4';
+HAnimJoint402.FdName.Value := 'l_tarsal_proximal_interphalangeal_4';
 HAnimJoint402.Center := Vector3(0.114, 0.0037, 0.0044);
 HAnimJoint402.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint402.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment403 := THAnimSegmentNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part35;
+begin
 HAnimSegment403.X3DName := 'hanim_l_tarsal_middle_phalanx_4';
-HAnimSegment403.X3DName := 'l_tarsal_middle_phalanx_4';
+HAnimSegment403.FdName.Value := 'l_tarsal_middle_phalanx_4';
 TouchSensor404 := TTouchSensorNode.Create;
 TouchSensor404.X3DName := 'ts_l_tarsal_proximal_interphalangeal_4';
 TouchSensor404.Description := 'l_tarsal_proximal_interphalangeal_4';
@@ -13337,10 +14701,6 @@ Appearance412.X3DName := 'apl_l_tarsal_proximal_interphalangeal_4';
 LineProperties413 := TLinePropertiesNode.Create;
 LineProperties413.LinewidthScaleFactor := 6;
 Appearance412.FdLineProperties.Value := LineProperties413;
-end;
-
-procedure InitHAnimGimbalJointController22Part35;
-begin
 Material414 := TMaterialNode.Create;
 Material414.X3DName := 'lm_l_tarsal_proximal_interphalangeal_4';
 Material414.DiffuseColor := Vector3(0, 0, 0);
@@ -13351,20 +14711,25 @@ LineSet415 := TLineSetNode.Create;
 LineSet415.SetVertexCount([2]);
 Coordinate416 := TCoordinateNode.Create;
 Coordinate416.X3DName := 'lc_l_tarsal_proximal_interphalangeal_4_0';
+end;
+
+procedure InitHAnimGimbalJointController22Part36;
+begin
 Coordinate416.SetPoint([Vector3(0.114, 0.0037, 0.0044), Vector3(0.1155, 0.0008, 0.0118)]);
 LineSet415.Coord := Coordinate416;
+AddLinePickGeometry(HAnimSegment403, LineSet415);
 Shape411.Geometry := LineSet415;
 HAnimSegment403.FdChildren.Add(Shape411);
 HAnimJoint402.FdChildren.Add(HAnimSegment403);
 HAnimJoint417 := THAnimJointNode.Create;
 HAnimJoint417.X3DName := 'hanim_l_tarsal_distal_interphalangeal_4';
-HAnimJoint417.X3DName := 'l_tarsal_distal_interphalangeal_4';
+HAnimJoint417.FdName.Value := 'l_tarsal_distal_interphalangeal_4';
 HAnimJoint417.Center := Vector3(0.1155, 0.0008, 0.0118);
 HAnimJoint417.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint417.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment418 := THAnimSegmentNode.Create;
 HAnimSegment418.X3DName := 'hanim_l_tarsal_distal_phalanx_4';
-HAnimSegment418.X3DName := 'l_tarsal_distal_phalanx_4';
+HAnimSegment418.FdName.Value := 'l_tarsal_distal_phalanx_4';
 Group419 := TGroupNode.Create;
 Group419.X3DName := 'jg_l_tarsal_distal_interphalangeal_4';
 TouchSensor420 := TTouchSensorNode.Create;
@@ -13381,10 +14746,6 @@ Material424 := TMaterialNode.Create;
 Material424.X3DName := 'm_l_tarsal_distal_interphalangeal_4';
 Material424.DiffuseColor := Vector3(0.35, 0.55, 0.95);
 Appearance423.Material := Material424;
-end;
-
-procedure InitHAnimGimbalJointController22Part36;
-begin
 Shape422.Appearance := Appearance423;
 Sphere425 := TSphereNode.Create;
 Sphere425.Radius := 0.03;
@@ -13394,6 +14755,10 @@ Group419.FdChildren.Add(Transform421);
 Shape426 := TShapeNode.Create;
 Appearance427 := TAppearanceNode.Create;
 Appearance427.X3DName := 'apl_l_tarsal_distal_interphalangeal_4';
+end;
+
+procedure InitHAnimGimbalJointController22Part37;
+begin
 LineProperties428 := TLinePropertiesNode.Create;
 LineProperties428.LinewidthScaleFactor := 6;
 Appearance427.FdLineProperties.Value := LineProperties428;
@@ -13409,6 +14774,7 @@ Coordinate431 := TCoordinateNode.Create;
 Coordinate431.X3DName := 'lc_l_tarsal_distal_interphalangeal_4_0';
 Coordinate431.SetPoint([Vector3(0.1155, 0.0008, 0.0118), Vector3(0.1183, -0.0046, 0.0255)]);
 LineSet430.Coord := Coordinate431;
+AddLinePickGeometry(Group419, LineSet430);
 Shape426.Geometry := LineSet430;
 Group419.FdChildren.Add(Shape426);
 HAnimSegment418.FdChildren.Add(Group419);
@@ -13419,17 +14785,13 @@ HAnimJoint372.FdChildren.Add(HAnimJoint387);
 HAnimJoint353.FdChildren.Add(HAnimJoint372);
 HAnimJoint432 := THAnimJointNode.Create;
 HAnimJoint432.X3DName := 'hanim_l_tarsometatarsal_5';
-HAnimJoint432.X3DName := 'l_tarsometatarsal_5';
+HAnimJoint432.FdName.Value := 'l_tarsometatarsal_5';
 HAnimJoint432.Center := Vector3(0.1206, 0.0124, -0.0671);
 HAnimJoint432.SetLlimit([-0.1396, -0.0698, -0.0175]);
 HAnimJoint432.SetUlimit([0.1396, 0.0698, 0.0175]);
 HAnimSegment433 := THAnimSegmentNode.Create;
 HAnimSegment433.X3DName := 'hanim_l_metatarsal_5';
-end;
-
-procedure InitHAnimGimbalJointController22Part37;
-begin
-HAnimSegment433.X3DName := 'l_metatarsal_5';
+HAnimSegment433.FdName.Value := 'l_metatarsal_5';
 TouchSensor434 := TTouchSensorNode.Create;
 TouchSensor434.X3DName := 'ts_l_tarsometatarsal_5';
 TouchSensor434.Description := 'l_tarsometatarsal_5';
@@ -13437,6 +14799,10 @@ HAnimSegment433.FdChildren.Add(TouchSensor434);
 Transform435 := TTransformNode.Create;
 Transform435.X3DName := 'jx_l_tarsometatarsal_5';
 Transform435.Translation := Vector3(0.1206, 0.0124, -0.0671);
+end;
+
+procedure InitHAnimGimbalJointController22Part38;
+begin
 Transform436 := TTransformNode.Create;
 Shape437 := TShapeNode.Create;
 Appearance438 := TAppearanceNode.Create;
@@ -13469,23 +14835,24 @@ LineSet445.SetVertexCount([2]);
 Coordinate446 := TCoordinateNode.Create;
 Coordinate446.X3DName := 'lc_l_tarsometatarsal_5_0';
 Coordinate446.SetPoint([Vector3(0.1206, 0.0124, -0.0671), Vector3(0.1239, 0.0051, -0.0153)]);
-end;
-
-procedure InitHAnimGimbalJointController22Part38;
-begin
 LineSet445.Coord := Coordinate446;
+AddLinePickGeometry(HAnimSegment433, LineSet445);
 Shape441.Geometry := LineSet445;
 HAnimSegment433.FdChildren.Add(Shape441);
 HAnimJoint432.FdChildren.Add(HAnimSegment433);
 HAnimJoint447 := THAnimJointNode.Create;
 HAnimJoint447.X3DName := 'hanim_l_metatarsophalangeal_5';
-HAnimJoint447.X3DName := 'l_metatarsophalangeal_5';
+HAnimJoint447.FdName.Value := 'l_metatarsophalangeal_5';
+end;
+
+procedure InitHAnimGimbalJointController22Part39;
+begin
 HAnimJoint447.Center := Vector3(0.1239, 0.0051, -0.0153);
 HAnimJoint447.SetLlimit([-1.0472, -0.1745, -0.0175]);
 HAnimJoint447.SetUlimit([0.6981, 0.1745, 0.0175]);
 HAnimSegment448 := THAnimSegmentNode.Create;
 HAnimSegment448.X3DName := 'hanim_l_tarsal_proximal_phalanx_5';
-HAnimSegment448.X3DName := 'l_tarsal_proximal_phalanx_5';
+HAnimSegment448.FdName.Value := 'l_tarsal_proximal_phalanx_5';
 TouchSensor449 := TTouchSensorNode.Create;
 TouchSensor449.X3DName := 'ts_l_metatarsophalangeal_5';
 TouchSensor449.Description := 'l_metatarsophalangeal_5';
@@ -13513,10 +14880,6 @@ Appearance457 := TAppearanceNode.Create;
 Appearance457.X3DName := 'apl_l_metatarsophalangeal_5';
 LineProperties458 := TLinePropertiesNode.Create;
 LineProperties458.LinewidthScaleFactor := 6;
-end;
-
-procedure InitHAnimGimbalJointController22Part39;
-begin
 Appearance457.FdLineProperties.Value := LineProperties458;
 Material459 := TMaterialNode.Create;
 Material459.X3DName := 'lm_l_metatarsophalangeal_5';
@@ -13524,24 +14887,29 @@ Material459.DiffuseColor := Vector3(0, 0, 0);
 Material459.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 Appearance457.Material := Material459;
 Shape456.Appearance := Appearance457;
+end;
+
+procedure InitHAnimGimbalJointController22Part40;
+begin
 LineSet460 := TLineSetNode.Create;
 LineSet460.SetVertexCount([2]);
 Coordinate461 := TCoordinateNode.Create;
 Coordinate461.X3DName := 'lc_l_metatarsophalangeal_5_0';
 Coordinate461.SetPoint([Vector3(0.1239, 0.0051, -0.0153), Vector3(0.1262, 0.0023, -0.0077)]);
 LineSet460.Coord := Coordinate461;
+AddLinePickGeometry(HAnimSegment448, LineSet460);
 Shape456.Geometry := LineSet460;
 HAnimSegment448.FdChildren.Add(Shape456);
 HAnimJoint447.FdChildren.Add(HAnimSegment448);
 HAnimJoint462 := THAnimJointNode.Create;
 HAnimJoint462.X3DName := 'hanim_l_tarsal_proximal_interphalangeal_5';
-HAnimJoint462.X3DName := 'l_tarsal_proximal_interphalangeal_5';
+HAnimJoint462.FdName.Value := 'l_tarsal_proximal_interphalangeal_5';
 HAnimJoint462.Center := Vector3(0.1262, 0.0023, -0.0077);
 HAnimJoint462.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint462.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment463 := THAnimSegmentNode.Create;
 HAnimSegment463.X3DName := 'hanim_l_tarsal_middle_phalanx_5';
-HAnimSegment463.X3DName := 'l_tarsal_middle_phalanx_5';
+HAnimSegment463.FdName.Value := 'l_tarsal_middle_phalanx_5';
 TouchSensor464 := TTouchSensorNode.Create;
 TouchSensor464.X3DName := 'ts_l_tarsal_proximal_interphalangeal_5';
 TouchSensor464.Description := 'l_tarsal_proximal_interphalangeal_5';
@@ -13557,16 +14925,16 @@ Material469 := TMaterialNode.Create;
 Material469.X3DName := 'm_l_tarsal_proximal_interphalangeal_5';
 Material469.DiffuseColor := Vector3(0.35, 0.55, 0.95);
 Appearance468.Material := Material469;
-end;
-
-procedure InitHAnimGimbalJointController22Part40;
-begin
 Shape467.Appearance := Appearance468;
 Sphere470 := TSphereNode.Create;
 Sphere470.Radius := 0.03;
 Shape467.Geometry := Sphere470;
 Transform466.FdChildren.Add(Shape467);
 Transform465.FdChildren.Add(Transform466);
+end;
+
+procedure InitHAnimGimbalJointController22Part41;
+begin
 HAnimSegment463.FdChildren.Add(Transform465);
 Shape471 := TShapeNode.Create;
 Appearance472 := TAppearanceNode.Create;
@@ -13586,30 +14954,31 @@ Coordinate476 := TCoordinateNode.Create;
 Coordinate476.X3DName := 'lc_l_tarsal_proximal_interphalangeal_5_0';
 Coordinate476.SetPoint([Vector3(0.1262, 0.0023, -0.0077), Vector3(0.1271, 0, 0)]);
 LineSet475.Coord := Coordinate476;
+AddLinePickGeometry(HAnimSegment463, LineSet475);
 Shape471.Geometry := LineSet475;
 HAnimSegment463.FdChildren.Add(Shape471);
 HAnimJoint462.FdChildren.Add(HAnimSegment463);
 HAnimJoint477 := THAnimJointNode.Create;
 HAnimJoint477.X3DName := 'hanim_l_tarsal_distal_interphalangeal_5';
-HAnimJoint477.X3DName := 'l_tarsal_distal_interphalangeal_5';
+HAnimJoint477.FdName.Value := 'l_tarsal_distal_interphalangeal_5';
 HAnimJoint477.Center := Vector3(0.1271, 0, 0);
 HAnimJoint477.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint477.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment478 := THAnimSegmentNode.Create;
 HAnimSegment478.X3DName := 'hanim_l_tarsal_distal_phalanx_5';
-HAnimSegment478.X3DName := 'l_tarsal_distal_phalanx_5';
+HAnimSegment478.FdName.Value := 'l_tarsal_distal_phalanx_5';
 Group479 := TGroupNode.Create;
 Group479.X3DName := 'jg_l_tarsal_distal_interphalangeal_5';
 TouchSensor480 := TTouchSensorNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part41;
-begin
 TouchSensor480.X3DName := 'ts_l_tarsal_distal_interphalangeal_5';
 TouchSensor480.Description := 'l_tarsal_distal_interphalangeal_5';
 Group479.FdChildren.Add(TouchSensor480);
 Transform481 := TTransformNode.Create;
 Transform481.X3DName := 'jx_l_tarsal_distal_interphalangeal_5';
+end;
+
+procedure InitHAnimGimbalJointController22Part42;
+begin
 Transform481.Translation := Vector3(0.1271, 0, 0);
 Shape482 := TShapeNode.Create;
 Appearance483 := TAppearanceNode.Create;
@@ -13642,17 +15011,18 @@ Coordinate491 := TCoordinateNode.Create;
 Coordinate491.X3DName := 'lc_l_tarsal_distal_interphalangeal_5_0';
 Coordinate491.SetPoint([Vector3(0.1271, 0, 0), Vector3(0.1288, -0.0043, 0.0143)]);
 LineSet490.Coord := Coordinate491;
+AddLinePickGeometry(Group479, LineSet490);
 Shape486.Geometry := LineSet490;
 Group479.FdChildren.Add(Shape486);
 HAnimSegment478.FdChildren.Add(Group479);
-end;
-
-procedure InitHAnimGimbalJointController22Part42;
-begin
 HAnimJoint477.FdChildren.Add(HAnimSegment478);
 HAnimJoint462.FdChildren.Add(HAnimJoint477);
 HAnimJoint447.FdChildren.Add(HAnimJoint462);
 HAnimJoint432.FdChildren.Add(HAnimJoint447);
+end;
+
+procedure InitHAnimGimbalJointController22Part43;
+begin
 HAnimJoint353.FdChildren.Add(HAnimJoint432);
 HAnimJoint338.FdChildren.Add(HAnimJoint353);
 HAnimJoint86.FdChildren.Add(HAnimJoint338);
@@ -13661,13 +15031,13 @@ HAnimJoint56.FdChildren.Add(HAnimJoint71);
 HAnimJoint37.FdChildren.Add(HAnimJoint56);
 HAnimJoint492 := THAnimJointNode.Create;
 HAnimJoint492.X3DName := 'hanim_r_hip';
-HAnimJoint492.X3DName := 'r_hip';
+HAnimJoint492.FdName.Value := 'r_hip';
 HAnimJoint492.Center := Vector3(-0.095, 0.9171, 0.0029);
 HAnimJoint492.SetLlimit([-2.0944, -0.7854, -0.7854]);
 HAnimJoint492.SetUlimit([0.5236, 0.7854, 0.5236]);
 HAnimSegment493 := THAnimSegmentNode.Create;
 HAnimSegment493.X3DName := 'hanim_r_thigh';
-HAnimSegment493.X3DName := 'r_thigh';
+HAnimSegment493.FdName.Value := 'r_thigh';
 TouchSensor494 := TTouchSensorNode.Create;
 TouchSensor494.X3DName := 'ts_r_hip';
 TouchSensor494.Description := 'r_hip';
@@ -13689,14 +15059,14 @@ Sphere500.Radius := 0.03;
 Shape497.Geometry := Sphere500;
 Transform496.FdChildren.Add(Shape497);
 Transform495.FdChildren.Add(Transform496);
-end;
-
-procedure InitHAnimGimbalJointController22Part43;
-begin
 HAnimSegment493.FdChildren.Add(Transform495);
 Shape501 := TShapeNode.Create;
 Appearance502 := TAppearanceNode.Create;
 Appearance502.X3DName := 'apl_r_hip';
+end;
+
+procedure InitHAnimGimbalJointController22Part44;
+begin
 LineProperties503 := TLinePropertiesNode.Create;
 LineProperties503.LinewidthScaleFactor := 6;
 Appearance502.FdLineProperties.Value := LineProperties503;
@@ -13712,18 +15082,19 @@ Coordinate506 := TCoordinateNode.Create;
 Coordinate506.X3DName := 'lc_r_hip_0';
 Coordinate506.SetPoint([Vector3(-0.095, 0.9171, 0.0029), Vector3(-0.0867, 0.4913, 0.0318)]);
 LineSet505.Coord := Coordinate506;
+AddLinePickGeometry(HAnimSegment493, LineSet505);
 Shape501.Geometry := LineSet505;
 HAnimSegment493.FdChildren.Add(Shape501);
 HAnimJoint492.FdChildren.Add(HAnimSegment493);
 HAnimJoint507 := THAnimJointNode.Create;
 HAnimJoint507.X3DName := 'hanim_r_knee';
-HAnimJoint507.X3DName := 'r_knee';
+HAnimJoint507.FdName.Value := 'r_knee';
 HAnimJoint507.Center := Vector3(-0.0867, 0.4913, 0.0318);
 HAnimJoint507.SetLlimit([0, -0.0873, -0.0175]);
 HAnimJoint507.SetUlimit([2.3562, 0.0873, 0.0175]);
 HAnimSegment508 := THAnimSegmentNode.Create;
 HAnimSegment508.X3DName := 'hanim_r_calf';
-HAnimSegment508.X3DName := 'r_calf';
+HAnimSegment508.FdName.Value := 'r_calf';
 TouchSensor509 := TTouchSensorNode.Create;
 TouchSensor509.X3DName := 'ts_r_knee';
 TouchSensor509.Description := 'r_knee';
@@ -13733,13 +15104,13 @@ Transform510.X3DName := 'jx_r_knee';
 Transform510.Translation := Vector3(-0.0867, 0.4913, 0.0318);
 Transform511 := TTransformNode.Create;
 Shape512 := TShapeNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part44;
-begin
 Appearance513 := TAppearanceNode.Create;
 Appearance513.X3DName := 'ap_r_knee';
 Material514 := TMaterialNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part45;
+begin
 Material514.X3DName := 'm_r_knee';
 Material514.DiffuseColor := Vector3(0.95, 0.45, 0.35);
 Appearance513.Material := Material514;
@@ -13768,22 +15139,23 @@ Coordinate521 := TCoordinateNode.Create;
 Coordinate521.X3DName := 'lc_r_knee_0';
 Coordinate521.SetPoint([Vector3(-0.0867, 0.4913, 0.0318), Vector3(-0.0801, 0.0712, -0.0766)]);
 LineSet520.Coord := Coordinate521;
+AddLinePickGeometry(HAnimSegment508, LineSet520);
 Shape516.Geometry := LineSet520;
 HAnimSegment508.FdChildren.Add(Shape516);
 HAnimJoint507.FdChildren.Add(HAnimSegment508);
 HAnimJoint522 := THAnimJointNode.Create;
 HAnimJoint522.X3DName := 'hanim_r_talocrural';
-HAnimJoint522.X3DName := 'r_talocrural';
+HAnimJoint522.FdName.Value := 'r_talocrural';
 HAnimJoint522.Center := Vector3(-0.0801, 0.0712, -0.0766);
 HAnimJoint522.SetLlimit([-0.4363, -0.2618, -0.1745]);
 HAnimJoint522.SetUlimit([0.8727, 0.2618, 0.1745]);
-end;
-
-procedure InitHAnimGimbalJointController22Part45;
-begin
 HAnimSegment523 := THAnimSegmentNode.Create;
 HAnimSegment523.X3DName := 'hanim_r_talus';
-HAnimSegment523.X3DName := 'r_talus';
+end;
+
+procedure InitHAnimGimbalJointController22Part46;
+begin
+HAnimSegment523.FdName.Value := 'r_talus';
 TouchSensor524 := TTouchSensorNode.Create;
 TouchSensor524.X3DName := 'ts_r_talocrural';
 TouchSensor524.Description := 'r_talocrural';
@@ -13821,15 +15193,16 @@ Material534.EmissiveColor := Vector3(0.95, 0.45, 0.35);
 Appearance532.Material := Material534;
 Shape531.Appearance := Appearance532;
 LineSet535 := TLineSetNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part46;
-begin
 LineSet535.SetVertexCount([2]);
 Coordinate536 := TCoordinateNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part47;
+begin
 Coordinate536.X3DName := 'lc_r_talocrural_0';
 Coordinate536.SetPoint([Vector3(-0.0801, 0.0712, -0.0766), Vector3(-0.0781, 0.0283, -0.097)]);
 LineSet535.Coord := Coordinate536;
+AddLinePickGeometry(HAnimSegment523, LineSet535);
 Shape531.Geometry := LineSet535;
 HAnimSegment523.FdChildren.Add(Shape531);
 Shape537 := TShapeNode.Create;
@@ -13840,18 +15213,19 @@ Coordinate540 := TCoordinateNode.Create;
 Coordinate540.X3DName := 'lc_r_talocrural_1';
 Coordinate540.SetPoint([Vector3(-0.0801, 0.0712, -0.0766), Vector3(-0.0889, 0.0494, -0.1278)]);
 LineSet539.Coord := Coordinate540;
+AddLinePickGeometry(HAnimSegment523, LineSet539);
 Shape537.Geometry := LineSet539;
 HAnimSegment523.FdChildren.Add(Shape537);
 HAnimJoint522.FdChildren.Add(HAnimSegment523);
 HAnimJoint541 := THAnimJointNode.Create;
 HAnimJoint541.X3DName := 'hanim_r_talocalcaneonavicular';
-HAnimJoint541.X3DName := 'r_talocalcaneonavicular';
+HAnimJoint541.FdName.Value := 'r_talocalcaneonavicular';
 HAnimJoint541.Center := Vector3(-0.0781, 0.0283, -0.097);
 HAnimJoint541.SetLlimit([-0.1745, -0.1396, -0.1396]);
 HAnimJoint541.SetUlimit([0.1745, 0.1396, 0.1396]);
 HAnimSegment542 := THAnimSegmentNode.Create;
 HAnimSegment542.X3DName := 'hanim_r_navicular';
-HAnimSegment542.X3DName := 'r_navicular';
+HAnimSegment542.FdName.Value := 'r_navicular';
 TouchSensor543 := TTouchSensorNode.Create;
 TouchSensor543.X3DName := 'ts_r_talocalcaneonavicular';
 TouchSensor543.Description := 'r_talocalcaneonavicular';
@@ -13867,7 +15241,7 @@ Material548 := TMaterialNode.Create;
 Material548.X3DName := 'm_r_talocalcaneonavicular';
 end;
 
-procedure InitHAnimGimbalJointController22Part47;
+procedure InitHAnimGimbalJointController22Part48;
 begin
 Material548.DiffuseColor := Vector3(0.95, 0.45, 0.35);
 Appearance547.Material := Material548;
@@ -13896,6 +15270,7 @@ Coordinate555 := TCoordinateNode.Create;
 Coordinate555.X3DName := 'lc_r_talocalcaneonavicular_0';
 Coordinate555.SetPoint([Vector3(-0.0781, 0.0283, -0.097), Vector3(-0.0672, 0.0235, -0.0835)]);
 LineSet554.Coord := Coordinate555;
+AddLinePickGeometry(HAnimSegment542, LineSet554);
 Shape550.Geometry := LineSet554;
 HAnimSegment542.FdChildren.Add(Shape550);
 Shape556 := TShapeNode.Create;
@@ -13906,13 +15281,14 @@ Coordinate559 := TCoordinateNode.Create;
 Coordinate559.X3DName := 'lc_r_talocalcaneonavicular_1';
 Coordinate559.SetPoint([Vector3(-0.0781, 0.0283, -0.097), Vector3(-0.0812, 0.025, -0.0805)]);
 LineSet558.Coord := Coordinate559;
+AddLinePickGeometry(HAnimSegment542, LineSet558);
 Shape556.Geometry := LineSet558;
-HAnimSegment542.FdChildren.Add(Shape556);
-Shape560 := TShapeNode.Create;
 end;
 
-procedure InitHAnimGimbalJointController22Part48;
+procedure InitHAnimGimbalJointController22Part49;
 begin
+HAnimSegment542.FdChildren.Add(Shape556);
+Shape560 := TShapeNode.Create;
 Shape560.Appearance := Appearance551;
 LineSet562 := TLineSetNode.Create;
 LineSet562.SetVertexCount([2]);
@@ -13920,18 +15296,19 @@ Coordinate563 := TCoordinateNode.Create;
 Coordinate563.X3DName := 'lc_r_talocalcaneonavicular_2';
 Coordinate563.SetPoint([Vector3(-0.0781, 0.0283, -0.097), Vector3(-0.0928, 0.0248, -0.0821)]);
 LineSet562.Coord := Coordinate563;
+AddLinePickGeometry(HAnimSegment542, LineSet562);
 Shape560.Geometry := LineSet562;
 HAnimSegment542.FdChildren.Add(Shape560);
 HAnimJoint541.FdChildren.Add(HAnimSegment542);
 HAnimJoint564 := THAnimJointNode.Create;
 HAnimJoint564.X3DName := 'hanim_r_cuneonavicular_1';
-HAnimJoint564.X3DName := 'r_cuneonavicular_1';
+HAnimJoint564.FdName.Value := 'r_cuneonavicular_1';
 HAnimJoint564.Center := Vector3(-0.0672, 0.0235, -0.0835);
 HAnimJoint564.SetLlimit([-0.1745, -0.1396, -0.1396]);
 HAnimJoint564.SetUlimit([0.1745, 0.1396, 0.1396]);
 HAnimSegment565 := THAnimSegmentNode.Create;
 HAnimSegment565.X3DName := 'hanim_r_cuneiform_1';
-HAnimSegment565.X3DName := 'r_cuneiform_1';
+HAnimSegment565.FdName.Value := 'r_cuneiform_1';
 TouchSensor566 := TTouchSensorNode.Create;
 TouchSensor566.X3DName := 'ts_r_cuneonavicular_1';
 TouchSensor566.Description := 'r_cuneonavicular_1';
@@ -13950,13 +15327,13 @@ Appearance570.Material := Material571;
 Shape569.Appearance := Appearance570;
 Sphere572 := TSphereNode.Create;
 Sphere572.Radius := 0.03;
+end;
+
+procedure InitHAnimGimbalJointController22Part50;
+begin
 Shape569.Geometry := Sphere572;
 Transform568.FdChildren.Add(Shape569);
 Transform567.FdChildren.Add(Transform568);
-end;
-
-procedure InitHAnimGimbalJointController22Part49;
-begin
 HAnimSegment565.FdChildren.Add(Transform567);
 Shape573 := TShapeNode.Create;
 Appearance574 := TAppearanceNode.Create;
@@ -13976,31 +15353,32 @@ Coordinate578 := TCoordinateNode.Create;
 Coordinate578.X3DName := 'lc_r_cuneonavicular_1_0';
 Coordinate578.SetPoint([Vector3(-0.0672, 0.0235, -0.0835), Vector3(-0.0644, 0.0147, -0.0577)]);
 LineSet577.Coord := Coordinate578;
+AddLinePickGeometry(HAnimSegment565, LineSet577);
 Shape573.Geometry := LineSet577;
 HAnimSegment565.FdChildren.Add(Shape573);
 HAnimJoint564.FdChildren.Add(HAnimSegment565);
 HAnimJoint579 := THAnimJointNode.Create;
 HAnimJoint579.X3DName := 'hanim_r_tarsometatarsal_1';
-HAnimJoint579.X3DName := 'r_tarsometatarsal_1';
+HAnimJoint579.FdName.Value := 'r_tarsometatarsal_1';
 HAnimJoint579.Center := Vector3(-0.0644, 0.0147, -0.0577);
 HAnimJoint579.SetLlimit([-0.1396, -0.0698, -0.0175]);
 HAnimJoint579.SetUlimit([0.1396, 0.0698, 0.0175]);
 HAnimSegment580 := THAnimSegmentNode.Create;
 HAnimSegment580.X3DName := 'hanim_r_metatarsal_1';
-HAnimSegment580.X3DName := 'r_metatarsal_1';
+HAnimSegment580.FdName.Value := 'r_metatarsal_1';
 TouchSensor581 := TTouchSensorNode.Create;
 TouchSensor581.X3DName := 'ts_r_tarsometatarsal_1';
 TouchSensor581.Description := 'r_tarsometatarsal_1';
 HAnimSegment580.FdChildren.Add(TouchSensor581);
 Transform582 := TTransformNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part51;
+begin
 Transform582.X3DName := 'jx_r_tarsometatarsal_1';
 Transform582.Translation := Vector3(-0.0644, 0.0147, -0.0577);
 Transform583 := TTransformNode.Create;
 Shape584 := TShapeNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part50;
-begin
 Appearance585 := TAppearanceNode.Create;
 Appearance585.X3DName := 'ap_r_tarsometatarsal_1';
 Material586 := TMaterialNode.Create;
@@ -14032,22 +15410,23 @@ Coordinate593 := TCoordinateNode.Create;
 Coordinate593.X3DName := 'lc_r_tarsometatarsal_1_0';
 Coordinate593.SetPoint([Vector3(-0.0644, 0.0147, -0.0577), Vector3(-0.1086, 0.0001, 0.0368)]);
 LineSet592.Coord := Coordinate593;
+AddLinePickGeometry(HAnimSegment580, LineSet592);
 Shape588.Geometry := LineSet592;
 HAnimSegment580.FdChildren.Add(Shape588);
 HAnimJoint579.FdChildren.Add(HAnimSegment580);
 HAnimJoint594 := THAnimJointNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part52;
+begin
 HAnimJoint594.X3DName := 'hanim_r_metatarsophalangeal_1';
-HAnimJoint594.X3DName := 'r_metatarsophalangeal_1';
+HAnimJoint594.FdName.Value := 'r_metatarsophalangeal_1';
 HAnimJoint594.Center := Vector3(-0.1086, 0.0001, 0.0368);
 HAnimJoint594.SetLlimit([-1.0472, -0.1745, -0.0175]);
 HAnimJoint594.SetUlimit([0.6981, 0.1745, 0.0175]);
-end;
-
-procedure InitHAnimGimbalJointController22Part51;
-begin
 HAnimSegment595 := THAnimSegmentNode.Create;
 HAnimSegment595.X3DName := 'hanim_r_tarsal_proximal_phalanx_1';
-HAnimSegment595.X3DName := 'r_tarsal_proximal_phalanx_1';
+HAnimSegment595.FdName.Value := 'r_tarsal_proximal_phalanx_1';
 TouchSensor596 := TTouchSensorNode.Create;
 TouchSensor596.X3DName := 'ts_r_metatarsophalangeal_1';
 TouchSensor596.Description := 'r_metatarsophalangeal_1';
@@ -14080,30 +15459,31 @@ Material606 := TMaterialNode.Create;
 Material606.X3DName := 'lm_r_metatarsophalangeal_1';
 Material606.DiffuseColor := Vector3(0, 0, 0);
 Material606.EmissiveColor := Vector3(0.95, 0.45, 0.35);
+end;
+
+procedure InitHAnimGimbalJointController22Part53;
+begin
 Appearance604.Material := Material606;
 Shape603.Appearance := Appearance604;
 LineSet607 := TLineSetNode.Create;
 LineSet607.SetVertexCount([2]);
 Coordinate608 := TCoordinateNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part52;
-begin
 Coordinate608.X3DName := 'lc_r_metatarsophalangeal_1_0';
 Coordinate608.SetPoint([Vector3(-0.1086, 0.0001, 0.0368), Vector3(-0.1086, 0, 0.0762)]);
 LineSet607.Coord := Coordinate608;
+AddLinePickGeometry(HAnimSegment595, LineSet607);
 Shape603.Geometry := LineSet607;
 HAnimSegment595.FdChildren.Add(Shape603);
 HAnimJoint594.FdChildren.Add(HAnimSegment595);
 HAnimJoint609 := THAnimJointNode.Create;
 HAnimJoint609.X3DName := 'hanim_r_tarsal_interphalangeal_1';
-HAnimJoint609.X3DName := 'r_tarsal_interphalangeal_1';
+HAnimJoint609.FdName.Value := 'r_tarsal_interphalangeal_1';
 HAnimJoint609.Center := Vector3(-0.1086, 0, 0.0762);
 HAnimJoint609.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint609.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment610 := THAnimSegmentNode.Create;
 HAnimSegment610.X3DName := 'hanim_r_tarsal_distal_phalanx_1';
-HAnimSegment610.X3DName := 'r_tarsal_distal_phalanx_1';
+HAnimSegment610.FdName.Value := 'r_tarsal_distal_phalanx_1';
 Group611 := TGroupNode.Create;
 Group611.X3DName := 'jg_r_tarsal_interphalangeal_1';
 TouchSensor612 := TTouchSensorNode.Create;
@@ -14123,16 +15503,16 @@ Appearance615.Material := Material616;
 Shape614.Appearance := Appearance615;
 Sphere617 := TSphereNode.Create;
 Sphere617.Radius := 0.03;
+end;
+
+procedure InitHAnimGimbalJointController22Part54;
+begin
 Shape614.Geometry := Sphere617;
 Transform613.FdChildren.Add(Shape614);
 Group611.FdChildren.Add(Transform613);
 Shape618 := TShapeNode.Create;
 Appearance619 := TAppearanceNode.Create;
 Appearance619.X3DName := 'apl_r_tarsal_interphalangeal_1';
-end;
-
-procedure InitHAnimGimbalJointController22Part53;
-begin
 LineProperties620 := TLinePropertiesNode.Create;
 LineProperties620.LinewidthScaleFactor := 6;
 Appearance619.FdLineProperties.Value := LineProperties620;
@@ -14148,6 +15528,7 @@ Coordinate623 := TCoordinateNode.Create;
 Coordinate623.X3DName := 'lc_r_tarsal_interphalangeal_1_0';
 Coordinate623.SetPoint([Vector3(-0.1086, 0, 0.0762), Vector3(-0.1086, -0.0001, 0.1156)]);
 LineSet622.Coord := Coordinate623;
+AddLinePickGeometry(Group611, LineSet622);
 Shape618.Geometry := LineSet622;
 Group611.FdChildren.Add(Shape618);
 HAnimSegment610.FdChildren.Add(Group611);
@@ -14158,14 +15539,18 @@ HAnimJoint564.FdChildren.Add(HAnimJoint579);
 HAnimJoint541.FdChildren.Add(HAnimJoint564);
 HAnimJoint624 := THAnimJointNode.Create;
 HAnimJoint624.X3DName := 'hanim_r_cuneonavicular_2';
-HAnimJoint624.X3DName := 'r_cuneonavicular_2';
+HAnimJoint624.FdName.Value := 'r_cuneonavicular_2';
 HAnimJoint624.Center := Vector3(-0.0812, 0.025, -0.0805);
 HAnimJoint624.SetLlimit([-0.1745, -0.1396, -0.1396]);
 HAnimJoint624.SetUlimit([0.1745, 0.1396, 0.1396]);
 HAnimSegment625 := THAnimSegmentNode.Create;
 HAnimSegment625.X3DName := 'hanim_r_cuneiform_2';
-HAnimSegment625.X3DName := 'r_cuneiform_2';
+HAnimSegment625.FdName.Value := 'r_cuneiform_2';
 TouchSensor626 := TTouchSensorNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part55;
+begin
 TouchSensor626.X3DName := 'ts_r_cuneonavicular_2';
 TouchSensor626.Description := 'r_cuneonavicular_2';
 HAnimSegment625.FdChildren.Add(TouchSensor626);
@@ -14173,10 +15558,6 @@ Transform627 := TTransformNode.Create;
 Transform627.X3DName := 'jx_r_cuneonavicular_2';
 Transform627.Translation := Vector3(-0.0812, 0.025, -0.0805);
 Transform628 := TTransformNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part54;
-begin
 Shape629 := TShapeNode.Create;
 Appearance630 := TAppearanceNode.Create;
 Appearance630.X3DName := 'ap_r_cuneonavicular_2';
@@ -14209,22 +15590,23 @@ Coordinate638 := TCoordinateNode.Create;
 Coordinate638.X3DName := 'lc_r_cuneonavicular_2_0';
 Coordinate638.SetPoint([Vector3(-0.0812, 0.025, -0.0805), Vector3(-0.08, 0.0175, -0.0608)]);
 LineSet637.Coord := Coordinate638;
+AddLinePickGeometry(HAnimSegment625, LineSet637);
+end;
+
+procedure InitHAnimGimbalJointController22Part56;
+begin
 Shape633.Geometry := LineSet637;
 HAnimSegment625.FdChildren.Add(Shape633);
 HAnimJoint624.FdChildren.Add(HAnimSegment625);
 HAnimJoint639 := THAnimJointNode.Create;
 HAnimJoint639.X3DName := 'hanim_r_tarsometatarsal_2';
-HAnimJoint639.X3DName := 'r_tarsometatarsal_2';
+HAnimJoint639.FdName.Value := 'r_tarsometatarsal_2';
 HAnimJoint639.Center := Vector3(-0.08, 0.0175, -0.0608);
 HAnimJoint639.SetLlimit([-0.1396, -0.0698, -0.0175]);
-end;
-
-procedure InitHAnimGimbalJointController22Part55;
-begin
 HAnimJoint639.SetUlimit([0.1396, 0.0698, 0.0175]);
 HAnimSegment640 := THAnimSegmentNode.Create;
 HAnimSegment640.X3DName := 'hanim_r_metatarsal_2';
-HAnimSegment640.X3DName := 'r_metatarsal_2';
+HAnimSegment640.FdName.Value := 'r_metatarsal_2';
 TouchSensor641 := TTouchSensorNode.Create;
 TouchSensor641.X3DName := 'ts_r_tarsometatarsal_2';
 TouchSensor641.Description := 'r_tarsometatarsal_2';
@@ -14253,6 +15635,10 @@ Appearance649.X3DName := 'apl_r_tarsometatarsal_2';
 LineProperties650 := TLinePropertiesNode.Create;
 LineProperties650.LinewidthScaleFactor := 6;
 Appearance649.FdLineProperties.Value := LineProperties650;
+end;
+
+procedure InitHAnimGimbalJointController22Part57;
+begin
 Material651 := TMaterialNode.Create;
 Material651.X3DName := 'lm_r_tarsometatarsal_2';
 Material651.DiffuseColor := Vector3(0, 0, 0);
@@ -14261,26 +15647,23 @@ Appearance649.Material := Material651;
 Shape648.Appearance := Appearance649;
 LineSet652 := TLineSetNode.Create;
 LineSet652.SetVertexCount([2]);
-end;
-
-procedure InitHAnimGimbalJointController22Part56;
-begin
 Coordinate653 := TCoordinateNode.Create;
 Coordinate653.X3DName := 'lc_r_tarsometatarsal_2_0';
 Coordinate653.SetPoint([Vector3(-0.08, 0.0175, -0.0608), Vector3(-0.0823, 0.0064, -0.004)]);
 LineSet652.Coord := Coordinate653;
+AddLinePickGeometry(HAnimSegment640, LineSet652);
 Shape648.Geometry := LineSet652;
 HAnimSegment640.FdChildren.Add(Shape648);
 HAnimJoint639.FdChildren.Add(HAnimSegment640);
 HAnimJoint654 := THAnimJointNode.Create;
 HAnimJoint654.X3DName := 'hanim_r_metatarsophalangeal_2';
-HAnimJoint654.X3DName := 'r_metatarsophalangeal_2';
+HAnimJoint654.FdName.Value := 'r_metatarsophalangeal_2';
 HAnimJoint654.Center := Vector3(-0.0823, 0.0064, -0.004);
 HAnimJoint654.SetLlimit([-1.0472, -0.1745, -0.0175]);
 HAnimJoint654.SetUlimit([0.6981, 0.1745, 0.0175]);
 HAnimSegment655 := THAnimSegmentNode.Create;
 HAnimSegment655.X3DName := 'hanim_r_tarsal_proximal_phalanx_2';
-HAnimSegment655.X3DName := 'r_tarsal_proximal_phalanx_2';
+HAnimSegment655.FdName.Value := 'r_tarsal_proximal_phalanx_2';
 TouchSensor656 := TTouchSensorNode.Create;
 TouchSensor656.X3DName := 'ts_r_metatarsophalangeal_2';
 TouchSensor656.Description := 'r_metatarsophalangeal_2';
@@ -14296,6 +15679,10 @@ Material661 := TMaterialNode.Create;
 Material661.X3DName := 'm_r_metatarsophalangeal_2';
 Material661.DiffuseColor := Vector3(0.95, 0.45, 0.35);
 Appearance660.Material := Material661;
+end;
+
+procedure InitHAnimGimbalJointController22Part58;
+begin
 Shape659.Appearance := Appearance660;
 Sphere662 := TSphereNode.Create;
 Sphere662.Radius := 0.03;
@@ -14305,10 +15692,6 @@ Transform657.FdChildren.Add(Transform658);
 HAnimSegment655.FdChildren.Add(Transform657);
 Shape663 := TShapeNode.Create;
 Appearance664 := TAppearanceNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part57;
-begin
 Appearance664.X3DName := 'apl_r_metatarsophalangeal_2';
 LineProperties665 := TLinePropertiesNode.Create;
 LineProperties665.LinewidthScaleFactor := 6;
@@ -14325,20 +15708,25 @@ Coordinate668 := TCoordinateNode.Create;
 Coordinate668.X3DName := 'lc_r_metatarsophalangeal_2_0';
 Coordinate668.SetPoint([Vector3(-0.0823, 0.0064, -0.004), Vector3(-0.0841, 0.0041, 0.0121)]);
 LineSet667.Coord := Coordinate668;
+AddLinePickGeometry(HAnimSegment655, LineSet667);
 Shape663.Geometry := LineSet667;
 HAnimSegment655.FdChildren.Add(Shape663);
 HAnimJoint654.FdChildren.Add(HAnimSegment655);
 HAnimJoint669 := THAnimJointNode.Create;
 HAnimJoint669.X3DName := 'hanim_r_tarsal_proximal_interphalangeal_2';
-HAnimJoint669.X3DName := 'r_tarsal_proximal_interphalangeal_2';
+HAnimJoint669.FdName.Value := 'r_tarsal_proximal_interphalangeal_2';
 HAnimJoint669.Center := Vector3(-0.0841, 0.0041, 0.0121);
 HAnimJoint669.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint669.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment670 := THAnimSegmentNode.Create;
 HAnimSegment670.X3DName := 'hanim_r_tarsal_middle_phalanx_2';
-HAnimSegment670.X3DName := 'r_tarsal_middle_phalanx_2';
+HAnimSegment670.FdName.Value := 'r_tarsal_middle_phalanx_2';
 TouchSensor671 := TTouchSensorNode.Create;
 TouchSensor671.X3DName := 'ts_r_tarsal_proximal_interphalangeal_2';
+end;
+
+procedure InitHAnimGimbalJointController22Part59;
+begin
 TouchSensor671.Description := 'r_tarsal_proximal_interphalangeal_2';
 HAnimSegment670.FdChildren.Add(TouchSensor671);
 Transform672 := TTransformNode.Create;
@@ -14349,10 +15737,6 @@ Shape674 := TShapeNode.Create;
 Appearance675 := TAppearanceNode.Create;
 Appearance675.X3DName := 'ap_r_tarsal_proximal_interphalangeal_2';
 Material676 := TMaterialNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part58;
-begin
 Material676.X3DName := 'm_r_tarsal_proximal_interphalangeal_2';
 Material676.DiffuseColor := Vector3(0.95, 0.45, 0.35);
 Appearance675.Material := Material676;
@@ -14381,22 +15765,23 @@ Coordinate683 := TCoordinateNode.Create;
 Coordinate683.X3DName := 'lc_r_tarsal_proximal_interphalangeal_2_0';
 Coordinate683.SetPoint([Vector3(-0.0841, 0.0041, 0.0121), Vector3(-0.0841, 0.0013, 0.0216)]);
 LineSet682.Coord := Coordinate683;
+AddLinePickGeometry(HAnimSegment670, LineSet682);
 Shape678.Geometry := LineSet682;
+end;
+
+procedure InitHAnimGimbalJointController22Part60;
+begin
 HAnimSegment670.FdChildren.Add(Shape678);
 HAnimJoint669.FdChildren.Add(HAnimSegment670);
 HAnimJoint684 := THAnimJointNode.Create;
 HAnimJoint684.X3DName := 'hanim_r_tarsal_distal_interphalangeal_2';
-HAnimJoint684.X3DName := 'r_tarsal_distal_interphalangeal_2';
+HAnimJoint684.FdName.Value := 'r_tarsal_distal_interphalangeal_2';
 HAnimJoint684.Center := Vector3(-0.0841, 0.0013, 0.0216);
 HAnimJoint684.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint684.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment685 := THAnimSegmentNode.Create;
 HAnimSegment685.X3DName := 'hanim_r_tarsal_distal_phalanx_2';
-HAnimSegment685.X3DName := 'r_tarsal_distal_phalanx_2';
-end;
-
-procedure InitHAnimGimbalJointController22Part59;
-begin
+HAnimSegment685.FdName.Value := 'r_tarsal_distal_phalanx_2';
 Group686 := TGroupNode.Create;
 Group686.X3DName := 'jg_r_tarsal_distal_interphalangeal_2';
 TouchSensor687 := TTouchSensorNode.Create;
@@ -14426,6 +15811,10 @@ LineProperties695 := TLinePropertiesNode.Create;
 LineProperties695.LinewidthScaleFactor := 6;
 Appearance694.FdLineProperties.Value := LineProperties695;
 Material696 := TMaterialNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part61;
+begin
 Material696.X3DName := 'lm_r_tarsal_distal_interphalangeal_2';
 Material696.DiffuseColor := Vector3(0, 0, 0);
 Material696.EmissiveColor := Vector3(0.95, 0.45, 0.35);
@@ -14437,10 +15826,7 @@ Coordinate698 := TCoordinateNode.Create;
 Coordinate698.X3DName := 'lc_r_tarsal_distal_interphalangeal_2_0';
 Coordinate698.SetPoint([Vector3(-0.0841, 0.0013, 0.0216), Vector3(-0.0841, -0.0029, 0.036)]);
 LineSet697.Coord := Coordinate698;
-end;
-
-procedure InitHAnimGimbalJointController22Part60;
-begin
+AddLinePickGeometry(Group686, LineSet697);
 Shape693.Geometry := LineSet697;
 Group686.FdChildren.Add(Shape693);
 HAnimSegment685.FdChildren.Add(Group686);
@@ -14452,13 +15838,13 @@ HAnimJoint624.FdChildren.Add(HAnimJoint639);
 HAnimJoint541.FdChildren.Add(HAnimJoint624);
 HAnimJoint699 := THAnimJointNode.Create;
 HAnimJoint699.X3DName := 'hanim_r_cuneonavicular_3';
-HAnimJoint699.X3DName := 'r_cuneonavicular_3';
+HAnimJoint699.FdName.Value := 'r_cuneonavicular_3';
 HAnimJoint699.Center := Vector3(-0.0928, 0.0248, -0.0821);
 HAnimJoint699.SetLlimit([-0.1745, -0.1396, -0.1396]);
 HAnimJoint699.SetUlimit([0.1745, 0.1396, 0.1396]);
 HAnimSegment700 := THAnimSegmentNode.Create;
 HAnimSegment700.X3DName := 'hanim_r_cuneiform_3';
-HAnimSegment700.X3DName := 'r_cuneiform_3';
+HAnimSegment700.FdName.Value := 'r_cuneiform_3';
 TouchSensor701 := TTouchSensorNode.Create;
 TouchSensor701.X3DName := 'ts_r_cuneonavicular_3';
 TouchSensor701.Description := 'r_cuneonavicular_3';
@@ -14469,6 +15855,10 @@ Transform702.Translation := Vector3(-0.0928, 0.0248, -0.0821);
 Transform703 := TTransformNode.Create;
 Shape704 := TShapeNode.Create;
 Appearance705 := TAppearanceNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part62;
+begin
 Appearance705.X3DName := 'ap_r_cuneonavicular_3';
 Material706 := TMaterialNode.Create;
 Material706.X3DName := 'm_r_cuneonavicular_3';
@@ -14481,10 +15871,6 @@ Shape704.Geometry := Sphere707;
 Transform703.FdChildren.Add(Shape704);
 Transform702.FdChildren.Add(Transform703);
 HAnimSegment700.FdChildren.Add(Transform702);
-end;
-
-procedure InitHAnimGimbalJointController22Part61;
-begin
 Shape708 := TShapeNode.Create;
 Appearance709 := TAppearanceNode.Create;
 Appearance709.X3DName := 'apl_r_cuneonavicular_3';
@@ -14503,18 +15889,23 @@ Coordinate713 := TCoordinateNode.Create;
 Coordinate713.X3DName := 'lc_r_cuneonavicular_3_0';
 Coordinate713.SetPoint([Vector3(-0.0928, 0.0248, -0.0821), Vector3(-0.0944, 0.0175, -0.0625)]);
 LineSet712.Coord := Coordinate713;
+AddLinePickGeometry(HAnimSegment700, LineSet712);
 Shape708.Geometry := LineSet712;
 HAnimSegment700.FdChildren.Add(Shape708);
 HAnimJoint699.FdChildren.Add(HAnimSegment700);
 HAnimJoint714 := THAnimJointNode.Create;
 HAnimJoint714.X3DName := 'hanim_r_tarsometatarsal_3';
-HAnimJoint714.X3DName := 'r_tarsometatarsal_3';
+HAnimJoint714.FdName.Value := 'r_tarsometatarsal_3';
 HAnimJoint714.Center := Vector3(-0.0944, 0.0175, -0.0625);
 HAnimJoint714.SetLlimit([-0.1396, -0.0698, -0.0175]);
 HAnimJoint714.SetUlimit([0.1396, 0.0698, 0.0175]);
+end;
+
+procedure InitHAnimGimbalJointController22Part63;
+begin
 HAnimSegment715 := THAnimSegmentNode.Create;
 HAnimSegment715.X3DName := 'hanim_r_metatarsal_3';
-HAnimSegment715.X3DName := 'r_metatarsal_3';
+HAnimSegment715.FdName.Value := 'r_metatarsal_3';
 TouchSensor716 := TTouchSensorNode.Create;
 TouchSensor716.X3DName := 'ts_r_tarsometatarsal_3';
 TouchSensor716.Description := 'r_tarsometatarsal_3';
@@ -14525,10 +15916,6 @@ Transform717.Translation := Vector3(-0.0944, 0.0175, -0.0625);
 Transform718 := TTransformNode.Create;
 Shape719 := TShapeNode.Create;
 Appearance720 := TAppearanceNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part62;
-begin
 Appearance720.X3DName := 'ap_r_tarsometatarsal_3';
 Material721 := TMaterialNode.Create;
 Material721.X3DName := 'm_r_tarsometatarsal_3';
@@ -14556,25 +15943,26 @@ Shape723.Appearance := Appearance724;
 LineSet727 := TLineSetNode.Create;
 LineSet727.SetVertexCount([2]);
 Coordinate728 := TCoordinateNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part64;
+begin
 Coordinate728.X3DName := 'lc_r_tarsometatarsal_3_0';
 Coordinate728.SetPoint([Vector3(-0.0944, 0.0175, -0.0625), Vector3(-0.0963, 0.0065, -0.0065)]);
 LineSet727.Coord := Coordinate728;
+AddLinePickGeometry(HAnimSegment715, LineSet727);
 Shape723.Geometry := LineSet727;
 HAnimSegment715.FdChildren.Add(Shape723);
 HAnimJoint714.FdChildren.Add(HAnimSegment715);
 HAnimJoint729 := THAnimJointNode.Create;
 HAnimJoint729.X3DName := 'hanim_r_metatarsophalangeal_3';
-HAnimJoint729.X3DName := 'r_metatarsophalangeal_3';
+HAnimJoint729.FdName.Value := 'r_metatarsophalangeal_3';
 HAnimJoint729.Center := Vector3(-0.0963, 0.0065, -0.0065);
 HAnimJoint729.SetLlimit([-1.0472, -0.1745, -0.0175]);
 HAnimJoint729.SetUlimit([0.6981, 0.1745, 0.0175]);
 HAnimSegment730 := THAnimSegmentNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part63;
-begin
 HAnimSegment730.X3DName := 'hanim_r_tarsal_proximal_phalanx_3';
-HAnimSegment730.X3DName := 'r_tarsal_proximal_phalanx_3';
+HAnimSegment730.FdName.Value := 'r_tarsal_proximal_phalanx_3';
 TouchSensor731 := TTouchSensorNode.Create;
 TouchSensor731.X3DName := 'ts_r_metatarsophalangeal_3';
 TouchSensor731.Description := 'r_metatarsophalangeal_3';
@@ -14599,6 +15987,10 @@ Transform732.FdChildren.Add(Transform733);
 HAnimSegment730.FdChildren.Add(Transform732);
 Shape738 := TShapeNode.Create;
 Appearance739 := TAppearanceNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part65;
+begin
 Appearance739.X3DName := 'apl_r_metatarsophalangeal_3';
 LineProperties740 := TLinePropertiesNode.Create;
 LineProperties740.LinewidthScaleFactor := 6;
@@ -14613,24 +16005,21 @@ LineSet742 := TLineSetNode.Create;
 LineSet742.SetVertexCount([2]);
 Coordinate743 := TCoordinateNode.Create;
 Coordinate743.X3DName := 'lc_r_metatarsophalangeal_3_0';
-end;
-
-procedure InitHAnimGimbalJointController22Part64;
-begin
 Coordinate743.SetPoint([Vector3(-0.0963, 0.0065, -0.0065), Vector3(-0.0987, 0.0034, 0.0086)]);
 LineSet742.Coord := Coordinate743;
+AddLinePickGeometry(HAnimSegment730, LineSet742);
 Shape738.Geometry := LineSet742;
 HAnimSegment730.FdChildren.Add(Shape738);
 HAnimJoint729.FdChildren.Add(HAnimSegment730);
 HAnimJoint744 := THAnimJointNode.Create;
 HAnimJoint744.X3DName := 'hanim_r_tarsal_proximal_interphalangeal_3';
-HAnimJoint744.X3DName := 'r_tarsal_proximal_interphalangeal_3';
+HAnimJoint744.FdName.Value := 'r_tarsal_proximal_interphalangeal_3';
 HAnimJoint744.Center := Vector3(-0.0987, 0.0034, 0.0086);
 HAnimJoint744.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint744.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment745 := THAnimSegmentNode.Create;
 HAnimSegment745.X3DName := 'hanim_r_tarsal_middle_phalanx_3';
-HAnimSegment745.X3DName := 'r_tarsal_middle_phalanx_3';
+HAnimSegment745.FdName.Value := 'r_tarsal_middle_phalanx_3';
 TouchSensor746 := TTouchSensorNode.Create;
 TouchSensor746.X3DName := 'ts_r_tarsal_proximal_interphalangeal_3';
 TouchSensor746.Description := 'r_tarsal_proximal_interphalangeal_3';
@@ -14642,6 +16031,10 @@ Transform748 := TTransformNode.Create;
 Shape749 := TShapeNode.Create;
 Appearance750 := TAppearanceNode.Create;
 Appearance750.X3DName := 'ap_r_tarsal_proximal_interphalangeal_3';
+end;
+
+procedure InitHAnimGimbalJointController22Part66;
+begin
 Material751 := TMaterialNode.Create;
 Material751.X3DName := 'm_r_tarsal_proximal_interphalangeal_3';
 Material751.DiffuseColor := Vector3(0.95, 0.45, 0.35);
@@ -14657,10 +16050,6 @@ Shape753 := TShapeNode.Create;
 Appearance754 := TAppearanceNode.Create;
 Appearance754.X3DName := 'apl_r_tarsal_proximal_interphalangeal_3';
 LineProperties755 := TLinePropertiesNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part65;
-begin
 LineProperties755.LinewidthScaleFactor := 6;
 Appearance754.FdLineProperties.Value := LineProperties755;
 Material756 := TMaterialNode.Create;
@@ -14675,18 +16064,23 @@ Coordinate758 := TCoordinateNode.Create;
 Coordinate758.X3DName := 'lc_r_tarsal_proximal_interphalangeal_3_0';
 Coordinate758.SetPoint([Vector3(-0.0987, 0.0034, 0.0086), Vector3(-0.1002, 0.0013, 0.0178)]);
 LineSet757.Coord := Coordinate758;
+AddLinePickGeometry(HAnimSegment745, LineSet757);
 Shape753.Geometry := LineSet757;
 HAnimSegment745.FdChildren.Add(Shape753);
 HAnimJoint744.FdChildren.Add(HAnimSegment745);
 HAnimJoint759 := THAnimJointNode.Create;
 HAnimJoint759.X3DName := 'hanim_r_tarsal_distal_interphalangeal_3';
-HAnimJoint759.X3DName := 'r_tarsal_distal_interphalangeal_3';
+HAnimJoint759.FdName.Value := 'r_tarsal_distal_interphalangeal_3';
 HAnimJoint759.Center := Vector3(-0.1002, 0.0013, 0.0178);
 HAnimJoint759.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint759.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment760 := THAnimSegmentNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part67;
+begin
 HAnimSegment760.X3DName := 'hanim_r_tarsal_distal_phalanx_3';
-HAnimSegment760.X3DName := 'r_tarsal_distal_phalanx_3';
+HAnimSegment760.FdName.Value := 'r_tarsal_distal_phalanx_3';
 Group761 := TGroupNode.Create;
 Group761.X3DName := 'jg_r_tarsal_distal_interphalangeal_3';
 TouchSensor762 := TTouchSensorNode.Create;
@@ -14701,10 +16095,6 @@ Appearance765 := TAppearanceNode.Create;
 Appearance765.X3DName := 'ap_r_tarsal_distal_interphalangeal_3';
 Material766 := TMaterialNode.Create;
 Material766.X3DName := 'm_r_tarsal_distal_interphalangeal_3';
-end;
-
-procedure InitHAnimGimbalJointController22Part66;
-begin
 Material766.DiffuseColor := Vector3(0.95, 0.45, 0.35);
 Appearance765.Material := Material766;
 Shape764.Appearance := Appearance765;
@@ -14729,8 +16119,13 @@ LineSet772 := TLineSetNode.Create;
 LineSet772.SetVertexCount([2]);
 Coordinate773 := TCoordinateNode.Create;
 Coordinate773.X3DName := 'lc_r_tarsal_distal_interphalangeal_3_0';
+end;
+
+procedure InitHAnimGimbalJointController22Part68;
+begin
 Coordinate773.SetPoint([Vector3(-0.1002, 0.0013, 0.0178), Vector3(-0.1026, -0.002, 0.0322)]);
 LineSet772.Coord := Coordinate773;
+AddLinePickGeometry(Group761, LineSet772);
 Shape768.Geometry := LineSet772;
 Group761.FdChildren.Add(Shape768);
 HAnimSegment760.FdChildren.Add(Group761);
@@ -14743,17 +16138,13 @@ HAnimJoint541.FdChildren.Add(HAnimJoint699);
 HAnimJoint522.FdChildren.Add(HAnimJoint541);
 HAnimJoint774 := THAnimJointNode.Create;
 HAnimJoint774.X3DName := 'hanim_r_calcaneocuboid';
-HAnimJoint774.X3DName := 'r_calcaneocuboid';
+HAnimJoint774.FdName.Value := 'r_calcaneocuboid';
 HAnimJoint774.Center := Vector3(-0.0889, 0.0494, -0.1278);
-end;
-
-procedure InitHAnimGimbalJointController22Part67;
-begin
 HAnimJoint774.SetLlimit([-0.1745, -0.1396, -0.1396]);
 HAnimJoint774.SetUlimit([0.1745, 0.1396, 0.1396]);
 HAnimSegment775 := THAnimSegmentNode.Create;
 HAnimSegment775.X3DName := 'hanim_r_calcaneus';
-HAnimSegment775.X3DName := 'r_calcaneus';
+HAnimSegment775.FdName.Value := 'r_calcaneus';
 TouchSensor776 := TTouchSensorNode.Create;
 TouchSensor776.X3DName := 'ts_r_calcaneocuboid';
 TouchSensor776.Description := 'r_calcaneocuboid';
@@ -14772,6 +16163,10 @@ Appearance780.Material := Material781;
 Shape779.Appearance := Appearance780;
 Sphere782 := TSphereNode.Create;
 Sphere782.Radius := 0.03;
+end;
+
+procedure InitHAnimGimbalJointController22Part69;
+begin
 Shape779.Geometry := Sphere782;
 Transform778.FdChildren.Add(Shape779);
 Transform777.FdChildren.Add(Transform778);
@@ -14789,32 +16184,33 @@ Material786.EmissiveColor := Vector3(0.95, 0.45, 0.35);
 Appearance784.Material := Material786;
 Shape783.Appearance := Appearance784;
 LineSet787 := TLineSetNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part68;
-begin
 LineSet787.SetVertexCount([2]);
 Coordinate788 := TCoordinateNode.Create;
 Coordinate788.X3DName := 'lc_r_calcaneocuboid_0';
 Coordinate788.SetPoint([Vector3(-0.0889, 0.0494, -0.1278), Vector3(-0.1105, 0.0267, -0.0998)]);
 LineSet787.Coord := Coordinate788;
+AddLinePickGeometry(HAnimSegment775, LineSet787);
 Shape783.Geometry := LineSet787;
 HAnimSegment775.FdChildren.Add(Shape783);
 HAnimJoint774.FdChildren.Add(HAnimSegment775);
 HAnimJoint789 := THAnimJointNode.Create;
 HAnimJoint789.X3DName := 'hanim_r_transversetarsal';
-HAnimJoint789.X3DName := 'r_transversetarsal';
+HAnimJoint789.FdName.Value := 'r_transversetarsal';
 HAnimJoint789.Center := Vector3(-0.1105, 0.0267, -0.0998);
 HAnimJoint789.SetLlimit([-0.1745, -0.1396, -0.1396]);
 HAnimJoint789.SetUlimit([0.1745, 0.1396, 0.1396]);
 HAnimSegment790 := THAnimSegmentNode.Create;
 HAnimSegment790.X3DName := 'hanim_r_cuboid';
-HAnimSegment790.X3DName := 'r_cuboid';
+HAnimSegment790.FdName.Value := 'r_cuboid';
 TouchSensor791 := TTouchSensorNode.Create;
 TouchSensor791.X3DName := 'ts_r_transversetarsal';
 TouchSensor791.Description := 'r_transversetarsal';
 HAnimSegment790.FdChildren.Add(TouchSensor791);
 Transform792 := TTransformNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part70;
+begin
 Transform792.X3DName := 'jx_r_transversetarsal';
 Transform792.Translation := Vector3(-0.1105, 0.0267, -0.0998);
 Transform793 := TTransformNode.Create;
@@ -14833,10 +16229,6 @@ Transform793.FdChildren.Add(Shape794);
 Transform792.FdChildren.Add(Transform793);
 HAnimSegment790.FdChildren.Add(Transform792);
 Shape798 := TShapeNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part69;
-begin
 Appearance799 := TAppearanceNode.Create;
 Appearance799.X3DName := 'apl_r_transversetarsal';
 LineProperties800 := TLinePropertiesNode.Create;
@@ -14854,33 +16246,35 @@ Coordinate803 := TCoordinateNode.Create;
 Coordinate803.X3DName := 'lc_r_transversetarsal_0';
 Coordinate803.SetPoint([Vector3(-0.1105, 0.0267, -0.0998), Vector3(-0.1063, 0.016, -0.0634)]);
 LineSet802.Coord := Coordinate803;
+AddLinePickGeometry(HAnimSegment790, LineSet802);
 Shape798.Geometry := LineSet802;
 HAnimSegment790.FdChildren.Add(Shape798);
 Shape804 := TShapeNode.Create;
 Shape804.Appearance := Appearance799;
+end;
+
+procedure InitHAnimGimbalJointController22Part71;
+begin
 LineSet806 := TLineSetNode.Create;
 LineSet806.SetVertexCount([2]);
 Coordinate807 := TCoordinateNode.Create;
 Coordinate807.X3DName := 'lc_r_transversetarsal_1';
 Coordinate807.SetPoint([Vector3(-0.1105, 0.0267, -0.0998), Vector3(-0.1206, 0.0124, -0.0671)]);
 LineSet806.Coord := Coordinate807;
+AddLinePickGeometry(HAnimSegment790, LineSet806);
 Shape804.Geometry := LineSet806;
 HAnimSegment790.FdChildren.Add(Shape804);
 HAnimJoint789.FdChildren.Add(HAnimSegment790);
 HAnimJoint808 := THAnimJointNode.Create;
 HAnimJoint808.X3DName := 'hanim_r_tarsometatarsal_4';
-HAnimJoint808.X3DName := 'r_tarsometatarsal_4';
+HAnimJoint808.FdName.Value := 'r_tarsometatarsal_4';
 HAnimJoint808.Center := Vector3(-0.1063, 0.016, -0.0634);
 HAnimJoint808.SetLlimit([-0.1396, -0.0698, -0.0175]);
 HAnimJoint808.SetUlimit([0.1396, 0.0698, 0.0175]);
 HAnimSegment809 := THAnimSegmentNode.Create;
 HAnimSegment809.X3DName := 'hanim_r_metatarsal_4';
-HAnimSegment809.X3DName := 'r_metatarsal_4';
+HAnimSegment809.FdName.Value := 'r_metatarsal_4';
 TouchSensor810 := TTouchSensorNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part70;
-begin
 TouchSensor810.X3DName := 'ts_r_tarsometatarsal_4';
 TouchSensor810.Description := 'r_tarsometatarsal_4';
 HAnimSegment809.FdChildren.Add(TouchSensor810);
@@ -14901,6 +16295,10 @@ Sphere816.Radius := 0.03;
 Shape813.Geometry := Sphere816;
 Transform812.FdChildren.Add(Shape813);
 Transform811.FdChildren.Add(Transform812);
+end;
+
+procedure InitHAnimGimbalJointController22Part72;
+begin
 HAnimSegment809.FdChildren.Add(Transform811);
 Shape817 := TShapeNode.Create;
 Appearance818 := TAppearanceNode.Create;
@@ -14920,22 +16318,19 @@ Coordinate822 := TCoordinateNode.Create;
 Coordinate822.X3DName := 'lc_r_tarsometatarsal_4_0';
 Coordinate822.SetPoint([Vector3(-0.1063, 0.016, -0.0634), Vector3(-0.1097, 0.0058, -0.0107)]);
 LineSet821.Coord := Coordinate822;
+AddLinePickGeometry(HAnimSegment809, LineSet821);
 Shape817.Geometry := LineSet821;
-end;
-
-procedure InitHAnimGimbalJointController22Part71;
-begin
 HAnimSegment809.FdChildren.Add(Shape817);
 HAnimJoint808.FdChildren.Add(HAnimSegment809);
 HAnimJoint823 := THAnimJointNode.Create;
 HAnimJoint823.X3DName := 'hanim_r_metatarsophalangeal_4';
-HAnimJoint823.X3DName := 'r_metatarsophalangeal_4';
+HAnimJoint823.FdName.Value := 'r_metatarsophalangeal_4';
 HAnimJoint823.Center := Vector3(-0.1097, 0.0058, -0.0107);
 HAnimJoint823.SetLlimit([-1.0472, -0.1745, -0.0175]);
 HAnimJoint823.SetUlimit([0.6981, 0.1745, 0.0175]);
 HAnimSegment824 := THAnimSegmentNode.Create;
 HAnimSegment824.X3DName := 'hanim_r_tarsal_proximal_phalanx_4';
-HAnimSegment824.X3DName := 'r_tarsal_proximal_phalanx_4';
+HAnimSegment824.FdName.Value := 'r_tarsal_proximal_phalanx_4';
 TouchSensor825 := TTouchSensorNode.Create;
 TouchSensor825.X3DName := 'ts_r_metatarsophalangeal_4';
 TouchSensor825.Description := 'r_metatarsophalangeal_4';
@@ -14944,6 +16339,10 @@ Transform826 := TTransformNode.Create;
 Transform826.X3DName := 'jx_r_metatarsophalangeal_4';
 Transform826.Translation := Vector3(-0.1097, 0.0058, -0.0107);
 Transform827 := TTransformNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part73;
+begin
 Shape828 := TShapeNode.Create;
 Appearance829 := TAppearanceNode.Create;
 Appearance829.X3DName := 'ap_r_metatarsophalangeal_4';
@@ -14965,10 +16364,6 @@ LineProperties834 := TLinePropertiesNode.Create;
 LineProperties834.LinewidthScaleFactor := 6;
 Appearance833.FdLineProperties.Value := LineProperties834;
 Material835 := TMaterialNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part72;
-begin
 Material835.X3DName := 'lm_r_metatarsophalangeal_4';
 Material835.DiffuseColor := Vector3(0, 0, 0);
 Material835.EmissiveColor := Vector3(0.95, 0.45, 0.35);
@@ -14980,18 +16375,23 @@ Coordinate837 := TCoordinateNode.Create;
 Coordinate837.X3DName := 'lc_r_metatarsophalangeal_4_0';
 Coordinate837.SetPoint([Vector3(-0.1097, 0.0058, -0.0107), Vector3(-0.114, 0.0037, 0.0044)]);
 LineSet836.Coord := Coordinate837;
+AddLinePickGeometry(HAnimSegment824, LineSet836);
 Shape832.Geometry := LineSet836;
 HAnimSegment824.FdChildren.Add(Shape832);
 HAnimJoint823.FdChildren.Add(HAnimSegment824);
 HAnimJoint838 := THAnimJointNode.Create;
 HAnimJoint838.X3DName := 'hanim_r_tarsal_proximal_interphalangeal_4';
-HAnimJoint838.X3DName := 'r_tarsal_proximal_interphalangeal_4';
+HAnimJoint838.FdName.Value := 'r_tarsal_proximal_interphalangeal_4';
 HAnimJoint838.Center := Vector3(-0.114, 0.0037, 0.0044);
+end;
+
+procedure InitHAnimGimbalJointController22Part74;
+begin
 HAnimJoint838.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint838.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment839 := THAnimSegmentNode.Create;
 HAnimSegment839.X3DName := 'hanim_r_tarsal_middle_phalanx_4';
-HAnimSegment839.X3DName := 'r_tarsal_middle_phalanx_4';
+HAnimSegment839.FdName.Value := 'r_tarsal_middle_phalanx_4';
 TouchSensor840 := TTouchSensorNode.Create;
 TouchSensor840.X3DName := 'ts_r_tarsal_proximal_interphalangeal_4';
 TouchSensor840.Description := 'r_tarsal_proximal_interphalangeal_4';
@@ -15009,10 +16409,6 @@ Material845.DiffuseColor := Vector3(0.95, 0.45, 0.35);
 Appearance844.Material := Material845;
 Shape843.Appearance := Appearance844;
 Sphere846 := TSphereNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part73;
-begin
 Sphere846.Radius := 0.03;
 Shape843.Geometry := Sphere846;
 Transform842.FdChildren.Add(Shape843);
@@ -15031,32 +16427,33 @@ Material850.EmissiveColor := Vector3(0.95, 0.45, 0.35);
 Appearance848.Material := Material850;
 Shape847.Appearance := Appearance848;
 LineSet851 := TLineSetNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part75;
+begin
 LineSet851.SetVertexCount([2]);
 Coordinate852 := TCoordinateNode.Create;
 Coordinate852.X3DName := 'lc_r_tarsal_proximal_interphalangeal_4_0';
 Coordinate852.SetPoint([Vector3(-0.114, 0.0037, 0.0044), Vector3(-0.1155, 0.0008, 0.0118)]);
 LineSet851.Coord := Coordinate852;
+AddLinePickGeometry(HAnimSegment839, LineSet851);
 Shape847.Geometry := LineSet851;
 HAnimSegment839.FdChildren.Add(Shape847);
 HAnimJoint838.FdChildren.Add(HAnimSegment839);
 HAnimJoint853 := THAnimJointNode.Create;
 HAnimJoint853.X3DName := 'hanim_r_tarsal_distal_interphalangeal_4';
-HAnimJoint853.X3DName := 'r_tarsal_distal_interphalangeal_4';
+HAnimJoint853.FdName.Value := 'r_tarsal_distal_interphalangeal_4';
 HAnimJoint853.Center := Vector3(-0.1155, 0.0008, 0.0118);
 HAnimJoint853.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint853.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment854 := THAnimSegmentNode.Create;
 HAnimSegment854.X3DName := 'hanim_r_tarsal_distal_phalanx_4';
-HAnimSegment854.X3DName := 'r_tarsal_distal_phalanx_4';
+HAnimSegment854.FdName.Value := 'r_tarsal_distal_phalanx_4';
 Group855 := TGroupNode.Create;
 Group855.X3DName := 'jg_r_tarsal_distal_interphalangeal_4';
 TouchSensor856 := TTouchSensorNode.Create;
 TouchSensor856.X3DName := 'ts_r_tarsal_distal_interphalangeal_4';
 TouchSensor856.Description := 'r_tarsal_distal_interphalangeal_4';
-end;
-
-procedure InitHAnimGimbalJointController22Part74;
-begin
 Group855.FdChildren.Add(TouchSensor856);
 Transform857 := TTransformNode.Create;
 Transform857.X3DName := 'jx_r_tarsal_distal_interphalangeal_4';
@@ -15074,6 +16471,10 @@ Sphere861.Radius := 0.03;
 Shape858.Geometry := Sphere861;
 Transform857.FdChildren.Add(Shape858);
 Group855.FdChildren.Add(Transform857);
+end;
+
+procedure InitHAnimGimbalJointController22Part76;
+begin
 Shape862 := TShapeNode.Create;
 Appearance863 := TAppearanceNode.Create;
 Appearance863.X3DName := 'apl_r_tarsal_distal_interphalangeal_4';
@@ -15092,31 +16493,32 @@ Coordinate867 := TCoordinateNode.Create;
 Coordinate867.X3DName := 'lc_r_tarsal_distal_interphalangeal_4_0';
 Coordinate867.SetPoint([Vector3(-0.1155, 0.0008, 0.0118), Vector3(-0.1183, -0.0046, 0.0255)]);
 LineSet866.Coord := Coordinate867;
+AddLinePickGeometry(Group855, LineSet866);
 Shape862.Geometry := LineSet866;
 Group855.FdChildren.Add(Shape862);
 HAnimSegment854.FdChildren.Add(Group855);
 HAnimJoint853.FdChildren.Add(HAnimSegment854);
 HAnimJoint838.FdChildren.Add(HAnimJoint853);
-end;
-
-procedure InitHAnimGimbalJointController22Part75;
-begin
 HAnimJoint823.FdChildren.Add(HAnimJoint838);
 HAnimJoint808.FdChildren.Add(HAnimJoint823);
 HAnimJoint789.FdChildren.Add(HAnimJoint808);
 HAnimJoint868 := THAnimJointNode.Create;
 HAnimJoint868.X3DName := 'hanim_r_tarsometatarsal_5';
-HAnimJoint868.X3DName := 'r_tarsometatarsal_5';
+HAnimJoint868.FdName.Value := 'r_tarsometatarsal_5';
 HAnimJoint868.Center := Vector3(-0.1206, 0.0124, -0.0671);
 HAnimJoint868.SetLlimit([-0.1396, -0.0698, -0.0175]);
 HAnimJoint868.SetUlimit([0.1396, 0.0698, 0.0175]);
 HAnimSegment869 := THAnimSegmentNode.Create;
 HAnimSegment869.X3DName := 'hanim_r_metatarsal_5';
-HAnimSegment869.X3DName := 'r_metatarsal_5';
+HAnimSegment869.FdName.Value := 'r_metatarsal_5';
 TouchSensor870 := TTouchSensorNode.Create;
 TouchSensor870.X3DName := 'ts_r_tarsometatarsal_5';
 TouchSensor870.Description := 'r_tarsometatarsal_5';
 HAnimSegment869.FdChildren.Add(TouchSensor870);
+end;
+
+procedure InitHAnimGimbalJointController22Part77;
+begin
 Transform871 := TTransformNode.Create;
 Transform871.X3DName := 'jx_r_tarsometatarsal_5';
 Transform871.Translation := Vector3(-0.1206, 0.0124, -0.0671);
@@ -15141,10 +16543,6 @@ Appearance878.X3DName := 'apl_r_tarsometatarsal_5';
 LineProperties879 := TLinePropertiesNode.Create;
 LineProperties879.LinewidthScaleFactor := 6;
 Appearance878.FdLineProperties.Value := LineProperties879;
-end;
-
-procedure InitHAnimGimbalJointController22Part76;
-begin
 Material880 := TMaterialNode.Create;
 Material880.X3DName := 'lm_r_tarsometatarsal_5';
 Material880.DiffuseColor := Vector3(0, 0, 0);
@@ -15157,18 +16555,23 @@ Coordinate882 := TCoordinateNode.Create;
 Coordinate882.X3DName := 'lc_r_tarsometatarsal_5_0';
 Coordinate882.SetPoint([Vector3(-0.1206, 0.0124, -0.0671), Vector3(-0.1239, 0.0051, -0.0153)]);
 LineSet881.Coord := Coordinate882;
+AddLinePickGeometry(HAnimSegment869, LineSet881);
 Shape877.Geometry := LineSet881;
 HAnimSegment869.FdChildren.Add(Shape877);
 HAnimJoint868.FdChildren.Add(HAnimSegment869);
+end;
+
+procedure InitHAnimGimbalJointController22Part78;
+begin
 HAnimJoint883 := THAnimJointNode.Create;
 HAnimJoint883.X3DName := 'hanim_r_metatarsophalangeal_5';
-HAnimJoint883.X3DName := 'r_metatarsophalangeal_5';
+HAnimJoint883.FdName.Value := 'r_metatarsophalangeal_5';
 HAnimJoint883.Center := Vector3(-0.1239, 0.0051, -0.0153);
 HAnimJoint883.SetLlimit([-1.0472, -0.1745, -0.0175]);
 HAnimJoint883.SetUlimit([0.6981, 0.1745, 0.0175]);
 HAnimSegment884 := THAnimSegmentNode.Create;
 HAnimSegment884.X3DName := 'hanim_r_tarsal_proximal_phalanx_5';
-HAnimSegment884.X3DName := 'r_tarsal_proximal_phalanx_5';
+HAnimSegment884.FdName.Value := 'r_tarsal_proximal_phalanx_5';
 TouchSensor885 := TTouchSensorNode.Create;
 TouchSensor885.X3DName := 'ts_r_metatarsophalangeal_5';
 TouchSensor885.Description := 'r_metatarsophalangeal_5';
@@ -15185,10 +16588,6 @@ Material890.X3DName := 'm_r_metatarsophalangeal_5';
 Material890.DiffuseColor := Vector3(0.95, 0.45, 0.35);
 Appearance889.Material := Material890;
 Shape888.Appearance := Appearance889;
-end;
-
-procedure InitHAnimGimbalJointController22Part77;
-begin
 Sphere891 := TSphereNode.Create;
 Sphere891.Radius := 0.03;
 Shape888.Geometry := Sphere891;
@@ -15204,6 +16603,10 @@ Appearance893.FdLineProperties.Value := LineProperties894;
 Material895 := TMaterialNode.Create;
 Material895.X3DName := 'lm_r_metatarsophalangeal_5';
 Material895.DiffuseColor := Vector3(0, 0, 0);
+end;
+
+procedure InitHAnimGimbalJointController22Part79;
+begin
 Material895.EmissiveColor := Vector3(0.95, 0.45, 0.35);
 Appearance893.Material := Material895;
 Shape892.Appearance := Appearance893;
@@ -15213,26 +16616,23 @@ Coordinate897 := TCoordinateNode.Create;
 Coordinate897.X3DName := 'lc_r_metatarsophalangeal_5_0';
 Coordinate897.SetPoint([Vector3(-0.1239, 0.0051, -0.0153), Vector3(-0.1262, 0.0023, -0.0077)]);
 LineSet896.Coord := Coordinate897;
+AddLinePickGeometry(HAnimSegment884, LineSet896);
 Shape892.Geometry := LineSet896;
 HAnimSegment884.FdChildren.Add(Shape892);
 HAnimJoint883.FdChildren.Add(HAnimSegment884);
 HAnimJoint898 := THAnimJointNode.Create;
 HAnimJoint898.X3DName := 'hanim_r_tarsal_proximal_interphalangeal_5';
-HAnimJoint898.X3DName := 'r_tarsal_proximal_interphalangeal_5';
+HAnimJoint898.FdName.Value := 'r_tarsal_proximal_interphalangeal_5';
 HAnimJoint898.Center := Vector3(-0.1262, 0.0023, -0.0077);
 HAnimJoint898.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint898.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment899 := THAnimSegmentNode.Create;
 HAnimSegment899.X3DName := 'hanim_r_tarsal_middle_phalanx_5';
-HAnimSegment899.X3DName := 'r_tarsal_middle_phalanx_5';
+HAnimSegment899.FdName.Value := 'r_tarsal_middle_phalanx_5';
 TouchSensor900 := TTouchSensorNode.Create;
 TouchSensor900.X3DName := 'ts_r_tarsal_proximal_interphalangeal_5';
 TouchSensor900.Description := 'r_tarsal_proximal_interphalangeal_5';
 HAnimSegment899.FdChildren.Add(TouchSensor900);
-end;
-
-procedure InitHAnimGimbalJointController22Part78;
-begin
 Transform901 := TTransformNode.Create;
 Transform901.X3DName := 'jx_r_tarsal_proximal_interphalangeal_5';
 Transform901.Translation := Vector3(-0.1262, 0.0023, -0.0077);
@@ -15247,6 +16647,10 @@ Appearance904.Material := Material905;
 Shape903.Appearance := Appearance904;
 Sphere906 := TSphereNode.Create;
 Sphere906.Radius := 0.03;
+end;
+
+procedure InitHAnimGimbalJointController22Part80;
+begin
 Shape903.Geometry := Sphere906;
 Transform902.FdChildren.Add(Shape903);
 Transform901.FdChildren.Add(Transform902);
@@ -15269,27 +16673,28 @@ Coordinate912 := TCoordinateNode.Create;
 Coordinate912.X3DName := 'lc_r_tarsal_proximal_interphalangeal_5_0';
 Coordinate912.SetPoint([Vector3(-0.1262, 0.0023, -0.0077), Vector3(-0.1271, 0, 0)]);
 LineSet911.Coord := Coordinate912;
+AddLinePickGeometry(HAnimSegment899, LineSet911);
 Shape907.Geometry := LineSet911;
 HAnimSegment899.FdChildren.Add(Shape907);
 HAnimJoint898.FdChildren.Add(HAnimSegment899);
 HAnimJoint913 := THAnimJointNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part79;
-begin
 HAnimJoint913.X3DName := 'hanim_r_tarsal_distal_interphalangeal_5';
-HAnimJoint913.X3DName := 'r_tarsal_distal_interphalangeal_5';
+HAnimJoint913.FdName.Value := 'r_tarsal_distal_interphalangeal_5';
 HAnimJoint913.Center := Vector3(-0.1271, 0, 0);
 HAnimJoint913.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint913.SetUlimit([1.2217, 0.0175, 0.0175]);
 HAnimSegment914 := THAnimSegmentNode.Create;
 HAnimSegment914.X3DName := 'hanim_r_tarsal_distal_phalanx_5';
-HAnimSegment914.X3DName := 'r_tarsal_distal_phalanx_5';
+HAnimSegment914.FdName.Value := 'r_tarsal_distal_phalanx_5';
 Group915 := TGroupNode.Create;
 Group915.X3DName := 'jg_r_tarsal_distal_interphalangeal_5';
 TouchSensor916 := TTouchSensorNode.Create;
 TouchSensor916.X3DName := 'ts_r_tarsal_distal_interphalangeal_5';
 TouchSensor916.Description := 'r_tarsal_distal_interphalangeal_5';
+end;
+
+procedure InitHAnimGimbalJointController22Part81;
+begin
 Group915.FdChildren.Add(TouchSensor916);
 Transform917 := TTransformNode.Create;
 Transform917.X3DName := 'jx_r_tarsal_distal_interphalangeal_5';
@@ -15317,10 +16722,6 @@ Material925 := TMaterialNode.Create;
 Material925.X3DName := 'lm_r_tarsal_distal_interphalangeal_5';
 Material925.DiffuseColor := Vector3(0, 0, 0);
 Material925.EmissiveColor := Vector3(0.95, 0.45, 0.35);
-end;
-
-procedure InitHAnimGimbalJointController22Part80;
-begin
 Appearance923.Material := Material925;
 Shape922.Appearance := Appearance923;
 LineSet926 := TLineSetNode.Create;
@@ -15329,10 +16730,15 @@ Coordinate927 := TCoordinateNode.Create;
 Coordinate927.X3DName := 'lc_r_tarsal_distal_interphalangeal_5_0';
 Coordinate927.SetPoint([Vector3(-0.1271, 0, 0), Vector3(-0.1288, -0.0043, 0.0143)]);
 LineSet926.Coord := Coordinate927;
+AddLinePickGeometry(Group915, LineSet926);
 Shape922.Geometry := LineSet926;
 Group915.FdChildren.Add(Shape922);
 HAnimSegment914.FdChildren.Add(Group915);
 HAnimJoint913.FdChildren.Add(HAnimSegment914);
+end;
+
+procedure InitHAnimGimbalJointController22Part82;
+begin
 HAnimJoint898.FdChildren.Add(HAnimJoint913);
 HAnimJoint883.FdChildren.Add(HAnimJoint898);
 HAnimJoint868.FdChildren.Add(HAnimJoint883);
@@ -15345,13 +16751,13 @@ HAnimJoint37.FdChildren.Add(HAnimJoint492);
 HAnimJoint18.FdChildren.Add(HAnimJoint37);
 HAnimJoint928 := THAnimJointNode.Create;
 HAnimJoint928.X3DName := 'hanim_vl5';
-HAnimJoint928.X3DName := 'vl5';
+HAnimJoint928.FdName.Value := 'vl5';
 HAnimJoint928.Center := Vector3(0.0028, 1.0568, -0.0776);
 HAnimJoint928.SetLlimit([-0.1047, -0.0873, -0.0873]);
 HAnimJoint928.SetUlimit([0.1745, 0.0873, 0.0873]);
 HAnimSegment929 := THAnimSegmentNode.Create;
 HAnimSegment929.X3DName := 'hanim_l5';
-HAnimSegment929.X3DName := 'l5';
+HAnimSegment929.FdName.Value := 'l5';
 TouchSensor930 := TTouchSensorNode.Create;
 TouchSensor930.X3DName := 'ts_vl5';
 TouchSensor930.Description := 'vl5';
@@ -15361,10 +16767,6 @@ Transform931.X3DName := 'jx_vl5';
 Transform931.Translation := Vector3(0.0028, 1.0568, -0.0776);
 Transform932 := TTransformNode.Create;
 Shape933 := TShapeNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part81;
-begin
 Appearance934 := TAppearanceNode.Create;
 Appearance934.X3DName := 'ap_vl5';
 Material935 := TMaterialNode.Create;
@@ -15377,6 +16779,10 @@ Sphere936.Radius := 0.03;
 Shape933.Geometry := Sphere936;
 Transform932.FdChildren.Add(Shape933);
 Transform931.FdChildren.Add(Transform932);
+end;
+
+procedure InitHAnimGimbalJointController22Part83;
+begin
 HAnimSegment929.FdChildren.Add(Transform931);
 Shape937 := TShapeNode.Create;
 Appearance938 := TAppearanceNode.Create;
@@ -15396,22 +16802,19 @@ Coordinate942 := TCoordinateNode.Create;
 Coordinate942.X3DName := 'lc_vl5_0';
 Coordinate942.SetPoint([Vector3(0.0028, 1.0568, -0.0776), Vector3(0.0035, 1.0925, -0.0787)]);
 LineSet941.Coord := Coordinate942;
+AddLinePickGeometry(HAnimSegment929, LineSet941);
 Shape937.Geometry := LineSet941;
 HAnimSegment929.FdChildren.Add(Shape937);
 HAnimJoint928.FdChildren.Add(HAnimSegment929);
 HAnimJoint943 := THAnimJointNode.Create;
 HAnimJoint943.X3DName := 'hanim_vl4';
-HAnimJoint943.X3DName := 'vl4';
+HAnimJoint943.FdName.Value := 'vl4';
 HAnimJoint943.Center := Vector3(0.0035, 1.0925, -0.0787);
 HAnimJoint943.SetLlimit([-0.1047, -0.0873, -0.0873]);
 HAnimJoint943.SetUlimit([0.1745, 0.0873, 0.0873]);
-end;
-
-procedure InitHAnimGimbalJointController22Part82;
-begin
 HAnimSegment944 := THAnimSegmentNode.Create;
 HAnimSegment944.X3DName := 'hanim_l4';
-HAnimSegment944.X3DName := 'l4';
+HAnimSegment944.FdName.Value := 'l4';
 TouchSensor945 := TTouchSensorNode.Create;
 TouchSensor945.X3DName := 'ts_vl4';
 TouchSensor945.Description := 'vl4';
@@ -15420,6 +16823,10 @@ Transform946 := TTransformNode.Create;
 Transform946.X3DName := 'jx_vl4';
 Transform946.Translation := Vector3(0.0035, 1.0925, -0.0787);
 Transform947 := TTransformNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part84;
+begin
 Shape948 := TShapeNode.Create;
 Appearance949 := TAppearanceNode.Create;
 Appearance949.X3DName := 'ap_vl4';
@@ -15449,25 +16856,26 @@ Shape952.Appearance := Appearance953;
 LineSet956 := TLineSetNode.Create;
 LineSet956.SetVertexCount([2]);
 Coordinate957 := TCoordinateNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part83;
-begin
 Coordinate957.X3DName := 'lc_vl4_0';
 Coordinate957.SetPoint([Vector3(0.0035, 1.0925, -0.0787), Vector3(0.0041, 1.1276, -0.0796)]);
 LineSet956.Coord := Coordinate957;
+AddLinePickGeometry(HAnimSegment944, LineSet956);
 Shape952.Geometry := LineSet956;
 HAnimSegment944.FdChildren.Add(Shape952);
 HAnimJoint943.FdChildren.Add(HAnimSegment944);
 HAnimJoint958 := THAnimJointNode.Create;
 HAnimJoint958.X3DName := 'hanim_vl3';
-HAnimJoint958.X3DName := 'vl3';
+HAnimJoint958.FdName.Value := 'vl3';
 HAnimJoint958.Center := Vector3(0.0041, 1.1276, -0.0796);
+end;
+
+procedure InitHAnimGimbalJointController22Part85;
+begin
 HAnimJoint958.SetLlimit([-0.1047, -0.0873, -0.0873]);
 HAnimJoint958.SetUlimit([0.1745, 0.0873, 0.0873]);
 HAnimSegment959 := THAnimSegmentNode.Create;
 HAnimSegment959.X3DName := 'hanim_l3';
-HAnimSegment959.X3DName := 'l3';
+HAnimSegment959.FdName.Value := 'l3';
 TouchSensor960 := TTouchSensorNode.Create;
 TouchSensor960.X3DName := 'ts_vl3';
 TouchSensor960.Description := 'vl3';
@@ -15493,10 +16901,6 @@ HAnimSegment959.FdChildren.Add(Transform961);
 Shape967 := TShapeNode.Create;
 Appearance968 := TAppearanceNode.Create;
 Appearance968.X3DName := 'apl_vl3';
-end;
-
-procedure InitHAnimGimbalJointController22Part84;
-begin
 LineProperties969 := TLinePropertiesNode.Create;
 LineProperties969.LinewidthScaleFactor := 6;
 Appearance968.FdLineProperties.Value := LineProperties969;
@@ -15507,23 +16911,28 @@ Material970.EmissiveColor := Vector3(0.4, 0.8, 0.4);
 Appearance968.Material := Material970;
 Shape967.Appearance := Appearance968;
 LineSet971 := TLineSetNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part86;
+begin
 LineSet971.SetVertexCount([2]);
 Coordinate972 := TCoordinateNode.Create;
 Coordinate972.X3DName := 'lc_vl3_0';
 Coordinate972.SetPoint([Vector3(0.0041, 1.1276, -0.0796), Vector3(0.0045, 1.1546, -0.08)]);
 LineSet971.Coord := Coordinate972;
+AddLinePickGeometry(HAnimSegment959, LineSet971);
 Shape967.Geometry := LineSet971;
 HAnimSegment959.FdChildren.Add(Shape967);
 HAnimJoint958.FdChildren.Add(HAnimSegment959);
 HAnimJoint973 := THAnimJointNode.Create;
 HAnimJoint973.X3DName := 'hanim_vl2';
-HAnimJoint973.X3DName := 'vl2';
+HAnimJoint973.FdName.Value := 'vl2';
 HAnimJoint973.Center := Vector3(0.0045, 1.1546, -0.08);
 HAnimJoint973.SetLlimit([-0.1047, -0.0873, -0.0873]);
 HAnimJoint973.SetUlimit([0.1745, 0.0873, 0.0873]);
 HAnimSegment974 := THAnimSegmentNode.Create;
 HAnimSegment974.X3DName := 'hanim_l2';
-HAnimSegment974.X3DName := 'l2';
+HAnimSegment974.FdName.Value := 'l2';
 TouchSensor975 := TTouchSensorNode.Create;
 TouchSensor975.X3DName := 'ts_vl2';
 TouchSensor975.Description := 'vl2';
@@ -15537,10 +16946,6 @@ Appearance979 := TAppearanceNode.Create;
 Appearance979.X3DName := 'ap_vl2';
 Material980 := TMaterialNode.Create;
 Material980.X3DName := 'm_vl2';
-end;
-
-procedure InitHAnimGimbalJointController22Part85;
-begin
 Material980.DiffuseColor := Vector3(0.4, 0.8, 0.4);
 Appearance979.Material := Material980;
 Shape978.Appearance := Appearance979;
@@ -15550,6 +16955,10 @@ Shape978.Geometry := Sphere981;
 Transform977.FdChildren.Add(Shape978);
 Transform976.FdChildren.Add(Transform977);
 HAnimSegment974.FdChildren.Add(Transform976);
+end;
+
+procedure InitHAnimGimbalJointController22Part87;
+begin
 Shape982 := TShapeNode.Create;
 Appearance983 := TAppearanceNode.Create;
 Appearance983.X3DName := 'apl_vl2';
@@ -15568,23 +16977,20 @@ Coordinate987 := TCoordinateNode.Create;
 Coordinate987.X3DName := 'lc_vl2_0';
 Coordinate987.SetPoint([Vector3(0.0045, 1.1546, -0.08), Vector3(0.0048, 1.1912, -0.0805)]);
 LineSet986.Coord := Coordinate987;
+AddLinePickGeometry(HAnimSegment974, LineSet986);
 Shape982.Geometry := LineSet986;
 HAnimSegment974.FdChildren.Add(Shape982);
 HAnimJoint973.FdChildren.Add(HAnimSegment974);
 HAnimJoint988 := THAnimJointNode.Create;
 HAnimJoint988.X3DName := 'hanim_vl1';
-HAnimJoint988.X3DName := 'vl1';
+HAnimJoint988.FdName.Value := 'vl1';
 HAnimJoint988.Center := Vector3(0.0048, 1.1912, -0.0805);
 HAnimJoint988.SetLlimit([-0.1047, -0.0873, -0.0873]);
 HAnimJoint988.SetUlimit([0.1745, 0.0873, 0.0873]);
 HAnimSegment989 := THAnimSegmentNode.Create;
 HAnimSegment989.X3DName := 'hanim_l1';
-HAnimSegment989.X3DName := 'l1';
+HAnimSegment989.FdName.Value := 'l1';
 TouchSensor990 := TTouchSensorNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part86;
-begin
 TouchSensor990.X3DName := 'ts_vl1';
 TouchSensor990.Description := 'vl1';
 HAnimSegment989.FdChildren.Add(TouchSensor990);
@@ -15593,6 +16999,10 @@ Transform991.X3DName := 'jx_vl1';
 Transform991.Translation := Vector3(0.0048, 1.1912, -0.0805);
 Transform992 := TTransformNode.Create;
 Shape993 := TShapeNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part88;
+begin
 Appearance994 := TAppearanceNode.Create;
 Appearance994.X3DName := 'ap_vl1';
 Material995 := TMaterialNode.Create;
@@ -15624,22 +17034,23 @@ Coordinate1002 := TCoordinateNode.Create;
 Coordinate1002.X3DName := 'lc_vl1_0';
 Coordinate1002.SetPoint([Vector3(0.0048, 1.1912, -0.0805), Vector3(0.0051, 1.2278, -0.0808)]);
 LineSet1001.Coord := Coordinate1002;
+AddLinePickGeometry(HAnimSegment989, LineSet1001);
 Shape997.Geometry := LineSet1001;
-end;
-
-procedure InitHAnimGimbalJointController22Part87;
-begin
 HAnimSegment989.FdChildren.Add(Shape997);
 HAnimJoint988.FdChildren.Add(HAnimSegment989);
 HAnimJoint1003 := THAnimJointNode.Create;
 HAnimJoint1003.X3DName := 'hanim_vt12';
-HAnimJoint1003.X3DName := 'vt12';
+HAnimJoint1003.FdName.Value := 'vt12';
 HAnimJoint1003.Center := Vector3(0.0051, 1.2278, -0.0808);
 HAnimJoint1003.SetLlimit([-0.0524, -0.0698, -0.0698]);
+end;
+
+procedure InitHAnimGimbalJointController22Part89;
+begin
 HAnimJoint1003.SetUlimit([0.1047, 0.0698, 0.0698]);
 HAnimSegment1004 := THAnimSegmentNode.Create;
 HAnimSegment1004.X3DName := 'hanim_t12';
-HAnimSegment1004.X3DName := 't12';
+HAnimSegment1004.FdName.Value := 't12';
 TouchSensor1005 := TTouchSensorNode.Create;
 TouchSensor1005.X3DName := 'ts_vt12';
 TouchSensor1005.Description := 'vt12';
@@ -15669,10 +17080,6 @@ LineProperties1014 := TLinePropertiesNode.Create;
 LineProperties1014.LinewidthScaleFactor := 6;
 Appearance1013.FdLineProperties.Value := LineProperties1014;
 Material1015 := TMaterialNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part88;
-begin
 Material1015.X3DName := 'lm_vt12';
 Material1015.DiffuseColor := Vector3(0, 0, 0);
 Material1015.EmissiveColor := Vector3(0.4, 0.8, 0.4);
@@ -15680,22 +17087,27 @@ Appearance1013.Material := Material1015;
 Shape1012.Appearance := Appearance1013;
 LineSet1016 := TLineSetNode.Create;
 LineSet1016.SetVertexCount([2]);
+end;
+
+procedure InitHAnimGimbalJointController22Part90;
+begin
 Coordinate1017 := TCoordinateNode.Create;
 Coordinate1017.X3DName := 'lc_vt12_0';
 Coordinate1017.SetPoint([Vector3(0.0051, 1.2278, -0.0808), Vector3(0.0053, 1.2679, -0.081)]);
 LineSet1016.Coord := Coordinate1017;
+AddLinePickGeometry(HAnimSegment1004, LineSet1016);
 Shape1012.Geometry := LineSet1016;
 HAnimSegment1004.FdChildren.Add(Shape1012);
 HAnimJoint1003.FdChildren.Add(HAnimSegment1004);
 HAnimJoint1018 := THAnimJointNode.Create;
 HAnimJoint1018.X3DName := 'hanim_vt11';
-HAnimJoint1018.X3DName := 'vt11';
+HAnimJoint1018.FdName.Value := 'vt11';
 HAnimJoint1018.Center := Vector3(0.0053, 1.2679, -0.081);
 HAnimJoint1018.SetLlimit([-0.0524, -0.0698, -0.0698]);
 HAnimJoint1018.SetUlimit([0.1047, 0.0698, 0.0698]);
 HAnimSegment1019 := THAnimSegmentNode.Create;
 HAnimSegment1019.X3DName := 'hanim_t11';
-HAnimSegment1019.X3DName := 't11';
+HAnimSegment1019.FdName.Value := 't11';
 TouchSensor1020 := TTouchSensorNode.Create;
 TouchSensor1020.X3DName := 'ts_vt11';
 TouchSensor1020.Description := 'vt11';
@@ -15713,16 +17125,16 @@ Material1025.DiffuseColor := Vector3(0.4, 0.8, 0.4);
 Appearance1024.Material := Material1025;
 Shape1023.Appearance := Appearance1024;
 Sphere1026 := TSphereNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part89;
-begin
 Sphere1026.Radius := 0.03;
 Shape1023.Geometry := Sphere1026;
 Transform1022.FdChildren.Add(Shape1023);
 Transform1021.FdChildren.Add(Transform1022);
 HAnimSegment1019.FdChildren.Add(Transform1021);
 Shape1027 := TShapeNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part91;
+begin
 Appearance1028 := TAppearanceNode.Create;
 Appearance1028.X3DName := 'apl_vt11';
 LineProperties1029 := TLinePropertiesNode.Create;
@@ -15740,32 +17152,33 @@ Coordinate1032 := TCoordinateNode.Create;
 Coordinate1032.X3DName := 'lc_vt11_0';
 Coordinate1032.SetPoint([Vector3(0.0053, 1.2679, -0.081), Vector3(0.0056, 1.2848, -0.0822)]);
 LineSet1031.Coord := Coordinate1032;
+AddLinePickGeometry(HAnimSegment1019, LineSet1031);
 Shape1027.Geometry := LineSet1031;
 HAnimSegment1019.FdChildren.Add(Shape1027);
 HAnimJoint1018.FdChildren.Add(HAnimSegment1019);
 HAnimJoint1033 := THAnimJointNode.Create;
 HAnimJoint1033.X3DName := 'hanim_vt10';
-HAnimJoint1033.X3DName := 'vt10';
+HAnimJoint1033.FdName.Value := 'vt10';
 HAnimJoint1033.Center := Vector3(0.0056, 1.2848, -0.0822);
 HAnimJoint1033.SetLlimit([-0.0524, -0.0698, -0.0698]);
 HAnimJoint1033.SetUlimit([0.1047, 0.0698, 0.0698]);
 HAnimSegment1034 := THAnimSegmentNode.Create;
 HAnimSegment1034.X3DName := 'hanim_t10';
-HAnimSegment1034.X3DName := 't10';
+HAnimSegment1034.FdName.Value := 't10';
 TouchSensor1035 := TTouchSensorNode.Create;
 TouchSensor1035.X3DName := 'ts_vt10';
 TouchSensor1035.Description := 'vt10';
 HAnimSegment1034.FdChildren.Add(TouchSensor1035);
 Transform1036 := TTransformNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part90;
-begin
 Transform1036.X3DName := 'jx_vt10';
 Transform1036.Translation := Vector3(0.0056, 1.2848, -0.0822);
 Transform1037 := TTransformNode.Create;
 Shape1038 := TShapeNode.Create;
 Appearance1039 := TAppearanceNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part92;
+begin
 Appearance1039.X3DName := 'ap_vt10';
 Material1040 := TMaterialNode.Create;
 Material1040.X3DName := 'm_vt10';
@@ -15796,22 +17209,23 @@ Coordinate1047 := TCoordinateNode.Create;
 Coordinate1047.X3DName := 'lc_vt10_0';
 Coordinate1047.SetPoint([Vector3(0.0056, 1.2848, -0.0822), Vector3(0.0057, 1.3126, -0.0838)]);
 LineSet1046.Coord := Coordinate1047;
+AddLinePickGeometry(HAnimSegment1034, LineSet1046);
 Shape1042.Geometry := LineSet1046;
 HAnimSegment1034.FdChildren.Add(Shape1042);
 HAnimJoint1033.FdChildren.Add(HAnimSegment1034);
 HAnimJoint1048 := THAnimJointNode.Create;
 HAnimJoint1048.X3DName := 'hanim_vt9';
-end;
-
-procedure InitHAnimGimbalJointController22Part91;
-begin
-HAnimJoint1048.X3DName := 'vt9';
+HAnimJoint1048.FdName.Value := 'vt9';
 HAnimJoint1048.Center := Vector3(0.0057, 1.3126, -0.0838);
 HAnimJoint1048.SetLlimit([-0.0524, -0.0698, -0.0698]);
 HAnimJoint1048.SetUlimit([0.1047, 0.0698, 0.0698]);
+end;
+
+procedure InitHAnimGimbalJointController22Part93;
+begin
 HAnimSegment1049 := THAnimSegmentNode.Create;
 HAnimSegment1049.X3DName := 'hanim_t9';
-HAnimSegment1049.X3DName := 't9';
+HAnimSegment1049.FdName.Value := 't9';
 TouchSensor1050 := TTouchSensorNode.Create;
 TouchSensor1050.X3DName := 'ts_vt9';
 TouchSensor1050.Description := 'vt9';
@@ -15845,29 +17259,30 @@ Material1060.X3DName := 'lm_vt9';
 Material1060.DiffuseColor := Vector3(0, 0, 0);
 Material1060.EmissiveColor := Vector3(0.4, 0.8, 0.4);
 Appearance1058.Material := Material1060;
-end;
-
-procedure InitHAnimGimbalJointController22Part92;
-begin
 Shape1057.Appearance := Appearance1058;
 LineSet1061 := TLineSetNode.Create;
 LineSet1061.SetVertexCount([2]);
 Coordinate1062 := TCoordinateNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part94;
+begin
 Coordinate1062.X3DName := 'lc_vt9_0';
 Coordinate1062.SetPoint([Vector3(0.0057, 1.3126, -0.0838), Vector3(0.0057, 1.3382, -0.0845)]);
 LineSet1061.Coord := Coordinate1062;
+AddLinePickGeometry(HAnimSegment1049, LineSet1061);
 Shape1057.Geometry := LineSet1061;
 HAnimSegment1049.FdChildren.Add(Shape1057);
 HAnimJoint1048.FdChildren.Add(HAnimSegment1049);
 HAnimJoint1063 := THAnimJointNode.Create;
 HAnimJoint1063.X3DName := 'hanim_vt8';
-HAnimJoint1063.X3DName := 'vt8';
+HAnimJoint1063.FdName.Value := 'vt8';
 HAnimJoint1063.Center := Vector3(0.0057, 1.3382, -0.0845);
 HAnimJoint1063.SetLlimit([-0.0524, -0.0698, -0.0698]);
 HAnimJoint1063.SetUlimit([0.1047, 0.0698, 0.0698]);
 HAnimSegment1064 := THAnimSegmentNode.Create;
 HAnimSegment1064.X3DName := 'hanim_t8';
-HAnimSegment1064.X3DName := 't8';
+HAnimSegment1064.FdName.Value := 't8';
 TouchSensor1065 := TTouchSensorNode.Create;
 TouchSensor1065.X3DName := 'ts_vt8';
 TouchSensor1065.Description := 'vt8';
@@ -15889,13 +17304,13 @@ Sphere1071.Radius := 0.03;
 Shape1068.Geometry := Sphere1071;
 Transform1067.FdChildren.Add(Shape1068);
 Transform1066.FdChildren.Add(Transform1067);
-end;
-
-procedure InitHAnimGimbalJointController22Part93;
-begin
 HAnimSegment1064.FdChildren.Add(Transform1066);
 Shape1072 := TShapeNode.Create;
 Appearance1073 := TAppearanceNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part95;
+begin
 Appearance1073.X3DName := 'apl_vt8';
 LineProperties1074 := TLinePropertiesNode.Create;
 LineProperties1074.LinewidthScaleFactor := 6;
@@ -15912,18 +17327,19 @@ Coordinate1077 := TCoordinateNode.Create;
 Coordinate1077.X3DName := 'lc_vt8_0';
 Coordinate1077.SetPoint([Vector3(0.0057, 1.3382, -0.0845), Vector3(0.0058, 1.3625, -0.0833)]);
 LineSet1076.Coord := Coordinate1077;
+AddLinePickGeometry(HAnimSegment1064, LineSet1076);
 Shape1072.Geometry := LineSet1076;
 HAnimSegment1064.FdChildren.Add(Shape1072);
 HAnimJoint1063.FdChildren.Add(HAnimSegment1064);
 HAnimJoint1078 := THAnimJointNode.Create;
 HAnimJoint1078.X3DName := 'hanim_vt7';
-HAnimJoint1078.X3DName := 'vt7';
+HAnimJoint1078.FdName.Value := 'vt7';
 HAnimJoint1078.Center := Vector3(0.0058, 1.3625, -0.0833);
 HAnimJoint1078.SetLlimit([-0.0524, -0.0698, -0.0698]);
 HAnimJoint1078.SetUlimit([0.1047, 0.0698, 0.0698]);
 HAnimSegment1079 := THAnimSegmentNode.Create;
 HAnimSegment1079.X3DName := 'hanim_t7';
-HAnimSegment1079.X3DName := 't7';
+HAnimSegment1079.FdName.Value := 't7';
 TouchSensor1080 := TTouchSensorNode.Create;
 TouchSensor1080.X3DName := 'ts_vt7';
 TouchSensor1080.Description := 'vt7';
@@ -15933,12 +17349,12 @@ Transform1081.X3DName := 'jx_vt7';
 Transform1081.Translation := Vector3(0.0058, 1.3625, -0.0833);
 Transform1082 := TTransformNode.Create;
 Shape1083 := TShapeNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part94;
-begin
 Appearance1084 := TAppearanceNode.Create;
 Appearance1084.X3DName := 'ap_vt7';
+end;
+
+procedure InitHAnimGimbalJointController22Part96;
+begin
 Material1085 := TMaterialNode.Create;
 Material1085.X3DName := 'm_vt7';
 Material1085.DiffuseColor := Vector3(0.4, 0.8, 0.4);
@@ -15968,22 +17384,23 @@ Coordinate1092 := TCoordinateNode.Create;
 Coordinate1092.X3DName := 'lc_vt7_0';
 Coordinate1092.SetPoint([Vector3(0.0058, 1.3625, -0.0833), Vector3(0.0059, 1.3866, -0.08)]);
 LineSet1091.Coord := Coordinate1092;
+AddLinePickGeometry(HAnimSegment1079, LineSet1091);
 Shape1087.Geometry := LineSet1091;
 HAnimSegment1079.FdChildren.Add(Shape1087);
 HAnimJoint1078.FdChildren.Add(HAnimSegment1079);
 HAnimJoint1093 := THAnimJointNode.Create;
 HAnimJoint1093.X3DName := 'hanim_vt6';
-HAnimJoint1093.X3DName := 'vt6';
+HAnimJoint1093.FdName.Value := 'vt6';
 HAnimJoint1093.Center := Vector3(0.0059, 1.3866, -0.08);
 HAnimJoint1093.SetLlimit([-0.0524, -0.0698, -0.0698]);
 HAnimJoint1093.SetUlimit([0.1047, 0.0698, 0.0698]);
+HAnimSegment1094 := THAnimSegmentNode.Create;
 end;
 
-procedure InitHAnimGimbalJointController22Part95;
+procedure InitHAnimGimbalJointController22Part97;
 begin
-HAnimSegment1094 := THAnimSegmentNode.Create;
 HAnimSegment1094.X3DName := 'hanim_t6';
-HAnimSegment1094.X3DName := 't6';
+HAnimSegment1094.FdName.Value := 't6';
 TouchSensor1095 := TTouchSensorNode.Create;
 TouchSensor1095.X3DName := 'ts_vt6';
 TouchSensor1095.Description := 'vt6';
@@ -16021,25 +17438,26 @@ Shape1102.Appearance := Appearance1103;
 LineSet1106 := TLineSetNode.Create;
 LineSet1106.SetVertexCount([2]);
 Coordinate1107 := TCoordinateNode.Create;
+Coordinate1107.X3DName := 'lc_vt6_0';
 end;
 
-procedure InitHAnimGimbalJointController22Part96;
+procedure InitHAnimGimbalJointController22Part98;
 begin
-Coordinate1107.X3DName := 'lc_vt6_0';
 Coordinate1107.SetPoint([Vector3(0.0059, 1.3866, -0.08), Vector3(0.006, 1.4102, -0.0745)]);
 LineSet1106.Coord := Coordinate1107;
+AddLinePickGeometry(HAnimSegment1094, LineSet1106);
 Shape1102.Geometry := LineSet1106;
 HAnimSegment1094.FdChildren.Add(Shape1102);
 HAnimJoint1093.FdChildren.Add(HAnimSegment1094);
 HAnimJoint1108 := THAnimJointNode.Create;
 HAnimJoint1108.X3DName := 'hanim_vt5';
-HAnimJoint1108.X3DName := 'vt5';
+HAnimJoint1108.FdName.Value := 'vt5';
 HAnimJoint1108.Center := Vector3(0.006, 1.4102, -0.0745);
 HAnimJoint1108.SetLlimit([-0.0524, -0.0698, -0.0698]);
 HAnimJoint1108.SetUlimit([0.1047, 0.0698, 0.0698]);
 HAnimSegment1109 := THAnimSegmentNode.Create;
 HAnimSegment1109.X3DName := 'hanim_t5';
-HAnimSegment1109.X3DName := 't5';
+HAnimSegment1109.FdName.Value := 't5';
 TouchSensor1110 := TTouchSensorNode.Create;
 TouchSensor1110.X3DName := 'ts_vt5';
 TouchSensor1110.Description := 'vt5';
@@ -16067,7 +17485,7 @@ Appearance1118 := TAppearanceNode.Create;
 Appearance1118.X3DName := 'apl_vt5';
 end;
 
-procedure InitHAnimGimbalJointController22Part97;
+procedure InitHAnimGimbalJointController22Part99;
 begin
 LineProperties1119 := TLinePropertiesNode.Create;
 LineProperties1119.LinewidthScaleFactor := 6;
@@ -16084,18 +17502,19 @@ Coordinate1122 := TCoordinateNode.Create;
 Coordinate1122.X3DName := 'lc_vt5_0';
 Coordinate1122.SetPoint([Vector3(0.006, 1.4102, -0.0745), Vector3(0.0061, 1.432, -0.0675)]);
 LineSet1121.Coord := Coordinate1122;
+AddLinePickGeometry(HAnimSegment1109, LineSet1121);
 Shape1117.Geometry := LineSet1121;
 HAnimSegment1109.FdChildren.Add(Shape1117);
 HAnimJoint1108.FdChildren.Add(HAnimSegment1109);
 HAnimJoint1123 := THAnimJointNode.Create;
 HAnimJoint1123.X3DName := 'hanim_vt4';
-HAnimJoint1123.X3DName := 'vt4';
+HAnimJoint1123.FdName.Value := 'vt4';
 HAnimJoint1123.Center := Vector3(0.0061, 1.432, -0.0675);
 HAnimJoint1123.SetLlimit([-0.0524, -0.0698, -0.0698]);
 HAnimJoint1123.SetUlimit([0.1047, 0.0698, 0.0698]);
 HAnimSegment1124 := THAnimSegmentNode.Create;
 HAnimSegment1124.X3DName := 'hanim_t4';
-HAnimSegment1124.X3DName := 't4';
+HAnimSegment1124.FdName.Value := 't4';
 TouchSensor1125 := TTouchSensorNode.Create;
 TouchSensor1125.X3DName := 'ts_vt4';
 TouchSensor1125.Description := 'vt4';
@@ -16108,11 +17527,11 @@ Shape1128 := TShapeNode.Create;
 Appearance1129 := TAppearanceNode.Create;
 Appearance1129.X3DName := 'ap_vt4';
 Material1130 := TMaterialNode.Create;
-Material1130.X3DName := 'm_vt4';
 end;
 
-procedure InitHAnimGimbalJointController22Part98;
+procedure InitHAnimGimbalJointController22Part100;
 begin
+Material1130.X3DName := 'm_vt4';
 Material1130.DiffuseColor := Vector3(0.4, 0.8, 0.4);
 Appearance1129.Material := Material1130;
 Shape1128.Appearance := Appearance1129;
@@ -16140,23 +17559,24 @@ Coordinate1137 := TCoordinateNode.Create;
 Coordinate1137.X3DName := 'lc_vt4_0';
 Coordinate1137.SetPoint([Vector3(0.0061, 1.432, -0.0675), Vector3(0.0062, 1.4583, -0.057)]);
 LineSet1136.Coord := Coordinate1137;
+AddLinePickGeometry(HAnimSegment1124, LineSet1136);
 Shape1132.Geometry := LineSet1136;
 HAnimSegment1124.FdChildren.Add(Shape1132);
 HAnimJoint1123.FdChildren.Add(HAnimSegment1124);
 HAnimJoint1138 := THAnimJointNode.Create;
 HAnimJoint1138.X3DName := 'hanim_vt3';
-HAnimJoint1138.X3DName := 'vt3';
+HAnimJoint1138.FdName.Value := 'vt3';
 HAnimJoint1138.Center := Vector3(0.0062, 1.4583, -0.057);
 HAnimJoint1138.SetLlimit([-0.0524, -0.0698, -0.0698]);
 HAnimJoint1138.SetUlimit([0.1047, 0.0698, 0.0698]);
 HAnimSegment1139 := THAnimSegmentNode.Create;
 HAnimSegment1139.X3DName := 'hanim_t3';
-HAnimSegment1139.X3DName := 't3';
-TouchSensor1140 := TTouchSensorNode.Create;
 end;
 
-procedure InitHAnimGimbalJointController22Part99;
+procedure InitHAnimGimbalJointController22Part101;
 begin
+HAnimSegment1139.FdName.Value := 't3';
+TouchSensor1140 := TTouchSensorNode.Create;
 TouchSensor1140.X3DName := 'ts_vt3';
 TouchSensor1140.Description := 'vt3';
 HAnimSegment1139.FdChildren.Add(TouchSensor1140);
@@ -16195,23 +17615,24 @@ LineSet1151.SetVertexCount([2]);
 Coordinate1152 := TCoordinateNode.Create;
 Coordinate1152.X3DName := 'lc_vt3_0';
 Coordinate1152.SetPoint([Vector3(0.0062, 1.4583, -0.057), Vector3(0.0063, 1.4761, -0.0484)]);
-LineSet1151.Coord := Coordinate1152;
-Shape1147.Geometry := LineSet1151;
 end;
 
-procedure InitHAnimGimbalJointController22Part100;
+procedure InitHAnimGimbalJointController22Part102;
 begin
+LineSet1151.Coord := Coordinate1152;
+AddLinePickGeometry(HAnimSegment1139, LineSet1151);
+Shape1147.Geometry := LineSet1151;
 HAnimSegment1139.FdChildren.Add(Shape1147);
 HAnimJoint1138.FdChildren.Add(HAnimSegment1139);
 HAnimJoint1153 := THAnimJointNode.Create;
 HAnimJoint1153.X3DName := 'hanim_vt2';
-HAnimJoint1153.X3DName := 'vt2';
+HAnimJoint1153.FdName.Value := 'vt2';
 HAnimJoint1153.Center := Vector3(0.0063, 1.4761, -0.0484);
 HAnimJoint1153.SetLlimit([-0.0524, -0.0698, -0.0698]);
 HAnimJoint1153.SetUlimit([0.1047, 0.0698, 0.0698]);
 HAnimSegment1154 := THAnimSegmentNode.Create;
 HAnimSegment1154.X3DName := 'hanim_t2';
-HAnimSegment1154.X3DName := 't2';
+HAnimSegment1154.FdName.Value := 't2';
 TouchSensor1155 := TTouchSensorNode.Create;
 TouchSensor1155.X3DName := 'ts_vt2';
 TouchSensor1155.Description := 'vt2';
@@ -16238,13 +17659,13 @@ Shape1162 := TShapeNode.Create;
 Appearance1163 := TAppearanceNode.Create;
 Appearance1163.X3DName := 'apl_vt2';
 LineProperties1164 := TLinePropertiesNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part103;
+begin
 LineProperties1164.LinewidthScaleFactor := 6;
 Appearance1163.FdLineProperties.Value := LineProperties1164;
 Material1165 := TMaterialNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part101;
-begin
 Material1165.X3DName := 'lm_vt2';
 Material1165.DiffuseColor := Vector3(0, 0, 0);
 Material1165.EmissiveColor := Vector3(0.4, 0.8, 0.4);
@@ -16256,18 +17677,19 @@ Coordinate1167 := TCoordinateNode.Create;
 Coordinate1167.X3DName := 'lc_vt2_0';
 Coordinate1167.SetPoint([Vector3(0.0063, 1.4761, -0.0484), Vector3(0.0065, 1.4951, -0.0387)]);
 LineSet1166.Coord := Coordinate1167;
+AddLinePickGeometry(HAnimSegment1154, LineSet1166);
 Shape1162.Geometry := LineSet1166;
 HAnimSegment1154.FdChildren.Add(Shape1162);
 HAnimJoint1153.FdChildren.Add(HAnimSegment1154);
 HAnimJoint1168 := THAnimJointNode.Create;
 HAnimJoint1168.X3DName := 'hanim_vt1';
-HAnimJoint1168.X3DName := 'vt1';
+HAnimJoint1168.FdName.Value := 'vt1';
 HAnimJoint1168.Center := Vector3(0.0065, 1.4951, -0.0387);
 HAnimJoint1168.SetLlimit([-0.0524, -0.0698, -0.0698]);
 HAnimJoint1168.SetUlimit([0.1047, 0.0698, 0.0698]);
 HAnimSegment1169 := THAnimSegmentNode.Create;
 HAnimSegment1169.X3DName := 'hanim_t1';
-HAnimSegment1169.X3DName := 't1';
+HAnimSegment1169.FdName.Value := 't1';
 TouchSensor1170 := TTouchSensorNode.Create;
 TouchSensor1170.X3DName := 'ts_vt1';
 TouchSensor1170.Description := 'vt1';
@@ -16281,14 +17703,14 @@ Appearance1174 := TAppearanceNode.Create;
 Appearance1174.X3DName := 'ap_vt1';
 Material1175 := TMaterialNode.Create;
 Material1175.X3DName := 'm_vt1';
+end;
+
+procedure InitHAnimGimbalJointController22Part104;
+begin
 Material1175.DiffuseColor := Vector3(0.4, 0.8, 0.4);
 Appearance1174.Material := Material1175;
 Shape1173.Appearance := Appearance1174;
 Sphere1176 := TSphereNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part102;
-begin
 Sphere1176.Radius := 0.03;
 Shape1173.Geometry := Sphere1176;
 Transform1172.FdChildren.Add(Shape1173);
@@ -16312,6 +17734,7 @@ Coordinate1182 := TCoordinateNode.Create;
 Coordinate1182.X3DName := 'lc_vt1_0';
 Coordinate1182.SetPoint([Vector3(0.0065, 1.4951, -0.0387), Vector3(0.0066, 1.5132, -0.0301)]);
 LineSet1181.Coord := Coordinate1182;
+AddLinePickGeometry(HAnimSegment1169, LineSet1181);
 Shape1177.Geometry := LineSet1181;
 HAnimSegment1169.FdChildren.Add(Shape1177);
 Shape1183 := TShapeNode.Create;
@@ -16322,32 +17745,34 @@ Coordinate1186 := TCoordinateNode.Create;
 Coordinate1186.X3DName := 'lc_vt1_1';
 Coordinate1186.SetPoint([Vector3(0.0065, 1.4951, -0.0387), Vector3(0.082, 1.4488, -0.0353)]);
 LineSet1185.Coord := Coordinate1186;
+AddLinePickGeometry(HAnimSegment1169, LineSet1185);
 Shape1183.Geometry := LineSet1185;
+end;
+
+procedure InitHAnimGimbalJointController22Part105;
+begin
 HAnimSegment1169.FdChildren.Add(Shape1183);
 Shape1187 := TShapeNode.Create;
 Shape1187.Appearance := Appearance1178;
 LineSet1189 := TLineSetNode.Create;
 LineSet1189.SetVertexCount([2]);
 Coordinate1190 := TCoordinateNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part103;
-begin
 Coordinate1190.X3DName := 'lc_vt1_2';
 Coordinate1190.SetPoint([Vector3(0.0065, 1.4951, -0.0387), Vector3(-0.0694, 1.46, -0.033)]);
 LineSet1189.Coord := Coordinate1190;
+AddLinePickGeometry(HAnimSegment1169, LineSet1189);
 Shape1187.Geometry := LineSet1189;
 HAnimSegment1169.FdChildren.Add(Shape1187);
 HAnimJoint1168.FdChildren.Add(HAnimSegment1169);
 HAnimJoint1191 := THAnimJointNode.Create;
 HAnimJoint1191.X3DName := 'hanim_vc7';
-HAnimJoint1191.X3DName := 'vc7';
+HAnimJoint1191.FdName.Value := 'vc7';
 HAnimJoint1191.Center := Vector3(0.0066, 1.5132, -0.0301);
 HAnimJoint1191.SetLlimit([-0.1396, -0.1396, -0.1047]);
 HAnimJoint1191.SetUlimit([0.1745, 0.1396, 0.1047]);
 HAnimSegment1192 := THAnimSegmentNode.Create;
 HAnimSegment1192.X3DName := 'hanim_c7';
-HAnimSegment1192.X3DName := 'c7';
+HAnimSegment1192.FdName.Value := 'c7';
 TouchSensor1193 := TTouchSensorNode.Create;
 TouchSensor1193.X3DName := 'ts_vc7';
 TouchSensor1193.Description := 'vc7';
@@ -16366,6 +17791,10 @@ Appearance1197.Material := Material1198;
 Shape1196.Appearance := Appearance1197;
 Sphere1199 := TSphereNode.Create;
 Sphere1199.Radius := 0.03;
+end;
+
+procedure InitHAnimGimbalJointController22Part106;
+begin
 Shape1196.Geometry := Sphere1199;
 Transform1195.FdChildren.Add(Shape1196);
 Transform1194.FdChildren.Add(Transform1195);
@@ -16373,10 +17802,6 @@ HAnimSegment1192.FdChildren.Add(Transform1194);
 Shape1200 := TShapeNode.Create;
 Appearance1201 := TAppearanceNode.Create;
 Appearance1201.X3DName := 'apl_vc7';
-end;
-
-procedure InitHAnimGimbalJointController22Part104;
-begin
 LineProperties1202 := TLinePropertiesNode.Create;
 LineProperties1202.LinewidthScaleFactor := 6;
 Appearance1201.FdLineProperties.Value := LineProperties1202;
@@ -16392,23 +17817,28 @@ Coordinate1205 := TCoordinateNode.Create;
 Coordinate1205.X3DName := 'lc_vc7_0';
 Coordinate1205.SetPoint([Vector3(0.0066, 1.5132, -0.0301), Vector3(0.0066, 1.5357, -0.0143)]);
 LineSet1204.Coord := Coordinate1205;
+AddLinePickGeometry(HAnimSegment1192, LineSet1204);
 Shape1200.Geometry := LineSet1204;
 HAnimSegment1192.FdChildren.Add(Shape1200);
 HAnimJoint1191.FdChildren.Add(HAnimSegment1192);
 HAnimJoint1206 := THAnimJointNode.Create;
 HAnimJoint1206.X3DName := 'hanim_vc6';
-HAnimJoint1206.X3DName := 'vc6';
+HAnimJoint1206.FdName.Value := 'vc6';
 HAnimJoint1206.Center := Vector3(0.0066, 1.5357, -0.0143);
 HAnimJoint1206.SetLlimit([-0.1396, -0.1396, -0.1047]);
 HAnimJoint1206.SetUlimit([0.1745, 0.1396, 0.1047]);
 HAnimSegment1207 := THAnimSegmentNode.Create;
 HAnimSegment1207.X3DName := 'hanim_c6';
-HAnimSegment1207.X3DName := 'c6';
+HAnimSegment1207.FdName.Value := 'c6';
 TouchSensor1208 := TTouchSensorNode.Create;
 TouchSensor1208.X3DName := 'ts_vc6';
 TouchSensor1208.Description := 'vc6';
 HAnimSegment1207.FdChildren.Add(TouchSensor1208);
 Transform1209 := TTransformNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part107;
+begin
 Transform1209.X3DName := 'jx_vc6';
 Transform1209.Translation := Vector3(0.0066, 1.5357, -0.0143);
 Transform1210 := TTransformNode.Create;
@@ -16417,10 +17847,6 @@ Appearance1212 := TAppearanceNode.Create;
 Appearance1212.X3DName := 'ap_vc6';
 Material1213 := TMaterialNode.Create;
 Material1213.X3DName := 'm_vc6';
-end;
-
-procedure InitHAnimGimbalJointController22Part105;
-begin
 Material1213.DiffuseColor := Vector3(0.4, 0.8, 0.4);
 Appearance1212.Material := Material1213;
 Shape1211.Appearance := Appearance1212;
@@ -16448,23 +17874,24 @@ Coordinate1220 := TCoordinateNode.Create;
 Coordinate1220.X3DName := 'lc_vc6_0';
 Coordinate1220.SetPoint([Vector3(0.0066, 1.5357, -0.0143), Vector3(0.0066, 1.552, -0.0082)]);
 LineSet1219.Coord := Coordinate1220;
+AddLinePickGeometry(HAnimSegment1207, LineSet1219);
 Shape1215.Geometry := LineSet1219;
 HAnimSegment1207.FdChildren.Add(Shape1215);
 HAnimJoint1206.FdChildren.Add(HAnimSegment1207);
 HAnimJoint1221 := THAnimJointNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part108;
+begin
 HAnimJoint1221.X3DName := 'hanim_vc5';
-HAnimJoint1221.X3DName := 'vc5';
+HAnimJoint1221.FdName.Value := 'vc5';
 HAnimJoint1221.Center := Vector3(0.0066, 1.552, -0.0082);
 HAnimJoint1221.SetLlimit([-0.1396, -0.1396, -0.1047]);
 HAnimJoint1221.SetUlimit([0.1745, 0.1396, 0.1047]);
 HAnimSegment1222 := THAnimSegmentNode.Create;
 HAnimSegment1222.X3DName := 'hanim_c5';
-HAnimSegment1222.X3DName := 'c5';
+HAnimSegment1222.FdName.Value := 'c5';
 TouchSensor1223 := TTouchSensorNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part106;
-begin
 TouchSensor1223.X3DName := 'ts_vc5';
 TouchSensor1223.Description := 'vc5';
 HAnimSegment1222.FdChildren.Add(TouchSensor1223);
@@ -16496,6 +17923,10 @@ Material1233 := TMaterialNode.Create;
 Material1233.X3DName := 'lm_vc5';
 Material1233.DiffuseColor := Vector3(0, 0, 0);
 Material1233.EmissiveColor := Vector3(0.4, 0.8, 0.4);
+end;
+
+procedure InitHAnimGimbalJointController22Part109;
+begin
 Appearance1231.Material := Material1233;
 Shape1230.Appearance := Appearance1231;
 LineSet1234 := TLineSetNode.Create;
@@ -16504,22 +17935,19 @@ Coordinate1235 := TCoordinateNode.Create;
 Coordinate1235.X3DName := 'lc_vc5_0';
 Coordinate1235.SetPoint([Vector3(0.0066, 1.552, -0.0082), Vector3(0.0066, 1.5662, -0.0084)]);
 LineSet1234.Coord := Coordinate1235;
+AddLinePickGeometry(HAnimSegment1222, LineSet1234);
 Shape1230.Geometry := LineSet1234;
-end;
-
-procedure InitHAnimGimbalJointController22Part107;
-begin
 HAnimSegment1222.FdChildren.Add(Shape1230);
 HAnimJoint1221.FdChildren.Add(HAnimSegment1222);
 HAnimJoint1236 := THAnimJointNode.Create;
 HAnimJoint1236.X3DName := 'hanim_vc4';
-HAnimJoint1236.X3DName := 'vc4';
+HAnimJoint1236.FdName.Value := 'vc4';
 HAnimJoint1236.Center := Vector3(0.0066, 1.5662, -0.0084);
 HAnimJoint1236.SetLlimit([-0.1396, -0.1396, -0.1047]);
 HAnimJoint1236.SetUlimit([0.1745, 0.1396, 0.1047]);
 HAnimSegment1237 := THAnimSegmentNode.Create;
 HAnimSegment1237.X3DName := 'hanim_c4';
-HAnimSegment1237.X3DName := 'c4';
+HAnimSegment1237.FdName.Value := 'c4';
 TouchSensor1238 := TTouchSensorNode.Create;
 TouchSensor1238.X3DName := 'ts_vc4';
 TouchSensor1238.Description := 'vc4';
@@ -16539,6 +17967,10 @@ Shape1241.Appearance := Appearance1242;
 Sphere1244 := TSphereNode.Create;
 Sphere1244.Radius := 0.03;
 Shape1241.Geometry := Sphere1244;
+end;
+
+procedure InitHAnimGimbalJointController22Part110;
+begin
 Transform1240.FdChildren.Add(Shape1241);
 Transform1239.FdChildren.Add(Transform1240);
 HAnimSegment1237.FdChildren.Add(Transform1239);
@@ -16549,10 +17981,6 @@ LineProperties1247 := TLinePropertiesNode.Create;
 LineProperties1247.LinewidthScaleFactor := 6;
 Appearance1246.FdLineProperties.Value := LineProperties1247;
 Material1248 := TMaterialNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part108;
-begin
 Material1248.X3DName := 'lm_vc4';
 Material1248.DiffuseColor := Vector3(0, 0, 0);
 Material1248.EmissiveColor := Vector3(0.4, 0.8, 0.4);
@@ -16564,24 +17992,29 @@ Coordinate1250 := TCoordinateNode.Create;
 Coordinate1250.X3DName := 'lc_vc4_0';
 Coordinate1250.SetPoint([Vector3(0.0066, 1.5662, -0.0084), Vector3(0.0066, 1.58, -0.0103)]);
 LineSet1249.Coord := Coordinate1250;
+AddLinePickGeometry(HAnimSegment1237, LineSet1249);
 Shape1245.Geometry := LineSet1249;
 HAnimSegment1237.FdChildren.Add(Shape1245);
 HAnimJoint1236.FdChildren.Add(HAnimSegment1237);
 HAnimJoint1251 := THAnimJointNode.Create;
 HAnimJoint1251.X3DName := 'hanim_vc3';
-HAnimJoint1251.X3DName := 'vc3';
+HAnimJoint1251.FdName.Value := 'vc3';
 HAnimJoint1251.Center := Vector3(0.0066, 1.58, -0.0103);
 HAnimJoint1251.SetLlimit([-0.1396, -0.1396, -0.1047]);
 HAnimJoint1251.SetUlimit([0.1745, 0.1396, 0.1047]);
 HAnimSegment1252 := THAnimSegmentNode.Create;
 HAnimSegment1252.X3DName := 'hanim_c3';
-HAnimSegment1252.X3DName := 'c3';
+HAnimSegment1252.FdName.Value := 'c3';
 TouchSensor1253 := TTouchSensorNode.Create;
 TouchSensor1253.X3DName := 'ts_vc3';
 TouchSensor1253.Description := 'vc3';
 HAnimSegment1252.FdChildren.Add(TouchSensor1253);
 Transform1254 := TTransformNode.Create;
 Transform1254.X3DName := 'jx_vc3';
+end;
+
+procedure InitHAnimGimbalJointController22Part111;
+begin
 Transform1254.Translation := Vector3(0.0066, 1.58, -0.0103);
 Transform1255 := TTransformNode.Create;
 Shape1256 := TShapeNode.Create;
@@ -16593,10 +18026,6 @@ Material1258.DiffuseColor := Vector3(0.4, 0.8, 0.4);
 Appearance1257.Material := Material1258;
 Shape1256.Appearance := Appearance1257;
 Sphere1259 := TSphereNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part109;
-begin
 Sphere1259.Radius := 0.03;
 Shape1256.Geometry := Sphere1259;
 Transform1255.FdChildren.Add(Shape1256);
@@ -16620,27 +18049,28 @@ Coordinate1265 := TCoordinateNode.Create;
 Coordinate1265.X3DName := 'lc_vc3_0';
 Coordinate1265.SetPoint([Vector3(0.0066, 1.58, -0.0103), Vector3(0.0066, 1.5928, -0.0103)]);
 LineSet1264.Coord := Coordinate1265;
+AddLinePickGeometry(HAnimSegment1252, LineSet1264);
 Shape1260.Geometry := LineSet1264;
 HAnimSegment1252.FdChildren.Add(Shape1260);
 HAnimJoint1251.FdChildren.Add(HAnimSegment1252);
 HAnimJoint1266 := THAnimJointNode.Create;
 HAnimJoint1266.X3DName := 'hanim_vc2';
-HAnimJoint1266.X3DName := 'vc2';
+end;
+
+procedure InitHAnimGimbalJointController22Part112;
+begin
+HAnimJoint1266.FdName.Value := 'vc2';
 HAnimJoint1266.Center := Vector3(0.0066, 1.5928, -0.0103);
 HAnimJoint1266.SetLlimit([-0.1396, -0.1396, -0.1047]);
 HAnimJoint1266.SetUlimit([0.1745, 0.1396, 0.1047]);
 HAnimSegment1267 := THAnimSegmentNode.Create;
 HAnimSegment1267.X3DName := 'hanim_c2';
-HAnimSegment1267.X3DName := 'c2';
+HAnimSegment1267.FdName.Value := 'c2';
 TouchSensor1268 := TTouchSensorNode.Create;
 TouchSensor1268.X3DName := 'ts_vc2';
 TouchSensor1268.Description := 'vc2';
 HAnimSegment1267.FdChildren.Add(TouchSensor1268);
 Transform1269 := TTransformNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part110;
-begin
 Transform1269.X3DName := 'jx_vc2';
 Transform1269.Translation := Vector3(0.0066, 1.5928, -0.0103);
 Transform1270 := TTransformNode.Create;
@@ -16669,6 +18099,10 @@ Material1278.X3DName := 'lm_vc2';
 Material1278.DiffuseColor := Vector3(0, 0, 0);
 Material1278.EmissiveColor := Vector3(0.4, 0.8, 0.4);
 Appearance1276.Material := Material1278;
+end;
+
+procedure InitHAnimGimbalJointController22Part113;
+begin
 Shape1275.Appearance := Appearance1276;
 LineSet1279 := TLineSetNode.Create;
 LineSet1279.SetVertexCount([2]);
@@ -16676,22 +18110,19 @@ Coordinate1280 := TCoordinateNode.Create;
 Coordinate1280.X3DName := 'lc_vc2_0';
 Coordinate1280.SetPoint([Vector3(0.0066, 1.5928, -0.0103), Vector3(0.0066, 1.6144, -0.0034)]);
 LineSet1279.Coord := Coordinate1280;
+AddLinePickGeometry(HAnimSegment1267, LineSet1279);
 Shape1275.Geometry := LineSet1279;
 HAnimSegment1267.FdChildren.Add(Shape1275);
 HAnimJoint1266.FdChildren.Add(HAnimSegment1267);
 HAnimJoint1281 := THAnimJointNode.Create;
 HAnimJoint1281.X3DName := 'hanim_vc1';
-end;
-
-procedure InitHAnimGimbalJointController22Part111;
-begin
-HAnimJoint1281.X3DName := 'vc1';
+HAnimJoint1281.FdName.Value := 'vc1';
 HAnimJoint1281.Center := Vector3(0.0066, 1.6144, -0.0034);
 HAnimJoint1281.SetLlimit([-0.1396, -0.1396, -0.1047]);
 HAnimJoint1281.SetUlimit([0.1745, 0.1396, 0.1047]);
 HAnimSegment1282 := THAnimSegmentNode.Create;
 HAnimSegment1282.X3DName := 'hanim_c1';
-HAnimSegment1282.X3DName := 'c1';
+HAnimSegment1282.FdName.Value := 'c1';
 TouchSensor1283 := TTouchSensorNode.Create;
 TouchSensor1283.X3DName := 'ts_vc1';
 TouchSensor1283.Description := 'vc1';
@@ -16712,6 +18143,10 @@ Sphere1289 := TSphereNode.Create;
 Sphere1289.Radius := 0.03;
 Shape1286.Geometry := Sphere1289;
 Transform1285.FdChildren.Add(Shape1286);
+end;
+
+procedure InitHAnimGimbalJointController22Part114;
+begin
 Transform1284.FdChildren.Add(Transform1285);
 HAnimSegment1282.FdChildren.Add(Transform1284);
 Shape1290 := TShapeNode.Create;
@@ -16725,10 +18160,6 @@ Material1293.X3DName := 'lm_vc1';
 Material1293.DiffuseColor := Vector3(0, 0, 0);
 Material1293.EmissiveColor := Vector3(0.4, 0.8, 0.4);
 Appearance1291.Material := Material1293;
-end;
-
-procedure InitHAnimGimbalJointController22Part112;
-begin
 Shape1290.Appearance := Appearance1291;
 LineSet1294 := TLineSetNode.Create;
 LineSet1294.SetVertexCount([2]);
@@ -16736,18 +18167,19 @@ Coordinate1295 := TCoordinateNode.Create;
 Coordinate1295.X3DName := 'lc_vc1_0';
 Coordinate1295.SetPoint([Vector3(0.0066, 1.6144, -0.0034), Vector3(0.0044, 1.6209, 0.0236)]);
 LineSet1294.Coord := Coordinate1295;
+AddLinePickGeometry(HAnimSegment1282, LineSet1294);
 Shape1290.Geometry := LineSet1294;
 HAnimSegment1282.FdChildren.Add(Shape1290);
 HAnimJoint1281.FdChildren.Add(HAnimSegment1282);
 HAnimJoint1296 := THAnimJointNode.Create;
 HAnimJoint1296.X3DName := 'hanim_skullbase';
-HAnimJoint1296.X3DName := 'skullbase';
+HAnimJoint1296.FdName.Value := 'skullbase';
 HAnimJoint1296.Center := Vector3(0.0044, 1.6209, 0.0236);
 HAnimJoint1296.SetLlimit([-0.5236, -0.6109, -0.3491]);
 HAnimJoint1296.SetUlimit([0.6981, 0.6109, 0.3491]);
 HAnimSegment1297 := THAnimSegmentNode.Create;
 HAnimSegment1297.X3DName := 'hanim_skull';
-HAnimSegment1297.X3DName := 'skull';
+HAnimSegment1297.FdName.Value := 'skull';
 TouchSensor1298 := TTouchSensorNode.Create;
 TouchSensor1298.X3DName := 'ts_skullbase';
 TouchSensor1298.Description := 'skullbase';
@@ -16755,6 +18187,10 @@ HAnimSegment1297.FdChildren.Add(TouchSensor1298);
 Transform1299 := TTransformNode.Create;
 Transform1299.X3DName := 'jx_skullbase';
 Transform1299.Translation := Vector3(0.0044, 1.6209, 0.0236);
+end;
+
+procedure InitHAnimGimbalJointController22Part115;
+begin
 Transform1300 := TTransformNode.Create;
 Shape1301 := TShapeNode.Create;
 Appearance1302 := TAppearanceNode.Create;
@@ -16769,10 +18205,6 @@ Sphere1304.Radius := 0.03;
 Shape1301.Geometry := Sphere1304;
 Transform1300.FdChildren.Add(Shape1301);
 Transform1299.FdChildren.Add(Transform1300);
-end;
-
-procedure InitHAnimGimbalJointController22Part113;
-begin
 HAnimSegment1297.FdChildren.Add(Transform1299);
 Shape1305 := TShapeNode.Create;
 Appearance1306 := TAppearanceNode.Create;
@@ -16792,16 +18224,22 @@ Coordinate1310 := TCoordinateNode.Create;
 Coordinate1310.X3DName := 'lc_skullbase_0';
 Coordinate1310.SetPoint([Vector3(0.0044, 1.6209, 0.0236), Vector3(0.0336, 1.6332, 0.0502)]);
 LineSet1309.Coord := Coordinate1310;
+AddLinePickGeometry(HAnimSegment1297, LineSet1309);
 Shape1305.Geometry := LineSet1309;
 HAnimSegment1297.FdChildren.Add(Shape1305);
 Shape1311 := TShapeNode.Create;
 Shape1311.Appearance := Appearance1306;
 LineSet1313 := TLineSetNode.Create;
 LineSet1313.SetVertexCount([2]);
+end;
+
+procedure InitHAnimGimbalJointController22Part116;
+begin
 Coordinate1314 := TCoordinateNode.Create;
 Coordinate1314.X3DName := 'lc_skullbase_1';
 Coordinate1314.SetPoint([Vector3(0.0044, 1.6209, 0.0236), Vector3(-0.0236, 1.6331, 0.051)]);
 LineSet1313.Coord := Coordinate1314;
+AddLinePickGeometry(HAnimSegment1297, LineSet1313);
 Shape1311.Geometry := LineSet1313;
 HAnimSegment1297.FdChildren.Add(Shape1311);
 Shape1315 := TShapeNode.Create;
@@ -16812,11 +18250,8 @@ Coordinate1318 := TCoordinateNode.Create;
 Coordinate1318.X3DName := 'lc_skullbase_2';
 Coordinate1318.SetPoint([Vector3(0.0044, 1.6209, 0.0236), Vector3(0.0336, 1.6332, 0.0502)]);
 LineSet1317.Coord := Coordinate1318;
+AddLinePickGeometry(HAnimSegment1297, LineSet1317);
 Shape1315.Geometry := LineSet1317;
-end;
-
-procedure InitHAnimGimbalJointController22Part114;
-begin
 HAnimSegment1297.FdChildren.Add(Shape1315);
 Shape1319 := TShapeNode.Create;
 Shape1319.Appearance := Appearance1306;
@@ -16826,6 +18261,7 @@ Coordinate1322 := TCoordinateNode.Create;
 Coordinate1322.X3DName := 'lc_skullbase_3';
 Coordinate1322.SetPoint([Vector3(0.0044, 1.6209, 0.0236), Vector3(-0.0236, 1.6331, 0.051)]);
 LineSet1321.Coord := Coordinate1322;
+AddLinePickGeometry(HAnimSegment1297, LineSet1321);
 Shape1319.Geometry := LineSet1321;
 HAnimSegment1297.FdChildren.Add(Shape1319);
 Shape1323 := TShapeNode.Create;
@@ -16836,8 +18272,13 @@ Coordinate1326 := TCoordinateNode.Create;
 Coordinate1326.X3DName := 'lc_skullbase_4';
 Coordinate1326.SetPoint([Vector3(0.0044, 1.6209, 0.0236), Vector3(0.0336, 1.6332, 0.0502)]);
 LineSet1325.Coord := Coordinate1326;
+AddLinePickGeometry(HAnimSegment1297, LineSet1325);
 Shape1323.Geometry := LineSet1325;
 HAnimSegment1297.FdChildren.Add(Shape1323);
+end;
+
+procedure InitHAnimGimbalJointController22Part117;
+begin
 Shape1327 := TShapeNode.Create;
 Shape1327.Appearance := Appearance1306;
 LineSet1329 := TLineSetNode.Create;
@@ -16846,6 +18287,7 @@ Coordinate1330 := TCoordinateNode.Create;
 Coordinate1330.X3DName := 'lc_skullbase_5';
 Coordinate1330.SetPoint([Vector3(0.0044, 1.6209, 0.0236), Vector3(-0.0236, 1.6331, 0.051)]);
 LineSet1329.Coord := Coordinate1330;
+AddLinePickGeometry(HAnimSegment1297, LineSet1329);
 Shape1327.Geometry := LineSet1329;
 HAnimSegment1297.FdChildren.Add(Shape1327);
 Shape1331 := TShapeNode.Create;
@@ -16856,22 +18298,19 @@ Coordinate1334 := TCoordinateNode.Create;
 Coordinate1334.X3DName := 'lc_skullbase_6';
 Coordinate1334.SetPoint([Vector3(0.0044, 1.6209, 0.0236), Vector3(-0.0002, 1.3043, -0.0865)]);
 LineSet1333.Coord := Coordinate1334;
+AddLinePickGeometry(HAnimSegment1297, LineSet1333);
 Shape1331.Geometry := LineSet1333;
-end;
-
-procedure InitHAnimGimbalJointController22Part115;
-begin
 HAnimSegment1297.FdChildren.Add(Shape1331);
 HAnimJoint1296.FdChildren.Add(HAnimSegment1297);
 HAnimJoint1335 := THAnimJointNode.Create;
 HAnimJoint1335.X3DName := 'hanim_l_eyelid_joint';
-HAnimJoint1335.X3DName := 'l_eyelid_joint';
+HAnimJoint1335.FdName.Value := 'l_eyelid_joint';
 HAnimJoint1335.Center := Vector3(0.0336, 1.6332, 0.0502);
 HAnimJoint1335.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint1335.SetUlimit([0.6109, 0.0175, 0.0175]);
 HAnimSegment1336 := THAnimSegmentNode.Create;
 HAnimSegment1336.X3DName := 'hanim_l_eyelid';
-HAnimSegment1336.X3DName := 'l_eyelid';
+HAnimSegment1336.FdName.Value := 'l_eyelid';
 Group1337 := TGroupNode.Create;
 Group1337.X3DName := 'jg_l_eyelid_joint';
 TouchSensor1338 := TTouchSensorNode.Create;
@@ -16880,6 +18319,10 @@ TouchSensor1338.Description := 'l_eyelid_joint';
 Group1337.FdChildren.Add(TouchSensor1338);
 Transform1339 := TTransformNode.Create;
 Transform1339.X3DName := 'jx_l_eyelid_joint';
+end;
+
+procedure InitHAnimGimbalJointController22Part118;
+begin
 Transform1339.Translation := Vector3(0.0336, 1.6332, 0.0502);
 Shape1340 := TShapeNode.Create;
 Appearance1341 := TAppearanceNode.Create;
@@ -16901,10 +18344,6 @@ LineProperties1346 := TLinePropertiesNode.Create;
 LineProperties1346.LinewidthScaleFactor := 6;
 Appearance1345.FdLineProperties.Value := LineProperties1346;
 Material1347 := TMaterialNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part116;
-begin
 Material1347.X3DName := 'lm_l_eyelid_joint';
 Material1347.DiffuseColor := Vector3(0, 0, 0);
 Material1347.EmissiveColor := Vector3(0.35, 0.55, 0.95);
@@ -16916,6 +18355,7 @@ Coordinate1349 := TCoordinateNode.Create;
 Coordinate1349.X3DName := 'lc_l_eyelid_joint_0';
 Coordinate1349.SetPoint([Vector3(0.0336, 1.6332, 0.0502), Vector3(0.0628, 1.6455, 0.0768)]);
 LineSet1348.Coord := Coordinate1349;
+AddLinePickGeometry(Group1337, LineSet1348);
 Shape1344.Geometry := LineSet1348;
 Group1337.FdChildren.Add(Shape1344);
 HAnimSegment1336.FdChildren.Add(Group1337);
@@ -16923,13 +18363,17 @@ HAnimJoint1335.FdChildren.Add(HAnimSegment1336);
 HAnimJoint1296.FdChildren.Add(HAnimJoint1335);
 HAnimJoint1350 := THAnimJointNode.Create;
 HAnimJoint1350.X3DName := 'hanim_r_eyelid_joint';
-HAnimJoint1350.X3DName := 'r_eyelid_joint';
+end;
+
+procedure InitHAnimGimbalJointController22Part119;
+begin
+HAnimJoint1350.FdName.Value := 'r_eyelid_joint';
 HAnimJoint1350.Center := Vector3(-0.0236, 1.6331, 0.051);
 HAnimJoint1350.SetLlimit([-0.1745, -0.0175, -0.0175]);
 HAnimJoint1350.SetUlimit([0.6109, 0.0175, 0.0175]);
 HAnimSegment1351 := THAnimSegmentNode.Create;
 HAnimSegment1351.X3DName := 'hanim_r_eyelid';
-HAnimSegment1351.X3DName := 'r_eyelid';
+HAnimSegment1351.FdName.Value := 'r_eyelid';
 Group1352 := TGroupNode.Create;
 Group1352.X3DName := 'jg_r_eyelid_joint';
 TouchSensor1353 := TTouchSensorNode.Create;
@@ -16945,10 +18389,6 @@ Appearance1356.X3DName := 'ap_r_eyelid_joint';
 Material1357 := TMaterialNode.Create;
 Material1357.X3DName := 'm_r_eyelid_joint';
 Material1357.DiffuseColor := Vector3(0.95, 0.45, 0.35);
-end;
-
-procedure InitHAnimGimbalJointController22Part117;
-begin
 Appearance1356.Material := Material1357;
 Shape1355.Appearance := Appearance1356;
 Sphere1358 := TSphereNode.Create;
@@ -16967,6 +18407,10 @@ Material1362.X3DName := 'lm_r_eyelid_joint';
 Material1362.DiffuseColor := Vector3(0, 0, 0);
 Material1362.EmissiveColor := Vector3(0.95, 0.45, 0.35);
 Appearance1360.Material := Material1362;
+end;
+
+procedure InitHAnimGimbalJointController22Part120;
+begin
 Shape1359.Appearance := Appearance1360;
 LineSet1363 := TLineSetNode.Create;
 LineSet1363.SetVertexCount([2]);
@@ -16974,6 +18418,7 @@ Coordinate1364 := TCoordinateNode.Create;
 Coordinate1364.X3DName := 'lc_r_eyelid_joint_0';
 Coordinate1364.SetPoint([Vector3(-0.0236, 1.6331, 0.051), Vector3(-0.0516, 1.6453, 0.0784)]);
 LineSet1363.Coord := Coordinate1364;
+AddLinePickGeometry(Group1352, LineSet1363);
 Shape1359.Geometry := LineSet1363;
 Group1352.FdChildren.Add(Shape1359);
 HAnimSegment1351.FdChildren.Add(Group1352);
@@ -16981,18 +18426,14 @@ HAnimJoint1350.FdChildren.Add(HAnimSegment1351);
 HAnimJoint1296.FdChildren.Add(HAnimJoint1350);
 HAnimJoint1365 := THAnimJointNode.Create;
 HAnimJoint1365.X3DName := 'hanim_l_eyeball_joint';
-HAnimJoint1365.X3DName := 'l_eyeball_joint';
+HAnimJoint1365.FdName.Value := 'l_eyeball_joint';
 HAnimJoint1365.Center := Vector3(0.0336, 1.6332, 0.0502);
 HAnimJoint1365.SetLlimit([-0.5236, -0.6981, -0.0175]);
 HAnimJoint1365.SetUlimit([0.5236, 0.6981, 0.0175]);
 HAnimSegment1366 := THAnimSegmentNode.Create;
 HAnimSegment1366.X3DName := 'hanim_l_eyeball';
-HAnimSegment1366.X3DName := 'l_eyeball';
+HAnimSegment1366.FdName.Value := 'l_eyeball';
 Group1367 := TGroupNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part118;
-begin
 Group1367.X3DName := 'jg_l_eyeball_joint';
 TouchSensor1368 := TTouchSensorNode.Create;
 TouchSensor1368.X3DName := 'ts_l_eyeball_joint';
@@ -17010,6 +18451,10 @@ Material1372.DiffuseColor := Vector3(0.35, 0.55, 0.95);
 Appearance1371.Material := Material1372;
 Shape1370.Appearance := Appearance1371;
 Sphere1373 := TSphereNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part121;
+begin
 Sphere1373.Radius := 0.03;
 Shape1370.Geometry := Sphere1373;
 Transform1369.FdChildren.Add(Shape1370);
@@ -17032,27 +18477,28 @@ Coordinate1379 := TCoordinateNode.Create;
 Coordinate1379.X3DName := 'lc_l_eyeball_joint_0';
 Coordinate1379.SetPoint([Vector3(0.0336, 1.6332, 0.0502), Vector3(0.0628, 1.6455, 0.0768)]);
 LineSet1378.Coord := Coordinate1379;
+AddLinePickGeometry(Group1367, LineSet1378);
 Shape1374.Geometry := LineSet1378;
-end;
-
-procedure InitHAnimGimbalJointController22Part119;
-begin
 Group1367.FdChildren.Add(Shape1374);
 HAnimSegment1366.FdChildren.Add(Group1367);
 HAnimJoint1365.FdChildren.Add(HAnimSegment1366);
 HAnimJoint1296.FdChildren.Add(HAnimJoint1365);
 HAnimJoint1380 := THAnimJointNode.Create;
 HAnimJoint1380.X3DName := 'hanim_r_eyeball_joint';
-HAnimJoint1380.X3DName := 'r_eyeball_joint';
+HAnimJoint1380.FdName.Value := 'r_eyeball_joint';
 HAnimJoint1380.Center := Vector3(-0.0236, 1.6331, 0.051);
 HAnimJoint1380.SetLlimit([-0.5236, -0.6981, -0.0175]);
 HAnimJoint1380.SetUlimit([0.5236, 0.6981, 0.0175]);
 HAnimSegment1381 := THAnimSegmentNode.Create;
 HAnimSegment1381.X3DName := 'hanim_r_eyeball';
-HAnimSegment1381.X3DName := 'r_eyeball';
+HAnimSegment1381.FdName.Value := 'r_eyeball';
 Group1382 := TGroupNode.Create;
 Group1382.X3DName := 'jg_r_eyeball_joint';
 TouchSensor1383 := TTouchSensorNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part122;
+begin
 TouchSensor1383.X3DName := 'ts_r_eyeball_joint';
 TouchSensor1383.Description := 'r_eyeball_joint';
 Group1382.FdChildren.Add(TouchSensor1383);
@@ -17077,10 +18523,6 @@ Appearance1390 := TAppearanceNode.Create;
 Appearance1390.X3DName := 'apl_r_eyeball_joint';
 LineProperties1391 := TLinePropertiesNode.Create;
 LineProperties1391.LinewidthScaleFactor := 6;
-end;
-
-procedure InitHAnimGimbalJointController22Part120;
-begin
 Appearance1390.FdLineProperties.Value := LineProperties1391;
 Material1392 := TMaterialNode.Create;
 Material1392.X3DName := 'lm_r_eyeball_joint';
@@ -17094,20 +18536,25 @@ Coordinate1394 := TCoordinateNode.Create;
 Coordinate1394.X3DName := 'lc_r_eyeball_joint_0';
 Coordinate1394.SetPoint([Vector3(-0.0236, 1.6331, 0.051), Vector3(-0.0516, 1.6453, 0.0784)]);
 LineSet1393.Coord := Coordinate1394;
+AddLinePickGeometry(Group1382, LineSet1393);
 Shape1389.Geometry := LineSet1393;
 Group1382.FdChildren.Add(Shape1389);
+end;
+
+procedure InitHAnimGimbalJointController22Part123;
+begin
 HAnimSegment1381.FdChildren.Add(Group1382);
 HAnimJoint1380.FdChildren.Add(HAnimSegment1381);
 HAnimJoint1296.FdChildren.Add(HAnimJoint1380);
 HAnimJoint1395 := THAnimJointNode.Create;
 HAnimJoint1395.X3DName := 'hanim_l_eyebrow_joint';
-HAnimJoint1395.X3DName := 'l_eyebrow_joint';
+HAnimJoint1395.FdName.Value := 'l_eyebrow_joint';
 HAnimJoint1395.Center := Vector3(0.0336, 1.6332, 0.0502);
 HAnimJoint1395.SetLlimit([-0.1745, -0.0175, -0.1745]);
 HAnimJoint1395.SetUlimit([0.1745, 0.0175, 0.1745]);
 HAnimSegment1396 := THAnimSegmentNode.Create;
 HAnimSegment1396.X3DName := 'hanim_l_eyebrow';
-HAnimSegment1396.X3DName := 'l_eyebrow';
+HAnimSegment1396.FdName.Value := 'l_eyebrow';
 Group1397 := TGroupNode.Create;
 Group1397.X3DName := 'jg_l_eyebrow_joint';
 TouchSensor1398 := TTouchSensorNode.Create;
@@ -17121,10 +18568,6 @@ Shape1400 := TShapeNode.Create;
 Appearance1401 := TAppearanceNode.Create;
 Appearance1401.X3DName := 'ap_l_eyebrow_joint';
 Material1402 := TMaterialNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part121;
-begin
 Material1402.X3DName := 'm_l_eyebrow_joint';
 Material1402.DiffuseColor := Vector3(0.35, 0.55, 0.95);
 Appearance1401.Material := Material1402;
@@ -17140,6 +18583,10 @@ Appearance1405.X3DName := 'apl_l_eyebrow_joint';
 LineProperties1406 := TLinePropertiesNode.Create;
 LineProperties1406.LinewidthScaleFactor := 6;
 Appearance1405.FdLineProperties.Value := LineProperties1406;
+end;
+
+procedure InitHAnimGimbalJointController22Part124;
+begin
 Material1407 := TMaterialNode.Create;
 Material1407.X3DName := 'lm_l_eyebrow_joint';
 Material1407.DiffuseColor := Vector3(0, 0, 0);
@@ -17152,6 +18599,7 @@ Coordinate1409 := TCoordinateNode.Create;
 Coordinate1409.X3DName := 'lc_l_eyebrow_joint_0';
 Coordinate1409.SetPoint([Vector3(0.0336, 1.6332, 0.0502), Vector3(0.0628, 1.6455, 0.0768)]);
 LineSet1408.Coord := Coordinate1409;
+AddLinePickGeometry(Group1397, LineSet1408);
 Shape1404.Geometry := LineSet1408;
 Group1397.FdChildren.Add(Shape1404);
 HAnimSegment1396.FdChildren.Add(Group1397);
@@ -17159,17 +18607,13 @@ HAnimJoint1395.FdChildren.Add(HAnimSegment1396);
 HAnimJoint1296.FdChildren.Add(HAnimJoint1395);
 HAnimJoint1410 := THAnimJointNode.Create;
 HAnimJoint1410.X3DName := 'hanim_r_eyebrow_joint';
-HAnimJoint1410.X3DName := 'r_eyebrow_joint';
+HAnimJoint1410.FdName.Value := 'r_eyebrow_joint';
 HAnimJoint1410.Center := Vector3(-0.0236, 1.6331, 0.051);
 HAnimJoint1410.SetLlimit([-0.1745, -0.0175, -0.1745]);
 HAnimJoint1410.SetUlimit([0.1745, 0.0175, 0.1745]);
 HAnimSegment1411 := THAnimSegmentNode.Create;
 HAnimSegment1411.X3DName := 'hanim_r_eyebrow';
-end;
-
-procedure InitHAnimGimbalJointController22Part122;
-begin
-HAnimSegment1411.X3DName := 'r_eyebrow';
+HAnimSegment1411.FdName.Value := 'r_eyebrow';
 Group1412 := TGroupNode.Create;
 Group1412.X3DName := 'jg_r_eyebrow_joint';
 TouchSensor1413 := TTouchSensorNode.Create;
@@ -17183,6 +18627,10 @@ Shape1415 := TShapeNode.Create;
 Appearance1416 := TAppearanceNode.Create;
 Appearance1416.X3DName := 'ap_r_eyebrow_joint';
 Material1417 := TMaterialNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part125;
+begin
 Material1417.X3DName := 'm_r_eyebrow_joint';
 Material1417.DiffuseColor := Vector3(0.95, 0.45, 0.35);
 Appearance1416.Material := Material1417;
@@ -17209,11 +18657,8 @@ LineSet1423.SetVertexCount([2]);
 Coordinate1424 := TCoordinateNode.Create;
 Coordinate1424.X3DName := 'lc_r_eyebrow_joint_0';
 Coordinate1424.SetPoint([Vector3(-0.0236, 1.6331, 0.051), Vector3(-0.0516, 1.6453, 0.0784)]);
-end;
-
-procedure InitHAnimGimbalJointController22Part123;
-begin
 LineSet1423.Coord := Coordinate1424;
+AddLinePickGeometry(Group1412, LineSet1423);
 Shape1419.Geometry := LineSet1423;
 Group1412.FdChildren.Add(Shape1419);
 HAnimSegment1411.FdChildren.Add(Group1412);
@@ -17221,13 +18666,17 @@ HAnimJoint1410.FdChildren.Add(HAnimSegment1411);
 HAnimJoint1296.FdChildren.Add(HAnimJoint1410);
 HAnimJoint1425 := THAnimJointNode.Create;
 HAnimJoint1425.X3DName := 'hanim_temporomandibular';
-HAnimJoint1425.X3DName := 'temporomandibular';
+HAnimJoint1425.FdName.Value := 'temporomandibular';
 HAnimJoint1425.Center := Vector3(0.0086, 1.6, 0.0506);
 HAnimJoint1425.SetLlimit([-0.0873, -0.1396, -0.0873]);
 HAnimJoint1425.SetUlimit([0.5236, 0.1396, 0.0873]);
 HAnimSegment1426 := THAnimSegmentNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part126;
+begin
 HAnimSegment1426.X3DName := 'hanim_jaw';
-HAnimSegment1426.X3DName := 'jaw';
+HAnimSegment1426.FdName.Value := 'jaw';
 Group1427 := TGroupNode.Create;
 Group1427.X3DName := 'jg_temporomandibular';
 TouchSensor1428 := TTouchSensorNode.Create;
@@ -17253,10 +18702,6 @@ Group1427.FdChildren.Add(Transform1429);
 Shape1434 := TShapeNode.Create;
 Appearance1435 := TAppearanceNode.Create;
 Appearance1435.X3DName := 'apl_temporomandibular';
-end;
-
-procedure InitHAnimGimbalJointController22Part124;
-begin
 LineProperties1436 := TLinePropertiesNode.Create;
 LineProperties1436.LinewidthScaleFactor := 6;
 Appearance1435.FdLineProperties.Value := LineProperties1436;
@@ -17270,8 +18715,13 @@ LineSet1438 := TLineSetNode.Create;
 LineSet1438.SetVertexCount([2]);
 Coordinate1439 := TCoordinateNode.Create;
 Coordinate1439.X3DName := 'lc_temporomandibular_0';
+end;
+
+procedure InitHAnimGimbalJointController22Part127;
+begin
 Coordinate1439.SetPoint([Vector3(0.0086, 1.6, 0.0506), Vector3(0.0056, 1.58, 0.0766)]);
 LineSet1438.Coord := Coordinate1439;
+AddLinePickGeometry(Group1427, LineSet1438);
 Shape1434.Geometry := LineSet1438;
 Group1427.FdChildren.Add(Shape1434);
 HAnimSegment1426.FdChildren.Add(Group1427);
@@ -17287,20 +18737,16 @@ HAnimJoint1191.FdChildren.Add(HAnimJoint1206);
 HAnimJoint1168.FdChildren.Add(HAnimJoint1191);
 HAnimJoint1440 := THAnimJointNode.Create;
 HAnimJoint1440.X3DName := 'hanim_l_sternoclavicular';
-HAnimJoint1440.X3DName := 'l_sternoclavicular';
+HAnimJoint1440.FdName.Value := 'l_sternoclavicular';
 HAnimJoint1440.Center := Vector3(0.082, 1.4488, -0.0353);
 HAnimJoint1440.SetLlimit([-0.3491, -0.3491, -0.1745]);
 HAnimJoint1440.SetUlimit([0.3491, 0.2618, 0.4363]);
 HAnimSegment1441 := THAnimSegmentNode.Create;
 HAnimSegment1441.X3DName := 'hanim_l_clavicle';
-HAnimSegment1441.X3DName := 'l_clavicle';
+HAnimSegment1441.FdName.Value := 'l_clavicle';
 TouchSensor1442 := TTouchSensorNode.Create;
 TouchSensor1442.X3DName := 'ts_l_sternoclavicular';
 TouchSensor1442.Description := 'l_sternoclavicular';
-end;
-
-procedure InitHAnimGimbalJointController22Part125;
-begin
 HAnimSegment1441.FdChildren.Add(TouchSensor1442);
 Transform1443 := TTransformNode.Create;
 Transform1443.X3DName := 'jx_l_sternoclavicular';
@@ -17313,6 +18759,10 @@ Material1447 := TMaterialNode.Create;
 Material1447.X3DName := 'm_l_sternoclavicular';
 Material1447.DiffuseColor := Vector3(0.35, 0.55, 0.95);
 Appearance1446.Material := Material1447;
+end;
+
+procedure InitHAnimGimbalJointController22Part128;
+begin
 Shape1445.Appearance := Appearance1446;
 Sphere1448 := TSphereNode.Create;
 Sphere1448.Radius := 0.03;
@@ -17338,24 +18788,25 @@ Coordinate1454 := TCoordinateNode.Create;
 Coordinate1454.X3DName := 'lc_l_sternoclavicular_0';
 Coordinate1454.SetPoint([Vector3(0.082, 1.4488, -0.0353), Vector3(0.0962, 1.4269, -0.0424)]);
 LineSet1453.Coord := Coordinate1454;
+AddLinePickGeometry(HAnimSegment1441, LineSet1453);
 Shape1449.Geometry := LineSet1453;
 HAnimSegment1441.FdChildren.Add(Shape1449);
 HAnimJoint1440.FdChildren.Add(HAnimSegment1441);
-end;
-
-procedure InitHAnimGimbalJointController22Part126;
-begin
 HAnimJoint1455 := THAnimJointNode.Create;
 HAnimJoint1455.X3DName := 'hanim_l_acromioclavicular';
-HAnimJoint1455.X3DName := 'l_acromioclavicular';
+HAnimJoint1455.FdName.Value := 'l_acromioclavicular';
 HAnimJoint1455.Center := Vector3(0.0962, 1.4269, -0.0424);
 HAnimJoint1455.SetLlimit([-0.1745, -0.1745, -0.1745]);
 HAnimJoint1455.SetUlimit([0.1745, 0.1745, 0.1745]);
 HAnimSegment1456 := THAnimSegmentNode.Create;
 HAnimSegment1456.X3DName := 'hanim_l_scapula';
-HAnimSegment1456.X3DName := 'l_scapula';
+HAnimSegment1456.FdName.Value := 'l_scapula';
 TouchSensor1457 := TTouchSensorNode.Create;
 TouchSensor1457.X3DName := 'ts_l_acromioclavicular';
+end;
+
+procedure InitHAnimGimbalJointController22Part129;
+begin
 TouchSensor1457.Description := 'l_acromioclavicular';
 HAnimSegment1456.FdChildren.Add(TouchSensor1457);
 Transform1458 := TTransformNode.Create;
@@ -17385,10 +18836,6 @@ Appearance1465.FdLineProperties.Value := LineProperties1466;
 Material1467 := TMaterialNode.Create;
 Material1467.X3DName := 'lm_l_acromioclavicular';
 Material1467.DiffuseColor := Vector3(0, 0, 0);
-end;
-
-procedure InitHAnimGimbalJointController22Part127;
-begin
 Material1467.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 Appearance1465.Material := Material1467;
 Shape1464.Appearance := Appearance1465;
@@ -17398,18 +18845,23 @@ Coordinate1469 := TCoordinateNode.Create;
 Coordinate1469.X3DName := 'lc_l_acromioclavicular_0';
 Coordinate1469.SetPoint([Vector3(0.0962, 1.4269, -0.0424), Vector3(0.2029, 1.4376, -0.0387)]);
 LineSet1468.Coord := Coordinate1469;
+AddLinePickGeometry(HAnimSegment1456, LineSet1468);
 Shape1464.Geometry := LineSet1468;
+end;
+
+procedure InitHAnimGimbalJointController22Part130;
+begin
 HAnimSegment1456.FdChildren.Add(Shape1464);
 HAnimJoint1455.FdChildren.Add(HAnimSegment1456);
 HAnimJoint1470 := THAnimJointNode.Create;
 HAnimJoint1470.X3DName := 'hanim_l_shoulder';
-HAnimJoint1470.X3DName := 'l_shoulder';
+HAnimJoint1470.FdName.Value := 'l_shoulder';
 HAnimJoint1470.Center := Vector3(0.2029, 1.4376, -0.0387);
 HAnimJoint1470.SetLlimit([-3.1416, -1.5708, -0.5236]);
 HAnimJoint1470.SetUlimit([1.0472, 1.5708, 3.1416]);
 HAnimSegment1471 := THAnimSegmentNode.Create;
 HAnimSegment1471.X3DName := 'hanim_l_upperarm';
-HAnimSegment1471.X3DName := 'l_upperarm';
+HAnimSegment1471.FdName.Value := 'l_upperarm';
 TouchSensor1472 := TTouchSensorNode.Create;
 TouchSensor1472.X3DName := 'ts_l_shoulder';
 TouchSensor1472.Description := 'l_shoulder';
@@ -17429,10 +18881,6 @@ Shape1475.Appearance := Appearance1476;
 Sphere1478 := TSphereNode.Create;
 Sphere1478.Radius := 0.03;
 Shape1475.Geometry := Sphere1478;
-end;
-
-procedure InitHAnimGimbalJointController22Part128;
-begin
 Transform1474.FdChildren.Add(Shape1475);
 Transform1473.FdChildren.Add(Transform1474);
 HAnimSegment1471.FdChildren.Add(Transform1473);
@@ -17443,6 +18891,10 @@ LineProperties1481 := TLinePropertiesNode.Create;
 LineProperties1481.LinewidthScaleFactor := 6;
 Appearance1480.FdLineProperties.Value := LineProperties1481;
 Material1482 := TMaterialNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part131;
+begin
 Material1482.X3DName := 'lm_l_shoulder';
 Material1482.DiffuseColor := Vector3(0, 0, 0);
 Material1482.EmissiveColor := Vector3(0.35, 0.55, 0.95);
@@ -17454,18 +18906,19 @@ Coordinate1484 := TCoordinateNode.Create;
 Coordinate1484.X3DName := 'lc_l_shoulder_0';
 Coordinate1484.SetPoint([Vector3(0.2029, 1.4376, -0.0387), Vector3(0.2014, 1.1357, -0.0682)]);
 LineSet1483.Coord := Coordinate1484;
+AddLinePickGeometry(HAnimSegment1471, LineSet1483);
 Shape1479.Geometry := LineSet1483;
 HAnimSegment1471.FdChildren.Add(Shape1479);
 HAnimJoint1470.FdChildren.Add(HAnimSegment1471);
 HAnimJoint1485 := THAnimJointNode.Create;
 HAnimJoint1485.X3DName := 'hanim_l_elbow';
-HAnimJoint1485.X3DName := 'l_elbow';
+HAnimJoint1485.FdName.Value := 'l_elbow';
 HAnimJoint1485.Center := Vector3(0.2014, 1.1357, -0.0682);
 HAnimJoint1485.SetLlimit([-2.5307, -1.5708, -0.0175]);
 HAnimJoint1485.SetUlimit([0, 1.5708, 0.0175]);
 HAnimSegment1486 := THAnimSegmentNode.Create;
 HAnimSegment1486.X3DName := 'hanim_l_forearm';
-HAnimSegment1486.X3DName := 'l_forearm';
+HAnimSegment1486.FdName.Value := 'l_forearm';
 TouchSensor1487 := TTouchSensorNode.Create;
 TouchSensor1487.X3DName := 'ts_l_elbow';
 TouchSensor1487.Description := 'l_elbow';
@@ -17473,10 +18926,6 @@ HAnimSegment1486.FdChildren.Add(TouchSensor1487);
 Transform1488 := TTransformNode.Create;
 Transform1488.X3DName := 'jx_l_elbow';
 Transform1488.Translation := Vector3(0.2014, 1.1357, -0.0682);
-end;
-
-procedure InitHAnimGimbalJointController22Part129;
-begin
 Transform1489 := TTransformNode.Create;
 Shape1490 := TShapeNode.Create;
 Appearance1491 := TAppearanceNode.Create;
@@ -17486,6 +18935,10 @@ Material1492.X3DName := 'm_l_elbow';
 Material1492.DiffuseColor := Vector3(0.35, 0.55, 0.95);
 Appearance1491.Material := Material1492;
 Shape1490.Appearance := Appearance1491;
+end;
+
+procedure InitHAnimGimbalJointController22Part132;
+begin
 Sphere1493 := TSphereNode.Create;
 Sphere1493.Radius := 0.03;
 Shape1490.Geometry := Sphere1493;
@@ -17510,25 +18963,26 @@ Coordinate1499 := TCoordinateNode.Create;
 Coordinate1499.X3DName := 'lc_l_elbow_0';
 Coordinate1499.SetPoint([Vector3(0.2014, 1.1357, -0.0682), Vector3(0.1984, 0.8663, -0.0583)]);
 LineSet1498.Coord := Coordinate1499;
+AddLinePickGeometry(HAnimSegment1486, LineSet1498);
 Shape1494.Geometry := LineSet1498;
 HAnimSegment1486.FdChildren.Add(Shape1494);
 HAnimJoint1485.FdChildren.Add(HAnimSegment1486);
 HAnimJoint1500 := THAnimJointNode.Create;
 HAnimJoint1500.X3DName := 'hanim_l_radiocarpal';
-HAnimJoint1500.X3DName := 'l_radiocarpal';
+HAnimJoint1500.FdName.Value := 'l_radiocarpal';
 HAnimJoint1500.Center := Vector3(0.1984, 0.8663, -0.0583);
-end;
-
-procedure InitHAnimGimbalJointController22Part130;
-begin
 HAnimJoint1500.SetLlimit([-0.3491, -0.1745, -1.3963]);
 HAnimJoint1500.SetUlimit([0.5236, 0.1745, 1.2217]);
 HAnimSegment1501 := THAnimSegmentNode.Create;
 HAnimSegment1501.X3DName := 'hanim_l_carpal';
-HAnimSegment1501.X3DName := 'l_carpal';
+HAnimSegment1501.FdName.Value := 'l_carpal';
 TouchSensor1502 := TTouchSensorNode.Create;
 TouchSensor1502.X3DName := 'ts_l_radiocarpal';
 TouchSensor1502.Description := 'l_radiocarpal';
+end;
+
+procedure InitHAnimGimbalJointController22Part133;
+begin
 HAnimSegment1501.FdChildren.Add(TouchSensor1502);
 Transform1503 := TTransformNode.Create;
 Transform1503.X3DName := 'jx_l_radiocarpal';
@@ -17561,10 +19015,6 @@ Material1512 := TMaterialNode.Create;
 Material1512.X3DName := 'lm_l_radiocarpal';
 Material1512.DiffuseColor := Vector3(0, 0, 0);
 Material1512.EmissiveColor := Vector3(0.35, 0.55, 0.95);
-end;
-
-procedure InitHAnimGimbalJointController22Part131;
-begin
 Appearance1510.Material := Material1512;
 Shape1509.Appearance := Appearance1510;
 LineSet1513 := TLineSetNode.Create;
@@ -17573,6 +19023,11 @@ Coordinate1514 := TCoordinateNode.Create;
 Coordinate1514.X3DName := 'lc_l_radiocarpal_0';
 Coordinate1514.SetPoint([Vector3(0.1984, 0.8663, -0.0583), Vector3(0.1811, 0.6975, -0.0826)]);
 LineSet1513.Coord := Coordinate1514;
+end;
+
+procedure InitHAnimGimbalJointController22Part134;
+begin
+AddLinePickGeometry(HAnimSegment1501, LineSet1513);
 Shape1509.Geometry := LineSet1513;
 HAnimSegment1501.FdChildren.Add(Shape1509);
 Shape1515 := TShapeNode.Create;
@@ -17583,6 +19038,7 @@ Coordinate1518 := TCoordinateNode.Create;
 Coordinate1518.X3DName := 'lc_l_radiocarpal_1';
 Coordinate1518.SetPoint([Vector3(0.1984, 0.8663, -0.0583), Vector3(0.1811, 0.6984, -0.0935)]);
 LineSet1517.Coord := Coordinate1518;
+AddLinePickGeometry(HAnimSegment1501, LineSet1517);
 Shape1515.Geometry := LineSet1517;
 HAnimSegment1501.FdChildren.Add(Shape1515);
 Shape1519 := TShapeNode.Create;
@@ -17593,6 +19049,7 @@ Coordinate1522 := TCoordinateNode.Create;
 Coordinate1522.X3DName := 'lc_l_radiocarpal_2';
 Coordinate1522.SetPoint([Vector3(0.1984, 0.8663, -0.0583), Vector3(0.1809, 0.7, -0.1067)]);
 LineSet1521.Coord := Coordinate1522;
+AddLinePickGeometry(HAnimSegment1501, LineSet1521);
 Shape1519.Geometry := LineSet1521;
 HAnimSegment1501.FdChildren.Add(Shape1519);
 Shape1523 := TShapeNode.Create;
@@ -17603,22 +19060,23 @@ Coordinate1526 := TCoordinateNode.Create;
 Coordinate1526.X3DName := 'lc_l_radiocarpal_3';
 Coordinate1526.SetPoint([Vector3(0.1984, 0.8663, -0.0583), Vector3(0.1809, 0.6973, -0.1276)]);
 LineSet1525.Coord := Coordinate1526;
+AddLinePickGeometry(HAnimSegment1501, LineSet1525);
 Shape1523.Geometry := LineSet1525;
 HAnimSegment1501.FdChildren.Add(Shape1523);
-end;
-
-procedure InitHAnimGimbalJointController22Part132;
-begin
 HAnimJoint1500.FdChildren.Add(HAnimSegment1501);
 HAnimJoint1527 := THAnimJointNode.Create;
 HAnimJoint1527.X3DName := 'hanim_l_midcarpal_1';
-HAnimJoint1527.X3DName := 'l_midcarpal_1';
+HAnimJoint1527.FdName.Value := 'l_midcarpal_1';
+end;
+
+procedure InitHAnimGimbalJointController22Part135;
+begin
 HAnimJoint1527.Center := Vector3(0.1811, 0.6975, -0.0826);
 HAnimJoint1527.SetLlimit([-0.1396, -0.0873, -0.1396]);
 HAnimJoint1527.SetUlimit([0.1396, 0.0873, 0.1396]);
 HAnimSegment1528 := THAnimSegmentNode.Create;
 HAnimSegment1528.X3DName := 'hanim_l_trapezium';
-HAnimSegment1528.X3DName := 'l_trapezium';
+HAnimSegment1528.FdName.Value := 'l_trapezium';
 TouchSensor1529 := TTouchSensorNode.Create;
 TouchSensor1529.X3DName := 'ts_l_midcarpal_1';
 TouchSensor1529.Description := 'l_midcarpal_1';
@@ -17649,32 +19107,33 @@ LineProperties1538.LinewidthScaleFactor := 6;
 Appearance1537.FdLineProperties.Value := LineProperties1538;
 Material1539 := TMaterialNode.Create;
 Material1539.X3DName := 'lm_l_midcarpal_1';
-end;
-
-procedure InitHAnimGimbalJointController22Part133;
-begin
 Material1539.DiffuseColor := Vector3(0, 0, 0);
 Material1539.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 Appearance1537.Material := Material1539;
 Shape1536.Appearance := Appearance1537;
+end;
+
+procedure InitHAnimGimbalJointController22Part136;
+begin
 LineSet1540 := TLineSetNode.Create;
 LineSet1540.SetVertexCount([2]);
 Coordinate1541 := TCoordinateNode.Create;
 Coordinate1541.X3DName := 'lc_l_midcarpal_1_0';
 Coordinate1541.SetPoint([Vector3(0.1811, 0.6975, -0.0826), Vector3(0.1924, 0.8472, -0.0534)]);
 LineSet1540.Coord := Coordinate1541;
+AddLinePickGeometry(HAnimSegment1528, LineSet1540);
 Shape1536.Geometry := LineSet1540;
 HAnimSegment1528.FdChildren.Add(Shape1536);
 HAnimJoint1527.FdChildren.Add(HAnimSegment1528);
 HAnimJoint1542 := THAnimJointNode.Create;
 HAnimJoint1542.X3DName := 'hanim_l_carpometacarpal_1';
-HAnimJoint1542.X3DName := 'l_carpometacarpal_1';
+HAnimJoint1542.FdName.Value := 'l_carpometacarpal_1';
 HAnimJoint1542.Center := Vector3(0.1924, 0.8472, -0.0534);
 HAnimJoint1542.SetLlimit([-0.5236, -0.6981, -0.5236]);
 HAnimJoint1542.SetUlimit([0.5236, 0.3491, 0.5236]);
 HAnimSegment1543 := THAnimSegmentNode.Create;
 HAnimSegment1543.X3DName := 'hanim_l_metacarpal_1';
-HAnimSegment1543.X3DName := 'l_metacarpal_1';
+HAnimSegment1543.FdName.Value := 'l_metacarpal_1';
 TouchSensor1544 := TTouchSensorNode.Create;
 TouchSensor1544.X3DName := 'ts_l_carpometacarpal_1';
 TouchSensor1544.Description := 'l_carpometacarpal_1';
@@ -17693,13 +19152,13 @@ Appearance1548.Material := Material1549;
 Shape1547.Appearance := Appearance1548;
 Sphere1550 := TSphereNode.Create;
 Sphere1550.Radius := 0.03;
-end;
-
-procedure InitHAnimGimbalJointController22Part134;
-begin
 Shape1547.Geometry := Sphere1550;
 Transform1546.FdChildren.Add(Shape1547);
 Transform1545.FdChildren.Add(Transform1546);
+end;
+
+procedure InitHAnimGimbalJointController22Part137;
+begin
 HAnimSegment1543.FdChildren.Add(Transform1545);
 Shape1551 := TShapeNode.Create;
 Appearance1552 := TAppearanceNode.Create;
@@ -17719,30 +19178,31 @@ Coordinate1556 := TCoordinateNode.Create;
 Coordinate1556.X3DName := 'lc_l_carpometacarpal_1_0';
 Coordinate1556.SetPoint([Vector3(0.1924, 0.8472, -0.0534), Vector3(0.1951, 0.8226, 0.0246)]);
 LineSet1555.Coord := Coordinate1556;
+AddLinePickGeometry(HAnimSegment1543, LineSet1555);
 Shape1551.Geometry := LineSet1555;
 HAnimSegment1543.FdChildren.Add(Shape1551);
 HAnimJoint1542.FdChildren.Add(HAnimSegment1543);
 HAnimJoint1557 := THAnimJointNode.Create;
 HAnimJoint1557.X3DName := 'hanim_l_metacarpophalangeal_1';
-HAnimJoint1557.X3DName := 'l_metacarpophalangeal_1';
+HAnimJoint1557.FdName.Value := 'l_metacarpophalangeal_1';
 HAnimJoint1557.Center := Vector3(0.1951, 0.8226, 0.0246);
 HAnimJoint1557.SetLlimit([-0.3491, -1.0472, -0.0175]);
 HAnimJoint1557.SetUlimit([0.3491, 0.3491, 0.0175]);
 HAnimSegment1558 := THAnimSegmentNode.Create;
 HAnimSegment1558.X3DName := 'hanim_l_carpal_proximal_phalanx_1';
-HAnimSegment1558.X3DName := 'l_carpal_proximal_phalanx_1';
+HAnimSegment1558.FdName.Value := 'l_carpal_proximal_phalanx_1';
 TouchSensor1559 := TTouchSensorNode.Create;
 TouchSensor1559.X3DName := 'ts_l_metacarpophalangeal_1';
 TouchSensor1559.Description := 'l_metacarpophalangeal_1';
 HAnimSegment1558.FdChildren.Add(TouchSensor1559);
 Transform1560 := TTransformNode.Create;
 Transform1560.X3DName := 'jx_l_metacarpophalangeal_1';
-end;
-
-procedure InitHAnimGimbalJointController22Part135;
-begin
 Transform1560.Translation := Vector3(0.1951, 0.8226, 0.0246);
 Transform1561 := TTransformNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part138;
+begin
 Shape1562 := TShapeNode.Create;
 Appearance1563 := TAppearanceNode.Create;
 Appearance1563.X3DName := 'ap_l_metacarpophalangeal_1';
@@ -17775,22 +19235,23 @@ Coordinate1571 := TCoordinateNode.Create;
 Coordinate1571.X3DName := 'lc_l_metacarpophalangeal_1_0';
 Coordinate1571.SetPoint([Vector3(0.1951, 0.8226, 0.0246), Vector3(0.1955, 0.8159, 0.0464)]);
 LineSet1570.Coord := Coordinate1571;
+AddLinePickGeometry(HAnimSegment1558, LineSet1570);
 Shape1566.Geometry := LineSet1570;
 HAnimSegment1558.FdChildren.Add(Shape1566);
 HAnimJoint1557.FdChildren.Add(HAnimSegment1558);
 HAnimJoint1572 := THAnimJointNode.Create;
 HAnimJoint1572.X3DName := 'hanim_l_carpal_interphalangeal_1';
-HAnimJoint1572.X3DName := 'l_carpal_interphalangeal_1';
+HAnimJoint1572.FdName.Value := 'l_carpal_interphalangeal_1';
+HAnimJoint1572.Center := Vector3(0.1955, 0.8159, 0.0464);
 end;
 
-procedure InitHAnimGimbalJointController22Part136;
+procedure InitHAnimGimbalJointController22Part139;
 begin
-HAnimJoint1572.Center := Vector3(0.1955, 0.8159, 0.0464);
 HAnimJoint1572.SetLlimit([-0.0175, -1.3963, -0.0175]);
 HAnimJoint1572.SetUlimit([0.0175, 0.1745, 0.0175]);
 HAnimSegment1573 := THAnimSegmentNode.Create;
 HAnimSegment1573.X3DName := 'hanim_l_carpal_distal_phalanx_1';
-HAnimSegment1573.X3DName := 'l_carpal_distal_phalanx_1';
+HAnimSegment1573.FdName.Value := 'l_carpal_distal_phalanx_1';
 Group1574 := TGroupNode.Create;
 Group1574.X3DName := 'jg_l_carpal_interphalangeal_1';
 TouchSensor1575 := TTouchSensorNode.Create;
@@ -17825,16 +19286,17 @@ Material1584.DiffuseColor := Vector3(0, 0, 0);
 Material1584.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 Appearance1582.Material := Material1584;
 Shape1581.Appearance := Appearance1582;
+LineSet1585 := TLineSetNode.Create;
 end;
 
-procedure InitHAnimGimbalJointController22Part137;
+procedure InitHAnimGimbalJointController22Part140;
 begin
-LineSet1585 := TLineSetNode.Create;
 LineSet1585.SetVertexCount([2]);
 Coordinate1586 := TCoordinateNode.Create;
 Coordinate1586.X3DName := 'lc_l_carpal_interphalangeal_1_0';
 Coordinate1586.SetPoint([Vector3(0.1955, 0.8159, 0.0464), Vector3(0.1959, 0.8092, 0.0682)]);
 LineSet1585.Coord := Coordinate1586;
+AddLinePickGeometry(Group1574, LineSet1585);
 Shape1581.Geometry := LineSet1585;
 Group1574.FdChildren.Add(Shape1581);
 HAnimSegment1573.FdChildren.Add(Group1574);
@@ -17845,13 +19307,13 @@ HAnimJoint1527.FdChildren.Add(HAnimJoint1542);
 HAnimJoint1500.FdChildren.Add(HAnimJoint1527);
 HAnimJoint1587 := THAnimJointNode.Create;
 HAnimJoint1587.X3DName := 'hanim_l_midcarpal_2';
-HAnimJoint1587.X3DName := 'l_midcarpal_2';
+HAnimJoint1587.FdName.Value := 'l_midcarpal_2';
 HAnimJoint1587.Center := Vector3(0.1811, 0.6984, -0.0935);
 HAnimJoint1587.SetLlimit([-0.1396, -0.0873, -0.1396]);
 HAnimJoint1587.SetUlimit([0.1396, 0.0873, 0.1396]);
 HAnimSegment1588 := THAnimSegmentNode.Create;
 HAnimSegment1588.X3DName := 'hanim_l_trapezoid';
-HAnimSegment1588.X3DName := 'l_trapezoid';
+HAnimSegment1588.FdName.Value := 'l_trapezoid';
 TouchSensor1589 := TTouchSensorNode.Create;
 TouchSensor1589.X3DName := 'ts_l_midcarpal_2';
 TouchSensor1589.Description := 'l_midcarpal_2';
@@ -17871,7 +19333,7 @@ Shape1592.Appearance := Appearance1593;
 Sphere1595 := TSphereNode.Create;
 end;
 
-procedure InitHAnimGimbalJointController22Part138;
+procedure InitHAnimGimbalJointController22Part141;
 begin
 Sphere1595.Radius := 0.03;
 Shape1592.Geometry := Sphere1595;
@@ -17896,27 +19358,28 @@ Coordinate1601 := TCoordinateNode.Create;
 Coordinate1601.X3DName := 'lc_l_midcarpal_2_0';
 Coordinate1601.SetPoint([Vector3(0.1811, 0.6984, -0.0935), Vector3(0.1983, 0.8024, -0.028)]);
 LineSet1600.Coord := Coordinate1601;
+AddLinePickGeometry(HAnimSegment1588, LineSet1600);
 Shape1596.Geometry := LineSet1600;
 HAnimSegment1588.FdChildren.Add(Shape1596);
 HAnimJoint1587.FdChildren.Add(HAnimSegment1588);
 HAnimJoint1602 := THAnimJointNode.Create;
 HAnimJoint1602.X3DName := 'hanim_l_carpometacarpal_2';
-HAnimJoint1602.X3DName := 'l_carpometacarpal_2';
+HAnimJoint1602.FdName.Value := 'l_carpometacarpal_2';
 HAnimJoint1602.Center := Vector3(0.1983, 0.8024, -0.028);
 HAnimJoint1602.SetLlimit([-0.0873, -0.0175, -0.1396]);
 HAnimJoint1602.SetUlimit([0.0873, 0.0175, 0.1396]);
 HAnimSegment1603 := THAnimSegmentNode.Create;
 HAnimSegment1603.X3DName := 'hanim_l_metacarpal_2';
-HAnimSegment1603.X3DName := 'l_metacarpal_2';
+HAnimSegment1603.FdName.Value := 'l_metacarpal_2';
 TouchSensor1604 := TTouchSensorNode.Create;
 TouchSensor1604.X3DName := 'ts_l_carpometacarpal_2';
 TouchSensor1604.Description := 'l_carpometacarpal_2';
 HAnimSegment1603.FdChildren.Add(TouchSensor1604);
-Transform1605 := TTransformNode.Create;
 end;
 
-procedure InitHAnimGimbalJointController22Part139;
+procedure InitHAnimGimbalJointController22Part142;
 begin
+Transform1605 := TTransformNode.Create;
 Transform1605.X3DName := 'jx_l_carpometacarpal_2';
 Transform1605.Translation := Vector3(0.1983, 0.8024, -0.028);
 Transform1606 := TTransformNode.Create;
@@ -17952,22 +19415,23 @@ Coordinate1616 := TCoordinateNode.Create;
 Coordinate1616.X3DName := 'lc_l_carpometacarpal_2_0';
 Coordinate1616.SetPoint([Vector3(0.1983, 0.8024, -0.028), Vector3(0.1983, 0.7815, -0.028)]);
 LineSet1615.Coord := Coordinate1616;
+AddLinePickGeometry(HAnimSegment1603, LineSet1615);
 Shape1611.Geometry := LineSet1615;
 HAnimSegment1603.FdChildren.Add(Shape1611);
 HAnimJoint1602.FdChildren.Add(HAnimSegment1603);
-HAnimJoint1617 := THAnimJointNode.Create;
-HAnimJoint1617.X3DName := 'hanim_l_metacarpophalangeal_2';
 end;
 
-procedure InitHAnimGimbalJointController22Part140;
+procedure InitHAnimGimbalJointController22Part143;
 begin
-HAnimJoint1617.X3DName := 'l_metacarpophalangeal_2';
+HAnimJoint1617 := THAnimJointNode.Create;
+HAnimJoint1617.X3DName := 'hanim_l_metacarpophalangeal_2';
+HAnimJoint1617.FdName.Value := 'l_metacarpophalangeal_2';
 HAnimJoint1617.Center := Vector3(0.1983, 0.7815, -0.028);
 HAnimJoint1617.SetLlimit([-0.2618, -0.0873, -1.5708]);
 HAnimJoint1617.SetUlimit([0.2618, 0.0873, 0.5236]);
 HAnimSegment1618 := THAnimSegmentNode.Create;
 HAnimSegment1618.X3DName := 'hanim_l_carpal_proximal_phalanx_2';
-HAnimSegment1618.X3DName := 'l_carpal_proximal_phalanx_2';
+HAnimSegment1618.FdName.Value := 'l_carpal_proximal_phalanx_2';
 TouchSensor1619 := TTouchSensorNode.Create;
 TouchSensor1619.X3DName := 'ts_l_metacarpophalangeal_2';
 TouchSensor1619.Description := 'l_metacarpophalangeal_2';
@@ -17999,12 +19463,12 @@ Appearance1627.FdLineProperties.Value := LineProperties1628;
 Material1629 := TMaterialNode.Create;
 Material1629.X3DName := 'lm_l_metacarpophalangeal_2';
 Material1629.DiffuseColor := Vector3(0, 0, 0);
-Material1629.EmissiveColor := Vector3(0.35, 0.55, 0.95);
-Appearance1627.Material := Material1629;
 end;
 
-procedure InitHAnimGimbalJointController22Part141;
+procedure InitHAnimGimbalJointController22Part144;
 begin
+Material1629.EmissiveColor := Vector3(0.35, 0.55, 0.95);
+Appearance1627.Material := Material1629;
 Shape1626.Appearance := Appearance1627;
 LineSet1630 := TLineSetNode.Create;
 LineSet1630.SetVertexCount([2]);
@@ -18012,18 +19476,19 @@ Coordinate1631 := TCoordinateNode.Create;
 Coordinate1631.X3DName := 'lc_l_metacarpophalangeal_2_0';
 Coordinate1631.SetPoint([Vector3(0.1983, 0.7815, -0.028), Vector3(0.2017, 0.7363, -0.0248)]);
 LineSet1630.Coord := Coordinate1631;
+AddLinePickGeometry(HAnimSegment1618, LineSet1630);
 Shape1626.Geometry := LineSet1630;
 HAnimSegment1618.FdChildren.Add(Shape1626);
 HAnimJoint1617.FdChildren.Add(HAnimSegment1618);
 HAnimJoint1632 := THAnimJointNode.Create;
 HAnimJoint1632.X3DName := 'hanim_l_carpal_proximal_interphalangeal_2';
-HAnimJoint1632.X3DName := 'l_carpal_proximal_interphalangeal_2';
+HAnimJoint1632.FdName.Value := 'l_carpal_proximal_interphalangeal_2';
 HAnimJoint1632.Center := Vector3(0.2017, 0.7363, -0.0248);
 HAnimJoint1632.SetLlimit([-0.0175, -0.0175, -1.9199]);
 HAnimJoint1632.SetUlimit([0.0175, 0.0175, 0]);
 HAnimSegment1633 := THAnimSegmentNode.Create;
 HAnimSegment1633.X3DName := 'hanim_l_carpal_middle_phalanx_2';
-HAnimSegment1633.X3DName := 'l_carpal_middle_phalanx_2';
+HAnimSegment1633.FdName.Value := 'l_carpal_middle_phalanx_2';
 TouchSensor1634 := TTouchSensorNode.Create;
 TouchSensor1634.X3DName := 'ts_l_carpal_proximal_interphalangeal_2';
 TouchSensor1634.Description := 'l_carpal_proximal_interphalangeal_2';
@@ -18042,13 +19507,13 @@ Appearance1638.Material := Material1639;
 Shape1637.Appearance := Appearance1638;
 Sphere1640 := TSphereNode.Create;
 Sphere1640.Radius := 0.03;
+end;
+
+procedure InitHAnimGimbalJointController22Part145;
+begin
 Shape1637.Geometry := Sphere1640;
 Transform1636.FdChildren.Add(Shape1637);
 Transform1635.FdChildren.Add(Transform1636);
-end;
-
-procedure InitHAnimGimbalJointController22Part142;
-begin
 HAnimSegment1633.FdChildren.Add(Transform1635);
 Shape1641 := TShapeNode.Create;
 Appearance1642 := TAppearanceNode.Create;
@@ -18068,31 +19533,32 @@ Coordinate1646 := TCoordinateNode.Create;
 Coordinate1646.X3DName := 'lc_l_carpal_proximal_interphalangeal_2_0';
 Coordinate1646.SetPoint([Vector3(0.2017, 0.7363, -0.0248), Vector3(0.2028, 0.7139, -0.0236)]);
 LineSet1645.Coord := Coordinate1646;
+AddLinePickGeometry(HAnimSegment1633, LineSet1645);
 Shape1641.Geometry := LineSet1645;
 HAnimSegment1633.FdChildren.Add(Shape1641);
 HAnimJoint1632.FdChildren.Add(HAnimSegment1633);
 HAnimJoint1647 := THAnimJointNode.Create;
 HAnimJoint1647.X3DName := 'hanim_l_carpal_distal_interphalangeal_2';
-HAnimJoint1647.X3DName := 'l_carpal_distal_interphalangeal_2';
+HAnimJoint1647.FdName.Value := 'l_carpal_distal_interphalangeal_2';
 HAnimJoint1647.Center := Vector3(0.2028, 0.7139, -0.0236);
 HAnimJoint1647.SetLlimit([-0.0175, -0.0175, -1.3963]);
 HAnimJoint1647.SetUlimit([0.0175, 0.0175, 0]);
 HAnimSegment1648 := THAnimSegmentNode.Create;
 HAnimSegment1648.X3DName := 'hanim_l_carpal_distal_phalanx_2';
-HAnimSegment1648.X3DName := 'l_carpal_distal_phalanx_2';
+HAnimSegment1648.FdName.Value := 'l_carpal_distal_phalanx_2';
 Group1649 := TGroupNode.Create;
 Group1649.X3DName := 'jg_l_carpal_distal_interphalangeal_2';
 TouchSensor1650 := TTouchSensorNode.Create;
 TouchSensor1650.X3DName := 'ts_l_carpal_distal_interphalangeal_2';
 TouchSensor1650.Description := 'l_carpal_distal_interphalangeal_2';
+end;
+
+procedure InitHAnimGimbalJointController22Part146;
+begin
 Group1649.FdChildren.Add(TouchSensor1650);
 Transform1651 := TTransformNode.Create;
 Transform1651.X3DName := 'jx_l_carpal_distal_interphalangeal_2';
 Transform1651.Translation := Vector3(0.2028, 0.7139, -0.0236);
-end;
-
-procedure InitHAnimGimbalJointController22Part143;
-begin
 Shape1652 := TShapeNode.Create;
 Appearance1653 := TAppearanceNode.Create;
 Appearance1653.X3DName := 'ap_l_carpal_distal_interphalangeal_2';
@@ -18124,28 +19590,29 @@ Coordinate1661 := TCoordinateNode.Create;
 Coordinate1661.X3DName := 'lc_l_carpal_distal_interphalangeal_2_0';
 Coordinate1661.SetPoint([Vector3(0.2028, 0.7139, -0.0236), Vector3(0.2039, 0.6915, -0.0224)]);
 LineSet1660.Coord := Coordinate1661;
+AddLinePickGeometry(Group1649, LineSet1660);
 Shape1656.Geometry := LineSet1660;
 Group1649.FdChildren.Add(Shape1656);
 HAnimSegment1648.FdChildren.Add(Group1649);
 HAnimJoint1647.FdChildren.Add(HAnimSegment1648);
+end;
+
+procedure InitHAnimGimbalJointController22Part147;
+begin
 HAnimJoint1632.FdChildren.Add(HAnimJoint1647);
 HAnimJoint1617.FdChildren.Add(HAnimJoint1632);
 HAnimJoint1602.FdChildren.Add(HAnimJoint1617);
 HAnimJoint1587.FdChildren.Add(HAnimJoint1602);
 HAnimJoint1500.FdChildren.Add(HAnimJoint1587);
-end;
-
-procedure InitHAnimGimbalJointController22Part144;
-begin
 HAnimJoint1662 := THAnimJointNode.Create;
 HAnimJoint1662.X3DName := 'hanim_l_midcarpal_3';
-HAnimJoint1662.X3DName := 'l_midcarpal_3';
+HAnimJoint1662.FdName.Value := 'l_midcarpal_3';
 HAnimJoint1662.Center := Vector3(0.1809, 0.7, -0.1067);
 HAnimJoint1662.SetLlimit([-0.1396, -0.0873, -0.1396]);
 HAnimJoint1662.SetUlimit([0.1396, 0.0873, 0.1396]);
 HAnimSegment1663 := THAnimSegmentNode.Create;
 HAnimSegment1663.X3DName := 'hanim_l_capitate';
-HAnimSegment1663.X3DName := 'l_capitate';
+HAnimSegment1663.FdName.Value := 'l_capitate';
 TouchSensor1664 := TTouchSensorNode.Create;
 TouchSensor1664.X3DName := 'ts_l_midcarpal_3';
 TouchSensor1664.Description := 'l_midcarpal_3';
@@ -18172,15 +19639,15 @@ Shape1671 := TShapeNode.Create;
 Appearance1672 := TAppearanceNode.Create;
 Appearance1672.X3DName := 'apl_l_midcarpal_3';
 LineProperties1673 := TLinePropertiesNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part148;
+begin
 LineProperties1673.LinewidthScaleFactor := 6;
 Appearance1672.FdLineProperties.Value := LineProperties1673;
 Material1674 := TMaterialNode.Create;
 Material1674.X3DName := 'lm_l_midcarpal_3';
 Material1674.DiffuseColor := Vector3(0, 0, 0);
-end;
-
-procedure InitHAnimGimbalJointController22Part145;
-begin
 Material1674.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 Appearance1672.Material := Material1674;
 Shape1671.Appearance := Appearance1672;
@@ -18190,18 +19657,19 @@ Coordinate1676 := TCoordinateNode.Create;
 Coordinate1676.X3DName := 'lc_l_midcarpal_3_0';
 Coordinate1676.SetPoint([Vector3(0.1809, 0.7, -0.1067), Vector3(0.1987, 0.8029, -0.053)]);
 LineSet1675.Coord := Coordinate1676;
+AddLinePickGeometry(HAnimSegment1663, LineSet1675);
 Shape1671.Geometry := LineSet1675;
 HAnimSegment1663.FdChildren.Add(Shape1671);
 HAnimJoint1662.FdChildren.Add(HAnimSegment1663);
 HAnimJoint1677 := THAnimJointNode.Create;
 HAnimJoint1677.X3DName := 'hanim_l_carpometacarpal_3';
-HAnimJoint1677.X3DName := 'l_carpometacarpal_3';
+HAnimJoint1677.FdName.Value := 'l_carpometacarpal_3';
 HAnimJoint1677.Center := Vector3(0.1987, 0.8029, -0.053);
 HAnimJoint1677.SetLlimit([-0.0873, -0.0175, -0.1396]);
 HAnimJoint1677.SetUlimit([0.0873, 0.0175, 0.1396]);
 HAnimSegment1678 := THAnimSegmentNode.Create;
 HAnimSegment1678.X3DName := 'hanim_l_metacarpal_3';
-HAnimSegment1678.X3DName := 'l_metacarpal_3';
+HAnimSegment1678.FdName.Value := 'l_metacarpal_3';
 TouchSensor1679 := TTouchSensorNode.Create;
 TouchSensor1679.X3DName := 'ts_l_carpometacarpal_3';
 TouchSensor1679.Description := 'l_carpometacarpal_3';
@@ -18215,16 +19683,16 @@ Appearance1683 := TAppearanceNode.Create;
 Appearance1683.X3DName := 'ap_l_carpometacarpal_3';
 Material1684 := TMaterialNode.Create;
 Material1684.X3DName := 'm_l_carpometacarpal_3';
+end;
+
+procedure InitHAnimGimbalJointController22Part149;
+begin
 Material1684.DiffuseColor := Vector3(0.35, 0.55, 0.95);
 Appearance1683.Material := Material1684;
 Shape1682.Appearance := Appearance1683;
 Sphere1685 := TSphereNode.Create;
 Sphere1685.Radius := 0.03;
 Shape1682.Geometry := Sphere1685;
-end;
-
-procedure InitHAnimGimbalJointController22Part146;
-begin
 Transform1681.FdChildren.Add(Shape1682);
 Transform1680.FdChildren.Add(Transform1681);
 HAnimSegment1678.FdChildren.Add(Transform1680);
@@ -18246,18 +19714,23 @@ Coordinate1691 := TCoordinateNode.Create;
 Coordinate1691.X3DName := 'lc_l_carpometacarpal_3_0';
 Coordinate1691.SetPoint([Vector3(0.1987, 0.8029, -0.053), Vector3(0.1987, 0.7818, -0.053)]);
 LineSet1690.Coord := Coordinate1691;
+AddLinePickGeometry(HAnimSegment1678, LineSet1690);
 Shape1686.Geometry := LineSet1690;
 HAnimSegment1678.FdChildren.Add(Shape1686);
 HAnimJoint1677.FdChildren.Add(HAnimSegment1678);
 HAnimJoint1692 := THAnimJointNode.Create;
 HAnimJoint1692.X3DName := 'hanim_l_metacarpophalangeal_3';
-HAnimJoint1692.X3DName := 'l_metacarpophalangeal_3';
+HAnimJoint1692.FdName.Value := 'l_metacarpophalangeal_3';
 HAnimJoint1692.Center := Vector3(0.1987, 0.7818, -0.053);
 HAnimJoint1692.SetLlimit([-0.2618, -0.0873, -1.5708]);
 HAnimJoint1692.SetUlimit([0.2618, 0.0873, 0.5236]);
 HAnimSegment1693 := THAnimSegmentNode.Create;
 HAnimSegment1693.X3DName := 'hanim_l_carpal_proximal_phalanx_3';
-HAnimSegment1693.X3DName := 'l_carpal_proximal_phalanx_3';
+HAnimSegment1693.FdName.Value := 'l_carpal_proximal_phalanx_3';
+end;
+
+procedure InitHAnimGimbalJointController22Part150;
+begin
 TouchSensor1694 := TTouchSensorNode.Create;
 TouchSensor1694.X3DName := 'ts_l_metacarpophalangeal_3';
 TouchSensor1694.Description := 'l_metacarpophalangeal_3';
@@ -18265,10 +19738,6 @@ HAnimSegment1693.FdChildren.Add(TouchSensor1694);
 Transform1695 := TTransformNode.Create;
 Transform1695.X3DName := 'jx_l_metacarpophalangeal_3';
 Transform1695.Translation := Vector3(0.1987, 0.7818, -0.053);
-end;
-
-procedure InitHAnimGimbalJointController22Part147;
-begin
 Transform1696 := TTransformNode.Create;
 Shape1697 := TShapeNode.Create;
 Appearance1698 := TAppearanceNode.Create;
@@ -18302,22 +19771,23 @@ Coordinate1706 := TCoordinateNode.Create;
 Coordinate1706.X3DName := 'lc_l_metacarpophalangeal_3_0';
 Coordinate1706.SetPoint([Vector3(0.1987, 0.7818, -0.053), Vector3(0.2013, 0.7273, -0.0503)]);
 LineSet1705.Coord := Coordinate1706;
+end;
+
+procedure InitHAnimGimbalJointController22Part151;
+begin
+AddLinePickGeometry(HAnimSegment1693, LineSet1705);
 Shape1701.Geometry := LineSet1705;
 HAnimSegment1693.FdChildren.Add(Shape1701);
 HAnimJoint1692.FdChildren.Add(HAnimSegment1693);
 HAnimJoint1707 := THAnimJointNode.Create;
 HAnimJoint1707.X3DName := 'hanim_l_carpal_proximal_interphalangeal_3';
-HAnimJoint1707.X3DName := 'l_carpal_proximal_interphalangeal_3';
+HAnimJoint1707.FdName.Value := 'l_carpal_proximal_interphalangeal_3';
 HAnimJoint1707.Center := Vector3(0.2013, 0.7273, -0.0503);
-end;
-
-procedure InitHAnimGimbalJointController22Part148;
-begin
 HAnimJoint1707.SetLlimit([-0.0175, -0.0175, -1.9199]);
 HAnimJoint1707.SetUlimit([0.0175, 0.0175, 0]);
 HAnimSegment1708 := THAnimSegmentNode.Create;
 HAnimSegment1708.X3DName := 'hanim_l_carpal_middle_phalanx_3';
-HAnimSegment1708.X3DName := 'l_carpal_middle_phalanx_3';
+HAnimSegment1708.FdName.Value := 'l_carpal_middle_phalanx_3';
 TouchSensor1709 := TTouchSensorNode.Create;
 TouchSensor1709.X3DName := 'ts_l_carpal_proximal_interphalangeal_3';
 TouchSensor1709.Description := 'l_carpal_proximal_interphalangeal_3';
@@ -18345,6 +19815,10 @@ Appearance1717 := TAppearanceNode.Create;
 Appearance1717.X3DName := 'apl_l_carpal_proximal_interphalangeal_3';
 LineProperties1718 := TLinePropertiesNode.Create;
 LineProperties1718.LinewidthScaleFactor := 6;
+end;
+
+procedure InitHAnimGimbalJointController22Part152;
+begin
 Appearance1717.FdLineProperties.Value := LineProperties1718;
 Material1719 := TMaterialNode.Create;
 Material1719.X3DName := 'lm_l_carpal_proximal_interphalangeal_3';
@@ -18353,27 +19827,24 @@ Material1719.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 Appearance1717.Material := Material1719;
 Shape1716.Appearance := Appearance1717;
 LineSet1720 := TLineSetNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part149;
-begin
 LineSet1720.SetVertexCount([2]);
 Coordinate1721 := TCoordinateNode.Create;
 Coordinate1721.X3DName := 'lc_l_carpal_proximal_interphalangeal_3_0';
 Coordinate1721.SetPoint([Vector3(0.2013, 0.7273, -0.0503), Vector3(0.2026, 0.7011, -0.0494)]);
 LineSet1720.Coord := Coordinate1721;
+AddLinePickGeometry(HAnimSegment1708, LineSet1720);
 Shape1716.Geometry := LineSet1720;
 HAnimSegment1708.FdChildren.Add(Shape1716);
 HAnimJoint1707.FdChildren.Add(HAnimSegment1708);
 HAnimJoint1722 := THAnimJointNode.Create;
 HAnimJoint1722.X3DName := 'hanim_l_carpal_distal_interphalangeal_3';
-HAnimJoint1722.X3DName := 'l_carpal_distal_interphalangeal_3';
+HAnimJoint1722.FdName.Value := 'l_carpal_distal_interphalangeal_3';
 HAnimJoint1722.Center := Vector3(0.2026, 0.7011, -0.0494);
 HAnimJoint1722.SetLlimit([-0.0175, -0.0175, -1.3963]);
 HAnimJoint1722.SetUlimit([0.0175, 0.0175, 0]);
 HAnimSegment1723 := THAnimSegmentNode.Create;
 HAnimSegment1723.X3DName := 'hanim_l_carpal_distal_phalanx_3';
-HAnimSegment1723.X3DName := 'l_carpal_distal_phalanx_3';
+HAnimSegment1723.FdName.Value := 'l_carpal_distal_phalanx_3';
 Group1724 := TGroupNode.Create;
 Group1724.X3DName := 'jg_l_carpal_distal_interphalangeal_3';
 TouchSensor1725 := TTouchSensorNode.Create;
@@ -18388,6 +19859,10 @@ Appearance1728 := TAppearanceNode.Create;
 Appearance1728.X3DName := 'ap_l_carpal_distal_interphalangeal_3';
 Material1729 := TMaterialNode.Create;
 Material1729.X3DName := 'm_l_carpal_distal_interphalangeal_3';
+end;
+
+procedure InitHAnimGimbalJointController22Part153;
+begin
 Material1729.DiffuseColor := Vector3(0.35, 0.55, 0.95);
 Appearance1728.Material := Material1729;
 Shape1727.Appearance := Appearance1728;
@@ -18397,10 +19872,6 @@ Shape1727.Geometry := Sphere1730;
 Transform1726.FdChildren.Add(Shape1727);
 Group1724.FdChildren.Add(Transform1726);
 Shape1731 := TShapeNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part150;
-begin
 Appearance1732 := TAppearanceNode.Create;
 Appearance1732.X3DName := 'apl_l_carpal_distal_interphalangeal_3';
 LineProperties1733 := TLinePropertiesNode.Create;
@@ -18418,6 +19889,7 @@ Coordinate1736 := TCoordinateNode.Create;
 Coordinate1736.X3DName := 'lc_l_carpal_distal_interphalangeal_3_0';
 Coordinate1736.SetPoint([Vector3(0.2026, 0.7011, -0.0494), Vector3(0.2039, 0.6749, -0.0485)]);
 LineSet1735.Coord := Coordinate1736;
+AddLinePickGeometry(Group1724, LineSet1735);
 Shape1731.Geometry := LineSet1735;
 Group1724.FdChildren.Add(Shape1731);
 HAnimSegment1723.FdChildren.Add(Group1724);
@@ -18429,22 +19901,22 @@ HAnimJoint1662.FdChildren.Add(HAnimJoint1677);
 HAnimJoint1500.FdChildren.Add(HAnimJoint1662);
 HAnimJoint1737 := THAnimJointNode.Create;
 HAnimJoint1737.X3DName := 'hanim_l_midcarpal_4_5';
-HAnimJoint1737.X3DName := 'l_midcarpal_4_5';
+HAnimJoint1737.FdName.Value := 'l_midcarpal_4_5';
 HAnimJoint1737.Center := Vector3(0.1809, 0.6973, -0.1276);
+end;
+
+procedure InitHAnimGimbalJointController22Part154;
+begin
 HAnimJoint1737.SetLlimit([-0.1396, -0.0873, -0.1396]);
 HAnimJoint1737.SetUlimit([0.1396, 0.0873, 0.1396]);
 HAnimSegment1738 := THAnimSegmentNode.Create;
 HAnimSegment1738.X3DName := 'hanim_l_hamate';
-HAnimSegment1738.X3DName := 'l_hamate';
+HAnimSegment1738.FdName.Value := 'l_hamate';
 TouchSensor1739 := TTouchSensorNode.Create;
 TouchSensor1739.X3DName := 'ts_l_midcarpal_4_5';
 TouchSensor1739.Description := 'l_midcarpal_4_5';
 HAnimSegment1738.FdChildren.Add(TouchSensor1739);
 Transform1740 := TTransformNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part151;
-begin
 Transform1740.X3DName := 'jx_l_midcarpal_4_5';
 Transform1740.Translation := Vector3(0.1809, 0.6973, -0.1276);
 Transform1741 := TTransformNode.Create;
@@ -18475,37 +19947,39 @@ Material1749.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 Appearance1747.Material := Material1749;
 Shape1746.Appearance := Appearance1747;
 LineSet1750 := TLineSetNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part155;
+begin
 LineSet1750.SetVertexCount([2]);
 Coordinate1751 := TCoordinateNode.Create;
 Coordinate1751.X3DName := 'lc_l_midcarpal_4_5_0';
 Coordinate1751.SetPoint([Vector3(0.1809, 0.6973, -0.1276), Vector3(0.1956, 0.8019, -0.0794)]);
 LineSet1750.Coord := Coordinate1751;
+AddLinePickGeometry(HAnimSegment1738, LineSet1750);
 Shape1746.Geometry := LineSet1750;
 HAnimSegment1738.FdChildren.Add(Shape1746);
 Shape1752 := TShapeNode.Create;
 Shape1752.Appearance := Appearance1747;
 LineSet1754 := TLineSetNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part152;
-begin
 LineSet1754.SetVertexCount([2]);
 Coordinate1755 := TCoordinateNode.Create;
 Coordinate1755.X3DName := 'lc_l_midcarpal_4_5_1';
 Coordinate1755.SetPoint([Vector3(0.1809, 0.6973, -0.1276), Vector3(0.1925, 0.8066, -0.1036)]);
 LineSet1754.Coord := Coordinate1755;
+AddLinePickGeometry(HAnimSegment1738, LineSet1754);
 Shape1752.Geometry := LineSet1754;
 HAnimSegment1738.FdChildren.Add(Shape1752);
 HAnimJoint1737.FdChildren.Add(HAnimSegment1738);
 HAnimJoint1756 := THAnimJointNode.Create;
 HAnimJoint1756.X3DName := 'hanim_l_carpometacarpal_4';
-HAnimJoint1756.X3DName := 'l_carpometacarpal_4';
+HAnimJoint1756.FdName.Value := 'l_carpometacarpal_4';
 HAnimJoint1756.Center := Vector3(0.1956, 0.8019, -0.0794);
 HAnimJoint1756.SetLlimit([-0.0873, -0.0175, -0.1396]);
 HAnimJoint1756.SetUlimit([0.0873, 0.0175, 0.1396]);
 HAnimSegment1757 := THAnimSegmentNode.Create;
 HAnimSegment1757.X3DName := 'hanim_l_metacarpal_4';
-HAnimSegment1757.X3DName := 'l_metacarpal_4';
+HAnimSegment1757.FdName.Value := 'l_metacarpal_4';
 TouchSensor1758 := TTouchSensorNode.Create;
 TouchSensor1758.X3DName := 'ts_l_carpometacarpal_4';
 TouchSensor1758.Description := 'l_carpometacarpal_4';
@@ -18517,6 +19991,10 @@ Transform1760 := TTransformNode.Create;
 Shape1761 := TShapeNode.Create;
 Appearance1762 := TAppearanceNode.Create;
 Appearance1762.X3DName := 'ap_l_carpometacarpal_4';
+end;
+
+procedure InitHAnimGimbalJointController22Part156;
+begin
 Material1763 := TMaterialNode.Create;
 Material1763.X3DName := 'm_l_carpometacarpal_4';
 Material1763.DiffuseColor := Vector3(0.35, 0.55, 0.95);
@@ -18529,10 +20007,6 @@ Transform1760.FdChildren.Add(Shape1761);
 Transform1759.FdChildren.Add(Transform1760);
 HAnimSegment1757.FdChildren.Add(Transform1759);
 Shape1765 := TShapeNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part153;
-begin
 Appearance1766 := TAppearanceNode.Create;
 Appearance1766.X3DName := 'apl_l_carpometacarpal_4';
 LineProperties1767 := TLinePropertiesNode.Create;
@@ -18550,18 +20024,23 @@ Coordinate1770 := TCoordinateNode.Create;
 Coordinate1770.X3DName := 'lc_l_carpometacarpal_4_0';
 Coordinate1770.SetPoint([Vector3(0.1956, 0.8019, -0.0794), Vector3(0.1956, 0.7815, -0.0794)]);
 LineSet1769.Coord := Coordinate1770;
+AddLinePickGeometry(HAnimSegment1757, LineSet1769);
 Shape1765.Geometry := LineSet1769;
 HAnimSegment1757.FdChildren.Add(Shape1765);
 HAnimJoint1756.FdChildren.Add(HAnimSegment1757);
 HAnimJoint1771 := THAnimJointNode.Create;
 HAnimJoint1771.X3DName := 'hanim_l_metacarpophalangeal_4';
-HAnimJoint1771.X3DName := 'l_metacarpophalangeal_4';
+HAnimJoint1771.FdName.Value := 'l_metacarpophalangeal_4';
 HAnimJoint1771.Center := Vector3(0.1956, 0.7815, -0.0794);
 HAnimJoint1771.SetLlimit([-0.2618, -0.0873, -1.5708]);
 HAnimJoint1771.SetUlimit([0.2618, 0.0873, 0.5236]);
 HAnimSegment1772 := THAnimSegmentNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part157;
+begin
 HAnimSegment1772.X3DName := 'hanim_l_carpal_proximal_phalanx_4';
-HAnimSegment1772.X3DName := 'l_carpal_proximal_phalanx_4';
+HAnimSegment1772.FdName.Value := 'l_carpal_proximal_phalanx_4';
 TouchSensor1773 := TTouchSensorNode.Create;
 TouchSensor1773.X3DName := 'ts_l_metacarpophalangeal_4';
 TouchSensor1773.Description := 'l_metacarpophalangeal_4';
@@ -18573,10 +20052,6 @@ Transform1775 := TTransformNode.Create;
 Shape1776 := TShapeNode.Create;
 Appearance1777 := TAppearanceNode.Create;
 Appearance1777.X3DName := 'ap_l_metacarpophalangeal_4';
-end;
-
-procedure InitHAnimGimbalJointController22Part154;
-begin
 Material1778 := TMaterialNode.Create;
 Material1778.X3DName := 'm_l_metacarpophalangeal_4';
 Material1778.DiffuseColor := Vector3(0.35, 0.55, 0.95);
@@ -18604,24 +20079,25 @@ LineSet1784 := TLineSetNode.Create;
 LineSet1784.SetVertexCount([2]);
 Coordinate1785 := TCoordinateNode.Create;
 Coordinate1785.X3DName := 'lc_l_metacarpophalangeal_4_0';
+end;
+
+procedure InitHAnimGimbalJointController22Part158;
+begin
 Coordinate1785.SetPoint([Vector3(0.1956, 0.7815, -0.0794), Vector3(0.1973, 0.7287, -0.0777)]);
 LineSet1784.Coord := Coordinate1785;
+AddLinePickGeometry(HAnimSegment1772, LineSet1784);
 Shape1780.Geometry := LineSet1784;
 HAnimSegment1772.FdChildren.Add(Shape1780);
 HAnimJoint1771.FdChildren.Add(HAnimSegment1772);
 HAnimJoint1786 := THAnimJointNode.Create;
 HAnimJoint1786.X3DName := 'hanim_l_carpal_proximal_interphalangeal_4';
-HAnimJoint1786.X3DName := 'l_carpal_proximal_interphalangeal_4';
+HAnimJoint1786.FdName.Value := 'l_carpal_proximal_interphalangeal_4';
 HAnimJoint1786.Center := Vector3(0.1973, 0.7287, -0.0777);
 HAnimJoint1786.SetLlimit([-0.0175, -0.0175, -1.9199]);
 HAnimJoint1786.SetUlimit([0.0175, 0.0175, 0]);
 HAnimSegment1787 := THAnimSegmentNode.Create;
 HAnimSegment1787.X3DName := 'hanim_l_carpal_middle_phalanx_4';
-end;
-
-procedure InitHAnimGimbalJointController22Part155;
-begin
-HAnimSegment1787.X3DName := 'l_carpal_middle_phalanx_4';
+HAnimSegment1787.FdName.Value := 'l_carpal_middle_phalanx_4';
 TouchSensor1788 := TTouchSensorNode.Create;
 TouchSensor1788.X3DName := 'ts_l_carpal_proximal_interphalangeal_4';
 TouchSensor1788.Description := 'l_carpal_proximal_interphalangeal_4';
@@ -18647,6 +20123,10 @@ HAnimSegment1787.FdChildren.Add(Transform1789);
 Shape1795 := TShapeNode.Create;
 Appearance1796 := TAppearanceNode.Create;
 Appearance1796.X3DName := 'apl_l_carpal_proximal_interphalangeal_4';
+end;
+
+procedure InitHAnimGimbalJointController22Part159;
+begin
 LineProperties1797 := TLinePropertiesNode.Create;
 LineProperties1797.LinewidthScaleFactor := 6;
 Appearance1796.FdLineProperties.Value := LineProperties1797;
@@ -18661,23 +20141,20 @@ LineSet1799.SetVertexCount([2]);
 Coordinate1800 := TCoordinateNode.Create;
 Coordinate1800.X3DName := 'lc_l_carpal_proximal_interphalangeal_4_0';
 Coordinate1800.SetPoint([Vector3(0.1973, 0.7287, -0.0777), Vector3(0.1983, 0.7045, -0.0767)]);
-end;
-
-procedure InitHAnimGimbalJointController22Part156;
-begin
 LineSet1799.Coord := Coordinate1800;
+AddLinePickGeometry(HAnimSegment1787, LineSet1799);
 Shape1795.Geometry := LineSet1799;
 HAnimSegment1787.FdChildren.Add(Shape1795);
 HAnimJoint1786.FdChildren.Add(HAnimSegment1787);
 HAnimJoint1801 := THAnimJointNode.Create;
 HAnimJoint1801.X3DName := 'hanim_l_carpal_distal_interphalangeal_4';
-HAnimJoint1801.X3DName := 'l_carpal_distal_interphalangeal_4';
+HAnimJoint1801.FdName.Value := 'l_carpal_distal_interphalangeal_4';
 HAnimJoint1801.Center := Vector3(0.1983, 0.7045, -0.0767);
 HAnimJoint1801.SetLlimit([-0.0175, -0.0175, -1.3963]);
 HAnimJoint1801.SetUlimit([0.0175, 0.0175, 0]);
 HAnimSegment1802 := THAnimSegmentNode.Create;
 HAnimSegment1802.X3DName := 'hanim_l_carpal_distal_phalanx_4';
-HAnimSegment1802.X3DName := 'l_carpal_distal_phalanx_4';
+HAnimSegment1802.FdName.Value := 'l_carpal_distal_phalanx_4';
 Group1803 := TGroupNode.Create;
 Group1803.X3DName := 'jg_l_carpal_distal_interphalangeal_4';
 TouchSensor1804 := TTouchSensorNode.Create;
@@ -18690,6 +20167,10 @@ Transform1805.Translation := Vector3(0.1983, 0.7045, -0.0767);
 Shape1806 := TShapeNode.Create;
 Appearance1807 := TAppearanceNode.Create;
 Appearance1807.X3DName := 'ap_l_carpal_distal_interphalangeal_4';
+end;
+
+procedure InitHAnimGimbalJointController22Part160;
+begin
 Material1808 := TMaterialNode.Create;
 Material1808.X3DName := 'm_l_carpal_distal_interphalangeal_4';
 Material1808.DiffuseColor := Vector3(0.35, 0.55, 0.95);
@@ -18705,10 +20186,6 @@ Appearance1811 := TAppearanceNode.Create;
 Appearance1811.X3DName := 'apl_l_carpal_distal_interphalangeal_4';
 LineProperties1812 := TLinePropertiesNode.Create;
 LineProperties1812.LinewidthScaleFactor := 6;
-end;
-
-procedure InitHAnimGimbalJointController22Part157;
-begin
 Appearance1811.FdLineProperties.Value := LineProperties1812;
 Material1813 := TMaterialNode.Create;
 Material1813.X3DName := 'lm_l_carpal_distal_interphalangeal_4';
@@ -18722,6 +20199,7 @@ Coordinate1815 := TCoordinateNode.Create;
 Coordinate1815.X3DName := 'lc_l_carpal_distal_interphalangeal_4_0';
 Coordinate1815.SetPoint([Vector3(0.1983, 0.7045, -0.0767), Vector3(0.1993, 0.6803, -0.0757)]);
 LineSet1814.Coord := Coordinate1815;
+AddLinePickGeometry(Group1803, LineSet1814);
 Shape1810.Geometry := LineSet1814;
 Group1803.FdChildren.Add(Shape1810);
 HAnimSegment1802.FdChildren.Add(Group1803);
@@ -18732,13 +20210,17 @@ HAnimJoint1756.FdChildren.Add(HAnimJoint1771);
 HAnimJoint1737.FdChildren.Add(HAnimJoint1756);
 HAnimJoint1816 := THAnimJointNode.Create;
 HAnimJoint1816.X3DName := 'hanim_l_carpometacarpal_5';
-HAnimJoint1816.X3DName := 'l_carpometacarpal_5';
+HAnimJoint1816.FdName.Value := 'l_carpometacarpal_5';
+end;
+
+procedure InitHAnimGimbalJointController22Part161;
+begin
 HAnimJoint1816.Center := Vector3(0.1925, 0.8066, -0.1036);
 HAnimJoint1816.SetLlimit([-0.0873, -0.0175, -0.1396]);
 HAnimJoint1816.SetUlimit([0.0873, 0.0175, 0.1396]);
 HAnimSegment1817 := THAnimSegmentNode.Create;
 HAnimSegment1817.X3DName := 'hanim_l_metacarpal_5';
-HAnimSegment1817.X3DName := 'l_metacarpal_5';
+HAnimSegment1817.FdName.Value := 'l_metacarpal_5';
 TouchSensor1818 := TTouchSensorNode.Create;
 TouchSensor1818.X3DName := 'ts_l_carpometacarpal_5';
 TouchSensor1818.Description := 'l_carpometacarpal_5';
@@ -18749,10 +20231,6 @@ Transform1819.Translation := Vector3(0.1925, 0.8066, -0.1036);
 Transform1820 := TTransformNode.Create;
 Shape1821 := TShapeNode.Create;
 Appearance1822 := TAppearanceNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part158;
-begin
 Appearance1822.X3DName := 'ap_l_carpometacarpal_5';
 Material1823 := TMaterialNode.Create;
 Material1823.X3DName := 'm_l_carpometacarpal_5';
@@ -18777,28 +20255,29 @@ Material1828.DiffuseColor := Vector3(0, 0, 0);
 Material1828.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 Appearance1826.Material := Material1828;
 Shape1825.Appearance := Appearance1826;
+end;
+
+procedure InitHAnimGimbalJointController22Part162;
+begin
 LineSet1829 := TLineSetNode.Create;
 LineSet1829.SetVertexCount([2]);
 Coordinate1830 := TCoordinateNode.Create;
 Coordinate1830.X3DName := 'lc_l_carpometacarpal_5_0';
 Coordinate1830.SetPoint([Vector3(0.1925, 0.8066, -0.1036), Vector3(0.1925, 0.7866, -0.1036)]);
 LineSet1829.Coord := Coordinate1830;
+AddLinePickGeometry(HAnimSegment1817, LineSet1829);
 Shape1825.Geometry := LineSet1829;
 HAnimSegment1817.FdChildren.Add(Shape1825);
 HAnimJoint1816.FdChildren.Add(HAnimSegment1817);
 HAnimJoint1831 := THAnimJointNode.Create;
 HAnimJoint1831.X3DName := 'hanim_l_metacarpophalangeal_5';
-HAnimJoint1831.X3DName := 'l_metacarpophalangeal_5';
+HAnimJoint1831.FdName.Value := 'l_metacarpophalangeal_5';
 HAnimJoint1831.Center := Vector3(0.1925, 0.7866, -0.1036);
 HAnimJoint1831.SetLlimit([-0.2618, -0.0873, -1.5708]);
 HAnimJoint1831.SetUlimit([0.2618, 0.0873, 0.5236]);
 HAnimSegment1832 := THAnimSegmentNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part159;
-begin
 HAnimSegment1832.X3DName := 'hanim_l_carpal_proximal_phalanx_5';
-HAnimSegment1832.X3DName := 'l_carpal_proximal_phalanx_5';
+HAnimSegment1832.FdName.Value := 'l_carpal_proximal_phalanx_5';
 TouchSensor1833 := TTouchSensorNode.Create;
 TouchSensor1833.X3DName := 'ts_l_metacarpophalangeal_5';
 TouchSensor1833.Description := 'l_metacarpophalangeal_5';
@@ -18820,6 +20299,10 @@ Sphere1839.Radius := 0.03;
 Shape1836.Geometry := Sphere1839;
 Transform1835.FdChildren.Add(Shape1836);
 Transform1834.FdChildren.Add(Transform1835);
+end;
+
+procedure InitHAnimGimbalJointController22Part163;
+begin
 HAnimSegment1832.FdChildren.Add(Transform1834);
 Shape1840 := TShapeNode.Create;
 Appearance1841 := TAppearanceNode.Create;
@@ -18837,24 +20320,21 @@ LineSet1844 := TLineSetNode.Create;
 LineSet1844.SetVertexCount([2]);
 Coordinate1845 := TCoordinateNode.Create;
 Coordinate1845.X3DName := 'lc_l_metacarpophalangeal_5_0';
-end;
-
-procedure InitHAnimGimbalJointController22Part160;
-begin
 Coordinate1845.SetPoint([Vector3(0.1925, 0.7866, -0.1036), Vector3(0.1938, 0.7452, -0.1024)]);
 LineSet1844.Coord := Coordinate1845;
+AddLinePickGeometry(HAnimSegment1832, LineSet1844);
 Shape1840.Geometry := LineSet1844;
 HAnimSegment1832.FdChildren.Add(Shape1840);
 HAnimJoint1831.FdChildren.Add(HAnimSegment1832);
 HAnimJoint1846 := THAnimJointNode.Create;
 HAnimJoint1846.X3DName := 'hanim_l_carpal_proximal_interphalangeal_5';
-HAnimJoint1846.X3DName := 'l_carpal_proximal_interphalangeal_5';
+HAnimJoint1846.FdName.Value := 'l_carpal_proximal_interphalangeal_5';
 HAnimJoint1846.Center := Vector3(0.1938, 0.7452, -0.1024);
 HAnimJoint1846.SetLlimit([-0.0175, -0.0175, -1.9199]);
 HAnimJoint1846.SetUlimit([0.0175, 0.0175, 0]);
 HAnimSegment1847 := THAnimSegmentNode.Create;
 HAnimSegment1847.X3DName := 'hanim_l_carpal_middle_phalanx_5';
-HAnimSegment1847.X3DName := 'l_carpal_middle_phalanx_5';
+HAnimSegment1847.FdName.Value := 'l_carpal_middle_phalanx_5';
 TouchSensor1848 := TTouchSensorNode.Create;
 TouchSensor1848.X3DName := 'ts_l_carpal_proximal_interphalangeal_5';
 TouchSensor1848.Description := 'l_carpal_proximal_interphalangeal_5';
@@ -18863,6 +20343,10 @@ Transform1849 := TTransformNode.Create;
 Transform1849.X3DName := 'jx_l_carpal_proximal_interphalangeal_5';
 Transform1849.Translation := Vector3(0.1938, 0.7452, -0.1024);
 Transform1850 := TTransformNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part164;
+begin
 Shape1851 := TShapeNode.Create;
 Appearance1852 := TAppearanceNode.Create;
 Appearance1852.X3DName := 'ap_l_carpal_proximal_interphalangeal_5';
@@ -18881,10 +20365,6 @@ Shape1855 := TShapeNode.Create;
 Appearance1856 := TAppearanceNode.Create;
 Appearance1856.X3DName := 'apl_l_carpal_proximal_interphalangeal_5';
 LineProperties1857 := TLinePropertiesNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part161;
-begin
 LineProperties1857.LinewidthScaleFactor := 6;
 Appearance1856.FdLineProperties.Value := LineProperties1857;
 Material1858 := TMaterialNode.Create;
@@ -18899,18 +20379,23 @@ Coordinate1860 := TCoordinateNode.Create;
 Coordinate1860.X3DName := 'lc_l_carpal_proximal_interphalangeal_5_0';
 Coordinate1860.SetPoint([Vector3(0.1938, 0.7452, -0.1024), Vector3(0.1948, 0.7277, -0.1017)]);
 LineSet1859.Coord := Coordinate1860;
+AddLinePickGeometry(HAnimSegment1847, LineSet1859);
 Shape1855.Geometry := LineSet1859;
 HAnimSegment1847.FdChildren.Add(Shape1855);
 HAnimJoint1846.FdChildren.Add(HAnimSegment1847);
 HAnimJoint1861 := THAnimJointNode.Create;
 HAnimJoint1861.X3DName := 'hanim_l_carpal_distal_interphalangeal_5';
-HAnimJoint1861.X3DName := 'l_carpal_distal_interphalangeal_5';
+HAnimJoint1861.FdName.Value := 'l_carpal_distal_interphalangeal_5';
 HAnimJoint1861.Center := Vector3(0.1948, 0.7277, -0.1017);
+end;
+
+procedure InitHAnimGimbalJointController22Part165;
+begin
 HAnimJoint1861.SetLlimit([-0.0175, -0.0175, -1.3963]);
 HAnimJoint1861.SetUlimit([0.0175, 0.0175, 0]);
 HAnimSegment1862 := THAnimSegmentNode.Create;
 HAnimSegment1862.X3DName := 'hanim_l_carpal_distal_phalanx_5';
-HAnimSegment1862.X3DName := 'l_carpal_distal_phalanx_5';
+HAnimSegment1862.FdName.Value := 'l_carpal_distal_phalanx_5';
 Group1863 := TGroupNode.Create;
 Group1863.X3DName := 'jg_l_carpal_distal_interphalangeal_5';
 TouchSensor1864 := TTouchSensorNode.Create;
@@ -18925,10 +20410,6 @@ Appearance1867 := TAppearanceNode.Create;
 Appearance1867.X3DName := 'ap_l_carpal_distal_interphalangeal_5';
 Material1868 := TMaterialNode.Create;
 Material1868.X3DName := 'm_l_carpal_distal_interphalangeal_5';
-end;
-
-procedure InitHAnimGimbalJointController22Part162;
-begin
 Material1868.DiffuseColor := Vector3(0.35, 0.55, 0.95);
 Appearance1867.Material := Material1868;
 Shape1866.Appearance := Appearance1867;
@@ -18950,11 +20431,16 @@ Material1873.EmissiveColor := Vector3(0.35, 0.55, 0.95);
 Appearance1871.Material := Material1873;
 Shape1870.Appearance := Appearance1871;
 LineSet1874 := TLineSetNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part166;
+begin
 LineSet1874.SetVertexCount([2]);
 Coordinate1875 := TCoordinateNode.Create;
 Coordinate1875.X3DName := 'lc_l_carpal_distal_interphalangeal_5_0';
 Coordinate1875.SetPoint([Vector3(0.1948, 0.7277, -0.1017), Vector3(0.1958, 0.7102, -0.101)]);
 LineSet1874.Coord := Coordinate1875;
+AddLinePickGeometry(Group1863, LineSet1874);
 Shape1870.Geometry := LineSet1874;
 Group1863.FdChildren.Add(Shape1870);
 HAnimSegment1862.FdChildren.Add(Group1863);
@@ -18969,19 +20455,15 @@ HAnimJoint1470.FdChildren.Add(HAnimJoint1485);
 HAnimJoint1455.FdChildren.Add(HAnimJoint1470);
 HAnimJoint1440.FdChildren.Add(HAnimJoint1455);
 HAnimJoint1168.FdChildren.Add(HAnimJoint1440);
-end;
-
-procedure InitHAnimGimbalJointController22Part163;
-begin
 HAnimJoint1876 := THAnimJointNode.Create;
 HAnimJoint1876.X3DName := 'hanim_r_sternoclavicular';
-HAnimJoint1876.X3DName := 'r_sternoclavicular';
+HAnimJoint1876.FdName.Value := 'r_sternoclavicular';
 HAnimJoint1876.Center := Vector3(-0.0694, 1.46, -0.033);
 HAnimJoint1876.SetLlimit([-0.3491, -0.2618, -0.4363]);
 HAnimJoint1876.SetUlimit([0.3491, 0.3491, 0.1745]);
 HAnimSegment1877 := THAnimSegmentNode.Create;
 HAnimSegment1877.X3DName := 'hanim_r_clavicle';
-HAnimSegment1877.X3DName := 'r_clavicle';
+HAnimSegment1877.FdName.Value := 'r_clavicle';
 TouchSensor1878 := TTouchSensorNode.Create;
 TouchSensor1878.X3DName := 'ts_r_sternoclavicular';
 TouchSensor1878.Description := 'r_sternoclavicular';
@@ -18993,6 +20475,10 @@ Transform1880 := TTransformNode.Create;
 Shape1881 := TShapeNode.Create;
 Appearance1882 := TAppearanceNode.Create;
 Appearance1882.X3DName := 'ap_r_sternoclavicular';
+end;
+
+procedure InitHAnimGimbalJointController22Part167;
+begin
 Material1883 := TMaterialNode.Create;
 Material1883.X3DName := 'm_r_sternoclavicular';
 Material1883.DiffuseColor := Vector3(0.95, 0.45, 0.35);
@@ -19013,10 +20499,6 @@ Appearance1886.FdLineProperties.Value := LineProperties1887;
 Material1888 := TMaterialNode.Create;
 Material1888.X3DName := 'lm_r_sternoclavicular';
 Material1888.DiffuseColor := Vector3(0, 0, 0);
-end;
-
-procedure InitHAnimGimbalJointController22Part164;
-begin
 Material1888.EmissiveColor := Vector3(0.95, 0.45, 0.35);
 Appearance1886.Material := Material1888;
 Shape1885.Appearance := Appearance1886;
@@ -19026,18 +20508,23 @@ Coordinate1890 := TCoordinateNode.Create;
 Coordinate1890.X3DName := 'lc_r_sternoclavicular_0';
 Coordinate1890.SetPoint([Vector3(-0.0694, 1.46, -0.033), Vector3(-0.0836, 1.4281, -0.0401)]);
 LineSet1889.Coord := Coordinate1890;
+AddLinePickGeometry(HAnimSegment1877, LineSet1889);
 Shape1885.Geometry := LineSet1889;
 HAnimSegment1877.FdChildren.Add(Shape1885);
 HAnimJoint1876.FdChildren.Add(HAnimSegment1877);
 HAnimJoint1891 := THAnimJointNode.Create;
 HAnimJoint1891.X3DName := 'hanim_r_acromioclavicular';
-HAnimJoint1891.X3DName := 'r_acromioclavicular';
+HAnimJoint1891.FdName.Value := 'r_acromioclavicular';
 HAnimJoint1891.Center := Vector3(-0.0836, 1.4281, -0.0401);
 HAnimJoint1891.SetLlimit([-0.1745, -0.1745, -0.1745]);
 HAnimJoint1891.SetUlimit([0.1745, 0.1745, 0.1745]);
 HAnimSegment1892 := THAnimSegmentNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part168;
+begin
 HAnimSegment1892.X3DName := 'hanim_r_scapula';
-HAnimSegment1892.X3DName := 'r_scapula';
+HAnimSegment1892.FdName.Value := 'r_scapula';
 TouchSensor1893 := TTouchSensorNode.Create;
 TouchSensor1893.X3DName := 'ts_r_acromioclavicular';
 TouchSensor1893.Description := 'r_acromioclavicular';
@@ -19057,10 +20544,6 @@ Shape1896.Appearance := Appearance1897;
 Sphere1899 := TSphereNode.Create;
 Sphere1899.Radius := 0.03;
 Shape1896.Geometry := Sphere1899;
-end;
-
-procedure InitHAnimGimbalJointController22Part165;
-begin
 Transform1895.FdChildren.Add(Shape1896);
 Transform1894.FdChildren.Add(Transform1895);
 HAnimSegment1892.FdChildren.Add(Transform1894);
@@ -19080,20 +20563,25 @@ LineSet1904 := TLineSetNode.Create;
 LineSet1904.SetVertexCount([2]);
 Coordinate1905 := TCoordinateNode.Create;
 Coordinate1905.X3DName := 'lc_r_acromioclavicular_0';
+end;
+
+procedure InitHAnimGimbalJointController22Part169;
+begin
 Coordinate1905.SetPoint([Vector3(-0.0836, 1.4281, -0.0401), Vector3(-0.1907, 1.4407, -0.0325)]);
 LineSet1904.Coord := Coordinate1905;
+AddLinePickGeometry(HAnimSegment1892, LineSet1904);
 Shape1900.Geometry := LineSet1904;
 HAnimSegment1892.FdChildren.Add(Shape1900);
 HAnimJoint1891.FdChildren.Add(HAnimSegment1892);
 HAnimJoint1906 := THAnimJointNode.Create;
 HAnimJoint1906.X3DName := 'hanim_r_shoulder';
-HAnimJoint1906.X3DName := 'r_shoulder';
+HAnimJoint1906.FdName.Value := 'r_shoulder';
 HAnimJoint1906.Center := Vector3(-0.1907, 1.4407, -0.0325);
 HAnimJoint1906.SetLlimit([-3.1416, -1.5708, -3.1416]);
 HAnimJoint1906.SetUlimit([1.0472, 1.5708, 0.5236]);
 HAnimSegment1907 := THAnimSegmentNode.Create;
 HAnimSegment1907.X3DName := 'hanim_r_upperarm';
-HAnimSegment1907.X3DName := 'r_upperarm';
+HAnimSegment1907.FdName.Value := 'r_upperarm';
 TouchSensor1908 := TTouchSensorNode.Create;
 TouchSensor1908.X3DName := 'ts_r_shoulder';
 TouchSensor1908.Description := 'r_shoulder';
@@ -19101,10 +20589,6 @@ HAnimSegment1907.FdChildren.Add(TouchSensor1908);
 Transform1909 := TTransformNode.Create;
 Transform1909.X3DName := 'jx_r_shoulder';
 Transform1909.Translation := Vector3(-0.1907, 1.4407, -0.0325);
-end;
-
-procedure InitHAnimGimbalJointController22Part166;
-begin
 Transform1910 := TTransformNode.Create;
 Shape1911 := TShapeNode.Create;
 Appearance1912 := TAppearanceNode.Create;
@@ -19123,6 +20607,10 @@ HAnimSegment1907.FdChildren.Add(Transform1909);
 Shape1915 := TShapeNode.Create;
 Appearance1916 := TAppearanceNode.Create;
 Appearance1916.X3DName := 'apl_r_shoulder';
+end;
+
+procedure InitHAnimGimbalJointController22Part170;
+begin
 LineProperties1917 := TLinePropertiesNode.Create;
 LineProperties1917.LinewidthScaleFactor := 6;
 Appearance1916.FdLineProperties.Value := LineProperties1917;
@@ -19138,22 +20626,19 @@ Coordinate1920 := TCoordinateNode.Create;
 Coordinate1920.X3DName := 'lc_r_shoulder_0';
 Coordinate1920.SetPoint([Vector3(-0.1907, 1.4407, -0.0325), Vector3(-0.1949, 1.1388, -0.062)]);
 LineSet1919.Coord := Coordinate1920;
+AddLinePickGeometry(HAnimSegment1907, LineSet1919);
 Shape1915.Geometry := LineSet1919;
 HAnimSegment1907.FdChildren.Add(Shape1915);
 HAnimJoint1906.FdChildren.Add(HAnimSegment1907);
 HAnimJoint1921 := THAnimJointNode.Create;
 HAnimJoint1921.X3DName := 'hanim_r_elbow';
-HAnimJoint1921.X3DName := 'r_elbow';
+HAnimJoint1921.FdName.Value := 'r_elbow';
 HAnimJoint1921.Center := Vector3(-0.1949, 1.1388, -0.062);
-end;
-
-procedure InitHAnimGimbalJointController22Part167;
-begin
 HAnimJoint1921.SetLlimit([-2.5307, -1.5708, -0.0175]);
 HAnimJoint1921.SetUlimit([0, 1.5708, 0.0175]);
 HAnimSegment1922 := THAnimSegmentNode.Create;
 HAnimSegment1922.X3DName := 'hanim_r_forearm';
-HAnimSegment1922.X3DName := 'r_forearm';
+HAnimSegment1922.FdName.Value := 'r_forearm';
 TouchSensor1923 := TTouchSensorNode.Create;
 TouchSensor1923.X3DName := 'ts_r_elbow';
 TouchSensor1923.Description := 'r_elbow';
@@ -19166,6 +20651,10 @@ Shape1926 := TShapeNode.Create;
 Appearance1927 := TAppearanceNode.Create;
 Appearance1927.X3DName := 'ap_r_elbow';
 Material1928 := TMaterialNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part171;
+begin
 Material1928.X3DName := 'm_r_elbow';
 Material1928.DiffuseColor := Vector3(0.95, 0.45, 0.35);
 Appearance1927.Material := Material1928;
@@ -19189,27 +20678,28 @@ Material1933.EmissiveColor := Vector3(0.95, 0.45, 0.35);
 Appearance1931.Material := Material1933;
 Shape1930.Appearance := Appearance1931;
 LineSet1934 := TLineSetNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part168;
-begin
 LineSet1934.SetVertexCount([2]);
 Coordinate1935 := TCoordinateNode.Create;
 Coordinate1935.X3DName := 'lc_r_elbow_0';
 Coordinate1935.SetPoint([Vector3(-0.1949, 1.1388, -0.062), Vector3(-0.1959, 0.8694, -0.0521)]);
 LineSet1934.Coord := Coordinate1935;
+AddLinePickGeometry(HAnimSegment1922, LineSet1934);
 Shape1930.Geometry := LineSet1934;
 HAnimSegment1922.FdChildren.Add(Shape1930);
 HAnimJoint1921.FdChildren.Add(HAnimSegment1922);
 HAnimJoint1936 := THAnimJointNode.Create;
 HAnimJoint1936.X3DName := 'hanim_r_radiocarpal';
-HAnimJoint1936.X3DName := 'r_radiocarpal';
+HAnimJoint1936.FdName.Value := 'r_radiocarpal';
 HAnimJoint1936.Center := Vector3(-0.1959, 0.8694, -0.0521);
 HAnimJoint1936.SetLlimit([-0.3491, -0.1745, -1.2217]);
 HAnimJoint1936.SetUlimit([0.5236, 0.1745, 1.3963]);
 HAnimSegment1937 := THAnimSegmentNode.Create;
 HAnimSegment1937.X3DName := 'hanim_r_carpal';
-HAnimSegment1937.X3DName := 'r_carpal';
+end;
+
+procedure InitHAnimGimbalJointController22Part172;
+begin
+HAnimSegment1937.FdName.Value := 'r_carpal';
 TouchSensor1938 := TTouchSensorNode.Create;
 TouchSensor1938.X3DName := 'ts_r_radiocarpal';
 TouchSensor1938.Description := 'r_radiocarpal';
@@ -19233,10 +20723,6 @@ Sphere1944 := TSphereNode.Create;
 Sphere1944.Radius := 0.03;
 Shape1941.Geometry := Sphere1944;
 Transform1940.FdChildren.Add(Shape1941);
-end;
-
-procedure InitHAnimGimbalJointController22Part169;
-begin
 Transform1939.FdChildren.Add(Transform1940);
 HAnimSegment1937.FdChildren.Add(Transform1939);
 Shape1945 := TShapeNode.Create;
@@ -19253,10 +20739,15 @@ Appearance1946.Material := Material1948;
 Shape1945.Appearance := Appearance1946;
 LineSet1949 := TLineSetNode.Create;
 LineSet1949.SetVertexCount([2]);
+end;
+
+procedure InitHAnimGimbalJointController22Part173;
+begin
 Coordinate1950 := TCoordinateNode.Create;
 Coordinate1950.X3DName := 'lc_r_radiocarpal_0';
 Coordinate1950.SetPoint([Vector3(-0.1959, 0.8694, -0.0521), Vector3(-0.1811, 0.6975, -0.0826)]);
 LineSet1949.Coord := Coordinate1950;
+AddLinePickGeometry(HAnimSegment1937, LineSet1949);
 Shape1945.Geometry := LineSet1949;
 HAnimSegment1937.FdChildren.Add(Shape1945);
 Shape1951 := TShapeNode.Create;
@@ -19267,6 +20758,7 @@ Coordinate1954 := TCoordinateNode.Create;
 Coordinate1954.X3DName := 'lc_r_radiocarpal_1';
 Coordinate1954.SetPoint([Vector3(-0.1959, 0.8694, -0.0521), Vector3(-0.1811, 0.6984, -0.0935)]);
 LineSet1953.Coord := Coordinate1954;
+AddLinePickGeometry(HAnimSegment1937, LineSet1953);
 Shape1951.Geometry := LineSet1953;
 HAnimSegment1937.FdChildren.Add(Shape1951);
 Shape1955 := TShapeNode.Create;
@@ -19277,10 +20769,7 @@ Coordinate1958 := TCoordinateNode.Create;
 Coordinate1958.X3DName := 'lc_r_radiocarpal_2';
 Coordinate1958.SetPoint([Vector3(-0.1959, 0.8694, -0.0521), Vector3(-0.1809, 0.7, -0.1067)]);
 LineSet1957.Coord := Coordinate1958;
-end;
-
-procedure InitHAnimGimbalJointController22Part170;
-begin
+AddLinePickGeometry(HAnimSegment1937, LineSet1957);
 Shape1955.Geometry := LineSet1957;
 HAnimSegment1937.FdChildren.Add(Shape1955);
 Shape1959 := TShapeNode.Create;
@@ -19291,18 +20780,23 @@ Coordinate1962 := TCoordinateNode.Create;
 Coordinate1962.X3DName := 'lc_r_radiocarpal_3';
 Coordinate1962.SetPoint([Vector3(-0.1959, 0.8694, -0.0521), Vector3(-0.1809, 0.6973, -0.1276)]);
 LineSet1961.Coord := Coordinate1962;
+AddLinePickGeometry(HAnimSegment1937, LineSet1961);
 Shape1959.Geometry := LineSet1961;
 HAnimSegment1937.FdChildren.Add(Shape1959);
+end;
+
+procedure InitHAnimGimbalJointController22Part174;
+begin
 HAnimJoint1936.FdChildren.Add(HAnimSegment1937);
 HAnimJoint1963 := THAnimJointNode.Create;
 HAnimJoint1963.X3DName := 'hanim_r_midcarpal_1';
-HAnimJoint1963.X3DName := 'r_midcarpal_1';
+HAnimJoint1963.FdName.Value := 'r_midcarpal_1';
 HAnimJoint1963.Center := Vector3(-0.1811, 0.6975, -0.0826);
 HAnimJoint1963.SetLlimit([-0.1396, -0.0873, -0.1396]);
 HAnimJoint1963.SetUlimit([0.1396, 0.0873, 0.1396]);
 HAnimSegment1964 := THAnimSegmentNode.Create;
 HAnimSegment1964.X3DName := 'hanim_r_trapezium';
-HAnimSegment1964.X3DName := 'r_trapezium';
+HAnimSegment1964.FdName.Value := 'r_trapezium';
 TouchSensor1965 := TTouchSensorNode.Create;
 TouchSensor1965.X3DName := 'ts_r_midcarpal_1';
 TouchSensor1965.Description := 'r_midcarpal_1';
@@ -19321,10 +20815,6 @@ Appearance1969.Material := Material1970;
 Shape1968.Appearance := Appearance1969;
 Sphere1971 := TSphereNode.Create;
 Sphere1971.Radius := 0.03;
-end;
-
-procedure InitHAnimGimbalJointController22Part171;
-begin
 Shape1968.Geometry := Sphere1971;
 Transform1967.FdChildren.Add(Shape1968);
 Transform1966.FdChildren.Add(Transform1967);
@@ -19337,6 +20827,10 @@ LineProperties1974.LinewidthScaleFactor := 6;
 Appearance1973.FdLineProperties.Value := LineProperties1974;
 Material1975 := TMaterialNode.Create;
 Material1975.X3DName := 'lm_r_midcarpal_1';
+end;
+
+procedure InitHAnimGimbalJointController22Part175;
+begin
 Material1975.DiffuseColor := Vector3(0, 0, 0);
 Material1975.EmissiveColor := Vector3(0.95, 0.45, 0.35);
 Appearance1973.Material := Material1975;
@@ -19347,28 +20841,25 @@ Coordinate1977 := TCoordinateNode.Create;
 Coordinate1977.X3DName := 'lc_r_midcarpal_1_0';
 Coordinate1977.SetPoint([Vector3(-0.1811, 0.6975, -0.0826), Vector3(-0.1899, 0.8502, -0.0473)]);
 LineSet1976.Coord := Coordinate1977;
+AddLinePickGeometry(HAnimSegment1964, LineSet1976);
 Shape1972.Geometry := LineSet1976;
 HAnimSegment1964.FdChildren.Add(Shape1972);
 HAnimJoint1963.FdChildren.Add(HAnimSegment1964);
 HAnimJoint1978 := THAnimJointNode.Create;
 HAnimJoint1978.X3DName := 'hanim_r_carpometacarpal_1';
-HAnimJoint1978.X3DName := 'r_carpometacarpal_1';
+HAnimJoint1978.FdName.Value := 'r_carpometacarpal_1';
 HAnimJoint1978.Center := Vector3(-0.1899, 0.8502, -0.0473);
 HAnimJoint1978.SetLlimit([-0.5236, -0.3491, -0.5236]);
 HAnimJoint1978.SetUlimit([0.5236, 0.6981, 0.5236]);
 HAnimSegment1979 := THAnimSegmentNode.Create;
 HAnimSegment1979.X3DName := 'hanim_r_metacarpal_1';
-HAnimSegment1979.X3DName := 'r_metacarpal_1';
+HAnimSegment1979.FdName.Value := 'r_metacarpal_1';
 TouchSensor1980 := TTouchSensorNode.Create;
 TouchSensor1980.X3DName := 'ts_r_carpometacarpal_1';
 TouchSensor1980.Description := 'r_carpometacarpal_1';
 HAnimSegment1979.FdChildren.Add(TouchSensor1980);
 Transform1981 := TTransformNode.Create;
 Transform1981.X3DName := 'jx_r_carpometacarpal_1';
-end;
-
-procedure InitHAnimGimbalJointController22Part172;
-begin
 Transform1981.Translation := Vector3(-0.1899, 0.8502, -0.0473);
 Transform1982 := TTransformNode.Create;
 Shape1983 := TShapeNode.Create;
@@ -19380,6 +20871,10 @@ Material1985.DiffuseColor := Vector3(0.95, 0.45, 0.35);
 Appearance1984.Material := Material1985;
 Shape1983.Appearance := Appearance1984;
 Sphere1986 := TSphereNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part176;
+begin
 Sphere1986.Radius := 0.03;
 Shape1983.Geometry := Sphere1986;
 Transform1982.FdChildren.Add(Shape1983);
@@ -19403,26 +20898,27 @@ Coordinate1992 := TCoordinateNode.Create;
 Coordinate1992.X3DName := 'lc_r_carpometacarpal_1_0';
 Coordinate1992.SetPoint([Vector3(-0.1899, 0.8502, -0.0473), Vector3(-0.1874, 0.8256, 0.0306)]);
 LineSet1991.Coord := Coordinate1992;
+AddLinePickGeometry(HAnimSegment1979, LineSet1991);
 Shape1987.Geometry := LineSet1991;
 HAnimSegment1979.FdChildren.Add(Shape1987);
 HAnimJoint1978.FdChildren.Add(HAnimSegment1979);
 HAnimJoint1993 := THAnimJointNode.Create;
 HAnimJoint1993.X3DName := 'hanim_r_metacarpophalangeal_1';
-HAnimJoint1993.X3DName := 'r_metacarpophalangeal_1';
-end;
-
-procedure InitHAnimGimbalJointController22Part173;
-begin
+HAnimJoint1993.FdName.Value := 'r_metacarpophalangeal_1';
 HAnimJoint1993.Center := Vector3(-0.1874, 0.8256, 0.0306);
 HAnimJoint1993.SetLlimit([-0.3491, -0.3491, -0.0175]);
 HAnimJoint1993.SetUlimit([0.3491, 1.0472, 0.0175]);
 HAnimSegment1994 := THAnimSegmentNode.Create;
 HAnimSegment1994.X3DName := 'hanim_r_carpal_proximal_phalanx_1';
-HAnimSegment1994.X3DName := 'r_carpal_proximal_phalanx_1';
+HAnimSegment1994.FdName.Value := 'r_carpal_proximal_phalanx_1';
 TouchSensor1995 := TTouchSensorNode.Create;
 TouchSensor1995.X3DName := 'ts_r_metacarpophalangeal_1';
 TouchSensor1995.Description := 'r_metacarpophalangeal_1';
 HAnimSegment1994.FdChildren.Add(TouchSensor1995);
+end;
+
+procedure InitHAnimGimbalJointController22Part177;
+begin
 Transform1996 := TTransformNode.Create;
 Transform1996.X3DName := 'jx_r_metacarpophalangeal_1';
 Transform1996.Translation := Vector3(-0.1874, 0.8256, 0.0306);
@@ -19453,28 +20949,29 @@ Material2005.DiffuseColor := Vector3(0, 0, 0);
 Material2005.EmissiveColor := Vector3(0.95, 0.45, 0.35);
 Appearance2003.Material := Material2005;
 Shape2002.Appearance := Appearance2003;
-end;
-
-procedure InitHAnimGimbalJointController22Part174;
-begin
 LineSet2006 := TLineSetNode.Create;
 LineSet2006.SetVertexCount([2]);
 Coordinate2007 := TCoordinateNode.Create;
 Coordinate2007.X3DName := 'lc_r_metacarpophalangeal_1_0';
 Coordinate2007.SetPoint([Vector3(-0.1874, 0.8256, 0.0306), Vector3(-0.1864, 0.819, 0.0506)]);
 LineSet2006.Coord := Coordinate2007;
+AddLinePickGeometry(HAnimSegment1994, LineSet2006);
 Shape2002.Geometry := LineSet2006;
 HAnimSegment1994.FdChildren.Add(Shape2002);
 HAnimJoint1993.FdChildren.Add(HAnimSegment1994);
+end;
+
+procedure InitHAnimGimbalJointController22Part178;
+begin
 HAnimJoint2008 := THAnimJointNode.Create;
 HAnimJoint2008.X3DName := 'hanim_r_carpal_interphalangeal_1';
-HAnimJoint2008.X3DName := 'r_carpal_interphalangeal_1';
+HAnimJoint2008.FdName.Value := 'r_carpal_interphalangeal_1';
 HAnimJoint2008.Center := Vector3(-0.1864, 0.819, 0.0506);
 HAnimJoint2008.SetLlimit([-0.0175, -0.1745, -0.0175]);
 HAnimJoint2008.SetUlimit([0.0175, 1.3963, 0.0175]);
 HAnimSegment2009 := THAnimSegmentNode.Create;
 HAnimSegment2009.X3DName := 'hanim_r_carpal_distal_phalanx_1';
-HAnimSegment2009.X3DName := 'r_carpal_distal_phalanx_1';
+HAnimSegment2009.FdName.Value := 'r_carpal_distal_phalanx_1';
 Group2010 := TGroupNode.Create;
 Group2010.X3DName := 'jg_r_carpal_interphalangeal_1';
 TouchSensor2011 := TTouchSensorNode.Create;
@@ -19497,10 +20994,6 @@ Sphere2016.Radius := 0.03;
 Shape2013.Geometry := Sphere2016;
 Transform2012.FdChildren.Add(Shape2013);
 Group2010.FdChildren.Add(Transform2012);
-end;
-
-procedure InitHAnimGimbalJointController22Part175;
-begin
 Shape2017 := TShapeNode.Create;
 Appearance2018 := TAppearanceNode.Create;
 Appearance2018.X3DName := 'apl_r_carpal_interphalangeal_1';
@@ -19510,6 +21003,10 @@ Appearance2018.FdLineProperties.Value := LineProperties2019;
 Material2020 := TMaterialNode.Create;
 Material2020.X3DName := 'lm_r_carpal_interphalangeal_1';
 Material2020.DiffuseColor := Vector3(0, 0, 0);
+end;
+
+procedure InitHAnimGimbalJointController22Part179;
+begin
 Material2020.EmissiveColor := Vector3(0.95, 0.45, 0.35);
 Appearance2018.Material := Material2020;
 Shape2017.Appearance := Appearance2018;
@@ -19519,6 +21016,7 @@ Coordinate2022 := TCoordinateNode.Create;
 Coordinate2022.X3DName := 'lc_r_carpal_interphalangeal_1_0';
 Coordinate2022.SetPoint([Vector3(-0.1864, 0.819, 0.0506), Vector3(-0.1854, 0.8124, 0.0706)]);
 LineSet2021.Coord := Coordinate2022;
+AddLinePickGeometry(Group2010, LineSet2021);
 Shape2017.Geometry := LineSet2021;
 Group2010.FdChildren.Add(Shape2017);
 HAnimSegment2009.FdChildren.Add(Group2010);
@@ -19529,22 +21027,18 @@ HAnimJoint1963.FdChildren.Add(HAnimJoint1978);
 HAnimJoint1936.FdChildren.Add(HAnimJoint1963);
 HAnimJoint2023 := THAnimJointNode.Create;
 HAnimJoint2023.X3DName := 'hanim_r_midcarpal_2';
-HAnimJoint2023.X3DName := 'r_midcarpal_2';
+HAnimJoint2023.FdName.Value := 'r_midcarpal_2';
 HAnimJoint2023.Center := Vector3(-0.1811, 0.6984, -0.0935);
 HAnimJoint2023.SetLlimit([-0.1396, -0.0873, -0.1396]);
 HAnimJoint2023.SetUlimit([0.1396, 0.0873, 0.1396]);
 HAnimSegment2024 := THAnimSegmentNode.Create;
 HAnimSegment2024.X3DName := 'hanim_r_trapezoid';
-HAnimSegment2024.X3DName := 'r_trapezoid';
+HAnimSegment2024.FdName.Value := 'r_trapezoid';
 TouchSensor2025 := TTouchSensorNode.Create;
 TouchSensor2025.X3DName := 'ts_r_midcarpal_2';
 TouchSensor2025.Description := 'r_midcarpal_2';
 HAnimSegment2024.FdChildren.Add(TouchSensor2025);
 Transform2026 := TTransformNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part176;
-begin
 Transform2026.X3DName := 'jx_r_midcarpal_2';
 Transform2026.Translation := Vector3(-0.1811, 0.6984, -0.0935);
 Transform2027 := TTransformNode.Create;
@@ -19553,6 +21047,10 @@ Appearance2029 := TAppearanceNode.Create;
 Appearance2029.X3DName := 'ap_r_midcarpal_2';
 Material2030 := TMaterialNode.Create;
 Material2030.X3DName := 'm_r_midcarpal_2';
+end;
+
+procedure InitHAnimGimbalJointController22Part180;
+begin
 Material2030.DiffuseColor := Vector3(0.95, 0.45, 0.35);
 Appearance2029.Material := Material2030;
 Shape2028.Appearance := Appearance2029;
@@ -19580,22 +21078,23 @@ Coordinate2037 := TCoordinateNode.Create;
 Coordinate2037.X3DName := 'lc_r_midcarpal_2_0';
 Coordinate2037.SetPoint([Vector3(-0.1811, 0.6984, -0.0935), Vector3(-0.1961, 0.8055, -0.0218)]);
 LineSet2036.Coord := Coordinate2037;
+AddLinePickGeometry(HAnimSegment2024, LineSet2036);
 Shape2032.Geometry := LineSet2036;
 HAnimSegment2024.FdChildren.Add(Shape2032);
 HAnimJoint2023.FdChildren.Add(HAnimSegment2024);
 HAnimJoint2038 := THAnimJointNode.Create;
 HAnimJoint2038.X3DName := 'hanim_r_carpometacarpal_2';
-end;
-
-procedure InitHAnimGimbalJointController22Part177;
-begin
-HAnimJoint2038.X3DName := 'r_carpometacarpal_2';
+HAnimJoint2038.FdName.Value := 'r_carpometacarpal_2';
 HAnimJoint2038.Center := Vector3(-0.1961, 0.8055, -0.0218);
 HAnimJoint2038.SetLlimit([-0.0873, -0.0175, -0.1396]);
 HAnimJoint2038.SetUlimit([0.0873, 0.0175, 0.1396]);
 HAnimSegment2039 := THAnimSegmentNode.Create;
 HAnimSegment2039.X3DName := 'hanim_r_metacarpal_2';
-HAnimSegment2039.X3DName := 'r_metacarpal_2';
+HAnimSegment2039.FdName.Value := 'r_metacarpal_2';
+end;
+
+procedure InitHAnimGimbalJointController22Part181;
+begin
 TouchSensor2040 := TTouchSensorNode.Create;
 TouchSensor2040.X3DName := 'ts_r_carpometacarpal_2';
 TouchSensor2040.Description := 'r_carpometacarpal_2';
@@ -19629,10 +21128,6 @@ Material2050.X3DName := 'lm_r_carpometacarpal_2';
 Material2050.DiffuseColor := Vector3(0, 0, 0);
 Material2050.EmissiveColor := Vector3(0.95, 0.45, 0.35);
 Appearance2048.Material := Material2050;
-end;
-
-procedure InitHAnimGimbalJointController22Part178;
-begin
 Shape2047.Appearance := Appearance2048;
 LineSet2051 := TLineSetNode.Create;
 LineSet2051.SetVertexCount([2]);
@@ -19640,18 +21135,23 @@ Coordinate2052 := TCoordinateNode.Create;
 Coordinate2052.X3DName := 'lc_r_carpometacarpal_2_0';
 Coordinate2052.SetPoint([Vector3(-0.1961, 0.8055, -0.0218), Vector3(-0.1961, 0.7846, -0.0218)]);
 LineSet2051.Coord := Coordinate2052;
+end;
+
+procedure InitHAnimGimbalJointController22Part182;
+begin
+AddLinePickGeometry(HAnimSegment2039, LineSet2051);
 Shape2047.Geometry := LineSet2051;
 HAnimSegment2039.FdChildren.Add(Shape2047);
 HAnimJoint2038.FdChildren.Add(HAnimSegment2039);
 HAnimJoint2053 := THAnimJointNode.Create;
 HAnimJoint2053.X3DName := 'hanim_r_metacarpophalangeal_2';
-HAnimJoint2053.X3DName := 'r_metacarpophalangeal_2';
+HAnimJoint2053.FdName.Value := 'r_metacarpophalangeal_2';
 HAnimJoint2053.Center := Vector3(-0.1961, 0.7846, -0.0218);
 HAnimJoint2053.SetLlimit([-0.2618, -0.0873, -0.5236]);
 HAnimJoint2053.SetUlimit([0.2618, 0.0873, 1.5708]);
 HAnimSegment2054 := THAnimSegmentNode.Create;
 HAnimSegment2054.X3DName := 'hanim_r_carpal_proximal_phalanx_2';
-HAnimSegment2054.X3DName := 'r_carpal_proximal_phalanx_2';
+HAnimSegment2054.FdName.Value := 'r_carpal_proximal_phalanx_2';
 TouchSensor2055 := TTouchSensorNode.Create;
 TouchSensor2055.X3DName := 'ts_r_metacarpophalangeal_2';
 TouchSensor2055.Description := 'r_metacarpophalangeal_2';
@@ -19673,16 +21173,16 @@ Sphere2061.Radius := 0.03;
 Shape2058.Geometry := Sphere2061;
 Transform2057.FdChildren.Add(Shape2058);
 Transform2056.FdChildren.Add(Transform2057);
-end;
-
-procedure InitHAnimGimbalJointController22Part179;
-begin
 HAnimSegment2054.FdChildren.Add(Transform2056);
 Shape2062 := TShapeNode.Create;
 Appearance2063 := TAppearanceNode.Create;
 Appearance2063.X3DName := 'apl_r_metacarpophalangeal_2';
 LineProperties2064 := TLinePropertiesNode.Create;
 LineProperties2064.LinewidthScaleFactor := 6;
+end;
+
+procedure InitHAnimGimbalJointController22Part183;
+begin
 Appearance2063.FdLineProperties.Value := LineProperties2064;
 Material2065 := TMaterialNode.Create;
 Material2065.X3DName := 'lm_r_metacarpophalangeal_2';
@@ -19696,18 +21196,19 @@ Coordinate2067 := TCoordinateNode.Create;
 Coordinate2067.X3DName := 'lc_r_metacarpophalangeal_2_0';
 Coordinate2067.SetPoint([Vector3(-0.1961, 0.7846, -0.0218), Vector3(-0.1954, 0.7393, -0.0185)]);
 LineSet2066.Coord := Coordinate2067;
+AddLinePickGeometry(HAnimSegment2054, LineSet2066);
 Shape2062.Geometry := LineSet2066;
 HAnimSegment2054.FdChildren.Add(Shape2062);
 HAnimJoint2053.FdChildren.Add(HAnimSegment2054);
 HAnimJoint2068 := THAnimJointNode.Create;
 HAnimJoint2068.X3DName := 'hanim_r_carpal_proximal_interphalangeal_2';
-HAnimJoint2068.X3DName := 'r_carpal_proximal_interphalangeal_2';
+HAnimJoint2068.FdName.Value := 'r_carpal_proximal_interphalangeal_2';
 HAnimJoint2068.Center := Vector3(-0.1954, 0.7393, -0.0185);
 HAnimJoint2068.SetLlimit([-0.0175, -0.0175, 0]);
 HAnimJoint2068.SetUlimit([0.0175, 0.0175, 1.9199]);
 HAnimSegment2069 := THAnimSegmentNode.Create;
 HAnimSegment2069.X3DName := 'hanim_r_carpal_middle_phalanx_2';
-HAnimSegment2069.X3DName := 'r_carpal_middle_phalanx_2';
+HAnimSegment2069.FdName.Value := 'r_carpal_middle_phalanx_2';
 TouchSensor2070 := TTouchSensorNode.Create;
 TouchSensor2070.X3DName := 'ts_r_carpal_proximal_interphalangeal_2';
 TouchSensor2070.Description := 'r_carpal_proximal_interphalangeal_2';
@@ -19717,15 +21218,15 @@ Transform2071.X3DName := 'jx_r_carpal_proximal_interphalangeal_2';
 Transform2071.Translation := Vector3(-0.1954, 0.7393, -0.0185);
 Transform2072 := TTransformNode.Create;
 Shape2073 := TShapeNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part180;
-begin
 Appearance2074 := TAppearanceNode.Create;
 Appearance2074.X3DName := 'ap_r_carpal_proximal_interphalangeal_2';
 Material2075 := TMaterialNode.Create;
 Material2075.X3DName := 'm_r_carpal_proximal_interphalangeal_2';
 Material2075.DiffuseColor := Vector3(0.95, 0.45, 0.35);
+end;
+
+procedure InitHAnimGimbalJointController22Part184;
+begin
 Appearance2074.Material := Material2075;
 Shape2073.Appearance := Appearance2074;
 Sphere2076 := TSphereNode.Create;
@@ -19752,23 +21253,24 @@ Coordinate2082 := TCoordinateNode.Create;
 Coordinate2082.X3DName := 'lc_r_carpal_proximal_interphalangeal_2_0';
 Coordinate2082.SetPoint([Vector3(-0.1954, 0.7393, -0.0185), Vector3(-0.1945, 0.7169, -0.0173)]);
 LineSet2081.Coord := Coordinate2082;
+AddLinePickGeometry(HAnimSegment2069, LineSet2081);
 Shape2077.Geometry := LineSet2081;
 HAnimSegment2069.FdChildren.Add(Shape2077);
 HAnimJoint2068.FdChildren.Add(HAnimSegment2069);
 HAnimJoint2083 := THAnimJointNode.Create;
 HAnimJoint2083.X3DName := 'hanim_r_carpal_distal_interphalangeal_2';
-HAnimJoint2083.X3DName := 'r_carpal_distal_interphalangeal_2';
+HAnimJoint2083.FdName.Value := 'r_carpal_distal_interphalangeal_2';
 HAnimJoint2083.Center := Vector3(-0.1945, 0.7169, -0.0173);
 HAnimJoint2083.SetLlimit([-0.0175, -0.0175, 0]);
 HAnimJoint2083.SetUlimit([0.0175, 0.0175, 1.3963]);
-end;
-
-procedure InitHAnimGimbalJointController22Part181;
-begin
 HAnimSegment2084 := THAnimSegmentNode.Create;
 HAnimSegment2084.X3DName := 'hanim_r_carpal_distal_phalanx_2';
-HAnimSegment2084.X3DName := 'r_carpal_distal_phalanx_2';
+HAnimSegment2084.FdName.Value := 'r_carpal_distal_phalanx_2';
 Group2085 := TGroupNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part185;
+begin
 Group2085.X3DName := 'jg_r_carpal_distal_interphalangeal_2';
 TouchSensor2086 := TTouchSensorNode.Create;
 TouchSensor2086.X3DName := 'ts_r_carpal_distal_interphalangeal_2';
@@ -19805,13 +21307,14 @@ Shape2092.Appearance := Appearance2093;
 LineSet2096 := TLineSetNode.Create;
 LineSet2096.SetVertexCount([2]);
 Coordinate2097 := TCoordinateNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part182;
-begin
 Coordinate2097.X3DName := 'lc_r_carpal_distal_interphalangeal_2_0';
 Coordinate2097.SetPoint([Vector3(-0.1945, 0.7169, -0.0173), Vector3(-0.1936, 0.6945, -0.0161)]);
 LineSet2096.Coord := Coordinate2097;
+AddLinePickGeometry(Group2085, LineSet2096);
+end;
+
+procedure InitHAnimGimbalJointController22Part186;
+begin
 Shape2092.Geometry := LineSet2096;
 Group2085.FdChildren.Add(Shape2092);
 HAnimSegment2084.FdChildren.Add(Group2085);
@@ -19823,13 +21326,13 @@ HAnimJoint2023.FdChildren.Add(HAnimJoint2038);
 HAnimJoint1936.FdChildren.Add(HAnimJoint2023);
 HAnimJoint2098 := THAnimJointNode.Create;
 HAnimJoint2098.X3DName := 'hanim_r_midcarpal_3';
-HAnimJoint2098.X3DName := 'r_midcarpal_3';
+HAnimJoint2098.FdName.Value := 'r_midcarpal_3';
 HAnimJoint2098.Center := Vector3(-0.1809, 0.7, -0.1067);
 HAnimJoint2098.SetLlimit([-0.1396, -0.0873, -0.1396]);
 HAnimJoint2098.SetUlimit([0.1396, 0.0873, 0.1396]);
 HAnimSegment2099 := THAnimSegmentNode.Create;
 HAnimSegment2099.X3DName := 'hanim_r_capitate';
-HAnimSegment2099.X3DName := 'r_capitate';
+HAnimSegment2099.FdName.Value := 'r_capitate';
 TouchSensor2100 := TTouchSensorNode.Create;
 TouchSensor2100.X3DName := 'ts_r_midcarpal_3';
 TouchSensor2100.Description := 'r_midcarpal_3';
@@ -19849,13 +21352,13 @@ Shape2103.Appearance := Appearance2104;
 Sphere2106 := TSphereNode.Create;
 Sphere2106.Radius := 0.03;
 Shape2103.Geometry := Sphere2106;
-end;
-
-procedure InitHAnimGimbalJointController22Part183;
-begin
 Transform2102.FdChildren.Add(Shape2103);
 Transform2101.FdChildren.Add(Transform2102);
 HAnimSegment2099.FdChildren.Add(Transform2101);
+end;
+
+procedure InitHAnimGimbalJointController22Part187;
+begin
 Shape2107 := TShapeNode.Create;
 Appearance2108 := TAppearanceNode.Create;
 Appearance2108.X3DName := 'apl_r_midcarpal_3';
@@ -19874,18 +21377,19 @@ Coordinate2112 := TCoordinateNode.Create;
 Coordinate2112.X3DName := 'lc_r_midcarpal_3_0';
 Coordinate2112.SetPoint([Vector3(-0.1809, 0.7, -0.1067), Vector3(-0.1972, 0.806, -0.0468)]);
 LineSet2111.Coord := Coordinate2112;
+AddLinePickGeometry(HAnimSegment2099, LineSet2111);
 Shape2107.Geometry := LineSet2111;
 HAnimSegment2099.FdChildren.Add(Shape2107);
 HAnimJoint2098.FdChildren.Add(HAnimSegment2099);
 HAnimJoint2113 := THAnimJointNode.Create;
 HAnimJoint2113.X3DName := 'hanim_r_carpometacarpal_3';
-HAnimJoint2113.X3DName := 'r_carpometacarpal_3';
+HAnimJoint2113.FdName.Value := 'r_carpometacarpal_3';
 HAnimJoint2113.Center := Vector3(-0.1972, 0.806, -0.0468);
 HAnimJoint2113.SetLlimit([-0.0873, -0.0175, -0.1396]);
 HAnimJoint2113.SetUlimit([0.0873, 0.0175, 0.1396]);
 HAnimSegment2114 := THAnimSegmentNode.Create;
 HAnimSegment2114.X3DName := 'hanim_r_metacarpal_3';
-HAnimSegment2114.X3DName := 'r_metacarpal_3';
+HAnimSegment2114.FdName.Value := 'r_metacarpal_3';
 TouchSensor2115 := TTouchSensorNode.Create;
 TouchSensor2115.X3DName := 'ts_r_carpometacarpal_3';
 TouchSensor2115.Description := 'r_carpometacarpal_3';
@@ -19893,12 +21397,12 @@ HAnimSegment2114.FdChildren.Add(TouchSensor2115);
 Transform2116 := TTransformNode.Create;
 Transform2116.X3DName := 'jx_r_carpometacarpal_3';
 Transform2116.Translation := Vector3(-0.1972, 0.806, -0.0468);
-end;
-
-procedure InitHAnimGimbalJointController22Part184;
-begin
 Transform2117 := TTransformNode.Create;
 Shape2118 := TShapeNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part188;
+begin
 Appearance2119 := TAppearanceNode.Create;
 Appearance2119.X3DName := 'ap_r_carpometacarpal_3';
 Material2120 := TMaterialNode.Create;
@@ -19930,22 +21434,23 @@ Coordinate2127 := TCoordinateNode.Create;
 Coordinate2127.X3DName := 'lc_r_carpometacarpal_3_0';
 Coordinate2127.SetPoint([Vector3(-0.1972, 0.806, -0.0468), Vector3(-0.1972, 0.7849, -0.0468)]);
 LineSet2126.Coord := Coordinate2127;
+AddLinePickGeometry(HAnimSegment2114, LineSet2126);
 Shape2122.Geometry := LineSet2126;
 HAnimSegment2114.FdChildren.Add(Shape2122);
 HAnimJoint2113.FdChildren.Add(HAnimSegment2114);
 HAnimJoint2128 := THAnimJointNode.Create;
 HAnimJoint2128.X3DName := 'hanim_r_metacarpophalangeal_3';
-HAnimJoint2128.X3DName := 'r_metacarpophalangeal_3';
+HAnimJoint2128.FdName.Value := 'r_metacarpophalangeal_3';
 HAnimJoint2128.Center := Vector3(-0.1972, 0.7849, -0.0468);
+HAnimJoint2128.SetLlimit([-0.2618, -0.0873, -0.5236]);
 end;
 
-procedure InitHAnimGimbalJointController22Part185;
+procedure InitHAnimGimbalJointController22Part189;
 begin
-HAnimJoint2128.SetLlimit([-0.2618, -0.0873, -0.5236]);
 HAnimJoint2128.SetUlimit([0.2618, 0.0873, 1.5708]);
 HAnimSegment2129 := THAnimSegmentNode.Create;
 HAnimSegment2129.X3DName := 'hanim_r_carpal_proximal_phalanx_3';
-HAnimSegment2129.X3DName := 'r_carpal_proximal_phalanx_3';
+HAnimSegment2129.FdName.Value := 'r_carpal_proximal_phalanx_3';
 TouchSensor2130 := TTouchSensorNode.Create;
 TouchSensor2130.X3DName := 'ts_r_metacarpophalangeal_3';
 TouchSensor2130.Description := 'r_metacarpophalangeal_3';
@@ -19981,27 +21486,28 @@ Material2140.EmissiveColor := Vector3(0.95, 0.45, 0.35);
 Appearance2138.Material := Material2140;
 Shape2137.Appearance := Appearance2138;
 LineSet2141 := TLineSetNode.Create;
+LineSet2141.SetVertexCount([2]);
 end;
 
-procedure InitHAnimGimbalJointController22Part186;
+procedure InitHAnimGimbalJointController22Part190;
 begin
-LineSet2141.SetVertexCount([2]);
 Coordinate2142 := TCoordinateNode.Create;
 Coordinate2142.X3DName := 'lc_r_metacarpophalangeal_3_0';
 Coordinate2142.SetPoint([Vector3(-0.1972, 0.7849, -0.0468), Vector3(-0.195, 0.7304, -0.0441)]);
 LineSet2141.Coord := Coordinate2142;
+AddLinePickGeometry(HAnimSegment2129, LineSet2141);
 Shape2137.Geometry := LineSet2141;
 HAnimSegment2129.FdChildren.Add(Shape2137);
 HAnimJoint2128.FdChildren.Add(HAnimSegment2129);
 HAnimJoint2143 := THAnimJointNode.Create;
 HAnimJoint2143.X3DName := 'hanim_r_carpal_proximal_interphalangeal_3';
-HAnimJoint2143.X3DName := 'r_carpal_proximal_interphalangeal_3';
+HAnimJoint2143.FdName.Value := 'r_carpal_proximal_interphalangeal_3';
 HAnimJoint2143.Center := Vector3(-0.195, 0.7304, -0.0441);
 HAnimJoint2143.SetLlimit([-0.0175, -0.0175, 0]);
 HAnimJoint2143.SetUlimit([0.0175, 0.0175, 1.9199]);
 HAnimSegment2144 := THAnimSegmentNode.Create;
 HAnimSegment2144.X3DName := 'hanim_r_carpal_middle_phalanx_3';
-HAnimSegment2144.X3DName := 'r_carpal_middle_phalanx_3';
+HAnimSegment2144.FdName.Value := 'r_carpal_middle_phalanx_3';
 TouchSensor2145 := TTouchSensorNode.Create;
 TouchSensor2145.X3DName := 'ts_r_carpal_proximal_interphalangeal_3';
 TouchSensor2145.Description := 'r_carpal_proximal_interphalangeal_3';
@@ -20027,7 +21533,7 @@ HAnimSegment2144.FdChildren.Add(Transform2146);
 Shape2152 := TShapeNode.Create;
 end;
 
-procedure InitHAnimGimbalJointController22Part187;
+procedure InitHAnimGimbalJointController22Part191;
 begin
 Appearance2153 := TAppearanceNode.Create;
 Appearance2153.X3DName := 'apl_r_carpal_proximal_interphalangeal_3';
@@ -20046,18 +21552,19 @@ Coordinate2157 := TCoordinateNode.Create;
 Coordinate2157.X3DName := 'lc_r_carpal_proximal_interphalangeal_3_0';
 Coordinate2157.SetPoint([Vector3(-0.195, 0.7304, -0.0441), Vector3(-0.1939, 0.7042, -0.0432)]);
 LineSet2156.Coord := Coordinate2157;
+AddLinePickGeometry(HAnimSegment2144, LineSet2156);
 Shape2152.Geometry := LineSet2156;
 HAnimSegment2144.FdChildren.Add(Shape2152);
 HAnimJoint2143.FdChildren.Add(HAnimSegment2144);
 HAnimJoint2158 := THAnimJointNode.Create;
 HAnimJoint2158.X3DName := 'hanim_r_carpal_distal_interphalangeal_3';
-HAnimJoint2158.X3DName := 'r_carpal_distal_interphalangeal_3';
+HAnimJoint2158.FdName.Value := 'r_carpal_distal_interphalangeal_3';
 HAnimJoint2158.Center := Vector3(-0.1939, 0.7042, -0.0432);
 HAnimJoint2158.SetLlimit([-0.0175, -0.0175, 0]);
 HAnimJoint2158.SetUlimit([0.0175, 0.0175, 1.3963]);
 HAnimSegment2159 := THAnimSegmentNode.Create;
 HAnimSegment2159.X3DName := 'hanim_r_carpal_distal_phalanx_3';
-HAnimSegment2159.X3DName := 'r_carpal_distal_phalanx_3';
+HAnimSegment2159.FdName.Value := 'r_carpal_distal_phalanx_3';
 Group2160 := TGroupNode.Create;
 Group2160.X3DName := 'jg_r_carpal_distal_interphalangeal_3';
 TouchSensor2161 := TTouchSensorNode.Create;
@@ -20068,11 +21575,11 @@ Transform2162 := TTransformNode.Create;
 Transform2162.X3DName := 'jx_r_carpal_distal_interphalangeal_3';
 Transform2162.Translation := Vector3(-0.1939, 0.7042, -0.0432);
 Shape2163 := TShapeNode.Create;
-Appearance2164 := TAppearanceNode.Create;
 end;
 
-procedure InitHAnimGimbalJointController22Part188;
+procedure InitHAnimGimbalJointController22Part192;
 begin
+Appearance2164 := TAppearanceNode.Create;
 Appearance2164.X3DName := 'ap_r_carpal_distal_interphalangeal_3';
 Material2165 := TMaterialNode.Create;
 Material2165.X3DName := 'm_r_carpal_distal_interphalangeal_3';
@@ -20102,6 +21609,7 @@ Coordinate2172 := TCoordinateNode.Create;
 Coordinate2172.X3DName := 'lc_r_carpal_distal_interphalangeal_3_0';
 Coordinate2172.SetPoint([Vector3(-0.1939, 0.7042, -0.0432), Vector3(-0.1928, 0.678, -0.0423)]);
 LineSet2171.Coord := Coordinate2172;
+AddLinePickGeometry(Group2160, LineSet2171);
 Shape2167.Geometry := LineSet2171;
 Group2160.FdChildren.Add(Shape2167);
 HAnimSegment2159.FdChildren.Add(Group2160);
@@ -20111,19 +21619,19 @@ HAnimJoint2128.FdChildren.Add(HAnimJoint2143);
 HAnimJoint2113.FdChildren.Add(HAnimJoint2128);
 HAnimJoint2098.FdChildren.Add(HAnimJoint2113);
 HAnimJoint1936.FdChildren.Add(HAnimJoint2098);
-HAnimJoint2173 := THAnimJointNode.Create;
-HAnimJoint2173.X3DName := 'hanim_r_midcarpal_4_5';
 end;
 
-procedure InitHAnimGimbalJointController22Part189;
+procedure InitHAnimGimbalJointController22Part193;
 begin
-HAnimJoint2173.X3DName := 'r_midcarpal_4_5';
+HAnimJoint2173 := THAnimJointNode.Create;
+HAnimJoint2173.X3DName := 'hanim_r_midcarpal_4_5';
+HAnimJoint2173.FdName.Value := 'r_midcarpal_4_5';
 HAnimJoint2173.Center := Vector3(-0.1809, 0.6973, -0.1276);
 HAnimJoint2173.SetLlimit([-0.1396, -0.0873, -0.1396]);
 HAnimJoint2173.SetUlimit([0.1396, 0.0873, 0.1396]);
 HAnimSegment2174 := THAnimSegmentNode.Create;
 HAnimSegment2174.X3DName := 'hanim_r_hamate';
-HAnimSegment2174.X3DName := 'r_hamate';
+HAnimSegment2174.FdName.Value := 'r_hamate';
 TouchSensor2175 := TTouchSensorNode.Create;
 TouchSensor2175.X3DName := 'ts_r_midcarpal_4_5';
 TouchSensor2175.Description := 'r_midcarpal_4_5';
@@ -20155,12 +21663,12 @@ Appearance2183.FdLineProperties.Value := LineProperties2184;
 Material2185 := TMaterialNode.Create;
 Material2185.X3DName := 'lm_r_midcarpal_4_5';
 Material2185.DiffuseColor := Vector3(0, 0, 0);
-Material2185.EmissiveColor := Vector3(0.95, 0.45, 0.35);
-Appearance2183.Material := Material2185;
 end;
 
-procedure InitHAnimGimbalJointController22Part190;
+procedure InitHAnimGimbalJointController22Part194;
 begin
+Material2185.EmissiveColor := Vector3(0.95, 0.45, 0.35);
+Appearance2183.Material := Material2185;
 Shape2182.Appearance := Appearance2183;
 LineSet2186 := TLineSetNode.Create;
 LineSet2186.SetVertexCount([2]);
@@ -20168,6 +21676,7 @@ Coordinate2187 := TCoordinateNode.Create;
 Coordinate2187.X3DName := 'lc_r_midcarpal_4_5_0';
 Coordinate2187.SetPoint([Vector3(-0.1809, 0.6973, -0.1276), Vector3(-0.1951, 0.8049, -0.0732)]);
 LineSet2186.Coord := Coordinate2187;
+AddLinePickGeometry(HAnimSegment2174, LineSet2186);
 Shape2182.Geometry := LineSet2186;
 HAnimSegment2174.FdChildren.Add(Shape2182);
 Shape2188 := TShapeNode.Create;
@@ -20178,18 +21687,19 @@ Coordinate2191 := TCoordinateNode.Create;
 Coordinate2191.X3DName := 'lc_r_midcarpal_4_5_1';
 Coordinate2191.SetPoint([Vector3(-0.1809, 0.6973, -0.1276), Vector3(-0.1926, 0.8096, -0.0975)]);
 LineSet2190.Coord := Coordinate2191;
+AddLinePickGeometry(HAnimSegment2174, LineSet2190);
 Shape2188.Geometry := LineSet2190;
 HAnimSegment2174.FdChildren.Add(Shape2188);
 HAnimJoint2173.FdChildren.Add(HAnimSegment2174);
 HAnimJoint2192 := THAnimJointNode.Create;
 HAnimJoint2192.X3DName := 'hanim_r_carpometacarpal_4';
-HAnimJoint2192.X3DName := 'r_carpometacarpal_4';
+HAnimJoint2192.FdName.Value := 'r_carpometacarpal_4';
 HAnimJoint2192.Center := Vector3(-0.1951, 0.8049, -0.0732);
 HAnimJoint2192.SetLlimit([-0.0873, -0.0175, -0.1396]);
 HAnimJoint2192.SetUlimit([0.0873, 0.0175, 0.1396]);
 HAnimSegment2193 := THAnimSegmentNode.Create;
 HAnimSegment2193.X3DName := 'hanim_r_metacarpal_4';
-HAnimSegment2193.X3DName := 'r_metacarpal_4';
+HAnimSegment2193.FdName.Value := 'r_metacarpal_4';
 TouchSensor2194 := TTouchSensorNode.Create;
 TouchSensor2194.X3DName := 'ts_r_carpometacarpal_4';
 TouchSensor2194.Description := 'r_carpometacarpal_4';
@@ -20197,14 +21707,14 @@ HAnimSegment2193.FdChildren.Add(TouchSensor2194);
 Transform2195 := TTransformNode.Create;
 Transform2195.X3DName := 'jx_r_carpometacarpal_4';
 Transform2195.Translation := Vector3(-0.1951, 0.8049, -0.0732);
+end;
+
+procedure InitHAnimGimbalJointController22Part195;
+begin
 Transform2196 := TTransformNode.Create;
 Shape2197 := TShapeNode.Create;
 Appearance2198 := TAppearanceNode.Create;
 Appearance2198.X3DName := 'ap_r_carpometacarpal_4';
-end;
-
-procedure InitHAnimGimbalJointController22Part191;
-begin
 Material2199 := TMaterialNode.Create;
 Material2199.X3DName := 'm_r_carpometacarpal_4';
 Material2199.DiffuseColor := Vector3(0.95, 0.45, 0.35);
@@ -20234,22 +21744,23 @@ Coordinate2206 := TCoordinateNode.Create;
 Coordinate2206.X3DName := 'lc_r_carpometacarpal_4_0';
 Coordinate2206.SetPoint([Vector3(-0.1951, 0.8049, -0.0732), Vector3(-0.1951, 0.7845, -0.0732)]);
 LineSet2205.Coord := Coordinate2206;
+AddLinePickGeometry(HAnimSegment2193, LineSet2205);
 Shape2201.Geometry := LineSet2205;
 HAnimSegment2193.FdChildren.Add(Shape2201);
 HAnimJoint2192.FdChildren.Add(HAnimSegment2193);
 HAnimJoint2207 := THAnimJointNode.Create;
 HAnimJoint2207.X3DName := 'hanim_r_metacarpophalangeal_4';
-HAnimJoint2207.X3DName := 'r_metacarpophalangeal_4';
+HAnimJoint2207.FdName.Value := 'r_metacarpophalangeal_4';
+end;
+
+procedure InitHAnimGimbalJointController22Part196;
+begin
 HAnimJoint2207.Center := Vector3(-0.1951, 0.7845, -0.0732);
 HAnimJoint2207.SetLlimit([-0.2618, -0.0873, -0.5236]);
 HAnimJoint2207.SetUlimit([0.2618, 0.0873, 1.5708]);
 HAnimSegment2208 := THAnimSegmentNode.Create;
 HAnimSegment2208.X3DName := 'hanim_r_carpal_proximal_phalanx_4';
-end;
-
-procedure InitHAnimGimbalJointController22Part192;
-begin
-HAnimSegment2208.X3DName := 'r_carpal_proximal_phalanx_4';
+HAnimSegment2208.FdName.Value := 'r_carpal_proximal_phalanx_4';
 TouchSensor2209 := TTouchSensorNode.Create;
 TouchSensor2209.X3DName := 'ts_r_metacarpophalangeal_4';
 TouchSensor2209.Description := 'r_metacarpophalangeal_4';
@@ -20284,28 +21795,29 @@ Material2219.DiffuseColor := Vector3(0, 0, 0);
 Material2219.EmissiveColor := Vector3(0.95, 0.45, 0.35);
 Appearance2217.Material := Material2219;
 Shape2216.Appearance := Appearance2217;
+end;
+
+procedure InitHAnimGimbalJointController22Part197;
+begin
 LineSet2220 := TLineSetNode.Create;
 LineSet2220.SetVertexCount([2]);
 Coordinate2221 := TCoordinateNode.Create;
 Coordinate2221.X3DName := 'lc_r_metacarpophalangeal_4_0';
 Coordinate2221.SetPoint([Vector3(-0.1951, 0.7845, -0.0732), Vector3(-0.192, 0.7318, -0.0716)]);
-end;
-
-procedure InitHAnimGimbalJointController22Part193;
-begin
 LineSet2220.Coord := Coordinate2221;
+AddLinePickGeometry(HAnimSegment2208, LineSet2220);
 Shape2216.Geometry := LineSet2220;
 HAnimSegment2208.FdChildren.Add(Shape2216);
 HAnimJoint2207.FdChildren.Add(HAnimSegment2208);
 HAnimJoint2222 := THAnimJointNode.Create;
 HAnimJoint2222.X3DName := 'hanim_r_carpal_proximal_interphalangeal_4';
-HAnimJoint2222.X3DName := 'r_carpal_proximal_interphalangeal_4';
+HAnimJoint2222.FdName.Value := 'r_carpal_proximal_interphalangeal_4';
 HAnimJoint2222.Center := Vector3(-0.192, 0.7318, -0.0716);
 HAnimJoint2222.SetLlimit([-0.0175, -0.0175, 0]);
 HAnimJoint2222.SetUlimit([0.0175, 0.0175, 1.9199]);
 HAnimSegment2223 := THAnimSegmentNode.Create;
 HAnimSegment2223.X3DName := 'hanim_r_carpal_middle_phalanx_4';
-HAnimSegment2223.X3DName := 'r_carpal_middle_phalanx_4';
+HAnimSegment2223.FdName.Value := 'r_carpal_middle_phalanx_4';
 TouchSensor2224 := TTouchSensorNode.Create;
 TouchSensor2224.X3DName := 'ts_r_carpal_proximal_interphalangeal_4';
 TouchSensor2224.Description := 'r_carpal_proximal_interphalangeal_4';
@@ -20327,16 +21839,16 @@ Sphere2230.Radius := 0.03;
 Shape2227.Geometry := Sphere2230;
 Transform2226.FdChildren.Add(Shape2227);
 Transform2225.FdChildren.Add(Transform2226);
+end;
+
+procedure InitHAnimGimbalJointController22Part198;
+begin
 HAnimSegment2223.FdChildren.Add(Transform2225);
 Shape2231 := TShapeNode.Create;
 Appearance2232 := TAppearanceNode.Create;
 Appearance2232.X3DName := 'apl_r_carpal_proximal_interphalangeal_4';
 LineProperties2233 := TLinePropertiesNode.Create;
 LineProperties2233.LinewidthScaleFactor := 6;
-end;
-
-procedure InitHAnimGimbalJointController22Part194;
-begin
 Appearance2232.FdLineProperties.Value := LineProperties2233;
 Material2234 := TMaterialNode.Create;
 Material2234.X3DName := 'lm_r_carpal_proximal_interphalangeal_4';
@@ -20350,18 +21862,19 @@ Coordinate2236 := TCoordinateNode.Create;
 Coordinate2236.X3DName := 'lc_r_carpal_proximal_interphalangeal_4_0';
 Coordinate2236.SetPoint([Vector3(-0.192, 0.7318, -0.0716), Vector3(-0.1908, 0.7077, -0.0706)]);
 LineSet2235.Coord := Coordinate2236;
+AddLinePickGeometry(HAnimSegment2223, LineSet2235);
 Shape2231.Geometry := LineSet2235;
 HAnimSegment2223.FdChildren.Add(Shape2231);
 HAnimJoint2222.FdChildren.Add(HAnimSegment2223);
 HAnimJoint2237 := THAnimJointNode.Create;
 HAnimJoint2237.X3DName := 'hanim_r_carpal_distal_interphalangeal_4';
-HAnimJoint2237.X3DName := 'r_carpal_distal_interphalangeal_4';
+HAnimJoint2237.FdName.Value := 'r_carpal_distal_interphalangeal_4';
 HAnimJoint2237.Center := Vector3(-0.1908, 0.7077, -0.0706);
 HAnimJoint2237.SetLlimit([-0.0175, -0.0175, 0]);
 HAnimJoint2237.SetUlimit([0.0175, 0.0175, 1.3963]);
 HAnimSegment2238 := THAnimSegmentNode.Create;
 HAnimSegment2238.X3DName := 'hanim_r_carpal_distal_phalanx_4';
-HAnimSegment2238.X3DName := 'r_carpal_distal_phalanx_4';
+HAnimSegment2238.FdName.Value := 'r_carpal_distal_phalanx_4';
 Group2239 := TGroupNode.Create;
 Group2239.X3DName := 'jg_r_carpal_distal_interphalangeal_4';
 TouchSensor2240 := TTouchSensorNode.Create;
@@ -20370,6 +21883,10 @@ TouchSensor2240.Description := 'r_carpal_distal_interphalangeal_4';
 Group2239.FdChildren.Add(TouchSensor2240);
 Transform2241 := TTransformNode.Create;
 Transform2241.X3DName := 'jx_r_carpal_distal_interphalangeal_4';
+end;
+
+procedure InitHAnimGimbalJointController22Part199;
+begin
 Transform2241.Translation := Vector3(-0.1908, 0.7077, -0.0706);
 Shape2242 := TShapeNode.Create;
 Appearance2243 := TAppearanceNode.Create;
@@ -20377,10 +21894,6 @@ Appearance2243.X3DName := 'ap_r_carpal_distal_interphalangeal_4';
 Material2244 := TMaterialNode.Create;
 Material2244.X3DName := 'm_r_carpal_distal_interphalangeal_4';
 Material2244.DiffuseColor := Vector3(0.95, 0.45, 0.35);
-end;
-
-procedure InitHAnimGimbalJointController22Part195;
-begin
 Appearance2243.Material := Material2244;
 Shape2242.Appearance := Appearance2243;
 Sphere2245 := TSphereNode.Create;
@@ -20406,6 +21919,7 @@ Coordinate2251 := TCoordinateNode.Create;
 Coordinate2251.X3DName := 'lc_r_carpal_distal_interphalangeal_4_0';
 Coordinate2251.SetPoint([Vector3(-0.1908, 0.7077, -0.0706), Vector3(-0.1896, 0.6836, -0.0696)]);
 LineSet2250.Coord := Coordinate2251;
+AddLinePickGeometry(Group2239, LineSet2250);
 Shape2246.Geometry := LineSet2250;
 Group2239.FdChildren.Add(Shape2246);
 HAnimSegment2238.FdChildren.Add(Group2239);
@@ -20413,20 +21927,20 @@ HAnimJoint2237.FdChildren.Add(HAnimSegment2238);
 HAnimJoint2222.FdChildren.Add(HAnimJoint2237);
 HAnimJoint2207.FdChildren.Add(HAnimJoint2222);
 HAnimJoint2192.FdChildren.Add(HAnimJoint2207);
+end;
+
+procedure InitHAnimGimbalJointController22Part200;
+begin
 HAnimJoint2173.FdChildren.Add(HAnimJoint2192);
 HAnimJoint2252 := THAnimJointNode.Create;
 HAnimJoint2252.X3DName := 'hanim_r_carpometacarpal_5';
-HAnimJoint2252.X3DName := 'r_carpometacarpal_5';
+HAnimJoint2252.FdName.Value := 'r_carpometacarpal_5';
 HAnimJoint2252.Center := Vector3(-0.1926, 0.8096, -0.0975);
 HAnimJoint2252.SetLlimit([-0.0873, -0.0175, -0.1396]);
 HAnimJoint2252.SetUlimit([0.0873, 0.0175, 0.1396]);
 HAnimSegment2253 := THAnimSegmentNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part196;
-begin
 HAnimSegment2253.X3DName := 'hanim_r_metacarpal_5';
-HAnimSegment2253.X3DName := 'r_metacarpal_5';
+HAnimSegment2253.FdName.Value := 'r_metacarpal_5';
 TouchSensor2254 := TTouchSensorNode.Create;
 TouchSensor2254.X3DName := 'ts_r_carpometacarpal_5';
 TouchSensor2254.Description := 'r_carpometacarpal_5';
@@ -20457,6 +21971,10 @@ LineProperties2263.LinewidthScaleFactor := 6;
 Appearance2262.FdLineProperties.Value := LineProperties2263;
 Material2264 := TMaterialNode.Create;
 Material2264.X3DName := 'lm_r_carpometacarpal_5';
+end;
+
+procedure InitHAnimGimbalJointController22Part201;
+begin
 Material2264.DiffuseColor := Vector3(0, 0, 0);
 Material2264.EmissiveColor := Vector3(0.95, 0.45, 0.35);
 Appearance2262.Material := Material2264;
@@ -20465,24 +21983,21 @@ LineSet2265 := TLineSetNode.Create;
 LineSet2265.SetVertexCount([2]);
 Coordinate2266 := TCoordinateNode.Create;
 Coordinate2266.X3DName := 'lc_r_carpometacarpal_5_0';
-end;
-
-procedure InitHAnimGimbalJointController22Part197;
-begin
 Coordinate2266.SetPoint([Vector3(-0.1926, 0.8096, -0.0975), Vector3(-0.1926, 0.7896, -0.0975)]);
 LineSet2265.Coord := Coordinate2266;
+AddLinePickGeometry(HAnimSegment2253, LineSet2265);
 Shape2261.Geometry := LineSet2265;
 HAnimSegment2253.FdChildren.Add(Shape2261);
 HAnimJoint2252.FdChildren.Add(HAnimSegment2253);
 HAnimJoint2267 := THAnimJointNode.Create;
 HAnimJoint2267.X3DName := 'hanim_r_metacarpophalangeal_5';
-HAnimJoint2267.X3DName := 'r_metacarpophalangeal_5';
+HAnimJoint2267.FdName.Value := 'r_metacarpophalangeal_5';
 HAnimJoint2267.Center := Vector3(-0.1926, 0.7896, -0.0975);
 HAnimJoint2267.SetLlimit([-0.2618, -0.0873, -0.5236]);
 HAnimJoint2267.SetUlimit([0.2618, 0.0873, 1.5708]);
 HAnimSegment2268 := THAnimSegmentNode.Create;
 HAnimSegment2268.X3DName := 'hanim_r_carpal_proximal_phalanx_5';
-HAnimSegment2268.X3DName := 'r_carpal_proximal_phalanx_5';
+HAnimSegment2268.FdName.Value := 'r_carpal_proximal_phalanx_5';
 TouchSensor2269 := TTouchSensorNode.Create;
 TouchSensor2269.X3DName := 'ts_r_metacarpophalangeal_5';
 TouchSensor2269.Description := 'r_metacarpophalangeal_5';
@@ -20500,6 +22015,10 @@ Material2274.DiffuseColor := Vector3(0.95, 0.45, 0.35);
 Appearance2273.Material := Material2274;
 Shape2272.Appearance := Appearance2273;
 Sphere2275 := TSphereNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part202;
+begin
 Sphere2275.Radius := 0.03;
 Shape2272.Geometry := Sphere2275;
 Transform2271.FdChildren.Add(Shape2272);
@@ -20509,10 +22028,6 @@ Shape2276 := TShapeNode.Create;
 Appearance2277 := TAppearanceNode.Create;
 Appearance2277.X3DName := 'apl_r_metacarpophalangeal_5';
 LineProperties2278 := TLinePropertiesNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part198;
-begin
 LineProperties2278.LinewidthScaleFactor := 6;
 Appearance2277.FdLineProperties.Value := LineProperties2278;
 Material2279 := TMaterialNode.Create;
@@ -20527,22 +22042,27 @@ Coordinate2281 := TCoordinateNode.Create;
 Coordinate2281.X3DName := 'lc_r_metacarpophalangeal_5_0';
 Coordinate2281.SetPoint([Vector3(-0.1926, 0.7896, -0.0975), Vector3(-0.1902, 0.7483, -0.0963)]);
 LineSet2280.Coord := Coordinate2281;
+AddLinePickGeometry(HAnimSegment2268, LineSet2280);
 Shape2276.Geometry := LineSet2280;
 HAnimSegment2268.FdChildren.Add(Shape2276);
 HAnimJoint2267.FdChildren.Add(HAnimSegment2268);
 HAnimJoint2282 := THAnimJointNode.Create;
 HAnimJoint2282.X3DName := 'hanim_r_carpal_proximal_interphalangeal_5';
-HAnimJoint2282.X3DName := 'r_carpal_proximal_interphalangeal_5';
+HAnimJoint2282.FdName.Value := 'r_carpal_proximal_interphalangeal_5';
 HAnimJoint2282.Center := Vector3(-0.1902, 0.7483, -0.0963);
 HAnimJoint2282.SetLlimit([-0.0175, -0.0175, 0]);
 HAnimJoint2282.SetUlimit([0.0175, 0.0175, 1.9199]);
 HAnimSegment2283 := THAnimSegmentNode.Create;
 HAnimSegment2283.X3DName := 'hanim_r_carpal_middle_phalanx_5';
-HAnimSegment2283.X3DName := 'r_carpal_middle_phalanx_5';
+HAnimSegment2283.FdName.Value := 'r_carpal_middle_phalanx_5';
 TouchSensor2284 := TTouchSensorNode.Create;
 TouchSensor2284.X3DName := 'ts_r_carpal_proximal_interphalangeal_5';
 TouchSensor2284.Description := 'r_carpal_proximal_interphalangeal_5';
 HAnimSegment2283.FdChildren.Add(TouchSensor2284);
+end;
+
+procedure InitHAnimGimbalJointController22Part203;
+begin
 Transform2285 := TTransformNode.Create;
 Transform2285.X3DName := 'jx_r_carpal_proximal_interphalangeal_5';
 Transform2285.Translation := Vector3(-0.1902, 0.7483, -0.0963);
@@ -20553,10 +22073,6 @@ Appearance2288.X3DName := 'ap_r_carpal_proximal_interphalangeal_5';
 Material2289 := TMaterialNode.Create;
 Material2289.X3DName := 'm_r_carpal_proximal_interphalangeal_5';
 Material2289.DiffuseColor := Vector3(0.95, 0.45, 0.35);
-end;
-
-procedure InitHAnimGimbalJointController22Part199;
-begin
 Appearance2288.Material := Material2289;
 Shape2287.Appearance := Appearance2288;
 Sphere2290 := TSphereNode.Create;
@@ -20583,24 +22099,25 @@ Coordinate2296 := TCoordinateNode.Create;
 Coordinate2296.X3DName := 'lc_r_carpal_proximal_interphalangeal_5_0';
 Coordinate2296.SetPoint([Vector3(-0.1902, 0.7483, -0.0963), Vector3(-0.1908, 0.754, -0.096)]);
 LineSet2295.Coord := Coordinate2296;
+AddLinePickGeometry(HAnimSegment2283, LineSet2295);
 Shape2291.Geometry := LineSet2295;
 HAnimSegment2283.FdChildren.Add(Shape2291);
 HAnimJoint2282.FdChildren.Add(HAnimSegment2283);
+end;
+
+procedure InitHAnimGimbalJointController22Part204;
+begin
 HAnimJoint2297 := THAnimJointNode.Create;
 HAnimJoint2297.X3DName := 'hanim_r_carpal_distal_interphalangeal_5';
-HAnimJoint2297.X3DName := 'r_carpal_distal_interphalangeal_5';
+HAnimJoint2297.FdName.Value := 'r_carpal_distal_interphalangeal_5';
 HAnimJoint2297.Center := Vector3(-0.1908, 0.754, -0.096);
 HAnimJoint2297.SetLlimit([-0.0175, -0.0175, 0]);
 HAnimJoint2297.SetUlimit([0.0175, 0.0175, 1.3963]);
 HAnimSegment2298 := THAnimSegmentNode.Create;
 HAnimSegment2298.X3DName := 'hanim_r_carpal_distal_phalanx_5';
-HAnimSegment2298.X3DName := 'r_carpal_distal_phalanx_5';
+HAnimSegment2298.FdName.Value := 'r_carpal_distal_phalanx_5';
 Group2299 := TGroupNode.Create;
 Group2299.X3DName := 'jg_r_carpal_distal_interphalangeal_5';
-end;
-
-procedure InitHAnimGimbalJointController22Part200;
-begin
 TouchSensor2300 := TTouchSensorNode.Create;
 TouchSensor2300.X3DName := 'ts_r_carpal_distal_interphalangeal_5';
 TouchSensor2300.Description := 'r_carpal_distal_interphalangeal_5';
@@ -20630,6 +22147,10 @@ Appearance2307.FdLineProperties.Value := LineProperties2308;
 Material2309 := TMaterialNode.Create;
 Material2309.X3DName := 'lm_r_carpal_distal_interphalangeal_5';
 Material2309.DiffuseColor := Vector3(0, 0, 0);
+end;
+
+procedure InitHAnimGimbalJointController22Part205;
+begin
 Material2309.EmissiveColor := Vector3(0.95, 0.45, 0.35);
 Appearance2307.Material := Material2309;
 Shape2306.Appearance := Appearance2307;
@@ -20639,12 +22160,9 @@ Coordinate2311 := TCoordinateNode.Create;
 Coordinate2311.X3DName := 'lc_r_carpal_distal_interphalangeal_5_0';
 Coordinate2311.SetPoint([Vector3(-0.1908, 0.754, -0.096), Vector3(-0.1924, 0.7689, -0.0952)]);
 LineSet2310.Coord := Coordinate2311;
+AddLinePickGeometry(Group2299, LineSet2310);
 Shape2306.Geometry := LineSet2310;
 Group2299.FdChildren.Add(Shape2306);
-end;
-
-procedure InitHAnimGimbalJointController22Part201;
-begin
 HAnimSegment2298.FdChildren.Add(Group2299);
 HAnimJoint2297.FdChildren.Add(HAnimSegment2298);
 HAnimJoint2282.FdChildren.Add(HAnimJoint2297);
@@ -20673,6 +22191,10 @@ HAnimJoint973.FdChildren.Add(HAnimJoint988);
 HAnimJoint958.FdChildren.Add(HAnimJoint973);
 HAnimJoint943.FdChildren.Add(HAnimJoint958);
 HAnimJoint928.FdChildren.Add(HAnimJoint943);
+end;
+
+procedure InitHAnimGimbalJointController22Part206;
+begin
 HAnimJoint18.FdChildren.Add(HAnimJoint928);
 HAnimHumanoid17.FdSkeleton.Add(HAnimJoint18);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint18);
@@ -20685,10 +22207,6 @@ HAnimHumanoid17.FdJoints.Add(HAnimJoint128);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint143);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint158);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint173);
-end;
-
-procedure InitHAnimGimbalJointController22Part202;
-begin
 HAnimHumanoid17.FdJoints.Add(HAnimJoint188);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint203);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint218);
@@ -20717,6 +22235,10 @@ HAnimHumanoid17.FdJoints.Add(HAnimJoint564);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint579);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint594);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint609);
+end;
+
+procedure InitHAnimGimbalJointController22Part207;
+begin
 HAnimHumanoid17.FdJoints.Add(HAnimJoint624);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint639);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint654);
@@ -20729,10 +22251,6 @@ HAnimHumanoid17.FdJoints.Add(HAnimJoint744);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint759);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint774);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint789);
-end;
-
-procedure InitHAnimGimbalJointController22Part203;
-begin
 HAnimHumanoid17.FdJoints.Add(HAnimJoint808);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint823);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint838);
@@ -20761,6 +22279,10 @@ HAnimHumanoid17.FdJoints.Add(HAnimJoint1168);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1191);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1206);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1221);
+end;
+
+procedure InitHAnimGimbalJointController22Part208;
+begin
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1236);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1251);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1266);
@@ -20773,10 +22295,6 @@ HAnimHumanoid17.FdJoints.Add(HAnimJoint1380);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1395);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1410);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1425);
-end;
-
-procedure InitHAnimGimbalJointController22Part204;
-begin
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1440);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1455);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1470);
@@ -20805,6 +22323,10 @@ HAnimHumanoid17.FdJoints.Add(HAnimJoint1816);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1831);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1846);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1861);
+end;
+
+procedure InitHAnimGimbalJointController22Part209;
+begin
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1876);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1891);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint1906);
@@ -20817,10 +22339,6 @@ HAnimHumanoid17.FdJoints.Add(HAnimJoint2008);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint2023);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint2038);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint2053);
-end;
-
-procedure InitHAnimGimbalJointController22Part205;
-begin
 HAnimHumanoid17.FdJoints.Add(HAnimJoint2068);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint2083);
 HAnimHumanoid17.FdJoints.Add(HAnimJoint2098);
@@ -20849,6 +22367,10 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment159);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment174);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment189);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment204);
+end;
+
+procedure InitHAnimGimbalJointController22Part210;
+begin
 HAnimHumanoid17.FdSegments.Add(HAnimSegment219);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment234);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment249);
@@ -20861,10 +22383,6 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment339);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment354);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment373);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment388);
-end;
-
-procedure InitHAnimGimbalJointController22Part206;
-begin
 HAnimHumanoid17.FdSegments.Add(HAnimSegment403);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment418);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment433);
@@ -20893,6 +22411,10 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment775);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment790);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment809);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment824);
+end;
+
+procedure InitHAnimGimbalJointController22Part211;
+begin
 HAnimHumanoid17.FdSegments.Add(HAnimSegment839);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment854);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment869);
@@ -20905,10 +22427,6 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment959);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment974);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment989);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1004);
-end;
-
-procedure InitHAnimGimbalJointController22Part207;
-begin
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1019);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1034);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1049);
@@ -20937,6 +22455,10 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment1411);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1426);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1441);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1456);
+end;
+
+procedure InitHAnimGimbalJointController22Part212;
+begin
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1471);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1486);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1501);
@@ -20949,10 +22471,6 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment1603);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1618);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1633);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1648);
-end;
-
-procedure InitHAnimGimbalJointController22Part208;
-begin
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1663);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1678);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment1693);
@@ -20981,6 +22499,10 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment2039);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2054);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2069);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2084);
+end;
+
+procedure InitHAnimGimbalJointController22Part213;
+begin
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2099);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2114);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2129);
@@ -20993,10 +22515,6 @@ HAnimHumanoid17.FdSegments.Add(HAnimSegment2223);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2238);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2253);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2268);
-end;
-
-procedure InitHAnimGimbalJointController22Part209;
-begin
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2283);
 HAnimHumanoid17.FdSegments.Add(HAnimSegment2298);
 Layer14.FdChildren.Add(HAnimHumanoid17);
@@ -21025,6 +22543,10 @@ Material2613.X3DName := 'rmGX';
 Material2613.DiffuseColor := Vector3(1, 0.2, 0.2);
 Material2613.EmissiveColor := Vector3(0.3, 0.06, 0.06);
 Appearance2612.Material := Material2613;
+end;
+
+procedure InitHAnimGimbalJointController22Part214;
+begin
 Shape2611.Appearance := Appearance2612;
 Extrusion2614 := TExtrusionNode.Create;
 Extrusion2614.BeginCap := False;
@@ -21037,10 +22559,6 @@ Shape2611.Geometry := Extrusion2614;
 Transform2610.FdChildren.Add(Shape2611);
 Transform2609.FdChildren.Add(Transform2610);
 Group2615 := TGroupNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part210;
-begin
 CylinderSensor2616 := TCylinderSensorNode.Create;
 CylinderSensor2616.X3DName := 'csGY';
 CylinderSensor2616.Description := 'Y ring';
@@ -21069,6 +22587,10 @@ Transform2617.FdChildren.Add(Transform2618);
 Group2623 := TGroupNode.Create;
 CylinderSensor2624 := TCylinderSensorNode.Create;
 CylinderSensor2624.X3DName := 'csGZ';
+end;
+
+procedure InitHAnimGimbalJointController22Part215;
+begin
 CylinderSensor2624.Description := 'Z ring';
 CylinderSensor2624.AxisRotation := Vector4(1, 0, 0, 1.5708);
 Group2623.FdChildren.Add(CylinderSensor2624);
@@ -21081,10 +22603,6 @@ Appearance2628 := TAppearanceNode.Create;
 Material2629 := TMaterialNode.Create;
 Material2629.X3DName := 'rmGZ';
 Material2629.DiffuseColor := Vector3(0.3, 0.5, 1);
-end;
-
-procedure InitHAnimGimbalJointController22Part211;
-begin
 Material2629.EmissiveColor := Vector3(0.09, 0.15, 0.3);
 Appearance2628.Material := Material2629;
 Shape2627.Appearance := Appearance2628;
@@ -21113,6 +22631,10 @@ Cylinder2635 := TCylinderNode.Create;
 Cylinder2635.Height := 0.3;
 Cylinder2635.Radius := 0.015;
 Shape2632.Geometry := Cylinder2635;
+end;
+
+procedure InitHAnimGimbalJointController22Part216;
+begin
 Transform2631.FdChildren.Add(Shape2632);
 Transform2625.FdChildren.Add(Transform2631);
 Transform2636 := TTransformNode.Create;
@@ -21125,10 +22647,6 @@ Material2639.DiffuseColor := Vector3(0, 1, 0);
 Material2639.EmissiveColor := Vector3(0, 1, 0);
 Appearance2638.Material := Material2639;
 Shape2637.Appearance := Appearance2638;
-end;
-
-procedure InitHAnimGimbalJointController22Part212;
-begin
 Cylinder2640 := TCylinderNode.Create;
 Cylinder2640.Height := 0.3;
 Cylinder2640.Radius := 0.015;
@@ -21157,6 +22675,10 @@ Transform2617.FdChildren.Add(Group2623);
 Group2615.FdChildren.Add(Transform2617);
 Transform2609.FdChildren.Add(Group2615);
 Group2607.FdChildren.Add(Transform2609);
+end;
+
+procedure InitHAnimGimbalJointController22Part217;
+begin
 Transform2606.FdChildren.Add(Group2607);
 Shape2646 := TShapeNode.Create;
 Appearance2647 := TAppearanceNode.Create;
@@ -21169,10 +22691,6 @@ Sphere2649.Radius := 0.05;
 Shape2646.Geometry := Sphere2649;
 Transform2606.FdChildren.Add(Shape2646);
 Transform2650 := TTransformNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part213;
-begin
 Transform2650.Translation := Vector3(0, -0.85, 0);
 Shape2651 := TShapeNode.Create;
 Appearance2652 := TAppearanceNode.Create;
@@ -21201,6 +22719,10 @@ TouchSensor2657.Description := 'previous joint (depth-first)';
 Group2656.FdChildren.Add(TouchSensor2657);
 Transform2658 := TTransformNode.Create;
 Transform2658.Translation := Vector3(-0.69, -1.5, 0);
+end;
+
+procedure InitHAnimGimbalJointController22Part218;
+begin
 Shape2659 := TShapeNode.Create;
 Appearance2660 := TAppearanceNode.Create;
 Material2661 := TMaterialNode.Create;
@@ -21213,10 +22735,6 @@ Box2662 := TBoxNode.Create;
 Box2662.Size := Vector3(0.42, 0.14, 0.04);
 Shape2659.Geometry := Box2662;
 Transform2658.FdChildren.Add(Shape2659);
-end;
-
-procedure InitHAnimGimbalJointController22Part214;
-begin
 Transform2663 := TTransformNode.Create;
 Transform2663.Translation := Vector3(0, 0, 0.03);
 Shape2664 := TShapeNode.Create;
@@ -21245,6 +22763,10 @@ TouchSensor2670.X3DName := 'tsNext';
 TouchSensor2670.Description := 'next joint (depth-first)';
 Group2669.FdChildren.Add(TouchSensor2670);
 Transform2671 := TTransformNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part219;
+begin
 Transform2671.Translation := Vector3(-0.23, -1.5, 0);
 Shape2672 := TShapeNode.Create;
 Appearance2673 := TAppearanceNode.Create;
@@ -21257,10 +22779,6 @@ Shape2672.Appearance := Appearance2673;
 Box2675 := TBoxNode.Create;
 Box2675.Size := Vector3(0.42, 0.14, 0.04);
 Shape2672.Geometry := Box2675;
-end;
-
-procedure InitHAnimGimbalJointController22Part215;
-begin
 Transform2671.FdChildren.Add(Shape2672);
 Transform2676 := TTransformNode.Create;
 Transform2676.Translation := Vector3(0, 0, 0.03);
@@ -21289,6 +22807,10 @@ TouchSensor2683 := TTouchSensorNode.Create;
 TouchSensor2683.X3DName := 'tsUp';
 TouchSensor2683.Description := 'up: parent joint';
 Group2682.FdChildren.Add(TouchSensor2683);
+end;
+
+procedure InitHAnimGimbalJointController22Part220;
+begin
 Transform2684 := TTransformNode.Create;
 Transform2684.Translation := Vector3(0.23, -1.5, 0);
 Shape2685 := TShapeNode.Create;
@@ -21301,10 +22823,6 @@ Appearance2686.Material := Material2687;
 Shape2685.Appearance := Appearance2686;
 Box2688 := TBoxNode.Create;
 Box2688.Size := Vector3(0.42, 0.14, 0.04);
-end;
-
-procedure InitHAnimGimbalJointController22Part216;
-begin
 Shape2685.Geometry := Box2688;
 Transform2684.FdChildren.Add(Shape2685);
 Transform2689 := TTransformNode.Create;
@@ -21333,6 +22851,10 @@ Group2695 := TGroupNode.Create;
 TouchSensor2696 := TTouchSensorNode.Create;
 TouchSensor2696.X3DName := 'tsDown';
 TouchSensor2696.Description := 'down: first child joint';
+end;
+
+procedure InitHAnimGimbalJointController22Part221;
+begin
 Group2695.FdChildren.Add(TouchSensor2696);
 Transform2697 := TTransformNode.Create;
 Transform2697.Translation := Vector3(0.69, -1.5, 0);
@@ -21345,10 +22867,6 @@ Material2700.EmissiveColor := Vector3(0.08, 0.08, 0.14);
 Appearance2699.Material := Material2700;
 Shape2698.Appearance := Appearance2699;
 Box2701 := TBoxNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part217;
-begin
 Box2701.Size := Vector3(0.42, 0.14, 0.04);
 Shape2698.Geometry := Box2701;
 Transform2697.FdChildren.Add(Shape2698);
@@ -21377,6 +22895,10 @@ Transform2606.FdChildren.Add(Group2695);
 Group2708 := TGroupNode.Create;
 TouchSensor2709 := TTouchSensorNode.Create;
 TouchSensor2709.X3DName := 'tsSibPrev';
+end;
+
+procedure InitHAnimGimbalJointController22Part222;
+begin
 TouchSensor2709.Description := 'previous sibling joint';
 Group2708.FdChildren.Add(TouchSensor2709);
 Transform2710 := TTransformNode.Create;
@@ -21389,10 +22911,6 @@ Material2713.DiffuseColor := Vector3(0.2, 0.2, 0.28);
 Material2713.EmissiveColor := Vector3(0.08, 0.08, 0.14);
 Appearance2712.Material := Material2713;
 Shape2711.Appearance := Appearance2712;
-end;
-
-procedure InitHAnimGimbalJointController22Part218;
-begin
 Box2714 := TBoxNode.Create;
 Box2714.Size := Vector3(0.42, 0.14, 0.04);
 Shape2711.Geometry := Box2714;
@@ -21421,6 +22939,10 @@ Group2708.FdChildren.Add(Transform2710);
 Transform2606.FdChildren.Add(Group2708);
 Group2721 := TGroupNode.Create;
 TouchSensor2722 := TTouchSensorNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part223;
+begin
 TouchSensor2722.X3DName := 'tsSibNext';
 TouchSensor2722.Description := 'next sibling joint';
 Group2721.FdChildren.Add(TouchSensor2722);
@@ -21433,10 +22955,6 @@ Material2726.X3DName := 'm_btn_sibnext';
 Material2726.DiffuseColor := Vector3(0.2, 0.2, 0.28);
 Material2726.EmissiveColor := Vector3(0.08, 0.08, 0.14);
 Appearance2725.Material := Material2726;
-end;
-
-procedure InitHAnimGimbalJointController22Part219;
-begin
 Shape2724.Appearance := Appearance2725;
 Box2727 := TBoxNode.Create;
 Box2727.Size := Vector3(0.42, 0.14, 0.04);
@@ -21465,6 +22983,10 @@ Transform2723.FdChildren.Add(Transform2728);
 Group2721.FdChildren.Add(Transform2723);
 Transform2606.FdChildren.Add(Group2721);
 Group2734 := TGroupNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part224;
+begin
 TouchSensor2735 := TTouchSensorNode.Create;
 TouchSensor2735.X3DName := 'tsReset';
 TouchSensor2735.Description := 'reset selected joint';
@@ -21477,10 +22999,6 @@ Material2739 := TMaterialNode.Create;
 Material2739.X3DName := 'm_btn_reset';
 Material2739.DiffuseColor := Vector3(0.2, 0.2, 0.28);
 Material2739.EmissiveColor := Vector3(0.08, 0.08, 0.14);
-end;
-
-procedure InitHAnimGimbalJointController22Part220;
-begin
 Appearance2738.Material := Material2739;
 Shape2737.Appearance := Appearance2738;
 Box2740 := TBoxNode.Create;
@@ -21509,6 +23027,10 @@ Transform2741.FdChildren.Add(Shape2742);
 Transform2736.FdChildren.Add(Transform2741);
 Group2734.FdChildren.Add(Transform2736);
 Transform2606.FdChildren.Add(Group2734);
+end;
+
+procedure InitHAnimGimbalJointController22Part225;
+begin
 Group2747 := TGroupNode.Create;
 TouchSensor2748 := TTouchSensorNode.Create;
 TouchSensor2748.X3DName := 'tsDeselect';
@@ -21521,10 +23043,6 @@ Appearance2751 := TAppearanceNode.Create;
 Material2752 := TMaterialNode.Create;
 Material2752.X3DName := 'm_btn_deselect';
 Material2752.DiffuseColor := Vector3(0.2, 0.2, 0.28);
-end;
-
-procedure InitHAnimGimbalJointController22Part221;
-begin
 Material2752.EmissiveColor := Vector3(0.08, 0.08, 0.14);
 Appearance2751.Material := Material2752;
 Shape2750.Appearance := Appearance2751;
@@ -21553,6 +23071,10 @@ Shape2755.Geometry := Text2758;
 Transform2754.FdChildren.Add(Shape2755);
 Transform2749.FdChildren.Add(Transform2754);
 Group2747.FdChildren.Add(Transform2749);
+end;
+
+procedure InitHAnimGimbalJointController22Part226;
+begin
 Transform2606.FdChildren.Add(Group2747);
 Layer2604.FdChildren.Add(Transform2606);
 Transform2760 := TTransformNode.Create;
@@ -21565,10 +23087,6 @@ TouchSensor2762.X3DName := 'tsExport';
 TouchSensor2762.Description := 'export entire humanoid as X3D scene';
 Group2761.FdChildren.Add(TouchSensor2762);
 Transform2763 := TTransformNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part222;
-begin
 Transform2763.Translation := Vector3(0.23, 0, 0);
 Shape2764 := TShapeNode.Create;
 Appearance2765 := TAppearanceNode.Create;
@@ -21597,6 +23115,10 @@ Text2772.SetText(['EXPORT']);
 FontStyle2773 := TFontStyleNode.Create;
 FontStyle2773.Size := 0.06;
 FontStyle2773.Justify := fjMiddle;
+end;
+
+procedure InitHAnimGimbalJointController22Part227;
+begin
 FontStyle2773.JustifyMinor := fjMiddle;
 Text2772.FontStyle := FontStyle2773;
 Shape2769.Geometry := Text2772;
@@ -21609,10 +23131,6 @@ TouchSensor2775 := TTouchSensorNode.Create;
 TouchSensor2775.X3DName := 'tsImport';
 TouchSensor2775.Description := 'import humanoid pose from X3D scene';
 Group2774.FdChildren.Add(TouchSensor2775);
-end;
-
-procedure InitHAnimGimbalJointController22Part223;
-begin
 Transform2776 := TTransformNode.Create;
 Transform2776.Translation := Vector3(-0.23, 0, 0);
 Shape2777 := TShapeNode.Create;
@@ -21641,6 +23159,10 @@ Text2785 := TTextNode.Create;
 Text2785.SetText(['IMPORT']);
 FontStyle2786 := TFontStyleNode.Create;
 FontStyle2786.Size := 0.06;
+end;
+
+procedure InitHAnimGimbalJointController22Part228;
+begin
 FontStyle2786.Justify := fjMiddle;
 FontStyle2786.JustifyMinor := fjMiddle;
 Text2785.FontStyle := FontStyle2786;
@@ -21653,10 +23175,6 @@ Transform2787 := TTransformNode.Create;
 Transform2787.Translation := Vector3(0, -0.14, 0);
 Shape2788 := TShapeNode.Create;
 Appearance2789 := TAppearanceNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part224;
-begin
 Material2790 := TMaterialNode.Create;
 Material2790.X3DName := 'm_txt_io';
 Material2790.EmissiveColor := Vector3(0.8, 0.8, 0.8);
@@ -21685,6 +23203,10 @@ Appearance2796 := TAppearanceNode.Create;
 Material2797 := TMaterialNode.Create;
 Material2797.DiffuseColor := Vector3(0.05, 0.06, 0.1);
 Material2797.Transparency := 0.25;
+end;
+
+procedure InitHAnimGimbalJointController22Part229;
+begin
 Appearance2796.Material := Material2797;
 Shape2795.Appearance := Appearance2796;
 Box2798 := TBoxNode.Create;
@@ -21697,10 +23219,6 @@ Transform2799.Translation := Vector3(0, -0.22, 0.01);
 Shape2800 := TShapeNode.Create;
 Appearance2801 := TAppearanceNode.Create;
 Material2802 := TMaterialNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part225;
-begin
 Material2802.DiffuseColor := Vector3(1, 1, 1);
 Material2802.EmissiveColor := Vector3(1, 1, 1);
 Appearance2801.Material := Material2802;
@@ -21729,6 +23247,10 @@ Shape2807.Appearance := Appearance2808;
 Text2810 := TTextNode.Create;
 Text2810.SetText(['X']);
 FontStyle2811 := TFontStyleNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part230;
+begin
 FontStyle2811.Size := 0.26;
 FontStyle2811.Justify := fjMiddle;
 FontStyle2811.JustifyMinor := fjMiddle;
@@ -21741,10 +23263,6 @@ Transform2812.Translation := Vector3(-0.1, 0, 0);
 Shape2813 := TShapeNode.Create;
 Appearance2814 := TAppearanceNode.Create;
 Material2815 := TMaterialNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part226;
-begin
 Material2815.DiffuseColor := Vector3(0.55, 0.55, 0.6);
 Material2815.EmissiveColor := Vector3(0.15, 0.15, 0.2);
 Appearance2814.Material := Material2815;
@@ -21773,6 +23291,10 @@ Material2825 := TMaterialNode.Create;
 Appearance2824.Material := Material2825;
 Shape2823.Appearance := Appearance2824;
 Box2826 := TBoxNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part231;
+begin
 Box2826.Size := Vector3(0.02, 0.2, 0.03);
 Shape2823.Geometry := Box2826;
 Transform2822.FdChildren.Add(Shape2823);
@@ -21785,10 +23307,6 @@ PlaneSensor2828.MinPosition := Vector2(-0.75, 0);
 PlaneSensor2828.MaxPosition := Vector2(0.75, 0);
 Group2827.FdChildren.Add(PlaneSensor2828);
 Transform2829 := TTransformNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part227;
-begin
 Transform2829.X3DName := 'knobX';
 Shape2830 := TShapeNode.Create;
 Appearance2831 := TAppearanceNode.Create;
@@ -21817,6 +23335,10 @@ Text2838.X3DName := 'txtMinX';
 Text2838.SetText(['-']);
 FontStyle2839 := TFontStyleNode.Create;
 FontStyle2839.Size := 0.1;
+end;
+
+procedure InitHAnimGimbalJointController22Part232;
+begin
 FontStyle2839.Justify := fjMiddle;
 FontStyle2839.JustifyMinor := fjMiddle;
 Text2838.FontStyle := FontStyle2839;
@@ -21829,10 +23351,6 @@ Shape2841 := TShapeNode.Create;
 Appearance2842 := TAppearanceNode.Create;
 Material2843 := TMaterialNode.Create;
 Material2843.EmissiveColor := Vector3(0.8, 0.8, 0.8);
-end;
-
-procedure InitHAnimGimbalJointController22Part228;
-begin
 Appearance2842.Material := Material2843;
 Shape2841.Appearance := Appearance2842;
 Text2844 := TTextNode.Create;
@@ -21861,6 +23379,10 @@ Material2851.X3DName := 'matInX';
 Material2851.DiffuseColor := Vector3(0.12, 0.12, 0.18);
 Appearance2850.Material := Material2851;
 Shape2849.Appearance := Appearance2850;
+end;
+
+procedure InitHAnimGimbalJointController22Part233;
+begin
 Box2852 := TBoxNode.Create;
 Box2852.Size := Vector3(0.8, 0.34, 0.02);
 Shape2849.Geometry := Box2852;
@@ -21873,10 +23395,6 @@ Appearance2855 := TAppearanceNode.Create;
 Material2856 := TMaterialNode.Create;
 Material2856.DiffuseColor := Vector3(1, 1, 0.8);
 Material2856.EmissiveColor := Vector3(1, 1, 0.8);
-end;
-
-procedure InitHAnimGimbalJointController22Part229;
-begin
 Appearance2855.Material := Material2856;
 Shape2854.Appearance := Appearance2855;
 Text2857 := TTextNode.Create;
@@ -21905,6 +23423,10 @@ Appearance2862.Material := Material2863;
 Shape2861.Appearance := Appearance2862;
 Text2864 := TTextNode.Create;
 Text2864.SetText(['Y']);
+end;
+
+procedure InitHAnimGimbalJointController22Part234;
+begin
 FontStyle2865 := TFontStyleNode.Create;
 FontStyle2865.Size := 0.26;
 FontStyle2865.Justify := fjMiddle;
@@ -21917,10 +23439,6 @@ Transform2866 := TTransformNode.Create;
 Transform2866.Translation := Vector3(-0.1, 0, 0);
 Shape2867 := TShapeNode.Create;
 Appearance2868 := TAppearanceNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part230;
-begin
 Material2869 := TMaterialNode.Create;
 Material2869.DiffuseColor := Vector3(0.55, 0.55, 0.6);
 Material2869.EmissiveColor := Vector3(0.15, 0.15, 0.2);
@@ -21949,6 +23467,10 @@ Appearance2878 := TAppearanceNode.Create;
 Material2879 := TMaterialNode.Create;
 Appearance2878.Material := Material2879;
 Shape2877.Appearance := Appearance2878;
+end;
+
+procedure InitHAnimGimbalJointController22Part235;
+begin
 Box2880 := TBoxNode.Create;
 Box2880.Size := Vector3(0.02, 0.2, 0.03);
 Shape2877.Geometry := Box2880;
@@ -21961,10 +23483,6 @@ PlaneSensor2882.Description := 'Y rotation slider';
 PlaneSensor2882.MinPosition := Vector2(-0.75, 0);
 PlaneSensor2882.MaxPosition := Vector2(0.75, 0);
 Group2881.FdChildren.Add(PlaneSensor2882);
-end;
-
-procedure InitHAnimGimbalJointController22Part231;
-begin
 Transform2883 := TTransformNode.Create;
 Transform2883.X3DName := 'knobY';
 Shape2884 := TShapeNode.Create;
@@ -21993,6 +23511,10 @@ Text2892 := TTextNode.Create;
 Text2892.X3DName := 'txtMinY';
 Text2892.SetText(['-']);
 FontStyle2893 := TFontStyleNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part236;
+begin
 FontStyle2893.Size := 0.1;
 FontStyle2893.Justify := fjMiddle;
 FontStyle2893.JustifyMinor := fjMiddle;
@@ -22005,10 +23527,6 @@ Transform2894.Translation := Vector3(0.75, -0.26, 0.01);
 Shape2895 := TShapeNode.Create;
 Appearance2896 := TAppearanceNode.Create;
 Material2897 := TMaterialNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part232;
-begin
 Material2897.EmissiveColor := Vector3(0.8, 0.8, 0.8);
 Appearance2896.Material := Material2897;
 Shape2895.Appearance := Appearance2896;
@@ -22037,6 +23555,10 @@ Material2905 := TMaterialNode.Create;
 Material2905.X3DName := 'matInY';
 Material2905.DiffuseColor := Vector3(0.12, 0.12, 0.18);
 Appearance2904.Material := Material2905;
+end;
+
+procedure InitHAnimGimbalJointController22Part237;
+begin
 Shape2903.Appearance := Appearance2904;
 Box2906 := TBoxNode.Create;
 Box2906.Size := Vector3(0.8, 0.34, 0.02);
@@ -22049,10 +23571,6 @@ Shape2908 := TShapeNode.Create;
 Appearance2909 := TAppearanceNode.Create;
 Material2910 := TMaterialNode.Create;
 Material2910.DiffuseColor := Vector3(1, 1, 0.8);
-end;
-
-procedure InitHAnimGimbalJointController22Part233;
-begin
 Material2910.EmissiveColor := Vector3(1, 1, 0.8);
 Appearance2909.Material := Material2910;
 Shape2908.Appearance := Appearance2909;
@@ -22081,6 +23599,10 @@ Material2917.EmissiveColor := Vector3(0.3, 0.5, 1);
 Appearance2916.Material := Material2917;
 Shape2915.Appearance := Appearance2916;
 Text2918 := TTextNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part238;
+begin
 Text2918.SetText(['Z']);
 FontStyle2919 := TFontStyleNode.Create;
 FontStyle2919.Size := 0.26;
@@ -22093,10 +23615,6 @@ Transform2913.FdChildren.Add(Transform2914);
 Transform2920 := TTransformNode.Create;
 Transform2920.Translation := Vector3(-0.1, 0, 0);
 Shape2921 := TShapeNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part234;
-begin
 Appearance2922 := TAppearanceNode.Create;
 Material2923 := TMaterialNode.Create;
 Material2923.DiffuseColor := Vector3(0.55, 0.55, 0.6);
@@ -22125,6 +23643,10 @@ Shape2931 := TShapeNode.Create;
 Appearance2932 := TAppearanceNode.Create;
 Material2933 := TMaterialNode.Create;
 Appearance2932.Material := Material2933;
+end;
+
+procedure InitHAnimGimbalJointController22Part239;
+begin
 Shape2931.Appearance := Appearance2932;
 Box2934 := TBoxNode.Create;
 Box2934.Size := Vector3(0.02, 0.2, 0.03);
@@ -22137,10 +23659,6 @@ PlaneSensor2936.X3DName := 'psZ';
 PlaneSensor2936.Description := 'Z rotation slider';
 PlaneSensor2936.MinPosition := Vector2(-0.75, 0);
 PlaneSensor2936.MaxPosition := Vector2(0.75, 0);
-end;
-
-procedure InitHAnimGimbalJointController22Part235;
-begin
 Group2935.FdChildren.Add(PlaneSensor2936);
 Transform2937 := TTransformNode.Create;
 Transform2937.X3DName := 'knobZ';
@@ -22169,6 +23687,10 @@ Shape2943.Appearance := Appearance2944;
 Text2946 := TTextNode.Create;
 Text2946.X3DName := 'txtMinZ';
 Text2946.SetText(['-']);
+end;
+
+procedure InitHAnimGimbalJointController22Part240;
+begin
 FontStyle2947 := TFontStyleNode.Create;
 FontStyle2947.Size := 0.1;
 FontStyle2947.Justify := fjMiddle;
@@ -22181,10 +23703,6 @@ Transform2948 := TTransformNode.Create;
 Transform2948.Translation := Vector3(0.75, -0.26, 0.01);
 Shape2949 := TShapeNode.Create;
 Appearance2950 := TAppearanceNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part236;
-begin
 Material2951 := TMaterialNode.Create;
 Material2951.EmissiveColor := Vector3(0.8, 0.8, 0.8);
 Appearance2950.Material := Material2951;
@@ -22213,6 +23731,10 @@ Appearance2958 := TAppearanceNode.Create;
 Material2959 := TMaterialNode.Create;
 Material2959.X3DName := 'matInZ';
 Material2959.DiffuseColor := Vector3(0.12, 0.12, 0.18);
+end;
+
+procedure InitHAnimGimbalJointController22Part241;
+begin
 Appearance2958.Material := Material2959;
 Shape2957.Appearance := Appearance2958;
 Box2960 := TBoxNode.Create;
@@ -22225,10 +23747,6 @@ Transform2961.Translation := Vector3(0, 0, 0.02);
 Shape2962 := TShapeNode.Create;
 Appearance2963 := TAppearanceNode.Create;
 Material2964 := TMaterialNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part237;
-begin
 Material2964.DiffuseColor := Vector3(1, 1, 0.8);
 Material2964.EmissiveColor := Vector3(1, 1, 0.8);
 Appearance2963.Material := Material2964;
@@ -22257,6 +23775,10 @@ Appearance2969.Material := Material2970;
 Shape2968.Appearance := Appearance2969;
 Text2971 := TTextNode.Create;
 Text2971.SetText(['INPUT: click a box, type degrees, Enter', '(45r = radians, or type: x y z)']);
+end;
+
+procedure InitHAnimGimbalJointController22Part242;
+begin
 FontStyle2972 := TFontStyleNode.Create;
 FontStyle2972.Size := 0.08;
 FontStyle2972.Spacing := 1.4;
@@ -22269,10 +23791,6 @@ Transform2793.FdChildren.Add(Transform2967);
 Transform2973 := TTransformNode.Create;
 Transform2973.Translation := Vector3(0, -3.82, -0.01);
 Shape2974 := TShapeNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part238;
-begin
 Appearance2975 := TAppearanceNode.Create;
 Material2976 := TMaterialNode.Create;
 Material2976.DiffuseColor := Vector3(0.02, 0.03, 0.06);
@@ -22301,6 +23819,10 @@ FontStyle2983.Spacing := 1.3;
 FontStyle2983.Justify := fjBegin;
 FontStyle2983.JustifyMinor := fjFirst;
 Text2982.FontStyle := FontStyle2983;
+end;
+
+procedure InitHAnimGimbalJointController22Part243;
+begin
 Shape2979.Geometry := Text2982;
 Transform2978.FdChildren.Add(Shape2979);
 Transform2793.FdChildren.Add(Transform2978);
@@ -22313,10 +23835,6 @@ Transform2985.Translation := Vector3(0, -1.5, -0.03);
 Shape2986 := TShapeNode.Create;
 Appearance2987 := TAppearanceNode.Create;
 Material2988 := TMaterialNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part239;
-begin
 Material2988.DiffuseColor := Vector3(0.05, 0.06, 0.1);
 Material2988.Transparency := 0.25;
 Appearance2987.Material := Material2988;
@@ -22345,6 +23863,10 @@ Text2994.FontStyle := FontStyle2995;
 Shape2991.Geometry := Text2994;
 Transform2990.FdChildren.Add(Shape2991);
 Transform2984.FdChildren.Add(Transform2990);
+end;
+
+procedure InitHAnimGimbalJointController22Part244;
+begin
 Transform2996 := TTransformNode.Create;
 Transform2996.Translation := Vector3(0, -0.75, 0);
 Transform2997 := TTransformNode.Create;
@@ -22357,10 +23879,6 @@ Material3000.EmissiveColor := Vector3(1, 0.2, 0.2);
 Appearance2999.Material := Material3000;
 Shape2998.Appearance := Appearance2999;
 Text3001 := TTextNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part240;
-begin
 Text3001.SetText(['X']);
 FontStyle3002 := TFontStyleNode.Create;
 FontStyle3002.Size := 0.26;
@@ -22389,6 +23907,10 @@ Shape3009 := TShapeNode.Create;
 Appearance3010 := TAppearanceNode.Create;
 Material3011 := TMaterialNode.Create;
 Appearance3010.Material := Material3011;
+end;
+
+procedure InitHAnimGimbalJointController22Part245;
+begin
 Shape3009.Appearance := Appearance3010;
 Box3012 := TBoxNode.Create;
 Box3012.Size := Vector3(0.02, 0.2, 0.03);
@@ -22401,10 +23923,6 @@ Appearance3015 := TAppearanceNode.Create;
 Material3016 := TMaterialNode.Create;
 Material3016.DiffuseColor := Vector3(0.6, 0.6, 0.6);
 Appearance3015.Material := Material3016;
-end;
-
-procedure InitHAnimGimbalJointController22Part241;
-begin
 Shape3014.Appearance := Appearance3015;
 Box3017 := TBoxNode.Create;
 Box3017.Size := Vector3(0.015, 0.14, 0.03);
@@ -22433,6 +23951,10 @@ Group3023.FdChildren.Add(PlaneSensor3024);
 Transform3025 := TTransformNode.Create;
 Transform3025.X3DName := 'knobTX';
 Shape3026 := TShapeNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part246;
+begin
 Appearance3027 := TAppearanceNode.Create;
 Material3028 := TMaterialNode.Create;
 Material3028.X3DName := 'mat_knobTX';
@@ -22445,10 +23967,6 @@ Box3029.Size := Vector3(0.12, 0.3, 0.08);
 Shape3026.Geometry := Box3029;
 Transform3025.FdChildren.Add(Shape3026);
 Group3023.FdChildren.Add(Transform3025);
-end;
-
-procedure InitHAnimGimbalJointController22Part242;
-begin
 Transform3003.FdChildren.Add(Group3023);
 Transform3030 := TTransformNode.Create;
 Transform3030.Translation := Vector3(-0.75, -0.22, 0.01);
@@ -22477,6 +23995,10 @@ Material3039.EmissiveColor := Vector3(0.8, 0.8, 0.8);
 Appearance3038.Material := Material3039;
 Shape3037.Appearance := Appearance3038;
 Text3040 := TTextNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part247;
+begin
 Text3040.SetText(['+6']);
 FontStyle3041 := TFontStyleNode.Create;
 FontStyle3041.Size := 0.1;
@@ -22489,10 +24011,6 @@ Transform3003.FdChildren.Add(Transform3036);
 Transform2996.FdChildren.Add(Transform3003);
 Transform3042 := TTransformNode.Create;
 Transform3042.Translation := Vector3(1.1, 0, 0);
-end;
-
-procedure InitHAnimGimbalJointController22Part243;
-begin
 Group3043 := TGroupNode.Create;
 TouchSensor3044 := TTouchSensorNode.Create;
 TouchSensor3044.X3DName := 'tsTInX';
@@ -22521,6 +24039,10 @@ Appearance3051.Material := Material3052;
 Shape3050.Appearance := Appearance3051;
 Text3053 := TTextNode.Create;
 Text3053.X3DName := 'txtTInX';
+end;
+
+procedure InitHAnimGimbalJointController22Part248;
+begin
 Text3053.SetText(['0.000']);
 FontStyle3054 := TFontStyleNode.Create;
 FontStyle3054.Size := 0.14;
@@ -22533,10 +24055,6 @@ Transform3042.FdChildren.Add(Transform3049);
 Transform2996.FdChildren.Add(Transform3042);
 Transform2984.FdChildren.Add(Transform2996);
 Transform3055 := TTransformNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part244;
-begin
 Transform3055.Translation := Vector3(0, -1.3, 0);
 Transform3056 := TTransformNode.Create;
 Transform3056.Translation := Vector3(-1.25, 0, 0.01);
@@ -22565,6 +24083,10 @@ Material3065 := TMaterialNode.Create;
 Material3065.DiffuseColor := Vector3(0.55, 0.55, 0.6);
 Material3065.EmissiveColor := Vector3(0.15, 0.15, 0.2);
 Appearance3064.Material := Material3065;
+end;
+
+procedure InitHAnimGimbalJointController22Part249;
+begin
 Shape3063.Appearance := Appearance3064;
 Box3066 := TBoxNode.Create;
 Box3066.Size := Vector3(1.5, 0.04, 0.03);
@@ -22577,10 +24099,6 @@ Appearance3069 := TAppearanceNode.Create;
 Material3070 := TMaterialNode.Create;
 Appearance3069.Material := Material3070;
 Shape3068.Appearance := Appearance3069;
-end;
-
-procedure InitHAnimGimbalJointController22Part245;
-begin
 Box3071 := TBoxNode.Create;
 Box3071.Size := Vector3(0.02, 0.2, 0.03);
 Shape3068.Geometry := Box3071;
@@ -22609,6 +24127,10 @@ Box3081 := TBoxNode.Create;
 Box3081.Size := Vector3(0.02, 0.2, 0.03);
 Shape3078.Geometry := Box3081;
 Transform3077.FdChildren.Add(Shape3078);
+end;
+
+procedure InitHAnimGimbalJointController22Part250;
+begin
 Transform3062.FdChildren.Add(Transform3077);
 Group3082 := TGroupNode.Create;
 PlaneSensor3083 := TPlaneSensorNode.Create;
@@ -22621,10 +24143,6 @@ Transform3084 := TTransformNode.Create;
 Transform3084.X3DName := 'knobTY';
 Shape3085 := TShapeNode.Create;
 Appearance3086 := TAppearanceNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part246;
-begin
 Material3087 := TMaterialNode.Create;
 Material3087.X3DName := 'mat_knobTY';
 Material3087.DiffuseColor := Vector3(0.2, 0.9, 0.2);
@@ -22653,6 +24171,10 @@ FontStyle3094.Justify := fjMiddle;
 FontStyle3094.JustifyMinor := fjMiddle;
 Text3093.FontStyle := FontStyle3094;
 Shape3090.Geometry := Text3093;
+end;
+
+procedure InitHAnimGimbalJointController22Part251;
+begin
 Transform3089.FdChildren.Add(Shape3090);
 Transform3062.FdChildren.Add(Transform3089);
 Transform3095 := TTransformNode.Create;
@@ -22665,10 +24187,6 @@ Appearance3097.Material := Material3098;
 Shape3096.Appearance := Appearance3097;
 Text3099 := TTextNode.Create;
 Text3099.SetText(['+6']);
-end;
-
-procedure InitHAnimGimbalJointController22Part247;
-begin
 FontStyle3100 := TFontStyleNode.Create;
 FontStyle3100.Size := 0.1;
 FontStyle3100.Justify := fjMiddle;
@@ -22697,6 +24215,10 @@ Box3107.Size := Vector3(0.8, 0.34, 0.02);
 Shape3104.Geometry := Box3107;
 Group3102.FdChildren.Add(Shape3104);
 Transform3101.FdChildren.Add(Group3102);
+end;
+
+procedure InitHAnimGimbalJointController22Part252;
+begin
 Transform3108 := TTransformNode.Create;
 Transform3108.Translation := Vector3(0, 0, 0.02);
 Shape3109 := TShapeNode.Create;
@@ -22709,10 +24231,6 @@ Shape3109.Appearance := Appearance3110;
 Text3112 := TTextNode.Create;
 Text3112.X3DName := 'txtTInY';
 Text3112.SetText(['0.000']);
-end;
-
-procedure InitHAnimGimbalJointController22Part248;
-begin
 FontStyle3113 := TFontStyleNode.Create;
 FontStyle3113.Size := 0.14;
 FontStyle3113.Justify := fjMiddle;
@@ -22741,6 +24259,10 @@ FontStyle3120.Size := 0.26;
 FontStyle3120.Justify := fjMiddle;
 FontStyle3120.JustifyMinor := fjMiddle;
 Text3119.FontStyle := FontStyle3120;
+end;
+
+procedure InitHAnimGimbalJointController22Part253;
+begin
 Shape3116.Geometry := Text3119;
 Transform3115.FdChildren.Add(Shape3116);
 Transform3114.FdChildren.Add(Transform3115);
@@ -22753,10 +24275,6 @@ Material3124.DiffuseColor := Vector3(0.55, 0.55, 0.6);
 Material3124.EmissiveColor := Vector3(0.15, 0.15, 0.2);
 Appearance3123.Material := Material3124;
 Shape3122.Appearance := Appearance3123;
-end;
-
-procedure InitHAnimGimbalJointController22Part249;
-begin
 Box3125 := TBoxNode.Create;
 Box3125.Size := Vector3(1.5, 0.04, 0.03);
 Shape3122.Geometry := Box3125;
@@ -22785,6 +24303,10 @@ Box3135.Size := Vector3(0.015, 0.14, 0.03);
 Shape3132.Geometry := Box3135;
 Transform3131.FdChildren.Add(Shape3132);
 Transform3121.FdChildren.Add(Transform3131);
+end;
+
+procedure InitHAnimGimbalJointController22Part254;
+begin
 Transform3136 := TTransformNode.Create;
 Transform3136.Translation := Vector3(0.75, 0, 0);
 Shape3137 := TShapeNode.Create;
@@ -22797,10 +24319,6 @@ Box3140.Size := Vector3(0.02, 0.2, 0.03);
 Shape3137.Geometry := Box3140;
 Transform3136.FdChildren.Add(Shape3137);
 Transform3121.FdChildren.Add(Transform3136);
-end;
-
-procedure InitHAnimGimbalJointController22Part250;
-begin
 Group3141 := TGroupNode.Create;
 PlaneSensor3142 := TPlaneSensorNode.Create;
 PlaneSensor3142.X3DName := 'psTZ';
@@ -22829,6 +24347,10 @@ Transform3148.Translation := Vector3(-0.75, -0.22, 0.01);
 Shape3149 := TShapeNode.Create;
 Appearance3150 := TAppearanceNode.Create;
 Material3151 := TMaterialNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part255;
+begin
 Material3151.EmissiveColor := Vector3(0.8, 0.8, 0.8);
 Appearance3150.Material := Material3151;
 Shape3149.Appearance := Appearance3150;
@@ -22841,10 +24363,6 @@ FontStyle3153.JustifyMinor := fjMiddle;
 Text3152.FontStyle := FontStyle3153;
 Shape3149.Geometry := Text3152;
 Transform3148.FdChildren.Add(Shape3149);
-end;
-
-procedure InitHAnimGimbalJointController22Part251;
-begin
 Transform3121.FdChildren.Add(Transform3148);
 Transform3154 := TTransformNode.Create;
 Transform3154.Translation := Vector3(0.75, -0.22, 0.01);
@@ -22873,6 +24391,10 @@ TouchSensor3162.X3DName := 'tsTInZ';
 TouchSensor3162.Description := 'click, type meters, press Enter';
 Group3161.FdChildren.Add(TouchSensor3162);
 Shape3163 := TShapeNode.Create;
+end;
+
+procedure InitHAnimGimbalJointController22Part256;
+begin
 Appearance3164 := TAppearanceNode.Create;
 Material3165 := TMaterialNode.Create;
 Material3165.X3DName := 'matTInZ';
@@ -22885,10 +24407,6 @@ Shape3163.Geometry := Box3166;
 Group3161.FdChildren.Add(Shape3163);
 Transform3160.FdChildren.Add(Group3161);
 Transform3167 := TTransformNode.Create;
-end;
-
-procedure InitHAnimGimbalJointController22Part252;
-begin
 Transform3167.Translation := Vector3(0, 0, 0.02);
 Shape3168 := TShapeNode.Create;
 Appearance3169 := TAppearanceNode.Create;
@@ -22917,6 +24435,10 @@ TouchSensor3174.Description := 'reset humanoid_root translation to original posi
 Group3173.FdChildren.Add(TouchSensor3174);
 Transform3175 := TTransformNode.Create;
 Transform3175.Translation := Vector3(0, -2.4, 0);
+end;
+
+procedure InitHAnimGimbalJointController22Part257;
+begin
 Shape3176 := TShapeNode.Create;
 Appearance3177 := TAppearanceNode.Create;
 Material3178 := TMaterialNode.Create;
@@ -22929,10 +24451,6 @@ Box3179 := TBoxNode.Create;
 Box3179.Size := Vector3(1.6, 0.3, 0.04);
 Shape3176.Geometry := Box3179;
 Transform3175.FdChildren.Add(Shape3176);
-end;
-
-procedure InitHAnimGimbalJointController22Part253;
-begin
 Transform3180 := TTransformNode.Create;
 Transform3180.Translation := Vector3(0, 0, 0.03);
 Shape3181 := TShapeNode.Create;
@@ -22961,6 +24479,10 @@ Appearance3188 := TAppearanceNode.Create;
 Material3189 := TMaterialNode.Create;
 Material3189.DiffuseColor := Vector3(0.7, 0.7, 0.7);
 Material3189.EmissiveColor := Vector3(0.7, 0.7, 0.7);
+end;
+
+procedure InitHAnimGimbalJointController22Part258;
+begin
 Appearance3188.Material := Material3189;
 Shape3187.Appearance := Appearance3188;
 Text3190 := TTextNode.Create;
@@ -22973,10 +24495,6 @@ FontStyle3191.JustifyMinor := fjMiddle;
 Text3190.FontStyle := FontStyle3191;
 Shape3187.Geometry := Text3190;
 Transform3186.FdChildren.Add(Shape3187);
-end;
-
-procedure InitHAnimGimbalJointController22Part254;
-begin
 Transform2984.FdChildren.Add(Transform3186);
 Layer2604.FdChildren.Add(Transform2984);
 Transform3192 := TTransformNode.Create;
@@ -23005,6 +24523,10 @@ Switch3198.X3DName := 'swHelp';
 Transform3199 := TTransformNode.Create;
 Transform3200 := TTransformNode.Create;
 Transform3200.Translation := Vector3(0.15, -3.4, 0.02);
+end;
+
+procedure InitHAnimGimbalJointController22Part259;
+begin
 Shape3201 := TShapeNode.Create;
 Appearance3202 := TAppearanceNode.Create;
 Material3203 := TMaterialNode.Create;
@@ -23017,10 +24539,6 @@ Box3204.Size := Vector3(4.5, 1.3, 0.01);
 Shape3201.Geometry := Box3204;
 Transform3200.FdChildren.Add(Shape3201);
 Transform3199.FdChildren.Add(Transform3200);
-end;
-
-procedure InitHAnimGimbalJointController22Part255;
-begin
 Transform3205 := TTransformNode.Create;
 Transform3205.Translation := Vector3(-2.05, -2.82, 0.06);
 Shape3206 := TShapeNode.Create;
@@ -23049,6 +24567,10 @@ Layer2604.FdChildren.Add(StringSensor3211);
 StringSensor3212 := TStringSensorNode.Create;
 StringSensor3212.X3DName := 'strSensT';
 Layer2604.FdChildren.Add(StringSensor3212);
+end;
+
+procedure InitHAnimGimbalJointController22Part260;
+begin
 Script3213 := TScriptNode.Create;
 Script3213.X3DName := 'controller';
 Script3213.DirectOutput := True;
@@ -23061,10 +24583,6 @@ FieldVal3214.Add(HAnimJoint71);
 FieldVal3214.Add(HAnimJoint86);
 FieldVal3214.Add(HAnimJoint105);
 FieldVal3214.Add(HAnimJoint128);
-end;
-
-procedure InitHAnimGimbalJointController22Part256;
-begin
 FieldVal3214.Add(HAnimJoint143);
 FieldVal3214.Add(HAnimJoint158);
 FieldVal3214.Add(HAnimJoint173);
@@ -23093,6 +24611,10 @@ FieldVal3214.Add(HAnimJoint507);
 FieldVal3214.Add(HAnimJoint522);
 FieldVal3214.Add(HAnimJoint541);
 FieldVal3214.Add(HAnimJoint564);
+end;
+
+procedure InitHAnimGimbalJointController22Part261;
+begin
 FieldVal3214.Add(HAnimJoint579);
 FieldVal3214.Add(HAnimJoint594);
 FieldVal3214.Add(HAnimJoint609);
@@ -23105,10 +24627,6 @@ FieldVal3214.Add(HAnimJoint699);
 FieldVal3214.Add(HAnimJoint714);
 FieldVal3214.Add(HAnimJoint729);
 FieldVal3214.Add(HAnimJoint744);
-end;
-
-procedure InitHAnimGimbalJointController22Part257;
-begin
 FieldVal3214.Add(HAnimJoint759);
 FieldVal3214.Add(HAnimJoint774);
 FieldVal3214.Add(HAnimJoint789);
@@ -23137,6 +24655,10 @@ FieldVal3214.Add(HAnimJoint1123);
 FieldVal3214.Add(HAnimJoint1138);
 FieldVal3214.Add(HAnimJoint1153);
 FieldVal3214.Add(HAnimJoint1168);
+end;
+
+procedure InitHAnimGimbalJointController22Part262;
+begin
 FieldVal3214.Add(HAnimJoint1191);
 FieldVal3214.Add(HAnimJoint1206);
 FieldVal3214.Add(HAnimJoint1221);
@@ -23149,10 +24671,6 @@ FieldVal3214.Add(HAnimJoint1335);
 FieldVal3214.Add(HAnimJoint1350);
 FieldVal3214.Add(HAnimJoint1365);
 FieldVal3214.Add(HAnimJoint1380);
-end;
-
-procedure InitHAnimGimbalJointController22Part258;
-begin
 FieldVal3214.Add(HAnimJoint1395);
 FieldVal3214.Add(HAnimJoint1410);
 FieldVal3214.Add(HAnimJoint1425);
@@ -23181,6 +24699,10 @@ FieldVal3214.Add(HAnimJoint1771);
 FieldVal3214.Add(HAnimJoint1786);
 FieldVal3214.Add(HAnimJoint1801);
 FieldVal3214.Add(HAnimJoint1816);
+end;
+
+procedure InitHAnimGimbalJointController22Part263;
+begin
 FieldVal3214.Add(HAnimJoint1831);
 FieldVal3214.Add(HAnimJoint1846);
 FieldVal3214.Add(HAnimJoint1861);
@@ -23193,10 +24715,6 @@ FieldVal3214.Add(HAnimJoint1963);
 FieldVal3214.Add(HAnimJoint1978);
 FieldVal3214.Add(HAnimJoint1993);
 FieldVal3214.Add(HAnimJoint2008);
-end;
-
-procedure InitHAnimGimbalJointController22Part259;
-begin
 FieldVal3214.Add(HAnimJoint2023);
 FieldVal3214.Add(HAnimJoint2038);
 FieldVal3214.Add(HAnimJoint2053);
@@ -23225,6 +24743,10 @@ FieldVal3361.Add(Material83);
 FieldVal3361.Add(Material98);
 FieldVal3361.Add(Material117);
 FieldVal3361.Add(Material140);
+end;
+
+procedure InitHAnimGimbalJointController22Part264;
+begin
 FieldVal3361.Add(Material155);
 FieldVal3361.Add(Material170);
 FieldVal3361.Add(Material185);
@@ -23237,10 +24759,6 @@ FieldVal3361.Add(Material275);
 FieldVal3361.Add(Material290);
 FieldVal3361.Add(Material305);
 FieldVal3361.Add(Material320);
-end;
-
-procedure InitHAnimGimbalJointController22Part260;
-begin
 FieldVal3361.Add(Material335);
 FieldVal3361.Add(Material350);
 FieldVal3361.Add(Material365);
@@ -23269,6 +24787,10 @@ FieldVal3361.Add(Material711);
 FieldVal3361.Add(Material726);
 FieldVal3361.Add(Material741);
 FieldVal3361.Add(Material756);
+end;
+
+procedure InitHAnimGimbalJointController22Part265;
+begin
 FieldVal3361.Add(Material771);
 FieldVal3361.Add(Material786);
 FieldVal3361.Add(Material801);
@@ -23281,10 +24803,6 @@ FieldVal3361.Add(Material895);
 FieldVal3361.Add(Material910);
 FieldVal3361.Add(Material925);
 FieldVal3361.Add(Material940);
-end;
-
-procedure InitHAnimGimbalJointController22Part261;
-begin
 FieldVal3361.Add(Material955);
 FieldVal3361.Add(Material970);
 FieldVal3361.Add(Material985);
@@ -23313,6 +24831,10 @@ FieldVal3361.Add(Material1347);
 FieldVal3361.Add(Material1362);
 FieldVal3361.Add(Material1377);
 FieldVal3361.Add(Material1392);
+end;
+
+procedure InitHAnimGimbalJointController22Part266;
+begin
 FieldVal3361.Add(Material1407);
 FieldVal3361.Add(Material1422);
 FieldVal3361.Add(Material1437);
@@ -23325,10 +24847,6 @@ FieldVal3361.Add(Material1539);
 FieldVal3361.Add(Material1554);
 FieldVal3361.Add(Material1569);
 FieldVal3361.Add(Material1584);
-end;
-
-procedure InitHAnimGimbalJointController22Part262;
-begin
 FieldVal3361.Add(Material1599);
 FieldVal3361.Add(Material1614);
 FieldVal3361.Add(Material1629);
@@ -23357,6 +24875,10 @@ FieldVal3361.Add(Material1975);
 FieldVal3361.Add(Material1990);
 FieldVal3361.Add(Material2005);
 FieldVal3361.Add(Material2020);
+end;
+
+procedure InitHAnimGimbalJointController22Part267;
+begin
 FieldVal3361.Add(Material2035);
 FieldVal3361.Add(Material2050);
 FieldVal3361.Add(Material2065);
@@ -23369,10 +24891,6 @@ FieldVal3361.Add(Material2155);
 FieldVal3361.Add(Material2170);
 FieldVal3361.Add(Material2185);
 FieldVal3361.Add(Material2204);
-end;
-
-procedure InitHAnimGimbalJointController22Part263;
-begin
 FieldVal3361.Add(Material2219);
 FieldVal3361.Add(Material2234);
 FieldVal3361.Add(Material2249);
@@ -23401,6 +24919,10 @@ FieldVal3508.Add(Material270);
 FieldVal3508.Add(Material285);
 FieldVal3508.Add(Material300);
 FieldVal3508.Add(Material315);
+end;
+
+procedure InitHAnimGimbalJointController22Part268;
+begin
 FieldVal3508.Add(Material330);
 FieldVal3508.Add(Material345);
 FieldVal3508.Add(Material360);
@@ -23413,10 +24935,6 @@ FieldVal3508.Add(Material454);
 FieldVal3508.Add(Material469);
 FieldVal3508.Add(Material484);
 FieldVal3508.Add(Material499);
-end;
-
-procedure InitHAnimGimbalJointController22Part264;
-begin
 FieldVal3508.Add(Material514);
 FieldVal3508.Add(Material529);
 FieldVal3508.Add(Material548);
@@ -23445,6 +24963,10 @@ FieldVal3508.Add(Material890);
 FieldVal3508.Add(Material905);
 FieldVal3508.Add(Material920);
 FieldVal3508.Add(Material935);
+end;
+
+procedure InitHAnimGimbalJointController22Part269;
+begin
 FieldVal3508.Add(Material950);
 FieldVal3508.Add(Material965);
 FieldVal3508.Add(Material980);
@@ -23457,10 +24979,6 @@ FieldVal3508.Add(Material1070);
 FieldVal3508.Add(Material1085);
 FieldVal3508.Add(Material1100);
 FieldVal3508.Add(Material1115);
-end;
-
-procedure InitHAnimGimbalJointController22Part265;
-begin
 FieldVal3508.Add(Material1130);
 FieldVal3508.Add(Material1145);
 FieldVal3508.Add(Material1160);
@@ -23489,6 +25007,10 @@ FieldVal3508.Add(Material1534);
 FieldVal3508.Add(Material1549);
 FieldVal3508.Add(Material1564);
 FieldVal3508.Add(Material1579);
+end;
+
+procedure InitHAnimGimbalJointController22Part270;
+begin
 FieldVal3508.Add(Material1594);
 FieldVal3508.Add(Material1609);
 FieldVal3508.Add(Material1624);
@@ -23501,10 +25023,6 @@ FieldVal3508.Add(Material1714);
 FieldVal3508.Add(Material1729);
 FieldVal3508.Add(Material1744);
 FieldVal3508.Add(Material1763);
-end;
-
-procedure InitHAnimGimbalJointController22Part266;
-begin
 FieldVal3508.Add(Material1778);
 FieldVal3508.Add(Material1793);
 FieldVal3508.Add(Material1808);
@@ -23533,6 +25051,10 @@ FieldVal3508.Add(Material2150);
 FieldVal3508.Add(Material2165);
 FieldVal3508.Add(Material2180);
 FieldVal3508.Add(Material2199);
+end;
+
+procedure InitHAnimGimbalJointController22Part271;
+begin
 FieldVal3508.Add(Material2214);
 FieldVal3508.Add(Material2229);
 FieldVal3508.Add(Material2244);
@@ -23545,10 +25067,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal3655);
 FieldVal3655.Add(CylinderSensor2608);
 FieldVal3655.Add(CylinderSensor2616);
 FieldVal3655.Add(CylinderSensor2624);
-end;
-
-procedure InitHAnimGimbalJointController22Part267;
-begin
 FieldVal3659 := TMFNode.CreateUndefined(Script3213, False, 'ringXf');
 Script3213.AddCustomFieldOrEvent(FieldVal3659);
 FieldVal3659.Add(Transform2609);
@@ -23577,6 +25095,10 @@ FieldVal3673.Add(Transform74);
 FieldVal3673.Add(Transform89);
 FieldVal3673.Add(Transform108);
 FieldVal3673.Add(Transform131);
+end;
+
+procedure InitHAnimGimbalJointController22Part272;
+begin
 FieldVal3673.Add(Transform146);
 FieldVal3673.Add(Transform161);
 FieldVal3673.Add(Transform177);
@@ -23589,10 +25111,6 @@ FieldVal3673.Add(Transform266);
 FieldVal3673.Add(Transform281);
 FieldVal3673.Add(Transform296);
 FieldVal3673.Add(Transform311);
-end;
-
-procedure InitHAnimGimbalJointController22Part268;
-begin
 FieldVal3673.Add(Transform327);
 FieldVal3673.Add(Transform341);
 FieldVal3673.Add(Transform356);
@@ -23621,6 +25139,10 @@ FieldVal3673.Add(Transform702);
 FieldVal3673.Add(Transform717);
 FieldVal3673.Add(Transform732);
 FieldVal3673.Add(Transform747);
+end;
+
+procedure InitHAnimGimbalJointController22Part273;
+begin
 FieldVal3673.Add(Transform763);
 FieldVal3673.Add(Transform777);
 FieldVal3673.Add(Transform792);
@@ -23633,10 +25155,6 @@ FieldVal3673.Add(Transform886);
 FieldVal3673.Add(Transform901);
 FieldVal3673.Add(Transform917);
 FieldVal3673.Add(Transform931);
-end;
-
-procedure InitHAnimGimbalJointController22Part269;
-begin
 FieldVal3673.Add(Transform946);
 FieldVal3673.Add(Transform961);
 FieldVal3673.Add(Transform976);
@@ -23665,6 +25183,10 @@ FieldVal3673.Add(Transform1339);
 FieldVal3673.Add(Transform1354);
 FieldVal3673.Add(Transform1369);
 FieldVal3673.Add(Transform1384);
+end;
+
+procedure InitHAnimGimbalJointController22Part274;
+begin
 FieldVal3673.Add(Transform1399);
 FieldVal3673.Add(Transform1414);
 FieldVal3673.Add(Transform1429);
@@ -23677,10 +25199,6 @@ FieldVal3673.Add(Transform1530);
 FieldVal3673.Add(Transform1545);
 FieldVal3673.Add(Transform1560);
 FieldVal3673.Add(Transform1576);
-end;
-
-procedure InitHAnimGimbalJointController22Part270;
-begin
 FieldVal3673.Add(Transform1590);
 FieldVal3673.Add(Transform1605);
 FieldVal3673.Add(Transform1620);
@@ -23709,6 +25227,10 @@ FieldVal3673.Add(Transform1966);
 FieldVal3673.Add(Transform1981);
 FieldVal3673.Add(Transform1996);
 FieldVal3673.Add(Transform2012);
+end;
+
+procedure InitHAnimGimbalJointController22Part275;
+begin
 FieldVal3673.Add(Transform2026);
 FieldVal3673.Add(Transform2041);
 FieldVal3673.Add(Transform2056);
@@ -23721,10 +25243,6 @@ FieldVal3673.Add(Transform2146);
 FieldVal3673.Add(Transform2162);
 FieldVal3673.Add(Transform2176);
 FieldVal3673.Add(Transform2195);
-end;
-
-procedure InitHAnimGimbalJointController22Part271;
-begin
 FieldVal3673.Add(Transform2210);
 FieldVal3673.Add(Transform2225);
 FieldVal3673.Add(Transform2241);
@@ -23753,6 +25271,10 @@ FieldVal3820.Add(Coordinate202);
 FieldVal3820.Add(Coordinate217);
 FieldVal3820.Add(Coordinate232);
 FieldVal3820.Add(Coordinate247);
+end;
+
+procedure InitHAnimGimbalJointController22Part276;
+begin
 FieldVal3820.Add(Coordinate262);
 FieldVal3820.Add(Coordinate277);
 FieldVal3820.Add(Coordinate292);
@@ -23765,10 +25287,6 @@ FieldVal3820.Add(Coordinate371);
 FieldVal3820.Add(Coordinate386);
 FieldVal3820.Add(Coordinate401);
 FieldVal3820.Add(Coordinate416);
-end;
-
-procedure InitHAnimGimbalJointController22Part272;
-begin
 FieldVal3820.Add(Coordinate431);
 FieldVal3820.Add(Coordinate446);
 FieldVal3820.Add(Coordinate461);
@@ -23797,6 +25315,10 @@ FieldVal3820.Add(Coordinate758);
 FieldVal3820.Add(Coordinate773);
 FieldVal3820.Add(Coordinate788);
 FieldVal3820.Add(Coordinate803);
+end;
+
+procedure InitHAnimGimbalJointController22Part277;
+begin
 FieldVal3820.Add(Coordinate807);
 FieldVal3820.Add(Coordinate822);
 FieldVal3820.Add(Coordinate837);
@@ -23809,10 +25331,6 @@ FieldVal3820.Add(Coordinate927);
 FieldVal3820.Add(Coordinate942);
 FieldVal3820.Add(Coordinate957);
 FieldVal3820.Add(Coordinate972);
-end;
-
-procedure InitHAnimGimbalJointController22Part273;
-begin
 FieldVal3820.Add(Coordinate987);
 FieldVal3820.Add(Coordinate1002);
 FieldVal3820.Add(Coordinate1017);
@@ -23841,6 +25359,10 @@ FieldVal3820.Add(Coordinate1314);
 FieldVal3820.Add(Coordinate1318);
 FieldVal3820.Add(Coordinate1322);
 FieldVal3820.Add(Coordinate1326);
+end;
+
+procedure InitHAnimGimbalJointController22Part278;
+begin
 FieldVal3820.Add(Coordinate1330);
 FieldVal3820.Add(Coordinate1334);
 FieldVal3820.Add(Coordinate1349);
@@ -23853,10 +25375,6 @@ FieldVal3820.Add(Coordinate1439);
 FieldVal3820.Add(Coordinate1454);
 FieldVal3820.Add(Coordinate1469);
 FieldVal3820.Add(Coordinate1484);
-end;
-
-procedure InitHAnimGimbalJointController22Part274;
-begin
 FieldVal3820.Add(Coordinate1499);
 FieldVal3820.Add(Coordinate1514);
 FieldVal3820.Add(Coordinate1518);
@@ -23885,6 +25403,10 @@ FieldVal3820.Add(Coordinate1815);
 FieldVal3820.Add(Coordinate1830);
 FieldVal3820.Add(Coordinate1845);
 FieldVal3820.Add(Coordinate1860);
+end;
+
+procedure InitHAnimGimbalJointController22Part279;
+begin
 FieldVal3820.Add(Coordinate1875);
 FieldVal3820.Add(Coordinate1890);
 FieldVal3820.Add(Coordinate1905);
@@ -23897,10 +25419,6 @@ FieldVal3820.Add(Coordinate1962);
 FieldVal3820.Add(Coordinate1977);
 FieldVal3820.Add(Coordinate1992);
 FieldVal3820.Add(Coordinate2007);
-end;
-
-procedure InitHAnimGimbalJointController22Part275;
-begin
 FieldVal3820.Add(Coordinate2022);
 FieldVal3820.Add(Coordinate2037);
 FieldVal3820.Add(Coordinate2052);
@@ -23929,6 +25447,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal3994);
 FieldVal3995 := TSFRotation.CreateEvent(Script3213, 'rotX', True);
 Script3213.AddCustomFieldOrEvent(FieldVal3995);
 FieldVal3996 := TSFRotation.CreateEvent(Script3213, 'rotY', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part280;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal3996);
 FieldVal3997 := TSFRotation.CreateEvent(Script3213, 'rotZ', True);
 Script3213.AddCustomFieldOrEvent(FieldVal3997);
@@ -23941,10 +25463,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4000);
 FieldVal4001 := TSFTime.CreateEvent(Script3213, 'down', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4001);
 FieldVal4002 := TSFTime.CreateEvent(Script3213, 'sibPrev', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part276;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4002);
 FieldVal4003 := TSFTime.CreateEvent(Script3213, 'sibNext', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4003);
@@ -23973,6 +25491,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4014);
 FieldVal4015 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsal_interphalangeal_1', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4015);
 FieldVal4016 := TSFTime.CreateEvent(Script3213, 'pick_l_cuneonavicular_2', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part281;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4016);
 FieldVal4017 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsometatarsal_2', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4017);
@@ -23985,10 +25507,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4020);
 FieldVal4021 := TSFTime.CreateEvent(Script3213, 'pick_l_cuneonavicular_3', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4021);
 FieldVal4022 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsometatarsal_3', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part277;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4022);
 FieldVal4023 := TSFTime.CreateEvent(Script3213, 'pick_l_metatarsophalangeal_3', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4023);
@@ -24017,6 +25535,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4034);
 FieldVal4035 := TSFTime.CreateEvent(Script3213, 'pick_l_tarsal_distal_interphalangeal_5', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4035);
 FieldVal4036 := TSFTime.CreateEvent(Script3213, 'pick_r_hip', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part282;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4036);
 FieldVal4037 := TSFTime.CreateEvent(Script3213, 'pick_r_knee', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4037);
@@ -24029,10 +25551,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4040);
 FieldVal4041 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsometatarsal_1', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4041);
 FieldVal4042 := TSFTime.CreateEvent(Script3213, 'pick_r_metatarsophalangeal_1', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part278;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4042);
 FieldVal4043 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsal_interphalangeal_1', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4043);
@@ -24061,6 +25579,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4054);
 FieldVal4055 := TSFTime.CreateEvent(Script3213, 'pick_r_transversetarsal', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4055);
 FieldVal4056 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsometatarsal_4', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part283;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4056);
 FieldVal4057 := TSFTime.CreateEvent(Script3213, 'pick_r_metatarsophalangeal_4', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4057);
@@ -24073,10 +25595,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4060);
 FieldVal4061 := TSFTime.CreateEvent(Script3213, 'pick_r_metatarsophalangeal_5', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4061);
 FieldVal4062 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsal_proximal_interphalangeal_5', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part279;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4062);
 FieldVal4063 := TSFTime.CreateEvent(Script3213, 'pick_r_tarsal_distal_interphalangeal_5', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4063);
@@ -24105,6 +25623,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4074);
 FieldVal4075 := TSFTime.CreateEvent(Script3213, 'pick_vt6', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4075);
 FieldVal4076 := TSFTime.CreateEvent(Script3213, 'pick_vt5', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part284;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4076);
 FieldVal4077 := TSFTime.CreateEvent(Script3213, 'pick_vt4', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4077);
@@ -24117,10 +25639,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4080);
 FieldVal4081 := TSFTime.CreateEvent(Script3213, 'pick_vc7', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4081);
 FieldVal4082 := TSFTime.CreateEvent(Script3213, 'pick_vc6', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part280;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4082);
 FieldVal4083 := TSFTime.CreateEvent(Script3213, 'pick_vc5', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4083);
@@ -24149,6 +25667,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4094);
 FieldVal4095 := TSFTime.CreateEvent(Script3213, 'pick_temporomandibular', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4095);
 FieldVal4096 := TSFTime.CreateEvent(Script3213, 'pick_l_sternoclavicular', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part285;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4096);
 FieldVal4097 := TSFTime.CreateEvent(Script3213, 'pick_l_acromioclavicular', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4097);
@@ -24161,10 +25683,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4100);
 FieldVal4101 := TSFTime.CreateEvent(Script3213, 'pick_l_midcarpal_1', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4101);
 FieldVal4102 := TSFTime.CreateEvent(Script3213, 'pick_l_carpometacarpal_1', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part281;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4102);
 FieldVal4103 := TSFTime.CreateEvent(Script3213, 'pick_l_metacarpophalangeal_1', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4103);
@@ -24193,6 +25711,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4114);
 FieldVal4115 := TSFTime.CreateEvent(Script3213, 'pick_l_midcarpal_4_5', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4115);
 FieldVal4116 := TSFTime.CreateEvent(Script3213, 'pick_l_carpometacarpal_4', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part286;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4116);
 FieldVal4117 := TSFTime.CreateEvent(Script3213, 'pick_l_metacarpophalangeal_4', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4117);
@@ -24205,10 +25727,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4120);
 FieldVal4121 := TSFTime.CreateEvent(Script3213, 'pick_l_metacarpophalangeal_5', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4121);
 FieldVal4122 := TSFTime.CreateEvent(Script3213, 'pick_l_carpal_proximal_interphalangeal_5', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part282;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4122);
 FieldVal4123 := TSFTime.CreateEvent(Script3213, 'pick_l_carpal_distal_interphalangeal_5', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4123);
@@ -24237,6 +25755,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4134);
 FieldVal4135 := TSFTime.CreateEvent(Script3213, 'pick_r_metacarpophalangeal_2', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4135);
 FieldVal4136 := TSFTime.CreateEvent(Script3213, 'pick_r_carpal_proximal_interphalangeal_2', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part287;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4136);
 FieldVal4137 := TSFTime.CreateEvent(Script3213, 'pick_r_carpal_distal_interphalangeal_2', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4137);
@@ -24249,10 +25771,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4140);
 FieldVal4141 := TSFTime.CreateEvent(Script3213, 'pick_r_carpal_proximal_interphalangeal_3', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4141);
 FieldVal4142 := TSFTime.CreateEvent(Script3213, 'pick_r_carpal_distal_interphalangeal_3', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part283;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4142);
 FieldVal4143 := TSFTime.CreateEvent(Script3213, 'pick_r_midcarpal_4_5', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4143);
@@ -24281,6 +25799,10 @@ FieldVal4156 := TMFNode.CreateUndefined(Script3213, False, 'planeSens');
 Script3213.AddCustomFieldOrEvent(FieldVal4156);
 FieldVal4156.Add(PlaneSensor2828);
 FieldVal4156.Add(PlaneSensor2882);
+end;
+
+procedure InitHAnimGimbalJointController22Part288;
+begin
 FieldVal4156.Add(PlaneSensor2936);
 FieldVal4160 := TMFNode.CreateUndefined(Script3213, False, 'inMat');
 Script3213.AddCustomFieldOrEvent(FieldVal4160);
@@ -24293,10 +25815,6 @@ FieldVal4164.Add(Text2857);
 FieldVal4164.Add(Text2911);
 FieldVal4164.Add(Text2965);
 FieldVal4168 := TMFNode.CreateUndefined(Script3213, False, 'minTxt');
-end;
-
-procedure InitHAnimGimbalJointController22Part284;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4168);
 FieldVal4168.Add(Text2838);
 FieldVal4168.Add(Text2892);
@@ -24325,6 +25843,10 @@ FieldVal4184 := TSFString.CreateEvent(Script3213, 'typed', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4184);
 FieldVal4185 := TSFString.CreateEvent(Script3213, 'typedFinal', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4185);
+end;
+
+procedure InitHAnimGimbalJointController22Part289;
+begin
 FieldVal4186 := TMFNode.CreateUndefined(Script3213, False, 'tknobXf');
 Script3213.AddCustomFieldOrEvent(FieldVal4186);
 FieldVal4186.Add(Transform3025);
@@ -24337,10 +25859,6 @@ FieldVal4190.Add(PlaneSensor3083);
 FieldVal4190.Add(PlaneSensor3142);
 FieldVal4194 := TMFNode.CreateUndefined(Script3213, False, 'tinMat');
 Script3213.AddCustomFieldOrEvent(FieldVal4194);
-end;
-
-procedure InitHAnimGimbalJointController22Part285;
-begin
 FieldVal4194.Add(Material3047);
 FieldVal4194.Add(Material3106);
 FieldVal4194.Add(Material3165);
@@ -24369,6 +25887,10 @@ FieldVal4210 := TSFTime.CreateEvent(Script3213, 'resetT', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4210);
 FieldVal4211 := TSFNode.CreateUndefined(Script3213, False, 'strSens');
 Script3213.AddCustomFieldOrEvent(FieldVal4211);
+end;
+
+procedure InitHAnimGimbalJointController22Part290;
+begin
 FieldVal4211.Value := StringSensor3211;
 FieldVal4213 := TSFNode.CreateUndefined(Script3213, False, 'strSensT');
 Script3213.AddCustomFieldOrEvent(FieldVal4213);
@@ -24381,10 +25903,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4217);
 FieldVal4217.Value := Switch3198;
 FieldVal4219 := TMFNode.CreateUndefined(Script3213, False, 'btnMats');
 Script3213.AddCustomFieldOrEvent(FieldVal4219);
-end;
-
-procedure InitHAnimGimbalJointController22Part286;
-begin
 FieldVal4219.Add(Material2661);
 FieldVal4219.Add(Material2674);
 FieldVal4219.Add(Material2687);
@@ -24413,6 +25931,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4240);
 FieldVal4241 := TSFBool.CreateEvent(Script3213, 'ovJ_l_knee', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4241);
 FieldVal4242 := TSFBool.CreateEvent(Script3213, 'ovJ_l_talocrural', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part291;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4242);
 FieldVal4243 := TSFBool.CreateEvent(Script3213, 'ovJ_l_talocalcaneonavicular', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4243);
@@ -24425,10 +25947,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4246);
 FieldVal4247 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsal_interphalangeal_1', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4247);
 FieldVal4248 := TSFBool.CreateEvent(Script3213, 'ovJ_l_cuneonavicular_2', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part287;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4248);
 FieldVal4249 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsometatarsal_2', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4249);
@@ -24457,6 +25975,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4260);
 FieldVal4261 := TSFBool.CreateEvent(Script3213, 'ovJ_l_metatarsophalangeal_4', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4261);
 FieldVal4262 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsal_proximal_interphalangeal_4', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part292;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4262);
 FieldVal4263 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsal_distal_interphalangeal_4', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4263);
@@ -24469,10 +25991,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4266);
 FieldVal4267 := TSFBool.CreateEvent(Script3213, 'ovJ_l_tarsal_distal_interphalangeal_5', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4267);
 FieldVal4268 := TSFBool.CreateEvent(Script3213, 'ovJ_r_hip', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part288;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4268);
 FieldVal4269 := TSFBool.CreateEvent(Script3213, 'ovJ_r_knee', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4269);
@@ -24501,6 +26019,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4280);
 FieldVal4281 := TSFBool.CreateEvent(Script3213, 'ovJ_r_cuneonavicular_3', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4281);
 FieldVal4282 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsometatarsal_3', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part293;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4282);
 FieldVal4283 := TSFBool.CreateEvent(Script3213, 'ovJ_r_metatarsophalangeal_3', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4283);
@@ -24513,10 +26035,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4286);
 FieldVal4287 := TSFBool.CreateEvent(Script3213, 'ovJ_r_transversetarsal', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4287);
 FieldVal4288 := TSFBool.CreateEvent(Script3213, 'ovJ_r_tarsometatarsal_4', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part289;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4288);
 FieldVal4289 := TSFBool.CreateEvent(Script3213, 'ovJ_r_metatarsophalangeal_4', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4289);
@@ -24545,6 +26063,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4300);
 FieldVal4301 := TSFBool.CreateEvent(Script3213, 'ovJ_vt12', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4301);
 FieldVal4302 := TSFBool.CreateEvent(Script3213, 'ovJ_vt11', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part294;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4302);
 FieldVal4303 := TSFBool.CreateEvent(Script3213, 'ovJ_vt10', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4303);
@@ -24557,10 +26079,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4306);
 FieldVal4307 := TSFBool.CreateEvent(Script3213, 'ovJ_vt6', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4307);
 FieldVal4308 := TSFBool.CreateEvent(Script3213, 'ovJ_vt5', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part290;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4308);
 FieldVal4309 := TSFBool.CreateEvent(Script3213, 'ovJ_vt4', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4309);
@@ -24589,6 +26107,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4320);
 FieldVal4321 := TSFBool.CreateEvent(Script3213, 'ovJ_l_eyelid_joint', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4321);
 FieldVal4322 := TSFBool.CreateEvent(Script3213, 'ovJ_r_eyelid_joint', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part295;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4322);
 FieldVal4323 := TSFBool.CreateEvent(Script3213, 'ovJ_l_eyeball_joint', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4323);
@@ -24601,10 +26123,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4326);
 FieldVal4327 := TSFBool.CreateEvent(Script3213, 'ovJ_temporomandibular', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4327);
 FieldVal4328 := TSFBool.CreateEvent(Script3213, 'ovJ_l_sternoclavicular', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part291;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4328);
 FieldVal4329 := TSFBool.CreateEvent(Script3213, 'ovJ_l_acromioclavicular', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4329);
@@ -24633,6 +26151,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4340);
 FieldVal4341 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpal_distal_interphalangeal_2', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4341);
 FieldVal4342 := TSFBool.CreateEvent(Script3213, 'ovJ_l_midcarpal_3', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part296;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4342);
 FieldVal4343 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpometacarpal_3', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4343);
@@ -24645,10 +26167,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4346);
 FieldVal4347 := TSFBool.CreateEvent(Script3213, 'ovJ_l_midcarpal_4_5', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4347);
 FieldVal4348 := TSFBool.CreateEvent(Script3213, 'ovJ_l_carpometacarpal_4', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part292;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4348);
 FieldVal4349 := TSFBool.CreateEvent(Script3213, 'ovJ_l_metacarpophalangeal_4', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4349);
@@ -24677,6 +26195,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4360);
 FieldVal4361 := TSFBool.CreateEvent(Script3213, 'ovJ_r_midcarpal_1', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4361);
 FieldVal4362 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpometacarpal_1', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part297;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4362);
 FieldVal4363 := TSFBool.CreateEvent(Script3213, 'ovJ_r_metacarpophalangeal_1', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4363);
@@ -24689,10 +26211,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4366);
 FieldVal4367 := TSFBool.CreateEvent(Script3213, 'ovJ_r_metacarpophalangeal_2', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4367);
 FieldVal4368 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpal_proximal_interphalangeal_2', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part293;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4368);
 FieldVal4369 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpal_distal_interphalangeal_2', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4369);
@@ -24721,6 +26239,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4380);
 FieldVal4381 := TSFBool.CreateEvent(Script3213, 'ovJ_r_metacarpophalangeal_5', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4381);
 FieldVal4382 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpal_proximal_interphalangeal_5', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part298;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4382);
 FieldVal4383 := TSFBool.CreateEvent(Script3213, 'ovJ_r_carpal_distal_interphalangeal_5', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4383);
@@ -24733,10 +26255,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4386);
 FieldVal4387 := TSFBool.CreateEvent(Script3213, 'ovB3', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4387);
 FieldVal4388 := TSFBool.CreateEvent(Script3213, 'ovB4', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part294;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4388);
 FieldVal4389 := TSFBool.CreateEvent(Script3213, 'ovB5', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4389);
@@ -24765,6 +26283,10 @@ Script3213.AddCustomFieldOrEvent(FieldVal4400);
 FieldVal4401 := TSFBool.CreateEvent(Script3213, 'acTSl0', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4401);
 FieldVal4402 := TSFBool.CreateEvent(Script3213, 'acRg0', True);
+end;
+
+procedure InitHAnimGimbalJointController22Part299;
+begin
 Script3213.AddCustomFieldOrEvent(FieldVal4402);
 FieldVal4403 := TSFBool.CreateEvent(Script3213, 'ovSl1', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4403);
@@ -24777,10 +26299,6 @@ Script3213.AddCustomFieldOrEvent(FieldVal4406);
 FieldVal4407 := TSFBool.CreateEvent(Script3213, 'ovTIn1', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4407);
 FieldVal4408 := TSFBool.CreateEvent(Script3213, 'acSl1', True);
-end;
-
-procedure InitHAnimGimbalJointController22Part295;
-begin
 Script3213.AddCustomFieldOrEvent(FieldVal4408);
 FieldVal4409 := TSFBool.CreateEvent(Script3213, 'acTSl1', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4409);
@@ -24804,7 +26322,7 @@ FieldVal4418 := TSFBool.CreateEvent(Script3213, 'acRg2', True);
 Script3213.AddCustomFieldOrEvent(FieldVal4418);
 end;
 
-procedure InitHAnimGimbalJointController22Part296;
+procedure InitHAnimGimbalJointController22Part300;
 begin
 Script3213.SetUrl(['compiled:' + LineEnding +
   'slideX=Script3213_slideX' + LineEnding +
@@ -25167,7 +26685,7 @@ Script3213.SetUrl(['compiled:' + LineEnding +
   'pick_r_carpal_distal_interphalangeal_5=Script3213_pick_r_carpal_distal_interphalangeal_5']);
 end;
 
-procedure InitHAnimGimbalJointController22Part297;
+procedure InitHAnimGimbalJointController22Part301;
 begin
 Layer2604.FdChildren.Add(Script3213);
 LayerSet13.FdLayers.Add(Layer2604);
@@ -25211,7 +26729,7 @@ Group11.AddRoute(TouchSensor88.EventTouchTime, FieldVal4010);
 { ROUTE ts_l_talocalcaneonavicular.touchTime TO controller.pick_l_talocalcaneonavicular }
 end;
 
-procedure InitHAnimGimbalJointController22Part298;
+procedure InitHAnimGimbalJointController22Part302;
 begin
 Group11.AddRoute(TouchSensor107.EventTouchTime, FieldVal4011);
 { ROUTE ts_l_cuneonavicular_1.touchTime TO controller.pick_l_cuneonavicular_1 }
@@ -25255,7 +26773,7 @@ Group11.AddRoute(TouchSensor404.EventTouchTime, FieldVal4030);
 { ROUTE ts_l_tarsal_distal_interphalangeal_4.touchTime TO controller.pick_l_tarsal_distal_interphalangeal_4 }
 end;
 
-procedure InitHAnimGimbalJointController22Part299;
+procedure InitHAnimGimbalJointController22Part303;
 begin
 Group11.AddRoute(TouchSensor420.EventTouchTime, FieldVal4031);
 { ROUTE ts_l_tarsometatarsal_5.touchTime TO controller.pick_l_tarsometatarsal_5 }
@@ -25299,7 +26817,7 @@ Group11.AddRoute(TouchSensor716.EventTouchTime, FieldVal4050);
 { ROUTE ts_r_metatarsophalangeal_3.touchTime TO controller.pick_r_metatarsophalangeal_3 }
 end;
 
-procedure InitHAnimGimbalJointController22Part300;
+procedure InitHAnimGimbalJointController22Part304;
 begin
 Group11.AddRoute(TouchSensor731.EventTouchTime, FieldVal4051);
 { ROUTE ts_r_tarsal_proximal_interphalangeal_3.touchTime TO controller.pick_r_tarsal_proximal_interphalangeal_3 }
@@ -25343,7 +26861,7 @@ Group11.AddRoute(TouchSensor1020.EventTouchTime, FieldVal4070);
 { ROUTE ts_vt10.touchTime TO controller.pick_vt10 }
 end;
 
-procedure InitHAnimGimbalJointController22Part301;
+procedure InitHAnimGimbalJointController22Part305;
 begin
 Group11.AddRoute(TouchSensor1035.EventTouchTime, FieldVal4071);
 { ROUTE ts_vt9.touchTime TO controller.pick_vt9 }
@@ -25387,7 +26905,7 @@ Group11.AddRoute(TouchSensor1353.EventTouchTime, FieldVal4090);
 { ROUTE ts_l_eyeball_joint.touchTime TO controller.pick_l_eyeball_joint }
 end;
 
-procedure InitHAnimGimbalJointController22Part302;
+procedure InitHAnimGimbalJointController22Part306;
 begin
 Group11.AddRoute(TouchSensor1368.EventTouchTime, FieldVal4091);
 { ROUTE ts_r_eyeball_joint.touchTime TO controller.pick_r_eyeball_joint }
@@ -25431,7 +26949,7 @@ Group11.AddRoute(TouchSensor1664.EventTouchTime, FieldVal4110);
 { ROUTE ts_l_carpometacarpal_3.touchTime TO controller.pick_l_carpometacarpal_3 }
 end;
 
-procedure InitHAnimGimbalJointController22Part303;
+procedure InitHAnimGimbalJointController22Part307;
 begin
 Group11.AddRoute(TouchSensor1679.EventTouchTime, FieldVal4111);
 { ROUTE ts_l_metacarpophalangeal_3.touchTime TO controller.pick_l_metacarpophalangeal_3 }
@@ -25475,7 +26993,7 @@ Group11.AddRoute(TouchSensor1980.EventTouchTime, FieldVal4130);
 { ROUTE ts_r_metacarpophalangeal_1.touchTime TO controller.pick_r_metacarpophalangeal_1 }
 end;
 
-procedure InitHAnimGimbalJointController22Part304;
+procedure InitHAnimGimbalJointController22Part308;
 begin
 Group11.AddRoute(TouchSensor1995.EventTouchTime, FieldVal4131);
 { ROUTE ts_r_carpal_interphalangeal_1.touchTime TO controller.pick_r_carpal_interphalangeal_1 }
@@ -25519,7 +27037,7 @@ Group11.AddRoute(TouchSensor2284.EventTouchTime, FieldVal4150);
 { ROUTE ts_r_carpal_distal_interphalangeal_5.touchTime TO controller.pick_r_carpal_distal_interphalangeal_5 }
 end;
 
-procedure InitHAnimGimbalJointController22Part305;
+procedure InitHAnimGimbalJointController22Part309;
 begin
 Group11.AddRoute(TouchSensor2300.EventTouchTime, FieldVal4151);
 { ROUTE psX.translation_changed TO controller.slideX }
@@ -25563,7 +27081,7 @@ Group11.AddRoute(TouchSensor39.EventIsOver, FieldVal4239);
 { ROUTE ts_l_hip.isOver TO controller.ovJ_l_hip }
 end;
 
-procedure InitHAnimGimbalJointController22Part306;
+procedure InitHAnimGimbalJointController22Part310;
 begin
 Group11.AddRoute(TouchSensor58.EventIsOver, FieldVal4240);
 { ROUTE ts_l_knee.isOver TO controller.ovJ_l_knee }
@@ -25607,7 +27125,7 @@ Group11.AddRoute(TouchSensor355.EventIsOver, FieldVal4259);
 { ROUTE ts_l_tarsometatarsal_4.isOver TO controller.ovJ_l_tarsometatarsal_4 }
 end;
 
-procedure InitHAnimGimbalJointController22Part307;
+procedure InitHAnimGimbalJointController22Part311;
 begin
 Group11.AddRoute(TouchSensor374.EventIsOver, FieldVal4260);
 { ROUTE ts_l_metatarsophalangeal_4.isOver TO controller.ovJ_l_metatarsophalangeal_4 }
@@ -25651,7 +27169,7 @@ Group11.AddRoute(TouchSensor671.EventIsOver, FieldVal4279);
 { ROUTE ts_r_tarsal_distal_interphalangeal_2.isOver TO controller.ovJ_r_tarsal_distal_interphalangeal_2 }
 end;
 
-procedure InitHAnimGimbalJointController22Part308;
+procedure InitHAnimGimbalJointController22Part312;
 begin
 Group11.AddRoute(TouchSensor687.EventIsOver, FieldVal4280);
 { ROUTE ts_r_cuneonavicular_3.isOver TO controller.ovJ_r_cuneonavicular_3 }
@@ -25695,7 +27213,7 @@ Group11.AddRoute(TouchSensor975.EventIsOver, FieldVal4299);
 { ROUTE ts_vl1.isOver TO controller.ovJ_vl1 }
 end;
 
-procedure InitHAnimGimbalJointController22Part309;
+procedure InitHAnimGimbalJointController22Part313;
 begin
 Group11.AddRoute(TouchSensor990.EventIsOver, FieldVal4300);
 { ROUTE ts_vt12.isOver TO controller.ovJ_vt12 }
@@ -25739,7 +27257,7 @@ Group11.AddRoute(TouchSensor1283.EventIsOver, FieldVal4319);
 { ROUTE ts_skullbase.isOver TO controller.ovJ_skullbase }
 end;
 
-procedure InitHAnimGimbalJointController22Part310;
+procedure InitHAnimGimbalJointController22Part314;
 begin
 Group11.AddRoute(TouchSensor1298.EventIsOver, FieldVal4320);
 { ROUTE ts_l_eyelid_joint.isOver TO controller.ovJ_l_eyelid_joint }
@@ -25783,7 +27301,7 @@ Group11.AddRoute(TouchSensor1619.EventIsOver, FieldVal4339);
 { ROUTE ts_l_carpal_proximal_interphalangeal_2.isOver TO controller.ovJ_l_carpal_proximal_interphalangeal_2 }
 end;
 
-procedure InitHAnimGimbalJointController22Part311;
+procedure InitHAnimGimbalJointController22Part315;
 begin
 Group11.AddRoute(TouchSensor1634.EventIsOver, FieldVal4340);
 { ROUTE ts_l_carpal_distal_interphalangeal_2.isOver TO controller.ovJ_l_carpal_distal_interphalangeal_2 }
@@ -25827,7 +27345,7 @@ Group11.AddRoute(TouchSensor1923.EventIsOver, FieldVal4359);
 { ROUTE ts_r_radiocarpal.isOver TO controller.ovJ_r_radiocarpal }
 end;
 
-procedure InitHAnimGimbalJointController22Part312;
+procedure InitHAnimGimbalJointController22Part316;
 begin
 Group11.AddRoute(TouchSensor1938.EventIsOver, FieldVal4360);
 { ROUTE ts_r_midcarpal_1.isOver TO controller.ovJ_r_midcarpal_1 }
@@ -25871,7 +27389,7 @@ Group11.AddRoute(TouchSensor2240.EventIsOver, FieldVal4379);
 { ROUTE ts_r_carpometacarpal_5.isOver TO controller.ovJ_r_carpometacarpal_5 }
 end;
 
-procedure InitHAnimGimbalJointController22Part313;
+procedure InitHAnimGimbalJointController22Part317;
 begin
 Group11.AddRoute(TouchSensor2254.EventIsOver, FieldVal4380);
 { ROUTE ts_r_metacarpophalangeal_5.isOver TO controller.ovJ_r_metacarpophalangeal_5 }
@@ -25915,7 +27433,7 @@ Group11.AddRoute(CylinderSensor2608.EventIsOver, FieldVal4397);
 { ROUTE csGX.isActive TO controller.acRg0 }
 end;
 
-procedure InitHAnimGimbalJointController22Part314;
+procedure InitHAnimGimbalJointController22Part318;
 begin
 Group11.AddRoute(CylinderSensor2608.EventIsActive, FieldVal4402);
 { ROUTE tsInX.isOver TO controller.ovIn0 }
@@ -26302,6 +27820,10 @@ begin
   InitHAnimGimbalJointController22Part312;
   InitHAnimGimbalJointController22Part313;
   InitHAnimGimbalJointController22Part314;
+  InitHAnimGimbalJointController22Part315;
+  InitHAnimGimbalJointController22Part316;
+  InitHAnimGimbalJointController22Part317;
+  InitHAnimGimbalJointController22Part318;
 end;
 
 function CreateHAnimGimbalJointController22: TX3DRootNode;
@@ -26326,6 +27848,8 @@ begin
   finally
     FreeAndNil(Binder);
   end;
+  HAnimHumanoid17.FixJoints;
+  HAnimHumanoid17.ApplyRestPose;
   Result := X3D0;
 end;
 
@@ -26334,6 +27858,7 @@ var
   _i: Integer;
 begin
   Randomize;
+  if Scene <> nil then Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript3213List) do
   begin
     CompiledScript3213List[_i].RegisterHandlers(Scene);
@@ -26367,6 +27892,42 @@ var
   _i: Integer;
 begin
   Result := False;
+  for _i := 0 to High(CompiledScript3213List) do
+    if CompiledScript3213List[_i].HandleKeyDown(AKey, AShift, AAlt, ACtrl, 0) then
+    begin
+      Result := True;
+      Exit;
+    end;
+end;
+
+function HandlePressHAnimGimbalJointController22Scripts(const Event: TInputPressRelease; const ContainerHeight: Single): Boolean;
+var
+  _i: Integer;
+begin
+  Result := False;
+  for _i := 0 to High(CompiledScript3213List) do
+    if CompiledScript3213List[_i].HandleInputPress(Event, ContainerHeight) then
+      Result := True;
+end;
+
+function HandleReleaseHAnimGimbalJointController22Scripts(const Event: TInputPressRelease; const ContainerHeight: Single): Boolean;
+var
+  _i: Integer;
+begin
+  Result := False;
+  for _i := 0 to High(CompiledScript3213List) do
+    if CompiledScript3213List[_i].HandleInputRelease(Event, ContainerHeight) then
+      Result := True;
+end;
+
+function HandleMotionHAnimGimbalJointController22Scripts(const Event: TInputMotion; const ContainerHeight: Single): Boolean;
+var
+  _i: Integer;
+begin
+  Result := False;
+  for _i := 0 to High(CompiledScript3213List) do
+    if CompiledScript3213List[_i].HandleInputMotion(Event, ContainerHeight) then
+      Result := True;
 end;
 
 finalization

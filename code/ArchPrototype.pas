@@ -1,5 +1,7 @@
 unit ArchPrototype;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -103,7 +105,7 @@ X3D0.Meta['description'] := 'Create an arch. Can modify general parameters: clea
 X3D0.Meta['description'] := 'Possibility to create shapes related to arch: ArchHalf; IntradosOnly; ArchFilled; ArchHalfFilled; Lintel. See the reference file ArchModelingDiagrams.pdf to find further information.';
 X3D0.Meta['creator'] := 'Michele Foti, Don Brutzman';
 X3D0.Meta['created'] := '15 December 2014';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:54:39 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 17:53:27 GMT';
 X3D0.Meta['reference'] := 'ArchModelingDiagrams.pdf';
 X3D0.Meta['reference'] := 'https://en.wikipedia.org/wiki/Arch';
 X3D0.Meta['identifier'] := 'http://X3dGraphics.com/examples/X3dForAdvancedModeling/Buildings/ArchPrototype.x3d';

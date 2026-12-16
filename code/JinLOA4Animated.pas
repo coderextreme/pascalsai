@@ -1,5 +1,7 @@
 unit JinLOA4Animated;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -8,7 +10,7 @@ function CreateJinLOA4Animated: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, Math;
 
 var
   X3D0: TX3DRootNode;
@@ -2319,6 +2321,135 @@ var
   Text2933: TTextNode;
   FontStyle2934: TFontStyleNode;
 
+procedure AddLinePickGeometry(const AParent: TX3DNode; const AGeometry: TX3DNode);
+var
+  CoordNode: TCoordinateNode;
+  Pts: TMFVec3f;
+  VC, CoordIdx: TMFInt32;
+  PtIdx, Seg, Cnt, S, Idx1, Idx2, I: Integer;
+  ParentGroup: TAbstractGroupingNode;
+
+  procedure AddProxyCylinder(const Pt1, Pt2: TVector3);
+  var
+    D, M, RAxis: TVector3;
+    L, ALen, CA, RAng: Single;
+    R: TVector4;
+    TN: TTransformNode;
+    SN: TShapeNode;
+    CN: TCylinderNode;
+    AN: TAppearanceNode;
+    MN: TMaterialNode;
+  begin
+    D := Pt2 - Pt1;
+    L := Sqrt(Sqr(D.X) + Sqr(D.Y) + Sqr(D.Z));
+    if L < 0.0001 then Exit;
+    D := Vector3(D.X / L, D.Y / L, D.Z / L);
+    M := Vector3((Pt1.X + Pt2.X) * 0.5, (Pt1.Y + Pt2.Y) * 0.5, (Pt1.Z + Pt2.Z) * 0.5);
+
+    if D.Y > 0.9999 then
+      R := Vector4(0, 1, 0, 0)
+    else if D.Y < -0.9999 then
+      R := Vector4(1, 0, 0, Pi)
+    else
+    begin
+      RAxis := Vector3(D.Z, 0, -D.X);
+      ALen := Sqrt(Sqr(RAxis.X) + Sqr(RAxis.Y) + Sqr(RAxis.Z));
+      if ALen > 0.0001 then
+        RAxis := Vector3(RAxis.X / ALen, RAxis.Y / ALen, RAxis.Z / ALen)
+      else
+        RAxis := Vector3(1, 0, 0);
+      CA := D.Y;
+      if CA > 1.0 then CA := 1.0 else if CA < -1.0 then CA := -1.0;
+      RAng := ArcCos(CA);
+      R := Vector4(RAxis.X, RAxis.Y, RAxis.Z, RAng);
+    end;
+
+    TN := TTransformNode.Create;
+    TN.FdTranslation.Value := M;
+    TN.FdRotation.Value := R;
+
+    SN := TShapeNode.Create;
+    CN := TCylinderNode.Create;
+    CN.FdRadius.Value := 0.025;
+    CN.FdHeight.Value := L;
+    SN.FdGeometry.Value := CN;
+
+    AN := TAppearanceNode.Create;
+    MN := TMaterialNode.Create;
+    MN.FdTransparency.Value := 0.99;
+    AN.FdMaterial.Value := MN;
+    SN.FdAppearance.Value := AN;
+
+    TN.FdChildren.Add(SN);
+    ParentGroup.FdChildren.Add(TN);
+  end;
+
+begin
+  if (AParent = nil) or (AGeometry = nil) then Exit;
+  if not (AParent is TAbstractGroupingNode) then Exit;
+  ParentGroup := AParent as TAbstractGroupingNode;
+
+  if AGeometry is TLineSetNode then
+  begin
+    if TLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    VC := TLineSetNode(AGeometry).FdVertexCount;
+    PtIdx := 0;
+    if VC.Count > 0 then
+    begin
+      for Seg := 0 to VC.Count - 1 do
+      begin
+        Cnt := VC.Items[Seg];
+        if Cnt >= 2 then
+        begin
+          for S := 0 to Cnt - 2 do
+            if PtIdx + S + 1 < Pts.Count then
+              AddProxyCylinder(Pts.Items[PtIdx + S], Pts.Items[PtIdx + S + 1]);
+        end;
+        Inc(PtIdx, Cnt);
+      end;
+    end
+    else
+    begin
+      for S := 0 to Pts.Count - 2 do
+        AddProxyCylinder(Pts.Items[S], Pts.Items[S + 1]);
+    end;
+  end
+  else if AGeometry is TIndexedLineSetNode then
+  begin
+    if TIndexedLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TIndexedLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TIndexedLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    CoordIdx := TIndexedLineSetNode(AGeometry).FdCoordIndex;
+    I := 0;
+    while I < CoordIdx.Count - 1 do
+    begin
+      Idx1 := CoordIdx.Items[I];
+      if Idx1 = -1 then
+      begin
+        Inc(I);
+        Continue;
+      end;
+      Idx2 := CoordIdx.Items[I + 1];
+      if Idx2 = -1 then
+      begin
+        Inc(I, 2);
+        Continue;
+      end;
+      if (Idx1 >= 0) and (Idx1 < Pts.Count) and (Idx2 >= 0) and (Idx2 < Pts.Count) then
+        AddProxyCylinder(Pts.Items[Idx1], Pts.Items[Idx2]);
+      Inc(I);
+    end;
+  end;
+end;
+
 procedure InitJinLOA4AnimatedPart0;
 begin
 X3D0 := TX3DRootNode.Create;
@@ -2332,7 +2463,7 @@ X3D0.Meta['translator'] := 'Chul Hee Jung and Myeong Won Lee';
 X3D0.Meta['created'] := '31 March 2011';
 X3D0.Meta['translated'] := '2 November 2014';
 X3D0.Meta['committed'] := '27 October 2025';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:57:53 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:48:47 GMT';
 X3D0.Meta['contributor'] := 'Joe Williams';
 X3D0.Meta['contributor'] := 'John Carlson';
 X3D0.Meta['description'] := 'Basic LOA4 Jin model where segment geometry matches character clothing and body. Articulated 3D game character designed with a general graphics tool, then converted into an loa4 X3D HAnim model, then this Scaled version drawn directly in default HAnim coordinate space. Button-based control panel allows selection of various animation behaviors.';
@@ -2420,7 +2551,7 @@ Group25.FdChildren.Add(Viewpoint35);
 Group22.FdChildren.Add(Group25);
 HAnimHumanoid36 := THAnimHumanoidNode.Create;
 HAnimHumanoid36.X3DName := 'hanim_JinLOA4';
-HAnimHumanoid36.X3DName := 'JinLOA4';
+HAnimHumanoid36.FdName.Value := 'JinLOA4';
 HAnimHumanoid36.Version := '2.0';
 HAnimHumanoid36.Loa := 4;
 MetadataSet37 := TMetadataSetNode.Create;
@@ -2465,11 +2596,11 @@ MetadataSet37.FdValue.Add(MetadataString45);
 HAnimHumanoid36.FdMetadata.Value := MetadataSet37;
 HAnimJoint46 := THAnimJointNode.Create;
 HAnimJoint46.X3DName := 'hanim_humanoid_root';
-HAnimJoint46.X3DName := 'humanoid_root';
+HAnimJoint46.FdName.Value := 'humanoid_root';
 HAnimJoint46.Center := Vector3(0, 0.826, -0.016);
 HAnimSegment47 := THAnimSegmentNode.Create;
 HAnimSegment47.X3DName := 'hanim_sacrum';
-HAnimSegment47.X3DName := 'sacrum';
+HAnimSegment47.FdName.Value := 'sacrum';
 Shape48 := TShapeNode.Create;
 Shape48.X3DName := 'sacrum_Shape';
 Appearance49 := TAppearanceNode.Create;
@@ -2567,12 +2698,12 @@ HAnimSegment47.FdChildren.Add(Shape48);
 HAnimJoint46.FdChildren.Add(HAnimSegment47);
 HAnimJoint55 := THAnimJointNode.Create;
 HAnimJoint55.X3DName := 'hanim_sacroiliac';
-HAnimJoint55.X3DName := 'sacroiliac';
-HAnimJoint55.Rotation := Vector4(0, -1.00000000003335, 0, 0.00218188775662581);
+HAnimJoint55.FdName.Value := 'sacroiliac';
+HAnimJoint55.Rotation := Vector4(0, -0.93538875560012, -0.353621090854111, 0.189789742657792);
 HAnimJoint55.Center := Vector3(0, 0.707, -0.016);
 HAnimSegment56 := THAnimSegmentNode.Create;
 HAnimSegment56.X3DName := 'hanim_pelvis';
-HAnimSegment56.X3DName := 'pelvis';
+HAnimSegment56.FdName.Value := 'pelvis';
 Shape57 := TShapeNode.Create;
 Shape57.X3DName := 'pelvis_Shape';
 Appearance58 := TAppearanceNode.Create;
@@ -2664,11 +2795,11 @@ HAnimSegment56.FdChildren.Add(Shape57);
 HAnimJoint55.FdChildren.Add(HAnimSegment56);
 HAnimJoint64 := THAnimJointNode.Create;
 HAnimJoint64.X3DName := 'hanim_l_hip';
-HAnimJoint64.X3DName := 'l_hip';
+HAnimJoint64.FdName.Value := 'l_hip';
 HAnimJoint64.Center := Vector3(0.095, 0.8266, -0.0183);
 HAnimSegment65 := THAnimSegmentNode.Create;
 HAnimSegment65.X3DName := 'hanim_l_thigh';
-HAnimSegment65.X3DName := 'l_thigh';
+HAnimSegment65.FdName.Value := 'l_thigh';
 end;
 
 procedure InitJinLOA4AnimatedPart8;
@@ -2766,11 +2897,11 @@ HAnimSegment65.FdChildren.Add(Shape66);
 HAnimJoint64.FdChildren.Add(HAnimSegment65);
 HAnimJoint73 := THAnimJointNode.Create;
 HAnimJoint73.X3DName := 'hanim_l_knee';
-HAnimJoint73.X3DName := 'l_knee';
+HAnimJoint73.FdName.Value := 'l_knee';
 HAnimJoint73.Center := Vector3(0.0926, 0.4088, -0.0194);
 HAnimSegment74 := THAnimSegmentNode.Create;
 HAnimSegment74.X3DName := 'hanim_l_calf';
-HAnimSegment74.X3DName := 'l_calf';
+HAnimSegment74.FdName.Value := 'l_calf';
 Shape75 := TShapeNode.Create;
 Shape75.X3DName := 'l_calf_Shape';
 Appearance76 := TAppearanceNode.Create;
@@ -2791,12 +2922,12 @@ HAnimSegment74.FdChildren.Add(Shape75);
 HAnimJoint73.FdChildren.Add(HAnimSegment74);
 HAnimJoint82 := THAnimJointNode.Create;
 HAnimJoint82.X3DName := 'hanim_l_talocrural';
-HAnimJoint82.X3DName := 'l_talocrural';
-HAnimJoint82.Rotation := Vector4(-1.00000000021772, 0, 0, 0.000181823961622706);
+HAnimJoint82.FdName.Value := 'l_talocrural';
+HAnimJoint82.Rotation := Vector4(-0.999999999999684, 0, 0, 0.0463636300419465);
 HAnimJoint82.Center := Vector3(0.0888, 0.0954, -0.0105);
 HAnimSegment83 := THAnimSegmentNode.Create;
 HAnimSegment83.X3DName := 'hanim_l_talus';
-HAnimSegment83.X3DName := 'l_talus';
+HAnimSegment83.FdName.Value := 'l_talus';
 Shape84 := TShapeNode.Create;
 Shape84.X3DName := 'l_talus_Shape';
 Appearance85 := TAppearanceNode.Create;
@@ -2822,12 +2953,12 @@ HAnimSegment83.FdChildren.Add(Shape84);
 HAnimJoint82.FdChildren.Add(HAnimSegment83);
 HAnimJoint91 := THAnimJointNode.Create;
 HAnimJoint91.X3DName := 'hanim_l_talocalcaneonavicular';
-HAnimJoint91.X3DName := 'l_talocalcaneonavicular';
-HAnimJoint91.Rotation := Vector4(-0.999999999249863, 0, 0, 0.000727295847194739);
+HAnimJoint91.FdName.Value := 'l_talocalcaneonavicular';
+HAnimJoint91.Rotation := Vector4(-0.99999999999997, 0, 0, 0.185454520167733);
 HAnimJoint91.Center := Vector3(0.0783, 0.0369, 0.0049);
 HAnimSegment92 := THAnimSegmentNode.Create;
 HAnimSegment92.X3DName := 'hanim_l_navicular';
-HAnimSegment92.X3DName := 'l_navicular';
+HAnimSegment92.FdName.Value := 'l_navicular';
 Shape93 := TShapeNode.Create;
 Shape93.X3DName := 'l_navicular_Shape';
 Appearance94 := TAppearanceNode.Create;
@@ -2852,11 +2983,11 @@ begin
 HAnimJoint91.FdChildren.Add(HAnimSegment92);
 HAnimJoint100 := THAnimJointNode.Create;
 HAnimJoint100.X3DName := 'hanim_l_cuneonavicular_1';
-HAnimJoint100.X3DName := 'l_cuneonavicular_1';
+HAnimJoint100.FdName.Value := 'l_cuneonavicular_1';
 HAnimJoint100.Center := Vector3(0.0674, 0.0321, 0.0184);
 HAnimSegment101 := THAnimSegmentNode.Create;
 HAnimSegment101.X3DName := 'hanim_l_cuneiform_1';
-HAnimSegment101.X3DName := 'l_cuneiform_1';
+HAnimSegment101.FdName.Value := 'l_cuneiform_1';
 Shape102 := TShapeNode.Create;
 Shape102.X3DName := 'l_cuneiform_1_Shape';
 Appearance103 := TAppearanceNode.Create;
@@ -2878,11 +3009,11 @@ HAnimSegment101.FdChildren.Add(Shape102);
 HAnimJoint100.FdChildren.Add(HAnimSegment101);
 HAnimJoint109 := THAnimJointNode.Create;
 HAnimJoint109.X3DName := 'hanim_l_tarsometatarsal_1';
-HAnimJoint109.X3DName := 'l_tarsometatarsal_1';
+HAnimJoint109.FdName.Value := 'l_tarsometatarsal_1';
 HAnimJoint109.Center := Vector3(0.0646, 0.0232, 0.0442);
 HAnimSegment110 := THAnimSegmentNode.Create;
 HAnimSegment110.X3DName := 'hanim_l_metatarsal_1';
-HAnimSegment110.X3DName := 'l_metatarsal_1';
+HAnimSegment110.FdName.Value := 'l_metatarsal_1';
 Shape111 := TShapeNode.Create;
 Shape111.X3DName := 'l_metatarsal_1_Shape';
 Appearance112 := TAppearanceNode.Create;
@@ -2908,11 +3039,11 @@ HAnimSegment110.FdChildren.Add(Shape111);
 HAnimJoint109.FdChildren.Add(HAnimSegment110);
 HAnimJoint118 := THAnimJointNode.Create;
 HAnimJoint118.X3DName := 'hanim_l_metatarsophalangeal_1';
-HAnimJoint118.X3DName := 'l_metatarsophalangeal_1';
+HAnimJoint118.FdName.Value := 'l_metatarsophalangeal_1';
 HAnimJoint118.Center := Vector3(0.0621, 0.0144, 0.0936);
 HAnimSegment119 := THAnimSegmentNode.Create;
 HAnimSegment119.X3DName := 'hanim_l_tarsal_proximal_phalanx_1';
-HAnimSegment119.X3DName := 'l_tarsal_proximal_phalanx_1';
+HAnimSegment119.FdName.Value := 'l_tarsal_proximal_phalanx_1';
 Shape120 := TShapeNode.Create;
 Shape120.X3DName := 'l_tarsal_proximal_phalanx_1_Shape';
 Appearance121 := TAppearanceNode.Create;
@@ -2938,11 +3069,11 @@ HAnimSegment119.FdChildren.Add(Shape120);
 HAnimJoint118.FdChildren.Add(HAnimSegment119);
 HAnimJoint127 := THAnimJointNode.Create;
 HAnimJoint127.X3DName := 'hanim_l_tarsal_interphalangeal_1';
-HAnimJoint127.X3DName := 'l_tarsal_interphalangeal_1';
+HAnimJoint127.FdName.Value := 'l_tarsal_interphalangeal_1';
 HAnimJoint127.Center := Vector3(0.062, 0.012, 0.115);
 HAnimSegment128 := THAnimSegmentNode.Create;
 HAnimSegment128.X3DName := 'hanim_l_tarsal_distal_phalanx_1';
-HAnimSegment128.X3DName := 'l_tarsal_distal_phalanx_1';
+HAnimSegment128.FdName.Value := 'l_tarsal_distal_phalanx_1';
 Shape129 := TShapeNode.Create;
 Shape129.X3DName := 'l_tarsal_distal_phalanx_1_Shape';
 Appearance130 := TAppearanceNode.Create;
@@ -2968,7 +3099,7 @@ HAnimJoint100.FdChildren.Add(HAnimJoint109);
 HAnimJoint91.FdChildren.Add(HAnimJoint100);
 HAnimJoint136 := THAnimJointNode.Create;
 HAnimJoint136.X3DName := 'hanim_l_cuneonavicular_2';
-HAnimJoint136.X3DName := 'l_cuneonavicular_2';
+HAnimJoint136.FdName.Value := 'l_cuneonavicular_2';
 HAnimJoint136.Center := Vector3(0.0814, 0.0335, 0.0214);
 HAnimSegment137 := THAnimSegmentNode.Create;
 end;
@@ -2976,7 +3107,7 @@ end;
 procedure InitJinLOA4AnimatedPart15;
 begin
 HAnimSegment137.X3DName := 'hanim_l_cuneiform_2';
-HAnimSegment137.X3DName := 'l_cuneiform_2';
+HAnimSegment137.FdName.Value := 'l_cuneiform_2';
 Shape138 := TShapeNode.Create;
 Shape138.X3DName := 'l_cuneiform_2_Shape';
 Appearance139 := TAppearanceNode.Create;
@@ -2998,11 +3129,11 @@ HAnimSegment137.FdChildren.Add(Shape138);
 HAnimJoint136.FdChildren.Add(HAnimSegment137);
 HAnimJoint145 := THAnimJointNode.Create;
 HAnimJoint145.X3DName := 'hanim_l_tarsometatarsal_2';
-HAnimJoint145.X3DName := 'l_tarsometatarsal_2';
+HAnimJoint145.FdName.Value := 'l_tarsometatarsal_2';
 HAnimJoint145.Center := Vector3(0.0802, 0.0261, 0.0411);
 HAnimSegment146 := THAnimSegmentNode.Create;
 HAnimSegment146.X3DName := 'hanim_l_metatarsal_2';
-HAnimSegment146.X3DName := 'l_metatarsal_2';
+HAnimSegment146.FdName.Value := 'l_metatarsal_2';
 Shape147 := TShapeNode.Create;
 Shape147.X3DName := 'l_metatarsal_2_Shape';
 Appearance148 := TAppearanceNode.Create;
@@ -3028,11 +3159,11 @@ HAnimSegment146.FdChildren.Add(Shape147);
 HAnimJoint145.FdChildren.Add(HAnimSegment146);
 HAnimJoint154 := THAnimJointNode.Create;
 HAnimJoint154.X3DName := 'hanim_l_metatarsophalangeal_2';
-HAnimJoint154.X3DName := 'l_metatarsophalangeal_2';
+HAnimJoint154.FdName.Value := 'l_metatarsophalangeal_2';
 HAnimJoint154.Center := Vector3(0.0825, 0.015, 0.0978);
 HAnimSegment155 := THAnimSegmentNode.Create;
 HAnimSegment155.X3DName := 'hanim_l_tarsal_proximal_phalanx_2';
-HAnimSegment155.X3DName := 'l_tarsal_proximal_phalanx_2';
+HAnimSegment155.FdName.Value := 'l_tarsal_proximal_phalanx_2';
 Shape156 := TShapeNode.Create;
 Shape156.X3DName := 'l_tarsal_proximal_phalanx_2_Shape';
 Appearance157 := TAppearanceNode.Create;
@@ -3054,11 +3185,11 @@ HAnimSegment155.FdChildren.Add(Shape156);
 HAnimJoint154.FdChildren.Add(HAnimSegment155);
 HAnimJoint163 := THAnimJointNode.Create;
 HAnimJoint163.X3DName := 'hanim_l_tarsal_proximal_interphalangeal_2';
-HAnimJoint163.X3DName := 'l_tarsal_proximal_interphalangeal_2';
+HAnimJoint163.FdName.Value := 'l_tarsal_proximal_interphalangeal_2';
 HAnimJoint163.Center := Vector3(0.0843, 0.0126, 0.114);
 HAnimSegment164 := THAnimSegmentNode.Create;
 HAnimSegment164.X3DName := 'hanim_l_tarsal_middle_phalanx_2';
-HAnimSegment164.X3DName := 'l_tarsal_middle_phalanx_2';
+HAnimSegment164.FdName.Value := 'l_tarsal_middle_phalanx_2';
 end;
 
 procedure InitJinLOA4AnimatedPart17;
@@ -3084,11 +3215,11 @@ HAnimSegment164.FdChildren.Add(Shape165);
 HAnimJoint163.FdChildren.Add(HAnimSegment164);
 HAnimJoint172 := THAnimJointNode.Create;
 HAnimJoint172.X3DName := 'hanim_l_tarsal_distal_interphalangeal_2';
-HAnimJoint172.X3DName := 'l_tarsal_distal_interphalangeal_2';
+HAnimJoint172.FdName.Value := 'l_tarsal_distal_interphalangeal_2';
 HAnimJoint172.Center := Vector3(0.0843, 0.0098, 0.1234);
 HAnimSegment173 := THAnimSegmentNode.Create;
 HAnimSegment173.X3DName := 'hanim_l_tarsal_distal_phalanx_2';
-HAnimSegment173.X3DName := 'l_tarsal_distal_phalanx_2';
+HAnimSegment173.FdName.Value := 'l_tarsal_distal_phalanx_2';
 Shape174 := TShapeNode.Create;
 Shape174.X3DName := 'l_tarsal_distal_phalanx_2_Shape';
 Appearance175 := TAppearanceNode.Create;
@@ -3119,11 +3250,11 @@ HAnimJoint136.FdChildren.Add(HAnimJoint145);
 HAnimJoint91.FdChildren.Add(HAnimJoint136);
 HAnimJoint181 := THAnimJointNode.Create;
 HAnimJoint181.X3DName := 'hanim_l_cuneonavicular_3';
-HAnimJoint181.X3DName := 'l_cuneonavicular_3';
+HAnimJoint181.FdName.Value := 'l_cuneonavicular_3';
 HAnimJoint181.Center := Vector3(0.093, 0.0334, 0.0198);
 HAnimSegment182 := THAnimSegmentNode.Create;
 HAnimSegment182.X3DName := 'hanim_l_cuneiform_3';
-HAnimSegment182.X3DName := 'l_cuneiform_3';
+HAnimSegment182.FdName.Value := 'l_cuneiform_3';
 Shape183 := TShapeNode.Create;
 Shape183.X3DName := 'l_cuneiform_3_Shape';
 Appearance184 := TAppearanceNode.Create;
@@ -3145,7 +3276,7 @@ HAnimSegment182.FdChildren.Add(Shape183);
 HAnimJoint181.FdChildren.Add(HAnimSegment182);
 HAnimJoint190 := THAnimJointNode.Create;
 HAnimJoint190.X3DName := 'hanim_l_tarsometatarsal_3';
-HAnimJoint190.X3DName := 'l_tarsometatarsal_3';
+HAnimJoint190.FdName.Value := 'l_tarsometatarsal_3';
 HAnimJoint190.Center := Vector3(0.0946, 0.0261, 0.0394);
 end;
 
@@ -3153,7 +3284,7 @@ procedure InitJinLOA4AnimatedPart19;
 begin
 HAnimSegment191 := THAnimSegmentNode.Create;
 HAnimSegment191.X3DName := 'hanim_l_metatarsal_3';
-HAnimSegment191.X3DName := 'l_metatarsal_3';
+HAnimSegment191.FdName.Value := 'l_metatarsal_3';
 Shape192 := TShapeNode.Create;
 Shape192.X3DName := 'l_metatarsal_3_Shape';
 Appearance193 := TAppearanceNode.Create;
@@ -3175,11 +3306,11 @@ HAnimSegment191.FdChildren.Add(Shape192);
 HAnimJoint190.FdChildren.Add(HAnimSegment191);
 HAnimJoint199 := THAnimJointNode.Create;
 HAnimJoint199.X3DName := 'hanim_l_metatarsophalangeal_3';
-HAnimJoint199.X3DName := 'l_metatarsophalangeal_3';
+HAnimJoint199.FdName.Value := 'l_metatarsophalangeal_3';
 HAnimJoint199.Center := Vector3(0.0965, 0.0151, 0.0954);
 HAnimSegment200 := THAnimSegmentNode.Create;
 HAnimSegment200.X3DName := 'hanim_l_tarsal_proximal_phalanx_3';
-HAnimSegment200.X3DName := 'l_tarsal_proximal_phalanx_3';
+HAnimSegment200.FdName.Value := 'l_tarsal_proximal_phalanx_3';
 Shape201 := TShapeNode.Create;
 Shape201.X3DName := 'l_tarsal_proximal_phalanx_3_Shape';
 Appearance202 := TAppearanceNode.Create;
@@ -3205,11 +3336,11 @@ HAnimSegment200.FdChildren.Add(Shape201);
 HAnimJoint199.FdChildren.Add(HAnimSegment200);
 HAnimJoint208 := THAnimJointNode.Create;
 HAnimJoint208.X3DName := 'hanim_l_tarsal_proximal_interphalangeal_3';
-HAnimJoint208.X3DName := 'l_tarsal_proximal_interphalangeal_3';
+HAnimJoint208.FdName.Value := 'l_tarsal_proximal_interphalangeal_3';
 HAnimJoint208.Center := Vector3(0.0989, 0.0119, 0.1105);
 HAnimSegment209 := THAnimSegmentNode.Create;
 HAnimSegment209.X3DName := 'hanim_l_tarsal_middle_phalanx_3';
-HAnimSegment209.X3DName := 'l_tarsal_middle_phalanx_3';
+HAnimSegment209.FdName.Value := 'l_tarsal_middle_phalanx_3';
 Shape210 := TShapeNode.Create;
 Shape210.X3DName := 'l_tarsal_middle_phalanx_3_Shape';
 Appearance211 := TAppearanceNode.Create;
@@ -3231,7 +3362,7 @@ HAnimSegment209.FdChildren.Add(Shape210);
 HAnimJoint208.FdChildren.Add(HAnimSegment209);
 HAnimJoint217 := THAnimJointNode.Create;
 HAnimJoint217.X3DName := 'hanim_l_tarsal_distal_interphalangeal_3';
-HAnimJoint217.X3DName := 'l_tarsal_distal_interphalangeal_3';
+HAnimJoint217.FdName.Value := 'l_tarsal_distal_interphalangeal_3';
 HAnimJoint217.Center := Vector3(0.1004, 0.0098, 0.1197);
 HAnimSegment218 := THAnimSegmentNode.Create;
 HAnimSegment218.X3DName := 'hanim_l_tarsal_distal_phalanx_3';
@@ -3239,7 +3370,7 @@ end;
 
 procedure InitJinLOA4AnimatedPart21;
 begin
-HAnimSegment218.X3DName := 'l_tarsal_distal_phalanx_3';
+HAnimSegment218.FdName.Value := 'l_tarsal_distal_phalanx_3';
 Shape219 := TShapeNode.Create;
 Shape219.X3DName := 'l_tarsal_distal_phalanx_3_Shape';
 Appearance220 := TAppearanceNode.Create;
@@ -3267,11 +3398,11 @@ HAnimJoint91.FdChildren.Add(HAnimJoint181);
 HAnimJoint82.FdChildren.Add(HAnimJoint91);
 HAnimJoint226 := THAnimJointNode.Create;
 HAnimJoint226.X3DName := 'hanim_l_calcaneocuboid';
-HAnimJoint226.X3DName := 'l_calcaneocuboid';
+HAnimJoint226.FdName.Value := 'l_calcaneocuboid';
 HAnimJoint226.Center := Vector3(0.0891, 0.058, -0.026);
 HAnimSegment227 := THAnimSegmentNode.Create;
 HAnimSegment227.X3DName := 'hanim_l_calcaneus';
-HAnimSegment227.X3DName := 'l_calcaneus';
+HAnimSegment227.FdName.Value := 'l_calcaneus';
 Shape228 := TShapeNode.Create;
 Shape228.X3DName := 'l_calcaneus_Shape';
 Appearance229 := TAppearanceNode.Create;
@@ -3296,11 +3427,11 @@ HAnimSegment227.FdChildren.Add(Shape228);
 HAnimJoint226.FdChildren.Add(HAnimSegment227);
 HAnimJoint235 := THAnimJointNode.Create;
 HAnimJoint235.X3DName := 'hanim_l_transversetarsal';
-HAnimJoint235.X3DName := 'l_transversetarsal';
+HAnimJoint235.FdName.Value := 'l_transversetarsal';
 HAnimJoint235.Center := Vector3(0.1106, 0.0353, 0.0021);
 HAnimSegment236 := THAnimSegmentNode.Create;
 HAnimSegment236.X3DName := 'hanim_l_cuboid';
-HAnimSegment236.X3DName := 'l_cuboid';
+HAnimSegment236.FdName.Value := 'l_cuboid';
 Shape237 := TShapeNode.Create;
 Shape237.X3DName := 'l_cuboid_Shape';
 Appearance238 := TAppearanceNode.Create;
@@ -3322,7 +3453,7 @@ HAnimSegment236.FdChildren.Add(Shape237);
 HAnimJoint235.FdChildren.Add(HAnimSegment236);
 HAnimJoint244 := THAnimJointNode.Create;
 HAnimJoint244.X3DName := 'hanim_l_tarsometatarsal_4';
-HAnimJoint244.X3DName := 'l_tarsometatarsal_4';
+HAnimJoint244.FdName.Value := 'l_tarsometatarsal_4';
 end;
 
 procedure InitJinLOA4AnimatedPart23;
@@ -3330,7 +3461,7 @@ begin
 HAnimJoint244.Center := Vector3(0.1065, 0.0245, 0.0384);
 HAnimSegment245 := THAnimSegmentNode.Create;
 HAnimSegment245.X3DName := 'hanim_l_metatarsal_4';
-HAnimSegment245.X3DName := 'l_metatarsal_4';
+HAnimSegment245.FdName.Value := 'l_metatarsal_4';
 Shape246 := TShapeNode.Create;
 Shape246.X3DName := 'l_metatarsal_4_Shape';
 Appearance247 := TAppearanceNode.Create;
@@ -3352,11 +3483,11 @@ HAnimSegment245.FdChildren.Add(Shape246);
 HAnimJoint244.FdChildren.Add(HAnimSegment245);
 HAnimJoint253 := THAnimJointNode.Create;
 HAnimJoint253.X3DName := 'hanim_l_metatarsophalangeal_4';
-HAnimJoint253.X3DName := 'l_metatarsophalangeal_4';
+HAnimJoint253.FdName.Value := 'l_metatarsophalangeal_4';
 HAnimJoint253.Center := Vector3(0.1099, 0.0144, 0.0912);
 HAnimSegment254 := THAnimSegmentNode.Create;
 HAnimSegment254.X3DName := 'hanim_l_tarsal_proximal_phalanx_4';
-HAnimSegment254.X3DName := 'l_tarsal_proximal_phalanx_4';
+HAnimSegment254.FdName.Value := 'l_tarsal_proximal_phalanx_4';
 Shape255 := TShapeNode.Create;
 Shape255.X3DName := 'l_tarsal_proximal_phalanx_4_Shape';
 Appearance256 := TAppearanceNode.Create;
@@ -3382,11 +3513,11 @@ HAnimSegment254.FdChildren.Add(Shape255);
 HAnimJoint253.FdChildren.Add(HAnimSegment254);
 HAnimJoint262 := THAnimJointNode.Create;
 HAnimJoint262.X3DName := 'hanim_l_tarsal_proximal_interphalangeal_4';
-HAnimJoint262.X3DName := 'l_tarsal_proximal_interphalangeal_4';
+HAnimJoint262.FdName.Value := 'l_tarsal_proximal_interphalangeal_4';
 HAnimJoint262.Center := Vector3(0.1142, 0.0122, 0.1063);
 HAnimSegment263 := THAnimSegmentNode.Create;
 HAnimSegment263.X3DName := 'hanim_l_tarsal_middle_phalanx_4';
-HAnimSegment263.X3DName := 'l_tarsal_middle_phalanx_4';
+HAnimSegment263.FdName.Value := 'l_tarsal_middle_phalanx_4';
 Shape264 := TShapeNode.Create;
 Shape264.X3DName := 'l_tarsal_middle_phalanx_4_Shape';
 Appearance265 := TAppearanceNode.Create;
@@ -3408,7 +3539,7 @@ HAnimSegment263.FdChildren.Add(Shape264);
 HAnimJoint262.FdChildren.Add(HAnimSegment263);
 HAnimJoint271 := THAnimJointNode.Create;
 HAnimJoint271.X3DName := 'hanim_l_tarsal_distal_interphalangeal_4';
-HAnimJoint271.X3DName := 'l_tarsal_distal_interphalangeal_4';
+HAnimJoint271.FdName.Value := 'l_tarsal_distal_interphalangeal_4';
 HAnimJoint271.Center := Vector3(0.1157, 0.0094, 0.1137);
 HAnimSegment272 := THAnimSegmentNode.Create;
 end;
@@ -3416,7 +3547,7 @@ end;
 procedure InitJinLOA4AnimatedPart25;
 begin
 HAnimSegment272.X3DName := 'hanim_l_tarsal_distal_phalanx_4';
-HAnimSegment272.X3DName := 'l_tarsal_distal_phalanx_4';
+HAnimSegment272.FdName.Value := 'l_tarsal_distal_phalanx_4';
 Shape273 := TShapeNode.Create;
 Shape273.X3DName := 'l_tarsal_distal_phalanx_4_Shape';
 Appearance274 := TAppearanceNode.Create;
@@ -3442,11 +3573,11 @@ HAnimJoint244.FdChildren.Add(HAnimJoint253);
 HAnimJoint235.FdChildren.Add(HAnimJoint244);
 HAnimJoint280 := THAnimJointNode.Create;
 HAnimJoint280.X3DName := 'hanim_l_tarsometatarsal_5';
-HAnimJoint280.X3DName := 'l_tarsometatarsal_5';
+HAnimJoint280.FdName.Value := 'l_tarsometatarsal_5';
 HAnimJoint280.Center := Vector3(0.1208, 0.0209, 0.0347);
 HAnimSegment281 := THAnimSegmentNode.Create;
 HAnimSegment281.X3DName := 'hanim_l_metatarsal_5';
-HAnimSegment281.X3DName := 'l_metatarsal_5';
+HAnimSegment281.FdName.Value := 'l_metatarsal_5';
 Shape282 := TShapeNode.Create;
 Shape282.X3DName := 'l_metatarsal_5_Shape';
 Appearance283 := TAppearanceNode.Create;
@@ -3472,11 +3603,11 @@ HAnimSegment281.FdChildren.Add(Shape282);
 HAnimJoint280.FdChildren.Add(HAnimSegment281);
 HAnimJoint289 := THAnimJointNode.Create;
 HAnimJoint289.X3DName := 'hanim_l_metatarsophalangeal_5';
-HAnimJoint289.X3DName := 'l_metatarsophalangeal_5';
+HAnimJoint289.FdName.Value := 'l_metatarsophalangeal_5';
 HAnimJoint289.Center := Vector3(0.1241, 0.0137, 0.0866);
 HAnimSegment290 := THAnimSegmentNode.Create;
 HAnimSegment290.X3DName := 'hanim_l_tarsal_proximal_phalanx_5';
-HAnimSegment290.X3DName := 'l_tarsal_proximal_phalanx_5';
+HAnimSegment290.FdName.Value := 'l_tarsal_proximal_phalanx_5';
 Shape291 := TShapeNode.Create;
 Shape291.X3DName := 'l_tarsal_proximal_phalanx_5_Shape';
 Appearance292 := TAppearanceNode.Create;
@@ -3498,7 +3629,7 @@ HAnimSegment290.FdChildren.Add(Shape291);
 HAnimJoint289.FdChildren.Add(HAnimSegment290);
 HAnimJoint298 := THAnimJointNode.Create;
 HAnimJoint298.X3DName := 'hanim_l_tarsal_proximal_interphalangeal_5';
-HAnimJoint298.X3DName := 'l_tarsal_proximal_interphalangeal_5';
+HAnimJoint298.FdName.Value := 'l_tarsal_proximal_interphalangeal_5';
 end;
 
 procedure InitJinLOA4AnimatedPart27;
@@ -3506,7 +3637,7 @@ begin
 HAnimJoint298.Center := Vector3(0.1264, 0.0109, 0.0941);
 HAnimSegment299 := THAnimSegmentNode.Create;
 HAnimSegment299.X3DName := 'hanim_l_tarsal_middle_phalanx_5';
-HAnimSegment299.X3DName := 'l_tarsal_middle_phalanx_5';
+HAnimSegment299.FdName.Value := 'l_tarsal_middle_phalanx_5';
 Shape300 := TShapeNode.Create;
 Shape300.X3DName := 'l_tarsal_middle_phalanx_5_Shape';
 Appearance301 := TAppearanceNode.Create;
@@ -3528,11 +3659,11 @@ HAnimSegment299.FdChildren.Add(Shape300);
 HAnimJoint298.FdChildren.Add(HAnimSegment299);
 HAnimJoint307 := THAnimJointNode.Create;
 HAnimJoint307.X3DName := 'hanim_l_tarsal_distal_interphalangeal_5';
-HAnimJoint307.X3DName := 'l_tarsal_distal_interphalangeal_5';
+HAnimJoint307.FdName.Value := 'l_tarsal_distal_interphalangeal_5';
 HAnimJoint307.Center := Vector3(0.1273, 0.0086, 0.1019);
 HAnimSegment308 := THAnimSegmentNode.Create;
 HAnimSegment308.X3DName := 'hanim_l_tarsal_distal_phalanx_5';
-HAnimSegment308.X3DName := 'l_tarsal_distal_phalanx_5';
+HAnimSegment308.FdName.Value := 'l_tarsal_distal_phalanx_5';
 Shape309 := TShapeNode.Create;
 Shape309.X3DName := 'l_tarsal_distal_phalanx_5_Shape';
 Appearance310 := TAppearanceNode.Create;
@@ -3567,11 +3698,12 @@ HAnimJoint64.FdChildren.Add(HAnimJoint73);
 HAnimJoint55.FdChildren.Add(HAnimJoint64);
 HAnimJoint316 := THAnimJointNode.Create;
 HAnimJoint316.X3DName := 'hanim_r_hip';
-HAnimJoint316.X3DName := 'r_hip';
+HAnimJoint316.FdName.Value := 'r_hip';
+HAnimJoint316.Rotation := Vector4(-1, 0, 0, 1.18787863856612);
 HAnimJoint316.Center := Vector3(-0.0947, 0.8267, -0.0183);
 HAnimSegment317 := THAnimSegmentNode.Create;
 HAnimSegment317.X3DName := 'hanim_r_thigh';
-HAnimSegment317.X3DName := 'r_thigh';
+HAnimSegment317.FdName.Value := 'r_thigh';
 Shape318 := TShapeNode.Create;
 Shape318.X3DName := 'r_thigh_Shape';
 Appearance319 := TAppearanceNode.Create;
@@ -3586,11 +3718,11 @@ TextureCoordinate323 := TTextureCoordinateNode.Create;
 TextureCoordinate323.SetPoint([Vector2(0.719, 0.5576), Vector2(0.6284, 0.5576), Vector2(0.7414, 0.5576), Vector2(0.6787, 0.5576), Vector2(0.5781, 0.5576), Vector2(0.5154, 0.5576), Vector2(0.5378, 0.5576), Vector2(0.6284, 0.5029), Vector2(0.7509, 0.3997), Vector2(0.6284, 0.3997), Vector2(0.7509, 0.5029), Vector2(0.7811, 0.3997), Vector2(0.7811, 0.5029), Vector2(0.6964, 0.3997), Vector2(0.6964, 0.5029), Vector2(0.5604, 0.3997), Vector2(0.5604, 0.5029), Vector2(0.4756, 0.3997), Vector2(0.4756, 0.5029), Vector2(0.5059, 0.3997), Vector2(0.5059, 0.5029), Vector2(0.7509, 0.3197), Vector2(0.6284, 0.3197), Vector2(0.7811, 0.3197), Vector2(0.6964, 0.3197), Vector2(0.5604, 0.3197), Vector2(0.4756, 0.3197), Vector2(0.5059, 0.3197), Vector2(0.7651, 0.2166), Vector2(0.6284, 0.2166), Vector2(0.7989, 0.2166), Vector2(0.7043, 0.2166), Vector2(0.5525, 0.2166), Vector2(0.4579, 0.2166), Vector2(0.4917, 0.2166), Vector2(0.7224, 0.263), Vector2(0.6284, 0.263), Vector2(0.7456, 0.263), Vector2(0.6805, 0.263), Vector2(0.5762, 0.263), Vector2(0.5112, 0.263), Vector2(0.5344, 0.263), Vector2(0.8705, 0.5452), Vector2(0.8705, 0.5383), Vector2(0.8705, 0.5369), Vector2(0.8705, 0.5408), Vector2(0.8705, 0.5483), Vector2(0.8705, 0.5522), Vector2(0.8705, 0.5509), Vector2(0.917, 0.5452), Vector2(0.917, 0.5266), Vector2(0.89, 0.5304), Vector2(0.89, 0.5452), Vector2(0.917, 0.522), Vector2(0.89, 0.5268), Vector2(0.917, 0.5349), Vector2(0.89, 0.537), Vector2(0.917, 0.5555), Vector2(0.89, 0.5534), Vector2(0.917, 0.5684), Vector2(0.89, 0.5636), Vector2(0.917, 0.5638), Vector2(0.89, 0.56), Vector2(0.8746, 0.531), Vector2(0.8746, 0.5452), Vector2(0.8746, 0.5279), Vector2(0.8746, 0.5368), Vector2(0.8746, 0.5524), Vector2(0.8746, 0.5613), Vector2(0.8746, 0.5581)]);
 IndexedFaceSet322.TexCoord := TextureCoordinate323;
 Coordinate324 := TCoordinateNode.Create;
-Coordinate324.FdPoint.Items.Clear;
 end;
 
 procedure InitJinLOA4AnimatedPart29;
 begin
+Coordinate324.FdPoint.Items.Clear;
 Coordinate324.FdPoint.Items.Capacity := 63;
 Coordinate324.FdPoint.Items.Add(Vector3(-0.1613, 0.8251, -0.0183));
 Coordinate324.FdPoint.Items.Add(Vector3(-0.1316, 0.8251, 0.0539));
@@ -3630,11 +3762,11 @@ Coordinate324.FdPoint.Items.Add(Vector3(-0.1202, 0.6288, -0.0737));
 Coordinate324.FdPoint.Items.Add(Vector3(-0.1432, 0.4835, -0.0183));
 Coordinate324.FdPoint.Items.Add(Vector3(-0.1222, 0.4835, 0.0257));
 Coordinate324.FdPoint.Items.Add(Vector3(-0.0752, 0.4835, 0.0365));
-Coordinate324.FdPoint.Items.Add(Vector3(-0.0374, 0.4835, 0.0061));
 end;
 
 procedure InitJinLOA4AnimatedPart30;
 begin
+Coordinate324.FdPoint.Items.Add(Vector3(-0.0374, 0.4835, 0.0061));
 Coordinate324.FdPoint.Items.Add(Vector3(-0.0374, 0.4835, -0.0428));
 Coordinate324.FdPoint.Items.Add(Vector3(-0.0752, 0.4835, -0.0732));
 Coordinate324.FdPoint.Items.Add(Vector3(-0.1222, 0.4835, -0.0624));
@@ -3665,20 +3797,21 @@ HAnimSegment317.FdChildren.Add(Shape318);
 HAnimJoint316.FdChildren.Add(HAnimSegment317);
 HAnimJoint325 := THAnimJointNode.Create;
 HAnimJoint325.X3DName := 'hanim_r_knee';
-HAnimJoint325.X3DName := 'r_knee';
+HAnimJoint325.FdName.Value := 'r_knee';
+HAnimJoint325.Rotation := Vector4(-0.999999999999968, 0, 0, 0.109454531041061);
 HAnimJoint325.Center := Vector3(-0.0926, 0.4088, -0.0194);
 HAnimSegment326 := THAnimSegmentNode.Create;
 HAnimSegment326.X3DName := 'hanim_r_calf';
-HAnimSegment326.X3DName := 'r_calf';
+HAnimSegment326.FdName.Value := 'r_calf';
 Shape327 := TShapeNode.Create;
 Shape327.X3DName := 'r_calf_Shape';
 Appearance328 := TAppearanceNode.Create;
-Appearance328.Material := Material50;
-Appearance328.Texture := ImageTexture51;
 end;
 
 procedure InitJinLOA4AnimatedPart31;
 begin
+Appearance328.Material := Material50;
+Appearance328.Texture := ImageTexture51;
 Shape327.Appearance := Appearance328;
 IndexedFaceSet331 := TIndexedFaceSetNode.Create;
 IndexedFaceSet331.CreaseAngle := 3.1416;
@@ -3694,12 +3827,12 @@ HAnimSegment326.FdChildren.Add(Shape327);
 HAnimJoint325.FdChildren.Add(HAnimSegment326);
 HAnimJoint334 := THAnimJointNode.Create;
 HAnimJoint334.X3DName := 'hanim_r_talocrural';
-HAnimJoint334.X3DName := 'r_talocrural';
-HAnimJoint334.Rotation := Vector4(-1.00000000021772, 0, 0, 0.000181823961622706);
+HAnimJoint334.FdName.Value := 'r_talocrural';
+HAnimJoint334.Rotation := Vector4(-0.999999999999684, 0, 0, 0.0463636300419465);
 HAnimJoint334.Center := Vector3(-0.0884, 0.0954, -0.0105);
 HAnimSegment335 := THAnimSegmentNode.Create;
 HAnimSegment335.X3DName := 'hanim_r_talus';
-HAnimSegment335.X3DName := 'r_talus';
+HAnimSegment335.FdName.Value := 'r_talus';
 Shape336 := TShapeNode.Create;
 Shape336.X3DName := 'r_talus_Shape';
 Appearance337 := TAppearanceNode.Create;
@@ -3717,19 +3850,19 @@ Coordinate342 := TCoordinateNode.Create;
 Coordinate342.SetPoint([Vector3(-0.0696, 0.0951, -0.0372), Vector3(-0.0627, 0.0924, -0.0168), Vector3(-0.0805, 0.0966, -0.0467), Vector3(-0.108, 0.0954, -0.0371), Vector3(-0.1138, 0.0934, -0.0224), Vector3(-0.1055, 0.0939, 0.0022), Vector3(-0.0873, 0.0948, 0.0082), Vector3(-0.0714, 0.0935, 0.0022), Vector3(-0.0868, 0.0709, 0.0118), Vector3(-0.0654, 0.066, 0.0019), Vector3(-0.1086, 0.0643, 0.0025), Vector3(-0.0943, 0.0621, -0.053), Vector3(-0.1117, 0.065, -0.0413), Vector3(-0.0655, 0.065, -0.0423), Vector3(-0.0807, 0.0839, -0.0483), Vector3(-0.0677, 0.0836, -0.0388), Vector3(-0.1063, 0.0845, -0.0384), Vector3(-0.1179, 0.0728, -0.0122), Vector3(-0.1046, 0.0808, 0.0026), Vector3(-0.0879, 0.0837, 0.0089), Vector3(-0.0702, 0.0825, 0.0026), Vector3(-0.06, 0.0808, -0.019), Vector3(-0.1135, 0.093, -0.0116), Vector3(-0.1149, 0.0583, -0.0254), Vector3(-0.1145, 0.0581, -0.0137), Vector3(-0.1184, 0.0738, -0.0237), Vector3(-0.0768, 0.0685, 0.0087), Vector3(-0.0799, 0.0831, 0.0069), Vector3(-0.0976, 0.0677, 0.009), Vector3(-0.0971, 0.0823, 0.0069), Vector3(-0.0938, 0.0967, -0.0466), Vector3(-0.0876, 0.103, -0.0177), Vector3(-0.0819, 0.0622, -0.0531), Vector3(-0.0932, 0.0842, -0.0482), Vector3(-0.0585, 0.0597, -0.0191), Vector3(-0.0786, 0.0499, 0.0046), Vector3(-0.0862, 0.0526, 0.0069), Vector3(-0.0944, 0.0492, 0.0048), Vector3(-0.1029, 0.0458, -0.0001), Vector3(-0.1078, 0.0393, -0.0138), Vector3(-0.1082, 0.0397, -0.0241), Vector3(-0.1057, 0.0475, -0.0373), Vector3(-0.0916, 0.0443, -0.0467), Vector3(-0.0832, 0.0442, -0.0468), Vector3(-0.07, 0.0469, -0.0381), Vector3(-0.0639, 0.0406, -0.0181), Vector3(-0.0697, 0.0472, -0.0006)]);
 IndexedFaceSet340.Coord := Coordinate342;
 Shape336.Geometry := IndexedFaceSet340;
-HAnimSegment335.FdChildren.Add(Shape336);
-HAnimJoint334.FdChildren.Add(HAnimSegment335);
 end;
 
 procedure InitJinLOA4AnimatedPart32;
 begin
+HAnimSegment335.FdChildren.Add(Shape336);
+HAnimJoint334.FdChildren.Add(HAnimSegment335);
 HAnimJoint343 := THAnimJointNode.Create;
 HAnimJoint343.X3DName := 'hanim_r_talocalcaneonavicular';
-HAnimJoint343.X3DName := 'r_talocalcaneonavicular';
+HAnimJoint343.FdName.Value := 'r_talocalcaneonavicular';
 HAnimJoint343.Center := Vector3(-0.0779, 0.0369, 0.0049);
 HAnimSegment344 := THAnimSegmentNode.Create;
 HAnimSegment344.X3DName := 'hanim_r_navicular';
-HAnimSegment344.X3DName := 'r_navicular';
+HAnimSegment344.FdName.Value := 'r_navicular';
 Shape345 := TShapeNode.Create;
 Shape345.X3DName := 'r_navicular_Shape';
 Appearance346 := TAppearanceNode.Create;
@@ -3750,23 +3883,23 @@ HAnimSegment344.FdChildren.Add(Shape345);
 HAnimJoint343.FdChildren.Add(HAnimSegment344);
 HAnimJoint352 := THAnimJointNode.Create;
 HAnimJoint352.X3DName := 'hanim_r_cuneonavicular_1';
-HAnimJoint352.X3DName := 'r_cuneonavicular_1';
+HAnimJoint352.FdName.Value := 'r_cuneonavicular_1';
 HAnimJoint352.Center := Vector3(-0.067, 0.0321, 0.0184);
 HAnimSegment353 := THAnimSegmentNode.Create;
 HAnimSegment353.X3DName := 'hanim_r_cuneiform_1';
-HAnimSegment353.X3DName := 'r_cuneiform_1';
+HAnimSegment353.FdName.Value := 'r_cuneiform_1';
 Shape354 := TShapeNode.Create;
 Shape354.X3DName := 'r_cuneiform_1_Shape';
 Appearance355 := TAppearanceNode.Create;
 Appearance355.Material := Material50;
 Appearance355.Texture := ImageTexture51;
 Shape354.Appearance := Appearance355;
-IndexedFaceSet358 := TIndexedFaceSetNode.Create;
-IndexedFaceSet358.CreaseAngle := 3.1416;
 end;
 
 procedure InitJinLOA4AnimatedPart33;
 begin
+IndexedFaceSet358 := TIndexedFaceSetNode.Create;
+IndexedFaceSet358.CreaseAngle := 3.1416;
 IndexedFaceSet358.SetTexCoordIndex([0, 1, 12, -1, 2, 7, 6, -1, 6, 0, 2, -1, 10, 2, 0, -1, 0, 12, 10, -1, 2, 10, 11, -1, 11, 3, 2, -1, 8, 5, 3, -1, 3, 4, 8, -1, 11, 13, 3, -1, 12, 1, 15, -1, 9, 1, 0, -1, 0, 6, 9, -1, 2, 3, 5, -1, 5, 7, 2, -1, 4, 3, 13, -1, 13, 14, 4, -1, 22, 23, 24, -1, 22, 24, 25, -1, 28, 22, 25, -1, 13, 11, 10, -1, 10, 12, 15, -1, 13, 10, 15, -1, 14, 13, 15, -1, 16, 17, 18, -1, 18, 19, 16, -1, 21, 16, 19, -1, 19, 20, 21, -1, 4, 14, 17, -1, 17, 16, 4, -1, 14, 15, 18, -1, 18, 17, 14, -1, 15, 1, 19, -1, 19, 18, 15, -1, 1, 9, 20, -1, 20, 19, 1, -1, 28, 25, 26, -1, 26, 27, 28, -1, 8, 4, 16, -1, 16, 21, 8, -1, 6, 7, 23, -1, 23, 22, 6, -1, 7, 5, 24, -1, 24, 23, 7, -1, 5, 8, 25, -1, 25, 24, 5, -1, 8, 21, 26, -1, 26, 25, 8, -1, 21, 20, 27, -1, 27, 26, 21, -1, 20, 9, 28, -1, 28, 27, 20, -1, 9, 6, 22, -1, 22, 28, 9, -1]);
 IndexedFaceSet358.SetCoordIndex([0, 4, 12, -1, 1, 7, 6, -1, 6, 0, 1, -1, 10, 1, 0, -1, 0, 12, 10, -1, 1, 10, 11, -1, 11, 2, 1, -1, 8, 5, 2, -1, 2, 3, 8, -1, 11, 13, 2, -1, 12, 4, 15, -1, 9, 4, 0, -1, 0, 6, 9, -1, 1, 2, 5, -1, 5, 7, 1, -1, 3, 2, 13, -1, 13, 14, 3, -1, 22, 23, 24, -1, 22, 24, 25, -1, 28, 22, 25, -1, 13, 11, 10, -1, 10, 12, 15, -1, 13, 10, 15, -1, 14, 13, 15, -1, 16, 17, 18, -1, 18, 19, 16, -1, 21, 16, 19, -1, 19, 20, 21, -1, 3, 14, 17, -1, 17, 16, 3, -1, 14, 15, 18, -1, 18, 17, 14, -1, 15, 4, 19, -1, 19, 18, 15, -1, 4, 9, 20, -1, 20, 19, 4, -1, 28, 25, 26, -1, 26, 27, 28, -1, 8, 3, 16, -1, 16, 21, 8, -1, 6, 7, 23, -1, 23, 22, 6, -1, 7, 5, 24, -1, 24, 23, 7, -1, 5, 8, 25, -1, 25, 24, 5, -1, 8, 21, 26, -1, 26, 25, 8, -1, 21, 20, 27, -1, 27, 26, 21, -1, 20, 9, 28, -1, 28, 27, 20, -1, 9, 6, 22, -1, 22, 28, 9, -1]);
 TextureCoordinate359 := TTextureCoordinateNode.Create;
@@ -3780,11 +3913,11 @@ HAnimSegment353.FdChildren.Add(Shape354);
 HAnimJoint352.FdChildren.Add(HAnimSegment353);
 HAnimJoint361 := THAnimJointNode.Create;
 HAnimJoint361.X3DName := 'hanim_r_tarsometatarsal_1';
-HAnimJoint361.X3DName := 'r_tarsometatarsal_1';
+HAnimJoint361.FdName.Value := 'r_tarsometatarsal_1';
 HAnimJoint361.Center := Vector3(-0.0643, 0.0232, 0.0442);
 HAnimSegment362 := THAnimSegmentNode.Create;
 HAnimSegment362.X3DName := 'hanim_r_metatarsal_1';
-HAnimSegment362.X3DName := 'r_metatarsal_1';
+HAnimSegment362.FdName.Value := 'r_metatarsal_1';
 Shape363 := TShapeNode.Create;
 Shape363.X3DName := 'r_metatarsal_1_Shape';
 Appearance364 := TAppearanceNode.Create;
@@ -3805,16 +3938,16 @@ Shape363.Geometry := IndexedFaceSet367;
 HAnimSegment362.FdChildren.Add(Shape363);
 HAnimJoint361.FdChildren.Add(HAnimSegment362);
 HAnimJoint370 := THAnimJointNode.Create;
-HAnimJoint370.X3DName := 'hanim_r_metatarsophalangeal_1';
-HAnimJoint370.X3DName := 'r_metatarsophalangeal_1';
 end;
 
 procedure InitJinLOA4AnimatedPart34;
 begin
+HAnimJoint370.X3DName := 'hanim_r_metatarsophalangeal_1';
+HAnimJoint370.FdName.Value := 'r_metatarsophalangeal_1';
 HAnimJoint370.Center := Vector3(-0.0618, 0.0144, 0.0936);
 HAnimSegment371 := THAnimSegmentNode.Create;
 HAnimSegment371.X3DName := 'hanim_r_tarsal_proximal_phalanx_1';
-HAnimSegment371.X3DName := 'r_tarsal_proximal_phalanx_1';
+HAnimSegment371.FdName.Value := 'r_tarsal_proximal_phalanx_1';
 Shape372 := TShapeNode.Create;
 Shape372.X3DName := 'r_tarsal_proximal_phalanx_1_Shape';
 Appearance373 := TAppearanceNode.Create;
@@ -3836,11 +3969,11 @@ HAnimSegment371.FdChildren.Add(Shape372);
 HAnimJoint370.FdChildren.Add(HAnimSegment371);
 HAnimJoint379 := THAnimJointNode.Create;
 HAnimJoint379.X3DName := 'hanim_r_tarsal_interphalangeal_1';
-HAnimJoint379.X3DName := 'r_tarsal_interphalangeal_1';
+HAnimJoint379.FdName.Value := 'r_tarsal_interphalangeal_1';
 HAnimJoint379.Center := Vector3(-0.0617, 0.0121, 0.1153);
 HAnimSegment380 := THAnimSegmentNode.Create;
 HAnimSegment380.X3DName := 'hanim_r_tarsal_distal_phalanx_1';
-HAnimSegment380.X3DName := 'r_tarsal_distal_phalanx_1';
+HAnimSegment380.FdName.Value := 'r_tarsal_distal_phalanx_1';
 Shape381 := TShapeNode.Create;
 Shape381.X3DName := 'r_tarsal_distal_phalanx_1_Shape';
 Appearance382 := TAppearanceNode.Create;
@@ -3849,12 +3982,12 @@ Appearance382.Texture := ImageTexture51;
 Shape381.Appearance := Appearance382;
 IndexedFaceSet385 := TIndexedFaceSetNode.Create;
 IndexedFaceSet385.CreaseAngle := 3.1416;
-IndexedFaceSet385.SetTexCoordIndex([0, 3, 2, -1, 2, 1, 0, -1, 5, 4, 2, -1, 2, 3, 5, -1, 13, 12, 15, -1, 15, 14, 13, -1, 8, 6, 5, -1, 5, 3, 8, -1, 0, 9, 8, -1, 8, 3, 0, -1, 10, 9, 0, -1, 0, 1, 10, -1, 11, 10, 1, -1, 1, 2, 11, -1, 4, 7, 11, -1, 11, 2, 4, -1, 12, 18, 16, -1, 16, 15, 12, -1, 20, 19, 6, -1, 6, 8, 20, -1, 9, 21, 20, -1, 20, 8, 9, -1, 22, 21, 9, -1, 9, 10, 22, -1, 23, 22, 10, -1, 10, 11, 23, -1, 7, 17, 23, -1, 23, 11, 7, -1, 26, 27, 28, -1, 28, 29, 24, -1, 26, 28, 24, -1, 25, 26, 24, -1, 16, 18, 25, -1, 25, 24, 16, -1, 19, 20, 26, -1, 26, 25, 19, -1, 20, 21, 27, -1, 27, 26, 20, -1, 21, 22, 28, -1, 28, 27, 21, -1, 22, 23, 29, -1, 29, 28, 22, -1, 23, 17, 24, -1, 24, 29, 23, -1]);
-IndexedFaceSet385.SetCoordIndex([3, 2, 5, -1, 5, 4, 3, -1, 1, 0, 5, -1, 5, 2, 1, -1, 1, 7, 6, -1, 6, 0, 1, -1, 8, 7, 1, -1, 1, 2, 8, -1, 3, 9, 8, -1, 8, 2, 3, -1, 10, 9, 3, -1, 3, 4, 10, -1, 11, 10, 4, -1, 4, 5, 11, -1, 0, 6, 11, -1, 11, 5, 0, -1, 7, 13, 12, -1, 12, 6, 7, -1, 14, 13, 7, -1, 7, 8, 14, -1, 9, 15, 14, -1, 14, 8, 9, -1, 16, 15, 9, -1, 9, 10, 16, -1, 17, 16, 10, -1, 10, 11, 17, -1, 6, 12, 17, -1, 17, 11, 6, -1, 20, 21, 22, -1, 22, 23, 18, -1, 20, 22, 18, -1, 19, 20, 18, -1, 12, 13, 19, -1, 19, 18, 12, -1, 13, 14, 20, -1, 20, 19, 13, -1, 14, 15, 21, -1, 21, 20, 14, -1, 15, 16, 22, -1, 22, 21, 15, -1, 16, 17, 23, -1, 23, 22, 16, -1, 17, 12, 18, -1, 18, 23, 17, -1]);
 end;
 
 procedure InitJinLOA4AnimatedPart35;
 begin
+IndexedFaceSet385.SetTexCoordIndex([0, 3, 2, -1, 2, 1, 0, -1, 5, 4, 2, -1, 2, 3, 5, -1, 13, 12, 15, -1, 15, 14, 13, -1, 8, 6, 5, -1, 5, 3, 8, -1, 0, 9, 8, -1, 8, 3, 0, -1, 10, 9, 0, -1, 0, 1, 10, -1, 11, 10, 1, -1, 1, 2, 11, -1, 4, 7, 11, -1, 11, 2, 4, -1, 12, 18, 16, -1, 16, 15, 12, -1, 20, 19, 6, -1, 6, 8, 20, -1, 9, 21, 20, -1, 20, 8, 9, -1, 22, 21, 9, -1, 9, 10, 22, -1, 23, 22, 10, -1, 10, 11, 23, -1, 7, 17, 23, -1, 23, 11, 7, -1, 26, 27, 28, -1, 28, 29, 24, -1, 26, 28, 24, -1, 25, 26, 24, -1, 16, 18, 25, -1, 25, 24, 16, -1, 19, 20, 26, -1, 26, 25, 19, -1, 20, 21, 27, -1, 27, 26, 20, -1, 21, 22, 28, -1, 28, 27, 21, -1, 22, 23, 29, -1, 29, 28, 22, -1, 23, 17, 24, -1, 24, 29, 23, -1]);
+IndexedFaceSet385.SetCoordIndex([3, 2, 5, -1, 5, 4, 3, -1, 1, 0, 5, -1, 5, 2, 1, -1, 1, 7, 6, -1, 6, 0, 1, -1, 8, 7, 1, -1, 1, 2, 8, -1, 3, 9, 8, -1, 8, 2, 3, -1, 10, 9, 3, -1, 3, 4, 10, -1, 11, 10, 4, -1, 4, 5, 11, -1, 0, 6, 11, -1, 11, 5, 0, -1, 7, 13, 12, -1, 12, 6, 7, -1, 14, 13, 7, -1, 7, 8, 14, -1, 9, 15, 14, -1, 14, 8, 9, -1, 16, 15, 9, -1, 9, 10, 16, -1, 17, 16, 10, -1, 10, 11, 17, -1, 6, 12, 17, -1, 17, 11, 6, -1, 20, 21, 22, -1, 22, 23, 18, -1, 20, 22, 18, -1, 19, 20, 18, -1, 12, 13, 19, -1, 19, 18, 12, -1, 13, 14, 20, -1, 20, 19, 13, -1, 14, 15, 21, -1, 21, 20, 14, -1, 15, 16, 22, -1, 22, 21, 15, -1, 16, 17, 23, -1, 23, 22, 16, -1, 17, 12, 18, -1, 18, 23, 17, -1]);
 TextureCoordinate386 := TTextureCoordinateNode.Create;
 TextureCoordinate386.SetPoint([Vector2(0.1287, 0.113), Vector2(0.1423, 0.0921), Vector2(0.1396, 0.0889), Vector2(0.1257, 0.1107), Vector2(0.1415, 0.0903), Vector2(0.1274, 0.1123), Vector2(0.1297, 0.1214), Vector2(0.15, 0.0896), Vector2(0.1273, 0.1223), Vector2(0.1313, 0.1227), Vector2(0.1521, 0.0901), Vector2(0.1498, 0.0859), Vector2(0.0527, 0.151), Vector2(0.0282, 0.1325), Vector2(0.0446, 0.0894), Vector2(0.0746, 0.0899), Vector2(0.1016, 0.0977), Vector2(0.1554, 0.0919), Vector2(0.0779, 0.162), Vector2(0.1341, 0.1263), Vector2(0.1317, 0.1272), Vector2(0.1363, 0.1268), Vector2(0.1571, 0.0927), Vector2(0.1559, 0.0889), Vector2(0.1554, 0.0919), Vector2(0.0779, 0.162), Vector2(0.1317, 0.1272), Vector2(0.1363, 0.1268), Vector2(0.1571, 0.0927), Vector2(0.1559, 0.0889)]);
 IndexedFaceSet385.TexCoord := TextureCoordinate386;
@@ -3870,11 +4003,11 @@ HAnimJoint352.FdChildren.Add(HAnimJoint361);
 HAnimJoint343.FdChildren.Add(HAnimJoint352);
 HAnimJoint388 := THAnimJointNode.Create;
 HAnimJoint388.X3DName := 'hanim_r_cuneonavicular_2';
-HAnimJoint388.X3DName := 'r_cuneonavicular_2';
+HAnimJoint388.FdName.Value := 'r_cuneonavicular_2';
 HAnimJoint388.Center := Vector3(-0.081, 0.0335, 0.0214);
 HAnimSegment389 := THAnimSegmentNode.Create;
 HAnimSegment389.X3DName := 'hanim_r_cuneiform_2';
-HAnimSegment389.X3DName := 'r_cuneiform_2';
+HAnimSegment389.FdName.Value := 'r_cuneiform_2';
 Shape390 := TShapeNode.Create;
 Shape390.X3DName := 'r_cuneiform_2_Shape';
 Appearance391 := TAppearanceNode.Create;
@@ -3893,18 +4026,18 @@ Coordinate396.SetPoint([Vector3(-0.0865, 0.0039, 0.0283), Vector3(-0.0869, 0.057
 IndexedFaceSet394.Coord := Coordinate396;
 Shape390.Geometry := IndexedFaceSet394;
 HAnimSegment389.FdChildren.Add(Shape390);
-HAnimJoint388.FdChildren.Add(HAnimSegment389);
-HAnimJoint397 := THAnimJointNode.Create;
 end;
 
 procedure InitJinLOA4AnimatedPart36;
 begin
+HAnimJoint388.FdChildren.Add(HAnimSegment389);
+HAnimJoint397 := THAnimJointNode.Create;
 HAnimJoint397.X3DName := 'hanim_r_tarsometatarsal_2';
-HAnimJoint397.X3DName := 'r_tarsometatarsal_2';
+HAnimJoint397.FdName.Value := 'r_tarsometatarsal_2';
 HAnimJoint397.Center := Vector3(-0.0798, 0.0261, 0.0411);
 HAnimSegment398 := THAnimSegmentNode.Create;
 HAnimSegment398.X3DName := 'hanim_r_metatarsal_2';
-HAnimSegment398.X3DName := 'r_metatarsal_2';
+HAnimSegment398.FdName.Value := 'r_metatarsal_2';
 Shape399 := TShapeNode.Create;
 Shape399.X3DName := 'r_metatarsal_2_Shape';
 Appearance400 := TAppearanceNode.Create;
@@ -3926,23 +4059,23 @@ HAnimSegment398.FdChildren.Add(Shape399);
 HAnimJoint397.FdChildren.Add(HAnimSegment398);
 HAnimJoint406 := THAnimJointNode.Create;
 HAnimJoint406.X3DName := 'hanim_r_metatarsophalangeal_2';
-HAnimJoint406.X3DName := 'r_metatarsophalangeal_2';
+HAnimJoint406.FdName.Value := 'r_metatarsophalangeal_2';
 HAnimJoint406.Center := Vector3(-0.0821, 0.015, 0.0978);
 HAnimSegment407 := THAnimSegmentNode.Create;
 HAnimSegment407.X3DName := 'hanim_r_tarsal_proximal_phalanx_2';
-HAnimSegment407.X3DName := 'r_tarsal_proximal_phalanx_2';
+HAnimSegment407.FdName.Value := 'r_tarsal_proximal_phalanx_2';
 Shape408 := TShapeNode.Create;
 Shape408.X3DName := 'r_tarsal_proximal_phalanx_2_Shape';
 Appearance409 := TAppearanceNode.Create;
 Appearance409.Material := Material50;
 Appearance409.Texture := ImageTexture51;
 Shape408.Appearance := Appearance409;
-IndexedFaceSet412 := TIndexedFaceSetNode.Create;
-IndexedFaceSet412.CreaseAngle := 3.1416;
 end;
 
 procedure InitJinLOA4AnimatedPart37;
 begin
+IndexedFaceSet412 := TIndexedFaceSetNode.Create;
+IndexedFaceSet412.CreaseAngle := 3.1416;
 IndexedFaceSet412.SetTexCoordIndex([1, 24, 30, -1, 30, 0, 1, -1, 3, 31, 25, -1, 25, 2, 3, -1, 0, 30, 4, -1, 25, 26, 2, -1, 9, 3, 5, -1, 5, 10, 9, -1, 7, 28, 27, -1, 27, 1, 7, -1, 26, 29, 8, -1, 8, 2, 26, -1, 0, 4, 11, -1, 11, 6, 0, -1, 9, 31, 3, -1, 27, 24, 1, -1, 12, 13, 14, -1, 14, 15, 12, -1, 15, 14, 16, -1, 16, 17, 15, -1, 19, 20, 21, -1, 21, 18, 19, -1, 23, 20, 19, -1, 19, 22, 23, -1, 22, 13, 12, -1, 12, 23, 22, -1, 17, 16, 18, -1, 18, 21, 17, -1, 35, 34, 38, -1, 38, 37, 35, -1, 36, 39, 33, -1, 33, 32, 36, -1, 50, 44, 45, -1, 49, 50, 45, -1, 48, 49, 45, -1, 22, 19, 18, -1, 18, 16, 14, -1, 22, 18, 14, -1, 13, 22, 14, -1, 43, 40, 41, -1, 41, 42, 43, -1, 51, 55, 56, -1, 56, 57, 51, -1, 45, 46, 47, -1, 47, 48, 45, -1, 53, 54, 55, -1, 52, 53, 55, -1, 51, 52, 55, -1, 39, 36, 41, -1, 41, 40, 39, -1, 36, 37, 42, -1, 42, 41, 36, -1, 37, 38, 43, -1, 43, 42, 37, -1, 38, 39, 40, -1, 40, 43, 38, -1, 26, 25, 45, -1, 45, 44, 26, -1, 35, 37, 46, -1, 46, 45, 35, -1, 37, 36, 47, -1, 47, 46, 37, -1, 36, 32, 48, -1, 48, 47, 36, -1, 24, 27, 49, -1, 49, 48, 24, -1, 27, 28, 50, -1, 50, 49, 27, -1, 29, 26, 44, -1, 44, 50, 29, -1, 31, 9, 52, -1, 52, 51, 31, -1, 9, 10, 53, -1, 53, 52, 9, -1, 11, 4, 54, -1, 54, 53, 11, -1, 4, 30, 55, -1, 55, 54, 4, -1, 33, 39, 56, -1, 56, 55, 33, -1, 39, 38, 57, -1, 57, 56, 39, -1, 38, 34, 51, -1, 51, 57, 38, -1]);
 IndexedFaceSet412.SetCoordIndex([8, 18, 20, -1, 20, 6, 8, -1, 14, 21, 19, -1, 19, 11, 14, -1, 6, 20, 1, -1, 19, 15, 11, -1, 0, 14, 3, -1, 3, 2, 0, -1, 12, 17, 16, -1, 16, 8, 12, -1, 15, 17, 12, -1, 12, 11, 15, -1, 6, 1, 2, -1, 2, 3, 6, -1, 0, 21, 14, -1, 16, 18, 8, -1, 3, 4, 5, -1, 5, 6, 3, -1, 6, 5, 7, -1, 7, 8, 6, -1, 10, 11, 12, -1, 12, 9, 10, -1, 14, 11, 10, -1, 10, 13, 14, -1, 13, 4, 3, -1, 3, 14, 13, -1, 8, 7, 9, -1, 9, 12, 8, -1, 19, 21, 24, -1, 24, 23, 19, -1, 22, 25, 20, -1, 20, 18, 22, -1, 36, 30, 31, -1, 35, 36, 31, -1, 34, 35, 31, -1, 13, 10, 9, -1, 9, 7, 5, -1, 13, 9, 5, -1, 4, 13, 5, -1, 29, 26, 27, -1, 27, 28, 29, -1, 37, 41, 42, -1, 42, 43, 37, -1, 31, 32, 33, -1, 33, 34, 31, -1, 39, 40, 41, -1, 38, 39, 41, -1, 37, 38, 41, -1, 25, 22, 27, -1, 27, 26, 25, -1, 22, 23, 28, -1, 28, 27, 22, -1, 23, 24, 29, -1, 29, 28, 23, -1, 24, 25, 26, -1, 26, 29, 24, -1, 15, 19, 31, -1, 31, 30, 15, -1, 19, 23, 32, -1, 32, 31, 19, -1, 23, 22, 33, -1, 33, 32, 23, -1, 22, 18, 34, -1, 34, 33, 22, -1, 18, 16, 35, -1, 35, 34, 18, -1, 16, 17, 36, -1, 36, 35, 16, -1, 17, 15, 30, -1, 30, 36, 17, -1, 21, 0, 38, -1, 38, 37, 21, -1, 0, 2, 39, -1, 39, 38, 0, -1, 2, 1, 40, -1, 40, 39, 2, -1, 1, 20, 41, -1, 41, 40, 1, -1, 20, 25, 42, -1, 42, 41, 20, -1, 25, 24, 43, -1, 43, 42, 25, -1, 24, 21, 37, -1, 37, 43, 24, -1]);
 TextureCoordinate413 := TTextureCoordinateNode.Create;
@@ -3956,11 +4089,11 @@ HAnimSegment407.FdChildren.Add(Shape408);
 HAnimJoint406.FdChildren.Add(HAnimSegment407);
 HAnimJoint415 := THAnimJointNode.Create;
 HAnimJoint415.X3DName := 'hanim_r_tarsal_proximal_interphalangeal_2';
-HAnimJoint415.X3DName := 'r_tarsal_proximal_interphalangeal_2';
+HAnimJoint415.FdName.Value := 'r_tarsal_proximal_interphalangeal_2';
 HAnimJoint415.Center := Vector3(-0.0839, 0.0126, 0.114);
 HAnimSegment416 := THAnimSegmentNode.Create;
 HAnimSegment416.X3DName := 'hanim_r_tarsal_middle_phalanx_2';
-HAnimSegment416.X3DName := 'r_tarsal_middle_phalanx_2';
+HAnimSegment416.FdName.Value := 'r_tarsal_middle_phalanx_2';
 Shape417 := TShapeNode.Create;
 Shape417.X3DName := 'r_tarsal_middle_phalanx_2_Shape';
 Appearance418 := TAppearanceNode.Create;
@@ -3981,16 +4114,16 @@ Shape417.Geometry := IndexedFaceSet421;
 HAnimSegment416.FdChildren.Add(Shape417);
 HAnimJoint415.FdChildren.Add(HAnimSegment416);
 HAnimJoint424 := THAnimJointNode.Create;
-HAnimJoint424.X3DName := 'hanim_r_tarsal_distal_interphalangeal_2';
-HAnimJoint424.X3DName := 'r_tarsal_distal_interphalangeal_2';
 end;
 
 procedure InitJinLOA4AnimatedPart38;
 begin
+HAnimJoint424.X3DName := 'hanim_r_tarsal_distal_interphalangeal_2';
+HAnimJoint424.FdName.Value := 'r_tarsal_distal_interphalangeal_2';
 HAnimJoint424.Center := Vector3(-0.0839, 0.0098, 0.1234);
 HAnimSegment425 := THAnimSegmentNode.Create;
 HAnimSegment425.X3DName := 'hanim_r_tarsal_distal_phalanx_2';
-HAnimSegment425.X3DName := 'r_tarsal_distal_phalanx_2';
+HAnimSegment425.FdName.Value := 'r_tarsal_distal_phalanx_2';
 Shape426 := TShapeNode.Create;
 Shape426.X3DName := 'r_tarsal_distal_phalanx_2_Shape';
 Appearance427 := TAppearanceNode.Create;
@@ -4017,20 +4150,20 @@ HAnimJoint388.FdChildren.Add(HAnimJoint397);
 HAnimJoint343.FdChildren.Add(HAnimJoint388);
 HAnimJoint433 := THAnimJointNode.Create;
 HAnimJoint433.X3DName := 'hanim_r_cuneonavicular_3';
-HAnimJoint433.X3DName := 'r_cuneonavicular_3';
+HAnimJoint433.FdName.Value := 'r_cuneonavicular_3';
 HAnimJoint433.Center := Vector3(-0.0926, 0.0334, 0.0198);
 HAnimSegment434 := THAnimSegmentNode.Create;
 HAnimSegment434.X3DName := 'hanim_r_cuneiform_3';
-HAnimSegment434.X3DName := 'r_cuneiform_3';
+HAnimSegment434.FdName.Value := 'r_cuneiform_3';
 Shape435 := TShapeNode.Create;
 Shape435.X3DName := 'r_cuneiform_3_Shape';
 Appearance436 := TAppearanceNode.Create;
-Appearance436.Material := Material50;
-Appearance436.Texture := ImageTexture51;
 end;
 
 procedure InitJinLOA4AnimatedPart39;
 begin
+Appearance436.Material := Material50;
+Appearance436.Texture := ImageTexture51;
 Shape435.Appearance := Appearance436;
 IndexedFaceSet439 := TIndexedFaceSetNode.Create;
 IndexedFaceSet439.CreaseAngle := 3.1416;
@@ -4047,11 +4180,11 @@ HAnimSegment434.FdChildren.Add(Shape435);
 HAnimJoint433.FdChildren.Add(HAnimSegment434);
 HAnimJoint442 := THAnimJointNode.Create;
 HAnimJoint442.X3DName := 'hanim_r_tarsometatarsal_3';
-HAnimJoint442.X3DName := 'r_tarsometatarsal_3';
+HAnimJoint442.FdName.Value := 'r_tarsometatarsal_3';
 HAnimJoint442.Center := Vector3(-0.0942, 0.0261, 0.0394);
 HAnimSegment443 := THAnimSegmentNode.Create;
 HAnimSegment443.X3DName := 'hanim_r_metatarsal_3';
-HAnimSegment443.X3DName := 'r_metatarsal_3';
+HAnimSegment443.FdName.Value := 'r_metatarsal_3';
 Shape444 := TShapeNode.Create;
 Shape444.X3DName := 'r_metatarsal_3_Shape';
 Appearance445 := TAppearanceNode.Create;
@@ -4069,19 +4202,19 @@ Coordinate450 := TCoordinateNode.Create;
 Coordinate450.SetPoint([Vector3(-0.1021, 0.0263, 0.0887), Vector3(-0.0885, 0.0037, 0.0911), Vector3(-0.0885, 0.0273, 0.0919), Vector3(-0.0876, 0.0377, 0.0663), Vector3(-0.0864, 0.0036, 0.0387), Vector3(-0.0876, 0.0503, 0.039), Vector3(-0.0995, 0.0019, 0.0753), Vector3(-0.1009, 0.0309, 0.0773), Vector3(-0.0991, 0.0029, 0.0497), Vector3(-0.0872, 0.0019, 0.0773), Vector3(-0.0883, 0.0317, 0.0795), Vector3(-0.098, 0.0032, 0.0395), Vector3(-0.1, 0.0419, 0.0512), Vector3(-0.1002, 0.0364, 0.0643), Vector3(-0.1022, 0.0037, 0.0877), Vector3(-0.0874, 0.0436, 0.0532), Vector3(-0.0997, 0.0472, 0.0397), Vector3(-0.0863, 0.0033, 0.0516), Vector3(-0.084, 0.0058, 0.0891), Vector3(-0.0829, 0.0042, 0.0773), Vector3(-0.0819, 0.0056, 0.0518), Vector3(-0.0821, 0.0058, 0.0411), Vector3(-0.083, 0.0469, 0.0413), Vector3(-0.0829, 0.0417, 0.0524), Vector3(-0.0831, 0.0358, 0.0655), Vector3(-0.0838, 0.0298, 0.0788), Vector3(-0.084, 0.0258, 0.0898), Vector3(-0.1047, 0.0337, 0.0614), Vector3(-0.1045, 0.0391, 0.0483), Vector3(-0.1044, 0.0426, 0.0407), Vector3(-0.1029, 0.0059, 0.0406), Vector3(-0.1038, 0.0056, 0.048), Vector3(-0.1042, 0.0046, 0.0734), Vector3(-0.1064, 0.0061, 0.0832), Vector3(-0.1062, 0.0243, 0.084), Vector3(-0.1054, 0.0282, 0.0745), Vector3(-0.1033, 0.0065, 0.0918), Vector3(-0.0904, 0.0065, 0.095), Vector3(-0.0879, 0.0074, 0.095), Vector3(-0.0878, 0.0236, 0.0956), Vector3(-0.0902, 0.024, 0.0956), Vector3(-0.1031, 0.0231, 0.0925), Vector3(-0.1058, 0.0221, 0.0916), Vector3(-0.106, 0.0077, 0.0909), Vector3(-0.0984, 0.0451, 0.0341), Vector3(-0.0877, 0.0479, 0.0333), Vector3(-0.0849, 0.0457, 0.0349), Vector3(-0.084, 0.0073, 0.0346), Vector3(-0.0868, 0.0059, 0.0331), Vector3(-0.0973, 0.0056, 0.034), Vector3(-0.1006, 0.0073, 0.0347), Vector3(-0.1019, 0.0417, 0.0348)]);
 IndexedFaceSet448.Coord := Coordinate450;
 Shape444.Geometry := IndexedFaceSet448;
-HAnimSegment443.FdChildren.Add(Shape444);
-HAnimJoint442.FdChildren.Add(HAnimSegment443);
 end;
 
 procedure InitJinLOA4AnimatedPart40;
 begin
+HAnimSegment443.FdChildren.Add(Shape444);
+HAnimJoint442.FdChildren.Add(HAnimSegment443);
 HAnimJoint451 := THAnimJointNode.Create;
 HAnimJoint451.X3DName := 'hanim_r_metatarsophalangeal_3';
-HAnimJoint451.X3DName := 'r_metatarsophalangeal_3';
+HAnimJoint451.FdName.Value := 'r_metatarsophalangeal_3';
 HAnimJoint451.Center := Vector3(-0.0961, 0.0151, 0.0954);
 HAnimSegment452 := THAnimSegmentNode.Create;
 HAnimSegment452.X3DName := 'hanim_r_tarsal_proximal_phalanx_3';
-HAnimSegment452.X3DName := 'r_tarsal_proximal_phalanx_3';
+HAnimSegment452.FdName.Value := 'r_tarsal_proximal_phalanx_3';
 Shape453 := TShapeNode.Create;
 Shape453.X3DName := 'r_tarsal_proximal_phalanx_3_Shape';
 Appearance454 := TAppearanceNode.Create;
@@ -4103,22 +4236,22 @@ HAnimSegment452.FdChildren.Add(Shape453);
 HAnimJoint451.FdChildren.Add(HAnimSegment452);
 HAnimJoint460 := THAnimJointNode.Create;
 HAnimJoint460.X3DName := 'hanim_r_tarsal_proximal_interphalangeal_3';
-HAnimJoint460.X3DName := 'r_tarsal_proximal_interphalangeal_3';
+HAnimJoint460.FdName.Value := 'r_tarsal_proximal_interphalangeal_3';
 HAnimJoint460.Center := Vector3(-0.0985, 0.0119, 0.1105);
 HAnimSegment461 := THAnimSegmentNode.Create;
 HAnimSegment461.X3DName := 'hanim_r_tarsal_middle_phalanx_3';
-HAnimSegment461.X3DName := 'r_tarsal_middle_phalanx_3';
+HAnimSegment461.FdName.Value := 'r_tarsal_middle_phalanx_3';
 Shape462 := TShapeNode.Create;
 Shape462.X3DName := 'r_tarsal_middle_phalanx_3_Shape';
 Appearance463 := TAppearanceNode.Create;
 Appearance463.Material := Material50;
 Appearance463.Texture := ImageTexture51;
-Shape462.Appearance := Appearance463;
-IndexedFaceSet466 := TIndexedFaceSetNode.Create;
 end;
 
 procedure InitJinLOA4AnimatedPart41;
 begin
+Shape462.Appearance := Appearance463;
+IndexedFaceSet466 := TIndexedFaceSetNode.Create;
 IndexedFaceSet466.CreaseAngle := 3.1416;
 IndexedFaceSet466.SetTexCoordIndex([0, 9, 8, -1, 8, 1, 0, -1, 2, 10, 9, -1, 9, 0, 2, -1, 11, 10, 2, -1, 2, 3, 11, -1, 4, 13, 11, -1, 11, 3, 4, -1, 14, 12, 7, -1, 7, 6, 14, -1, 8, 15, 5, -1, 5, 1, 8, -1, 18, 19, 20, -1, 20, 21, 16, -1, 18, 20, 16, -1, 17, 18, 16, -1, 8, 9, 17, -1, 17, 16, 8, -1, 9, 10, 18, -1, 18, 17, 9, -1, 10, 11, 19, -1, 19, 18, 10, -1, 11, 13, 20, -1, 20, 19, 11, -1, 12, 14, 21, -1, 21, 20, 12, -1, 15, 8, 16, -1, 16, 21, 15, -1, 24, 25, 26, -1, 26, 27, 22, -1, 24, 26, 22, -1, 23, 24, 22, -1, 0, 1, 23, -1, 23, 22, 0, -1, 1, 5, 24, -1, 24, 23, 1, -1, 6, 7, 25, -1, 25, 24, 6, -1, 4, 3, 26, -1, 26, 25, 4, -1, 3, 2, 27, -1, 27, 26, 3, -1, 2, 0, 22, -1, 22, 27, 2, -1]);
 IndexedFaceSet466.SetCoordIndex([1, 7, 6, -1, 6, 0, 1, -1, 2, 8, 7, -1, 7, 1, 2, -1, 9, 8, 2, -1, 2, 3, 9, -1, 4, 10, 9, -1, 9, 3, 4, -1, 11, 10, 4, -1, 4, 5, 11, -1, 6, 11, 5, -1, 5, 0, 6, -1, 14, 15, 16, -1, 16, 17, 12, -1, 14, 16, 12, -1, 13, 14, 12, -1, 6, 7, 13, -1, 13, 12, 6, -1, 7, 8, 14, -1, 14, 13, 7, -1, 8, 9, 15, -1, 15, 14, 8, -1, 9, 10, 16, -1, 16, 15, 9, -1, 10, 11, 17, -1, 17, 16, 10, -1, 11, 6, 12, -1, 12, 17, 11, -1, 20, 21, 22, -1, 22, 23, 18, -1, 20, 22, 18, -1, 19, 20, 18, -1, 1, 0, 19, -1, 19, 18, 1, -1, 0, 5, 20, -1, 20, 19, 0, -1, 5, 4, 21, -1, 21, 20, 5, -1, 4, 3, 22, -1, 22, 21, 4, -1, 3, 2, 23, -1, 23, 22, 3, -1, 2, 1, 18, -1, 18, 23, 2, -1]);
@@ -4133,11 +4266,11 @@ HAnimSegment461.FdChildren.Add(Shape462);
 HAnimJoint460.FdChildren.Add(HAnimSegment461);
 HAnimJoint469 := THAnimJointNode.Create;
 HAnimJoint469.X3DName := 'hanim_r_tarsal_distal_interphalangeal_3';
-HAnimJoint469.X3DName := 'r_tarsal_distal_interphalangeal_3';
+HAnimJoint469.FdName.Value := 'r_tarsal_distal_interphalangeal_3';
 HAnimJoint469.Center := Vector3(-0.1, 0.0098, 0.1197);
 HAnimSegment470 := THAnimSegmentNode.Create;
 HAnimSegment470.X3DName := 'hanim_r_tarsal_distal_phalanx_3';
-HAnimSegment470.X3DName := 'r_tarsal_distal_phalanx_3';
+HAnimSegment470.FdName.Value := 'r_tarsal_distal_phalanx_3';
 Shape471 := TShapeNode.Create;
 Shape471.X3DName := 'r_tarsal_distal_phalanx_3_Shape';
 Appearance472 := TAppearanceNode.Create;
@@ -4157,23 +4290,23 @@ IndexedFaceSet475.Coord := Coordinate477;
 Shape471.Geometry := IndexedFaceSet475;
 HAnimSegment470.FdChildren.Add(Shape471);
 HAnimJoint469.FdChildren.Add(HAnimSegment470);
-HAnimJoint460.FdChildren.Add(HAnimJoint469);
-HAnimJoint451.FdChildren.Add(HAnimJoint460);
 end;
 
 procedure InitJinLOA4AnimatedPart42;
 begin
+HAnimJoint460.FdChildren.Add(HAnimJoint469);
+HAnimJoint451.FdChildren.Add(HAnimJoint460);
 HAnimJoint442.FdChildren.Add(HAnimJoint451);
 HAnimJoint433.FdChildren.Add(HAnimJoint442);
 HAnimJoint343.FdChildren.Add(HAnimJoint433);
 HAnimJoint334.FdChildren.Add(HAnimJoint343);
 HAnimJoint478 := THAnimJointNode.Create;
 HAnimJoint478.X3DName := 'hanim_r_calcaneocuboid';
-HAnimJoint478.X3DName := 'r_calcaneocuboid';
+HAnimJoint478.FdName.Value := 'r_calcaneocuboid';
 HAnimJoint478.Center := Vector3(-0.0887, 0.058, -0.026);
 HAnimSegment479 := THAnimSegmentNode.Create;
 HAnimSegment479.X3DName := 'hanim_r_calcaneus';
-HAnimSegment479.X3DName := 'r_calcaneus';
+HAnimSegment479.FdName.Value := 'r_calcaneus';
 Shape480 := TShapeNode.Create;
 Shape480.X3DName := 'r_calcaneus_Shape';
 Appearance481 := TAppearanceNode.Create;
@@ -4201,12 +4334,12 @@ Coordinate486.FdPoint.Items.Add(Vector3(-0.1168, 0.0019, -0.0181));
 Coordinate486.FdPoint.Items.Add(Vector3(-0.1186, 0.0113, -0.0186));
 Coordinate486.FdPoint.Items.Add(Vector3(-0.0963, 0.0317, -0.0633));
 Coordinate486.FdPoint.Items.Add(Vector3(-0.1151, 0.0325, -0.0515));
-Coordinate486.FdPoint.Items.Add(Vector3(-0.0568, 0.0357, -0.0184));
-Coordinate486.FdPoint.Items.Add(Vector3(-0.0652, 0.0314, -0.0523));
 end;
 
 procedure InitJinLOA4AnimatedPart43;
 begin
+Coordinate486.FdPoint.Items.Add(Vector3(-0.0568, 0.0357, -0.0184));
+Coordinate486.FdPoint.Items.Add(Vector3(-0.0652, 0.0314, -0.0523));
 Coordinate486.FdPoint.Items.Add(Vector3(-0.1206, 0.0332, -0.0184));
 Coordinate486.FdPoint.Items.Add(Vector3(-0.0954, 0.0475, -0.0587));
 Coordinate486.FdPoint.Items.Add(Vector3(-0.1134, 0.0473, -0.0468));
@@ -4245,12 +4378,12 @@ Coordinate486.FdPoint.Items.Add(Vector3(-0.0703, 0.0772, -0.0369));
 Coordinate486.FdPoint.Items.Add(Vector3(-0.0838, 0.0745, -0.0459));
 Coordinate486.FdPoint.Items.Add(Vector3(-0.1172, 0.013, 0.0063));
 Coordinate486.FdPoint.Items.Add(Vector3(-0.1155, 0.0083, 0.0062));
-Coordinate486.FdPoint.Items.Add(Vector3(-0.0981, 0.0079, 0.0083));
-Coordinate486.FdPoint.Items.Add(Vector3(-0.0816, 0.008, 0.0097));
 end;
 
 procedure InitJinLOA4AnimatedPart44;
 begin
+Coordinate486.FdPoint.Items.Add(Vector3(-0.0981, 0.0079, 0.0083));
+Coordinate486.FdPoint.Items.Add(Vector3(-0.0816, 0.008, 0.0097));
 Coordinate486.FdPoint.Items.Add(Vector3(-0.0666, 0.0085, 0.0085));
 Coordinate486.FdPoint.Items.Add(Vector3(-0.0644, 0.0146, 0.0083));
 Coordinate486.FdPoint.Items.Add(Vector3(-0.0616, 0.0353, 0.0084));
@@ -4263,11 +4396,11 @@ HAnimSegment479.FdChildren.Add(Shape480);
 HAnimJoint478.FdChildren.Add(HAnimSegment479);
 HAnimJoint487 := THAnimJointNode.Create;
 HAnimJoint487.X3DName := 'hanim_r_transversetarsal';
-HAnimJoint487.X3DName := 'r_transversetarsal';
+HAnimJoint487.FdName.Value := 'r_transversetarsal';
 HAnimJoint487.Center := Vector3(-0.1103, 0.0353, 0.0021);
 HAnimSegment488 := THAnimSegmentNode.Create;
 HAnimSegment488.X3DName := 'hanim_r_cuboid';
-HAnimSegment488.X3DName := 'r_cuboid';
+HAnimSegment488.FdName.Value := 'r_cuboid';
 Shape489 := TShapeNode.Create;
 Shape489.X3DName := 'r_cuboid_Shape';
 Appearance490 := TAppearanceNode.Create;
@@ -4289,15 +4422,15 @@ HAnimSegment488.FdChildren.Add(Shape489);
 HAnimJoint487.FdChildren.Add(HAnimSegment488);
 HAnimJoint496 := THAnimJointNode.Create;
 HAnimJoint496.X3DName := 'hanim_r_tarsometatarsal_4';
-HAnimJoint496.X3DName := 'r_tarsometatarsal_4';
-HAnimJoint496.Center := Vector3(-0.1061, 0.0245, 0.0384);
 end;
 
 procedure InitJinLOA4AnimatedPart45;
 begin
+HAnimJoint496.FdName.Value := 'r_tarsometatarsal_4';
+HAnimJoint496.Center := Vector3(-0.1061, 0.0245, 0.0384);
 HAnimSegment497 := THAnimSegmentNode.Create;
 HAnimSegment497.X3DName := 'hanim_r_metatarsal_4';
-HAnimSegment497.X3DName := 'r_metatarsal_4';
+HAnimSegment497.FdName.Value := 'r_metatarsal_4';
 Shape498 := TShapeNode.Create;
 Shape498.X3DName := 'r_metatarsal_4_Shape';
 Appearance499 := TAppearanceNode.Create;
@@ -4319,11 +4452,11 @@ HAnimSegment497.FdChildren.Add(Shape498);
 HAnimJoint496.FdChildren.Add(HAnimSegment497);
 HAnimJoint505 := THAnimJointNode.Create;
 HAnimJoint505.X3DName := 'hanim_r_metatarsophalangeal_4';
-HAnimJoint505.X3DName := 'r_metatarsophalangeal_4';
+HAnimJoint505.FdName.Value := 'r_metatarsophalangeal_4';
 HAnimJoint505.Center := Vector3(-0.1095, 0.0144, 0.0912);
 HAnimSegment506 := THAnimSegmentNode.Create;
 HAnimSegment506.X3DName := 'hanim_r_tarsal_proximal_phalanx_4';
-HAnimSegment506.X3DName := 'r_tarsal_proximal_phalanx_4';
+HAnimSegment506.FdName.Value := 'r_tarsal_proximal_phalanx_4';
 Shape507 := TShapeNode.Create;
 Shape507.X3DName := 'r_tarsal_proximal_phalanx_4_Shape';
 Appearance508 := TAppearanceNode.Create;
@@ -4333,12 +4466,12 @@ Shape507.Appearance := Appearance508;
 IndexedFaceSet511 := TIndexedFaceSetNode.Create;
 IndexedFaceSet511.CreaseAngle := 3.1416;
 IndexedFaceSet511.SetTexCoordIndex([27, 2, 1, -1, 1, 10, 27, -1, 10, 1, 3, -1, 3, 11, 10, -1, 3, 4, 0, -1, 0, 11, 3, -1, 0, 4, 5, -1, 5, 12, 0, -1, 9, 12, 5, -1, 5, 6, 9, -1, 6, 2, 27, -1, 27, 9, 6, -1, 35, 28, 29, -1, 29, 7, 35, -1, 31, 30, 33, -1, 33, 8, 31, -1, 15, 14, 16, -1, 16, 32, 15, -1, 17, 13, 18, -1, 19, 34, 13, -1, 13, 17, 19, -1, 32, 36, 15, -1, 20, 14, 22, -1, 22, 21, 20, -1, 23, 38, 37, -1, 37, 19, 23, -1, 18, 24, 25, -1, 25, 17, 18, -1, 36, 39, 26, -1, 26, 15, 36, -1, 20, 16, 14, -1, 37, 34, 19, -1, 45, 46, 47, -1, 47, 48, 49, -1, 45, 47, 49, -1, 6, 5, 4, -1, 4, 3, 1, -1, 6, 4, 1, -1, 2, 6, 1, -1, 51, 52, 53, -1, 53, 54, 51, -1, 42, 43, 40, -1, 40, 41, 42, -1, 49, 50, 44, -1, 44, 45, 49, -1, 54, 55, 56, -1, 56, 57, 51, -1, 54, 56, 51, -1, 29, 28, 41, -1, 41, 40, 29, -1, 28, 30, 42, -1, 42, 41, 28, -1, 30, 31, 43, -1, 43, 42, 30, -1, 31, 29, 40, -1, 40, 43, 31, -1, 28, 35, 45, -1, 45, 44, 28, -1, 34, 37, 46, -1, 46, 45, 34, -1, 37, 38, 47, -1, 47, 46, 37, -1, 39, 36, 48, -1, 48, 47, 39, -1, 36, 32, 49, -1, 49, 48, 36, -1, 33, 30, 50, -1, 50, 49, 33, -1, 30, 28, 44, -1, 44, 50, 30, -1, 7, 29, 52, -1, 52, 51, 7, -1, 29, 31, 53, -1, 53, 52, 29, -1, 31, 8, 54, -1, 54, 53, 31, -1, 16, 20, 55, -1, 55, 54, 16, -1, 20, 21, 56, -1, 56, 55, 20, -1, 24, 18, 57, -1, 57, 56, 24, -1, 18, 13, 51, -1, 51, 57, 18, -1]);
-IndexedFaceSet511.SetCoordIndex([13, 2, 1, -1, 1, 10, 13, -1, 10, 1, 3, -1, 3, 8, 10, -1, 3, 4, 0, -1, 0, 8, 3, -1, 0, 4, 5, -1, 5, 9, 0, -1, 7, 9, 5, -1, 5, 6, 7, -1, 6, 2, 13, -1, 13, 7, 6, -1, 22, 17, 18, -1, 18, 14, 22, -1, 20, 19, 21, -1, 21, 15, 20, -1, 9, 7, 15, -1, 15, 21, 9, -1, 10, 14, 16, -1, 8, 22, 14, -1, 14, 10, 8, -1, 21, 23, 9, -1, 11, 7, 13, -1, 13, 12, 11, -1, 0, 25, 24, -1, 24, 8, 0, -1, 16, 12, 13, -1, 13, 10, 16, -1, 23, 25, 0, -1, 0, 9, 23, -1, 11, 15, 7, -1, 24, 22, 8, -1, 31, 32, 33, -1, 33, 34, 35, -1, 31, 33, 35, -1, 6, 5, 4, -1, 4, 3, 1, -1, 6, 4, 1, -1, 2, 6, 1, -1, 37, 38, 39, -1, 39, 40, 37, -1, 28, 29, 26, -1, 26, 27, 28, -1, 35, 36, 30, -1, 30, 31, 35, -1, 40, 41, 42, -1, 42, 43, 37, -1, 40, 42, 37, -1, 18, 17, 27, -1, 27, 26, 18, -1, 17, 19, 28, -1, 28, 27, 17, -1, 19, 20, 29, -1, 29, 28, 19, -1, 20, 18, 26, -1, 26, 29, 20, -1, 17, 22, 31, -1, 31, 30, 17, -1, 22, 24, 32, -1, 32, 31, 22, -1, 24, 25, 33, -1, 33, 32, 24, -1, 25, 23, 34, -1, 34, 33, 25, -1, 23, 21, 35, -1, 35, 34, 23, -1, 21, 19, 36, -1, 36, 35, 21, -1, 19, 17, 30, -1, 30, 36, 19, -1, 14, 18, 38, -1, 38, 37, 14, -1, 18, 20, 39, -1, 39, 38, 18, -1, 20, 15, 40, -1, 40, 39, 20, -1, 15, 11, 41, -1, 41, 40, 15, -1, 11, 12, 42, -1, 42, 41, 11, -1, 12, 16, 43, -1, 43, 42, 12, -1, 16, 14, 37, -1, 37, 43, 16, -1]);
-TextureCoordinate512 := TTextureCoordinateNode.Create;
 end;
 
 procedure InitJinLOA4AnimatedPart46;
 begin
+IndexedFaceSet511.SetCoordIndex([13, 2, 1, -1, 1, 10, 13, -1, 10, 1, 3, -1, 3, 8, 10, -1, 3, 4, 0, -1, 0, 8, 3, -1, 0, 4, 5, -1, 5, 9, 0, -1, 7, 9, 5, -1, 5, 6, 7, -1, 6, 2, 13, -1, 13, 7, 6, -1, 22, 17, 18, -1, 18, 14, 22, -1, 20, 19, 21, -1, 21, 15, 20, -1, 9, 7, 15, -1, 15, 21, 9, -1, 10, 14, 16, -1, 8, 22, 14, -1, 14, 10, 8, -1, 21, 23, 9, -1, 11, 7, 13, -1, 13, 12, 11, -1, 0, 25, 24, -1, 24, 8, 0, -1, 16, 12, 13, -1, 13, 10, 16, -1, 23, 25, 0, -1, 0, 9, 23, -1, 11, 15, 7, -1, 24, 22, 8, -1, 31, 32, 33, -1, 33, 34, 35, -1, 31, 33, 35, -1, 6, 5, 4, -1, 4, 3, 1, -1, 6, 4, 1, -1, 2, 6, 1, -1, 37, 38, 39, -1, 39, 40, 37, -1, 28, 29, 26, -1, 26, 27, 28, -1, 35, 36, 30, -1, 30, 31, 35, -1, 40, 41, 42, -1, 42, 43, 37, -1, 40, 42, 37, -1, 18, 17, 27, -1, 27, 26, 18, -1, 17, 19, 28, -1, 28, 27, 17, -1, 19, 20, 29, -1, 29, 28, 19, -1, 20, 18, 26, -1, 26, 29, 20, -1, 17, 22, 31, -1, 31, 30, 17, -1, 22, 24, 32, -1, 32, 31, 22, -1, 24, 25, 33, -1, 33, 32, 24, -1, 25, 23, 34, -1, 34, 33, 25, -1, 23, 21, 35, -1, 35, 34, 23, -1, 21, 19, 36, -1, 36, 35, 21, -1, 19, 17, 30, -1, 30, 36, 19, -1, 14, 18, 38, -1, 38, 37, 14, -1, 18, 20, 39, -1, 39, 38, 18, -1, 20, 15, 40, -1, 40, 39, 20, -1, 15, 11, 41, -1, 41, 40, 15, -1, 11, 12, 42, -1, 42, 41, 11, -1, 12, 16, 43, -1, 43, 42, 12, -1, 16, 14, 37, -1, 37, 43, 16, -1]);
+TextureCoordinate512 := TTextureCoordinateNode.Create;
 TextureCoordinate512.SetPoint([Vector2(0.2033, 0.0375), Vector2(0.1866, 0.0487), Vector2(0.186, 0.0472), Vector2(0.1969, 0.0343), Vector2(0.1963, 0.0328), Vector2(0.1973, 0.0341), Vector2(0.1873, 0.048), Vector2(0.1915, 0.0602), Vector2(0.1915, 0.0578), Vector2(0.1897, 0.0535), Vector2(0.1888, 0.0569), Vector2(0.2031, 0.037), Vector2(0.2012, 0.0381), Vector2(0.2444, 0.0847), Vector2(0.2208, 0.06), Vector2(0.2111, 0.0557), Vector2(0.2254, 0.054), Vector2(0.2483, 0.0809), Vector2(0.2464, 0.0799), Vector2(0.2587, 0.0865), Vector2(0.225, 0.0604), Vector2(0.2239, 0.0673), Vector2(0.2238, 0.0671), Vector2(0.267, 0.0845), Vector2(0.2486, 0.0741), Vector2(0.2486, 0.074), Vector2(0.2049, 0.059), Vector2(0.1896, 0.055), Vector2(0.2102, 0.0461), Vector2(0.1952, 0.0651), Vector2(0.2083, 0.0443), Vector2(0.195, 0.0629), Vector2(0.2109, 0.0476), Vector2(0.2048, 0.0404), Vector2(0.2576, 0.0911), Vector2(0.2063, 0.0414), Vector2(0.2083, 0.0537), Vector2(0.2612, 0.0869), Vector2(0.2671, 0.0842), Vector2(0.2047, 0.0593), Vector2(0.1952, 0.0651), Vector2(0.2102, 0.0461), Vector2(0.2083, 0.0443), Vector2(0.195, 0.0629), Vector2(0.2102, 0.0461), Vector2(0.2063, 0.0414), Vector2(0.2612, 0.0869), Vector2(0.2671, 0.0842), Vector2(0.2083, 0.0537), Vector2(0.2109, 0.0476), Vector2(0.2083, 0.0443), Vector2(0.2444, 0.0847), Vector2(0.1952, 0.0651), Vector2(0.195, 0.0629), Vector2(0.1915, 0.0578), Vector2(0.225, 0.0604), Vector2(0.2239, 0.0673), Vector2(0.2464, 0.0799)]);
 IndexedFaceSet511.TexCoord := TextureCoordinate512;
 Coordinate513 := TCoordinateNode.Create;
@@ -4349,11 +4482,11 @@ HAnimSegment506.FdChildren.Add(Shape507);
 HAnimJoint505.FdChildren.Add(HAnimSegment506);
 HAnimJoint514 := THAnimJointNode.Create;
 HAnimJoint514.X3DName := 'hanim_r_tarsal_proximal_interphalangeal_4';
-HAnimJoint514.X3DName := 'r_tarsal_proximal_interphalangeal_4';
+HAnimJoint514.FdName.Value := 'r_tarsal_proximal_interphalangeal_4';
 HAnimJoint514.Center := Vector3(-0.1138, 0.0122, 0.1063);
 HAnimSegment515 := THAnimSegmentNode.Create;
 HAnimSegment515.X3DName := 'hanim_r_tarsal_middle_phalanx_4';
-HAnimSegment515.X3DName := 'r_tarsal_middle_phalanx_4';
+HAnimSegment515.FdName.Value := 'r_tarsal_middle_phalanx_4';
 Shape516 := TShapeNode.Create;
 Shape516.X3DName := 'r_tarsal_middle_phalanx_4_Shape';
 Appearance517 := TAppearanceNode.Create;
@@ -4375,15 +4508,15 @@ HAnimSegment515.FdChildren.Add(Shape516);
 HAnimJoint514.FdChildren.Add(HAnimSegment515);
 HAnimJoint523 := THAnimJointNode.Create;
 HAnimJoint523.X3DName := 'hanim_r_tarsal_distal_interphalangeal_4';
-HAnimJoint523.X3DName := 'r_tarsal_distal_interphalangeal_4';
+HAnimJoint523.FdName.Value := 'r_tarsal_distal_interphalangeal_4';
 HAnimJoint523.Center := Vector3(-0.1153, 0.0094, 0.1137);
-HAnimSegment524 := THAnimSegmentNode.Create;
-HAnimSegment524.X3DName := 'hanim_r_tarsal_distal_phalanx_4';
 end;
 
 procedure InitJinLOA4AnimatedPart47;
 begin
-HAnimSegment524.X3DName := 'r_tarsal_distal_phalanx_4';
+HAnimSegment524 := THAnimSegmentNode.Create;
+HAnimSegment524.X3DName := 'hanim_r_tarsal_distal_phalanx_4';
+HAnimSegment524.FdName.Value := 'r_tarsal_distal_phalanx_4';
 Shape525 := TShapeNode.Create;
 Shape525.X3DName := 'r_tarsal_distal_phalanx_4_Shape';
 Appearance526 := TAppearanceNode.Create;
@@ -4409,11 +4542,11 @@ HAnimJoint496.FdChildren.Add(HAnimJoint505);
 HAnimJoint487.FdChildren.Add(HAnimJoint496);
 HAnimJoint532 := THAnimJointNode.Create;
 HAnimJoint532.X3DName := 'hanim_r_tarsometatarsal_5';
-HAnimJoint532.X3DName := 'r_tarsometatarsal_5';
+HAnimJoint532.FdName.Value := 'r_tarsometatarsal_5';
 HAnimJoint532.Center := Vector3(-0.1204, 0.0209, 0.0347);
 HAnimSegment533 := THAnimSegmentNode.Create;
 HAnimSegment533.X3DName := 'hanim_r_metatarsal_5';
-HAnimSegment533.X3DName := 'r_metatarsal_5';
+HAnimSegment533.FdName.Value := 'r_metatarsal_5';
 Shape534 := TShapeNode.Create;
 Shape534.X3DName := 'r_metatarsal_5_Shape';
 Appearance535 := TAppearanceNode.Create;
@@ -4421,12 +4554,12 @@ Appearance535.Material := Material50;
 Appearance535.Texture := ImageTexture51;
 Shape534.Appearance := Appearance535;
 IndexedFaceSet538 := TIndexedFaceSetNode.Create;
-IndexedFaceSet538.CreaseAngle := 3.1416;
-IndexedFaceSet538.SetTexCoordIndex([0, 1, 10, -1, 2, 12, 17, -1, 17, 9, 2, -1, 6, 0, 11, -1, 11, 14, 6, -1, 2, 1, 7, -1, 7, 8, 2, -1, 3, 4, 19, -1, 19, 18, 3, -1, 13, 22, 20, -1, 20, 5, 13, -1, 5, 4, 10, -1, 10, 9, 5, -1, 6, 7, 1, -1, 1, 0, 6, -1, 8, 15, 12, -1, 12, 2, 8, -1, 9, 17, 13, -1, 13, 5, 9, -1, 0, 3, 16, -1, 16, 11, 0, -1, 9, 10, 1, -1, 1, 2, 9, -1, 3, 0, 10, -1, 10, 4, 3, -1, 16, 3, 18, -1, 18, 21, 16, -1, 19, 4, 5, -1, 5, 20, 19, -1, 33, 34, 35, -1, 33, 35, 36, -1, 32, 33, 36, -1, 27, 24, 25, -1, 25, 26, 27, -1, 39, 40, 41, -1, 45, 39, 41, -1, 44, 45, 41, -1, 28, 29, 11, -1, 28, 23, 24, -1, 24, 27, 28, -1, 29, 30, 31, -1, 31, 23, 29, -1, 11, 16, 24, -1, 24, 23, 11, -1, 16, 21, 25, -1, 25, 24, 16, -1, 32, 36, 37, -1, 37, 38, 32, -1, 22, 13, 27, -1, 27, 26, 22, -1, 13, 17, 28, -1, 28, 27, 13, -1, 17, 12, 29, -1, 29, 28, 17, -1, 12, 15, 30, -1, 30, 29, 12, -1, 44, 41, 42, -1, 42, 43, 44, -1, 14, 11, 23, -1, 23, 31, 14, -1, 21, 18, 33, -1, 33, 32, 21, -1, 18, 19, 34, -1, 34, 33, 18, -1, 19, 20, 35, -1, 35, 34, 19, -1, 20, 22, 36, -1, 36, 35, 20, -1, 22, 26, 37, -1, 37, 36, 22, -1, 26, 25, 38, -1, 38, 37, 26, -1, 25, 21, 32, -1, 32, 38, 25, -1, 7, 6, 40, -1, 40, 39, 7, -1, 6, 14, 41, -1, 41, 40, 6, -1, 14, 31, 42, -1, 42, 41, 14, -1, 31, 30, 43, -1, 43, 42, 31, -1, 30, 15, 44, -1, 44, 43, 30, -1, 15, 8, 45, -1, 45, 44, 15, -1, 8, 7, 39, -1, 39, 45, 8, -1]);
 end;
 
 procedure InitJinLOA4AnimatedPart48;
 begin
+IndexedFaceSet538.CreaseAngle := 3.1416;
+IndexedFaceSet538.SetTexCoordIndex([0, 1, 10, -1, 2, 12, 17, -1, 17, 9, 2, -1, 6, 0, 11, -1, 11, 14, 6, -1, 2, 1, 7, -1, 7, 8, 2, -1, 3, 4, 19, -1, 19, 18, 3, -1, 13, 22, 20, -1, 20, 5, 13, -1, 5, 4, 10, -1, 10, 9, 5, -1, 6, 7, 1, -1, 1, 0, 6, -1, 8, 15, 12, -1, 12, 2, 8, -1, 9, 17, 13, -1, 13, 5, 9, -1, 0, 3, 16, -1, 16, 11, 0, -1, 9, 10, 1, -1, 1, 2, 9, -1, 3, 0, 10, -1, 10, 4, 3, -1, 16, 3, 18, -1, 18, 21, 16, -1, 19, 4, 5, -1, 5, 20, 19, -1, 33, 34, 35, -1, 33, 35, 36, -1, 32, 33, 36, -1, 27, 24, 25, -1, 25, 26, 27, -1, 39, 40, 41, -1, 45, 39, 41, -1, 44, 45, 41, -1, 28, 29, 11, -1, 28, 23, 24, -1, 24, 27, 28, -1, 29, 30, 31, -1, 31, 23, 29, -1, 11, 16, 24, -1, 24, 23, 11, -1, 16, 21, 25, -1, 25, 24, 16, -1, 32, 36, 37, -1, 37, 38, 32, -1, 22, 13, 27, -1, 27, 26, 22, -1, 13, 17, 28, -1, 28, 27, 13, -1, 17, 12, 29, -1, 29, 28, 17, -1, 12, 15, 30, -1, 30, 29, 12, -1, 44, 41, 42, -1, 42, 43, 44, -1, 14, 11, 23, -1, 23, 31, 14, -1, 21, 18, 33, -1, 33, 32, 21, -1, 18, 19, 34, -1, 34, 33, 18, -1, 19, 20, 35, -1, 35, 34, 19, -1, 20, 22, 36, -1, 36, 35, 20, -1, 22, 26, 37, -1, 37, 36, 22, -1, 26, 25, 38, -1, 38, 37, 26, -1, 25, 21, 32, -1, 32, 38, 25, -1, 7, 6, 40, -1, 40, 39, 7, -1, 6, 14, 41, -1, 41, 40, 6, -1, 14, 31, 42, -1, 42, 41, 14, -1, 31, 30, 43, -1, 43, 42, 31, -1, 30, 15, 44, -1, 44, 43, 30, -1, 15, 8, 45, -1, 45, 44, 15, -1, 8, 7, 39, -1, 39, 45, 8, -1]);
 IndexedFaceSet538.SetCoordIndex([0, 1, 10, -1, 2, 12, 17, -1, 17, 9, 2, -1, 6, 0, 11, -1, 11, 14, 6, -1, 2, 1, 7, -1, 7, 8, 2, -1, 3, 4, 19, -1, 19, 18, 3, -1, 13, 22, 20, -1, 20, 5, 13, -1, 5, 4, 10, -1, 10, 9, 5, -1, 6, 7, 1, -1, 1, 0, 6, -1, 8, 15, 12, -1, 12, 2, 8, -1, 9, 17, 13, -1, 13, 5, 9, -1, 0, 3, 16, -1, 16, 11, 0, -1, 9, 10, 1, -1, 1, 2, 9, -1, 3, 0, 10, -1, 10, 4, 3, -1, 16, 3, 18, -1, 18, 21, 16, -1, 19, 4, 5, -1, 5, 20, 19, -1, 33, 34, 35, -1, 33, 35, 36, -1, 32, 33, 36, -1, 27, 24, 25, -1, 25, 26, 27, -1, 39, 40, 41, -1, 45, 39, 41, -1, 44, 45, 41, -1, 28, 29, 23, -1, 28, 23, 24, -1, 24, 27, 28, -1, 29, 30, 31, -1, 31, 23, 29, -1, 11, 16, 24, -1, 24, 23, 11, -1, 16, 21, 25, -1, 25, 24, 16, -1, 32, 36, 37, -1, 37, 38, 32, -1, 22, 13, 27, -1, 27, 26, 22, -1, 13, 17, 28, -1, 28, 27, 13, -1, 17, 12, 29, -1, 29, 28, 17, -1, 12, 15, 30, -1, 30, 29, 12, -1, 44, 41, 42, -1, 42, 43, 44, -1, 14, 11, 23, -1, 23, 31, 14, -1, 21, 18, 33, -1, 33, 32, 21, -1, 18, 19, 34, -1, 34, 33, 18, -1, 19, 20, 35, -1, 35, 34, 19, -1, 20, 22, 36, -1, 36, 35, 20, -1, 22, 26, 37, -1, 37, 36, 22, -1, 26, 25, 38, -1, 38, 37, 26, -1, 25, 21, 32, -1, 32, 38, 25, -1, 7, 6, 40, -1, 40, 39, 7, -1, 6, 14, 41, -1, 41, 40, 6, -1, 14, 31, 42, -1, 42, 41, 14, -1, 31, 30, 43, -1, 43, 42, 31, -1, 30, 15, 44, -1, 44, 43, 30, -1, 15, 8, 45, -1, 45, 44, 15, -1, 8, 7, 39, -1, 39, 45, 8, -1]);
 TextureCoordinate539 := TTextureCoordinateNode.Create;
 TextureCoordinate539.SetPoint([Vector2(0.2299, 0.0317), Vector2(0.2316, 0.0247), Vector2(0.2265, 0.0269), Vector2(0.241, 0.0419), Vector2(0.244, 0.0359), Vector2(0.2401, 0.0413), Vector2(0.2245, 0.0286), Vector2(0.226, 0.0221), Vector2(0.2232, 0.0245), Vector2(0.2333, 0.0341), Vector2(0.2378, 0.0303), Vector2(0.2142, 0.0508), Vector2(0.2117, 0.0481), Vector2(0.2254, 0.0615), Vector2(0.2102, 0.0461), Vector2(0.2083, 0.0443), Vector2(0.2202, 0.0585), Vector2(0.2186, 0.0548), Vector2(0.2469, 0.052), Vector2(0.2512, 0.047), Vector2(0.2484, 0.051), Vector2(0.2292, 0.0691), Vector2(0.2342, 0.0682), Vector2(0.2142, 0.0508), Vector2(0.2202, 0.0585), Vector2(0.2292, 0.0691), Vector2(0.2342, 0.0682), Vector2(0.2254, 0.0615), Vector2(0.2186, 0.0548), Vector2(0.2117, 0.0481), Vector2(0.2083, 0.0443), Vector2(0.2102, 0.0461), Vector2(0.2292, 0.0691), Vector2(0.2469, 0.052), Vector2(0.2512, 0.047), Vector2(0.2484, 0.051), Vector2(0.2342, 0.0682), Vector2(0.2342, 0.0682), Vector2(0.2292, 0.0691), Vector2(0.226, 0.0221), Vector2(0.2245, 0.0286), Vector2(0.2102, 0.0461), Vector2(0.2102, 0.0461), Vector2(0.2083, 0.0443), Vector2(0.2083, 0.0443), Vector2(0.2232, 0.0245)]);
@@ -4439,11 +4572,11 @@ HAnimSegment533.FdChildren.Add(Shape534);
 HAnimJoint532.FdChildren.Add(HAnimSegment533);
 HAnimJoint541 := THAnimJointNode.Create;
 HAnimJoint541.X3DName := 'hanim_r_metatarsophalangeal_5';
-HAnimJoint541.X3DName := 'r_metatarsophalangeal_5';
+HAnimJoint541.FdName.Value := 'r_metatarsophalangeal_5';
 HAnimJoint541.Center := Vector3(-0.1237, 0.0137, 0.0866);
 HAnimSegment542 := THAnimSegmentNode.Create;
 HAnimSegment542.X3DName := 'hanim_r_tarsal_proximal_phalanx_5';
-HAnimSegment542.X3DName := 'r_tarsal_proximal_phalanx_5';
+HAnimSegment542.FdName.Value := 'r_tarsal_proximal_phalanx_5';
 Shape543 := TShapeNode.Create;
 Shape543.X3DName := 'r_tarsal_proximal_phalanx_5_Shape';
 Appearance544 := TAppearanceNode.Create;
@@ -4465,15 +4598,15 @@ HAnimSegment542.FdChildren.Add(Shape543);
 HAnimJoint541.FdChildren.Add(HAnimSegment542);
 HAnimJoint550 := THAnimJointNode.Create;
 HAnimJoint550.X3DName := 'hanim_r_tarsal_proximal_interphalangeal_5';
-HAnimJoint550.X3DName := 'r_tarsal_proximal_interphalangeal_5';
-HAnimJoint550.Center := Vector3(-0.126, 0.0109, 0.0941);
 end;
 
 procedure InitJinLOA4AnimatedPart49;
 begin
+HAnimJoint550.FdName.Value := 'r_tarsal_proximal_interphalangeal_5';
+HAnimJoint550.Center := Vector3(-0.126, 0.0109, 0.0941);
 HAnimSegment551 := THAnimSegmentNode.Create;
 HAnimSegment551.X3DName := 'hanim_r_tarsal_middle_phalanx_5';
-HAnimSegment551.X3DName := 'r_tarsal_middle_phalanx_5';
+HAnimSegment551.FdName.Value := 'r_tarsal_middle_phalanx_5';
 Shape552 := TShapeNode.Create;
 Shape552.X3DName := 'r_tarsal_middle_phalanx_5_Shape';
 Appearance553 := TAppearanceNode.Create;
@@ -4495,11 +4628,11 @@ HAnimSegment551.FdChildren.Add(Shape552);
 HAnimJoint550.FdChildren.Add(HAnimSegment551);
 HAnimJoint559 := THAnimJointNode.Create;
 HAnimJoint559.X3DName := 'hanim_r_tarsal_distal_interphalangeal_5';
-HAnimJoint559.X3DName := 'r_tarsal_distal_interphalangeal_5';
+HAnimJoint559.FdName.Value := 'r_tarsal_distal_interphalangeal_5';
 HAnimJoint559.Center := Vector3(-0.1269, 0.0086, 0.1019);
 HAnimSegment560 := THAnimSegmentNode.Create;
 HAnimSegment560.X3DName := 'hanim_r_tarsal_distal_phalanx_5';
-HAnimSegment560.X3DName := 'r_tarsal_distal_phalanx_5';
+HAnimSegment560.FdName.Value := 'r_tarsal_distal_phalanx_5';
 Shape561 := TShapeNode.Create;
 Shape561.X3DName := 'r_tarsal_distal_phalanx_5_Shape';
 Appearance562 := TAppearanceNode.Create;
@@ -4509,12 +4642,12 @@ Shape561.Appearance := Appearance562;
 IndexedFaceSet565 := TIndexedFaceSetNode.Create;
 IndexedFaceSet565.CreaseAngle := 3.1416;
 IndexedFaceSet565.SetTexCoordIndex([1, 0, 3, -1, 3, 2, 1, -1, 5, 4, 3, -1, 3, 0, 5, -1, 9, 8, 5, -1, 5, 0, 9, -1, 1, 10, 9, -1, 9, 0, 1, -1, 12, 11, 7, -1, 7, 6, 12, -1, 14, 13, 2, -1, 2, 3, 14, -1, 4, 15, 14, -1, 14, 3, 4, -1, 5, 8, 15, -1, 15, 4, 5, -1, 18, 19, 20, -1, 20, 21, 16, -1, 18, 20, 16, -1, 17, 18, 16, -1, 8, 9, 17, -1, 17, 16, 8, -1, 9, 10, 18, -1, 18, 17, 9, -1, 11, 12, 19, -1, 19, 18, 11, -1, 13, 14, 20, -1, 20, 19, 13, -1, 14, 15, 21, -1, 21, 20, 14, -1, 15, 8, 16, -1, 16, 21, 15, -1]);
-IndexedFaceSet565.SetCoordIndex([2, 1, 4, -1, 4, 3, 2, -1, 0, 5, 4, -1, 4, 1, 0, -1, 7, 6, 0, -1, 0, 1, 7, -1, 2, 8, 7, -1, 7, 1, 2, -1, 9, 8, 2, -1, 2, 3, 9, -1, 10, 9, 3, -1, 3, 4, 10, -1, 5, 11, 10, -1, 10, 4, 5, -1, 0, 6, 11, -1, 11, 5, 0, -1, 14, 15, 16, -1, 16, 17, 12, -1, 14, 16, 12, -1, 13, 14, 12, -1, 6, 7, 13, -1, 13, 12, 6, -1, 7, 8, 14, -1, 14, 13, 7, -1, 8, 9, 15, -1, 15, 14, 8, -1, 9, 10, 16, -1, 16, 15, 9, -1, 10, 11, 17, -1, 17, 16, 10, -1, 11, 6, 12, -1, 12, 17, 11, -1]);
-TextureCoordinate566 := TTextureCoordinateNode.Create;
 end;
 
 procedure InitJinLOA4AnimatedPart50;
 begin
+IndexedFaceSet565.SetCoordIndex([2, 1, 4, -1, 4, 3, 2, -1, 0, 5, 4, -1, 4, 1, 0, -1, 7, 6, 0, -1, 0, 1, 7, -1, 2, 8, 7, -1, 7, 1, 2, -1, 9, 8, 2, -1, 2, 3, 9, -1, 10, 9, 3, -1, 3, 4, 10, -1, 5, 11, 10, -1, 10, 4, 5, -1, 0, 6, 11, -1, 11, 5, 0, -1, 14, 15, 16, -1, 16, 17, 12, -1, 14, 16, 12, -1, 13, 14, 12, -1, 6, 7, 13, -1, 13, 12, 6, -1, 7, 8, 14, -1, 14, 13, 7, -1, 8, 9, 15, -1, 15, 14, 8, -1, 9, 10, 16, -1, 16, 15, 9, -1, 10, 11, 17, -1, 17, 16, 10, -1, 11, 6, 12, -1, 12, 17, 11, -1]);
+TextureCoordinate566 := TTextureCoordinateNode.Create;
 TextureCoordinate566.SetPoint([Vector2(0.2048, 0.0135), Vector2(0.2053, 0.0142), Vector2(0.1964, 0.026), Vector2(0.1976, 0.0232), Vector2(0.1977, 0.0271), Vector2(0.2052, 0.017), Vector2(0.0639, 0.0523), Vector2(0.0903, 0.0107), Vector2(0.2102, 0.0181), Vector2(0.2109, 0.0133), Vector2(0.2093, 0.0169), Vector2(0.1317, 0.0215), Vector2(0.0951, 0.0836), Vector2(0.1959, 0.0354), Vector2(0.1986, 0.0324), Vector2(0.1989, 0.0342), Vector2(0.2102, 0.0181), Vector2(0.2109, 0.0133), Vector2(0.2093, 0.0169), Vector2(0.0951, 0.0836), Vector2(0.1986, 0.0324), Vector2(0.1989, 0.0342)]);
 IndexedFaceSet565.TexCoord := TextureCoordinate566;
 Coordinate567 := TCoordinateNode.Create;
@@ -4534,11 +4667,11 @@ HAnimJoint316.FdChildren.Add(HAnimJoint325);
 HAnimJoint55.FdChildren.Add(HAnimJoint316);
 HAnimJoint568 := THAnimJointNode.Create;
 HAnimJoint568.X3DName := 'hanim_vl5';
-HAnimJoint568.X3DName := 'vl5';
+HAnimJoint568.FdName.Value := 'vl5';
 HAnimJoint568.Center := Vector3(0, 0.9254, -0.0138);
 HAnimSegment569 := THAnimSegmentNode.Create;
 HAnimSegment569.X3DName := 'hanim_l5';
-HAnimSegment569.X3DName := 'l5';
+HAnimSegment569.FdName.Value := 'l5';
 Shape570 := TShapeNode.Create;
 Shape570.X3DName := 'l5_Shape';
 Appearance571 := TAppearanceNode.Create;
@@ -4553,22 +4686,22 @@ TextureCoordinate575 := TTextureCoordinateNode.Create;
 TextureCoordinate575.SetPoint([Vector2(0.019, 0.2349), Vector2(0.1011, 0.241), Vector2(0.1445, 0.2419), Vector2(0.2369, 0.2375), Vector2(0.3561, 0.2404), Vector2(0.1927, 0.24), Vector2(0.0206, 0.2122), Vector2(0.1067, 0.2154), Vector2(0.1463, 0.2162), Vector2(0.227, 0.2131), Vector2(0.3536, 0.2151), Vector2(0.1879, 0.2143), Vector2(0.3553, 0.2398), Vector2(0.3555, 0.2151), Vector2(0.3557, 0.2401), Vector2(0.3545, 0.2151), Vector2(0.3536, 0.2151), Vector2(0.019, 0.2349), Vector2(0.0206, 0.2122), Vector2(0.0206, 0.2122), Vector2(0.1067, 0.2154), Vector2(0.1011, 0.241), Vector2(0.019, 0.2349), Vector2(0.1463, 0.2162), Vector2(0.1445, 0.2419), Vector2(0.227, 0.2131), Vector2(0.3536, 0.2151), Vector2(0.3561, 0.2404), Vector2(0.2369, 0.2375), Vector2(0.1879, 0.2143), Vector2(0.1927, 0.24), Vector2(0.3553, 0.2398), Vector2(0.3555, 0.2151), Vector2(0.3545, 0.2151), Vector2(0.3557, 0.2401), Vector2(0.0206, 0.2122), Vector2(0.019, 0.2349), Vector2(0.3536, 0.2151), Vector2(0.019, 0.2349), Vector2(0.1011, 0.241), Vector2(0.1445, 0.2419), Vector2(0.1927, 0.24), Vector2(0.2369, 0.2375), Vector2(0.3561, 0.2404), Vector2(0.3557, 0.2401), Vector2(0.3553, 0.2398), Vector2(0.2369, 0.2375), Vector2(0.1927, 0.24), Vector2(0.1445, 0.2419), Vector2(0.1011, 0.241), Vector2(0.019, 0.2349), Vector2(0.019, 0.2349)]);
 IndexedFaceSet574.TexCoord := TextureCoordinate575;
 Coordinate576 := TCoordinateNode.Create;
-Coordinate576.SetPoint([Vector3(0.094, 0.9505, 0.0697), Vector3(0.1296, 0.9513, 0.0257), Vector3(0.0342, 0.947, -0.1019), Vector3(0.0889, 0.9472, -0.0762), Vector3(0.1195, 0.9495, -0.0358), Vector3(0.0853, 0.9263, 0.053), Vector3(0.1162, 0.927, 0.0187), Vector3(0.0358, 0.9236, -0.0794), Vector3(0.081, 0.9241, -0.0607), Vector3(0.1089, 0.9252, -0.0292), Vector3(0.0368, 0.9498, 0.0835), Vector3(0.0359, 0.9254, 0.0628), Vector3(0, 0.9254, 0.0628), Vector3(0, 0.9498, 0.0835), Vector3(-0.0359, 0.9254, 0.0628), Vector3(-0.0853, 0.9263, 0.053), Vector3(-0.094, 0.9505, 0.0697), Vector3(-0.0368, 0.9498, 0.0835), Vector3(-0.1162, 0.927, 0.0187), Vector3(-0.1296, 0.9513, 0.0257), Vector3(-0.081, 0.9241, -0.0607), Vector3(-0.0358, 0.9236, -0.0794), Vector3(-0.0342, 0.947, -0.1019), Vector3(-0.0889, 0.9472, -0.0762), Vector3(-0.1089, 0.9252, -0.0292), Vector3(-0.1195, 0.9495, -0.0358), Vector3(0, 0.9236, -0.0794), Vector3(0, 0.947, -0.1019), Vector3(0.0362, 0.9586, 0.0785), Vector3(0.0912, 0.9586, 0.0653), Vector3(0.1243, 0.9586, 0.0243), Vector3(0.1147, 0.9586, -0.0338), Vector3(0.0856, 0.9586, -0.0706), Vector3(0.0331, 0.9586, -0.0953), Vector3(0, 0.9586, -0.0953), Vector3(-0.0331, 0.9586, -0.0953), Vector3(-0.0856, 0.9586, -0.0706), Vector3(-0.1147, 0.9586, -0.0338), Vector3(-0.1243, 0.9586, 0.0243), Vector3(-0.0912, 0.9586, 0.0653), Vector3(-0.0362, 0.9586, 0.0785), Vector3(0, 0.9586, 0.0785)]);
-IndexedFaceSet574.Coord := Coordinate576;
 end;
 
 procedure InitJinLOA4AnimatedPart51;
 begin
+Coordinate576.SetPoint([Vector3(0.094, 0.9505, 0.0697), Vector3(0.1296, 0.9513, 0.0257), Vector3(0.0342, 0.947, -0.1019), Vector3(0.0889, 0.9472, -0.0762), Vector3(0.1195, 0.9495, -0.0358), Vector3(0.0853, 0.9263, 0.053), Vector3(0.1162, 0.927, 0.0187), Vector3(0.0358, 0.9236, -0.0794), Vector3(0.081, 0.9241, -0.0607), Vector3(0.1089, 0.9252, -0.0292), Vector3(0.0368, 0.9498, 0.0835), Vector3(0.0359, 0.9254, 0.0628), Vector3(0, 0.9254, 0.0628), Vector3(0, 0.9498, 0.0835), Vector3(-0.0359, 0.9254, 0.0628), Vector3(-0.0853, 0.9263, 0.053), Vector3(-0.094, 0.9505, 0.0697), Vector3(-0.0368, 0.9498, 0.0835), Vector3(-0.1162, 0.927, 0.0187), Vector3(-0.1296, 0.9513, 0.0257), Vector3(-0.081, 0.9241, -0.0607), Vector3(-0.0358, 0.9236, -0.0794), Vector3(-0.0342, 0.947, -0.1019), Vector3(-0.0889, 0.9472, -0.0762), Vector3(-0.1089, 0.9252, -0.0292), Vector3(-0.1195, 0.9495, -0.0358), Vector3(0, 0.9236, -0.0794), Vector3(0, 0.947, -0.1019), Vector3(0.0362, 0.9586, 0.0785), Vector3(0.0912, 0.9586, 0.0653), Vector3(0.1243, 0.9586, 0.0243), Vector3(0.1147, 0.9586, -0.0338), Vector3(0.0856, 0.9586, -0.0706), Vector3(0.0331, 0.9586, -0.0953), Vector3(0, 0.9586, -0.0953), Vector3(-0.0331, 0.9586, -0.0953), Vector3(-0.0856, 0.9586, -0.0706), Vector3(-0.1147, 0.9586, -0.0338), Vector3(-0.1243, 0.9586, 0.0243), Vector3(-0.0912, 0.9586, 0.0653), Vector3(-0.0362, 0.9586, 0.0785), Vector3(0, 0.9586, 0.0785)]);
+IndexedFaceSet574.Coord := Coordinate576;
 Shape570.Geometry := IndexedFaceSet574;
 HAnimSegment569.FdChildren.Add(Shape570);
 HAnimJoint568.FdChildren.Add(HAnimSegment569);
 HAnimJoint577 := THAnimJointNode.Create;
 HAnimJoint577.X3DName := 'hanim_vl4';
-HAnimJoint577.X3DName := 'vl4';
+HAnimJoint577.FdName.Value := 'vl4';
 HAnimJoint577.Center := Vector3(0, 0.9497, -0.0138);
 HAnimSegment578 := THAnimSegmentNode.Create;
 HAnimSegment578.X3DName := 'hanim_l4';
-HAnimSegment578.X3DName := 'l4';
+HAnimSegment578.FdName.Value := 'l4';
 Shape579 := TShapeNode.Create;
 Shape579.X3DName := 'l4_Shape';
 Appearance580 := TAppearanceNode.Create;
@@ -4590,19 +4723,19 @@ HAnimSegment578.FdChildren.Add(Shape579);
 HAnimJoint577.FdChildren.Add(HAnimSegment578);
 HAnimJoint586 := THAnimJointNode.Create;
 HAnimJoint586.X3DName := 'hanim_vl3';
-HAnimJoint586.X3DName := 'vl3';
+HAnimJoint586.FdName.Value := 'vl3';
 HAnimJoint586.Center := Vector3(0, 0.9659, -0.0138);
 HAnimSegment587 := THAnimSegmentNode.Create;
 HAnimSegment587.X3DName := 'hanim_l3';
-HAnimSegment587.X3DName := 'l3';
+HAnimSegment587.FdName.Value := 'l3';
 Shape588 := TShapeNode.Create;
 Shape588.X3DName := 'l3_Shape';
-Appearance589 := TAppearanceNode.Create;
-Appearance589.Material := Material50;
 end;
 
 procedure InitJinLOA4AnimatedPart52;
 begin
+Appearance589 := TAppearanceNode.Create;
+Appearance589.Material := Material50;
 Appearance589.Texture := ImageTexture51;
 Shape588.Appearance := Appearance589;
 IndexedFaceSet592 := TIndexedFaceSetNode.Create;
@@ -4620,11 +4753,11 @@ HAnimSegment587.FdChildren.Add(Shape588);
 HAnimJoint586.FdChildren.Add(HAnimSegment587);
 HAnimJoint595 := THAnimJointNode.Create;
 HAnimJoint595.X3DName := 'hanim_vl2';
-HAnimJoint595.X3DName := 'vl2';
+HAnimJoint595.FdName.Value := 'vl2';
 HAnimJoint595.Center := Vector3(0, 0.9824, -0.0138);
 HAnimSegment596 := THAnimSegmentNode.Create;
 HAnimSegment596.X3DName := 'hanim_l2';
-HAnimSegment596.X3DName := 'l2';
+HAnimSegment596.FdName.Value := 'l2';
 Shape597 := TShapeNode.Create;
 Shape597.X3DName := 'l2_Shape';
 Appearance598 := TAppearanceNode.Create;
@@ -4650,11 +4783,11 @@ HAnimSegment596.FdChildren.Add(Shape597);
 HAnimJoint595.FdChildren.Add(HAnimSegment596);
 HAnimJoint604 := THAnimJointNode.Create;
 HAnimJoint604.X3DName := 'hanim_vl1';
-HAnimJoint604.X3DName := 'vl1';
+HAnimJoint604.FdName.Value := 'vl1';
 HAnimJoint604.Center := Vector3(0, 0.9997, -0.0138);
 HAnimSegment605 := THAnimSegmentNode.Create;
 HAnimSegment605.X3DName := 'hanim_l1';
-HAnimSegment605.X3DName := 'l1';
+HAnimSegment605.FdName.Value := 'l1';
 Shape606 := TShapeNode.Create;
 Shape606.X3DName := 'l1_Shape';
 Appearance607 := TAppearanceNode.Create;
@@ -4676,7 +4809,7 @@ HAnimSegment605.FdChildren.Add(Shape606);
 HAnimJoint604.FdChildren.Add(HAnimSegment605);
 HAnimJoint613 := THAnimJointNode.Create;
 HAnimJoint613.X3DName := 'hanim_vt12';
-HAnimJoint613.X3DName := 'vt12';
+HAnimJoint613.FdName.Value := 'vt12';
 HAnimJoint613.Center := Vector3(0, 1.0231, -0.0138);
 HAnimSegment614 := THAnimSegmentNode.Create;
 HAnimSegment614.X3DName := 'hanim_t12';
@@ -4684,7 +4817,7 @@ end;
 
 procedure InitJinLOA4AnimatedPart54;
 begin
-HAnimSegment614.X3DName := 't12';
+HAnimSegment614.FdName.Value := 't12';
 Shape615 := TShapeNode.Create;
 Shape615.X3DName := 't12_Shape';
 Appearance616 := TAppearanceNode.Create;
@@ -4706,11 +4839,11 @@ HAnimSegment614.FdChildren.Add(Shape615);
 HAnimJoint613.FdChildren.Add(HAnimSegment614);
 HAnimJoint622 := THAnimJointNode.Create;
 HAnimJoint622.X3DName := 'hanim_vt11';
-HAnimJoint622.X3DName := 'vt11';
+HAnimJoint622.FdName.Value := 'vt11';
 HAnimJoint622.Center := Vector3(0, 1.0467, -0.0138);
 HAnimSegment623 := THAnimSegmentNode.Create;
 HAnimSegment623.X3DName := 'hanim_t11';
-HAnimSegment623.X3DName := 't11';
+HAnimSegment623.FdName.Value := 't11';
 Shape624 := TShapeNode.Create;
 Shape624.X3DName := 't11_Shape';
 Appearance625 := TAppearanceNode.Create;
@@ -4736,11 +4869,11 @@ HAnimSegment623.FdChildren.Add(Shape624);
 HAnimJoint622.FdChildren.Add(HAnimSegment623);
 HAnimJoint631 := THAnimJointNode.Create;
 HAnimJoint631.X3DName := 'hanim_vt10';
-HAnimJoint631.X3DName := 'vt10';
+HAnimJoint631.FdName.Value := 'vt10';
 HAnimJoint631.Center := Vector3(0, 1.0638, -0.0138);
 HAnimSegment632 := THAnimSegmentNode.Create;
 HAnimSegment632.X3DName := 'hanim_t10';
-HAnimSegment632.X3DName := 't10';
+HAnimSegment632.FdName.Value := 't10';
 Shape633 := TShapeNode.Create;
 Shape633.X3DName := 't10_Shape';
 Appearance634 := TAppearanceNode.Create;
@@ -4762,7 +4895,7 @@ HAnimSegment632.FdChildren.Add(Shape633);
 HAnimJoint631.FdChildren.Add(HAnimSegment632);
 HAnimJoint640 := THAnimJointNode.Create;
 HAnimJoint640.X3DName := 'hanim_vt9';
-HAnimJoint640.X3DName := 'vt9';
+HAnimJoint640.FdName.Value := 'vt9';
 HAnimJoint640.Center := Vector3(0, 1.0784, -0.0138);
 HAnimSegment641 := THAnimSegmentNode.Create;
 end;
@@ -4770,7 +4903,7 @@ end;
 procedure InitJinLOA4AnimatedPart56;
 begin
 HAnimSegment641.X3DName := 'hanim_t9';
-HAnimSegment641.X3DName := 't9';
+HAnimSegment641.FdName.Value := 't9';
 Shape642 := TShapeNode.Create;
 Shape642.X3DName := 't9_Shape';
 Appearance643 := TAppearanceNode.Create;
@@ -4792,11 +4925,11 @@ HAnimSegment641.FdChildren.Add(Shape642);
 HAnimJoint640.FdChildren.Add(HAnimSegment641);
 HAnimJoint649 := THAnimJointNode.Create;
 HAnimJoint649.X3DName := 'hanim_vt8';
-HAnimJoint649.X3DName := 'vt8';
+HAnimJoint649.FdName.Value := 'vt8';
 HAnimJoint649.Center := Vector3(0, 1.0931, -0.0138);
 HAnimSegment650 := THAnimSegmentNode.Create;
 HAnimSegment650.X3DName := 'hanim_t8';
-HAnimSegment650.X3DName := 't8';
+HAnimSegment650.FdName.Value := 't8';
 Shape651 := TShapeNode.Create;
 Shape651.X3DName := 't8_Shape';
 Appearance652 := TAppearanceNode.Create;
@@ -4822,11 +4955,11 @@ HAnimSegment650.FdChildren.Add(Shape651);
 HAnimJoint649.FdChildren.Add(HAnimSegment650);
 HAnimJoint658 := THAnimJointNode.Create;
 HAnimJoint658.X3DName := 'hanim_vt7';
-HAnimJoint658.X3DName := 'vt7';
+HAnimJoint658.FdName.Value := 'vt7';
 HAnimJoint658.Center := Vector3(0, 1.1088, -0.0138);
 HAnimSegment659 := THAnimSegmentNode.Create;
 HAnimSegment659.X3DName := 'hanim_t7';
-HAnimSegment659.X3DName := 't7';
+HAnimSegment659.FdName.Value := 't7';
 Shape660 := TShapeNode.Create;
 Shape660.X3DName := 't7_Shape';
 Appearance661 := TAppearanceNode.Create;
@@ -4848,7 +4981,7 @@ HAnimSegment659.FdChildren.Add(Shape660);
 HAnimJoint658.FdChildren.Add(HAnimSegment659);
 HAnimJoint667 := THAnimJointNode.Create;
 HAnimJoint667.X3DName := 'hanim_vt6';
-HAnimJoint667.X3DName := 'vt6';
+HAnimJoint667.FdName.Value := 'vt6';
 HAnimJoint667.Center := Vector3(0, 1.1216, -0.0138);
 HAnimSegment668 := THAnimSegmentNode.Create;
 HAnimSegment668.X3DName := 'hanim_t6';
@@ -4856,7 +4989,7 @@ end;
 
 procedure InitJinLOA4AnimatedPart58;
 begin
-HAnimSegment668.X3DName := 't6';
+HAnimSegment668.FdName.Value := 't6';
 Shape669 := TShapeNode.Create;
 Shape669.X3DName := 't6_Shape';
 Appearance670 := TAppearanceNode.Create;
@@ -4878,11 +5011,11 @@ HAnimSegment668.FdChildren.Add(Shape669);
 HAnimJoint667.FdChildren.Add(HAnimSegment668);
 HAnimJoint676 := THAnimJointNode.Create;
 HAnimJoint676.X3DName := 'hanim_vt5';
-HAnimJoint676.X3DName := 'vt5';
+HAnimJoint676.FdName.Value := 'vt5';
 HAnimJoint676.Center := Vector3(0, 1.1372, -0.0138);
 HAnimSegment677 := THAnimSegmentNode.Create;
 HAnimSegment677.X3DName := 'hanim_t5';
-HAnimSegment677.X3DName := 't5';
+HAnimSegment677.FdName.Value := 't5';
 Shape678 := TShapeNode.Create;
 Shape678.X3DName := 't5_Shape';
 Appearance679 := TAppearanceNode.Create;
@@ -4908,11 +5041,11 @@ HAnimSegment677.FdChildren.Add(Shape678);
 HAnimJoint676.FdChildren.Add(HAnimSegment677);
 HAnimJoint685 := THAnimJointNode.Create;
 HAnimJoint685.X3DName := 'hanim_vt4';
-HAnimJoint685.X3DName := 'vt4';
+HAnimJoint685.FdName.Value := 'vt4';
 HAnimJoint685.Center := Vector3(0, 1.1525, -0.0138);
 HAnimSegment686 := THAnimSegmentNode.Create;
 HAnimSegment686.X3DName := 'hanim_t4';
-HAnimSegment686.X3DName := 't4';
+HAnimSegment686.FdName.Value := 't4';
 Shape687 := TShapeNode.Create;
 Shape687.X3DName := 't4_Shape';
 Appearance688 := TAppearanceNode.Create;
@@ -4928,21 +5061,21 @@ TextureCoordinate692.SetPoint([Vector2(0.0639, 0.4488), Vector2(0.0777, 0.4495),
 IndexedFaceSet691.TexCoord := TextureCoordinate692;
 Coordinate693 := TCoordinateNode.Create;
 Coordinate693.SetPoint([Vector3(0.0378, 1.1709, 0.0656), Vector3(0.1299, 1.1716, -0.0341), Vector3(0.1311, 1.1702, 0.0205), Vector3(0.0807, 1.1727, 0.0554), Vector3(0.0407, 1.1716, -0.0701), Vector3(0.0964, 1.1716, -0.0612), Vector3(0.1039, 1.1716, -0.0604), Vector3(0.0407, 1.1527, -0.0738), Vector3(0.1328, 1.1527, -0.0266), Vector3(0.0852, 1.1527, 0.0612), Vector3(0.037, 1.1527, 0.0681), Vector3(0.0958, 1.1527, -0.064), Vector3(0.1372, 1.1527, 0.0184), Vector3(-0.1372, 1.1527, 0.0184), Vector3(-0.1311, 1.1702, 0.0205), Vector3(-0.0807, 1.1727, 0.0554), Vector3(-0.0852, 1.1527, 0.0612), Vector3(-0.0378, 1.1709, 0.0656), Vector3(-0.037, 1.1527, 0.0681), Vector3(-0.0407, 1.1527, -0.0738), Vector3(0, 1.1527, -0.0769), Vector3(0, 1.1716, -0.0731), Vector3(-0.0407, 1.1716, -0.0701), Vector3(-0.0958, 1.1527, -0.064), Vector3(-0.0964, 1.1716, -0.0612), Vector3(0, 1.1709, 0.0676), Vector3(0, 1.1527, 0.0692), Vector3(-0.1039, 1.1716, -0.0604), Vector3(-0.1299, 1.1716, -0.0341), Vector3(-0.1328, 1.1527, -0.0266), Vector3(0.0779, 1.1834, 0.0491), Vector3(0.1243, 1.1834, 0.017), Vector3(0.1233, 1.1834, -0.0313), Vector3(0.1008, 1.1834, -0.054), Vector3(0.0955, 1.1834, -0.0545), Vector3(0.04, 1.1834, -0.0635), Vector3(0, 1.1834, -0.0664), Vector3(-0.04, 1.1834, -0.0635), Vector3(-0.0955, 1.1834, -0.0545), Vector3(-0.1008, 1.1834, -0.054), Vector3(-0.1233, 1.1834, -0.0313), Vector3(-0.1243, 1.1834, 0.017), Vector3(-0.0779, 1.1834, 0.0491), Vector3(-0.0369, 1.1834, 0.0589), Vector3(0, 1.1834, 0.0609), Vector3(0.0369, 1.1834, 0.0589), Vector3(0.0824, 1.1452, 0.0548), Vector3(0.0365, 1.1452, 0.0614), Vector3(0, 1.1452, 0.0625), Vector3(-0.0365, 1.1452, 0.0614), Vector3(-0.0824, 1.1452, 0.0548), Vector3(-0.1302, 1.1452, 0.0155), Vector3(-0.1264, 1.1452, -0.0236), Vector3(-0.0925, 1.1452, -0.0578), Vector3(-0.0399, 1.1452, -0.0672), Vector3(0, 1.1452, -0.0701), Vector3(0.0399, 1.1452, -0.0672), Vector3(0.0925, 1.1452, -0.0578), Vector3(0.1264, 1.1452, -0.0236), Vector3(0.1302, 1.1452, 0.0155)]);
-IndexedFaceSet691.Coord := Coordinate693;
 end;
 
 procedure InitJinLOA4AnimatedPart60;
 begin
+IndexedFaceSet691.Coord := Coordinate693;
 Shape687.Geometry := IndexedFaceSet691;
 HAnimSegment686.FdChildren.Add(Shape687);
 HAnimJoint685.FdChildren.Add(HAnimSegment686);
 HAnimJoint694 := THAnimJointNode.Create;
 HAnimJoint694.X3DName := 'hanim_vt3';
-HAnimJoint694.X3DName := 'vt3';
+HAnimJoint694.FdName.Value := 'vt3';
 HAnimJoint694.Center := Vector3(0, 1.1709, -0.0138);
 HAnimSegment695 := THAnimSegmentNode.Create;
 HAnimSegment695.X3DName := 'hanim_t3';
-HAnimSegment695.X3DName := 't3';
+HAnimSegment695.FdName.Value := 't3';
 Shape696 := TShapeNode.Create;
 Shape696.X3DName := 't3_Shape';
 Appearance697 := TAppearanceNode.Create;
@@ -4972,11 +5105,11 @@ Coordinate702.FdPoint.Items.Add(Vector3(0.1299, 1.1716, -0.0341));
 Coordinate702.FdPoint.Items.Add(Vector3(0.1311, 1.1702, 0.0205));
 Coordinate702.FdPoint.Items.Add(Vector3(0.0807, 1.1727, 0.0554));
 Coordinate702.FdPoint.Items.Add(Vector3(0.0407, 1.1716, -0.0701));
-Coordinate702.FdPoint.Items.Add(Vector3(0.0964, 1.1716, -0.0612));
 end;
 
 procedure InitJinLOA4AnimatedPart61;
 begin
+Coordinate702.FdPoint.Items.Add(Vector3(0.0964, 1.1716, -0.0612));
 Coordinate702.FdPoint.Items.Add(Vector3(0.1039, 1.1716, -0.0604));
 Coordinate702.FdPoint.Items.Add(Vector3(0, 1.1709, 0.0676));
 Coordinate702.FdPoint.Items.Add(Vector3(0, 1.1796, 0.079));
@@ -5016,11 +5149,11 @@ Coordinate702.FdPoint.Items.Add(Vector3(0, 1.1968, 0.0722));
 Coordinate702.FdPoint.Items.Add(Vector3(-0.0966, 1.2084, -0.0511));
 Coordinate702.FdPoint.Items.Add(Vector3(-0.1129, 1.2084, -0.0494));
 Coordinate702.FdPoint.Items.Add(Vector3(-0.0401, 1.2084, -0.0588));
-Coordinate702.FdPoint.Items.Add(Vector3(0, 1.2084, -0.0617));
 end;
 
 procedure InitJinLOA4AnimatedPart62;
 begin
+Coordinate702.FdPoint.Items.Add(Vector3(0, 1.2084, -0.0617));
 Coordinate702.FdPoint.Items.Add(Vector3(-0.0714, 1.2084, 0.0427));
 Coordinate702.FdPoint.Items.Add(Vector3(-0.0342, 1.2084, 0.0721));
 Coordinate702.FdPoint.Items.Add(Vector3(-0.1152, 1.2084, 0.0201));
@@ -5039,11 +5172,11 @@ HAnimSegment695.FdChildren.Add(Shape696);
 HAnimJoint694.FdChildren.Add(HAnimSegment695);
 HAnimJoint703 := THAnimJointNode.Create;
 HAnimJoint703.X3DName := 'hanim_vt2';
-HAnimJoint703.X3DName := 'vt2';
+HAnimJoint703.FdName.Value := 'vt2';
 HAnimJoint703.Center := Vector3(0, 1.1957, -0.0138);
 HAnimSegment704 := THAnimSegmentNode.Create;
 HAnimSegment704.X3DName := 'hanim_t2';
-HAnimSegment704.X3DName := 't2';
+HAnimSegment704.FdName.Value := 't2';
 Shape705 := TShapeNode.Create;
 Shape705.X3DName := 't2_Shape';
 Appearance706 := TAppearanceNode.Create;
@@ -5060,11 +5193,11 @@ TextureCoordinate710.FdPoint.Items.Capacity := 84;
 TextureCoordinate710.FdPoint.Items.Add(Vector2(0.4473, 0.6921));
 TextureCoordinate710.FdPoint.Items.Add(Vector2(0.4449, 0.6914));
 TextureCoordinate710.FdPoint.Items.Add(Vector2(0.4513, 0.6918));
-TextureCoordinate710.FdPoint.Items.Add(Vector2(0.1025, 0.5076));
 end;
 
 procedure InitJinLOA4AnimatedPart63;
 begin
+TextureCoordinate710.FdPoint.Items.Add(Vector2(0.1025, 0.5076));
 TextureCoordinate710.FdPoint.Items.Add(Vector2(0.0865, 0.5614));
 TextureCoordinate710.FdPoint.Items.Add(Vector2(0.0652, 0.5465));
 TextureCoordinate710.FdPoint.Items.Add(Vector2(0.0786, 0.5849));
@@ -5104,11 +5237,11 @@ TextureCoordinate710.FdPoint.Items.Add(Vector2(0.0399, 0.5407));
 TextureCoordinate710.FdPoint.Items.Add(Vector2(0.3214, 0.4203));
 TextureCoordinate710.FdPoint.Items.Add(Vector2(0.3223, 0.4193));
 TextureCoordinate710.FdPoint.Items.Add(Vector2(0.4473, 0.6921));
-TextureCoordinate710.FdPoint.Items.Add(Vector2(0.4449, 0.6914));
 end;
 
 procedure InitJinLOA4AnimatedPart64;
 begin
+TextureCoordinate710.FdPoint.Items.Add(Vector2(0.4449, 0.6914));
 TextureCoordinate710.FdPoint.Items.Add(Vector2(0.4468, 0.6898));
 TextureCoordinate710.FdPoint.Items.Add(Vector2(0.0763, 0.4945));
 TextureCoordinate710.FdPoint.Items.Add(Vector2(0.1025, 0.5076));
@@ -5148,11 +5281,11 @@ TextureCoordinate710.FdPoint.Items.Add(Vector2(0.1178, 0.4708));
 TextureCoordinate710.FdPoint.Items.Add(Vector2(0.0763, 0.4945));
 TextureCoordinate710.FdPoint.Items.Add(Vector2(0.0399, 0.5407));
 TextureCoordinate710.FdPoint.Items.Add(Vector2(0.3223, 0.4193));
-TextureCoordinate710.FdPoint.Items.Add(Vector2(0.3214, 0.4203));
 end;
 
 procedure InitJinLOA4AnimatedPart65;
 begin
+TextureCoordinate710.FdPoint.Items.Add(Vector2(0.3214, 0.4203));
 IndexedFaceSet709.TexCoord := TextureCoordinate710;
 Coordinate711 := TCoordinateNode.Create;
 Coordinate711.FdPoint.Items.Clear;
@@ -5192,11 +5325,11 @@ Coordinate711.FdPoint.Items.Add(Vector3(0.0345, 1.1855, 0.0527));
 Coordinate711.FdPoint.Items.Add(Vector3(0.0403, 1.1855, -0.06));
 Coordinate711.FdPoint.Items.Add(Vector3(-0.0309, 1.2077, 0.0633));
 Coordinate711.FdPoint.Items.Add(Vector3(-0.046, 1.2197, 0.0557));
-Coordinate711.FdPoint.Items.Add(Vector3(-0.0266, 1.2197, 0.0484));
 end;
 
 procedure InitJinLOA4AnimatedPart66;
 begin
+Coordinate711.FdPoint.Items.Add(Vector3(-0.0266, 1.2197, 0.0484));
 Coordinate711.FdPoint.Items.Add(Vector3(-0.0358, 1.1948, 0.0784));
 Coordinate711.FdPoint.Items.Add(Vector3(-0.0704, 1.2065, 0.0686));
 Coordinate711.FdPoint.Items.Add(Vector3(-0.0505, 1.2232, 0.0668));
@@ -5233,15 +5366,15 @@ HAnimSegment704.FdChildren.Add(Shape705);
 HAnimJoint703.FdChildren.Add(HAnimSegment704);
 HAnimJoint712 := THAnimJointNode.Create;
 HAnimJoint712.X3DName := 'hanim_vt1';
-HAnimJoint712.X3DName := 'vt1';
+HAnimJoint712.FdName.Value := 'vt1';
 HAnimJoint712.Center := Vector3(0, 1.22, -0.0138);
 HAnimSegment713 := THAnimSegmentNode.Create;
-HAnimSegment713.X3DName := 'hanim_t1';
 end;
 
 procedure InitJinLOA4AnimatedPart67;
 begin
-HAnimSegment713.X3DName := 't1';
+HAnimSegment713.X3DName := 'hanim_t1';
+HAnimSegment713.FdName.Value := 't1';
 Shape714 := TShapeNode.Create;
 Shape714.X3DName := 't1_Shape';
 Appearance715 := TAppearanceNode.Create;
@@ -5280,11 +5413,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(6);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(25);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(24);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(24);
 end;
 
 procedure InitJinLOA4AnimatedPart68;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(24);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(4);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(6);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5324,11 +5457,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(15);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(4);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(24);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(24);
 end;
 
 procedure InitJinLOA4AnimatedPart69;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(24);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(19);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(15);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5368,11 +5501,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(54);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(29);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(32);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(33);
 end;
 
 procedure InitJinLOA4AnimatedPart70;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(33);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(50);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(32);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5412,11 +5545,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(40);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(35);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(36);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(37);
 end;
 
 procedure InitJinLOA4AnimatedPart71;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(37);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(39);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(38);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5456,11 +5589,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(35);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(44);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(57);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(57);
 end;
 
 procedure InitJinLOA4AnimatedPart72;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(57);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(46);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(35);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5500,11 +5633,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(64);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(61);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(62);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(57);
 end;
 
 procedure InitJinLOA4AnimatedPart73;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(57);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(65);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(64);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5544,11 +5677,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(70);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(67);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(71);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(74);
 end;
 
 procedure InitJinLOA4AnimatedPart74;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(74);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(73);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(72);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5588,11 +5721,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(79);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(87);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(70);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(132);
 end;
 
 procedure InitJinLOA4AnimatedPart75;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(132);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(90);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(89);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5632,11 +5765,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(96);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(97);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(95);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(100);
 end;
 
 procedure InitJinLOA4AnimatedPart76;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(100);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(99);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(98);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5676,11 +5809,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(98);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(107);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(109);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(109);
 end;
 
 procedure InitJinLOA4AnimatedPart77;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(109);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(102);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(98);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5720,11 +5853,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(118);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(112);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(120);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(117);
 end;
 
 procedure InitJinLOA4AnimatedPart78;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(117);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(96);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(92);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5764,11 +5897,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(97);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(104);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(105);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(96);
 end;
 
 procedure InitJinLOA4AnimatedPart79;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(96);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(100);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(104);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5808,11 +5941,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(131);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(128);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(129);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(84);
 end;
 
 procedure InitJinLOA4AnimatedPart80;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(84);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(85);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(133);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5852,11 +5985,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(151);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(134);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(135);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(151);
 end;
 
 procedure InitJinLOA4AnimatedPart81;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(151);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(135);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(136);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5896,11 +6029,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(19);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(24);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(136);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(136);
 end;
 
 procedure InitJinLOA4AnimatedPart82;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(136);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(135);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(19);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5940,11 +6073,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(74);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(90);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(141);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(141);
 end;
 
 procedure InitJinLOA4AnimatedPart83;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(141);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(140);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(74);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -5984,11 +6117,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(126);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(127);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(146);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(146);
 end;
 
 procedure InitJinLOA4AnimatedPart84;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(146);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(145);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(126);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -6028,11 +6161,11 @@ IndexedFaceSet718.FdTexCoordIndex.Items.Add(20);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(23);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(151);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
-IndexedFaceSet718.FdTexCoordIndex.Items.Add(151);
 end;
 
 procedure InitJinLOA4AnimatedPart85;
 begin
+IndexedFaceSet718.FdTexCoordIndex.Items.Add(151);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(150);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(20);
 IndexedFaceSet718.FdTexCoordIndex.Items.Add(-1);
@@ -6072,11 +6205,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(2);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(43);
 IndexedFaceSet718.FdCoordIndex.Items.Add(11);
-IndexedFaceSet718.FdCoordIndex.Items.Add(10);
 end;
 
 procedure InitJinLOA4AnimatedPart86;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(10);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(10);
 IndexedFaceSet718.FdCoordIndex.Items.Add(4);
@@ -6116,11 +6249,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(9);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(5);
 IndexedFaceSet718.FdCoordIndex.Items.Add(4);
-IndexedFaceSet718.FdCoordIndex.Items.Add(10);
 end;
 
 procedure InitJinLOA4AnimatedPart87;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(10);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(10);
 IndexedFaceSet718.FdCoordIndex.Items.Add(6);
@@ -6160,11 +6293,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(28);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(28);
 IndexedFaceSet718.FdCoordIndex.Items.Add(18);
-IndexedFaceSet718.FdCoordIndex.Items.Add(16);
 end;
 
 procedure InitJinLOA4AnimatedPart88;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(16);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(13);
 IndexedFaceSet718.FdCoordIndex.Items.Add(2);
@@ -6204,11 +6337,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(23);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(23);
 IndexedFaceSet718.FdCoordIndex.Items.Add(61);
-IndexedFaceSet718.FdCoordIndex.Items.Add(21);
 end;
 
 procedure InitJinLOA4AnimatedPart89;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(21);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(20);
 IndexedFaceSet718.FdCoordIndex.Items.Add(22);
@@ -6248,11 +6381,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(22);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(61);
 IndexedFaceSet718.FdCoordIndex.Items.Add(23);
-IndexedFaceSet718.FdCoordIndex.Items.Add(30);
 end;
 
 procedure InitJinLOA4AnimatedPart90;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(30);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(30);
 IndexedFaceSet718.FdCoordIndex.Items.Add(25);
@@ -6292,11 +6425,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(32);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(32);
 IndexedFaceSet718.FdCoordIndex.Items.Add(31);
-IndexedFaceSet718.FdCoordIndex.Items.Add(68);
 end;
 
 procedure InitJinLOA4AnimatedPart91;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(68);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(30);
 IndexedFaceSet718.FdCoordIndex.Items.Add(33);
@@ -6336,11 +6469,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(37);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(38);
 IndexedFaceSet718.FdCoordIndex.Items.Add(58);
-IndexedFaceSet718.FdCoordIndex.Items.Add(39);
 end;
 
 procedure InitJinLOA4AnimatedPart92;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(39);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(40);
 IndexedFaceSet718.FdCoordIndex.Items.Add(39);
@@ -6380,11 +6513,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(42);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(42);
 IndexedFaceSet718.FdCoordIndex.Items.Add(12);
-IndexedFaceSet718.FdCoordIndex.Items.Add(38);
 end;
 
 procedure InitJinLOA4AnimatedPart93;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(38);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(73);
 IndexedFaceSet718.FdCoordIndex.Items.Add(47);
@@ -6424,11 +6557,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(50);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(50);
 IndexedFaceSet718.FdCoordIndex.Items.Add(51);
-IndexedFaceSet718.FdCoordIndex.Items.Add(45);
 end;
 
 procedure InitJinLOA4AnimatedPart94;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(45);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(54);
 IndexedFaceSet718.FdCoordIndex.Items.Add(53);
@@ -6468,11 +6601,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(53);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(52);
 IndexedFaceSet718.FdCoordIndex.Items.Add(46);
-IndexedFaceSet718.FdCoordIndex.Items.Add(73);
 end;
 
 procedure InitJinLOA4AnimatedPart95;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(73);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(73);
 IndexedFaceSet718.FdCoordIndex.Items.Add(56);
@@ -6512,11 +6645,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(49);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(49);
 IndexedFaceSet718.FdCoordIndex.Items.Add(21);
-IndexedFaceSet718.FdCoordIndex.Items.Add(62);
 end;
 
 procedure InitJinLOA4AnimatedPart96;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(62);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(64);
 IndexedFaceSet718.FdCoordIndex.Items.Add(50);
@@ -6556,11 +6689,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(63);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(51);
 IndexedFaceSet718.FdCoordIndex.Items.Add(57);
-IndexedFaceSet718.FdCoordIndex.Items.Add(36);
 end;
 
 procedure InitJinLOA4AnimatedPart97;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(36);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(50);
 IndexedFaceSet718.FdCoordIndex.Items.Add(54);
@@ -6600,11 +6733,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(25);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(25);
 IndexedFaceSet718.FdCoordIndex.Items.Add(69);
-IndexedFaceSet718.FdCoordIndex.Items.Add(70);
 end;
 
 procedure InitJinLOA4AnimatedPart98;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(70);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(12);
 IndexedFaceSet718.FdCoordIndex.Items.Add(45);
@@ -6644,11 +6777,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(91);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(91);
 IndexedFaceSet718.FdCoordIndex.Items.Add(74);
-IndexedFaceSet718.FdCoordIndex.Items.Add(75);
 end;
 
 procedure InitJinLOA4AnimatedPart99;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(75);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(91);
 IndexedFaceSet718.FdCoordIndex.Items.Add(75);
@@ -6688,11 +6821,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(7);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(6);
 IndexedFaceSet718.FdCoordIndex.Items.Add(10);
-IndexedFaceSet718.FdCoordIndex.Items.Add(76);
 end;
 
 procedure InitJinLOA4AnimatedPart100;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(76);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(76);
 IndexedFaceSet718.FdCoordIndex.Items.Add(75);
@@ -6732,11 +6865,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(39);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(40);
 IndexedFaceSet718.FdCoordIndex.Items.Add(47);
-IndexedFaceSet718.FdCoordIndex.Items.Add(81);
 end;
 
 procedure InitJinLOA4AnimatedPart101;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(81);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(81);
 IndexedFaceSet718.FdCoordIndex.Items.Add(80);
@@ -6776,11 +6909,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(71);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(67);
 IndexedFaceSet718.FdCoordIndex.Items.Add(68);
-IndexedFaceSet718.FdCoordIndex.Items.Add(86);
 end;
 
 procedure InitJinLOA4AnimatedPart102;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(86);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(86);
 IndexedFaceSet718.FdCoordIndex.Items.Add(85);
@@ -6820,11 +6953,11 @@ IndexedFaceSet718.FdCoordIndex.Items.Add(8);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(72);
 IndexedFaceSet718.FdCoordIndex.Items.Add(9);
-IndexedFaceSet718.FdCoordIndex.Items.Add(91);
 end;
 
 procedure InitJinLOA4AnimatedPart103;
 begin
+IndexedFaceSet718.FdCoordIndex.Items.Add(91);
 IndexedFaceSet718.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet718.FdCoordIndex.Items.Add(91);
 IndexedFaceSet718.FdCoordIndex.Items.Add(90);
@@ -6864,11 +6997,11 @@ TextureCoordinate719.FdPoint.Items.Add(Vector2(0.4476, 0.6884));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1474, 0.4856));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.0865, 0.5614));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1963, 0.4863));
-TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1227, 0.5144));
 end;
 
 procedure InitJinLOA4AnimatedPart104;
 begin
+TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1227, 0.5144));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.4539, 0.6879));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.4621, 0.6889));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.2661, 0.5914));
@@ -6908,11 +7041,11 @@ TextureCoordinate719.FdPoint.Items.Add(Vector2(0.3206, 0.4193));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1963, 0.4863));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1963, 0.4863));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1963, 0.4863));
-TextureCoordinate719.FdPoint.Items.Add(Vector2(0.2252, 0.4828));
 end;
 
 procedure InitJinLOA4AnimatedPart105;
 begin
+TextureCoordinate719.FdPoint.Items.Add(Vector2(0.2252, 0.4828));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.2252, 0.4828));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.2252, 0.4828));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.4337, 0.6239));
@@ -6952,11 +7085,11 @@ TextureCoordinate719.FdPoint.Items.Add(Vector2(0.2089, 0.5196));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.2133, 0.556));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1645, 0.5709));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1412, 0.5207));
-TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1108, 0.5655));
 end;
 
 procedure InitJinLOA4AnimatedPart106;
 begin
+TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1108, 0.5655));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.2067, 0.5908));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1632, 0.5887));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1073, 0.5839));
@@ -6996,11 +7129,11 @@ TextureCoordinate719.FdPoint.Items.Add(Vector2(0.4578, 0.6906));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.0865, 0.5614));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1227, 0.5144));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1474, 0.4856));
-TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1474, 0.4856));
 end;
 
 procedure InitJinLOA4AnimatedPart107;
 begin
+TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1474, 0.4856));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1227, 0.5144));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1963, 0.4863));
 TextureCoordinate719.FdPoint.Items.Add(Vector2(0.1963, 0.4863));
@@ -7040,11 +7173,11 @@ Coordinate720.FdPoint.Items.Add(Vector3(0.0377, 1.1289, -0.09));
 Coordinate720.FdPoint.Items.Add(Vector3(0.0927, 1.163, -0.0874));
 Coordinate720.FdPoint.Items.Add(Vector3(0, 1.14, -0.0769));
 Coordinate720.FdPoint.Items.Add(Vector3(0, 1.2537, -0.05));
-Coordinate720.FdPoint.Items.Add(Vector3(0.0671, 1.2425, 0.0299));
 end;
 
 procedure InitJinLOA4AnimatedPart108;
 begin
+Coordinate720.FdPoint.Items.Add(Vector3(0.0671, 1.2425, 0.0299));
 Coordinate720.FdPoint.Items.Add(Vector3(0.0995, 1.2357, 0.0282));
 Coordinate720.FdPoint.Items.Add(Vector3(0.126, 1.231, -0.015));
 Coordinate720.FdPoint.Items.Add(Vector3(0.0407, 1.1434, -0.0738));
@@ -7084,11 +7217,11 @@ Coordinate720.FdPoint.Items.Add(Vector3(-0.0927, 1.163, -0.0874));
 Coordinate720.FdPoint.Items.Add(Vector3(-0.0538, 1.2128, -0.1072));
 Coordinate720.FdPoint.Items.Add(Vector3(-0.0407, 1.1434, -0.0738));
 Coordinate720.FdPoint.Items.Add(Vector3(-0.0954, 1.165, -0.0651));
-Coordinate720.FdPoint.Items.Add(Vector3(-0.0407, 1.2159, -0.0614));
 end;
 
 procedure InitJinLOA4AnimatedPart109;
 begin
+Coordinate720.FdPoint.Items.Add(Vector3(-0.0407, 1.2159, -0.0614));
 Coordinate720.FdPoint.Items.Add(Vector3(0, 1.2159, -0.0644));
 Coordinate720.FdPoint.Items.Add(Vector3(0, 1.165, -0.0651));
 Coordinate720.FdPoint.Items.Add(Vector3(-0.0412, 1.165, -0.0651));
@@ -7119,20 +7252,20 @@ HAnimSegment713.FdChildren.Add(Shape714);
 HAnimJoint712.FdChildren.Add(HAnimSegment713);
 HAnimJoint721 := THAnimJointNode.Create;
 HAnimJoint721.X3DName := 'hanim_vc7';
-HAnimJoint721.X3DName := 'vc7';
+HAnimJoint721.FdName.Value := 'vc7';
 HAnimJoint721.Center := Vector3(0, 1.2454, -0.0151);
 HAnimSegment722 := THAnimSegmentNode.Create;
 HAnimSegment722.X3DName := 'hanim_c7';
-HAnimSegment722.X3DName := 'c7';
+HAnimSegment722.FdName.Value := 'c7';
 Shape723 := TShapeNode.Create;
 Shape723.X3DName := 'c7_Shape';
 Appearance724 := TAppearanceNode.Create;
 Appearance724.Material := Material50;
-Appearance724.Texture := ImageTexture51;
 end;
 
 procedure InitJinLOA4AnimatedPart110;
 begin
+Appearance724.Texture := ImageTexture51;
 Shape723.Appearance := Appearance724;
 IndexedFaceSet727 := TIndexedFaceSetNode.Create;
 IndexedFaceSet727.CreaseAngle := 3.1416;
@@ -7148,11 +7281,11 @@ HAnimSegment722.FdChildren.Add(Shape723);
 HAnimJoint721.FdChildren.Add(HAnimSegment722);
 HAnimJoint730 := THAnimJointNode.Create;
 HAnimJoint730.X3DName := 'hanim_vc6';
-HAnimJoint730.X3DName := 'vc6';
+HAnimJoint730.FdName.Value := 'vc6';
 HAnimJoint730.Center := Vector3(0, 1.2575, -0.0151);
 HAnimSegment731 := THAnimSegmentNode.Create;
 HAnimSegment731.X3DName := 'hanim_c6';
-HAnimSegment731.X3DName := 'c6';
+HAnimSegment731.FdName.Value := 'c6';
 Shape732 := TShapeNode.Create;
 Shape732.X3DName := 'c6_Shape';
 Appearance733 := TAppearanceNode.Create;
@@ -7172,16 +7305,16 @@ Shape732.Geometry := IndexedFaceSet736;
 HAnimSegment731.FdChildren.Add(Shape732);
 HAnimJoint730.FdChildren.Add(HAnimSegment731);
 HAnimJoint739 := THAnimJointNode.Create;
-HAnimJoint739.X3DName := 'hanim_vc5';
 end;
 
 procedure InitJinLOA4AnimatedPart111;
 begin
-HAnimJoint739.X3DName := 'vc5';
+HAnimJoint739.X3DName := 'hanim_vc5';
+HAnimJoint739.FdName.Value := 'vc5';
 HAnimJoint739.Center := Vector3(0, 1.2699, -0.0151);
 HAnimSegment740 := THAnimSegmentNode.Create;
 HAnimSegment740.X3DName := 'hanim_c5';
-HAnimSegment740.X3DName := 'c5';
+HAnimSegment740.FdName.Value := 'c5';
 Shape741 := TShapeNode.Create;
 Shape741.X3DName := 'c5_Shape';
 Appearance742 := TAppearanceNode.Create;
@@ -7202,12 +7335,12 @@ HAnimSegment740.FdChildren.Add(Shape741);
 HAnimJoint739.FdChildren.Add(HAnimSegment740);
 HAnimJoint748 := THAnimJointNode.Create;
 HAnimJoint748.X3DName := 'hanim_vc4';
-HAnimJoint748.X3DName := 'vc4';
-HAnimJoint748.Rotation := Vector4(1.00000000013691, 0, 0, 0.00121215982452751);
+HAnimJoint748.FdName.Value := 'vc4';
+HAnimJoint748.Rotation := Vector4(1, 0, 0, 0.309090887416492);
 HAnimJoint748.Center := Vector3(0, 1.2823, -0.0151);
 HAnimSegment749 := THAnimSegmentNode.Create;
 HAnimSegment749.X3DName := 'hanim_c4';
-HAnimSegment749.X3DName := 'c4';
+HAnimSegment749.FdName.Value := 'c4';
 Shape750 := TShapeNode.Create;
 Shape750.X3DName := 'c4_Shape';
 Appearance751 := TAppearanceNode.Create;
@@ -7216,11 +7349,11 @@ Appearance751.Texture := ImageTexture51;
 Shape750.Appearance := Appearance751;
 IndexedFaceSet754 := TIndexedFaceSetNode.Create;
 IndexedFaceSet754.CreaseAngle := 3.1416;
-IndexedFaceSet754.SetCoordIndex([12, 20, 8, -1, 8, 0, 12, -1, 13, 12, 0, -1, 0, 1, 13, -1, 14, 13, 1, -1, 1, 2, 14, -1, 15, 14, 2, -1, 2, 3, 15, -1, 21, 15, 3, -1, 3, 9, 21, -1, 18, 19, 7, -1, 7, 6, 18, -1, 19, 23, 11, -1, 11, 7, 19, -1, 9, 4, 16, -1, 16, 21, 9, -1, 10, 8, 20, -1, 20, 22, 10, -1, 6, 10, 22, -1, 22, 18, 6, -1, 4, 5, 17, -1, 17, 16, 4, -1, 5, 11, 23, -1, 23, 17, 5, -1, 26, 27, 28, -1, 28, 29, 30, -1, 30, 31, 32, -1, 28, 30, 32, -1, 32, 33, 34, -1, 34, 35, 24, -1, 32, 34, 24, -1, 28, 32, 24, -1, 26, 28, 24, -1, 25, 26, 24, -1, 38, 39, 40, -1, 40, 41, 42, -1, 42, 43, 44, -1, 40, 42, 44, -1, 44, 45, 46, -1, 46, 47, 36, -1, 44, 46, 36, -1, 40, 44, 36, -1, 38, 40, 36, -1, 37, 38, 36, -1, 0, 8, 25, -1, 25, 24, 0, -1, 8, 10, 26, -1, 26, 25, 8, -1, 10, 6, 27, -1, 27, 26, 10, -1, 6, 7, 28, -1, 28, 27, 6, -1, 7, 11, 29, -1, 29, 28, 7, -1, 11, 5, 30, -1, 30, 29, 11, -1, 5, 4, 31, -1, 31, 30, 5, -1, 4, 9, 32, -1, 32, 31, 4, -1, 9, 3, 33, -1, 33, 32, 9, -1, 3, 2, 34, -1, 34, 33, 3, -1, 2, 1, 35, -1, 35, 34, 2, -1, 1, 0, 24, -1, 24, 35, 1, -1, 20, 12, 37, -1, 37, 36, 20, -1, 12, 13, 38, -1, 38, 37, 12, -1, 13, 14, 39, -1, 39, 38, 13, -1, 14, 15, 40, -1, 40, 39, 14, -1, 15, 21, 41, -1, 41, 40, 15, -1, 21, 16, 42, -1, 42, 41, 21, -1, 16, 17, 43, -1, 43, 42, 16, -1, 17, 23, 44, -1, 44, 43, 17, -1, 23, 19, 45, -1, 45, 44, 23, -1, 19, 18, 46, -1, 46, 45, 19, -1, 18, 22, 47, -1, 47, 46, 18, -1, 22, 20, 36, -1, 36, 47, 22, -1]);
 end;
 
 procedure InitJinLOA4AnimatedPart112;
 begin
+IndexedFaceSet754.SetCoordIndex([12, 20, 8, -1, 8, 0, 12, -1, 13, 12, 0, -1, 0, 1, 13, -1, 14, 13, 1, -1, 1, 2, 14, -1, 15, 14, 2, -1, 2, 3, 15, -1, 21, 15, 3, -1, 3, 9, 21, -1, 18, 19, 7, -1, 7, 6, 18, -1, 19, 23, 11, -1, 11, 7, 19, -1, 9, 4, 16, -1, 16, 21, 9, -1, 10, 8, 20, -1, 20, 22, 10, -1, 6, 10, 22, -1, 22, 18, 6, -1, 4, 5, 17, -1, 17, 16, 4, -1, 5, 11, 23, -1, 23, 17, 5, -1, 26, 27, 28, -1, 28, 29, 30, -1, 30, 31, 32, -1, 28, 30, 32, -1, 32, 33, 34, -1, 34, 35, 24, -1, 32, 34, 24, -1, 28, 32, 24, -1, 26, 28, 24, -1, 25, 26, 24, -1, 38, 39, 40, -1, 40, 41, 42, -1, 42, 43, 44, -1, 40, 42, 44, -1, 44, 45, 46, -1, 46, 47, 36, -1, 44, 46, 36, -1, 40, 44, 36, -1, 38, 40, 36, -1, 37, 38, 36, -1, 0, 8, 25, -1, 25, 24, 0, -1, 8, 10, 26, -1, 26, 25, 8, -1, 10, 6, 27, -1, 27, 26, 10, -1, 6, 7, 28, -1, 28, 27, 6, -1, 7, 11, 29, -1, 29, 28, 7, -1, 11, 5, 30, -1, 30, 29, 11, -1, 5, 4, 31, -1, 31, 30, 5, -1, 4, 9, 32, -1, 32, 31, 4, -1, 9, 3, 33, -1, 33, 32, 9, -1, 3, 2, 34, -1, 34, 33, 3, -1, 2, 1, 35, -1, 35, 34, 2, -1, 1, 0, 24, -1, 24, 35, 1, -1, 20, 12, 37, -1, 37, 36, 20, -1, 12, 13, 38, -1, 38, 37, 12, -1, 13, 14, 39, -1, 39, 38, 13, -1, 14, 15, 40, -1, 40, 39, 14, -1, 15, 21, 41, -1, 41, 40, 15, -1, 21, 16, 42, -1, 42, 41, 21, -1, 16, 17, 43, -1, 43, 42, 16, -1, 17, 23, 44, -1, 44, 43, 17, -1, 23, 19, 45, -1, 45, 44, 23, -1, 19, 18, 46, -1, 46, 45, 19, -1, 18, 22, 47, -1, 47, 46, 18, -1, 22, 20, 36, -1, 36, 47, 22, -1]);
 TextureCoordinate755 := TTextureCoordinateNode.Create;
 TextureCoordinate755.SetPoint([Vector2(0.3995, 0.6628), Vector2(0.4094, 0.6635), Vector2(0.4164, 0.6634), Vector2(0.4107, 0.6624), Vector2(0.3906, 0.657), Vector2(0.3807, 0.6628), Vector2(0.3719, 0.6635), Vector2(0.3649, 0.6634), Vector2(0.3906, 0.6629), Vector2(0.4006, 0.6628), Vector2(0.3818, 0.6628), Vector2(0.3706, 0.6624), Vector2(0.3995, 0.6596), Vector2(0.4094, 0.6606), Vector2(0.4164, 0.6605), Vector2(0.4107, 0.6591), Vector2(0.3906, 0.6538), Vector2(0.3807, 0.6592), Vector2(0.3719, 0.6606), Vector2(0.3649, 0.6605), Vector2(0.3906, 0.6599), Vector2(0.4006, 0.6592), Vector2(0.3818, 0.6596), Vector2(0.3706, 0.6591), Vector2(0.3995, 0.6628), Vector2(0.3906, 0.6629), Vector2(0.3818, 0.6628), Vector2(0.3719, 0.6635), Vector2(0.3649, 0.6634), Vector2(0.3706, 0.6624), Vector2(0.3807, 0.6628), Vector2(0.3906, 0.657), Vector2(0.4006, 0.6628), Vector2(0.4107, 0.6624), Vector2(0.4164, 0.6634), Vector2(0.4094, 0.6635), Vector2(0.3906, 0.6599), Vector2(0.3995, 0.6596), Vector2(0.4094, 0.6606), Vector2(0.4164, 0.6605), Vector2(0.4107, 0.6591), Vector2(0.4006, 0.6592), Vector2(0.3906, 0.6538), Vector2(0.3807, 0.6592), Vector2(0.3706, 0.6591), Vector2(0.3649, 0.6605), Vector2(0.3719, 0.6606), Vector2(0.3818, 0.6596)]);
 IndexedFaceSet754.TexCoord := TextureCoordinate755;
@@ -7232,11 +7365,11 @@ HAnimSegment749.FdChildren.Add(Shape750);
 HAnimJoint748.FdChildren.Add(HAnimSegment749);
 HAnimJoint757 := THAnimJointNode.Create;
 HAnimJoint757.X3DName := 'hanim_vc3';
-HAnimJoint757.X3DName := 'vc3';
+HAnimJoint757.FdName.Value := 'vc3';
 HAnimJoint757.Center := Vector3(0, 1.2951, -0.0151);
 HAnimSegment758 := THAnimSegmentNode.Create;
 HAnimSegment758.X3DName := 'hanim_c3';
-HAnimSegment758.X3DName := 'c3';
+HAnimSegment758.FdName.Value := 'c3';
 Shape759 := TShapeNode.Create;
 Shape759.X3DName := 'c3_Shape';
 Appearance760 := TAppearanceNode.Create;
@@ -7257,15 +7390,15 @@ HAnimSegment758.FdChildren.Add(Shape759);
 HAnimJoint757.FdChildren.Add(HAnimSegment758);
 HAnimJoint766 := THAnimJointNode.Create;
 HAnimJoint766.X3DName := 'hanim_vc2';
-HAnimJoint766.X3DName := 'vc2';
+HAnimJoint766.FdName.Value := 'vc2';
 HAnimJoint766.Center := Vector3(0, 1.307, -0.015);
 HAnimSegment767 := THAnimSegmentNode.Create;
-HAnimSegment767.X3DName := 'hanim_c2';
 end;
 
 procedure InitJinLOA4AnimatedPart113;
 begin
-HAnimSegment767.X3DName := 'c2';
+HAnimSegment767.X3DName := 'hanim_c2';
+HAnimSegment767.FdName.Value := 'c2';
 Shape768 := TShapeNode.Create;
 Shape768.X3DName := 'c2_Shape';
 Appearance769 := TAppearanceNode.Create;
@@ -7286,11 +7419,11 @@ HAnimSegment767.FdChildren.Add(Shape768);
 HAnimJoint766.FdChildren.Add(HAnimSegment767);
 HAnimJoint775 := THAnimJointNode.Create;
 HAnimJoint775.X3DName := 'hanim_vc1';
-HAnimJoint775.X3DName := 'vc1';
+HAnimJoint775.FdName.Value := 'vc1';
 HAnimJoint775.Center := Vector3(0, 1.3185, -0.0151);
 HAnimSegment776 := THAnimSegmentNode.Create;
 HAnimSegment776.X3DName := 'hanim_c1';
-HAnimSegment776.X3DName := 'c1';
+HAnimSegment776.FdName.Value := 'c1';
 Shape777 := TShapeNode.Create;
 Shape777.X3DName := 'c1_Shape';
 Appearance778 := TAppearanceNode.Create;
@@ -7304,22 +7437,22 @@ TextureCoordinate782 := TTextureCoordinateNode.Create;
 TextureCoordinate782.SetPoint([Vector2(0.3995, 0.669), Vector2(0.4094, 0.6692), Vector2(0.4164, 0.6692), Vector2(0.4107, 0.6689), Vector2(0.3906, 0.6632), Vector2(0.3807, 0.6702), Vector2(0.3719, 0.6692), Vector2(0.3649, 0.6692), Vector2(0.3906, 0.669), Vector2(0.4006, 0.6702), Vector2(0.3818, 0.669), Vector2(0.3706, 0.6689), Vector2(0.3995, 0.6659), Vector2(0.4094, 0.6664), Vector2(0.4164, 0.6663), Vector2(0.4107, 0.6656), Vector2(0.3906, 0.6601), Vector2(0.3807, 0.6665), Vector2(0.3719, 0.6664), Vector2(0.3649, 0.6663), Vector2(0.3906, 0.666), Vector2(0.4006, 0.6665), Vector2(0.3818, 0.6659), Vector2(0.3706, 0.6656), Vector2(0.3995, 0.669), Vector2(0.3906, 0.669), Vector2(0.3818, 0.669), Vector2(0.3719, 0.6692), Vector2(0.3649, 0.6692), Vector2(0.3706, 0.6689), Vector2(0.3807, 0.6702), Vector2(0.3906, 0.6632), Vector2(0.4006, 0.6702), Vector2(0.4107, 0.6689), Vector2(0.4164, 0.6692), Vector2(0.4094, 0.6692), Vector2(0.3906, 0.666), Vector2(0.3995, 0.6659), Vector2(0.4094, 0.6664), Vector2(0.4164, 0.6663), Vector2(0.4107, 0.6656), Vector2(0.4006, 0.6665), Vector2(0.3906, 0.6601), Vector2(0.3807, 0.6665), Vector2(0.3706, 0.6656), Vector2(0.3649, 0.6663), Vector2(0.3719, 0.6664), Vector2(0.3818, 0.6659)]);
 IndexedFaceSet781.TexCoord := TextureCoordinate782;
 Coordinate783 := TCoordinateNode.Create;
-Coordinate783.SetPoint([Vector3(0.0121, 1.3314, -0.0404), Vector3(0.0256, 1.3314, -0.0342), Vector3(0.0351, 1.3314, -0.0134), Vector3(0.0274, 1.3314, 0.001), Vector3(0, 1.3314, 0.0118), Vector3(-0.0136, 1.3314, 0.0097), Vector3(-0.0256, 1.3314, -0.0342), Vector3(-0.0351, 1.3314, -0.0134), Vector3(0, 1.3314, -0.042), Vector3(0.0136, 1.3314, 0.0097), Vector3(-0.0121, 1.3314, -0.0404), Vector3(-0.0274, 1.3314, 0.001), Vector3(0.0121, 1.3185, -0.0404), Vector3(0.0256, 1.3185, -0.0342), Vector3(0.0351, 1.3185, -0.0134), Vector3(0.0274, 1.3185, 0.001), Vector3(0, 1.3185, 0.0118), Vector3(-0.0136, 1.3185, 0.0097), Vector3(-0.0256, 1.3185, -0.0342), Vector3(-0.0351, 1.3185, -0.0134), Vector3(0, 1.3185, -0.042), Vector3(0.0136, 1.3185, 0.0097), Vector3(-0.0121, 1.3185, -0.0404), Vector3(-0.0274, 1.3185, 0.001), Vector3(0.0111, 1.3358, -0.0361), Vector3(0, 1.3358, -0.0376), Vector3(-0.0111, 1.3358, -0.0361), Vector3(-0.0227, 1.3358, -0.0308), Vector3(-0.0306, 1.3358, -0.0135), Vector3(-0.0245, 1.3358, -0.0022), Vector3(-0.0123, 1.3358, 0.0056), Vector3(0, 1.3358, 0.0075), Vector3(0.0123, 1.3358, 0.0056), Vector3(0.0245, 1.3358, -0.0022), Vector3(0.0306, 1.3358, -0.0135), Vector3(0.0227, 1.3358, -0.0308), Vector3(0, 1.3138, -0.0376), Vector3(0.0111, 1.3138, -0.0361), Vector3(0.0227, 1.3138, -0.0308), Vector3(0.0306, 1.3138, -0.0135), Vector3(0.0245, 1.3138, -0.0022), Vector3(0.0123, 1.3138, 0.0056), Vector3(0, 1.3138, 0.0075), Vector3(-0.0123, 1.3138, 0.0056), Vector3(-0.0245, 1.3138, -0.0022), Vector3(-0.0306, 1.3138, -0.0135), Vector3(-0.0227, 1.3138, -0.0308), Vector3(-0.0111, 1.3138, -0.0361)]);
 end;
 
 procedure InitJinLOA4AnimatedPart114;
 begin
+Coordinate783.SetPoint([Vector3(0.0121, 1.3314, -0.0404), Vector3(0.0256, 1.3314, -0.0342), Vector3(0.0351, 1.3314, -0.0134), Vector3(0.0274, 1.3314, 0.001), Vector3(0, 1.3314, 0.0118), Vector3(-0.0136, 1.3314, 0.0097), Vector3(-0.0256, 1.3314, -0.0342), Vector3(-0.0351, 1.3314, -0.0134), Vector3(0, 1.3314, -0.042), Vector3(0.0136, 1.3314, 0.0097), Vector3(-0.0121, 1.3314, -0.0404), Vector3(-0.0274, 1.3314, 0.001), Vector3(0.0121, 1.3185, -0.0404), Vector3(0.0256, 1.3185, -0.0342), Vector3(0.0351, 1.3185, -0.0134), Vector3(0.0274, 1.3185, 0.001), Vector3(0, 1.3185, 0.0118), Vector3(-0.0136, 1.3185, 0.0097), Vector3(-0.0256, 1.3185, -0.0342), Vector3(-0.0351, 1.3185, -0.0134), Vector3(0, 1.3185, -0.042), Vector3(0.0136, 1.3185, 0.0097), Vector3(-0.0121, 1.3185, -0.0404), Vector3(-0.0274, 1.3185, 0.001), Vector3(0.0111, 1.3358, -0.0361), Vector3(0, 1.3358, -0.0376), Vector3(-0.0111, 1.3358, -0.0361), Vector3(-0.0227, 1.3358, -0.0308), Vector3(-0.0306, 1.3358, -0.0135), Vector3(-0.0245, 1.3358, -0.0022), Vector3(-0.0123, 1.3358, 0.0056), Vector3(0, 1.3358, 0.0075), Vector3(0.0123, 1.3358, 0.0056), Vector3(0.0245, 1.3358, -0.0022), Vector3(0.0306, 1.3358, -0.0135), Vector3(0.0227, 1.3358, -0.0308), Vector3(0, 1.3138, -0.0376), Vector3(0.0111, 1.3138, -0.0361), Vector3(0.0227, 1.3138, -0.0308), Vector3(0.0306, 1.3138, -0.0135), Vector3(0.0245, 1.3138, -0.0022), Vector3(0.0123, 1.3138, 0.0056), Vector3(0, 1.3138, 0.0075), Vector3(-0.0123, 1.3138, 0.0056), Vector3(-0.0245, 1.3138, -0.0022), Vector3(-0.0306, 1.3138, -0.0135), Vector3(-0.0227, 1.3138, -0.0308), Vector3(-0.0111, 1.3138, -0.0361)]);
 IndexedFaceSet781.Coord := Coordinate783;
 Shape777.Geometry := IndexedFaceSet781;
 HAnimSegment776.FdChildren.Add(Shape777);
 HAnimJoint775.FdChildren.Add(HAnimSegment776);
 HAnimJoint784 := THAnimJointNode.Create;
 HAnimJoint784.X3DName := 'hanim_skullbase';
-HAnimJoint784.X3DName := 'skullbase';
+HAnimJoint784.FdName.Value := 'skullbase';
 HAnimJoint784.Center := Vector3(0, 1.3127, -0.0154);
 HAnimSegment785 := THAnimSegmentNode.Create;
 HAnimSegment785.X3DName := 'hanim_skull';
-HAnimSegment785.X3DName := 'skull';
+HAnimSegment785.FdName.Value := 'skull';
 Shape786 := TShapeNode.Create;
 Shape786.X3DName := 'skull_Shape';
 Appearance787 := TAppearanceNode.Create;
@@ -7348,11 +7481,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(7);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(8);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(2);
 end;
 
 procedure InitJinLOA4AnimatedPart115;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(2);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(2);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(3);
@@ -7392,11 +7525,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(14);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(18);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(19);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(14);
 end;
 
 procedure InitJinLOA4AnimatedPart116;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(14);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(14);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(15);
@@ -7436,11 +7569,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(30);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(29);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(23);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(32);
 end;
 
 procedure InitJinLOA4AnimatedPart117;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(32);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(33);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(32);
@@ -7480,11 +7613,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(41);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(41);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(39);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(36);
 end;
 
 procedure InitJinLOA4AnimatedPart118;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(36);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(43);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(41);
@@ -7524,11 +7657,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(50);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(20);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(47);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(49);
 end;
 
 procedure InitJinLOA4AnimatedPart119;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(49);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(49);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(47);
@@ -7568,11 +7701,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(7);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(7);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(59);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(58);
 end;
 
 procedure InitJinLOA4AnimatedPart120;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(58);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(57);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(58);
@@ -7612,11 +7745,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(63);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(53);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(58);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(62);
 end;
 
 procedure InitJinLOA4AnimatedPart121;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(62);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(62);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(64);
@@ -7656,11 +7789,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(54);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(54);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(55);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(65);
 end;
 
 procedure InitJinLOA4AnimatedPart122;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(65);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(67);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(21);
@@ -7700,11 +7833,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(68);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(47);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(68);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(39);
 end;
 
 procedure InitJinLOA4AnimatedPart123;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(39);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(69);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(18);
@@ -7744,11 +7877,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(71);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(68);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(21);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(69);
 end;
 
 procedure InitJinLOA4AnimatedPart124;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(69);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(2);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(6);
@@ -7788,11 +7921,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(80);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(74);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(79);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(78);
 end;
 
 procedure InitJinLOA4AnimatedPart125;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(78);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(82);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(84);
@@ -7832,11 +7965,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(95);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(72);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(73);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(96);
 end;
 
 procedure InitJinLOA4AnimatedPart126;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(96);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(83);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(79);
@@ -7876,11 +8009,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(90);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(107);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(106);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(75);
 end;
 
 procedure InitJinLOA4AnimatedPart127;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(75);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(107);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(108);
@@ -7920,11 +8053,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(116);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(86);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(95);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(116);
 end;
 
 procedure InitJinLOA4AnimatedPart128;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(116);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(18);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(69);
@@ -7964,11 +8097,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(117);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(120);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(122);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(121);
 end;
 
 procedure InitJinLOA4AnimatedPart129;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(121);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(121);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(119);
@@ -8008,11 +8141,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(129);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(131);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(129);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(132);
 end;
 
 procedure InitJinLOA4AnimatedPart130;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(132);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(131);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(132);
@@ -8052,11 +8185,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(123);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(123);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(139);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(138);
 end;
 
 procedure InitJinLOA4AnimatedPart131;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(138);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(140);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(143);
@@ -8096,11 +8229,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(146);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(148);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(144);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(125);
 end;
 
 procedure InitJinLOA4AnimatedPart132;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(125);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(137);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(149);
@@ -8140,11 +8273,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(162);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(162);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(161);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(157);
 end;
 
 procedure InitJinLOA4AnimatedPart133;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(157);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(139);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(215);
@@ -8184,11 +8317,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(169);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(161);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(172);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(170);
 end;
 
 procedure InitJinLOA4AnimatedPart134;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(170);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(170);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(157);
@@ -8228,11 +8361,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(241);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(168);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(180);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(167);
 end;
 
 procedure InitJinLOA4AnimatedPart135;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(167);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(181);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(180);
@@ -8272,11 +8405,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(187);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(187);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(162);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(167);
 end;
 
 procedure InitJinLOA4AnimatedPart136;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(167);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(188);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(187);
@@ -8316,11 +8449,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(195);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(193);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(180);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(181);
 end;
 
 procedure InitJinLOA4AnimatedPart137;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(181);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(181);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(194);
@@ -8360,11 +8493,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(145);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(148);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(125);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(200);
 end;
 
 procedure InitJinLOA4AnimatedPart138;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(200);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(200);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(125);
@@ -8404,11 +8537,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(131);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(144);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(148);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(202);
 end;
 
 procedure InitJinLOA4AnimatedPart139;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(202);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(155);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(204);
@@ -8448,11 +8581,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(211);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(211);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(212);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(213);
 end;
 
 procedure InitJinLOA4AnimatedPart140;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(213);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(191);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(191);
@@ -8492,11 +8625,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(192);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(192);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(192);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(189);
 end;
 
 procedure InitJinLOA4AnimatedPart141;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(189);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(188);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(188);
@@ -8535,12 +8668,12 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(232);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(232);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(232);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(194);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(194);
 end;
 
 procedure InitJinLOA4AnimatedPart142;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(194);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(139);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(163);
@@ -8580,11 +8713,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(221);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(217);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(221);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(220);
 end;
 
 procedure InitJinLOA4AnimatedPart143;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(220);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(224);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(225);
@@ -8624,11 +8757,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(191);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(191);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(176);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(234);
 end;
 
 procedure InitJinLOA4AnimatedPart144;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(234);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(192);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(234);
@@ -8668,11 +8801,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(195);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(201);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(195);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(182);
 end;
 
 procedure InitJinLOA4AnimatedPart145;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(182);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(182);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(185);
@@ -8712,11 +8845,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(244);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(250);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(246);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(243);
 end;
 
 procedure InitJinLOA4AnimatedPart146;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(243);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(243);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(251);
@@ -8756,11 +8889,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(259);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(261);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(258);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(259);
 end;
 
 procedure InitJinLOA4AnimatedPart147;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(259);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(259);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(262);
@@ -8800,11 +8933,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(260);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(271);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(275);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(266);
 end;
 
 procedure InitJinLOA4AnimatedPart148;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(266);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(276);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(273);
@@ -8844,11 +8977,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(284);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(284);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(285);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(280);
 end;
 
 procedure InitJinLOA4AnimatedPart149;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(280);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(286);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(285);
@@ -8888,11 +9021,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(265);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(265);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(291);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(290);
 end;
 
 procedure InitJinLOA4AnimatedPart150;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(290);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(291);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(287);
@@ -8932,11 +9065,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(250);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(250);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(300);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(302);
 end;
 
 procedure InitJinLOA4AnimatedPart151;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(302);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(300);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(295);
@@ -8976,11 +9109,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(305);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(295);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(307);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(305);
 end;
 
 procedure InitJinLOA4AnimatedPart152;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(305);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(305);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(302);
@@ -9020,11 +9153,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(298);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(298);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(309);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(308);
 end;
 
 procedure InitJinLOA4AnimatedPart153;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(308);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(310);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(309);
@@ -9064,11 +9197,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(264);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(290);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(281);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(311);
 end;
 
 procedure InitJinLOA4AnimatedPart154;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(311);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(312);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(313);
@@ -9108,11 +9241,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(277);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(311);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(312);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(264);
 end;
 
 procedure InitJinLOA4AnimatedPart155;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(264);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(243);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(244);
@@ -9152,11 +9285,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(323);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(315);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(321);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(323);
 end;
 
 procedure InitJinLOA4AnimatedPart156;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(323);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(325);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(327);
@@ -9196,11 +9329,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(336);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(317);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(339);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(316);
 end;
 
 procedure InitJinLOA4AnimatedPart157;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(316);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(327);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(325);
@@ -9240,11 +9373,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(330);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(349);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(320);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(350);
 end;
 
 procedure InitJinLOA4AnimatedPart158;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(350);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(349);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(350);
@@ -9284,11 +9417,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(329);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(329);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(359);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(338);
 end;
 
 procedure InitJinLOA4AnimatedPart159;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(338);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(261);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(360);
@@ -9328,11 +9461,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(360);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(363);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(362);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(364);
 end;
 
 procedure InitJinLOA4AnimatedPart160;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(364);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(364);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(365);
@@ -9372,11 +9505,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(373);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(372);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(375);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(374);
 end;
 
 procedure InitJinLOA4AnimatedPart161;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(374);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(372);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(369);
@@ -9416,11 +9549,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(368);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(368);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(366);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(382);
 end;
 
 procedure InitJinLOA4AnimatedPart162;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(382);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(385);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(384);
@@ -9460,11 +9593,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(385);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(391);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(366);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(387);
 end;
 
 procedure InitJinLOA4AnimatedPart163;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(387);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(380);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(368);
@@ -9504,11 +9637,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(402);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(402);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(400);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(399);
 end;
 
 procedure InitJinLOA4AnimatedPart164;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(399);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(381);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(382);
@@ -9548,11 +9681,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(400);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(403);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(399);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(414);
 end;
 
 procedure InitJinLOA4AnimatedPart165;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(414);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(414);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(415);
@@ -9592,11 +9725,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(423);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(408);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(409);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(425);
 end;
 
 procedure InitJinLOA4AnimatedPart166;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(425);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(426);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(408);
@@ -9636,11 +9769,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(432);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(432);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(431);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(409);
 end;
 
 procedure InitJinLOA4AnimatedPart167;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(409);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(433);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(435);
@@ -9680,11 +9813,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(384);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(440);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(442);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(426);
 end;
 
 procedure InitJinLOA4AnimatedPart168;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(426);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(426);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(425);
@@ -9724,11 +9857,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(366);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(391);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(448);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(366);
 end;
 
 procedure InitJinLOA4AnimatedPart169;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(366);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(448);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(447);
@@ -9768,11 +9901,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(451);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(387);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(451);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(391);
 end;
 
 procedure InitJinLOA4AnimatedPart170;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(391);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(394);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(395);
@@ -9812,11 +9945,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(460);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(460);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(463);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(462);
 end;
 
 procedure InitJinLOA4AnimatedPart171;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(462);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(439);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(436);
@@ -9855,12 +9988,12 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(436);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(436);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(436);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(434);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(434);
 end;
 
 procedure InitJinLOA4AnimatedPart172;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(434);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(433);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(434);
@@ -9900,11 +10033,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(464);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(464);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(464);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(442);
 end;
 
 procedure InitJinLOA4AnimatedPart173;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(442);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(381);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(404);
@@ -9944,11 +10077,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(470);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(467);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(473);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(470);
 end;
 
 procedure InitJinLOA4AnimatedPart174;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(470);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(475);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(477);
@@ -9988,11 +10121,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(420);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(439);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(437);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(420);
 end;
 
 procedure InitJinLOA4AnimatedPart175;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(420);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(436);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(421);
@@ -10032,11 +10165,11 @@ IndexedFaceSet790.FdTexCoordIndex.Items.Add(441);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(450);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(485);
-IndexedFaceSet790.FdTexCoordIndex.Items.Add(484);
 end;
 
 procedure InitJinLOA4AnimatedPart176;
 begin
+IndexedFaceSet790.FdTexCoordIndex.Items.Add(484);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(-1);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(484);
 IndexedFaceSet790.FdTexCoordIndex.Items.Add(441);
@@ -10076,11 +10209,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(171);
 IndexedFaceSet790.FdCoordIndex.Items.Add(151);
 IndexedFaceSet790.FdCoordIndex.Items.Add(43);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(49);
 end;
 
 procedure InitJinLOA4AnimatedPart177;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(49);
 IndexedFaceSet790.FdCoordIndex.Items.Add(42);
 IndexedFaceSet790.FdCoordIndex.Items.Add(41);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10120,11 +10253,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(13);
 IndexedFaceSet790.FdCoordIndex.Items.Add(10);
 IndexedFaceSet790.FdCoordIndex.Items.Add(9);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(73);
 end;
 
 procedure InitJinLOA4AnimatedPart178;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(73);
 IndexedFaceSet790.FdCoordIndex.Items.Add(193);
 IndexedFaceSet790.FdCoordIndex.Items.Add(9);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10164,11 +10297,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(16);
 IndexedFaceSet790.FdCoordIndex.Items.Add(172);
 IndexedFaceSet790.FdCoordIndex.Items.Add(173);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(7);
 end;
 
 procedure InitJinLOA4AnimatedPart179;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(7);
 IndexedFaceSet790.FdCoordIndex.Items.Add(16);
 IndexedFaceSet790.FdCoordIndex.Items.Add(136);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10208,11 +10341,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(32);
 IndexedFaceSet790.FdCoordIndex.Items.Add(23);
 IndexedFaceSet790.FdCoordIndex.Items.Add(24);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(24);
 end;
 
 procedure InitJinLOA4AnimatedPart180;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(24);
 IndexedFaceSet790.FdCoordIndex.Items.Add(17);
 IndexedFaceSet790.FdCoordIndex.Items.Add(32);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10252,11 +10385,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(26);
 IndexedFaceSet790.FdCoordIndex.Items.Add(27);
 IndexedFaceSet790.FdCoordIndex.Items.Add(29);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(27);
 end;
 
 procedure InitJinLOA4AnimatedPart181;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(27);
 IndexedFaceSet790.FdCoordIndex.Items.Add(28);
 IndexedFaceSet790.FdCoordIndex.Items.Add(30);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10296,11 +10429,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(39);
 IndexedFaceSet790.FdCoordIndex.Items.Add(37);
 IndexedFaceSet790.FdCoordIndex.Items.Add(49);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(49);
 end;
 
 procedure InitJinLOA4AnimatedPart182;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(49);
 IndexedFaceSet790.FdCoordIndex.Items.Add(38);
 IndexedFaceSet790.FdCoordIndex.Items.Add(39);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10340,11 +10473,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(53);
 IndexedFaceSet790.FdCoordIndex.Items.Add(45);
 IndexedFaceSet790.FdCoordIndex.Items.Add(77);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(1);
 end;
 
 procedure InitJinLOA4AnimatedPart183;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(1);
 IndexedFaceSet790.FdCoordIndex.Items.Add(39);
 IndexedFaceSet790.FdCoordIndex.Items.Add(45);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10384,11 +10517,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(46);
 IndexedFaceSet790.FdCoordIndex.Items.Add(33);
 IndexedFaceSet790.FdCoordIndex.Items.Add(35);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(35);
 end;
 
 procedure InitJinLOA4AnimatedPart184;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(35);
 IndexedFaceSet790.FdCoordIndex.Items.Add(36);
 IndexedFaceSet790.FdCoordIndex.Items.Add(46);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10428,11 +10561,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(28);
 IndexedFaceSet790.FdCoordIndex.Items.Add(50);
 IndexedFaceSet790.FdCoordIndex.Items.Add(47);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(28);
 end;
 
 procedure InitJinLOA4AnimatedPart185;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(28);
 IndexedFaceSet790.FdCoordIndex.Items.Add(47);
 IndexedFaceSet790.FdCoordIndex.Items.Add(17);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10472,11 +10605,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(15);
 IndexedFaceSet790.FdCoordIndex.Items.Add(18);
 IndexedFaceSet790.FdCoordIndex.Items.Add(66);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(47);
 end;
 
 procedure InitJinLOA4AnimatedPart186;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(47);
 IndexedFaceSet790.FdCoordIndex.Items.Add(50);
 IndexedFaceSet790.FdCoordIndex.Items.Add(75);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10516,11 +10649,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(3);
 IndexedFaceSet790.FdCoordIndex.Items.Add(57);
 IndexedFaceSet790.FdCoordIndex.Items.Add(55);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(0);
 end;
 
 procedure InitJinLOA4AnimatedPart187;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(0);
 IndexedFaceSet790.FdCoordIndex.Items.Add(57);
 IndexedFaceSet790.FdCoordIndex.Items.Add(56);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10560,11 +10693,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(64);
 IndexedFaceSet790.FdCoordIndex.Items.Add(59);
 IndexedFaceSet790.FdCoordIndex.Items.Add(135);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(149);
 end;
 
 procedure InitJinLOA4AnimatedPart188;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(149);
 IndexedFaceSet790.FdCoordIndex.Items.Add(54);
 IndexedFaceSet790.FdCoordIndex.Items.Add(245);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10604,11 +10737,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(58);
 IndexedFaceSet790.FdCoordIndex.Items.Add(62);
 IndexedFaceSet790.FdCoordIndex.Items.Add(61);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(56);
 end;
 
 procedure InitJinLOA4AnimatedPart189;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(56);
 IndexedFaceSet790.FdCoordIndex.Items.Add(5);
 IndexedFaceSet790.FdCoordIndex.Items.Add(54);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10648,11 +10781,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(2);
 IndexedFaceSet790.FdCoordIndex.Items.Add(64);
 IndexedFaceSet790.FdCoordIndex.Items.Add(65);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(64);
 end;
 
 procedure InitJinLOA4AnimatedPart190;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(64);
 IndexedFaceSet790.FdCoordIndex.Items.Add(135);
 IndexedFaceSet790.FdCoordIndex.Items.Add(65);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10692,11 +10825,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(266);
 IndexedFaceSet790.FdCoordIndex.Items.Add(263);
 IndexedFaceSet790.FdCoordIndex.Items.Add(69);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(72);
 end;
 
 procedure InitJinLOA4AnimatedPart191;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(72);
 IndexedFaceSet790.FdCoordIndex.Items.Add(70);
 IndexedFaceSet790.FdCoordIndex.Items.Add(266);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10736,11 +10869,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(137);
 IndexedFaceSet790.FdCoordIndex.Items.Add(124);
 IndexedFaceSet790.FdCoordIndex.Items.Add(81);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(137);
 end;
 
 procedure InitJinLOA4AnimatedPart192;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(137);
 IndexedFaceSet790.FdCoordIndex.Items.Add(81);
 IndexedFaceSet790.FdCoordIndex.Items.Add(82);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10780,11 +10913,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(115);
 IndexedFaceSet790.FdCoordIndex.Items.Add(138);
 IndexedFaceSet790.FdCoordIndex.Items.Add(113);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(113);
 end;
 
 procedure InitJinLOA4AnimatedPart193;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(113);
 IndexedFaceSet790.FdCoordIndex.Items.Add(114);
 IndexedFaceSet790.FdCoordIndex.Items.Add(115);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10824,11 +10957,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(111);
 IndexedFaceSet790.FdCoordIndex.Items.Add(117);
 IndexedFaceSet790.FdCoordIndex.Items.Add(110);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(2);
 end;
 
 procedure InitJinLOA4AnimatedPart194;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(2);
 IndexedFaceSet790.FdCoordIndex.Items.Add(133);
 IndexedFaceSet790.FdCoordIndex.Items.Add(138);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10868,11 +11001,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(108);
 IndexedFaceSet790.FdCoordIndex.Items.Add(87);
 IndexedFaceSet790.FdCoordIndex.Items.Add(103);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(103);
 end;
 
 procedure InitJinLOA4AnimatedPart195;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(103);
 IndexedFaceSet790.FdCoordIndex.Items.Add(104);
 IndexedFaceSet790.FdCoordIndex.Items.Add(108);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10912,11 +11045,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(109);
 IndexedFaceSet790.FdCoordIndex.Items.Add(87);
 IndexedFaceSet790.FdCoordIndex.Items.Add(85);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(104);
 end;
 
 procedure InitJinLOA4AnimatedPart196;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(104);
 IndexedFaceSet790.FdCoordIndex.Items.Add(174);
 IndexedFaceSet790.FdCoordIndex.Items.Add(305);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -10956,11 +11089,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(170);
 IndexedFaceSet790.FdCoordIndex.Items.Add(177);
 IndexedFaceSet790.FdCoordIndex.Items.Add(311);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(116);
 end;
 
 procedure InitJinLOA4AnimatedPart197;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(116);
 IndexedFaceSet790.FdCoordIndex.Items.Add(90);
 IndexedFaceSet790.FdCoordIndex.Items.Add(105);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11000,11 +11133,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(105);
 IndexedFaceSet790.FdCoordIndex.Items.Add(96);
 IndexedFaceSet790.FdCoordIndex.Items.Add(97);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(97);
 end;
 
 procedure InitJinLOA4AnimatedPart198;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(97);
 IndexedFaceSet790.FdCoordIndex.Items.Add(103);
 IndexedFaceSet790.FdCoordIndex.Items.Add(105);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11044,11 +11177,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(110);
 IndexedFaceSet790.FdCoordIndex.Items.Add(112);
 IndexedFaceSet790.FdCoordIndex.Items.Add(92);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(101);
 end;
 
 procedure InitJinLOA4AnimatedPart199;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(101);
 IndexedFaceSet790.FdCoordIndex.Items.Add(90);
 IndexedFaceSet790.FdCoordIndex.Items.Add(89);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11088,11 +11221,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(152);
 IndexedFaceSet790.FdCoordIndex.Items.Add(138);
 IndexedFaceSet790.FdCoordIndex.Items.Add(129);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(2);
 end;
 
 procedure InitJinLOA4AnimatedPart200;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(2);
 IndexedFaceSet790.FdCoordIndex.Items.Add(138);
 IndexedFaceSet790.FdCoordIndex.Items.Add(61);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11132,11 +11265,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(133);
 IndexedFaceSet790.FdCoordIndex.Items.Add(4);
 IndexedFaceSet790.FdCoordIndex.Items.Add(137);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(133);
 end;
 
 procedure InitJinLOA4AnimatedPart201;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(133);
 IndexedFaceSet790.FdCoordIndex.Items.Add(134);
 IndexedFaceSet790.FdCoordIndex.Items.Add(4);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11176,11 +11309,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(129);
 IndexedFaceSet790.FdCoordIndex.Items.Add(115);
 IndexedFaceSet790.FdCoordIndex.Items.Add(154);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(154);
 end;
 
 procedure InitJinLOA4AnimatedPart202;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(154);
 IndexedFaceSet790.FdCoordIndex.Items.Add(152);
 IndexedFaceSet790.FdCoordIndex.Items.Add(129);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11220,11 +11353,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(121);
 IndexedFaceSet790.FdCoordIndex.Items.Add(144);
 IndexedFaceSet790.FdCoordIndex.Items.Add(143);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(143);
 end;
 
 procedure InitJinLOA4AnimatedPart203;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(143);
 IndexedFaceSet790.FdCoordIndex.Items.Add(100);
 IndexedFaceSet790.FdCoordIndex.Items.Add(121);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11264,11 +11397,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(106);
 IndexedFaceSet790.FdCoordIndex.Items.Add(102);
 IndexedFaceSet790.FdCoordIndex.Items.Add(139);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(139);
 end;
 
 procedure InitJinLOA4AnimatedPart204;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(139);
 IndexedFaceSet790.FdCoordIndex.Items.Add(148);
 IndexedFaceSet790.FdCoordIndex.Items.Add(106);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11308,11 +11441,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(155);
 IndexedFaceSet790.FdCoordIndex.Items.Add(156);
 IndexedFaceSet790.FdCoordIndex.Items.Add(354);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(155);
 end;
 
 procedure InitJinLOA4AnimatedPart205;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(155);
 IndexedFaceSet790.FdCoordIndex.Items.Add(354);
 IndexedFaceSet790.FdCoordIndex.Items.Add(157);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11352,11 +11485,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(170);
 IndexedFaceSet790.FdCoordIndex.Items.Add(91);
 IndexedFaceSet790.FdCoordIndex.Items.Add(99);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(99);
 end;
 
 procedure InitJinLOA4AnimatedPart206;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(99);
 IndexedFaceSet790.FdCoordIndex.Items.Add(91);
 IndexedFaceSet790.FdCoordIndex.Items.Add(163);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11396,11 +11529,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(167);
 IndexedFaceSet790.FdCoordIndex.Items.Add(168);
 IndexedFaceSet790.FdCoordIndex.Items.Add(92);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(166);
 end;
 
 procedure InitJinLOA4AnimatedPart207;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(166);
 IndexedFaceSet790.FdCoordIndex.Items.Add(92);
 IndexedFaceSet790.FdCoordIndex.Items.Add(168);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11440,11 +11573,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(171);
 IndexedFaceSet790.FdCoordIndex.Items.Add(182);
 IndexedFaceSet790.FdCoordIndex.Items.Add(179);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(183);
 end;
 
 procedure InitJinLOA4AnimatedPart208;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(183);
 IndexedFaceSet790.FdCoordIndex.Items.Add(181);
 IndexedFaceSet790.FdCoordIndex.Items.Add(178);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11484,11 +11617,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(190);
 IndexedFaceSet790.FdCoordIndex.Items.Add(172);
 IndexedFaceSet790.FdCoordIndex.Items.Add(9);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(192);
 end;
 
 procedure InitJinLOA4AnimatedPart209;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(192);
 IndexedFaceSet790.FdCoordIndex.Items.Add(191);
 IndexedFaceSet790.FdCoordIndex.Items.Add(9);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11528,11 +11661,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(197);
 IndexedFaceSet790.FdCoordIndex.Items.Add(173);
 IndexedFaceSet790.FdCoordIndex.Items.Add(172);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(202);
 end;
 
 procedure InitJinLOA4AnimatedPart210;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(202);
 IndexedFaceSet790.FdCoordIndex.Items.Add(204);
 IndexedFaceSet790.FdCoordIndex.Items.Add(197);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11572,11 +11705,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(211);
 IndexedFaceSet790.FdCoordIndex.Items.Add(212);
 IndexedFaceSet790.FdCoordIndex.Items.Add(215);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(215);
 end;
 
 procedure InitJinLOA4AnimatedPart211;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(215);
 IndexedFaceSet790.FdCoordIndex.Items.Add(216);
 IndexedFaceSet790.FdCoordIndex.Items.Add(211);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11616,11 +11749,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(225);
 IndexedFaceSet790.FdCoordIndex.Items.Add(223);
 IndexedFaceSet790.FdCoordIndex.Items.Add(196);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(196);
 end;
 
 procedure InitJinLOA4AnimatedPart212;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(196);
 IndexedFaceSet790.FdCoordIndex.Items.Add(222);
 IndexedFaceSet790.FdCoordIndex.Items.Add(221);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11660,11 +11793,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(232);
 IndexedFaceSet790.FdCoordIndex.Items.Add(181);
 IndexedFaceSet790.FdCoordIndex.Items.Add(183);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(183);
 end;
 
 procedure InitJinLOA4AnimatedPart213;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(183);
 IndexedFaceSet790.FdCoordIndex.Items.Add(231);
 IndexedFaceSet790.FdCoordIndex.Items.Add(232);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11704,11 +11837,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(236);
 IndexedFaceSet790.FdCoordIndex.Items.Add(235);
 IndexedFaceSet790.FdCoordIndex.Items.Add(234);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(226);
 end;
 
 procedure InitJinLOA4AnimatedPart214;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(226);
 IndexedFaceSet790.FdCoordIndex.Items.Add(236);
 IndexedFaceSet790.FdCoordIndex.Items.Add(234);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11748,11 +11881,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(237);
 IndexedFaceSet790.FdCoordIndex.Items.Add(228);
 IndexedFaceSet790.FdCoordIndex.Items.Add(229);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(229);
 end;
 
 procedure InitJinLOA4AnimatedPart215;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(229);
 IndexedFaceSet790.FdCoordIndex.Items.Add(238);
 IndexedFaceSet790.FdCoordIndex.Items.Add(237);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11792,11 +11925,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(221);
 IndexedFaceSet790.FdCoordIndex.Items.Add(240);
 IndexedFaceSet790.FdCoordIndex.Items.Add(195);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(221);
 end;
 
 procedure InitJinLOA4AnimatedPart216;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(221);
 IndexedFaceSet790.FdCoordIndex.Items.Add(212);
 IndexedFaceSet790.FdCoordIndex.Items.Add(240);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11836,11 +11969,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(201);
 IndexedFaceSet790.FdCoordIndex.Items.Add(214);
 IndexedFaceSet790.FdCoordIndex.Items.Add(208);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(240);
 end;
 
 procedure InitJinLOA4AnimatedPart217;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(240);
 IndexedFaceSet790.FdCoordIndex.Items.Add(241);
 IndexedFaceSet790.FdCoordIndex.Items.Add(195);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11880,11 +12013,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(249);
 IndexedFaceSet790.FdCoordIndex.Items.Add(247);
 IndexedFaceSet790.FdCoordIndex.Items.Add(248);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(233);
 end;
 
 procedure InitJinLOA4AnimatedPart218;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(233);
 IndexedFaceSet790.FdCoordIndex.Items.Add(246);
 IndexedFaceSet790.FdCoordIndex.Items.Add(248);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11924,11 +12057,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(253);
 IndexedFaceSet790.FdCoordIndex.Items.Add(258);
 IndexedFaceSet790.FdCoordIndex.Items.Add(257);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(149);
 end;
 
 procedure InitJinLOA4AnimatedPart219;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(149);
 IndexedFaceSet790.FdCoordIndex.Items.Add(245);
 IndexedFaceSet790.FdCoordIndex.Items.Add(243);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -11968,11 +12101,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(252);
 IndexedFaceSet790.FdCoordIndex.Items.Add(255);
 IndexedFaceSet790.FdCoordIndex.Items.Add(250);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(246);
 end;
 
 procedure InitJinLOA4AnimatedPart220;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(246);
 IndexedFaceSet790.FdCoordIndex.Items.Add(243);
 IndexedFaceSet790.FdCoordIndex.Items.Add(251);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12012,11 +12145,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(254);
 IndexedFaceSet790.FdCoordIndex.Items.Add(261);
 IndexedFaceSet790.FdCoordIndex.Items.Add(253);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(253);
 end;
 
 procedure InitJinLOA4AnimatedPart221;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(253);
 IndexedFaceSet790.FdCoordIndex.Items.Add(261);
 IndexedFaceSet790.FdCoordIndex.Items.Add(258);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12056,11 +12189,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(266);
 IndexedFaceSet790.FdCoordIndex.Items.Add(264);
 IndexedFaceSet790.FdCoordIndex.Items.Add(262);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(265);
 end;
 
 procedure InitJinLOA4AnimatedPart222;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(265);
 IndexedFaceSet790.FdCoordIndex.Items.Add(264);
 IndexedFaceSet790.FdCoordIndex.Items.Add(266);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12100,11 +12233,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(273);
 IndexedFaceSet790.FdCoordIndex.Items.Add(275);
 IndexedFaceSet790.FdCoordIndex.Items.Add(274);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(273);
 end;
 
 procedure InitJinLOA4AnimatedPart223;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(273);
 IndexedFaceSet790.FdCoordIndex.Items.Add(276);
 IndexedFaceSet790.FdCoordIndex.Items.Add(275);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12144,11 +12277,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(283);
 IndexedFaceSet790.FdCoordIndex.Items.Add(282);
 IndexedFaceSet790.FdCoordIndex.Items.Add(269);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(269);
 end;
 
 procedure InitJinLOA4AnimatedPart224;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(269);
 IndexedFaceSet790.FdCoordIndex.Items.Add(267);
 IndexedFaceSet790.FdCoordIndex.Items.Add(283);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12188,11 +12321,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(289);
 IndexedFaceSet790.FdCoordIndex.Items.Add(288);
 IndexedFaceSet790.FdCoordIndex.Items.Add(285);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(254);
 end;
 
 procedure InitJinLOA4AnimatedPart225;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(254);
 IndexedFaceSet790.FdCoordIndex.Items.Add(267);
 IndexedFaceSet790.FdCoordIndex.Items.Add(260);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12232,11 +12365,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(296);
 IndexedFaceSet790.FdCoordIndex.Items.Add(300);
 IndexedFaceSet790.FdCoordIndex.Items.Add(299);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(299);
 end;
 
 procedure InitJinLOA4AnimatedPart226;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(299);
 IndexedFaceSet790.FdCoordIndex.Items.Add(297);
 IndexedFaceSet790.FdCoordIndex.Items.Add(296);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12276,11 +12409,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(281);
 IndexedFaceSet790.FdCoordIndex.Items.Add(290);
 IndexedFaceSet790.FdCoordIndex.Items.Add(297);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(300);
 end;
 
 procedure InitJinLOA4AnimatedPart227;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(300);
 IndexedFaceSet790.FdCoordIndex.Items.Add(296);
 IndexedFaceSet790.FdCoordIndex.Items.Add(305);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12320,11 +12453,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(306);
 IndexedFaceSet790.FdCoordIndex.Items.Add(150);
 IndexedFaceSet790.FdCoordIndex.Items.Add(311);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(279);
 end;
 
 procedure InitJinLOA4AnimatedPart228;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(279);
 IndexedFaceSet790.FdCoordIndex.Items.Add(303);
 IndexedFaceSet790.FdCoordIndex.Items.Add(313);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12364,11 +12497,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(303);
 IndexedFaceSet790.FdCoordIndex.Items.Add(299);
 IndexedFaceSet790.FdCoordIndex.Items.Add(320);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(320);
 end;
 
 procedure InitJinLOA4AnimatedPart229;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(320);
 IndexedFaceSet790.FdCoordIndex.Items.Add(319);
 IndexedFaceSet790.FdCoordIndex.Items.Add(303);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12408,11 +12541,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(288);
 IndexedFaceSet790.FdCoordIndex.Items.Add(328);
 IndexedFaceSet790.FdCoordIndex.Items.Add(284);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(327);
 end;
 
 procedure InitJinLOA4AnimatedPart230;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(327);
 IndexedFaceSet790.FdCoordIndex.Items.Add(329);
 IndexedFaceSet790.FdCoordIndex.Items.Add(314);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12452,11 +12585,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(152);
 IndexedFaceSet790.FdCoordIndex.Items.Add(287);
 IndexedFaceSet790.FdCoordIndex.Items.Add(267);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(254);
 end;
 
 procedure InitJinLOA4AnimatedPart231;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(254);
 IndexedFaceSet790.FdCoordIndex.Items.Add(255);
 IndexedFaceSet790.FdCoordIndex.Items.Add(267);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12496,11 +12629,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(260);
 IndexedFaceSet790.FdCoordIndex.Items.Add(273);
 IndexedFaceSet790.FdCoordIndex.Items.Add(334);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(260);
 end;
 
 procedure InitJinLOA4AnimatedPart232;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(260);
 IndexedFaceSet790.FdCoordIndex.Items.Add(334);
 IndexedFaceSet790.FdCoordIndex.Items.Add(335);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12540,11 +12673,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(287);
 IndexedFaceSet790.FdCoordIndex.Items.Add(152);
 IndexedFaceSet790.FdCoordIndex.Items.Add(154);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(154);
 end;
 
 procedure InitJinLOA4AnimatedPart233;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(154);
 IndexedFaceSet790.FdCoordIndex.Items.Add(283);
 IndexedFaceSet790.FdCoordIndex.Items.Add(287);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12584,11 +12717,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(322);
 IndexedFaceSet790.FdCoordIndex.Items.Add(324);
 IndexedFaceSet790.FdCoordIndex.Items.Add(342);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(342);
 end;
 
 procedure InitJinLOA4AnimatedPart234;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(342);
 IndexedFaceSet790.FdCoordIndex.Items.Add(343);
 IndexedFaceSet790.FdCoordIndex.Items.Add(322);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12628,11 +12761,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(329);
 IndexedFaceSet790.FdCoordIndex.Items.Add(347);
 IndexedFaceSet790.FdCoordIndex.Items.Add(339);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(339);
 end;
 
 procedure InitJinLOA4AnimatedPart235;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(339);
 IndexedFaceSet790.FdCoordIndex.Items.Add(337);
 IndexedFaceSet790.FdCoordIndex.Items.Add(329);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12672,11 +12805,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(354);
 IndexedFaceSet790.FdCoordIndex.Items.Add(353);
 IndexedFaceSet790.FdCoordIndex.Items.Add(351);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(348);
 end;
 
 procedure InitJinLOA4AnimatedPart236;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(348);
 IndexedFaceSet790.FdCoordIndex.Items.Add(354);
 IndexedFaceSet790.FdCoordIndex.Items.Add(351);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12716,11 +12849,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(306);
 IndexedFaceSet790.FdCoordIndex.Items.Add(326);
 IndexedFaceSet790.FdCoordIndex.Items.Add(308);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(326);
 end;
 
 procedure InitJinLOA4AnimatedPart237;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(326);
 IndexedFaceSet790.FdCoordIndex.Items.Add(325);
 IndexedFaceSet790.FdCoordIndex.Items.Add(308);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12760,11 +12893,11 @@ IndexedFaceSet790.FdCoordIndex.Items.Add(317);
 IndexedFaceSet790.FdCoordIndex.Items.Add(330);
 IndexedFaceSet790.FdCoordIndex.Items.Add(328);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet790.FdCoordIndex.Items.Add(333);
 end;
 
 procedure InitJinLOA4AnimatedPart238;
 begin
+IndexedFaceSet790.FdCoordIndex.Items.Add(333);
 IndexedFaceSet790.FdCoordIndex.Items.Add(355);
 IndexedFaceSet790.FdCoordIndex.Items.Add(316);
 IndexedFaceSet790.FdCoordIndex.Items.Add(-1);
@@ -12804,11 +12937,11 @@ TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9638, 0.8095));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9824, 0.809));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9461, 0.923));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9071, 0.9135));
-TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9824, 0.9287));
 end;
 
 procedure InitJinLOA4AnimatedPart239;
 begin
+TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9824, 0.9287));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7343, 0.9169));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7616, 0.9147));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7553, 0.8982));
@@ -12848,11 +12981,11 @@ TextureCoordinate791.FdPoint.Items.Add(Vector2(0.8107, 0.8538));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.8058, 0.8252));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.8096, 0.8166));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.8589, 0.7975));
-TextureCoordinate791.FdPoint.Items.Add(Vector2(0.8767, 0.8622));
 end;
 
 procedure InitJinLOA4AnimatedPart240;
 begin
+TextureCoordinate791.FdPoint.Items.Add(Vector2(0.8767, 0.8622));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.8568, 0.8668));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.8669, 0.8674));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9208, 0.8549));
@@ -12892,11 +13025,11 @@ TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7452, 0.772));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7409, 0.7703));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.756, 0.7661));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7502, 0.7748));
-TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7102, 0.837));
 end;
 
 procedure InitJinLOA4AnimatedPart241;
 begin
+TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7102, 0.837));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7574, 0.7798));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7054, 0.8378));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7338, 0.8253));
@@ -12936,11 +13069,11 @@ TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4369, 0.6596));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4321, 0.6555));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4385, 0.6553));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4451, 0.6548));
-TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4452, 0.6463));
 end;
 
 procedure InitJinLOA4AnimatedPart242;
 begin
+TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4452, 0.6463));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4227, 0.6454));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4263, 0.652));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4193, 0.6633));
@@ -12980,11 +13113,11 @@ TextureCoordinate791.FdPoint.Items.Add(Vector2(0.364, 0.6372));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.2441, 0.7326));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.2441, 0.7109));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.2441, 0.7705));
-TextureCoordinate791.FdPoint.Items.Add(Vector2(0.2441, 0.816));
 end;
 
 procedure InitJinLOA4AnimatedPart243;
 begin
+TextureCoordinate791.FdPoint.Items.Add(Vector2(0.2441, 0.816));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.2466, 0.8272));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.2826, 0.8198));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.263, 0.8101));
@@ -13024,11 +13157,11 @@ TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4443, 0.6446));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.428, 0.6022));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4445, 0.6357));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4021, 0.656));
-TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4052, 0.6271));
 end;
 
 procedure InitJinLOA4AnimatedPart244;
 begin
+TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4052, 0.6271));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4253, 0.6199));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4215, 0.6174));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.6418, 0.6585));
@@ -13068,11 +13201,11 @@ TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9541, 0.8718));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9147, 0.8129));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9437, 0.8153));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9638, 0.8095));
-TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9824, 0.809));
 end;
 
 procedure InitJinLOA4AnimatedPart245;
 begin
+TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9824, 0.809));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9461, 0.923));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9071, 0.9135));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.9824, 0.9287));
@@ -13112,11 +13245,11 @@ TextureCoordinate791.FdPoint.Items.Add(Vector2(0.8439, 0.8655));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.8131, 0.8741));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.8107, 0.8538));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.8058, 0.8252));
-TextureCoordinate791.FdPoint.Items.Add(Vector2(0.786, 0.7876));
 end;
 
 procedure InitJinLOA4AnimatedPart246;
 begin
+TextureCoordinate791.FdPoint.Items.Add(Vector2(0.786, 0.7876));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.8096, 0.8166));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.8767, 0.8622));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.8589, 0.7975));
@@ -13156,11 +13289,11 @@ TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7146, 0.8334));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7452, 0.772));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.753, 0.7762));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7152, 0.8309));
-TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7409, 0.7703));
 end;
 
 procedure InitJinLOA4AnimatedPart247;
 begin
+TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7409, 0.7703));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7502, 0.7748));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.756, 0.7661));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.7102, 0.837));
@@ -13200,11 +13333,11 @@ TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4385, 0.639));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4298, 0.637));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4385, 0.6403));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4385, 0.6553));
-TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4321, 0.6555));
 end;
 
 procedure InitJinLOA4AnimatedPart248;
 begin
+TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4321, 0.6555));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4369, 0.6596));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4451, 0.6548));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4452, 0.6463));
@@ -13244,11 +13377,11 @@ TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4123, 0.7323));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4088, 0.6855));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.364, 0.6372));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.2959, 0.626));
-TextureCoordinate791.FdPoint.Items.Add(Vector2(0.3051, 0.6166));
 end;
 
 procedure InitJinLOA4AnimatedPart249;
 begin
+TextureCoordinate791.FdPoint.Items.Add(Vector2(0.3051, 0.6166));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.2441, 0.7326));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.2441, 0.7705));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.2441, 0.7109));
@@ -13288,11 +13421,11 @@ TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4194, 0.891));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.3862, 0.8876));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4544, 0.6426));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.2548, 0.6553));
-TextureCoordinate791.FdPoint.Items.Add(Vector2(0.2441, 0.6553));
 end;
 
 procedure InitJinLOA4AnimatedPart250;
 begin
+TextureCoordinate791.FdPoint.Items.Add(Vector2(0.2441, 0.6553));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.3984, 0.649));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.3783, 0.625));
 TextureCoordinate791.FdPoint.Items.Add(Vector2(0.4156, 0.6279));
@@ -13332,11 +13465,11 @@ Coordinate792.FdPoint.Items.Capacity := 356;
 Coordinate792.FdPoint.Items.Add(Vector3(0.0584, 1.3814, -0.1755));
 Coordinate792.FdPoint.Items.Add(Vector3(0.131, 1.4007, -0.0658));
 Coordinate792.FdPoint.Items.Add(Vector3(0.0835, 1.3402, -0.067));
-Coordinate792.FdPoint.Items.Add(Vector3(0.0734, 1.3453, -0.1111));
 end;
 
 procedure InitJinLOA4AnimatedPart251;
 begin
+Coordinate792.FdPoint.Items.Add(Vector3(0.0734, 1.3453, -0.1111));
 Coordinate792.FdPoint.Items.Add(Vector3(0.1273, 1.3711, -0.0601));
 Coordinate792.FdPoint.Items.Add(Vector3(0.041, 1.3417, -0.1316));
 Coordinate792.FdPoint.Items.Add(Vector3(0.0539, 1.424, 0.1273));
@@ -13376,11 +13509,11 @@ Coordinate792.FdPoint.Items.Add(Vector3(0.1423, 1.4174, -0.0818));
 Coordinate792.FdPoint.Items.Add(Vector3(0.0949, 1.3898, -0.1309));
 Coordinate792.FdPoint.Items.Add(Vector3(0.0792, 1.4436, -0.1767));
 Coordinate792.FdPoint.Items.Add(Vector3(0.077, 1.3545, -0.1792));
-Coordinate792.FdPoint.Items.Add(Vector3(0.0558, 1.491, -0.1675));
 end;
 
 procedure InitJinLOA4AnimatedPart252;
 begin
+Coordinate792.FdPoint.Items.Add(Vector3(0.0558, 1.491, -0.1675));
 Coordinate792.FdPoint.Items.Add(Vector3(0.0434, 1.3572, -0.2155));
 Coordinate792.FdPoint.Items.Add(Vector3(0.1256, 1.4857, -0.078));
 Coordinate792.FdPoint.Items.Add(Vector3(0.1317, 1.4855, -0.0553));
@@ -13420,11 +13553,11 @@ Coordinate792.FdPoint.Items.Add(Vector3(0.1134, 1.3596, -0.0095));
 Coordinate792.FdPoint.Items.Add(Vector3(0.1204, 1.3637, -0.0097));
 Coordinate792.FdPoint.Items.Add(Vector3(0.1254, 1.425, -0.0045));
 Coordinate792.FdPoint.Items.Add(Vector3(0.1296, 1.4097, -0.0305));
-Coordinate792.FdPoint.Items.Add(Vector3(0.1276, 1.3828, -0.0309));
 end;
 
 procedure InitJinLOA4AnimatedPart253;
 begin
+Coordinate792.FdPoint.Items.Add(Vector3(0.1276, 1.3828, -0.0309));
 Coordinate792.FdPoint.Items.Add(Vector3(0.1039, 1.4008, 0.0291));
 Coordinate792.FdPoint.Items.Add(Vector3(0.0564, 1.3174, 0.0626));
 Coordinate792.FdPoint.Items.Add(Vector3(0.0282, 1.2968, 0.069));
@@ -13464,11 +13597,11 @@ Coordinate792.FdPoint.Items.Add(Vector3(0.107, 1.4368, 0.0514));
 Coordinate792.FdPoint.Items.Add(Vector3(0.0629, 1.3929, 0.0857));
 Coordinate792.FdPoint.Items.Add(Vector3(0.0413, 1.3934, 0.0973));
 Coordinate792.FdPoint.Items.Add(Vector3(0.0917, 1.3534, 0.0181));
-Coordinate792.FdPoint.Items.Add(Vector3(0.0916, 1.3472, -0.0211));
 end;
 
 procedure InitJinLOA4AnimatedPart254;
 begin
+Coordinate792.FdPoint.Items.Add(Vector3(0.0916, 1.3472, -0.0211));
 Coordinate792.FdPoint.Items.Add(Vector3(0.108, 1.412, 0.0108));
 Coordinate792.FdPoint.Items.Add(Vector3(0.0092, 1.33, 0.1136));
 Coordinate792.FdPoint.Items.Add(Vector3(0.005, 1.3306, 0.116));
@@ -13508,11 +13641,11 @@ Coordinate792.FdPoint.Items.Add(Vector3(0, 1.2834, 0.0809));
 Coordinate792.FdPoint.Items.Add(Vector3(0, 1.3306, 0.116));
 Coordinate792.FdPoint.Items.Add(Vector3(0.0048, 1.3255, 0.1053));
 Coordinate792.FdPoint.Items.Add(Vector3(0.0133, 1.3912, 0.1102));
-Coordinate792.FdPoint.Items.Add(Vector3(0.0208, 1.3973, 0.1077));
 end;
 
 procedure InitJinLOA4AnimatedPart255;
 begin
+Coordinate792.FdPoint.Items.Add(Vector3(0.0208, 1.3973, 0.1077));
 Coordinate792.FdPoint.Items.Add(Vector3(0.0865, 1.4277, 0.0767));
 Coordinate792.FdPoint.Items.Add(Vector3(0.025, 1.4203, 0.1216));
 Coordinate792.FdPoint.Items.Add(Vector3(0.0734, 1.431, 0.0929));
@@ -13552,11 +13685,11 @@ Coordinate792.FdPoint.Items.Add(Vector3(-0.0571, 1.4702, 0.1277));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0628, 1.4261, 0.1199));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0831, 1.4623, 0.1035));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0175, 1.4232, 0.1394));
-Coordinate792.FdPoint.Items.Add(Vector3(-0.0539, 1.424, 0.1273));
 end;
 
 procedure InitJinLOA4AnimatedPart256;
 begin
+Coordinate792.FdPoint.Items.Add(Vector3(-0.0539, 1.424, 0.1273));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0115, 1.4634, 0.1447));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0101, 1.4778, 0.1502));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0175, 1.4232, 0.1394));
@@ -13596,11 +13729,11 @@ Coordinate792.FdPoint.Items.Add(Vector3(-0.1066, 1.5631, -0.0287));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.1166, 1.5034, 0.0319));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.1031, 1.5509, 0.0272));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0684, 1.5554, 0.0845));
-Coordinate792.FdPoint.Items.Add(Vector3(-0.0264, 1.3539, -0.153));
 end;
 
 procedure InitJinLOA4AnimatedPart257;
 begin
+Coordinate792.FdPoint.Items.Add(Vector3(-0.0264, 1.3539, -0.153));
 Coordinate792.FdPoint.Items.Add(Vector3(0, 1.3359, -0.1511));
 Coordinate792.FdPoint.Items.Add(Vector3(0, 1.3154, -0.2018));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0656, 1.2918, -0.1799));
@@ -13640,11 +13773,11 @@ Coordinate792.FdPoint.Items.Add(Vector3(-0.0977, 1.38, 0.0404));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.107, 1.4368, 0.0514));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0775, 1.3401, 0.0566));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0324, 1.2951, 0.0503));
-Coordinate792.FdPoint.Items.Add(Vector3(-0.0472, 1.3113, -0.0067));
 end;
 
 procedure InitJinLOA4AnimatedPart258;
 begin
+Coordinate792.FdPoint.Items.Add(Vector3(-0.0472, 1.3113, -0.0067));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0253, 1.4621, 0.1246));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0444, 1.5417, 0.1038));
 Coordinate792.FdPoint.Items.Add(Vector3(0, 1.534, 0.1151));
@@ -13684,11 +13817,11 @@ Coordinate792.FdPoint.Items.Add(Vector3(-0.0753, 1.3758, 0.0743));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0596, 1.3745, 0.0854));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0629, 1.3929, 0.0857));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0413, 1.3934, 0.0973));
-Coordinate792.FdPoint.Items.Add(Vector3(-0.0693, 1.3932, 0.0792));
 end;
 
 procedure InitJinLOA4AnimatedPart259;
 begin
+Coordinate792.FdPoint.Items.Add(Vector3(-0.0693, 1.3932, 0.0792));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0305, 1.3946, 0.1025));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0208, 1.3973, 0.1077));
 Coordinate792.FdPoint.Items.Add(Vector3(-0.0235, 1.4001, 0.1073));
@@ -13727,15 +13860,15 @@ HAnimSegment785.FdChildren.Add(Shape786);
 HAnimJoint784.FdChildren.Add(HAnimSegment785);
 HAnimJoint793 := THAnimJointNode.Create;
 HAnimJoint793.X3DName := 'hanim_l_eyelid_joint';
-HAnimJoint793.X3DName := 'l_eyelid_joint';
-HAnimJoint793.Center := Vector3(0.0505, 1.4243, 0.0329);
+HAnimJoint793.FdName.Value := 'l_eyelid_joint';
 end;
 
 procedure InitJinLOA4AnimatedPart260;
 begin
+HAnimJoint793.Center := Vector3(0.0505, 1.4243, 0.0329);
 HAnimSegment794 := THAnimSegmentNode.Create;
 HAnimSegment794.X3DName := 'hanim_l_eyelid';
-HAnimSegment794.X3DName := 'l_eyelid';
+HAnimSegment794.FdName.Value := 'l_eyelid';
 Shape795 := TShapeNode.Create;
 Shape795.X3DName := 'l_eyelid_Shape';
 Appearance796 := TAppearanceNode.Create;
@@ -13758,11 +13891,11 @@ HAnimJoint793.FdChildren.Add(HAnimSegment794);
 HAnimJoint784.FdChildren.Add(HAnimJoint793);
 HAnimJoint802 := THAnimJointNode.Create;
 HAnimJoint802.X3DName := 'hanim_r_eyelid_joint';
-HAnimJoint802.X3DName := 'r_eyelid_joint';
+HAnimJoint802.FdName.Value := 'r_eyelid_joint';
 HAnimJoint802.Center := Vector3(-0.0505, 1.4243, 0.0329);
 HAnimSegment803 := THAnimSegmentNode.Create;
 HAnimSegment803.X3DName := 'hanim_r_eyelid';
-HAnimSegment803.X3DName := 'r_eyelid';
+HAnimSegment803.FdName.Value := 'r_eyelid';
 Shape804 := TShapeNode.Create;
 Shape804.X3DName := 'r_eyelid_Shape';
 Appearance805 := TAppearanceNode.Create;
@@ -13772,11 +13905,11 @@ Shape804.Appearance := Appearance805;
 IndexedFaceSet808 := TIndexedFaceSetNode.Create;
 IndexedFaceSet808.CreaseAngle := 3.1416;
 IndexedFaceSet808.SetTexCoordIndex([0, 3, 2, -1, 2, 1, 0, -1, 4, 1, 2, -1, 2, 5, 4, -1, 4, 5, 7, -1, 7, 6, 4, -1, 9, 8, 11, -1, 11, 10, 9, -1, 9, 10, 3, -1, 3, 0, 9, -1, 1, 13, 12, -1, 12, 0, 1, -1, 4, 14, 13, -1, 13, 1, 4, -1, 6, 15, 14, -1, 14, 4, 6, -1, 9, 17, 16, -1, 16, 8, 9, -1, 18, 21, 20, -1, 20, 19, 18, -1, 19, 20, 23, -1, 23, 22, 19, -1, 22, 23, 24, -1, 24, 7, 22, -1, 11, 27, 26, -1, 26, 25, 11, -1, 7, 24, 15, -1, 15, 6, 7, -1, 8, 16, 27, -1, 27, 11, 8, -1, 0, 12, 17, -1, 17, 9, 0, -1, 25, 26, 21, -1, 21, 18, 25, -1, 19, 2, 3, -1, 3, 18, 19, -1, 22, 5, 2, -1, 2, 19, 22, -1, 18, 3, 10, -1, 10, 25, 18, -1, 10, 11, 25, -1, 7, 5, 22, -1]);
-IndexedFaceSet808.SetCoordIndex([0, 24, 25, -1, 25, 1, 0, -1, 2, 1, 25, -1, 25, 26, 2, -1, 2, 26, 8, -1, 8, 3, 2, -1, 10, 4, 9, -1, 9, 27, 10, -1, 10, 27, 24, -1, 24, 0, 10, -1, 1, 13, 12, -1, 12, 0, 1, -1, 2, 14, 13, -1, 13, 1, 2, -1, 3, 15, 14, -1, 14, 2, 3, -1, 10, 22, 16, -1, 16, 4, 10, -1, 5, 17, 18, -1, 18, 6, 5, -1, 6, 18, 19, -1, 19, 7, 6, -1, 7, 19, 20, -1, 20, 8, 7, -1, 9, 21, 23, -1, 23, 11, 9, -1, 8, 20, 15, -1, 15, 3, 8, -1, 4, 16, 21, -1, 21, 9, 4, -1, 0, 12, 22, -1, 22, 10, 0, -1, 11, 23, 17, -1, 17, 5, 11, -1, 6, 25, 24, -1, 24, 5, 6, -1, 7, 26, 25, -1, 25, 6, 7, -1, 5, 24, 27, -1, 27, 11, 5, -1, 27, 9, 11, -1, 8, 26, 7, -1]);
 end;
 
 procedure InitJinLOA4AnimatedPart261;
 begin
+IndexedFaceSet808.SetCoordIndex([0, 24, 25, -1, 25, 1, 0, -1, 2, 1, 25, -1, 25, 26, 2, -1, 2, 26, 8, -1, 8, 3, 2, -1, 10, 4, 9, -1, 9, 27, 10, -1, 10, 27, 24, -1, 24, 0, 10, -1, 1, 13, 12, -1, 12, 0, 1, -1, 2, 14, 13, -1, 13, 1, 2, -1, 3, 15, 14, -1, 14, 2, 3, -1, 10, 22, 16, -1, 16, 4, 10, -1, 5, 17, 18, -1, 18, 6, 5, -1, 6, 18, 19, -1, 19, 7, 6, -1, 7, 19, 20, -1, 20, 8, 7, -1, 9, 21, 23, -1, 23, 11, 9, -1, 8, 20, 15, -1, 15, 3, 8, -1, 4, 16, 21, -1, 21, 9, 4, -1, 0, 12, 22, -1, 22, 10, 0, -1, 11, 23, 17, -1, 17, 5, 11, -1, 6, 25, 24, -1, 24, 5, 6, -1, 7, 26, 25, -1, 25, 6, 7, -1, 5, 24, 27, -1, 27, 11, 5, -1, 27, 9, 11, -1, 8, 26, 7, -1]);
 TextureCoordinate809 := TTextureCoordinateNode.Create;
 TextureCoordinate809.SetPoint([Vector2(0.3562, 0.7836), Vector2(0.3424, 0.7815), Vector2(0.3432, 0.7614), Vector2(0.3553, 0.7628), Vector2(0.3328, 0.7723), Vector2(0.3344, 0.7557), Vector2(0.3248, 0.7567), Vector2(0.3294, 0.7475), Vector2(0.3666, 0.7703), Vector2(0.3614, 0.7771), Vector2(0.3598, 0.7618), Vector2(0.364, 0.76), Vector2(0.3542, 0.784), Vector2(0.3411, 0.7782), Vector2(0.3327, 0.7703), Vector2(0.3246, 0.7567), Vector2(0.3657, 0.7703), Vector2(0.3598, 0.7771), Vector2(0.3534, 0.7431), Vector2(0.3436, 0.742), Vector2(0.3428, 0.7423), Vector2(0.3522, 0.7429), Vector2(0.335, 0.743), Vector2(0.3345, 0.743), Vector2(0.3291, 0.7475), Vector2(0.3576, 0.7438), Vector2(0.3566, 0.7438), Vector2(0.3632, 0.7603)]);
 IndexedFaceSet808.TexCoord := TextureCoordinate809;
@@ -13789,11 +13922,11 @@ HAnimJoint802.FdChildren.Add(HAnimSegment803);
 HAnimJoint784.FdChildren.Add(HAnimJoint802);
 HAnimJoint811 := THAnimJointNode.Create;
 HAnimJoint811.X3DName := 'hanim_l_eyeball_joint';
-HAnimJoint811.X3DName := 'l_eyeball_joint';
+HAnimJoint811.FdName.Value := 'l_eyeball_joint';
 HAnimJoint811.Center := Vector3(0.0481, 1.4049, 0.083);
 HAnimSegment812 := THAnimSegmentNode.Create;
 HAnimSegment812.X3DName := 'hanim_l_eyeball';
-HAnimSegment812.X3DName := 'l_eyeball';
+HAnimSegment812.FdName.Value := 'l_eyeball';
 Shape813 := TShapeNode.Create;
 Shape813.X3DName := 'l_eyeball_Shape';
 Appearance814 := TAppearanceNode.Create;
@@ -13816,15 +13949,15 @@ HAnimJoint811.FdChildren.Add(HAnimSegment812);
 HAnimJoint784.FdChildren.Add(HAnimJoint811);
 HAnimJoint820 := THAnimJointNode.Create;
 HAnimJoint820.X3DName := 'hanim_r_eyeball_joint';
-HAnimJoint820.X3DName := 'r_eyeball_joint';
 end;
 
 procedure InitJinLOA4AnimatedPart262;
 begin
+HAnimJoint820.FdName.Value := 'r_eyeball_joint';
 HAnimJoint820.Center := Vector3(-0.0481, 1.4049, 0.083);
 HAnimSegment821 := THAnimSegmentNode.Create;
 HAnimSegment821.X3DName := 'hanim_r_eyeball';
-HAnimSegment821.X3DName := 'r_eyeball';
+HAnimSegment821.FdName.Value := 'r_eyeball';
 Shape822 := TShapeNode.Create;
 Shape822.X3DName := 'r_eyeball_Shape';
 Appearance823 := TAppearanceNode.Create;
@@ -13847,11 +13980,11 @@ HAnimJoint820.FdChildren.Add(HAnimSegment821);
 HAnimJoint784.FdChildren.Add(HAnimJoint820);
 HAnimJoint829 := THAnimJointNode.Create;
 HAnimJoint829.X3DName := 'hanim_l_eyebrow_joint';
-HAnimJoint829.X3DName := 'l_eyebrow_joint';
+HAnimJoint829.FdName.Value := 'l_eyebrow_joint';
 HAnimJoint829.Center := Vector3(0.0217, 1.4139, 0.1069);
 HAnimSegment830 := THAnimSegmentNode.Create;
 HAnimSegment830.X3DName := 'hanim_l_eyebrow';
-HAnimSegment830.X3DName := 'l_eyebrow';
+HAnimSegment830.FdName.Value := 'l_eyebrow';
 Shape831 := TShapeNode.Create;
 Shape831.X3DName := 'l_eyebrow_Shape';
 Appearance832 := TAppearanceNode.Create;
@@ -13860,11 +13993,11 @@ Appearance832.Texture := ImageTexture51;
 Shape831.Appearance := Appearance832;
 IndexedFaceSet835 := TIndexedFaceSetNode.Create;
 IndexedFaceSet835.CreaseAngle := 3.1416;
-IndexedFaceSet835.SetTexCoordIndex([0, 20, 21, -1, 21, 7, 0, -1, 3, 1, 8, -1, 8, 10, 3, -1, 1, 0, 7, -1, 7, 8, 1, -1, 0, 4, 5, -1, 5, 20, 0, -1, 3, 6, 1, -1, 1, 6, 4, -1, 4, 0, 1, -1, 5, 4, 11, -1, 11, 12, 5, -1, 2, 5, 12, -1, 12, 14, 2, -1, 6, 3, 15, -1, 15, 16, 6, -1, 4, 6, 16, -1, 16, 11, 4, -1, 8, 7, 13, -1, 13, 17, 8, -1, 21, 22, 13, -1, 13, 7, 21, -1, 9, 2, 14, -1, 14, 18, 9, -1, 3, 10, 19, -1, 19, 15, 3, -1, 10, 8, 17, -1, 17, 19, 10, -1, 20, 2, 9, -1, 9, 21, 20, -1, 5, 2, 20, -1, 21, 9, 18, -1, 18, 22, 21, -1]);
 end;
 
 procedure InitJinLOA4AnimatedPart263;
 begin
+IndexedFaceSet835.SetTexCoordIndex([0, 20, 21, -1, 21, 7, 0, -1, 3, 1, 8, -1, 8, 10, 3, -1, 1, 0, 7, -1, 7, 8, 1, -1, 0, 4, 5, -1, 5, 20, 0, -1, 3, 6, 1, -1, 1, 6, 4, -1, 4, 0, 1, -1, 5, 4, 11, -1, 11, 12, 5, -1, 2, 5, 12, -1, 12, 14, 2, -1, 6, 3, 15, -1, 15, 16, 6, -1, 4, 6, 16, -1, 16, 11, 4, -1, 8, 7, 13, -1, 13, 17, 8, -1, 21, 22, 13, -1, 13, 7, 21, -1, 9, 2, 14, -1, 14, 18, 9, -1, 3, 10, 19, -1, 19, 15, 3, -1, 10, 8, 17, -1, 17, 19, 10, -1, 20, 2, 9, -1, 9, 21, 20, -1, 5, 2, 20, -1, 21, 9, 18, -1, 18, 22, 21, -1]);
 IndexedFaceSet835.SetCoordIndex([2, 20, 21, -1, 21, 7, 2, -1, 4, 3, 8, -1, 8, 10, 4, -1, 3, 2, 7, -1, 7, 8, 3, -1, 2, 1, 5, -1, 5, 20, 2, -1, 4, 6, 3, -1, 3, 6, 1, -1, 1, 2, 3, -1, 5, 1, 12, -1, 12, 14, 5, -1, 0, 5, 14, -1, 14, 11, 0, -1, 6, 4, 13, -1, 13, 15, 6, -1, 1, 6, 15, -1, 15, 12, 1, -1, 8, 7, 16, -1, 16, 17, 8, -1, 21, 22, 16, -1, 16, 7, 21, -1, 9, 0, 11, -1, 11, 18, 9, -1, 4, 10, 19, -1, 19, 13, 4, -1, 10, 8, 17, -1, 17, 19, 10, -1, 20, 0, 9, -1, 9, 21, 20, -1, 5, 0, 20, -1, 21, 9, 18, -1, 18, 22, 21, -1]);
 TextureCoordinate836 := TTextureCoordinateNode.Create;
 TextureCoordinate836.SetPoint([Vector2(0.344, 0.8611), Vector2(0.3991, 0.8726), Vector2(0.2757, 0.8301), Vector2(0.4299, 0.8749), Vector2(0.3424, 0.8703), Vector2(0.297, 0.8558), Vector2(0.4, 0.8788), Vector2(0.3445, 0.8554), Vector2(0.397, 0.8649), Vector2(0.2794, 0.8281), Vector2(0.4294, 0.8703), Vector2(0.3456, 0.8724), Vector2(0.3008, 0.857), Vector2(0.3469, 0.8565), Vector2(0.2795, 0.829), Vector2(0.4293, 0.8745), Vector2(0.3996, 0.8793), Vector2(0.3963, 0.8659), Vector2(0.2847, 0.831), Vector2(0.4284, 0.8697), Vector2(0.3046, 0.8466), Vector2(0.3082, 0.8407), Vector2(0.3105, 0.8417)]);
@@ -13878,11 +14011,11 @@ HAnimJoint829.FdChildren.Add(HAnimSegment830);
 HAnimJoint784.FdChildren.Add(HAnimJoint829);
 HAnimJoint838 := THAnimJointNode.Create;
 HAnimJoint838.X3DName := 'hanim_r_eyebrow_joint';
-HAnimJoint838.X3DName := 'r_eyebrow_joint';
+HAnimJoint838.FdName.Value := 'r_eyebrow_joint';
 HAnimJoint838.Center := Vector3(-0.0217, 1.4139, 0.1069);
 HAnimSegment839 := THAnimSegmentNode.Create;
 HAnimSegment839.X3DName := 'hanim_r_eyebrow';
-HAnimSegment839.X3DName := 'r_eyebrow';
+HAnimSegment839.FdName.Value := 'r_eyebrow';
 Shape840 := TShapeNode.Create;
 Shape840.X3DName := 'r_eyebrow_Shape';
 Appearance841 := TAppearanceNode.Create;
@@ -13904,16 +14037,16 @@ HAnimSegment839.FdChildren.Add(Shape840);
 HAnimJoint838.FdChildren.Add(HAnimSegment839);
 HAnimJoint784.FdChildren.Add(HAnimJoint838);
 HAnimJoint847 := THAnimJointNode.Create;
-HAnimJoint847.X3DName := 'hanim_temporomandibular';
 end;
 
 procedure InitJinLOA4AnimatedPart264;
 begin
-HAnimJoint847.X3DName := 'temporomandibular';
+HAnimJoint847.X3DName := 'hanim_temporomandibular';
+HAnimJoint847.FdName.Value := 'temporomandibular';
 HAnimJoint847.Center := Vector3(0, 1.3129, 0.0154);
 HAnimSegment848 := THAnimSegmentNode.Create;
 HAnimSegment848.X3DName := 'hanim_jaw';
-HAnimSegment848.X3DName := 'jaw';
+HAnimSegment848.FdName.Value := 'jaw';
 Shape849 := TShapeNode.Create;
 Shape849.X3DName := 'jaw_Shape';
 Appearance850 := TAppearanceNode.Create;
@@ -13944,15 +14077,16 @@ HAnimJoint721.FdChildren.Add(HAnimJoint730);
 HAnimJoint712.FdChildren.Add(HAnimJoint721);
 HAnimJoint856 := THAnimJointNode.Create;
 HAnimJoint856.X3DName := 'hanim_l_sternoclavicular';
-HAnimJoint856.X3DName := 'l_sternoclavicular';
+HAnimJoint856.FdName.Value := 'l_sternoclavicular';
+HAnimJoint856.Rotation := Vector4(0, 0, 0.999999999999975, 0.0781818078864718);
 HAnimJoint856.Center := Vector3(0.0385, 1.2087, -0.0138);
 HAnimSegment857 := THAnimSegmentNode.Create;
-HAnimSegment857.X3DName := 'hanim_l_clavicle';
-HAnimSegment857.X3DName := 'l_clavicle';
 end;
 
 procedure InitJinLOA4AnimatedPart265;
 begin
+HAnimSegment857.X3DName := 'hanim_l_clavicle';
+HAnimSegment857.FdName.Value := 'l_clavicle';
 Shape858 := TShapeNode.Create;
 Shape858.X3DName := 'l_clavicle_Shape';
 Appearance859 := TAppearanceNode.Create;
@@ -13973,11 +14107,11 @@ HAnimSegment857.FdChildren.Add(Shape858);
 HAnimJoint856.FdChildren.Add(HAnimSegment857);
 HAnimJoint865 := THAnimJointNode.Create;
 HAnimJoint865.X3DName := 'hanim_l_acromioclavicular';
-HAnimJoint865.X3DName := 'l_acromioclavicular';
+HAnimJoint865.FdName.Value := 'l_acromioclavicular';
 HAnimJoint865.Center := Vector3(0.1229, 1.1918, -0.0129);
 HAnimSegment866 := THAnimSegmentNode.Create;
 HAnimSegment866.X3DName := 'hanim_l_scapula';
-HAnimSegment866.X3DName := 'l_scapula';
+HAnimSegment866.FdName.Value := 'l_scapula';
 Shape867 := TShapeNode.Create;
 Shape867.X3DName := 'l_scapula_Shape';
 Appearance868 := TAppearanceNode.Create;
@@ -13991,24 +14125,24 @@ IndexedFaceSet871.SetCoordIndex([5, 4, 0, -1, 0, 1, 5, -1, 4, 3, 2, -1, 2, 0, 4,
 TextureCoordinate872 := TTextureCoordinateNode.Create;
 TextureCoordinate872.SetPoint([Vector2(0.1715, 0.4655), Vector2(0.1797, 0.4646), Vector2(0.1569, 0.4642), Vector2(0.1474, 0.4856), Vector2(0.1708, 0.4854), Vector2(0.1963, 0.4863), Vector2(0.1544, 0.4288), Vector2(0.1782, 0.4286), Vector2(0.1538, 0.4251), Vector2(0.1784, 0.4249), Vector2(0.1544, 0.4288), Vector2(0.1782, 0.4286), Vector2(0.1538, 0.4251), Vector2(0.1784, 0.4249), Vector2(0.1703, 0.4865), Vector2(0.1895, 0.487), Vector2(0.1761, 0.4271), Vector2(0.1552, 0.4287), Vector2(0.1491, 0.4835), Vector2(0.1671, 0.4618)]);
 IndexedFaceSet871.TexCoord := TextureCoordinate872;
-Coordinate873 := TCoordinateNode.Create;
-Coordinate873.SetPoint([Vector3(0.1665, 1.2248, -0.015), Vector3(0.157, 1.2064, -0.0519), Vector3(0.1575, 1.2078, 0.0235), Vector3(0.1144, 1.2175, 0.0261), Vector3(0.126, 1.231, -0.015), Vector3(0.1231, 1.216, -0.0518), Vector3(0.1417, 1.1565, 0.0184), Vector3(0.1328, 1.1527, -0.0266), Vector3(0.1416, 1.1563, -0.0266), Vector3(0.1372, 1.1527, 0.0184), Vector3(0.0951, 1.2235, -0.0145), Vector3(0.0881, 1.211, -0.0386), Vector3(0.106, 1.1558, -0.0236), Vector3(0.106, 1.1559, 0.0132), Vector3(0.089, 1.2151, 0.0163), Vector3(0.0872, 1.1914, -0.0099)]);
 end;
 
 procedure InitJinLOA4AnimatedPart266;
 begin
+Coordinate873 := TCoordinateNode.Create;
+Coordinate873.SetPoint([Vector3(0.1665, 1.2248, -0.015), Vector3(0.157, 1.2064, -0.0519), Vector3(0.1575, 1.2078, 0.0235), Vector3(0.1144, 1.2175, 0.0261), Vector3(0.126, 1.231, -0.015), Vector3(0.1231, 1.216, -0.0518), Vector3(0.1417, 1.1565, 0.0184), Vector3(0.1328, 1.1527, -0.0266), Vector3(0.1416, 1.1563, -0.0266), Vector3(0.1372, 1.1527, 0.0184), Vector3(0.0951, 1.2235, -0.0145), Vector3(0.0881, 1.211, -0.0386), Vector3(0.106, 1.1558, -0.0236), Vector3(0.106, 1.1559, 0.0132), Vector3(0.089, 1.2151, 0.0163), Vector3(0.0872, 1.1914, -0.0099)]);
 IndexedFaceSet871.Coord := Coordinate873;
 Shape867.Geometry := IndexedFaceSet871;
 HAnimSegment866.FdChildren.Add(Shape867);
 HAnimJoint865.FdChildren.Add(HAnimSegment866);
 HAnimJoint874 := THAnimJointNode.Create;
 HAnimJoint874.X3DName := 'hanim_l_shoulder';
-HAnimJoint874.X3DName := 'l_shoulder';
-HAnimJoint874.Rotation := Vector4(0, 0, 0.999999994650664, 0.00027273597104628);
+HAnimJoint874.FdName.Value := 'l_shoulder';
+HAnimJoint874.Rotation := Vector4(0, 0, 1, 0.521436301555411);
 HAnimJoint874.Center := Vector3(0.1651, 1.1786, -0.0033);
 HAnimSegment875 := THAnimSegmentNode.Create;
 HAnimSegment875.X3DName := 'hanim_l_upperarm';
-HAnimSegment875.X3DName := 'l_upperarm';
+HAnimSegment875.FdName.Value := 'l_upperarm';
 Shape876 := TShapeNode.Create;
 Shape876.X3DName := 'l_upperarm_Shape';
 Appearance877 := TAppearanceNode.Create;
@@ -14030,17 +14164,17 @@ HAnimSegment875.FdChildren.Add(Shape876);
 HAnimJoint874.FdChildren.Add(HAnimSegment875);
 HAnimJoint883 := THAnimJointNode.Create;
 HAnimJoint883.X3DName := 'hanim_l_elbow';
-HAnimJoint883.X3DName := 'l_elbow';
+HAnimJoint883.FdName.Value := 'l_elbow';
 HAnimJoint883.Center := Vector3(0.1821, 0.9288, -0.0056);
 HAnimSegment884 := THAnimSegmentNode.Create;
 HAnimSegment884.X3DName := 'hanim_l_forearm';
-HAnimSegment884.X3DName := 'l_forearm';
-Shape885 := TShapeNode.Create;
-Shape885.X3DName := 'l_forearm_Shape';
+HAnimSegment884.FdName.Value := 'l_forearm';
 end;
 
 procedure InitJinLOA4AnimatedPart267;
 begin
+Shape885 := TShapeNode.Create;
+Shape885.X3DName := 'l_forearm_Shape';
 Appearance886 := TAppearanceNode.Create;
 Appearance886.Material := Material50;
 Appearance886.Texture := ImageTexture51;
@@ -14060,11 +14194,11 @@ HAnimSegment884.FdChildren.Add(Shape885);
 HAnimJoint883.FdChildren.Add(HAnimSegment884);
 HAnimJoint892 := THAnimJointNode.Create;
 HAnimJoint892.X3DName := 'hanim_l_radiocarpal';
-HAnimJoint892.X3DName := 'l_radiocarpal';
+HAnimJoint892.FdName.Value := 'l_radiocarpal';
 HAnimJoint892.Center := Vector3(0.1819, 0.7243, -0.005);
 HAnimSegment893 := THAnimSegmentNode.Create;
 HAnimSegment893.X3DName := 'hanim_l_carpal';
-HAnimSegment893.X3DName := 'l_carpal';
+HAnimSegment893.FdName.Value := 'l_carpal';
 Shape894 := TShapeNode.Create;
 Shape894.X3DName := 'l_carpal_Shape';
 Appearance895 := TAppearanceNode.Create;
@@ -14079,22 +14213,22 @@ TextureCoordinate899 := TTextureCoordinateNode.Create;
 TextureCoordinate899.SetPoint([Vector2(0.7729, 0.0334), Vector2(0.7695, 0.0151), Vector2(0.7598, 0.0161), Vector2(0.7624, 0.0345), Vector2(0.791, 0.0281), Vector2(0.7896, 0.0131), Vector2(0.8111, 0.0113), Vector2(0.813, 0.0266), Vector2(0.8476, 0.0256), Vector2(0.8461, 0.0079), Vector2(0.8312, 0.0091), Vector2(0.8327, 0.0273), Vector2(0.9162, 0.2899), Vector2(0.8453, 0.0081), Vector2(0.8466, 0.0257), Vector2(0.9122, 0.2724), Vector2(0.9531, 0.2644), Vector2(0.9573, 0.2786), Vector2(0.936, 0.2844), Vector2(0.9315, 0.2698), Vector2(0.9706, 0.2558), Vector2(0.9766, 0.2733), Vector2(0.8032, 0.0047), Vector2(0.8134, 0.033), Vector2(0.8325, 0.0338), Vector2(0.792, 0.0345), Vector2(0.7756, 0.0396), Vector2(0.7675, 0.0404), Vector2(0.9666, 0.2503), Vector2(0.9509, 0.2584), Vector2(0.9297, 0.2636), Vector2(0.9113, 0.266), Vector2(0.8439, 0.0324), Vector2(0.8447, 0.0323), Vector2(0.8081, 0.0397), Vector2(0.986, 0.2708), Vector2(0.9803, 0.2531), Vector2(0.9032, 0.2936), Vector2(0.8989, 0.2764), Vector2(0.9452, 0.2896), Vector2(0.9743, 0.2482), Vector2(0.9004, 0.2693), Vector2(0.9343, 0.2559)]);
 IndexedFaceSet898.TexCoord := TextureCoordinate899;
 Coordinate900 := TCoordinateNode.Create;
-Coordinate900.SetPoint([Vector3(0.1836, 0.7268, -0.0277), Vector3(0.1934, 0.7264, -0.0228), Vector3(0.1973, 0.7266, -0.0098), Vector3(0.1943, 0.727, 0.0111), Vector3(0.1886, 0.7269, 0.0198), Vector3(0.1685, 0.7267, 0.0115), Vector3(0.1668, 0.7263, -0.0099), Vector3(0.172, 0.7262, -0.0226), Vector3(0.1904, 0.7065, 0.025), Vector3(0.1714, 0.7052, -0.0273), Vector3(0.1966, 0.7085, 0.0023), Vector3(0.183, 0.7056, -0.034), Vector3(0.195, 0.7052, -0.0273), Vector3(0.1973, 0.709, -0.0124), Vector3(0.1678, 0.709, -0.0124), Vector3(0.1676, 0.7085, 0.0025), Vector3(0.1941, 0.7061, 0.0143), Vector3(0.1971, 0.7266, 0.0002), Vector3(0.1668, 0.7265, 0.0003), Vector3(0.1691, 0.7061, 0.0143), Vector3(0.1752, 0.7268, 0.0193), Vector3(0.1747, 0.7065, 0.0242), Vector3(0.1833, 0.7315, -0.0052), Vector3(0.191, 0.6995, 0.0137), Vector3(0.1935, 0.702, 0.0022), Vector3(0.1942, 0.7025, -0.0136), Vector3(0.1921, 0.6987, -0.0281), Vector3(0.1828, 0.6986, -0.0318), Vector3(0.1742, 0.6987, -0.0283), Vector3(0.1709, 0.7025, -0.0134), Vector3(0.1707, 0.702, 0.0026), Vector3(0.1709, 0.6995, 0.0138), Vector3(0.1766, 0.6999, 0.0219), Vector3(0.186, 0.6999, 0.0225), Vector3(0.1811, 0.6957, -0.0067)]);
-IndexedFaceSet898.Coord := Coordinate900;
 end;
 
 procedure InitJinLOA4AnimatedPart268;
 begin
+Coordinate900.SetPoint([Vector3(0.1836, 0.7268, -0.0277), Vector3(0.1934, 0.7264, -0.0228), Vector3(0.1973, 0.7266, -0.0098), Vector3(0.1943, 0.727, 0.0111), Vector3(0.1886, 0.7269, 0.0198), Vector3(0.1685, 0.7267, 0.0115), Vector3(0.1668, 0.7263, -0.0099), Vector3(0.172, 0.7262, -0.0226), Vector3(0.1904, 0.7065, 0.025), Vector3(0.1714, 0.7052, -0.0273), Vector3(0.1966, 0.7085, 0.0023), Vector3(0.183, 0.7056, -0.034), Vector3(0.195, 0.7052, -0.0273), Vector3(0.1973, 0.709, -0.0124), Vector3(0.1678, 0.709, -0.0124), Vector3(0.1676, 0.7085, 0.0025), Vector3(0.1941, 0.7061, 0.0143), Vector3(0.1971, 0.7266, 0.0002), Vector3(0.1668, 0.7265, 0.0003), Vector3(0.1691, 0.7061, 0.0143), Vector3(0.1752, 0.7268, 0.0193), Vector3(0.1747, 0.7065, 0.0242), Vector3(0.1833, 0.7315, -0.0052), Vector3(0.191, 0.6995, 0.0137), Vector3(0.1935, 0.702, 0.0022), Vector3(0.1942, 0.7025, -0.0136), Vector3(0.1921, 0.6987, -0.0281), Vector3(0.1828, 0.6986, -0.0318), Vector3(0.1742, 0.6987, -0.0283), Vector3(0.1709, 0.7025, -0.0134), Vector3(0.1707, 0.702, 0.0026), Vector3(0.1709, 0.6995, 0.0138), Vector3(0.1766, 0.6999, 0.0219), Vector3(0.186, 0.6999, 0.0225), Vector3(0.1811, 0.6957, -0.0067)]);
+IndexedFaceSet898.Coord := Coordinate900;
 Shape894.Geometry := IndexedFaceSet898;
 HAnimSegment893.FdChildren.Add(Shape894);
 HAnimJoint892.FdChildren.Add(HAnimSegment893);
 HAnimJoint901 := THAnimJointNode.Create;
 HAnimJoint901.X3DName := 'hanim_l_midcarpal_1';
-HAnimJoint901.X3DName := 'l_midcarpal_1';
+HAnimJoint901.FdName.Value := 'l_midcarpal_1';
 HAnimJoint901.Center := Vector3(0.1813, 0.7061, 0.0193);
 HAnimSegment902 := THAnimSegmentNode.Create;
 HAnimSegment902.X3DName := 'hanim_l_trapezium';
-HAnimSegment902.X3DName := 'l_trapezium';
+HAnimSegment902.FdName.Value := 'l_trapezium';
 Shape903 := TShapeNode.Create;
 Shape903.X3DName := 'l_trapezium_Shape';
 Appearance904 := TAppearanceNode.Create;
@@ -14116,19 +14250,19 @@ HAnimSegment902.FdChildren.Add(Shape903);
 HAnimJoint901.FdChildren.Add(HAnimSegment902);
 HAnimJoint910 := THAnimJointNode.Create;
 HAnimJoint910.X3DName := 'hanim_l_carpometacarpal_1';
-HAnimJoint910.X3DName := 'l_carpometacarpal_1';
+HAnimJoint910.FdName.Value := 'l_carpometacarpal_1';
 HAnimJoint910.Center := Vector3(0.1805, 0.6926, 0.026);
 HAnimSegment911 := THAnimSegmentNode.Create;
 HAnimSegment911.X3DName := 'hanim_l_metacarpal_1';
-HAnimSegment911.X3DName := 'l_metacarpal_1';
+HAnimSegment911.FdName.Value := 'l_metacarpal_1';
 Shape912 := TShapeNode.Create;
 Shape912.X3DName := 'l_metacarpal_1_Shape';
-Appearance913 := TAppearanceNode.Create;
-Appearance913.Material := Material50;
 end;
 
 procedure InitJinLOA4AnimatedPart269;
 begin
+Appearance913 := TAppearanceNode.Create;
+Appearance913.Material := Material50;
 Appearance913.Texture := ImageTexture51;
 Shape912.Appearance := Appearance913;
 IndexedFaceSet916 := TIndexedFaceSetNode.Create;
@@ -14146,11 +14280,11 @@ HAnimSegment911.FdChildren.Add(Shape912);
 HAnimJoint910.FdChildren.Add(HAnimSegment911);
 HAnimJoint919 := THAnimJointNode.Create;
 HAnimJoint919.X3DName := 'hanim_l_metacarpophalangeal_1';
-HAnimJoint919.X3DName := 'l_metacarpophalangeal_1';
+HAnimJoint919.FdName.Value := 'l_metacarpophalangeal_1';
 HAnimJoint919.Center := Vector3(0.181, 0.6728, 0.0358);
 HAnimSegment920 := THAnimSegmentNode.Create;
 HAnimSegment920.X3DName := 'hanim_l_carpal_proximal_phalanx_1';
-HAnimSegment920.X3DName := 'l_carpal_proximal_phalanx_1';
+HAnimSegment920.FdName.Value := 'l_carpal_proximal_phalanx_1';
 Shape921 := TShapeNode.Create;
 Shape921.X3DName := 'l_carpal_proximal_phalanx_1_Shape';
 Appearance922 := TAppearanceNode.Create;
@@ -14167,20 +14301,20 @@ IndexedFaceSet925.TexCoord := TextureCoordinate926;
 Coordinate927 := TCoordinateNode.Create;
 Coordinate927.SetPoint([Vector3(0.1956, 0.6692, 0.0317), Vector3(0.186, 0.6622, 0.0274), Vector3(0.1974, 0.6648, 0.0273), Vector3(0.1676, 0.6743, 0.0344), Vector3(0.1737, 0.6787, 0.0405), Vector3(0.1891, 0.6813, 0.0427), Vector3(0.1966, 0.6722, 0.0295), Vector3(0.1723, 0.6645, 0.0241), Vector3(0.1989, 0.6701, 0.0253), Vector3(0.1762, 0.6589, 0.0539), Vector3(0.188, 0.6637, 0.0524), Vector3(0.1854, 0.6539, 0.057), Vector3(0.1786, 0.6512, 0.0559), Vector3(0.1754, 0.6469, 0.0407), Vector3(0.1695, 0.654, 0.0499), Vector3(0.1727, 0.6507, 0.0518), Vector3(0.1768, 0.6451, 0.0444), Vector3(0.1932, 0.6548, 0.042), Vector3(0.1901, 0.6474, 0.0482), Vector3(0.1841, 0.6476, 0.0401), Vector3(0.1834, 0.6445, 0.0469), Vector3(0.1909, 0.6751, 0.0229), Vector3(0.191, 0.6765, 0.0245), Vector3(0.1847, 0.6835, 0.0354), Vector3(0.1762, 0.6817, 0.0342), Vector3(0.1728, 0.6782, 0.0286), Vector3(0.1756, 0.6742, 0.0224), Vector3(0.1745, 0.6639, 0.0187), Vector3(0.1848, 0.6614, 0.0209), Vector3(0.1943, 0.6638, 0.021), Vector3(0.1954, 0.6671, 0.0198), Vector3(0.1903, 0.6709, 0.0177), Vector3(0.1771, 0.6699, 0.0166)]);
 IndexedFaceSet925.Coord := Coordinate927;
-Shape921.Geometry := IndexedFaceSet925;
-HAnimSegment920.FdChildren.Add(Shape921);
 end;
 
 procedure InitJinLOA4AnimatedPart270;
 begin
+Shape921.Geometry := IndexedFaceSet925;
+HAnimSegment920.FdChildren.Add(Shape921);
 HAnimJoint919.FdChildren.Add(HAnimSegment920);
 HAnimJoint928 := THAnimJointNode.Create;
 HAnimJoint928.X3DName := 'hanim_l_carpal_interphalangeal_1';
-HAnimJoint928.X3DName := 'l_carpal_interphalangeal_1';
+HAnimJoint928.FdName.Value := 'l_carpal_interphalangeal_1';
 HAnimJoint928.Center := Vector3(0.1827, 0.6541, 0.0497);
 HAnimSegment929 := THAnimSegmentNode.Create;
 HAnimSegment929.X3DName := 'hanim_l_carpal_distal_phalanx_1';
-HAnimSegment929.X3DName := 'l_carpal_distal_phalanx_1';
+HAnimSegment929.FdName.Value := 'l_carpal_distal_phalanx_1';
 Shape930 := TShapeNode.Create;
 Shape930.X3DName := 'l_carpal_distal_phalanx_1_Shape';
 Appearance931 := TAppearanceNode.Create;
@@ -14206,17 +14340,17 @@ HAnimJoint901.FdChildren.Add(HAnimJoint910);
 HAnimJoint892.FdChildren.Add(HAnimJoint901);
 HAnimJoint937 := THAnimJointNode.Create;
 HAnimJoint937.X3DName := 'hanim_l_midcarpal_2';
-HAnimJoint937.X3DName := 'l_midcarpal_2';
+HAnimJoint937.FdName.Value := 'l_midcarpal_2';
 HAnimJoint937.Center := Vector3(0.1813, 0.707, 0.0084);
 HAnimSegment938 := THAnimSegmentNode.Create;
 HAnimSegment938.X3DName := 'hanim_l_trapezoid';
-HAnimSegment938.X3DName := 'l_trapezoid';
-Shape939 := TShapeNode.Create;
-Shape939.X3DName := 'l_trapezoid_Shape';
+HAnimSegment938.FdName.Value := 'l_trapezoid';
 end;
 
 procedure InitJinLOA4AnimatedPart271;
 begin
+Shape939 := TShapeNode.Create;
+Shape939.X3DName := 'l_trapezoid_Shape';
 Appearance940 := TAppearanceNode.Create;
 Appearance940.Material := Material50;
 Appearance940.Texture := ImageTexture51;
@@ -14236,11 +14370,11 @@ HAnimSegment938.FdChildren.Add(Shape939);
 HAnimJoint937.FdChildren.Add(HAnimSegment938);
 HAnimJoint946 := THAnimJointNode.Create;
 HAnimJoint946.X3DName := 'hanim_l_carpometacarpal_2';
-HAnimJoint946.X3DName := 'l_carpometacarpal_2';
+HAnimJoint946.FdName.Value := 'l_carpometacarpal_2';
 HAnimJoint946.Center := Vector3(0.1813, 0.6876, 0.0097);
 HAnimSegment947 := THAnimSegmentNode.Create;
 HAnimSegment947.X3DName := 'hanim_l_metacarpal_2';
-HAnimSegment947.X3DName := 'l_metacarpal_2';
+HAnimSegment947.FdName.Value := 'l_metacarpal_2';
 Shape948 := TShapeNode.Create;
 Shape948.X3DName := 'l_metacarpal_2_Shape';
 Appearance949 := TAppearanceNode.Create;
@@ -14255,23 +14389,23 @@ TextureCoordinate953 := TTextureCoordinateNode.Create;
 TextureCoordinate953.SetPoint([Vector2(0.8514, 0.0953), Vector2(0.8526, 0.0788), Vector2(0.846, 0.0768), Vector2(0.8466, 0.0958), Vector2(0.8195, 0.0808), Vector2(0.8225, 0.0994), Vector2(0.8225, 0.0994), Vector2(0.8195, 0.0808), Vector2(0.8903, 0.2261), Vector2(0.8467, 0.0958), Vector2(0.8381, 0.0441), Vector2(0.8136, 0.0488), Vector2(0.8561, 0.0728), Vector2(0.8532, 0.0697), Vector2(0.8381, 0.0441), Vector2(0.8136, 0.0488), Vector2(0.8436, 0.0662), Vector2(0.8533, 0.0697), Vector2(0.8503, 0.0646), Vector2(0.8461, 0.0998), Vector2(0.8248, 0.1027), Vector2(0.8248, 0.1027), Vector2(0.8462, 0.0997), Vector2(0.8498, 0.0994), Vector2(0.8184, 0.0977), Vector2(0.8157, 0.0811), Vector2(0.8157, 0.0809), Vector2(0.8184, 0.0977), Vector2(0.8165, 0.0457), Vector2(0.8341, 0.0424), Vector2(0.8341, 0.0424), Vector2(0.8165, 0.0457), Vector2(0.844, 0.0417), Vector2(0.8554, 0.0622), Vector2(0.8575, 0.0659), Vector2(0.8594, 0.0677), Vector2(0.8574, 0.0658), Vector2(0.844, 0.0417), Vector2(0.8099, 0.0493), Vector2(0.8099, 0.0493), Vector2(0.82, 0.101), Vector2(0.82, 0.101), Vector2(0.8821, 0.2087), Vector2(0.8838, 0.2252), Vector2(0.9098, 0.1997), Vector2(0.916, 0.2175), Vector2(0.8866, 0.2074), Vector2(0.904, 0.2568), Vector2(0.9273, 0.2479), Vector2(0.8814, 0.2316), Vector2(0.8847, 0.2342), Vector2(0.9197, 0.2166), Vector2(0.9083, 0.2577), Vector2(0.925, 0.2515), Vector2(0.8813, 0.2388), Vector2(0.8986, 0.2602), Vector2(0.931, 0.2468)]);
 IndexedFaceSet952.TexCoord := TextureCoordinate953;
 Coordinate954 := TCoordinateNode.Create;
-Coordinate954.SetPoint([Vector3(0.1934, 0.639, 0.021), Vector3(0.1828, 0.6391, 0.0241), Vector3(0.1732, 0.639, 0.021), Vector3(0.1951, 0.6577, 0.0217), Vector3(0.1706, 0.6578, 0.022), Vector3(0.1948, 0.6379, 0.0055), Vector3(0.1693, 0.6585, 0.0048), Vector3(0.1974, 0.6585, 0.0048), Vector3(0.1833, 0.6554, 0.0258), Vector3(0.2007, 0.6689, 0.0209), Vector3(0.1725, 0.6379, 0.0055), Vector3(0.167, 0.6859, 0.0032), Vector3(0.1989, 0.6859, 0.0032), Vector3(0.1972, 0.6885, 0.0171), Vector3(0.1669, 0.6885, 0.0171), Vector3(0.1723, 0.6645, 0.0241), Vector3(0.186, 0.6622, 0.0274), Vector3(0.1975, 0.6648, 0.0273), Vector3(0.1989, 0.6701, 0.0253), Vector3(0.1718, 0.6584, 0.0021), Vector3(0.1747, 0.6384, 0.0038), Vector3(0.1927, 0.6384, 0.0038), Vector3(0.1948, 0.6583, 0.0021), Vector3(0.1962, 0.6857, 0.0007), Vector3(0.169, 0.6857, 0.0007), Vector3(0.1828, 0.6351, 0.0228), Vector3(0.1902, 0.635, 0.0203), Vector3(0.1916, 0.6344, 0.0061), Vector3(0.1917, 0.6365, 0.0044), Vector3(0.1757, 0.6365, 0.0044), Vector3(0.1742, 0.6344, 0.0061), Vector3(0.1748, 0.635, 0.0204), Vector3(0.1848, 0.6664, 0.03), Vector3(0.1748, 0.6683, 0.0274), Vector3(0.1707, 0.6889, 0.0212), Vector3(0.1945, 0.6889, 0.0212), Vector3(0.1937, 0.6721, 0.0281), Vector3(0.1935, 0.6682, 0.0296), Vector3(0.1699, 0.6905, 0.0143), Vector3(0.1693, 0.6887, 0.0054), Vector3(0.1955, 0.6887, 0.0054), Vector3(0.1944, 0.6905, 0.0143)]);
-IndexedFaceSet952.Coord := Coordinate954;
 end;
 
 procedure InitJinLOA4AnimatedPart272;
 begin
+Coordinate954.SetPoint([Vector3(0.1934, 0.639, 0.021), Vector3(0.1828, 0.6391, 0.0241), Vector3(0.1732, 0.639, 0.021), Vector3(0.1951, 0.6577, 0.0217), Vector3(0.1706, 0.6578, 0.022), Vector3(0.1948, 0.6379, 0.0055), Vector3(0.1693, 0.6585, 0.0048), Vector3(0.1974, 0.6585, 0.0048), Vector3(0.1833, 0.6554, 0.0258), Vector3(0.2007, 0.6689, 0.0209), Vector3(0.1725, 0.6379, 0.0055), Vector3(0.167, 0.6859, 0.0032), Vector3(0.1989, 0.6859, 0.0032), Vector3(0.1972, 0.6885, 0.0171), Vector3(0.1669, 0.6885, 0.0171), Vector3(0.1723, 0.6645, 0.0241), Vector3(0.186, 0.6622, 0.0274), Vector3(0.1975, 0.6648, 0.0273), Vector3(0.1989, 0.6701, 0.0253), Vector3(0.1718, 0.6584, 0.0021), Vector3(0.1747, 0.6384, 0.0038), Vector3(0.1927, 0.6384, 0.0038), Vector3(0.1948, 0.6583, 0.0021), Vector3(0.1962, 0.6857, 0.0007), Vector3(0.169, 0.6857, 0.0007), Vector3(0.1828, 0.6351, 0.0228), Vector3(0.1902, 0.635, 0.0203), Vector3(0.1916, 0.6344, 0.0061), Vector3(0.1917, 0.6365, 0.0044), Vector3(0.1757, 0.6365, 0.0044), Vector3(0.1742, 0.6344, 0.0061), Vector3(0.1748, 0.635, 0.0204), Vector3(0.1848, 0.6664, 0.03), Vector3(0.1748, 0.6683, 0.0274), Vector3(0.1707, 0.6889, 0.0212), Vector3(0.1945, 0.6889, 0.0212), Vector3(0.1937, 0.6721, 0.0281), Vector3(0.1935, 0.6682, 0.0296), Vector3(0.1699, 0.6905, 0.0143), Vector3(0.1693, 0.6887, 0.0054), Vector3(0.1955, 0.6887, 0.0054), Vector3(0.1944, 0.6905, 0.0143)]);
+IndexedFaceSet952.Coord := Coordinate954;
 Shape948.Geometry := IndexedFaceSet952;
 HAnimSegment947.FdChildren.Add(Shape948);
 HAnimJoint946.FdChildren.Add(HAnimSegment947);
 HAnimJoint955 := THAnimJointNode.Create;
 HAnimJoint955.X3DName := 'hanim_l_metacarpophalangeal_2';
-HAnimJoint955.X3DName := 'l_metacarpophalangeal_2';
-HAnimJoint955.Rotation := Vector4(0.999999999249863, 0, 0, 0.000727295847194739);
+HAnimJoint955.FdName.Value := 'l_metacarpophalangeal_2';
+HAnimJoint955.Rotation := Vector4(0.99999999999997, 0, 0, 0.185454520167733);
 HAnimJoint955.Center := Vector3(0.1837, 0.6372, 0.0151);
 HAnimSegment956 := THAnimSegmentNode.Create;
 HAnimSegment956.X3DName := 'hanim_l_carpal_proximal_phalanx_2';
-HAnimSegment956.X3DName := 'l_carpal_proximal_phalanx_2';
+HAnimSegment956.FdName.Value := 'l_carpal_proximal_phalanx_2';
 Shape957 := TShapeNode.Create;
 Shape957.X3DName := 'l_carpal_proximal_phalanx_2_Shape';
 Appearance958 := TAppearanceNode.Create;
@@ -14293,18 +14427,18 @@ HAnimSegment956.FdChildren.Add(Shape957);
 HAnimJoint955.FdChildren.Add(HAnimSegment956);
 HAnimJoint964 := THAnimJointNode.Create;
 HAnimJoint964.X3DName := 'hanim_l_carpal_proximal_interphalangeal_2';
-HAnimJoint964.X3DName := 'l_carpal_proximal_interphalangeal_2';
+HAnimJoint964.FdName.Value := 'l_carpal_proximal_interphalangeal_2';
 HAnimJoint964.Center := Vector3(0.1817, 0.6068, 0.0142);
 HAnimSegment965 := THAnimSegmentNode.Create;
 HAnimSegment965.X3DName := 'hanim_l_carpal_middle_phalanx_2';
-HAnimSegment965.X3DName := 'l_carpal_middle_phalanx_2';
+HAnimSegment965.FdName.Value := 'l_carpal_middle_phalanx_2';
 Shape966 := TShapeNode.Create;
-Shape966.X3DName := 'l_carpal_middle_phalanx_2_Shape';
-Appearance967 := TAppearanceNode.Create;
 end;
 
 procedure InitJinLOA4AnimatedPart273;
 begin
+Shape966.X3DName := 'l_carpal_middle_phalanx_2_Shape';
+Appearance967 := TAppearanceNode.Create;
 Appearance967.Material := Material50;
 Appearance967.Texture := ImageTexture51;
 Shape966.Appearance := Appearance967;
@@ -14323,11 +14457,11 @@ HAnimSegment965.FdChildren.Add(Shape966);
 HAnimJoint964.FdChildren.Add(HAnimSegment965);
 HAnimJoint973 := THAnimJointNode.Create;
 HAnimJoint973.X3DName := 'hanim_l_carpal_distal_interphalangeal_2';
-HAnimJoint973.X3DName := 'l_carpal_distal_interphalangeal_2';
+HAnimJoint973.FdName.Value := 'l_carpal_distal_interphalangeal_2';
 HAnimJoint973.Center := Vector3(0.1807, 0.5816, 0.0134);
 HAnimSegment974 := THAnimSegmentNode.Create;
 HAnimSegment974.X3DName := 'hanim_l_carpal_distal_phalanx_2';
-HAnimSegment974.X3DName := 'l_carpal_distal_phalanx_2';
+HAnimSegment974.FdName.Value := 'l_carpal_distal_phalanx_2';
 Shape975 := TShapeNode.Create;
 Shape975.X3DName := 'l_carpal_distal_phalanx_2_Shape';
 Appearance976 := TAppearanceNode.Create;
@@ -14343,12 +14477,12 @@ TextureCoordinate980.SetPoint([Vector2(0.8542, 0.1553), Vector2(0.8574, 0.1518),
 IndexedFaceSet979.TexCoord := TextureCoordinate980;
 Coordinate981 := TCoordinateNode.Create;
 Coordinate981.SetPoint([Vector3(0.1878, 0.5784, 0.0189), Vector3(0.1878, 0.5785, 0.0082), Vector3(0.1861, 0.5703, 0.0183), Vector3(0.1861, 0.5704, 0.0085), Vector3(0.1727, 0.571, 0.0187), Vector3(0.1788, 0.5705, 0.0206), Vector3(0.1727, 0.5711, 0.0081), Vector3(0.1788, 0.5707, 0.0062), Vector3(0.1837, 0.5641, 0.0178), Vector3(0.1837, 0.5642, 0.0089), Vector3(0.1726, 0.5645, 0.0177), Vector3(0.178, 0.5638, 0.0196), Vector3(0.1726, 0.5646, 0.0092), Vector3(0.178, 0.564, 0.0071), Vector3(0.1844, 0.5622, 0.0133), Vector3(0.1734, 0.5622, 0.0133), Vector3(0.178, 0.5608, 0.0133), Vector3(0.1843, 0.5626, 0.0157), Vector3(0.1734, 0.5627, 0.0112), Vector3(0.1783, 0.5615, 0.0165), Vector3(0.1843, 0.5626, 0.011), Vector3(0.1734, 0.5627, 0.0155), Vector3(0.1783, 0.5614, 0.0103), Vector3(0.1721, 0.5817, 0.0187), Vector3(0.1883, 0.5843, 0.0083), Vector3(0.1883, 0.5842, 0.0189), Vector3(0.1836, 0.5861, 0.0186), Vector3(0.1836, 0.5862, 0.0087), Vector3(0.1756, 0.5861, 0.0186), Vector3(0.1721, 0.5818, 0.0085), Vector3(0.1756, 0.5862, 0.0087), Vector3(0.1799, 0.5813, 0.0214), Vector3(0.1799, 0.5814, 0.0061)]);
-IndexedFaceSet979.Coord := Coordinate981;
-Shape975.Geometry := IndexedFaceSet979;
 end;
 
 procedure InitJinLOA4AnimatedPart274;
 begin
+IndexedFaceSet979.Coord := Coordinate981;
+Shape975.Geometry := IndexedFaceSet979;
 HAnimSegment974.FdChildren.Add(Shape975);
 HAnimJoint973.FdChildren.Add(HAnimSegment974);
 HAnimJoint964.FdChildren.Add(HAnimJoint973);
@@ -14358,11 +14492,11 @@ HAnimJoint937.FdChildren.Add(HAnimJoint946);
 HAnimJoint892.FdChildren.Add(HAnimJoint937);
 HAnimJoint982 := THAnimJointNode.Create;
 HAnimJoint982.X3DName := 'hanim_l_midcarpal_3';
-HAnimJoint982.X3DName := 'l_midcarpal_3';
+HAnimJoint982.FdName.Value := 'l_midcarpal_3';
 HAnimJoint982.Center := Vector3(0.1811, 0.7085, -0.0048);
 HAnimSegment983 := THAnimSegmentNode.Create;
 HAnimSegment983.X3DName := 'hanim_l_capitate';
-HAnimSegment983.X3DName := 'l_capitate';
+HAnimSegment983.FdName.Value := 'l_capitate';
 Shape984 := TShapeNode.Create;
 Shape984.X3DName := 'l_capitate_Shape';
 Appearance985 := TAppearanceNode.Create;
@@ -14384,15 +14518,15 @@ HAnimSegment983.FdChildren.Add(Shape984);
 HAnimJoint982.FdChildren.Add(HAnimSegment983);
 HAnimJoint991 := THAnimJointNode.Create;
 HAnimJoint991.X3DName := 'hanim_l_carpometacarpal_3';
-HAnimJoint991.X3DName := 'l_carpometacarpal_3';
+HAnimJoint991.FdName.Value := 'l_carpometacarpal_3';
 HAnimJoint991.Center := Vector3(0.1811, 0.6858, -0.0063);
 HAnimSegment992 := THAnimSegmentNode.Create;
-HAnimSegment992.X3DName := 'hanim_l_metacarpal_3';
-HAnimSegment992.X3DName := 'l_metacarpal_3';
 end;
 
 procedure InitJinLOA4AnimatedPart275;
 begin
+HAnimSegment992.X3DName := 'hanim_l_metacarpal_3';
+HAnimSegment992.FdName.Value := 'l_metacarpal_3';
 Shape993 := TShapeNode.Create;
 Shape993.X3DName := 'l_metacarpal_3_Shape';
 Appearance994 := TAppearanceNode.Create;
@@ -14414,11 +14548,11 @@ HAnimSegment992.FdChildren.Add(Shape993);
 HAnimJoint991.FdChildren.Add(HAnimSegment992);
 HAnimJoint1000 := THAnimJointNode.Create;
 HAnimJoint1000.X3DName := 'hanim_l_metacarpophalangeal_3';
-HAnimJoint1000.X3DName := 'l_metacarpophalangeal_3';
+HAnimJoint1000.FdName.Value := 'l_metacarpophalangeal_3';
 HAnimJoint1000.Center := Vector3(0.1837, 0.635, -0.0039);
 HAnimSegment1001 := THAnimSegmentNode.Create;
 HAnimSegment1001.X3DName := 'hanim_l_carpal_proximal_phalanx_3';
-HAnimSegment1001.X3DName := 'l_carpal_proximal_phalanx_3';
+HAnimSegment1001.FdName.Value := 'l_carpal_proximal_phalanx_3';
 Shape1002 := TShapeNode.Create;
 Shape1002.X3DName := 'l_carpal_proximal_phalanx_3_Shape';
 Appearance1003 := TAppearanceNode.Create;
@@ -14431,12 +14565,12 @@ IndexedFaceSet1006.SetTexCoordIndex([0, 3, 2, -1, 2, 1, 0, -1, 4, 7, 47, -1, 47,
 IndexedFaceSet1006.SetCoordIndex([3, 4, 26, -1, 26, 21, 3, -1, 5, 6, 27, -1, 27, 25, 5, -1, 4, 23, 26, -1, 0, 14, 6, -1, 6, 5, 0, -1, 4, 3, 17, -1, 17, 1, 4, -1, 0, 5, 7, -1, 7, 2, 0, -1, 7, 4, 1, -1, 1, 2, 7, -1, 7, 5, 24, -1, 24, 22, 7, -1, 4, 7, 22, -1, 22, 23, 4, -1, 24, 5, 25, -1, 15, 13, 11, -1, 11, 17, 15, -1, 0, 8, 10, -1, 10, 14, 0, -1, 17, 11, 9, -1, 9, 1, 17, -1, 2, 12, 8, -1, 8, 0, 2, -1, 1, 9, 12, -1, 12, 2, 1, -1, 14, 10, 13, -1, 13, 15, 14, -1, 10, 8, 12, -1, 12, 13, 10, -1, 11, 13, 12, -1, 12, 9, 11, -1, 3, 21, 18, -1, 14, 15, 16, -1, 16, 6, 14, -1, 16, 15, 17, -1, 17, 3, 16, -1, 16, 20, 19, -1, 19, 6, 16, -1, 3, 18, 20, -1, 20, 16, 3, -1, 19, 27, 6, -1, 31, 30, 29, -1, 29, 28, 31, -1, 26, 28, 29, -1, 29, 21, 26, -1, 38, 37, 36, -1, 38, 36, 35, -1, 35, 34, 33, -1, 35, 33, 32, -1, 38, 35, 32, -1, 27, 30, 31, -1, 31, 25, 27, -1, 44, 43, 42, -1, 44, 42, 41, -1, 41, 40, 39, -1, 44, 41, 39, -1, 44, 39, 45, -1, 18, 32, 33, -1, 33, 20, 18, -1, 20, 33, 34, -1, 34, 19, 20, -1, 19, 34, 35, -1, 35, 27, 19, -1, 27, 35, 36, -1, 36, 30, 27, -1, 30, 36, 37, -1, 37, 29, 30, -1, 29, 37, 38, -1, 38, 21, 29, -1, 21, 38, 32, -1, 32, 18, 21, -1, 22, 39, 40, -1, 40, 23, 22, -1, 23, 40, 41, -1, 41, 26, 23, -1, 26, 41, 42, -1, 42, 28, 26, -1, 28, 42, 43, -1, 43, 31, 28, -1, 31, 43, 44, -1, 44, 25, 31, -1, 25, 44, 45, -1, 45, 24, 25, -1, 24, 45, 39, -1, 39, 22, 24, -1]);
 TextureCoordinate1007 := TTextureCoordinateNode.Create;
 TextureCoordinate1007.SetPoint([Vector2(0.8168, 0.105), Vector2(0.8225, 0.0994), Vector2(0.7939, 0.1016), Vector2(0.7996, 0.1065), Vector2(0.9311, 0.1887), Vector2(0.7939, 0.1016), Vector2(0.8225, 0.0994), Vector2(0.9145, 0.1932), Vector2(0.794, 0.107), Vector2(0.9232, 0.1611), Vector2(0.908, 0.1649), Vector2(0.8025, 0.1324), Vector2(0.818, 0.1313), Vector2(0.7986, 0.1359), Vector2(0.7957, 0.11), Vector2(0.7939, 0.1101), Vector2(0.794, 0.107), Vector2(0.8228, 0.1342), Vector2(0.8186, 0.1401), Vector2(0.819, 0.1409), Vector2(0.9081, 0.1606), Vector2(0.921, 0.1574), Vector2(0.8033, 0.1412), Vector2(0.8033, 0.142), Vector2(0.8231, 0.1042), Vector2(0.8212, 0.1078), Vector2(0.8231, 0.1042), Vector2(0.8236, 0.1075), Vector2(0.7948, 0.0956), Vector2(0.8206, 0.0932), Vector2(0.8206, 0.0932), Vector2(0.7948, 0.0956), Vector2(0.8249, 0.0987), Vector2(0.8253, 0.1032), Vector2(0.8258, 0.1063), Vector2(0.8253, 0.1032), Vector2(0.8249, 0.0987), Vector2(0.823, 0.0929), Vector2(0.823, 0.0929), Vector2(0.7917, 0.1017), Vector2(0.7916, 0.1064), Vector2(0.7918, 0.1091), Vector2(0.7916, 0.1063), Vector2(0.7917, 0.1017), Vector2(0.7927, 0.0957), Vector2(0.7927, 0.0957), Vector2(0.9376, 0.1925), Vector2(0.9098, 0.1997), Vector2(0.927, 0.1595), Vector2(0.9344, 0.1846), Vector2(0.9361, 0.1842), Vector2(0.9366, 0.1872), Vector2(0.9035, 0.1654), Vector2(0.9061, 0.1582), Vector2(0.9213, 0.1544), Vector2(0.9096, 0.1911), Vector2(0.9084, 0.195), Vector2(0.9074, 0.1918)]);
-IndexedFaceSet1006.TexCoord := TextureCoordinate1007;
-Coordinate1008 := TCoordinateNode.Create;
 end;
 
 procedure InitJinLOA4AnimatedPart276;
 begin
+IndexedFaceSet1006.TexCoord := TextureCoordinate1007;
+Coordinate1008 := TCoordinateNode.Create;
 Coordinate1008.SetPoint([Vector3(0.1721, 0.6032, -0.0089), Vector3(0.1912, 0.6058, -0.009), Vector3(0.1811, 0.6026, -0.0117), Vector3(0.1929, 0.6328, 0.0031), Vector3(0.1929, 0.6329, -0.0099), Vector3(0.1732, 0.6329, -0.0099), Vector3(0.1732, 0.6328, 0.0031), Vector3(0.1824, 0.6296, -0.0122), Vector3(0.1738, 0.599, -0.008), Vector3(0.1876, 0.5969, -0.0086), Vector3(0.1738, 0.5991, 0.0011), Vector3(0.1876, 0.597, 0.0018), Vector3(0.1811, 0.5961, -0.0086), Vector3(0.1811, 0.5962, 0.0021), Vector3(0.1721, 0.6034, 0.0017), Vector3(0.1811, 0.6028, 0.0049), Vector3(0.1824, 0.6296, 0.0054), Vector3(0.1912, 0.606, 0.0017), Vector3(0.1929, 0.6328, 0.0055), Vector3(0.1732, 0.6328, 0.0055), Vector3(0.1824, 0.6296, 0.0057), Vector3(0.1948, 0.6379, 0.0055), Vector3(0.1824, 0.6296, -0.0124), Vector3(0.1929, 0.6327, -0.0124), Vector3(0.1732, 0.6327, -0.0124), Vector3(0.1724, 0.6382, -0.0126), Vector3(0.1948, 0.6382, -0.0126), Vector3(0.1725, 0.6379, 0.0055), Vector3(0.1912, 0.6443, -0.012), Vector3(0.1912, 0.6443, 0.0044), Vector3(0.1747, 0.6443, 0.0044), Vector3(0.1746, 0.6443, -0.012), Vector3(0.1924, 0.6338, 0.0062), Vector3(0.1824, 0.6306, 0.0063), Vector3(0.1738, 0.6338, 0.0062), Vector3(0.1731, 0.6384, 0.0062), Vector3(0.1752, 0.6444, 0.0062), Vector3(0.1908, 0.6444, 0.0062), Vector3(0.1943, 0.6384, 0.0062), Vector3(0.1824, 0.6308, -0.0131), Vector3(0.192, 0.6336, -0.0133), Vector3(0.1938, 0.6383, -0.0135), Vector3(0.1905, 0.6442, -0.0135), Vector3(0.1754, 0.6442, -0.0135), Vector3(0.1735, 0.6383, -0.0135), Vector3(0.1742, 0.6335, -0.0133)]);
 IndexedFaceSet1006.Coord := Coordinate1008;
 Shape1002.Geometry := IndexedFaceSet1006;
@@ -14444,11 +14578,11 @@ HAnimSegment1001.FdChildren.Add(Shape1002);
 HAnimJoint1000.FdChildren.Add(HAnimSegment1001);
 HAnimJoint1009 := THAnimJointNode.Create;
 HAnimJoint1009.X3DName := 'hanim_l_carpal_proximal_interphalangeal_3';
-HAnimJoint1009.X3DName := 'l_carpal_proximal_interphalangeal_3';
+HAnimJoint1009.FdName.Value := 'l_carpal_proximal_interphalangeal_3';
 HAnimJoint1009.Center := Vector3(0.1817, 0.6032, -0.0035);
 HAnimSegment1010 := THAnimSegmentNode.Create;
 HAnimSegment1010.X3DName := 'hanim_l_carpal_middle_phalanx_3';
-HAnimSegment1010.X3DName := 'l_carpal_middle_phalanx_3';
+HAnimSegment1010.FdName.Value := 'l_carpal_middle_phalanx_3';
 Shape1011 := TShapeNode.Create;
 Shape1011.X3DName := 'l_carpal_middle_phalanx_3_Shape';
 Appearance1012 := TAppearanceNode.Create;
@@ -14470,17 +14604,17 @@ HAnimSegment1010.FdChildren.Add(Shape1011);
 HAnimJoint1009.FdChildren.Add(HAnimSegment1010);
 HAnimJoint1018 := THAnimJointNode.Create;
 HAnimJoint1018.X3DName := 'hanim_l_carpal_distal_interphalangeal_3';
-HAnimJoint1018.X3DName := 'l_carpal_distal_interphalangeal_3';
+HAnimJoint1018.FdName.Value := 'l_carpal_distal_interphalangeal_3';
 HAnimJoint1018.Center := Vector3(0.1807, 0.5753, -0.0038);
 HAnimSegment1019 := THAnimSegmentNode.Create;
 HAnimSegment1019.X3DName := 'hanim_l_carpal_distal_phalanx_3';
-HAnimSegment1019.X3DName := 'l_carpal_distal_phalanx_3';
-Shape1020 := TShapeNode.Create;
-Shape1020.X3DName := 'l_carpal_distal_phalanx_3_Shape';
+HAnimSegment1019.FdName.Value := 'l_carpal_distal_phalanx_3';
 end;
 
 procedure InitJinLOA4AnimatedPart277;
 begin
+Shape1020 := TShapeNode.Create;
+Shape1020.X3DName := 'l_carpal_distal_phalanx_3_Shape';
 Appearance1021 := TAppearanceNode.Create;
 Appearance1021.Material := Material50;
 Appearance1021.Texture := ImageTexture51;
@@ -14505,11 +14639,11 @@ HAnimJoint982.FdChildren.Add(HAnimJoint991);
 HAnimJoint892.FdChildren.Add(HAnimJoint982);
 HAnimJoint1027 := THAnimJointNode.Create;
 HAnimJoint1027.X3DName := 'hanim_l_midcarpal_4_5';
-HAnimJoint1027.X3DName := 'l_midcarpal_4_5';
+HAnimJoint1027.FdName.Value := 'l_midcarpal_4_5';
 HAnimJoint1027.Center := Vector3(0.1811, 0.7058, -0.0257);
 HAnimSegment1028 := THAnimSegmentNode.Create;
 HAnimSegment1028.X3DName := 'hanim_l_hamate';
-HAnimSegment1028.X3DName := 'l_hamate';
+HAnimSegment1028.FdName.Value := 'l_hamate';
 Shape1029 := TShapeNode.Create;
 Shape1029.X3DName := 'l_hamate_Shape';
 Appearance1030 := TAppearanceNode.Create;
@@ -14519,12 +14653,12 @@ Shape1029.Appearance := Appearance1030;
 IndexedFaceSet1033 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1033.CreaseAngle := 3.1416;
 IndexedFaceSet1033.SetTexCoordIndex([0, 3, 2, -1, 2, 1, 0, -1, 3, 6, 5, -1, 5, 4, 3, -1, 7, 10, 9, -1, 9, 8, 7, -1, 10, 28, 29, -1, 29, 9, 10, -1, 8, 11, 7, -1, 2, 3, 4, -1, 16, 15, 14, -1, 16, 14, 13, -1, 12, 16, 13, -1, 35, 37, 36, -1, 23, 22, 39, -1, 39, 38, 23, -1, 16, 12, 25, -1, 25, 24, 16, -1, 26, 19, 17, -1, 17, 27, 26, -1, 5, 25, 12, -1, 12, 4, 5, -1, 4, 12, 13, -1, 13, 2, 4, -1, 2, 13, 14, -1, 14, 1, 2, -1, 29, 32, 33, -1, 33, 9, 29, -1, 9, 33, 34, -1, 34, 8, 9, -1, 8, 34, 40, -1, 40, 11, 8, -1, 11, 40, 41, -1, 41, 30, 11, -1, 7, 43, 35, -1, 35, 10, 7, -1, 10, 35, 36, -1, 36, 28, 10, -1, 0, 18, 19, -1, 19, 3, 0, -1, 3, 19, 26, -1, 26, 6, 3, -1, 31, 42, 43, -1, 43, 7, 31, -1, 6, 20, 21, -1, 21, 5, 6, -1, 30, 39, 22, -1, 22, 11, 30, -1, 11, 22, 23, -1, 23, 7, 11, -1, 7, 23, 38, -1, 38, 31, 7, -1]);
-IndexedFaceSet1033.SetCoordIndex([6, 7, 4, -1, 4, 3, 6, -1, 7, 8, 9, -1, 9, 0, 7, -1, 11, 5, 1, -1, 1, 2, 11, -1, 5, 6, 3, -1, 3, 1, 5, -1, 2, 10, 11, -1, 4, 7, 0, -1, 17, 16, 15, -1, 17, 15, 14, -1, 13, 17, 14, -1, 20, 22, 21, -1, 27, 26, 25, -1, 25, 24, 27, -1, 17, 13, 12, -1, 12, 18, 17, -1, 23, 22, 20, -1, 20, 19, 23, -1, 9, 12, 13, -1, 13, 0, 9, -1, 0, 13, 14, -1, 14, 4, 0, -1, 4, 14, 15, -1, 15, 3, 4, -1, 3, 15, 16, -1, 16, 1, 3, -1, 1, 16, 17, -1, 17, 2, 1, -1, 2, 17, 18, -1, 18, 10, 2, -1, 10, 18, 12, -1, 12, 9, 10, -1, 11, 19, 20, -1, 20, 5, 11, -1, 5, 20, 21, -1, 21, 6, 5, -1, 6, 21, 22, -1, 22, 7, 6, -1, 7, 22, 23, -1, 23, 8, 7, -1, 8, 23, 19, -1, 19, 11, 8, -1, 8, 24, 25, -1, 25, 9, 8, -1, 9, 25, 26, -1, 26, 10, 9, -1, 10, 26, 27, -1, 27, 11, 10, -1, 11, 27, 24, -1, 24, 8, 11, -1]);
-TextureCoordinate1034 := TTextureCoordinateNode.Create;
 end;
 
 procedure InitJinLOA4AnimatedPart278;
 begin
+IndexedFaceSet1033.SetCoordIndex([6, 7, 4, -1, 4, 3, 6, -1, 7, 8, 9, -1, 9, 0, 7, -1, 11, 5, 1, -1, 1, 2, 11, -1, 5, 6, 3, -1, 3, 1, 5, -1, 2, 10, 11, -1, 4, 7, 0, -1, 17, 16, 15, -1, 17, 15, 14, -1, 13, 17, 14, -1, 20, 22, 21, -1, 27, 26, 25, -1, 25, 24, 27, -1, 17, 13, 12, -1, 12, 18, 17, -1, 23, 22, 20, -1, 20, 19, 23, -1, 9, 12, 13, -1, 13, 0, 9, -1, 0, 13, 14, -1, 14, 4, 0, -1, 4, 14, 15, -1, 15, 3, 4, -1, 3, 15, 16, -1, 16, 1, 3, -1, 1, 16, 17, -1, 17, 2, 1, -1, 2, 17, 18, -1, 18, 10, 2, -1, 10, 18, 12, -1, 12, 9, 10, -1, 11, 19, 20, -1, 20, 5, 11, -1, 5, 20, 21, -1, 21, 6, 5, -1, 6, 21, 22, -1, 22, 7, 6, -1, 7, 22, 23, -1, 23, 8, 7, -1, 8, 23, 19, -1, 19, 11, 8, -1, 8, 24, 25, -1, 25, 9, 8, -1, 9, 25, 26, -1, 26, 10, 9, -1, 10, 26, 27, -1, 27, 11, 10, -1, 11, 27, 24, -1, 24, 8, 11, -1]);
+TextureCoordinate1034 := TTextureCoordinateNode.Create;
 TextureCoordinate1034.SetPoint([Vector2(0.7624, 0.0345), Vector2(0.7525, 0.0502), Vector2(0.7571, 0.0508), Vector2(0.7729, 0.0334), Vector2(0.7734, 0.0512), Vector2(0.7924, 0.0508), Vector2(0.791, 0.0281), Vector2(0.9531, 0.2644), Vector2(0.9665, 0.2386), Vector2(0.9827, 0.2362), Vector2(0.9706, 0.2558), Vector2(0.9479, 0.2423), Vector2(0.7736, 0.0553), Vector2(0.7595, 0.0549), Vector2(0.7559, 0.0544), Vector2(0.7596, 0.0549), Vector2(0.7736, 0.0553), Vector2(0.7721, 0.0268), Vector2(0.7644, 0.0276), Vector2(0.7723, 0.0268), Vector2(0.7938, 0.0298), Vector2(0.795, 0.0487), Vector2(0.9457, 0.2448), Vector2(0.9501, 0.2632), Vector2(0.7926, 0.0543), Vector2(0.7926, 0.0544), Vector2(0.7903, 0.0215), Vector2(0.7903, 0.0215), Vector2(0.9803, 0.2531), Vector2(0.9874, 0.236), Vector2(0.9479, 0.2423), Vector2(0.9532, 0.2644), Vector2(0.9832, 0.2324), Vector2(0.9795, 0.2325), Vector2(0.9656, 0.2346), Vector2(0.9721, 0.2624), Vector2(0.9795, 0.2602), Vector2(0.9719, 0.2625), Vector2(0.9502, 0.2632), Vector2(0.9457, 0.2447), Vector2(0.9471, 0.2389), Vector2(0.9471, 0.2388), Vector2(0.9551, 0.2707), Vector2(0.955, 0.2707)]);
 IndexedFaceSet1033.TexCoord := TextureCoordinate1034;
 Coordinate1035 := TCoordinateNode.Create;
@@ -14535,11 +14669,11 @@ HAnimSegment1028.FdChildren.Add(Shape1029);
 HAnimJoint1027.FdChildren.Add(HAnimSegment1028);
 HAnimJoint1036 := THAnimJointNode.Create;
 HAnimJoint1036.X3DName := 'hanim_l_carpometacarpal_4';
-HAnimJoint1036.X3DName := 'l_carpometacarpal_4';
+HAnimJoint1036.FdName.Value := 'l_carpometacarpal_4';
 HAnimJoint1036.Center := Vector3(0.1811, 0.6863, -0.0199);
 HAnimSegment1037 := THAnimSegmentNode.Create;
 HAnimSegment1037.X3DName := 'hanim_l_metacarpal_4';
-HAnimSegment1037.X3DName := 'l_metacarpal_4';
+HAnimSegment1037.FdName.Value := 'l_metacarpal_4';
 Shape1038 := TShapeNode.Create;
 Shape1038.X3DName := 'l_metacarpal_4_Shape';
 Appearance1039 := TAppearanceNode.Create;
@@ -14561,15 +14695,15 @@ HAnimSegment1037.FdChildren.Add(Shape1038);
 HAnimJoint1036.FdChildren.Add(HAnimSegment1037);
 HAnimJoint1045 := THAnimJointNode.Create;
 HAnimJoint1045.X3DName := 'hanim_l_metacarpophalangeal_4';
-HAnimJoint1045.X3DName := 'l_metacarpophalangeal_4';
+HAnimJoint1045.FdName.Value := 'l_metacarpophalangeal_4';
 HAnimJoint1045.Center := Vector3(0.1837, 0.6341, -0.0214);
-HAnimSegment1046 := THAnimSegmentNode.Create;
-HAnimSegment1046.X3DName := 'hanim_l_carpal_proximal_phalanx_4';
 end;
 
 procedure InitJinLOA4AnimatedPart279;
 begin
-HAnimSegment1046.X3DName := 'l_carpal_proximal_phalanx_4';
+HAnimSegment1046 := THAnimSegmentNode.Create;
+HAnimSegment1046.X3DName := 'hanim_l_carpal_proximal_phalanx_4';
+HAnimSegment1046.FdName.Value := 'l_carpal_proximal_phalanx_4';
 Shape1047 := TShapeNode.Create;
 Shape1047.X3DName := 'l_carpal_proximal_phalanx_4_Shape';
 Appearance1048 := TAppearanceNode.Create;
@@ -14591,11 +14725,11 @@ HAnimSegment1046.FdChildren.Add(Shape1047);
 HAnimJoint1045.FdChildren.Add(HAnimSegment1046);
 HAnimJoint1054 := THAnimJointNode.Create;
 HAnimJoint1054.X3DName := 'hanim_l_carpal_proximal_interphalangeal_4';
-HAnimJoint1054.X3DName := 'l_carpal_proximal_interphalangeal_4';
+HAnimJoint1054.FdName.Value := 'l_carpal_proximal_interphalangeal_4';
 HAnimJoint1054.Center := Vector3(0.1817, 0.6066, -0.0206);
 HAnimSegment1055 := THAnimSegmentNode.Create;
 HAnimSegment1055.X3DName := 'hanim_l_carpal_middle_phalanx_4';
-HAnimSegment1055.X3DName := 'l_carpal_middle_phalanx_4';
+HAnimSegment1055.FdName.Value := 'l_carpal_middle_phalanx_4';
 Shape1056 := TShapeNode.Create;
 Shape1056.X3DName := 'l_carpal_middle_phalanx_4_Shape';
 Appearance1057 := TAppearanceNode.Create;
@@ -14607,12 +14741,12 @@ IndexedFaceSet1060.CreaseAngle := 3.1416;
 IndexedFaceSet1060.SetTexCoordIndex([3, 25, 24, -1, 24, 0, 3, -1, 4, 1, 5, -1, 3, 0, 7, -1, 7, 6, 3, -1, 5, 10, 9, -1, 9, 8, 5, -1, 11, 4, 5, -1, 5, 8, 11, -1, 11, 8, 12, -1, 27, 6, 7, -1, 7, 26, 27, -1, 12, 8, 9, -1, 9, 13, 12, -1, 10, 5, 1, -1, 1, 2, 10, -1, 4, 11, 15, -1, 15, 14, 4, -1, 0, 28, 29, -1, 29, 7, 0, -1, 16, 14, 15, -1, 15, 17, 16, -1, 4, 14, 16, -1, 16, 1, 4, -1, 12, 17, 15, -1, 15, 11, 12, -1, 29, 26, 7, -1, 0, 24, 28, -1, 2, 19, 18, -1, 18, 10, 2, -1, 6, 21, 20, -1, 20, 3, 6, -1, 10, 18, 22, -1, 22, 9, 10, -1, 27, 31, 21, -1, 21, 6, 27, -1, 9, 22, 23, -1, 23, 13, 9, -1, 3, 20, 30, -1, 30, 25, 3, -1, 20, 21, 31, -1, 31, 30, 20, -1, 18, 19, 23, -1, 23, 22, 18, -1]);
 IndexedFaceSet1060.SetCoordIndex([1, 15, 14, -1, 14, 7, 1, -1, 8, 14, 3, -1, 1, 7, 5, -1, 5, 18, 1, -1, 3, 2, 21, -1, 21, 4, 3, -1, 6, 8, 3, -1, 3, 4, 6, -1, 6, 4, 13, -1, 0, 18, 5, -1, 5, 13, 0, -1, 13, 4, 21, -1, 21, 0, 13, -1, 2, 3, 14, -1, 14, 15, 2, -1, 8, 6, 12, -1, 12, 11, 8, -1, 7, 10, 9, -1, 9, 5, 7, -1, 10, 11, 12, -1, 12, 9, 10, -1, 8, 11, 10, -1, 10, 14, 8, -1, 13, 9, 12, -1, 12, 6, 13, -1, 9, 13, 5, -1, 7, 14, 10, -1, 15, 17, 16, -1, 16, 2, 15, -1, 18, 20, 19, -1, 19, 1, 18, -1, 2, 16, 22, -1, 22, 21, 2, -1, 0, 23, 20, -1, 20, 18, 0, -1, 21, 22, 23, -1, 23, 0, 21, -1, 1, 19, 17, -1, 17, 15, 1, -1, 19, 20, 23, -1, 23, 17, 19, -1, 16, 17, 23, -1, 23, 22, 16, -1]);
 TextureCoordinate1061 := TTextureCoordinateNode.Create;
-TextureCoordinate1061.SetPoint([Vector2(0.9398, 0.1599), Vector2(0.7904, 0.1338), Vector2(0.7888, 0.1598), Vector2(0.9363, 0.1341), Vector2(0.7861, 0.131), Vector2(0.7859, 0.138), Vector2(0.9502, 0.1313), Vector2(0.9545, 0.1568), Vector2(0.7712, 0.1385), Vector2(0.7707, 0.1575), Vector2(0.7854, 0.1571), Vector2(0.771, 0.1315), Vector2(0.767, 0.1345), Vector2(0.7676, 0.1604), Vector2(0.786, 0.1292), Vector2(0.7713, 0.1297), Vector2(0.786, 0.129), Vector2(0.7713, 0.1294), Vector2(0.7847, 0.165), Vector2(0.7849, 0.1652), Vector2(0.9369, 0.1301), Vector2(0.9483, 0.1278), Vector2(0.7712, 0.1654), Vector2(0.7712, 0.1661), Vector2(0.9354, 0.1602), Vector2(0.9325, 0.1343), Vector2(0.9583, 0.1554), Vector2(0.9533, 0.1301), Vector2(0.9406, 0.1642), Vector2(0.9551, 0.1612), Vector2(0.9355, 0.1283), Vector2(0.9488, 0.1251)]);
-IndexedFaceSet1060.TexCoord := TextureCoordinate1061;
 end;
 
 procedure InitJinLOA4AnimatedPart280;
 begin
+TextureCoordinate1061.SetPoint([Vector2(0.9398, 0.1599), Vector2(0.7904, 0.1338), Vector2(0.7888, 0.1598), Vector2(0.9363, 0.1341), Vector2(0.7861, 0.131), Vector2(0.7859, 0.138), Vector2(0.9502, 0.1313), Vector2(0.9545, 0.1568), Vector2(0.7712, 0.1385), Vector2(0.7707, 0.1575), Vector2(0.7854, 0.1571), Vector2(0.771, 0.1315), Vector2(0.767, 0.1345), Vector2(0.7676, 0.1604), Vector2(0.786, 0.1292), Vector2(0.7713, 0.1297), Vector2(0.786, 0.129), Vector2(0.7713, 0.1294), Vector2(0.7847, 0.165), Vector2(0.7849, 0.1652), Vector2(0.9369, 0.1301), Vector2(0.9483, 0.1278), Vector2(0.7712, 0.1654), Vector2(0.7712, 0.1661), Vector2(0.9354, 0.1602), Vector2(0.9325, 0.1343), Vector2(0.9583, 0.1554), Vector2(0.9533, 0.1301), Vector2(0.9406, 0.1642), Vector2(0.9551, 0.1612), Vector2(0.9355, 0.1283), Vector2(0.9488, 0.1251)]);
+IndexedFaceSet1060.TexCoord := TextureCoordinate1061;
 Coordinate1062 := TCoordinateNode.Create;
 Coordinate1062.SetPoint([Vector3(0.1799, 0.5802, -0.0274), Vector3(0.1722, 0.5808, -0.0154), Vector3(0.1883, 0.5834, -0.0153), Vector3(0.1904, 0.6025, -0.0155), Vector3(0.1904, 0.6023, -0.0256), Vector3(0.1721, 0.607, -0.0259), Vector3(0.1912, 0.6094, -0.026), Vector3(0.1721, 0.6072, -0.0156), Vector3(0.1912, 0.6096, -0.0157), Vector3(0.1763, 0.6114, -0.0259), Vector3(0.1763, 0.6117, -0.0158), Vector3(0.1857, 0.6114, -0.0158), Vector3(0.1857, 0.6112, -0.0259), Vector3(0.1811, 0.6063, -0.0286), Vector3(0.1811, 0.6067, -0.0126), Vector3(0.1798, 0.5805, -0.0128), Vector3(0.1855, 0.5754, -0.0154), Vector3(0.18, 0.5751, -0.0153), Vector3(0.1722, 0.5807, -0.0251), Vector3(0.1737, 0.577, -0.0161), Vector3(0.1737, 0.5769, -0.0241), Vector3(0.1884, 0.5832, -0.0254), Vector3(0.1855, 0.5752, -0.0246), Vector3(0.1801, 0.5744, -0.0246)]);
 IndexedFaceSet1060.Coord := Coordinate1062;
@@ -14621,11 +14755,11 @@ HAnimSegment1055.FdChildren.Add(Shape1056);
 HAnimJoint1054.FdChildren.Add(HAnimSegment1055);
 HAnimJoint1063 := THAnimJointNode.Create;
 HAnimJoint1063.X3DName := 'hanim_l_carpal_distal_interphalangeal_4';
-HAnimJoint1063.X3DName := 'l_carpal_distal_interphalangeal_4';
+HAnimJoint1063.FdName.Value := 'l_carpal_distal_interphalangeal_4';
 HAnimJoint1063.Center := Vector3(0.1807, 0.5807, -0.0198);
 HAnimSegment1064 := THAnimSegmentNode.Create;
 HAnimSegment1064.X3DName := 'hanim_l_carpal_distal_phalanx_4';
-HAnimSegment1064.X3DName := 'l_carpal_distal_phalanx_4';
+HAnimSegment1064.FdName.Value := 'l_carpal_distal_phalanx_4';
 Shape1065 := TShapeNode.Create;
 Shape1065.X3DName := 'l_carpal_distal_phalanx_4_Shape';
 Appearance1066 := TAppearanceNode.Create;
@@ -14651,15 +14785,15 @@ HAnimJoint1036.FdChildren.Add(HAnimJoint1045);
 HAnimJoint1027.FdChildren.Add(HAnimJoint1036);
 HAnimJoint1072 := THAnimJointNode.Create;
 HAnimJoint1072.X3DName := 'hanim_l_carpometacarpal_5';
-HAnimJoint1072.X3DName := 'l_carpometacarpal_5';
-HAnimJoint1072.Center := Vector3(0.1816, 0.6883, -0.0328);
 end;
 
 procedure InitJinLOA4AnimatedPart281;
 begin
+HAnimJoint1072.FdName.Value := 'l_carpometacarpal_5';
+HAnimJoint1072.Center := Vector3(0.1816, 0.6883, -0.0328);
 HAnimSegment1073 := THAnimSegmentNode.Create;
 HAnimSegment1073.X3DName := 'hanim_l_metacarpal_5';
-HAnimSegment1073.X3DName := 'l_metacarpal_5';
+HAnimSegment1073.FdName.Value := 'l_metacarpal_5';
 Shape1074 := TShapeNode.Create;
 Shape1074.X3DName := 'l_metacarpal_5_Shape';
 Appearance1075 := TAppearanceNode.Create;
@@ -14681,11 +14815,11 @@ HAnimSegment1073.FdChildren.Add(Shape1074);
 HAnimJoint1072.FdChildren.Add(HAnimSegment1073);
 HAnimJoint1081 := THAnimJointNode.Create;
 HAnimJoint1081.X3DName := 'hanim_l_metacarpophalangeal_5';
-HAnimJoint1081.X3DName := 'l_metacarpophalangeal_5';
+HAnimJoint1081.FdName.Value := 'l_metacarpophalangeal_5';
 HAnimJoint1081.Center := Vector3(0.1833, 0.6381, -0.0371);
 HAnimSegment1082 := THAnimSegmentNode.Create;
 HAnimSegment1082.X3DName := 'hanim_l_carpal_proximal_phalanx_5';
-HAnimSegment1082.X3DName := 'l_carpal_proximal_phalanx_5';
+HAnimSegment1082.FdName.Value := 'l_carpal_proximal_phalanx_5';
 Shape1083 := TShapeNode.Create;
 Shape1083.X3DName := 'l_carpal_proximal_phalanx_5_Shape';
 Appearance1084 := TAppearanceNode.Create;
@@ -14695,12 +14829,12 @@ Shape1083.Appearance := Appearance1084;
 IndexedFaceSet1087 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1087.CreaseAngle := 3.1416;
 IndexedFaceSet1087.SetTexCoordIndex([0, 3, 2, -1, 2, 1, 0, -1, 4, 7, 6, -1, 6, 5, 4, -1, 1, 2, 9, -1, 9, 8, 1, -1, 40, 41, 7, -1, 7, 4, 40, -1, 8, 9, 11, -1, 11, 10, 8, -1, 5, 6, 39, -1, 39, 38, 5, -1, 6, 7, 41, -1, 41, 39, 6, -1, 2, 3, 11, -1, 11, 9, 2, -1, 12, 13, 8, -1, 8, 10, 12, -1, 14, 17, 44, -1, 44, 43, 14, -1, 4, 5, 17, -1, 17, 14, 4, -1, 13, 18, 1, -1, 1, 8, 13, -1, 40, 4, 14, -1, 14, 42, 40, -1, 18, 20, 19, -1, 5, 38, 45, -1, 45, 17, 5, -1, 21, 0, 1, -1, 1, 18, 21, -1, 45, 47, 46, -1, 46, 17, 45, -1, 18, 19, 23, -1, 23, 21, 18, -1, 46, 44, 17, -1, 18, 13, 24, -1, 24, 20, 18, -1, 13, 12, 25, -1, 25, 24, 13, -1, 42, 14, 43, -1, 43, 48, 42, -1, 30, 29, 28, -1, 30, 28, 27, -1, 26, 30, 27, -1, 24, 25, 29, -1, 29, 30, 24, -1, 25, 15, 28, -1, 28, 29, 25, -1, 15, 16, 27, -1, 27, 28, 15, -1, 36, 35, 34, -1, 37, 36, 34, -1, 31, 37, 34, -1, 31, 34, 33, -1, 31, 33, 32, -1, 20, 24, 30, -1, 30, 26, 20, -1, 23, 19, 35, -1, 35, 36, 23, -1, 19, 20, 34, -1, 34, 35, 19, -1, 20, 26, 33, -1, 33, 34, 20, -1, 26, 27, 32, -1, 32, 33, 26, -1, 27, 16, 31, -1, 31, 32, 27, -1, 16, 22, 37, -1, 37, 31, 16, -1, 22, 23, 36, -1, 36, 37, 22, -1]);
-IndexedFaceSet1087.SetCoordIndex([10, 8, 6, -1, 6, 11, 10, -1, 0, 3, 5, -1, 5, 9, 0, -1, 11, 6, 4, -1, 4, 1, 11, -1, 2, 7, 3, -1, 3, 0, 2, -1, 1, 4, 7, -1, 7, 2, 1, -1, 9, 5, 8, -1, 8, 10, 9, -1, 5, 3, 7, -1, 7, 8, 5, -1, 6, 8, 7, -1, 7, 4, 6, -1, 17, 13, 1, -1, 1, 2, 17, -1, 14, 15, 26, -1, 26, 25, 14, -1, 0, 9, 15, -1, 15, 14, 0, -1, 13, 12, 11, -1, 11, 1, 13, -1, 2, 0, 14, -1, 14, 17, 2, -1, 12, 34, 36, -1, 9, 10, 16, -1, 16, 15, 9, -1, 16, 10, 11, -1, 11, 12, 16, -1, 16, 35, 37, -1, 37, 15, 16, -1, 12, 36, 35, -1, 35, 16, 12, -1, 37, 26, 15, -1, 12, 13, 23, -1, 23, 34, 12, -1, 13, 17, 24, -1, 24, 23, 13, -1, 17, 14, 25, -1, 25, 24, 17, -1, 19, 20, 21, -1, 19, 21, 22, -1, 18, 19, 22, -1, 23, 24, 20, -1, 20, 19, 23, -1, 24, 25, 21, -1, 21, 20, 24, -1, 25, 26, 22, -1, 22, 21, 25, -1, 29, 30, 31, -1, 28, 29, 31, -1, 27, 28, 31, -1, 27, 31, 32, -1, 27, 32, 33, -1, 34, 23, 19, -1, 19, 18, 34, -1, 35, 36, 30, -1, 30, 29, 35, -1, 36, 34, 31, -1, 31, 30, 36, -1, 34, 18, 32, -1, 32, 31, 34, -1, 18, 22, 33, -1, 33, 32, 18, -1, 22, 26, 27, -1, 27, 33, 22, -1, 26, 37, 28, -1, 28, 27, 26, -1, 37, 35, 29, -1, 29, 28, 37, -1]);
-TextureCoordinate1088 := TTextureCoordinateNode.Create;
 end;
 
 procedure InitJinLOA4AnimatedPart282;
 begin
+IndexedFaceSet1087.SetCoordIndex([10, 8, 6, -1, 6, 11, 10, -1, 0, 3, 5, -1, 5, 9, 0, -1, 11, 6, 4, -1, 4, 1, 11, -1, 2, 7, 3, -1, 3, 0, 2, -1, 1, 4, 7, -1, 7, 2, 1, -1, 9, 5, 8, -1, 8, 10, 9, -1, 5, 3, 7, -1, 7, 8, 5, -1, 6, 8, 7, -1, 7, 4, 6, -1, 17, 13, 1, -1, 1, 2, 17, -1, 14, 15, 26, -1, 26, 25, 14, -1, 0, 9, 15, -1, 15, 14, 0, -1, 13, 12, 11, -1, 11, 1, 13, -1, 2, 0, 14, -1, 14, 17, 2, -1, 12, 34, 36, -1, 9, 10, 16, -1, 16, 15, 9, -1, 16, 10, 11, -1, 11, 12, 16, -1, 16, 35, 37, -1, 37, 15, 16, -1, 12, 36, 35, -1, 35, 16, 12, -1, 37, 26, 15, -1, 12, 13, 23, -1, 23, 34, 12, -1, 13, 17, 24, -1, 24, 23, 13, -1, 17, 14, 25, -1, 25, 24, 17, -1, 19, 20, 21, -1, 19, 21, 22, -1, 18, 19, 22, -1, 23, 24, 20, -1, 20, 19, 23, -1, 24, 25, 21, -1, 21, 20, 24, -1, 25, 26, 22, -1, 22, 21, 25, -1, 29, 30, 31, -1, 28, 29, 31, -1, 27, 28, 31, -1, 27, 31, 32, -1, 27, 32, 33, -1, 34, 23, 19, -1, 19, 18, 34, -1, 35, 36, 30, -1, 30, 29, 35, -1, 36, 34, 31, -1, 31, 30, 36, -1, 34, 18, 32, -1, 32, 31, 34, -1, 18, 22, 33, -1, 33, 32, 18, -1, 22, 26, 27, -1, 27, 33, 22, -1, 26, 37, 28, -1, 28, 27, 26, -1, 37, 35, 29, -1, 29, 28, 37, -1]);
+TextureCoordinate1088 := TTextureCoordinateNode.Create;
 TextureCoordinate1088.SetPoint([Vector2(0.7578, 0.1276), Vector2(0.7543, 0.1247), Vector2(0.753, 0.131), Vector2(0.7531, 0.1316), Vector2(0.9854, 0.1598), Vector2(0.9725, 0.1615), Vector2(0.9734, 0.1584), Vector2(0.9844, 0.1569), Vector2(0.7413, 0.123), Vector2(0.7403, 0.1293), Vector2(0.7378, 0.1249), Vector2(0.7401, 0.1299), Vector2(0.7405, 0.104), Vector2(0.7443, 0.1047), Vector2(0.9859, 0.1809), Vector2(0.7455, 0.0995), Vector2(0.766, 0.1015), Vector2(0.9713, 0.1822), Vector2(0.7589, 0.1059), Vector2(0.7648, 0.1066), Vector2(0.766, 0.1014), Vector2(0.7622, 0.1091), Vector2(0.7648, 0.1066), Vector2(0.7644, 0.1092), Vector2(0.7455, 0.0995), Vector2(0.7415, 0.0989), Vector2(0.7664, 0.0954), Vector2(0.7667, 0.0954), Vector2(0.7485, 0.0932), Vector2(0.7449, 0.0928), Vector2(0.7484, 0.0932), Vector2(0.7683, 0.1016), Vector2(0.7686, 0.0957), Vector2(0.7683, 0.0956), Vector2(0.7679, 0.1015), Vector2(0.7671, 0.1055), Vector2(0.7666, 0.1084), Vector2(0.7674, 0.1056), Vector2(0.9687, 0.1615), Vector2(0.9723, 0.1564), Vector2(0.9888, 0.1589), Vector2(0.9852, 0.1547), Vector2(0.9898, 0.1809), Vector2(0.9856, 0.1862), Vector2(0.9651, 0.1878), Vector2(0.9675, 0.1796), Vector2(0.9654, 0.1826), Vector2(0.9654, 0.1799), Vector2(0.9897, 0.1861)]);
 IndexedFaceSet1087.TexCoord := TextureCoordinate1088;
 Coordinate1089 := TCoordinateNode.Create;
@@ -14711,11 +14845,11 @@ HAnimSegment1082.FdChildren.Add(Shape1083);
 HAnimJoint1081.FdChildren.Add(HAnimSegment1082);
 HAnimJoint1090 := THAnimJointNode.Create;
 HAnimJoint1090.X3DName := 'hanim_l_carpal_proximal_interphalangeal_5';
-HAnimJoint1090.X3DName := 'l_carpal_proximal_interphalangeal_5';
+HAnimJoint1090.FdName.Value := 'l_carpal_proximal_interphalangeal_5';
 HAnimJoint1090.Center := Vector3(0.1817, 0.621, -0.0371);
 HAnimSegment1091 := THAnimSegmentNode.Create;
 HAnimSegment1091.X3DName := 'hanim_l_carpal_middle_phalanx_5';
-HAnimSegment1091.X3DName := 'l_carpal_middle_phalanx_5';
+HAnimSegment1091.FdName.Value := 'l_carpal_middle_phalanx_5';
 Shape1092 := TShapeNode.Create;
 Shape1092.X3DName := 'l_carpal_middle_phalanx_5_Shape';
 Appearance1093 := TAppearanceNode.Create;
@@ -14737,15 +14871,15 @@ HAnimSegment1091.FdChildren.Add(Shape1092);
 HAnimJoint1090.FdChildren.Add(HAnimSegment1091);
 HAnimJoint1099 := THAnimJointNode.Create;
 HAnimJoint1099.X3DName := 'hanim_l_carpal_distal_interphalangeal_5';
-HAnimJoint1099.X3DName := 'l_carpal_distal_interphalangeal_5';
+HAnimJoint1099.FdName.Value := 'l_carpal_distal_interphalangeal_5';
 HAnimJoint1099.Center := Vector3(0.1808, 0.6023, -0.037);
-HAnimSegment1100 := THAnimSegmentNode.Create;
-HAnimSegment1100.X3DName := 'hanim_l_carpal_distal_phalanx_5';
 end;
 
 procedure InitJinLOA4AnimatedPart283;
 begin
-HAnimSegment1100.X3DName := 'l_carpal_distal_phalanx_5';
+HAnimSegment1100 := THAnimSegmentNode.Create;
+HAnimSegment1100.X3DName := 'hanim_l_carpal_distal_phalanx_5';
+HAnimSegment1100.FdName.Value := 'l_carpal_distal_phalanx_5';
 Shape1101 := TShapeNode.Create;
 Shape1101.X3DName := 'l_carpal_distal_phalanx_5_Shape';
 Appearance1102 := TAppearanceNode.Create;
@@ -14777,18 +14911,19 @@ HAnimJoint856.FdChildren.Add(HAnimJoint865);
 HAnimJoint712.FdChildren.Add(HAnimJoint856);
 HAnimJoint1108 := THAnimJointNode.Create;
 HAnimJoint1108.X3DName := 'hanim_r_sternoclavicular';
-HAnimJoint1108.X3DName := 'r_sternoclavicular';
+HAnimJoint1108.FdName.Value := 'r_sternoclavicular';
+HAnimJoint1108.Rotation := Vector4(0, 0, 0.99999999999998, 6.20500349929312);
 HAnimJoint1108.Center := Vector3(-0.0385, 1.2087, -0.0138);
 HAnimSegment1109 := THAnimSegmentNode.Create;
 HAnimSegment1109.X3DName := 'hanim_r_clavicle';
-HAnimSegment1109.X3DName := 'r_clavicle';
-Shape1110 := TShapeNode.Create;
-Shape1110.X3DName := 'r_clavicle_Shape';
-Appearance1111 := TAppearanceNode.Create;
+HAnimSegment1109.FdName.Value := 'r_clavicle';
 end;
 
 procedure InitJinLOA4AnimatedPart284;
 begin
+Shape1110 := TShapeNode.Create;
+Shape1110.X3DName := 'r_clavicle_Shape';
+Appearance1111 := TAppearanceNode.Create;
 Appearance1111.Material := Material50;
 Appearance1111.Texture := ImageTexture51;
 Shape1110.Appearance := Appearance1111;
@@ -14806,11 +14941,11 @@ HAnimSegment1109.FdChildren.Add(Shape1110);
 HAnimJoint1108.FdChildren.Add(HAnimSegment1109);
 HAnimJoint1117 := THAnimJointNode.Create;
 HAnimJoint1117.X3DName := 'hanim_r_acromioclavicular';
-HAnimJoint1117.X3DName := 'r_acromioclavicular';
+HAnimJoint1117.FdName.Value := 'r_acromioclavicular';
 HAnimJoint1117.Center := Vector3(-0.1229, 1.1918, -0.0129);
 HAnimSegment1118 := THAnimSegmentNode.Create;
 HAnimSegment1118.X3DName := 'hanim_r_scapula';
-HAnimSegment1118.X3DName := 'r_scapula';
+HAnimSegment1118.FdName.Value := 'r_scapula';
 Shape1119 := TShapeNode.Create;
 Shape1119.X3DName := 'r_scapula_Shape';
 Appearance1120 := TAppearanceNode.Create;
@@ -14826,22 +14961,22 @@ TextureCoordinate1124.SetPoint([Vector2(0.1715, 0.4655), Vector2(0.1797, 0.4646)
 IndexedFaceSet1123.TexCoord := TextureCoordinate1124;
 Coordinate1125 := TCoordinateNode.Create;
 Coordinate1125.SetPoint([Vector3(-0.1665, 1.2248, -0.015), Vector3(-0.157, 1.2064, -0.0519), Vector3(-0.1575, 1.2078, 0.0235), Vector3(-0.1144, 1.2175, 0.0261), Vector3(-0.126, 1.231, -0.015), Vector3(-0.1231, 1.216, -0.0518), Vector3(-0.1417, 1.1565, 0.0184), Vector3(-0.1328, 1.1527, -0.0266), Vector3(-0.1416, 1.1563, -0.0266), Vector3(-0.1372, 1.1527, 0.0184), Vector3(-0.0951, 1.2235, -0.0145), Vector3(-0.0881, 1.211, -0.0386), Vector3(-0.106, 1.1558, -0.0236), Vector3(-0.106, 1.1559, 0.0132), Vector3(-0.089, 1.2151, 0.0163), Vector3(-0.0872, 1.1914, -0.0099)]);
-IndexedFaceSet1123.Coord := Coordinate1125;
-Shape1119.Geometry := IndexedFaceSet1123;
-HAnimSegment1118.FdChildren.Add(Shape1119);
 end;
 
 procedure InitJinLOA4AnimatedPart285;
 begin
+IndexedFaceSet1123.Coord := Coordinate1125;
+Shape1119.Geometry := IndexedFaceSet1123;
+HAnimSegment1118.FdChildren.Add(Shape1119);
 HAnimJoint1117.FdChildren.Add(HAnimSegment1118);
 HAnimJoint1126 := THAnimJointNode.Create;
 HAnimJoint1126.X3DName := 'hanim_r_shoulder';
-HAnimJoint1126.X3DName := 'r_shoulder';
-HAnimJoint1126.Rotation := Vector4(0, 0, 0.999999994651848, 6.28291257120854);
+HAnimJoint1126.FdName.Value := 'r_shoulder';
+HAnimJoint1126.Rotation := Vector4(0, 0, 0.999999999999997, 5.76174900562417);
 HAnimJoint1126.Center := Vector3(-0.1647, 1.1786, -0.0033);
 HAnimSegment1127 := THAnimSegmentNode.Create;
 HAnimSegment1127.X3DName := 'hanim_r_upperarm';
-HAnimSegment1127.X3DName := 'r_upperarm';
+HAnimSegment1127.FdName.Value := 'r_upperarm';
 Shape1128 := TShapeNode.Create;
 Shape1128.X3DName := 'r_upperarm_Shape';
 Appearance1129 := TAppearanceNode.Create;
@@ -14863,20 +14998,20 @@ HAnimSegment1127.FdChildren.Add(Shape1128);
 HAnimJoint1126.FdChildren.Add(HAnimSegment1127);
 HAnimJoint1135 := THAnimJointNode.Create;
 HAnimJoint1135.X3DName := 'hanim_r_elbow';
-HAnimJoint1135.X3DName := 'r_elbow';
+HAnimJoint1135.FdName.Value := 'r_elbow';
 HAnimJoint1135.Center := Vector3(-0.1817, 0.9288, -0.0056);
 HAnimSegment1136 := THAnimSegmentNode.Create;
 HAnimSegment1136.X3DName := 'hanim_r_forearm';
-HAnimSegment1136.X3DName := 'r_forearm';
+HAnimSegment1136.FdName.Value := 'r_forearm';
 Shape1137 := TShapeNode.Create;
 Shape1137.X3DName := 'r_forearm_Shape';
-Appearance1138 := TAppearanceNode.Create;
-Appearance1138.Material := Material50;
-Appearance1138.Texture := ImageTexture51;
 end;
 
 procedure InitJinLOA4AnimatedPart286;
 begin
+Appearance1138 := TAppearanceNode.Create;
+Appearance1138.Material := Material50;
+Appearance1138.Texture := ImageTexture51;
 Shape1137.Appearance := Appearance1138;
 IndexedFaceSet1141 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1141.CreaseAngle := 3.1416;
@@ -14893,11 +15028,11 @@ HAnimSegment1136.FdChildren.Add(Shape1137);
 HAnimJoint1135.FdChildren.Add(HAnimSegment1136);
 HAnimJoint1144 := THAnimJointNode.Create;
 HAnimJoint1144.X3DName := 'hanim_r_radiocarpal';
-HAnimJoint1144.X3DName := 'r_radiocarpal';
+HAnimJoint1144.FdName.Value := 'r_radiocarpal';
 HAnimJoint1144.Center := Vector3(-0.1816, 0.7243, -0.005);
 HAnimSegment1145 := THAnimSegmentNode.Create;
 HAnimSegment1145.X3DName := 'hanim_r_carpal';
-HAnimSegment1145.X3DName := 'r_carpal';
+HAnimSegment1145.FdName.Value := 'r_carpal';
 Shape1146 := TShapeNode.Create;
 Shape1146.X3DName := 'r_carpal_Shape';
 Appearance1147 := TAppearanceNode.Create;
@@ -14914,20 +15049,20 @@ IndexedFaceSet1150.TexCoord := TextureCoordinate1151;
 Coordinate1152 := TCoordinateNode.Create;
 Coordinate1152.SetPoint([Vector3(-0.1832, 0.7268, -0.0277), Vector3(-0.1931, 0.7264, -0.0228), Vector3(-0.1969, 0.7266, -0.0098), Vector3(-0.1939, 0.727, 0.0111), Vector3(-0.1883, 0.7269, 0.0198), Vector3(-0.1682, 0.7267, 0.0115), Vector3(-0.1665, 0.7263, -0.0099), Vector3(-0.1717, 0.7262, -0.0226), Vector3(-0.19, 0.7065, 0.025), Vector3(-0.1711, 0.7052, -0.0273), Vector3(-0.1963, 0.7085, 0.0023), Vector3(-0.1826, 0.7056, -0.034), Vector3(-0.1946, 0.7052, -0.0273), Vector3(-0.197, 0.709, -0.0124), Vector3(-0.1674, 0.709, -0.0124), Vector3(-0.1673, 0.7085, 0.0025), Vector3(-0.1937, 0.7061, 0.0143), Vector3(-0.1967, 0.7266, 0.0002), Vector3(-0.1665, 0.7265, 0.0003), Vector3(-0.1687, 0.7061, 0.0143), Vector3(-0.1748, 0.7268, 0.0193), Vector3(-0.1744, 0.7065, 0.0242), Vector3(-0.1829, 0.7315, -0.0052), Vector3(-0.1907, 0.6995, 0.0137), Vector3(-0.1932, 0.702, 0.0022), Vector3(-0.1938, 0.7025, -0.0136), Vector3(-0.1917, 0.6987, -0.0281), Vector3(-0.1825, 0.6986, -0.0318), Vector3(-0.1738, 0.6987, -0.0283), Vector3(-0.1705, 0.7025, -0.0134), Vector3(-0.1704, 0.702, 0.0027), Vector3(-0.1705, 0.6995, 0.0138), Vector3(-0.1762, 0.6999, 0.0219), Vector3(-0.1857, 0.6999, 0.0225), Vector3(-0.1807, 0.6957, -0.0067)]);
 IndexedFaceSet1150.Coord := Coordinate1152;
-Shape1146.Geometry := IndexedFaceSet1150;
-HAnimSegment1145.FdChildren.Add(Shape1146);
-HAnimJoint1144.FdChildren.Add(HAnimSegment1145);
 end;
 
 procedure InitJinLOA4AnimatedPart287;
 begin
+Shape1146.Geometry := IndexedFaceSet1150;
+HAnimSegment1145.FdChildren.Add(Shape1146);
+HAnimJoint1144.FdChildren.Add(HAnimSegment1145);
 HAnimJoint1153 := THAnimJointNode.Create;
 HAnimJoint1153.X3DName := 'hanim_r_midcarpal_1';
-HAnimJoint1153.X3DName := 'r_midcarpal_1';
+HAnimJoint1153.FdName.Value := 'r_midcarpal_1';
 HAnimJoint1153.Center := Vector3(-0.181, 0.7061, 0.0193);
 HAnimSegment1154 := THAnimSegmentNode.Create;
 HAnimSegment1154.X3DName := 'hanim_r_trapezium';
-HAnimSegment1154.X3DName := 'r_trapezium';
+HAnimSegment1154.FdName.Value := 'r_trapezium';
 Shape1155 := TShapeNode.Create;
 Shape1155.X3DName := 'r_trapezium_Shape';
 Appearance1156 := TAppearanceNode.Create;
@@ -14949,22 +15084,22 @@ HAnimSegment1154.FdChildren.Add(Shape1155);
 HAnimJoint1153.FdChildren.Add(HAnimSegment1154);
 HAnimJoint1162 := THAnimJointNode.Create;
 HAnimJoint1162.X3DName := 'hanim_r_carpometacarpal_1';
-HAnimJoint1162.X3DName := 'r_carpometacarpal_1';
+HAnimJoint1162.FdName.Value := 'r_carpometacarpal_1';
 HAnimJoint1162.Center := Vector3(-0.1801, 0.6926, 0.026);
 HAnimSegment1163 := THAnimSegmentNode.Create;
 HAnimSegment1163.X3DName := 'hanim_r_metacarpal_1';
-HAnimSegment1163.X3DName := 'r_metacarpal_1';
+HAnimSegment1163.FdName.Value := 'r_metacarpal_1';
 Shape1164 := TShapeNode.Create;
 Shape1164.X3DName := 'r_metacarpal_1_Shape';
 Appearance1165 := TAppearanceNode.Create;
 Appearance1165.Material := Material50;
-Appearance1165.Texture := ImageTexture51;
-Shape1164.Appearance := Appearance1165;
-IndexedFaceSet1168 := TIndexedFaceSetNode.Create;
 end;
 
 procedure InitJinLOA4AnimatedPart288;
 begin
+Appearance1165.Texture := ImageTexture51;
+Shape1164.Appearance := Appearance1165;
+IndexedFaceSet1168 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1168.CreaseAngle := 3.1416;
 IndexedFaceSet1168.SetTexCoordIndex([0, 1, 2, -1, 2, 3, 0, -1, 27, 26, 28, -1, 28, 4, 27, -1, 3, 2, 7, -1, 7, 6, 3, -1, 28, 29, 30, -1, 30, 4, 28, -1, 10, 6, 7, -1, 13, 14, 15, -1, 12, 13, 15, -1, 11, 12, 15, -1, 16, 17, 18, -1, 18, 19, 16, -1, 20, 21, 22, -1, 22, 23, 20, -1, 21, 24, 25, -1, 25, 22, 21, -1, 6, 10, 23, -1, 23, 22, 6, -1, 10, 8, 20, -1, 20, 23, 10, -1, 8, 5, 21, -1, 21, 20, 8, -1, 5, 0, 24, -1, 24, 21, 5, -1, 0, 3, 25, -1, 25, 24, 0, -1, 3, 6, 22, -1, 22, 25, 3, -1, 30, 29, 35, -1, 35, 34, 30, -1, 8, 10, 16, -1, 16, 19, 8, -1, 10, 7, 17, -1, 17, 16, 10, -1, 7, 9, 18, -1, 18, 17, 7, -1, 4, 30, 33, -1, 33, 32, 4, -1, 9, 7, 11, -1, 11, 15, 9, -1, 7, 2, 12, -1, 12, 11, 7, -1, 2, 1, 13, -1, 13, 12, 2, -1, 27, 4, 32, -1, 32, 31, 27, -1]);
 IndexedFaceSet1168.SetCoordIndex([1, 8, 9, -1, 9, 2, 1, -1, 8, 1, 0, -1, 0, 10, 8, -1, 2, 9, 6, -1, 6, 3, 2, -1, 0, 4, 7, -1, 7, 10, 0, -1, 5, 3, 6, -1, 25, 21, 22, -1, 24, 25, 22, -1, 23, 24, 22, -1, 19, 20, 17, -1, 17, 18, 19, -1, 13, 14, 11, -1, 11, 12, 13, -1, 14, 15, 16, -1, 16, 11, 14, -1, 3, 5, 12, -1, 12, 11, 3, -1, 5, 4, 13, -1, 13, 12, 5, -1, 4, 0, 14, -1, 14, 13, 4, -1, 0, 1, 15, -1, 15, 14, 0, -1, 1, 2, 16, -1, 16, 15, 1, -1, 2, 3, 11, -1, 11, 16, 2, -1, 7, 4, 18, -1, 18, 17, 7, -1, 4, 5, 19, -1, 19, 18, 4, -1, 5, 6, 20, -1, 20, 19, 5, -1, 6, 7, 17, -1, 17, 20, 6, -1, 10, 7, 22, -1, 22, 21, 10, -1, 7, 6, 23, -1, 23, 22, 7, -1, 6, 9, 24, -1, 24, 23, 6, -1, 9, 8, 25, -1, 25, 24, 9, -1, 8, 10, 21, -1, 21, 25, 8, -1]);
@@ -14979,11 +15114,11 @@ HAnimSegment1163.FdChildren.Add(Shape1164);
 HAnimJoint1162.FdChildren.Add(HAnimSegment1163);
 HAnimJoint1171 := THAnimJointNode.Create;
 HAnimJoint1171.X3DName := 'hanim_r_metacarpophalangeal_1';
-HAnimJoint1171.X3DName := 'r_metacarpophalangeal_1';
+HAnimJoint1171.FdName.Value := 'r_metacarpophalangeal_1';
 HAnimJoint1171.Center := Vector3(-0.1807, 0.6728, 0.0358);
 HAnimSegment1172 := THAnimSegmentNode.Create;
 HAnimSegment1172.X3DName := 'hanim_r_carpal_proximal_phalanx_1';
-HAnimSegment1172.X3DName := 'r_carpal_proximal_phalanx_1';
+HAnimSegment1172.FdName.Value := 'r_carpal_proximal_phalanx_1';
 Shape1173 := TShapeNode.Create;
 Shape1173.X3DName := 'r_carpal_proximal_phalanx_1_Shape';
 Appearance1174 := TAppearanceNode.Create;
@@ -15002,18 +15137,18 @@ Coordinate1179.SetPoint([Vector3(-0.1952, 0.6692, 0.0317), Vector3(-0.1856, 0.66
 IndexedFaceSet1177.Coord := Coordinate1179;
 Shape1173.Geometry := IndexedFaceSet1177;
 HAnimSegment1172.FdChildren.Add(Shape1173);
-HAnimJoint1171.FdChildren.Add(HAnimSegment1172);
-HAnimJoint1180 := THAnimJointNode.Create;
-HAnimJoint1180.X3DName := 'hanim_r_carpal_interphalangeal_1';
 end;
 
 procedure InitJinLOA4AnimatedPart289;
 begin
-HAnimJoint1180.X3DName := 'r_carpal_interphalangeal_1';
+HAnimJoint1171.FdChildren.Add(HAnimSegment1172);
+HAnimJoint1180 := THAnimJointNode.Create;
+HAnimJoint1180.X3DName := 'hanim_r_carpal_interphalangeal_1';
+HAnimJoint1180.FdName.Value := 'r_carpal_interphalangeal_1';
 HAnimJoint1180.Center := Vector3(-0.1823, 0.6541, 0.0497);
 HAnimSegment1181 := THAnimSegmentNode.Create;
 HAnimSegment1181.X3DName := 'hanim_r_carpal_distal_phalanx_1';
-HAnimSegment1181.X3DName := 'r_carpal_distal_phalanx_1';
+HAnimSegment1181.FdName.Value := 'r_carpal_distal_phalanx_1';
 Shape1182 := TShapeNode.Create;
 Shape1182.X3DName := 'r_carpal_distal_phalanx_1_Shape';
 Appearance1183 := TAppearanceNode.Create;
@@ -15039,20 +15174,20 @@ HAnimJoint1153.FdChildren.Add(HAnimJoint1162);
 HAnimJoint1144.FdChildren.Add(HAnimJoint1153);
 HAnimJoint1189 := THAnimJointNode.Create;
 HAnimJoint1189.X3DName := 'hanim_r_midcarpal_2';
-HAnimJoint1189.X3DName := 'r_midcarpal_2';
+HAnimJoint1189.FdName.Value := 'r_midcarpal_2';
 HAnimJoint1189.Center := Vector3(-0.181, 0.707, 0.0084);
 HAnimSegment1190 := THAnimSegmentNode.Create;
 HAnimSegment1190.X3DName := 'hanim_r_trapezoid';
-HAnimSegment1190.X3DName := 'r_trapezoid';
+HAnimSegment1190.FdName.Value := 'r_trapezoid';
 Shape1191 := TShapeNode.Create;
 Shape1191.X3DName := 'r_trapezoid_Shape';
-Appearance1192 := TAppearanceNode.Create;
-Appearance1192.Material := Material50;
-Appearance1192.Texture := ImageTexture51;
 end;
 
 procedure InitJinLOA4AnimatedPart290;
 begin
+Appearance1192 := TAppearanceNode.Create;
+Appearance1192.Material := Material50;
+Appearance1192.Texture := ImageTexture51;
 Shape1191.Appearance := Appearance1192;
 IndexedFaceSet1195 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1195.CreaseAngle := 3.1416;
@@ -15069,11 +15204,11 @@ HAnimSegment1190.FdChildren.Add(Shape1191);
 HAnimJoint1189.FdChildren.Add(HAnimSegment1190);
 HAnimJoint1198 := THAnimJointNode.Create;
 HAnimJoint1198.X3DName := 'hanim_r_carpometacarpal_2';
-HAnimJoint1198.X3DName := 'r_carpometacarpal_2';
+HAnimJoint1198.FdName.Value := 'r_carpometacarpal_2';
 HAnimJoint1198.Center := Vector3(-0.1809, 0.6876, 0.0097);
 HAnimSegment1199 := THAnimSegmentNode.Create;
 HAnimSegment1199.X3DName := 'hanim_r_metacarpal_2';
-HAnimSegment1199.X3DName := 'r_metacarpal_2';
+HAnimSegment1199.FdName.Value := 'r_metacarpal_2';
 Shape1200 := TShapeNode.Create;
 Shape1200.X3DName := 'r_metacarpal_2_Shape';
 Appearance1201 := TAppearanceNode.Create;
@@ -15090,21 +15225,21 @@ IndexedFaceSet1204.TexCoord := TextureCoordinate1205;
 Coordinate1206 := TCoordinateNode.Create;
 Coordinate1206.SetPoint([Vector3(-0.193, 0.639, 0.021), Vector3(-0.1824, 0.6391, 0.0241), Vector3(-0.1728, 0.639, 0.021), Vector3(-0.1947, 0.6577, 0.0217), Vector3(-0.1702, 0.6578, 0.022), Vector3(-0.1945, 0.6379, 0.0055), Vector3(-0.1689, 0.6585, 0.0048), Vector3(-0.197, 0.6585, 0.0048), Vector3(-0.1829, 0.6554, 0.0258), Vector3(-0.2004, 0.6689, 0.0209), Vector3(-0.1721, 0.6379, 0.0055), Vector3(-0.1666, 0.6859, 0.0032), Vector3(-0.1985, 0.6859, 0.0032), Vector3(-0.1968, 0.6885, 0.0171), Vector3(-0.1665, 0.6885, 0.0171), Vector3(-0.1719, 0.6645, 0.0241), Vector3(-0.1856, 0.6622, 0.0274), Vector3(-0.1971, 0.6648, 0.0273), Vector3(-0.1985, 0.6701, 0.0253), Vector3(-0.1714, 0.6584, 0.0021), Vector3(-0.1743, 0.6384, 0.0038), Vector3(-0.1923, 0.6384, 0.0038), Vector3(-0.1944, 0.6583, 0.0021), Vector3(-0.1958, 0.6857, 0.0007), Vector3(-0.1686, 0.6857, 0.0007), Vector3(-0.1824, 0.6351, 0.0228), Vector3(-0.1898, 0.635, 0.0203), Vector3(-0.1912, 0.6344, 0.0061), Vector3(-0.1913, 0.6365, 0.0044), Vector3(-0.1754, 0.6365, 0.0044), Vector3(-0.1738, 0.6344, 0.0061), Vector3(-0.1744, 0.635, 0.0204), Vector3(-0.1844, 0.6664, 0.03), Vector3(-0.1744, 0.6683, 0.0274), Vector3(-0.1703, 0.6889, 0.0212), Vector3(-0.1941, 0.6889, 0.0212), Vector3(-0.1933, 0.6721, 0.0281), Vector3(-0.1931, 0.6682, 0.0296), Vector3(-0.1695, 0.6905, 0.0143), Vector3(-0.1689, 0.6887, 0.0054), Vector3(-0.1952, 0.6887, 0.0054), Vector3(-0.194, 0.6905, 0.0143)]);
 IndexedFaceSet1204.Coord := Coordinate1206;
-Shape1200.Geometry := IndexedFaceSet1204;
-HAnimSegment1199.FdChildren.Add(Shape1200);
-HAnimJoint1198.FdChildren.Add(HAnimSegment1199);
 end;
 
 procedure InitJinLOA4AnimatedPart291;
 begin
+Shape1200.Geometry := IndexedFaceSet1204;
+HAnimSegment1199.FdChildren.Add(Shape1200);
+HAnimJoint1198.FdChildren.Add(HAnimSegment1199);
 HAnimJoint1207 := THAnimJointNode.Create;
 HAnimJoint1207.X3DName := 'hanim_r_metacarpophalangeal_2';
-HAnimJoint1207.X3DName := 'r_metacarpophalangeal_2';
-HAnimJoint1207.Rotation := Vector4(1.00000000019221, 0, 0, 0.0010909438781396);
+HAnimJoint1207.FdName.Value := 'r_metacarpophalangeal_2';
+HAnimJoint1207.Rotation := Vector4(1, 0, 0, 0.395454519716174);
 HAnimJoint1207.Center := Vector3(-0.1834, 0.6372, 0.0151);
 HAnimSegment1208 := THAnimSegmentNode.Create;
 HAnimSegment1208.X3DName := 'hanim_r_carpal_proximal_phalanx_2';
-HAnimSegment1208.X3DName := 'r_carpal_proximal_phalanx_2';
+HAnimSegment1208.FdName.Value := 'r_carpal_proximal_phalanx_2';
 Shape1209 := TShapeNode.Create;
 Shape1209.X3DName := 'r_carpal_proximal_phalanx_2_Shape';
 Appearance1210 := TAppearanceNode.Create;
@@ -15126,21 +15261,21 @@ HAnimSegment1208.FdChildren.Add(Shape1209);
 HAnimJoint1207.FdChildren.Add(HAnimSegment1208);
 HAnimJoint1216 := THAnimJointNode.Create;
 HAnimJoint1216.X3DName := 'hanim_r_carpal_proximal_interphalangeal_2';
-HAnimJoint1216.X3DName := 'r_carpal_proximal_interphalangeal_2';
+HAnimJoint1216.FdName.Value := 'r_carpal_proximal_interphalangeal_2';
 HAnimJoint1216.Center := Vector3(-0.1813, 0.6068, 0.0142);
 HAnimSegment1217 := THAnimSegmentNode.Create;
 HAnimSegment1217.X3DName := 'hanim_r_carpal_middle_phalanx_2';
-HAnimSegment1217.X3DName := 'r_carpal_middle_phalanx_2';
+HAnimSegment1217.FdName.Value := 'r_carpal_middle_phalanx_2';
 Shape1218 := TShapeNode.Create;
 Shape1218.X3DName := 'r_carpal_middle_phalanx_2_Shape';
 Appearance1219 := TAppearanceNode.Create;
-Appearance1219.Material := Material50;
-Appearance1219.Texture := ImageTexture51;
-Shape1218.Appearance := Appearance1219;
 end;
 
 procedure InitJinLOA4AnimatedPart292;
 begin
+Appearance1219.Material := Material50;
+Appearance1219.Texture := ImageTexture51;
+Shape1218.Appearance := Appearance1219;
 IndexedFaceSet1222 := TIndexedFaceSetNode.Create;
 IndexedFaceSet1222.CreaseAngle := 3.1416;
 IndexedFaceSet1222.SetTexCoordIndex([3, 0, 24, -1, 24, 25, 3, -1, 4, 5, 1, -1, 3, 6, 7, -1, 7, 0, 3, -1, 5, 8, 9, -1, 9, 10, 5, -1, 11, 8, 5, -1, 5, 4, 11, -1, 11, 12, 8, -1, 27, 26, 7, -1, 7, 6, 27, -1, 12, 13, 9, -1, 9, 8, 12, -1, 10, 2, 1, -1, 1, 5, 10, -1, 4, 14, 15, -1, 15, 11, 4, -1, 0, 7, 29, -1, 29, 28, 0, -1, 16, 17, 15, -1, 15, 14, 16, -1, 4, 1, 16, -1, 16, 14, 4, -1, 12, 11, 15, -1, 15, 17, 12, -1, 29, 7, 26, -1, 0, 28, 24, -1, 2, 10, 18, -1, 18, 19, 2, -1, 6, 3, 20, -1, 20, 21, 6, -1, 10, 9, 22, -1, 22, 18, 10, -1, 27, 6, 21, -1, 21, 31, 27, -1, 9, 13, 23, -1, 23, 22, 9, -1, 3, 25, 30, -1, 30, 20, 3, -1, 20, 30, 31, -1, 31, 21, 20, -1, 18, 22, 23, -1, 23, 19, 18, -1]);
@@ -15156,11 +15291,11 @@ HAnimSegment1217.FdChildren.Add(Shape1218);
 HAnimJoint1216.FdChildren.Add(HAnimSegment1217);
 HAnimJoint1225 := THAnimJointNode.Create;
 HAnimJoint1225.X3DName := 'hanim_r_carpal_distal_interphalangeal_2';
-HAnimJoint1225.X3DName := 'r_carpal_distal_interphalangeal_2';
+HAnimJoint1225.FdName.Value := 'r_carpal_distal_interphalangeal_2';
 HAnimJoint1225.Center := Vector3(-0.1803, 0.5816, 0.0134);
 HAnimSegment1226 := THAnimSegmentNode.Create;
 HAnimSegment1226.X3DName := 'hanim_r_carpal_distal_phalanx_2';
-HAnimSegment1226.X3DName := 'r_carpal_distal_phalanx_2';
+HAnimSegment1226.FdName.Value := 'r_carpal_distal_phalanx_2';
 Shape1227 := TShapeNode.Create;
 Shape1227.X3DName := 'r_carpal_distal_phalanx_2_Shape';
 Appearance1228 := TAppearanceNode.Create;
@@ -15178,24 +15313,24 @@ Coordinate1233 := TCoordinateNode.Create;
 Coordinate1233.SetPoint([Vector3(-0.1874, 0.5784, 0.0189), Vector3(-0.1874, 0.5785, 0.0082), Vector3(-0.1857, 0.5703, 0.0183), Vector3(-0.1857, 0.5704, 0.0085), Vector3(-0.1723, 0.571, 0.0187), Vector3(-0.1785, 0.5705, 0.0206), Vector3(-0.1723, 0.5711, 0.0081), Vector3(-0.1784, 0.5707, 0.0062), Vector3(-0.1833, 0.5641, 0.0178), Vector3(-0.1833, 0.5642, 0.0089), Vector3(-0.1722, 0.5645, 0.0177), Vector3(-0.1776, 0.5638, 0.0196), Vector3(-0.1722, 0.5646, 0.0092), Vector3(-0.1776, 0.564, 0.0071), Vector3(-0.184, 0.5622, 0.0133), Vector3(-0.1731, 0.5622, 0.0133), Vector3(-0.1776, 0.5608, 0.0133), Vector3(-0.1839, 0.5626, 0.0157), Vector3(-0.173, 0.5627, 0.0112), Vector3(-0.1779, 0.5615, 0.0165), Vector3(-0.1839, 0.5626, 0.011), Vector3(-0.173, 0.5627, 0.0155), Vector3(-0.1779, 0.5614, 0.0103), Vector3(-0.1718, 0.5817, 0.0187), Vector3(-0.1879, 0.5843, 0.0083), Vector3(-0.1879, 0.5842, 0.0189), Vector3(-0.1832, 0.5861, 0.0186), Vector3(-0.1832, 0.5862, 0.0087), Vector3(-0.1752, 0.5861, 0.0186), Vector3(-0.1718, 0.5818, 0.0085), Vector3(-0.1752, 0.5862, 0.0087), Vector3(-0.1795, 0.5813, 0.0214), Vector3(-0.1795, 0.5814, 0.0061)]);
 IndexedFaceSet1231.Coord := Coordinate1233;
 Shape1227.Geometry := IndexedFaceSet1231;
-HAnimSegment1226.FdChildren.Add(Shape1227);
-HAnimJoint1225.FdChildren.Add(HAnimSegment1226);
-HAnimJoint1216.FdChildren.Add(HAnimJoint1225);
 end;
 
 procedure InitJinLOA4AnimatedPart293;
 begin
+HAnimSegment1226.FdChildren.Add(Shape1227);
+HAnimJoint1225.FdChildren.Add(HAnimSegment1226);
+HAnimJoint1216.FdChildren.Add(HAnimJoint1225);
 HAnimJoint1207.FdChildren.Add(HAnimJoint1216);
 HAnimJoint1198.FdChildren.Add(HAnimJoint1207);
 HAnimJoint1189.FdChildren.Add(HAnimJoint1198);
 HAnimJoint1144.FdChildren.Add(HAnimJoint1189);
 HAnimJoint1234 := THAnimJointNode.Create;
 HAnimJoint1234.X3DName := 'hanim_r_midcarpal_3';
-HAnimJoint1234.X3DName := 'r_midcarpal_3';
+HAnimJoint1234.FdName.Value := 'r_midcarpal_3';
 HAnimJoint1234.Center := Vector3(-0.1807, 0.7085, -0.0048);
 HAnimSegment1235 := THAnimSegmentNode.Create;
 HAnimSegment1235.X3DName := 'hanim_r_capitate';
-HAnimSegment1235.X3DName := 'r_capitate';
+HAnimSegment1235.FdName.Value := 'r_capitate';
 Shape1236 := TShapeNode.Create;
 Shape1236.X3DName := 'r_capitate_Shape';
 Appearance1237 := TAppearanceNode.Create;
@@ -15217,18 +15352,18 @@ HAnimSegment1235.FdChildren.Add(Shape1236);
 HAnimJoint1234.FdChildren.Add(HAnimSegment1235);
 HAnimJoint1243 := THAnimJointNode.Create;
 HAnimJoint1243.X3DName := 'hanim_r_carpometacarpal_3';
-HAnimJoint1243.X3DName := 'r_carpometacarpal_3';
+HAnimJoint1243.FdName.Value := 'r_carpometacarpal_3';
 HAnimJoint1243.Center := Vector3(-0.1807, 0.6858, -0.0063);
 HAnimSegment1244 := THAnimSegmentNode.Create;
 HAnimSegment1244.X3DName := 'hanim_r_metacarpal_3';
-HAnimSegment1244.X3DName := 'r_metacarpal_3';
-Shape1245 := TShapeNode.Create;
-Shape1245.X3DName := 'r_metacarpal_3_Shape';
-Appearance1246 := TAppearanceNode.Create;
+HAnimSegment1244.FdName.Value := 'r_metacarpal_3';
 end;
 
 procedure InitJinLOA4AnimatedPart294;
 begin
+Shape1245 := TShapeNode.Create;
+Shape1245.X3DName := 'r_metacarpal_3_Shape';
+Appearance1246 := TAppearanceNode.Create;
 Appearance1246.Material := Material50;
 Appearance1246.Texture := ImageTexture51;
 Shape1245.Appearance := Appearance1246;
@@ -15247,11 +15382,11 @@ HAnimSegment1244.FdChildren.Add(Shape1245);
 HAnimJoint1243.FdChildren.Add(HAnimSegment1244);
 HAnimJoint1252 := THAnimJointNode.Create;
 HAnimJoint1252.X3DName := 'hanim_r_metacarpophalangeal_3';
-HAnimJoint1252.X3DName := 'r_metacarpophalangeal_3';
+HAnimJoint1252.FdName.Value := 'r_metacarpophalangeal_3';
 HAnimJoint1252.Center := Vector3(-0.1833, 0.635, -0.0039);
 HAnimSegment1253 := THAnimSegmentNode.Create;
 HAnimSegment1253.X3DName := 'hanim_r_carpal_proximal_phalanx_3';
-HAnimSegment1253.X3DName := 'r_carpal_proximal_phalanx_3';
+HAnimSegment1253.FdName.Value := 'r_carpal_proximal_phalanx_3';
 Shape1254 := TShapeNode.Create;
 Shape1254.X3DName := 'r_carpal_proximal_phalanx_3_Shape';
 Appearance1255 := TAppearanceNode.Create;
@@ -15277,11 +15412,11 @@ HAnimSegment1253.FdChildren.Add(Shape1254);
 HAnimJoint1252.FdChildren.Add(HAnimSegment1253);
 HAnimJoint1261 := THAnimJointNode.Create;
 HAnimJoint1261.X3DName := 'hanim_r_carpal_proximal_interphalangeal_3';
-HAnimJoint1261.X3DName := 'r_carpal_proximal_interphalangeal_3';
+HAnimJoint1261.FdName.Value := 'r_carpal_proximal_interphalangeal_3';
 HAnimJoint1261.Center := Vector3(-0.1813, 0.6032, -0.0035);
 HAnimSegment1262 := THAnimSegmentNode.Create;
 HAnimSegment1262.X3DName := 'hanim_r_carpal_middle_phalanx_3';
-HAnimSegment1262.X3DName := 'r_carpal_middle_phalanx_3';
+HAnimSegment1262.FdName.Value := 'r_carpal_middle_phalanx_3';
 Shape1263 := TShapeNode.Create;
 Shape1263.X3DName := 'r_carpal_middle_phalanx_3_Shape';
 Appearance1264 := TAppearanceNode.Create;
@@ -15303,11 +15438,11 @@ HAnimSegment1262.FdChildren.Add(Shape1263);
 HAnimJoint1261.FdChildren.Add(HAnimSegment1262);
 HAnimJoint1270 := THAnimJointNode.Create;
 HAnimJoint1270.X3DName := 'hanim_r_carpal_distal_interphalangeal_3';
-HAnimJoint1270.X3DName := 'r_carpal_distal_interphalangeal_3';
+HAnimJoint1270.FdName.Value := 'r_carpal_distal_interphalangeal_3';
 HAnimJoint1270.Center := Vector3(-0.1803, 0.5753, -0.0038);
 HAnimSegment1271 := THAnimSegmentNode.Create;
 HAnimSegment1271.X3DName := 'hanim_r_carpal_distal_phalanx_3';
-HAnimSegment1271.X3DName := 'r_carpal_distal_phalanx_3';
+HAnimSegment1271.FdName.Value := 'r_carpal_distal_phalanx_3';
 Shape1272 := TShapeNode.Create;
 Shape1272.X3DName := 'r_carpal_distal_phalanx_3_Shape';
 end;
@@ -15338,11 +15473,11 @@ HAnimJoint1234.FdChildren.Add(HAnimJoint1243);
 HAnimJoint1144.FdChildren.Add(HAnimJoint1234);
 HAnimJoint1279 := THAnimJointNode.Create;
 HAnimJoint1279.X3DName := 'hanim_r_midcarpal_4_5';
-HAnimJoint1279.X3DName := 'r_midcarpal_4_5';
+HAnimJoint1279.FdName.Value := 'r_midcarpal_4_5';
 HAnimJoint1279.Center := Vector3(-0.1807, 0.7058, -0.0257);
 HAnimSegment1280 := THAnimSegmentNode.Create;
 HAnimSegment1280.X3DName := 'hanim_r_hamate';
-HAnimSegment1280.X3DName := 'r_hamate';
+HAnimSegment1280.FdName.Value := 'r_hamate';
 Shape1281 := TShapeNode.Create;
 Shape1281.X3DName := 'r_hamate_Shape';
 Appearance1282 := TAppearanceNode.Create;
@@ -15368,11 +15503,11 @@ HAnimSegment1280.FdChildren.Add(Shape1281);
 HAnimJoint1279.FdChildren.Add(HAnimSegment1280);
 HAnimJoint1288 := THAnimJointNode.Create;
 HAnimJoint1288.X3DName := 'hanim_r_carpometacarpal_4';
-HAnimJoint1288.X3DName := 'r_carpometacarpal_4';
+HAnimJoint1288.FdName.Value := 'r_carpometacarpal_4';
 HAnimJoint1288.Center := Vector3(-0.1807, 0.6863, -0.0199);
 HAnimSegment1289 := THAnimSegmentNode.Create;
 HAnimSegment1289.X3DName := 'hanim_r_metacarpal_4';
-HAnimSegment1289.X3DName := 'r_metacarpal_4';
+HAnimSegment1289.FdName.Value := 'r_metacarpal_4';
 Shape1290 := TShapeNode.Create;
 Shape1290.X3DName := 'r_metacarpal_4_Shape';
 Appearance1291 := TAppearanceNode.Create;
@@ -15394,7 +15529,7 @@ HAnimSegment1289.FdChildren.Add(Shape1290);
 HAnimJoint1288.FdChildren.Add(HAnimSegment1289);
 HAnimJoint1297 := THAnimJointNode.Create;
 HAnimJoint1297.X3DName := 'hanim_r_metacarpophalangeal_4';
-HAnimJoint1297.X3DName := 'r_metacarpophalangeal_4';
+HAnimJoint1297.FdName.Value := 'r_metacarpophalangeal_4';
 HAnimJoint1297.Center := Vector3(-0.1833, 0.6341, -0.0214);
 HAnimSegment1298 := THAnimSegmentNode.Create;
 HAnimSegment1298.X3DName := 'hanim_r_carpal_proximal_phalanx_4';
@@ -15402,7 +15537,7 @@ end;
 
 procedure InitJinLOA4AnimatedPart298;
 begin
-HAnimSegment1298.X3DName := 'r_carpal_proximal_phalanx_4';
+HAnimSegment1298.FdName.Value := 'r_carpal_proximal_phalanx_4';
 Shape1299 := TShapeNode.Create;
 Shape1299.X3DName := 'r_carpal_proximal_phalanx_4_Shape';
 Appearance1300 := TAppearanceNode.Create;
@@ -15424,11 +15559,11 @@ HAnimSegment1298.FdChildren.Add(Shape1299);
 HAnimJoint1297.FdChildren.Add(HAnimSegment1298);
 HAnimJoint1306 := THAnimJointNode.Create;
 HAnimJoint1306.X3DName := 'hanim_r_carpal_proximal_interphalangeal_4';
-HAnimJoint1306.X3DName := 'r_carpal_proximal_interphalangeal_4';
+HAnimJoint1306.FdName.Value := 'r_carpal_proximal_interphalangeal_4';
 HAnimJoint1306.Center := Vector3(-0.1813, 0.6066, -0.0206);
 HAnimSegment1307 := THAnimSegmentNode.Create;
 HAnimSegment1307.X3DName := 'hanim_r_carpal_middle_phalanx_4';
-HAnimSegment1307.X3DName := 'r_carpal_middle_phalanx_4';
+HAnimSegment1307.FdName.Value := 'r_carpal_middle_phalanx_4';
 Shape1308 := TShapeNode.Create;
 Shape1308.X3DName := 'r_carpal_middle_phalanx_4_Shape';
 Appearance1309 := TAppearanceNode.Create;
@@ -15454,11 +15589,11 @@ HAnimSegment1307.FdChildren.Add(Shape1308);
 HAnimJoint1306.FdChildren.Add(HAnimSegment1307);
 HAnimJoint1315 := THAnimJointNode.Create;
 HAnimJoint1315.X3DName := 'hanim_r_carpal_distal_interphalangeal_4';
-HAnimJoint1315.X3DName := 'r_carpal_distal_interphalangeal_4';
+HAnimJoint1315.FdName.Value := 'r_carpal_distal_interphalangeal_4';
 HAnimJoint1315.Center := Vector3(-0.1803, 0.5807, -0.0198);
 HAnimSegment1316 := THAnimSegmentNode.Create;
 HAnimSegment1316.X3DName := 'hanim_r_carpal_distal_phalanx_4';
-HAnimSegment1316.X3DName := 'r_carpal_distal_phalanx_4';
+HAnimSegment1316.FdName.Value := 'r_carpal_distal_phalanx_4';
 Shape1317 := TShapeNode.Create;
 Shape1317.X3DName := 'r_carpal_distal_phalanx_4_Shape';
 Appearance1318 := TAppearanceNode.Create;
@@ -15484,7 +15619,7 @@ HAnimJoint1288.FdChildren.Add(HAnimJoint1297);
 HAnimJoint1279.FdChildren.Add(HAnimJoint1288);
 HAnimJoint1324 := THAnimJointNode.Create;
 HAnimJoint1324.X3DName := 'hanim_r_carpometacarpal_5';
-HAnimJoint1324.X3DName := 'r_carpometacarpal_5';
+HAnimJoint1324.FdName.Value := 'r_carpometacarpal_5';
 HAnimJoint1324.Center := Vector3(-0.1813, 0.6883, -0.0328);
 end;
 
@@ -15492,7 +15627,7 @@ procedure InitJinLOA4AnimatedPart300;
 begin
 HAnimSegment1325 := THAnimSegmentNode.Create;
 HAnimSegment1325.X3DName := 'hanim_r_metacarpal_5';
-HAnimSegment1325.X3DName := 'r_metacarpal_5';
+HAnimSegment1325.FdName.Value := 'r_metacarpal_5';
 Shape1326 := TShapeNode.Create;
 Shape1326.X3DName := 'r_metacarpal_5_Shape';
 Appearance1327 := TAppearanceNode.Create;
@@ -15514,11 +15649,11 @@ HAnimSegment1325.FdChildren.Add(Shape1326);
 HAnimJoint1324.FdChildren.Add(HAnimSegment1325);
 HAnimJoint1333 := THAnimJointNode.Create;
 HAnimJoint1333.X3DName := 'hanim_r_metacarpophalangeal_5';
-HAnimJoint1333.X3DName := 'r_metacarpophalangeal_5';
+HAnimJoint1333.FdName.Value := 'r_metacarpophalangeal_5';
 HAnimJoint1333.Center := Vector3(-0.183, 0.6381, -0.0371);
 HAnimSegment1334 := THAnimSegmentNode.Create;
 HAnimSegment1334.X3DName := 'hanim_r_carpal_proximal_phalanx_5';
-HAnimSegment1334.X3DName := 'r_carpal_proximal_phalanx_5';
+HAnimSegment1334.FdName.Value := 'r_carpal_proximal_phalanx_5';
 Shape1335 := TShapeNode.Create;
 Shape1335.X3DName := 'r_carpal_proximal_phalanx_5_Shape';
 Appearance1336 := TAppearanceNode.Create;
@@ -15544,11 +15679,11 @@ HAnimSegment1334.FdChildren.Add(Shape1335);
 HAnimJoint1333.FdChildren.Add(HAnimSegment1334);
 HAnimJoint1342 := THAnimJointNode.Create;
 HAnimJoint1342.X3DName := 'hanim_r_carpal_proximal_interphalangeal_5';
-HAnimJoint1342.X3DName := 'r_carpal_proximal_interphalangeal_5';
+HAnimJoint1342.FdName.Value := 'r_carpal_proximal_interphalangeal_5';
 HAnimJoint1342.Center := Vector3(-0.1813, 0.621, -0.0371);
 HAnimSegment1343 := THAnimSegmentNode.Create;
 HAnimSegment1343.X3DName := 'hanim_r_carpal_middle_phalanx_5';
-HAnimSegment1343.X3DName := 'r_carpal_middle_phalanx_5';
+HAnimSegment1343.FdName.Value := 'r_carpal_middle_phalanx_5';
 Shape1344 := TShapeNode.Create;
 Shape1344.X3DName := 'r_carpal_middle_phalanx_5_Shape';
 Appearance1345 := TAppearanceNode.Create;
@@ -15570,7 +15705,7 @@ HAnimSegment1343.FdChildren.Add(Shape1344);
 HAnimJoint1342.FdChildren.Add(HAnimSegment1343);
 HAnimJoint1351 := THAnimJointNode.Create;
 HAnimJoint1351.X3DName := 'hanim_r_carpal_distal_interphalangeal_5';
-HAnimJoint1351.X3DName := 'r_carpal_distal_interphalangeal_5';
+HAnimJoint1351.FdName.Value := 'r_carpal_distal_interphalangeal_5';
 HAnimJoint1351.Center := Vector3(-0.1805, 0.6023, -0.037);
 HAnimSegment1352 := THAnimSegmentNode.Create;
 HAnimSegment1352.X3DName := 'hanim_r_carpal_distal_phalanx_5';
@@ -15578,7 +15713,7 @@ end;
 
 procedure InitJinLOA4AnimatedPart302;
 begin
-HAnimSegment1352.X3DName := 'r_carpal_distal_phalanx_5';
+HAnimSegment1352.FdName.Value := 'r_carpal_distal_phalanx_5';
 Shape1353 := TShapeNode.Create;
 Shape1353.X3DName := 'r_carpal_distal_phalanx_5_Shape';
 Appearance1354 := TAppearanceNode.Create;
@@ -22508,6 +22643,7 @@ IndexedLineSet2847.Color := Color2848;
 Coordinate2849 := TCoordinateNode.Create;
 Coordinate2849.SetPoint([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1)]);
 IndexedLineSet2847.Coord := Coordinate2849;
+AddLinePickGeometry(Transform2845, IndexedLineSet2847);
 Shape2846.Geometry := IndexedLineSet2847;
 Transform2845.FdChildren.Add(Shape2846);
 Group2844.FdChildren.Add(Transform2845);
@@ -22525,11 +22661,11 @@ Transform2852.Scale := Vector3(0.0225, 0.0225, 0.0225);
 Transform2853 := TTransformNode.Create;
 Transform2853.X3DName := 'Stand_Text';
 TouchSensor2854 := TTouchSensorNode.Create;
-TouchSensor2854.X3DName := 'Stand_Touch';
 end;
 
 procedure InitJinLOA4AnimatedPart460;
 begin
+TouchSensor2854.X3DName := 'Stand_Touch';
 Transform2853.FdChildren.Add(TouchSensor2854);
 Shape2855 := TShapeNode.Create;
 Shape2855.X3DName := 'StandText';
@@ -22569,11 +22705,11 @@ Coordinate2864.SetPoint([Vector3(-0.2, -0.25, -0.01), Vector3(3, -0.25, -0.01), 
 IndexedFaceSet2863.Coord := Coordinate2864;
 Shape2860.Geometry := IndexedFaceSet2863;
 Transform2853.FdChildren.Add(Shape2860);
-Transform2852.FdChildren.Add(Transform2853);
 end;
 
 procedure InitJinLOA4AnimatedPart461;
 begin
+Transform2852.FdChildren.Add(Transform2853);
 Transform2865 := TTransformNode.Create;
 Transform2865.X3DName := 'Pitch_Text';
 Transform2865.Translation := Vector3(0, -1.4, 0);
@@ -22613,11 +22749,11 @@ Transform2852.FdChildren.Add(Transform2873);
 Transform2881 := TTransformNode.Create;
 Transform2881.X3DName := 'Roll_Text';
 Transform2881.Translation := Vector3(0, -4.2, 0);
-TouchSensor2882 := TTouchSensorNode.Create;
 end;
 
 procedure InitJinLOA4AnimatedPart462;
 begin
+TouchSensor2882 := TTouchSensorNode.Create;
 TouchSensor2882.X3DName := 'Roll_Touch';
 Transform2881.FdChildren.Add(TouchSensor2882);
 Shape2883 := TShapeNode.Create;
@@ -22657,11 +22793,11 @@ TouchSensor2898 := TTouchSensorNode.Create;
 TouchSensor2898.X3DName := 'Run_Touch';
 Transform2897.FdChildren.Add(TouchSensor2898);
 Shape2899 := TShapeNode.Create;
-Shape2899.X3DName := 'RunText';
 end;
 
 procedure InitJinLOA4AnimatedPart463;
 begin
+Shape2899.X3DName := 'RunText';
 Appearance2900 := TAppearanceNode.Create;
 Appearance2900.Material := Material2857;
 Shape2899.Appearance := Appearance2900;
@@ -22701,11 +22837,11 @@ Shape2915.X3DName := 'KickText';
 Appearance2916 := TAppearanceNode.Create;
 Appearance2916.Material := Material2857;
 Shape2915.Appearance := Appearance2916;
-Text2918 := TTextNode.Create;
 end;
 
 procedure InitJinLOA4AnimatedPart464;
 begin
+Text2918 := TTextNode.Create;
 Text2918.SetText(['Kick']);
 Text2918.FontStyle := FontStyle2859;
 Shape2915.Geometry := Text2918;
@@ -22745,11 +22881,11 @@ FontStyle2934.Family := ffSans;
 FontStyle2934.Justify := fjMiddle;
 FontStyle2934.JustifyMinor := fjMiddle;
 Text2933.FontStyle := FontStyle2934;
-Shape2930.Geometry := Text2933;
 end;
 
 procedure InitJinLOA4AnimatedPart465;
 begin
+Shape2930.Geometry := Text2933;
 Transform2929.FdChildren.Add(Shape2930);
 Transform2852.FdChildren.Add(Transform2929);
 Transform2851.FdChildren.Add(Transform2852);
@@ -22789,11 +22925,11 @@ Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1669.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_cuneonavicular_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1670.EventSet_fraction);
-{ ROUTE DefaultTimer.fraction_changed TO Default_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart466;
 begin
+{ ROUTE DefaultTimer.fraction_changed TO Default_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1671.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1672.EventSet_fraction);
@@ -22833,11 +22969,11 @@ Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1689.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1690.EventSet_fraction);
-{ ROUTE DefaultTimer.fraction_changed TO Default_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart467;
 begin
+{ ROUTE DefaultTimer.fraction_changed TO Default_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1691.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1692.EventSet_fraction);
@@ -22877,11 +23013,11 @@ Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1709.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1710.EventSet_fraction);
-{ ROUTE DefaultTimer.fraction_changed TO Default_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart468;
 begin
+{ ROUTE DefaultTimer.fraction_changed TO Default_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1711.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1712.EventSet_fraction);
@@ -22921,11 +23057,11 @@ Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1729.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vc7_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1730.EventSet_fraction);
-{ ROUTE DefaultTimer.fraction_changed TO Default_vc6_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart469;
 begin
+{ ROUTE DefaultTimer.fraction_changed TO Default_vc6_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1731.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vc5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1732.EventSet_fraction);
@@ -22965,11 +23101,11 @@ Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1749.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_midcarpal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1750.EventSet_fraction);
-{ ROUTE DefaultTimer.fraction_changed TO Default_l_carpometacarpal_1_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart470;
 begin
+{ ROUTE DefaultTimer.fraction_changed TO Default_l_carpometacarpal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1751.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1752.EventSet_fraction);
@@ -23009,11 +23145,11 @@ Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1769.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1770.EventSet_fraction);
-{ ROUTE DefaultTimer.fraction_changed TO Default_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart471;
 begin
+{ ROUTE DefaultTimer.fraction_changed TO Default_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1771.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1772.EventSet_fraction);
@@ -23053,11 +23189,11 @@ Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1789.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1790.EventSet_fraction);
-{ ROUTE DefaultTimer.fraction_changed TO Default_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart472;
 begin
+{ ROUTE DefaultTimer.fraction_changed TO Default_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1791.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_midcarpal_4_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1653.AnyEvent('fraction_changed', True), OrientationInterpolator1792.EventSet_fraction);
@@ -23097,11 +23233,11 @@ Group22.AddRoute(OrientationInterpolator1661.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1662.AnyEvent('value_changed', True), HAnimJoint109.FdRotation.EventIn);
 { ROUTE Default_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO hanim_l_metatarsophalangeal_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator1663.AnyEvent('value_changed', True), HAnimJoint118.FdRotation.EventIn);
-{ ROUTE Default_l_tarsal_interphalangeal_1_RotationInterpolator.value_changed TO hanim_l_tarsal_interphalangeal_1.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart473;
 begin
+{ ROUTE Default_l_tarsal_interphalangeal_1_RotationInterpolator.value_changed TO hanim_l_tarsal_interphalangeal_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator1664.AnyEvent('value_changed', True), HAnimJoint127.FdRotation.EventIn);
 { ROUTE Default_l_cuneonavicular_2_RotationInterpolator.value_changed TO hanim_l_cuneonavicular_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator1665.AnyEvent('value_changed', True), HAnimJoint136.FdRotation.EventIn);
@@ -23141,11 +23277,11 @@ Group22.AddRoute(OrientationInterpolator1681.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1682.AnyEvent('value_changed', True), HAnimJoint289.FdRotation.EventIn);
 { ROUTE Default_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.value_changed TO hanim_l_tarsal_proximal_interphalangeal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator1683.AnyEvent('value_changed', True), HAnimJoint298.FdRotation.EventIn);
-{ ROUTE Default_l_tarsal_distal_interphalangeal_5_RotationInterpolator.value_changed TO hanim_l_tarsal_distal_interphalangeal_5.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart474;
 begin
+{ ROUTE Default_l_tarsal_distal_interphalangeal_5_RotationInterpolator.value_changed TO hanim_l_tarsal_distal_interphalangeal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator1684.AnyEvent('value_changed', True), HAnimJoint307.FdRotation.EventIn);
 { ROUTE Default_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
 Group22.AddRoute(OrientationInterpolator1685.AnyEvent('value_changed', True), HAnimJoint316.FdRotation.EventIn);
@@ -23185,11 +23321,11 @@ Group22.AddRoute(OrientationInterpolator1701.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1702.AnyEvent('value_changed', True), HAnimJoint469.FdRotation.EventIn);
 { ROUTE Default_r_calcaneocuboid_RotationInterpolator.value_changed TO hanim_r_calcaneocuboid.set_rotation }
 Group22.AddRoute(OrientationInterpolator1703.AnyEvent('value_changed', True), HAnimJoint478.FdRotation.EventIn);
-{ ROUTE Default_r_transversetarsal_RotationInterpolator.value_changed TO hanim_r_transversetarsal.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart475;
 begin
+{ ROUTE Default_r_transversetarsal_RotationInterpolator.value_changed TO hanim_r_transversetarsal.set_rotation }
 Group22.AddRoute(OrientationInterpolator1704.AnyEvent('value_changed', True), HAnimJoint487.FdRotation.EventIn);
 { ROUTE Default_r_tarsometatarsal_4_RotationInterpolator.value_changed TO hanim_r_tarsometatarsal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator1705.AnyEvent('value_changed', True), HAnimJoint496.FdRotation.EventIn);
@@ -23229,11 +23365,11 @@ Group22.AddRoute(OrientationInterpolator1721.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1722.AnyEvent('value_changed', True), HAnimJoint649.FdRotation.EventIn);
 { ROUTE Default_vt7_RotationInterpolator.value_changed TO hanim_vt7.set_rotation }
 Group22.AddRoute(OrientationInterpolator1723.AnyEvent('value_changed', True), HAnimJoint658.FdRotation.EventIn);
-{ ROUTE Default_vt6_RotationInterpolator.value_changed TO hanim_vt6.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart476;
 begin
+{ ROUTE Default_vt6_RotationInterpolator.value_changed TO hanim_vt6.set_rotation }
 Group22.AddRoute(OrientationInterpolator1724.AnyEvent('value_changed', True), HAnimJoint667.FdRotation.EventIn);
 { ROUTE Default_vt5_RotationInterpolator.value_changed TO hanim_vt5.set_rotation }
 Group22.AddRoute(OrientationInterpolator1725.AnyEvent('value_changed', True), HAnimJoint676.FdRotation.EventIn);
@@ -23273,11 +23409,11 @@ Group22.AddRoute(OrientationInterpolator1741.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1742.AnyEvent('value_changed', True), HAnimJoint829.FdRotation.EventIn);
 { ROUTE Default_r_eyebrow_joint_RotationInterpolator.value_changed TO hanim_r_eyebrow_joint.set_rotation }
 Group22.AddRoute(OrientationInterpolator1743.AnyEvent('value_changed', True), HAnimJoint838.FdRotation.EventIn);
-{ ROUTE Default_temporomandibular_RotationInterpolator.value_changed TO hanim_temporomandibular.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart477;
 begin
+{ ROUTE Default_temporomandibular_RotationInterpolator.value_changed TO hanim_temporomandibular.set_rotation }
 Group22.AddRoute(OrientationInterpolator1744.AnyEvent('value_changed', True), HAnimJoint847.FdRotation.EventIn);
 { ROUTE Default_l_sternoclavicular_RotationInterpolator.value_changed TO hanim_l_sternoclavicular.set_rotation }
 Group22.AddRoute(OrientationInterpolator1745.AnyEvent('value_changed', True), HAnimJoint856.FdRotation.EventIn);
@@ -23317,11 +23453,11 @@ Group22.AddRoute(OrientationInterpolator1761.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1762.AnyEvent('value_changed', True), HAnimJoint1009.FdRotation.EventIn);
 { ROUTE Default_l_carpal_distal_interphalangeal_3_RotationInterpolator.value_changed TO hanim_l_carpal_distal_interphalangeal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator1763.AnyEvent('value_changed', True), HAnimJoint1018.FdRotation.EventIn);
-{ ROUTE Default_l_midcarpal_4_5_RotationInterpolator.value_changed TO hanim_l_midcarpal_4_5.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart478;
 begin
+{ ROUTE Default_l_midcarpal_4_5_RotationInterpolator.value_changed TO hanim_l_midcarpal_4_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator1764.AnyEvent('value_changed', True), HAnimJoint1027.FdRotation.EventIn);
 { ROUTE Default_l_carpometacarpal_4_RotationInterpolator.value_changed TO hanim_l_carpometacarpal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator1765.AnyEvent('value_changed', True), HAnimJoint1036.FdRotation.EventIn);
@@ -23361,11 +23497,11 @@ Group22.AddRoute(OrientationInterpolator1781.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1782.AnyEvent('value_changed', True), HAnimJoint1189.FdRotation.EventIn);
 { ROUTE Default_r_carpometacarpal_2_RotationInterpolator.value_changed TO hanim_r_carpometacarpal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator1783.AnyEvent('value_changed', True), HAnimJoint1198.FdRotation.EventIn);
-{ ROUTE Default_r_metacarpophalangeal_2_RotationInterpolator.value_changed TO hanim_r_metacarpophalangeal_2.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart479;
 begin
+{ ROUTE Default_r_metacarpophalangeal_2_RotationInterpolator.value_changed TO hanim_r_metacarpophalangeal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator1784.AnyEvent('value_changed', True), HAnimJoint1207.FdRotation.EventIn);
 { ROUTE Default_r_carpal_proximal_interphalangeal_2_RotationInterpolator.value_changed TO hanim_r_carpal_proximal_interphalangeal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator1785.AnyEvent('value_changed', True), HAnimJoint1216.FdRotation.EventIn);
@@ -23405,11 +23541,11 @@ Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), PositionInte
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1804.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_sacroiliac_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1805.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_l_hip_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart480;
 begin
+{ ROUTE PitchTimer.fraction_changed TO Pitch_l_hip_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1806.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_l_knee_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1807.EventSet_fraction);
@@ -23449,11 +23585,11 @@ Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1824.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_l_transversetarsal_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1825.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart481;
 begin
+{ ROUTE PitchTimer.fraction_changed TO Pitch_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1826.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1827.EventSet_fraction);
@@ -23493,11 +23629,11 @@ Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1844.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1845.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart482;
 begin
+{ ROUTE PitchTimer.fraction_changed TO Pitch_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1846.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_r_cuneonavicular_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1847.EventSet_fraction);
@@ -23537,11 +23673,11 @@ Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1864.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_vl2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1865.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_vl1_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart483;
 begin
+{ ROUTE PitchTimer.fraction_changed TO Pitch_vl1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1866.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_vt12_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1867.EventSet_fraction);
@@ -23581,11 +23717,11 @@ Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1884.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_vc1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1885.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_skullbase_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart484;
 begin
+{ ROUTE PitchTimer.fraction_changed TO Pitch_skullbase_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1886.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_l_eyelid_joint_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1887.EventSet_fraction);
@@ -23625,11 +23761,11 @@ Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1904.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1905.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart485;
 begin
+{ ROUTE PitchTimer.fraction_changed TO Pitch_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1906.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1907.EventSet_fraction);
@@ -23669,11 +23805,11 @@ Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1924.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_r_elbow_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1925.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_r_radiocarpal_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart486;
 begin
+{ ROUTE PitchTimer.fraction_changed TO Pitch_r_radiocarpal_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1926.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_r_midcarpal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1927.EventSet_fraction);
@@ -23713,11 +23849,11 @@ Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1944.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1945.EventSet_fraction);
-{ ROUTE PitchTimer.fraction_changed TO Pitch_r_carpometacarpal_5_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart487;
 begin
+{ ROUTE PitchTimer.fraction_changed TO Pitch_r_carpometacarpal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1946.EventSet_fraction);
 { ROUTE PitchTimer.fraction_changed TO Pitch_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1802.AnyEvent('fraction_changed', True), OrientationInterpolator1947.EventSet_fraction);
@@ -23757,11 +23893,11 @@ Group22.AddRoute(OrientationInterpolator1816.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1817.AnyEvent('value_changed', True), HAnimJoint163.FdRotation.EventIn);
 { ROUTE Pitch_l_tarsal_distal_interphalangeal_2_RotationInterpolator.value_changed TO hanim_l_tarsal_distal_interphalangeal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator1818.AnyEvent('value_changed', True), HAnimJoint172.FdRotation.EventIn);
-{ ROUTE Pitch_l_cuneonavicular_3_RotationInterpolator.value_changed TO hanim_l_cuneonavicular_3.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart488;
 begin
+{ ROUTE Pitch_l_cuneonavicular_3_RotationInterpolator.value_changed TO hanim_l_cuneonavicular_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator1819.AnyEvent('value_changed', True), HAnimJoint181.FdRotation.EventIn);
 { ROUTE Pitch_l_tarsometatarsal_3_RotationInterpolator.value_changed TO hanim_l_tarsometatarsal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator1820.AnyEvent('value_changed', True), HAnimJoint190.FdRotation.EventIn);
@@ -23801,11 +23937,11 @@ Group22.AddRoute(OrientationInterpolator1836.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1837.AnyEvent('value_changed', True), HAnimJoint343.FdRotation.EventIn);
 { ROUTE Pitch_r_cuneonavicular_1_RotationInterpolator.value_changed TO hanim_r_cuneonavicular_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator1838.AnyEvent('value_changed', True), HAnimJoint352.FdRotation.EventIn);
-{ ROUTE Pitch_r_tarsometatarsal_1_RotationInterpolator.value_changed TO hanim_r_tarsometatarsal_1.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart489;
 begin
+{ ROUTE Pitch_r_tarsometatarsal_1_RotationInterpolator.value_changed TO hanim_r_tarsometatarsal_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator1839.AnyEvent('value_changed', True), HAnimJoint361.FdRotation.EventIn);
 { ROUTE Pitch_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO hanim_r_metatarsophalangeal_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator1840.AnyEvent('value_changed', True), HAnimJoint370.FdRotation.EventIn);
@@ -23845,11 +23981,11 @@ Group22.AddRoute(OrientationInterpolator1856.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1857.AnyEvent('value_changed', True), HAnimJoint523.FdRotation.EventIn);
 { ROUTE Pitch_r_tarsometatarsal_5_RotationInterpolator.value_changed TO hanim_r_tarsometatarsal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator1858.AnyEvent('value_changed', True), HAnimJoint532.FdRotation.EventIn);
-{ ROUTE Pitch_r_metatarsophalangeal_5_RotationInterpolator.value_changed TO hanim_r_metatarsophalangeal_5.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart490;
 begin
+{ ROUTE Pitch_r_metatarsophalangeal_5_RotationInterpolator.value_changed TO hanim_r_metatarsophalangeal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator1859.AnyEvent('value_changed', True), HAnimJoint541.FdRotation.EventIn);
 { ROUTE Pitch_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.value_changed TO hanim_r_tarsal_proximal_interphalangeal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator1860.AnyEvent('value_changed', True), HAnimJoint550.FdRotation.EventIn);
@@ -23889,11 +24025,11 @@ Group22.AddRoute(OrientationInterpolator1876.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1877.AnyEvent('value_changed', True), HAnimJoint703.FdRotation.EventIn);
 { ROUTE Pitch_vt1_RotationInterpolator.value_changed TO hanim_vt1.set_rotation }
 Group22.AddRoute(OrientationInterpolator1878.AnyEvent('value_changed', True), HAnimJoint712.FdRotation.EventIn);
-{ ROUTE Pitch_vc7_RotationInterpolator.value_changed TO hanim_vc7.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart491;
 begin
+{ ROUTE Pitch_vc7_RotationInterpolator.value_changed TO hanim_vc7.set_rotation }
 Group22.AddRoute(OrientationInterpolator1879.AnyEvent('value_changed', True), HAnimJoint721.FdRotation.EventIn);
 { ROUTE Pitch_vc6_RotationInterpolator.value_changed TO hanim_vc6.set_rotation }
 Group22.AddRoute(OrientationInterpolator1880.AnyEvent('value_changed', True), HAnimJoint730.FdRotation.EventIn);
@@ -23933,11 +24069,11 @@ Group22.AddRoute(OrientationInterpolator1896.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1897.AnyEvent('value_changed', True), HAnimJoint883.FdRotation.EventIn);
 { ROUTE Pitch_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
 Group22.AddRoute(OrientationInterpolator1898.AnyEvent('value_changed', True), HAnimJoint892.FdRotation.EventIn);
-{ ROUTE Pitch_l_midcarpal_1_RotationInterpolator.value_changed TO hanim_l_midcarpal_1.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart492;
 begin
+{ ROUTE Pitch_l_midcarpal_1_RotationInterpolator.value_changed TO hanim_l_midcarpal_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator1899.AnyEvent('value_changed', True), HAnimJoint901.FdRotation.EventIn);
 { ROUTE Pitch_l_carpometacarpal_1_RotationInterpolator.value_changed TO hanim_l_carpometacarpal_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator1900.AnyEvent('value_changed', True), HAnimJoint910.FdRotation.EventIn);
@@ -23977,11 +24113,11 @@ Group22.AddRoute(OrientationInterpolator1916.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1917.AnyEvent('value_changed', True), HAnimJoint1063.FdRotation.EventIn);
 { ROUTE Pitch_l_carpometacarpal_5_RotationInterpolator.value_changed TO hanim_l_carpometacarpal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator1918.AnyEvent('value_changed', True), HAnimJoint1072.FdRotation.EventIn);
-{ ROUTE Pitch_l_metacarpophalangeal_5_RotationInterpolator.value_changed TO hanim_l_metacarpophalangeal_5.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart493;
 begin
+{ ROUTE Pitch_l_metacarpophalangeal_5_RotationInterpolator.value_changed TO hanim_l_metacarpophalangeal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator1919.AnyEvent('value_changed', True), HAnimJoint1081.FdRotation.EventIn);
 { ROUTE Pitch_l_carpal_proximal_interphalangeal_5_RotationInterpolator.value_changed TO hanim_l_carpal_proximal_interphalangeal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator1920.AnyEvent('value_changed', True), HAnimJoint1090.FdRotation.EventIn);
@@ -24021,11 +24157,11 @@ Group22.AddRoute(OrientationInterpolator1936.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1937.AnyEvent('value_changed', True), HAnimJoint1243.FdRotation.EventIn);
 { ROUTE Pitch_r_metacarpophalangeal_3_RotationInterpolator.value_changed TO hanim_r_metacarpophalangeal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator1938.AnyEvent('value_changed', True), HAnimJoint1252.FdRotation.EventIn);
-{ ROUTE Pitch_r_carpal_proximal_interphalangeal_3_RotationInterpolator.value_changed TO hanim_r_carpal_proximal_interphalangeal_3.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart494;
 begin
+{ ROUTE Pitch_r_carpal_proximal_interphalangeal_3_RotationInterpolator.value_changed TO hanim_r_carpal_proximal_interphalangeal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator1939.AnyEvent('value_changed', True), HAnimJoint1261.FdRotation.EventIn);
 { ROUTE Pitch_r_carpal_distal_interphalangeal_3_RotationInterpolator.value_changed TO hanim_r_carpal_distal_interphalangeal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator1940.AnyEvent('value_changed', True), HAnimJoint1270.FdRotation.EventIn);
@@ -24065,11 +24201,11 @@ Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator1959.EventSet_fraction);
 { ROUTE YawTimer.fraction_changed TO Yaw_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator1960.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart495;
 begin
+{ ROUTE YawTimer.fraction_changed TO Yaw_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator1961.EventSet_fraction);
 { ROUTE YawTimer.fraction_changed TO Yaw_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator1962.EventSet_fraction);
@@ -24109,11 +24245,11 @@ Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator1979.EventSet_fraction);
 { ROUTE YawTimer.fraction_changed TO Yaw_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator1980.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart496;
 begin
+{ ROUTE YawTimer.fraction_changed TO Yaw_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator1981.EventSet_fraction);
 { ROUTE YawTimer.fraction_changed TO Yaw_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator1982.EventSet_fraction);
@@ -24153,11 +24289,11 @@ Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator1999.EventSet_fraction);
 { ROUTE YawTimer.fraction_changed TO Yaw_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2000.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_r_calcaneocuboid_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart497;
 begin
+{ ROUTE YawTimer.fraction_changed TO Yaw_r_calcaneocuboid_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2001.EventSet_fraction);
 { ROUTE YawTimer.fraction_changed TO Yaw_r_transversetarsal_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2002.EventSet_fraction);
@@ -24197,11 +24333,11 @@ Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2019.EventSet_fraction);
 { ROUTE YawTimer.fraction_changed TO Yaw_vt8_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2020.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_vt7_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart498;
 begin
+{ ROUTE YawTimer.fraction_changed TO Yaw_vt7_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2021.EventSet_fraction);
 { ROUTE YawTimer.fraction_changed TO Yaw_vt6_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2022.EventSet_fraction);
@@ -24241,11 +24377,11 @@ Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2039.EventSet_fraction);
 { ROUTE YawTimer.fraction_changed TO Yaw_l_eyebrow_joint_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2040.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_r_eyebrow_joint_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart499;
 begin
+{ ROUTE YawTimer.fraction_changed TO Yaw_r_eyebrow_joint_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2041.EventSet_fraction);
 { ROUTE YawTimer.fraction_changed TO Yaw_temporomandibular_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2042.EventSet_fraction);
@@ -24285,11 +24421,11 @@ Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2059.EventSet_fraction);
 { ROUTE YawTimer.fraction_changed TO Yaw_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2060.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart500;
 begin
+{ ROUTE YawTimer.fraction_changed TO Yaw_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2061.EventSet_fraction);
 { ROUTE YawTimer.fraction_changed TO Yaw_l_midcarpal_4_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2062.EventSet_fraction);
@@ -24329,11 +24465,11 @@ Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2079.EventSet_fraction);
 { ROUTE YawTimer.fraction_changed TO Yaw_r_midcarpal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2080.EventSet_fraction);
-{ ROUTE YawTimer.fraction_changed TO Yaw_r_carpometacarpal_2_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart501;
 begin
+{ ROUTE YawTimer.fraction_changed TO Yaw_r_carpometacarpal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2081.EventSet_fraction);
 { ROUTE YawTimer.fraction_changed TO Yaw_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationInterpolator2082.EventSet_fraction);
@@ -24373,11 +24509,11 @@ Group22.AddRoute(TimeSensor1951.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(PositionInterpolator1952.AnyEvent('value_changed', True), HAnimJoint46.FdTranslation.EventIn);
 { ROUTE Yaw_humanoid_root_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
 Group22.AddRoute(OrientationInterpolator1953.AnyEvent('value_changed', True), HAnimJoint46.FdRotation.EventIn);
-{ ROUTE Yaw_sacroiliac_RotationInterpolator.value_changed TO hanim_sacroiliac.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart502;
 begin
+{ ROUTE Yaw_sacroiliac_RotationInterpolator.value_changed TO hanim_sacroiliac.set_rotation }
 Group22.AddRoute(OrientationInterpolator1954.AnyEvent('value_changed', True), HAnimJoint55.FdRotation.EventIn);
 { ROUTE Yaw_l_hip_RotationInterpolator.value_changed TO hanim_l_hip.set_rotation }
 Group22.AddRoute(OrientationInterpolator1955.AnyEvent('value_changed', True), HAnimJoint64.FdRotation.EventIn);
@@ -24417,11 +24553,11 @@ Group22.AddRoute(OrientationInterpolator1971.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1972.AnyEvent('value_changed', True), HAnimJoint217.FdRotation.EventIn);
 { ROUTE Yaw_l_calcaneocuboid_RotationInterpolator.value_changed TO hanim_l_calcaneocuboid.set_rotation }
 Group22.AddRoute(OrientationInterpolator1973.AnyEvent('value_changed', True), HAnimJoint226.FdRotation.EventIn);
-{ ROUTE Yaw_l_transversetarsal_RotationInterpolator.value_changed TO hanim_l_transversetarsal.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart503;
 begin
+{ ROUTE Yaw_l_transversetarsal_RotationInterpolator.value_changed TO hanim_l_transversetarsal.set_rotation }
 Group22.AddRoute(OrientationInterpolator1974.AnyEvent('value_changed', True), HAnimJoint235.FdRotation.EventIn);
 { ROUTE Yaw_l_tarsometatarsal_4_RotationInterpolator.value_changed TO hanim_l_tarsometatarsal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator1975.AnyEvent('value_changed', True), HAnimJoint244.FdRotation.EventIn);
@@ -24461,11 +24597,11 @@ Group22.AddRoute(OrientationInterpolator1991.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator1992.AnyEvent('value_changed', True), HAnimJoint397.FdRotation.EventIn);
 { ROUTE Yaw_r_metatarsophalangeal_2_RotationInterpolator.value_changed TO hanim_r_metatarsophalangeal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator1993.AnyEvent('value_changed', True), HAnimJoint406.FdRotation.EventIn);
-{ ROUTE Yaw_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.value_changed TO hanim_r_tarsal_proximal_interphalangeal_2.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart504;
 begin
+{ ROUTE Yaw_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.value_changed TO hanim_r_tarsal_proximal_interphalangeal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator1994.AnyEvent('value_changed', True), HAnimJoint415.FdRotation.EventIn);
 { ROUTE Yaw_r_tarsal_distal_interphalangeal_2_RotationInterpolator.value_changed TO hanim_r_tarsal_distal_interphalangeal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator1995.AnyEvent('value_changed', True), HAnimJoint424.FdRotation.EventIn);
@@ -24505,11 +24641,11 @@ Group22.AddRoute(OrientationInterpolator2011.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2012.AnyEvent('value_changed', True), HAnimJoint577.FdRotation.EventIn);
 { ROUTE Yaw_vl3_RotationInterpolator.value_changed TO hanim_vl3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2013.AnyEvent('value_changed', True), HAnimJoint586.FdRotation.EventIn);
-{ ROUTE Yaw_vl2_RotationInterpolator.value_changed TO hanim_vl2.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart505;
 begin
+{ ROUTE Yaw_vl2_RotationInterpolator.value_changed TO hanim_vl2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2014.AnyEvent('value_changed', True), HAnimJoint595.FdRotation.EventIn);
 { ROUTE Yaw_vl1_RotationInterpolator.value_changed TO hanim_vl1.set_rotation }
 Group22.AddRoute(OrientationInterpolator2015.AnyEvent('value_changed', True), HAnimJoint604.FdRotation.EventIn);
@@ -24549,11 +24685,11 @@ Group22.AddRoute(OrientationInterpolator2031.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2032.AnyEvent('value_changed', True), HAnimJoint757.FdRotation.EventIn);
 { ROUTE Yaw_vc2_RotationInterpolator.value_changed TO hanim_vc2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2033.AnyEvent('value_changed', True), HAnimJoint766.FdRotation.EventIn);
-{ ROUTE Yaw_vc1_RotationInterpolator.value_changed TO hanim_vc1.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart506;
 begin
+{ ROUTE Yaw_vc1_RotationInterpolator.value_changed TO hanim_vc1.set_rotation }
 Group22.AddRoute(OrientationInterpolator2034.AnyEvent('value_changed', True), HAnimJoint775.FdRotation.EventIn);
 { ROUTE Yaw_skullbase_RotationInterpolator.value_changed TO hanim_skullbase.set_rotation }
 Group22.AddRoute(OrientationInterpolator2035.AnyEvent('value_changed', True), HAnimJoint784.FdRotation.EventIn);
@@ -24593,11 +24729,11 @@ Group22.AddRoute(OrientationInterpolator2051.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2052.AnyEvent('value_changed', True), HAnimJoint937.FdRotation.EventIn);
 { ROUTE Yaw_l_carpometacarpal_2_RotationInterpolator.value_changed TO hanim_l_carpometacarpal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2053.AnyEvent('value_changed', True), HAnimJoint946.FdRotation.EventIn);
-{ ROUTE Yaw_l_metacarpophalangeal_2_RotationInterpolator.value_changed TO hanim_l_metacarpophalangeal_2.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart507;
 begin
+{ ROUTE Yaw_l_metacarpophalangeal_2_RotationInterpolator.value_changed TO hanim_l_metacarpophalangeal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2054.AnyEvent('value_changed', True), HAnimJoint955.FdRotation.EventIn);
 { ROUTE Yaw_l_carpal_proximal_interphalangeal_2_RotationInterpolator.value_changed TO hanim_l_carpal_proximal_interphalangeal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2055.AnyEvent('value_changed', True), HAnimJoint964.FdRotation.EventIn);
@@ -24637,11 +24773,11 @@ Group22.AddRoute(OrientationInterpolator2071.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2072.AnyEvent('value_changed', True), HAnimJoint1117.FdRotation.EventIn);
 { ROUTE Yaw_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
 Group22.AddRoute(OrientationInterpolator2073.AnyEvent('value_changed', True), HAnimJoint1126.FdRotation.EventIn);
-{ ROUTE Yaw_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart508;
 begin
+{ ROUTE Yaw_r_elbow_RotationInterpolator.value_changed TO hanim_r_elbow.set_rotation }
 Group22.AddRoute(OrientationInterpolator2074.AnyEvent('value_changed', True), HAnimJoint1135.FdRotation.EventIn);
 { ROUTE Yaw_r_radiocarpal_RotationInterpolator.value_changed TO hanim_r_radiocarpal.set_rotation }
 Group22.AddRoute(OrientationInterpolator2075.AnyEvent('value_changed', True), HAnimJoint1144.FdRotation.EventIn);
@@ -24681,11 +24817,11 @@ Group22.AddRoute(OrientationInterpolator2091.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2092.AnyEvent('value_changed', True), HAnimJoint1297.FdRotation.EventIn);
 { ROUTE Yaw_r_carpal_proximal_interphalangeal_4_RotationInterpolator.value_changed TO hanim_r_carpal_proximal_interphalangeal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2093.AnyEvent('value_changed', True), HAnimJoint1306.FdRotation.EventIn);
-{ ROUTE Yaw_r_carpal_distal_interphalangeal_4_RotationInterpolator.value_changed TO hanim_r_carpal_distal_interphalangeal_4.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart509;
 begin
+{ ROUTE Yaw_r_carpal_distal_interphalangeal_4_RotationInterpolator.value_changed TO hanim_r_carpal_distal_interphalangeal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2094.AnyEvent('value_changed', True), HAnimJoint1315.FdRotation.EventIn);
 { ROUTE Yaw_r_carpometacarpal_5_RotationInterpolator.value_changed TO hanim_r_carpometacarpal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator2095.AnyEvent('value_changed', True), HAnimJoint1324.FdRotation.EventIn);
@@ -24725,11 +24861,11 @@ Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2114.EventSet_fraction);
 { ROUTE RollTimer.fraction_changed TO Roll_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2115.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart510;
 begin
+{ ROUTE RollTimer.fraction_changed TO Roll_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2116.EventSet_fraction);
 { ROUTE RollTimer.fraction_changed TO Roll_l_cuneonavicular_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2117.EventSet_fraction);
@@ -24769,11 +24905,11 @@ Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2134.EventSet_fraction);
 { ROUTE RollTimer.fraction_changed TO Roll_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2135.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_r_cuneonavicular_1_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart511;
 begin
+{ ROUTE RollTimer.fraction_changed TO Roll_r_cuneonavicular_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2136.EventSet_fraction);
 { ROUTE RollTimer.fraction_changed TO Roll_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2137.EventSet_fraction);
@@ -24813,11 +24949,11 @@ Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2154.EventSet_fraction);
 { ROUTE RollTimer.fraction_changed TO Roll_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2155.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart512;
 begin
+{ ROUTE RollTimer.fraction_changed TO Roll_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2156.EventSet_fraction);
 { ROUTE RollTimer.fraction_changed TO Roll_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2157.EventSet_fraction);
@@ -24857,11 +24993,11 @@ Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2174.EventSet_fraction);
 { ROUTE RollTimer.fraction_changed TO Roll_vt2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2175.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_vt1_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart513;
 begin
+{ ROUTE RollTimer.fraction_changed TO Roll_vt1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2176.EventSet_fraction);
 { ROUTE RollTimer.fraction_changed TO Roll_vc7_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2177.EventSet_fraction);
@@ -24901,11 +25037,11 @@ Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2194.EventSet_fraction);
 { ROUTE RollTimer.fraction_changed TO Roll_l_elbow_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2195.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_l_radiocarpal_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart514;
 begin
+{ ROUTE RollTimer.fraction_changed TO Roll_l_radiocarpal_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2196.EventSet_fraction);
 { ROUTE RollTimer.fraction_changed TO Roll_l_midcarpal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2197.EventSet_fraction);
@@ -24945,11 +25081,11 @@ Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2214.EventSet_fraction);
 { ROUTE RollTimer.fraction_changed TO Roll_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2215.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_l_carpometacarpal_5_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart515;
 begin
+{ ROUTE RollTimer.fraction_changed TO Roll_l_carpometacarpal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2216.EventSet_fraction);
 { ROUTE RollTimer.fraction_changed TO Roll_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2217.EventSet_fraction);
@@ -24989,11 +25125,11 @@ Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2234.EventSet_fraction);
 { ROUTE RollTimer.fraction_changed TO Roll_r_carpometacarpal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2235.EventSet_fraction);
-{ ROUTE RollTimer.fraction_changed TO Roll_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart516;
 begin
+{ ROUTE RollTimer.fraction_changed TO Roll_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2236.EventSet_fraction);
 { ROUTE RollTimer.fraction_changed TO Roll_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2100.AnyEvent('fraction_changed', True), OrientationInterpolator2237.EventSet_fraction);
@@ -25033,11 +25169,11 @@ Group22.AddRoute(OrientationInterpolator2106.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2107.AnyEvent('value_changed', True), HAnimJoint91.FdRotation.EventIn);
 { ROUTE Roll_l_cuneonavicular_1_RotationInterpolator.value_changed TO hanim_l_cuneonavicular_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator2108.AnyEvent('value_changed', True), HAnimJoint100.FdRotation.EventIn);
-{ ROUTE Roll_l_tarsometatarsal_1_RotationInterpolator.value_changed TO hanim_l_tarsometatarsal_1.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart517;
 begin
+{ ROUTE Roll_l_tarsometatarsal_1_RotationInterpolator.value_changed TO hanim_l_tarsometatarsal_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator2109.AnyEvent('value_changed', True), HAnimJoint109.FdRotation.EventIn);
 { ROUTE Roll_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO hanim_l_metatarsophalangeal_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator2110.AnyEvent('value_changed', True), HAnimJoint118.FdRotation.EventIn);
@@ -25077,11 +25213,11 @@ Group22.AddRoute(OrientationInterpolator2126.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2127.AnyEvent('value_changed', True), HAnimJoint271.FdRotation.EventIn);
 { ROUTE Roll_l_tarsometatarsal_5_RotationInterpolator.value_changed TO hanim_l_tarsometatarsal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator2128.AnyEvent('value_changed', True), HAnimJoint280.FdRotation.EventIn);
-{ ROUTE Roll_l_metatarsophalangeal_5_RotationInterpolator.value_changed TO hanim_l_metatarsophalangeal_5.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart518;
 begin
+{ ROUTE Roll_l_metatarsophalangeal_5_RotationInterpolator.value_changed TO hanim_l_metatarsophalangeal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator2129.AnyEvent('value_changed', True), HAnimJoint289.FdRotation.EventIn);
 { ROUTE Roll_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.value_changed TO hanim_l_tarsal_proximal_interphalangeal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator2130.AnyEvent('value_changed', True), HAnimJoint298.FdRotation.EventIn);
@@ -25121,11 +25257,11 @@ Group22.AddRoute(OrientationInterpolator2146.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2147.AnyEvent('value_changed', True), HAnimJoint451.FdRotation.EventIn);
 { ROUTE Roll_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.value_changed TO hanim_r_tarsal_proximal_interphalangeal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2148.AnyEvent('value_changed', True), HAnimJoint460.FdRotation.EventIn);
-{ ROUTE Roll_r_tarsal_distal_interphalangeal_3_RotationInterpolator.value_changed TO hanim_r_tarsal_distal_interphalangeal_3.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart519;
 begin
+{ ROUTE Roll_r_tarsal_distal_interphalangeal_3_RotationInterpolator.value_changed TO hanim_r_tarsal_distal_interphalangeal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2149.AnyEvent('value_changed', True), HAnimJoint469.FdRotation.EventIn);
 { ROUTE Roll_r_calcaneocuboid_RotationInterpolator.value_changed TO hanim_r_calcaneocuboid.set_rotation }
 Group22.AddRoute(OrientationInterpolator2150.AnyEvent('value_changed', True), HAnimJoint478.FdRotation.EventIn);
@@ -25165,11 +25301,11 @@ Group22.AddRoute(OrientationInterpolator2166.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2167.AnyEvent('value_changed', True), HAnimJoint631.FdRotation.EventIn);
 { ROUTE Roll_vt9_RotationInterpolator.value_changed TO hanim_vt9.set_rotation }
 Group22.AddRoute(OrientationInterpolator2168.AnyEvent('value_changed', True), HAnimJoint640.FdRotation.EventIn);
-{ ROUTE Roll_vt8_RotationInterpolator.value_changed TO hanim_vt8.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart520;
 begin
+{ ROUTE Roll_vt8_RotationInterpolator.value_changed TO hanim_vt8.set_rotation }
 Group22.AddRoute(OrientationInterpolator2169.AnyEvent('value_changed', True), HAnimJoint649.FdRotation.EventIn);
 { ROUTE Roll_vt7_RotationInterpolator.value_changed TO hanim_vt7.set_rotation }
 Group22.AddRoute(OrientationInterpolator2170.AnyEvent('value_changed', True), HAnimJoint658.FdRotation.EventIn);
@@ -25209,11 +25345,11 @@ Group22.AddRoute(OrientationInterpolator2186.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2187.AnyEvent('value_changed', True), HAnimJoint811.FdRotation.EventIn);
 { ROUTE Roll_r_eyeball_joint_RotationInterpolator.value_changed TO hanim_r_eyeball_joint.set_rotation }
 Group22.AddRoute(OrientationInterpolator2188.AnyEvent('value_changed', True), HAnimJoint820.FdRotation.EventIn);
-{ ROUTE Roll_l_eyebrow_joint_RotationInterpolator.value_changed TO hanim_l_eyebrow_joint.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart521;
 begin
+{ ROUTE Roll_l_eyebrow_joint_RotationInterpolator.value_changed TO hanim_l_eyebrow_joint.set_rotation }
 Group22.AddRoute(OrientationInterpolator2189.AnyEvent('value_changed', True), HAnimJoint829.FdRotation.EventIn);
 { ROUTE Roll_r_eyebrow_joint_RotationInterpolator.value_changed TO hanim_r_eyebrow_joint.set_rotation }
 Group22.AddRoute(OrientationInterpolator2190.AnyEvent('value_changed', True), HAnimJoint838.FdRotation.EventIn);
@@ -25253,11 +25389,11 @@ Group22.AddRoute(OrientationInterpolator2206.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2207.AnyEvent('value_changed', True), HAnimJoint991.FdRotation.EventIn);
 { ROUTE Roll_l_metacarpophalangeal_3_RotationInterpolator.value_changed TO hanim_l_metacarpophalangeal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2208.AnyEvent('value_changed', True), HAnimJoint1000.FdRotation.EventIn);
-{ ROUTE Roll_l_carpal_proximal_interphalangeal_3_RotationInterpolator.value_changed TO hanim_l_carpal_proximal_interphalangeal_3.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart522;
 begin
+{ ROUTE Roll_l_carpal_proximal_interphalangeal_3_RotationInterpolator.value_changed TO hanim_l_carpal_proximal_interphalangeal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2209.AnyEvent('value_changed', True), HAnimJoint1009.FdRotation.EventIn);
 { ROUTE Roll_l_carpal_distal_interphalangeal_3_RotationInterpolator.value_changed TO hanim_l_carpal_distal_interphalangeal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2210.AnyEvent('value_changed', True), HAnimJoint1018.FdRotation.EventIn);
@@ -25297,11 +25433,11 @@ Group22.AddRoute(OrientationInterpolator2226.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2227.AnyEvent('value_changed', True), HAnimJoint1171.FdRotation.EventIn);
 { ROUTE Roll_r_carpal_interphalangeal_1_RotationInterpolator.value_changed TO hanim_r_carpal_interphalangeal_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator2228.AnyEvent('value_changed', True), HAnimJoint1180.FdRotation.EventIn);
-{ ROUTE Roll_r_midcarpal_2_RotationInterpolator.value_changed TO hanim_r_midcarpal_2.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart523;
 begin
+{ ROUTE Roll_r_midcarpal_2_RotationInterpolator.value_changed TO hanim_r_midcarpal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2229.AnyEvent('value_changed', True), HAnimJoint1189.FdRotation.EventIn);
 { ROUTE Roll_r_carpometacarpal_2_RotationInterpolator.value_changed TO hanim_r_carpometacarpal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2230.AnyEvent('value_changed', True), HAnimJoint1198.FdRotation.EventIn);
@@ -25341,11 +25477,11 @@ Group22.AddRoute(OrientationInterpolator2246.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2247.AnyEvent('value_changed', True), HAnimJoint1351.FdRotation.EventIn);
 { ROUTE WalkTimer.fraction_changed TO Walk_humanoid_root_TranslationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), PositionInterpolator2250.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_humanoid_root_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart524;
 begin
+{ ROUTE WalkTimer.fraction_changed TO Walk_humanoid_root_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2251.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_sacroiliac_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2252.EventSet_fraction);
@@ -25385,11 +25521,11 @@ Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2269.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2270.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_l_calcaneocuboid_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart525;
 begin
+{ ROUTE WalkTimer.fraction_changed TO Walk_l_calcaneocuboid_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2271.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_transversetarsal_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2272.EventSet_fraction);
@@ -25429,11 +25565,11 @@ Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2289.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2290.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart526;
 begin
+{ ROUTE WalkTimer.fraction_changed TO Walk_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2291.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2292.EventSet_fraction);
@@ -25473,11 +25609,11 @@ Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2309.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vl4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2310.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_vl3_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart527;
 begin
+{ ROUTE WalkTimer.fraction_changed TO Walk_vl3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2311.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vl2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2312.EventSet_fraction);
@@ -25517,11 +25653,11 @@ Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2329.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vc3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2330.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_vc2_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart528;
 begin
+{ ROUTE WalkTimer.fraction_changed TO Walk_vc2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2331.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vc1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2332.EventSet_fraction);
@@ -25561,11 +25697,11 @@ Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2349.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_midcarpal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2350.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_l_carpometacarpal_2_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart529;
 begin
+{ ROUTE WalkTimer.fraction_changed TO Walk_l_carpometacarpal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2351.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2352.EventSet_fraction);
@@ -25605,11 +25741,11 @@ Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2369.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_acromioclavicular_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2370.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_r_shoulder_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart530;
 begin
+{ ROUTE WalkTimer.fraction_changed TO Walk_r_shoulder_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2371.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_elbow_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2372.EventSet_fraction);
@@ -25649,11 +25785,11 @@ Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2389.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2390.EventSet_fraction);
-{ ROUTE WalkTimer.fraction_changed TO Walk_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart531;
 begin
+{ ROUTE WalkTimer.fraction_changed TO Walk_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2391.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2249.AnyEvent('fraction_changed', True), OrientationInterpolator2392.EventSet_fraction);
@@ -25693,11 +25829,11 @@ Group22.AddRoute(OrientationInterpolator2261.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2262.AnyEvent('value_changed', True), HAnimJoint145.FdRotation.EventIn);
 { ROUTE Walk_l_metatarsophalangeal_2_RotationInterpolator.value_changed TO hanim_l_metatarsophalangeal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2263.AnyEvent('value_changed', True), HAnimJoint154.FdRotation.EventIn);
-{ ROUTE Walk_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.value_changed TO hanim_l_tarsal_proximal_interphalangeal_2.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart532;
 begin
+{ ROUTE Walk_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.value_changed TO hanim_l_tarsal_proximal_interphalangeal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2264.AnyEvent('value_changed', True), HAnimJoint163.FdRotation.EventIn);
 { ROUTE Walk_l_tarsal_distal_interphalangeal_2_RotationInterpolator.value_changed TO hanim_l_tarsal_distal_interphalangeal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2265.AnyEvent('value_changed', True), HAnimJoint172.FdRotation.EventIn);
@@ -25737,11 +25873,11 @@ Group22.AddRoute(OrientationInterpolator2281.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2282.AnyEvent('value_changed', True), HAnimJoint325.FdRotation.EventIn);
 { ROUTE Walk_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
 Group22.AddRoute(OrientationInterpolator2283.AnyEvent('value_changed', True), HAnimJoint334.FdRotation.EventIn);
-{ ROUTE Walk_r_talocalcaneonavicular_RotationInterpolator.value_changed TO hanim_r_talocalcaneonavicular.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart533;
 begin
+{ ROUTE Walk_r_talocalcaneonavicular_RotationInterpolator.value_changed TO hanim_r_talocalcaneonavicular.set_rotation }
 Group22.AddRoute(OrientationInterpolator2284.AnyEvent('value_changed', True), HAnimJoint343.FdRotation.EventIn);
 { ROUTE Walk_r_cuneonavicular_1_RotationInterpolator.value_changed TO hanim_r_cuneonavicular_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator2285.AnyEvent('value_changed', True), HAnimJoint352.FdRotation.EventIn);
@@ -25781,11 +25917,11 @@ Group22.AddRoute(OrientationInterpolator2301.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2302.AnyEvent('value_changed', True), HAnimJoint505.FdRotation.EventIn);
 { ROUTE Walk_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.value_changed TO hanim_r_tarsal_proximal_interphalangeal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2303.AnyEvent('value_changed', True), HAnimJoint514.FdRotation.EventIn);
-{ ROUTE Walk_r_tarsal_distal_interphalangeal_4_RotationInterpolator.value_changed TO hanim_r_tarsal_distal_interphalangeal_4.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart534;
 begin
+{ ROUTE Walk_r_tarsal_distal_interphalangeal_4_RotationInterpolator.value_changed TO hanim_r_tarsal_distal_interphalangeal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2304.AnyEvent('value_changed', True), HAnimJoint523.FdRotation.EventIn);
 { ROUTE Walk_r_tarsometatarsal_5_RotationInterpolator.value_changed TO hanim_r_tarsometatarsal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator2305.AnyEvent('value_changed', True), HAnimJoint532.FdRotation.EventIn);
@@ -25825,11 +25961,11 @@ Group22.AddRoute(OrientationInterpolator2321.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2322.AnyEvent('value_changed', True), HAnimJoint685.FdRotation.EventIn);
 { ROUTE Walk_vt3_RotationInterpolator.value_changed TO hanim_vt3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2323.AnyEvent('value_changed', True), HAnimJoint694.FdRotation.EventIn);
-{ ROUTE Walk_vt2_RotationInterpolator.value_changed TO hanim_vt2.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart535;
 begin
+{ ROUTE Walk_vt2_RotationInterpolator.value_changed TO hanim_vt2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2324.AnyEvent('value_changed', True), HAnimJoint703.FdRotation.EventIn);
 { ROUTE Walk_vt1_RotationInterpolator.value_changed TO hanim_vt1.set_rotation }
 Group22.AddRoute(OrientationInterpolator2325.AnyEvent('value_changed', True), HAnimJoint712.FdRotation.EventIn);
@@ -25869,11 +26005,11 @@ Group22.AddRoute(OrientationInterpolator2341.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2342.AnyEvent('value_changed', True), HAnimJoint865.FdRotation.EventIn);
 { ROUTE Walk_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
 Group22.AddRoute(OrientationInterpolator2343.AnyEvent('value_changed', True), HAnimJoint874.FdRotation.EventIn);
-{ ROUTE Walk_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart536;
 begin
+{ ROUTE Walk_l_elbow_RotationInterpolator.value_changed TO hanim_l_elbow.set_rotation }
 Group22.AddRoute(OrientationInterpolator2344.AnyEvent('value_changed', True), HAnimJoint883.FdRotation.EventIn);
 { ROUTE Walk_l_radiocarpal_RotationInterpolator.value_changed TO hanim_l_radiocarpal.set_rotation }
 Group22.AddRoute(OrientationInterpolator2345.AnyEvent('value_changed', True), HAnimJoint892.FdRotation.EventIn);
@@ -25913,11 +26049,11 @@ Group22.AddRoute(OrientationInterpolator2361.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2362.AnyEvent('value_changed', True), HAnimJoint1045.FdRotation.EventIn);
 { ROUTE Walk_l_carpal_proximal_interphalangeal_4_RotationInterpolator.value_changed TO hanim_l_carpal_proximal_interphalangeal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2363.AnyEvent('value_changed', True), HAnimJoint1054.FdRotation.EventIn);
-{ ROUTE Walk_l_carpal_distal_interphalangeal_4_RotationInterpolator.value_changed TO hanim_l_carpal_distal_interphalangeal_4.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart537;
 begin
+{ ROUTE Walk_l_carpal_distal_interphalangeal_4_RotationInterpolator.value_changed TO hanim_l_carpal_distal_interphalangeal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2364.AnyEvent('value_changed', True), HAnimJoint1063.FdRotation.EventIn);
 { ROUTE Walk_l_carpometacarpal_5_RotationInterpolator.value_changed TO hanim_l_carpometacarpal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator2365.AnyEvent('value_changed', True), HAnimJoint1072.FdRotation.EventIn);
@@ -25957,11 +26093,11 @@ Group22.AddRoute(OrientationInterpolator2381.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2382.AnyEvent('value_changed', True), HAnimJoint1225.FdRotation.EventIn);
 { ROUTE Walk_r_midcarpal_3_RotationInterpolator.value_changed TO hanim_r_midcarpal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2383.AnyEvent('value_changed', True), HAnimJoint1234.FdRotation.EventIn);
-{ ROUTE Walk_r_carpometacarpal_3_RotationInterpolator.value_changed TO hanim_r_carpometacarpal_3.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart538;
 begin
+{ ROUTE Walk_r_carpometacarpal_3_RotationInterpolator.value_changed TO hanim_r_carpometacarpal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2384.AnyEvent('value_changed', True), HAnimJoint1243.FdRotation.EventIn);
 { ROUTE Walk_r_metacarpophalangeal_3_RotationInterpolator.value_changed TO hanim_r_metacarpophalangeal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2385.AnyEvent('value_changed', True), HAnimJoint1252.FdRotation.EventIn);
@@ -26001,11 +26137,11 @@ Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2404.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2405.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_l_cuneonavicular_1_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart539;
 begin
+{ ROUTE RunTimer.fraction_changed TO Run_l_cuneonavicular_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2406.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2407.EventSet_fraction);
@@ -26045,11 +26181,11 @@ Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2424.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2425.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart540;
 begin
+{ ROUTE RunTimer.fraction_changed TO Run_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2426.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2427.EventSet_fraction);
@@ -26089,11 +26225,11 @@ Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2444.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2445.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart541;
 begin
+{ ROUTE RunTimer.fraction_changed TO Run_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2446.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2447.EventSet_fraction);
@@ -26133,11 +26269,11 @@ Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2464.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vt10_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2465.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_vt9_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart542;
 begin
+{ ROUTE RunTimer.fraction_changed TO Run_vt9_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2466.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vt8_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2467.EventSet_fraction);
@@ -26177,11 +26313,11 @@ Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2484.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_eyeball_joint_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2485.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_r_eyeball_joint_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart543;
 begin
+{ ROUTE RunTimer.fraction_changed TO Run_r_eyeball_joint_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2486.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_eyebrow_joint_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2487.EventSet_fraction);
@@ -26221,11 +26357,11 @@ Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2504.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpometacarpal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2505.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart544;
 begin
+{ ROUTE RunTimer.fraction_changed TO Run_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2506.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2507.EventSet_fraction);
@@ -26265,11 +26401,11 @@ Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2524.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2525.EventSet_fraction);
-{ ROUTE RunTimer.fraction_changed TO Run_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart545;
 begin
+{ ROUTE RunTimer.fraction_changed TO Run_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2526.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_midcarpal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2527.EventSet_fraction);
@@ -26309,11 +26445,11 @@ Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2544.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2398.AnyEvent('fraction_changed', True), OrientationInterpolator2545.EventSet_fraction);
-{ ROUTE Run_humanoid_root_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
 end;
 
 procedure InitJinLOA4AnimatedPart546;
 begin
+{ ROUTE Run_humanoid_root_TranslationInterpolator.value_changed TO hanim_humanoid_root.set_translation }
 Group22.AddRoute(PositionInterpolator2399.AnyEvent('value_changed', True), HAnimJoint46.FdTranslation.EventIn);
 { ROUTE Run_humanoid_root_RotationInterpolator.value_changed TO hanim_humanoid_root.set_rotation }
 Group22.AddRoute(OrientationInterpolator2400.AnyEvent('value_changed', True), HAnimJoint46.FdRotation.EventIn);
@@ -26353,11 +26489,11 @@ Group22.AddRoute(OrientationInterpolator2416.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2417.AnyEvent('value_changed', True), HAnimJoint199.FdRotation.EventIn);
 { ROUTE Run_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.value_changed TO hanim_l_tarsal_proximal_interphalangeal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2418.AnyEvent('value_changed', True), HAnimJoint208.FdRotation.EventIn);
-{ ROUTE Run_l_tarsal_distal_interphalangeal_3_RotationInterpolator.value_changed TO hanim_l_tarsal_distal_interphalangeal_3.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart547;
 begin
+{ ROUTE Run_l_tarsal_distal_interphalangeal_3_RotationInterpolator.value_changed TO hanim_l_tarsal_distal_interphalangeal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2419.AnyEvent('value_changed', True), HAnimJoint217.FdRotation.EventIn);
 { ROUTE Run_l_calcaneocuboid_RotationInterpolator.value_changed TO hanim_l_calcaneocuboid.set_rotation }
 Group22.AddRoute(OrientationInterpolator2420.AnyEvent('value_changed', True), HAnimJoint226.FdRotation.EventIn);
@@ -26397,11 +26533,11 @@ Group22.AddRoute(OrientationInterpolator2436.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2437.AnyEvent('value_changed', True), HAnimJoint379.FdRotation.EventIn);
 { ROUTE Run_r_cuneonavicular_2_RotationInterpolator.value_changed TO hanim_r_cuneonavicular_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2438.AnyEvent('value_changed', True), HAnimJoint388.FdRotation.EventIn);
-{ ROUTE Run_r_tarsometatarsal_2_RotationInterpolator.value_changed TO hanim_r_tarsometatarsal_2.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart548;
 begin
+{ ROUTE Run_r_tarsometatarsal_2_RotationInterpolator.value_changed TO hanim_r_tarsometatarsal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2439.AnyEvent('value_changed', True), HAnimJoint397.FdRotation.EventIn);
 { ROUTE Run_r_metatarsophalangeal_2_RotationInterpolator.value_changed TO hanim_r_metatarsophalangeal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2440.AnyEvent('value_changed', True), HAnimJoint406.FdRotation.EventIn);
@@ -26441,11 +26577,11 @@ Group22.AddRoute(OrientationInterpolator2456.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2457.AnyEvent('value_changed', True), HAnimJoint559.FdRotation.EventIn);
 { ROUTE Run_vl5_RotationInterpolator.value_changed TO hanim_vl5.set_rotation }
 Group22.AddRoute(OrientationInterpolator2458.AnyEvent('value_changed', True), HAnimJoint568.FdRotation.EventIn);
-{ ROUTE Run_vl4_RotationInterpolator.value_changed TO hanim_vl4.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart549;
 begin
+{ ROUTE Run_vl4_RotationInterpolator.value_changed TO hanim_vl4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2459.AnyEvent('value_changed', True), HAnimJoint577.FdRotation.EventIn);
 { ROUTE Run_vl3_RotationInterpolator.value_changed TO hanim_vl3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2460.AnyEvent('value_changed', True), HAnimJoint586.FdRotation.EventIn);
@@ -26485,11 +26621,11 @@ Group22.AddRoute(OrientationInterpolator2476.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2477.AnyEvent('value_changed', True), HAnimJoint739.FdRotation.EventIn);
 { ROUTE Run_vc4_RotationInterpolator.value_changed TO hanim_vc4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2478.AnyEvent('value_changed', True), HAnimJoint748.FdRotation.EventIn);
-{ ROUTE Run_vc3_RotationInterpolator.value_changed TO hanim_vc3.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart550;
 begin
+{ ROUTE Run_vc3_RotationInterpolator.value_changed TO hanim_vc3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2479.AnyEvent('value_changed', True), HAnimJoint757.FdRotation.EventIn);
 { ROUTE Run_vc2_RotationInterpolator.value_changed TO hanim_vc2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2480.AnyEvent('value_changed', True), HAnimJoint766.FdRotation.EventIn);
@@ -26529,11 +26665,11 @@ Group22.AddRoute(OrientationInterpolator2496.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2497.AnyEvent('value_changed', True), HAnimJoint919.FdRotation.EventIn);
 { ROUTE Run_l_carpal_interphalangeal_1_RotationInterpolator.value_changed TO hanim_l_carpal_interphalangeal_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator2498.AnyEvent('value_changed', True), HAnimJoint928.FdRotation.EventIn);
-{ ROUTE Run_l_midcarpal_2_RotationInterpolator.value_changed TO hanim_l_midcarpal_2.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart551;
 begin
+{ ROUTE Run_l_midcarpal_2_RotationInterpolator.value_changed TO hanim_l_midcarpal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2499.AnyEvent('value_changed', True), HAnimJoint937.FdRotation.EventIn);
 { ROUTE Run_l_carpometacarpal_2_RotationInterpolator.value_changed TO hanim_l_carpometacarpal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2500.AnyEvent('value_changed', True), HAnimJoint946.FdRotation.EventIn);
@@ -26573,11 +26709,11 @@ Group22.AddRoute(OrientationInterpolator2516.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2517.AnyEvent('value_changed', True), HAnimJoint1099.FdRotation.EventIn);
 { ROUTE Run_r_sternoclavicular_RotationInterpolator.value_changed TO hanim_r_sternoclavicular.set_rotation }
 Group22.AddRoute(OrientationInterpolator2518.AnyEvent('value_changed', True), HAnimJoint1108.FdRotation.EventIn);
-{ ROUTE Run_r_acromioclavicular_RotationInterpolator.value_changed TO hanim_r_acromioclavicular.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart552;
 begin
+{ ROUTE Run_r_acromioclavicular_RotationInterpolator.value_changed TO hanim_r_acromioclavicular.set_rotation }
 Group22.AddRoute(OrientationInterpolator2519.AnyEvent('value_changed', True), HAnimJoint1117.FdRotation.EventIn);
 { ROUTE Run_r_shoulder_RotationInterpolator.value_changed TO hanim_r_shoulder.set_rotation }
 Group22.AddRoute(OrientationInterpolator2520.AnyEvent('value_changed', True), HAnimJoint1126.FdRotation.EventIn);
@@ -26617,11 +26753,11 @@ Group22.AddRoute(OrientationInterpolator2536.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2537.AnyEvent('value_changed', True), HAnimJoint1279.FdRotation.EventIn);
 { ROUTE Run_r_carpometacarpal_4_RotationInterpolator.value_changed TO hanim_r_carpometacarpal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2538.AnyEvent('value_changed', True), HAnimJoint1288.FdRotation.EventIn);
-{ ROUTE Run_r_metacarpophalangeal_4_RotationInterpolator.value_changed TO hanim_r_metacarpophalangeal_4.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart553;
 begin
+{ ROUTE Run_r_metacarpophalangeal_4_RotationInterpolator.value_changed TO hanim_r_metacarpophalangeal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2539.AnyEvent('value_changed', True), HAnimJoint1297.FdRotation.EventIn);
 { ROUTE Run_r_carpal_proximal_interphalangeal_4_RotationInterpolator.value_changed TO hanim_r_carpal_proximal_interphalangeal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2540.AnyEvent('value_changed', True), HAnimJoint1306.FdRotation.EventIn);
@@ -26661,11 +26797,11 @@ Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2559.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2560.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart554;
 begin
+{ ROUTE JumpTimer.fraction_changed TO Jump_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2561.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2562.EventSet_fraction);
@@ -26705,11 +26841,11 @@ Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2579.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_knee_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2580.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_r_talocrural_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart555;
 begin
+{ ROUTE JumpTimer.fraction_changed TO Jump_r_talocrural_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2581.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2582.EventSet_fraction);
@@ -26749,11 +26885,11 @@ Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2599.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2600.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart556;
 begin
+{ ROUTE JumpTimer.fraction_changed TO Jump_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2601.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2602.EventSet_fraction);
@@ -26793,11 +26929,11 @@ Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2619.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vt4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2620.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_vt3_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart557;
 begin
+{ ROUTE JumpTimer.fraction_changed TO Jump_vt3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2621.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vt2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2622.EventSet_fraction);
@@ -26837,11 +26973,11 @@ Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2639.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_acromioclavicular_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2640.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_l_shoulder_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart558;
 begin
+{ ROUTE JumpTimer.fraction_changed TO Jump_l_shoulder_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2641.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_elbow_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2642.EventSet_fraction);
@@ -26881,11 +27017,11 @@ Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2659.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2660.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart559;
 begin
+{ ROUTE JumpTimer.fraction_changed TO Jump_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2661.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2662.EventSet_fraction);
@@ -26925,11 +27061,11 @@ Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2679.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2680.EventSet_fraction);
-{ ROUTE JumpTimer.fraction_changed TO Jump_r_midcarpal_3_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart560;
 begin
+{ ROUTE JumpTimer.fraction_changed TO Jump_r_midcarpal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2681.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpometacarpal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2547.AnyEvent('fraction_changed', True), OrientationInterpolator2682.EventSet_fraction);
@@ -26969,11 +27105,11 @@ Group22.AddRoute(OrientationInterpolator2551.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2552.AnyEvent('value_changed', True), HAnimJoint73.FdRotation.EventIn);
 { ROUTE Jump_l_talocrural_RotationInterpolator.value_changed TO hanim_l_talocrural.set_rotation }
 Group22.AddRoute(OrientationInterpolator2553.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
-{ ROUTE Jump_l_talocalcaneonavicular_RotationInterpolator.value_changed TO hanim_l_talocalcaneonavicular.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart561;
 begin
+{ ROUTE Jump_l_talocalcaneonavicular_RotationInterpolator.value_changed TO hanim_l_talocalcaneonavicular.set_rotation }
 Group22.AddRoute(OrientationInterpolator2554.AnyEvent('value_changed', True), HAnimJoint91.FdRotation.EventIn);
 { ROUTE Jump_l_cuneonavicular_1_RotationInterpolator.value_changed TO hanim_l_cuneonavicular_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator2555.AnyEvent('value_changed', True), HAnimJoint100.FdRotation.EventIn);
@@ -27013,11 +27149,11 @@ Group22.AddRoute(OrientationInterpolator2571.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2572.AnyEvent('value_changed', True), HAnimJoint253.FdRotation.EventIn);
 { ROUTE Jump_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.value_changed TO hanim_l_tarsal_proximal_interphalangeal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2573.AnyEvent('value_changed', True), HAnimJoint262.FdRotation.EventIn);
-{ ROUTE Jump_l_tarsal_distal_interphalangeal_4_RotationInterpolator.value_changed TO hanim_l_tarsal_distal_interphalangeal_4.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart562;
 begin
+{ ROUTE Jump_l_tarsal_distal_interphalangeal_4_RotationInterpolator.value_changed TO hanim_l_tarsal_distal_interphalangeal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2574.AnyEvent('value_changed', True), HAnimJoint271.FdRotation.EventIn);
 { ROUTE Jump_l_tarsometatarsal_5_RotationInterpolator.value_changed TO hanim_l_tarsometatarsal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator2575.AnyEvent('value_changed', True), HAnimJoint280.FdRotation.EventIn);
@@ -27057,11 +27193,11 @@ Group22.AddRoute(OrientationInterpolator2591.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2592.AnyEvent('value_changed', True), HAnimJoint433.FdRotation.EventIn);
 { ROUTE Jump_r_tarsometatarsal_3_RotationInterpolator.value_changed TO hanim_r_tarsometatarsal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2593.AnyEvent('value_changed', True), HAnimJoint442.FdRotation.EventIn);
-{ ROUTE Jump_r_metatarsophalangeal_3_RotationInterpolator.value_changed TO hanim_r_metatarsophalangeal_3.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart563;
 begin
+{ ROUTE Jump_r_metatarsophalangeal_3_RotationInterpolator.value_changed TO hanim_r_metatarsophalangeal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2594.AnyEvent('value_changed', True), HAnimJoint451.FdRotation.EventIn);
 { ROUTE Jump_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.value_changed TO hanim_r_tarsal_proximal_interphalangeal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2595.AnyEvent('value_changed', True), HAnimJoint460.FdRotation.EventIn);
@@ -27101,11 +27237,11 @@ Group22.AddRoute(OrientationInterpolator2611.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2612.AnyEvent('value_changed', True), HAnimJoint613.FdRotation.EventIn);
 { ROUTE Jump_vt11_RotationInterpolator.value_changed TO hanim_vt11.set_rotation }
 Group22.AddRoute(OrientationInterpolator2613.AnyEvent('value_changed', True), HAnimJoint622.FdRotation.EventIn);
-{ ROUTE Jump_vt10_RotationInterpolator.value_changed TO hanim_vt10.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart564;
 begin
+{ ROUTE Jump_vt10_RotationInterpolator.value_changed TO hanim_vt10.set_rotation }
 Group22.AddRoute(OrientationInterpolator2614.AnyEvent('value_changed', True), HAnimJoint631.FdRotation.EventIn);
 { ROUTE Jump_vt9_RotationInterpolator.value_changed TO hanim_vt9.set_rotation }
 Group22.AddRoute(OrientationInterpolator2615.AnyEvent('value_changed', True), HAnimJoint640.FdRotation.EventIn);
@@ -27145,11 +27281,11 @@ Group22.AddRoute(OrientationInterpolator2631.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2632.AnyEvent('value_changed', True), HAnimJoint793.FdRotation.EventIn);
 { ROUTE Jump_r_eyelid_joint_RotationInterpolator.value_changed TO hanim_r_eyelid_joint.set_rotation }
 Group22.AddRoute(OrientationInterpolator2633.AnyEvent('value_changed', True), HAnimJoint802.FdRotation.EventIn);
-{ ROUTE Jump_l_eyeball_joint_RotationInterpolator.value_changed TO hanim_l_eyeball_joint.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart565;
 begin
+{ ROUTE Jump_l_eyeball_joint_RotationInterpolator.value_changed TO hanim_l_eyeball_joint.set_rotation }
 Group22.AddRoute(OrientationInterpolator2634.AnyEvent('value_changed', True), HAnimJoint811.FdRotation.EventIn);
 { ROUTE Jump_r_eyeball_joint_RotationInterpolator.value_changed TO hanim_r_eyeball_joint.set_rotation }
 Group22.AddRoute(OrientationInterpolator2635.AnyEvent('value_changed', True), HAnimJoint820.FdRotation.EventIn);
@@ -27189,11 +27325,11 @@ Group22.AddRoute(OrientationInterpolator2651.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2652.AnyEvent('value_changed', True), HAnimJoint973.FdRotation.EventIn);
 { ROUTE Jump_l_midcarpal_3_RotationInterpolator.value_changed TO hanim_l_midcarpal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2653.AnyEvent('value_changed', True), HAnimJoint982.FdRotation.EventIn);
-{ ROUTE Jump_l_carpometacarpal_3_RotationInterpolator.value_changed TO hanim_l_carpometacarpal_3.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart566;
 begin
+{ ROUTE Jump_l_carpometacarpal_3_RotationInterpolator.value_changed TO hanim_l_carpometacarpal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2654.AnyEvent('value_changed', True), HAnimJoint991.FdRotation.EventIn);
 { ROUTE Jump_l_metacarpophalangeal_3_RotationInterpolator.value_changed TO hanim_l_metacarpophalangeal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2655.AnyEvent('value_changed', True), HAnimJoint1000.FdRotation.EventIn);
@@ -27233,11 +27369,11 @@ Group22.AddRoute(OrientationInterpolator2671.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2672.AnyEvent('value_changed', True), HAnimJoint1153.FdRotation.EventIn);
 { ROUTE Jump_r_carpometacarpal_1_RotationInterpolator.value_changed TO hanim_r_carpometacarpal_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator2673.AnyEvent('value_changed', True), HAnimJoint1162.FdRotation.EventIn);
-{ ROUTE Jump_r_metacarpophalangeal_1_RotationInterpolator.value_changed TO hanim_r_metacarpophalangeal_1.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart567;
 begin
+{ ROUTE Jump_r_metacarpophalangeal_1_RotationInterpolator.value_changed TO hanim_r_metacarpophalangeal_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator2674.AnyEvent('value_changed', True), HAnimJoint1171.FdRotation.EventIn);
 { ROUTE Jump_r_carpal_interphalangeal_1_RotationInterpolator.value_changed TO hanim_r_carpal_interphalangeal_1.set_rotation }
 Group22.AddRoute(OrientationInterpolator2675.AnyEvent('value_changed', True), HAnimJoint1180.FdRotation.EventIn);
@@ -27277,11 +27413,11 @@ Group22.AddRoute(OrientationInterpolator2691.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2692.AnyEvent('value_changed', True), HAnimJoint1333.FdRotation.EventIn);
 { ROUTE Jump_r_carpal_proximal_interphalangeal_5_RotationInterpolator.value_changed TO hanim_r_carpal_proximal_interphalangeal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator2693.AnyEvent('value_changed', True), HAnimJoint1342.FdRotation.EventIn);
-{ ROUTE Jump_r_carpal_distal_interphalangeal_5_RotationInterpolator.value_changed TO hanim_r_carpal_distal_interphalangeal_5.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart568;
 begin
+{ ROUTE Jump_r_carpal_distal_interphalangeal_5_RotationInterpolator.value_changed TO hanim_r_carpal_distal_interphalangeal_5.set_rotation }
 Group22.AddRoute(OrientationInterpolator2694.AnyEvent('value_changed', True), HAnimJoint1351.FdRotation.EventIn);
 { ROUTE KickTimer.fraction_changed TO Kick_humanoid_root_TranslationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), PositionInterpolator2697.EventSet_fraction);
@@ -27321,11 +27457,11 @@ Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2714.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO Kick_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2715.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart569;
 begin
+{ ROUTE KickTimer.fraction_changed TO Kick_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2716.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO Kick_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2717.EventSet_fraction);
@@ -27365,11 +27501,11 @@ Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2734.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO Kick_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2735.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_r_cuneonavicular_2_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart570;
 begin
+{ ROUTE KickTimer.fraction_changed TO Kick_r_cuneonavicular_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2736.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO Kick_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2737.EventSet_fraction);
@@ -27409,11 +27545,11 @@ Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2754.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO Kick_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2755.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_vl5_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart571;
 begin
+{ ROUTE KickTimer.fraction_changed TO Kick_vl5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2756.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO Kick_vl4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2757.EventSet_fraction);
@@ -27453,11 +27589,11 @@ Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2774.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO Kick_vc5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2775.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_vc4_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart572;
 begin
+{ ROUTE KickTimer.fraction_changed TO Kick_vc4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2776.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO Kick_vc3_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2777.EventSet_fraction);
@@ -27497,11 +27633,11 @@ Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2794.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO Kick_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2795.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart573;
 begin
+{ ROUTE KickTimer.fraction_changed TO Kick_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2796.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO Kick_l_midcarpal_2_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2797.EventSet_fraction);
@@ -27541,11 +27677,11 @@ Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2814.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO Kick_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2815.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_r_sternoclavicular_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart574;
 begin
+{ ROUTE KickTimer.fraction_changed TO Kick_r_sternoclavicular_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2816.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO Kick_r_acromioclavicular_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2817.EventSet_fraction);
@@ -27585,11 +27721,11 @@ Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationI
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2834.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO Kick_r_midcarpal_4_5_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2835.EventSet_fraction);
-{ ROUTE KickTimer.fraction_changed TO Kick_r_carpometacarpal_4_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinLOA4AnimatedPart575;
 begin
+{ ROUTE KickTimer.fraction_changed TO Kick_r_carpometacarpal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2836.EventSet_fraction);
 { ROUTE KickTimer.fraction_changed TO Kick_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
 Group22.AddRoute(TimeSensor2696.AnyEvent('fraction_changed', True), OrientationInterpolator2837.EventSet_fraction);
@@ -27629,11 +27765,11 @@ Group22.AddRoute(OrientationInterpolator2706.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2707.AnyEvent('value_changed', True), HAnimJoint127.FdRotation.EventIn);
 { ROUTE Kick_l_cuneonavicular_2_RotationInterpolator.value_changed TO hanim_l_cuneonavicular_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2708.AnyEvent('value_changed', True), HAnimJoint136.FdRotation.EventIn);
-{ ROUTE Kick_l_tarsometatarsal_2_RotationInterpolator.value_changed TO hanim_l_tarsometatarsal_2.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart576;
 begin
+{ ROUTE Kick_l_tarsometatarsal_2_RotationInterpolator.value_changed TO hanim_l_tarsometatarsal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2709.AnyEvent('value_changed', True), HAnimJoint145.FdRotation.EventIn);
 { ROUTE Kick_l_metatarsophalangeal_2_RotationInterpolator.value_changed TO hanim_l_metatarsophalangeal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2710.AnyEvent('value_changed', True), HAnimJoint154.FdRotation.EventIn);
@@ -27673,11 +27809,11 @@ Group22.AddRoute(OrientationInterpolator2726.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2727.AnyEvent('value_changed', True), HAnimJoint307.FdRotation.EventIn);
 { ROUTE Kick_r_hip_RotationInterpolator.value_changed TO hanim_r_hip.set_rotation }
 Group22.AddRoute(OrientationInterpolator2728.AnyEvent('value_changed', True), HAnimJoint316.FdRotation.EventIn);
-{ ROUTE Kick_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart577;
 begin
+{ ROUTE Kick_r_knee_RotationInterpolator.value_changed TO hanim_r_knee.set_rotation }
 Group22.AddRoute(OrientationInterpolator2729.AnyEvent('value_changed', True), HAnimJoint325.FdRotation.EventIn);
 { ROUTE Kick_r_talocrural_RotationInterpolator.value_changed TO hanim_r_talocrural.set_rotation }
 Group22.AddRoute(OrientationInterpolator2730.AnyEvent('value_changed', True), HAnimJoint334.FdRotation.EventIn);
@@ -27717,11 +27853,11 @@ Group22.AddRoute(OrientationInterpolator2746.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2747.AnyEvent('value_changed', True), HAnimJoint487.FdRotation.EventIn);
 { ROUTE Kick_r_tarsometatarsal_4_RotationInterpolator.value_changed TO hanim_r_tarsometatarsal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2748.AnyEvent('value_changed', True), HAnimJoint496.FdRotation.EventIn);
-{ ROUTE Kick_r_metatarsophalangeal_4_RotationInterpolator.value_changed TO hanim_r_metatarsophalangeal_4.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart578;
 begin
+{ ROUTE Kick_r_metatarsophalangeal_4_RotationInterpolator.value_changed TO hanim_r_metatarsophalangeal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2749.AnyEvent('value_changed', True), HAnimJoint505.FdRotation.EventIn);
 { ROUTE Kick_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.value_changed TO hanim_r_tarsal_proximal_interphalangeal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2750.AnyEvent('value_changed', True), HAnimJoint514.FdRotation.EventIn);
@@ -27761,11 +27897,11 @@ Group22.AddRoute(OrientationInterpolator2766.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2767.AnyEvent('value_changed', True), HAnimJoint667.FdRotation.EventIn);
 { ROUTE Kick_vt5_RotationInterpolator.value_changed TO hanim_vt5.set_rotation }
 Group22.AddRoute(OrientationInterpolator2768.AnyEvent('value_changed', True), HAnimJoint676.FdRotation.EventIn);
-{ ROUTE Kick_vt4_RotationInterpolator.value_changed TO hanim_vt4.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart579;
 begin
+{ ROUTE Kick_vt4_RotationInterpolator.value_changed TO hanim_vt4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2769.AnyEvent('value_changed', True), HAnimJoint685.FdRotation.EventIn);
 { ROUTE Kick_vt3_RotationInterpolator.value_changed TO hanim_vt3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2770.AnyEvent('value_changed', True), HAnimJoint694.FdRotation.EventIn);
@@ -27805,11 +27941,11 @@ Group22.AddRoute(OrientationInterpolator2786.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2787.AnyEvent('value_changed', True), HAnimJoint847.FdRotation.EventIn);
 { ROUTE Kick_l_sternoclavicular_RotationInterpolator.value_changed TO hanim_l_sternoclavicular.set_rotation }
 Group22.AddRoute(OrientationInterpolator2788.AnyEvent('value_changed', True), HAnimJoint856.FdRotation.EventIn);
-{ ROUTE Kick_l_acromioclavicular_RotationInterpolator.value_changed TO hanim_l_acromioclavicular.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart580;
 begin
+{ ROUTE Kick_l_acromioclavicular_RotationInterpolator.value_changed TO hanim_l_acromioclavicular.set_rotation }
 Group22.AddRoute(OrientationInterpolator2789.AnyEvent('value_changed', True), HAnimJoint865.FdRotation.EventIn);
 { ROUTE Kick_l_shoulder_RotationInterpolator.value_changed TO hanim_l_shoulder.set_rotation }
 Group22.AddRoute(OrientationInterpolator2790.AnyEvent('value_changed', True), HAnimJoint874.FdRotation.EventIn);
@@ -27849,11 +27985,11 @@ Group22.AddRoute(OrientationInterpolator2806.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2807.AnyEvent('value_changed', True), HAnimJoint1027.FdRotation.EventIn);
 { ROUTE Kick_l_carpometacarpal_4_RotationInterpolator.value_changed TO hanim_l_carpometacarpal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2808.AnyEvent('value_changed', True), HAnimJoint1036.FdRotation.EventIn);
-{ ROUTE Kick_l_metacarpophalangeal_4_RotationInterpolator.value_changed TO hanim_l_metacarpophalangeal_4.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart581;
 begin
+{ ROUTE Kick_l_metacarpophalangeal_4_RotationInterpolator.value_changed TO hanim_l_metacarpophalangeal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2809.AnyEvent('value_changed', True), HAnimJoint1045.FdRotation.EventIn);
 { ROUTE Kick_l_carpal_proximal_interphalangeal_4_RotationInterpolator.value_changed TO hanim_l_carpal_proximal_interphalangeal_4.set_rotation }
 Group22.AddRoute(OrientationInterpolator2810.AnyEvent('value_changed', True), HAnimJoint1054.FdRotation.EventIn);
@@ -27893,11 +28029,11 @@ Group22.AddRoute(OrientationInterpolator2826.AnyEvent('value_changed', True), HA
 Group22.AddRoute(OrientationInterpolator2827.AnyEvent('value_changed', True), HAnimJoint1207.FdRotation.EventIn);
 { ROUTE Kick_r_carpal_proximal_interphalangeal_2_RotationInterpolator.value_changed TO hanim_r_carpal_proximal_interphalangeal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2828.AnyEvent('value_changed', True), HAnimJoint1216.FdRotation.EventIn);
-{ ROUTE Kick_r_carpal_distal_interphalangeal_2_RotationInterpolator.value_changed TO hanim_r_carpal_distal_interphalangeal_2.set_rotation }
 end;
 
 procedure InitJinLOA4AnimatedPart582;
 begin
+{ ROUTE Kick_r_carpal_distal_interphalangeal_2_RotationInterpolator.value_changed TO hanim_r_carpal_distal_interphalangeal_2.set_rotation }
 Group22.AddRoute(OrientationInterpolator2829.AnyEvent('value_changed', True), HAnimJoint1225.FdRotation.EventIn);
 { ROUTE Kick_r_midcarpal_3_RotationInterpolator.value_changed TO hanim_r_midcarpal_3.set_rotation }
 Group22.AddRoute(OrientationInterpolator2830.AnyEvent('value_changed', True), HAnimJoint1234.FdRotation.EventIn);
@@ -27937,11 +28073,11 @@ Group22.AddRoute(TouchSensor2854.EventTouchTime, TimeSensor1802.FdStopTime.Event
 Group22.AddRoute(TouchSensor2854.EventTouchTime, TimeSensor1951.FdStopTime.EventIn);
 { ROUTE Stand_Touch.touchTime TO RollTimer.set_stopTime }
 Group22.AddRoute(TouchSensor2854.EventTouchTime, TimeSensor2100.FdStopTime.EventIn);
-{ ROUTE Stand_Touch.touchTime TO WalkTimer.set_stopTime }
 end;
 
 procedure InitJinLOA4AnimatedPart583;
 begin
+{ ROUTE Stand_Touch.touchTime TO WalkTimer.set_stopTime }
 Group22.AddRoute(TouchSensor2854.EventTouchTime, TimeSensor2249.FdStopTime.EventIn);
 { ROUTE Stand_Touch.touchTime TO RunTimer.set_stopTime }
 Group22.AddRoute(TouchSensor2854.EventTouchTime, TimeSensor2398.FdStopTime.EventIn);
@@ -27981,11 +28117,11 @@ Group22.AddRoute(TouchSensor2874.EventTouchTime, TimeSensor2398.FdStopTime.Event
 Group22.AddRoute(TouchSensor2874.EventTouchTime, TimeSensor2547.FdStopTime.EventIn);
 { ROUTE Yaw_Touch.touchTime TO KickTimer.set_stopTime }
 Group22.AddRoute(TouchSensor2874.EventTouchTime, TimeSensor2696.FdStopTime.EventIn);
-{ ROUTE Yaw_Touch.touchTime TO YawTimer.set_startTime }
 end;
 
 procedure InitJinLOA4AnimatedPart584;
 begin
+{ ROUTE Yaw_Touch.touchTime TO YawTimer.set_startTime }
 Group22.AddRoute(TouchSensor2874.EventTouchTime, TimeSensor1951.FdStartTime.EventIn);
 { ROUTE Walk_Touch.touchTime TO DefaultTimer.set_stopTime }
 Group22.AddRoute(TouchSensor2890.EventTouchTime, TimeSensor1653.FdStopTime.EventIn);
@@ -28025,11 +28161,11 @@ Group22.AddRoute(TouchSensor2898.EventTouchTime, TimeSensor1653.FdStopTime.Event
 Group22.AddRoute(TouchSensor2898.EventTouchTime, TimeSensor1802.FdStopTime.EventIn);
 { ROUTE Run_Touch.touchTime TO YawTimer.set_stopTime }
 Group22.AddRoute(TouchSensor2898.EventTouchTime, TimeSensor1951.FdStopTime.EventIn);
-{ ROUTE Run_Touch.touchTime TO RollTimer.set_stopTime }
 end;
 
 procedure InitJinLOA4AnimatedPart585;
 begin
+{ ROUTE Run_Touch.touchTime TO RollTimer.set_stopTime }
 Group22.AddRoute(TouchSensor2898.EventTouchTime, TimeSensor2100.FdStopTime.EventIn);
 { ROUTE Run_Touch.touchTime TO WalkTimer.set_stopTime }
 Group22.AddRoute(TouchSensor2898.EventTouchTime, TimeSensor2249.FdStopTime.EventIn);
@@ -28069,11 +28205,11 @@ Group22.AddRoute(TouchSensor2914.EventTouchTime, TimeSensor2249.FdStopTime.Event
 Group22.AddRoute(TouchSensor2914.EventTouchTime, TimeSensor2398.FdStopTime.EventIn);
 { ROUTE Kick_Touch.touchTime TO JumpTimer.set_stopTime }
 Group22.AddRoute(TouchSensor2914.EventTouchTime, TimeSensor2547.FdStopTime.EventIn);
-{ ROUTE Kick_Touch.touchTime TO KickTimer.set_startTime }
 end;
 
 procedure InitJinLOA4AnimatedPart586;
 begin
+{ ROUTE Kick_Touch.touchTime TO KickTimer.set_startTime }
 Group22.AddRoute(TouchSensor2914.EventTouchTime, TimeSensor2696.FdStartTime.EventIn);
 { ROUTE Stop_Touch.touchTime TO DefaultTimer.set_stopTime }
 Group22.AddRoute(TouchSensor2922.EventTouchTime, TimeSensor1653.FdStopTime.EventIn);
@@ -28758,6 +28894,8 @@ begin
   InitJinLOA4AnimatedGroup12;
   InitJinLOA4AnimatedGroup13;
   InitJinLOA4AnimatedGroup14;
+  HAnimHumanoid36.FixJoints;
+  HAnimHumanoid36.ApplyRestPose;
   Result := X3D0;
 end;
 

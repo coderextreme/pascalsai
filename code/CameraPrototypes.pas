@@ -1,16 +1,20 @@
 unit CameraPrototypes;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
-uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported, CastleSceneCore;
+uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported, CastleSceneCore{$ifdef MSWINDOWS}, Variants{$endif};
 
 function CreateCameraPrototypes: TX3DRootNode;
 procedure RegisterCameraPrototypesScripts(const Scene: TCastleSceneCore);
 procedure DetachCameraPrototypesScripts;
+procedure UpdateCameraPrototypesScripts(const SecondsPassed: Single);
+function HandleKeyCameraPrototypesScripts(const AKey: String; const AShift: Boolean = False; const AAlt: Boolean = False; const ACtrl: Boolean = False): Boolean;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime;
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -37,6 +41,31 @@ begin
 end;
 
 type
+  TScript46Script_JsTimerKind = (TScript46Script_tkSayLater, TScript46Script_tkDelayedBeep, TScript46Script_tkGeneric);
+  TScript46Script_JsTimer = record
+    Id: Integer;
+    Kind: TScript46Script_JsTimerKind;
+    RemainingSec: Single;
+    Msg: String;
+    Freq: Single;
+    Dur: Single;
+    Vol: Single;
+    Pan: Single;
+    WaveType: String;
+  end;
+  TScript46Script_JsTimerArray = array of TScript46Script_JsTimer;
+  TScript46Script_JsKeyEvent = record
+    Key: String;
+    ShiftKey: Boolean;
+    AltKey: Boolean;
+    CtrlKey: Boolean;
+    MetaKey: Boolean;
+  end;
+  TScript46Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript46Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript46Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript46Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript46Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
   TScript46Script_MFNodeArray = array of TX3DNode;
   TScript46Script_MFFloatArray = array of Single;
   TScript46Script_MFVec3Array = array of TVector3;
@@ -149,11 +178,35 @@ type
     FLastTime_set_keyValuePosition: TX3DTime;
     FLastTime_set_keyValueOrientation: TX3DTime;
     FLastTime_set_animated: TX3DTime;
+    FMasterGain: Single;
+    FTimers: TScript46Script_JsTimerArray;
+    FNextTimerId: Integer;
+    FSayTimer: Integer;
+    {$ifdef MSWINDOWS}
+    FSapiVoice: Variant;
+    {$endif}
+    FOnBeep: TScript46Script_JsBeepEvent;
+    FOnSpeak: TScript46Script_JsSpeechEvent;
+    FOnStopSpeech: TScript46Script_JsStopSpeechEvent;
+    FOnSaveText: TScript46Script_JsSaveTextEvent;
+    FOnApplyImport: TScript46Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
+    function JsAudioInit: Boolean;
+    procedure JsAudioSetMasterGain(const AGain: Single);
+    procedure JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+    procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+    procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
+    procedure JsSpeechCancel;
+    function JsSetTimeout(const AKind: TScript46Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    procedure JsClearTimeout(const AId: Integer);
+    function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+    procedure Consume(const E: TX3DNode); overload;
+    procedure Consume(const E: String); overload;
     procedure SetNodeMFFloatItem(const Node: TX3DNode; const FieldName: String; const Idx: Integer; const Val: Single; const Time: TX3DTime);
     function GetNodeFieldCount(const Node: TX3DNode; const FieldName: String): Integer;
     function GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
     function GetNodeString(const Node: TX3DNode; const FieldName: String): String;
+    function JsToFixed(const V: Double; const Digits: Integer): String;
     function GetNodeVec3(const Node: TX3DNode; const FieldName: String): TVector3;
     function GetNodeVec4(const Node: TX3DNode; const FieldName: String): TVector4;
     function GetNodeMFNodeItem(const Node: TX3DNode; const FieldName: String; const Idx: Integer): TX3DNode;
@@ -171,17 +224,22 @@ type
     function FieldToMFVec3(const Field: TX3DField): TScript46Script_MFVec3Array;
     function FieldToMFVec4(const Field: TX3DField): TScript46Script_MFVec4Array;
   public
-    constructor Create(const AHandlerPrefix: String; const AField_description: TSFString; const AField_position: TSFVec3f; const AField_orientation: TSFRotation; const AField_fieldOfView: TSFFloat; const AField_nearClipPlane: TSFFloat; const AField_farClipPlane: TSFFloat; const AField_shots: TMFNode; const AField_filterColor: TSFColor; const AField_filterTransparency: TSFFloat; const AField_upVector: TSFVec3f; const AField_fStop: TSFFloat; const AField_focusDistance: TSFFloat; const AEvent_isActive: TX3DEvent; const AEvent_totalDuration: TX3DEvent; const AField_offlineRender: TSFNode; const AField_ViewpointNode: TSFNode; const AField_NavInfoNode: TSFNode; const AField_CameraPI: TSFNode; const AField_CameraOI: TSFNode; const AField_key: TMFFloat; const AField_keyValuePosition: TMFVec3f; const AField_keyValueOrientation: TMFRotation; const AField_animated: TSFBool; const AField_initialized: TSFBool; const AField_shotCount: TSFInt32; const AField_movesCount: TSFInt32; const AField_frameCount: TSFFloat; const AField_startTime: TSFTime; const AField_priorTraceTime: TSFTime; const AField_traceEnabled: TSFBool);
+    constructor Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_position: TSFVec3f = nil; const AField_orientation: TSFRotation = nil; const AField_fieldOfView: TSFFloat = nil; const AField_nearClipPlane: TSFFloat = nil; const AField_farClipPlane: TSFFloat = nil; const AField_shots: TMFNode = nil; const AField_filterColor: TSFColor = nil; const AField_filterTransparency: TSFFloat = nil; const AField_upVector: TSFVec3f = nil; const AField_fStop: TSFFloat = nil; const AField_focusDistance: TSFFloat = nil; const AEvent_isActive: TX3DEvent = nil; const AEvent_totalDuration: TX3DEvent = nil; const AField_offlineRender: TSFNode = nil; const AField_ViewpointNode: TSFNode = nil; const AField_NavInfoNode: TSFNode = nil; const AField_CameraPI: TSFNode = nil; const AField_CameraOI: TSFNode = nil; const AField_key: TMFFloat = nil; const AField_keyValuePosition: TMFVec3f = nil; const AField_keyValueOrientation: TMFRotation = nil; const AField_animated: TSFBool = nil; const AField_initialized: TSFBool = nil; const AField_shotCount: TSFInt32 = nil; const AField_movesCount: TSFInt32 = nil; const AField_frameCount: TSFFloat = nil; const AField_startTime: TSFTime = nil; const AField_priorTraceTime: TSFTime = nil; const AField_traceEnabled: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript46Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
+    procedure Update(const SecondsPassed: Single);
+    property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
+    property OnBeep: TScript46Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript46Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript46Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript46Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript46Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure CheckShots(const eventValue: Boolean; const Time: TX3DTime);
-    function StripBrackets(const fieldArray: array of Single; const Time: TX3DTime): String; overload;
-    function StripBrackets(const fieldArray: array of TVector3; const Time: TX3DTime): String; overload;
-    function StripBrackets(const fieldArray: array of TVector4; const Time: TX3DTime): String; overload;
+    function StripBrackets(const fieldArray: TScript46Script_MFFloatArray; const Time: TX3DTime): String;
     procedure Set_fraction(Value: TX3DField; const Time: TX3DTime);
     procedure Set_bind(Value: TX3DField; const Time: TX3DTime);
     procedure Set_description(Value: TX3DField; const Time: TX3DTime);
@@ -222,6 +280,31 @@ type
     procedure AlwaysPrint(const outputValue: String; const Time: TX3DTime);
   end;
 
+  TScript105Script_JsTimerKind = (TScript105Script_tkSayLater, TScript105Script_tkDelayedBeep, TScript105Script_tkGeneric);
+  TScript105Script_JsTimer = record
+    Id: Integer;
+    Kind: TScript105Script_JsTimerKind;
+    RemainingSec: Single;
+    Msg: String;
+    Freq: Single;
+    Dur: Single;
+    Vol: Single;
+    Pan: Single;
+    WaveType: String;
+  end;
+  TScript105Script_JsTimerArray = array of TScript105Script_JsTimer;
+  TScript105Script_JsKeyEvent = record
+    Key: String;
+    ShiftKey: Boolean;
+    AltKey: Boolean;
+    CtrlKey: Boolean;
+    MetaKey: Boolean;
+  end;
+  TScript105Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript105Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript105Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript105Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript105Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
   TScript105Script_MFNodeArray = array of TX3DNode;
   TScript105Script_MFFloatArray = array of Single;
   TScript105Script_MFVec3Array = array of TVector3;
@@ -299,19 +382,50 @@ type
     FLastTime_set_key: TX3DTime;
     FLastTime_set_keyValuePosition: TX3DTime;
     FLastTime_set_keyValueOrientation: TX3DTime;
+    FMasterGain: Single;
+    FTimers: TScript105Script_JsTimerArray;
+    FNextTimerId: Integer;
+    FSayTimer: Integer;
+    {$ifdef MSWINDOWS}
+    FSapiVoice: Variant;
+    {$endif}
+    FOnBeep: TScript105Script_JsBeepEvent;
+    FOnSpeak: TScript105Script_JsSpeechEvent;
+    FOnStopSpeech: TScript105Script_JsStopSpeechEvent;
+    FOnSaveText: TScript105Script_JsSaveTextEvent;
+    FOnApplyImport: TScript105Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
+    function JsAudioInit: Boolean;
+    procedure JsAudioSetMasterGain(const AGain: Single);
+    procedure JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+    procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+    procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
+    procedure JsSpeechCancel;
+    function JsSetTimeout(const AKind: TScript105Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    procedure JsClearTimeout(const AId: Integer);
+    function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+    procedure Consume(const E: TX3DNode); overload;
+    procedure Consume(const E: String); overload;
     function GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
+    function JsToFixed(const V: Double; const Digits: Integer): String;
     function FieldToMFNode(const Field: TX3DField): TScript105Script_MFNodeArray;
     function FieldToMFFloat(const Field: TX3DField): TScript105Script_MFFloatArray;
     function FieldToMFVec3(const Field: TX3DField): TScript105Script_MFVec3Array;
     function FieldToMFVec4(const Field: TX3DField): TScript105Script_MFVec4Array;
   public
-    constructor Create(const AHandlerPrefix: String; const AField_description: TSFString; const AField_enabled: TSFBool; const AField_moves: TMFNode; const AField_initialPosition: TSFVec3f; const AField_initialOrientation: TSFRotation; const AField_initialAimPoint: TSFVec3f; const AField_initialFieldOfView: TSFFloat; const AField_initialFStop: TSFFloat; const AField_initialFocusDistance: TSFFloat; const AEvent_shotDuration: TX3DEvent; const AEvent_isActive: TX3DEvent; const AField_traceEnabled: TSFBool; const AField_key: TMFFloat; const AField_keyValuePosition: TMFVec3f; const AField_keyValueOrientation: TMFRotation);
+    constructor Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_enabled: TSFBool = nil; const AField_moves: TMFNode = nil; const AField_initialPosition: TSFVec3f = nil; const AField_initialOrientation: TSFRotation = nil; const AField_initialAimPoint: TSFVec3f = nil; const AField_initialFieldOfView: TSFFloat = nil; const AField_initialFStop: TSFFloat = nil; const AField_initialFocusDistance: TSFFloat = nil; const AEvent_shotDuration: TX3DEvent = nil; const AEvent_isActive: TX3DEvent = nil; const AField_traceEnabled: TSFBool = nil; const AField_key: TMFFloat = nil; const AField_keyValuePosition: TMFVec3f = nil; const AField_keyValueOrientation: TMFRotation = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript105Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
+    procedure Update(const SecondsPassed: Single);
+    property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
+    property OnBeep: TScript105Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript105Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript105Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript105Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript105Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure Set_description(Value: TX3DField; const Time: TX3DTime);
     procedure OnNotif_set_description(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
@@ -341,6 +455,31 @@ type
     procedure AlwaysPrint(const outputValue: String; const Time: TX3DTime);
   end;
 
+  TScript136Script_JsTimerKind = (TScript136Script_tkSayLater, TScript136Script_tkDelayedBeep, TScript136Script_tkGeneric);
+  TScript136Script_JsTimer = record
+    Id: Integer;
+    Kind: TScript136Script_JsTimerKind;
+    RemainingSec: Single;
+    Msg: String;
+    Freq: Single;
+    Dur: Single;
+    Vol: Single;
+    Pan: Single;
+    WaveType: String;
+  end;
+  TScript136Script_JsTimerArray = array of TScript136Script_JsTimer;
+  TScript136Script_JsKeyEvent = record
+    Key: String;
+    ShiftKey: Boolean;
+    AltKey: Boolean;
+    CtrlKey: Boolean;
+    MetaKey: Boolean;
+  end;
+  TScript136Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript136Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript136Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript136Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript136Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
   TScript136Script = class
   private
     FScriptHandlerPrefix: String;
@@ -400,14 +539,45 @@ type
     FLastTime_set_goalFieldOfView: TX3DTime;
     FLastTime_set_goalFStop: TX3DTime;
     FLastTime_set_goalFocusDistance: TX3DTime;
+    FMasterGain: Single;
+    FTimers: TScript136Script_JsTimerArray;
+    FNextTimerId: Integer;
+    FSayTimer: Integer;
+    {$ifdef MSWINDOWS}
+    FSapiVoice: Variant;
+    {$endif}
+    FOnBeep: TScript136Script_JsBeepEvent;
+    FOnSpeak: TScript136Script_JsSpeechEvent;
+    FOnStopSpeech: TScript136Script_JsStopSpeechEvent;
+    FOnSaveText: TScript136Script_JsSaveTextEvent;
+    FOnApplyImport: TScript136Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
+    function JsAudioInit: Boolean;
+    procedure JsAudioSetMasterGain(const AGain: Single);
+    procedure JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+    procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+    procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
+    procedure JsSpeechCancel;
+    function JsSetTimeout(const AKind: TScript136Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    procedure JsClearTimeout(const AId: Integer);
+    function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+    procedure Consume(const E: TX3DNode); overload;
+    procedure Consume(const E: String); overload;
+    function JsToFixed(const V: Double; const Digits: Integer): String;
   public
-    constructor Create(const AHandlerPrefix: String; const AField_description: TSFString; const AField_enabled: TSFBool; const AField_duration: TSFFloat; const AField_goalPosition: TSFVec3f; const AField_goalOrientation: TSFRotation; const AField_tracking: TSFBool; const AField_goalAimPoint: TSFVec3f; const AField_goalFieldOfView: TSFFloat; const AField_goalFStop: TSFFloat; const AField_goalFocusDistance: TSFFloat; const AEvent_isActive: TX3DEvent; const AField_traceEnabled: TSFBool);
+    constructor Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_enabled: TSFBool = nil; const AField_duration: TSFFloat = nil; const AField_goalPosition: TSFVec3f = nil; const AField_goalOrientation: TSFRotation = nil; const AField_tracking: TSFBool = nil; const AField_goalAimPoint: TSFVec3f = nil; const AField_goalFieldOfView: TSFFloat = nil; const AField_goalFStop: TSFFloat = nil; const AField_goalFocusDistance: TSFFloat = nil; const AEvent_isActive: TX3DEvent = nil; const AField_traceEnabled: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript136Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
+    procedure Update(const SecondsPassed: Single);
+    property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
+    property OnBeep: TScript136Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript136Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript136Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript136Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript136Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure Set_goalAimPoint(Value: TX3DField; const Time: TX3DTime);
     procedure OnNotif_set_goalAimPoint(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
@@ -433,6 +603,31 @@ type
     procedure AlwaysPrint(const outputValue: String; const Time: TX3DTime);
   end;
 
+  TScript163Script_JsTimerKind = (TScript163Script_tkSayLater, TScript163Script_tkDelayedBeep, TScript163Script_tkGeneric);
+  TScript163Script_JsTimer = record
+    Id: Integer;
+    Kind: TScript163Script_JsTimerKind;
+    RemainingSec: Single;
+    Msg: String;
+    Freq: Single;
+    Dur: Single;
+    Vol: Single;
+    Pan: Single;
+    WaveType: String;
+  end;
+  TScript163Script_JsTimerArray = array of TScript163Script_JsTimer;
+  TScript163Script_JsKeyEvent = record
+    Key: String;
+    ShiftKey: Boolean;
+    AltKey: Boolean;
+    CtrlKey: Boolean;
+    MetaKey: Boolean;
+  end;
+  TScript163Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript163Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript163Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript163Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript163Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
   TScript163Script_MFStringArray = array of String;
   TScript163Script = class
   private
@@ -474,14 +669,44 @@ type
     FLastTime_set_frameRate: TX3DTime;
     FLastTime_set_frameSize: TX3DTime;
     FLastTime_set_pixelAspectRatio: TX3DTime;
+    FMasterGain: Single;
+    FTimers: TScript163Script_JsTimerArray;
+    FNextTimerId: Integer;
+    FSayTimer: Integer;
+    {$ifdef MSWINDOWS}
+    FSapiVoice: Variant;
+    {$endif}
+    FOnBeep: TScript163Script_JsBeepEvent;
+    FOnSpeak: TScript163Script_JsSpeechEvent;
+    FOnStopSpeech: TScript163Script_JsStopSpeechEvent;
+    FOnSaveText: TScript163Script_JsSaveTextEvent;
+    FOnApplyImport: TScript163Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
+    function JsAudioInit: Boolean;
+    procedure JsAudioSetMasterGain(const AGain: Single);
+    procedure JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+    procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+    procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
+    procedure JsSpeechCancel;
+    function JsSetTimeout(const AKind: TScript163Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    procedure JsClearTimeout(const AId: Integer);
+    function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+    procedure Consume(const E: TX3DNode); overload;
+    procedure Consume(const E: String); overload;
   public
-    constructor Create(const AHandlerPrefix: String; const AField_description: TSFString; const AField_enabled: TSFBool; const AField_frameRate: TSFFloat; const AField_frameSize: TSFVec2f; const AField_pixelAspectRatio: TSFFloat; const AEvent_progress: TX3DEvent; const AEvent_renderCompleteTime: TX3DEvent; const AField_movieFormat: TMFString; const AField_imageFormat: TMFString; const AField_traceEnabled: TSFBool);
+    constructor Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_enabled: TSFBool = nil; const AField_frameRate: TSFFloat = nil; const AField_frameSize: TSFVec2f = nil; const AField_pixelAspectRatio: TSFFloat = nil; const AEvent_progress: TX3DEvent = nil; const AEvent_renderCompleteTime: TX3DEvent = nil; const AField_movieFormat: TMFString = nil; const AField_imageFormat: TMFString = nil; const AField_traceEnabled: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript163Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
+    procedure Update(const SecondsPassed: Single);
+    property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
+    property OnBeep: TScript163Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript163Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript163Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript163Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript163Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure Set_description(Value: TX3DField; const Time: TX3DTime);
     procedure OnNotif_set_description(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
@@ -720,11 +945,13 @@ var
   Text181: TTextNode;
   FontStyle182: TFontStyleNode;
 
-constructor TScript46Script.Create(const AHandlerPrefix: String; const AField_description: TSFString; const AField_position: TSFVec3f; const AField_orientation: TSFRotation; const AField_fieldOfView: TSFFloat; const AField_nearClipPlane: TSFFloat; const AField_farClipPlane: TSFFloat; const AField_shots: TMFNode; const AField_filterColor: TSFColor; const AField_filterTransparency: TSFFloat; const AField_upVector: TSFVec3f; const AField_fStop: TSFFloat; const AField_focusDistance: TSFFloat; const AEvent_isActive: TX3DEvent; const AEvent_totalDuration: TX3DEvent; const AField_offlineRender: TSFNode; const AField_ViewpointNode: TSFNode; const AField_NavInfoNode: TSFNode; const AField_CameraPI: TSFNode; const AField_CameraOI: TSFNode; const AField_key: TMFFloat; const AField_keyValuePosition: TMFVec3f; const AField_keyValueOrientation: TMFRotation; const AField_animated: TSFBool; const AField_initialized: TSFBool; const AField_shotCount: TSFInt32; const AField_movesCount: TSFInt32; const AField_frameCount: TSFFloat; const AField_startTime: TSFTime; const AField_priorTraceTime: TSFTime; const AField_traceEnabled: TSFBool);
+constructor TScript46Script.Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_position: TSFVec3f = nil; const AField_orientation: TSFRotation = nil; const AField_fieldOfView: TSFFloat = nil; const AField_nearClipPlane: TSFFloat = nil; const AField_farClipPlane: TSFFloat = nil; const AField_shots: TMFNode = nil; const AField_filterColor: TSFColor = nil; const AField_filterTransparency: TSFFloat = nil; const AField_upVector: TSFVec3f = nil; const AField_fStop: TSFFloat = nil; const AField_focusDistance: TSFFloat = nil; const AEvent_isActive: TX3DEvent = nil; const AEvent_totalDuration: TX3DEvent = nil; const AField_offlineRender: TSFNode = nil; const AField_ViewpointNode: TSFNode = nil; const AField_NavInfoNode: TSFNode = nil; const AField_CameraPI: TSFNode = nil; const AField_CameraOI: TSFNode = nil; const AField_key: TMFFloat = nil; const AField_keyValuePosition: TMFVec3f = nil; const AField_keyValueOrientation: TMFRotation = nil; const AField_animated: TSFBool = nil; const AField_initialized: TSFBool = nil; const AField_shotCount: TSFInt32 = nil; const AField_movesCount: TSFInt32 = nil; const AField_frameCount: TSFFloat = nil; const AField_startTime: TSFTime = nil; const AField_priorTraceTime: TSFTime = nil; const AField_traceEnabled: TSFBool = nil);
 var
   _i: Integer;
 begin
   inherited Create;
+    FMasterGain := 0.6;
+    FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
   Fdescription := '';
@@ -960,6 +1187,10 @@ begin
   FreeAndNil(FBack_keyValuePosition);
   FreeAndNil(FBack_keyValueOrientation);
   FreeAndNil(FBack_animated);
+    SetLength(FTimers, 0);
+    {$ifdef MSWINDOWS}
+    FSapiVoice := Unassigned;
+    {$endif}
   inherited Destroy;
 end;
 
@@ -1050,6 +1281,7 @@ begin
     FField_animated.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_animated);
     FField_animated := nil;
   end;
+    SetLength(FTimers, 0);
 end;
 
 procedure TScript46Script.FlushOutputs(const Time: TX3DTime);
@@ -1317,6 +1549,419 @@ begin
   end;
 end;
 
+function TScript46Script.JsAudioInit: Boolean;
+begin
+  try
+    SoundEngine.Enabled := True;
+    Result := SoundEngine.Enabled;
+  except
+    Result := False;
+  end;
+end;
+
+procedure TScript46Script.JsAudioSetMasterGain(const AGain: Single);
+begin
+  FMasterGain := AGain;
+end;
+
+procedure TScript46Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+const
+  RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
+  WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
+  FMT_HDR:  array[0..3] of Byte = ($66, $6D, $74, $20);
+  DATA_HDR: array[0..3] of Byte = ($64, $61, $74, $61);
+var
+  SampleRate, TotalSamples, DataBytes, i: Integer;
+  LeftSample, RightSample: Integer;
+  PeakVol, LeftGain, RightGain, T, Env, Phase, SVal, SampleVal: Single;
+  Attack: Single;
+  Mem: TMemoryStream;
+  Sound: TCastleSound;
+  Playing: TCastlePlayingSound;
+  U16: Word;
+  U32: Cardinal;
+  I16: SmallInt;
+begin
+  if Assigned(FOnBeep) then
+    FOnBeep(Self, AFreq, ADur, AType, AVol, APan, ADelay);
+
+  if FMasterGain <= 0.001 then
+    FMasterGain := 0.6;
+  PeakVol := AVol * FMasterGain;
+  if PeakVol < 0.0 then PeakVol := 0.0 else if PeakVol > 1.0 then PeakVol := 1.0;
+  if (PeakVol <= 0.0001) or (ADur <= 0.001) or (AFreq <= 1.0) then Exit;
+
+  SoundEngine.Enabled := True;
+  SampleRate := 22050;
+  TotalSamples := Round(ADur * Single(SampleRate));
+  if TotalSamples < 1 then TotalSamples := 1;
+  DataBytes := TotalSamples * 4;
+
+  LeftGain := Sqrt(Max(0.0, 0.5 * (1.0 - APan)));
+  RightGain := Sqrt(Max(0.0, 0.5 * (1.0 + APan)));
+
+  Attack := Min(0.008, ADur * 0.2);
+
+  Mem := TMemoryStream.Create;
+  try
+    Mem.WriteBuffer(RIFF_HDR, 4);
+    U32 := 36 + Cardinal(DataBytes);
+    Mem.WriteBuffer(U32, 4);
+    Mem.WriteBuffer(WAVE_HDR, 4);
+    Mem.WriteBuffer(FMT_HDR, 4);
+    U32 := 16;
+    Mem.WriteBuffer(U32, 4);
+    U16 := 1;
+    Mem.WriteBuffer(U16, 2);
+    U16 := 2;
+    Mem.WriteBuffer(U16, 2);
+    U32 := Cardinal(SampleRate);
+    Mem.WriteBuffer(U32, 4);
+    U32 := Cardinal(SampleRate * 4);
+    Mem.WriteBuffer(U32, 4);
+    U16 := 4;
+    Mem.WriteBuffer(U16, 2);
+    U16 := 16;
+    Mem.WriteBuffer(U16, 2);
+    Mem.WriteBuffer(DATA_HDR, 4);
+    U32 := Cardinal(DataBytes);
+    Mem.WriteBuffer(U32, 4);
+
+    for i := 0 to TotalSamples - 1 do
+    begin
+      T := i / Single(SampleRate);
+      if (Attack > 0.0001) and (T < Attack) then
+        Env := T / Attack
+      else if ADur > Attack then
+        Env := Power(0.01, (T - Attack) / (ADur - Attack))
+      else
+        Env := 1.0;
+      if (ADur - T) < 0.002 then
+        Env := Env * Max(0.0, (ADur - T) / 0.002);
+
+      Phase := 2.0 * Pi * AFreq * T;
+      if (AType = 'square') or (AType = 'sq') then
+      begin
+        if Sin(Phase) >= 0.0 then SVal := 1.0 else SVal := -1.0;
+      end
+      else if (AType = 'sawtooth') or (AType = 'saw') then
+      begin
+        SVal := 2.0 * Frac(AFreq * T + 0.5) - 1.0;
+      end
+      else if (AType = 'triangle') or (AType = 'tri') then
+      begin
+        SVal := 2.0 * Abs(2.0 * Frac(AFreq * T + 0.75) - 1.0) - 1.0;
+      end
+      else
+      begin
+        SVal := Sin(Phase);
+      end;
+
+      SampleVal := SVal * PeakVol * Env;
+      LeftSample := Round(SampleVal * LeftGain * 32760.0);
+      RightSample := Round(SampleVal * RightGain * 32760.0);
+      if LeftSample < -32767 then LeftSample := -32767 else if LeftSample > 32767 then LeftSample := 32767;
+      if RightSample < -32767 then RightSample := -32767 else if RightSample > 32767 then RightSample := 32767;
+
+      I16 := SmallInt(LeftSample);
+      Mem.WriteBuffer(I16, 2);
+      I16 := SmallInt(RightSample);
+      Mem.WriteBuffer(I16, 2);
+    end;
+
+    Mem.Position := 0;
+    Playing := nil;
+    try
+      Playing := TCastlePlayingSound.Create(nil);
+      Playing.Volume := 1.0;
+      Sound := TCastleSound.Create(Playing);
+      Sound.LoadFromStream(Mem, 'audio/wav');
+      Playing.Sound := Sound;
+      Playing.FreeOnStop := True;
+      SoundEngine.Play(Playing);
+    except
+      FreeAndNil(Playing);
+    end;
+  finally
+    Mem.Free;
+  end;
+end;
+
+procedure TScript46Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+var
+  Idx: Integer;
+begin
+  Inc(FNextTimerId);
+  Idx := Length(FTimers);
+  SetLength(FTimers, Idx + 1);
+  FTimers[Idx].Id := FNextTimerId;
+  FTimers[Idx].Kind := TScript46Script_tkDelayedBeep;
+  FTimers[Idx].RemainingSec := Max(0.0, ADelay);
+  FTimers[Idx].Msg := '';
+  FTimers[Idx].Freq := AFreq;
+  FTimers[Idx].Dur := ADur;
+  FTimers[Idx].WaveType := AType;
+  FTimers[Idx].Vol := AVol;
+  FTimers[Idx].Pan := APan;
+end;
+
+procedure TScript46Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+{$ifdef MSWINDOWS}
+var
+  SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
+  SapiRate: Integer;
+{$endif}
+{$if defined(FPC) and defined(UNIX) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+var
+  P: TProcess;
+  {$if not defined(DARWIN)}
+  Spoken: Boolean;
+  {$endif}
+{$endif}
+begin
+  if Assigned(FOnSpeak) then
+    FOnSpeak(Self, AMsg, ARate);
+  try
+    {$ifdef MSWINDOWS}
+    SavedMask := GetExceptionMask;
+    try
+      SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]);
+      if VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice) then
+        FSapiVoice := CreateOleObject('SAPI.SpVoice');
+      if not (VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice)) then
+      begin
+        SapiRate := Round((ARate - 1.0) * 5.0);
+        if SapiRate < -10 then SapiRate := -10 else if SapiRate > 10 then SapiRate := 10;
+        FSapiVoice.Rate := SapiRate;
+        FSapiVoice.Speak(WideString(AMsg), 3);
+      end;
+    finally
+      SetExceptionMask(SavedMask);
+    end;
+    {$endif}
+    {$if defined(DARWIN) and not defined(IOS) and not defined(CASTLE_IOS)}
+    {$ifdef FPC}
+    P := TProcess.Create(nil);
+    try
+      P.Executable := '/usr/bin/say';
+      P.Parameters.Add('-r');
+      P.Parameters.Add(IntToStr(Round(ARate * 175)));
+      P.Parameters.Add(AMsg);
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+    {$endif}
+    {$endif}
+    {$if defined(UNIX) and not defined(DARWIN) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+    {$ifdef FPC}
+    Spoken := False;
+    try
+      P := TProcess.Create(nil);
+      try
+        P.Executable := 'spd-say';
+        P.Parameters.Add('-r');
+        P.Parameters.Add(IntToStr(Round((ARate - 1.0) * 50)));
+        P.Parameters.Add(AMsg);
+        P.Options := [];
+        P.Execute;
+        Spoken := True;
+      finally
+        P.Free;
+      end;
+    except
+    end;
+    if not Spoken then
+    begin
+      try
+        P := TProcess.Create(nil);
+        try
+          P.Executable := 'espeak-ng';
+          P.Parameters.Add('-s');
+          P.Parameters.Add(IntToStr(Round(ARate * 175)));
+          P.Parameters.Add(AMsg);
+          P.Options := [];
+          P.Execute;
+          Spoken := True;
+        finally
+          P.Free;
+        end;
+      except
+      end;
+    end;
+    if not Spoken then
+    begin
+      P := TProcess.Create(nil);
+      try
+        P.Executable := 'espeak';
+        P.Parameters.Add('-s');
+        P.Parameters.Add(IntToStr(Round(ARate * 175)));
+        P.Parameters.Add(AMsg);
+        P.Options := [];
+        P.Execute;
+      finally
+        P.Free;
+      end;
+    end;
+    {$endif}
+    {$endif}
+    {$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}
+    Messaging.Send(['speech-speak', AMsg, FloatToStr(ARate)]);
+    {$endif}
+  except
+  end;
+end;
+
+procedure TScript46Script.JsSpeechCancel;
+{$ifdef MSWINDOWS}
+var
+  SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
+{$endif}
+{$if defined(FPC) and defined(UNIX) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+var
+  P: TProcess;
+{$endif}
+begin
+  if Assigned(FOnStopSpeech) then
+    FOnStopSpeech(Self);
+  {$ifdef MSWINDOWS}
+  try
+    if not (VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice)) then
+    begin
+      SavedMask := GetExceptionMask;
+      try
+        SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]);
+        FSapiVoice.Speak(WideString(''), 2);
+      finally
+        SetExceptionMask(SavedMask);
+      end;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(DARWIN) and not defined(IOS) and not defined(CASTLE_IOS) and defined(FPC)}
+  try
+    P := TProcess.Create(nil);
+    try
+      P.Executable := '/usr/bin/killall';
+      P.Parameters.Add('say');
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(UNIX) and not defined(DARWIN) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS) and defined(FPC)}
+  try
+    P := TProcess.Create(nil);
+    try
+      P.Executable := 'spd-say';
+      P.Parameters.Add('-C');
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}
+  Messaging.Send(['speech-cancel']);
+  {$endif}
+end;
+
+function TScript46Script.JsSetTimeout(const AKind: TScript46Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+var
+  Idx: Integer;
+begin
+  Inc(FNextTimerId);
+  Result := FNextTimerId;
+  Idx := Length(FTimers);
+  SetLength(FTimers, Idx + 1);
+  FTimers[Idx].Id := Result;
+  FTimers[Idx].Kind := AKind;
+  FTimers[Idx].RemainingSec := Max(0.0, AMilliseconds) / 1000.0;
+  FTimers[Idx].Msg := AMsg;
+  FTimers[Idx].Freq := 0;
+  FTimers[Idx].Dur := 0;
+  FTimers[Idx].Vol := 0;
+  FTimers[Idx].Pan := 0;
+  FTimers[Idx].WaveType := '';
+end;
+
+procedure TScript46Script.JsClearTimeout(const AId: Integer);
+var
+  _i, _j: Integer;
+begin
+  if AId = 0 then Exit;
+  for _i := 0 to High(FTimers) do
+  begin
+    if FTimers[_i].Id = AId then
+    begin
+      for _j := _i to High(FTimers) - 1 do
+        FTimers[_j] := FTimers[_j + 1];
+      SetLength(FTimers, Length(FTimers) - 1);
+      Break;
+    end;
+  end;
+end;
+
+function TScript46Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+begin
+  Result := JsSetTimeout(TScript46Script_tkSayLater, AMilliseconds, AMsg);
+end;
+
+procedure TScript46Script.Consume(const E: TX3DNode);
+begin
+end;
+
+procedure TScript46Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript46Script.Update(const SecondsPassed: Single);
+var
+  _i, _newLen: Integer;
+  _fired: array of TScript46Script_JsTimer;
+begin
+  if Length(FTimers) = 0 then Exit;
+  SetLength(_fired, 0);
+  _newLen := 0;
+  for _i := 0 to High(FTimers) do
+  begin
+    FTimers[_i].RemainingSec := FTimers[_i].RemainingSec - SecondsPassed;
+    if FTimers[_i].RemainingSec <= 0.0001 then
+    begin
+      SetLength(_fired, Length(_fired) + 1);
+      _fired[High(_fired)] := FTimers[_i];
+    end
+    else
+    begin
+      FTimers[_newLen] := FTimers[_i];
+      Inc(_newLen);
+    end;
+  end;
+  SetLength(FTimers, _newLen);
+
+  for _i := 0 to High(_fired) do
+  begin
+    case _fired[_i].Kind of
+      TScript46Script_tkSayLater:
+        begin
+          if FSayTimer = _fired[_i].Id then
+            FSayTimer := 0;
+          JsSpeechSpeak(_fired[_i].Msg, 1.15);
+        end;
+      TScript46Script_tkDelayedBeep:
+        begin
+          JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
+        end;
+    end;
+  end;
+end;
 procedure TScript46Script.SetNodeMFFloatItem(const Node: TX3DNode; const FieldName: String; const Idx: Integer; const Val: Single; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
@@ -1381,6 +2026,17 @@ begin
   if Node = nil then Exit;
   FOE := Node.FieldOrEvent(FieldName);
   if FOE is TSFString then Result := TSFString(FOE).Value;
+end;
+
+function TScript46Script.JsToFixed(const V: Double; const Digits: Integer): String;
+var
+  FS: TFormatSettings;
+  D: Integer;
+begin
+  D := Max(0, Min(20, Digits));
+  FillChar(FS, SizeOf(FS), 0);
+  FS.DecimalSeparator := '.';
+  Result := FloatToStrF(V, ffFixed, 18, D, FS);
 end;
 
 function TScript46Script.GetNodeVec3(const Node: TX3DNode; const FieldName: String): TVector3;
@@ -1454,12 +2110,9 @@ begin
     E := TX3DEvent(FOE)
   else
     Exit;
-  if E is TSFVec4fEvent then
-    TSFVec4fEvent(E).Send(Val, Time)
-  else if E is TSFRotationEvent then
-    TSFRotationEvent(E).Send(Val, Time)
-  else if E is TSFColorRGBAEvent then
-    TSFColorRGBAEvent(E).Send(Val, Time);
+  if E is TSFVec4fEvent then TSFVec4fEvent(E).Send(Val, Time)
+  else if E is TSFRotationEvent then TSFRotationEvent(E).Send(Val, Time)
+  else if E is TSFColorRGBAEvent then TSFColorRGBAEvent(E).Send(Val, Time);
 end;
 
 function TScript46Script.GetNodeBool(const Node: TX3DNode; const FieldName: String): Boolean;
@@ -1670,6 +2323,8 @@ end;
 
 procedure TScript46Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
+  if Scene <> nil then
+    Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_fraction', {$ifdef FPC}@{$endif}Set_fraction);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_bind', {$ifdef FPC}@{$endif}Set_bind);
@@ -1829,8 +2484,10 @@ begin
       end;
       k := k + 1;
       if not (Fanimated) then
+      begin
         Fanimated := GetNodeBool(GetNodeMFNodeItem(Fshots[i], 'moves', j), 'tracking');
         FDirty_animated := True;
+      end;
       TracePrint('                key=' + '[' + IntToStr(Length(Fkey)) + ' items]', Time);
       TracePrint('   keyValuePosition=' + '[' + IntToStr(Length(FkeyValuePosition)) + ' items]', Time);
       TracePrint('keyValueOrientation=' + '[' + IntToStr(Length(FkeyValueOrientation)) + ' items]', Time);
@@ -1850,7 +2507,7 @@ begin
   end;
   if Length(Fkey) <> (FshotCount + FmovesCount) then
   begin
-    AlwaysPrint('warning: internal error during array construction, ' + 'key.length=' + IntToStr(Length(Fkey)) + ' must equal ' + '(shotCount + movesCount)=' + FloatToStr(FshotCount + FmovesCount), Time);
+    AlwaysPrint('warning: internal error during array construction, ' + 'key.length=' + IntToStr(Length(Fkey)) + ' must equal ' + '(shotCount + movesCount)=' + IntToStr(FshotCount + FmovesCount), Time);
   end;
   TracePrint('           animated=' + BoolToStr(Fanimated, True), Time);
   SendNodeMFFloat(FCameraPI, 'key', Fkey, Time);
@@ -1865,7 +2522,7 @@ begin
   TracePrint('checkShots() complete', Time);
 end;
 
-function TScript46Script.StripBrackets(const fieldArray: array of Single; const Time: TX3DTime): String;
+function TScript46Script.StripBrackets(const fieldArray: TScript46Script_MFFloatArray; const Time: TX3DTime): String;
 var
   outputString: String;
   i: Integer;
@@ -1874,38 +2531,6 @@ begin
   for i := 0 to (Length(fieldArray)) - 1 do
   begin
     outputString := outputString + (FloatToStr(fieldArray[i]));
-    if i < Length(fieldArray) - 1 then
-      outputString := outputString + (' ');
-  end;
-  Result := outputString;
-  Exit;
-end;
-
-function TScript46Script.StripBrackets(const fieldArray: array of TVector3; const Time: TX3DTime): String;
-var
-  outputString: String;
-  i: Integer;
-begin
-  outputString := '';
-  for i := 0 to (Length(fieldArray)) - 1 do
-  begin
-    outputString := outputString + (fieldArray[i].ToString);
-    if i < Length(fieldArray) - 1 then
-      outputString := outputString + (' ');
-  end;
-  Result := outputString;
-  Exit;
-end;
-
-function TScript46Script.StripBrackets(const fieldArray: array of TVector4; const Time: TX3DTime): String;
-var
-  outputString: String;
-  i: Integer;
-begin
-  outputString := '';
-  for i := 0 to (Length(fieldArray)) - 1 do
-  begin
-    outputString := outputString + (fieldArray[i].ToString);
     if i < Length(fieldArray) - 1 then
       outputString := outputString + (' ');
   end;
@@ -1922,7 +2547,7 @@ begin
     AlwaysPrint('Animation loop commencing, timestamp=' + FloatToStr(Time.Seconds), Time);
     FstartTime := Time.Seconds;
     FpriorTraceTime := Time.Seconds;
-    AlwaysPrint('shotClock=' + FloatToStr(Time.Seconds - FstartTime) + ' seconds, frameCount=' + FloatToStr(FframeCount) + ', fraction=' + FloatToStr((Value as TSFFloat).Value) + ', position=' + GetNodeVec3(FViewpointNode, 'position').ToString + ', orientation=' + GetNodeVec4(FViewpointNode, 'orientation').ToString, Time);
+    AlwaysPrint('shotClock=' + FloatToStr(Time.Seconds - FstartTime) + ' seconds, frameCount=' + FloatToStr(FframeCount) + ', fraction=' + FloatToStr((TSFFloat(Value)).Value) + ', position=' + GetNodeVec3(FViewpointNode, 'position').ToString + ', orientation=' + GetNodeVec4(FViewpointNode, 'orientation').ToString, Time);
     if Fanimated then
     begin
       TracePrint('  <PositionInterpolator    DEF=''CameraPositionInterpolator''    key=''' + StripBrackets(GetNodeMFFloat(FCameraPI, 'key'), Time) + ''' keyValue=''' + StripBrackets(GetNodeMFVec3(FCameraPI, 'keyValue'), Time) + '''/>', Time);
@@ -1931,7 +2556,7 @@ begin
   end
   else if Time.Seconds - FpriorTraceTime >= 1.0 then
   begin
-    AlwaysPrint('shotClock=' + FloatToStr(Time.Seconds - FstartTime) + ' seconds, frameCount=' + FloatToStr(FframeCount) + ', fraction=' + FloatToStr((Value as TSFFloat).Value) + ', position=' + GetNodeVec3(FViewpointNode, 'position').ToString + ', orientation=' + GetNodeVec4(FViewpointNode, 'orientation').ToString, Time);
+    AlwaysPrint('shotClock=' + FloatToStr(Time.Seconds - FstartTime) + ' seconds, frameCount=' + FloatToStr(FframeCount) + ', fraction=' + FloatToStr((TSFFloat(Value)).Value) + ', position=' + GetNodeVec3(FViewpointNode, 'position').ToString + ', orientation=' + GetNodeVec4(FViewpointNode, 'orientation').ToString, Time);
     FpriorTraceTime := Time.Seconds;
     if Fanimated then
     begin
@@ -1939,13 +2564,13 @@ begin
       AlwaysPrint('  <OrientationInterpolator DEF=''CameraOrientationInterpolator'' key=''' + StripBrackets(GetNodeMFFloat(FCameraOI, 'key'), Time) + ''' keyValue=''' + StripBrackets(GetNodeMFVec4(FCameraOI, 'keyValue'), Time) + '''/>', Time);
     end;
   end;
-  if (Value as TSFFloat).Value = 0 then
+  if (TSFFloat(Value)).Value = 0 then
   begin
     FframeCount := FframeCount + 1;
   end
-  else if (Value as TSFFloat).Value = 1 then
+  else if (TSFFloat(Value)).Value = 1 then
   begin
-    AlwaysPrint('shotClock=' + FloatToStr(Time.Seconds - FstartTime) + ', frameCount=' + FloatToStr(FframeCount) + ', fraction=' + FloatToStr((Value as TSFFloat).Value) + ', position=' + GetNodeVec3(FViewpointNode, 'position').ToString + ', orientation=' + GetNodeVec4(FViewpointNode, 'orientation').ToString, Time);
+    AlwaysPrint('shotClock=' + FloatToStr(Time.Seconds - FstartTime) + ', frameCount=' + FloatToStr(FframeCount) + ', fraction=' + FloatToStr((TSFFloat(Value)).Value) + ', position=' + GetNodeVec3(FViewpointNode, 'position').ToString + ', orientation=' + GetNodeVec4(FViewpointNode, 'orientation').ToString, Time);
     if Fanimated then
     begin
     end;
@@ -1965,7 +2590,7 @@ begin
     CheckShots(True, Time);
     Finitialized := True;
   end;
-  if (Value as TSFBool).Value then
+  if (TSFBool(Value)).Value then
   begin
     TracePrint('Camera has been bound', Time);
   end
@@ -1985,7 +2610,7 @@ procedure TScript46Script.Set_description(Value: TX3DField; const Time: TX3DTime
 begin
   if (Time.Seconds = FLastTime_set_description.Seconds) and (Time.PlusTicks = FLastTime_set_description.PlusTicks) then Exit;
   FLastTime_set_description := Time;
-  Fdescription := (Value as TSFString).Value;
+  Fdescription := (TSFString(Value)).Value;
   FDirty_description := True;
   FlushOutputs(Time);
 end;
@@ -1999,7 +2624,7 @@ procedure TScript46Script.Set_position(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_position.Seconds) and (Time.PlusTicks = FLastTime_set_position.PlusTicks) then Exit;
   FLastTime_set_position := Time;
-  Fposition := (Value as TSFVec3f).Value;
+  Fposition := (TSFVec3f(Value)).Value;
   FDirty_position := True;
   FlushOutputs(Time);
 end;
@@ -2013,7 +2638,7 @@ procedure TScript46Script.Set_orientation(Value: TX3DField; const Time: TX3DTime
 begin
   if (Time.Seconds = FLastTime_set_orientation.Seconds) and (Time.PlusTicks = FLastTime_set_orientation.PlusTicks) then Exit;
   FLastTime_set_orientation := Time;
-  Forientation := (Value as TSFRotation).Value;
+  Forientation := (TSFRotation(Value)).Value;
   FDirty_orientation := True;
   FlushOutputs(Time);
 end;
@@ -2027,7 +2652,7 @@ procedure TScript46Script.Set_fieldOfView(Value: TX3DField; const Time: TX3DTime
 begin
   if (Time.Seconds = FLastTime_set_fieldOfView.Seconds) and (Time.PlusTicks = FLastTime_set_fieldOfView.PlusTicks) then Exit;
   FLastTime_set_fieldOfView := Time;
-  FfieldOfView := (Value as TSFFloat).Value;
+  FfieldOfView := (TSFFloat(Value)).Value;
   FDirty_fieldOfView := True;
   FlushOutputs(Time);
 end;
@@ -2041,7 +2666,7 @@ procedure TScript46Script.Set_nearClipPlane(Value: TX3DField; const Time: TX3DTi
 begin
   if (Time.Seconds = FLastTime_set_nearClipPlane.Seconds) and (Time.PlusTicks = FLastTime_set_nearClipPlane.PlusTicks) then Exit;
   FLastTime_set_nearClipPlane := Time;
-  FnearClipPlane := (Value as TSFFloat).Value;
+  FnearClipPlane := (TSFFloat(Value)).Value;
   FDirty_nearClipPlane := True;
   FlushOutputs(Time);
 end;
@@ -2055,7 +2680,7 @@ procedure TScript46Script.Set_farClipPlane(Value: TX3DField; const Time: TX3DTim
 begin
   if (Time.Seconds = FLastTime_set_farClipPlane.Seconds) and (Time.PlusTicks = FLastTime_set_farClipPlane.PlusTicks) then Exit;
   FLastTime_set_farClipPlane := Time;
-  FfarClipPlane := (Value as TSFFloat).Value;
+  FfarClipPlane := (TSFFloat(Value)).Value;
   FDirty_farClipPlane := True;
   FlushOutputs(Time);
 end;
@@ -2086,7 +2711,7 @@ procedure TScript46Script.Set_filterColor(Value: TX3DField; const Time: TX3DTime
 begin
   if (Time.Seconds = FLastTime_set_filterColor.Seconds) and (Time.PlusTicks = FLastTime_set_filterColor.PlusTicks) then Exit;
   FLastTime_set_filterColor := Time;
-  FfilterColor := (Value as TSFColor).Value;
+  FfilterColor := (TSFColor(Value)).Value;
   FDirty_filterColor := True;
   FlushOutputs(Time);
 end;
@@ -2100,7 +2725,7 @@ procedure TScript46Script.Set_filterTransparency(Value: TX3DField; const Time: T
 begin
   if (Time.Seconds = FLastTime_set_filterTransparency.Seconds) and (Time.PlusTicks = FLastTime_set_filterTransparency.PlusTicks) then Exit;
   FLastTime_set_filterTransparency := Time;
-  FfilterTransparency := (Value as TSFFloat).Value;
+  FfilterTransparency := (TSFFloat(Value)).Value;
   FDirty_filterTransparency := True;
   FlushOutputs(Time);
 end;
@@ -2114,7 +2739,7 @@ procedure TScript46Script.Set_upVector(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_upVector.Seconds) and (Time.PlusTicks = FLastTime_set_upVector.PlusTicks) then Exit;
   FLastTime_set_upVector := Time;
-  FupVector := (Value as TSFVec3f).Value;
+  FupVector := (TSFVec3f(Value)).Value;
   FDirty_upVector := True;
   FlushOutputs(Time);
 end;
@@ -2128,7 +2753,7 @@ procedure TScript46Script.Set_fStop(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_fStop.Seconds) and (Time.PlusTicks = FLastTime_set_fStop.PlusTicks) then Exit;
   FLastTime_set_fStop := Time;
-  FfStop := (Value as TSFFloat).Value;
+  FfStop := (TSFFloat(Value)).Value;
   FDirty_fStop := True;
   FlushOutputs(Time);
 end;
@@ -2142,7 +2767,7 @@ procedure TScript46Script.Set_focusDistance(Value: TX3DField; const Time: TX3DTi
 begin
   if (Time.Seconds = FLastTime_set_focusDistance.Seconds) and (Time.PlusTicks = FLastTime_set_focusDistance.PlusTicks) then Exit;
   FLastTime_set_focusDistance := Time;
-  FfocusDistance := (Value as TSFFloat).Value;
+  FfocusDistance := (TSFFloat(Value)).Value;
   FDirty_focusDistance := True;
   FlushOutputs(Time);
 end;
@@ -2156,7 +2781,7 @@ procedure TScript46Script.Set_offlineRender(Value: TX3DField; const Time: TX3DTi
 begin
   if (Time.Seconds = FLastTime_set_offlineRender.Seconds) and (Time.PlusTicks = FLastTime_set_offlineRender.PlusTicks) then Exit;
   FLastTime_set_offlineRender := Time;
-  FofflineRender := (Value as TSFNode).Value;
+  FofflineRender := (TSFNode(Value)).Value;
   FDirty_offlineRender := True;
   FlushOutputs(Time);
 end;
@@ -2221,7 +2846,7 @@ procedure TScript46Script.Set_animated(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_animated.Seconds) and (Time.PlusTicks = FLastTime_set_animated.PlusTicks) then Exit;
   FLastTime_set_animated := Time;
-  Fanimated := (Value as TSFBool).Value;
+  Fanimated := (TSFBool(Value)).Value;
   FDirty_animated := True;
   FlushOutputs(Time);
 end;
@@ -2247,11 +2872,13 @@ begin
   end;
 end;
 
-constructor TScript105Script.Create(const AHandlerPrefix: String; const AField_description: TSFString; const AField_enabled: TSFBool; const AField_moves: TMFNode; const AField_initialPosition: TSFVec3f; const AField_initialOrientation: TSFRotation; const AField_initialAimPoint: TSFVec3f; const AField_initialFieldOfView: TSFFloat; const AField_initialFStop: TSFFloat; const AField_initialFocusDistance: TSFFloat; const AEvent_shotDuration: TX3DEvent; const AEvent_isActive: TX3DEvent; const AField_traceEnabled: TSFBool; const AField_key: TMFFloat; const AField_keyValuePosition: TMFVec3f; const AField_keyValueOrientation: TMFRotation);
+constructor TScript105Script.Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_enabled: TSFBool = nil; const AField_moves: TMFNode = nil; const AField_initialPosition: TSFVec3f = nil; const AField_initialOrientation: TSFRotation = nil; const AField_initialAimPoint: TSFVec3f = nil; const AField_initialFieldOfView: TSFFloat = nil; const AField_initialFStop: TSFFloat = nil; const AField_initialFocusDistance: TSFFloat = nil; const AEvent_shotDuration: TX3DEvent = nil; const AEvent_isActive: TX3DEvent = nil; const AField_traceEnabled: TSFBool = nil; const AField_key: TMFFloat = nil; const AField_keyValuePosition: TMFVec3f = nil; const AField_keyValueOrientation: TMFRotation = nil);
 var
   _i: Integer;
 begin
   inherited Create;
+    FMasterGain := 0.6;
+    FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
   Fdescription := '';
@@ -2417,6 +3044,10 @@ begin
   FreeAndNil(FBack_key);
   FreeAndNil(FBack_keyValuePosition);
   FreeAndNil(FBack_keyValueOrientation);
+    SetLength(FTimers, 0);
+    {$ifdef MSWINDOWS}
+    FSapiVoice := Unassigned;
+    {$endif}
   inherited Destroy;
 end;
 
@@ -2482,6 +3113,7 @@ begin
     FField_keyValueOrientation.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_keyValueOrientation);
     FField_keyValueOrientation := nil;
   end;
+    SetLength(FTimers, 0);
 end;
 
 procedure TScript105Script.FlushOutputs(const Time: TX3DTime);
@@ -2684,6 +3316,419 @@ begin
   end;
 end;
 
+function TScript105Script.JsAudioInit: Boolean;
+begin
+  try
+    SoundEngine.Enabled := True;
+    Result := SoundEngine.Enabled;
+  except
+    Result := False;
+  end;
+end;
+
+procedure TScript105Script.JsAudioSetMasterGain(const AGain: Single);
+begin
+  FMasterGain := AGain;
+end;
+
+procedure TScript105Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+const
+  RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
+  WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
+  FMT_HDR:  array[0..3] of Byte = ($66, $6D, $74, $20);
+  DATA_HDR: array[0..3] of Byte = ($64, $61, $74, $61);
+var
+  SampleRate, TotalSamples, DataBytes, i: Integer;
+  LeftSample, RightSample: Integer;
+  PeakVol, LeftGain, RightGain, T, Env, Phase, SVal, SampleVal: Single;
+  Attack: Single;
+  Mem: TMemoryStream;
+  Sound: TCastleSound;
+  Playing: TCastlePlayingSound;
+  U16: Word;
+  U32: Cardinal;
+  I16: SmallInt;
+begin
+  if Assigned(FOnBeep) then
+    FOnBeep(Self, AFreq, ADur, AType, AVol, APan, ADelay);
+
+  if FMasterGain <= 0.001 then
+    FMasterGain := 0.6;
+  PeakVol := AVol * FMasterGain;
+  if PeakVol < 0.0 then PeakVol := 0.0 else if PeakVol > 1.0 then PeakVol := 1.0;
+  if (PeakVol <= 0.0001) or (ADur <= 0.001) or (AFreq <= 1.0) then Exit;
+
+  SoundEngine.Enabled := True;
+  SampleRate := 22050;
+  TotalSamples := Round(ADur * Single(SampleRate));
+  if TotalSamples < 1 then TotalSamples := 1;
+  DataBytes := TotalSamples * 4;
+
+  LeftGain := Sqrt(Max(0.0, 0.5 * (1.0 - APan)));
+  RightGain := Sqrt(Max(0.0, 0.5 * (1.0 + APan)));
+
+  Attack := Min(0.008, ADur * 0.2);
+
+  Mem := TMemoryStream.Create;
+  try
+    Mem.WriteBuffer(RIFF_HDR, 4);
+    U32 := 36 + Cardinal(DataBytes);
+    Mem.WriteBuffer(U32, 4);
+    Mem.WriteBuffer(WAVE_HDR, 4);
+    Mem.WriteBuffer(FMT_HDR, 4);
+    U32 := 16;
+    Mem.WriteBuffer(U32, 4);
+    U16 := 1;
+    Mem.WriteBuffer(U16, 2);
+    U16 := 2;
+    Mem.WriteBuffer(U16, 2);
+    U32 := Cardinal(SampleRate);
+    Mem.WriteBuffer(U32, 4);
+    U32 := Cardinal(SampleRate * 4);
+    Mem.WriteBuffer(U32, 4);
+    U16 := 4;
+    Mem.WriteBuffer(U16, 2);
+    U16 := 16;
+    Mem.WriteBuffer(U16, 2);
+    Mem.WriteBuffer(DATA_HDR, 4);
+    U32 := Cardinal(DataBytes);
+    Mem.WriteBuffer(U32, 4);
+
+    for i := 0 to TotalSamples - 1 do
+    begin
+      T := i / Single(SampleRate);
+      if (Attack > 0.0001) and (T < Attack) then
+        Env := T / Attack
+      else if ADur > Attack then
+        Env := Power(0.01, (T - Attack) / (ADur - Attack))
+      else
+        Env := 1.0;
+      if (ADur - T) < 0.002 then
+        Env := Env * Max(0.0, (ADur - T) / 0.002);
+
+      Phase := 2.0 * Pi * AFreq * T;
+      if (AType = 'square') or (AType = 'sq') then
+      begin
+        if Sin(Phase) >= 0.0 then SVal := 1.0 else SVal := -1.0;
+      end
+      else if (AType = 'sawtooth') or (AType = 'saw') then
+      begin
+        SVal := 2.0 * Frac(AFreq * T + 0.5) - 1.0;
+      end
+      else if (AType = 'triangle') or (AType = 'tri') then
+      begin
+        SVal := 2.0 * Abs(2.0 * Frac(AFreq * T + 0.75) - 1.0) - 1.0;
+      end
+      else
+      begin
+        SVal := Sin(Phase);
+      end;
+
+      SampleVal := SVal * PeakVol * Env;
+      LeftSample := Round(SampleVal * LeftGain * 32760.0);
+      RightSample := Round(SampleVal * RightGain * 32760.0);
+      if LeftSample < -32767 then LeftSample := -32767 else if LeftSample > 32767 then LeftSample := 32767;
+      if RightSample < -32767 then RightSample := -32767 else if RightSample > 32767 then RightSample := 32767;
+
+      I16 := SmallInt(LeftSample);
+      Mem.WriteBuffer(I16, 2);
+      I16 := SmallInt(RightSample);
+      Mem.WriteBuffer(I16, 2);
+    end;
+
+    Mem.Position := 0;
+    Playing := nil;
+    try
+      Playing := TCastlePlayingSound.Create(nil);
+      Playing.Volume := 1.0;
+      Sound := TCastleSound.Create(Playing);
+      Sound.LoadFromStream(Mem, 'audio/wav');
+      Playing.Sound := Sound;
+      Playing.FreeOnStop := True;
+      SoundEngine.Play(Playing);
+    except
+      FreeAndNil(Playing);
+    end;
+  finally
+    Mem.Free;
+  end;
+end;
+
+procedure TScript105Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+var
+  Idx: Integer;
+begin
+  Inc(FNextTimerId);
+  Idx := Length(FTimers);
+  SetLength(FTimers, Idx + 1);
+  FTimers[Idx].Id := FNextTimerId;
+  FTimers[Idx].Kind := TScript105Script_tkDelayedBeep;
+  FTimers[Idx].RemainingSec := Max(0.0, ADelay);
+  FTimers[Idx].Msg := '';
+  FTimers[Idx].Freq := AFreq;
+  FTimers[Idx].Dur := ADur;
+  FTimers[Idx].WaveType := AType;
+  FTimers[Idx].Vol := AVol;
+  FTimers[Idx].Pan := APan;
+end;
+
+procedure TScript105Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+{$ifdef MSWINDOWS}
+var
+  SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
+  SapiRate: Integer;
+{$endif}
+{$if defined(FPC) and defined(UNIX) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+var
+  P: TProcess;
+  {$if not defined(DARWIN)}
+  Spoken: Boolean;
+  {$endif}
+{$endif}
+begin
+  if Assigned(FOnSpeak) then
+    FOnSpeak(Self, AMsg, ARate);
+  try
+    {$ifdef MSWINDOWS}
+    SavedMask := GetExceptionMask;
+    try
+      SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]);
+      if VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice) then
+        FSapiVoice := CreateOleObject('SAPI.SpVoice');
+      if not (VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice)) then
+      begin
+        SapiRate := Round((ARate - 1.0) * 5.0);
+        if SapiRate < -10 then SapiRate := -10 else if SapiRate > 10 then SapiRate := 10;
+        FSapiVoice.Rate := SapiRate;
+        FSapiVoice.Speak(WideString(AMsg), 3);
+      end;
+    finally
+      SetExceptionMask(SavedMask);
+    end;
+    {$endif}
+    {$if defined(DARWIN) and not defined(IOS) and not defined(CASTLE_IOS)}
+    {$ifdef FPC}
+    P := TProcess.Create(nil);
+    try
+      P.Executable := '/usr/bin/say';
+      P.Parameters.Add('-r');
+      P.Parameters.Add(IntToStr(Round(ARate * 175)));
+      P.Parameters.Add(AMsg);
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+    {$endif}
+    {$endif}
+    {$if defined(UNIX) and not defined(DARWIN) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+    {$ifdef FPC}
+    Spoken := False;
+    try
+      P := TProcess.Create(nil);
+      try
+        P.Executable := 'spd-say';
+        P.Parameters.Add('-r');
+        P.Parameters.Add(IntToStr(Round((ARate - 1.0) * 50)));
+        P.Parameters.Add(AMsg);
+        P.Options := [];
+        P.Execute;
+        Spoken := True;
+      finally
+        P.Free;
+      end;
+    except
+    end;
+    if not Spoken then
+    begin
+      try
+        P := TProcess.Create(nil);
+        try
+          P.Executable := 'espeak-ng';
+          P.Parameters.Add('-s');
+          P.Parameters.Add(IntToStr(Round(ARate * 175)));
+          P.Parameters.Add(AMsg);
+          P.Options := [];
+          P.Execute;
+          Spoken := True;
+        finally
+          P.Free;
+        end;
+      except
+      end;
+    end;
+    if not Spoken then
+    begin
+      P := TProcess.Create(nil);
+      try
+        P.Executable := 'espeak';
+        P.Parameters.Add('-s');
+        P.Parameters.Add(IntToStr(Round(ARate * 175)));
+        P.Parameters.Add(AMsg);
+        P.Options := [];
+        P.Execute;
+      finally
+        P.Free;
+      end;
+    end;
+    {$endif}
+    {$endif}
+    {$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}
+    Messaging.Send(['speech-speak', AMsg, FloatToStr(ARate)]);
+    {$endif}
+  except
+  end;
+end;
+
+procedure TScript105Script.JsSpeechCancel;
+{$ifdef MSWINDOWS}
+var
+  SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
+{$endif}
+{$if defined(FPC) and defined(UNIX) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+var
+  P: TProcess;
+{$endif}
+begin
+  if Assigned(FOnStopSpeech) then
+    FOnStopSpeech(Self);
+  {$ifdef MSWINDOWS}
+  try
+    if not (VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice)) then
+    begin
+      SavedMask := GetExceptionMask;
+      try
+        SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]);
+        FSapiVoice.Speak(WideString(''), 2);
+      finally
+        SetExceptionMask(SavedMask);
+      end;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(DARWIN) and not defined(IOS) and not defined(CASTLE_IOS) and defined(FPC)}
+  try
+    P := TProcess.Create(nil);
+    try
+      P.Executable := '/usr/bin/killall';
+      P.Parameters.Add('say');
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(UNIX) and not defined(DARWIN) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS) and defined(FPC)}
+  try
+    P := TProcess.Create(nil);
+    try
+      P.Executable := 'spd-say';
+      P.Parameters.Add('-C');
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}
+  Messaging.Send(['speech-cancel']);
+  {$endif}
+end;
+
+function TScript105Script.JsSetTimeout(const AKind: TScript105Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+var
+  Idx: Integer;
+begin
+  Inc(FNextTimerId);
+  Result := FNextTimerId;
+  Idx := Length(FTimers);
+  SetLength(FTimers, Idx + 1);
+  FTimers[Idx].Id := Result;
+  FTimers[Idx].Kind := AKind;
+  FTimers[Idx].RemainingSec := Max(0.0, AMilliseconds) / 1000.0;
+  FTimers[Idx].Msg := AMsg;
+  FTimers[Idx].Freq := 0;
+  FTimers[Idx].Dur := 0;
+  FTimers[Idx].Vol := 0;
+  FTimers[Idx].Pan := 0;
+  FTimers[Idx].WaveType := '';
+end;
+
+procedure TScript105Script.JsClearTimeout(const AId: Integer);
+var
+  _i, _j: Integer;
+begin
+  if AId = 0 then Exit;
+  for _i := 0 to High(FTimers) do
+  begin
+    if FTimers[_i].Id = AId then
+    begin
+      for _j := _i to High(FTimers) - 1 do
+        FTimers[_j] := FTimers[_j + 1];
+      SetLength(FTimers, Length(FTimers) - 1);
+      Break;
+    end;
+  end;
+end;
+
+function TScript105Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+begin
+  Result := JsSetTimeout(TScript105Script_tkSayLater, AMilliseconds, AMsg);
+end;
+
+procedure TScript105Script.Consume(const E: TX3DNode);
+begin
+end;
+
+procedure TScript105Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript105Script.Update(const SecondsPassed: Single);
+var
+  _i, _newLen: Integer;
+  _fired: array of TScript105Script_JsTimer;
+begin
+  if Length(FTimers) = 0 then Exit;
+  SetLength(_fired, 0);
+  _newLen := 0;
+  for _i := 0 to High(FTimers) do
+  begin
+    FTimers[_i].RemainingSec := FTimers[_i].RemainingSec - SecondsPassed;
+    if FTimers[_i].RemainingSec <= 0.0001 then
+    begin
+      SetLength(_fired, Length(_fired) + 1);
+      _fired[High(_fired)] := FTimers[_i];
+    end
+    else
+    begin
+      FTimers[_newLen] := FTimers[_i];
+      Inc(_newLen);
+    end;
+  end;
+  SetLength(FTimers, _newLen);
+
+  for _i := 0 to High(_fired) do
+  begin
+    case _fired[_i].Kind of
+      TScript105Script_tkSayLater:
+        begin
+          if FSayTimer = _fired[_i].Id then
+            FSayTimer := 0;
+          JsSpeechSpeak(_fired[_i].Msg, 1.15);
+        end;
+      TScript105Script_tkDelayedBeep:
+        begin
+          JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
+        end;
+    end;
+  end;
+end;
 function TScript105Script.GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
 var
   FOE: TX3DFieldOrEvent;
@@ -2694,6 +3739,17 @@ begin
   if FOE is TSFFloat then Result := TSFFloat(FOE).Value
   else if FOE is TSFDouble then Result := TSFDouble(FOE).Value
   else if FOE is TSFTime then Result := TSFTime(FOE).Value;
+end;
+
+function TScript105Script.JsToFixed(const V: Double; const Digits: Integer): String;
+var
+  FS: TFormatSettings;
+  D: Integer;
+begin
+  D := Max(0, Min(20, Digits));
+  FillChar(FS, SizeOf(FS), 0);
+  FS.DecimalSeparator := '.';
+  Result := FloatToStrF(V, ffFixed, 18, D, FS);
 end;
 
 function TScript105Script.FieldToMFNode(const Field: TX3DField): TScript105Script_MFNodeArray;
@@ -2750,6 +3806,8 @@ end;
 
 procedure TScript105Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
+  if Scene <> nil then
+    Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_description', {$ifdef FPC}@{$endif}Set_description);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'description', {$ifdef FPC}@{$endif}Set_description);
@@ -2802,7 +3860,7 @@ procedure TScript105Script.Set_description(Value: TX3DField; const Time: TX3DTim
 begin
   if (Time.Seconds = FLastTime_set_description.Seconds) and (Time.PlusTicks = FLastTime_set_description.PlusTicks) then Exit;
   FLastTime_set_description := Time;
-  Fdescription := (Value as TSFString).Value;
+  Fdescription := (TSFString(Value)).Value;
   FDirty_description := True;
   FlushOutputs(Time);
 end;
@@ -2816,7 +3874,7 @@ procedure TScript105Script.Set_enabled(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_enabled.Seconds) and (Time.PlusTicks = FLastTime_set_enabled.PlusTicks) then Exit;
   FLastTime_set_enabled := Time;
-  Fenabled := (Value as TSFBool).Value;
+  Fenabled := (TSFBool(Value)).Value;
   FDirty_enabled := True;
   FlushOutputs(Time);
 end;
@@ -2847,7 +3905,7 @@ procedure TScript105Script.Set_initialPosition(Value: TX3DField; const Time: TX3
 begin
   if (Time.Seconds = FLastTime_set_initialPosition.Seconds) and (Time.PlusTicks = FLastTime_set_initialPosition.PlusTicks) then Exit;
   FLastTime_set_initialPosition := Time;
-  FinitialPosition := (Value as TSFVec3f).Value;
+  FinitialPosition := (TSFVec3f(Value)).Value;
   FDirty_initialPosition := True;
   FlushOutputs(Time);
 end;
@@ -2861,7 +3919,7 @@ procedure TScript105Script.Set_initialOrientation(Value: TX3DField; const Time: 
 begin
   if (Time.Seconds = FLastTime_set_initialOrientation.Seconds) and (Time.PlusTicks = FLastTime_set_initialOrientation.PlusTicks) then Exit;
   FLastTime_set_initialOrientation := Time;
-  FinitialOrientation := (Value as TSFRotation).Value;
+  FinitialOrientation := (TSFRotation(Value)).Value;
   FDirty_initialOrientation := True;
   FlushOutputs(Time);
 end;
@@ -2875,7 +3933,7 @@ procedure TScript105Script.Set_initialAimPoint(Value: TX3DField; const Time: TX3
 begin
   if (Time.Seconds = FLastTime_set_initialAimPoint.Seconds) and (Time.PlusTicks = FLastTime_set_initialAimPoint.PlusTicks) then Exit;
   FLastTime_set_initialAimPoint := Time;
-  FinitialAimPoint := (Value as TSFVec3f).Value;
+  FinitialAimPoint := (TSFVec3f(Value)).Value;
   FDirty_initialAimPoint := True;
   FlushOutputs(Time);
 end;
@@ -2889,7 +3947,7 @@ procedure TScript105Script.Set_initialFieldOfView(Value: TX3DField; const Time: 
 begin
   if (Time.Seconds = FLastTime_set_initialFieldOfView.Seconds) and (Time.PlusTicks = FLastTime_set_initialFieldOfView.PlusTicks) then Exit;
   FLastTime_set_initialFieldOfView := Time;
-  FinitialFieldOfView := (Value as TSFFloat).Value;
+  FinitialFieldOfView := (TSFFloat(Value)).Value;
   FDirty_initialFieldOfView := True;
   FlushOutputs(Time);
 end;
@@ -2903,7 +3961,7 @@ procedure TScript105Script.Set_initialFStop(Value: TX3DField; const Time: TX3DTi
 begin
   if (Time.Seconds = FLastTime_set_initialFStop.Seconds) and (Time.PlusTicks = FLastTime_set_initialFStop.PlusTicks) then Exit;
   FLastTime_set_initialFStop := Time;
-  FinitialFStop := (Value as TSFFloat).Value;
+  FinitialFStop := (TSFFloat(Value)).Value;
   FDirty_initialFStop := True;
   FlushOutputs(Time);
 end;
@@ -2917,7 +3975,7 @@ procedure TScript105Script.Set_initialFocusDistance(Value: TX3DField; const Time
 begin
   if (Time.Seconds = FLastTime_set_initialFocusDistance.Seconds) and (Time.PlusTicks = FLastTime_set_initialFocusDistance.PlusTicks) then Exit;
   FLastTime_set_initialFocusDistance := Time;
-  FinitialFocusDistance := (Value as TSFFloat).Value;
+  FinitialFocusDistance := (TSFFloat(Value)).Value;
   FDirty_initialFocusDistance := True;
   FlushOutputs(Time);
 end;
@@ -2994,9 +4052,11 @@ begin
   end;
 end;
 
-constructor TScript136Script.Create(const AHandlerPrefix: String; const AField_description: TSFString; const AField_enabled: TSFBool; const AField_duration: TSFFloat; const AField_goalPosition: TSFVec3f; const AField_goalOrientation: TSFRotation; const AField_tracking: TSFBool; const AField_goalAimPoint: TSFVec3f; const AField_goalFieldOfView: TSFFloat; const AField_goalFStop: TSFFloat; const AField_goalFocusDistance: TSFFloat; const AEvent_isActive: TX3DEvent; const AField_traceEnabled: TSFBool);
+constructor TScript136Script.Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_enabled: TSFBool = nil; const AField_duration: TSFFloat = nil; const AField_goalPosition: TSFVec3f = nil; const AField_goalOrientation: TSFRotation = nil; const AField_tracking: TSFBool = nil; const AField_goalAimPoint: TSFVec3f = nil; const AField_goalFieldOfView: TSFFloat = nil; const AField_goalFStop: TSFFloat = nil; const AField_goalFocusDistance: TSFFloat = nil; const AEvent_isActive: TX3DEvent = nil; const AField_traceEnabled: TSFBool = nil);
 begin
   inherited Create;
+    FMasterGain := 0.6;
+    FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
   Fdescription := '';
@@ -3116,6 +4176,10 @@ begin
   FreeAndNil(FBack_goalFStop);
   FreeAndNil(FBack_goalFocusDistance);
   FreeAndNil(FBack_isActive);
+    SetLength(FTimers, 0);
+    {$ifdef MSWINDOWS}
+    FSapiVoice := Unassigned;
+    {$endif}
   inherited Destroy;
 end;
 
@@ -3171,6 +4235,7 @@ begin
     FField_goalFocusDistance.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_goalFocusDistance);
     FField_goalFocusDistance := nil;
   end;
+    SetLength(FTimers, 0);
 end;
 
 procedure TScript136Script.FlushOutputs(const Time: TX3DTime);
@@ -3316,8 +4381,434 @@ begin
   end;
 end;
 
+function TScript136Script.JsAudioInit: Boolean;
+begin
+  try
+    SoundEngine.Enabled := True;
+    Result := SoundEngine.Enabled;
+  except
+    Result := False;
+  end;
+end;
+
+procedure TScript136Script.JsAudioSetMasterGain(const AGain: Single);
+begin
+  FMasterGain := AGain;
+end;
+
+procedure TScript136Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+const
+  RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
+  WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
+  FMT_HDR:  array[0..3] of Byte = ($66, $6D, $74, $20);
+  DATA_HDR: array[0..3] of Byte = ($64, $61, $74, $61);
+var
+  SampleRate, TotalSamples, DataBytes, i: Integer;
+  LeftSample, RightSample: Integer;
+  PeakVol, LeftGain, RightGain, T, Env, Phase, SVal, SampleVal: Single;
+  Attack: Single;
+  Mem: TMemoryStream;
+  Sound: TCastleSound;
+  Playing: TCastlePlayingSound;
+  U16: Word;
+  U32: Cardinal;
+  I16: SmallInt;
+begin
+  if Assigned(FOnBeep) then
+    FOnBeep(Self, AFreq, ADur, AType, AVol, APan, ADelay);
+
+  if FMasterGain <= 0.001 then
+    FMasterGain := 0.6;
+  PeakVol := AVol * FMasterGain;
+  if PeakVol < 0.0 then PeakVol := 0.0 else if PeakVol > 1.0 then PeakVol := 1.0;
+  if (PeakVol <= 0.0001) or (ADur <= 0.001) or (AFreq <= 1.0) then Exit;
+
+  SoundEngine.Enabled := True;
+  SampleRate := 22050;
+  TotalSamples := Round(ADur * Single(SampleRate));
+  if TotalSamples < 1 then TotalSamples := 1;
+  DataBytes := TotalSamples * 4;
+
+  LeftGain := Sqrt(Max(0.0, 0.5 * (1.0 - APan)));
+  RightGain := Sqrt(Max(0.0, 0.5 * (1.0 + APan)));
+
+  Attack := Min(0.008, ADur * 0.2);
+
+  Mem := TMemoryStream.Create;
+  try
+    Mem.WriteBuffer(RIFF_HDR, 4);
+    U32 := 36 + Cardinal(DataBytes);
+    Mem.WriteBuffer(U32, 4);
+    Mem.WriteBuffer(WAVE_HDR, 4);
+    Mem.WriteBuffer(FMT_HDR, 4);
+    U32 := 16;
+    Mem.WriteBuffer(U32, 4);
+    U16 := 1;
+    Mem.WriteBuffer(U16, 2);
+    U16 := 2;
+    Mem.WriteBuffer(U16, 2);
+    U32 := Cardinal(SampleRate);
+    Mem.WriteBuffer(U32, 4);
+    U32 := Cardinal(SampleRate * 4);
+    Mem.WriteBuffer(U32, 4);
+    U16 := 4;
+    Mem.WriteBuffer(U16, 2);
+    U16 := 16;
+    Mem.WriteBuffer(U16, 2);
+    Mem.WriteBuffer(DATA_HDR, 4);
+    U32 := Cardinal(DataBytes);
+    Mem.WriteBuffer(U32, 4);
+
+    for i := 0 to TotalSamples - 1 do
+    begin
+      T := i / Single(SampleRate);
+      if (Attack > 0.0001) and (T < Attack) then
+        Env := T / Attack
+      else if ADur > Attack then
+        Env := Power(0.01, (T - Attack) / (ADur - Attack))
+      else
+        Env := 1.0;
+      if (ADur - T) < 0.002 then
+        Env := Env * Max(0.0, (ADur - T) / 0.002);
+
+      Phase := 2.0 * Pi * AFreq * T;
+      if (AType = 'square') or (AType = 'sq') then
+      begin
+        if Sin(Phase) >= 0.0 then SVal := 1.0 else SVal := -1.0;
+      end
+      else if (AType = 'sawtooth') or (AType = 'saw') then
+      begin
+        SVal := 2.0 * Frac(AFreq * T + 0.5) - 1.0;
+      end
+      else if (AType = 'triangle') or (AType = 'tri') then
+      begin
+        SVal := 2.0 * Abs(2.0 * Frac(AFreq * T + 0.75) - 1.0) - 1.0;
+      end
+      else
+      begin
+        SVal := Sin(Phase);
+      end;
+
+      SampleVal := SVal * PeakVol * Env;
+      LeftSample := Round(SampleVal * LeftGain * 32760.0);
+      RightSample := Round(SampleVal * RightGain * 32760.0);
+      if LeftSample < -32767 then LeftSample := -32767 else if LeftSample > 32767 then LeftSample := 32767;
+      if RightSample < -32767 then RightSample := -32767 else if RightSample > 32767 then RightSample := 32767;
+
+      I16 := SmallInt(LeftSample);
+      Mem.WriteBuffer(I16, 2);
+      I16 := SmallInt(RightSample);
+      Mem.WriteBuffer(I16, 2);
+    end;
+
+    Mem.Position := 0;
+    Playing := nil;
+    try
+      Playing := TCastlePlayingSound.Create(nil);
+      Playing.Volume := 1.0;
+      Sound := TCastleSound.Create(Playing);
+      Sound.LoadFromStream(Mem, 'audio/wav');
+      Playing.Sound := Sound;
+      Playing.FreeOnStop := True;
+      SoundEngine.Play(Playing);
+    except
+      FreeAndNil(Playing);
+    end;
+  finally
+    Mem.Free;
+  end;
+end;
+
+procedure TScript136Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+var
+  Idx: Integer;
+begin
+  Inc(FNextTimerId);
+  Idx := Length(FTimers);
+  SetLength(FTimers, Idx + 1);
+  FTimers[Idx].Id := FNextTimerId;
+  FTimers[Idx].Kind := TScript136Script_tkDelayedBeep;
+  FTimers[Idx].RemainingSec := Max(0.0, ADelay);
+  FTimers[Idx].Msg := '';
+  FTimers[Idx].Freq := AFreq;
+  FTimers[Idx].Dur := ADur;
+  FTimers[Idx].WaveType := AType;
+  FTimers[Idx].Vol := AVol;
+  FTimers[Idx].Pan := APan;
+end;
+
+procedure TScript136Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+{$ifdef MSWINDOWS}
+var
+  SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
+  SapiRate: Integer;
+{$endif}
+{$if defined(FPC) and defined(UNIX) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+var
+  P: TProcess;
+  {$if not defined(DARWIN)}
+  Spoken: Boolean;
+  {$endif}
+{$endif}
+begin
+  if Assigned(FOnSpeak) then
+    FOnSpeak(Self, AMsg, ARate);
+  try
+    {$ifdef MSWINDOWS}
+    SavedMask := GetExceptionMask;
+    try
+      SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]);
+      if VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice) then
+        FSapiVoice := CreateOleObject('SAPI.SpVoice');
+      if not (VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice)) then
+      begin
+        SapiRate := Round((ARate - 1.0) * 5.0);
+        if SapiRate < -10 then SapiRate := -10 else if SapiRate > 10 then SapiRate := 10;
+        FSapiVoice.Rate := SapiRate;
+        FSapiVoice.Speak(WideString(AMsg), 3);
+      end;
+    finally
+      SetExceptionMask(SavedMask);
+    end;
+    {$endif}
+    {$if defined(DARWIN) and not defined(IOS) and not defined(CASTLE_IOS)}
+    {$ifdef FPC}
+    P := TProcess.Create(nil);
+    try
+      P.Executable := '/usr/bin/say';
+      P.Parameters.Add('-r');
+      P.Parameters.Add(IntToStr(Round(ARate * 175)));
+      P.Parameters.Add(AMsg);
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+    {$endif}
+    {$endif}
+    {$if defined(UNIX) and not defined(DARWIN) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+    {$ifdef FPC}
+    Spoken := False;
+    try
+      P := TProcess.Create(nil);
+      try
+        P.Executable := 'spd-say';
+        P.Parameters.Add('-r');
+        P.Parameters.Add(IntToStr(Round((ARate - 1.0) * 50)));
+        P.Parameters.Add(AMsg);
+        P.Options := [];
+        P.Execute;
+        Spoken := True;
+      finally
+        P.Free;
+      end;
+    except
+    end;
+    if not Spoken then
+    begin
+      try
+        P := TProcess.Create(nil);
+        try
+          P.Executable := 'espeak-ng';
+          P.Parameters.Add('-s');
+          P.Parameters.Add(IntToStr(Round(ARate * 175)));
+          P.Parameters.Add(AMsg);
+          P.Options := [];
+          P.Execute;
+          Spoken := True;
+        finally
+          P.Free;
+        end;
+      except
+      end;
+    end;
+    if not Spoken then
+    begin
+      P := TProcess.Create(nil);
+      try
+        P.Executable := 'espeak';
+        P.Parameters.Add('-s');
+        P.Parameters.Add(IntToStr(Round(ARate * 175)));
+        P.Parameters.Add(AMsg);
+        P.Options := [];
+        P.Execute;
+      finally
+        P.Free;
+      end;
+    end;
+    {$endif}
+    {$endif}
+    {$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}
+    Messaging.Send(['speech-speak', AMsg, FloatToStr(ARate)]);
+    {$endif}
+  except
+  end;
+end;
+
+procedure TScript136Script.JsSpeechCancel;
+{$ifdef MSWINDOWS}
+var
+  SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
+{$endif}
+{$if defined(FPC) and defined(UNIX) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+var
+  P: TProcess;
+{$endif}
+begin
+  if Assigned(FOnStopSpeech) then
+    FOnStopSpeech(Self);
+  {$ifdef MSWINDOWS}
+  try
+    if not (VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice)) then
+    begin
+      SavedMask := GetExceptionMask;
+      try
+        SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]);
+        FSapiVoice.Speak(WideString(''), 2);
+      finally
+        SetExceptionMask(SavedMask);
+      end;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(DARWIN) and not defined(IOS) and not defined(CASTLE_IOS) and defined(FPC)}
+  try
+    P := TProcess.Create(nil);
+    try
+      P.Executable := '/usr/bin/killall';
+      P.Parameters.Add('say');
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(UNIX) and not defined(DARWIN) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS) and defined(FPC)}
+  try
+    P := TProcess.Create(nil);
+    try
+      P.Executable := 'spd-say';
+      P.Parameters.Add('-C');
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}
+  Messaging.Send(['speech-cancel']);
+  {$endif}
+end;
+
+function TScript136Script.JsSetTimeout(const AKind: TScript136Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+var
+  Idx: Integer;
+begin
+  Inc(FNextTimerId);
+  Result := FNextTimerId;
+  Idx := Length(FTimers);
+  SetLength(FTimers, Idx + 1);
+  FTimers[Idx].Id := Result;
+  FTimers[Idx].Kind := AKind;
+  FTimers[Idx].RemainingSec := Max(0.0, AMilliseconds) / 1000.0;
+  FTimers[Idx].Msg := AMsg;
+  FTimers[Idx].Freq := 0;
+  FTimers[Idx].Dur := 0;
+  FTimers[Idx].Vol := 0;
+  FTimers[Idx].Pan := 0;
+  FTimers[Idx].WaveType := '';
+end;
+
+procedure TScript136Script.JsClearTimeout(const AId: Integer);
+var
+  _i, _j: Integer;
+begin
+  if AId = 0 then Exit;
+  for _i := 0 to High(FTimers) do
+  begin
+    if FTimers[_i].Id = AId then
+    begin
+      for _j := _i to High(FTimers) - 1 do
+        FTimers[_j] := FTimers[_j + 1];
+      SetLength(FTimers, Length(FTimers) - 1);
+      Break;
+    end;
+  end;
+end;
+
+function TScript136Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+begin
+  Result := JsSetTimeout(TScript136Script_tkSayLater, AMilliseconds, AMsg);
+end;
+
+procedure TScript136Script.Consume(const E: TX3DNode);
+begin
+end;
+
+procedure TScript136Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript136Script.Update(const SecondsPassed: Single);
+var
+  _i, _newLen: Integer;
+  _fired: array of TScript136Script_JsTimer;
+begin
+  if Length(FTimers) = 0 then Exit;
+  SetLength(_fired, 0);
+  _newLen := 0;
+  for _i := 0 to High(FTimers) do
+  begin
+    FTimers[_i].RemainingSec := FTimers[_i].RemainingSec - SecondsPassed;
+    if FTimers[_i].RemainingSec <= 0.0001 then
+    begin
+      SetLength(_fired, Length(_fired) + 1);
+      _fired[High(_fired)] := FTimers[_i];
+    end
+    else
+    begin
+      FTimers[_newLen] := FTimers[_i];
+      Inc(_newLen);
+    end;
+  end;
+  SetLength(FTimers, _newLen);
+
+  for _i := 0 to High(_fired) do
+  begin
+    case _fired[_i].Kind of
+      TScript136Script_tkSayLater:
+        begin
+          if FSayTimer = _fired[_i].Id then
+            FSayTimer := 0;
+          JsSpeechSpeak(_fired[_i].Msg, 1.15);
+        end;
+      TScript136Script_tkDelayedBeep:
+        begin
+          JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
+        end;
+    end;
+  end;
+end;
+function TScript136Script.JsToFixed(const V: Double; const Digits: Integer): String;
+var
+  FS: TFormatSettings;
+  D: Integer;
+begin
+  D := Max(0, Min(20, Digits));
+  FillChar(FS, SizeOf(FS), 0);
+  FS.DecimalSeparator := '.';
+  Result := FloatToStrF(V, ffFixed, 18, D, FS);
+end;
+
 procedure TScript136Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
+  if Scene <> nil then
+    Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_goalAimPoint', {$ifdef FPC}@{$endif}Set_goalAimPoint);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'goalAimPoint', {$ifdef FPC}@{$endif}Set_goalAimPoint);
@@ -3370,7 +4861,7 @@ var
 begin
   if (Time.Seconds = FLastTime_set_goalAimPoint.Seconds) and (Time.PlusTicks = FLastTime_set_goalAimPoint.PlusTicks) then Exit;
   FLastTime_set_goalAimPoint := Time;
-  goalAimPoint_changed := (Value as TSFVec3f).Value;
+  goalAimPoint_changed := (TSFVec3f(Value)).Value;
   TracePrint('goalAimPoint=' + FgoalAimPoint.ToString, Time);
   FlushOutputs(Time);
 end;
@@ -3384,7 +4875,7 @@ procedure TScript136Script.Set_description(Value: TX3DField; const Time: TX3DTim
 begin
   if (Time.Seconds = FLastTime_set_description.Seconds) and (Time.PlusTicks = FLastTime_set_description.PlusTicks) then Exit;
   FLastTime_set_description := Time;
-  Fdescription := (Value as TSFString).Value;
+  Fdescription := (TSFString(Value)).Value;
   FDirty_description := True;
   FlushOutputs(Time);
 end;
@@ -3398,7 +4889,7 @@ procedure TScript136Script.Set_enabled(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_enabled.Seconds) and (Time.PlusTicks = FLastTime_set_enabled.PlusTicks) then Exit;
   FLastTime_set_enabled := Time;
-  Fenabled := (Value as TSFBool).Value;
+  Fenabled := (TSFBool(Value)).Value;
   FDirty_enabled := True;
   FlushOutputs(Time);
 end;
@@ -3412,7 +4903,7 @@ procedure TScript136Script.Set_duration(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_duration.Seconds) and (Time.PlusTicks = FLastTime_set_duration.PlusTicks) then Exit;
   FLastTime_set_duration := Time;
-  Fduration := (Value as TSFFloat).Value;
+  Fduration := (TSFFloat(Value)).Value;
   FDirty_duration := True;
   FlushOutputs(Time);
 end;
@@ -3426,7 +4917,7 @@ procedure TScript136Script.Set_goalPosition(Value: TX3DField; const Time: TX3DTi
 begin
   if (Time.Seconds = FLastTime_set_goalPosition.Seconds) and (Time.PlusTicks = FLastTime_set_goalPosition.PlusTicks) then Exit;
   FLastTime_set_goalPosition := Time;
-  FgoalPosition := (Value as TSFVec3f).Value;
+  FgoalPosition := (TSFVec3f(Value)).Value;
   FDirty_goalPosition := True;
   FlushOutputs(Time);
 end;
@@ -3440,7 +4931,7 @@ procedure TScript136Script.Set_goalOrientation(Value: TX3DField; const Time: TX3
 begin
   if (Time.Seconds = FLastTime_set_goalOrientation.Seconds) and (Time.PlusTicks = FLastTime_set_goalOrientation.PlusTicks) then Exit;
   FLastTime_set_goalOrientation := Time;
-  FgoalOrientation := (Value as TSFRotation).Value;
+  FgoalOrientation := (TSFRotation(Value)).Value;
   FDirty_goalOrientation := True;
   FlushOutputs(Time);
 end;
@@ -3454,7 +4945,7 @@ procedure TScript136Script.Set_tracking(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_tracking.Seconds) and (Time.PlusTicks = FLastTime_set_tracking.PlusTicks) then Exit;
   FLastTime_set_tracking := Time;
-  Ftracking := (Value as TSFBool).Value;
+  Ftracking := (TSFBool(Value)).Value;
   FDirty_tracking := True;
   FlushOutputs(Time);
 end;
@@ -3468,7 +4959,7 @@ procedure TScript136Script.Set_goalFieldOfView(Value: TX3DField; const Time: TX3
 begin
   if (Time.Seconds = FLastTime_set_goalFieldOfView.Seconds) and (Time.PlusTicks = FLastTime_set_goalFieldOfView.PlusTicks) then Exit;
   FLastTime_set_goalFieldOfView := Time;
-  FgoalFieldOfView := (Value as TSFFloat).Value;
+  FgoalFieldOfView := (TSFFloat(Value)).Value;
   FDirty_goalFieldOfView := True;
   FlushOutputs(Time);
 end;
@@ -3482,7 +4973,7 @@ procedure TScript136Script.Set_goalFStop(Value: TX3DField; const Time: TX3DTime)
 begin
   if (Time.Seconds = FLastTime_set_goalFStop.Seconds) and (Time.PlusTicks = FLastTime_set_goalFStop.PlusTicks) then Exit;
   FLastTime_set_goalFStop := Time;
-  FgoalFStop := (Value as TSFFloat).Value;
+  FgoalFStop := (TSFFloat(Value)).Value;
   FDirty_goalFStop := True;
   FlushOutputs(Time);
 end;
@@ -3496,7 +4987,7 @@ procedure TScript136Script.Set_goalFocusDistance(Value: TX3DField; const Time: T
 begin
   if (Time.Seconds = FLastTime_set_goalFocusDistance.Seconds) and (Time.PlusTicks = FLastTime_set_goalFocusDistance.PlusTicks) then Exit;
   FLastTime_set_goalFocusDistance := Time;
-  FgoalFocusDistance := (Value as TSFFloat).Value;
+  FgoalFocusDistance := (TSFFloat(Value)).Value;
   FDirty_goalFocusDistance := True;
   FlushOutputs(Time);
 end;
@@ -3522,11 +5013,13 @@ begin
   end;
 end;
 
-constructor TScript163Script.Create(const AHandlerPrefix: String; const AField_description: TSFString; const AField_enabled: TSFBool; const AField_frameRate: TSFFloat; const AField_frameSize: TSFVec2f; const AField_pixelAspectRatio: TSFFloat; const AEvent_progress: TX3DEvent; const AEvent_renderCompleteTime: TX3DEvent; const AField_movieFormat: TMFString; const AField_imageFormat: TMFString; const AField_traceEnabled: TSFBool);
+constructor TScript163Script.Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_enabled: TSFBool = nil; const AField_frameRate: TSFFloat = nil; const AField_frameSize: TSFVec2f = nil; const AField_pixelAspectRatio: TSFFloat = nil; const AEvent_progress: TX3DEvent = nil; const AEvent_renderCompleteTime: TX3DEvent = nil; const AField_movieFormat: TMFString = nil; const AField_imageFormat: TMFString = nil; const AField_traceEnabled: TSFBool = nil);
 var
   _i: Integer;
 begin
   inherited Create;
+    FMasterGain := 0.6;
+    FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
   Fdescription := '';
@@ -3616,6 +5109,10 @@ begin
   FreeAndNil(FBack_pixelAspectRatio);
   FreeAndNil(FBack_progress);
   FreeAndNil(FBack_renderCompleteTime);
+    SetLength(FTimers, 0);
+    {$ifdef MSWINDOWS}
+    FSapiVoice := Unassigned;
+    {$endif}
   inherited Destroy;
 end;
 
@@ -3646,6 +5143,7 @@ begin
     FField_pixelAspectRatio.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_pixelAspectRatio);
     FField_pixelAspectRatio := nil;
   end;
+    SetLength(FTimers, 0);
 end;
 
 procedure TScript163Script.FlushOutputs(const Time: TX3DTime);
@@ -3735,8 +5233,423 @@ begin
   end;
 end;
 
+function TScript163Script.JsAudioInit: Boolean;
+begin
+  try
+    SoundEngine.Enabled := True;
+    Result := SoundEngine.Enabled;
+  except
+    Result := False;
+  end;
+end;
+
+procedure TScript163Script.JsAudioSetMasterGain(const AGain: Single);
+begin
+  FMasterGain := AGain;
+end;
+
+procedure TScript163Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+const
+  RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
+  WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
+  FMT_HDR:  array[0..3] of Byte = ($66, $6D, $74, $20);
+  DATA_HDR: array[0..3] of Byte = ($64, $61, $74, $61);
+var
+  SampleRate, TotalSamples, DataBytes, i: Integer;
+  LeftSample, RightSample: Integer;
+  PeakVol, LeftGain, RightGain, T, Env, Phase, SVal, SampleVal: Single;
+  Attack: Single;
+  Mem: TMemoryStream;
+  Sound: TCastleSound;
+  Playing: TCastlePlayingSound;
+  U16: Word;
+  U32: Cardinal;
+  I16: SmallInt;
+begin
+  if Assigned(FOnBeep) then
+    FOnBeep(Self, AFreq, ADur, AType, AVol, APan, ADelay);
+
+  if FMasterGain <= 0.001 then
+    FMasterGain := 0.6;
+  PeakVol := AVol * FMasterGain;
+  if PeakVol < 0.0 then PeakVol := 0.0 else if PeakVol > 1.0 then PeakVol := 1.0;
+  if (PeakVol <= 0.0001) or (ADur <= 0.001) or (AFreq <= 1.0) then Exit;
+
+  SoundEngine.Enabled := True;
+  SampleRate := 22050;
+  TotalSamples := Round(ADur * Single(SampleRate));
+  if TotalSamples < 1 then TotalSamples := 1;
+  DataBytes := TotalSamples * 4;
+
+  LeftGain := Sqrt(Max(0.0, 0.5 * (1.0 - APan)));
+  RightGain := Sqrt(Max(0.0, 0.5 * (1.0 + APan)));
+
+  Attack := Min(0.008, ADur * 0.2);
+
+  Mem := TMemoryStream.Create;
+  try
+    Mem.WriteBuffer(RIFF_HDR, 4);
+    U32 := 36 + Cardinal(DataBytes);
+    Mem.WriteBuffer(U32, 4);
+    Mem.WriteBuffer(WAVE_HDR, 4);
+    Mem.WriteBuffer(FMT_HDR, 4);
+    U32 := 16;
+    Mem.WriteBuffer(U32, 4);
+    U16 := 1;
+    Mem.WriteBuffer(U16, 2);
+    U16 := 2;
+    Mem.WriteBuffer(U16, 2);
+    U32 := Cardinal(SampleRate);
+    Mem.WriteBuffer(U32, 4);
+    U32 := Cardinal(SampleRate * 4);
+    Mem.WriteBuffer(U32, 4);
+    U16 := 4;
+    Mem.WriteBuffer(U16, 2);
+    U16 := 16;
+    Mem.WriteBuffer(U16, 2);
+    Mem.WriteBuffer(DATA_HDR, 4);
+    U32 := Cardinal(DataBytes);
+    Mem.WriteBuffer(U32, 4);
+
+    for i := 0 to TotalSamples - 1 do
+    begin
+      T := i / Single(SampleRate);
+      if (Attack > 0.0001) and (T < Attack) then
+        Env := T / Attack
+      else if ADur > Attack then
+        Env := Power(0.01, (T - Attack) / (ADur - Attack))
+      else
+        Env := 1.0;
+      if (ADur - T) < 0.002 then
+        Env := Env * Max(0.0, (ADur - T) / 0.002);
+
+      Phase := 2.0 * Pi * AFreq * T;
+      if (AType = 'square') or (AType = 'sq') then
+      begin
+        if Sin(Phase) >= 0.0 then SVal := 1.0 else SVal := -1.0;
+      end
+      else if (AType = 'sawtooth') or (AType = 'saw') then
+      begin
+        SVal := 2.0 * Frac(AFreq * T + 0.5) - 1.0;
+      end
+      else if (AType = 'triangle') or (AType = 'tri') then
+      begin
+        SVal := 2.0 * Abs(2.0 * Frac(AFreq * T + 0.75) - 1.0) - 1.0;
+      end
+      else
+      begin
+        SVal := Sin(Phase);
+      end;
+
+      SampleVal := SVal * PeakVol * Env;
+      LeftSample := Round(SampleVal * LeftGain * 32760.0);
+      RightSample := Round(SampleVal * RightGain * 32760.0);
+      if LeftSample < -32767 then LeftSample := -32767 else if LeftSample > 32767 then LeftSample := 32767;
+      if RightSample < -32767 then RightSample := -32767 else if RightSample > 32767 then RightSample := 32767;
+
+      I16 := SmallInt(LeftSample);
+      Mem.WriteBuffer(I16, 2);
+      I16 := SmallInt(RightSample);
+      Mem.WriteBuffer(I16, 2);
+    end;
+
+    Mem.Position := 0;
+    Playing := nil;
+    try
+      Playing := TCastlePlayingSound.Create(nil);
+      Playing.Volume := 1.0;
+      Sound := TCastleSound.Create(Playing);
+      Sound.LoadFromStream(Mem, 'audio/wav');
+      Playing.Sound := Sound;
+      Playing.FreeOnStop := True;
+      SoundEngine.Play(Playing);
+    except
+      FreeAndNil(Playing);
+    end;
+  finally
+    Mem.Free;
+  end;
+end;
+
+procedure TScript163Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+var
+  Idx: Integer;
+begin
+  Inc(FNextTimerId);
+  Idx := Length(FTimers);
+  SetLength(FTimers, Idx + 1);
+  FTimers[Idx].Id := FNextTimerId;
+  FTimers[Idx].Kind := TScript163Script_tkDelayedBeep;
+  FTimers[Idx].RemainingSec := Max(0.0, ADelay);
+  FTimers[Idx].Msg := '';
+  FTimers[Idx].Freq := AFreq;
+  FTimers[Idx].Dur := ADur;
+  FTimers[Idx].WaveType := AType;
+  FTimers[Idx].Vol := AVol;
+  FTimers[Idx].Pan := APan;
+end;
+
+procedure TScript163Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+{$ifdef MSWINDOWS}
+var
+  SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
+  SapiRate: Integer;
+{$endif}
+{$if defined(FPC) and defined(UNIX) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+var
+  P: TProcess;
+  {$if not defined(DARWIN)}
+  Spoken: Boolean;
+  {$endif}
+{$endif}
+begin
+  if Assigned(FOnSpeak) then
+    FOnSpeak(Self, AMsg, ARate);
+  try
+    {$ifdef MSWINDOWS}
+    SavedMask := GetExceptionMask;
+    try
+      SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]);
+      if VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice) then
+        FSapiVoice := CreateOleObject('SAPI.SpVoice');
+      if not (VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice)) then
+      begin
+        SapiRate := Round((ARate - 1.0) * 5.0);
+        if SapiRate < -10 then SapiRate := -10 else if SapiRate > 10 then SapiRate := 10;
+        FSapiVoice.Rate := SapiRate;
+        FSapiVoice.Speak(WideString(AMsg), 3);
+      end;
+    finally
+      SetExceptionMask(SavedMask);
+    end;
+    {$endif}
+    {$if defined(DARWIN) and not defined(IOS) and not defined(CASTLE_IOS)}
+    {$ifdef FPC}
+    P := TProcess.Create(nil);
+    try
+      P.Executable := '/usr/bin/say';
+      P.Parameters.Add('-r');
+      P.Parameters.Add(IntToStr(Round(ARate * 175)));
+      P.Parameters.Add(AMsg);
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+    {$endif}
+    {$endif}
+    {$if defined(UNIX) and not defined(DARWIN) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+    {$ifdef FPC}
+    Spoken := False;
+    try
+      P := TProcess.Create(nil);
+      try
+        P.Executable := 'spd-say';
+        P.Parameters.Add('-r');
+        P.Parameters.Add(IntToStr(Round((ARate - 1.0) * 50)));
+        P.Parameters.Add(AMsg);
+        P.Options := [];
+        P.Execute;
+        Spoken := True;
+      finally
+        P.Free;
+      end;
+    except
+    end;
+    if not Spoken then
+    begin
+      try
+        P := TProcess.Create(nil);
+        try
+          P.Executable := 'espeak-ng';
+          P.Parameters.Add('-s');
+          P.Parameters.Add(IntToStr(Round(ARate * 175)));
+          P.Parameters.Add(AMsg);
+          P.Options := [];
+          P.Execute;
+          Spoken := True;
+        finally
+          P.Free;
+        end;
+      except
+      end;
+    end;
+    if not Spoken then
+    begin
+      P := TProcess.Create(nil);
+      try
+        P.Executable := 'espeak';
+        P.Parameters.Add('-s');
+        P.Parameters.Add(IntToStr(Round(ARate * 175)));
+        P.Parameters.Add(AMsg);
+        P.Options := [];
+        P.Execute;
+      finally
+        P.Free;
+      end;
+    end;
+    {$endif}
+    {$endif}
+    {$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}
+    Messaging.Send(['speech-speak', AMsg, FloatToStr(ARate)]);
+    {$endif}
+  except
+  end;
+end;
+
+procedure TScript163Script.JsSpeechCancel;
+{$ifdef MSWINDOWS}
+var
+  SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
+{$endif}
+{$if defined(FPC) and defined(UNIX) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+var
+  P: TProcess;
+{$endif}
+begin
+  if Assigned(FOnStopSpeech) then
+    FOnStopSpeech(Self);
+  {$ifdef MSWINDOWS}
+  try
+    if not (VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice)) then
+    begin
+      SavedMask := GetExceptionMask;
+      try
+        SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]);
+        FSapiVoice.Speak(WideString(''), 2);
+      finally
+        SetExceptionMask(SavedMask);
+      end;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(DARWIN) and not defined(IOS) and not defined(CASTLE_IOS) and defined(FPC)}
+  try
+    P := TProcess.Create(nil);
+    try
+      P.Executable := '/usr/bin/killall';
+      P.Parameters.Add('say');
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(UNIX) and not defined(DARWIN) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS) and defined(FPC)}
+  try
+    P := TProcess.Create(nil);
+    try
+      P.Executable := 'spd-say';
+      P.Parameters.Add('-C');
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}
+  Messaging.Send(['speech-cancel']);
+  {$endif}
+end;
+
+function TScript163Script.JsSetTimeout(const AKind: TScript163Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+var
+  Idx: Integer;
+begin
+  Inc(FNextTimerId);
+  Result := FNextTimerId;
+  Idx := Length(FTimers);
+  SetLength(FTimers, Idx + 1);
+  FTimers[Idx].Id := Result;
+  FTimers[Idx].Kind := AKind;
+  FTimers[Idx].RemainingSec := Max(0.0, AMilliseconds) / 1000.0;
+  FTimers[Idx].Msg := AMsg;
+  FTimers[Idx].Freq := 0;
+  FTimers[Idx].Dur := 0;
+  FTimers[Idx].Vol := 0;
+  FTimers[Idx].Pan := 0;
+  FTimers[Idx].WaveType := '';
+end;
+
+procedure TScript163Script.JsClearTimeout(const AId: Integer);
+var
+  _i, _j: Integer;
+begin
+  if AId = 0 then Exit;
+  for _i := 0 to High(FTimers) do
+  begin
+    if FTimers[_i].Id = AId then
+    begin
+      for _j := _i to High(FTimers) - 1 do
+        FTimers[_j] := FTimers[_j + 1];
+      SetLength(FTimers, Length(FTimers) - 1);
+      Break;
+    end;
+  end;
+end;
+
+function TScript163Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+begin
+  Result := JsSetTimeout(TScript163Script_tkSayLater, AMilliseconds, AMsg);
+end;
+
+procedure TScript163Script.Consume(const E: TX3DNode);
+begin
+end;
+
+procedure TScript163Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript163Script.Update(const SecondsPassed: Single);
+var
+  _i, _newLen: Integer;
+  _fired: array of TScript163Script_JsTimer;
+begin
+  if Length(FTimers) = 0 then Exit;
+  SetLength(_fired, 0);
+  _newLen := 0;
+  for _i := 0 to High(FTimers) do
+  begin
+    FTimers[_i].RemainingSec := FTimers[_i].RemainingSec - SecondsPassed;
+    if FTimers[_i].RemainingSec <= 0.0001 then
+    begin
+      SetLength(_fired, Length(_fired) + 1);
+      _fired[High(_fired)] := FTimers[_i];
+    end
+    else
+    begin
+      FTimers[_newLen] := FTimers[_i];
+      Inc(_newLen);
+    end;
+  end;
+  SetLength(FTimers, _newLen);
+
+  for _i := 0 to High(_fired) do
+  begin
+    case _fired[_i].Kind of
+      TScript163Script_tkSayLater:
+        begin
+          if FSayTimer = _fired[_i].Id then
+            FSayTimer := 0;
+          JsSpeechSpeak(_fired[_i].Msg, 1.15);
+        end;
+      TScript163Script_tkDelayedBeep:
+        begin
+          JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
+        end;
+    end;
+  end;
+end;
 procedure TScript163Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
+  if Scene <> nil then
+    Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_description', {$ifdef FPC}@{$endif}Set_description);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'description', {$ifdef FPC}@{$endif}Set_description);
@@ -3767,7 +5680,7 @@ procedure TScript163Script.Set_description(Value: TX3DField; const Time: TX3DTim
 begin
   if (Time.Seconds = FLastTime_set_description.Seconds) and (Time.PlusTicks = FLastTime_set_description.PlusTicks) then Exit;
   FLastTime_set_description := Time;
-  Fdescription := (Value as TSFString).Value;
+  Fdescription := (TSFString(Value)).Value;
   FDirty_description := True;
   FlushOutputs(Time);
 end;
@@ -3781,7 +5694,7 @@ procedure TScript163Script.Set_enabled(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_enabled.Seconds) and (Time.PlusTicks = FLastTime_set_enabled.PlusTicks) then Exit;
   FLastTime_set_enabled := Time;
-  Fenabled := (Value as TSFBool).Value;
+  Fenabled := (TSFBool(Value)).Value;
   FDirty_enabled := True;
   FlushOutputs(Time);
 end;
@@ -3795,7 +5708,7 @@ procedure TScript163Script.Set_frameRate(Value: TX3DField; const Time: TX3DTime)
 begin
   if (Time.Seconds = FLastTime_set_frameRate.Seconds) and (Time.PlusTicks = FLastTime_set_frameRate.PlusTicks) then Exit;
   FLastTime_set_frameRate := Time;
-  FframeRate := (Value as TSFFloat).Value;
+  FframeRate := (TSFFloat(Value)).Value;
   FDirty_frameRate := True;
   FlushOutputs(Time);
 end;
@@ -3809,7 +5722,7 @@ procedure TScript163Script.Set_frameSize(Value: TX3DField; const Time: TX3DTime)
 begin
   if (Time.Seconds = FLastTime_set_frameSize.Seconds) and (Time.PlusTicks = FLastTime_set_frameSize.PlusTicks) then Exit;
   FLastTime_set_frameSize := Time;
-  FframeSize := (Value as TSFVec2f).Value;
+  FframeSize := (TSFVec2f(Value)).Value;
   FDirty_frameSize := True;
   FlushOutputs(Time);
 end;
@@ -3823,7 +5736,7 @@ procedure TScript163Script.Set_pixelAspectRatio(Value: TX3DField; const Time: TX
 begin
   if (Time.Seconds = FLastTime_set_pixelAspectRatio.Seconds) and (Time.PlusTicks = FLastTime_set_pixelAspectRatio.PlusTicks) then Exit;
   FLastTime_set_pixelAspectRatio := Time;
-  FpixelAspectRatio := (Value as TSFFloat).Value;
+  FpixelAspectRatio := (TSFFloat(Value)).Value;
   FDirty_pixelAspectRatio := True;
   FlushOutputs(Time);
 end;
@@ -4010,7 +5923,7 @@ X3D0.Meta['title'] := 'CameraPrototypes.x3d';
 X3D0.Meta['description'] := 'Camera, CameraShot and CameraMovement prototypes that demonstrate storyboard capabilities and precise camera operation. This is a developmental effort for potential X3D Specification improvement.';
 X3D0.Meta['creator'] := 'Don Brutzman and Jeff Weekley';
 X3D0.Meta['created'] := '16 March 2009';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:54:54 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 17:54:01 GMT';
 X3D0.Meta['TODO'] := 'Schematron rules, backed up by initialize() checks';
 X3D0.Meta['reference'] := 'BeyondViewpointCameraNodesWeb3D2009.pdf';
 X3D0.Meta['reference'] := 'https://www.web3d.org/x3d/specifications/ISO-IEC-FDIS-19775-1.2-X3D-AbstractSpecification/Part01/components/navigation.html';
@@ -4672,12 +6585,12 @@ FieldDecl158 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl158.FieldOrEvent := FieldVal158;
 FieldVal158.ParentInterfaceDeclaration := FieldDecl158;
 ProtoDeclare149.InterfaceDeclarations.Add(FieldDecl158);
-FieldVal159 := TMFString.Create(nil, False, 'movieFormat', ['mpeg']);
+FieldVal159 := TMFString.Create(nil, False, 'movieFormat', ['mpeg', 'png']);
 FieldDecl159 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl159.FieldOrEvent := FieldVal159;
 FieldVal159.ParentInterfaceDeclaration := FieldDecl159;
 ProtoDeclare149.InterfaceDeclarations.Add(FieldDecl159);
-FieldVal160 := TMFString.Create(nil, False, 'imageFormat', ['png']);
+FieldVal160 := TMFString.Create(nil, False, 'imageFormat', ['png', 'mpeg']);
 FieldDecl160 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl160.FieldOrEvent := FieldVal160;
 FieldVal160.ParentInterfaceDeclaration := FieldDecl160;
@@ -4819,6 +6732,7 @@ var
   _i: Integer;
 begin
   Randomize;
+  if Scene <> nil then Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript46List) do
   begin
     CompiledScript46List[_i].RegisterHandlers(Scene);
@@ -4873,6 +6787,25 @@ begin
     FreeAndNil(CompiledScript163List[_i]);
   end;
   SetLength(CompiledScript163List, 0);
+end;
+
+procedure UpdateCameraPrototypesScripts(const SecondsPassed: Single);
+var
+  _i: Integer;
+begin
+  for _i := 0 to High(CompiledScript46List) do
+    CompiledScript46List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript105List) do
+    CompiledScript105List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript136List) do
+    CompiledScript136List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript163List) do
+    CompiledScript163List[_i].Update(SecondsPassed);
+end;
+
+function HandleKeyCameraPrototypesScripts(const AKey: String; const AShift: Boolean; const AAlt: Boolean; const ACtrl: Boolean): Boolean;
+begin
+  Result := False;
 end;
 
 finalization

@@ -1,5 +1,7 @@
 unit gears;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -37,7 +39,7 @@ X3D0.Meta['generator'] := 'convertStlToJson.js:  https://github.com/coderextreme
 X3D0.Meta['generator'] := 'X3DJSONLD: https://github.com/coderextreme/X3DJSONLD';
 X3D0.Meta['generator'] := 'X3dToJson.xslt, https://www.web3d.org/x3d/stylesheets/X3dToJson.html';
 X3D0.Meta['license'] := '../license.html';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:55:22 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:46:41 GMT';
 Group13 := TGroupNode.Create;
 NavigationInfo14 := TNavigationInfoNode.Create;
 NavigationInfo14.SetType(['EXAMINE', 'FLY', 'WALK', 'ANY']);

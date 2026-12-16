@@ -1,5 +1,7 @@
 unit IcosahedronSubdivisionLevel5;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -31,7 +33,7 @@ X3D0.Meta['title'] := 'IcosahedronSubdivisionLevel5.x3d';
 X3D0.Meta['reference'] := 'IcosahedronSubdivisionLevel5.ply';
 X3D0.Meta['description'] := 'Icosahedron is a polyhedron with twenty faces, subdivided to level 5, where all 10242 vertices and 20480 faces produce regular (equilateral) triangles.';
 X3D0.Meta['created'] := '13 September 2014';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:55:58 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:47:16 GMT';
 X3D0.Meta['creator'] := 'Don Brutzman';
 X3D0.Meta['reference'] := 'Icosahedron.x3d';
 X3D0.Meta['reference'] := 'https://en.wikipedia.org/wiki/Icosahedron';

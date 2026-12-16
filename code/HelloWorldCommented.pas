@@ -1,5 +1,7 @@
 unit HelloWorldCommented;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -37,7 +39,7 @@ X3D0.ForceVersion.Minor := 1;
 X3D0.Meta['title'] := 'HelloWorldCommented.x3d';
 X3D0.Meta['description'] := 'Numerous comments added to simple X3D scene example for testing JSON encoding alternatives.';
 X3D0.Meta['created'] := '19 December 2015';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:55:45 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:47:03 GMT';
 X3D0.Meta['creator'] := 'Don Brutzman';
 X3D0.Meta['info'] := 'HelloWorldCommented.json is most current, HelloWorldCommentedOriginalEncoding.json and HelloWorldCommentedAlternativeEncoding.json were experimental.';
 X3D0.Meta['reference'] := 'HelloWorldCommented.json';

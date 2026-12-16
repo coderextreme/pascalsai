@@ -1,5 +1,7 @@
 unit TransformKids;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -12,26 +14,26 @@ uses CastleVectors;
 
 var
   X3D0: TX3DRootNode;
-  Group10: TGroupNode;
-  Transform11: TTransformNode;
-  Shape12: TShapeNode;
-  Appearance13: TAppearanceNode;
-  Material14: TMaterialNode;
-  Box15: TBoxNode;
-  MetadataSet16: TMetadataSetNode;
-  MetadataString17: TMetadataStringNode;
-  Transform18: TTransformNode;
-  Shape19: TShapeNode;
-  Appearance20: TAppearanceNode;
-  Material21: TMaterialNode;
-  Box22: TBoxNode;
+  Group9: TGroupNode;
+  Transform10: TTransformNode;
+  Shape11: TShapeNode;
+  Appearance12: TAppearanceNode;
+  Material13: TMaterialNode;
+  Box14: TBoxNode;
+  MetadataSet15: TMetadataSetNode;
+  MetadataString16: TMetadataStringNode;
+  Transform17: TTransformNode;
+  Shape18: TShapeNode;
+  Appearance19: TAppearanceNode;
+  Material20: TMaterialNode;
+  Box21: TBoxNode;
 
 procedure InitTransformKidsPart0;
 begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Full';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 0;
+X3D0.ForceVersion.Minor := 1;
 X3D0.Components['Grouping'] := 1;
 X3D0.Meta['title'] := 'SmokeTestProgramOutput.x3d';
 X3D0.Meta['info'] := 'To Show Problems with X3dToJson.xslt';
@@ -39,44 +41,43 @@ X3D0.Meta['description'] := 'Example SmokeTestProgram creates an X3D model using
 X3D0.Meta['created'] := '28 October 2026';
 X3D0.Meta['creator'] := 'John Carlson';
 X3D0.Meta['refernce'] := 'https://www.web3d.org/specifications/java/examples/SmokeTestProgram.java';
-X3D0.Meta['license'] := '../license.html';
-Group10 := TGroupNode.Create;
-Transform11 := TTransformNode.Create;
-Transform11.Translation := Vector3(0, 1.5, 0);
-Shape12 := TShapeNode.Create;
-Appearance13 := TAppearanceNode.Create;
-Material14 := TMaterialNode.Create;
-Material14.X3DName := 'GreenMaterial';
-Material14.DiffuseColor := Vector3(0, 1, 0);
-Appearance13.Material := Material14;
-Shape12.Appearance := Appearance13;
-Box15 := TBoxNode.Create;
-Shape12.Geometry := Box15;
-Transform11.FdChildren.Add(Shape12);
-Group10.FdChildren.Add(Transform11);
-MetadataSet16 := TMetadataSetNode.Create;
-MetadataString17 := TMetadataStringNode.Create;
-MetadataString17.SetValue(['Metadata String']);
-MetadataSet16.FdValue.Add(MetadataString17);
-Group10.FdMetadata.Value := MetadataSet16;
-Transform18 := TTransformNode.Create;
-Transform18.Translation := Vector3(0, -1.5, 0);
-Shape19 := TShapeNode.Create;
-Appearance20 := TAppearanceNode.Create;
-Material21 := TMaterialNode.Create;
-Material21.X3DName := 'RedMaterial';
-Material21.DiffuseColor := Vector3(1, 0, 0);
-Appearance20.Material := Material21;
-Shape19.Appearance := Appearance20;
+Group9 := TGroupNode.Create;
+Transform10 := TTransformNode.Create;
+Transform10.Translation := Vector3(0, 1.5, 0);
+Shape11 := TShapeNode.Create;
+Appearance12 := TAppearanceNode.Create;
+Material13 := TMaterialNode.Create;
+Material13.X3DName := 'GreenMaterial';
+Material13.DiffuseColor := Vector3(0, 1, 0);
+Appearance12.Material := Material13;
+Shape11.Appearance := Appearance12;
+Box14 := TBoxNode.Create;
+Shape11.Geometry := Box14;
+Transform10.FdChildren.Add(Shape11);
+Group9.FdChildren.Add(Transform10);
+MetadataSet15 := TMetadataSetNode.Create;
+MetadataString16 := TMetadataStringNode.Create;
+MetadataString16.SetValue(['Metadata String']);
+MetadataSet15.FdValue.Add(MetadataString16);
+Group9.FdMetadata.Value := MetadataSet15;
+Transform17 := TTransformNode.Create;
+Transform17.Translation := Vector3(0, -1.5, 0);
+Shape18 := TShapeNode.Create;
+Appearance19 := TAppearanceNode.Create;
+Material20 := TMaterialNode.Create;
+Material20.X3DName := 'RedMaterial';
+Material20.DiffuseColor := Vector3(1, 0, 0);
+Appearance19.Material := Material20;
+Shape18.Appearance := Appearance19;
+Box21 := TBoxNode.Create;
 end;
 
 procedure InitTransformKidsPart1;
 begin
-Box22 := TBoxNode.Create;
-Shape19.Geometry := Box22;
-Transform18.FdChildren.Add(Shape19);
-Group10.FdChildren.Add(Transform18);
-X3D0.AddChildren([Group10]);
+Shape18.Geometry := Box21;
+Transform17.FdChildren.Add(Shape18);
+Group9.FdChildren.Add(Transform17);
+X3D0.AddChildren([Group9]);
 end;
 
 function CreateTransformKids: TX3DRootNode;

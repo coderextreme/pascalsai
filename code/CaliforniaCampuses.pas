@@ -1,5 +1,7 @@
 unit CaliforniaCampuses;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -146,7 +148,7 @@ X3D0.Meta['title'] := 'CaliforniaCampuses.x3d';
 X3D0.Meta['description'] := 'Viewpoints and tour of California campuses';
 X3D0.Meta['creator'] := 'Don Brutzman, Dale Tourtelotte, Mike Bailey, Don McGregor';
 X3D0.Meta['created'] := '4 March 2010';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:54:54 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 17:54:00 GMT';
 X3D0.Meta['reference'] := 'CaliforniaCampuses.kml';
 X3D0.Meta['reference'] := 'https://www.web3d.org/x3d-earth';
 X3D0.Meta['reference'] := 'http://x3d-earth.nps.edu';

@@ -1,16 +1,20 @@
 unit FacialAnimationComparisonScripts;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
-uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported, CastleSceneCore;
+uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported, CastleSceneCore{$ifdef MSWINDOWS}, Variants{$endif};
 
 function CreateFacialAnimationComparisonScripts: TX3DRootNode;
 procedure RegisterFacialAnimationComparisonScriptsScripts(const Scene: TCastleSceneCore);
 procedure DetachFacialAnimationComparisonScriptsScripts;
+procedure UpdateFacialAnimationComparisonScriptsScripts(const SecondsPassed: Single);
+function HandleKeyFacialAnimationComparisonScriptsScripts(const AKey: String; const AShift: Boolean = False; const AAlt: Boolean = False; const ACtrl: Boolean = False): Boolean;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime;
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -37,6 +41,31 @@ begin
 end;
 
 type
+  TScript34Script_JsTimerKind = (TScript34Script_tkSayLater, TScript34Script_tkDelayedBeep, TScript34Script_tkGeneric);
+  TScript34Script_JsTimer = record
+    Id: Integer;
+    Kind: TScript34Script_JsTimerKind;
+    RemainingSec: Single;
+    Msg: String;
+    Freq: Single;
+    Dur: Single;
+    Vol: Single;
+    Pan: Single;
+    WaveType: String;
+  end;
+  TScript34Script_JsTimerArray = array of TScript34Script_JsTimer;
+  TScript34Script_JsKeyEvent = record
+    Key: String;
+    ShiftKey: Boolean;
+    AltKey: Boolean;
+    CtrlKey: Boolean;
+    MetaKey: Boolean;
+  end;
+  TScript34Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript34Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript34Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript34Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript34Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
   TScript34Script = class
   private
     FScriptHandlerPrefix: String;
@@ -57,15 +86,45 @@ type
     FField_adapter: TSFNode;
     FBack_adapter: TSFNode;
     FDirty_adapter: Boolean;
+    FMasterGain: Single;
+    FTimers: TScript34Script_JsTimerArray;
+    FNextTimerId: Integer;
+    FSayTimer: Integer;
+    {$ifdef MSWINDOWS}
+    FSapiVoice: Variant;
+    {$endif}
+    FOnBeep: TScript34Script_JsBeepEvent;
+    FOnSpeak: TScript34Script_JsSpeechEvent;
+    FOnStopSpeech: TScript34Script_JsStopSpeechEvent;
+    FOnSaveText: TScript34Script_JsSaveTextEvent;
+    FOnApplyImport: TScript34Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
+    function JsAudioInit: Boolean;
+    procedure JsAudioSetMasterGain(const AGain: Single);
+    procedure JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+    procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+    procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
+    procedure JsSpeechCancel;
+    function JsSetTimeout(const AKind: TScript34Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    procedure JsClearTimeout(const AId: Integer);
+    function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+    procedure Consume(const E: TX3DNode); overload;
+    procedure Consume(const E: String); overload;
     procedure SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
   public
-    constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat; const AField_diffuseColor: TSFColor; const AField_checked: TSFBool; const AField_adapter: TSFNode);
+    constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil; const AField_adapter: TSFNode = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript34Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
+    procedure Update(const SecondsPassed: Single);
+    property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
+    property OnBeep: TScript34Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript34Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript34Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript34Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript34Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure InTime(Value: TX3DField; const Time: TX3DTime);
   end;
 
@@ -937,9 +996,11 @@ var
   ScalarInterpolator1401: TScalarInterpolatorNode;
   ProtoInstance1395Inst: TX3DNode;
 
-constructor TScript34Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat; const AField_diffuseColor: TSFColor; const AField_checked: TSFBool; const AField_adapter: TSFNode);
+constructor TScript34Script.Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil; const AField_adapter: TSFNode = nil);
 begin
   inherited Create;
+    FMasterGain := 0.6;
+    FNextTimerId := 1;
   FScriptHandlerPrefix := AHandlerPrefix;
   FScriptInitialized := False;
   Ffraction := 0.0;
@@ -979,11 +1040,16 @@ begin
   FreeAndNil(FBack_diffuseColor);
   FreeAndNil(FBack_checked);
   FreeAndNil(FBack_adapter);
+    SetLength(FTimers, 0);
+    {$ifdef MSWINDOWS}
+    FSapiVoice := Unassigned;
+    {$endif}
   inherited Destroy;
 end;
 
 procedure TScript34Script.Detach;
 begin
+    SetLength(FTimers, 0);
 end;
 
 procedure TScript34Script.FlushOutputs(const Time: TX3DTime);
@@ -1042,6 +1108,419 @@ begin
   end;
 end;
 
+function TScript34Script.JsAudioInit: Boolean;
+begin
+  try
+    SoundEngine.Enabled := True;
+    Result := SoundEngine.Enabled;
+  except
+    Result := False;
+  end;
+end;
+
+procedure TScript34Script.JsAudioSetMasterGain(const AGain: Single);
+begin
+  FMasterGain := AGain;
+end;
+
+procedure TScript34Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+const
+  RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
+  WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
+  FMT_HDR:  array[0..3] of Byte = ($66, $6D, $74, $20);
+  DATA_HDR: array[0..3] of Byte = ($64, $61, $74, $61);
+var
+  SampleRate, TotalSamples, DataBytes, i: Integer;
+  LeftSample, RightSample: Integer;
+  PeakVol, LeftGain, RightGain, T, Env, Phase, SVal, SampleVal: Single;
+  Attack: Single;
+  Mem: TMemoryStream;
+  Sound: TCastleSound;
+  Playing: TCastlePlayingSound;
+  U16: Word;
+  U32: Cardinal;
+  I16: SmallInt;
+begin
+  if Assigned(FOnBeep) then
+    FOnBeep(Self, AFreq, ADur, AType, AVol, APan, ADelay);
+
+  if FMasterGain <= 0.001 then
+    FMasterGain := 0.6;
+  PeakVol := AVol * FMasterGain;
+  if PeakVol < 0.0 then PeakVol := 0.0 else if PeakVol > 1.0 then PeakVol := 1.0;
+  if (PeakVol <= 0.0001) or (ADur <= 0.001) or (AFreq <= 1.0) then Exit;
+
+  SoundEngine.Enabled := True;
+  SampleRate := 22050;
+  TotalSamples := Round(ADur * Single(SampleRate));
+  if TotalSamples < 1 then TotalSamples := 1;
+  DataBytes := TotalSamples * 4;
+
+  LeftGain := Sqrt(Max(0.0, 0.5 * (1.0 - APan)));
+  RightGain := Sqrt(Max(0.0, 0.5 * (1.0 + APan)));
+
+  Attack := Min(0.008, ADur * 0.2);
+
+  Mem := TMemoryStream.Create;
+  try
+    Mem.WriteBuffer(RIFF_HDR, 4);
+    U32 := 36 + Cardinal(DataBytes);
+    Mem.WriteBuffer(U32, 4);
+    Mem.WriteBuffer(WAVE_HDR, 4);
+    Mem.WriteBuffer(FMT_HDR, 4);
+    U32 := 16;
+    Mem.WriteBuffer(U32, 4);
+    U16 := 1;
+    Mem.WriteBuffer(U16, 2);
+    U16 := 2;
+    Mem.WriteBuffer(U16, 2);
+    U32 := Cardinal(SampleRate);
+    Mem.WriteBuffer(U32, 4);
+    U32 := Cardinal(SampleRate * 4);
+    Mem.WriteBuffer(U32, 4);
+    U16 := 4;
+    Mem.WriteBuffer(U16, 2);
+    U16 := 16;
+    Mem.WriteBuffer(U16, 2);
+    Mem.WriteBuffer(DATA_HDR, 4);
+    U32 := Cardinal(DataBytes);
+    Mem.WriteBuffer(U32, 4);
+
+    for i := 0 to TotalSamples - 1 do
+    begin
+      T := i / Single(SampleRate);
+      if (Attack > 0.0001) and (T < Attack) then
+        Env := T / Attack
+      else if ADur > Attack then
+        Env := Power(0.01, (T - Attack) / (ADur - Attack))
+      else
+        Env := 1.0;
+      if (ADur - T) < 0.002 then
+        Env := Env * Max(0.0, (ADur - T) / 0.002);
+
+      Phase := 2.0 * Pi * AFreq * T;
+      if (AType = 'square') or (AType = 'sq') then
+      begin
+        if Sin(Phase) >= 0.0 then SVal := 1.0 else SVal := -1.0;
+      end
+      else if (AType = 'sawtooth') or (AType = 'saw') then
+      begin
+        SVal := 2.0 * Frac(AFreq * T + 0.5) - 1.0;
+      end
+      else if (AType = 'triangle') or (AType = 'tri') then
+      begin
+        SVal := 2.0 * Abs(2.0 * Frac(AFreq * T + 0.75) - 1.0) - 1.0;
+      end
+      else
+      begin
+        SVal := Sin(Phase);
+      end;
+
+      SampleVal := SVal * PeakVol * Env;
+      LeftSample := Round(SampleVal * LeftGain * 32760.0);
+      RightSample := Round(SampleVal * RightGain * 32760.0);
+      if LeftSample < -32767 then LeftSample := -32767 else if LeftSample > 32767 then LeftSample := 32767;
+      if RightSample < -32767 then RightSample := -32767 else if RightSample > 32767 then RightSample := 32767;
+
+      I16 := SmallInt(LeftSample);
+      Mem.WriteBuffer(I16, 2);
+      I16 := SmallInt(RightSample);
+      Mem.WriteBuffer(I16, 2);
+    end;
+
+    Mem.Position := 0;
+    Playing := nil;
+    try
+      Playing := TCastlePlayingSound.Create(nil);
+      Playing.Volume := 1.0;
+      Sound := TCastleSound.Create(Playing);
+      Sound.LoadFromStream(Mem, 'audio/wav');
+      Playing.Sound := Sound;
+      Playing.FreeOnStop := True;
+      SoundEngine.Play(Playing);
+    except
+      FreeAndNil(Playing);
+    end;
+  finally
+    Mem.Free;
+  end;
+end;
+
+procedure TScript34Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+var
+  Idx: Integer;
+begin
+  Inc(FNextTimerId);
+  Idx := Length(FTimers);
+  SetLength(FTimers, Idx + 1);
+  FTimers[Idx].Id := FNextTimerId;
+  FTimers[Idx].Kind := TScript34Script_tkDelayedBeep;
+  FTimers[Idx].RemainingSec := Max(0.0, ADelay);
+  FTimers[Idx].Msg := '';
+  FTimers[Idx].Freq := AFreq;
+  FTimers[Idx].Dur := ADur;
+  FTimers[Idx].WaveType := AType;
+  FTimers[Idx].Vol := AVol;
+  FTimers[Idx].Pan := APan;
+end;
+
+procedure TScript34Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+{$ifdef MSWINDOWS}
+var
+  SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
+  SapiRate: Integer;
+{$endif}
+{$if defined(FPC) and defined(UNIX) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+var
+  P: TProcess;
+  {$if not defined(DARWIN)}
+  Spoken: Boolean;
+  {$endif}
+{$endif}
+begin
+  if Assigned(FOnSpeak) then
+    FOnSpeak(Self, AMsg, ARate);
+  try
+    {$ifdef MSWINDOWS}
+    SavedMask := GetExceptionMask;
+    try
+      SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]);
+      if VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice) then
+        FSapiVoice := CreateOleObject('SAPI.SpVoice');
+      if not (VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice)) then
+      begin
+        SapiRate := Round((ARate - 1.0) * 5.0);
+        if SapiRate < -10 then SapiRate := -10 else if SapiRate > 10 then SapiRate := 10;
+        FSapiVoice.Rate := SapiRate;
+        FSapiVoice.Speak(WideString(AMsg), 3);
+      end;
+    finally
+      SetExceptionMask(SavedMask);
+    end;
+    {$endif}
+    {$if defined(DARWIN) and not defined(IOS) and not defined(CASTLE_IOS)}
+    {$ifdef FPC}
+    P := TProcess.Create(nil);
+    try
+      P.Executable := '/usr/bin/say';
+      P.Parameters.Add('-r');
+      P.Parameters.Add(IntToStr(Round(ARate * 175)));
+      P.Parameters.Add(AMsg);
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+    {$endif}
+    {$endif}
+    {$if defined(UNIX) and not defined(DARWIN) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+    {$ifdef FPC}
+    Spoken := False;
+    try
+      P := TProcess.Create(nil);
+      try
+        P.Executable := 'spd-say';
+        P.Parameters.Add('-r');
+        P.Parameters.Add(IntToStr(Round((ARate - 1.0) * 50)));
+        P.Parameters.Add(AMsg);
+        P.Options := [];
+        P.Execute;
+        Spoken := True;
+      finally
+        P.Free;
+      end;
+    except
+    end;
+    if not Spoken then
+    begin
+      try
+        P := TProcess.Create(nil);
+        try
+          P.Executable := 'espeak-ng';
+          P.Parameters.Add('-s');
+          P.Parameters.Add(IntToStr(Round(ARate * 175)));
+          P.Parameters.Add(AMsg);
+          P.Options := [];
+          P.Execute;
+          Spoken := True;
+        finally
+          P.Free;
+        end;
+      except
+      end;
+    end;
+    if not Spoken then
+    begin
+      P := TProcess.Create(nil);
+      try
+        P.Executable := 'espeak';
+        P.Parameters.Add('-s');
+        P.Parameters.Add(IntToStr(Round(ARate * 175)));
+        P.Parameters.Add(AMsg);
+        P.Options := [];
+        P.Execute;
+      finally
+        P.Free;
+      end;
+    end;
+    {$endif}
+    {$endif}
+    {$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}
+    Messaging.Send(['speech-speak', AMsg, FloatToStr(ARate)]);
+    {$endif}
+  except
+  end;
+end;
+
+procedure TScript34Script.JsSpeechCancel;
+{$ifdef MSWINDOWS}
+var
+  SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
+{$endif}
+{$if defined(FPC) and defined(UNIX) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS)}
+var
+  P: TProcess;
+{$endif}
+begin
+  if Assigned(FOnStopSpeech) then
+    FOnStopSpeech(Self);
+  {$ifdef MSWINDOWS}
+  try
+    if not (VarIsEmpty(FSapiVoice) or VarIsNull(FSapiVoice)) then
+    begin
+      SavedMask := GetExceptionMask;
+      try
+        SetExceptionMask([exInvalidOp, exDenormalized, exZeroDivide, exOverflow, exUnderflow, exPrecision]);
+        FSapiVoice.Speak(WideString(''), 2);
+      finally
+        SetExceptionMask(SavedMask);
+      end;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(DARWIN) and not defined(IOS) and not defined(CASTLE_IOS) and defined(FPC)}
+  try
+    P := TProcess.Create(nil);
+    try
+      P.Executable := '/usr/bin/killall';
+      P.Parameters.Add('say');
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(UNIX) and not defined(DARWIN) and not defined(ANDROID) and not defined(IOS) and not defined(CASTLE_IOS) and defined(FPC)}
+  try
+    P := TProcess.Create(nil);
+    try
+      P.Executable := 'spd-say';
+      P.Parameters.Add('-C');
+      P.Options := [];
+      P.Execute;
+    finally
+      P.Free;
+    end;
+  except
+  end;
+  {$endif}
+  {$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}
+  Messaging.Send(['speech-cancel']);
+  {$endif}
+end;
+
+function TScript34Script.JsSetTimeout(const AKind: TScript34Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+var
+  Idx: Integer;
+begin
+  Inc(FNextTimerId);
+  Result := FNextTimerId;
+  Idx := Length(FTimers);
+  SetLength(FTimers, Idx + 1);
+  FTimers[Idx].Id := Result;
+  FTimers[Idx].Kind := AKind;
+  FTimers[Idx].RemainingSec := Max(0.0, AMilliseconds) / 1000.0;
+  FTimers[Idx].Msg := AMsg;
+  FTimers[Idx].Freq := 0;
+  FTimers[Idx].Dur := 0;
+  FTimers[Idx].Vol := 0;
+  FTimers[Idx].Pan := 0;
+  FTimers[Idx].WaveType := '';
+end;
+
+procedure TScript34Script.JsClearTimeout(const AId: Integer);
+var
+  _i, _j: Integer;
+begin
+  if AId = 0 then Exit;
+  for _i := 0 to High(FTimers) do
+  begin
+    if FTimers[_i].Id = AId then
+    begin
+      for _j := _i to High(FTimers) - 1 do
+        FTimers[_j] := FTimers[_j + 1];
+      SetLength(FTimers, Length(FTimers) - 1);
+      Break;
+    end;
+  end;
+end;
+
+function TScript34Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+begin
+  Result := JsSetTimeout(TScript34Script_tkSayLater, AMilliseconds, AMsg);
+end;
+
+procedure TScript34Script.Consume(const E: TX3DNode);
+begin
+end;
+
+procedure TScript34Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript34Script.Update(const SecondsPassed: Single);
+var
+  _i, _newLen: Integer;
+  _fired: array of TScript34Script_JsTimer;
+begin
+  if Length(FTimers) = 0 then Exit;
+  SetLength(_fired, 0);
+  _newLen := 0;
+  for _i := 0 to High(FTimers) do
+  begin
+    FTimers[_i].RemainingSec := FTimers[_i].RemainingSec - SecondsPassed;
+    if FTimers[_i].RemainingSec <= 0.0001 then
+    begin
+      SetLength(_fired, Length(_fired) + 1);
+      _fired[High(_fired)] := FTimers[_i];
+    end
+    else
+    begin
+      FTimers[_newLen] := FTimers[_i];
+      Inc(_newLen);
+    end;
+  end;
+  SetLength(FTimers, _newLen);
+
+  for _i := 0 to High(_fired) do
+  begin
+    case _fired[_i].Kind of
+      TScript34Script_tkSayLater:
+        begin
+          if FSayTimer = _fired[_i].Id then
+            FSayTimer := 0;
+          JsSpeechSpeak(_fired[_i].Msg, 1.15);
+        end;
+      TScript34Script_tkDelayedBeep:
+        begin
+          JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
+        end;
+    end;
+  end;
+end;
 procedure TScript34Script.SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
@@ -1055,34 +1534,31 @@ begin
     E := TX3DEvent(FOE)
   else
     Exit;
-  if E is TSFFloatEvent then
-    TSFFloatEvent(E).Send(Val, Time)
-  else if E is TSFDoubleEvent then
-    TSFDoubleEvent(E).Send(Val, Time)
-  else if E is TSFTimeEvent then
-    TSFTimeEvent(E).Send(Val, Time)
-  else if E is TSFInt32Event then
-    TSFInt32Event(E).Send(Round(Val), Time)
-  else if E is TSFBoolEvent then
-    TSFBoolEvent(E).Send(Val <> 0, Time);
+  if E is TSFFloatEvent then TSFFloatEvent(E).Send(Val, Time)
+  else if E is TSFDoubleEvent then TSFDoubleEvent(E).Send(Val, Time)
+  else if E is TSFTimeEvent then TSFTimeEvent(E).Send(Val, Time)
+  else if E is TSFInt32Event then TSFInt32Event(E).Send(System.Round(Val), Time)
+  else if E is TSFBoolEvent then TSFBoolEvent(E).Send(Val <> 0, Time);
 end;
 
 procedure TScript34Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
+  if Scene <> nil then
+    Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
 procedure TScript34Script.InTime(Value: TX3DField; const Time: TX3DTime);
 begin
-  if (((Value as TSFTime).Value) <> 0) then
+  if (((TSFTime(Value)).Value) <> 0) then
   begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Skipped unsupported JS Browser/DOM statement }
+  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Skipped unsupported JS Browser/DOM statement }
+    { Browser/DOM statement omitted }
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -1091,7 +1567,7 @@ begin
   end
   else
   begin
-    { Skipped unsupported JS Browser/DOM statement }
+    { Browser/DOM statement omitted }
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -1431,7 +1907,7 @@ Transform74.Translation := Vector3(-37, -20, 0);
 Transform74.Scale := Vector3(2, 2, 2);
 HAnimHumanoid75 := THAnimHumanoidNode.Create;
 HAnimHumanoid75.X3DName := 'hanim0_humanoid';
-HAnimHumanoid75.X3DName := 'humanoid';
+HAnimHumanoid75.FdName.Value := 'humanoid';
 HAnimHumanoid75.Version := '2.0';
 end;
 
@@ -1439,17 +1915,17 @@ procedure InitFacialAnimationComparisonScriptsPart7;
 begin
 HAnimJoint76 := THAnimJointNode.Create;
 HAnimJoint76.X3DName := 'hanim0_humanoid_root';
-HAnimJoint76.X3DName := 'humanoid_root';
+HAnimJoint76.FdName.Value := 'humanoid_root';
 HAnimSegment77 := THAnimSegmentNode.Create;
 HAnimSegment77.X3DName := 'hanim0_sacrum';
-HAnimSegment77.X3DName := 'sacrum';
+HAnimSegment77.FdName.Value := 'sacrum';
 HAnimJoint76.FdChildren.Add(HAnimSegment77);
 HAnimJoint78 := THAnimJointNode.Create;
 HAnimJoint78.X3DName := 'hanim0_skullbase';
-HAnimJoint78.X3DName := 'skullbase';
+HAnimJoint78.FdName.Value := 'skullbase';
 HAnimSegment79 := THAnimSegmentNode.Create;
 HAnimSegment79.X3DName := 'hanim_sacrum';
-HAnimSegment79.X3DName := 'sacrum';
+HAnimSegment79.FdName.Value := 'sacrum';
 WorldInfo80 := TWorldInfoNode.Create;
 WorldInfo80.Title := 'FacialAnimationComparisonScripts.x3d';
 HAnimSegment79.FdChildren.Add(WorldInfo80);
@@ -1462,10 +1938,10 @@ HAnimSegment79.FdChildren.Add(NavigationInfo82);
 HAnimJoint78.FdChildren.Add(HAnimSegment79);
 HAnimSegment83 := THAnimSegmentNode.Create;
 HAnimSegment83.X3DName := 'hanim_Lower_teeth';
-HAnimSegment83.X3DName := 'lower_teeth';
+HAnimSegment83.FdName.Value := 'lower_teeth';
 HAnimDisplacer84 := THAnimDisplacerNode.Create;
 HAnimDisplacer84.X3DName := 'Lower_teeth_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer84.X3DName := 'lower_teeth_morphinterpolator';
+HAnimDisplacer84.FdName.Value := 'lower_teeth_morphinterpolator';
 HAnimDisplacer84.SetCoordIndex([15, 16, 17, 18, 19, 20, 21, 22, 28, 29, 30, 37, 38, 39, 40, 45, 50, 51, 52, 53, 54, 55, 56, 57, 79, 80, 81, 82, 83, 84, 85, 86, 107, 108, 109, 110, 111, 112, 113, 114, 152, 153, 154, 155, 156, 157, 158, 159, 160, 166, 167, 168, 169, 170, 171, 181, 182, 183, 184, 185, 186, 187, 188, 209, 210, 211, 212, 213, 214, 215, 216, 220, 234, 239, 240, 241, 242, 243, 244, 245, 246, 250, 264, 275, 276, 277, 278, 284, 285, 286, 287, 296, 297, 298, 299, 301, 302, 311, 312, 313, 314, 315, 316, 317, 318, 322, 335, 340, 341, 342, 343, 344, 345, 346, 347, 351, 368, 369, 370, 371, 372, 373, 374, 375, 379, 392, 403, 404, 405, 406, 412, 413, 414, 415, 423, 424, 425, 426, 427, 429, 430, 439, 440, 441, 442, 443, 444, 445, 446, 450, 463, 468, 469, 470, 471, 472, 473, 474, 475, 479, 496, 497, 498, 499, 500, 501, 502, 503, 507, 520, 539, 543, 544, 545, 546, 547, 548, 549, 550, 555, 556, 557, 563, 564, 570, 571, 572, 573, 585, 586, 587, 588, 589, 594, 595, 596, 597, 598, 599, 600, 601, 604, 605, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628, 629, 630, 631, 632, 640, 665, 675, 676, 677, 678, 679, 680, 681, 682, 683, 684, 685, 686, 687, 688, 689, 690, 727, 728, 729, 730, 731, 732, 733, 734, 756, 757, 758, 759, 760, 761, 762, 763, 767, 780, 808, 810, 811, 813, 814, 815, 816, 817, 818, 819, 820, 821, 822, 832, 834, 835, 836, 837, 838, 839, 840, 841, 852, 853, 854, 855, 856, 857, 858, 863, 864, 865, 866, 867, 868, 869, 870, 874, 897, 898, 899, 900, 901, 902, 903, 904, 905, 906, 907, 908, 909, 910, 911, 912, 913, 914, 915, 922, 924, 952, 953, 962, 963, 964, 965, 966, 967, 968, 969, 970, 971, 972, 973, 974, 975, 976, 977, 984, 985, 1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1025, 1039, 1040]);
 HAnimDisplacer84.FdDisplacements.Items.Clear;
 HAnimDisplacer84.FdDisplacements.Items.Capacity := 345;
@@ -1853,25 +2329,25 @@ HAnimDisplacer84.FdDisplacements.Items.Add(Vector3(0, 0.1457, 0));
 HAnimSegment83.FdDisplacers.Add(HAnimDisplacer84);
 HAnimDisplacer85 := THAnimDisplacerNode.Create;
 HAnimDisplacer85.X3DName := 'Lower_teeth_MorphInterpolator_JinJawDrop';
-HAnimDisplacer85.X3DName := 'lower_teeth_morphinterpolator';
+HAnimDisplacer85.FdName.Value := 'lower_teeth_morphinterpolator';
 HAnimDisplacer85.SetCoordIndex([157]);
 HAnimDisplacer85.SetDisplacements([Vector3(0, -0.2991, 0)]);
 HAnimSegment83.FdDisplacers.Add(HAnimDisplacer85);
 HAnimDisplacer86 := THAnimDisplacerNode.Create;
 HAnimDisplacer86.X3DName := 'Lower_teeth_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer86.X3DName := 'lower_teeth_morphinterpolator';
+HAnimDisplacer86.FdName.Value := 'lower_teeth_morphinterpolator';
 HAnimDisplacer86.SetCoordIndex([1, 18, 29, 30, 42, 123, 157, 158, 160, 207, 208, 229, 264, 277, 328, 334, 376, 405, 456, 462, 494, 504, 506, 516, 543, 547, 548, 564, 608, 631, 649, 665, 773, 779, 814, 820, 821, 894, 937, 944, 1012, 1013, 1034, 1039]);
 HAnimDisplacer86.SetDisplacements([Vector3(-0.791, 0, 0), Vector3(0, -0.2501, 0), Vector3(0, -0.2497, 0.093), Vector3(0, -0.2496, 0.093), Vector3(-0.745, 0, 0), Vector3(-0.751, 0, 0), Vector3(0, -0.2501, 0), Vector3(0, -0.2497, 0.2), Vector3(0, -0.2495, 0), Vector3(0.477, 0, 0.3911), Vector3(0.473, 0, 0.392), Vector3(0.475, 0, 0.3911), Vector3(0, 0, 0.322), Vector3(0, -0.2496, 0.092), Vector3(-0.77, 0, 0), Vector3(-0.77, 0, 0), Vector3(0.46, 0, 0.126), Vector3(0, -0.2496, 0.092), Vector3(0.817, 0, 0), Vector3(0.817, 0, 0), Vector3(0.49, 0, 0.3913), Vector3(-0.454, 0, 0.069), Vector3(0, 0, 0.068), Vector3(0.482, 0, 0.3911), Vector3(0, -0.2496, 0.093), Vector3(0, -0.2497, 0.799), Vector3(0, -0.2497, 0), Vector3(0, -0.2497, 0.092), Vector3(-0.77, 0, 0), Vector3(-0.1539, 0, 0.362), Vector3(-0.752, 0, 0), Vector3(-0.0413, 0, 0.436), Vector3(-0.769, 0, 0), Vector3(-0.77, 0, 0), Vector3(0, -0.2496, 0.093), Vector3(0, -0.2497, 0), Vector3(0, -0.2497, 0.092), Vector3(0.49, 0, 0.3916), Vector3(0.817, 0, 0), Vector3(0.482, 0, 0.3911), Vector3(0.477, 0, 0.3911), Vector3(0.473, 0, 0.392), Vector3(0.475, 0, 0.3911), Vector3(0, 0, 0.322)]);
 HAnimSegment83.FdDisplacers.Add(HAnimDisplacer86);
 HAnimDisplacer87 := THAnimDisplacerNode.Create;
 HAnimDisplacer87.X3DName := 'Lower_teeth_MorphInterpolator_JinLipStretcher';
-HAnimDisplacer87.X3DName := 'lower_teeth_morphinterpolator';
+HAnimDisplacer87.FdName.Value := 'lower_teeth_morphinterpolator';
 HAnimDisplacer87.SetCoordIndex([4, 7, 43, 44, 67, 105, 106, 124, 127, 128, 134, 175, 265, 267, 269, 290, 291, 292, 309, 331, 356, 366, 388, 419, 420, 437, 459, 516, 523, 525, 527, 529, 533, 577, 578, 592, 593, 611, 612, 650, 657, 658, 725, 726, 744, 747, 748, 754, 776, 782, 789, 848, 849, 851, 894, 944]);
 HAnimDisplacer87.SetDisplacements([Vector3(0.83, -0.0298, -0.5726), Vector3(0.794, -0.0618, -0.3448), Vector3(0.784, -0.01, -0.3392), Vector3(0.817, 0.0217, -0.565), Vector3(0.763, 0.1305, -0.2932), Vector3(0.804, 0.0523, -0.5909), Vector3(0.798, 0.0769, -0.766), Vector3(0.764, 0.0129, -0.31), Vector3(0.78, 0.0205, -0.3648), Vector3(0.801, 0.0441, -0.5324), Vector3(-0.905, -0.0298, -0.5726), Vector3(-0.892, 0.0217, -0.565), Vector3(0.832, -0.0886, -0.704), Vector3(0.82, -0.1219, -0.4674), Vector3(0.755, -0.1527, -0.2479), Vector3(0.752, -0.0405, -0.2335), Vector3(0.816, -0.0099, -0.4522), Vector3(0.828, 0.023, -0.686), Vector3(0.825, 0.0427, -0.682), Vector3(0.812, 0.0101, -0.45), Vector3(0.746, 0.1387, -0.2104), Vector3(0.824, 0.1239, -0.67), Vector3(0.812, 0.0913, -0.4386), Vector3(-0.891, -0.0099, -0.4522), Vector3(-0.903, 0.023, -0.686), Vector3(-0.9, 0.0427, -0.682), Vector3(-0.888, 0.0101, -0.45), Vector3(-0.887, 0.0913, -0.4386), Vector3(0.831, -0.1055, -0.5833), Vector3(0.83, -0.013, -0.693), Vector3(0.795, -0.1377, -0.3552), Vector3(0.819, -0.0461, -0.4571), Vector3(0.754, -0.077, -0.2375), Vector3(0.814, 0.0034, -0.4507), Vector3(0.825, 0.0361, -0.683), Vector3(0.792, -0.0255, -0.3404), Vector3(0.827, 0.0064, -0.5675), Vector3(0.804, 0.0303, -0.5942), Vector3(0.798, 0.055, -0.769), Vector3(0.765, -0.0092, -0.3132), Vector3(0.781, -0.0015, -0.3679), Vector3(0.801, 0.0221, -0.5362), Vector3(0.804, 0.1116, -0.5824), Vector3(0.797, 0.1361, -0.758), Vector3(0.764, 0.0721, -0.3016), Vector3(0.78, 0.0798, -0.3567), Vector3(0.801, 0.1033, -0.5244), Vector3(0.824, 0.0647, -0.678), Vector3(0.812, 0.0321, -0.4469), Vector3(-0.905, -0.013, -0.693), Vector3(-0.894, -0.0461, -0.4571), Vector3(-0.902, 0.0064, -0.5675), Vector3(-0.889, 0.0034, -0.4507), Vector3(-0.9, 0.0361, -0.683), Vector3(-0.899, 0.0647, -0.678), Vector3(-0.887, 0.0321, -0.4469)]);
 HAnimSegment83.FdDisplacers.Add(HAnimDisplacer87);
 HAnimDisplacer88 := THAnimDisplacerNode.Create;
 HAnimDisplacer88.X3DName := 'Lower_teeth_MorphInterpolator_JinLowerLipDepressor';
-HAnimDisplacer88.X3DName := 'lower_teeth_morphinterpolator';
+HAnimDisplacer88.FdName.Value := 'lower_teeth_morphinterpolator';
 HAnimDisplacer88.SetCoordIndex([18, 157]);
 end;
 
@@ -1881,7 +2357,7 @@ HAnimDisplacer88.SetDisplacements([Vector3(0, -0.2691, 0), Vector3(0, -0.2691, 0
 HAnimSegment83.FdDisplacers.Add(HAnimDisplacer88);
 HAnimDisplacer89 := THAnimDisplacerNode.Create;
 HAnimDisplacer89.X3DName := 'Lower_teeth_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer89.X3DName := 'lower_teeth_morphinterpolator';
+HAnimDisplacer89.FdName.Value := 'lower_teeth_morphinterpolator';
 HAnimDisplacer89.FdCoordIndex.Items.Clear;
 HAnimDisplacer89.FdCoordIndex.Items.Capacity := 1011;
 HAnimDisplacer89.FdCoordIndex.Items.Add(0);
@@ -24287,32 +24763,32 @@ HAnimSegment83.FdChildren.Add(Transform91);
 HAnimJoint78.FdChildren.Add(HAnimSegment83);
 HAnimSegment99 := THAnimSegmentNode.Create;
 HAnimSegment99.X3DName := 'hanim_Hair';
-HAnimSegment99.X3DName := 'hair';
+HAnimSegment99.FdName.Value := 'hair';
 HAnimJoint78.FdChildren.Add(HAnimSegment99);
 HAnimSegment100 := THAnimSegmentNode.Create;
 HAnimSegment100.X3DName := 'hanim___0';
-HAnimSegment100.X3DName := '__0';
+HAnimSegment100.FdName.Value := '__0';
 HAnimJoint78.FdChildren.Add(HAnimSegment100);
 HAnimSegment101 := THAnimSegmentNode.Create;
 HAnimSegment101.X3DName := 'hanim___2';
-HAnimSegment101.X3DName := '__2';
+HAnimSegment101.FdName.Value := '__2';
 HAnimJoint78.FdChildren.Add(HAnimSegment101);
 HAnimSegment102 := THAnimSegmentNode.Create;
 HAnimSegment102.X3DName := 'hanim___4';
-HAnimSegment102.X3DName := '__4';
+HAnimSegment102.FdName.Value := '__4';
 HAnimDisplacer103 := THAnimDisplacerNode.Create;
 HAnimDisplacer103.X3DName := '__4_MorphInterpolator_JinLipsPart';
-HAnimDisplacer103.X3DName := '__4_morphinterpolator';
+HAnimDisplacer103.FdName.Value := '__4_morphinterpolator';
 HAnimDisplacer103.SetCoordIndex([0, 2]);
 HAnimDisplacer103.SetDisplacements([Vector3(0, -0.4319, 0.0434), Vector3(0, -0.4133, -0.0174)]);
 HAnimSegment102.FdDisplacers.Add(HAnimDisplacer103);
 HAnimJoint78.FdChildren.Add(HAnimSegment102);
 HAnimSegment104 := THAnimSegmentNode.Create;
 HAnimSegment104.X3DName := 'hanim_Center_lower_vermillion_lip';
-HAnimSegment104.X3DName := 'center_lower_vermillion_lip';
+HAnimSegment104.FdName.Value := 'center_lower_vermillion_lip';
 HAnimDisplacer105 := THAnimDisplacerNode.Create;
 HAnimDisplacer105.X3DName := 'Center_lower_vermillion_lip_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer105.X3DName := 'center_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer105.FdName.Value := 'center_lower_vermillion_lip_morphinterpolator';
 end;
 
 procedure InitFacialAnimationComparisonScriptsPart527;
@@ -24322,37 +24798,37 @@ HAnimDisplacer105.SetDisplacements([Vector3(0, 0.382, 0.435), Vector3(0, 0.9368,
 HAnimSegment104.FdDisplacers.Add(HAnimDisplacer105);
 HAnimDisplacer106 := THAnimDisplacerNode.Create;
 HAnimDisplacer106.X3DName := 'Center_lower_vermillion_lip_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer106.X3DName := 'center_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer106.FdName.Value := 'center_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer106.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer106.SetDisplacements([Vector3(0, 0.1869, 0), Vector3(0, 0.7516, 0.364), Vector3(0, 0.6497, 0.364), Vector3(0, 0.1869, 0), Vector3(0, 0.2206, 0), Vector3(0, 0.6497, 0.364)]);
 HAnimSegment104.FdDisplacers.Add(HAnimDisplacer106);
 HAnimDisplacer107 := THAnimDisplacerNode.Create;
 HAnimDisplacer107.X3DName := 'Center_lower_vermillion_lip_MorphInterpolator_JinDimpler';
-HAnimDisplacer107.X3DName := 'center_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer107.FdName.Value := 'center_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer107.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer107.SetDisplacements([Vector3(0, -0.0896, 0.5331), Vector3(0, 0.756, 0.8803), Vector3(0, 0.6333, 0.8802), Vector3(0, -0.0896, 0.5331), Vector3(0, -0.0896, 0.5331), Vector3(0, 0.6333, 0.8802)]);
 HAnimSegment104.FdDisplacers.Add(HAnimDisplacer107);
 HAnimDisplacer108 := THAnimDisplacerNode.Create;
 HAnimDisplacer108.X3DName := 'Center_lower_vermillion_lip_MorphInterpolator_JinJawDrop';
-HAnimDisplacer108.X3DName := 'center_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer108.FdName.Value := 'center_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer108.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer108.SetDisplacements([Vector3(0, -0.6157, 0), Vector3(0, -0.6158, 0), Vector3(0, -0.6156, 0), Vector3(0, -0.6157, 0), Vector3(0, -0.6157, 0), Vector3(0, -0.6156, 0)]);
 HAnimSegment104.FdDisplacers.Add(HAnimDisplacer108);
 HAnimDisplacer109 := THAnimDisplacerNode.Create;
 HAnimDisplacer109.X3DName := 'Center_lower_vermillion_lip_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer109.X3DName := 'center_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer109.FdName.Value := 'center_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer109.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer109.SetDisplacements([Vector3(0, -0.0368, 0.8373), Vector3(0, 0.6483, 1.2483), Vector3(0, 0.5214, 1.2487), Vector3(0, -0.0368, 0.8373), Vector3(0, -0.0368, 0.8373), Vector3(0, 0.5214, 1.2487)]);
 HAnimSegment104.FdDisplacers.Add(HAnimDisplacer109);
 HAnimDisplacer110 := THAnimDisplacerNode.Create;
 HAnimDisplacer110.X3DName := 'Center_lower_vermillion_lip_MorphInterpolator_JinLipFunneler';
-HAnimDisplacer110.X3DName := 'center_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer110.FdName.Value := 'center_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer110.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer110.SetDisplacements([Vector3(0.2644, -0.7179, 0.8231), Vector3(0, -0.5998, 0.7017), Vector3(-0.1012, -0.5994, 0.7017), Vector3(-0.2644, -0.7179, 0.8231), Vector3(0, -0.7931, 1.0829), Vector3(0.1012, -0.5994, 0.7017)]);
 HAnimSegment104.FdDisplacers.Add(HAnimDisplacer110);
 HAnimDisplacer111 := THAnimDisplacerNode.Create;
 HAnimDisplacer111.X3DName := 'Center_lower_vermillion_lip_MorphInterpolator_JinLipPressor';
-HAnimDisplacer111.X3DName := 'center_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer111.FdName.Value := 'center_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer111.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer111.SetDisplacements([Vector3(0, -0.3795, 0.1337), Vector3(0, -0.21, 0), Vector3(0, -0.21, 0), Vector3(0, -0.3795, 0.1337), Vector3(0, -0.3795, 0.1337), Vector3(0, -0.21, 0)]);
 HAnimSegment104.FdDisplacers.Add(HAnimDisplacer111);
@@ -24362,37 +24838,37 @@ end;
 procedure InitFacialAnimationComparisonScriptsPart528;
 begin
 HAnimDisplacer112.X3DName := 'Center_lower_vermillion_lip_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer112.X3DName := 'center_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer112.FdName.Value := 'center_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer112.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer112.SetDisplacements([Vector3(0, -0.3959, 0.8591), Vector3(0, -0.2496, 0.9753), Vector3(0, -0.2496, 0.9749), Vector3(0, -0.3959, 0.8591), Vector3(0, -0.3959, 0.8591), Vector3(0, -0.2496, 0.9749)]);
 HAnimSegment104.FdDisplacers.Add(HAnimDisplacer112);
 HAnimDisplacer113 := THAnimDisplacerNode.Create;
 HAnimDisplacer113.X3DName := 'Center_lower_vermillion_lip_MorphInterpolator_JinLipsPart';
-HAnimDisplacer113.X3DName := 'center_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer113.FdName.Value := 'center_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer113.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer113.SetDisplacements([Vector3(0, -0.432, 0.0434), Vector3(0, -0.4303, -0.0301), Vector3(0, -0.4133, -0.0173), Vector3(0, -0.432, 0.0434), Vector3(0, -0.432, 0.0434), Vector3(0, -0.4133, -0.0173)]);
 HAnimSegment104.FdDisplacers.Add(HAnimDisplacer113);
 HAnimDisplacer114 := THAnimDisplacerNode.Create;
 HAnimDisplacer114.X3DName := 'Center_lower_vermillion_lip_MorphInterpolator_JinLipSuck';
-HAnimDisplacer114.X3DName := 'center_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer114.FdName.Value := 'center_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer114.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer114.SetDisplacements([Vector3(0, -0.0595, 0.1828), Vector3(0, 0.7882, 0.1993), Vector3(0, 0.633, 0.3625), Vector3(0, -0.0595, 0.1828), Vector3(0, -0.0595, 0.1828), Vector3(0, 0.633, 0.3625)]);
 HAnimSegment104.FdDisplacers.Add(HAnimDisplacer114);
 HAnimDisplacer115 := THAnimDisplacerNode.Create;
 HAnimDisplacer115.X3DName := 'Center_lower_vermillion_lip_MorphInterpolator_JinLipTightener';
-HAnimDisplacer115.X3DName := 'center_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer115.FdName.Value := 'center_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer115.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer115.SetDisplacements([Vector3(-0.0415, -0.0581, 1.0819), Vector3(0, 0.0357, 0.8616), Vector3(0.1609, 0.0642, 0.9154), Vector3(0.0415, -0.0581, 1.0819), Vector3(0, -0.0581, 1.0819), Vector3(-0.1609, 0.0642, 0.9154)]);
 HAnimSegment104.FdDisplacers.Add(HAnimDisplacer115);
 HAnimDisplacer116 := THAnimDisplacerNode.Create;
 HAnimDisplacer116.X3DName := 'Center_lower_vermillion_lip_MorphInterpolator_JinLowerLipDepressor';
-HAnimDisplacer116.X3DName := 'center_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer116.FdName.Value := 'center_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer116.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer116.SetDisplacements([Vector3(0, -0.5686, 0), Vector3(0, -0.5688, 0), Vector3(0, -0.5685, 0), Vector3(0, -0.5686, 0), Vector3(0, -0.5686, 0), Vector3(0, -0.5685, 0)]);
 HAnimSegment104.FdDisplacers.Add(HAnimDisplacer116);
 HAnimDisplacer117 := THAnimDisplacerNode.Create;
 HAnimDisplacer117.X3DName := 'Center_lower_vermillion_lip_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer117.X3DName := 'center_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer117.FdName.Value := 'center_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer117.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer117.SetDisplacements([Vector3(0.176, -2.4732, 0.049), Vector3(0, -2.4728, -0.0078), Vector3(0.196, -2.4589, 0.002), Vector3(-0.176, -2.4732, 0.049), Vector3(0, -2.4732, 0.049), Vector3(-0.196, -2.4589, 0.002)]);
 HAnimSegment104.FdDisplacers.Add(HAnimDisplacer117);
@@ -24426,22 +24902,22 @@ HAnimSegment104.FdChildren.Add(Transform119);
 HAnimJoint78.FdChildren.Add(HAnimSegment104);
 HAnimSegment125 := THAnimSegmentNode.Create;
 HAnimSegment125.X3DName := 'hanim_Chin';
-HAnimSegment125.X3DName := 'chin';
+HAnimSegment125.FdName.Value := 'chin';
 HAnimDisplacer126 := THAnimDisplacerNode.Create;
 HAnimDisplacer126.X3DName := 'Chin_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer126.X3DName := 'chin_morphinterpolator';
+HAnimDisplacer126.FdName.Value := 'chin_morphinterpolator';
 HAnimDisplacer126.SetCoordIndex([6, 7, 9, 12, 18, 19]);
 HAnimDisplacer126.SetDisplacements([Vector3(0, 0.937, 0.466), Vector3(0.63, 1.322, 0.106), Vector3(0, 0.79, 0.466), Vector3(0.0193, 1.486, 1.377), Vector3(-0.591, 1.322, 0.106), Vector3(0, 0.79, 0.466)]);
 HAnimSegment125.FdDisplacers.Add(HAnimDisplacer126);
 HAnimDisplacer127 := THAnimDisplacerNode.Create;
 HAnimDisplacer127.X3DName := 'Chin_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer127.X3DName := 'chin_morphinterpolator';
+HAnimDisplacer127.FdName.Value := 'chin_morphinterpolator';
 HAnimDisplacer127.SetCoordIndex([6, 7, 9, 12, 18, 19]);
 HAnimDisplacer127.SetDisplacements([Vector3(0, 0.751, 0.364), Vector3(0, -0.138, 0), Vector3(0, 0.65, 0.364), Vector3(0, 0.1317, 0), Vector3(0, -0.138, 0), Vector3(0, 0.65, 0.364)]);
 HAnimSegment125.FdDisplacers.Add(HAnimDisplacer127);
 HAnimDisplacer128 := THAnimDisplacerNode.Create;
 HAnimDisplacer128.X3DName := 'Chin_MorphInterpolator_JinDimpler';
-HAnimDisplacer128.X3DName := 'chin_morphinterpolator';
+HAnimDisplacer128.FdName.Value := 'chin_morphinterpolator';
 HAnimDisplacer128.SetCoordIndex([6, 7, 9, 12, 18, 19]);
 HAnimDisplacer128.SetDisplacements([Vector3(0, 0.756, 0.88), Vector3(0.378, 0.396, 0.152), Vector3(0, 0.633, 0.88), Vector3(0, 1.094, 1.766), Vector3(-0.379, 0.396, 0.152), Vector3(0, 0.633, 0.88)]);
 HAnimSegment125.FdDisplacers.Add(HAnimDisplacer128);
@@ -24451,43 +24927,43 @@ procedure InitFacialAnimationComparisonScriptsPart530;
 begin
 HAnimDisplacer129 := THAnimDisplacerNode.Create;
 HAnimDisplacer129.X3DName := 'Chin_MorphInterpolator_JinJawDrop';
-HAnimDisplacer129.X3DName := 'chin_morphinterpolator';
+HAnimDisplacer129.FdName.Value := 'chin_morphinterpolator';
 HAnimDisplacer129.SetCoordIndex([0, 2, 3, 4, 6, 9, 10, 11, 12, 16, 17, 19]);
 HAnimDisplacer129.SetDisplacements([Vector3(0, -0.615, 0), Vector3(0, -0.6157, 0), Vector3(0, -0.6157, 0), Vector3(0, -0.6157, 0), Vector3(0, -0.6159, 0), Vector3(0, -0.616, 0), Vector3(0, -0.6157, 0), Vector3(0, -0.6157, 0), Vector3(0, -0.6156, 0), Vector3(0, -0.616, 0), Vector3(0, -0.6157, 0), Vector3(0, -0.616, 0)]);
 HAnimSegment125.FdDisplacers.Add(HAnimDisplacer129);
 HAnimDisplacer130 := THAnimDisplacerNode.Create;
 HAnimDisplacer130.X3DName := 'Chin_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer130.X3DName := 'chin_morphinterpolator';
+HAnimDisplacer130.FdName.Value := 'chin_morphinterpolator';
 HAnimDisplacer130.SetCoordIndex([6, 7, 9, 12, 18, 19]);
 HAnimDisplacer130.SetDisplacements([Vector3(0, 0.648, 1.249), Vector3(0.21, -0.702, 0.077), Vector3(0, 0.521, 1.248), Vector3(0, 0.993, 2.287), Vector3(-0.197, -0.702, 0.077), Vector3(0, 0.521, 1.248)]);
 HAnimSegment125.FdDisplacers.Add(HAnimDisplacer130);
 HAnimDisplacer131 := THAnimDisplacerNode.Create;
 HAnimDisplacer131.X3DName := 'Chin_MorphInterpolator_JinLipCornerPuller';
-HAnimDisplacer131.X3DName := 'chin_morphinterpolator';
+HAnimDisplacer131.FdName.Value := 'chin_morphinterpolator';
 HAnimDisplacer131.SetCoordIndex([16, 17]);
 HAnimDisplacer131.SetDisplacements([Vector3(1.176, 0.13, -0.375), Vector3(-1.176, 0.13, -0.375)]);
 HAnimSegment125.FdDisplacers.Add(HAnimDisplacer131);
 HAnimDisplacer132 := THAnimDisplacerNode.Create;
 HAnimDisplacer132.X3DName := 'Chin_MorphInterpolator_JinLipFunneler';
-HAnimDisplacer132.X3DName := 'chin_morphinterpolator';
+HAnimDisplacer132.FdName.Value := 'chin_morphinterpolator';
 HAnimDisplacer132.SetCoordIndex([3, 6, 7, 9, 11, 12, 13, 18, 19]);
 HAnimDisplacer132.SetDisplacements([Vector3(0, 0, 0.084), Vector3(0, -0.5997, 0.702), Vector3(-0.835, 0, 1.063), Vector3(-0.1012, -0.6, 0.702), Vector3(0, 0, 0.235), Vector3(0, 0.1001, 0.333), Vector3(0, 0, 0.152), Vector3(0.835, 0, 1.063), Vector3(0.1012, -0.6, 0.702)]);
 HAnimSegment125.FdDisplacers.Add(HAnimDisplacer132);
 HAnimDisplacer133 := THAnimDisplacerNode.Create;
 HAnimDisplacer133.X3DName := 'Chin_MorphInterpolator_JinLipPressor';
-HAnimDisplacer133.X3DName := 'chin_morphinterpolator';
+HAnimDisplacer133.FdName.Value := 'chin_morphinterpolator';
 HAnimDisplacer133.SetCoordIndex([6, 9, 19]);
 HAnimDisplacer133.SetDisplacements([Vector3(0, -0.21, 0), Vector3(0, -0.21, 0), Vector3(0, -0.21, 0)]);
 HAnimSegment125.FdDisplacers.Add(HAnimDisplacer133);
 HAnimDisplacer134 := THAnimDisplacerNode.Create;
 HAnimDisplacer134.X3DName := 'Chin_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer134.X3DName := 'chin_morphinterpolator';
+HAnimDisplacer134.FdName.Value := 'chin_morphinterpolator';
 HAnimDisplacer134.SetCoordIndex([3, 6, 7, 9, 11, 12, 18, 19]);
 HAnimDisplacer134.SetDisplacements([Vector3(0, 0, 0.164), Vector3(0, -0.25, 0.975), Vector3(-0.935, 0, 0.516), Vector3(0, -0.25, 0.975), Vector3(0, 0, 0.164), Vector3(0, 0, 0.884), Vector3(0.91, 0, 0.459), Vector3(0, -0.25, 0.975)]);
 HAnimSegment125.FdDisplacers.Add(HAnimDisplacer134);
 HAnimDisplacer135 := THAnimDisplacerNode.Create;
 HAnimDisplacer135.X3DName := 'Chin_MorphInterpolator_JinLipsPart';
-HAnimDisplacer135.X3DName := 'chin_morphinterpolator';
+HAnimDisplacer135.FdName.Value := 'chin_morphinterpolator';
 HAnimDisplacer135.SetCoordIndex([3, 6, 9, 11, 12, 19]);
 end;
 
@@ -24497,31 +24973,31 @@ HAnimDisplacer135.SetDisplacements([Vector3(0, -0.0829, -0.001), Vector3(0, -0.4
 HAnimSegment125.FdDisplacers.Add(HAnimDisplacer135);
 HAnimDisplacer136 := THAnimDisplacerNode.Create;
 HAnimDisplacer136.X3DName := 'Chin_MorphInterpolator_JinLipStretcher';
-HAnimDisplacer136.X3DName := 'chin_morphinterpolator';
+HAnimDisplacer136.FdName.Value := 'chin_morphinterpolator';
 HAnimDisplacer136.SetCoordIndex([7, 18]);
 HAnimDisplacer136.SetDisplacements([Vector3(0.898, 0.009, 0.025), Vector3(-0.974, 0.009, 0.025)]);
 HAnimSegment125.FdDisplacers.Add(HAnimDisplacer136);
 HAnimDisplacer137 := THAnimDisplacerNode.Create;
 HAnimDisplacer137.X3DName := 'Chin_MorphInterpolator_JinLipSuck';
-HAnimDisplacer137.X3DName := 'chin_morphinterpolator';
+HAnimDisplacer137.FdName.Value := 'chin_morphinterpolator';
 HAnimDisplacer137.SetCoordIndex([6, 7, 9, 18, 19]);
 HAnimDisplacer137.SetDisplacements([Vector3(0, 0.788, 0.2), Vector3(0.125, 0, 0), Vector3(0, 0.633, 0.362), Vector3(-0.125, 0, 0), Vector3(0, 0.633, 0.362)]);
 HAnimSegment125.FdDisplacers.Add(HAnimDisplacer137);
 HAnimDisplacer138 := THAnimDisplacerNode.Create;
 HAnimDisplacer138.X3DName := 'Chin_MorphInterpolator_JinLipTightener';
-HAnimDisplacer138.X3DName := 'chin_morphinterpolator';
+HAnimDisplacer138.FdName.Value := 'chin_morphinterpolator';
 HAnimDisplacer138.SetCoordIndex([6, 7, 9, 12, 18, 19]);
 HAnimDisplacer138.SetDisplacements([Vector3(0, 0.036, 0.862), Vector3(-0.521, 0.17, 1.038), Vector3(0.1609, 0.064, 0.915), Vector3(0, 0.1109, 0.288), Vector3(0.521, 0.17, 1.038), Vector3(-0.1609, 0.064, 0.915)]);
 HAnimSegment125.FdDisplacers.Add(HAnimDisplacer138);
 HAnimDisplacer139 := THAnimDisplacerNode.Create;
 HAnimDisplacer139.X3DName := 'Chin_MorphInterpolator_JinLowerLipDepressor';
-HAnimDisplacer139.X3DName := 'chin_morphinterpolator';
+HAnimDisplacer139.FdName.Value := 'chin_morphinterpolator';
 HAnimDisplacer139.SetCoordIndex([6, 9, 12, 19]);
 HAnimDisplacer139.SetDisplacements([Vector3(0, -0.5688, 0), Vector3(0, -0.569, 0), Vector3(0, -0.5685, 0), Vector3(0, -0.569, 0)]);
 HAnimSegment125.FdDisplacers.Add(HAnimDisplacer139);
 HAnimDisplacer140 := THAnimDisplacerNode.Create;
 HAnimDisplacer140.X3DName := 'Chin_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer140.X3DName := 'chin_morphinterpolator';
+HAnimDisplacer140.FdName.Value := 'chin_morphinterpolator';
 HAnimDisplacer140.SetCoordIndex([0, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19]);
 HAnimDisplacer140.SetDisplacements([Vector3(0, -1.616, -0.19), Vector3(0, -2.0337, -0.088), Vector3(0, -2.0116, -0.01), Vector3(0, -1.9277, -0.1141), Vector3(0, -2.473, -0.007), Vector3(0, -0.737, 0), Vector3(0, -1.0116, -0.024), Vector3(0.196, -2.4593, 0.002), Vector3(0, -2.0337, -0.088), Vector3(0, -2.0116, -0.01), Vector3(0, -2.066, -0.039), Vector3(0, -0.8165, 0), Vector3(0, -1.2392, -0.041), Vector3(0, -2.228, -0.187), Vector3(0, -1.5747, -0.1141), Vector3(0, -0.737, 0), Vector3(-0.196, -2.4593, 0.002)]);
 HAnimSegment125.FdDisplacers.Add(HAnimDisplacer140);
@@ -24555,16 +25031,16 @@ HAnimSegment125.FdChildren.Add(Transform142);
 HAnimJoint78.FdChildren.Add(HAnimSegment125);
 HAnimSegment148 := THAnimSegmentNode.Create;
 HAnimSegment148.X3DName := 'hanim_Glabella';
-HAnimSegment148.X3DName := 'glabella';
+HAnimSegment148.FdName.Value := 'glabella';
 HAnimDisplacer149 := THAnimDisplacerNode.Create;
 HAnimDisplacer149.X3DName := 'Glabella_MorphInterpolator_JinBrowLowerer';
-HAnimDisplacer149.X3DName := 'glabella_morphinterpolator';
+HAnimDisplacer149.FdName.Value := 'glabella_morphinterpolator';
 HAnimDisplacer149.SetCoordIndex([1, 4]);
 HAnimDisplacer149.SetDisplacements([Vector3(-0.332, -0.414, 0), Vector3(0.303, -0.395, 0)]);
 HAnimSegment148.FdDisplacers.Add(HAnimDisplacer149);
 HAnimDisplacer150 := THAnimDisplacerNode.Create;
 HAnimDisplacer150.X3DName := 'Glabella_MorphInterpolator_JinInnerBrowRaiser';
-HAnimDisplacer150.X3DName := 'glabella_morphinterpolator';
+HAnimDisplacer150.FdName.Value := 'glabella_morphinterpolator';
 HAnimDisplacer150.SetCoordIndex([1, 4]);
 HAnimDisplacer150.SetDisplacements([Vector3(0, 0.3656, 0), Vector3(0, 0.3842, 0)]);
 HAnimSegment148.FdDisplacers.Add(HAnimDisplacer150);
@@ -24598,28 +25074,28 @@ HAnimSegment148.FdChildren.Add(Transform152);
 HAnimJoint78.FdChildren.Add(HAnimSegment148);
 HAnimSegment158 := THAnimSegmentNode.Create;
 HAnimSegment158.X3DName := 'hanim_Left_bulbar_conjunctiva';
-HAnimSegment158.X3DName := 'left_bulbar_conjunctiva';
+HAnimSegment158.FdName.Value := 'left_bulbar_conjunctiva';
 HAnimDisplacer159 := THAnimDisplacerNode.Create;
 HAnimDisplacer159.X3DName := 'Left_bulbar_conjunctiva_MorphInterpolator_JinBrowLowerer';
-HAnimDisplacer159.X3DName := 'left_bulbar_conjunctiva_morphinterpolator';
+HAnimDisplacer159.FdName.Value := 'left_bulbar_conjunctiva_morphinterpolator';
 HAnimDisplacer159.SetCoordIndex([3, 4, 14]);
 HAnimDisplacer159.SetDisplacements([Vector3(0, -0.0785, 0), Vector3(0, -0.078, 0), Vector3(-0.5075, -0.499, 0)]);
 HAnimSegment158.FdDisplacers.Add(HAnimDisplacer159);
 HAnimDisplacer160 := THAnimDisplacerNode.Create;
 HAnimDisplacer160.X3DName := 'Left_bulbar_conjunctiva_MorphInterpolator_JinInnerBrowRaiser';
-HAnimDisplacer160.X3DName := 'left_bulbar_conjunctiva_morphinterpolator';
+HAnimDisplacer160.FdName.Value := 'left_bulbar_conjunctiva_morphinterpolator';
 HAnimDisplacer160.SetCoordIndex([14]);
 HAnimDisplacer160.SetDisplacements([Vector3(0, 0.366, 0)]);
 HAnimSegment158.FdDisplacers.Add(HAnimDisplacer160);
 HAnimDisplacer161 := THAnimDisplacerNode.Create;
 HAnimDisplacer161.X3DName := 'Left_bulbar_conjunctiva_MorphInterpolator_JinLidTightener';
-HAnimDisplacer161.X3DName := 'left_bulbar_conjunctiva_morphinterpolator';
+HAnimDisplacer161.FdName.Value := 'left_bulbar_conjunctiva_morphinterpolator';
 HAnimDisplacer161.SetCoordIndex([3, 4, 5, 7, 8, 9, 11, 12, 15, 25, 26]);
 HAnimDisplacer161.SetDisplacements([Vector3(0, -0.354, 0), Vector3(0, -0.354, 0), Vector3(0, 0.3085, 0), Vector3(0, 0.096, 0), Vector3(-0.09, 0.209, 0), Vector3(0, -0.354, 0), Vector3(0, 0.309, 0), Vector3(0, 0.152, 0), Vector3(0, 0.151, 0), Vector3(0, 0.151, 0), Vector3(0, -0.3541, 0)]);
 HAnimSegment158.FdDisplacers.Add(HAnimDisplacer161);
 HAnimDisplacer162 := THAnimDisplacerNode.Create;
 HAnimDisplacer162.X3DName := 'Left_bulbar_conjunctiva_MorphInterpolator_JinUpperLidRaiser';
-HAnimDisplacer162.X3DName := 'left_bulbar_conjunctiva_morphinterpolator';
+HAnimDisplacer162.FdName.Value := 'left_bulbar_conjunctiva_morphinterpolator';
 HAnimDisplacer162.SetCoordIndex([3, 4, 6, 9, 26]);
 end;
 
@@ -24653,16 +25129,16 @@ HAnimSegment158.FdChildren.Add(Transform164);
 HAnimJoint78.FdChildren.Add(HAnimSegment158);
 HAnimSegment170 := THAnimSegmentNode.Create;
 HAnimSegment170.X3DName := 'hanim_Left_cheek';
-HAnimSegment170.X3DName := 'left_cheek';
+HAnimSegment170.FdName.Value := 'left_cheek';
 HAnimDisplacer171 := THAnimDisplacerNode.Create;
 HAnimDisplacer171.X3DName := 'Left_cheek_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer171.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer171.FdName.Value := 'left_cheek_morphinterpolator';
 HAnimDisplacer171.SetCoordIndex([4, 10, 11, 25, 26, 31, 32, 33, 34]);
 HAnimDisplacer171.SetDisplacements([Vector3(0, 0.8378, 0), Vector3(0, 0.8382, 0), Vector3(0, 0.838, 0), Vector3(0, 0.838, 0), Vector3(0, 0.838, 0), Vector3(0, 0.8376, 0), Vector3(0, 0.8381, 0), Vector3(0, 0.8383, 0), Vector3(0.63, 1.322, 0.107)]);
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer171);
 HAnimDisplacer172 := THAnimDisplacerNode.Create;
 HAnimDisplacer172.X3DName := 'Left_cheek_MorphInterpolator_JinCheekRaiser';
-HAnimDisplacer172.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer172.FdName.Value := 'left_cheek_morphinterpolator';
 HAnimDisplacer172.SetCoordIndex([4, 6, 7, 8, 9, 10, 11, 12, 13, 17, 19, 24, 29, 30, 31, 32]);
 HAnimDisplacer172.SetDisplacements([Vector3(0.6734, 0.6214, 0.174), Vector3(0, 0.1, 0.079), Vector3(0, 0.134, -0.107), Vector3(0.299, 0.38, -0.184), Vector3(0, 0.268, 0.099), Vector3(0.0294, 1.7512, 0.523), Vector3(0.255, 1.233, 0.181), Vector3(-0.032, 1.5769, 1.007), Vector3(0.588, 1.4349, 0.0324), Vector3(0, 0.462, 0.3972), Vector3(0, 0.6417, 0), Vector3(0, 0.754, 0), Vector3(0, 0.067, -0.082), Vector3(0, 0.268, 0), Vector3(0.001, 1.3996, 0.448), Vector3(0, 0.2915, 0.183)]);
 end;
@@ -24672,43 +25148,43 @@ begin
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer172);
 HAnimDisplacer173 := THAnimDisplacerNode.Create;
 HAnimDisplacer173.X3DName := 'Left_cheek_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer173.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer173.FdName.Value := 'left_cheek_morphinterpolator';
 HAnimDisplacer173.SetCoordIndex([34]);
 HAnimDisplacer173.SetDisplacements([Vector3(0, -0.137, 0)]);
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer173);
 HAnimDisplacer174 := THAnimDisplacerNode.Create;
 HAnimDisplacer174.X3DName := 'Left_cheek_MorphInterpolator_JinDimpler';
-HAnimDisplacer174.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer174.FdName.Value := 'left_cheek_morphinterpolator';
 HAnimDisplacer174.SetCoordIndex([18, 34]);
 HAnimDisplacer174.SetDisplacements([Vector3(-0.407, 0.417, 0.179), Vector3(0.378, 0.396, 0.153)]);
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer174);
 HAnimDisplacer175 := THAnimDisplacerNode.Create;
 HAnimDisplacer175.X3DName := 'Left_cheek_MorphInterpolator_JinJawDrop';
-HAnimDisplacer175.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer175.FdName.Value := 'left_cheek_morphinterpolator';
 HAnimDisplacer175.SetCoordIndex([3, 5, 15]);
 HAnimDisplacer175.SetDisplacements([Vector3(0, -0.616, 0), Vector3(0, -0.616, 0), Vector3(0, -0.616, 0)]);
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer175);
 HAnimDisplacer176 := THAnimDisplacerNode.Create;
 HAnimDisplacer176.X3DName := 'Left_cheek_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer176.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer176.FdName.Value := 'left_cheek_morphinterpolator';
 HAnimDisplacer176.SetCoordIndex([34]);
 HAnimDisplacer176.SetDisplacements([Vector3(0.211, -0.702, 0.078)]);
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer176);
 HAnimDisplacer177 := THAnimDisplacerNode.Create;
 HAnimDisplacer177.X3DName := 'Left_cheek_MorphInterpolator_JinLipCornerPuller';
-HAnimDisplacer177.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer177.FdName.Value := 'left_cheek_morphinterpolator';
 HAnimDisplacer177.SetCoordIndex([1, 8, 12, 34]);
 HAnimDisplacer177.SetDisplacements([Vector3(0.473, -0.03, -0.642), Vector3(1.14, 0, -1.022), Vector3(0.583, -0.05, -0.383), Vector3(1.176, 0.13, -0.375)]);
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer177);
 HAnimDisplacer178 := THAnimDisplacerNode.Create;
 HAnimDisplacer178.X3DName := 'Left_cheek_MorphInterpolator_JinLipFunneler';
-HAnimDisplacer178.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer178.FdName.Value := 'left_cheek_morphinterpolator';
 HAnimDisplacer178.SetCoordIndex([5, 18, 32, 33, 34]);
 HAnimDisplacer178.SetDisplacements([Vector3(0, 0, 0.083), Vector3(0, 0, 0.084), Vector3(0, 0, 0.414), Vector3(0, 0, 0.109), Vector3(-0.835, 0, 1.064)]);
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer178);
 HAnimDisplacer179 := THAnimDisplacerNode.Create;
 HAnimDisplacer179.X3DName := 'Left_cheek_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer179.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer179.FdName.Value := 'left_cheek_morphinterpolator';
 end;
 
 procedure InitFacialAnimationComparisonScriptsPart536;
@@ -24718,37 +25194,37 @@ HAnimDisplacer179.SetDisplacements([Vector3(0, 0, 0.163), Vector3(-0.935, 0, 0.5
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer179);
 HAnimDisplacer180 := THAnimDisplacerNode.Create;
 HAnimDisplacer180.X3DName := 'Left_cheek_MorphInterpolator_JinLipsPart';
-HAnimDisplacer180.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer180.FdName.Value := 'left_cheek_morphinterpolator';
 HAnimDisplacer180.SetCoordIndex([5]);
 HAnimDisplacer180.SetDisplacements([Vector3(0, -0.083, -0.001)]);
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer180);
 HAnimDisplacer181 := THAnimDisplacerNode.Create;
 HAnimDisplacer181.X3DName := 'Left_cheek_MorphInterpolator_JinLipStretcher';
-HAnimDisplacer181.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer181.FdName.Value := 'left_cheek_morphinterpolator';
 HAnimDisplacer181.SetCoordIndex([18, 34]);
 HAnimDisplacer181.SetDisplacements([Vector3(1.26, -0.029, -0.124), Vector3(0.898, 0.009, 0.026)]);
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer181);
 HAnimDisplacer182 := THAnimDisplacerNode.Create;
 HAnimDisplacer182.X3DName := 'Left_cheek_MorphInterpolator_JinLipSuck';
-HAnimDisplacer182.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer182.FdName.Value := 'left_cheek_morphinterpolator';
 HAnimDisplacer182.SetCoordIndex([34]);
 HAnimDisplacer182.SetDisplacements([Vector3(0.125, 0, 0)]);
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer182);
 HAnimDisplacer183 := THAnimDisplacerNode.Create;
 HAnimDisplacer183.X3DName := 'Left_cheek_MorphInterpolator_JinLipTightener';
-HAnimDisplacer183.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer183.FdName.Value := 'left_cheek_morphinterpolator';
 HAnimDisplacer183.SetCoordIndex([34]);
 HAnimDisplacer183.SetDisplacements([Vector3(-0.521, 0.17, 1.038)]);
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer183);
 HAnimDisplacer184 := THAnimDisplacerNode.Create;
 HAnimDisplacer184.X3DName := 'Left_cheek_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer184.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer184.FdName.Value := 'left_cheek_morphinterpolator';
 HAnimDisplacer184.SetCoordIndex([2, 3, 5, 14, 15, 18, 22, 34]);
 HAnimDisplacer184.SetDisplacements([Vector3(0, -0.909, 0.074), Vector3(0, -2.034, -0.089), Vector3(0, -2.011, -0.01), Vector3(0, -0.929, 0.079), Vector3(0, -1.927, -0.1141), Vector3(0, -1.34, 0.088), Vector3(0, -1.011, -0.024), Vector3(0, -0.736, 0)]);
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer184);
 HAnimDisplacer185 := THAnimDisplacerNode.Create;
 HAnimDisplacer185.X3DName := 'Left_cheek_MorphInterpolator_JinNoseWrinkler';
-HAnimDisplacer185.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer185.FdName.Value := 'left_cheek_morphinterpolator';
 HAnimDisplacer185.SetCoordIndex([25, 26, 32, 33]);
 HAnimDisplacer185.SetDisplacements([Vector3(-0.078, 0.5523, 0), Vector3(0, 0.376, 0), Vector3(-0.146, 0.2645, 0), Vector3(0, 0.4707, 0)]);
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer185);
@@ -24758,7 +25234,7 @@ end;
 procedure InitFacialAnimationComparisonScriptsPart537;
 begin
 HAnimDisplacer186.X3DName := 'Left_cheek_MorphInterpolator_JinUpperLipRaiser';
-HAnimDisplacer186.X3DName := 'left_cheek_morphinterpolator';
+HAnimDisplacer186.FdName.Value := 'left_cheek_morphinterpolator';
 HAnimDisplacer186.SetCoordIndex([25, 26, 33]);
 HAnimDisplacer186.SetDisplacements([Vector3(0, 0.2937, 0), Vector3(0, 0.2937, 0), Vector3(0, 0.5019, 0)]);
 HAnimSegment170.FdDisplacers.Add(HAnimDisplacer186);
@@ -24788,10 +25264,10 @@ HAnimSegment170.FdChildren.Add(Transform188);
 HAnimJoint78.FdChildren.Add(HAnimSegment170);
 HAnimSegment194 := THAnimSegmentNode.Create;
 HAnimSegment194.X3DName := 'hanim_Left_dorsum';
-HAnimSegment194.X3DName := 'left_dorsum';
+HAnimSegment194.FdName.Value := 'left_dorsum';
 HAnimDisplacer195 := THAnimDisplacerNode.Create;
 HAnimDisplacer195.X3DName := 'Left_dorsum_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer195.X3DName := 'left_dorsum_morphinterpolator';
+HAnimDisplacer195.FdName.Value := 'left_dorsum_morphinterpolator';
 HAnimDisplacer195.SetCoordIndex([5]);
 HAnimDisplacer195.SetDisplacements([Vector3(0, 0.838, 0)]);
 HAnimSegment194.FdDisplacers.Add(HAnimDisplacer195);
@@ -24801,19 +25277,19 @@ end;
 
 procedure InitFacialAnimationComparisonScriptsPart538;
 begin
-HAnimDisplacer196.X3DName := 'left_dorsum_morphinterpolator';
+HAnimDisplacer196.FdName.Value := 'left_dorsum_morphinterpolator';
 HAnimDisplacer196.SetCoordIndex([4]);
 HAnimDisplacer196.SetDisplacements([Vector3(0, 0.7543, 0)]);
 HAnimSegment194.FdDisplacers.Add(HAnimDisplacer196);
 HAnimDisplacer197 := THAnimDisplacerNode.Create;
 HAnimDisplacer197.X3DName := 'Left_dorsum_MorphInterpolator_JinNoseWrinkler';
-HAnimDisplacer197.X3DName := 'left_dorsum_morphinterpolator';
+HAnimDisplacer197.FdName.Value := 'left_dorsum_morphinterpolator';
 HAnimDisplacer197.SetCoordIndex([5]);
 HAnimDisplacer197.SetDisplacements([Vector3(0, 0.376, 0)]);
 HAnimSegment194.FdDisplacers.Add(HAnimDisplacer197);
 HAnimDisplacer198 := THAnimDisplacerNode.Create;
 HAnimDisplacer198.X3DName := 'Left_dorsum_MorphInterpolator_JinUpperLipRaiser';
-HAnimDisplacer198.X3DName := 'left_dorsum_morphinterpolator';
+HAnimDisplacer198.FdName.Value := 'left_dorsum_morphinterpolator';
 HAnimDisplacer198.SetCoordIndex([5]);
 HAnimDisplacer198.SetDisplacements([Vector3(0, 0.293, 0)]);
 HAnimSegment194.FdDisplacers.Add(HAnimDisplacer198);
@@ -24847,7 +25323,7 @@ procedure InitFacialAnimationComparisonScriptsPart539;
 begin
 HAnimSegment206 := THAnimSegmentNode.Create;
 HAnimSegment206.X3DName := 'hanim_Left_ear';
-HAnimSegment206.X3DName := 'left_ear';
+HAnimSegment206.FdName.Value := 'left_ear';
 Coordinate207 := TCoordinateNode.Create;
 Coordinate207.X3DName := 'Left_ear_COORD_JinBlink';
 Coordinate207.SetPoint([Vector3(1.104, -2.879, -0.3646), Vector3(1.92, -0.7197, -2.765), Vector3(0.3083, -3.342, -0.3477), Vector3(1.674, 4.039, 0.222), Vector3(2.14, 2.313, -2.716), Vector3(0.349, 2.504, -0.3477), Vector3(-2.14, -4.039, 2.765), Vector3(-0.2989, 2.568, 1.943)]);
@@ -24874,16 +25350,16 @@ HAnimSegment206.FdChildren.Add(Transform208);
 HAnimJoint78.FdChildren.Add(HAnimSegment206);
 HAnimSegment214 := THAnimSegmentNode.Create;
 HAnimSegment214.X3DName := 'hanim_Left_eyebrow';
-HAnimSegment214.X3DName := 'left_eyebrow';
+HAnimSegment214.FdName.Value := 'left_eyebrow';
 HAnimDisplacer215 := THAnimDisplacerNode.Create;
 HAnimDisplacer215.X3DName := 'Left_eyebrow_MorphInterpolator_JinBrowLowerer';
-HAnimDisplacer215.X3DName := 'left_eyebrow_morphinterpolator';
+HAnimDisplacer215.FdName.Value := 'left_eyebrow_morphinterpolator';
 HAnimDisplacer215.SetCoordIndex([0, 1, 3, 4, 5, 6, 7, 8]);
 HAnimDisplacer215.SetDisplacements([Vector3(-0.5074, -0.4985, 0), Vector3(0, -0.094, 0), Vector3(-0.5076, -0.4988, 0), Vector3(-0.332, -0.414, 0), Vector3(0, -0.094, 0), Vector3(-0.5072, -0.4985, 0), Vector3(0, -0.0941, 0), Vector3(0, -0.0942, 0)]);
 HAnimSegment214.FdDisplacers.Add(HAnimDisplacer215);
 HAnimDisplacer216 := THAnimDisplacerNode.Create;
 HAnimDisplacer216.X3DName := 'Left_eyebrow_MorphInterpolator_JinInnerBrowRaiser';
-HAnimDisplacer216.X3DName := 'left_eyebrow_morphinterpolator';
+HAnimDisplacer216.FdName.Value := 'left_eyebrow_morphinterpolator';
 HAnimDisplacer216.SetCoordIndex([0, 1, 3, 4, 6, 7]);
 end;
 
@@ -24893,13 +25369,13 @@ HAnimDisplacer216.SetDisplacements([Vector3(0, 0.3656, 0), Vector3(0, 0.095, 0),
 HAnimSegment214.FdDisplacers.Add(HAnimDisplacer216);
 HAnimDisplacer217 := THAnimDisplacerNode.Create;
 HAnimDisplacer217.X3DName := 'Left_eyebrow_MorphInterpolator_JinSquint';
-HAnimDisplacer217.X3DName := 'left_eyebrow_morphinterpolator';
+HAnimDisplacer217.FdName.Value := 'left_eyebrow_morphinterpolator';
 HAnimDisplacer217.SetCoordIndex([7, 8]);
 HAnimDisplacer217.SetDisplacements([Vector3(0, -0.4631, 0), Vector3(0, -0.4632, 0)]);
 HAnimSegment214.FdDisplacers.Add(HAnimDisplacer217);
 HAnimDisplacer218 := THAnimDisplacerNode.Create;
 HAnimDisplacer218.X3DName := 'Left_eyebrow_MorphInterpolator_JinUpperLidRaiser';
-HAnimDisplacer218.X3DName := 'left_eyebrow_morphinterpolator';
+HAnimDisplacer218.FdName.Value := 'left_eyebrow_morphinterpolator';
 HAnimDisplacer218.SetCoordIndex([6]);
 HAnimDisplacer218.SetDisplacements([Vector3(0, 0.4975, 0)]);
 HAnimSegment214.FdDisplacers.Add(HAnimDisplacer218);
@@ -24933,16 +25409,16 @@ end;
 
 procedure InitFacialAnimationComparisonScriptsPart541;
 begin
-HAnimSegment226.X3DName := 'left_forehead';
+HAnimSegment226.FdName.Value := 'left_forehead';
 HAnimDisplacer227 := THAnimDisplacerNode.Create;
 HAnimDisplacer227.X3DName := 'Left_forehead_MorphInterpolator_JinBrowLowerer';
-HAnimDisplacer227.X3DName := 'left_forehead_morphinterpolator';
+HAnimDisplacer227.FdName.Value := 'left_forehead_morphinterpolator';
 HAnimDisplacer227.SetCoordIndex([14, 16, 20]);
 HAnimDisplacer227.SetDisplacements([Vector3(0, -0.094, 0), Vector3(0, -0.094, 0), Vector3(-0.508, -0.498, 0)]);
 HAnimSegment226.FdDisplacers.Add(HAnimDisplacer227);
 HAnimDisplacer228 := THAnimDisplacerNode.Create;
 HAnimDisplacer228.X3DName := 'Left_forehead_MorphInterpolator_JinInnerBrowRaiser';
-HAnimDisplacer228.X3DName := 'left_forehead_morphinterpolator';
+HAnimDisplacer228.FdName.Value := 'left_forehead_morphinterpolator';
 HAnimDisplacer228.SetCoordIndex([16, 20]);
 HAnimDisplacer228.SetDisplacements([Vector3(0, 0.094, 0), Vector3(0, 0.366, 0)]);
 HAnimSegment226.FdDisplacers.Add(HAnimDisplacer228);
@@ -24972,50 +25448,50 @@ HAnimSegment226.FdChildren.Add(Transform230);
 HAnimJoint78.FdChildren.Add(HAnimSegment226);
 HAnimSegment236 := THAnimSegmentNode.Create;
 HAnimSegment236.X3DName := 'hanim_Left_lower_eyelid';
-HAnimSegment236.X3DName := 'left_lower_eyelid';
+HAnimSegment236.FdName.Value := 'left_lower_eyelid';
 end;
 
 procedure InitFacialAnimationComparisonScriptsPart542;
 begin
 HAnimDisplacer237 := THAnimDisplacerNode.Create;
 HAnimDisplacer237.X3DName := 'Left_lower_eyelid_MorphInterpolator_JinBlink';
-HAnimDisplacer237.X3DName := 'left_lower_eyelid_morphinterpolator';
+HAnimDisplacer237.FdName.Value := 'left_lower_eyelid_morphinterpolator';
 HAnimDisplacer237.SetCoordIndex([0, 1, 2, 4]);
 HAnimDisplacer237.SetDisplacements([Vector3(0, 0.1171, 0.1997), Vector3(0, 0.2271, 0.251), Vector3(0, 0.1444, 0.0565), Vector3(-0.164, 0.1045, 0.25)]);
 HAnimSegment236.FdDisplacers.Add(HAnimDisplacer237);
 HAnimDisplacer238 := THAnimDisplacerNode.Create;
 HAnimDisplacer238.X3DName := 'Left_lower_eyelid_MorphInterpolator_JinCheekRaiser';
-HAnimDisplacer238.X3DName := 'left_lower_eyelid_morphinterpolator';
+HAnimDisplacer238.FdName.Value := 'left_lower_eyelid_morphinterpolator';
 HAnimDisplacer238.SetCoordIndex([5, 6, 7, 8, 9, 14]);
 HAnimDisplacer238.SetDisplacements([Vector3(0, 0.1005, 0.079), Vector3(0, 0.1344, -0.107), Vector3(0.299, 0.3808, -0.1835), Vector3(0, 0.268, 0.0997), Vector3(0, 0.2684, 0), Vector3(0, 0.067, -0.082)]);
 HAnimSegment236.FdDisplacers.Add(HAnimDisplacer238);
 HAnimDisplacer239 := THAnimDisplacerNode.Create;
 HAnimDisplacer239.X3DName := 'Left_lower_eyelid_MorphInterpolator_JinEyesClosed';
-HAnimDisplacer239.X3DName := 'left_lower_eyelid_morphinterpolator';
+HAnimDisplacer239.FdName.Value := 'left_lower_eyelid_morphinterpolator';
 HAnimDisplacer239.SetCoordIndex([0, 1, 2, 4]);
 HAnimDisplacer239.SetDisplacements([Vector3(0, 0.1171, 0.1997), Vector3(0, 0.2271, 0.251), Vector3(0, 0.1444, 0.0565), Vector3(-0.164, 0.1045, 0.25)]);
 HAnimSegment236.FdDisplacers.Add(HAnimDisplacer239);
 HAnimDisplacer240 := THAnimDisplacerNode.Create;
 HAnimDisplacer240.X3DName := 'Left_lower_eyelid_MorphInterpolator_JinLidDroop';
-HAnimDisplacer240.X3DName := 'left_lower_eyelid_morphinterpolator';
+HAnimDisplacer240.FdName.Value := 'left_lower_eyelid_morphinterpolator';
 HAnimDisplacer240.SetCoordIndex([11]);
 HAnimDisplacer240.SetDisplacements([Vector3(0, -0.349, 0)]);
 HAnimSegment236.FdDisplacers.Add(HAnimDisplacer240);
 HAnimDisplacer241 := THAnimDisplacerNode.Create;
 HAnimDisplacer241.X3DName := 'Left_lower_eyelid_MorphInterpolator_JinLidTightener';
-HAnimDisplacer241.X3DName := 'left_lower_eyelid_morphinterpolator';
+HAnimDisplacer241.FdName.Value := 'left_lower_eyelid_morphinterpolator';
 HAnimDisplacer241.SetCoordIndex([0, 1, 2, 3, 4, 10]);
 HAnimDisplacer241.SetDisplacements([Vector3(0, 0.3086, 0), Vector3(0, 0.0964, 0), Vector3(-0.09, 0.209, 0), Vector3(0, 0.3085, 0), Vector3(0, 0.1513, 0), Vector3(0, 0.1512, 0)]);
 HAnimSegment236.FdDisplacers.Add(HAnimDisplacer241);
 HAnimDisplacer242 := THAnimDisplacerNode.Create;
 HAnimDisplacer242.X3DName := 'Left_lower_eyelid_MorphInterpolator_JinSquint';
-HAnimDisplacer242.X3DName := 'left_lower_eyelid_morphinterpolator';
+HAnimDisplacer242.FdName.Value := 'left_lower_eyelid_morphinterpolator';
 HAnimDisplacer242.SetCoordIndex([0, 1, 2, 3, 4, 10, 11, 12]);
 HAnimDisplacer242.SetDisplacements([Vector3(0, 0.6387, 0.7019), Vector3(0, 0.3839, 0.263), Vector3(0, 0.499, 0.4721), Vector3(0, 0.7235, 0.3988), Vector3(0, 0.6387, 0.398), Vector3(0, 0.6386, 0.399), Vector3(0, -0.078, 0), Vector3(0, -0.078, 0)]);
 HAnimSegment236.FdDisplacers.Add(HAnimDisplacer242);
 HAnimDisplacer243 := THAnimDisplacerNode.Create;
 HAnimDisplacer243.X3DName := 'Left_lower_eyelid_MorphInterpolator_JinUpperLidRaiser';
-HAnimDisplacer243.X3DName := 'left_lower_eyelid_morphinterpolator';
+HAnimDisplacer243.FdName.Value := 'left_lower_eyelid_morphinterpolator';
 HAnimDisplacer243.SetCoordIndex([13]);
 end;
 
@@ -25025,7 +25501,7 @@ HAnimDisplacer243.SetDisplacements([Vector3(0, 0.4976, 0)]);
 HAnimSegment236.FdDisplacers.Add(HAnimDisplacer243);
 HAnimDisplacer244 := THAnimDisplacerNode.Create;
 HAnimDisplacer244.X3DName := 'Left_lower_eyelid_MorphInterpolator_JinWink';
-HAnimDisplacer244.X3DName := 'left_lower_eyelid_morphinterpolator';
+HAnimDisplacer244.FdName.Value := 'left_lower_eyelid_morphinterpolator';
 HAnimDisplacer244.SetCoordIndex([0, 1, 2, 3, 4, 10, 11]);
 HAnimDisplacer244.SetDisplacements([Vector3(0.214, 1.0508, 0.5553), Vector3(0, 0.4269, 0.471), Vector3(0.093, 0.8476, 0.3331), Vector3(-0.3349, 1.0786, 0.7039), Vector3(0, 0.8357, 0.707), Vector3(0, 0.8975, 0.841), Vector3(0, 0, 0.034)]);
 HAnimSegment236.FdDisplacers.Add(HAnimDisplacer244);
@@ -25055,10 +25531,10 @@ HAnimSegment236.FdChildren.Add(Transform246);
 HAnimJoint78.FdChildren.Add(HAnimSegment236);
 HAnimSegment252 := THAnimSegmentNode.Create;
 HAnimSegment252.X3DName := 'hanim_Left_lower_vermillion_lip';
-HAnimSegment252.X3DName := 'left_lower_vermillion_lip';
+HAnimSegment252.FdName.Value := 'left_lower_vermillion_lip';
 HAnimDisplacer253 := THAnimDisplacerNode.Create;
 HAnimDisplacer253.X3DName := 'Left_lower_vermillion_lip_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer253.X3DName := 'left_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer253.FdName.Value := 'left_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer253.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer253.SetDisplacements([Vector3(0, 0.3821, 0.435), Vector3(0.629, 1.323, 0.1066), Vector3(0, 0.7896, 0.4659)]);
 end;
@@ -25068,43 +25544,43 @@ begin
 HAnimSegment252.FdDisplacers.Add(HAnimDisplacer253);
 HAnimDisplacer254 := THAnimDisplacerNode.Create;
 HAnimDisplacer254.X3DName := 'Left_lower_vermillion_lip_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer254.X3DName := 'left_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer254.FdName.Value := 'left_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer254.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer254.SetDisplacements([Vector3(0, 0.187, 0), Vector3(0, -0.1372, 0), Vector3(0, 0.6497, 0.364)]);
 HAnimSegment252.FdDisplacers.Add(HAnimDisplacer254);
 HAnimDisplacer255 := THAnimDisplacerNode.Create;
 HAnimDisplacer255.X3DName := 'Left_lower_vermillion_lip_MorphInterpolator_JinDimpler';
-HAnimDisplacer255.X3DName := 'left_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer255.FdName.Value := 'left_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer255.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer255.SetDisplacements([Vector3(0, -0.0896, 0.533), Vector3(0.378, 0.396, 0.1527), Vector3(0, 0.6332, 0.8798)]);
 HAnimSegment252.FdDisplacers.Add(HAnimDisplacer255);
 HAnimDisplacer256 := THAnimDisplacerNode.Create;
 HAnimDisplacer256.X3DName := 'Left_lower_vermillion_lip_MorphInterpolator_JinJawDrop';
-HAnimDisplacer256.X3DName := 'left_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer256.FdName.Value := 'left_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer256.SetCoordIndex([0, 2]);
 HAnimDisplacer256.SetDisplacements([Vector3(0, -0.6156, 0), Vector3(0, -0.6154, 0)]);
 HAnimSegment252.FdDisplacers.Add(HAnimDisplacer256);
 HAnimDisplacer257 := THAnimDisplacerNode.Create;
 HAnimDisplacer257.X3DName := 'Left_lower_vermillion_lip_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer257.X3DName := 'left_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer257.FdName.Value := 'left_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer257.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer257.SetDisplacements([Vector3(0, -0.0368, 0.837), Vector3(0.21, -0.7014, 0.0777), Vector3(0, 0.5213, 1.2488)]);
 HAnimSegment252.FdDisplacers.Add(HAnimDisplacer257);
 HAnimDisplacer258 := THAnimDisplacerNode.Create;
 HAnimDisplacer258.X3DName := 'Left_lower_vermillion_lip_MorphInterpolator_JinLipCornerPuller';
-HAnimDisplacer258.X3DName := 'left_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer258.FdName.Value := 'left_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer258.SetCoordIndex([2]);
 HAnimDisplacer258.SetDisplacements([Vector3(1.176, 0.13, -0.375)]);
 HAnimSegment252.FdDisplacers.Add(HAnimDisplacer258);
 HAnimDisplacer259 := THAnimDisplacerNode.Create;
 HAnimDisplacer259.X3DName := 'Left_lower_vermillion_lip_MorphInterpolator_JinLipFunneler';
-HAnimDisplacer259.X3DName := 'left_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer259.FdName.Value := 'left_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer259.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer259.SetDisplacements([Vector3(0.2642, -0.7179, 0.823), Vector3(-0.8355, 0, 1.0637), Vector3(-0.101, -0.5994, 0.7018)]);
 HAnimSegment252.FdDisplacers.Add(HAnimDisplacer259);
 HAnimDisplacer260 := THAnimDisplacerNode.Create;
 HAnimDisplacer260.X3DName := 'Left_lower_vermillion_lip_MorphInterpolator_JinLipPressor';
-HAnimDisplacer260.X3DName := 'left_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer260.FdName.Value := 'left_lower_vermillion_lip_morphinterpolator';
 end;
 
 procedure InitFacialAnimationComparisonScriptsPart545;
@@ -25114,37 +25590,37 @@ HAnimDisplacer260.SetDisplacements([Vector3(0, -0.3795, 0.1337), Vector3(0, -0.2
 HAnimSegment252.FdDisplacers.Add(HAnimDisplacer260);
 HAnimDisplacer261 := THAnimDisplacerNode.Create;
 HAnimDisplacer261.X3DName := 'Left_lower_vermillion_lip_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer261.X3DName := 'left_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer261.FdName.Value := 'left_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer261.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer261.SetDisplacements([Vector3(0, -0.3959, 0.859), Vector3(-0.9348, 0, 0.5167), Vector3(0, -0.2497, 0.9748)]);
 HAnimSegment252.FdDisplacers.Add(HAnimDisplacer261);
 HAnimDisplacer262 := THAnimDisplacerNode.Create;
 HAnimDisplacer262.X3DName := 'Left_lower_vermillion_lip_MorphInterpolator_JinLipsPart';
-HAnimDisplacer262.X3DName := 'left_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer262.FdName.Value := 'left_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer262.SetCoordIndex([0, 2]);
 HAnimDisplacer262.SetDisplacements([Vector3(0, -0.4319, 0.0434), Vector3(0, -0.4133, -0.0174)]);
 HAnimSegment252.FdDisplacers.Add(HAnimDisplacer262);
 HAnimDisplacer263 := THAnimDisplacerNode.Create;
 HAnimDisplacer263.X3DName := 'Left_lower_vermillion_lip_MorphInterpolator_JinLipStretcher';
-HAnimDisplacer263.X3DName := 'left_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer263.FdName.Value := 'left_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer263.SetCoordIndex([1]);
 HAnimDisplacer263.SetDisplacements([Vector3(0.898, 0.0092, 0.0257)]);
 HAnimSegment252.FdDisplacers.Add(HAnimDisplacer263);
 HAnimDisplacer264 := THAnimDisplacerNode.Create;
 HAnimDisplacer264.X3DName := 'Left_lower_vermillion_lip_MorphInterpolator_JinLipSuck';
-HAnimDisplacer264.X3DName := 'left_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer264.FdName.Value := 'left_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer264.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer264.SetDisplacements([Vector3(0, -0.0594, 0.1828), Vector3(0.125, 0, 0), Vector3(0, 0.633, 0.3625)]);
 HAnimSegment252.FdDisplacers.Add(HAnimDisplacer264);
 HAnimDisplacer265 := THAnimDisplacerNode.Create;
 HAnimDisplacer265.X3DName := 'Left_lower_vermillion_lip_MorphInterpolator_JinLipTightener';
-HAnimDisplacer265.X3DName := 'left_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer265.FdName.Value := 'left_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer265.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer265.SetDisplacements([Vector3(-0.042, -0.058, 1.082), Vector3(-0.5211, 0.1705, 1.038), Vector3(0.1612, 0.0641, 0.9158)]);
 HAnimSegment252.FdDisplacers.Add(HAnimDisplacer265);
 HAnimDisplacer266 := THAnimDisplacerNode.Create;
 HAnimDisplacer266.X3DName := 'Left_lower_vermillion_lip_MorphInterpolator_JinLowerLipDepressor';
-HAnimDisplacer266.X3DName := 'left_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer266.FdName.Value := 'left_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer266.SetCoordIndex([0, 2]);
 HAnimDisplacer266.SetDisplacements([Vector3(0, -0.5685, 0), Vector3(0, -0.5684, 0)]);
 HAnimSegment252.FdDisplacers.Add(HAnimDisplacer266);
@@ -25154,7 +25630,7 @@ end;
 procedure InitFacialAnimationComparisonScriptsPart546;
 begin
 HAnimDisplacer267.X3DName := 'Left_lower_vermillion_lip_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer267.X3DName := 'left_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer267.FdName.Value := 'left_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer267.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer267.SetDisplacements([Vector3(0.176, -2.4736, 0.049), Vector3(0, -0.7362, 0), Vector3(0.1963, -2.4594, 0.002)]);
 HAnimSegment252.FdDisplacers.Add(HAnimDisplacer267);
@@ -25184,10 +25660,10 @@ HAnimSegment252.FdChildren.Add(Transform269);
 HAnimJoint78.FdChildren.Add(HAnimSegment252);
 HAnimSegment275 := THAnimSegmentNode.Create;
 HAnimSegment275.X3DName := 'hanim_Left_nasolabial_cheek';
-HAnimSegment275.X3DName := 'left_nasolabial_cheek';
+HAnimSegment275.FdName.Value := 'left_nasolabial_cheek';
 HAnimDisplacer276 := THAnimDisplacerNode.Create;
 HAnimDisplacer276.X3DName := 'Left_nasolabial_cheek_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer276.X3DName := 'left_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer276.FdName.Value := 'left_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer276.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer276.SetDisplacements([Vector3(0, 0.838, 0), Vector3(0, 0.5164, 0), Vector3(0.6288, 1.3226, 0.1063), Vector3(0, 0.838, 0), Vector3(0, 0.838, 0), Vector3(0, 0.8376, 0)]);
 HAnimSegment275.FdDisplacers.Add(HAnimDisplacer276);
@@ -25197,43 +25673,43 @@ end;
 
 procedure InitFacialAnimationComparisonScriptsPart547;
 begin
-HAnimDisplacer277.X3DName := 'left_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer277.FdName.Value := 'left_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer277.SetCoordIndex([1, 2]);
 HAnimDisplacer277.SetDisplacements([Vector3(0, 0.0967, 0), Vector3(0, -0.137, 0)]);
 HAnimSegment275.FdDisplacers.Add(HAnimDisplacer277);
 HAnimDisplacer278 := THAnimDisplacerNode.Create;
 HAnimDisplacer278.X3DName := 'Left_nasolabial_cheek_MorphInterpolator_JinDimpler';
-HAnimDisplacer278.X3DName := 'left_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer278.FdName.Value := 'left_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer278.SetCoordIndex([1, 2]);
 HAnimDisplacer278.SetDisplacements([Vector3(0, -0.069, 0.044), Vector3(0.3778, 0.396, 0.1524)]);
 HAnimSegment275.FdDisplacers.Add(HAnimDisplacer278);
 HAnimDisplacer279 := THAnimDisplacerNode.Create;
 HAnimDisplacer279.X3DName := 'Left_nasolabial_cheek_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer279.X3DName := 'left_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer279.FdName.Value := 'left_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer279.SetCoordIndex([1, 2]);
 HAnimDisplacer279.SetDisplacements([Vector3(0, -0.0221, 0.125), Vector3(0.2098, -0.701, 0.077)]);
 HAnimSegment275.FdDisplacers.Add(HAnimDisplacer279);
 HAnimDisplacer280 := THAnimDisplacerNode.Create;
 HAnimDisplacer280.X3DName := 'Left_nasolabial_cheek_MorphInterpolator_JinLipCornerPuller';
-HAnimDisplacer280.X3DName := 'left_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer280.FdName.Value := 'left_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer280.SetCoordIndex([5]);
 HAnimDisplacer280.SetDisplacements([Vector3(1.176, 0.13, -0.375)]);
 HAnimSegment275.FdDisplacers.Add(HAnimDisplacer280);
 HAnimDisplacer281 := THAnimDisplacerNode.Create;
 HAnimDisplacer281.X3DName := 'Left_nasolabial_cheek_MorphInterpolator_JinLipFunneler';
-HAnimDisplacer281.X3DName := 'left_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer281.FdName.Value := 'left_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer281.SetCoordIndex([1, 2, 5]);
 HAnimDisplacer281.SetDisplacements([Vector3(-0.1338, 0.1022, 0.551), Vector3(-0.8357, 0, 1.0634), Vector3(0, 0, 0.1091)]);
 HAnimSegment275.FdDisplacers.Add(HAnimDisplacer281);
 HAnimDisplacer282 := THAnimDisplacerNode.Create;
 HAnimDisplacer282.X3DName := 'Left_nasolabial_cheek_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer282.X3DName := 'left_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer282.FdName.Value := 'left_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer282.SetCoordIndex([1, 2]);
 HAnimDisplacer282.SetDisplacements([Vector3(-0.1438, 0, 0.566), Vector3(-0.935, 0, 0.5164)]);
 HAnimSegment275.FdDisplacers.Add(HAnimDisplacer282);
 HAnimDisplacer283 := THAnimDisplacerNode.Create;
 HAnimDisplacer283.X3DName := 'Left_nasolabial_cheek_MorphInterpolator_JinLipStretcher';
-HAnimDisplacer283.X3DName := 'left_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer283.FdName.Value := 'left_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer283.SetCoordIndex([2]);
 HAnimDisplacer283.SetDisplacements([Vector3(0.8978, 0.009, 0.025)]);
 HAnimSegment275.FdDisplacers.Add(HAnimDisplacer283);
@@ -25243,31 +25719,31 @@ procedure InitFacialAnimationComparisonScriptsPart548;
 begin
 HAnimDisplacer284 := THAnimDisplacerNode.Create;
 HAnimDisplacer284.X3DName := 'Left_nasolabial_cheek_MorphInterpolator_JinLipSuck';
-HAnimDisplacer284.X3DName := 'left_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer284.FdName.Value := 'left_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer284.SetCoordIndex([1, 2]);
 HAnimDisplacer284.SetDisplacements([Vector3(0, -0.52, -0.655), Vector3(0.1248, 0, 0)]);
 HAnimSegment275.FdDisplacers.Add(HAnimDisplacer284);
 HAnimDisplacer285 := THAnimDisplacerNode.Create;
 HAnimDisplacer285.X3DName := 'Left_nasolabial_cheek_MorphInterpolator_JinLipTightener';
-HAnimDisplacer285.X3DName := 'left_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer285.FdName.Value := 'left_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer285.SetCoordIndex([1, 2]);
 HAnimDisplacer285.SetDisplacements([Vector3(-0.0758, -0.0332, 0.261), Vector3(-0.5214, 0.171, 1.0377)]);
 HAnimSegment275.FdDisplacers.Add(HAnimDisplacer285);
 HAnimDisplacer286 := THAnimDisplacerNode.Create;
 HAnimDisplacer286.X3DName := 'Left_nasolabial_cheek_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer286.X3DName := 'left_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer286.FdName.Value := 'left_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer286.SetCoordIndex([1, 2]);
 HAnimDisplacer286.SetDisplacements([Vector3(0, 0.2684, 0), Vector3(0, -0.736, 0)]);
 HAnimSegment275.FdDisplacers.Add(HAnimDisplacer286);
 HAnimDisplacer287 := THAnimDisplacerNode.Create;
 HAnimDisplacer287.X3DName := 'Left_nasolabial_cheek_MorphInterpolator_JinNoseWrinkler';
-HAnimDisplacer287.X3DName := 'left_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer287.FdName.Value := 'left_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer287.SetCoordIndex([0, 3, 4, 5]);
 HAnimDisplacer287.SetDisplacements([Vector3(0, 0.376, 0), Vector3(-0.0781, 0.552, 0), Vector3(0, 0.376, 0), Vector3(0, 0.4706, 0)]);
 HAnimSegment275.FdDisplacers.Add(HAnimDisplacer287);
 HAnimDisplacer288 := THAnimDisplacerNode.Create;
 HAnimDisplacer288.X3DName := 'Left_nasolabial_cheek_MorphInterpolator_JinUpperLipRaiser';
-HAnimDisplacer288.X3DName := 'left_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer288.FdName.Value := 'left_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer288.SetCoordIndex([0, 1, 3, 4, 5]);
 HAnimDisplacer288.SetDisplacements([Vector3(0, 0.502, 0), Vector3(0, 0.5016, 0), Vector3(0, 0.294, 0), Vector3(0, 0.294, 0), Vector3(0, 0.5016, 0)]);
 HAnimSegment275.FdDisplacers.Add(HAnimDisplacer288);
@@ -25301,28 +25777,28 @@ HAnimSegment275.FdChildren.Add(Transform290);
 HAnimJoint78.FdChildren.Add(HAnimSegment275);
 HAnimSegment296 := THAnimSegmentNode.Create;
 HAnimSegment296.X3DName := 'hanim_Left_nostril';
-HAnimSegment296.X3DName := 'left_nostril';
+HAnimSegment296.FdName.Value := 'left_nostril';
 HAnimDisplacer297 := THAnimDisplacerNode.Create;
 HAnimDisplacer297.X3DName := 'Left_nostril_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer297.X3DName := 'left_nostril_morphinterpolator';
+HAnimDisplacer297.FdName.Value := 'left_nostril_morphinterpolator';
 HAnimDisplacer297.SetCoordIndex([2, 4]);
 HAnimDisplacer297.SetDisplacements([Vector3(0, 0.838, 0), Vector3(0, 0.8382, 0)]);
 HAnimSegment296.FdDisplacers.Add(HAnimDisplacer297);
 HAnimDisplacer298 := THAnimDisplacerNode.Create;
 HAnimDisplacer298.X3DName := 'Left_nostril_MorphInterpolator_JinNasolabialDeepener';
-HAnimDisplacer298.X3DName := 'left_nostril_morphinterpolator';
+HAnimDisplacer298.FdName.Value := 'left_nostril_morphinterpolator';
 HAnimDisplacer298.SetCoordIndex([0]);
 HAnimDisplacer298.SetDisplacements([Vector3(0.3849, 0, 0)]);
 HAnimSegment296.FdDisplacers.Add(HAnimDisplacer298);
 HAnimDisplacer299 := THAnimDisplacerNode.Create;
 HAnimDisplacer299.X3DName := 'Left_nostril_MorphInterpolator_JinNoseWrinkler';
-HAnimDisplacer299.X3DName := 'left_nostril_morphinterpolator';
+HAnimDisplacer299.FdName.Value := 'left_nostril_morphinterpolator';
 HAnimDisplacer299.SetCoordIndex([2, 4]);
 HAnimDisplacer299.SetDisplacements([Vector3(0, 0.3759, 0), Vector3(0, 0.3762, 0)]);
 HAnimSegment296.FdDisplacers.Add(HAnimDisplacer299);
 HAnimDisplacer300 := THAnimDisplacerNode.Create;
 HAnimDisplacer300.X3DName := 'Left_nostril_MorphInterpolator_JinUpperLipRaiser';
-HAnimDisplacer300.X3DName := 'left_nostril_morphinterpolator';
+HAnimDisplacer300.FdName.Value := 'left_nostril_morphinterpolator';
 HAnimDisplacer300.SetCoordIndex([2, 4]);
 HAnimDisplacer300.SetDisplacements([Vector3(0, 0.5016, 0), Vector3(0, 0.2937, 0)]);
 end;
@@ -25356,16 +25832,16 @@ HAnimSegment296.FdChildren.Add(Transform302);
 HAnimJoint78.FdChildren.Add(HAnimSegment296);
 HAnimSegment308 := THAnimSegmentNode.Create;
 HAnimSegment308.X3DName := 'hanim_Left_pupil';
-HAnimSegment308.X3DName := 'left_pupil';
+HAnimSegment308.FdName.Value := 'left_pupil';
 HAnimDisplacer309 := THAnimDisplacerNode.Create;
 HAnimDisplacer309.X3DName := 'Left_pupil_MorphInterpolator_JinBrowLowerer';
-HAnimDisplacer309.X3DName := 'left_pupil_morphinterpolator';
+HAnimDisplacer309.FdName.Value := 'left_pupil_morphinterpolator';
 HAnimDisplacer309.SetCoordIndex([6, 7]);
 HAnimDisplacer309.SetDisplacements([Vector3(0, -0.0784, 0), Vector3(0, -0.078, 0)]);
 HAnimSegment308.FdDisplacers.Add(HAnimDisplacer309);
 HAnimDisplacer310 := THAnimDisplacerNode.Create;
 HAnimDisplacer310.X3DName := 'Left_pupil_MorphInterpolator_JinLidTightener';
-HAnimDisplacer310.X3DName := 'left_pupil_morphinterpolator';
+HAnimDisplacer310.FdName.Value := 'left_pupil_morphinterpolator';
 HAnimDisplacer310.SetCoordIndex([6, 7, 8, 9, 12]);
 HAnimDisplacer310.SetDisplacements([Vector3(0, -0.354, 0), Vector3(0, -0.3535, 0), Vector3(0, -0.3535, 0), Vector3(0, 0.308, 0), Vector3(0, 0.151, 0)]);
 HAnimSegment308.FdDisplacers.Add(HAnimDisplacer310);
@@ -25375,7 +25851,7 @@ procedure InitFacialAnimationComparisonScriptsPart551;
 begin
 HAnimDisplacer311 := THAnimDisplacerNode.Create;
 HAnimDisplacer311.X3DName := 'Left_pupil_MorphInterpolator_JinUpperLidRaiser';
-HAnimDisplacer311.X3DName := 'left_pupil_morphinterpolator';
+HAnimDisplacer311.FdName.Value := 'left_pupil_morphinterpolator';
 HAnimDisplacer311.SetCoordIndex([6, 7, 8]);
 HAnimDisplacer311.SetDisplacements([Vector3(0, 0.4971, 0), Vector3(0, 0.498, 0), Vector3(0, 0.498, 0)]);
 HAnimSegment308.FdDisplacers.Add(HAnimDisplacer311);
@@ -25405,10 +25881,10 @@ HAnimSegment308.FdChildren.Add(Transform313);
 HAnimJoint78.FdChildren.Add(HAnimSegment308);
 HAnimSegment319 := THAnimSegmentNode.Create;
 HAnimSegment319.X3DName := 'hanim_Left_temple';
-HAnimSegment319.X3DName := 'left_temple';
+HAnimSegment319.FdName.Value := 'left_temple';
 HAnimDisplacer320 := THAnimDisplacerNode.Create;
 HAnimDisplacer320.X3DName := 'Left_temple_MorphInterpolator_JinBrowLowerer';
-HAnimDisplacer320.X3DName := 'left_temple_morphinterpolator';
+HAnimDisplacer320.FdName.Value := 'left_temple_morphinterpolator';
 HAnimDisplacer320.SetCoordIndex([1, 8]);
 HAnimDisplacer320.SetDisplacements([Vector3(0, -0.0942, 0), Vector3(0, -0.0941, 0)]);
 HAnimSegment319.FdDisplacers.Add(HAnimDisplacer320);
@@ -25418,7 +25894,7 @@ end;
 procedure InitFacialAnimationComparisonScriptsPart552;
 begin
 HAnimDisplacer321.X3DName := 'Left_temple_MorphInterpolator_JinSquint';
-HAnimDisplacer321.X3DName := 'left_temple_morphinterpolator';
+HAnimDisplacer321.FdName.Value := 'left_temple_morphinterpolator';
 HAnimDisplacer321.SetCoordIndex([8, 11]);
 HAnimDisplacer321.SetDisplacements([Vector3(0, -0.4529, 0), Vector3(0, -0.077, 0)]);
 HAnimSegment319.FdDisplacers.Add(HAnimDisplacer321);
@@ -25448,10 +25924,10 @@ HAnimSegment319.FdChildren.Add(Transform323);
 HAnimJoint78.FdChildren.Add(HAnimSegment319);
 HAnimSegment329 := THAnimSegmentNode.Create;
 HAnimSegment329.X3DName := 'hanim_Left_upper_cutaneous_lip';
-HAnimSegment329.X3DName := 'left_upper_cutaneous_lip';
+HAnimSegment329.FdName.Value := 'left_upper_cutaneous_lip';
 HAnimDisplacer330 := THAnimDisplacerNode.Create;
 HAnimDisplacer330.X3DName := 'Left_upper_cutaneous_lip_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer330.X3DName := 'left_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer330.FdName.Value := 'left_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer330.SetCoordIndex([0, 1, 3]);
 HAnimDisplacer330.SetDisplacements([Vector3(0, 0.8385, 0), Vector3(0, 0.5164, 0), Vector3(0, 0.4847, 0)]);
 HAnimSegment329.FdDisplacers.Add(HAnimDisplacer330);
@@ -25461,43 +25937,43 @@ end;
 
 procedure InitFacialAnimationComparisonScriptsPart553;
 begin
-HAnimDisplacer331.X3DName := 'left_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer331.FdName.Value := 'left_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer331.SetCoordIndex([1, 3]);
 HAnimDisplacer331.SetDisplacements([Vector3(0, 0.0967, 0), Vector3(0, 0.1405, 0)]);
 HAnimSegment329.FdDisplacers.Add(HAnimDisplacer331);
 HAnimDisplacer332 := THAnimDisplacerNode.Create;
 HAnimDisplacer332.X3DName := 'Left_upper_cutaneous_lip_MorphInterpolator_JinDimpler';
-HAnimDisplacer332.X3DName := 'left_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer332.FdName.Value := 'left_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer332.SetCoordIndex([1, 3]);
 HAnimDisplacer332.SetDisplacements([Vector3(0, -0.0689, 0.0447), Vector3(0, -0.0689, 0.0448)]);
 HAnimSegment329.FdDisplacers.Add(HAnimDisplacer332);
 HAnimDisplacer333 := THAnimDisplacerNode.Create;
 HAnimDisplacer333.X3DName := 'Left_upper_cutaneous_lip_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer333.X3DName := 'left_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer333.FdName.Value := 'left_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer333.SetCoordIndex([1, 3]);
 HAnimDisplacer333.SetDisplacements([Vector3(0, -0.0221, 0.1251), Vector3(0, -0.022, 0.1251)]);
 HAnimSegment329.FdDisplacers.Add(HAnimDisplacer333);
 HAnimDisplacer334 := THAnimDisplacerNode.Create;
 HAnimDisplacer334.X3DName := 'Left_upper_cutaneous_lip_MorphInterpolator_JinLipFunneler';
-HAnimDisplacer334.X3DName := 'left_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer334.FdName.Value := 'left_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer334.SetCoordIndex([1, 3]);
 HAnimDisplacer334.SetDisplacements([Vector3(-0.1339, 0.1022, 0.5512), Vector3(-0.0736, 0.1634, 0.5282)]);
 HAnimSegment329.FdDisplacers.Add(HAnimDisplacer334);
 HAnimDisplacer335 := THAnimDisplacerNode.Create;
 HAnimDisplacer335.X3DName := 'Left_upper_cutaneous_lip_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer335.X3DName := 'left_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer335.FdName.Value := 'left_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer335.SetCoordIndex([1, 3]);
 HAnimDisplacer335.SetDisplacements([Vector3(-0.1441, 0, 0.5662), Vector3(-0.0977, 0, 0.5662)]);
 HAnimSegment329.FdDisplacers.Add(HAnimDisplacer335);
 HAnimDisplacer336 := THAnimDisplacerNode.Create;
 HAnimDisplacer336.X3DName := 'Left_upper_cutaneous_lip_MorphInterpolator_JinLipSuck';
-HAnimDisplacer336.X3DName := 'left_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer336.FdName.Value := 'left_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer336.SetCoordIndex([1, 3]);
 HAnimDisplacer336.SetDisplacements([Vector3(0, -0.5205, -0.6547), Vector3(0, -0.5208, -0.6547)]);
 HAnimSegment329.FdDisplacers.Add(HAnimDisplacer336);
 HAnimDisplacer337 := THAnimDisplacerNode.Create;
 HAnimDisplacer337.X3DName := 'Left_upper_cutaneous_lip_MorphInterpolator_JinLipTightener';
-HAnimDisplacer337.X3DName := 'left_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer337.FdName.Value := 'left_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer337.SetCoordIndex([1, 3]);
 HAnimDisplacer337.SetDisplacements([Vector3(-0.0754, -0.0332, 0.2613), Vector3(-0.0415, -0.0383, 0.241)]);
 HAnimSegment329.FdDisplacers.Add(HAnimDisplacer337);
@@ -25507,19 +25983,19 @@ procedure InitFacialAnimationComparisonScriptsPart554;
 begin
 HAnimDisplacer338 := THAnimDisplacerNode.Create;
 HAnimDisplacer338.X3DName := 'Left_upper_cutaneous_lip_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer338.X3DName := 'left_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer338.FdName.Value := 'left_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer338.SetCoordIndex([1, 3]);
 HAnimDisplacer338.SetDisplacements([Vector3(0, 0.2684, 0), Vector3(0, 0.2684, 0)]);
 HAnimSegment329.FdDisplacers.Add(HAnimDisplacer338);
 HAnimDisplacer339 := THAnimDisplacerNode.Create;
 HAnimDisplacer339.X3DName := 'Left_upper_cutaneous_lip_MorphInterpolator_JinNoseWrinkler';
-HAnimDisplacer339.X3DName := 'left_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer339.FdName.Value := 'left_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer339.SetCoordIndex([0]);
 HAnimDisplacer339.SetDisplacements([Vector3(0, 0.3765, 0)]);
 HAnimSegment329.FdDisplacers.Add(HAnimDisplacer339);
 HAnimDisplacer340 := THAnimDisplacerNode.Create;
 HAnimDisplacer340.X3DName := 'Left_upper_cutaneous_lip_MorphInterpolator_JinUpperLipRaiser';
-HAnimDisplacer340.X3DName := 'left_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer340.FdName.Value := 'left_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer340.SetCoordIndex([0, 1, 3]);
 HAnimDisplacer340.SetDisplacements([Vector3(0, 0.5015, 0), Vector3(0, 0.5016, 0), Vector3(0, 0.5016, 0)]);
 HAnimSegment329.FdDisplacers.Add(HAnimDisplacer340);
@@ -25553,40 +26029,40 @@ HAnimSegment329.FdChildren.Add(Transform342);
 HAnimJoint78.FdChildren.Add(HAnimSegment329);
 HAnimSegment348 := THAnimSegmentNode.Create;
 HAnimSegment348.X3DName := 'hanim_Left_upper_eyelid';
-HAnimSegment348.X3DName := 'left_upper_eyelid';
+HAnimSegment348.FdName.Value := 'left_upper_eyelid';
 HAnimDisplacer349 := THAnimDisplacerNode.Create;
 HAnimDisplacer349.X3DName := 'Left_upper_eyelid_MorphInterpolator_JinBlink';
-HAnimDisplacer349.X3DName := 'left_upper_eyelid_morphinterpolator';
+HAnimDisplacer349.FdName.Value := 'left_upper_eyelid_morphinterpolator';
 HAnimDisplacer349.SetCoordIndex([1, 3, 4]);
 HAnimDisplacer349.SetDisplacements([Vector3(0.2496, -2.0425, -0.987), Vector3(1.6453, -2.567, -1.8279), Vector3(0.478, -2.36, -1.1421)]);
 HAnimSegment348.FdDisplacers.Add(HAnimDisplacer349);
 HAnimDisplacer350 := THAnimDisplacerNode.Create;
 HAnimDisplacer350.X3DName := 'Left_upper_eyelid_MorphInterpolator_JinBrowLowerer';
-HAnimDisplacer350.X3DName := 'left_upper_eyelid_morphinterpolator';
+HAnimDisplacer350.FdName.Value := 'left_upper_eyelid_morphinterpolator';
 HAnimDisplacer350.SetCoordIndex([0, 1, 2, 3, 6, 10]);
 HAnimDisplacer350.SetDisplacements([Vector3(-0.331, -0.4142, 0), Vector3(0, -0.0785, 0), Vector3(-0.5075, -0.4988, 0), Vector3(0, -0.0785, 0), Vector3(0, -0.094, 0), Vector3(0, -0.094, 0)]);
 HAnimSegment348.FdDisplacers.Add(HAnimDisplacer350);
 HAnimDisplacer351 := THAnimDisplacerNode.Create;
 HAnimDisplacer351.X3DName := 'Left_upper_eyelid_MorphInterpolator_JinCheekRaiser';
-HAnimDisplacer351.X3DName := 'left_upper_eyelid_morphinterpolator';
+HAnimDisplacer351.FdName.Value := 'left_upper_eyelid_morphinterpolator';
 HAnimDisplacer351.SetCoordIndex([14]);
 HAnimDisplacer351.SetDisplacements([Vector3(0, 0.067, -0.082)]);
 HAnimSegment348.FdDisplacers.Add(HAnimDisplacer351);
 HAnimDisplacer352 := THAnimDisplacerNode.Create;
 HAnimDisplacer352.X3DName := 'Left_upper_eyelid_MorphInterpolator_JinEyesClosed';
-HAnimDisplacer352.X3DName := 'left_upper_eyelid_morphinterpolator';
+HAnimDisplacer352.FdName.Value := 'left_upper_eyelid_morphinterpolator';
 HAnimDisplacer352.SetCoordIndex([1, 3, 4]);
 HAnimDisplacer352.SetDisplacements([Vector3(0.2496, -2.0425, -0.987), Vector3(1.6453, -2.567, -1.8279), Vector3(0.478, -2.36, -1.1421)]);
 HAnimSegment348.FdDisplacers.Add(HAnimDisplacer352);
 HAnimDisplacer353 := THAnimDisplacerNode.Create;
 HAnimDisplacer353.X3DName := 'Left_upper_eyelid_MorphInterpolator_JinInnerBrowRaiser';
-HAnimDisplacer353.X3DName := 'left_upper_eyelid_morphinterpolator';
+HAnimDisplacer353.FdName.Value := 'left_upper_eyelid_morphinterpolator';
 HAnimDisplacer353.SetCoordIndex([0, 2, 6]);
 HAnimDisplacer353.SetDisplacements([Vector3(0, 0.3655, 0), Vector3(0, 0.365, 0), Vector3(0, 0.094, 0)]);
 HAnimSegment348.FdDisplacers.Add(HAnimDisplacer353);
 HAnimDisplacer354 := THAnimDisplacerNode.Create;
 HAnimDisplacer354.X3DName := 'Left_upper_eyelid_MorphInterpolator_JinJawDrop';
-HAnimDisplacer354.X3DName := 'left_upper_eyelid_morphinterpolator';
+HAnimDisplacer354.FdName.Value := 'left_upper_eyelid_morphinterpolator';
 HAnimDisplacer354.SetCoordIndex([14]);
 HAnimDisplacer354.SetDisplacements([Vector3(0, -0.316, 0)]);
 end;
@@ -25596,43 +26072,43 @@ begin
 HAnimSegment348.FdDisplacers.Add(HAnimDisplacer354);
 HAnimDisplacer355 := THAnimDisplacerNode.Create;
 HAnimDisplacer355.X3DName := 'Left_upper_eyelid_MorphInterpolator_JinLidDroop';
-HAnimDisplacer355.X3DName := 'left_upper_eyelid_morphinterpolator';
+HAnimDisplacer355.FdName.Value := 'left_upper_eyelid_morphinterpolator';
 HAnimDisplacer355.SetCoordIndex([1, 3, 4, 5]);
 HAnimDisplacer355.SetDisplacements([Vector3(0, -0.7517, 0), Vector3(0, -1.0484, 0), Vector3(0, -1.0134, 0), Vector3(0, -0.3486, 0)]);
 HAnimSegment348.FdDisplacers.Add(HAnimDisplacer355);
 HAnimDisplacer356 := THAnimDisplacerNode.Create;
 HAnimDisplacer356.X3DName := 'Left_upper_eyelid_MorphInterpolator_JinLidTightener';
-HAnimDisplacer356.X3DName := 'left_upper_eyelid_morphinterpolator';
+HAnimDisplacer356.FdName.Value := 'left_upper_eyelid_morphinterpolator';
 HAnimDisplacer356.SetCoordIndex([1, 3, 4]);
 HAnimDisplacer356.SetDisplacements([Vector3(0, -0.354, 0), Vector3(0, -0.354, 0), Vector3(0, -0.354, 0)]);
 HAnimSegment348.FdDisplacers.Add(HAnimDisplacer356);
 HAnimDisplacer357 := THAnimDisplacerNode.Create;
 HAnimDisplacer357.X3DName := 'Left_upper_eyelid_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer357.X3DName := 'left_upper_eyelid_morphinterpolator';
+HAnimDisplacer357.FdName.Value := 'left_upper_eyelid_morphinterpolator';
 HAnimDisplacer357.SetCoordIndex([14]);
 HAnimDisplacer357.SetDisplacements([Vector3(0, -0.535, 0.842)]);
 HAnimSegment348.FdDisplacers.Add(HAnimDisplacer357);
 HAnimDisplacer358 := THAnimDisplacerNode.Create;
 HAnimDisplacer358.X3DName := 'Left_upper_eyelid_MorphInterpolator_JinSlit';
-HAnimDisplacer358.X3DName := 'left_upper_eyelid_morphinterpolator';
+HAnimDisplacer358.FdName.Value := 'left_upper_eyelid_morphinterpolator';
 HAnimDisplacer358.SetCoordIndex([1, 3, 4]);
 HAnimDisplacer358.SetDisplacements([Vector3(0, -1.0868, 0), Vector3(0, -1.4762, 0), Vector3(0, -1.3055, 0)]);
 HAnimSegment348.FdDisplacers.Add(HAnimDisplacer358);
 HAnimDisplacer359 := THAnimDisplacerNode.Create;
 HAnimDisplacer359.X3DName := 'Left_upper_eyelid_MorphInterpolator_JinSquint';
-HAnimDisplacer359.X3DName := 'left_upper_eyelid_morphinterpolator';
+HAnimDisplacer359.FdName.Value := 'left_upper_eyelid_morphinterpolator';
 HAnimDisplacer359.SetCoordIndex([1, 3, 4, 5, 6, 10, 12]);
 HAnimDisplacer359.SetDisplacements([Vector3(0, -0.5962, 0), Vector3(0, -0.7726, -0.115), Vector3(0, -0.7324, 0), Vector3(0, -0.0775, 0), Vector3(0, -0.463, 0), Vector3(0, -0.464, 0), Vector3(0, -0.0776, 0)]);
 HAnimSegment348.FdDisplacers.Add(HAnimDisplacer359);
 HAnimDisplacer360 := THAnimDisplacerNode.Create;
 HAnimDisplacer360.X3DName := 'Left_upper_eyelid_MorphInterpolator_JinUpperLidRaiser';
-HAnimDisplacer360.X3DName := 'left_upper_eyelid_morphinterpolator';
+HAnimDisplacer360.FdName.Value := 'left_upper_eyelid_morphinterpolator';
 HAnimDisplacer360.SetCoordIndex([1, 2, 3, 4, 13]);
 HAnimDisplacer360.SetDisplacements([Vector3(0, 0.4975, 0), Vector3(0, 0.497, 0), Vector3(0, 0.498, 0), Vector3(0, 0.498, 0), Vector3(0, 0.4975, 0)]);
 HAnimSegment348.FdDisplacers.Add(HAnimDisplacer360);
 HAnimDisplacer361 := THAnimDisplacerNode.Create;
 HAnimDisplacer361.X3DName := 'Left_upper_eyelid_MorphInterpolator_JinWink';
-HAnimDisplacer361.X3DName := 'left_upper_eyelid_morphinterpolator';
+HAnimDisplacer361.FdName.Value := 'left_upper_eyelid_morphinterpolator';
 end;
 
 procedure InitFacialAnimationComparisonScriptsPart557;
@@ -25666,16 +26142,16 @@ HAnimSegment348.FdChildren.Add(Transform363);
 HAnimJoint78.FdChildren.Add(HAnimSegment348);
 HAnimSegment369 := THAnimSegmentNode.Create;
 HAnimSegment369.X3DName := 'hanim_Left_upper_vermillion_lip';
-HAnimSegment369.X3DName := 'left_upper_vermillion_lip';
+HAnimSegment369.FdName.Value := 'left_upper_vermillion_lip';
 HAnimDisplacer370 := THAnimDisplacerNode.Create;
 HAnimDisplacer370.X3DName := 'Left_upper_vermillion_lip_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer370.X3DName := 'left_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer370.FdName.Value := 'left_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer370.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer370.SetDisplacements([Vector3(0.629, 1.3225, 0.107), Vector3(0, 0.5164, 0), Vector3(0, 0.4847, 0), Vector3(0, 0.4847, 0)]);
 HAnimSegment369.FdDisplacers.Add(HAnimDisplacer370);
 HAnimDisplacer371 := THAnimDisplacerNode.Create;
 HAnimDisplacer371.X3DName := 'Left_upper_vermillion_lip_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer371.X3DName := 'left_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer371.FdName.Value := 'left_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer371.SetCoordIndex([0, 1, 2, 3]);
 end;
 
@@ -25685,37 +26161,37 @@ HAnimDisplacer371.SetDisplacements([Vector3(0, -0.1372, 0), Vector3(0, 0.0967, 0
 HAnimSegment369.FdDisplacers.Add(HAnimDisplacer371);
 HAnimDisplacer372 := THAnimDisplacerNode.Create;
 HAnimDisplacer372.X3DName := 'Left_upper_vermillion_lip_MorphInterpolator_JinDimpler';
-HAnimDisplacer372.X3DName := 'left_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer372.FdName.Value := 'left_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer372.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer372.SetDisplacements([Vector3(0.378, 0.3959, 0.153), Vector3(0, -0.0689, 0.0447), Vector3(0, -0.0688, 0.045), Vector3(0, -0.0435, 0.4553)]);
 HAnimSegment369.FdDisplacers.Add(HAnimDisplacer372);
 HAnimDisplacer373 := THAnimDisplacerNode.Create;
 HAnimDisplacer373.X3DName := 'Left_upper_vermillion_lip_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer373.X3DName := 'left_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer373.FdName.Value := 'left_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer373.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer373.SetDisplacements([Vector3(0.21, -0.7019, 0.078), Vector3(0, -0.0221, 0.125), Vector3(0, -0.022, 0.125), Vector3(0, 0.0541, 0.5975)]);
 HAnimSegment369.FdDisplacers.Add(HAnimDisplacer373);
 HAnimDisplacer374 := THAnimDisplacerNode.Create;
 HAnimDisplacer374.X3DName := 'Left_upper_vermillion_lip_MorphInterpolator_JinLipCornerPuller';
-HAnimDisplacer374.X3DName := 'left_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer374.FdName.Value := 'left_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer374.SetCoordIndex([3]);
 HAnimDisplacer374.SetDisplacements([Vector3(1.176, 0.13, -0.375)]);
 HAnimSegment369.FdDisplacers.Add(HAnimDisplacer374);
 HAnimDisplacer375 := THAnimDisplacerNode.Create;
 HAnimDisplacer375.X3DName := 'Left_upper_vermillion_lip_MorphInterpolator_JinLipFunneler';
-HAnimDisplacer375.X3DName := 'left_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer375.FdName.Value := 'left_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer375.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer375.SetDisplacements([Vector3(-0.8355, 0, 1.0637), Vector3(-0.134, 0.1022, 0.551), Vector3(-0.074, 0.1634, 0.528), Vector3(0, 0.1236, 0.8775)]);
 HAnimSegment369.FdDisplacers.Add(HAnimDisplacer375);
 HAnimDisplacer376 := THAnimDisplacerNode.Create;
 HAnimDisplacer376.X3DName := 'Left_upper_vermillion_lip_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer376.X3DName := 'left_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer376.FdName.Value := 'left_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer376.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer376.SetDisplacements([Vector3(-0.9348, 0, 0.5167), Vector3(-0.1441, 0, 0.566), Vector3(-0.098, 0, 0.566), Vector3(-0.041, 0, 0.366)]);
 HAnimSegment369.FdDisplacers.Add(HAnimDisplacer376);
 HAnimDisplacer377 := THAnimDisplacerNode.Create;
 HAnimDisplacer377.X3DName := 'Left_upper_vermillion_lip_MorphInterpolator_JinLipStretcher';
-HAnimDisplacer377.X3DName := 'left_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer377.FdName.Value := 'left_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer377.SetCoordIndex([0]);
 HAnimDisplacer377.SetDisplacements([Vector3(0.898, 0.0091, 0.026)]);
 HAnimSegment369.FdDisplacers.Add(HAnimDisplacer377);
@@ -25725,25 +26201,25 @@ end;
 
 procedure InitFacialAnimationComparisonScriptsPart559;
 begin
-HAnimDisplacer378.X3DName := 'left_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer378.FdName.Value := 'left_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer378.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer378.SetDisplacements([Vector3(0.125, 0, 0), Vector3(0, -0.5204, -0.6548), Vector3(0, -0.5204, -0.6547), Vector3(0, -0.135, -0.2471)]);
 HAnimSegment369.FdDisplacers.Add(HAnimDisplacer378);
 HAnimDisplacer379 := THAnimDisplacerNode.Create;
 HAnimDisplacer379.X3DName := 'Left_upper_vermillion_lip_MorphInterpolator_JinLipTightener';
-HAnimDisplacer379.X3DName := 'left_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer379.FdName.Value := 'left_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer379.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer379.SetDisplacements([Vector3(-0.5211, 0.1704, 1.038), Vector3(-0.0755, -0.0332, 0.261), Vector3(-0.042, -0.0383, 0.241), Vector3(-0.042, -0.0353, 0.6945)]);
 HAnimSegment369.FdDisplacers.Add(HAnimDisplacer379);
 HAnimDisplacer380 := THAnimDisplacerNode.Create;
 HAnimDisplacer380.X3DName := 'Left_upper_vermillion_lip_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer380.X3DName := 'left_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer380.FdName.Value := 'left_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer380.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer380.SetDisplacements([Vector3(0, -0.7359, 0), Vector3(0, 0.2684, 0), Vector3(0, 0.2684, 0), Vector3(0, 0.2684, 0)]);
 HAnimSegment369.FdDisplacers.Add(HAnimDisplacer380);
 HAnimDisplacer381 := THAnimDisplacerNode.Create;
 HAnimDisplacer381.X3DName := 'Left_upper_vermillion_lip_MorphInterpolator_JinUpperLipRaiser';
-HAnimDisplacer381.X3DName := 'left_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer381.FdName.Value := 'left_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer381.SetCoordIndex([1, 2, 3]);
 HAnimDisplacer381.SetDisplacements([Vector3(0, 0.5016, 0), Vector3(0, 0.5017, 0), Vector3(0, 0.5017, 0)]);
 HAnimSegment369.FdDisplacers.Add(HAnimDisplacer381);
@@ -25777,17 +26253,17 @@ HAnimSegment369.FdChildren.Add(Transform383);
 HAnimJoint78.FdChildren.Add(HAnimSegment369);
 HAnimSegment389 := THAnimSegmentNode.Create;
 HAnimSegment389.X3DName := 'hanim_Left_upper_vermillion_lip001';
-HAnimSegment389.X3DName := 'left_upper_vermillion_lip001';
+HAnimSegment389.FdName.Value := 'left_upper_vermillion_lip001';
 HAnimDisplacer390 := THAnimDisplacerNode.Create;
 HAnimDisplacer390.X3DName := 'Left_upper_vermillion_lip001_MorphInterpolator_JinLipCornerPuller';
-HAnimDisplacer390.X3DName := 'left_upper_vermillion_lip001_morphinterpolator';
+HAnimDisplacer390.FdName.Value := 'left_upper_vermillion_lip001_morphinterpolator';
 HAnimDisplacer390.SetCoordIndex([3]);
 HAnimDisplacer390.SetDisplacements([Vector3(-1.176, 0.13, -0.375)]);
 HAnimSegment389.FdDisplacers.Add(HAnimDisplacer390);
 HAnimJoint78.FdChildren.Add(HAnimSegment389);
 HAnimSegment391 := THAnimSegmentNode.Create;
 HAnimSegment391.X3DName := 'hanim_Mid_forehead';
-HAnimSegment391.X3DName := 'mid_forehead';
+HAnimSegment391.FdName.Value := 'mid_forehead';
 Coordinate392 := TCoordinateNode.Create;
 Coordinate392.X3DName := 'Mid_forehead_COORD_JinBlink';
 Coordinate392.SetPoint([Vector3(0, 5.541, 2.824), Vector3(1.396, -3.453, 6.748), Vector3(2.374, 5.108, 2.647), Vector3(2.504, 6.733, -0.9399), Vector3(2.504, 6.89, -7.142), Vector3(1.966, 1.836, 5.915), Vector3(1.516, -7.326, 6.506), Vector3(0, -3.452, 7.111), Vector3(0, -7.396, 7.142), Vector3(-1.516, -7.326, 6.506), Vector3(-1.396, -3.453, 6.748), Vector3(-2.374, 5.108, 2.647), Vector3(-2.504, 6.733, -0.9399), Vector3(0, 7.175, -0.7764), Vector3(-2.504, 6.89, -7.142), Vector3(0, 7.396, -7.142), Vector3(0, 1.906, 6.344), Vector3(-1.966, 1.836, 5.915)]);
@@ -25818,7 +26294,7 @@ HAnimSegment391.FdChildren.Add(Transform393);
 HAnimJoint78.FdChildren.Add(HAnimSegment391);
 HAnimSegment399 := THAnimSegmentNode.Create;
 HAnimSegment399.X3DName := 'hanim_Mid_nasal_dorsum';
-HAnimSegment399.X3DName := 'mid_nasal_dorsum';
+HAnimSegment399.FdName.Value := 'mid_nasal_dorsum';
 Coordinate400 := TCoordinateNode.Create;
 Coordinate400.X3DName := 'Mid_nasal_dorsum_COORD_JinBlink';
 Coordinate400.SetPoint([Vector3(0.4273, 2.576, -1.018), Vector3(0, -2.334, 1.018), Vector3(0.2355, 0.01204, -0.9689), Vector3(0.4565, -2.593, -0.276), Vector3(-0.4273, 2.576, -1.018), Vector3(0, 2.593, -0.9668), Vector3(0, 0.1768, -0.8433), Vector3(-0.2355, 0.01204, -0.9689), Vector3(-0.4565, -2.593, -0.276)]);
@@ -25845,10 +26321,10 @@ HAnimSegment399.FdChildren.Add(Transform401);
 HAnimJoint78.FdChildren.Add(HAnimSegment399);
 HAnimSegment407 := THAnimSegmentNode.Create;
 HAnimSegment407.X3DName := 'hanim_Mid_upper_vermillion_lip';
-HAnimSegment407.X3DName := 'mid_upper_vermillion_lip';
+HAnimSegment407.FdName.Value := 'mid_upper_vermillion_lip';
 HAnimDisplacer408 := THAnimDisplacerNode.Create;
 HAnimDisplacer408.X3DName := 'Mid_upper_vermillion_lip_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer408.X3DName := 'mid_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer408.FdName.Value := 'mid_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer408.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer408.SetDisplacements([Vector3(0, 0.4846, 0), Vector3(0, 0.4847, 0), Vector3(0, 0.4847, 0), Vector3(0, 0.4846, 0), Vector3(0, 0.4846, 0), Vector3(0, 0.4847, 0)]);
 HAnimSegment407.FdDisplacers.Add(HAnimDisplacer408);
@@ -25858,43 +26334,43 @@ end;
 procedure InitFacialAnimationComparisonScriptsPart562;
 begin
 HAnimDisplacer409.X3DName := 'Mid_upper_vermillion_lip_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer409.X3DName := 'mid_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer409.FdName.Value := 'mid_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer409.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer409.SetDisplacements([Vector3(0, 0.1404, 0), Vector3(0, 0.187, 0), Vector3(0, 0.187, 0), Vector3(0, 0.1404, 0), Vector3(0, 0.2285, 0), Vector3(0, 0.2207, 0)]);
 HAnimSegment407.FdDisplacers.Add(HAnimDisplacer409);
 HAnimDisplacer410 := THAnimDisplacerNode.Create;
 HAnimDisplacer410.X3DName := 'Mid_upper_vermillion_lip_MorphInterpolator_JinDimpler';
-HAnimDisplacer410.X3DName := 'mid_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer410.FdName.Value := 'mid_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer410.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer410.SetDisplacements([Vector3(0, -0.0689, 0.0448), Vector3(0, -0.0435, 0.4552), Vector3(0, -0.0435, 0.4552), Vector3(0, -0.0689, 0.0448), Vector3(0, -0.0689, 0.0448), Vector3(0, -0.0435, 0.4552)]);
 HAnimSegment407.FdDisplacers.Add(HAnimDisplacer410);
 HAnimDisplacer411 := THAnimDisplacerNode.Create;
 HAnimDisplacer411.X3DName := 'Mid_upper_vermillion_lip_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer411.X3DName := 'mid_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer411.FdName.Value := 'mid_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer411.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer411.SetDisplacements([Vector3(0, -0.0221, 0.1251), Vector3(0, 0.0541, 0.5977), Vector3(0, 0.0541, 0.5977), Vector3(0, -0.0514, -0.0369), Vector3(0, -0.0514, -0.0369), Vector3(0, 0.0541, 0.5977)]);
 HAnimSegment407.FdDisplacers.Add(HAnimDisplacer411);
 HAnimDisplacer412 := THAnimDisplacerNode.Create;
 HAnimDisplacer412.X3DName := 'Mid_upper_vermillion_lip_MorphInterpolator_JinLipFunneler';
-HAnimDisplacer412.X3DName := 'mid_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer412.FdName.Value := 'mid_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer412.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer412.SetDisplacements([Vector3(-0.0737, 0.1633, 0.5282), Vector3(0, 0.1237, 0.8777), Vector3(0, 0.1237, 0.8777), Vector3(0.0737, 0.1633, 0.5282), Vector3(0, 0.107, 0.5282), Vector3(0, 0.1237, 0.8777)]);
 HAnimSegment407.FdDisplacers.Add(HAnimDisplacer412);
 HAnimDisplacer413 := THAnimDisplacerNode.Create;
 HAnimDisplacer413.X3DName := 'Mid_upper_vermillion_lip_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer413.X3DName := 'mid_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer413.FdName.Value := 'mid_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer413.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer413.SetDisplacements([Vector3(-0.0978, 0, 0.5662), Vector3(-0.0413, 0, 0.3659), Vector3(-0.0413, 0, 0.3659), Vector3(0.0156, 0, 0.5662), Vector3(-0.0411, 0, 0.5662), Vector3(-0.0413, 0, 0.3659)]);
 HAnimSegment407.FdDisplacers.Add(HAnimDisplacer413);
 HAnimDisplacer414 := THAnimDisplacerNode.Create;
 HAnimDisplacer414.X3DName := 'Mid_upper_vermillion_lip_MorphInterpolator_JinLipSuck';
-HAnimDisplacer414.X3DName := 'mid_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer414.FdName.Value := 'mid_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer414.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer414.SetDisplacements([Vector3(0, -0.5204, -0.6547), Vector3(0, -0.135, -0.2472), Vector3(0, -0.135, -0.2472), Vector3(0, -0.5204, -0.6547), Vector3(0, -0.5204, -0.6547), Vector3(0, -0.135, -0.2472)]);
 HAnimSegment407.FdDisplacers.Add(HAnimDisplacer414);
 HAnimDisplacer415 := THAnimDisplacerNode.Create;
 HAnimDisplacer415.X3DName := 'Mid_upper_vermillion_lip_MorphInterpolator_JinLipTightener';
-HAnimDisplacer415.X3DName := 'mid_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer415.FdName.Value := 'mid_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer415.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer415.SetDisplacements([Vector3(-0.0415, -0.0383, 0.241), Vector3(-0.0415, -0.0352, 0.6946), Vector3(0.0415, -0.0352, 0.6946), Vector3(0.0415, -0.0383, 0.241), Vector3(0, -0.0383, 0.241), Vector3(0, -0.0352, 0.6946)]);
 end;
@@ -25904,13 +26380,13 @@ begin
 HAnimSegment407.FdDisplacers.Add(HAnimDisplacer415);
 HAnimDisplacer416 := THAnimDisplacerNode.Create;
 HAnimDisplacer416.X3DName := 'Mid_upper_vermillion_lip_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer416.X3DName := 'mid_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer416.FdName.Value := 'mid_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer416.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer416.SetDisplacements([Vector3(0, 0.2683, 0), Vector3(0, 0.2684, 0), Vector3(0, 0.2684, 0), Vector3(0, 0.2683, 0), Vector3(0, 0.2683, 0), Vector3(0, 0.2684, 0)]);
 HAnimSegment407.FdDisplacers.Add(HAnimDisplacer416);
 HAnimDisplacer417 := THAnimDisplacerNode.Create;
 HAnimDisplacer417.X3DName := 'Mid_upper_vermillion_lip_MorphInterpolator_JinUpperLipRaiser';
-HAnimDisplacer417.X3DName := 'mid_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer417.FdName.Value := 'mid_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer417.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer417.SetDisplacements([Vector3(0, 0.5016, 0), Vector3(0, 0.5017, 0), Vector3(0, 0.5017, 0), Vector3(0, 0.5016, 0), Vector3(0, 0.5016, 0), Vector3(0, 0.5017, 0)]);
 HAnimSegment407.FdDisplacers.Add(HAnimDisplacer417);
@@ -25940,14 +26416,14 @@ HAnimSegment407.FdChildren.Add(Transform419);
 HAnimJoint78.FdChildren.Add(HAnimSegment407);
 HAnimSegment425 := THAnimSegmentNode.Create;
 HAnimSegment425.X3DName := 'hanim_Nasal_tip';
-HAnimSegment425.X3DName := 'nasal_tip';
+HAnimSegment425.FdName.Value := 'nasal_tip';
 end;
 
 procedure InitFacialAnimationComparisonScriptsPart564;
 begin
 HAnimDisplacer426 := THAnimDisplacerNode.Create;
 HAnimDisplacer426.X3DName := 'Nasal_tip_MorphInterpolator_JinNasolabialDeepener';
-HAnimDisplacer426.X3DName := 'nasal_tip_morphinterpolator';
+HAnimDisplacer426.FdName.Value := 'nasal_tip_morphinterpolator';
 HAnimDisplacer426.SetCoordIndex([3, 8]);
 HAnimDisplacer426.SetDisplacements([Vector3(0.3849, 0, 0), Vector3(-0.3849, 0, 0)]);
 HAnimSegment425.FdDisplacers.Add(HAnimDisplacer426);
@@ -25977,10 +26453,10 @@ HAnimSegment425.FdChildren.Add(Transform428);
 HAnimJoint78.FdChildren.Add(HAnimSegment425);
 HAnimSegment434 := THAnimSegmentNode.Create;
 HAnimSegment434.X3DName := 'hanim_Neck';
-HAnimSegment434.X3DName := 'neck';
+HAnimSegment434.FdName.Value := 'neck';
 HAnimDisplacer435 := THAnimDisplacerNode.Create;
 HAnimDisplacer435.X3DName := 'Neck_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer435.X3DName := 'neck_morphinterpolator';
+HAnimDisplacer435.FdName.Value := 'neck_morphinterpolator';
 HAnimDisplacer435.SetCoordIndex([0, 1, 2, 6, 8, 10]);
 HAnimDisplacer435.SetDisplacements([Vector3(0, 0.156, 0), Vector3(0, 0.373, 0), Vector3(0, 0.485, 0), Vector3(0.0193, 1.002, -0.758), Vector3(-0.261, 0.915, -1.261), Vector3(-0.281, 0.915, -0.875)]);
 HAnimSegment434.FdDisplacers.Add(HAnimDisplacer435);
@@ -25990,31 +26466,31 @@ end;
 procedure InitFacialAnimationComparisonScriptsPart565;
 begin
 HAnimDisplacer436.X3DName := 'Neck_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer436.X3DName := 'neck_morphinterpolator';
+HAnimDisplacer436.FdName.Value := 'neck_morphinterpolator';
 HAnimDisplacer436.SetCoordIndex([1, 4, 7, 8, 10]);
 HAnimDisplacer436.SetDisplacements([Vector3(0, 0.407, 0.199), Vector3(0, -0.009, 0), Vector3(0, 0.038, 0), Vector3(0, -0.076, 0), Vector3(0, -0.076, 0)]);
 HAnimSegment434.FdDisplacers.Add(HAnimDisplacer436);
 HAnimDisplacer437 := THAnimDisplacerNode.Create;
 HAnimDisplacer437.X3DName := 'Neck_MorphInterpolator_JinDimpler';
-HAnimDisplacer437.X3DName := 'neck_morphinterpolator';
+HAnimDisplacer437.FdName.Value := 'neck_morphinterpolator';
 HAnimDisplacer437.SetCoordIndex([2, 4, 8, 10]);
 HAnimDisplacer437.SetDisplacements([Vector3(0.363, 0.369, -1.625), Vector3(0.389, 0.369, -1.1236), Vector3(-0.364, -0.024, -1.625), Vector3(-0.39, -0.024, -1.1236)]);
 HAnimSegment434.FdDisplacers.Add(HAnimDisplacer437);
 HAnimDisplacer438 := THAnimDisplacerNode.Create;
 HAnimDisplacer438.X3DName := 'Neck_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer438.X3DName := 'neck_morphinterpolator';
+HAnimDisplacer438.FdName.Value := 'neck_morphinterpolator';
 HAnimDisplacer438.SetCoordIndex([4, 8, 10]);
 HAnimDisplacer438.SetDisplacements([Vector3(0.217, -0.716, -0.609), Vector3(-0.19, -0.716, -0.879), Vector3(-0.203, -0.716, -0.609)]);
 HAnimSegment434.FdDisplacers.Add(HAnimDisplacer438);
 HAnimDisplacer439 := THAnimDisplacerNode.Create;
 HAnimDisplacer439.X3DName := 'Neck_MorphInterpolator_JinLipStretcher';
-HAnimDisplacer439.X3DName := 'neck_morphinterpolator';
+HAnimDisplacer439.FdName.Value := 'neck_morphinterpolator';
 HAnimDisplacer439.SetCoordIndex([2, 3, 4, 8, 9, 10]);
 HAnimDisplacer439.SetDisplacements([Vector3(0.863, -0.058, -4.372), Vector3(1.197, -0.058, -3.6409), Vector3(0.927, -0.058, -3.133), Vector3(-0.938, -0.058, -4.372), Vector3(-1.272, -0.058, -3.6409), Vector3(-1.002, -0.058, -3.133)]);
 HAnimSegment434.FdDisplacers.Add(HAnimDisplacer439);
 HAnimDisplacer440 := THAnimDisplacerNode.Create;
 HAnimDisplacer440.X3DName := 'Neck_MorphInterpolator_JinLowerLipDepressor';
-HAnimDisplacer440.X3DName := 'neck_morphinterpolator';
+HAnimDisplacer440.FdName.Value := 'neck_morphinterpolator';
 HAnimDisplacer440.SetCoordIndex([6]);
 HAnimDisplacer440.SetDisplacements([Vector3(0, -0.299, 0)]);
 HAnimSegment434.FdDisplacers.Add(HAnimDisplacer440);
@@ -26048,28 +26524,28 @@ HAnimSegment434.FdChildren.Add(Transform442);
 HAnimJoint78.FdChildren.Add(HAnimSegment434);
 HAnimSegment448 := THAnimSegmentNode.Create;
 HAnimSegment448.X3DName := 'hanim_Occipital_scalp';
-HAnimSegment448.X3DName := 'occipital_scalp';
+HAnimSegment448.FdName.Value := 'occipital_scalp';
 HAnimDisplacer449 := THAnimDisplacerNode.Create;
 HAnimDisplacer449.X3DName := 'Occipital_scalp_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer449.X3DName := 'occipital_scalp_morphinterpolator';
+HAnimDisplacer449.FdName.Value := 'occipital_scalp_morphinterpolator';
 HAnimDisplacer449.SetCoordIndex([3, 12, 64, 82, 88, 96]);
 HAnimDisplacer449.SetDisplacements([Vector3(0, 0.84, 0), Vector3(0, 0.838, 0), Vector3(0, 0.838, 0), Vector3(0, 0.16, 0), Vector3(0, 0.84, 0), Vector3(0, 0.15, 0)]);
 HAnimSegment448.FdDisplacers.Add(HAnimDisplacer449);
 HAnimDisplacer450 := THAnimDisplacerNode.Create;
 HAnimDisplacer450.X3DName := 'Occipital_scalp_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer450.X3DName := 'occipital_scalp_morphinterpolator';
+HAnimDisplacer450.FdName.Value := 'occipital_scalp_morphinterpolator';
 HAnimDisplacer450.SetCoordIndex([82, 96, 106]);
 HAnimDisplacer450.SetDisplacements([Vector3(0, 0.7, 0.36), Vector3(0, 0.75, 0.3638), Vector3(0, 0.11, 0)]);
 HAnimSegment448.FdDisplacers.Add(HAnimDisplacer450);
 HAnimDisplacer451 := THAnimDisplacerNode.Create;
 HAnimDisplacer451.X3DName := 'Occipital_scalp_MorphInterpolator_JinDimpler';
-HAnimDisplacer451.X3DName := 'occipital_scalp_morphinterpolator';
+HAnimDisplacer451.FdName.Value := 'occipital_scalp_morphinterpolator';
 HAnimDisplacer451.SetCoordIndex([27]);
 HAnimDisplacer451.SetDisplacements([Vector3(-0.001, 0.39, 0)]);
 HAnimSegment448.FdDisplacers.Add(HAnimDisplacer451);
 HAnimDisplacer452 := THAnimDisplacerNode.Create;
 HAnimDisplacer452.X3DName := 'Occipital_scalp_MorphInterpolator_JinJawDrop';
-HAnimDisplacer452.X3DName := 'occipital_scalp_morphinterpolator';
+HAnimDisplacer452.FdName.Value := 'occipital_scalp_morphinterpolator';
 HAnimDisplacer452.SetCoordIndex([106]);
 HAnimDisplacer452.SetDisplacements([Vector3(0, -0.31, 0)]);
 HAnimSegment448.FdDisplacers.Add(HAnimDisplacer452);
@@ -29610,28 +30086,28 @@ HAnimSegment448.FdChildren.Add(Transform454);
 HAnimJoint78.FdChildren.Add(HAnimSegment448);
 HAnimSegment460 := THAnimSegmentNode.Create;
 HAnimSegment460.X3DName := 'hanim_Philtrum';
-HAnimSegment460.X3DName := 'philtrum';
+HAnimSegment460.FdName.Value := 'philtrum';
 HAnimDisplacer461 := THAnimDisplacerNode.Create;
 HAnimDisplacer461.X3DName := 'Philtrum_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer461.X3DName := 'philtrum_morphinterpolator';
+HAnimDisplacer461.FdName.Value := 'philtrum_morphinterpolator';
 HAnimDisplacer461.SetCoordIndex([1, 2, 3]);
 HAnimDisplacer461.SetDisplacements([Vector3(0, 0.4847, 0), Vector3(0, 0.4847, 0), Vector3(0, 0.4847, 0)]);
 HAnimSegment460.FdDisplacers.Add(HAnimDisplacer461);
 HAnimDisplacer462 := THAnimDisplacerNode.Create;
 HAnimDisplacer462.X3DName := 'Philtrum_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer462.X3DName := 'philtrum_morphinterpolator';
+HAnimDisplacer462.FdName.Value := 'philtrum_morphinterpolator';
 HAnimDisplacer462.SetCoordIndex([1, 2, 3]);
 HAnimDisplacer462.SetDisplacements([Vector3(0, 0.2286, 0), Vector3(0, 0.1405, 0), Vector3(0, 0.1405, 0)]);
 HAnimSegment460.FdDisplacers.Add(HAnimDisplacer462);
 HAnimDisplacer463 := THAnimDisplacerNode.Create;
 HAnimDisplacer463.X3DName := 'Philtrum_MorphInterpolator_JinDimpler';
-HAnimDisplacer463.X3DName := 'philtrum_morphinterpolator';
+HAnimDisplacer463.FdName.Value := 'philtrum_morphinterpolator';
 HAnimDisplacer463.SetCoordIndex([1, 2, 3]);
 HAnimDisplacer463.SetDisplacements([Vector3(0, -0.0689, 0.0447), Vector3(0, -0.0689, 0.0447), Vector3(0, -0.0689, 0.0447)]);
 HAnimSegment460.FdDisplacers.Add(HAnimDisplacer463);
 HAnimDisplacer464 := THAnimDisplacerNode.Create;
 HAnimDisplacer464.X3DName := 'Philtrum_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer464.X3DName := 'philtrum_morphinterpolator';
+HAnimDisplacer464.FdName.Value := 'philtrum_morphinterpolator';
 HAnimDisplacer464.SetCoordIndex([1, 2, 3]);
 HAnimDisplacer464.SetDisplacements([Vector3(0, -0.0514, -0.037), Vector3(0, -0.0514, -0.037), Vector3(0, -0.0514, -0.037)]);
 HAnimSegment460.FdDisplacers.Add(HAnimDisplacer464);
@@ -29641,37 +30117,37 @@ end;
 
 procedure InitFacialAnimationComparisonScriptsPart648;
 begin
-HAnimDisplacer465.X3DName := 'philtrum_morphinterpolator';
+HAnimDisplacer465.FdName.Value := 'philtrum_morphinterpolator';
 HAnimDisplacer465.SetCoordIndex([1, 2, 3]);
 HAnimDisplacer465.SetDisplacements([Vector3(0, 0.1071, 0.5281), Vector3(-0.0737, 0.1634, 0.5281), Vector3(0.0737, 0.1634, 0.5281)]);
 HAnimSegment460.FdDisplacers.Add(HAnimDisplacer465);
 HAnimDisplacer466 := THAnimDisplacerNode.Create;
 HAnimDisplacer466.X3DName := 'Philtrum_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer466.X3DName := 'philtrum_morphinterpolator';
+HAnimDisplacer466.FdName.Value := 'philtrum_morphinterpolator';
 HAnimDisplacer466.SetCoordIndex([1, 2, 3]);
 HAnimDisplacer466.SetDisplacements([Vector3(-0.0411, 0, 0.5662), Vector3(-0.0978, 0, 0.5662), Vector3(0.0156, 0, 0.5662)]);
 HAnimSegment460.FdDisplacers.Add(HAnimDisplacer466);
 HAnimDisplacer467 := THAnimDisplacerNode.Create;
 HAnimDisplacer467.X3DName := 'Philtrum_MorphInterpolator_JinLipSuck';
-HAnimDisplacer467.X3DName := 'philtrum_morphinterpolator';
+HAnimDisplacer467.FdName.Value := 'philtrum_morphinterpolator';
 HAnimDisplacer467.SetCoordIndex([1, 2, 3]);
 HAnimDisplacer467.SetDisplacements([Vector3(0, -0.5204, -0.6548), Vector3(0, -0.5204, -0.6548), Vector3(0, -0.5204, -0.6548)]);
 HAnimSegment460.FdDisplacers.Add(HAnimDisplacer467);
 HAnimDisplacer468 := THAnimDisplacerNode.Create;
 HAnimDisplacer468.X3DName := 'Philtrum_MorphInterpolator_JinLipTightener';
-HAnimDisplacer468.X3DName := 'philtrum_morphinterpolator';
+HAnimDisplacer468.FdName.Value := 'philtrum_morphinterpolator';
 HAnimDisplacer468.SetCoordIndex([1, 2, 3]);
 HAnimDisplacer468.SetDisplacements([Vector3(0, -0.0383, 0.2409), Vector3(-0.0415, -0.0383, 0.2409), Vector3(0.0415, -0.0383, 0.2409)]);
 HAnimSegment460.FdDisplacers.Add(HAnimDisplacer468);
 HAnimDisplacer469 := THAnimDisplacerNode.Create;
 HAnimDisplacer469.X3DName := 'Philtrum_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer469.X3DName := 'philtrum_morphinterpolator';
+HAnimDisplacer469.FdName.Value := 'philtrum_morphinterpolator';
 HAnimDisplacer469.SetCoordIndex([1, 2, 3]);
 HAnimDisplacer469.SetDisplacements([Vector3(0, 0.2684, 0), Vector3(0, 0.2684, 0), Vector3(0, 0.2684, 0)]);
 HAnimSegment460.FdDisplacers.Add(HAnimDisplacer469);
 HAnimDisplacer470 := THAnimDisplacerNode.Create;
 HAnimDisplacer470.X3DName := 'Philtrum_MorphInterpolator_JinUpperLipRaiser';
-HAnimDisplacer470.X3DName := 'philtrum_morphinterpolator';
+HAnimDisplacer470.FdName.Value := 'philtrum_morphinterpolator';
 HAnimDisplacer470.SetCoordIndex([1, 2, 3]);
 HAnimDisplacer470.SetDisplacements([Vector3(0, 0.5016, 0), Vector3(0, 0.5016, 0), Vector3(0, 0.5016, 0)]);
 HAnimSegment460.FdDisplacers.Add(HAnimDisplacer470);
@@ -29705,22 +30181,22 @@ HAnimSegment460.FdChildren.Add(Transform472);
 HAnimJoint78.FdChildren.Add(HAnimSegment460);
 HAnimSegment478 := THAnimSegmentNode.Create;
 HAnimSegment478.X3DName := 'hanim_Right_bulbar_conjunctiva';
-HAnimSegment478.X3DName := 'right_bulbar_conjunctiva';
+HAnimSegment478.FdName.Value := 'right_bulbar_conjunctiva';
 HAnimDisplacer479 := THAnimDisplacerNode.Create;
 HAnimDisplacer479.X3DName := 'Right_bulbar_conjunctiva_MorphInterpolator_JinBrowLowerer';
-HAnimDisplacer479.X3DName := 'right_bulbar_conjunctiva_morphinterpolator';
+HAnimDisplacer479.FdName.Value := 'right_bulbar_conjunctiva_morphinterpolator';
 HAnimDisplacer479.SetCoordIndex([3, 4, 14]);
 HAnimDisplacer479.SetDisplacements([Vector3(0, -0.0591, 0), Vector3(0, -0.059, 0), Vector3(0.5563, -0.507, 0)]);
 HAnimSegment478.FdDisplacers.Add(HAnimDisplacer479);
 HAnimDisplacer480 := THAnimDisplacerNode.Create;
 HAnimDisplacer480.X3DName := 'Right_bulbar_conjunctiva_MorphInterpolator_JinInnerBrowRaiser';
-HAnimDisplacer480.X3DName := 'right_bulbar_conjunctiva_morphinterpolator';
+HAnimDisplacer480.FdName.Value := 'right_bulbar_conjunctiva_morphinterpolator';
 HAnimDisplacer480.SetCoordIndex([14]);
 HAnimDisplacer480.SetDisplacements([Vector3(0, 0.384, 0)]);
 HAnimSegment478.FdDisplacers.Add(HAnimDisplacer480);
 HAnimDisplacer481 := THAnimDisplacerNode.Create;
 HAnimDisplacer481.X3DName := 'Right_bulbar_conjunctiva_MorphInterpolator_JinLidTightener';
-HAnimDisplacer481.X3DName := 'right_bulbar_conjunctiva_morphinterpolator';
+HAnimDisplacer481.FdName.Value := 'right_bulbar_conjunctiva_morphinterpolator';
 HAnimDisplacer481.SetCoordIndex([3, 4, 5, 7, 8, 9, 11, 12, 15, 21, 25, 26]);
 HAnimDisplacer481.SetDisplacements([Vector3(0, -0.3349, 0), Vector3(0, -0.3349, 0), Vector3(0, 0.3017, 0), Vector3(0, 0.1097, 0), Vector3(0.123, 0.2263, 0), Vector3(0, -0.3349, 0), Vector3(0, 0.302, 0), Vector3(0, 0.151, 0), Vector3(0, 0.151, 0), Vector3(0, 0.151, 0), Vector3(0, 0.151, 0), Vector3(0, -0.335, 0)]);
 HAnimSegment478.FdDisplacers.Add(HAnimDisplacer481);
@@ -29730,13 +30206,13 @@ end;
 procedure InitFacialAnimationComparisonScriptsPart650;
 begin
 HAnimDisplacer482.X3DName := 'Right_bulbar_conjunctiva_MorphInterpolator_JinOuterBrowRaiser';
-HAnimDisplacer482.X3DName := 'right_bulbar_conjunctiva_morphinterpolator';
+HAnimDisplacer482.FdName.Value := 'right_bulbar_conjunctiva_morphinterpolator';
 HAnimDisplacer482.SetCoordIndex([19]);
 HAnimDisplacer482.SetDisplacements([Vector3(0, 0.135, 0)]);
 HAnimSegment478.FdDisplacers.Add(HAnimDisplacer482);
 HAnimDisplacer483 := THAnimDisplacerNode.Create;
 HAnimDisplacer483.X3DName := 'Right_bulbar_conjunctiva_MorphInterpolator_JinUpperLidRaiser';
-HAnimDisplacer483.X3DName := 'right_bulbar_conjunctiva_morphinterpolator';
+HAnimDisplacer483.FdName.Value := 'right_bulbar_conjunctiva_morphinterpolator';
 HAnimDisplacer483.SetCoordIndex([3, 4, 6, 9, 26]);
 HAnimDisplacer483.SetDisplacements([Vector3(0, 0.4975, 0), Vector3(0, 0.498, 0), Vector3(0, 0.4976, 0), Vector3(0, 0.498, 0), Vector3(0, 0.497, 0)]);
 HAnimSegment478.FdDisplacers.Add(HAnimDisplacer483);
@@ -29766,50 +30242,50 @@ HAnimSegment478.FdChildren.Add(Transform485);
 HAnimJoint78.FdChildren.Add(HAnimSegment478);
 HAnimSegment491 := THAnimSegmentNode.Create;
 HAnimSegment491.X3DName := 'hanim_Right_cheek';
-HAnimSegment491.X3DName := 'right_cheek';
+HAnimSegment491.FdName.Value := 'right_cheek';
 HAnimDisplacer492 := THAnimDisplacerNode.Create;
 HAnimDisplacer492.X3DName := 'Right_cheek_MorphInterpolator_JinCheekPuffer';
 end;
 
 procedure InitFacialAnimationComparisonScriptsPart651;
 begin
-HAnimDisplacer492.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer492.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer492.SetCoordIndex([4, 10, 11, 25, 26, 31, 32, 33, 34]);
 HAnimDisplacer492.SetDisplacements([Vector3(0, 0.8378, 0), Vector3(0, 0.8382, 0), Vector3(0, 0.838, 0), Vector3(0, 0.838, 0), Vector3(0, 0.838, 0), Vector3(0, 0.8376, 0), Vector3(0, 0.8381, 0), Vector3(0, 0.8383, 0), Vector3(-0.591, 1.322, 0.107)]);
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer492);
 HAnimDisplacer493 := THAnimDisplacerNode.Create;
 HAnimDisplacer493.X3DName := 'Right_cheek_MorphInterpolator_JinCheekRaiser';
-HAnimDisplacer493.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer493.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer493.SetCoordIndex([4, 6, 7, 8, 9, 10, 11, 12, 13, 17, 19, 24, 29, 30, 31, 32]);
 HAnimDisplacer493.SetDisplacements([Vector3(-0.6734, 0.6214, 0.174), Vector3(0, 0.1, 0.079), Vector3(0, 0.134, -0.107), Vector3(-0.299, 0.38, -0.184), Vector3(0, 0.268, 0.099), Vector3(0.0317, 1.7512, 0.87), Vector3(-0.255, 1.233, 0.181), Vector3(-0.029, 1.5769, 1.5), Vector3(-0.588, 1.4349, 0.0324), Vector3(0, 0.462, 0.3972), Vector3(0, 0.6417, 0), Vector3(0, 0.754, 0), Vector3(0, 0.067, -0.082), Vector3(0, 0.268, 0), Vector3(-0.001, 1.3996, 0.448), Vector3(0, 0.2915, 0.183)]);
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer493);
 HAnimDisplacer494 := THAnimDisplacerNode.Create;
 HAnimDisplacer494.X3DName := 'Right_cheek_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer494.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer494.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer494.SetCoordIndex([34]);
 HAnimDisplacer494.SetDisplacements([Vector3(0, -0.137, 0)]);
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer494);
 HAnimDisplacer495 := THAnimDisplacerNode.Create;
 HAnimDisplacer495.X3DName := 'Right_cheek_MorphInterpolator_JinDimpler';
-HAnimDisplacer495.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer495.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer495.SetCoordIndex([18, 34]);
 HAnimDisplacer495.SetDisplacements([Vector3(0.407, 0.417, 0.179), Vector3(-0.379, 0.396, 0.153)]);
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer495);
 HAnimDisplacer496 := THAnimDisplacerNode.Create;
 HAnimDisplacer496.X3DName := 'Right_cheek_MorphInterpolator_JinJawDrop';
-HAnimDisplacer496.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer496.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer496.SetCoordIndex([3, 5, 15]);
 HAnimDisplacer496.SetDisplacements([Vector3(0, -0.616, 0), Vector3(0, -0.616, 0), Vector3(0, -0.616, 0)]);
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer496);
 HAnimDisplacer497 := THAnimDisplacerNode.Create;
 HAnimDisplacer497.X3DName := 'Right_cheek_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer497.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer497.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer497.SetCoordIndex([34]);
 HAnimDisplacer497.SetDisplacements([Vector3(-0.197, -0.702, 0.078)]);
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer497);
 HAnimDisplacer498 := THAnimDisplacerNode.Create;
 HAnimDisplacer498.X3DName := 'Right_cheek_MorphInterpolator_JinLipCornerPuller';
-HAnimDisplacer498.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer498.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer498.SetCoordIndex([1, 8, 12, 34]);
 HAnimDisplacer498.SetDisplacements([Vector3(-0.473, -0.03, -0.642), Vector3(-1.14, 0, -1.022), Vector3(-0.583, -0.05, -0.383), Vector3(-1.176, 0.13, -0.375)]);
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer498);
@@ -29819,43 +30295,43 @@ procedure InitFacialAnimationComparisonScriptsPart652;
 begin
 HAnimDisplacer499 := THAnimDisplacerNode.Create;
 HAnimDisplacer499.X3DName := 'Right_cheek_MorphInterpolator_JinLipFunneler';
-HAnimDisplacer499.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer499.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer499.SetCoordIndex([5, 16, 18, 32, 33, 34]);
 HAnimDisplacer499.SetDisplacements([Vector3(0, 0, 0.234), Vector3(0, 0, 0.152), Vector3(0, 0, 0.084), Vector3(0, 0, 0.414), Vector3(0, 0, 0.109), Vector3(0.835, 0, 1.064)]);
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer499);
 HAnimDisplacer500 := THAnimDisplacerNode.Create;
 HAnimDisplacer500.X3DName := 'Right_cheek_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer500.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer500.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer500.SetCoordIndex([5, 34]);
 HAnimDisplacer500.SetDisplacements([Vector3(0, 0, 0.163), Vector3(0.909, 0, 0.46)]);
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer500);
 HAnimDisplacer501 := THAnimDisplacerNode.Create;
 HAnimDisplacer501.X3DName := 'Right_cheek_MorphInterpolator_JinLipsPart';
-HAnimDisplacer501.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer501.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer501.SetCoordIndex([5]);
 HAnimDisplacer501.SetDisplacements([Vector3(0, -0.083, -0.001)]);
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer501);
 HAnimDisplacer502 := THAnimDisplacerNode.Create;
 HAnimDisplacer502.X3DName := 'Right_cheek_MorphInterpolator_JinLipStretcher';
-HAnimDisplacer502.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer502.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer502.SetCoordIndex([18, 34]);
 HAnimDisplacer502.SetDisplacements([Vector3(-1.335, -0.029, -0.124), Vector3(-0.974, 0.009, 0.026)]);
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer502);
 HAnimDisplacer503 := THAnimDisplacerNode.Create;
 HAnimDisplacer503.X3DName := 'Right_cheek_MorphInterpolator_JinLipSuck';
-HAnimDisplacer503.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer503.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer503.SetCoordIndex([34]);
 HAnimDisplacer503.SetDisplacements([Vector3(-0.125, 0, 0)]);
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer503);
 HAnimDisplacer504 := THAnimDisplacerNode.Create;
 HAnimDisplacer504.X3DName := 'Right_cheek_MorphInterpolator_JinLipTightener';
-HAnimDisplacer504.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer504.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer504.SetCoordIndex([34]);
 HAnimDisplacer504.SetDisplacements([Vector3(0.521, 0.17, 1.038)]);
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer504);
 HAnimDisplacer505 := THAnimDisplacerNode.Create;
 HAnimDisplacer505.X3DName := 'Right_cheek_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer505.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer505.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer505.SetCoordIndex([2, 3, 5, 14, 15, 18, 22, 34]);
 end;
 
@@ -29865,13 +30341,13 @@ HAnimDisplacer505.SetDisplacements([Vector3(0, -0.909, 0.074), Vector3(0, -2.034
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer505);
 HAnimDisplacer506 := THAnimDisplacerNode.Create;
 HAnimDisplacer506.X3DName := 'Right_cheek_MorphInterpolator_JinNoseWrinkler';
-HAnimDisplacer506.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer506.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer506.SetCoordIndex([25, 26, 32, 33]);
 HAnimDisplacer506.SetDisplacements([Vector3(0.078, 0.5523, 0), Vector3(0, 0.376, 0), Vector3(0.146, 0.2645, 0), Vector3(0, 0.4707, 0)]);
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer506);
 HAnimDisplacer507 := THAnimDisplacerNode.Create;
 HAnimDisplacer507.X3DName := 'Right_cheek_MorphInterpolator_JinUpperLipRaiser';
-HAnimDisplacer507.X3DName := 'right_cheek_morphinterpolator';
+HAnimDisplacer507.FdName.Value := 'right_cheek_morphinterpolator';
 HAnimDisplacer507.SetCoordIndex([25, 26, 33]);
 HAnimDisplacer507.SetDisplacements([Vector3(0, 0.2937, 0), Vector3(0, 0.2937, 0), Vector3(0, 0.5019, 0)]);
 HAnimSegment491.FdDisplacers.Add(HAnimDisplacer507);
@@ -29905,28 +30381,28 @@ end;
 
 procedure InitFacialAnimationComparisonScriptsPart654;
 begin
-HAnimSegment515.X3DName := 'right_dorsum';
+HAnimSegment515.FdName.Value := 'right_dorsum';
 HAnimDisplacer516 := THAnimDisplacerNode.Create;
 HAnimDisplacer516.X3DName := 'Right_dorsum_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer516.X3DName := 'right_dorsum_morphinterpolator';
+HAnimDisplacer516.FdName.Value := 'right_dorsum_morphinterpolator';
 HAnimDisplacer516.SetCoordIndex([5]);
 HAnimDisplacer516.SetDisplacements([Vector3(0, 0.838, 0)]);
 HAnimSegment515.FdDisplacers.Add(HAnimDisplacer516);
 HAnimDisplacer517 := THAnimDisplacerNode.Create;
 HAnimDisplacer517.X3DName := 'Right_dorsum_MorphInterpolator_JinCheekRaiser';
-HAnimDisplacer517.X3DName := 'right_dorsum_morphinterpolator';
+HAnimDisplacer517.FdName.Value := 'right_dorsum_morphinterpolator';
 HAnimDisplacer517.SetCoordIndex([4]);
 HAnimDisplacer517.SetDisplacements([Vector3(0, 0.7543, 0)]);
 HAnimSegment515.FdDisplacers.Add(HAnimDisplacer517);
 HAnimDisplacer518 := THAnimDisplacerNode.Create;
 HAnimDisplacer518.X3DName := 'Right_dorsum_MorphInterpolator_JinNoseWrinkler';
-HAnimDisplacer518.X3DName := 'right_dorsum_morphinterpolator';
+HAnimDisplacer518.FdName.Value := 'right_dorsum_morphinterpolator';
 HAnimDisplacer518.SetCoordIndex([5]);
 HAnimDisplacer518.SetDisplacements([Vector3(0, 0.376, 0)]);
 HAnimSegment515.FdDisplacers.Add(HAnimDisplacer518);
 HAnimDisplacer519 := THAnimDisplacerNode.Create;
 HAnimDisplacer519.X3DName := 'Right_dorsum_MorphInterpolator_JinUpperLipRaiser';
-HAnimDisplacer519.X3DName := 'right_dorsum_morphinterpolator';
+HAnimDisplacer519.FdName.Value := 'right_dorsum_morphinterpolator';
 HAnimDisplacer519.SetCoordIndex([5]);
 HAnimDisplacer519.SetDisplacements([Vector3(0, 0.293, 0)]);
 HAnimSegment515.FdDisplacers.Add(HAnimDisplacer519);
@@ -29960,7 +30436,7 @@ HAnimSegment515.FdChildren.Add(Transform521);
 HAnimJoint78.FdChildren.Add(HAnimSegment515);
 HAnimSegment527 := THAnimSegmentNode.Create;
 HAnimSegment527.X3DName := 'hanim_Right_ear';
-HAnimSegment527.X3DName := 'right_ear';
+HAnimSegment527.FdName.Value := 'right_ear';
 Coordinate528 := TCoordinateNode.Create;
 Coordinate528.X3DName := 'Right_ear_COORD_JinBlink';
 Coordinate528.SetPoint([Vector3(-1.104, -2.879, -0.3646), Vector3(-1.92, -0.7197, -2.765), Vector3(-0.3083, -3.342, -0.3477), Vector3(-1.674, 4.039, 0.222), Vector3(-2.14, 2.313, -2.716), Vector3(-0.349, 2.504, -0.3477), Vector3(2.14, -4.039, 2.765), Vector3(0.2989, 2.568, 1.943)]);
@@ -29987,38 +30463,38 @@ HAnimSegment527.FdChildren.Add(Transform529);
 HAnimJoint78.FdChildren.Add(HAnimSegment527);
 HAnimSegment535 := THAnimSegmentNode.Create;
 HAnimSegment535.X3DName := 'hanim_Right_eyebrow';
-HAnimSegment535.X3DName := 'right_eyebrow';
+HAnimSegment535.FdName.Value := 'right_eyebrow';
 HAnimDisplacer536 := THAnimDisplacerNode.Create;
 end;
 
 procedure InitFacialAnimationComparisonScriptsPart656;
 begin
 HAnimDisplacer536.X3DName := 'Right_eyebrow_MorphInterpolator_JinBrowLowerer';
-HAnimDisplacer536.X3DName := 'right_eyebrow_morphinterpolator';
+HAnimDisplacer536.FdName.Value := 'right_eyebrow_morphinterpolator';
 HAnimDisplacer536.SetCoordIndex([0, 1, 3, 4, 5, 6, 7, 8]);
 HAnimDisplacer536.SetDisplacements([Vector3(0.5564, -0.5065, 0), Vector3(0, -0.094, 0), Vector3(0.5566, -0.5069, 0), Vector3(0.303, -0.395, 0), Vector3(0, -0.094, 0), Vector3(0.5562, -0.5066, 0), Vector3(0, -0.0941, 0), Vector3(0, -0.0942, 0)]);
 HAnimSegment535.FdDisplacers.Add(HAnimDisplacer536);
 HAnimDisplacer537 := THAnimDisplacerNode.Create;
 HAnimDisplacer537.X3DName := 'Right_eyebrow_MorphInterpolator_JinInnerBrowRaiser';
-HAnimDisplacer537.X3DName := 'right_eyebrow_morphinterpolator';
+HAnimDisplacer537.FdName.Value := 'right_eyebrow_morphinterpolator';
 HAnimDisplacer537.SetCoordIndex([0, 1, 3, 4, 6, 7]);
 HAnimDisplacer537.SetDisplacements([Vector3(0, 0.3842, 0), Vector3(0, 0.136, 0), Vector3(0, 0.384, 0), Vector3(0, 0.3843, 0), Vector3(0, 0.3842, 0), Vector3(0, 0.1354, 0)]);
 HAnimSegment535.FdDisplacers.Add(HAnimDisplacer537);
 HAnimDisplacer538 := THAnimDisplacerNode.Create;
 HAnimDisplacer538.X3DName := 'Right_eyebrow_MorphInterpolator_JinOuterBrowRaiser';
-HAnimDisplacer538.X3DName := 'right_eyebrow_morphinterpolator';
+HAnimDisplacer538.FdName.Value := 'right_eyebrow_morphinterpolator';
 HAnimDisplacer538.SetCoordIndex([1, 5, 7, 8]);
 HAnimDisplacer538.SetDisplacements([Vector3(0, 0.655, 0), Vector3(0, 0.268, 0), Vector3(0, 0.6547, 0), Vector3(0, 0.2686, 0)]);
 HAnimSegment535.FdDisplacers.Add(HAnimDisplacer538);
 HAnimDisplacer539 := THAnimDisplacerNode.Create;
 HAnimDisplacer539.X3DName := 'Right_eyebrow_MorphInterpolator_JinSquint';
-HAnimDisplacer539.X3DName := 'right_eyebrow_morphinterpolator';
+HAnimDisplacer539.FdName.Value := 'right_eyebrow_morphinterpolator';
 HAnimDisplacer539.SetCoordIndex([7, 8]);
 HAnimDisplacer539.SetDisplacements([Vector3(0, -0.4631, 0), Vector3(0, -0.4632, 0)]);
 HAnimSegment535.FdDisplacers.Add(HAnimDisplacer539);
 HAnimDisplacer540 := THAnimDisplacerNode.Create;
 HAnimDisplacer540.X3DName := 'Right_eyebrow_MorphInterpolator_JinUpperLidRaiser';
-HAnimDisplacer540.X3DName := 'right_eyebrow_morphinterpolator';
+HAnimDisplacer540.FdName.Value := 'right_eyebrow_morphinterpolator';
 HAnimDisplacer540.SetCoordIndex([6]);
 HAnimDisplacer540.SetDisplacements([Vector3(0, 0.4975, 0)]);
 HAnimSegment535.FdDisplacers.Add(HAnimDisplacer540);
@@ -30052,22 +30528,22 @@ HAnimSegment535.FdChildren.Add(Transform542);
 HAnimJoint78.FdChildren.Add(HAnimSegment535);
 HAnimSegment548 := THAnimSegmentNode.Create;
 HAnimSegment548.X3DName := 'hanim_Right_forehead';
-HAnimSegment548.X3DName := 'right_forehead';
+HAnimSegment548.FdName.Value := 'right_forehead';
 HAnimDisplacer549 := THAnimDisplacerNode.Create;
 HAnimDisplacer549.X3DName := 'Right_forehead_MorphInterpolator_JinBrowLowerer';
-HAnimDisplacer549.X3DName := 'right_forehead_morphinterpolator';
+HAnimDisplacer549.FdName.Value := 'right_forehead_morphinterpolator';
 HAnimDisplacer549.SetCoordIndex([14, 16, 20]);
 HAnimDisplacer549.SetDisplacements([Vector3(0, -0.094, 0), Vector3(0, -0.094, 0), Vector3(0.557, -0.506, 0)]);
 HAnimSegment548.FdDisplacers.Add(HAnimDisplacer549);
 HAnimDisplacer550 := THAnimDisplacerNode.Create;
 HAnimDisplacer550.X3DName := 'Right_forehead_MorphInterpolator_JinInnerBrowRaiser';
-HAnimDisplacer550.X3DName := 'right_forehead_morphinterpolator';
+HAnimDisplacer550.FdName.Value := 'right_forehead_morphinterpolator';
 HAnimDisplacer550.SetCoordIndex([16, 20]);
 HAnimDisplacer550.SetDisplacements([Vector3(0, 0.135, 0), Vector3(0, 0.384, 0)]);
 HAnimSegment548.FdDisplacers.Add(HAnimDisplacer550);
 HAnimDisplacer551 := THAnimDisplacerNode.Create;
 HAnimDisplacer551.X3DName := 'Right_forehead_MorphInterpolator_JinOuterBrowRaiser';
-HAnimDisplacer551.X3DName := 'right_forehead_morphinterpolator';
+HAnimDisplacer551.FdName.Value := 'right_forehead_morphinterpolator';
 HAnimDisplacer551.SetCoordIndex([14, 16]);
 HAnimDisplacer551.SetDisplacements([Vector3(0, 0.269, 0), Vector3(0, 0.654, 0)]);
 HAnimSegment548.FdDisplacers.Add(HAnimDisplacer551);
@@ -30101,22 +30577,22 @@ HAnimSegment548.FdChildren.Add(Transform553);
 HAnimJoint78.FdChildren.Add(HAnimSegment548);
 HAnimSegment559 := THAnimSegmentNode.Create;
 HAnimSegment559.X3DName := 'hanim_Right_lower_eyelid';
-HAnimSegment559.X3DName := 'right_lower_eyelid';
+HAnimSegment559.FdName.Value := 'right_lower_eyelid';
 HAnimDisplacer560 := THAnimDisplacerNode.Create;
 HAnimDisplacer560.X3DName := 'Right_lower_eyelid_MorphInterpolator_JinBlink';
-HAnimDisplacer560.X3DName := 'right_lower_eyelid_morphinterpolator';
+HAnimDisplacer560.FdName.Value := 'right_lower_eyelid_morphinterpolator';
 HAnimDisplacer560.SetCoordIndex([0, 1, 2, 4]);
 HAnimDisplacer560.SetDisplacements([Vector3(0, 0.1171, 0.1997), Vector3(0, 0.2271, 0.251), Vector3(0, 0.2126, 0.0762), Vector3(-0.165, 0.1045, 0)]);
 HAnimSegment559.FdDisplacers.Add(HAnimDisplacer560);
 HAnimDisplacer561 := THAnimDisplacerNode.Create;
 HAnimDisplacer561.X3DName := 'Right_lower_eyelid_MorphInterpolator_JinCheekRaiser';
-HAnimDisplacer561.X3DName := 'right_lower_eyelid_morphinterpolator';
+HAnimDisplacer561.FdName.Value := 'right_lower_eyelid_morphinterpolator';
 HAnimDisplacer561.SetCoordIndex([5, 6, 7, 8, 9, 14]);
 HAnimDisplacer561.SetDisplacements([Vector3(0, 0.1005, 0.079), Vector3(0, 0.1344, -0.107), Vector3(-0.299, 0.3808, -0.1835), Vector3(0, 0.268, 0.0997), Vector3(0, 0.2684, 0), Vector3(0, 0.067, -0.082)]);
 HAnimSegment559.FdDisplacers.Add(HAnimDisplacer561);
 HAnimDisplacer562 := THAnimDisplacerNode.Create;
 HAnimDisplacer562.X3DName := 'Right_lower_eyelid_MorphInterpolator_JinEyesClosed';
-HAnimDisplacer562.X3DName := 'right_lower_eyelid_morphinterpolator';
+HAnimDisplacer562.FdName.Value := 'right_lower_eyelid_morphinterpolator';
 HAnimDisplacer562.SetCoordIndex([0, 1, 2, 4]);
 HAnimDisplacer562.SetDisplacements([Vector3(0, 0.1171, 0.1997), Vector3(0, 0.2271, 0.251), Vector3(0, 0.2126, 0.0762), Vector3(-0.165, 0.1045, 0)]);
 HAnimSegment559.FdDisplacers.Add(HAnimDisplacer562);
@@ -30126,25 +30602,25 @@ end;
 procedure InitFacialAnimationComparisonScriptsPart659;
 begin
 HAnimDisplacer563.X3DName := 'Right_lower_eyelid_MorphInterpolator_JinLidDroop';
-HAnimDisplacer563.X3DName := 'right_lower_eyelid_morphinterpolator';
+HAnimDisplacer563.FdName.Value := 'right_lower_eyelid_morphinterpolator';
 HAnimDisplacer563.SetCoordIndex([11]);
 HAnimDisplacer563.SetDisplacements([Vector3(0, -0.349, 0)]);
 HAnimSegment559.FdDisplacers.Add(HAnimDisplacer563);
 HAnimDisplacer564 := THAnimDisplacerNode.Create;
 HAnimDisplacer564.X3DName := 'Right_lower_eyelid_MorphInterpolator_JinLidTightener';
-HAnimDisplacer564.X3DName := 'right_lower_eyelid_morphinterpolator';
+HAnimDisplacer564.FdName.Value := 'right_lower_eyelid_morphinterpolator';
 HAnimDisplacer564.SetCoordIndex([0, 1, 2, 3, 4, 10]);
 HAnimDisplacer564.SetDisplacements([Vector3(0, 0.3018, 0), Vector3(0, 0.1101, 0), Vector3(0.123, 0.2262, 0), Vector3(0, 0.3018, 0), Vector3(0, 0.1513, 0), Vector3(0, 0.1512, 0)]);
 HAnimSegment559.FdDisplacers.Add(HAnimDisplacer564);
 HAnimDisplacer565 := THAnimDisplacerNode.Create;
 HAnimDisplacer565.X3DName := 'Right_lower_eyelid_MorphInterpolator_JinSquint';
-HAnimDisplacer565.X3DName := 'right_lower_eyelid_morphinterpolator';
+HAnimDisplacer565.FdName.Value := 'right_lower_eyelid_morphinterpolator';
 HAnimDisplacer565.SetCoordIndex([0, 1, 2, 3, 4, 10, 11, 12]);
 HAnimDisplacer565.SetDisplacements([Vector3(0, 0.6387, 0.7019), Vector3(0, 0.3839, 0.263), Vector3(0, 0.499, 0.4721), Vector3(0, 0.7235, 0.3988), Vector3(0, 0.6387, 0.398), Vector3(0, 0.6386, 0.399), Vector3(0, -0.078, 0), Vector3(0, -0.078, 0)]);
 HAnimSegment559.FdDisplacers.Add(HAnimDisplacer565);
 HAnimDisplacer566 := THAnimDisplacerNode.Create;
 HAnimDisplacer566.X3DName := 'Right_lower_eyelid_MorphInterpolator_JinUpperLidRaiser';
-HAnimDisplacer566.X3DName := 'right_lower_eyelid_morphinterpolator';
+HAnimDisplacer566.FdName.Value := 'right_lower_eyelid_morphinterpolator';
 HAnimDisplacer566.SetCoordIndex([13]);
 HAnimDisplacer566.SetDisplacements([Vector3(0, 0.4976, 0)]);
 HAnimSegment559.FdDisplacers.Add(HAnimDisplacer566);
@@ -30178,34 +30654,34 @@ HAnimSegment559.FdChildren.Add(Transform568);
 HAnimJoint78.FdChildren.Add(HAnimSegment559);
 HAnimSegment574 := THAnimSegmentNode.Create;
 HAnimSegment574.X3DName := 'hanim_Right_lower_vermillion_lip';
-HAnimSegment574.X3DName := 'right_lower_vermillion_lip';
+HAnimSegment574.FdName.Value := 'right_lower_vermillion_lip';
 HAnimDisplacer575 := THAnimDisplacerNode.Create;
 HAnimDisplacer575.X3DName := 'Right_lower_vermillion_lip_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer575.X3DName := 'right_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer575.FdName.Value := 'right_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer575.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer575.SetDisplacements([Vector3(0, 0.3821, 0.435), Vector3(-0.591, 1.323, 0.1066), Vector3(0, 0.7896, 0.4659)]);
 HAnimSegment574.FdDisplacers.Add(HAnimDisplacer575);
 HAnimDisplacer576 := THAnimDisplacerNode.Create;
 HAnimDisplacer576.X3DName := 'Right_lower_vermillion_lip_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer576.X3DName := 'right_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer576.FdName.Value := 'right_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer576.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer576.SetDisplacements([Vector3(0, 0.187, 0), Vector3(0, -0.1372, 0), Vector3(0, 0.6497, 0.364)]);
 HAnimSegment574.FdDisplacers.Add(HAnimDisplacer576);
 HAnimDisplacer577 := THAnimDisplacerNode.Create;
 HAnimDisplacer577.X3DName := 'Right_lower_vermillion_lip_MorphInterpolator_JinDimpler';
-HAnimDisplacer577.X3DName := 'right_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer577.FdName.Value := 'right_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer577.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer577.SetDisplacements([Vector3(0, -0.0896, 0.533), Vector3(-0.379, 0.396, 0.1527), Vector3(0, 0.6332, 0.8798)]);
 HAnimSegment574.FdDisplacers.Add(HAnimDisplacer577);
 HAnimDisplacer578 := THAnimDisplacerNode.Create;
 HAnimDisplacer578.X3DName := 'Right_lower_vermillion_lip_MorphInterpolator_JinJawDrop';
-HAnimDisplacer578.X3DName := 'right_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer578.FdName.Value := 'right_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer578.SetCoordIndex([0, 2]);
 HAnimDisplacer578.SetDisplacements([Vector3(0, -0.6156, 0), Vector3(0, -0.6154, 0)]);
 HAnimSegment574.FdDisplacers.Add(HAnimDisplacer578);
 HAnimDisplacer579 := THAnimDisplacerNode.Create;
 HAnimDisplacer579.X3DName := 'Right_lower_vermillion_lip_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer579.X3DName := 'right_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer579.FdName.Value := 'right_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer579.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer579.SetDisplacements([Vector3(0, -0.0368, 0.837), Vector3(-0.197, -0.7014, 0.0777), Vector3(0, 0.5213, 1.2488)]);
 HAnimSegment574.FdDisplacers.Add(HAnimDisplacer579);
@@ -30215,43 +30691,43 @@ procedure InitFacialAnimationComparisonScriptsPart661;
 begin
 HAnimDisplacer580 := THAnimDisplacerNode.Create;
 HAnimDisplacer580.X3DName := 'Right_lower_vermillion_lip_MorphInterpolator_JinLipCornerPuller';
-HAnimDisplacer580.X3DName := 'right_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer580.FdName.Value := 'right_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer580.SetCoordIndex([2]);
 HAnimDisplacer580.SetDisplacements([Vector3(-1.176, 0.13, -0.375)]);
 HAnimSegment574.FdDisplacers.Add(HAnimDisplacer580);
 HAnimDisplacer581 := THAnimDisplacerNode.Create;
 HAnimDisplacer581.X3DName := 'Right_lower_vermillion_lip_MorphInterpolator_JinLipFunneler';
-HAnimDisplacer581.X3DName := 'right_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer581.FdName.Value := 'right_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer581.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer581.SetDisplacements([Vector3(-0.2642, -0.7179, 0.823), Vector3(0.8355, 0, 1.0637), Vector3(0.101, -0.5994, 0.7018)]);
 HAnimSegment574.FdDisplacers.Add(HAnimDisplacer581);
 HAnimDisplacer582 := THAnimDisplacerNode.Create;
 HAnimDisplacer582.X3DName := 'Right_lower_vermillion_lip_MorphInterpolator_JinLipPressor';
-HAnimDisplacer582.X3DName := 'right_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer582.FdName.Value := 'right_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer582.SetCoordIndex([0, 2]);
 HAnimDisplacer582.SetDisplacements([Vector3(0, -0.3795, 0.1337), Vector3(0, -0.21, 0)]);
 HAnimSegment574.FdDisplacers.Add(HAnimDisplacer582);
 HAnimDisplacer583 := THAnimDisplacerNode.Create;
 HAnimDisplacer583.X3DName := 'Right_lower_vermillion_lip_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer583.X3DName := 'right_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer583.FdName.Value := 'right_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer583.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer583.SetDisplacements([Vector3(0, -0.3959, 0.859), Vector3(0.9097, 0, 0.4597), Vector3(0, -0.2497, 0.9748)]);
 HAnimSegment574.FdDisplacers.Add(HAnimDisplacer583);
 HAnimDisplacer584 := THAnimDisplacerNode.Create;
 HAnimDisplacer584.X3DName := 'Right_lower_vermillion_lip_MorphInterpolator_JinLipStretcher';
-HAnimDisplacer584.X3DName := 'right_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer584.FdName.Value := 'right_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer584.SetCoordIndex([1]);
 HAnimDisplacer584.SetDisplacements([Vector3(-0.973, 0.0092, 0.0257)]);
 HAnimSegment574.FdDisplacers.Add(HAnimDisplacer584);
 HAnimDisplacer585 := THAnimDisplacerNode.Create;
 HAnimDisplacer585.X3DName := 'Right_lower_vermillion_lip_MorphInterpolator_JinLipSuck';
-HAnimDisplacer585.X3DName := 'right_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer585.FdName.Value := 'right_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer585.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer585.SetDisplacements([Vector3(0, -0.0594, 0.1828), Vector3(-0.125, 0, 0), Vector3(0, 0.633, 0.3625)]);
 HAnimSegment574.FdDisplacers.Add(HAnimDisplacer585);
 HAnimDisplacer586 := THAnimDisplacerNode.Create;
 HAnimDisplacer586.X3DName := 'Right_lower_vermillion_lip_MorphInterpolator_JinLipTightener';
-HAnimDisplacer586.X3DName := 'right_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer586.FdName.Value := 'right_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer586.SetCoordIndex([0, 1, 2]);
 end;
 
@@ -30261,13 +30737,13 @@ HAnimDisplacer586.SetDisplacements([Vector3(0.042, -0.058, 1.082), Vector3(0.521
 HAnimSegment574.FdDisplacers.Add(HAnimDisplacer586);
 HAnimDisplacer587 := THAnimDisplacerNode.Create;
 HAnimDisplacer587.X3DName := 'Right_lower_vermillion_lip_MorphInterpolator_JinLowerLipDepressor';
-HAnimDisplacer587.X3DName := 'right_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer587.FdName.Value := 'right_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer587.SetCoordIndex([0, 2]);
 HAnimDisplacer587.SetDisplacements([Vector3(0, -0.5685, 0), Vector3(0, -0.5684, 0)]);
 HAnimSegment574.FdDisplacers.Add(HAnimDisplacer587);
 HAnimDisplacer588 := THAnimDisplacerNode.Create;
 HAnimDisplacer588.X3DName := 'Right_lower_vermillion_lip_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer588.X3DName := 'right_lower_vermillion_lip_morphinterpolator';
+HAnimDisplacer588.FdName.Value := 'right_lower_vermillion_lip_morphinterpolator';
 HAnimDisplacer588.SetCoordIndex([0, 1, 2]);
 HAnimDisplacer588.SetDisplacements([Vector3(-0.176, -2.4736, 0.049), Vector3(0, -0.7362, 0), Vector3(-0.1963, -2.4594, 0.002)]);
 HAnimSegment574.FdDisplacers.Add(HAnimDisplacer588);
@@ -30301,46 +30777,46 @@ end;
 
 procedure InitFacialAnimationComparisonScriptsPart663;
 begin
-HAnimSegment596.X3DName := 'right_nasolabial_cheek';
+HAnimSegment596.FdName.Value := 'right_nasolabial_cheek';
 HAnimDisplacer597 := THAnimDisplacerNode.Create;
 HAnimDisplacer597.X3DName := 'Right_nasolabial_cheek_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer597.X3DName := 'right_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer597.FdName.Value := 'right_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer597.SetCoordIndex([0, 1, 2, 3, 4, 5]);
 HAnimDisplacer597.SetDisplacements([Vector3(0, 0.838, 0), Vector3(0, 0.5164, 0), Vector3(-0.5908, 1.3226, 0.1063), Vector3(0, 0.838, 0), Vector3(0, 0.838, 0), Vector3(0, 0.8376, 0)]);
 HAnimSegment596.FdDisplacers.Add(HAnimDisplacer597);
 HAnimDisplacer598 := THAnimDisplacerNode.Create;
 HAnimDisplacer598.X3DName := 'Right_nasolabial_cheek_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer598.X3DName := 'right_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer598.FdName.Value := 'right_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer598.SetCoordIndex([1, 2]);
 HAnimDisplacer598.SetDisplacements([Vector3(0, 0.0967, 0), Vector3(0, -0.137, 0)]);
 HAnimSegment596.FdDisplacers.Add(HAnimDisplacer598);
 HAnimDisplacer599 := THAnimDisplacerNode.Create;
 HAnimDisplacer599.X3DName := 'Right_nasolabial_cheek_MorphInterpolator_JinDimpler';
-HAnimDisplacer599.X3DName := 'right_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer599.FdName.Value := 'right_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer599.SetCoordIndex([1, 2]);
 HAnimDisplacer599.SetDisplacements([Vector3(0, -0.069, 0.044), Vector3(-0.3788, 0.396, 0.1524)]);
 HAnimSegment596.FdDisplacers.Add(HAnimDisplacer599);
 HAnimDisplacer600 := THAnimDisplacerNode.Create;
 HAnimDisplacer600.X3DName := 'Right_nasolabial_cheek_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer600.X3DName := 'right_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer600.FdName.Value := 'right_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer600.SetCoordIndex([1, 2]);
 HAnimDisplacer600.SetDisplacements([Vector3(0, -0.0221, 0.125), Vector3(-0.1968, -0.701, 0.077)]);
 HAnimSegment596.FdDisplacers.Add(HAnimDisplacer600);
 HAnimDisplacer601 := THAnimDisplacerNode.Create;
 HAnimDisplacer601.X3DName := 'Right_nasolabial_cheek_MorphInterpolator_JinLipCornerPuller';
-HAnimDisplacer601.X3DName := 'right_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer601.FdName.Value := 'right_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer601.SetCoordIndex([5]);
 HAnimDisplacer601.SetDisplacements([Vector3(-1.176, 0.13, -0.375)]);
 HAnimSegment596.FdDisplacers.Add(HAnimDisplacer601);
 HAnimDisplacer602 := THAnimDisplacerNode.Create;
 HAnimDisplacer602.X3DName := 'Right_nasolabial_cheek_MorphInterpolator_JinLipFunneler';
-HAnimDisplacer602.X3DName := 'right_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer602.FdName.Value := 'right_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer602.SetCoordIndex([1, 2, 5]);
 HAnimDisplacer602.SetDisplacements([Vector3(0.1338, 0.1022, 0.551), Vector3(0.8357, 0, 1.0634), Vector3(0, 0, 0.1091)]);
 HAnimSegment596.FdDisplacers.Add(HAnimDisplacer602);
 HAnimDisplacer603 := THAnimDisplacerNode.Create;
 HAnimDisplacer603.X3DName := 'Right_nasolabial_cheek_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer603.X3DName := 'right_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer603.FdName.Value := 'right_nasolabial_cheek_morphinterpolator';
 end;
 
 procedure InitFacialAnimationComparisonScriptsPart664;
@@ -30350,37 +30826,37 @@ HAnimDisplacer603.SetDisplacements([Vector3(0.0618, 0, 0.566), Vector3(0.9099, 0
 HAnimSegment596.FdDisplacers.Add(HAnimDisplacer603);
 HAnimDisplacer604 := THAnimDisplacerNode.Create;
 HAnimDisplacer604.X3DName := 'Right_nasolabial_cheek_MorphInterpolator_JinLipStretcher';
-HAnimDisplacer604.X3DName := 'right_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer604.FdName.Value := 'right_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer604.SetCoordIndex([2]);
 HAnimDisplacer604.SetDisplacements([Vector3(-0.9728, 0.009, 0.025)]);
 HAnimSegment596.FdDisplacers.Add(HAnimDisplacer604);
 HAnimDisplacer605 := THAnimDisplacerNode.Create;
 HAnimDisplacer605.X3DName := 'Right_nasolabial_cheek_MorphInterpolator_JinLipSuck';
-HAnimDisplacer605.X3DName := 'right_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer605.FdName.Value := 'right_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer605.SetCoordIndex([1, 2]);
 HAnimDisplacer605.SetDisplacements([Vector3(0, -0.52, -0.655), Vector3(-0.1248, 0, 0)]);
 HAnimSegment596.FdDisplacers.Add(HAnimDisplacer605);
 HAnimDisplacer606 := THAnimDisplacerNode.Create;
 HAnimDisplacer606.X3DName := 'Right_nasolabial_cheek_MorphInterpolator_JinLipTightener';
-HAnimDisplacer606.X3DName := 'right_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer606.FdName.Value := 'right_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer606.SetCoordIndex([1, 2]);
 HAnimDisplacer606.SetDisplacements([Vector3(0.0758, -0.0332, 0.261), Vector3(0.5214, 0.171, 1.0377)]);
 HAnimSegment596.FdDisplacers.Add(HAnimDisplacer606);
 HAnimDisplacer607 := THAnimDisplacerNode.Create;
 HAnimDisplacer607.X3DName := 'Right_nasolabial_cheek_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer607.X3DName := 'right_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer607.FdName.Value := 'right_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer607.SetCoordIndex([1, 2]);
 HAnimDisplacer607.SetDisplacements([Vector3(0, 0.2684, 0), Vector3(0, -0.736, 0)]);
 HAnimSegment596.FdDisplacers.Add(HAnimDisplacer607);
 HAnimDisplacer608 := THAnimDisplacerNode.Create;
 HAnimDisplacer608.X3DName := 'Right_nasolabial_cheek_MorphInterpolator_JinNoseWrinkler';
-HAnimDisplacer608.X3DName := 'right_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer608.FdName.Value := 'right_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer608.SetCoordIndex([0, 3, 4, 5]);
 HAnimDisplacer608.SetDisplacements([Vector3(0, 0.376, 0), Vector3(0.0781, 0.552, 0), Vector3(0, 0.376, 0), Vector3(0, 0.4706, 0)]);
 HAnimSegment596.FdDisplacers.Add(HAnimDisplacer608);
 HAnimDisplacer609 := THAnimDisplacerNode.Create;
 HAnimDisplacer609.X3DName := 'Right_nasolabial_cheek_MorphInterpolator_JinUpperLipRaiser';
-HAnimDisplacer609.X3DName := 'right_nasolabial_cheek_morphinterpolator';
+HAnimDisplacer609.FdName.Value := 'right_nasolabial_cheek_morphinterpolator';
 HAnimDisplacer609.SetCoordIndex([0, 1, 3, 4, 5]);
 HAnimDisplacer609.SetDisplacements([Vector3(0, 0.502, 0), Vector3(0, 0.5016, 0), Vector3(0, 0.294, 0), Vector3(0, 0.294, 0), Vector3(0, 0.5016, 0)]);
 HAnimSegment596.FdDisplacers.Add(HAnimDisplacer609);
@@ -30414,16 +30890,16 @@ HAnimSegment596.FdChildren.Add(Transform611);
 HAnimJoint78.FdChildren.Add(HAnimSegment596);
 HAnimSegment617 := THAnimSegmentNode.Create;
 HAnimSegment617.X3DName := 'hanim_Right_nostril';
-HAnimSegment617.X3DName := 'right_nostril';
+HAnimSegment617.FdName.Value := 'right_nostril';
 HAnimDisplacer618 := THAnimDisplacerNode.Create;
 HAnimDisplacer618.X3DName := 'Right_nostril_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer618.X3DName := 'right_nostril_morphinterpolator';
+HAnimDisplacer618.FdName.Value := 'right_nostril_morphinterpolator';
 HAnimDisplacer618.SetCoordIndex([2, 4]);
 HAnimDisplacer618.SetDisplacements([Vector3(0, 0.838, 0), Vector3(0, 0.8382, 0)]);
 HAnimSegment617.FdDisplacers.Add(HAnimDisplacer618);
 HAnimDisplacer619 := THAnimDisplacerNode.Create;
 HAnimDisplacer619.X3DName := 'Right_nostril_MorphInterpolator_JinNasolabialDeepener';
-HAnimDisplacer619.X3DName := 'right_nostril_morphinterpolator';
+HAnimDisplacer619.FdName.Value := 'right_nostril_morphinterpolator';
 HAnimDisplacer619.SetCoordIndex([0]);
 HAnimDisplacer619.SetDisplacements([Vector3(-0.3849, 0, 0)]);
 HAnimSegment617.FdDisplacers.Add(HAnimDisplacer619);
@@ -30433,13 +30909,13 @@ end;
 
 procedure InitFacialAnimationComparisonScriptsPart666;
 begin
-HAnimDisplacer620.X3DName := 'right_nostril_morphinterpolator';
+HAnimDisplacer620.FdName.Value := 'right_nostril_morphinterpolator';
 HAnimDisplacer620.SetCoordIndex([2, 4]);
 HAnimDisplacer620.SetDisplacements([Vector3(0, 0.3759, 0), Vector3(0, 0.3762, 0)]);
 HAnimSegment617.FdDisplacers.Add(HAnimDisplacer620);
 HAnimDisplacer621 := THAnimDisplacerNode.Create;
 HAnimDisplacer621.X3DName := 'Right_nostril_MorphInterpolator_JinUpperLipRaiser';
-HAnimDisplacer621.X3DName := 'right_nostril_morphinterpolator';
+HAnimDisplacer621.FdName.Value := 'right_nostril_morphinterpolator';
 HAnimDisplacer621.SetCoordIndex([2, 4]);
 HAnimDisplacer621.SetDisplacements([Vector3(0, 0.5016, 0), Vector3(0, 0.2937, 0)]);
 HAnimSegment617.FdDisplacers.Add(HAnimDisplacer621);
@@ -30469,10 +30945,10 @@ HAnimSegment617.FdChildren.Add(Transform623);
 HAnimJoint78.FdChildren.Add(HAnimSegment617);
 HAnimSegment629 := THAnimSegmentNode.Create;
 HAnimSegment629.X3DName := 'hanim_Right_pupil';
-HAnimSegment629.X3DName := 'right_pupil';
+HAnimSegment629.FdName.Value := 'right_pupil';
 HAnimDisplacer630 := THAnimDisplacerNode.Create;
 HAnimDisplacer630.X3DName := 'Right_pupil_MorphInterpolator_JinBrowLowerer';
-HAnimDisplacer630.X3DName := 'right_pupil_morphinterpolator';
+HAnimDisplacer630.FdName.Value := 'right_pupil_morphinterpolator';
 end;
 
 procedure InitFacialAnimationComparisonScriptsPart667;
@@ -30482,13 +30958,13 @@ HAnimDisplacer630.SetDisplacements([Vector3(0, -0.0591, 0), Vector3(0, -0.059, 0
 HAnimSegment629.FdDisplacers.Add(HAnimDisplacer630);
 HAnimDisplacer631 := THAnimDisplacerNode.Create;
 HAnimDisplacer631.X3DName := 'Right_pupil_MorphInterpolator_JinLidTightener';
-HAnimDisplacer631.X3DName := 'right_pupil_morphinterpolator';
+HAnimDisplacer631.FdName.Value := 'right_pupil_morphinterpolator';
 HAnimDisplacer631.SetCoordIndex([6, 7, 8, 9, 12]);
 HAnimDisplacer631.SetDisplacements([Vector3(0, -0.3349, 0), Vector3(0, -0.3344, 0), Vector3(0, -0.3345, 0), Vector3(0, 0.301, 0), Vector3(0, 0.151, 0)]);
 HAnimSegment629.FdDisplacers.Add(HAnimDisplacer631);
 HAnimDisplacer632 := THAnimDisplacerNode.Create;
 HAnimDisplacer632.X3DName := 'Right_pupil_MorphInterpolator_JinUpperLidRaiser';
-HAnimDisplacer632.X3DName := 'right_pupil_morphinterpolator';
+HAnimDisplacer632.FdName.Value := 'right_pupil_morphinterpolator';
 HAnimDisplacer632.SetCoordIndex([6, 7, 8]);
 HAnimDisplacer632.SetDisplacements([Vector3(0, 0.4971, 0), Vector3(0, 0.498, 0), Vector3(0, 0.498, 0)]);
 HAnimSegment629.FdDisplacers.Add(HAnimDisplacer632);
@@ -30522,22 +30998,22 @@ end;
 procedure InitFacialAnimationComparisonScriptsPart668;
 begin
 HAnimSegment640.X3DName := 'hanim_Right_temple';
-HAnimSegment640.X3DName := 'right_temple';
+HAnimSegment640.FdName.Value := 'right_temple';
 HAnimDisplacer641 := THAnimDisplacerNode.Create;
 HAnimDisplacer641.X3DName := 'Right_temple_MorphInterpolator_JinBrowLowerer';
-HAnimDisplacer641.X3DName := 'right_temple_morphinterpolator';
+HAnimDisplacer641.FdName.Value := 'right_temple_morphinterpolator';
 HAnimDisplacer641.SetCoordIndex([1, 8]);
 HAnimDisplacer641.SetDisplacements([Vector3(0, -0.0942, 0), Vector3(0, -0.0941, 0)]);
 HAnimSegment640.FdDisplacers.Add(HAnimDisplacer641);
 HAnimDisplacer642 := THAnimDisplacerNode.Create;
 HAnimDisplacer642.X3DName := 'Right_temple_MorphInterpolator_JinOuterBrowRaiser';
-HAnimDisplacer642.X3DName := 'right_temple_morphinterpolator';
+HAnimDisplacer642.FdName.Value := 'right_temple_morphinterpolator';
 HAnimDisplacer642.SetCoordIndex([1, 8]);
 HAnimDisplacer642.SetDisplacements([Vector3(0, 0.2686, 0), Vector3(0, 0.2687, 0)]);
 HAnimSegment640.FdDisplacers.Add(HAnimDisplacer642);
 HAnimDisplacer643 := THAnimDisplacerNode.Create;
 HAnimDisplacer643.X3DName := 'Right_temple_MorphInterpolator_JinSquint';
-HAnimDisplacer643.X3DName := 'right_temple_morphinterpolator';
+HAnimDisplacer643.FdName.Value := 'right_temple_morphinterpolator';
 HAnimDisplacer643.SetCoordIndex([8, 11]);
 HAnimDisplacer643.SetDisplacements([Vector3(-0.003, -0.4639, 0.004), Vector3(0, -0.075, 0)]);
 HAnimSegment640.FdDisplacers.Add(HAnimDisplacer643);
@@ -30571,40 +31047,40 @@ HAnimSegment640.FdChildren.Add(Transform645);
 HAnimJoint78.FdChildren.Add(HAnimSegment640);
 HAnimSegment651 := THAnimSegmentNode.Create;
 HAnimSegment651.X3DName := 'hanim_Right_upper_cutaneous_lip';
-HAnimSegment651.X3DName := 'right_upper_cutaneous_lip';
+HAnimSegment651.FdName.Value := 'right_upper_cutaneous_lip';
 HAnimDisplacer652 := THAnimDisplacerNode.Create;
 HAnimDisplacer652.X3DName := 'Right_upper_cutaneous_lip_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer652.X3DName := 'right_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer652.FdName.Value := 'right_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer652.SetCoordIndex([0, 1, 3]);
 HAnimDisplacer652.SetDisplacements([Vector3(0, 0.8385, 0), Vector3(0, 0.5164, 0), Vector3(0, 0.4847, 0)]);
 HAnimSegment651.FdDisplacers.Add(HAnimDisplacer652);
 HAnimDisplacer653 := THAnimDisplacerNode.Create;
 HAnimDisplacer653.X3DName := 'Right_upper_cutaneous_lip_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer653.X3DName := 'right_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer653.FdName.Value := 'right_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer653.SetCoordIndex([1, 3]);
 HAnimDisplacer653.SetDisplacements([Vector3(0, 0.0967, 0), Vector3(0, 0.1405, 0)]);
 HAnimSegment651.FdDisplacers.Add(HAnimDisplacer653);
 HAnimDisplacer654 := THAnimDisplacerNode.Create;
 HAnimDisplacer654.X3DName := 'Right_upper_cutaneous_lip_MorphInterpolator_JinDimpler';
-HAnimDisplacer654.X3DName := 'right_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer654.FdName.Value := 'right_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer654.SetCoordIndex([1, 3]);
 HAnimDisplacer654.SetDisplacements([Vector3(0, -0.0689, 0.0447), Vector3(0, -0.0689, 0.0448)]);
 HAnimSegment651.FdDisplacers.Add(HAnimDisplacer654);
 HAnimDisplacer655 := THAnimDisplacerNode.Create;
 HAnimDisplacer655.X3DName := 'Right_upper_cutaneous_lip_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer655.X3DName := 'right_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer655.FdName.Value := 'right_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer655.SetCoordIndex([1, 3]);
 HAnimDisplacer655.SetDisplacements([Vector3(0, -0.0221, 0.1251), Vector3(0, -0.0514, -0.0369)]);
 HAnimSegment651.FdDisplacers.Add(HAnimDisplacer655);
 HAnimDisplacer656 := THAnimDisplacerNode.Create;
 HAnimDisplacer656.X3DName := 'Right_upper_cutaneous_lip_MorphInterpolator_JinLipFunneler';
-HAnimDisplacer656.X3DName := 'right_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer656.FdName.Value := 'right_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer656.SetCoordIndex([1, 3]);
 HAnimDisplacer656.SetDisplacements([Vector3(0.1339, 0.1022, 0.5512), Vector3(0.0736, 0.1634, 0.5282)]);
 HAnimSegment651.FdDisplacers.Add(HAnimDisplacer656);
 HAnimDisplacer657 := THAnimDisplacerNode.Create;
 HAnimDisplacer657.X3DName := 'Right_upper_cutaneous_lip_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer657.X3DName := 'right_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer657.FdName.Value := 'right_upper_cutaneous_lip_morphinterpolator';
 end;
 
 procedure InitFacialAnimationComparisonScriptsPart670;
@@ -30614,31 +31090,31 @@ HAnimDisplacer657.SetDisplacements([Vector3(0.0619, 0, 0.5662), Vector3(0.0155, 
 HAnimSegment651.FdDisplacers.Add(HAnimDisplacer657);
 HAnimDisplacer658 := THAnimDisplacerNode.Create;
 HAnimDisplacer658.X3DName := 'Right_upper_cutaneous_lip_MorphInterpolator_JinLipSuck';
-HAnimDisplacer658.X3DName := 'right_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer658.FdName.Value := 'right_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer658.SetCoordIndex([1, 3]);
 HAnimDisplacer658.SetDisplacements([Vector3(0, -0.5205, -0.6547), Vector3(0, -0.5208, -0.6547)]);
 HAnimSegment651.FdDisplacers.Add(HAnimDisplacer658);
 HAnimDisplacer659 := THAnimDisplacerNode.Create;
 HAnimDisplacer659.X3DName := 'Right_upper_cutaneous_lip_MorphInterpolator_JinLipTightener';
-HAnimDisplacer659.X3DName := 'right_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer659.FdName.Value := 'right_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer659.SetCoordIndex([1, 3]);
 HAnimDisplacer659.SetDisplacements([Vector3(0.0754, -0.0332, 0.2613), Vector3(0.0415, -0.0383, 0.241)]);
 HAnimSegment651.FdDisplacers.Add(HAnimDisplacer659);
 HAnimDisplacer660 := THAnimDisplacerNode.Create;
 HAnimDisplacer660.X3DName := 'Right_upper_cutaneous_lip_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer660.X3DName := 'right_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer660.FdName.Value := 'right_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer660.SetCoordIndex([1, 3]);
 HAnimDisplacer660.SetDisplacements([Vector3(0, 0.2684, 0), Vector3(0, 0.2684, 0)]);
 HAnimSegment651.FdDisplacers.Add(HAnimDisplacer660);
 HAnimDisplacer661 := THAnimDisplacerNode.Create;
 HAnimDisplacer661.X3DName := 'Right_upper_cutaneous_lip_MorphInterpolator_JinNoseWrinkler';
-HAnimDisplacer661.X3DName := 'right_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer661.FdName.Value := 'right_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer661.SetCoordIndex([0]);
 HAnimDisplacer661.SetDisplacements([Vector3(0, 0.3765, 0)]);
 HAnimSegment651.FdDisplacers.Add(HAnimDisplacer661);
 HAnimDisplacer662 := THAnimDisplacerNode.Create;
 HAnimDisplacer662.X3DName := 'Right_upper_cutaneous_lip_MorphInterpolator_JinUpperLipRaiser';
-HAnimDisplacer662.X3DName := 'right_upper_cutaneous_lip_morphinterpolator';
+HAnimDisplacer662.FdName.Value := 'right_upper_cutaneous_lip_morphinterpolator';
 HAnimDisplacer662.SetCoordIndex([0, 1, 3]);
 HAnimDisplacer662.SetDisplacements([Vector3(0, 0.5015, 0), Vector3(0, 0.5016, 0), Vector3(0, 0.5016, 0)]);
 HAnimSegment651.FdDisplacers.Add(HAnimDisplacer662);
@@ -30672,22 +31148,22 @@ HAnimSegment651.FdChildren.Add(Transform664);
 HAnimJoint78.FdChildren.Add(HAnimSegment651);
 HAnimSegment670 := THAnimSegmentNode.Create;
 HAnimSegment670.X3DName := 'hanim_Right_upper_eyelid';
-HAnimSegment670.X3DName := 'right_upper_eyelid';
+HAnimSegment670.FdName.Value := 'right_upper_eyelid';
 HAnimDisplacer671 := THAnimDisplacerNode.Create;
 HAnimDisplacer671.X3DName := 'Right_upper_eyelid_MorphInterpolator_JinBlink';
-HAnimDisplacer671.X3DName := 'right_upper_eyelid_morphinterpolator';
+HAnimDisplacer671.FdName.Value := 'right_upper_eyelid_morphinterpolator';
 HAnimDisplacer671.SetCoordIndex([1, 3, 4]);
 HAnimDisplacer671.SetDisplacements([Vector3(-0.2496, -2.0425, -0.987), Vector3(-1.6453, -2.567, -1.8279), Vector3(-0.478, -2.36, -1.1421)]);
 HAnimSegment670.FdDisplacers.Add(HAnimDisplacer671);
 HAnimDisplacer672 := THAnimDisplacerNode.Create;
 HAnimDisplacer672.X3DName := 'Right_upper_eyelid_MorphInterpolator_JinBrowLowerer';
-HAnimDisplacer672.X3DName := 'right_upper_eyelid_morphinterpolator';
+HAnimDisplacer672.FdName.Value := 'right_upper_eyelid_morphinterpolator';
 HAnimDisplacer672.SetCoordIndex([0, 1, 2, 3, 6, 10]);
 HAnimDisplacer672.SetDisplacements([Vector3(0.303, -0.3949, 0), Vector3(0, -0.0592, 0), Vector3(0.5561, -0.5069, 0), Vector3(0, -0.0591, 0), Vector3(0, -0.094, 0), Vector3(0, -0.094, 0)]);
 HAnimSegment670.FdDisplacers.Add(HAnimDisplacer672);
 HAnimDisplacer673 := THAnimDisplacerNode.Create;
 HAnimDisplacer673.X3DName := 'Right_upper_eyelid_MorphInterpolator_JinCheekRaiser';
-HAnimDisplacer673.X3DName := 'right_upper_eyelid_morphinterpolator';
+HAnimDisplacer673.FdName.Value := 'right_upper_eyelid_morphinterpolator';
 HAnimDisplacer673.SetCoordIndex([14]);
 HAnimDisplacer673.SetDisplacements([Vector3(0, 0.067, -0.082)]);
 HAnimSegment670.FdDisplacers.Add(HAnimDisplacer673);
@@ -30697,43 +31173,43 @@ end;
 
 procedure InitFacialAnimationComparisonScriptsPart672;
 begin
-HAnimDisplacer674.X3DName := 'right_upper_eyelid_morphinterpolator';
+HAnimDisplacer674.FdName.Value := 'right_upper_eyelid_morphinterpolator';
 HAnimDisplacer674.SetCoordIndex([1, 3, 4]);
 HAnimDisplacer674.SetDisplacements([Vector3(-0.2496, -2.0425, -0.987), Vector3(-1.6453, -2.567, -1.8279), Vector3(-0.478, -2.36, -1.1421)]);
 HAnimSegment670.FdDisplacers.Add(HAnimDisplacer674);
 HAnimDisplacer675 := THAnimDisplacerNode.Create;
 HAnimDisplacer675.X3DName := 'Right_upper_eyelid_MorphInterpolator_JinInnerBrowRaiser';
-HAnimDisplacer675.X3DName := 'right_upper_eyelid_morphinterpolator';
+HAnimDisplacer675.FdName.Value := 'right_upper_eyelid_morphinterpolator';
 HAnimDisplacer675.SetCoordIndex([0, 2, 6]);
 HAnimDisplacer675.SetDisplacements([Vector3(0, 0.3842, 0), Vector3(0, 0.384, 0), Vector3(0, 0.135, 0)]);
 HAnimSegment670.FdDisplacers.Add(HAnimDisplacer675);
 HAnimDisplacer676 := THAnimDisplacerNode.Create;
 HAnimDisplacer676.X3DName := 'Right_upper_eyelid_MorphInterpolator_JinLidDroop';
-HAnimDisplacer676.X3DName := 'right_upper_eyelid_morphinterpolator';
+HAnimDisplacer676.FdName.Value := 'right_upper_eyelid_morphinterpolator';
 HAnimDisplacer676.SetCoordIndex([1, 3, 4, 5]);
 HAnimDisplacer676.SetDisplacements([Vector3(0, -0.7517, 0), Vector3(0, -1.0484, 0), Vector3(0, -1.0134, 0), Vector3(0, -0.3486, 0)]);
 HAnimSegment670.FdDisplacers.Add(HAnimDisplacer676);
 HAnimDisplacer677 := THAnimDisplacerNode.Create;
 HAnimDisplacer677.X3DName := 'Right_upper_eyelid_MorphInterpolator_JinLidTightener';
-HAnimDisplacer677.X3DName := 'right_upper_eyelid_morphinterpolator';
+HAnimDisplacer677.FdName.Value := 'right_upper_eyelid_morphinterpolator';
 HAnimDisplacer677.SetCoordIndex([1, 3, 4]);
 HAnimDisplacer677.SetDisplacements([Vector3(0, -0.3349, 0), Vector3(0, -0.3349, 0), Vector3(0, -0.3349, 0)]);
 HAnimSegment670.FdDisplacers.Add(HAnimDisplacer677);
 HAnimDisplacer678 := THAnimDisplacerNode.Create;
 HAnimDisplacer678.X3DName := 'Right_upper_eyelid_MorphInterpolator_JinOuterBrowRaiser';
-HAnimDisplacer678.X3DName := 'right_upper_eyelid_morphinterpolator';
+HAnimDisplacer678.FdName.Value := 'right_upper_eyelid_morphinterpolator';
 HAnimDisplacer678.SetCoordIndex([6, 10]);
 HAnimDisplacer678.SetDisplacements([Vector3(0, 0.654, 0), Vector3(0, 0.268, 0)]);
 HAnimSegment670.FdDisplacers.Add(HAnimDisplacer678);
 HAnimDisplacer679 := THAnimDisplacerNode.Create;
 HAnimDisplacer679.X3DName := 'Right_upper_eyelid_MorphInterpolator_JinSlit';
-HAnimDisplacer679.X3DName := 'right_upper_eyelid_morphinterpolator';
+HAnimDisplacer679.FdName.Value := 'right_upper_eyelid_morphinterpolator';
 HAnimDisplacer679.SetCoordIndex([1, 3, 4]);
 HAnimDisplacer679.SetDisplacements([Vector3(0, -1.0868, 0), Vector3(0, -1.4762, 0), Vector3(0, -1.3055, 0)]);
 HAnimSegment670.FdDisplacers.Add(HAnimDisplacer679);
 HAnimDisplacer680 := THAnimDisplacerNode.Create;
 HAnimDisplacer680.X3DName := 'Right_upper_eyelid_MorphInterpolator_JinSquint';
-HAnimDisplacer680.X3DName := 'right_upper_eyelid_morphinterpolator';
+HAnimDisplacer680.FdName.Value := 'right_upper_eyelid_morphinterpolator';
 HAnimDisplacer680.SetCoordIndex([1, 3, 4, 5, 6, 10, 12]);
 HAnimDisplacer680.SetDisplacements([Vector3(0, -0.5962, 0), Vector3(0, -0.7726, -0.115), Vector3(0, -0.7324, 0), Vector3(0, -0.0775, 0), Vector3(0, -0.463, 0), Vector3(0.002, -0.464, 0), Vector3(0, -0.0776, 0)]);
 HAnimSegment670.FdDisplacers.Add(HAnimDisplacer680);
@@ -30743,7 +31219,7 @@ procedure InitFacialAnimationComparisonScriptsPart673;
 begin
 HAnimDisplacer681 := THAnimDisplacerNode.Create;
 HAnimDisplacer681.X3DName := 'Right_upper_eyelid_MorphInterpolator_JinUpperLidRaiser';
-HAnimDisplacer681.X3DName := 'right_upper_eyelid_morphinterpolator';
+HAnimDisplacer681.FdName.Value := 'right_upper_eyelid_morphinterpolator';
 HAnimDisplacer681.SetCoordIndex([1, 2, 3, 4, 13]);
 HAnimDisplacer681.SetDisplacements([Vector3(0, 0.4975, 0), Vector3(0, 0.497, 0), Vector3(0, 0.498, 0), Vector3(0, 0.498, 0), Vector3(0, 0.4975, 0)]);
 HAnimSegment670.FdDisplacers.Add(HAnimDisplacer681);
@@ -30773,10 +31249,10 @@ HAnimSegment670.FdChildren.Add(Transform683);
 HAnimJoint78.FdChildren.Add(HAnimSegment670);
 HAnimSegment689 := THAnimSegmentNode.Create;
 HAnimSegment689.X3DName := 'hanim_Right_upper_vermillion_lip';
-HAnimSegment689.X3DName := 'right_upper_vermillion_lip';
+HAnimSegment689.FdName.Value := 'right_upper_vermillion_lip';
 HAnimDisplacer690 := THAnimDisplacerNode.Create;
 HAnimDisplacer690.X3DName := 'Right_upper_vermillion_lip_MorphInterpolator_JinCheekPuffer';
-HAnimDisplacer690.X3DName := 'right_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer690.FdName.Value := 'right_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer690.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer690.SetDisplacements([Vector3(-0.591, 1.3225, 0.107), Vector3(0, 0.5164, 0), Vector3(0, 0.4847, 0), Vector3(0, 0.4847, 0)]);
 HAnimSegment689.FdDisplacers.Add(HAnimDisplacer690);
@@ -30786,43 +31262,43 @@ end;
 procedure InitFacialAnimationComparisonScriptsPart674;
 begin
 HAnimDisplacer691.X3DName := 'Right_upper_vermillion_lip_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer691.X3DName := 'right_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer691.FdName.Value := 'right_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer691.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer691.SetDisplacements([Vector3(0, -0.1372, 0), Vector3(0, 0.0967, 0), Vector3(0, 0.1405, 0), Vector3(0, 0.187, 0)]);
 HAnimSegment689.FdDisplacers.Add(HAnimDisplacer691);
 HAnimDisplacer692 := THAnimDisplacerNode.Create;
 HAnimDisplacer692.X3DName := 'Right_upper_vermillion_lip_MorphInterpolator_JinDimpler';
-HAnimDisplacer692.X3DName := 'right_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer692.FdName.Value := 'right_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer692.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer692.SetDisplacements([Vector3(-0.379, 0.3959, 0.153), Vector3(0, -0.0689, 0.0447), Vector3(0, -0.0688, 0.045), Vector3(0, -0.0435, 0.4553)]);
 HAnimSegment689.FdDisplacers.Add(HAnimDisplacer692);
 HAnimDisplacer693 := THAnimDisplacerNode.Create;
 HAnimDisplacer693.X3DName := 'Right_upper_vermillion_lip_MorphInterpolator_JinLipCornerDepressor';
-HAnimDisplacer693.X3DName := 'right_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer693.FdName.Value := 'right_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer693.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer693.SetDisplacements([Vector3(-0.197, -0.7019, 0.078), Vector3(0, -0.0221, 0.125), Vector3(0, -0.0513, -0.037), Vector3(0, 0.0541, 0.5975)]);
 HAnimSegment689.FdDisplacers.Add(HAnimDisplacer693);
 HAnimDisplacer694 := THAnimDisplacerNode.Create;
 HAnimDisplacer694.X3DName := 'Right_upper_vermillion_lip_MorphInterpolator_JinLipFunneler';
-HAnimDisplacer694.X3DName := 'right_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer694.FdName.Value := 'right_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer694.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer694.SetDisplacements([Vector3(0.8355, 0, 1.0637), Vector3(0.134, 0.1022, 0.551), Vector3(0.074, 0.1634, 0.528), Vector3(0, 0.1237, 0.8775)]);
 HAnimSegment689.FdDisplacers.Add(HAnimDisplacer694);
 HAnimDisplacer695 := THAnimDisplacerNode.Create;
 HAnimDisplacer695.X3DName := 'Right_upper_vermillion_lip_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer695.X3DName := 'right_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer695.FdName.Value := 'right_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer695.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer695.SetDisplacements([Vector3(0.9097, 0, 0.4597), Vector3(0.0619, 0, 0.566), Vector3(0.016, 0, 0.566), Vector3(-0.041, 0, 0.366)]);
 HAnimSegment689.FdDisplacers.Add(HAnimDisplacer695);
 HAnimDisplacer696 := THAnimDisplacerNode.Create;
 HAnimDisplacer696.X3DName := 'Right_upper_vermillion_lip_MorphInterpolator_JinLipStretcher';
-HAnimDisplacer696.X3DName := 'right_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer696.FdName.Value := 'right_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer696.SetCoordIndex([0]);
 HAnimDisplacer696.SetDisplacements([Vector3(-0.973, 0.0091, 0.026)]);
 HAnimSegment689.FdDisplacers.Add(HAnimDisplacer696);
 HAnimDisplacer697 := THAnimDisplacerNode.Create;
 HAnimDisplacer697.X3DName := 'Right_upper_vermillion_lip_MorphInterpolator_JinLipSuck';
-HAnimDisplacer697.X3DName := 'right_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer697.FdName.Value := 'right_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer697.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer697.SetDisplacements([Vector3(-0.125, 0, 0), Vector3(0, -0.5204, -0.6548), Vector3(0, -0.5204, -0.6547), Vector3(0, -0.135, -0.2471)]);
 end;
@@ -30832,19 +31308,19 @@ begin
 HAnimSegment689.FdDisplacers.Add(HAnimDisplacer697);
 HAnimDisplacer698 := THAnimDisplacerNode.Create;
 HAnimDisplacer698.X3DName := 'Right_upper_vermillion_lip_MorphInterpolator_JinLipTightener';
-HAnimDisplacer698.X3DName := 'right_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer698.FdName.Value := 'right_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer698.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer698.SetDisplacements([Vector3(0.5211, 0.1704, 1.038), Vector3(0.0755, -0.0332, 0.261), Vector3(0.042, -0.0383, 0.241), Vector3(0.042, -0.0353, 0.6945)]);
 HAnimSegment689.FdDisplacers.Add(HAnimDisplacer698);
 HAnimDisplacer699 := THAnimDisplacerNode.Create;
 HAnimDisplacer699.X3DName := 'Right_upper_vermillion_lip_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer699.X3DName := 'right_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer699.FdName.Value := 'right_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer699.SetCoordIndex([0, 1, 2, 3]);
 HAnimDisplacer699.SetDisplacements([Vector3(0, -0.7359, 0), Vector3(0, 0.2684, 0), Vector3(0, 0.2684, 0), Vector3(0, 0.2684, 0)]);
 HAnimSegment689.FdDisplacers.Add(HAnimDisplacer699);
 HAnimDisplacer700 := THAnimDisplacerNode.Create;
 HAnimDisplacer700.X3DName := 'Right_upper_vermillion_lip_MorphInterpolator_JinUpperLipRaiser';
-HAnimDisplacer700.X3DName := 'right_upper_vermillion_lip_morphinterpolator';
+HAnimDisplacer700.FdName.Value := 'right_upper_vermillion_lip_morphinterpolator';
 HAnimDisplacer700.SetCoordIndex([1, 2, 3]);
 HAnimDisplacer700.SetDisplacements([Vector3(0, 0.5016, 0), Vector3(0, 0.5017, 0), Vector3(0, 0.5017, 0)]);
 HAnimSegment689.FdDisplacers.Add(HAnimDisplacer700);
@@ -30878,10 +31354,10 @@ HAnimSegment689.FdChildren.Add(Transform702);
 HAnimJoint78.FdChildren.Add(HAnimSegment689);
 HAnimSegment708 := THAnimSegmentNode.Create;
 HAnimSegment708.X3DName := 'hanim_Tongue';
-HAnimSegment708.X3DName := 'tongue';
+HAnimSegment708.FdName.Value := 'tongue';
 HAnimDisplacer709 := THAnimDisplacerNode.Create;
 HAnimDisplacer709.X3DName := 'Tongue_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer709.X3DName := 'tongue_morphinterpolator';
+HAnimDisplacer709.FdName.Value := 'tongue_morphinterpolator';
 HAnimDisplacer709.SetCoordIndex([0, 1, 4, 5, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 37, 38, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 60, 62, 63, 65, 75, 76, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116]);
 HAnimDisplacer709.FdDisplacements.Items.Clear;
 HAnimDisplacer709.FdDisplacements.Items.Capacity := 91;
@@ -30987,13 +31463,13 @@ HAnimDisplacer709.FdDisplacements.Items.Add(Vector3(0, 0.1865, 0));
 HAnimSegment708.FdDisplacers.Add(HAnimDisplacer709);
 HAnimDisplacer710 := THAnimDisplacerNode.Create;
 HAnimDisplacer710.X3DName := 'Tongue_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer710.X3DName := 'tongue_morphinterpolator';
+HAnimDisplacer710.FdName.Value := 'tongue_morphinterpolator';
 HAnimDisplacer710.SetCoordIndex([19, 20, 27, 44, 62, 65, 83, 86, 90, 105]);
 HAnimDisplacer710.SetDisplacements([Vector3(0, 0, 0.322), Vector3(0, 0, 0.0686), Vector3(-0.0413, 0, 0.436), Vector3(0, 0, 0.0688), Vector3(0, 0, 0.0686), Vector3(0, 0, 0.322), Vector3(0, 0, 0.0683), Vector3(0, 0, 0.0686), Vector3(0, 0, 0.322), Vector3(0, 0, 0.322)]);
 HAnimSegment708.FdDisplacers.Add(HAnimDisplacer710);
 HAnimDisplacer711 := THAnimDisplacerNode.Create;
 HAnimDisplacer711.X3DName := 'Tongue_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer711.X3DName := 'tongue_morphinterpolator';
+HAnimDisplacer711.FdName.Value := 'tongue_morphinterpolator';
 HAnimDisplacer711.SetCoordIndex([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116]);
 HAnimDisplacer711.FdDisplacements.Items.Clear;
 HAnimDisplacer711.FdDisplacements.Items.Capacity := 117;
@@ -33319,16 +33795,16 @@ HAnimSegment708.FdChildren.Add(Transform713);
 HAnimJoint78.FdChildren.Add(HAnimSegment708);
 HAnimSegment719 := THAnimSegmentNode.Create;
 HAnimSegment719.X3DName := 'hanim_Upper_teeth';
-HAnimSegment719.X3DName := 'upper_teeth';
+HAnimSegment719.FdName.Value := 'upper_teeth';
 HAnimDisplacer720 := THAnimDisplacerNode.Create;
 HAnimDisplacer720.X3DName := 'Upper_teeth_MorphInterpolator_JinBlink';
-HAnimDisplacer720.X3DName := 'upper_teeth_morphinterpolator';
+HAnimDisplacer720.FdName.Value := 'upper_teeth_morphinterpolator';
 HAnimDisplacer720.SetCoordIndex([14, 576, 886]);
 HAnimDisplacer720.SetDisplacements([Vector3(0, 0.0001, 0), Vector3(0, 0.0001, 0), Vector3(0, -0.0001, 0)]);
 HAnimSegment719.FdDisplacers.Add(HAnimDisplacer720);
 HAnimDisplacer721 := THAnimDisplacerNode.Create;
 HAnimDisplacer721.X3DName := 'Upper_teeth_MorphInterpolator_JinCheekRaiser';
-HAnimDisplacer721.X3DName := 'upper_teeth_morphinterpolator';
+HAnimDisplacer721.FdName.Value := 'upper_teeth_morphinterpolator';
 HAnimDisplacer721.SetCoordIndex([14, 132, 576, 726, 886]);
 HAnimDisplacer721.SetDisplacements([Vector3(0, 0.0001, 0), Vector3(0, -0.0001, 0), Vector3(0, 0.0001, 0), Vector3(0, 0.0001, 0), Vector3(0, -0.0001, 0)]);
 HAnimSegment719.FdDisplacers.Add(HAnimDisplacer721);
@@ -33338,7 +33814,7 @@ end;
 procedure InitFacialAnimationComparisonScriptsPart732;
 begin
 HAnimDisplacer722.X3DName := 'Upper_teeth_MorphInterpolator_JinChinRaiser';
-HAnimDisplacer722.X3DName := 'upper_teeth_morphinterpolator';
+HAnimDisplacer722.FdName.Value := 'upper_teeth_morphinterpolator';
 HAnimDisplacer722.SetCoordIndex([16, 17, 19, 20, 21, 22, 28, 29, 30, 37, 38, 39, 40, 50, 51, 52, 53, 54, 55, 56, 57, 61, 79, 80, 81, 82, 83, 84, 85, 86, 107, 108, 109, 110, 111, 112, 113, 114, 118, 152, 154, 155, 156, 158, 159, 166, 167, 168, 169, 170, 171, 181, 182, 183, 184, 185, 186, 187, 188, 209, 210, 211, 212, 213, 214, 215, 216, 234, 239, 240, 241, 242, 243, 244, 245, 246, 264, 275, 276, 277, 278, 284, 285, 286, 287, 297, 298, 299, 301, 302, 311, 312, 313, 314, 315, 316, 317, 318, 322, 340, 341, 342, 343, 344, 345, 346, 347, 351, 368, 369, 370, 371, 372, 373, 374, 375, 379, 392, 403, 404, 405, 406, 412, 413, 414, 415, 425, 426, 427, 429, 430, 439, 440, 441, 442, 443, 444, 445, 446, 450, 468, 469, 470, 471, 472, 473, 474, 475, 479, 496, 497, 498, 499, 500, 501, 502, 503, 507, 520, 539, 543, 545, 546, 547, 549, 550, 555, 556, 557, 562, 563, 564, 570, 571, 572, 573, 585, 586, 587, 588, 589, 599, 600, 601, 604, 605, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628, 629, 630, 631, 632, 636, 640, 665, 675, 676, 677, 678, 679, 680, 681, 682, 683, 684, 685, 686, 687, 688, 689, 690, 694, 698, 727, 728, 729, 730, 731, 732, 733, 734, 738, 756, 757, 758, 759, 760, 761, 762, 763, 767, 780, 808, 811, 813, 814, 816, 817, 818, 819, 821, 822, 832, 834, 835, 836, 837, 838, 839, 840, 841, 857, 858, 863, 864, 865, 866, 867, 868, 869, 870, 897, 898, 899, 900, 901, 902, 903, 904, 905, 906, 907, 908, 909, 910, 911, 912, 913, 914, 915, 924, 952, 962, 963, 964, 965, 966, 967, 968, 969, 970, 971, 972, 973, 974, 975, 976, 977, 985, 1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1039, 1040]);
 HAnimDisplacer722.FdDisplacements.Items.Clear;
 HAnimDisplacer722.FdDisplacements.Items.Capacity := 319;
@@ -33696,31 +34172,31 @@ HAnimDisplacer722.FdDisplacements.Items.Add(Vector3(0, 0.0381, 0));
 HAnimSegment719.FdDisplacers.Add(HAnimDisplacer722);
 HAnimDisplacer723 := THAnimDisplacerNode.Create;
 HAnimDisplacer723.X3DName := 'Upper_teeth_MorphInterpolator_JinEyesClosed';
-HAnimDisplacer723.X3DName := 'upper_teeth_morphinterpolator';
+HAnimDisplacer723.FdName.Value := 'upper_teeth_morphinterpolator';
 HAnimDisplacer723.SetCoordIndex([14, 576, 886]);
 HAnimDisplacer723.SetDisplacements([Vector3(0, 0.0001, 0), Vector3(0, 0.0001, 0), Vector3(0, -0.0001, 0)]);
 HAnimSegment719.FdDisplacers.Add(HAnimDisplacer723);
 HAnimDisplacer724 := THAnimDisplacerNode.Create;
 HAnimDisplacer724.X3DName := 'Upper_teeth_MorphInterpolator_JinLidDroop';
-HAnimDisplacer724.X3DName := 'upper_teeth_morphinterpolator';
+HAnimDisplacer724.FdName.Value := 'upper_teeth_morphinterpolator';
 HAnimDisplacer724.SetCoordIndex([14, 576, 886]);
 HAnimDisplacer724.SetDisplacements([Vector3(0, 0.0001, 0), Vector3(0, 0.0001, 0), Vector3(0, -0.0001, 0)]);
 HAnimSegment719.FdDisplacers.Add(HAnimDisplacer724);
 HAnimDisplacer725 := THAnimDisplacerNode.Create;
 HAnimDisplacer725.X3DName := 'Upper_teeth_MorphInterpolator_JinLipCornerPuller';
-HAnimDisplacer725.X3DName := 'upper_teeth_morphinterpolator';
+HAnimDisplacer725.FdName.Value := 'upper_teeth_morphinterpolator';
 HAnimDisplacer725.SetCoordIndex([1, 219, 711, 1006]);
 HAnimDisplacer725.SetDisplacements([Vector3(0, 0.0001, 0), Vector3(0, -0.0001, 0), Vector3(0, 0.0001, 0), Vector3(0, -0.0001, 0)]);
 HAnimSegment719.FdDisplacers.Add(HAnimDisplacer725);
 HAnimDisplacer726 := THAnimDisplacerNode.Create;
 HAnimDisplacer726.X3DName := 'Upper_teeth_MorphInterpolator_JinLipFunneler';
-HAnimDisplacer726.X3DName := 'upper_teeth_morphinterpolator';
+HAnimDisplacer726.FdName.Value := 'upper_teeth_morphinterpolator';
 HAnimDisplacer726.SetCoordIndex([14, 576, 886]);
 HAnimDisplacer726.SetDisplacements([Vector3(0, 0.0001, 0), Vector3(0, 0.0001, 0), Vector3(0, -0.0001, 0)]);
 HAnimSegment719.FdDisplacers.Add(HAnimDisplacer726);
 HAnimDisplacer727 := THAnimDisplacerNode.Create;
 HAnimDisplacer727.X3DName := 'Upper_teeth_MorphInterpolator_JinLipPuckerer';
-HAnimDisplacer727.X3DName := 'upper_teeth_morphinterpolator';
+HAnimDisplacer727.FdName.Value := 'upper_teeth_morphinterpolator';
 HAnimDisplacer727.SetCoordIndex([15, 17, 18, 19, 20, 21, 22, 37, 38, 39, 107, 108, 109, 110, 111, 112, 113, 114, 156, 157, 159, 160, 167, 168, 169, 170, 209, 210, 211, 212, 214, 216, 264, 275, 277, 284, 285, 286, 287, 311, 312, 313, 314, 315, 317, 318, 368, 369, 371, 372, 374, 375, 403, 405, 412, 413, 414, 415, 439, 440, 441, 442, 443, 445, 446, 496, 497, 499, 500, 502, 503, 539, 543, 544, 546, 547, 548, 549, 550, 570, 571, 572, 573, 585, 586, 587, 588, 604, 617, 618, 619, 620, 625, 626, 627, 628, 665, 727, 728, 731, 732, 733, 734, 756, 757, 758, 759, 760, 762, 763, 814, 815, 818, 819, 820, 822, 834, 835, 836, 837, 838, 839, 841, 897, 898, 899, 900, 901, 902, 903, 904, 905, 906, 908, 909, 913, 914, 915, 1014, 1015, 1019, 1021, 1039]);
 HAnimDisplacer727.FdDisplacements.Items.Clear;
 HAnimDisplacer727.FdDisplacements.Items.Capacity := 143;
@@ -33886,25 +34362,25 @@ HAnimDisplacer727.FdDisplacements.Items.Add(Vector3(-0.1467, 0, 0.436));
 HAnimSegment719.FdDisplacers.Add(HAnimDisplacer727);
 HAnimDisplacer728 := THAnimDisplacerNode.Create;
 HAnimDisplacer728.X3DName := 'Upper_teeth_MorphInterpolator_JinLipsPart';
-HAnimDisplacer728.X3DName := 'upper_teeth_morphinterpolator';
+HAnimDisplacer728.FdName.Value := 'upper_teeth_morphinterpolator';
 HAnimDisplacer728.SetCoordIndex([14, 132, 576, 726, 886]);
 HAnimDisplacer728.SetDisplacements([Vector3(0, -0.0001, 0), Vector3(0, 0.0001, 0), Vector3(0, -0.0001, 0), Vector3(0, -0.0001, 0), Vector3(0, 0.0001, 0)]);
 HAnimSegment719.FdDisplacers.Add(HAnimDisplacer728);
 HAnimDisplacer729 := THAnimDisplacerNode.Create;
 HAnimDisplacer729.X3DName := 'Upper_teeth_MorphInterpolator_JinLipSuck';
-HAnimDisplacer729.X3DName := 'upper_teeth_morphinterpolator';
+HAnimDisplacer729.FdName.Value := 'upper_teeth_morphinterpolator';
 HAnimDisplacer729.SetCoordIndex([14, 576, 886]);
 HAnimDisplacer729.SetDisplacements([Vector3(0, 0.0001, 0), Vector3(0, 0.0001, 0), Vector3(0, -0.0001, 0)]);
 HAnimSegment719.FdDisplacers.Add(HAnimDisplacer729);
 HAnimDisplacer730 := THAnimDisplacerNode.Create;
 HAnimDisplacer730.X3DName := 'Upper_teeth_MorphInterpolator_JinLipTightener';
-HAnimDisplacer730.X3DName := 'upper_teeth_morphinterpolator';
+HAnimDisplacer730.FdName.Value := 'upper_teeth_morphinterpolator';
 HAnimDisplacer730.SetCoordIndex([14, 576, 886]);
 HAnimDisplacer730.SetDisplacements([Vector3(0, 0.0001, 0), Vector3(0, 0.0001, 0), Vector3(0, -0.0001, 0)]);
 HAnimSegment719.FdDisplacers.Add(HAnimDisplacer730);
 HAnimDisplacer731 := THAnimDisplacerNode.Create;
 HAnimDisplacer731.X3DName := 'Upper_teeth_MorphInterpolator_JinMouthStretch';
-HAnimDisplacer731.X3DName := 'upper_teeth_morphinterpolator';
+HAnimDisplacer731.FdName.Value := 'upper_teeth_morphinterpolator';
 end;
 
 procedure InitFacialAnimationComparisonScriptsPart745;
@@ -33914,13 +34390,13 @@ HAnimDisplacer731.SetDisplacements([Vector3(0, 0.0001, 0), Vector3(0, 0.0001, 0)
 HAnimSegment719.FdDisplacers.Add(HAnimDisplacer731);
 HAnimDisplacer732 := THAnimDisplacerNode.Create;
 HAnimDisplacer732.X3DName := 'Upper_teeth_MorphInterpolator_JinNoseWrinkler';
-HAnimDisplacer732.X3DName := 'upper_teeth_morphinterpolator';
+HAnimDisplacer732.FdName.Value := 'upper_teeth_morphinterpolator';
 HAnimDisplacer732.SetCoordIndex([14, 576, 886]);
 HAnimDisplacer732.SetDisplacements([Vector3(0, 0.0001, 0), Vector3(0, 0.0001, 0), Vector3(0, -0.0001, 0)]);
 HAnimSegment719.FdDisplacers.Add(HAnimDisplacer732);
 HAnimDisplacer733 := THAnimDisplacerNode.Create;
 HAnimDisplacer733.X3DName := 'Upper_teeth_MorphInterpolator_JinSlit';
-HAnimDisplacer733.X3DName := 'upper_teeth_morphinterpolator';
+HAnimDisplacer733.FdName.Value := 'upper_teeth_morphinterpolator';
 HAnimDisplacer733.SetCoordIndex([14, 576, 886]);
 HAnimDisplacer733.SetDisplacements([Vector3(0, 0.0001, 0), Vector3(0, 0.0001, 0), Vector3(0, -0.0001, 0)]);
 HAnimSegment719.FdDisplacers.Add(HAnimDisplacer733);
@@ -57108,6 +57584,8 @@ begin
   finally
     FreeAndNil(Binder);
   end;
+  HAnimHumanoid75.FixJoints;
+  HAnimHumanoid75.ApplyRestPose;
   Result := X3D0;
 end;
 
@@ -57116,6 +57594,7 @@ var
   _i: Integer;
 begin
   Randomize;
+  if Scene <> nil then Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript34List) do
   begin
     CompiledScript34List[_i].RegisterHandlers(Scene);
@@ -57132,6 +57611,19 @@ begin
     FreeAndNil(CompiledScript34List[_i]);
   end;
   SetLength(CompiledScript34List, 0);
+end;
+
+procedure UpdateFacialAnimationComparisonScriptsScripts(const SecondsPassed: Single);
+var
+  _i: Integer;
+begin
+  for _i := 0 to High(CompiledScript34List) do
+    CompiledScript34List[_i].Update(SecondsPassed);
+end;
+
+function HandleKeyFacialAnimationComparisonScriptsScripts(const AKey: String; const AShift: Boolean; const AAlt: Boolean; const ACtrl: Boolean): Boolean;
+begin
+  Result := False;
 end;
 
 finalization

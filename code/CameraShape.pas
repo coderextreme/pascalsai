@@ -1,5 +1,7 @@
 unit CameraShape;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -57,7 +59,7 @@ X3D0.Meta['description'] := 'Simple video camera shape';
 X3D0.Meta['creator'] := 'Jeff Weekley and Don Brutzman';
 X3D0.Meta['created'] := '2 June 2009';
 X3D0.Meta['translated'] := '2 June 2009';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:54:54 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 17:54:01 GMT';
 X3D0.Meta['reference'] := 'CameraExamples.x3d';
 X3D0.Meta['identifier'] := 'https://www.web3d.org/x3d/content/examples/Basic/development/SimpleCamera.x3d';
 X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';

@@ -1,5 +1,7 @@
 unit GridXZ_20x20Fixed;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -8,7 +10,7 @@ function CreateGridXZ_20x20Fixed: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, Math;
 
 var
   X3D0: TX3DRootNode;
@@ -46,6 +48,135 @@ var
   Shape48: TShapeNode;
   Text50: TTextNode;
 
+procedure AddLinePickGeometry(const AParent: TX3DNode; const AGeometry: TX3DNode);
+var
+  CoordNode: TCoordinateNode;
+  Pts: TMFVec3f;
+  VC, CoordIdx: TMFInt32;
+  PtIdx, Seg, Cnt, S, Idx1, Idx2, I: Integer;
+  ParentGroup: TAbstractGroupingNode;
+
+  procedure AddProxyCylinder(const Pt1, Pt2: TVector3);
+  var
+    D, M, RAxis: TVector3;
+    L, ALen, CA, RAng: Single;
+    R: TVector4;
+    TN: TTransformNode;
+    SN: TShapeNode;
+    CN: TCylinderNode;
+    AN: TAppearanceNode;
+    MN: TMaterialNode;
+  begin
+    D := Pt2 - Pt1;
+    L := Sqrt(Sqr(D.X) + Sqr(D.Y) + Sqr(D.Z));
+    if L < 0.0001 then Exit;
+    D := Vector3(D.X / L, D.Y / L, D.Z / L);
+    M := Vector3((Pt1.X + Pt2.X) * 0.5, (Pt1.Y + Pt2.Y) * 0.5, (Pt1.Z + Pt2.Z) * 0.5);
+
+    if D.Y > 0.9999 then
+      R := Vector4(0, 1, 0, 0)
+    else if D.Y < -0.9999 then
+      R := Vector4(1, 0, 0, Pi)
+    else
+    begin
+      RAxis := Vector3(D.Z, 0, -D.X);
+      ALen := Sqrt(Sqr(RAxis.X) + Sqr(RAxis.Y) + Sqr(RAxis.Z));
+      if ALen > 0.0001 then
+        RAxis := Vector3(RAxis.X / ALen, RAxis.Y / ALen, RAxis.Z / ALen)
+      else
+        RAxis := Vector3(1, 0, 0);
+      CA := D.Y;
+      if CA > 1.0 then CA := 1.0 else if CA < -1.0 then CA := -1.0;
+      RAng := ArcCos(CA);
+      R := Vector4(RAxis.X, RAxis.Y, RAxis.Z, RAng);
+    end;
+
+    TN := TTransformNode.Create;
+    TN.FdTranslation.Value := M;
+    TN.FdRotation.Value := R;
+
+    SN := TShapeNode.Create;
+    CN := TCylinderNode.Create;
+    CN.FdRadius.Value := 0.025;
+    CN.FdHeight.Value := L;
+    SN.FdGeometry.Value := CN;
+
+    AN := TAppearanceNode.Create;
+    MN := TMaterialNode.Create;
+    MN.FdTransparency.Value := 0.99;
+    AN.FdMaterial.Value := MN;
+    SN.FdAppearance.Value := AN;
+
+    TN.FdChildren.Add(SN);
+    ParentGroup.FdChildren.Add(TN);
+  end;
+
+begin
+  if (AParent = nil) or (AGeometry = nil) then Exit;
+  if not (AParent is TAbstractGroupingNode) then Exit;
+  ParentGroup := AParent as TAbstractGroupingNode;
+
+  if AGeometry is TLineSetNode then
+  begin
+    if TLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    VC := TLineSetNode(AGeometry).FdVertexCount;
+    PtIdx := 0;
+    if VC.Count > 0 then
+    begin
+      for Seg := 0 to VC.Count - 1 do
+      begin
+        Cnt := VC.Items[Seg];
+        if Cnt >= 2 then
+        begin
+          for S := 0 to Cnt - 2 do
+            if PtIdx + S + 1 < Pts.Count then
+              AddProxyCylinder(Pts.Items[PtIdx + S], Pts.Items[PtIdx + S + 1]);
+        end;
+        Inc(PtIdx, Cnt);
+      end;
+    end
+    else
+    begin
+      for S := 0 to Pts.Count - 2 do
+        AddProxyCylinder(Pts.Items[S], Pts.Items[S + 1]);
+    end;
+  end
+  else if AGeometry is TIndexedLineSetNode then
+  begin
+    if TIndexedLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TIndexedLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TIndexedLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    CoordIdx := TIndexedLineSetNode(AGeometry).FdCoordIndex;
+    I := 0;
+    while I < CoordIdx.Count - 1 do
+    begin
+      Idx1 := CoordIdx.Items[I];
+      if Idx1 = -1 then
+      begin
+        Inc(I);
+        Continue;
+      end;
+      Idx2 := CoordIdx.Items[I + 1];
+      if Idx2 = -1 then
+      begin
+        Inc(I, 2);
+        Continue;
+      end;
+      if (Idx1 >= 0) and (Idx1 < Pts.Count) and (Idx2 >= 0) and (Idx2 < Pts.Count) then
+        AddProxyCylinder(Pts.Items[Idx1], Pts.Items[Idx2]);
+      Inc(I);
+    end;
+  end;
+end;
+
 procedure InitGridXZ_20x20FixedPart0;
 begin
 X3D0 := TX3DRootNode.Create;
@@ -55,7 +186,7 @@ X3D0.ForceVersion.Minor := 1;
 X3D0.Meta['title'] := 'GridXZ_20x20Fixed.x3d';
 X3D0.Meta['creator'] := 'MV4204 class';
 X3D0.Meta['created'] := '3 September 2000';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:55:23 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:46:41 GMT';
 X3D0.Meta['reference'] := 'GridXY_20x20Fixed.x3d';
 X3D0.Meta['reference'] := 'GridYZ_20x20Fixed.x3d';
 X3D0.Meta['description'] := 'Line grid authoring tool to enable precise visual measurement of objects in 3D space - fixed position. Oriented along XZ plane, size 20m by 20m, default block size 1m by 1m.';
@@ -85,13 +216,14 @@ Coordinate18 := TCoordinateNode.Create;
 Coordinate18.X3DName := 'EndPoints';
 Coordinate18.SetPoint([Vector3(0, 0, 0), Vector3(-10, 0, 10), Vector3(-9, 0, 10), Vector3(-8, 0, 10), Vector3(-7, 0, 10), Vector3(-6, 0, 10), Vector3(-5, 0, 10), Vector3(-4, 0, 10), Vector3(-3, 0, 10), Vector3(-2, 0, 10), Vector3(-1, 0, 10), Vector3(0, 0, 10), Vector3(1, 0, 10), Vector3(2, 0, 10), Vector3(3, 0, 10), Vector3(4, 0, 10), Vector3(5, 0, 10), Vector3(6, 0, 10), Vector3(7, 0, 10), Vector3(8, 0, 10), Vector3(9, 0, 10), Vector3(10, 0, 10), Vector3(-10, 0, -10), Vector3(-9, 0, -10), Vector3(-8, 0, -10), Vector3(-7, 0, -10), Vector3(-6, 0, -10), Vector3(-5, 0, -10), Vector3(-4, 0, -10), Vector3(-3, 0, -10), Vector3(-2, 0, -10), Vector3(-1, 0, -10), Vector3(0, 0, -10), Vector3(1, 0, -10), Vector3(2, 0, -10), Vector3(3, 0, -10), Vector3(4, 0, -10), Vector3(5, 0, -10), Vector3(6, 0, -10), Vector3(7, 0, -10), Vector3(8, 0, -10), Vector3(9, 0, -10), Vector3(10, 0, -10)]);
 IndexedLineSet16.Coord := Coordinate18;
+AddLinePickGeometry(Group14, IndexedLineSet16);
 Shape15.Geometry := IndexedLineSet16;
 Group14.FdChildren.Add(Shape15);
-Transform19 := TTransformNode.Create;
 end;
 
 procedure InitGridXZ_20x20FixedPart1;
 begin
+Transform19 := TTransformNode.Create;
 Transform19.X3DName := 'LinesAlignedAlongX';
 Transform19.Rotation := Vector4(0, 1, 0, 1.57079);
 Transform19.FdChildren.Add(Shape15);
@@ -131,11 +263,11 @@ Billboard29.FdChildren.Add(Shape30);
 Transform28.FdChildren.Add(Billboard29);
 Group14.FdChildren.Add(Transform28);
 Transform34 := TTransformNode.Create;
-Transform34.Translation := Vector3(10, -0.5, -10);
 end;
 
 procedure InitGridXZ_20x20FixedPart2;
 begin
+Transform34.Translation := Vector3(10, -0.5, -10);
 Billboard35 := TBillboardNode.Create;
 Shape36 := TShapeNode.Create;
 Shape36.Appearance := Appearance24;

@@ -1,5 +1,7 @@
 unit DesignPatternsApparelMedicalSkinLayers;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -82,11 +84,11 @@ X3D0.Meta['creator'] := 'Don Brutzman';
 X3D0.Meta['creator'] := 'Joe D. Williams';
 X3D0.Meta['creator'] := 'Dick Puk';
 X3D0.Meta['created'] := '23 December 2022';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:55:11 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:46:29 GMT';
 X3D0.Meta['reference'] := 'DesignPatternsApparelVariations.txt';
 X3D0.Meta['reference'] := 'HAnim2 Part 1, HAnim architecture, 4.3 Humanoid object https://www.web3d.org/documents/specifications/19774/V2.0/Architecture/concepts.html#HumanoidObject';
 X3D0.Meta['reference'] := 'HAnim2 Part 1, HAnim architecture, E.4 Multiple humanoids per file https://www.web3d.org/documents/specifications/19774/V2.0/Architecture/Guidelines.html#MultipleHumanoidsPerFile';
-X3D0.Meta['reference'] := 'X3D4 Architecture, clause 26 HAnim component, 26.3.2 HAnimHumanoid https://www.web3d.org/specifications/X3Dv4Draft/ISO-IEC19775-1v4-DIS/Part01/components/hanim.html#HAnimHumanoid';
+X3D0.Meta['reference'] := 'X3D4 Architecture, clause 26 HAnim component, 26.3.2 HAnimHumanoid https://www.web3d.org/specifications/X3Dv4/ISO-IEC19775-1v4-IS/Part01/components/hanim.html#HAnimHumanoid';
 X3D0.Meta['warning'] := 'Under development. This template example does not produce renderable HAnim models.';
 X3D0.Meta['identifier'] := 'https://www.web3d.org/x3d/content/examples/HumanoidAnimation/Skin/DesignPatternsApparelMedicalSkinLayers.x3d';
 Group16 := TGroupNode.Create;
@@ -105,16 +107,18 @@ MetadataString20.SetValue(['E.4 Multiple humanoids per file']);
 Group19.FdMetadata.Value := MetadataString20;
 HAnimHumanoid21 := THAnimHumanoidNode.Create;
 HAnimHumanoid21.X3DName := 'a_SimpleSkeleton';
-HAnimHumanoid21.X3DName := 'SimpleSkeleton';
+HAnimHumanoid21.FdName.Value := 'SimpleSkeleton';
 HAnimHumanoid21.Version := '2.0';
 HAnimJoint22 := THAnimJointNode.Create;
+HAnimJoint22.FdName.Value := 'humanoid_root';
 HAnimJoint22.X3DName := 'humanoid_root';
 HAnimSegment23 := THAnimSegmentNode.Create;
-HAnimSegment23.X3DName := 'sacrum';
 end;
 
 procedure InitDesignPatternsApparelMedicalSkinLayersPart1;
 begin
+HAnimSegment23.FdName.Value := 'sacrum';
+HAnimSegment23.X3DName := 'sacrum';
 Shape24 := TShapeNode.Create;
 Shape24.X3DName := 'JointVisualization';
 HAnimSegment23.FdChildren.Add(Shape24);
@@ -123,7 +127,7 @@ Shape25.X3DName := 'SegmentVisualization';
 HAnimSegment23.FdChildren.Add(Shape25);
 HAnimSite26 := THAnimSiteNode.Create;
 HAnimSite26.X3DName := 'a_feature01_tip';
-HAnimSite26.X3DName := 'feature01_tip';
+HAnimSite26.FdName.Value := 'feature01_tip';
 Shape27 := TShapeNode.Create;
 Shape27.X3DName := 'SiteVisualization';
 HAnimSite26.FdChildren.Add(Shape27);
@@ -133,11 +137,13 @@ HAnimHumanoid21.FdSkeleton.Add(HAnimJoint22);
 Group19.FdChildren.Add(HAnimHumanoid21);
 HAnimHumanoid28 := THAnimHumanoidNode.Create;
 HAnimHumanoid28.X3DName := 'b_SimpleSkeletonMesh';
-HAnimHumanoid28.X3DName := 'SimpleSkeletonMesh';
+HAnimHumanoid28.FdName.Value := 'SimpleSkeletonMesh';
 HAnimHumanoid28.Version := '2.0';
 HAnimJoint29 := THAnimJointNode.Create;
+HAnimJoint29.FdName.Value := 'humanoid_root';
 HAnimJoint29.X3DName := 'humanoid_root';
 HAnimSegment30 := THAnimSegmentNode.Create;
+HAnimSegment30.FdName.Value := 'sacrum';
 HAnimSegment30.X3DName := 'sacrum';
 Shape31 := TShapeNode.Create;
 IndexedFaceSet32 := TIndexedFaceSetNode.Create;
@@ -149,16 +155,18 @@ HAnimHumanoid28.FdSkeleton.Add(HAnimJoint29);
 Group19.FdChildren.Add(HAnimHumanoid28);
 HAnimHumanoid33 := THAnimHumanoidNode.Create;
 HAnimHumanoid33.X3DName := 'c_SkinIndexedGeometry';
-HAnimHumanoid33.X3DName := 'SkinIndexedGeometry';
+HAnimHumanoid33.FdName.Value := 'SkinIndexedGeometry';
 HAnimHumanoid33.Version := '2.0';
-HAnimJoint34 := THAnimJointNode.Create;
-HAnimJoint34.X3DName := 'humanoid_root';
-HAnimSegment35 := THAnimSegmentNode.Create;
-HAnimSegment35.X3DName := 'sacrum';
 end;
 
 procedure InitDesignPatternsApparelMedicalSkinLayersPart2;
 begin
+HAnimJoint34 := THAnimJointNode.Create;
+HAnimJoint34.FdName.Value := 'humanoid_root';
+HAnimJoint34.X3DName := 'humanoid_root';
+HAnimSegment35 := THAnimSegmentNode.Create;
+HAnimSegment35.FdName.Value := 'sacrum';
+HAnimSegment35.X3DName := 'sacrum';
 HAnimJoint34.FdChildren.Add(HAnimSegment35);
 HAnimHumanoid33.FdSkeleton.Add(HAnimJoint34);
 IndexedFaceSet36 := TIndexedFaceSetNode.Create;
@@ -167,11 +175,13 @@ HAnimHumanoid33.FdSkin.Add(IndexedFaceSet36);
 Group19.FdChildren.Add(HAnimHumanoid33);
 HAnimHumanoid37 := THAnimHumanoidNode.Create;
 HAnimHumanoid37.X3DName := 'd_SkinShapeIndexedGeometry';
-HAnimHumanoid37.X3DName := 'SkinShapeIndexedGeometry';
+HAnimHumanoid37.FdName.Value := 'SkinShapeIndexedGeometry';
 HAnimHumanoid37.Version := '2.0';
 HAnimJoint38 := THAnimJointNode.Create;
+HAnimJoint38.FdName.Value := 'humanoid_root';
 HAnimJoint38.X3DName := 'humanoid_root';
 HAnimSegment39 := THAnimSegmentNode.Create;
+HAnimSegment39.FdName.Value := 'sacrum';
 HAnimSegment39.X3DName := 'sacrum';
 HAnimJoint38.FdChildren.Add(HAnimSegment39);
 HAnimHumanoid37.FdSkeleton.Add(HAnimJoint38);
@@ -181,14 +191,20 @@ HAnimHumanoid37.FdSkin.Add(Shape40);
 Group19.FdChildren.Add(HAnimHumanoid37);
 HAnimHumanoid42 := THAnimHumanoidNode.Create;
 HAnimHumanoid42.X3DName := 'e_SkinSwitchShapeIndexedGeometry';
-HAnimHumanoid42.X3DName := 'SkinSwitchShapeIndexedGeometry';
+HAnimHumanoid42.FdName.Value := 'SkinSwitchShapeIndexedGeometry';
 HAnimHumanoid42.Version := '2.0';
 HAnimJoint43 := THAnimJointNode.Create;
+HAnimJoint43.FdName.Value := 'humanoid_root';
 HAnimJoint43.X3DName := 'humanoid_root';
 HAnimSegment44 := THAnimSegmentNode.Create;
+HAnimSegment44.FdName.Value := 'sacrum';
 HAnimSegment44.X3DName := 'sacrum';
 HAnimJoint43.FdChildren.Add(HAnimSegment44);
 HAnimHumanoid42.FdSkeleton.Add(HAnimJoint43);
+end;
+
+procedure InitDesignPatternsApparelMedicalSkinLayersPart3;
+begin
 Shape45 := TShapeNode.Create;
 IndexedFaceSet46 := TIndexedFaceSetNode.Create;
 IndexedFaceSet46.X3DName := 'IndexedSkinMeshIFS';
@@ -199,16 +215,14 @@ Shape45.Geometry := IndexedFaceSet46;
 HAnimHumanoid42.FdSkin.Add(Shape45);
 Group19.FdChildren.Add(HAnimHumanoid42);
 HAnimHumanoid48 := THAnimHumanoidNode.Create;
-end;
-
-procedure InitDesignPatternsApparelMedicalSkinLayersPart3;
-begin
 HAnimHumanoid48.X3DName := 'f_SynthesizedSkinShapeIndexedTwoPartGeometry';
-HAnimHumanoid48.X3DName := 'SynthesizedSkinShapeIndexedTwoPartGeometry';
+HAnimHumanoid48.FdName.Value := 'SynthesizedSkinShapeIndexedTwoPartGeometry';
 HAnimHumanoid48.Version := '2.0';
 HAnimJoint49 := THAnimJointNode.Create;
+HAnimJoint49.FdName.Value := 'humanoid_root';
 HAnimJoint49.X3DName := 'humanoid_root';
 HAnimSegment50 := THAnimSegmentNode.Create;
+HAnimSegment50.FdName.Value := 'sacrum';
 HAnimSegment50.X3DName := 'sacrum';
 HAnimJoint49.FdChildren.Add(HAnimSegment50);
 HAnimHumanoid48.FdSkeleton.Add(HAnimJoint49);
@@ -223,12 +237,18 @@ HAnimHumanoid48.FdSkin.Add(Shape51);
 Group19.FdChildren.Add(HAnimHumanoid48);
 HAnimHumanoid54 := THAnimHumanoidNode.Create;
 HAnimHumanoid54.X3DName := 'g_ApparelSkinIndexedGeometryMultipleShapes';
-HAnimHumanoid54.X3DName := 'ApparelSkinIndexedGeometryMultipleShapes';
+HAnimHumanoid54.FdName.Value := 'ApparelSkinIndexedGeometryMultipleShapes';
 HAnimHumanoid54.Version := '2.0';
 HAnimJoint55 := THAnimJointNode.Create;
+HAnimJoint55.FdName.Value := 'humanoid_root';
 HAnimJoint55.X3DName := 'humanoid_root';
 HAnimSegment56 := THAnimSegmentNode.Create;
+HAnimSegment56.FdName.Value := 'sacrum';
 HAnimSegment56.X3DName := 'sacrum';
+end;
+
+procedure InitDesignPatternsApparelMedicalSkinLayersPart4;
+begin
 HAnimJoint55.FdChildren.Add(HAnimSegment56);
 HAnimHumanoid54.FdSkeleton.Add(HAnimJoint55);
 Shape57 := TShapeNode.Create;
@@ -236,17 +256,15 @@ HAnimHumanoid54.FdSkin.Add(Shape57);
 Group19.FdChildren.Add(HAnimHumanoid54);
 HAnimHumanoid58 := THAnimHumanoidNode.Create;
 HAnimHumanoid58.X3DName := 'h_AnatomySkinIndexedGeometryMultipleShapes';
-HAnimHumanoid58.X3DName := 'AnatomySkinIndexedGeometryMultipleShapes';
+HAnimHumanoid58.FdName.Value := 'AnatomySkinIndexedGeometryMultipleShapes';
 HAnimHumanoid58.Version := '2.0';
 HAnimJoint59 := THAnimJointNode.Create;
+HAnimJoint59.FdName.Value := 'humanoid_root';
 HAnimJoint59.X3DName := 'humanoid_root';
 HAnimSegment60 := THAnimSegmentNode.Create;
+HAnimSegment60.FdName.Value := 'sacrum';
 HAnimSegment60.X3DName := 'sacrum';
 HAnimJoint59.FdChildren.Add(HAnimSegment60);
-end;
-
-procedure InitDesignPatternsApparelMedicalSkinLayersPart4;
-begin
 HAnimHumanoid58.FdSkeleton.Add(HAnimJoint59);
 Shape61 := TShapeNode.Create;
 HAnimHumanoid58.FdSkin.Add(Shape61);
@@ -271,6 +289,10 @@ Text67 := TTextNode.Create;
 Text67.SetText(['DesignPatternsApparelMedicalSkinLayers.x3d', 'explores potential apparel approaches']);
 FontStyle68 := TFontStyleNode.Create;
 FontStyle68.Family := ffSans;
+end;
+
+procedure InitDesignPatternsApparelMedicalSkinLayersPart5;
+begin
 FontStyle68.Style := fsBold;
 FontStyle68.Size := 0.6;
 FontStyle68.Justify := fjMiddle;
@@ -287,10 +309,6 @@ Shape69.Appearance := Appearance70;
 Box72 := TBoxNode.Create;
 Box72.Size := Vector3(11, 2, 0.001);
 Shape69.Geometry := Box72;
-end;
-
-procedure InitDesignPatternsApparelMedicalSkinLayersPart5;
-begin
 Anchor63.FdChildren.Add(Shape69);
 Group16.FdChildren.Add(Anchor63);
 X3D0.AddChildren([Group16]);
@@ -304,6 +322,22 @@ begin
   InitDesignPatternsApparelMedicalSkinLayersPart3;
   InitDesignPatternsApparelMedicalSkinLayersPart4;
   InitDesignPatternsApparelMedicalSkinLayersPart5;
+  HAnimHumanoid21.FixJoints;
+  HAnimHumanoid21.ApplyRestPose;
+  HAnimHumanoid28.FixJoints;
+  HAnimHumanoid28.ApplyRestPose;
+  HAnimHumanoid33.FixJoints;
+  HAnimHumanoid33.ApplyRestPose;
+  HAnimHumanoid37.FixJoints;
+  HAnimHumanoid37.ApplyRestPose;
+  HAnimHumanoid42.FixJoints;
+  HAnimHumanoid42.ApplyRestPose;
+  HAnimHumanoid48.FixJoints;
+  HAnimHumanoid48.ApplyRestPose;
+  HAnimHumanoid54.FixJoints;
+  HAnimHumanoid54.ApplyRestPose;
+  HAnimHumanoid58.FixJoints;
+  HAnimHumanoid58.ApplyRestPose;
   Result := X3D0;
 end;
 

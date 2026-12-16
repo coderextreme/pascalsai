@@ -1,5 +1,7 @@
 unit gridBack;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -31,7 +33,7 @@ X3D0.Meta['description'] := 'Checkerboard grid background for X3D/VRML materials
 X3D0.Meta['creator'] := 'David Roussel';
 X3D0.Meta['translator'] := 'James Harney, Don Brutzman NPS';
 X3D0.Meta['created'] := '8 April 2002';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:55:23 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:46:41 GMT';
 X3D0.Meta['reference'] := 'http://vrmlstuff.free.fr/materials';
 X3D0.Meta['subject'] := 'Universal Media Material Library';
 X3D0.Meta['identifier'] := 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/gridBack.json';

@@ -1,16 +1,16 @@
 unit temp_exiInputTransformed;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
-uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported, CastleSceneCore;
+uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
 
 function Createtemp_exiInputTransformed: TX3DRootNode;
-procedure Registertemp_exiInputTransformedScripts(const Scene: TCastleSceneCore);
-procedure Detachtemp_exiInputTransformedScripts;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleRenderOptions, CastleDownload;
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, CastleDownload;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -36,510 +36,300 @@ begin
   end;
 end;
 
-type
-  TScript77Script_MFVec3Array = array of TVector3;
-  TScript77Script = class
-  private
-    FScriptHandlerPrefix: String;
-    FScriptInitialized: Boolean;
-    FcolorsOutput: TScript77Script_MFVec3Array;
-    FEvent_colorsOutput: TX3DEvent;
-    FBack_colorsOutput: TMFColor;
-    FDirty_colorsOutput: Boolean;
-    procedure FlushOutputs(const Time: TX3DTime);
-  public
-    constructor Create(const AHandlerPrefix: String; const AEvent_colorsOutput: TX3DEvent);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript77Script;
-    destructor Destroy; override;
-    procedure Detach;
-    procedure RegisterHandlers(const Scene: TCastleSceneCore);
-    property Initialized: Boolean read FScriptInitialized;
-    procedure ColorInput(Value: TX3DField; const Time: TX3DTime);
-  end;
-
-  TScript121Script = class
-  private
-    FScriptHandlerPrefix: String;
-    FScriptInitialized: Boolean;
-    Fenabled: Boolean;
-    FField_enabled: TSFBool;
-    FBack_enabled: TSFBool;
-    FDirty_enabled: Boolean;
-    FdiffuseColor: TVector3;
-    FField_diffuseColor: TSFColor;
-    FBack_diffuseColor: TSFColor;
-    FDirty_diffuseColor: Boolean;
-    FnewColor: TVector3;
-    FEvent_newColor: TX3DEvent;
-    FBack_newColor: TSFColor;
-    FDirty_newColor: Boolean;
-    FLastTime_set_enabled: TX3DTime;
-    procedure FlushOutputs(const Time: TX3DTime);
-  public
-    constructor Create(const AHandlerPrefix: String; const AField_enabled: TSFBool; const AField_diffuseColor: TSFColor; const AEvent_newColor: TX3DEvent);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript121Script;
-    destructor Destroy; override;
-    procedure Detach;
-    procedure RegisterHandlers(const Scene: TCastleSceneCore);
-    property Initialized: Boolean read FScriptInitialized;
-    procedure Initialize(Value: TX3DField; const Time: TX3DTime);
-    procedure Set_enabled(Value: TX3DField; const Time: TX3DTime);
-    procedure OnNotif_set_enabled(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
-    procedure ClockTrigger(Value: TX3DField; const Time: TX3DTime);
-  end;
-
-  TScript190Script = class
-  private
-    FScriptHandlerPrefix: String;
-    FScriptInitialized: Boolean;
-    procedure FlushOutputs(const Time: TX3DTime);
-  public
-    constructor Create(const AHandlerPrefix: String);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript190Script;
-    destructor Destroy; override;
-    procedure Detach;
-    procedure RegisterHandlers(const Scene: TCastleSceneCore);
-    property Initialized: Boolean read FScriptInitialized;
-  end;
-
-  Ttemp_exiInputTransformedScriptBinder = class
-  private
-    FBound: array of TScriptNode;
-  public
-    procedure BindNode(Node: TX3DNode);
-  end;
-
 var
   X3D0: TX3DRootNode;
-  Group32: TGroupNode;
-  ViewpointGroup33: TViewpointGroupNode;
-  Viewpoint34: TViewpointNode;
-  NavigationInfo35: TNavigationInfoNode;
-  Viewpoint36: TViewpointNode;
-  NavigationInfo37: TNavigationInfoNode;
-  WorldInfo38: TWorldInfoNode;
-  MetadataString41: TMetadataStringNode;
-  LayerSet42: TLayerSetNode;
-  Transform43: TTransformNode;
-  Anchor44: TAnchorNode;
-  Shape45: TShapeNode;
-  Appearance46: TAppearanceNode;
-  Material47: TMaterialNode;
-  ImageTexture48: TImageTextureNode;
-  Box49: TBoxNode;
-  Shape50: TShapeNode;
-  Appearance51: TAppearanceNode;
-  Material52: TMaterialNode;
-  IndexedLineSet53: TIndexedLineSetNode;
-  Coordinate54: TCoordinateNode;
-  PositionInterpolator55: TPositionInterpolatorNode;
-  TimeSensor56: TTimeSensorNode;
-  Transform59: TTransformNode;
-  Shape60: TShapeNode;
-  Appearance61: TAppearanceNode;
-  Text63: TTextNode;
-  MetadataSet64: TMetadataSetNode;
-  MetadataString65: TMetadataStringNode;
-  MetadataString66: TMetadataStringNode;
-  FontStyle67: TFontStyleNode;
-  Collision68: TCollisionNode;
-  Shape69: TShapeNode;
-  Text70: TTextNode;
-  OrientationInterpolator71: TOrientationInterpolatorNode;
-  TimeSensor72: TTimeSensorNode;
-  Group75: TGroupNode;
-  Background76: TBackgroundNode;
-  Script77: TScriptNode;
-  FieldVal78: TX3DEvent;
-  FieldVal79: TX3DEvent;
-  CompiledScript77List: array of TScript77Script;
-  ColorInterpolator80: TColorInterpolatorNode;
-  TimeSensor81: TTimeSensorNode;
-  ProtoDeclare85: TX3DPrototype;
-  FieldDecl87: TX3DInterfaceDeclaration;
-  FieldVal87: TSFString;
-  FieldDecl88: TX3DInterfaceDeclaration;
-  FieldVal88: TSFBool;
-  Material90: TMaterialNode;
-  TouchSensor91: TTouchSensorNode;
-  X3DExternalPrototype92: TX3DExternalPrototype;
-  FieldDecl93: TX3DInterfaceDeclaration;
-  FieldVal93: TSFString;
-  Shape94: TShapeNode;
-  Appearance95: TAppearanceNode;
-  ProtoInstance96: TX3DPrototypeNode;
-  ProtoInstance96Inst: TX3DNode;
-  Sphere98: TSphereNode;
-  Shape99: TShapeNode;
-  Appearance100: TAppearanceNode;
-  ProtoInstance101: TX3DPrototypeNode;
-  ProtoInstance101Inst: TX3DNode;
-  Cone102: TConeNode;
-  Shape103: TShapeNode;
-  Appearance104: TAppearanceNode;
-  Cylinder106: TCylinderNode;
-  Inline107: TInlineNode;
-  Import108: TX3DImport;
-  ProtoDeclare110: TX3DPrototype;
-  FieldDecl112: TX3DInterfaceDeclaration;
-  FieldVal112: TSFBool;
-  FieldDecl113: TX3DInterfaceDeclaration;
-  FieldVal113: TSFColor;
-  FieldDecl114: TX3DInterfaceDeclaration;
-  FieldVal114: TSFColor;
-  FieldDecl115: TX3DInterfaceDeclaration;
-  FieldVal115: TSFColor;
-  FieldDecl116: TX3DInterfaceDeclaration;
-  FieldVal116: TSFFloat;
-  FieldDecl117: TX3DInterfaceDeclaration;
-  FieldVal117: TSFFloat;
-  FieldDecl118: TX3DInterfaceDeclaration;
-  FieldVal118: TSFFloat;
-  Material120: TMaterialNode;
-  Script121: TScriptNode;
-  FieldVal122: TSFBool;
-  FieldVal123: TSFColor;
-  FieldVal124: TX3DEvent;
-  FieldVal125: TX3DEvent;
-  CompiledScript121List: array of TScript121Script;
-  Group126: TGroupNode;
-  Shape127: TShapeNode;
-  MetadataString128: TMetadataStringNode;
-  Appearance129: TAppearanceNode;
-  ProtoInstance130: TX3DPrototypeNode;
-  ProtoInstance130Inst: TX3DNode;
-  Cone131: TConeNode;
-  Group132: TGroupNode;
-  Sound133: TSoundNode;
-  AudioClip134: TAudioClipNode;
-  Sound135: TSoundNode;
-  MovieTexture136: TMovieTextureNode;
-  Shape137: TShapeNode;
-  Appearance138: TAppearanceNode;
-  Material139: TMaterialNode;
-  Extrusion140: TExtrusionNode;
-  Group141: TGroupNode;
-  ProtoDeclare142: TX3DPrototype;
-  FieldDecl144: TX3DInterfaceDeclaration;
-  FieldVal144: TSFString;
-  WorldInfo146: TWorldInfoNode;
-  ProtoInstance147: TX3DPrototypeNode;
-  ProtoInstance147Inst: TX3DNode;
-  Group149: TGroupNode;
-  ProtoInstance150: TX3DPrototypeNode;
-  ProtoInstance150Inst: TX3DNode;
-  Transform151: TTransformNode;
-  ProtoDeclare152: TX3DPrototype;
-  ProgramShader154: TProgramShaderNode;
-  Shape155: TShapeNode;
-  Appearance156: TAppearanceNode;
-  ProgramShader157: TProgramShaderNode;
-  ShaderProgram158: TShaderProgramNode;
-  ProtoInstance159: TX3DPrototypeNode;
-  ProtoInstance159Inst: TX3DNode;
-  ComposedShader160: TComposedShaderNode;
-  ShaderPart161: TShaderPartNode;
-  Transform162: TTransformNode;
-  CADLayer163: TCADLayerNode;
-  CADAssembly164: TCADAssemblyNode;
-  CADPart165: TCADPartNode;
-  CADFace166: TCADFaceNode;
-  EspduTransform167: TEspduTransformNode;
-  ReceiverPdu168: TReceiverPduNode;
-  SignalPdu169: TSignalPduNode;
-  TransmitterPdu170: TTransmitterPduNode;
-  DISEntityManager171: TDISEntityManagerNode;
-  DISEntityTypeMapping172: TDISEntityTypeMappingNode;
-  EspduTransform173: TEspduTransformNode;
-  WorldInfo174: TWorldInfoNode;
-  ReceiverPdu175: TReceiverPduNode;
-  SignalPdu176: TSignalPduNode;
-  TransmitterPdu177: TTransmitterPduNode;
-  DISEntityManager178: TDISEntityManagerNode;
-  DISEntityTypeMapping179: TDISEntityTypeMappingNode;
-  LoadSensor180: TLoadSensorNode;
-  DISEntityTypeMapping183: TDISEntityTypeMappingNode;
-  GeoMetadata184: TGeoMetadataNode;
-  AudioClip185: TAudioClipNode;
-  ImageCubeMapTexture186: TImageCubeMapTextureNode;
-  ImageTexture3D187: TImageTexture3DNode;
-  ImageTexture188: TImageTextureNode;
-  MovieTexture189: TMovieTextureNode;
-  Script190: TScriptNode;
-  CompiledScript190List: array of TScript190Script;
-  PackagedShader191: TPackagedShaderNode;
-  ShaderPart192: TShaderPartNode;
-  ShaderProgram193: TShaderProgramNode;
-  OrthoViewpoint194: TOrthoViewpointNode;
+  Group28: TGroupNode;
+  X3DExternalPrototype29: TX3DExternalPrototype;
+  FieldDecl30: TX3DInterfaceDeclaration;
+  FieldVal30: TSFString;
+  ProtoDeclare31: TX3DPrototype;
+  FieldDecl33: TX3DInterfaceDeclaration;
+  FieldVal33: TSFString;
+  FieldDecl34: TX3DInterfaceDeclaration;
+  FieldVal34: TSFBool;
+  Material36: TMaterialNode;
+  TouchSensor37: TTouchSensorNode;
+  ProtoDeclare38: TX3DPrototype;
+  FieldDecl40: TX3DInterfaceDeclaration;
+  FieldVal40: TSFBool;
+  FieldDecl41: TX3DInterfaceDeclaration;
+  FieldVal41: TSFColor;
+  FieldDecl42: TX3DInterfaceDeclaration;
+  FieldVal42: TSFColor;
+  FieldDecl43: TX3DInterfaceDeclaration;
+  FieldVal43: TSFColor;
+  FieldDecl44: TX3DInterfaceDeclaration;
+  FieldVal44: TSFFloat;
+  FieldDecl45: TX3DInterfaceDeclaration;
+  FieldVal45: TSFFloat;
+  FieldDecl46: TX3DInterfaceDeclaration;
+  FieldVal46: TSFFloat;
+  Material48: TMaterialNode;
+  Script49: TScriptNode;
+  FieldVal50: TSFBool;
+  FieldVal51: TSFColor;
+  FieldVal52: TX3DEvent;
+  FieldVal53: TX3DEvent;
+  ProtoDeclare54: TX3DPrototype;
+  FieldDecl56: TX3DInterfaceDeclaration;
+  FieldVal56: TSFString;
+  WorldInfo58: TWorldInfoNode;
+  ProtoDeclare59: TX3DPrototype;
+  ProgramShader62: TProgramShaderNode;
+  MetadataSet63: TMetadataSetNode;
+  ViewpointGroup64: TViewpointGroupNode;
+  Viewpoint65: TViewpointNode;
+  Viewpoint66: TViewpointNode;
+  NavigationInfo67: TNavigationInfoNode;
+  WorldInfo68: TWorldInfoNode;
+  MetadataString71: TMetadataStringNode;
+  LayerSet72: TLayerSetNode;
+  Transform73: TTransformNode;
+  Anchor74: TAnchorNode;
+  Shape75: TShapeNode;
+  Appearance76: TAppearanceNode;
+  Material77: TMaterialNode;
+  ImageTexture78: TImageTextureNode;
+  Box79: TBoxNode;
+  Shape80: TShapeNode;
+  Appearance81: TAppearanceNode;
+  Material82: TMaterialNode;
+  IndexedLineSet83: TIndexedLineSetNode;
+  Coordinate84: TCoordinateNode;
+  PositionInterpolator85: TPositionInterpolatorNode;
+  TimeSensor86: TTimeSensorNode;
+  Transform87: TTransformNode;
+  Shape88: TShapeNode;
+  Appearance89: TAppearanceNode;
+  Text91: TTextNode;
+  MetadataSet92: TMetadataSetNode;
+  MetadataString93: TMetadataStringNode;
+  MetadataString94: TMetadataStringNode;
+  FontStyle95: TFontStyleNode;
+  Collision96: TCollisionNode;
+  Shape97: TShapeNode;
+  Text98: TTextNode;
+  OrientationInterpolator99: TOrientationInterpolatorNode;
+  TimeSensor100: TTimeSensorNode;
+  Group101: TGroupNode;
+  Background102: TBackgroundNode;
+  Script103: TScriptNode;
+  FieldVal104: TX3DEvent;
+  FieldVal105: TX3DEvent;
+  ColorInterpolator106: TColorInterpolatorNode;
+  TimeSensor107: TTimeSensorNode;
+  Shape108: TShapeNode;
+  Appearance109: TAppearanceNode;
+  ProtoInstance110: TX3DPrototypeNode;
+  ProtoInstance110Inst: TX3DNode;
+  Sphere112: TSphereNode;
+  Shape113: TShapeNode;
+  Appearance114: TAppearanceNode;
+  ProtoInstance115: TX3DPrototypeNode;
+  ProtoInstance115Inst: TX3DNode;
+  Cone116: TConeNode;
+  Shape117: TShapeNode;
+  Appearance118: TAppearanceNode;
+  Cylinder120: TCylinderNode;
+  Inline121: TInlineNode;
+  Group122: TGroupNode;
+  Shape123: TShapeNode;
+  Appearance124: TAppearanceNode;
+  ProtoInstance125: TX3DPrototypeNode;
+  ProtoInstance125Inst: TX3DNode;
+  Cone126: TConeNode;
+  Group127: TGroupNode;
+  Sound128: TSoundNode;
+  AudioClip129: TAudioClipNode;
+  Sound130: TSoundNode;
+  MovieTexture131: TMovieTextureNode;
+  Shape132: TShapeNode;
+  Appearance133: TAppearanceNode;
+  Material134: TMaterialNode;
+  Extrusion135: TExtrusionNode;
+  Group136: TGroupNode;
+  ProtoInstance137: TX3DPrototypeNode;
+  ProtoInstance137Inst: TX3DNode;
+  Group139: TGroupNode;
+  ProtoInstance140: TX3DPrototypeNode;
+  ProtoInstance140Inst: TX3DNode;
+  Transform141: TTransformNode;
+  Shape142: TShapeNode;
+  Appearance143: TAppearanceNode;
+  ProgramShader144: TProgramShaderNode;
+  ShaderProgram145: TShaderProgramNode;
+  ProtoInstance146: TX3DPrototypeNode;
+  ProtoInstance146Inst: TX3DNode;
+  ComposedShader147: TComposedShaderNode;
+  ShaderPart148: TShaderPartNode;
+  Transform149: TTransformNode;
+  CADLayer150: TCADLayerNode;
+  CADAssembly151: TCADAssemblyNode;
+  CADPart152: TCADPartNode;
+  CADFace153: TCADFaceNode;
+  EspduTransform154: TEspduTransformNode;
+  ReceiverPdu155: TReceiverPduNode;
+  SignalPdu156: TSignalPduNode;
+  TransmitterPdu157: TTransmitterPduNode;
+  DISEntityManager158: TDISEntityManagerNode;
+  DISEntityTypeMapping159: TDISEntityTypeMappingNode;
+  EspduTransform160: TEspduTransformNode;
+  WorldInfo161: TWorldInfoNode;
+  ReceiverPdu162: TReceiverPduNode;
+  SignalPdu163: TSignalPduNode;
+  TransmitterPdu164: TTransmitterPduNode;
+  DISEntityManager165: TDISEntityManagerNode;
+  DISEntityTypeMapping166: TDISEntityTypeMappingNode;
+  LoadSensor167: TLoadSensorNode;
+  DISEntityTypeMapping170: TDISEntityTypeMappingNode;
+  GeoMetadata171: TGeoMetadataNode;
+  AudioClip172: TAudioClipNode;
+  ImageCubeMapTexture173: TImageCubeMapTextureNode;
+  ImageTexture3D174: TImageTexture3DNode;
+  ImageTexture175: TImageTextureNode;
+  MovieTexture176: TMovieTextureNode;
+  Script177: TScriptNode;
+  PackagedShader178: TPackagedShaderNode;
+  ShaderPart179: TShaderPartNode;
+  ShaderProgram180: TShaderProgramNode;
+  OrthoViewpoint181: TOrthoViewpointNode;
+  Import182: TX3DImport;
 
-constructor TScript77Script.Create(const AHandlerPrefix: String; const AEvent_colorsOutput: TX3DEvent);
-begin
-  inherited Create;
-  FScriptHandlerPrefix := AHandlerPrefix;
-  FScriptInitialized := False;
-  FcolorsOutput := nil;
-  FEvent_colorsOutput := nil;
-  FBack_colorsOutput := TMFColor.CreateUndefined(nil, False, 'colorsOutput');
-  FDirty_colorsOutput := False;
-  FEvent_colorsOutput := AEvent_colorsOutput;
-end;
-
-class function TScript77Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript77Script;
-begin
-  Result := TScript77Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('colorsOutput'));
-end;
-
-destructor TScript77Script.Destroy;
-begin
-  FreeAndNil(FBack_colorsOutput);
-  inherited Destroy;
-end;
-
-procedure TScript77Script.Detach;
-begin
-end;
-
-procedure TScript77Script.FlushOutputs(const Time: TX3DTime);
+procedure AddLinePickGeometry(const AParent: TX3DNode; const AGeometry: TX3DNode);
 var
-  _i: Integer;
-begin
-  if FDirty_colorsOutput then
+  CoordNode: TCoordinateNode;
+  Pts: TMFVec3f;
+  VC, CoordIdx: TMFInt32;
+  PtIdx, Seg, Cnt, S, Idx1, Idx2, I: Integer;
+  ParentGroup: TAbstractGroupingNode;
+
+  procedure AddProxyCylinder(const Pt1, Pt2: TVector3);
+  var
+    D, M, RAxis: TVector3;
+    L, ALen, CA, RAng: Single;
+    R: TVector4;
+    TN: TTransformNode;
+    SN: TShapeNode;
+    CN: TCylinderNode;
+    AN: TAppearanceNode;
+    MN: TMaterialNode;
   begin
-    FDirty_colorsOutput := False;
-    if FEvent_colorsOutput <> nil then
+    D := Pt2 - Pt1;
+    L := Sqrt(Sqr(D.X) + Sqr(D.Y) + Sqr(D.Z));
+    if L < 0.0001 then Exit;
+    D := Vector3(D.X / L, D.Y / L, D.Z / L);
+    M := Vector3((Pt1.X + Pt2.X) * 0.5, (Pt1.Y + Pt2.Y) * 0.5, (Pt1.Z + Pt2.Z) * 0.5);
+
+    if D.Y > 0.9999 then
+      R := Vector4(0, 1, 0, 0)
+    else if D.Y < -0.9999 then
+      R := Vector4(1, 0, 0, Pi)
+    else
     begin
-      FBack_colorsOutput.Items.Clear;
-      for _i := 0 to High(FcolorsOutput) do
-        FBack_colorsOutput.Items.Add(FcolorsOutput[_i]);
-      FEvent_colorsOutput.Send(FBack_colorsOutput, Time);
-    end;
-  end;
-end;
-
-procedure TScript77Script.RegisterHandlers(const Scene: TCastleSceneCore);
-begin
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'colorInput', {$ifdef FPC}@{$endif}ColorInput);
-end;
-
-procedure TScript77Script.ColorInput(Value: TX3DField; const Time: TX3DTime);
-begin
-  FcolorsOutput := [(Value as TSFColor).Value];
-  FDirty_colorsOutput := True;
-  FlushOutputs(Time);
-end;
-
-constructor TScript121Script.Create(const AHandlerPrefix: String; const AField_enabled: TSFBool; const AField_diffuseColor: TSFColor; const AEvent_newColor: TX3DEvent);
-begin
-  inherited Create;
-  FScriptHandlerPrefix := AHandlerPrefix;
-  FScriptInitialized := False;
-  Fenabled := False;
-  FField_enabled := nil;
-  FBack_enabled := TSFBool.Create(nil, False, 'enabled', False);
-  FDirty_enabled := False;
-  FdiffuseColor := Vector3(0, 0, 0);
-  FField_diffuseColor := nil;
-  FBack_diffuseColor := TSFColor.Create(nil, False, 'diffuseColor', Vector3(0, 0, 0));
-  FDirty_diffuseColor := False;
-  FnewColor := Vector3(0, 0, 0);
-  FEvent_newColor := nil;
-  FBack_newColor := TSFColor.Create(nil, False, 'newColor', Vector3(0, 0, 0));
-  FDirty_newColor := False;
-  FLastTime_set_enabled := TX3DTime.Oldest;
-  FField_enabled := AField_enabled;
-  if AField_enabled <> nil then Fenabled := AField_enabled.Value;
-  FField_diffuseColor := AField_diffuseColor;
-  if AField_diffuseColor <> nil then FdiffuseColor := AField_diffuseColor.Value;
-  FEvent_newColor := AEvent_newColor;
-  if FField_enabled <> nil then
-    FField_enabled.EventIn.AddNotification({$ifdef FPC}@{$endif}OnNotif_set_enabled);
-end;
-
-class function TScript121Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript121Script;
-begin
-  Result := TScript121Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('enabled') as TSFBool, AScriptNode.FieldOrEvent('diffuseColor') as TSFColor, AScriptNode.AnyEvent('newColor'));
-end;
-
-destructor TScript121Script.Destroy;
-begin
-  FreeAndNil(FBack_enabled);
-  FreeAndNil(FBack_diffuseColor);
-  FreeAndNil(FBack_newColor);
-  inherited Destroy;
-end;
-
-procedure TScript121Script.Detach;
-begin
-  if FField_enabled <> nil then
-  begin
-    FField_enabled.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_enabled);
-    FField_enabled := nil;
-  end;
-end;
-
-procedure TScript121Script.FlushOutputs(const Time: TX3DTime);
-begin
-  if FDirty_enabled then
-  begin
-    FDirty_enabled := False;
-    if FField_enabled <> nil then
-    begin
-      FField_enabled.Value := Fenabled;
-      FBack_enabled.Value := Fenabled;
-      if (FField_enabled.ParentNode is TX3DNode) and (TX3DNode(FField_enabled.ParentNode).Scene <> nil) then
-        FField_enabled.EventOut.Send(FBack_enabled, TX3DNode(FField_enabled.ParentNode).Scene.NextEventTime)
+      RAxis := Vector3(D.Z, 0, -D.X);
+      ALen := Sqrt(Sqr(RAxis.X) + Sqr(RAxis.Y) + Sqr(RAxis.Z));
+      if ALen > 0.0001 then
+        RAxis := Vector3(RAxis.X / ALen, RAxis.Y / ALen, RAxis.Z / ALen)
       else
-        FField_enabled.EventOut.Send(FBack_enabled, Time);
+        RAxis := Vector3(1, 0, 0);
+      CA := D.Y;
+      if CA > 1.0 then CA := 1.0 else if CA < -1.0 then CA := -1.0;
+      RAng := ArcCos(CA);
+      R := Vector4(RAxis.X, RAxis.Y, RAxis.Z, RAng);
     end;
+
+    TN := TTransformNode.Create;
+    TN.FdTranslation.Value := M;
+    TN.FdRotation.Value := R;
+
+    SN := TShapeNode.Create;
+    CN := TCylinderNode.Create;
+    CN.FdRadius.Value := 0.025;
+    CN.FdHeight.Value := L;
+    SN.FdGeometry.Value := CN;
+
+    AN := TAppearanceNode.Create;
+    MN := TMaterialNode.Create;
+    MN.FdTransparency.Value := 0.99;
+    AN.FdMaterial.Value := MN;
+    SN.FdAppearance.Value := AN;
+
+    TN.FdChildren.Add(SN);
+    ParentGroup.FdChildren.Add(TN);
   end;
-  if FDirty_diffuseColor then
+
+begin
+  if (AParent = nil) or (AGeometry = nil) then Exit;
+  if not (AParent is TAbstractGroupingNode) then Exit;
+  ParentGroup := AParent as TAbstractGroupingNode;
+
+  if AGeometry is TLineSetNode then
   begin
-    FDirty_diffuseColor := False;
-    if FField_diffuseColor <> nil then
+    if TLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    VC := TLineSetNode(AGeometry).FdVertexCount;
+    PtIdx := 0;
+    if VC.Count > 0 then
     begin
-      FField_diffuseColor.Value := FdiffuseColor;
-      FBack_diffuseColor.Value := FdiffuseColor;
-      if (FField_diffuseColor.ParentNode is TX3DNode) and (TX3DNode(FField_diffuseColor.ParentNode).Scene <> nil) then
-        FField_diffuseColor.EventOut.Send(FBack_diffuseColor, TX3DNode(FField_diffuseColor.ParentNode).Scene.NextEventTime)
-      else
-        FField_diffuseColor.EventOut.Send(FBack_diffuseColor, Time);
-    end;
-  end;
-  if FDirty_newColor then
-  begin
-    FDirty_newColor := False;
-    if FEvent_newColor <> nil then
+      for Seg := 0 to VC.Count - 1 do
+      begin
+        Cnt := VC.Items[Seg];
+        if Cnt >= 2 then
+        begin
+          for S := 0 to Cnt - 2 do
+            if PtIdx + S + 1 < Pts.Count then
+              AddProxyCylinder(Pts.Items[PtIdx + S], Pts.Items[PtIdx + S + 1]);
+        end;
+        Inc(PtIdx, Cnt);
+      end;
+    end
+    else
     begin
-      FBack_newColor.Value := FnewColor;
-      FEvent_newColor.Send(FBack_newColor, Time);
+      for S := 0 to Pts.Count - 2 do
+        AddProxyCylinder(Pts.Items[S], Pts.Items[S + 1]);
     end;
-  end;
-end;
-
-procedure TScript121Script.RegisterHandlers(const Scene: TCastleSceneCore);
-begin
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_enabled', {$ifdef FPC}@{$endif}Set_enabled);
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'enabled', {$ifdef FPC}@{$endif}Set_enabled);
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'clockTrigger', {$ifdef FPC}@{$endif}ClockTrigger);
-end;
-
-procedure TScript121Script.Initialize(Value: TX3DField; const Time: TX3DTime);
-begin
-  FScriptInitialized := True;
-  FnewColor := FdiffuseColor;
-  FDirty_newColor := True;
-  FlushOutputs(Time);
-end;
-
-procedure TScript121Script.OnNotif_set_enabled(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
-begin
-  Set_enabled(Value, Time);
-end;
-
-procedure TScript121Script.Set_enabled(Value: TX3DField; const Time: TX3DTime);
-begin
-  if (Time.Seconds = FLastTime_set_enabled.Seconds) and (Time.PlusTicks = FLastTime_set_enabled.PlusTicks) then Exit;
-  FLastTime_set_enabled := Time;
-  Fenabled := (Value as TSFBool).Value;
-  FDirty_enabled := True;
-  FlushOutputs(Time);
-end;
-
-procedure TScript121Script.ClockTrigger(Value: TX3DField; const Time: TX3DTime);
-var
-  red: Single;
-  green: Single;
-  blue: Single;
-begin
-  if not (Fenabled) then
-    Exit;
-  red := FnewColor.X;
-  green := FnewColor.Y;
-  blue := FnewColor.Z;
-  FnewColor := Vector3((red + 0.02) mod 1, (green + 0.03) mod 1, (blue + 0.04) mod 1);
-  FDirty_newColor := True;
-  if Fenabled then
+  end
+  else if AGeometry is TIndexedLineSetNode then
   begin
-    WriteLn('diffuseColor=(' + FloatToStr(red) + ',' + FloatToStr(green) + ',' + FloatToStr(blue) + ') newColor=' + FnewColor.ToString + #10);
-  end;
-  FlushOutputs(Time);
-end;
+    if TIndexedLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TIndexedLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TIndexedLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
 
-constructor TScript190Script.Create(const AHandlerPrefix: String);
-begin
-  inherited Create;
-  FScriptHandlerPrefix := AHandlerPrefix;
-  FScriptInitialized := False;
-end;
-
-class function TScript190Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript190Script;
-begin
-  Result := TScript190Script.Create(AHandlerPrefix);
-end;
-
-destructor TScript190Script.Destroy;
-begin
-  inherited Destroy;
-end;
-
-procedure TScript190Script.Detach;
-begin
-end;
-
-procedure TScript190Script.FlushOutputs(const Time: TX3DTime);
-begin
-end;
-
-procedure TScript190Script.RegisterHandlers(const Scene: TCastleSceneCore);
-begin
-end;
-
-procedure Ttemp_exiInputTransformedScriptBinder.BindNode(Node: TX3DNode);
-var
-  S: TScriptNode;
-  UrlText, Prefix: String;
-  Idx: Integer;
-begin
-  S := Node as TScriptNode;
-  for Idx := 0 to High(FBound) do
-    if FBound[Idx] = S then Exit;
-  SetLength(FBound, Length(FBound) + 1);
-  FBound[High(FBound)] := S;
-  if S.FdUrl.Items.Count = 0 then Exit;
-  UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script77_', UrlText) > 0 then
-  begin
-    Idx := Length(CompiledScript77List);
-    Prefix := 'Script77_' + IntToStr(Idx) + '_';
-    S.SetUrl(['compiled:' + LineEnding +
-      'colorInput=' + Prefix + 'colorInput']);
-    SetLength(CompiledScript77List, Idx + 1);
-    CompiledScript77List[Idx] := TScript77Script.CreateForNode(S, Prefix);
-    Exit;
-  end;
-  if Pos('=Script121_', UrlText) > 0 then
-  begin
-    Idx := Length(CompiledScript121List);
-    Prefix := 'Script121_' + IntToStr(Idx) + '_';
-    S.SetUrl(['compiled:' + LineEnding +
-      'initialize=' + Prefix + 'initialize' + LineEnding +
-      'set_enabled=' + Prefix + 'set_enabled' + LineEnding +
-      'enabled=' + Prefix + 'enabled' + LineEnding +
-      'clockTrigger=' + Prefix + 'clockTrigger']);
-    SetLength(CompiledScript121List, Idx + 1);
-    CompiledScript121List[Idx] := TScript121Script.CreateForNode(S, Prefix);
-    Exit;
+    CoordIdx := TIndexedLineSetNode(AGeometry).FdCoordIndex;
+    I := 0;
+    while I < CoordIdx.Count - 1 do
+    begin
+      Idx1 := CoordIdx.Items[I];
+      if Idx1 = -1 then
+      begin
+        Inc(I);
+        Continue;
+      end;
+      Idx2 := CoordIdx.Items[I + 1];
+      if Idx2 = -1 then
+      begin
+        Inc(I, 2);
+        Continue;
+      end;
+      if (Idx1 >= 0) and (Idx1 < Pts.Count) and (Idx2 >= 0) and (Idx2 < Pts.Count) then
+        AddProxyCylinder(Pts.Items[Idx1], Pts.Items[Idx2]);
+      Inc(I);
+    end;
   end;
 end;
 
 procedure Inittemp_exiInputTransformedPart0;
 begin
 X3D0 := TX3DRootNode.Create;
-X3D0.Xsi:noNamespaceSchemaLocation := 'https://www.web3d.org/specifications/x3d-4.0.xsd';
 X3D0.Profile := 'Full';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 0;
+X3D0.ForceVersion.Minor := 1;
 X3D0.Components['Navigation'] := 3;
 X3D0.Components['Shaders'] := 1;
 X3D0.Components['CADGeometry'] := 2;
@@ -551,12 +341,13 @@ X3D0.Meta['title'] := 'SmokeTestProgramOutput.x3d';
 X3D0.Meta['info'] := 'continued development and testing in progress';
 X3D0.Meta['description'] := 'Example SmokeTestProgram creates an X3D model using the X3D Java Scene Access Interface Library (X3DJSAIL)';
 X3D0.Meta['reference'] := 'https://www.web3d.org/specifications/java/X3DJSAIL.html';
+X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';
 X3D0.Meta['generator'] := 'SmokeTestProgramOutput.java';
-X3D0.Meta['created'] := '6 September 2016';
-X3D0.Meta['modified'] := '31 October 2026';
 X3D0.Meta['generator'] := 'X3D Java Scene Access Interface Library (X3DJSAIL)';
 X3D0.Meta['generator'] := 'https://www.web3d.org/specifications/java/examples/SmokeTestProgram.java';
 X3D0.Meta['generator'] := 'Netbeans https://www.netbeans.org';
+X3D0.Meta['created'] := '6 September 2016';
+X3D0.Meta['modified'] := 'Fri, 11 Dec 2026 15:09:54 GMT';
 X3D0.Meta['creator'] := 'Don Brutzman';
 X3D0.Meta['reference'] := 'https://sourceforge.net/p/x3d/code/HEAD/tree/www.web3d.org/x3d/stylesheets/java/examples/SmokeTestProgramOutput.x3d';
 X3D0.Meta['reference'] := 'Console output, ClassicVRML encoding, VRML97 encoding and pretty-print documentation:';
@@ -564,753 +355,538 @@ X3D0.Meta['reference'] := 'SmokeTestProgramOutput.txt';
 X3D0.Meta['reference'] := 'SmokeTestProgramOutput.x3dv';
 X3D0.Meta['reference'] := 'SmokeTestProgramOutput.wrl';
 X3D0.Meta['reference'] := 'SmokeTestProgramOutput.html';
-X3D0.Meta['reference'] := 'https://savage.nps.edu/X3dValidator?url=https://www.web3d.org/specifications/java/examples/SmokeTestProgramOutput.x3d';
-X3D0.Meta['identifier'] := 'https://www.web3d.org/specifications/java/examples/SmokeTestProgramOutput.x3d';
-X3D0.Meta['license'] := '../license.html';
-Group32 := TGroupNode.Create;
-ViewpointGroup33 := TViewpointGroupNode.Create;
-ViewpointGroup33.Description := 'Available viewpoints';
-Viewpoint34 := TViewpointNode.Create;
-Viewpoint34.X3DName := 'DefaultView';
-Viewpoint34.Description := 'Hello X3DJSAIL';
-Viewpoint34.FarDistance := -1;
-Viewpoint34.FieldOfView := 0.7854;
+Group28 := TGroupNode.Create;
+X3DExternalPrototype29 := TX3DExternalPrototype.Create;
+X3DExternalPrototype29.X3DName := 'ArtDeco02';
+X3DExternalPrototype29.UrlList.Send(['https://www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter14Prototypes/ArtDecoPrototypesExcerpt.x3d#ArtDeco02', 'https://www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter14Prototypes/ArtDecoPrototypesExcerpt.x3dv#ArtDeco02']);
+FieldVal30 := TSFString.CreateUndefined(nil, True, 'description');
+FieldDecl30 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl30.FieldOrEvent := FieldVal30;
+FieldVal30.ParentInterfaceDeclaration := FieldDecl30;
+X3DExternalPrototype29.InterfaceDeclarations.Add(FieldDecl30);
+if X3D0.BaseUrl <> '' then X3DExternalPrototype29.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype29.BaseUrl := 'castle-data:/';
+X3DExternalPrototype29.LoadReferenced(X3D0.ForceVersion);
 end;
 
 procedure Inittemp_exiInputTransformedPart1;
 begin
-Viewpoint34.NearDistance := -1;
-NavigationInfo35 := TNavigationInfoNode.Create;
-NavigationInfo35.X3DName := 'ViewpointChildNavigationInfo';
-NavigationInfo35.Speed := 1;
-NavigationInfo35.TransitionTime := 1;
-NavigationInfo35.VisibilityLimit := 0;
-Viewpoint34.NavigationInfo := NavigationInfo35;
-ViewpointGroup33.FdChildren.Add(Viewpoint34);
-Viewpoint36 := TViewpointNode.Create;
-Viewpoint36.X3DName := 'TopDownView';
-Viewpoint36.Description := 'top-down view from above';
-Viewpoint36.FarDistance := -1;
-Viewpoint36.FieldOfView := 0.7854;
-Viewpoint36.NearDistance := -1;
-Viewpoint36.Orientation := Vector4(1, 0, 0, -1.5708);
-Viewpoint36.Position := Vector3(0, 100, 0);
-ViewpointGroup33.FdChildren.Add(Viewpoint36);
-Group32.FdChildren.Add(ViewpointGroup33);
-NavigationInfo37 := TNavigationInfoNode.Create;
-NavigationInfo37.Speed := 1;
-NavigationInfo37.TransitionTime := 1;
-NavigationInfo37.SetType(['EXAMINE', 'FLY', 'ANY']);
-NavigationInfo37.VisibilityLimit := 0;
-Group32.FdChildren.Add(NavigationInfo37);
-WorldInfo38 := TWorldInfoNode.Create;
-WorldInfo38.X3DName := 'WorldInfoDEF';
-WorldInfo38.Title := 'SmokeTestProgram produced by X3D Java SAI Library (X3DJSAIL)';
-Group32.FdChildren.Add(WorldInfo38);
-Group32.FdChildren.Add(WorldInfo38);
-Group32.FdChildren.Add(WorldInfo38);
-MetadataString41 := TMetadataStringNode.Create;
-MetadataString41.X3DName := 'test';
-MetadataString41.X3DName := 'scene.addChildMetadata';
-MetadataString41.SetValue(['Top-level root Metadata node beneath Scene needs to be one of ''-children'' in JSON encoding']);
-Group32.FdMetadata.Value := MetadataString41;
-LayerSet42 := TLayerSetNode.Create;
-LayerSet42.X3DName := 'scene.addChildLayerSetTest';
-Group32.FdChildren.Add(LayerSet42);
-Transform43 := TTransformNode.Create;
-Transform43.X3DName := 'LogoGeometryTransform';
+X3D0.AddPrototype(X3DExternalPrototype29);
+ProtoDeclare31 := CreateEmptyPrototype('ArtDeco01');
+ProtoDeclare31.X3DName := 'ArtDeco01';
+FieldVal33 := TSFString.Create(nil, True, 'description', 'ArtDeco01Material prototype is a Material node');
+FieldDecl33 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl33.FieldOrEvent := FieldVal33;
+FieldVal33.ParentInterfaceDeclaration := FieldDecl33;
+ProtoDeclare31.InterfaceDeclarations.Add(FieldDecl33);
+FieldVal34 := TSFBool.Create(nil, True, 'enabled', True);
+FieldDecl34 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl34.FieldOrEvent := FieldVal34;
+FieldVal34.ParentInterfaceDeclaration := FieldDecl34;
+ProtoDeclare31.InterfaceDeclarations.Add(FieldDecl34);
+Material36 := TMaterialNode.Create;
+Material36.AmbientIntensity := 0.25;
+Material36.DiffuseColor := Vector3(0.2824, 0.0852, 0.1345);
+Material36.SpecularColor := Vector3(0.2763, 0.1143, 0.1399);
+Material36.Shininess := 0.1273;
+ProtoDeclare31.Node.FdChildren.Add(Material36);
+TouchSensor37 := TTouchSensorNode.Create;
+TouchSensor37.FieldOrEvent('description', True).IsClauseNamesAdd('description');
+TouchSensor37.FieldOrEvent('enabled', True).IsClauseNamesAdd('enabled');
+ProtoDeclare31.Node.FdChildren.Add(TouchSensor37);
+X3D0.AddPrototype(ProtoDeclare31);
+ProtoDeclare38 := CreateEmptyPrototype('MaterialModulator');
+ProtoDeclare38.X3DName := 'MaterialModulator';
+FieldVal40 := TSFBool.Create(nil, True, 'enabled', True);
+FieldDecl40 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl40.FieldOrEvent := FieldVal40;
+FieldVal40.ParentInterfaceDeclaration := FieldDecl40;
+ProtoDeclare38.InterfaceDeclarations.Add(FieldDecl40);
+FieldVal41 := TSFColor.CreateUndefined(nil, True, 'diffuseColor');
+FieldDecl41 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl41.FieldOrEvent := FieldVal41;
+FieldVal41.ParentInterfaceDeclaration := FieldDecl41;
+ProtoDeclare38.InterfaceDeclarations.Add(FieldDecl41);
+FieldVal42 := TSFColor.Create(nil, True, 'emissiveColor', Vector3(0.05, 0.05, 0.5));
+FieldDecl42 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl42.FieldOrEvent := FieldVal42;
+FieldVal42.ParentInterfaceDeclaration := FieldDecl42;
 end;
 
 procedure Inittemp_exiInputTransformedPart2;
 begin
-Transform43.Translation := Vector3(0, 1.5, 0);
-Anchor44 := TAnchorNode.Create;
-Anchor44.X3DName := 'siteAnchor';
-Anchor44.AutoRefresh := 0;
-Anchor44.AutoRefreshTimeLimit := 3600;
-Anchor44.Description := 'select for X3D Java SAI Library (X3DJSAIL) description';
-Anchor44.SetUrl(['../X3DJSAIL.html', 'https://www.web3d.org/specifications/java/X3DJSAIL.html']);
-Shape45 := TShapeNode.Create;
-Shape45.X3DName := 'BoxShape';
-Appearance46 := TAppearanceNode.Create;
-Appearance46.AlphaCutoff := 0.5;
-Material47 := TMaterialNode.Create;
-Material47.X3DName := 'GreenMaterial';
-Material47.AmbientIntensity := 0.2;
-Material47.DiffuseColor := Vector3(0, 1, 1);
-Material47.EmissiveColor := Vector3(0.8, 0, 0);
-Material47.NormalScale := 1;
-Material47.OcclusionStrength := 1;
-Material47.Shininess := 0.2;
-Material47.Transparency := 0.1;
-Appearance46.Material := Material47;
-ImageTexture48 := TImageTextureNode.Create;
-ImageTexture48.AutoRefresh := 0;
-ImageTexture48.AutoRefreshTimeLimit := 3600;
-ImageTexture48.SetUrl(['images/X3dJavaSceneAccessInterfaceSaiLibrary.png', 'https://www.web3d.org/specifications/java/examples/images/X3dJavaSceneAccessInterfaceSaiLibrary.png']);
-Appearance46.Texture := ImageTexture48;
-Shape45.Appearance := Appearance46;
-Box49 := TBoxNode.Create;
-Box49.X3DName := 'test-NMTOKEN_regex.0123456789';
-Shape45.Geometry := Box49;
-Anchor44.FdChildren.Add(Shape45);
-Transform43.FdChildren.Add(Anchor44);
-Group32.FdChildren.Add(Transform43);
-Shape50 := TShapeNode.Create;
-Shape50.X3DName := 'LineShape';
-Appearance51 := TAppearanceNode.Create;
-Appearance51.AlphaCutoff := 0.5;
-Material52 := TMaterialNode.Create;
-Material52.AmbientIntensity := 0.2;
-Material52.EmissiveColor := Vector3(0.6, 0.1961, 0.8);
+ProtoDeclare38.InterfaceDeclarations.Add(FieldDecl42);
+FieldVal43 := TSFColor.CreateUndefined(nil, True, 'specularColor');
+FieldDecl43 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl43.FieldOrEvent := FieldVal43;
+FieldVal43.ParentInterfaceDeclaration := FieldDecl43;
+ProtoDeclare38.InterfaceDeclarations.Add(FieldDecl43);
+FieldVal44 := TSFFloat.CreateUndefined(nil, True, 'transparency');
+FieldDecl44 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl44.FieldOrEvent := FieldVal44;
+FieldVal44.ParentInterfaceDeclaration := FieldDecl44;
+ProtoDeclare38.InterfaceDeclarations.Add(FieldDecl44);
+FieldVal45 := TSFFloat.CreateUndefined(nil, True, 'shininess');
+FieldDecl45 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl45.FieldOrEvent := FieldVal45;
+FieldVal45.ParentInterfaceDeclaration := FieldDecl45;
+ProtoDeclare38.InterfaceDeclarations.Add(FieldDecl45);
+FieldVal46 := TSFFloat.CreateUndefined(nil, True, 'ambientIntensity');
+FieldDecl46 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl46.FieldOrEvent := FieldVal46;
+FieldVal46.ParentInterfaceDeclaration := FieldDecl46;
+ProtoDeclare38.InterfaceDeclarations.Add(FieldDecl46);
+Material48 := TMaterialNode.Create;
+Material48.X3DName := 'MaterialNode';
+Material48.FieldOrEvent('ambientIntensity', True).IsClauseNamesAdd('ambientIntensity');
+Material48.FieldOrEvent('diffuseColor', True).IsClauseNamesAdd('diffuseColor');
+Material48.FieldOrEvent('specularColor', True).IsClauseNamesAdd('specularColor');
+Material48.FieldOrEvent('emissiveColor', True).IsClauseNamesAdd('emissiveColor');
+Material48.FieldOrEvent('shininess', True).IsClauseNamesAdd('shininess');
+Material48.FieldOrEvent('transparency', True).IsClauseNamesAdd('transparency');
+ProtoDeclare38.Node.FdChildren.Add(Material48);
+Script49 := TScriptNode.Create;
+Script49.X3DName := 'MaterialModulatorScript';
+FieldVal50 := TSFBool.CreateUndefined(Script49, True, 'enabled');
+Script49.AddCustomFieldOrEvent(FieldVal50);
+FieldVal51 := TSFColor.CreateUndefined(Script49, True, 'diffuseColor');
+Script49.AddCustomFieldOrEvent(FieldVal51);
+FieldVal52 := TSFColor.CreateEvent(Script49, 'newColor', False);
+Script49.AddCustomFieldOrEvent(FieldVal52);
+FieldVal53 := TSFTime.CreateEvent(Script49, 'clockTrigger', True);
+Script49.AddCustomFieldOrEvent(FieldVal53);
 end;
 
 procedure Inittemp_exiInputTransformedPart3;
 begin
-Material52.NormalScale := 1;
-Material52.OcclusionStrength := 1;
-Material52.Shininess := 0.2;
-Material52.Transparency := 0;
-Appearance51.Material := Material52;
-Shape50.Appearance := Appearance51;
-IndexedLineSet53 := TIndexedLineSetNode.Create;
-IndexedLineSet53.SetCoordIndex([0, 1, 2, 3, 4, 0]);
-Coordinate54 := TCoordinateNode.Create;
-Coordinate54.SetPoint([Vector3(0, 1.5, 0), Vector3(2, 1.5, 0), Vector3(2, 1.5, -2), Vector3(-2, 1.5, -2), Vector3(-2, 1.5, 0), Vector3(0, 1.5, 0)]);
-IndexedLineSet53.Coord := Coordinate54;
-Shape50.Geometry := IndexedLineSet53;
-Group32.FdChildren.Add(Shape50);
-PositionInterpolator55 := TPositionInterpolatorNode.Create;
-PositionInterpolator55.X3DName := 'BoxPathAnimator';
-PositionInterpolator55.SetKey([0, 0.125, 0.375, 0.625, 0.875, 1]);
-PositionInterpolator55.SetKeyValue([Vector3(0, 1.5, 0), Vector3(2, 1.5, 0), Vector3(2, 1.5, -2), Vector3(-2, 1.5, -2), Vector3(-2, 1.5, 0), Vector3(0, 1.5, 0)]);
-Group32.FdChildren.Add(PositionInterpolator55);
-TimeSensor56 := TTimeSensorNode.Create;
-TimeSensor56.X3DName := 'OrbitClock';
-TimeSensor56.CycleInterval := 8;
-TimeSensor56.Loop := True;
-TimeSensor56.PauseTime := 0;
-TimeSensor56.ResumeTime := 0;
-TimeSensor56.StartTime := 0;
-TimeSensor56.StopTime := 0;
-Group32.FdChildren.Add(TimeSensor56);
-{ ROUTE OrbitClock.fraction_changed TO BoxPathAnimator.set_fraction }
-Group32.AddRoute(TimeSensor56.AnyEvent('fraction_changed', True), PositionInterpolator55.EventSet_fraction);
-{ ROUTE BoxPathAnimator.value_changed TO LogoGeometryTransform.set_translation }
-Group32.AddRoute(PositionInterpolator55.AnyEvent('value_changed', True), Transform43.FdTranslation.EventIn);
-Transform59 := TTransformNode.Create;
-Transform59.X3DName := 'TextTransform';
-Transform59.Translation := Vector3(0, -1.5, 0);
-Shape60 := TShapeNode.Create;
-Appearance61 := TAppearanceNode.Create;
-Appearance61.AlphaCutoff := 0.5;
-Appearance61.Material := Material47;
-Shape60.Appearance := Appearance61;
-Text63 := TTextNode.Create;
+Script49.FieldOrEvent('enabled', True).IsClauseNamesAdd('enabled');
+Script49.FieldOrEvent('diffuseColor', True).IsClauseNamesAdd('diffuseColor');
+ProtoDeclare38.Node.FdChildren.Add(Script49);
+X3D0.AddPrototype(ProtoDeclare38);
+ProtoDeclare54 := CreateEmptyPrototype('NewWorldInfo');
+ProtoDeclare54.X3DName := 'NewWorldInfo';
+FieldVal56 := TSFString.CreateUndefined(nil, False, 'description');
+FieldDecl56 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl56.FieldOrEvent := FieldVal56;
+FieldVal56.ParentInterfaceDeclaration := FieldDecl56;
+ProtoDeclare54.InterfaceDeclarations.Add(FieldDecl56);
+WorldInfo58 := TWorldInfoNode.Create;
+ProtoDeclare54.Node.FdChildren.Add(WorldInfo58);
+X3D0.AddPrototype(ProtoDeclare54);
+ProtoDeclare59 := CreateEmptyPrototype('ShaderProto');
+ProtoDeclare59.X3DName := 'ShaderProto';
+ProgramShader62 := TProgramShaderNode.Create;
+ProtoDeclare59.Node.FdChildren.Add(ProgramShader62);
+X3D0.AddPrototype(ProtoDeclare59);
+MetadataSet63 := TMetadataSetNode.Create;
+MetadataSet63.X3DName := 'topLevelSceneMetadata';
+Group28.FdMetadata.Value := MetadataSet63;
+ViewpointGroup64 := TViewpointGroupNode.Create;
+ViewpointGroup64.Description := 'Available viewpoints';
+Viewpoint65 := TViewpointNode.Create;
+Viewpoint65.X3DName := 'DefaultView';
+Viewpoint65.Description := 'Hello X3DJSAIL';
+Viewpoint65.FieldOfView := 0.7854;
+ViewpointGroup64.FdChildren.Add(Viewpoint65);
+Viewpoint66 := TViewpointNode.Create;
+Viewpoint66.X3DName := 'TopDownView';
+Viewpoint66.Description := 'top-down view from above';
+Viewpoint66.Position := Vector3(0, 100, 0);
+Viewpoint66.Orientation := Vector4(1, 0, 0, -1.5708);
+Viewpoint66.FieldOfView := 0.7854;
+ViewpointGroup64.FdChildren.Add(Viewpoint66);
+Group28.FdChildren.Add(ViewpointGroup64);
+NavigationInfo67 := TNavigationInfoNode.Create;
+NavigationInfo67.SetType(['EXAMINE', 'FLY', 'ANY']);
+Group28.FdChildren.Add(NavigationInfo67);
 end;
 
 procedure Inittemp_exiInputTransformedPart4;
 begin
-Text63.MaxExtent := 0;
-Text63.SetText(['X3D Java', 'SAI Library', 'X3DJSAIL']);
-MetadataSet64 := TMetadataSetNode.Create;
-MetadataSet64.X3DName := 'EscapedQuotationMarksMetadataSet';
-MetadataString65 := TMetadataStringNode.Create;
-MetadataString65.X3DName := 'quotesTestC';
-MetadataString65.SetValue(['MFString example C, backslash-escaped quotes: He said, "Immel did it!"']);
-MetadataSet64.FdValue.Add(MetadataString65);
-MetadataString66 := TMetadataStringNode.Create;
-MetadataString66.X3DName := 'extraChildTest';
-MetadataString66.SetValue(['checks MetadataSet addValue() method']);
-MetadataSet64.FdValue.Add(MetadataString66);
-Text63.FdMetadata.Value := MetadataSet64;
-FontStyle67 := TFontStyleNode.Create;
-FontStyle67.Justify := fjMiddle;
-FontStyle67.JustifyMinor := fjMiddle;
-FontStyle67.Size := 1;
-FontStyle67.Spacing := 1;
-Text63.FontStyle := FontStyle67;
-Shape60.Geometry := Text63;
-Transform59.FdChildren.Add(Shape60);
-Collision68 := TCollisionNode.Create;
-Shape69 := TShapeNode.Create;
-Shape69.X3DName := 'ProxyShape';
-Text70 := TTextNode.Create;
-Text70.MaxExtent := 0;
-Text70.SetText(['One, Two, Text', 'He said, "Immel did it!" ""']);
-Shape69.Geometry := Text70;
-Collision68.Proxy := Shape69;
-Transform59.FdChildren.Add(Collision68);
-Group32.FdChildren.Add(Transform59);
-OrientationInterpolator71 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator71.X3DName := 'SpinInterpolator';
-OrientationInterpolator71.SetKey([0, 0.5, 1]);
-OrientationInterpolator71.SetKeyValue([Vector4(0, 1, 0, 4.7124), Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 1.5708)]);
-Group32.FdChildren.Add(OrientationInterpolator71);
-TimeSensor72 := TTimeSensorNode.Create;
-TimeSensor72.X3DName := 'SpinClock';
-TimeSensor72.CycleInterval := 5;
-TimeSensor72.Loop := True;
+WorldInfo68 := TWorldInfoNode.Create;
+WorldInfo68.X3DName := 'WorldInfoDEF';
+WorldInfo68.Title := 'SmokeTestProgram produced by X3D Java SAI Library (X3DJSAIL)';
+Group28.FdChildren.Add(WorldInfo68);
+Group28.FdChildren.Add(WorldInfo68);
+Group28.FdChildren.Add(WorldInfo68);
+MetadataString71 := TMetadataStringNode.Create;
+MetadataString71.X3DName := 'scene.addChildMetadata';
+MetadataString71.X3DName := 'test';
+MetadataString71.SetValue(['Top-level root Metadata node beneath Scene needs to be one of ''-children'' in JSON encoding']);
+Group28.FdMetadata.Value := MetadataString71;
+LayerSet72 := TLayerSetNode.Create;
+LayerSet72.X3DName := 'scene.addChildLayerSetTest';
+Group28.FdChildren.Add(LayerSet72);
+Transform73 := TTransformNode.Create;
+Transform73.X3DName := 'LogoGeometryTransform';
+Transform73.Translation := Vector3(2, 1.5, -1.602);
+Anchor74 := TAnchorNode.Create;
+Anchor74.X3DName := 'siteAnchor';
+Anchor74.Description := 'select for X3D Java SAI Library (X3DJSAIL) description';
+Anchor74.SetUrl(['../X3DJSAIL.html', 'https://www.web3d.org/specifications/java/X3DJSAIL.html']);
+Shape75 := TShapeNode.Create;
+Shape75.X3DName := 'BoxShape';
+Appearance76 := TAppearanceNode.Create;
+Material77 := TMaterialNode.Create;
+Material77.X3DName := 'GreenMaterial';
+Material77.DiffuseColor := Vector3(0, 1, 1);
+Material77.EmissiveColor := Vector3(0.8, 0, 0);
+Material77.Transparency := 0.1;
+Appearance76.Material := Material77;
+ImageTexture78 := TImageTextureNode.Create;
+ImageTexture78.SetUrl(['images/X3dJavaSceneAccessInterfaceSaiLibrary.png', 'https://www.web3d.org/specifications/java/examples/images/X3dJavaSceneAccessInterfaceSaiLibrary.png']);
+Appearance76.Texture := ImageTexture78;
+Shape75.Appearance := Appearance76;
+Box79 := TBoxNode.Create;
+Box79.X3DName := 'test-NMTOKEN_regex.0123456789';
+Shape75.Geometry := Box79;
+Anchor74.FdChildren.Add(Shape75);
+Transform73.FdChildren.Add(Anchor74);
+Group28.FdChildren.Add(Transform73);
 end;
 
 procedure Inittemp_exiInputTransformedPart5;
 begin
-TimeSensor72.PauseTime := 0;
-TimeSensor72.ResumeTime := 0;
-TimeSensor72.StartTime := 0;
-TimeSensor72.StopTime := 0;
-Group32.FdChildren.Add(TimeSensor72);
-{ ROUTE SpinClock.fraction_changed TO SpinInterpolator.set_fraction }
-Group32.AddRoute(TimeSensor72.AnyEvent('fraction_changed', True), OrientationInterpolator71.EventSet_fraction);
-{ ROUTE SpinInterpolator.value_changed TO TextTransform.rotation }
-Group32.AddRoute(OrientationInterpolator71.AnyEvent('value_changed', True), Transform59.FdRotation.EventIn);
-Group75 := TGroupNode.Create;
-Group75.X3DName := 'BackgroundGroup';
-Background76 := TBackgroundNode.Create;
-Background76.X3DName := 'GradualBackground';
-Background76.Transparency := 0;
-Group75.FdChildren.Add(Background76);
-Script77 := TScriptNode.Create;
-Script77.X3DName := 'colorTypeConversionScript';
-Script77.AutoRefresh := 0;
-Script77.AutoRefreshTimeLimit := 3600;
-FieldVal78 := TSFColor.CreateEvent(Script77, 'colorInput', True);
-Script77.AddCustomFieldOrEvent(FieldVal78);
-FieldVal79 := TMFColor.CreateEvent(Script77, 'colorsOutput', False);
-Script77.AddCustomFieldOrEvent(FieldVal79);
-Script77.SetUrl(['compiled:' + LineEnding +
-  'colorInput=Script77_colorInput']);
-Group75.FdChildren.Add(Script77);
-ColorInterpolator80 := TColorInterpolatorNode.Create;
-ColorInterpolator80.X3DName := 'ColorAnimator';
-ColorInterpolator80.SetKey([0, 0.5, 1]);
-ColorInterpolator80.SetKeyValue([Vector3(0.9412, 1, 1), Vector3(0.2941, 0, 0.5098), Vector3(0.9412, 1, 1)]);
-Group75.FdChildren.Add(ColorInterpolator80);
-TimeSensor81 := TTimeSensorNode.Create;
-TimeSensor81.X3DName := 'ColorClock';
-TimeSensor81.CycleInterval := 60;
-TimeSensor81.Loop := True;
-TimeSensor81.PauseTime := 0;
-TimeSensor81.ResumeTime := 0;
-TimeSensor81.StartTime := 0;
-TimeSensor81.StopTime := 0;
-Group75.FdChildren.Add(TimeSensor81);
-{ ROUTE colorTypeConversionScript.colorsOutput TO GradualBackground.skyColor }
+Shape80 := TShapeNode.Create;
+Shape80.X3DName := 'LineShape';
+Appearance81 := TAppearanceNode.Create;
+Material82 := TMaterialNode.Create;
+Material82.EmissiveColor := Vector3(0.6, 0.1961, 0.8);
+Appearance81.Material := Material82;
+Shape80.Appearance := Appearance81;
+IndexedLineSet83 := TIndexedLineSetNode.Create;
+IndexedLineSet83.SetCoordIndex([0, 1, 2, 3, 4, 0]);
+Coordinate84 := TCoordinateNode.Create;
+Coordinate84.SetPoint([Vector3(0, 1.5, 0), Vector3(2, 1.5, 0), Vector3(2, 1.5, -2), Vector3(-2, 1.5, -2), Vector3(-2, 1.5, 0), Vector3(0, 1.5, 0)]);
+IndexedLineSet83.Coord := Coordinate84;
+AddLinePickGeometry(Group28, IndexedLineSet83);
+Shape80.Geometry := IndexedLineSet83;
+Group28.FdChildren.Add(Shape80);
+PositionInterpolator85 := TPositionInterpolatorNode.Create;
+PositionInterpolator85.X3DName := 'BoxPathAnimator';
+PositionInterpolator85.SetKey([0, 0.125, 0.375, 0.625, 0.875, 1]);
+PositionInterpolator85.SetKeyValue([Vector3(0, 1.5, 0), Vector3(2, 1.5, 0), Vector3(2, 1.5, -2), Vector3(-2, 1.5, -2), Vector3(-2, 1.5, 0), Vector3(0, 1.5, 0)]);
+Group28.FdChildren.Add(PositionInterpolator85);
+TimeSensor86 := TTimeSensorNode.Create;
+TimeSensor86.X3DName := 'OrbitClock';
+TimeSensor86.CycleInterval := 8;
+TimeSensor86.Loop := True;
+Group28.FdChildren.Add(TimeSensor86);
+Transform87 := TTransformNode.Create;
+Transform87.X3DName := 'TextTransform';
+Transform87.Translation := Vector3(0, -1.5, 0);
+Transform87.Rotation := Vector4(0, 1, 0, 1.32072871370316);
+Shape88 := TShapeNode.Create;
+Appearance89 := TAppearanceNode.Create;
+Appearance89.Material := Material77;
+Shape88.Appearance := Appearance89;
+Text91 := TTextNode.Create;
+Text91.SetText(['X3D Java', 'SAI Library', 'X3DJSAIL']);
+MetadataSet92 := TMetadataSetNode.Create;
+MetadataSet92.X3DName := 'EscapedQuotationMarksMetadataSet';
+MetadataString93 := TMetadataStringNode.Create;
+MetadataString93.X3DName := 'quotesTestC';
+MetadataString93.SetValue(['MFString example C, backslash-escaped quotes: He said, "Immel did it!"']);
 end;
 
 procedure Inittemp_exiInputTransformedPart6;
 begin
-Group75.AddRoute(FieldVal79, Background76.FdSkyColor.EventIn);
-{ ROUTE ColorAnimator.value_changed TO colorTypeConversionScript.colorInput }
-Group75.AddRoute(ColorInterpolator80.AnyEvent('value_changed', True), FieldVal78);
-{ ROUTE ColorClock.fraction_changed TO ColorAnimator.set_fraction }
-Group75.AddRoute(TimeSensor81.AnyEvent('fraction_changed', True), ColorInterpolator80.EventSet_fraction);
-Group32.FdChildren.Add(Group75);
-ProtoDeclare85 := CreateEmptyPrototype('ArtDeco01');
-ProtoDeclare85.X3DName := 'ArtDeco01';
-FieldVal87 := TSFString.Create(nil, True, 'description', 'ArtDeco01Material prototype is a Material node');
-FieldDecl87 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl87.FieldOrEvent := FieldVal87;
-FieldVal87.ParentInterfaceDeclaration := FieldDecl87;
-ProtoDeclare85.InterfaceDeclarations.Add(FieldDecl87);
-FieldVal88 := TSFBool.Create(nil, True, 'enabled', True);
-FieldDecl88 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl88.FieldOrEvent := FieldVal88;
-FieldVal88.ParentInterfaceDeclaration := FieldDecl88;
-ProtoDeclare85.InterfaceDeclarations.Add(FieldDecl88);
-Material90 := TMaterialNode.Create;
-Material90.AmbientIntensity := 0.25;
-Material90.DiffuseColor := Vector3(0.2824, 0.0852, 0.1345);
-Material90.NormalScale := 1;
-Material90.OcclusionStrength := 1;
-Material90.Shininess := 0.1273;
-Material90.SpecularColor := Vector3(0.2763, 0.1143, 0.1399);
-Material90.Transparency := 0;
-ProtoDeclare85.Node.FdChildren.Add(Material90);
-TouchSensor91 := TTouchSensorNode.Create;
-TouchSensor91.Description := 'within ProtoBody';
-TouchSensor91.FieldOrEvent('description', True).IsClauseNamesAdd('description');
-TouchSensor91.FieldOrEvent('enabled', True).IsClauseNamesAdd('enabled');
-ProtoDeclare85.Node.FdChildren.Add(TouchSensor91);
-X3D0.AddPrototype(ProtoDeclare85);
-X3DExternalPrototype92 := TX3DExternalPrototype.Create;
-X3DExternalPrototype92.X3DName := 'ArtDeco02';
-X3DExternalPrototype92.UrlList.Send(['https://www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter14Prototypes/ArtDecoPrototypesExcerpt.x3d#ArtDeco02', 'https://www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter14Prototypes/ArtDecoPrototypesExcerpt.x3dv#ArtDeco02']);
-FieldVal93 := TSFString.CreateUndefined(nil, True, 'description');
-FieldDecl93 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl93.FieldOrEvent := FieldVal93;
-FieldVal93.ParentInterfaceDeclaration := FieldDecl93;
+MetadataSet92.FdValue.Add(MetadataString93);
+MetadataString94 := TMetadataStringNode.Create;
+MetadataString94.X3DName := 'extraChildTest';
+MetadataString94.SetValue(['checks MetadataSet addValue() method']);
+MetadataSet92.FdValue.Add(MetadataString94);
+Text91.FdMetadata.Value := MetadataSet92;
+FontStyle95 := TFontStyleNode.Create;
+FontStyle95.Justify := fjMiddle;
+FontStyle95.JustifyMinor := fjMiddle;
+Text91.FontStyle := FontStyle95;
+Shape88.Geometry := Text91;
+Transform87.FdChildren.Add(Shape88);
+Collision96 := TCollisionNode.Create;
+Shape97 := TShapeNode.Create;
+Shape97.X3DName := 'ProxyShape';
+Text98 := TTextNode.Create;
+Text98.SetText(['One, Two, Text', 'He said, "Immel did it!" ""']);
+Shape97.Geometry := Text98;
+Collision96.Proxy := Shape97;
+Transform87.FdChildren.Add(Collision96);
+Group28.FdChildren.Add(Transform87);
+OrientationInterpolator99 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator99.X3DName := 'SpinInterpolator';
+OrientationInterpolator99.SetKey([0, 0.5, 1]);
+OrientationInterpolator99.SetKeyValue([Vector4(0, 1, 0, 4.7124), Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 1.5708)]);
+Group28.FdChildren.Add(OrientationInterpolator99);
+TimeSensor100 := TTimeSensorNode.Create;
+TimeSensor100.X3DName := 'SpinClock';
+TimeSensor100.CycleInterval := 5;
+TimeSensor100.Loop := True;
+Group28.FdChildren.Add(TimeSensor100);
+Group101 := TGroupNode.Create;
+Group101.X3DName := 'BackgroundGroup';
+Background102 := TBackgroundNode.Create;
+Background102.X3DName := 'GradualBackground';
+Group101.FdChildren.Add(Background102);
+Script103 := TScriptNode.Create;
+Script103.X3DName := 'colorTypeConversionScript';
+FieldVal104 := TSFColor.CreateEvent(Script103, 'colorInput', True);
+Script103.AddCustomFieldOrEvent(FieldVal104);
 end;
 
 procedure Inittemp_exiInputTransformedPart7;
 begin
-X3DExternalPrototype92.InterfaceDeclarations.Add(FieldDecl93);
-if X3D0.BaseUrl <> '' then X3DExternalPrototype92.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype92.BaseUrl := 'castle-data:/';
-X3DExternalPrototype92.LoadReferenced(X3D0.ForceVersion);
-X3D0.AddPrototype(X3DExternalPrototype92);
-Shape94 := TShapeNode.Create;
-Shape94.X3DName := 'TestShape1';
-Appearance95 := TAppearanceNode.Create;
-Appearance95.X3DName := 'TestAppearance1';
-Appearance95.AlphaCutoff := 0.5;
-ProtoInstance96 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare85);
-if ProtoInstance96.Field('description') <> nil then (ProtoInstance96.Field('description') as TSFString).Value := 'ArtDeco01Material can substitute for a Material node';
-ProtoInstance96Inst := ProtoInstance96.Instantiate;
-Appearance95.FdMaterial.Value := ProtoInstance96Inst;
-Shape94.Appearance := Appearance95;
-Sphere98 := TSphereNode.Create;
-Sphere98.Radius := 0.001;
-Shape94.Geometry := Sphere98;
-Group32.FdChildren.Add(Shape94);
-Shape99 := TShapeNode.Create;
-Shape99.X3DName := 'TestShape2';
-Appearance100 := TAppearanceNode.Create;
-Appearance100.X3DName := 'TestAppearance2';
-Appearance100.AlphaCutoff := 0.5;
-ProtoInstance101 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype92);
-ProtoInstance101.X3DName := 'ArtDeco02MaterialDEF';
-ProtoInstance101Inst := ProtoInstance101.Instantiate;
-Appearance100.FdMaterial.Value := ProtoInstance101Inst;
-Shape99.Appearance := Appearance100;
-Cone102 := TConeNode.Create;
-Cone102.BottomRadius := 0.001;
-Cone102.Height := 0.001;
-Shape99.Geometry := Cone102;
-Group32.FdChildren.Add(Shape99);
-Shape103 := TShapeNode.Create;
-Shape103.X3DName := 'TestShape3';
-Appearance104 := TAppearanceNode.Create;
-Appearance104.X3DName := 'TestAppearance3';
-Appearance104.AlphaCutoff := 0.5;
-Appearance104.FdMaterial.Value := ProtoInstance101Inst;
-Shape103.Appearance := Appearance104;
+FieldVal105 := TMFColor.CreateEvent(Script103, 'colorsOutput', False);
+Script103.AddCustomFieldOrEvent(FieldVal105);
+Group101.FdChildren.Add(Script103);
+ColorInterpolator106 := TColorInterpolatorNode.Create;
+ColorInterpolator106.X3DName := 'ColorAnimator';
+ColorInterpolator106.SetKey([0, 0.5, 1]);
+ColorInterpolator106.SetKeyValue([Vector3(0.9412, 1, 1), Vector3(0.2941, 0, 0.5098), Vector3(0.9412, 1, 1)]);
+Group101.FdChildren.Add(ColorInterpolator106);
+TimeSensor107 := TTimeSensorNode.Create;
+TimeSensor107.X3DName := 'ColorClock';
+TimeSensor107.CycleInterval := 60;
+TimeSensor107.Loop := True;
+Group101.FdChildren.Add(TimeSensor107);
+Group28.FdChildren.Add(Group101);
+Shape108 := TShapeNode.Create;
+Shape108.X3DName := 'TestShape1';
+Appearance109 := TAppearanceNode.Create;
+Appearance109.X3DName := 'TestAppearance1';
+ProtoInstance110 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare31);
+if ProtoInstance110.Field('description') <> nil then (ProtoInstance110.Field('description') as TSFString).Value := 'ArtDeco01Material can substitute for a Material node';
+ProtoInstance110Inst := ProtoInstance110.Instantiate;
+Appearance109.FdMaterial.Value := ProtoInstance110Inst;
+Shape108.Appearance := Appearance109;
+Sphere112 := TSphereNode.Create;
+Sphere112.Radius := 0.001;
+Shape108.Geometry := Sphere112;
+Group28.FdChildren.Add(Shape108);
+Shape113 := TShapeNode.Create;
+Shape113.X3DName := 'TestShape2';
+Appearance114 := TAppearanceNode.Create;
+Appearance114.X3DName := 'TestAppearance2';
+ProtoInstance115 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype29);
+ProtoInstance115.X3DName := 'ArtDeco02MaterialDEF';
+ProtoInstance115Inst := ProtoInstance115.Instantiate;
+Appearance114.FdMaterial.Value := ProtoInstance115Inst;
+Shape113.Appearance := Appearance114;
+Cone116 := TConeNode.Create;
+Cone116.Height := 0.001;
+Cone116.BottomRadius := 0.001;
+Shape113.Geometry := Cone116;
 end;
 
 procedure Inittemp_exiInputTransformedPart8;
 begin
-Cylinder106 := TCylinderNode.Create;
-Cylinder106.Height := 0.001;
-Cylinder106.Radius := 0.001;
-Shape103.Geometry := Cylinder106;
-Group32.FdChildren.Add(Shape103);
-Inline107 := TInlineNode.Create;
-Inline107.X3DName := 'inlineScene';
-Inline107.AutoRefresh := 0;
-Inline107.AutoRefreshTimeLimit := 3600;
-Inline107.SetUrl(['newScene.x3d', 'https://www.web3d.org/specifications/java/examples/newScene.x3d']);
-Group32.FdChildren.Add(Inline107);
-Import108 := TX3DImport.Create;
-Import108.InlineNodeName := 'inlineScene';
-Import108.ImportedNodeName := 'WorldInfoDEF';
-Import108.ImportedNodeAlias := 'WorldInfoDEF2';
-X3D0.AddImport(Import108);
-X3D0.ExportNode(WorldInfo38, 'WorldInfoDEF3');
-ProtoDeclare110 := CreateEmptyPrototype('MaterialModulator');
-ProtoDeclare110.X3DName := 'MaterialModulator';
-FieldVal112 := TSFBool.Create(nil, True, 'enabled', True);
-FieldDecl112 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl112.FieldOrEvent := FieldVal112;
-FieldVal112.ParentInterfaceDeclaration := FieldDecl112;
-ProtoDeclare110.InterfaceDeclarations.Add(FieldDecl112);
-FieldVal113 := TSFColor.Create(nil, True, 'diffuseColor', Vector3(0, 0, 0));
-FieldDecl113 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl113.FieldOrEvent := FieldVal113;
-FieldVal113.ParentInterfaceDeclaration := FieldDecl113;
-ProtoDeclare110.InterfaceDeclarations.Add(FieldDecl113);
-FieldVal114 := TSFColor.Create(nil, True, 'emissiveColor', Vector3(0.05, 0.05, 0.5));
-FieldDecl114 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl114.FieldOrEvent := FieldVal114;
-FieldVal114.ParentInterfaceDeclaration := FieldDecl114;
-ProtoDeclare110.InterfaceDeclarations.Add(FieldDecl114);
-FieldVal115 := TSFColor.Create(nil, True, 'specularColor', Vector3(0, 0, 0));
-FieldDecl115 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl115.FieldOrEvent := FieldVal115;
-FieldVal115.ParentInterfaceDeclaration := FieldDecl115;
-ProtoDeclare110.InterfaceDeclarations.Add(FieldDecl115);
-FieldVal116 := TSFFloat.Create(nil, True, 'transparency', 0);
+Group28.FdChildren.Add(Shape113);
+Shape117 := TShapeNode.Create;
+Shape117.X3DName := 'TestShape3';
+Appearance118 := TAppearanceNode.Create;
+Appearance118.X3DName := 'TestAppearance3';
+Appearance118.FdMaterial.Value := ProtoInstance115Inst;
+Shape117.Appearance := Appearance118;
+Cylinder120 := TCylinderNode.Create;
+Cylinder120.Height := 0.001;
+Cylinder120.Radius := 0.001;
+Shape117.Geometry := Cylinder120;
+Group28.FdChildren.Add(Shape117);
+Inline121 := TInlineNode.Create;
+Inline121.X3DName := 'inlineScene';
+Inline121.SetUrl(['newScene.x3d', 'https://www.web3d.org/specifications/java/examples/newScene.x3d']);
+Group28.FdChildren.Add(Inline121);
+Group122 := TGroupNode.Create;
+Group122.X3DName := 'DeclarativeGroupExample';
+Shape123 := TShapeNode.Create;
+Appearance124 := TAppearanceNode.Create;
+Appearance124.X3DName := 'DeclarativeAppearanceExample';
+ProtoInstance125 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare38);
+ProtoInstance125.X3DName := 'MyMaterialModulator';
+ProtoInstance125Inst := ProtoInstance125.Instantiate;
+Appearance124.FdMaterial.Value := ProtoInstance125Inst;
+Shape123.Appearance := Appearance124;
+Cone126 := TConeNode.Create;
+Cone126.Bottom := False;
+Cone126.Height := 0.1;
+Cone126.BottomRadius := 0.05;
+Shape123.Geometry := Cone126;
+Group122.FdChildren.Add(Shape123);
+Group28.FdChildren.Add(Group122);
+Group127 := TGroupNode.Create;
+Group127.X3DName := 'TestFieldObjectsGroup';
+Group28.FdChildren.Add(Group127);
+Sound128 := TSoundNode.Create;
+Sound128.Location := Vector3(0, 1.6, 0);
+AudioClip129 := TAudioClipNode.Create;
+AudioClip129.Description := 'chimes';
 end;
 
 procedure Inittemp_exiInputTransformedPart9;
 begin
-FieldDecl116 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl116.FieldOrEvent := FieldVal116;
-FieldVal116.ParentInterfaceDeclaration := FieldDecl116;
-ProtoDeclare110.InterfaceDeclarations.Add(FieldDecl116);
-FieldVal117 := TSFFloat.Create(nil, True, 'shininess', 0);
-FieldDecl117 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl117.FieldOrEvent := FieldVal117;
-FieldVal117.ParentInterfaceDeclaration := FieldDecl117;
-ProtoDeclare110.InterfaceDeclarations.Add(FieldDecl117);
-FieldVal118 := TSFFloat.Create(nil, True, 'ambientIntensity', 0);
-FieldDecl118 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl118.FieldOrEvent := FieldVal118;
-FieldVal118.ParentInterfaceDeclaration := FieldDecl118;
-ProtoDeclare110.InterfaceDeclarations.Add(FieldDecl118);
-Material120 := TMaterialNode.Create;
-Material120.X3DName := 'MaterialNode';
-Material120.AmbientIntensity := 0.2;
-Material120.NormalScale := 1;
-Material120.OcclusionStrength := 1;
-Material120.Shininess := 0.2;
-Material120.Transparency := 0;
-Material120.FieldOrEvent('diffuseColor', True).IsClauseNamesAdd('diffuseColor');
-Material120.FieldOrEvent('emissiveColor', True).IsClauseNamesAdd('emissiveColor');
-Material120.FieldOrEvent('specularColor', True).IsClauseNamesAdd('specularColor');
-Material120.FieldOrEvent('transparency', True).IsClauseNamesAdd('transparency');
-Material120.FieldOrEvent('shininess', True).IsClauseNamesAdd('shininess');
-Material120.FieldOrEvent('ambientIntensity', True).IsClauseNamesAdd('ambientIntensity');
-ProtoDeclare110.Node.FdChildren.Add(Material120);
-Script121 := TScriptNode.Create;
-Script121.X3DName := 'MaterialModulatorScript';
-Script121.AutoRefresh := 0;
-Script121.AutoRefreshTimeLimit := 3600;
-FieldVal122 := TSFBool.CreateUndefined(Script121, True, 'enabled');
-Script121.AddCustomFieldOrEvent(FieldVal122);
-FieldVal123 := TSFColor.CreateUndefined(Script121, True, 'diffuseColor');
-Script121.AddCustomFieldOrEvent(FieldVal123);
-FieldVal124 := TSFColor.CreateEvent(Script121, 'newColor', False);
-Script121.AddCustomFieldOrEvent(FieldVal124);
-FieldVal125 := TSFTime.CreateEvent(Script121, 'clockTrigger', True);
-Script121.AddCustomFieldOrEvent(FieldVal125);
+AudioClip129.SetUrl(['chimes.wav', 'https://www.web3d.org/x3d/content/examples/ConformanceNist/Sounds/AudioClip/chimes.wav']);
+Sound128.Source := AudioClip129;
+Group28.FdChildren.Add(Sound128);
+Sound130 := TSoundNode.Create;
+Sound130.Location := Vector3(0, 1.6, 0);
+MovieTexture131 := TMovieTextureNode.Create;
+MovieTexture131.Description := 'mpgsys.mpg from ConformanceNist suite';
+MovieTexture131.SetUrl(['mpgsys.mpg', 'https://www.web3d.org/x3d/content/examples/ConformanceNist/Appearance/MovieTexture/mpgsys.mpg']);
+Sound130.Source := MovieTexture131;
+Group28.FdChildren.Add(Sound130);
+Shape132 := TShapeNode.Create;
+Shape132.X3DName := 'ExtrusionShape';
+Appearance133 := TAppearanceNode.Create;
+Appearance133.X3DName := 'TransparentAppearance';
+Material134 := TMaterialNode.Create;
+Material134.Transparency := 1;
+Appearance133.Material := Material134;
+Shape132.Appearance := Appearance133;
+Extrusion135 := TExtrusionNode.Create;
+Extrusion135.X3DName := 'ExampleExtrusion';
+Shape132.Geometry := Extrusion135;
+Group28.FdChildren.Add(Shape132);
+Group136 := TGroupNode.Create;
+ProtoInstance137 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare54);
+ProtoInstance137.X3DName := 'Proto1';
+if ProtoInstance137.Field('description') <> nil then (ProtoInstance137.Field('description') as TSFString).Value := 'testing 1 2 3';
+ProtoInstance137Inst := ProtoInstance137.Instantiate;
+Group136.FdChildren.Add(ProtoInstance137Inst);
+Group139 := TGroupNode.Create;
+Group139.X3DName := 'Node2';
+Group136.FdChildren.Add(Group139);
+ProtoInstance140 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare54);
+ProtoInstance140.X3DName := 'Proto3';
+ProtoInstance140Inst := ProtoInstance140.Instantiate;
+Group136.FdChildren.Add(ProtoInstance140Inst);
+Transform141 := TTransformNode.Create;
+Transform141.X3DName := 'Node4';
+Group136.FdChildren.Add(Transform141);
+Group28.FdChildren.Add(Group136);
+Shape142 := TShapeNode.Create;
 end;
 
 procedure Inittemp_exiInputTransformedPart10;
 begin
-Script121.FieldOrEvent('enabled', True).IsClauseNamesAdd('enabled');
-Script121.FieldOrEvent('diffuseColor', True).IsClauseNamesAdd('diffuseColor');
-Script121.SetUrl(['compiled:' + LineEnding +
-  'initialize=Script121_initialize' + LineEnding +
-  'set_enabled=Script121_set_enabled' + LineEnding +
-  'enabled=Script121_enabled' + LineEnding +
-  'clockTrigger=Script121_clockTrigger']);
-ProtoDeclare110.Node.FdChildren.Add(Script121);
-X3D0.AddPrototype(ProtoDeclare110);
-Group126 := TGroupNode.Create;
-Group126.X3DName := 'DeclarativeGroupExample';
-Shape127 := TShapeNode.Create;
-MetadataString128 := TMetadataStringNode.Create;
-MetadataString128.X3DName := 'findThisNameValue';
-MetadataString128.X3DName := 'FindableMetadataStringTest';
-MetadataString128.SetValue(['test case']);
-Shape127.FdMetadata.Value := MetadataString128;
-Appearance129 := TAppearanceNode.Create;
-Appearance129.X3DName := 'DeclarativeAppearanceExample';
-Appearance129.AlphaCutoff := 0.5;
-ProtoInstance130 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare110);
-ProtoInstance130.X3DName := 'MyMaterialModulator';
-ProtoInstance130Inst := ProtoInstance130.Instantiate;
-Appearance129.FdMaterial.Value := ProtoInstance130Inst;
-Shape127.Appearance := Appearance129;
-Cone131 := TConeNode.Create;
-Cone131.Bottom := False;
-Cone131.BottomRadius := 0.05;
-Cone131.Height := 0.1;
-Shape127.Geometry := Cone131;
-Group126.FdChildren.Add(Shape127);
-Group32.FdChildren.Add(Group126);
-Group132 := TGroupNode.Create;
-Group132.X3DName := 'TestFieldObjectsGroup';
-Group32.FdChildren.Add(Group132);
-Sound133 := TSoundNode.Create;
-Sound133.Intensity := 1;
-Sound133.Location := Vector3(0, 1.6, 0);
-Sound133.MaxBack := 10;
-Sound133.MaxFront := 10;
-Sound133.MinBack := 1;
-Sound133.MinFront := 1;
-Sound133.Priority := 0;
-AudioClip134 := TAudioClipNode.Create;
+Appearance143 := TAppearanceNode.Create;
+ProgramShader144 := TProgramShaderNode.Create;
+ProgramShader144.X3DName := 'TestShader1';
+ShaderProgram145 := TShaderProgramNode.Create;
+ShaderProgram145.X3DName := 'TestShader2';
+ProgramShader144.FdPrograms.Add(ShaderProgram145);
+Appearance143.FdShaders.Add(ProgramShader144);
+ProtoInstance146 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare59);
+ProtoInstance146.X3DName := 'TestShader3';
+ProtoInstance146Inst := ProtoInstance146.Instantiate;
+Appearance143.FdShaders.Add(ProtoInstance146Inst);
+ComposedShader147 := TComposedShaderNode.Create;
+ComposedShader147.X3DName := 'TestShader4';
+ShaderPart148 := TShaderPartNode.Create;
+ShaderPart148.X3DName := 'TestShader5';
+ComposedShader147.FdParts.Add(ShaderPart148);
+Appearance143.FdShaders.Add(ComposedShader147);
+Shape142.Appearance := Appearance143;
+Group28.FdChildren.Add(Shape142);
+Transform149 := TTransformNode.Create;
+Transform149.X3DName := 'SpecialtyNodes';
+CADLayer150 := TCADLayerNode.Create;
+CADAssembly151 := TCADAssemblyNode.Create;
+CADPart152 := TCADPartNode.Create;
+CADFace153 := TCADFaceNode.Create;
+CADPart152.FdChildren.Add(CADFace153);
+CADAssembly151.FdChildren.Add(CADPart152);
+CADLayer150.FdChildren.Add(CADAssembly151);
+Transform149.FdChildren.Add(CADLayer150);
+EspduTransform154 := TEspduTransformNode.Create;
+Transform149.FdChildren.Add(EspduTransform154);
+ReceiverPdu155 := TReceiverPduNode.Create;
+Transform149.FdChildren.Add(ReceiverPdu155);
+SignalPdu156 := TSignalPduNode.Create;
+Transform149.FdChildren.Add(SignalPdu156);
+TransmitterPdu157 := TTransmitterPduNode.Create;
+Transform149.FdChildren.Add(TransmitterPdu157);
+DISEntityManager158 := TDISEntityManagerNode.Create;
+DISEntityTypeMapping159 := TDISEntityTypeMappingNode.Create;
+DISEntityManager158.FdChildren.Add(DISEntityTypeMapping159);
 end;
 
 procedure Inittemp_exiInputTransformedPart11;
 begin
-AudioClip134.AutoRefresh := 0;
-AudioClip134.AutoRefreshTimeLimit := 3600;
-AudioClip134.Description := 'chimes';
-AudioClip134.Gain := 1;
-AudioClip134.PauseTime := 0;
-AudioClip134.Pitch := 1;
-AudioClip134.ResumeTime := 0;
-AudioClip134.StartTime := 0;
-AudioClip134.StopTime := 0;
-AudioClip134.SetUrl(['chimes.wav', 'https://www.web3d.org/x3d/content/examples/ConformanceNist/Sounds/AudioClip/chimes.wav']);
-Sound133.Source := AudioClip134;
-Group32.FdChildren.Add(Sound133);
-Sound135 := TSoundNode.Create;
-Sound135.Intensity := 1;
-Sound135.Location := Vector3(0, 1.6, 0);
-Sound135.MaxBack := 10;
-Sound135.MaxFront := 10;
-Sound135.MinBack := 1;
-Sound135.MinFront := 1;
-Sound135.Priority := 0;
-MovieTexture136 := TMovieTextureNode.Create;
-MovieTexture136.AutoRefresh := 0;
-MovieTexture136.AutoRefreshTimeLimit := 3600;
-MovieTexture136.Description := 'mpgsys.mpg from ConformanceNist suite';
-MovieTexture136.PauseTime := 0;
-MovieTexture136.Pitch := 1;
-MovieTexture136.ResumeTime := 0;
-MovieTexture136.Speed := 1;
-MovieTexture136.StartTime := 0;
-MovieTexture136.StopTime := 0;
-MovieTexture136.SetUrl(['mpgsys.mpg', 'https://www.web3d.org/x3d/content/examples/ConformanceNist/Appearance/MovieTexture/mpgsys.mpg']);
-Sound135.Source := MovieTexture136;
-Group32.FdChildren.Add(Sound135);
-Shape137 := TShapeNode.Create;
-Shape137.X3DName := 'ExtrusionShape';
-Appearance138 := TAppearanceNode.Create;
-Appearance138.X3DName := 'TransparentAppearance';
-Appearance138.AlphaCutoff := 0.5;
-Material139 := TMaterialNode.Create;
-Material139.AmbientIntensity := 0.2;
+Transform149.FdChildren.Add(DISEntityManager158);
+Group28.FdChildren.Add(Transform149);
+EspduTransform160 := TEspduTransformNode.Create;
+WorldInfo161 := TWorldInfoNode.Create;
+EspduTransform160.FdChildren.Add(WorldInfo161);
+Group28.FdChildren.Add(EspduTransform160);
+ReceiverPdu162 := TReceiverPduNode.Create;
+Group28.FdChildren.Add(ReceiverPdu162);
+SignalPdu163 := TSignalPduNode.Create;
+Group28.FdChildren.Add(SignalPdu163);
+TransmitterPdu164 := TTransmitterPduNode.Create;
+Group28.FdChildren.Add(TransmitterPdu164);
+DISEntityManager165 := TDISEntityManagerNode.Create;
+DISEntityTypeMapping166 := TDISEntityTypeMappingNode.Create;
+DISEntityManager165.FdChildren.Add(DISEntityTypeMapping166);
+Group28.FdChildren.Add(DISEntityManager165);
+LoadSensor167 := TLoadSensorNode.Create;
+LoadSensor167.FdWatchList.Add(Anchor74);
+LoadSensor167.FdWatchList.Add(Inline121);
+DISEntityTypeMapping170 := TDISEntityTypeMappingNode.Create;
+LoadSensor167.FdWatchList.Add(DISEntityTypeMapping170);
+GeoMetadata171 := TGeoMetadataNode.Create;
+LoadSensor167.FdWatchList.Add(GeoMetadata171);
+AudioClip172 := TAudioClipNode.Create;
+LoadSensor167.FdWatchList.Add(AudioClip172);
+ImageCubeMapTexture173 := TImageCubeMapTextureNode.Create;
+LoadSensor167.FdWatchList.Add(ImageCubeMapTexture173);
+ImageTexture3D174 := TImageTexture3DNode.Create;
+LoadSensor167.FdWatchList.Add(ImageTexture3D174);
+ImageTexture175 := TImageTextureNode.Create;
+LoadSensor167.FdWatchList.Add(ImageTexture175);
+MovieTexture176 := TMovieTextureNode.Create;
+LoadSensor167.FdWatchList.Add(MovieTexture176);
+Script177 := TScriptNode.Create;
+Script177.X3DName := 'DummyScript';
+LoadSensor167.FdWatchList.Add(Script177);
+PackagedShader178 := TPackagedShaderNode.Create;
+LoadSensor167.FdWatchList.Add(PackagedShader178);
+ShaderPart179 := TShaderPartNode.Create;
+LoadSensor167.FdWatchList.Add(ShaderPart179);
 end;
 
 procedure Inittemp_exiInputTransformedPart12;
 begin
-Material139.NormalScale := 1;
-Material139.OcclusionStrength := 1;
-Material139.Shininess := 0.2;
-Material139.Transparency := 1;
-Appearance138.Material := Material139;
-Shape137.Appearance := Appearance138;
-Extrusion140 := TExtrusionNode.Create;
-Extrusion140.X3DName := 'ExampleExtrusion';
-Extrusion140.CreaseAngle := 0;
-Shape137.Geometry := Extrusion140;
-Group32.FdChildren.Add(Shape137);
-Group141 := TGroupNode.Create;
-ProtoDeclare142 := CreateEmptyPrototype('NewWorldInfo');
-ProtoDeclare142.X3DName := 'NewWorldInfo';
-FieldVal144 := TSFString.CreateUndefined(nil, False, 'description');
-FieldDecl144 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl144.FieldOrEvent := FieldVal144;
-FieldVal144.ParentInterfaceDeclaration := FieldDecl144;
-ProtoDeclare142.InterfaceDeclarations.Add(FieldDecl144);
-WorldInfo146 := TWorldInfoNode.Create;
-ProtoDeclare142.Node.FdChildren.Add(WorldInfo146);
-X3D0.AddPrototype(ProtoDeclare142);
-ProtoInstance147 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare142);
-ProtoInstance147.X3DName := 'Proto1';
-if ProtoInstance147.Field('description') <> nil then (ProtoInstance147.Field('description') as TSFString).Value := 'testing 1 2 3';
-ProtoInstance147Inst := ProtoInstance147.Instantiate;
-Group141.FdChildren.Add(ProtoInstance147Inst);
-Group149 := TGroupNode.Create;
-Group149.X3DName := 'Node2';
-Group141.FdChildren.Add(Group149);
-ProtoInstance150 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare142);
-ProtoInstance150.X3DName := 'Proto3';
-ProtoInstance150Inst := ProtoInstance150.Instantiate;
-Group141.FdChildren.Add(ProtoInstance150Inst);
-Transform151 := TTransformNode.Create;
-Transform151.X3DName := 'Node4';
-Group141.FdChildren.Add(Transform151);
-Group32.FdChildren.Add(Group141);
-ProtoDeclare152 := CreateEmptyPrototype('ShaderProto');
-ProtoDeclare152.X3DName := 'ShaderProto';
-end;
-
-procedure Inittemp_exiInputTransformedPart13;
-begin
-ProgramShader154 := TProgramShaderNode.Create;
-ProtoDeclare152.Node.FdChildren.Add(ProgramShader154);
-X3D0.AddPrototype(ProtoDeclare152);
-Shape155 := TShapeNode.Create;
-Appearance156 := TAppearanceNode.Create;
-Appearance156.AlphaCutoff := 0.5;
-ProgramShader157 := TProgramShaderNode.Create;
-ProgramShader157.X3DName := 'TestShader1';
-ShaderProgram158 := TShaderProgramNode.Create;
-ShaderProgram158.X3DName := 'TestShader2';
-ShaderProgram158.AutoRefresh := 0;
-ShaderProgram158.AutoRefreshTimeLimit := 3600;
-ProgramShader157.FdPrograms.Add(ShaderProgram158);
-Appearance156.FdShaders.Add(ProgramShader157);
-ProtoInstance159 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare152);
-ProtoInstance159.X3DName := 'TestShader3';
-ProtoInstance159Inst := ProtoInstance159.Instantiate;
-Appearance156.FdShaders.Add(ProtoInstance159Inst);
-ComposedShader160 := TComposedShaderNode.Create;
-ComposedShader160.X3DName := 'TestShader4';
-ShaderPart161 := TShaderPartNode.Create;
-ShaderPart161.X3DName := 'TestShader5';
-ShaderPart161.AutoRefresh := 0;
-ShaderPart161.AutoRefreshTimeLimit := 3600;
-ShaderPart161.ShaderType := stVertex;
-ComposedShader160.FdParts.Add(ShaderPart161);
-Appearance156.FdShaders.Add(ComposedShader160);
-Shape155.Appearance := Appearance156;
-Group32.FdChildren.Add(Shape155);
-Transform162 := TTransformNode.Create;
-Transform162.X3DName := 'SpecialtyNodes';
-CADLayer163 := TCADLayerNode.Create;
-CADAssembly164 := TCADAssemblyNode.Create;
-CADPart165 := TCADPartNode.Create;
-CADFace166 := TCADFaceNode.Create;
-CADPart165.FdChildren.Add(CADFace166);
-CADAssembly164.FdChildren.Add(CADPart165);
-CADLayer163.FdChildren.Add(CADAssembly164);
-Transform162.FdChildren.Add(CADLayer163);
-EspduTransform167 := TEspduTransformNode.Create;
-end;
-
-procedure Inittemp_exiInputTransformedPart14;
-begin
-EspduTransform167.FiringRange := 0;
-EspduTransform167.ReadInterval := 0.1;
-EspduTransform167.WriteInterval := 1;
-Transform162.FdChildren.Add(EspduTransform167);
-ReceiverPdu168 := TReceiverPduNode.Create;
-ReceiverPdu168.ReadInterval := 0.1;
-ReceiverPdu168.ReceivedPower := 0;
-ReceiverPdu168.WriteInterval := 1;
-Transform162.FdChildren.Add(ReceiverPdu168);
-SignalPdu169 := TSignalPduNode.Create;
-SignalPdu169.ReadInterval := 0.1;
-SignalPdu169.WriteInterval := 1;
-Transform162.FdChildren.Add(SignalPdu169);
-TransmitterPdu170 := TTransmitterPduNode.Create;
-TransmitterPdu170.Power := 0;
-TransmitterPdu170.ReadInterval := 0.1;
-TransmitterPdu170.TransmitFrequencyBandwidth := 0;
-TransmitterPdu170.WriteInterval := 1;
-Transform162.FdChildren.Add(TransmitterPdu170);
-DISEntityManager171 := TDISEntityManagerNode.Create;
-DISEntityTypeMapping172 := TDISEntityTypeMappingNode.Create;
-DISEntityTypeMapping172.AutoRefresh := 0;
-DISEntityTypeMapping172.AutoRefreshTimeLimit := 3600;
-DISEntityManager171.FdChildren.Add(DISEntityTypeMapping172);
-Transform162.FdChildren.Add(DISEntityManager171);
-Group32.FdChildren.Add(Transform162);
-EspduTransform173 := TEspduTransformNode.Create;
-EspduTransform173.FiringRange := 0;
-EspduTransform173.ReadInterval := 0.1;
-EspduTransform173.WriteInterval := 1;
-WorldInfo174 := TWorldInfoNode.Create;
-EspduTransform173.FdChildren.Add(WorldInfo174);
-Group32.FdChildren.Add(EspduTransform173);
-ReceiverPdu175 := TReceiverPduNode.Create;
-ReceiverPdu175.ReadInterval := 0.1;
-ReceiverPdu175.ReceivedPower := 0;
-ReceiverPdu175.WriteInterval := 1;
-Group32.FdChildren.Add(ReceiverPdu175);
-SignalPdu176 := TSignalPduNode.Create;
-SignalPdu176.ReadInterval := 0.1;
-end;
-
-procedure Inittemp_exiInputTransformedPart15;
-begin
-SignalPdu176.WriteInterval := 1;
-Group32.FdChildren.Add(SignalPdu176);
-TransmitterPdu177 := TTransmitterPduNode.Create;
-TransmitterPdu177.Power := 0;
-TransmitterPdu177.ReadInterval := 0.1;
-TransmitterPdu177.TransmitFrequencyBandwidth := 0;
-TransmitterPdu177.WriteInterval := 1;
-Group32.FdChildren.Add(TransmitterPdu177);
-DISEntityManager178 := TDISEntityManagerNode.Create;
-DISEntityTypeMapping179 := TDISEntityTypeMappingNode.Create;
-DISEntityTypeMapping179.AutoRefresh := 0;
-DISEntityTypeMapping179.AutoRefreshTimeLimit := 3600;
-DISEntityManager178.FdChildren.Add(DISEntityTypeMapping179);
-Group32.FdChildren.Add(DISEntityManager178);
-LoadSensor180 := TLoadSensorNode.Create;
-LoadSensor180.TimeOut := 0;
-LoadSensor180.FdWatchList.Add(Anchor44);
-LoadSensor180.FdWatchList.Add(Inline107);
-DISEntityTypeMapping183 := TDISEntityTypeMappingNode.Create;
-DISEntityTypeMapping183.AutoRefresh := 0;
-DISEntityTypeMapping183.AutoRefreshTimeLimit := 3600;
-LoadSensor180.FdWatchList.Add(DISEntityTypeMapping183);
-GeoMetadata184 := TGeoMetadataNode.Create;
-GeoMetadata184.AutoRefresh := 0;
-GeoMetadata184.AutoRefreshTimeLimit := 3600;
-LoadSensor180.FdWatchList.Add(GeoMetadata184);
-AudioClip185 := TAudioClipNode.Create;
-AudioClip185.AutoRefresh := 0;
-AudioClip185.AutoRefreshTimeLimit := 3600;
-AudioClip185.Gain := 1;
-AudioClip185.PauseTime := 0;
-AudioClip185.Pitch := 1;
-AudioClip185.ResumeTime := 0;
-AudioClip185.StartTime := 0;
-AudioClip185.StopTime := 0;
-LoadSensor180.FdWatchList.Add(AudioClip185);
-ImageCubeMapTexture186 := TImageCubeMapTextureNode.Create;
-ImageCubeMapTexture186.AutoRefresh := 0;
-ImageCubeMapTexture186.AutoRefreshTimeLimit := 3600;
-LoadSensor180.FdWatchList.Add(ImageCubeMapTexture186);
-end;
-
-procedure Inittemp_exiInputTransformedPart16;
-begin
-ImageTexture3D187 := TImageTexture3DNode.Create;
-ImageTexture3D187.AutoRefresh := 0;
-ImageTexture3D187.AutoRefreshTimeLimit := 3600;
-LoadSensor180.FdWatchList.Add(ImageTexture3D187);
-ImageTexture188 := TImageTextureNode.Create;
-ImageTexture188.AutoRefresh := 0;
-ImageTexture188.AutoRefreshTimeLimit := 3600;
-LoadSensor180.FdWatchList.Add(ImageTexture188);
-MovieTexture189 := TMovieTextureNode.Create;
-MovieTexture189.AutoRefresh := 0;
-MovieTexture189.AutoRefreshTimeLimit := 3600;
-MovieTexture189.PauseTime := 0;
-MovieTexture189.Pitch := 1;
-MovieTexture189.ResumeTime := 0;
-MovieTexture189.Speed := 1;
-MovieTexture189.StartTime := 0;
-MovieTexture189.StopTime := 0;
-LoadSensor180.FdWatchList.Add(MovieTexture189);
-Script190 := TScriptNode.Create;
-Script190.X3DName := 'DummyScript';
-Script190.AutoRefresh := 0;
-Script190.AutoRefreshTimeLimit := 3600;
-Script190.SetUrl(['compiled:' + LineEnding +
-  '']);
-LoadSensor180.FdWatchList.Add(Script190);
-PackagedShader191 := TPackagedShaderNode.Create;
-PackagedShader191.AutoRefresh := 0;
-PackagedShader191.AutoRefreshTimeLimit := 3600;
-LoadSensor180.FdWatchList.Add(PackagedShader191);
-ShaderPart192 := TShaderPartNode.Create;
-ShaderPart192.AutoRefresh := 0;
-ShaderPart192.AutoRefreshTimeLimit := 3600;
-ShaderPart192.ShaderType := stVertex;
-LoadSensor180.FdWatchList.Add(ShaderPart192);
-ShaderProgram193 := TShaderProgramNode.Create;
-ShaderProgram193.AutoRefresh := 0;
-ShaderProgram193.AutoRefreshTimeLimit := 3600;
-LoadSensor180.FdWatchList.Add(ShaderProgram193);
-Group32.FdChildren.Add(LoadSensor180);
-OrthoViewpoint194 := TOrthoViewpointNode.Create;
-OrthoViewpoint194.X3DName := 'SpecialTestOrthoViewpoint';
-end;
-
-procedure Inittemp_exiInputTransformedPart17;
-begin
-OrthoViewpoint194.FarDistance := -1;
-OrthoViewpoint194.SetFieldOfView([1, 3, 2, 4]);
-OrthoViewpoint194.NearDistance := -1;
-Group32.FdChildren.Add(OrthoViewpoint194);
-X3D0.AddChildren([Group32]);
+ShaderProgram180 := TShaderProgramNode.Create;
+LoadSensor167.FdWatchList.Add(ShaderProgram180);
+Group28.FdChildren.Add(LoadSensor167);
+OrthoViewpoint181 := TOrthoViewpointNode.Create;
+OrthoViewpoint181.X3DName := 'SpecialTestOrthoViewpoint';
+OrthoViewpoint181.SetFieldOfView([1, 3, 2, 4]);
+Group28.FdChildren.Add(OrthoViewpoint181);
+Import182 := TX3DImport.Create;
+Import182.InlineNodeName := 'inlineScene';
+Import182.ImportedNodeName := 'WorldInfoDEF';
+Import182.ImportedNodeAlias := 'WorldInfoDEF2';
+X3D0.AddImport(Import182);
+{ ROUTE OrbitClock.fraction_changed TO BoxPathAnimator.set_fraction }
+Group28.AddRoute(TimeSensor86.AnyEvent('fraction_changed', True), PositionInterpolator85.EventSet_fraction);
+{ ROUTE BoxPathAnimator.value_changed TO LogoGeometryTransform.set_translation }
+Group28.AddRoute(PositionInterpolator85.AnyEvent('value_changed', True), Transform73.FdTranslation.EventIn);
+{ ROUTE SpinClock.fraction_changed TO SpinInterpolator.set_fraction }
+Group28.AddRoute(TimeSensor100.AnyEvent('fraction_changed', True), OrientationInterpolator99.EventSet_fraction);
+{ ROUTE SpinInterpolator.value_changed TO TextTransform.set_rotation }
+Group28.AddRoute(OrientationInterpolator99.AnyEvent('value_changed', True), Transform87.FdRotation.EventIn);
+{ ROUTE colorTypeConversionScript.colorsOutput TO GradualBackground.set_skyColor }
+Group28.AddRoute(FieldVal105, Background102.FdSkyColor.EventIn);
+{ ROUTE ColorAnimator.value_changed TO colorTypeConversionScript.colorInput }
+Group28.AddRoute(ColorInterpolator106.AnyEvent('value_changed', True), FieldVal104);
+{ ROUTE ColorClock.fraction_changed TO ColorAnimator.set_fraction }
+Group28.AddRoute(TimeSensor107.AnyEvent('fraction_changed', True), ColorInterpolator106.EventSet_fraction);
+X3D0.ExportNode(WorldInfo68, 'WorldInfoDEF3');
+X3D0.AddChildren([Group28]);
 end;
 
 function Createtemp_exiInputTransformed: TX3DRootNode;
-var
-  Binder: Ttemp_exiInputTransformedScriptBinder;
-  _i: Integer;
 begin
   EnableBlockingDownloads := True;
-  for _i := 0 to High(CompiledScript77List) do
-    FreeAndNil(CompiledScript77List[_i]);
-  SetLength(CompiledScript77List, 0);
-  for _i := 0 to High(CompiledScript121List) do
-    FreeAndNil(CompiledScript121List[_i]);
-  SetLength(CompiledScript121List, 0);
-  for _i := 0 to High(CompiledScript190List) do
-    FreeAndNil(CompiledScript190List[_i]);
-  SetLength(CompiledScript190List, 0);
   Inittemp_exiInputTransformedPart0;
   Inittemp_exiInputTransformedPart1;
   Inittemp_exiInputTransformedPart2;
@@ -1324,79 +900,8 @@ begin
   Inittemp_exiInputTransformedPart10;
   Inittemp_exiInputTransformedPart11;
   Inittemp_exiInputTransformedPart12;
-  Inittemp_exiInputTransformedPart13;
-  Inittemp_exiInputTransformedPart14;
-  Inittemp_exiInputTransformedPart15;
-  Inittemp_exiInputTransformedPart16;
-  Inittemp_exiInputTransformedPart17;
-  Binder := Ttemp_exiInputTransformedScriptBinder.Create;
-  try
-    X3D0.EnumerateNodes(TScriptNode, {$ifdef FPC}@{$endif}Binder.BindNode, False);
-  finally
-    FreeAndNil(Binder);
-  end;
   Result := X3D0;
 end;
 
-procedure Registertemp_exiInputTransformedScripts(const Scene: TCastleSceneCore);
-var
-  _i: Integer;
 begin
-  Randomize;
-  for _i := 0 to High(CompiledScript77List) do
-  begin
-    CompiledScript77List[_i].RegisterHandlers(Scene);
-  end;
-  for _i := 0 to High(CompiledScript121List) do
-  begin
-    CompiledScript121List[_i].RegisterHandlers(Scene);
-    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript121List[_i].Initialized) then
-      CompiledScript121List[_i].Initialize(nil, Scene.NextEventTime);
-  end;
-  for _i := 0 to High(CompiledScript190List) do
-  begin
-    CompiledScript190List[_i].RegisterHandlers(Scene);
-  end;
-end;
-
-procedure Detachtemp_exiInputTransformedScripts;
-var
-  _i: Integer;
-begin
-  for _i := 0 to High(CompiledScript77List) do
-  begin
-    CompiledScript77List[_i].Detach;
-    FreeAndNil(CompiledScript77List[_i]);
-  end;
-  SetLength(CompiledScript77List, 0);
-  for _i := 0 to High(CompiledScript121List) do
-  begin
-    CompiledScript121List[_i].Detach;
-    FreeAndNil(CompiledScript121List[_i]);
-  end;
-  SetLength(CompiledScript121List, 0);
-  for _i := 0 to High(CompiledScript190List) do
-  begin
-    CompiledScript190List[_i].Detach;
-    FreeAndNil(CompiledScript190List[_i]);
-  end;
-  SetLength(CompiledScript190List, 0);
-end;
-
-finalization
-  while Length(CompiledScript77List) > 0 do
-  begin
-    FreeAndNil(CompiledScript77List[High(CompiledScript77List)]);
-    SetLength(CompiledScript77List, Length(CompiledScript77List) - 1);
-  end;
-  while Length(CompiledScript121List) > 0 do
-  begin
-    FreeAndNil(CompiledScript121List[High(CompiledScript121List)]);
-    SetLength(CompiledScript121List, Length(CompiledScript121List) - 1);
-  end;
-  while Length(CompiledScript190List) > 0 do
-  begin
-    FreeAndNil(CompiledScript190List[High(CompiledScript190List)]);
-    SetLength(CompiledScript190List, Length(CompiledScript190List) - 1);
-  end;
 end.

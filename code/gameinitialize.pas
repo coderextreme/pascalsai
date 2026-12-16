@@ -26,7 +26,9 @@ uses Classes, SysUtils,
  arc4,
  ArchHalf,
  ArchPrototype,
+ {
  arcold,
+ }
  ArtDecoExamples,
  ArtDecoPrototypes,
  asmallbox,
@@ -42,7 +44,6 @@ uses Classes, SysUtils,
  bobblespheres,
  }
  BoxEm,
- BoxEm2,
  browser,
  bub,
  bubble,
@@ -54,17 +55,15 @@ uses Classes, SysUtils,
  bumpyfreewrljsonverse,
  }
  bumpyfreewrl,
- {
  bumpyfreewrlsliders,
- }
  bumpyx_ite,
- {
  bumpyx_itesliders,
- }
  Bushes,
  CADPartChildNoTransformation,
  CaliforniaCampuses,
+ {
  CameraPrototypes,
+ }
  CameraShape,
  Cane,
  CanonicalFacialAnimationComparisonScripts,
@@ -283,14 +282,18 @@ uses Classes, SysUtils,
  Size2tExample_revision2,
  }
  sliders,
+ {
  SmokeTestProgramOutput,
  SmokeTestProgramOutput_CommandLine,
  SmokeTestProgramOutput_CommandLineUnzipped,
+ }
  SmokeTestProgramOutput_JavaExport,
  SmokeTestProgramOutput_MeshLabImport,
+ {
  SmokeTestProgramOutput_ReloadedDOM,
  SmokeTestProgramOutputTidy,
  SmokeTestProgramOutputTidy_CommandLine,
+ }
  SpatialAudioCameraAnimation,
  sphereflowers,
  SplitChannels,
@@ -304,8 +307,11 @@ uses Classes, SysUtils,
  ThreeDTexture,
  ThreeInARow,
  Tongue,
+ TouchMe,
  TransformKids,
+ {
  Trebuchet,
+ }
  Tufani5Final,
  Tufani8Final,
  TufaniAnimated,
@@ -325,7 +331,7 @@ const
   { Shadow volumes are finicky; set false to check plain lighting first. }
   UseShadows = false;
   { Seconds each scene stays on screen before advancing. }
-  SceneViewDuration = 1.0;
+  SceneViewDuration = 4.0;
 
 type
   TCreateRootFunc = function: TX3DRootNode;
@@ -420,7 +426,6 @@ begin
   AddEntry('asteroids', @Createasteroids);
   AddEntry('ball', @Createball);
   AddEntry('BoxEm', @CreateBoxEm);
-  AddEntry('BoxEm2', @CreateBoxEm2);
   AddEntry('browser', @Createbrowser, @RegisterbrowserScripts, @DetachbrowserScripts);
   AddEntry('bub', @Createbub, @RegisterbubScripts, @DetachbubScripts);
   AddEntry('bubble', @Createbubble, @RegisterbubbleScripts, @DetachbubbleScripts);
@@ -462,8 +467,8 @@ begin
   AddEntry('gridBack', @CreategridBack);
   AddEntry('GridXZ_20x20Fixed', @CreateGridXZ_20x20Fixed);
   AddEntry('HalloweenPumpkinLanternKnight', @CreateHalloweenPumpkinLanternKnight);
-  AddEntry('HAnimGimbalJointController22', @CreateHAnimGimbalJointController22);
-  AddEntry('HAnimGimbalJointController23', @CreateHAnimGimbalJointController23);
+  AddEntry('HAnimGimbalJointController23', @CreateHAnimGimbalJointController23, @RegisterHAnimGimbalJointController23Scripts, @DetachHAnimGimbalJointController23Scripts);
+  AddEntry('HAnimGimbalJointController22', @CreateHAnimGimbalJointController22, @RegisterHAnimGimbalJointController23Scripts, @DetachHAnimGimbalJointController23Scripts);
   AddEntry('HAnimModelFootLeft', @CreateHAnimModelFootLeft);
   AddEntry('HAnimModelFootRight', @CreateHAnimModelFootRight);
   AddEntry('HAnimModelHandLeft', @CreateHAnimModelHandLeft);
@@ -596,6 +601,7 @@ begin
   AddEntry('TextExamples', @CreateTextExamples);
   AddEntry('ThreeDTexture', @CreateThreeDTexture);
   AddEntry('ThreeInARow', @CreateThreeInARow);
+  AddEntry('TouchMe', @CreateTouchMe);
   AddEntry('TransformKids', @CreateTransformKids);
   AddEntry('variationalflowers', @Createvariationalflowers, @RegistervariationalflowersScripts, @DetachvariationalflowersScripts);
 end;
@@ -630,6 +636,7 @@ begin
     FEntries[FCurrentIndex].RegisterScripts(FCurrentScene);
   FCurrentDetach := FEntries[FCurrentIndex].DetachScripts;
   FCurrentScene.ProcessEvents := True;
+  FCurrentScene.PreciseCollisions := True;
 
   { Fallback view if a scene has no Viewpoint and an empty bounding box,
     then let AssignDefaultCamera frame the loaded scene. }

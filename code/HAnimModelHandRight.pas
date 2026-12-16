@@ -1,5 +1,7 @@
 unit HAnimModelHandRight;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -8,7 +10,7 @@ function CreateHAnimModelHandRight: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, Math;
 
 var
   X3D0: TX3DRootNode;
@@ -234,6 +236,135 @@ var
   IndexedLineSet263: TIndexedLineSetNode;
   Coordinate264: TCoordinateNode;
 
+procedure AddLinePickGeometry(const AParent: TX3DNode; const AGeometry: TX3DNode);
+var
+  CoordNode: TCoordinateNode;
+  Pts: TMFVec3f;
+  VC, CoordIdx: TMFInt32;
+  PtIdx, Seg, Cnt, S, Idx1, Idx2, I: Integer;
+  ParentGroup: TAbstractGroupingNode;
+
+  procedure AddProxyCylinder(const Pt1, Pt2: TVector3);
+  var
+    D, M, RAxis: TVector3;
+    L, ALen, CA, RAng: Single;
+    R: TVector4;
+    TN: TTransformNode;
+    SN: TShapeNode;
+    CN: TCylinderNode;
+    AN: TAppearanceNode;
+    MN: TMaterialNode;
+  begin
+    D := Pt2 - Pt1;
+    L := Sqrt(Sqr(D.X) + Sqr(D.Y) + Sqr(D.Z));
+    if L < 0.0001 then Exit;
+    D := Vector3(D.X / L, D.Y / L, D.Z / L);
+    M := Vector3((Pt1.X + Pt2.X) * 0.5, (Pt1.Y + Pt2.Y) * 0.5, (Pt1.Z + Pt2.Z) * 0.5);
+
+    if D.Y > 0.9999 then
+      R := Vector4(0, 1, 0, 0)
+    else if D.Y < -0.9999 then
+      R := Vector4(1, 0, 0, Pi)
+    else
+    begin
+      RAxis := Vector3(D.Z, 0, -D.X);
+      ALen := Sqrt(Sqr(RAxis.X) + Sqr(RAxis.Y) + Sqr(RAxis.Z));
+      if ALen > 0.0001 then
+        RAxis := Vector3(RAxis.X / ALen, RAxis.Y / ALen, RAxis.Z / ALen)
+      else
+        RAxis := Vector3(1, 0, 0);
+      CA := D.Y;
+      if CA > 1.0 then CA := 1.0 else if CA < -1.0 then CA := -1.0;
+      RAng := ArcCos(CA);
+      R := Vector4(RAxis.X, RAxis.Y, RAxis.Z, RAng);
+    end;
+
+    TN := TTransformNode.Create;
+    TN.FdTranslation.Value := M;
+    TN.FdRotation.Value := R;
+
+    SN := TShapeNode.Create;
+    CN := TCylinderNode.Create;
+    CN.FdRadius.Value := 0.025;
+    CN.FdHeight.Value := L;
+    SN.FdGeometry.Value := CN;
+
+    AN := TAppearanceNode.Create;
+    MN := TMaterialNode.Create;
+    MN.FdTransparency.Value := 0.99;
+    AN.FdMaterial.Value := MN;
+    SN.FdAppearance.Value := AN;
+
+    TN.FdChildren.Add(SN);
+    ParentGroup.FdChildren.Add(TN);
+  end;
+
+begin
+  if (AParent = nil) or (AGeometry = nil) then Exit;
+  if not (AParent is TAbstractGroupingNode) then Exit;
+  ParentGroup := AParent as TAbstractGroupingNode;
+
+  if AGeometry is TLineSetNode then
+  begin
+    if TLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    VC := TLineSetNode(AGeometry).FdVertexCount;
+    PtIdx := 0;
+    if VC.Count > 0 then
+    begin
+      for Seg := 0 to VC.Count - 1 do
+      begin
+        Cnt := VC.Items[Seg];
+        if Cnt >= 2 then
+        begin
+          for S := 0 to Cnt - 2 do
+            if PtIdx + S + 1 < Pts.Count then
+              AddProxyCylinder(Pts.Items[PtIdx + S], Pts.Items[PtIdx + S + 1]);
+        end;
+        Inc(PtIdx, Cnt);
+      end;
+    end
+    else
+    begin
+      for S := 0 to Pts.Count - 2 do
+        AddProxyCylinder(Pts.Items[S], Pts.Items[S + 1]);
+    end;
+  end
+  else if AGeometry is TIndexedLineSetNode then
+  begin
+    if TIndexedLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TIndexedLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TIndexedLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    CoordIdx := TIndexedLineSetNode(AGeometry).FdCoordIndex;
+    I := 0;
+    while I < CoordIdx.Count - 1 do
+    begin
+      Idx1 := CoordIdx.Items[I];
+      if Idx1 = -1 then
+      begin
+        Inc(I);
+        Continue;
+      end;
+      Idx2 := CoordIdx.Items[I + 1];
+      if Idx2 = -1 then
+      begin
+        Inc(I, 2);
+        Continue;
+      end;
+      if (Idx1 >= 0) and (Idx1 < Pts.Count) and (Idx2 >= 0) and (Idx2 < Pts.Count) then
+        AddProxyCylinder(Pts.Items[Idx1], Pts.Items[Idx2]);
+      Inc(I);
+    end;
+  end;
+end;
+
 procedure InitHAnimModelHandRightPart0;
 begin
 X3D0 := TX3DRootNode.Create;
@@ -245,7 +376,7 @@ X3D0.Meta['title'] := 'HAnimModelHandRight.x3d';
 X3D0.Meta['description'] := 'Right hand using high-fidelity definitions for HAnim version 2.0';
 X3D0.Meta['creator'] := 'Kwan-Hee YOO, Don Brutzman and Joe Williams';
 X3D0.Meta['created'] := '26 January 2015';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:55:44 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:47:02 GMT';
 X3D0.Meta['TODO'] := 'fix visible geometry for thumb and index finger, midcarpal_1 and midcarpal_2';
 X3D0.Meta['Image'] := 'HAnimModelHandRightSegmentVisualizationError.png';
 X3D0.Meta['error'] := 'not yet to scale, also relatively flat';
@@ -266,7 +397,7 @@ WorldInfo23.Title := 'HAnimModelHandRight.x3d';
 Group22.FdChildren.Add(WorldInfo23);
 HAnimHumanoid24 := THAnimHumanoidNode.Create;
 HAnimHumanoid24.X3DName := 'hanim_Hand_Right';
-HAnimHumanoid24.X3DName := 'Hand_Right';
+HAnimHumanoid24.FdName.Value := 'Hand_Right';
 HAnimHumanoid24.Version := '2.0';
 HAnimHumanoid24.Loa := 4;
 MetadataSet25 := TMetadataSetNode.Create;
@@ -283,14 +414,14 @@ begin
 HAnimHumanoid24.FdMetadata.Value := MetadataSet25;
 HAnimJoint27 := THAnimJointNode.Create;
 HAnimJoint27.X3DName := 'hanim_humanoid_root';
-HAnimJoint27.X3DName := 'humanoid_root';
+HAnimJoint27.FdName.Value := 'humanoid_root';
 HAnimJoint28 := THAnimJointNode.Create;
 HAnimJoint28.X3DName := 'hanim_r_radiocarpal';
 HAnimJoint28.Description := 'connection joint of hand to leg above';
-HAnimJoint28.X3DName := 'r_radiocarpal';
+HAnimJoint28.FdName.Value := 'r_radiocarpal';
 HAnimSegment29 := THAnimSegmentNode.Create;
 HAnimSegment29.X3DName := 'hanim_r_carpal';
-HAnimSegment29.X3DName := 'r_carpal';
+HAnimSegment29.FdName.Value := 'r_carpal';
 Transform30 := TTransformNode.Create;
 Shape31 := TShapeNode.Create;
 Shape31.X3DName := 'HAnimJointShape';
@@ -317,13 +448,14 @@ IndexedLineSet38.SetCoordIndex([0, 1]);
 Coordinate39 := TCoordinateNode.Create;
 Coordinate39.SetPoint([Vector3(0, 0, 0), Vector3(-0.1, 0.1, 0)]);
 IndexedLineSet38.Coord := Coordinate39;
+AddLinePickGeometry(HAnimSegment29, IndexedLineSet38);
 Shape35.Geometry := IndexedLineSet38;
 HAnimSegment29.FdChildren.Add(Shape35);
-Shape40 := TShapeNode.Create;
 end;
 
 procedure InitHAnimModelHandRightPart2;
 begin
+Shape40 := TShapeNode.Create;
 Appearance41 := TAppearanceNode.Create;
 Material42 := TMaterialNode.Create;
 Material42.EmissiveColor := Vector3(1, 1, 1);
@@ -335,6 +467,7 @@ IndexedLineSet43.SetCoordIndex([0, 1]);
 Coordinate44 := TCoordinateNode.Create;
 Coordinate44.SetPoint([Vector3(0, 0, 0), Vector3(0, 0.07, 0)]);
 IndexedLineSet43.Coord := Coordinate44;
+AddLinePickGeometry(HAnimSegment29, IndexedLineSet43);
 Shape40.Geometry := IndexedLineSet43;
 HAnimSegment29.FdChildren.Add(Shape40);
 Shape45 := TShapeNode.Create;
@@ -349,25 +482,26 @@ IndexedLineSet48.SetCoordIndex([0, 1]);
 Coordinate49 := TCoordinateNode.Create;
 Coordinate49.SetPoint([Vector3(0, 0, 0), Vector3(0.1, 0.1, 0)]);
 IndexedLineSet48.Coord := Coordinate49;
+AddLinePickGeometry(HAnimSegment29, IndexedLineSet48);
 Shape45.Geometry := IndexedLineSet48;
 HAnimSegment29.FdChildren.Add(Shape45);
 HAnimJoint28.FdChildren.Add(HAnimSegment29);
 HAnimJoint50 := THAnimJointNode.Create;
 HAnimJoint50.X3DName := 'hanim_r_midcarpal_1';
-HAnimJoint50.X3DName := 'r_midcarpal_1';
+HAnimJoint50.FdName.Value := 'r_midcarpal_1';
 HAnimJoint50.Center := Vector3(-0.14, 0.09, 0);
 HAnimSegment51 := THAnimSegmentNode.Create;
 HAnimSegment51.X3DName := 'hanim_r_trapezium';
-HAnimSegment51.X3DName := 'r_trapezium';
+HAnimSegment51.FdName.Value := 'r_trapezium';
 Transform52 := TTransformNode.Create;
 Transform52.Translation := Vector3(-0.14, 0.09, 0);
-Shape53 := TShapeNode.Create;
-Shape53.X3DName := 'HAnimNewJointShape';
-Appearance54 := TAppearanceNode.Create;
 end;
 
 procedure InitHAnimModelHandRightPart3;
 begin
+Shape53 := TShapeNode.Create;
+Shape53.X3DName := 'HAnimNewJointShape';
+Appearance54 := TAppearanceNode.Create;
 Appearance54.X3DName := 'HAnimJointAppearanceRed';
 Material55 := TMaterialNode.Create;
 Material55.DiffuseColor := Vector3(1, 0, 0);
@@ -390,28 +524,29 @@ IndexedLineSet60.SetCoordIndex([0, 1]);
 Coordinate61 := TCoordinateNode.Create;
 Coordinate61.SetPoint([Vector3(-0.1, 0.1, 0), Vector3(-0.2, 0.15, 0)]);
 IndexedLineSet60.Coord := Coordinate61;
+AddLinePickGeometry(HAnimSegment51, IndexedLineSet60);
 Shape57.Geometry := IndexedLineSet60;
 HAnimSegment51.FdChildren.Add(Shape57);
 HAnimJoint50.FdChildren.Add(HAnimSegment51);
 HAnimJoint62 := THAnimJointNode.Create;
 HAnimJoint62.X3DName := 'hanim_r_carpometacarpal_1';
-HAnimJoint62.X3DName := 'r_carpometacarpal_1';
+HAnimJoint62.FdName.Value := 'r_carpometacarpal_1';
 HAnimJoint62.Center := Vector3(-0.2, 0.15, 0);
 HAnimSegment63 := THAnimSegmentNode.Create;
 HAnimSegment63.X3DName := 'hanim_r_metacarpal_1';
-HAnimSegment63.X3DName := 'r_metacarpal_1';
+HAnimSegment63.FdName.Value := 'r_metacarpal_1';
 Transform64 := TTransformNode.Create;
 Transform64.Translation := Vector3(-0.2, 0.15, 0);
 Transform64.FdChildren.Add(Shape31);
 HAnimSegment63.FdChildren.Add(Transform64);
-Shape66 := TShapeNode.Create;
-Appearance67 := TAppearanceNode.Create;
-Material68 := TMaterialNode.Create;
-Material68.EmissiveColor := Vector3(1, 1, 1);
 end;
 
 procedure InitHAnimModelHandRightPart4;
 begin
+Shape66 := TShapeNode.Create;
+Appearance67 := TAppearanceNode.Create;
+Material68 := TMaterialNode.Create;
+Material68.EmissiveColor := Vector3(1, 1, 1);
 Appearance67.Material := Material68;
 Shape66.Appearance := Appearance67;
 IndexedLineSet69 := TIndexedLineSetNode.Create;
@@ -420,16 +555,17 @@ IndexedLineSet69.SetCoordIndex([0, 1]);
 Coordinate70 := TCoordinateNode.Create;
 Coordinate70.SetPoint([Vector3(-0.2, 0.15, 0), Vector3(-0.3, 0.3, 0)]);
 IndexedLineSet69.Coord := Coordinate70;
+AddLinePickGeometry(HAnimSegment63, IndexedLineSet69);
 Shape66.Geometry := IndexedLineSet69;
 HAnimSegment63.FdChildren.Add(Shape66);
 HAnimJoint62.FdChildren.Add(HAnimSegment63);
 HAnimJoint71 := THAnimJointNode.Create;
 HAnimJoint71.X3DName := 'hanim_r_metacarpophalangeal_1';
-HAnimJoint71.X3DName := 'r_metacarpophalangeal_1';
+HAnimJoint71.FdName.Value := 'r_metacarpophalangeal_1';
 HAnimJoint71.Center := Vector3(-0.3, 0.3, 0);
 HAnimSegment72 := THAnimSegmentNode.Create;
 HAnimSegment72.X3DName := 'hanim_r_carpal_proximal_phalanx_1';
-HAnimSegment72.X3DName := 'r_carpal_proximal_phalanx_1';
+HAnimSegment72.FdName.Value := 'r_carpal_proximal_phalanx_1';
 Transform73 := TTransformNode.Create;
 Transform73.Translation := Vector3(-0.3, 0.3, 0);
 Transform73.FdChildren.Add(Shape31);
@@ -446,20 +582,21 @@ IndexedLineSet78.SetCoordIndex([0, 1]);
 Coordinate79 := TCoordinateNode.Create;
 Coordinate79.SetPoint([Vector3(-0.3, 0.3, 0), Vector3(-0.35, 0.4, 0)]);
 IndexedLineSet78.Coord := Coordinate79;
+AddLinePickGeometry(HAnimSegment72, IndexedLineSet78);
+end;
+
+procedure InitHAnimModelHandRightPart5;
+begin
 Shape75.Geometry := IndexedLineSet78;
 HAnimSegment72.FdChildren.Add(Shape75);
 HAnimJoint71.FdChildren.Add(HAnimSegment72);
 HAnimJoint80 := THAnimJointNode.Create;
 HAnimJoint80.X3DName := 'hanim_r_carpal_interphalangeal_1';
-HAnimJoint80.X3DName := 'r_carpal_interphalangeal_1';
-end;
-
-procedure InitHAnimModelHandRightPart5;
-begin
+HAnimJoint80.FdName.Value := 'r_carpal_interphalangeal_1';
 HAnimJoint80.Center := Vector3(-0.35, 0.4, 0);
 HAnimSegment81 := THAnimSegmentNode.Create;
 HAnimSegment81.X3DName := 'hanim_r_carpal_distal_phalanx_1';
-HAnimSegment81.X3DName := 'r_carpal_distal_phalanx_1';
+HAnimSegment81.FdName.Value := 'r_carpal_distal_phalanx_1';
 Transform82 := TTransformNode.Create;
 Transform82.Translation := Vector3(-0.35, 0.4, 0);
 Transform82.FdChildren.Add(Shape31);
@@ -476,6 +613,7 @@ IndexedLineSet87.SetCoordIndex([0, 1]);
 Coordinate88 := TCoordinateNode.Create;
 Coordinate88.SetPoint([Vector3(-0.35, 0.4, 0), Vector3(-0.36, 0.45, 0)]);
 IndexedLineSet87.Coord := Coordinate88;
+AddLinePickGeometry(HAnimSegment81, IndexedLineSet87);
 Shape84.Geometry := IndexedLineSet87;
 HAnimSegment81.FdChildren.Add(Shape84);
 HAnimJoint80.FdChildren.Add(HAnimSegment81);
@@ -485,21 +623,21 @@ HAnimJoint50.FdChildren.Add(HAnimJoint62);
 HAnimJoint28.FdChildren.Add(HAnimJoint50);
 HAnimJoint89 := THAnimJointNode.Create;
 HAnimJoint89.X3DName := 'hanim_r_midcarpal_2';
-HAnimJoint89.X3DName := 'r_midcarpal_2';
+HAnimJoint89.FdName.Value := 'r_midcarpal_2';
 HAnimJoint89.Center := Vector3(-0.07, 0.07, 0);
 HAnimSegment90 := THAnimSegmentNode.Create;
 HAnimSegment90.X3DName := 'hanim_r_trapezoid';
-HAnimSegment90.X3DName := 'r_trapezoid';
+end;
+
+procedure InitHAnimModelHandRightPart6;
+begin
+HAnimSegment90.FdName.Value := 'r_trapezoid';
 Transform91 := TTransformNode.Create;
 Transform91.Translation := Vector3(-0.07, 0.07, 0);
 Transform91.FdChildren.Add(Shape53);
 HAnimSegment90.FdChildren.Add(Transform91);
 Shape93 := TShapeNode.Create;
 Appearance94 := TAppearanceNode.Create;
-end;
-
-procedure InitHAnimModelHandRightPart6;
-begin
 Material95 := TMaterialNode.Create;
 Material95.EmissiveColor := Vector3(1, 1, 1);
 Appearance94.Material := Material95;
@@ -510,16 +648,17 @@ IndexedLineSet96.SetCoordIndex([0, 1]);
 Coordinate97 := TCoordinateNode.Create;
 Coordinate97.SetPoint([Vector3(-0.1, 0.1, 0), Vector3(-0.1, 0.2, 0)]);
 IndexedLineSet96.Coord := Coordinate97;
+AddLinePickGeometry(HAnimSegment90, IndexedLineSet96);
 Shape93.Geometry := IndexedLineSet96;
 HAnimSegment90.FdChildren.Add(Shape93);
 HAnimJoint89.FdChildren.Add(HAnimSegment90);
 HAnimJoint98 := THAnimJointNode.Create;
 HAnimJoint98.X3DName := 'hanim_r_carpometacarpal_2';
-HAnimJoint98.X3DName := 'r_carpometacarpal_2';
+HAnimJoint98.FdName.Value := 'r_carpometacarpal_2';
 HAnimJoint98.Center := Vector3(-0.1, 0.2, 0);
 HAnimSegment99 := THAnimSegmentNode.Create;
 HAnimSegment99.X3DName := 'hanim_r_metacarpal_2';
-HAnimSegment99.X3DName := 'r_metacarpal_2';
+HAnimSegment99.FdName.Value := 'r_metacarpal_2';
 Transform100 := TTransformNode.Create;
 Transform100.Translation := Vector3(-0.1, 0.2, 0);
 Transform100.FdChildren.Add(Shape31);
@@ -532,24 +671,25 @@ Appearance103.Material := Material104;
 Shape102.Appearance := Appearance103;
 IndexedLineSet105 := TIndexedLineSetNode.Create;
 IndexedLineSet105.X3DName := 'CMC2toMCP2';
-IndexedLineSet105.SetCoordIndex([0, 1]);
-Coordinate106 := TCoordinateNode.Create;
-Coordinate106.SetPoint([Vector3(-0.1, 0.2, 0), Vector3(-0.15, 0.5, 0)]);
-IndexedLineSet105.Coord := Coordinate106;
-Shape102.Geometry := IndexedLineSet105;
-HAnimSegment99.FdChildren.Add(Shape102);
-HAnimJoint98.FdChildren.Add(HAnimSegment99);
-HAnimJoint107 := THAnimJointNode.Create;
 end;
 
 procedure InitHAnimModelHandRightPart7;
 begin
+IndexedLineSet105.SetCoordIndex([0, 1]);
+Coordinate106 := TCoordinateNode.Create;
+Coordinate106.SetPoint([Vector3(-0.1, 0.2, 0), Vector3(-0.15, 0.5, 0)]);
+IndexedLineSet105.Coord := Coordinate106;
+AddLinePickGeometry(HAnimSegment99, IndexedLineSet105);
+Shape102.Geometry := IndexedLineSet105;
+HAnimSegment99.FdChildren.Add(Shape102);
+HAnimJoint98.FdChildren.Add(HAnimSegment99);
+HAnimJoint107 := THAnimJointNode.Create;
 HAnimJoint107.X3DName := 'hanim_r_metacarpophalangeal_2';
-HAnimJoint107.X3DName := 'r_metacarpophalangeal_2';
+HAnimJoint107.FdName.Value := 'r_metacarpophalangeal_2';
 HAnimJoint107.Center := Vector3(-0.15, 0.5, 0);
 HAnimSegment108 := THAnimSegmentNode.Create;
 HAnimSegment108.X3DName := 'hanim_r_carpal_proximal_phalanx_2';
-HAnimSegment108.X3DName := 'r_carpal_proximal_phalanx_2';
+HAnimSegment108.FdName.Value := 'r_carpal_proximal_phalanx_2';
 Transform109 := TTransformNode.Create;
 Transform109.Translation := Vector3(-0.15, 0.5, 0);
 Transform109.FdChildren.Add(Shape31);
@@ -566,16 +706,21 @@ IndexedLineSet114.SetCoordIndex([0, 1]);
 Coordinate115 := TCoordinateNode.Create;
 Coordinate115.SetPoint([Vector3(-0.15, 0.5, 0), Vector3(-0.2, 0.7, 0)]);
 IndexedLineSet114.Coord := Coordinate115;
+AddLinePickGeometry(HAnimSegment108, IndexedLineSet114);
 Shape111.Geometry := IndexedLineSet114;
 HAnimSegment108.FdChildren.Add(Shape111);
 HAnimJoint107.FdChildren.Add(HAnimSegment108);
 HAnimJoint116 := THAnimJointNode.Create;
 HAnimJoint116.X3DName := 'hanim_r_carpal_proximal_interphalangeal_2';
-HAnimJoint116.X3DName := 'r_carpal_proximal_interphalangeal_2';
+HAnimJoint116.FdName.Value := 'r_carpal_proximal_interphalangeal_2';
 HAnimJoint116.Center := Vector3(-0.2, 0.7, 0);
 HAnimSegment117 := THAnimSegmentNode.Create;
+end;
+
+procedure InitHAnimModelHandRightPart8;
+begin
 HAnimSegment117.X3DName := 'hanim_r_carpal_middle_phalanx_2';
-HAnimSegment117.X3DName := 'r_carpal_middle_phalanx_2';
+HAnimSegment117.FdName.Value := 'r_carpal_middle_phalanx_2';
 Transform118 := TTransformNode.Create;
 Transform118.Translation := Vector3(-0.2, 0.7, 0);
 Transform118.FdChildren.Add(Shape31);
@@ -584,10 +729,6 @@ Shape120 := TShapeNode.Create;
 Appearance121 := TAppearanceNode.Create;
 Material122 := TMaterialNode.Create;
 Material122.EmissiveColor := Vector3(1, 1, 1);
-end;
-
-procedure InitHAnimModelHandRightPart8;
-begin
 Appearance121.Material := Material122;
 Shape120.Appearance := Appearance121;
 IndexedLineSet123 := TIndexedLineSetNode.Create;
@@ -596,16 +737,17 @@ IndexedLineSet123.SetCoordIndex([0, 1]);
 Coordinate124 := TCoordinateNode.Create;
 Coordinate124.SetPoint([Vector3(-0.2, 0.7, 0), Vector3(-0.24, 0.87, 0)]);
 IndexedLineSet123.Coord := Coordinate124;
+AddLinePickGeometry(HAnimSegment117, IndexedLineSet123);
 Shape120.Geometry := IndexedLineSet123;
 HAnimSegment117.FdChildren.Add(Shape120);
 HAnimJoint116.FdChildren.Add(HAnimSegment117);
 HAnimJoint125 := THAnimJointNode.Create;
 HAnimJoint125.X3DName := 'hanim_r_carpal_distal_interphalangeal_2';
-HAnimJoint125.X3DName := 'r_carpal_distal_interphalangeal_2';
+HAnimJoint125.FdName.Value := 'r_carpal_distal_interphalangeal_2';
 HAnimJoint125.Center := Vector3(-0.24, 0.87, 0);
 HAnimSegment126 := THAnimSegmentNode.Create;
 HAnimSegment126.X3DName := 'hanim_r_carpal_distal_phalanx_2';
-HAnimSegment126.X3DName := 'r_carpal_distal_phalanx_2';
+HAnimSegment126.FdName.Value := 'r_carpal_distal_phalanx_2';
 Transform127 := TTransformNode.Create;
 Transform127.Translation := Vector3(-0.24, 0.87, 0);
 Transform127.FdChildren.Add(Shape31);
@@ -617,30 +759,31 @@ Material131.EmissiveColor := Vector3(1, 1, 1);
 Appearance130.Material := Material131;
 Shape129.Appearance := Appearance130;
 IndexedLineSet132 := TIndexedLineSetNode.Create;
+end;
+
+procedure InitHAnimModelHandRightPart9;
+begin
 IndexedLineSet132.X3DName := 'fingertip_r_carpal_distal_interphalangeal_2';
 IndexedLineSet132.SetCoordIndex([0, 1]);
 Coordinate133 := TCoordinateNode.Create;
 Coordinate133.SetPoint([Vector3(-0.24, 0.87, 0), Vector3(-0.26, 0.93, 0)]);
 IndexedLineSet132.Coord := Coordinate133;
+AddLinePickGeometry(HAnimSegment126, IndexedLineSet132);
 Shape129.Geometry := IndexedLineSet132;
 HAnimSegment126.FdChildren.Add(Shape129);
 HAnimJoint125.FdChildren.Add(HAnimSegment126);
 HAnimJoint116.FdChildren.Add(HAnimJoint125);
 HAnimJoint107.FdChildren.Add(HAnimJoint116);
 HAnimJoint98.FdChildren.Add(HAnimJoint107);
-end;
-
-procedure InitHAnimModelHandRightPart9;
-begin
 HAnimJoint89.FdChildren.Add(HAnimJoint98);
 HAnimJoint28.FdChildren.Add(HAnimJoint89);
 HAnimJoint134 := THAnimJointNode.Create;
 HAnimJoint134.X3DName := 'hanim_r_midcarpal_3';
-HAnimJoint134.X3DName := 'r_midcarpal_3';
+HAnimJoint134.FdName.Value := 'r_midcarpal_3';
 HAnimJoint134.Center := Vector3(0, 0.07, 0);
 HAnimSegment135 := THAnimSegmentNode.Create;
 HAnimSegment135.X3DName := 'hanim_r_capitate';
-HAnimSegment135.X3DName := 'r_capitate';
+HAnimSegment135.FdName.Value := 'r_capitate';
 Transform136 := TTransformNode.Create;
 Transform136.Translation := Vector3(0, 0.07, 0);
 Transform136.FdChildren.Add(Shape53);
@@ -657,25 +800,26 @@ IndexedLineSet141.SetCoordIndex([0, 1]);
 Coordinate142 := TCoordinateNode.Create;
 Coordinate142.SetPoint([Vector3(0, 0.07, 0), Vector3(0, 0.2, 0)]);
 IndexedLineSet141.Coord := Coordinate142;
+AddLinePickGeometry(HAnimSegment135, IndexedLineSet141);
 Shape138.Geometry := IndexedLineSet141;
 HAnimSegment135.FdChildren.Add(Shape138);
+end;
+
+procedure InitHAnimModelHandRightPart10;
+begin
 HAnimJoint134.FdChildren.Add(HAnimSegment135);
 HAnimJoint143 := THAnimJointNode.Create;
 HAnimJoint143.X3DName := 'hanim_r_carpometacarpal_3';
-HAnimJoint143.X3DName := 'r_carpometacarpal_3';
+HAnimJoint143.FdName.Value := 'r_carpometacarpal_3';
 HAnimJoint143.Center := Vector3(0, 0.2, 0);
 HAnimSegment144 := THAnimSegmentNode.Create;
 HAnimSegment144.X3DName := 'hanim_r_metacarpal_3';
-HAnimSegment144.X3DName := 'r_metacarpal_3';
+HAnimSegment144.FdName.Value := 'r_metacarpal_3';
 Transform145 := TTransformNode.Create;
 Transform145.Translation := Vector3(0, 0.2, 0);
 Transform145.FdChildren.Add(Shape31);
 HAnimSegment144.FdChildren.Add(Transform145);
 Shape147 := TShapeNode.Create;
-end;
-
-procedure InitHAnimModelHandRightPart10;
-begin
 Appearance148 := TAppearanceNode.Create;
 Material149 := TMaterialNode.Create;
 Material149.EmissiveColor := Vector3(1, 1, 1);
@@ -687,21 +831,26 @@ IndexedLineSet150.SetCoordIndex([0, 1]);
 Coordinate151 := TCoordinateNode.Create;
 Coordinate151.SetPoint([Vector3(0, 0.2, 0), Vector3(-0.03, 0.5, 0)]);
 IndexedLineSet150.Coord := Coordinate151;
+AddLinePickGeometry(HAnimSegment144, IndexedLineSet150);
 Shape147.Geometry := IndexedLineSet150;
 HAnimSegment144.FdChildren.Add(Shape147);
 HAnimJoint143.FdChildren.Add(HAnimSegment144);
 HAnimJoint152 := THAnimJointNode.Create;
 HAnimJoint152.X3DName := 'hanim_r_metacarpophalangeal_3';
-HAnimJoint152.X3DName := 'r_metacarpophalangeal_3';
+HAnimJoint152.FdName.Value := 'r_metacarpophalangeal_3';
 HAnimJoint152.Center := Vector3(-0.03, 0.5, 0);
 HAnimSegment153 := THAnimSegmentNode.Create;
 HAnimSegment153.X3DName := 'hanim_r_carpal_proximal_phalanx_3';
-HAnimSegment153.X3DName := 'r_carpal_proximal_phalanx_3';
+HAnimSegment153.FdName.Value := 'r_carpal_proximal_phalanx_3';
 Transform154 := TTransformNode.Create;
 Transform154.Translation := Vector3(-0.03, 0.5, 0);
 Transform154.FdChildren.Add(Shape31);
 HAnimSegment153.FdChildren.Add(Transform154);
 Shape156 := TShapeNode.Create;
+end;
+
+procedure InitHAnimModelHandRightPart11;
+begin
 Appearance157 := TAppearanceNode.Create;
 Material158 := TMaterialNode.Create;
 Material158.EmissiveColor := Vector3(1, 1, 1);
@@ -713,20 +862,17 @@ IndexedLineSet159.SetCoordIndex([0, 1]);
 Coordinate160 := TCoordinateNode.Create;
 Coordinate160.SetPoint([Vector3(-0.03, 0.5, 0), Vector3(-0.05, 0.75, 0)]);
 IndexedLineSet159.Coord := Coordinate160;
+AddLinePickGeometry(HAnimSegment153, IndexedLineSet159);
 Shape156.Geometry := IndexedLineSet159;
 HAnimSegment153.FdChildren.Add(Shape156);
 HAnimJoint152.FdChildren.Add(HAnimSegment153);
-end;
-
-procedure InitHAnimModelHandRightPart11;
-begin
 HAnimJoint161 := THAnimJointNode.Create;
 HAnimJoint161.X3DName := 'hanim_r_carpal_proximal_interphalangeal_3';
-HAnimJoint161.X3DName := 'r_carpal_proximal_interphalangeal_3';
+HAnimJoint161.FdName.Value := 'r_carpal_proximal_interphalangeal_3';
 HAnimJoint161.Center := Vector3(-0.05, 0.75, 0);
 HAnimSegment162 := THAnimSegmentNode.Create;
 HAnimSegment162.X3DName := 'hanim_r_carpal_middle_phalanx_3';
-HAnimSegment162.X3DName := 'r_carpal_middle_phalanx_3';
+HAnimSegment162.FdName.Value := 'r_carpal_middle_phalanx_3';
 Transform163 := TTransformNode.Create;
 Transform163.Translation := Vector3(-0.05, 0.75, 0);
 Transform163.FdChildren.Add(Shape31);
@@ -743,16 +889,21 @@ IndexedLineSet168.SetCoordIndex([0, 1]);
 Coordinate169 := TCoordinateNode.Create;
 Coordinate169.SetPoint([Vector3(-0.05, 0.75, 0), Vector3(-0.08, 0.96, 0)]);
 IndexedLineSet168.Coord := Coordinate169;
+AddLinePickGeometry(HAnimSegment162, IndexedLineSet168);
 Shape165.Geometry := IndexedLineSet168;
+end;
+
+procedure InitHAnimModelHandRightPart12;
+begin
 HAnimSegment162.FdChildren.Add(Shape165);
 HAnimJoint161.FdChildren.Add(HAnimSegment162);
 HAnimJoint170 := THAnimJointNode.Create;
 HAnimJoint170.X3DName := 'hanim_r_carpal_distal_interphalangeal_3';
-HAnimJoint170.X3DName := 'r_carpal_distal_interphalangeal_3';
+HAnimJoint170.FdName.Value := 'r_carpal_distal_interphalangeal_3';
 HAnimJoint170.Center := Vector3(-0.08, 0.96, 0);
 HAnimSegment171 := THAnimSegmentNode.Create;
 HAnimSegment171.X3DName := 'hanim_r_carpal_distal_phalanx_3';
-HAnimSegment171.X3DName := 'r_carpal_distal_phalanx_3';
+HAnimSegment171.FdName.Value := 'r_carpal_distal_phalanx_3';
 Transform172 := TTransformNode.Create;
 Transform172.Translation := Vector3(-0.08, 0.96, 0);
 Transform172.FdChildren.Add(Shape31);
@@ -760,10 +911,6 @@ HAnimSegment171.FdChildren.Add(Transform172);
 Shape174 := TShapeNode.Create;
 Appearance175 := TAppearanceNode.Create;
 Material176 := TMaterialNode.Create;
-end;
-
-procedure InitHAnimModelHandRightPart12;
-begin
 Material176.EmissiveColor := Vector3(1, 1, 1);
 Appearance175.Material := Material176;
 Shape174.Appearance := Appearance175;
@@ -773,6 +920,7 @@ IndexedLineSet177.SetCoordIndex([0, 1]);
 Coordinate178 := TCoordinateNode.Create;
 Coordinate178.SetPoint([Vector3(-0.08, 0.96, 0), Vector3(-0.09, 1.05, 0)]);
 IndexedLineSet177.Coord := Coordinate178;
+AddLinePickGeometry(HAnimSegment171, IndexedLineSet177);
 Shape174.Geometry := IndexedLineSet177;
 HAnimSegment171.FdChildren.Add(Shape174);
 HAnimJoint170.FdChildren.Add(HAnimSegment171);
@@ -783,11 +931,15 @@ HAnimJoint134.FdChildren.Add(HAnimJoint143);
 HAnimJoint28.FdChildren.Add(HAnimJoint134);
 HAnimJoint179 := THAnimJointNode.Create;
 HAnimJoint179.X3DName := 'hanim_r_midcarpal_4_5';
-HAnimJoint179.X3DName := 'r_midcarpal_4_5';
+HAnimJoint179.FdName.Value := 'r_midcarpal_4_5';
 HAnimJoint179.Center := Vector3(0.1, 0.1, 0);
 HAnimSegment180 := THAnimSegmentNode.Create;
 HAnimSegment180.X3DName := 'hanim_r_hamate';
-HAnimSegment180.X3DName := 'r_hamate';
+end;
+
+procedure InitHAnimModelHandRightPart13;
+begin
+HAnimSegment180.FdName.Value := 'r_hamate';
 Transform181 := TTransformNode.Create;
 Transform181.Translation := Vector3(0.1, 0.1, 0);
 Transform181.FdChildren.Add(Shape53);
@@ -804,10 +956,7 @@ IndexedLineSet186.SetCoordIndex([0, 1]);
 Coordinate187 := TCoordinateNode.Create;
 Coordinate187.SetPoint([Vector3(0.1, 0.1, 0), Vector3(0.1, 0.2, 0)]);
 IndexedLineSet186.Coord := Coordinate187;
-end;
-
-procedure InitHAnimModelHandRightPart13;
-begin
+AddLinePickGeometry(HAnimSegment180, IndexedLineSet186);
 Shape183.Geometry := IndexedLineSet186;
 HAnimSegment180.FdChildren.Add(Shape183);
 Shape188 := TShapeNode.Create;
@@ -822,16 +971,21 @@ IndexedLineSet191.SetCoordIndex([0, 1]);
 Coordinate192 := TCoordinateNode.Create;
 Coordinate192.SetPoint([Vector3(0.1, 0.1, 0), Vector3(0.15, 0.17, 0)]);
 IndexedLineSet191.Coord := Coordinate192;
+AddLinePickGeometry(HAnimSegment180, IndexedLineSet191);
 Shape188.Geometry := IndexedLineSet191;
 HAnimSegment180.FdChildren.Add(Shape188);
 HAnimJoint179.FdChildren.Add(HAnimSegment180);
 HAnimJoint193 := THAnimJointNode.Create;
 HAnimJoint193.X3DName := 'hanim_r_carpometacarpal_4';
-HAnimJoint193.X3DName := 'r_carpometacarpal_4';
+HAnimJoint193.FdName.Value := 'r_carpometacarpal_4';
 HAnimJoint193.Center := Vector3(0.1, 0.2, 0);
+end;
+
+procedure InitHAnimModelHandRightPart14;
+begin
 HAnimSegment194 := THAnimSegmentNode.Create;
 HAnimSegment194.X3DName := 'hanim_r_metacarpal_4';
-HAnimSegment194.X3DName := 'r_metacarpal_4';
+HAnimSegment194.FdName.Value := 'r_metacarpal_4';
 Transform195 := TTransformNode.Create;
 Transform195.Translation := Vector3(0.1, 0.2, 0);
 Transform195.FdChildren.Add(Shape31);
@@ -848,20 +1002,17 @@ IndexedLineSet200.SetCoordIndex([0, 1]);
 Coordinate201 := TCoordinateNode.Create;
 Coordinate201.SetPoint([Vector3(0.1, 0.2, 0), Vector3(0.1, 0.47, 0)]);
 IndexedLineSet200.Coord := Coordinate201;
-end;
-
-procedure InitHAnimModelHandRightPart14;
-begin
+AddLinePickGeometry(HAnimSegment194, IndexedLineSet200);
 Shape197.Geometry := IndexedLineSet200;
 HAnimSegment194.FdChildren.Add(Shape197);
 HAnimJoint193.FdChildren.Add(HAnimSegment194);
 HAnimJoint202 := THAnimJointNode.Create;
 HAnimJoint202.X3DName := 'hanim_r_metacarpophalangeal_4';
-HAnimJoint202.X3DName := 'r_metacarpophalangeal_4';
+HAnimJoint202.FdName.Value := 'r_metacarpophalangeal_4';
 HAnimJoint202.Center := Vector3(0.1, 0.47, 0);
 HAnimSegment203 := THAnimSegmentNode.Create;
 HAnimSegment203.X3DName := 'hanim_r_carpal_proximal_phalanx_4';
-HAnimSegment203.X3DName := 'r_carpal_proximal_phalanx_4';
+HAnimSegment203.FdName.Value := 'r_carpal_proximal_phalanx_4';
 Transform204 := TTransformNode.Create;
 Transform204.Translation := Vector3(0.1, 0.47, 0);
 Transform204.FdChildren.Add(Shape31);
@@ -872,30 +1023,31 @@ Material208 := TMaterialNode.Create;
 Material208.EmissiveColor := Vector3(1, 1, 1);
 Appearance207.Material := Material208;
 Shape206.Appearance := Appearance207;
+end;
+
+procedure InitHAnimModelHandRightPart15;
+begin
 IndexedLineSet209 := TIndexedLineSetNode.Create;
 IndexedLineSet209.X3DName := 'MCP4toPIP4';
 IndexedLineSet209.SetCoordIndex([0, 1]);
 Coordinate210 := TCoordinateNode.Create;
 Coordinate210.SetPoint([Vector3(0.1, 0.47, 0), Vector3(0.1, 0.7, 0)]);
 IndexedLineSet209.Coord := Coordinate210;
+AddLinePickGeometry(HAnimSegment203, IndexedLineSet209);
 Shape206.Geometry := IndexedLineSet209;
 HAnimSegment203.FdChildren.Add(Shape206);
 HAnimJoint202.FdChildren.Add(HAnimSegment203);
 HAnimJoint211 := THAnimJointNode.Create;
 HAnimJoint211.X3DName := 'hanim_r_carpal_proximal_interphalangeal_4';
-HAnimJoint211.X3DName := 'r_carpal_proximal_interphalangeal_4';
+HAnimJoint211.FdName.Value := 'r_carpal_proximal_interphalangeal_4';
 HAnimJoint211.Center := Vector3(0.1, 0.7, 0);
 HAnimSegment212 := THAnimSegmentNode.Create;
 HAnimSegment212.X3DName := 'hanim_r_carpal_middle_phalanx_4';
-HAnimSegment212.X3DName := 'r_carpal_middle_phalanx_4';
+HAnimSegment212.FdName.Value := 'r_carpal_middle_phalanx_4';
 Transform213 := TTransformNode.Create;
 Transform213.Translation := Vector3(0.1, 0.7, 0);
 Transform213.FdChildren.Add(Shape31);
 HAnimSegment212.FdChildren.Add(Transform213);
-end;
-
-procedure InitHAnimModelHandRightPart15;
-begin
 Shape215 := TShapeNode.Create;
 Appearance216 := TAppearanceNode.Create;
 Material217 := TMaterialNode.Create;
@@ -908,16 +1060,21 @@ IndexedLineSet218.SetCoordIndex([0, 1]);
 Coordinate219 := TCoordinateNode.Create;
 Coordinate219.SetPoint([Vector3(0.1, 0.7, 0), Vector3(0.1, 0.93, 0)]);
 IndexedLineSet218.Coord := Coordinate219;
+AddLinePickGeometry(HAnimSegment212, IndexedLineSet218);
 Shape215.Geometry := IndexedLineSet218;
 HAnimSegment212.FdChildren.Add(Shape215);
 HAnimJoint211.FdChildren.Add(HAnimSegment212);
 HAnimJoint220 := THAnimJointNode.Create;
 HAnimJoint220.X3DName := 'hanim_r_carpal_distal_interphalangeal_4';
-HAnimJoint220.X3DName := 'r_carpal_distal_interphalangeal_4';
+HAnimJoint220.FdName.Value := 'r_carpal_distal_interphalangeal_4';
+end;
+
+procedure InitHAnimModelHandRightPart16;
+begin
 HAnimJoint220.Center := Vector3(0.1, 0.93, 0);
 HAnimSegment221 := THAnimSegmentNode.Create;
 HAnimSegment221.X3DName := 'hanim_r_carpal_distal_phalanx_4';
-HAnimSegment221.X3DName := 'r_carpal_distal_phalanx_4';
+HAnimSegment221.FdName.Value := 'r_carpal_distal_phalanx_4';
 Transform222 := TTransformNode.Create;
 Transform222.Translation := Vector3(0.1, 0.93, 0);
 Transform222.FdChildren.Add(Shape31);
@@ -934,12 +1091,9 @@ IndexedLineSet227.SetCoordIndex([0, 1]);
 Coordinate228 := TCoordinateNode.Create;
 Coordinate228.SetPoint([Vector3(0.1, 0.93, 0), Vector3(0.1, 1, 0)]);
 IndexedLineSet227.Coord := Coordinate228;
+AddLinePickGeometry(HAnimSegment221, IndexedLineSet227);
 Shape224.Geometry := IndexedLineSet227;
 HAnimSegment221.FdChildren.Add(Shape224);
-end;
-
-procedure InitHAnimModelHandRightPart16;
-begin
 HAnimJoint220.FdChildren.Add(HAnimSegment221);
 HAnimJoint211.FdChildren.Add(HAnimJoint220);
 HAnimJoint202.FdChildren.Add(HAnimJoint211);
@@ -947,16 +1101,20 @@ HAnimJoint193.FdChildren.Add(HAnimJoint202);
 HAnimJoint179.FdChildren.Add(HAnimJoint193);
 HAnimJoint229 := THAnimJointNode.Create;
 HAnimJoint229.X3DName := 'hanim_r_carpometacarpal_5';
-HAnimJoint229.X3DName := 'r_carpometacarpal_5';
+HAnimJoint229.FdName.Value := 'r_carpometacarpal_5';
 HAnimJoint229.Center := Vector3(0.15, 0.17, 0);
 HAnimSegment230 := THAnimSegmentNode.Create;
 HAnimSegment230.X3DName := 'hanim_r_metacarpal_5';
-HAnimSegment230.X3DName := 'r_metacarpal_5';
+HAnimSegment230.FdName.Value := 'r_metacarpal_5';
 Transform231 := TTransformNode.Create;
 Transform231.Translation := Vector3(0.15, 0.17, 0);
 Transform231.FdChildren.Add(Shape31);
 HAnimSegment230.FdChildren.Add(Transform231);
 Shape233 := TShapeNode.Create;
+end;
+
+procedure InitHAnimModelHandRightPart17;
+begin
 Appearance234 := TAppearanceNode.Create;
 Material235 := TMaterialNode.Create;
 Material235.EmissiveColor := Vector3(1, 1, 1);
@@ -968,22 +1126,19 @@ IndexedLineSet236.SetCoordIndex([0, 1]);
 Coordinate237 := TCoordinateNode.Create;
 Coordinate237.SetPoint([Vector3(0.15, 0.17, 0), Vector3(0.2, 0.4, 0)]);
 IndexedLineSet236.Coord := Coordinate237;
+AddLinePickGeometry(HAnimSegment230, IndexedLineSet236);
 Shape233.Geometry := IndexedLineSet236;
 HAnimSegment230.FdChildren.Add(Shape233);
 HAnimJoint229.FdChildren.Add(HAnimSegment230);
 HAnimJoint238 := THAnimJointNode.Create;
 HAnimJoint238.X3DName := 'hanim_r_metacarpophalangeal_5';
-HAnimJoint238.X3DName := 'r_metacarpophalangeal_5';
+HAnimJoint238.FdName.Value := 'r_metacarpophalangeal_5';
 HAnimJoint238.Center := Vector3(0.2, 0.4, 0);
 HAnimSegment239 := THAnimSegmentNode.Create;
 HAnimSegment239.X3DName := 'hanim_r_carpal_proximal_phalanx_5';
-HAnimSegment239.X3DName := 'r_carpal_proximal_phalanx_5';
+HAnimSegment239.FdName.Value := 'r_carpal_proximal_phalanx_5';
 Transform240 := TTransformNode.Create;
 Transform240.Translation := Vector3(0.2, 0.4, 0);
-end;
-
-procedure InitHAnimModelHandRightPart17;
-begin
 Transform240.FdChildren.Add(Shape31);
 HAnimSegment239.FdChildren.Add(Transform240);
 Shape242 := TShapeNode.Create;
@@ -998,16 +1153,21 @@ IndexedLineSet245.SetCoordIndex([0, 1]);
 Coordinate246 := TCoordinateNode.Create;
 Coordinate246.SetPoint([Vector3(0.2, 0.4, 0), Vector3(0.23, 0.63, 0)]);
 IndexedLineSet245.Coord := Coordinate246;
+AddLinePickGeometry(HAnimSegment239, IndexedLineSet245);
 Shape242.Geometry := IndexedLineSet245;
+end;
+
+procedure InitHAnimModelHandRightPart18;
+begin
 HAnimSegment239.FdChildren.Add(Shape242);
 HAnimJoint238.FdChildren.Add(HAnimSegment239);
 HAnimJoint247 := THAnimJointNode.Create;
 HAnimJoint247.X3DName := 'hanim_r_carpal_proximal_interphalangeal_5';
-HAnimJoint247.X3DName := 'r_carpal_proximal_interphalangeal_5';
+HAnimJoint247.FdName.Value := 'r_carpal_proximal_interphalangeal_5';
 HAnimJoint247.Center := Vector3(0.23, 0.63, 0);
 HAnimSegment248 := THAnimSegmentNode.Create;
 HAnimSegment248.X3DName := 'hanim_r_carpal_middle_phalanx_5';
-HAnimSegment248.X3DName := 'r_carpal_middle_phalanx_5';
+HAnimSegment248.FdName.Value := 'r_carpal_middle_phalanx_5';
 Transform249 := TTransformNode.Create;
 Transform249.Translation := Vector3(0.23, 0.63, 0);
 Transform249.FdChildren.Add(Shape31);
@@ -1024,24 +1184,25 @@ IndexedLineSet254.SetCoordIndex([0, 1]);
 Coordinate255 := TCoordinateNode.Create;
 Coordinate255.SetPoint([Vector3(0.23, 0.63, 0), Vector3(0.25, 0.79, 0)]);
 IndexedLineSet254.Coord := Coordinate255;
-end;
-
-procedure InitHAnimModelHandRightPart18;
-begin
+AddLinePickGeometry(HAnimSegment248, IndexedLineSet254);
 Shape251.Geometry := IndexedLineSet254;
 HAnimSegment248.FdChildren.Add(Shape251);
 HAnimJoint247.FdChildren.Add(HAnimSegment248);
 HAnimJoint256 := THAnimJointNode.Create;
 HAnimJoint256.X3DName := 'hanim_r_carpal_distal_interphalangeal_5';
-HAnimJoint256.X3DName := 'r_carpal_distal_interphalangeal_5';
+HAnimJoint256.FdName.Value := 'r_carpal_distal_interphalangeal_5';
 HAnimJoint256.Center := Vector3(0.25, 0.79, 0);
 HAnimSegment257 := THAnimSegmentNode.Create;
 HAnimSegment257.X3DName := 'hanim_r_carpal_distal_phalanx_5';
-HAnimSegment257.X3DName := 'r_carpal_distal_phalanx_5';
+HAnimSegment257.FdName.Value := 'r_carpal_distal_phalanx_5';
 Transform258 := TTransformNode.Create;
 Transform258.Translation := Vector3(0.25, 0.79, 0);
 Transform258.FdChildren.Add(Shape31);
 HAnimSegment257.FdChildren.Add(Transform258);
+end;
+
+procedure InitHAnimModelHandRightPart19;
+begin
 Shape260 := TShapeNode.Create;
 Appearance261 := TAppearanceNode.Create;
 Material262 := TMaterialNode.Create;
@@ -1054,6 +1215,7 @@ IndexedLineSet263.SetCoordIndex([0, 1]);
 Coordinate264 := TCoordinateNode.Create;
 Coordinate264.SetPoint([Vector3(0.25, 0.79, 0), Vector3(0.26, 0.85, 0)]);
 IndexedLineSet263.Coord := Coordinate264;
+AddLinePickGeometry(HAnimSegment257, IndexedLineSet263);
 Shape260.Geometry := IndexedLineSet263;
 HAnimSegment257.FdChildren.Add(Shape260);
 HAnimJoint256.FdChildren.Add(HAnimSegment257);
@@ -1068,10 +1230,6 @@ HAnimHumanoid24.FdJoints.Add(HAnimJoint27);
 HAnimHumanoid24.FdJoints.Add(HAnimJoint125);
 HAnimHumanoid24.FdJoints.Add(HAnimJoint170);
 HAnimHumanoid24.FdJoints.Add(HAnimJoint220);
-end;
-
-procedure InitHAnimModelHandRightPart19;
-begin
 HAnimHumanoid24.FdJoints.Add(HAnimJoint256);
 HAnimHumanoid24.FdJoints.Add(HAnimJoint80);
 HAnimHumanoid24.FdJoints.Add(HAnimJoint116);
@@ -1085,6 +1243,10 @@ HAnimHumanoid24.FdJoints.Add(HAnimJoint193);
 HAnimHumanoid24.FdJoints.Add(HAnimJoint229);
 HAnimHumanoid24.FdJoints.Add(HAnimJoint71);
 HAnimHumanoid24.FdJoints.Add(HAnimJoint107);
+end;
+
+procedure InitHAnimModelHandRightPart20;
+begin
 HAnimHumanoid24.FdJoints.Add(HAnimJoint152);
 HAnimHumanoid24.FdJoints.Add(HAnimJoint202);
 HAnimHumanoid24.FdJoints.Add(HAnimJoint238);
@@ -1119,6 +1281,9 @@ begin
   InitHAnimModelHandRightPart17;
   InitHAnimModelHandRightPart18;
   InitHAnimModelHandRightPart19;
+  InitHAnimModelHandRightPart20;
+  HAnimHumanoid24.FixJoints;
+  HAnimHumanoid24.ApplyRestPose;
   Result := X3D0;
 end;
 

@@ -1,5 +1,7 @@
 unit CatByMuru;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -491,7 +493,7 @@ X3D0.Meta['title'] := 'CatByMuru.x3d';
 X3D0.Meta['description'] := 'Converted glTF model showing use of Tangent node for advanced Physically Based Modeling (PBR) effects. Tangent is developmental in X3D version 4.1 draft specification.';
 X3D0.Meta['created'] := '31 December 2020';
 X3D0.Meta['converted'] := '10 July 2025';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:54:58 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 17:54:07 GMT';
 X3D0.Meta['creator'] := 'Muru, https://www.artstation.com/sujian';
 X3D0.Meta['reference'] := 'https://github.com/castle-engine/demo-models/tree/master/bump_mapping/tangents';
 X3D0.Meta['reference'] := 'https://sketchfab.com/3d-models/cat-16c3444c8d1440fc97fdf10f60ec58b0';

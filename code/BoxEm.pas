@@ -1,5 +1,7 @@
 unit BoxEm;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -81,7 +83,7 @@ X3D0.ForceVersion.Major := 4;
 X3D0.ForceVersion.Minor := 1;
 X3D0.Meta['title'] := 'BoxEm.x3d';
 X3D0.Meta['creator'] := 'John Carlson';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:54:50 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 17:53:52 GMT';
 X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';
 X3D0.Meta['generator'] := 'manual';
 X3D0.Meta['identifier'] := 'https://coderextreme.net/X3DJSONLD/src/main/data/BoxEm.x3d';

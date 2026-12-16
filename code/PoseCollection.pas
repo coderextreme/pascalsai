@@ -1,5 +1,7 @@
 unit PoseCollection;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -51,59 +53,74 @@ WorldInfo16.Title := 'PoseCollection.x3d';
 Group15.FdChildren.Add(WorldInfo16);
 HAnimPose17 := THAnimPoseNode.Create;
 HAnimPose17.Description := 'Standing position, I pose';
+HAnimPose17.FdName.Value := 'Stand';
 HAnimPose17.X3DName := 'Stand';
 HAnimPose17.Loa := 1;
 HAnimJoint18 := THAnimJointNode.Create;
 HAnimJoint18.Description := 'right wrist';
+HAnimJoint18.FdName.Value := 'r_wrist';
 HAnimJoint18.X3DName := 'r_wrist';
 HAnimJoint18.Rotation := Vector4(0, -0.2, 0, 0.25);
 HAnimPose17.FdChildren.Add(HAnimJoint18);
 HAnimJoint19 := THAnimJointNode.Create;
 HAnimJoint19.Description := 'right elbow';
+HAnimJoint19.FdName.Value := 'r_elbow';
 HAnimJoint19.X3DName := 'r_elbow';
 HAnimJoint19.Rotation := Vector4(-0.75, 1, 1, 1.6);
 HAnimPose17.FdChildren.Add(HAnimJoint19);
 HAnimJoint20 := THAnimJointNode.Create;
 HAnimJoint20.Description := 'right shoulder';
-HAnimJoint20.X3DName := 'r_shoulder';
-HAnimJoint20.Rotation := Vector4(-0.1, 0, -0.02, 0.25);
-HAnimPose17.FdChildren.Add(HAnimJoint20);
 end;
 
 procedure InitPoseCollectionPart1;
 begin
+HAnimJoint20.FdName.Value := 'r_shoulder';
+HAnimJoint20.X3DName := 'r_shoulder';
+HAnimJoint20.Rotation := Vector4(-0.1, 0, -0.02, 0.25);
+HAnimPose17.FdChildren.Add(HAnimJoint20);
 HAnimJoint21 := THAnimJointNode.Create;
 HAnimJoint21.Description := 'right acromioclavicular';
+HAnimJoint21.FdName.Value := 'r_acromioclavicular';
 HAnimJoint21.X3DName := 'r_acromioclavicular';
 HAnimJoint21.Rotation := Vector4(0, 0.05, 0, 0.05);
 HAnimPose17.FdChildren.Add(HAnimJoint21);
 HAnimJoint22 := THAnimJointNode.Create;
 HAnimJoint22.Description := 'right sternoclavicular';
+HAnimJoint22.FdName.Value := 'r_sternoclavicular';
 HAnimJoint22.X3DName := 'r_sternoclavicular';
 HAnimJoint22.Rotation := Vector4(0, 0.05, 0, 0.05);
 HAnimPose17.FdChildren.Add(HAnimJoint22);
 HAnimJoint23 := THAnimJointNode.Create;
 HAnimJoint23.Description := 'left wrist';
+HAnimJoint23.FdName.Value := 'l_wrist';
 HAnimJoint23.X3DName := 'l_wrist';
 HAnimJoint23.Rotation := Vector4(0, -0.2, 0, 0.25);
 HAnimPose17.FdChildren.Add(HAnimJoint23);
 HAnimJoint24 := THAnimJointNode.Create;
 HAnimJoint24.Description := 'left elbow';
+HAnimJoint24.FdName.Value := 'l_elbow';
 HAnimJoint24.X3DName := 'l_elbow';
 HAnimJoint24.Rotation := Vector4(-0.75, 1, 1, 1.6);
 HAnimPose17.FdChildren.Add(HAnimJoint24);
 HAnimJoint25 := THAnimJointNode.Create;
 HAnimJoint25.Description := 'left shoulder';
+HAnimJoint25.FdName.Value := 'l_shoulder';
 HAnimJoint25.X3DName := 'l_shoulder';
 HAnimJoint25.Rotation := Vector4(-0.1, 0, -0.02, 0.25);
 HAnimPose17.FdChildren.Add(HAnimJoint25);
 HAnimJoint26 := THAnimJointNode.Create;
 HAnimJoint26.Description := 'left acromioclavicular';
+HAnimJoint26.FdName.Value := 'l_acromioclavicular';
 HAnimJoint26.X3DName := 'l_acromioclavicular';
 HAnimJoint26.Rotation := Vector4(0, 0.05, 0, 0.05);
 HAnimPose17.FdChildren.Add(HAnimJoint26);
+end;
+
+procedure InitPoseCollectionPart2;
+begin
 HAnimJoint27 := THAnimJointNode.Create;
 HAnimJoint27.Description := 'left sternoclavicular';
+HAnimJoint27.FdName.Value := 'l_sternoclavicular';
 HAnimJoint27.X3DName := 'l_sternoclavicular';
 HAnimJoint27.Rotation := Vector4(0, 0.05, 0, 0.05);
 HAnimPose17.FdChildren.Add(HAnimJoint27);
@@ -115,6 +132,7 @@ function CreatePoseCollection: TX3DRootNode;
 begin
   InitPoseCollectionPart0;
   InitPoseCollectionPart1;
+  InitPoseCollectionPart2;
   Result := X3D0;
 end;
 

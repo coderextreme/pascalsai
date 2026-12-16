@@ -1,5 +1,7 @@
 unit HelloWorld;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -44,7 +46,7 @@ X3D0.ForceVersion.Minor := 1;
 X3D0.Meta['title'] := 'HelloWorld.x3d';
 X3D0.Meta['description'] := 'Simple X3D scene example: Hello World!';
 X3D0.Meta['created'] := '30 October 2000';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:55:45 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:47:03 GMT';
 X3D0.Meta['creator'] := 'Don Brutzman';
 X3D0.Meta['Image'] := 'HelloWorld.tall.png';
 X3D0.Meta['reference'] := 'https://en.wikipedia.org/wiki/Hello_world';

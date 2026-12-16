@@ -1,5 +1,7 @@
 unit ThreeInARow;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -12,58 +14,57 @@ uses CastleVectors;
 
 var
   X3D0: TX3DRootNode;
-  Group7: TGroupNode;
-  NavigationInfo8: TNavigationInfoNode;
-  Viewpoint9: TViewpointNode;
-  Transform10: TTransformNode;
-  Shape11: TShapeNode;
-  Sphere12: TSphereNode;
-  Appearance13: TAppearanceNode;
-  Material14: TMaterialNode;
-  Transform15: TTransformNode;
-  Transform17: TTransformNode;
+  Group6: TGroupNode;
+  NavigationInfo7: TNavigationInfoNode;
+  Viewpoint8: TViewpointNode;
+  Transform9: TTransformNode;
+  Shape10: TShapeNode;
+  Appearance11: TAppearanceNode;
+  Material12: TMaterialNode;
+  Sphere13: TSphereNode;
+  Transform14: TTransformNode;
+  Transform16: TTransformNode;
 
 procedure InitThreeInARowPart0;
 begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 0;
+X3D0.ForceVersion.Minor := 1;
 X3D0.Meta['title'] := 'ThreeInARow.x3d';
 X3D0.Meta['creator'] := 'John Carlson';
+X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';
 X3D0.Meta['generator'] := 'manual';
-X3D0.Meta['identifier'] := 'https://coderextreme.net/X3DJSONLD/src/main/data/ThreeInARow.x3d';
-X3D0.Meta['description'] := '3 boxes';
-Group7 := TGroupNode.Create;
-NavigationInfo8 := TNavigationInfoNode.Create;
-NavigationInfo8.SetType(['EXAMINE']);
-Group7.FdChildren.Add(NavigationInfo8);
-Viewpoint9 := TViewpointNode.Create;
-Viewpoint9.Description := 'Cubes';
-Viewpoint9.Position := Vector3(0, 0, 12);
-Group7.FdChildren.Add(Viewpoint9);
-Transform10 := TTransformNode.Create;
-Transform10.X3DName := 'first';
-Transform10.Translation := Vector3(0, 2, 0);
-Shape11 := TShapeNode.Create;
-Shape11.X3DName := 'ball';
-Sphere12 := TSphereNode.Create;
-Shape11.Geometry := Sphere12;
-Appearance13 := TAppearanceNode.Create;
-Material14 := TMaterialNode.Create;
-Material14.DiffuseColor := Vector3(1, 1, 1);
-Appearance13.Material := Material14;
-Shape11.Appearance := Appearance13;
-Transform10.FdChildren.Add(Shape11);
-Group7.FdChildren.Add(Transform10);
-Transform15 := TTransformNode.Create;
-Transform15.FdChildren.Add(Shape11);
-Group7.FdChildren.Add(Transform15);
-Transform17 := TTransformNode.Create;
-Transform17.Translation := Vector3(0, -2, 0);
-Transform17.FdChildren.Add(Shape11);
-Group7.FdChildren.Add(Transform17);
-X3D0.AddChildren([Group7]);
+Group6 := TGroupNode.Create;
+NavigationInfo7 := TNavigationInfoNode.Create;
+NavigationInfo7.SetType(['EXAMINE']);
+Group6.FdChildren.Add(NavigationInfo7);
+Viewpoint8 := TViewpointNode.Create;
+Viewpoint8.Description := 'Cubes';
+Viewpoint8.Position := Vector3(0, 0, 12);
+Group6.FdChildren.Add(Viewpoint8);
+Transform9 := TTransformNode.Create;
+Transform9.X3DName := 'first';
+Transform9.Translation := Vector3(0, 2, 0);
+Shape10 := TShapeNode.Create;
+Shape10.X3DName := 'ball';
+Appearance11 := TAppearanceNode.Create;
+Material12 := TMaterialNode.Create;
+Material12.DiffuseColor := Vector3(1, 1, 1);
+Appearance11.Material := Material12;
+Shape10.Appearance := Appearance11;
+Sphere13 := TSphereNode.Create;
+Shape10.Geometry := Sphere13;
+Transform9.FdChildren.Add(Shape10);
+Group6.FdChildren.Add(Transform9);
+Transform14 := TTransformNode.Create;
+Transform14.FdChildren.Add(Shape10);
+Group6.FdChildren.Add(Transform14);
+Transform16 := TTransformNode.Create;
+Transform16.Translation := Vector3(0, -2, 0);
+Transform16.FdChildren.Add(Shape10);
+Group6.FdChildren.Add(Transform16);
+X3D0.AddChildren([Group6]);
 end;
 
 function CreateThreeInARow: TX3DRootNode;

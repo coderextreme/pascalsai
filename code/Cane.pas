@@ -1,5 +1,7 @@
 unit Cane;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -32,7 +34,7 @@ X3D0.Meta['description'] := 'Cane for elderly man.';
 X3D0.Meta['creator'] := 'Carol McDonald';
 X3D0.Meta['translator'] := 'Joe Williams and Don Brutzman';
 X3D0.Meta['created'] := '27 May 2023';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:54:54 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 17:54:01 GMT';
 X3D0.Meta['reference'] := 'originals/cane.x3dv';
 X3D0.Meta['identifier'] := 'https://www.web3d.org/x3d/content/examples/HumanoidAnimation/WinterAndSpring/Cane.x3d';
 Group10 := TGroupNode.Create;

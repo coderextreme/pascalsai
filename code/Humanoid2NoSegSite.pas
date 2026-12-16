@@ -1,5 +1,7 @@
 unit Humanoid2NoSegSite;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -8,7 +10,7 @@ function CreateHumanoid2NoSegSite: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, Math;
 
 var
   X3D0: TX3DRootNode;
@@ -124,6 +126,135 @@ var
   IndexedFaceSet189: TIndexedFaceSetNode;
   Color190: TColorNode;
 
+procedure AddLinePickGeometry(const AParent: TX3DNode; const AGeometry: TX3DNode);
+var
+  CoordNode: TCoordinateNode;
+  Pts: TMFVec3f;
+  VC, CoordIdx: TMFInt32;
+  PtIdx, Seg, Cnt, S, Idx1, Idx2, I: Integer;
+  ParentGroup: TAbstractGroupingNode;
+
+  procedure AddProxyCylinder(const Pt1, Pt2: TVector3);
+  var
+    D, M, RAxis: TVector3;
+    L, ALen, CA, RAng: Single;
+    R: TVector4;
+    TN: TTransformNode;
+    SN: TShapeNode;
+    CN: TCylinderNode;
+    AN: TAppearanceNode;
+    MN: TMaterialNode;
+  begin
+    D := Pt2 - Pt1;
+    L := Sqrt(Sqr(D.X) + Sqr(D.Y) + Sqr(D.Z));
+    if L < 0.0001 then Exit;
+    D := Vector3(D.X / L, D.Y / L, D.Z / L);
+    M := Vector3((Pt1.X + Pt2.X) * 0.5, (Pt1.Y + Pt2.Y) * 0.5, (Pt1.Z + Pt2.Z) * 0.5);
+
+    if D.Y > 0.9999 then
+      R := Vector4(0, 1, 0, 0)
+    else if D.Y < -0.9999 then
+      R := Vector4(1, 0, 0, Pi)
+    else
+    begin
+      RAxis := Vector3(D.Z, 0, -D.X);
+      ALen := Sqrt(Sqr(RAxis.X) + Sqr(RAxis.Y) + Sqr(RAxis.Z));
+      if ALen > 0.0001 then
+        RAxis := Vector3(RAxis.X / ALen, RAxis.Y / ALen, RAxis.Z / ALen)
+      else
+        RAxis := Vector3(1, 0, 0);
+      CA := D.Y;
+      if CA > 1.0 then CA := 1.0 else if CA < -1.0 then CA := -1.0;
+      RAng := ArcCos(CA);
+      R := Vector4(RAxis.X, RAxis.Y, RAxis.Z, RAng);
+    end;
+
+    TN := TTransformNode.Create;
+    TN.FdTranslation.Value := M;
+    TN.FdRotation.Value := R;
+
+    SN := TShapeNode.Create;
+    CN := TCylinderNode.Create;
+    CN.FdRadius.Value := 0.025;
+    CN.FdHeight.Value := L;
+    SN.FdGeometry.Value := CN;
+
+    AN := TAppearanceNode.Create;
+    MN := TMaterialNode.Create;
+    MN.FdTransparency.Value := 0.99;
+    AN.FdMaterial.Value := MN;
+    SN.FdAppearance.Value := AN;
+
+    TN.FdChildren.Add(SN);
+    ParentGroup.FdChildren.Add(TN);
+  end;
+
+begin
+  if (AParent = nil) or (AGeometry = nil) then Exit;
+  if not (AParent is TAbstractGroupingNode) then Exit;
+  ParentGroup := AParent as TAbstractGroupingNode;
+
+  if AGeometry is TLineSetNode then
+  begin
+    if TLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    VC := TLineSetNode(AGeometry).FdVertexCount;
+    PtIdx := 0;
+    if VC.Count > 0 then
+    begin
+      for Seg := 0 to VC.Count - 1 do
+      begin
+        Cnt := VC.Items[Seg];
+        if Cnt >= 2 then
+        begin
+          for S := 0 to Cnt - 2 do
+            if PtIdx + S + 1 < Pts.Count then
+              AddProxyCylinder(Pts.Items[PtIdx + S], Pts.Items[PtIdx + S + 1]);
+        end;
+        Inc(PtIdx, Cnt);
+      end;
+    end
+    else
+    begin
+      for S := 0 to Pts.Count - 2 do
+        AddProxyCylinder(Pts.Items[S], Pts.Items[S + 1]);
+    end;
+  end
+  else if AGeometry is TIndexedLineSetNode then
+  begin
+    if TIndexedLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TIndexedLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TIndexedLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    CoordIdx := TIndexedLineSetNode(AGeometry).FdCoordIndex;
+    I := 0;
+    while I < CoordIdx.Count - 1 do
+    begin
+      Idx1 := CoordIdx.Items[I];
+      if Idx1 = -1 then
+      begin
+        Inc(I);
+        Continue;
+      end;
+      Idx2 := CoordIdx.Items[I + 1];
+      if Idx2 = -1 then
+      begin
+        Inc(I, 2);
+        Continue;
+      end;
+      if (Idx1 >= 0) and (Idx1 < Pts.Count) and (Idx2 >= 0) and (Idx2 < Pts.Count) then
+        AddProxyCylinder(Pts.Items[Idx1], Pts.Items[Idx2]);
+      Inc(I);
+    end;
+  end;
+end;
+
 procedure InitHumanoid2NoSegSitePart0;
 begin
 X3D0 := TX3DRootNode.Create;
@@ -136,7 +267,7 @@ X3D0.Meta['identifier'] := 'https://www.web3d.org/x3d/content/examples/HumanoidA
 X3D0.Meta['description'] := 'An attempt at a standard LOA-4 skeleton';
 X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';
 X3D0.Meta['generator'] := 'h2.pl';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:55:47 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:47:06 GMT';
 Group9 := TGroupNode.Create;
 Transform10 := TTransformNode.Create;
 Shape11 := TShapeNode.Create;
@@ -151,6 +282,7 @@ IndexedLineSet12.Color := Color13;
 Coordinate14 := TCoordinateNode.Create;
 Coordinate14.SetPoint([Vector3(0, 0, 0), Vector3(0.1, 0, 0), Vector3(0, 0.1, 0), Vector3(0, 0, 0.1)]);
 IndexedLineSet12.Coord := Coordinate14;
+AddLinePickGeometry(Transform10, IndexedLineSet12);
 Shape11.Geometry := IndexedLineSet12;
 Transform10.FdChildren.Add(Shape11);
 Group9.FdChildren.Add(Transform10);
@@ -165,11 +297,11 @@ Material20 := TMaterialNode.Create;
 Material20.X3DName := 'HAnimRootMaterial';
 Material20.DiffuseColor := Vector3(0.8, 0, 0);
 Material20.Transparency := 0.3;
-Appearance19.Material := Material20;
 end;
 
 procedure InitHumanoid2NoSegSitePart1;
 begin
+Appearance19.Material := Material20;
 Shape18.Appearance := Appearance19;
 Sphere21 := TSphereNode.Create;
 Sphere21.Radius := 0.02;
@@ -205,15 +337,16 @@ LineSet29.Color := ColorRGBA30;
 Coordinate31 := TCoordinateNode.Create;
 Coordinate31.SetPoint([Vector3(-0.05, 0, 0), Vector3(0.05, 0, 0)]);
 LineSet29.Coord := Coordinate31;
+AddLinePickGeometry(Transform27, LineSet29);
 Shape28.Geometry := LineSet29;
 Transform27.FdChildren.Add(Shape28);
 Transform16.FdChildren.Add(Transform27);
-Transform32 := TTransformNode.Create;
-Transform32.Translation := Vector3(0, 2.1, 0);
 end;
 
 procedure InitHumanoid2NoSegSitePart2;
 begin
+Transform32 := TTransformNode.Create;
+Transform32.Translation := Vector3(0, 2.1, 0);
 Shape33 := TShapeNode.Create;
 Shape33.X3DName := 'HAnimSiteShape';
 Appearance34 := TAppearanceNode.Create;
@@ -247,62 +380,62 @@ Viewpoint40.Description := 'default';
 Group9.FdChildren.Add(Viewpoint40);
 HAnimHumanoid41 := THAnimHumanoidNode.Create;
 HAnimHumanoid41.X3DName := 'hanim_HAnim';
-HAnimHumanoid41.X3DName := 'HAnim';
+HAnimHumanoid41.FdName.Value := 'HAnim';
 HAnimHumanoid41.SetInfo(['humanoidVersion=2.0']);
 HAnimHumanoid41.Version := '2.0';
 HAnimJoint42 := THAnimJointNode.Create;
 HAnimJoint42.X3DName := 'hanim_humanoid_root';
-HAnimJoint42.X3DName := 'humanoid_root';
-HAnimJoint42.Center := Vector3(0, 0.824, 0.0277);
 end;
 
 procedure InitHumanoid2NoSegSitePart3;
 begin
+HAnimJoint42.FdName.Value := 'humanoid_root';
+HAnimJoint42.Center := Vector3(0, 0.824, 0.0277);
 HAnimJoint42.SetSkinCoordIndex([0]);
 HAnimJoint42.SetSkinCoordWeight([0]);
 HAnimJoint43 := THAnimJointNode.Create;
 HAnimJoint43.X3DName := 'hanim_sacroiliac';
-HAnimJoint43.X3DName := 'sacroiliac';
+HAnimJoint43.FdName.Value := 'sacroiliac';
 HAnimJoint43.Center := Vector3(0, 0.9149, 0.0016);
 HAnimJoint43.SetSkinCoordIndex([0]);
 HAnimJoint43.SetSkinCoordWeight([0]);
 HAnimJoint44 := THAnimJointNode.Create;
 HAnimJoint44.X3DName := 'hanim_l_hip';
-HAnimJoint44.X3DName := 'l_hip';
+HAnimJoint44.FdName.Value := 'l_hip';
 HAnimJoint44.Center := Vector3(0.0961, 0.9124, -0.0001);
 HAnimJoint44.SetSkinCoordIndex([0]);
 HAnimJoint44.SetSkinCoordWeight([0]);
 HAnimJoint45 := THAnimJointNode.Create;
 HAnimJoint45.X3DName := 'hanim_l_knee';
-HAnimJoint45.X3DName := 'l_knee';
+HAnimJoint45.FdName.Value := 'l_knee';
 HAnimJoint45.Center := Vector3(0.104, 0.4867, 0.0308);
 HAnimJoint45.SetSkinCoordIndex([0]);
 HAnimJoint45.SetSkinCoordWeight([0]);
 HAnimJoint46 := THAnimJointNode.Create;
 HAnimJoint46.X3DName := 'hanim_l_talocrural';
-HAnimJoint46.X3DName := 'l_talocrural';
+HAnimJoint46.FdName.Value := 'l_talocrural';
 HAnimJoint46.Center := Vector3(0.1101, 0.0656, -0.0736);
 HAnimJoint46.SetSkinCoordIndex([0]);
 HAnimJoint46.SetSkinCoordWeight([0]);
 HAnimJoint47 := THAnimJointNode.Create;
 HAnimJoint47.X3DName := 'hanim_l_tarsometatarsal_2';
-HAnimJoint47.X3DName := 'l_tarsometatarsal_2';
+HAnimJoint47.FdName.Value := 'l_tarsometatarsal_2';
 HAnimJoint47.Center := Vector3(0.08, 0.0175, -0.0608);
 HAnimJoint47.SetSkinCoordIndex([0]);
 HAnimJoint47.SetSkinCoordWeight([0]);
 HAnimJoint48 := THAnimJointNode.Create;
 HAnimJoint48.X3DName := 'hanim_l_metatarsophalangeal_2';
-HAnimJoint48.X3DName := 'l_metatarsophalangeal_2';
+HAnimJoint48.FdName.Value := 'l_metatarsophalangeal_2';
 HAnimJoint48.Center := Vector3(0.0824, 0.0064, -0.004);
 HAnimJoint48.SetSkinCoordIndex([0]);
 HAnimJoint48.SetSkinCoordWeight([0]);
-HAnimJoint49 := THAnimJointNode.Create;
-HAnimJoint49.X3DName := 'hanim_l_tarsal_distal_interphalangeal_2';
 end;
 
 procedure InitHumanoid2NoSegSitePart4;
 begin
-HAnimJoint49.X3DName := 'l_tarsal_distal_interphalangeal_2';
+HAnimJoint49 := THAnimJointNode.Create;
+HAnimJoint49.X3DName := 'hanim_l_tarsal_distal_interphalangeal_2';
+HAnimJoint49.FdName.Value := 'l_tarsal_distal_interphalangeal_2';
 HAnimJoint49.Center := Vector3(0.0841, 0.0013, 0.0216);
 HAnimJoint49.SetSkinCoordIndex([0]);
 HAnimJoint49.SetSkinCoordWeight([0]);
@@ -314,41 +447,41 @@ HAnimJoint44.FdChildren.Add(HAnimJoint45);
 HAnimJoint43.FdChildren.Add(HAnimJoint44);
 HAnimJoint50 := THAnimJointNode.Create;
 HAnimJoint50.X3DName := 'hanim_r_hip';
-HAnimJoint50.X3DName := 'r_hip';
+HAnimJoint50.FdName.Value := 'r_hip';
 HAnimJoint50.Center := Vector3(-0.095, 0.9171, 0.0029);
 HAnimJoint50.SetSkinCoordIndex([0]);
 HAnimJoint50.SetSkinCoordWeight([0]);
 HAnimJoint51 := THAnimJointNode.Create;
 HAnimJoint51.X3DName := 'hanim_r_knee';
-HAnimJoint51.X3DName := 'r_knee';
+HAnimJoint51.FdName.Value := 'r_knee';
 HAnimJoint51.Center := Vector3(-0.0867, 0.4913, 0.0318);
 HAnimJoint51.SetSkinCoordIndex([0]);
 HAnimJoint51.SetSkinCoordWeight([0]);
 HAnimJoint52 := THAnimJointNode.Create;
 HAnimJoint52.X3DName := 'hanim_r_talocrural';
-HAnimJoint52.X3DName := 'r_talocrural';
+HAnimJoint52.FdName.Value := 'r_talocrural';
 HAnimJoint52.Center := Vector3(-0.0801, 0.0712, -0.0766);
 HAnimJoint52.SetSkinCoordIndex([0]);
 HAnimJoint52.SetSkinCoordWeight([0]);
 HAnimJoint53 := THAnimJointNode.Create;
 HAnimJoint53.X3DName := 'hanim_r_tarsometatarsal_2';
-HAnimJoint53.X3DName := 'r_tarsometatarsal_2';
+HAnimJoint53.FdName.Value := 'r_tarsometatarsal_2';
 HAnimJoint53.Center := Vector3(-0.08, 0.0175, -0.0608);
 HAnimJoint53.SetSkinCoordIndex([0]);
 HAnimJoint53.SetSkinCoordWeight([0]);
 HAnimJoint54 := THAnimJointNode.Create;
 HAnimJoint54.X3DName := 'hanim_r_metatarsophalangeal_2';
-HAnimJoint54.X3DName := 'r_metatarsophalangeal_2';
+HAnimJoint54.FdName.Value := 'r_metatarsophalangeal_2';
 HAnimJoint54.Center := Vector3(-0.0823, 0.0064, -0.004);
-HAnimJoint54.SetSkinCoordIndex([0]);
-HAnimJoint54.SetSkinCoordWeight([0]);
 end;
 
 procedure InitHumanoid2NoSegSitePart5;
 begin
+HAnimJoint54.SetSkinCoordIndex([0]);
+HAnimJoint54.SetSkinCoordWeight([0]);
 HAnimJoint55 := THAnimJointNode.Create;
 HAnimJoint55.X3DName := 'hanim_r_tarsal_distal_interphalangeal_2';
-HAnimJoint55.X3DName := 'r_tarsal_distal_interphalangeal_2';
+HAnimJoint55.FdName.Value := 'r_tarsal_distal_interphalangeal_2';
 HAnimJoint55.Center := Vector3(-0.0841, 0.0013, 0.0216);
 HAnimJoint55.SetSkinCoordIndex([0]);
 HAnimJoint55.SetSkinCoordWeight([0]);
@@ -361,59 +494,59 @@ HAnimJoint43.FdChildren.Add(HAnimJoint50);
 HAnimJoint42.FdChildren.Add(HAnimJoint43);
 HAnimJoint56 := THAnimJointNode.Create;
 HAnimJoint56.X3DName := 'hanim_vl5';
-HAnimJoint56.X3DName := 'vl5';
+HAnimJoint56.FdName.Value := 'vl5';
 HAnimJoint56.Center := Vector3(0.0028, 1.0568, -0.0776);
 HAnimJoint56.SetSkinCoordIndex([0]);
 HAnimJoint56.SetSkinCoordWeight([0]);
 HAnimJoint57 := THAnimJointNode.Create;
 HAnimJoint57.X3DName := 'hanim_vl3';
-HAnimJoint57.X3DName := 'vl3';
+HAnimJoint57.FdName.Value := 'vl3';
 HAnimJoint57.Center := Vector3(0.0041, 1.1276, -0.0796);
 HAnimJoint57.SetSkinCoordIndex([0]);
 HAnimJoint57.SetSkinCoordWeight([0]);
 HAnimJoint58 := THAnimJointNode.Create;
 HAnimJoint58.X3DName := 'hanim_vl1';
-HAnimJoint58.X3DName := 'vl1';
+HAnimJoint58.FdName.Value := 'vl1';
 HAnimJoint58.Center := Vector3(0.0048, 1.1912, -0.0805);
 HAnimJoint58.SetSkinCoordIndex([0]);
 HAnimJoint58.SetSkinCoordWeight([0]);
 HAnimJoint59 := THAnimJointNode.Create;
 HAnimJoint59.X3DName := 'hanim_vt10';
-HAnimJoint59.X3DName := 'vt10';
+HAnimJoint59.FdName.Value := 'vt10';
 HAnimJoint59.Center := Vector3(0.0056, 1.2848, -0.0822);
 HAnimJoint59.SetSkinCoordIndex([0]);
 HAnimJoint59.SetSkinCoordWeight([0]);
 HAnimJoint60 := THAnimJointNode.Create;
-HAnimJoint60.X3DName := 'hanim_vt6';
-HAnimJoint60.X3DName := 'vt6';
 end;
 
 procedure InitHumanoid2NoSegSitePart6;
 begin
+HAnimJoint60.X3DName := 'hanim_vt6';
+HAnimJoint60.FdName.Value := 'vt6';
 HAnimJoint60.Center := Vector3(0.0059, 1.3866, -0.08);
 HAnimJoint60.SetSkinCoordIndex([0]);
 HAnimJoint60.SetSkinCoordWeight([0]);
 HAnimJoint61 := THAnimJointNode.Create;
 HAnimJoint61.X3DName := 'hanim_vt1';
-HAnimJoint61.X3DName := 'vt1';
+HAnimJoint61.FdName.Value := 'vt1';
 HAnimJoint61.Center := Vector3(0.0065, 1.4951, -0.0387);
 HAnimJoint61.SetSkinCoordIndex([0]);
 HAnimJoint61.SetSkinCoordWeight([0]);
 HAnimJoint62 := THAnimJointNode.Create;
 HAnimJoint62.X3DName := 'hanim_vc4';
-HAnimJoint62.X3DName := 'vc4';
+HAnimJoint62.FdName.Value := 'vc4';
 HAnimJoint62.Center := Vector3(0.0066, 1.5662, -0.0084);
 HAnimJoint62.SetSkinCoordIndex([0]);
 HAnimJoint62.SetSkinCoordWeight([0]);
 HAnimJoint63 := THAnimJointNode.Create;
 HAnimJoint63.X3DName := 'hanim_vc2';
-HAnimJoint63.X3DName := 'vc2';
+HAnimJoint63.FdName.Value := 'vc2';
 HAnimJoint63.Center := Vector3(0.0066, 1.5928, -0.0103);
 HAnimJoint63.SetSkinCoordIndex([0]);
 HAnimJoint63.SetSkinCoordWeight([0]);
 HAnimJoint64 := THAnimJointNode.Create;
 HAnimJoint64.X3DName := 'hanim_skullbase';
-HAnimJoint64.X3DName := 'skullbase';
+HAnimJoint64.FdName.Value := 'skullbase';
 HAnimJoint64.Center := Vector3(0.0044, 1.6209, 0.0236);
 HAnimJoint64.SetSkinCoordIndex([0]);
 HAnimJoint64.SetSkinCoordWeight([0]);
@@ -422,84 +555,84 @@ HAnimJoint62.FdChildren.Add(HAnimJoint63);
 HAnimJoint61.FdChildren.Add(HAnimJoint62);
 HAnimJoint65 := THAnimJointNode.Create;
 HAnimJoint65.X3DName := 'hanim_l_sternoclavicular';
-HAnimJoint65.X3DName := 'l_sternoclavicular';
+HAnimJoint65.FdName.Value := 'l_sternoclavicular';
 HAnimJoint65.Center := Vector3(0.082, 1.4488, -0.0353);
 HAnimJoint65.SetSkinCoordIndex([0]);
 HAnimJoint65.SetSkinCoordWeight([0]);
 HAnimJoint66 := THAnimJointNode.Create;
 HAnimJoint66.X3DName := 'hanim_l_acromioclavicular';
-HAnimJoint66.X3DName := 'l_acromioclavicular';
-HAnimJoint66.Center := Vector3(0.0962, 1.4269, -0.0424);
 end;
 
 procedure InitHumanoid2NoSegSitePart7;
 begin
+HAnimJoint66.FdName.Value := 'l_acromioclavicular';
+HAnimJoint66.Center := Vector3(0.0962, 1.4269, -0.0424);
 HAnimJoint66.SetSkinCoordIndex([0]);
 HAnimJoint66.SetSkinCoordWeight([0]);
 HAnimJoint67 := THAnimJointNode.Create;
 HAnimJoint67.X3DName := 'hanim_l_shoulder';
-HAnimJoint67.X3DName := 'l_shoulder';
+HAnimJoint67.FdName.Value := 'l_shoulder';
 HAnimJoint67.Center := Vector3(0.2029, 1.4376, -0.0387);
 HAnimJoint67.SetSkinCoordIndex([0]);
 HAnimJoint67.SetSkinCoordWeight([0]);
 HAnimJoint68 := THAnimJointNode.Create;
 HAnimJoint68.X3DName := 'hanim_l_elbow';
-HAnimJoint68.X3DName := 'l_elbow';
+HAnimJoint68.FdName.Value := 'l_elbow';
 HAnimJoint68.Center := Vector3(0.2014, 1.1357, -0.0682);
 HAnimJoint68.SetSkinCoordIndex([0]);
 HAnimJoint68.SetSkinCoordWeight([0]);
 HAnimJoint69 := THAnimJointNode.Create;
 HAnimJoint69.X3DName := 'hanim_l_radiocarpal';
-HAnimJoint69.X3DName := 'l_radiocarpal';
+HAnimJoint69.FdName.Value := 'l_radiocarpal';
 HAnimJoint69.Center := Vector3(0.1984, 0.8663, -0.0583);
 HAnimJoint69.SetSkinCoordIndex([0]);
 HAnimJoint69.SetSkinCoordWeight([0]);
 HAnimJoint70 := THAnimJointNode.Create;
 HAnimJoint70.X3DName := 'hanim_l_carpometacarpal_1';
-HAnimJoint70.X3DName := 'l_carpometacarpal_1';
+HAnimJoint70.FdName.Value := 'l_carpometacarpal_1';
 HAnimJoint70.Center := Vector3(0.1924, 0.8472, -0.0534);
 HAnimJoint70.SetSkinCoordIndex([0]);
 HAnimJoint70.SetSkinCoordWeight([0]);
 HAnimJoint71 := THAnimJointNode.Create;
 HAnimJoint71.X3DName := 'hanim_l_metacarpophalangeal_1';
-HAnimJoint71.X3DName := 'l_metacarpophalangeal_1';
+HAnimJoint71.FdName.Value := 'l_metacarpophalangeal_1';
 HAnimJoint71.Center := Vector3(0.1951, 0.8226, 0.0246);
 HAnimJoint71.SetSkinCoordIndex([0]);
 HAnimJoint71.SetSkinCoordWeight([0]);
 HAnimJoint72 := THAnimJointNode.Create;
 HAnimJoint72.X3DName := 'hanim_l_carpal_interphalangeal_1';
-HAnimJoint72.X3DName := 'l_carpal_interphalangeal_1';
+HAnimJoint72.FdName.Value := 'l_carpal_interphalangeal_1';
 HAnimJoint72.Center := Vector3(0.1955, 0.8159, 0.0464);
 HAnimJoint72.SetSkinCoordIndex([0]);
 HAnimJoint72.SetSkinCoordWeight([0]);
-HAnimJoint71.FdChildren.Add(HAnimJoint72);
-HAnimJoint70.FdChildren.Add(HAnimJoint71);
 end;
 
 procedure InitHumanoid2NoSegSitePart8;
 begin
+HAnimJoint71.FdChildren.Add(HAnimJoint72);
+HAnimJoint70.FdChildren.Add(HAnimJoint71);
 HAnimJoint69.FdChildren.Add(HAnimJoint70);
 HAnimJoint73 := THAnimJointNode.Create;
 HAnimJoint73.X3DName := 'hanim_l_carpometacarpal_2';
-HAnimJoint73.X3DName := 'l_carpometacarpal_2';
+HAnimJoint73.FdName.Value := 'l_carpometacarpal_2';
 HAnimJoint73.Center := Vector3(0.1983, 0.8024, -0.028);
 HAnimJoint73.SetSkinCoordIndex([0]);
 HAnimJoint73.SetSkinCoordWeight([0]);
 HAnimJoint74 := THAnimJointNode.Create;
 HAnimJoint74.X3DName := 'hanim_l_metacarpophalangeal_2';
-HAnimJoint74.X3DName := 'l_metacarpophalangeal_2';
+HAnimJoint74.FdName.Value := 'l_metacarpophalangeal_2';
 HAnimJoint74.Center := Vector3(0.1983, 0.7815, -0.028);
 HAnimJoint74.SetSkinCoordIndex([0]);
 HAnimJoint74.SetSkinCoordWeight([0]);
 HAnimJoint75 := THAnimJointNode.Create;
 HAnimJoint75.X3DName := 'hanim_l_carpal_proximal_interphalangeal_2';
-HAnimJoint75.X3DName := 'l_carpal_proximal_interphalangeal_2';
+HAnimJoint75.FdName.Value := 'l_carpal_proximal_interphalangeal_2';
 HAnimJoint75.Center := Vector3(0.2017, 0.7363, -0.0248);
 HAnimJoint75.SetSkinCoordIndex([0]);
 HAnimJoint75.SetSkinCoordWeight([0]);
 HAnimJoint76 := THAnimJointNode.Create;
 HAnimJoint76.X3DName := 'hanim_l_carpal_distal_interphalangeal_2';
-HAnimJoint76.X3DName := 'l_carpal_distal_interphalangeal_2';
+HAnimJoint76.FdName.Value := 'l_carpal_distal_interphalangeal_2';
 HAnimJoint76.Center := Vector3(0.2028, 0.7139, -0.0236);
 HAnimJoint76.SetSkinCoordIndex([0]);
 HAnimJoint76.SetSkinCoordWeight([0]);
@@ -509,29 +642,29 @@ HAnimJoint73.FdChildren.Add(HAnimJoint74);
 HAnimJoint69.FdChildren.Add(HAnimJoint73);
 HAnimJoint77 := THAnimJointNode.Create;
 HAnimJoint77.X3DName := 'hanim_l_carpometacarpal_3';
-HAnimJoint77.X3DName := 'l_carpometacarpal_3';
+HAnimJoint77.FdName.Value := 'l_carpometacarpal_3';
 HAnimJoint77.Center := Vector3(0.1987, 0.8029, -0.053);
 HAnimJoint77.SetSkinCoordIndex([0]);
 HAnimJoint77.SetSkinCoordWeight([0]);
 HAnimJoint78 := THAnimJointNode.Create;
 HAnimJoint78.X3DName := 'hanim_l_metacarpophalangeal_3';
-HAnimJoint78.X3DName := 'l_metacarpophalangeal_3';
-HAnimJoint78.Center := Vector3(0.1987, 0.7818, -0.053);
-HAnimJoint78.SetSkinCoordIndex([0]);
+HAnimJoint78.FdName.Value := 'l_metacarpophalangeal_3';
 end;
 
 procedure InitHumanoid2NoSegSitePart9;
 begin
+HAnimJoint78.Center := Vector3(0.1987, 0.7818, -0.053);
+HAnimJoint78.SetSkinCoordIndex([0]);
 HAnimJoint78.SetSkinCoordWeight([0]);
 HAnimJoint79 := THAnimJointNode.Create;
 HAnimJoint79.X3DName := 'hanim_l_carpal_proximal_interphalangeal_3';
-HAnimJoint79.X3DName := 'l_carpal_proximal_interphalangeal_3';
+HAnimJoint79.FdName.Value := 'l_carpal_proximal_interphalangeal_3';
 HAnimJoint79.Center := Vector3(0.2013, 0.7273, -0.0503);
 HAnimJoint79.SetSkinCoordIndex([0]);
 HAnimJoint79.SetSkinCoordWeight([0]);
 HAnimJoint80 := THAnimJointNode.Create;
 HAnimJoint80.X3DName := 'hanim_l_carpal_distal_interphalangeal_3';
-HAnimJoint80.X3DName := 'l_carpal_distal_interphalangeal_3';
+HAnimJoint80.FdName.Value := 'l_carpal_distal_interphalangeal_3';
 HAnimJoint80.Center := Vector3(0.2026, 0.7011, -0.0494);
 HAnimJoint80.SetSkinCoordIndex([0]);
 HAnimJoint80.SetSkinCoordWeight([0]);
@@ -541,31 +674,31 @@ HAnimJoint77.FdChildren.Add(HAnimJoint78);
 HAnimJoint69.FdChildren.Add(HAnimJoint77);
 HAnimJoint81 := THAnimJointNode.Create;
 HAnimJoint81.X3DName := 'hanim_l_carpometacarpal_4';
-HAnimJoint81.X3DName := 'l_carpometacarpal_4';
+HAnimJoint81.FdName.Value := 'l_carpometacarpal_4';
 HAnimJoint81.Center := Vector3(0.1956, 0.8019, -0.0794);
 HAnimJoint81.SetSkinCoordIndex([0]);
 HAnimJoint81.SetSkinCoordWeight([0]);
 HAnimJoint82 := THAnimJointNode.Create;
 HAnimJoint82.X3DName := 'hanim_l_metacarpophalangeal_4';
-HAnimJoint82.X3DName := 'l_metacarpophalangeal_4';
+HAnimJoint82.FdName.Value := 'l_metacarpophalangeal_4';
 HAnimJoint82.Center := Vector3(0.1956, 0.7815, -0.0794);
 HAnimJoint82.SetSkinCoordIndex([0]);
 HAnimJoint82.SetSkinCoordWeight([0]);
 HAnimJoint83 := THAnimJointNode.Create;
 HAnimJoint83.X3DName := 'hanim_l_carpal_proximal_interphalangeal_4';
-HAnimJoint83.X3DName := 'l_carpal_proximal_interphalangeal_4';
+HAnimJoint83.FdName.Value := 'l_carpal_proximal_interphalangeal_4';
 HAnimJoint83.Center := Vector3(0.1973, 0.7287, -0.0777);
 HAnimJoint83.SetSkinCoordIndex([0]);
 HAnimJoint83.SetSkinCoordWeight([0]);
 HAnimJoint84 := THAnimJointNode.Create;
 HAnimJoint84.X3DName := 'hanim_l_carpal_distal_interphalangeal_4';
-HAnimJoint84.X3DName := 'l_carpal_distal_interphalangeal_4';
-HAnimJoint84.Center := Vector3(0.1983, 0.7045, -0.0767);
-HAnimJoint84.SetSkinCoordIndex([0]);
+HAnimJoint84.FdName.Value := 'l_carpal_distal_interphalangeal_4';
 end;
 
 procedure InitHumanoid2NoSegSitePart10;
 begin
+HAnimJoint84.Center := Vector3(0.1983, 0.7045, -0.0767);
+HAnimJoint84.SetSkinCoordIndex([0]);
 HAnimJoint84.SetSkinCoordWeight([0]);
 HAnimJoint83.FdChildren.Add(HAnimJoint84);
 HAnimJoint82.FdChildren.Add(HAnimJoint83);
@@ -573,25 +706,25 @@ HAnimJoint81.FdChildren.Add(HAnimJoint82);
 HAnimJoint69.FdChildren.Add(HAnimJoint81);
 HAnimJoint85 := THAnimJointNode.Create;
 HAnimJoint85.X3DName := 'hanim_l_carpometacarpal_5';
-HAnimJoint85.X3DName := 'l_carpometacarpal_5';
+HAnimJoint85.FdName.Value := 'l_carpometacarpal_5';
 HAnimJoint85.Center := Vector3(0.1925, 0.8066, -0.1036);
 HAnimJoint85.SetSkinCoordIndex([0]);
 HAnimJoint85.SetSkinCoordWeight([0]);
 HAnimJoint86 := THAnimJointNode.Create;
 HAnimJoint86.X3DName := 'hanim_l_metacarpophalangeal_5';
-HAnimJoint86.X3DName := 'l_metacarpophalangeal_5';
+HAnimJoint86.FdName.Value := 'l_metacarpophalangeal_5';
 HAnimJoint86.Center := Vector3(0.1925, 0.7866, -0.1036);
 HAnimJoint86.SetSkinCoordIndex([0]);
 HAnimJoint86.SetSkinCoordWeight([0]);
 HAnimJoint87 := THAnimJointNode.Create;
 HAnimJoint87.X3DName := 'hanim_l_carpal_proximal_interphalangeal_5';
-HAnimJoint87.X3DName := 'l_carpal_proximal_interphalangeal_5';
+HAnimJoint87.FdName.Value := 'l_carpal_proximal_interphalangeal_5';
 HAnimJoint87.Center := Vector3(0.1938, 0.7452, -0.1024);
 HAnimJoint87.SetSkinCoordIndex([0]);
 HAnimJoint87.SetSkinCoordWeight([0]);
 HAnimJoint88 := THAnimJointNode.Create;
 HAnimJoint88.X3DName := 'hanim_l_carpal_distal_interphalangeal_5';
-HAnimJoint88.X3DName := 'l_carpal_distal_interphalangeal_5';
+HAnimJoint88.FdName.Value := 'l_carpal_distal_interphalangeal_5';
 HAnimJoint88.Center := Vector3(0.1948, 0.7277, -0.1017);
 HAnimJoint88.SetSkinCoordIndex([0]);
 HAnimJoint88.SetSkinCoordWeight([0]);
@@ -604,59 +737,59 @@ HAnimJoint67.FdChildren.Add(HAnimJoint68);
 HAnimJoint66.FdChildren.Add(HAnimJoint67);
 HAnimJoint65.FdChildren.Add(HAnimJoint66);
 HAnimJoint61.FdChildren.Add(HAnimJoint65);
-HAnimJoint89 := THAnimJointNode.Create;
-HAnimJoint89.X3DName := 'hanim_r_sternoclavicular';
 end;
 
 procedure InitHumanoid2NoSegSitePart11;
 begin
-HAnimJoint89.X3DName := 'r_sternoclavicular';
+HAnimJoint89 := THAnimJointNode.Create;
+HAnimJoint89.X3DName := 'hanim_r_sternoclavicular';
+HAnimJoint89.FdName.Value := 'r_sternoclavicular';
 HAnimJoint89.Center := Vector3(-0.0694, 1.46, -0.033);
 HAnimJoint89.SetSkinCoordIndex([0]);
 HAnimJoint89.SetSkinCoordWeight([0]);
 HAnimJoint90 := THAnimJointNode.Create;
 HAnimJoint90.X3DName := 'hanim_r_acromioclavicular';
-HAnimJoint90.X3DName := 'r_acromioclavicular';
+HAnimJoint90.FdName.Value := 'r_acromioclavicular';
 HAnimJoint90.Center := Vector3(-0.0836, 1.4281, -0.0401);
 HAnimJoint90.SetSkinCoordIndex([0]);
 HAnimJoint90.SetSkinCoordWeight([0]);
 HAnimJoint91 := THAnimJointNode.Create;
 HAnimJoint91.X3DName := 'hanim_r_shoulder';
-HAnimJoint91.X3DName := 'r_shoulder';
+HAnimJoint91.FdName.Value := 'r_shoulder';
 HAnimJoint91.Center := Vector3(-0.1907, 1.4407, -0.0325);
 HAnimJoint91.SetSkinCoordIndex([0]);
 HAnimJoint91.SetSkinCoordWeight([0]);
 HAnimJoint92 := THAnimJointNode.Create;
 HAnimJoint92.X3DName := 'hanim_r_elbow';
-HAnimJoint92.X3DName := 'r_elbow';
+HAnimJoint92.FdName.Value := 'r_elbow';
 HAnimJoint92.Center := Vector3(-0.1949, 1.1388, -0.062);
 HAnimJoint92.SetSkinCoordIndex([0]);
 HAnimJoint92.SetSkinCoordWeight([0]);
 HAnimJoint93 := THAnimJointNode.Create;
 HAnimJoint93.X3DName := 'hanim_r_radiocarpal';
-HAnimJoint93.X3DName := 'r_radiocarpal';
+HAnimJoint93.FdName.Value := 'r_radiocarpal';
 HAnimJoint93.Center := Vector3(-0.1959, 0.8694, -0.0521);
 HAnimJoint93.SetSkinCoordIndex([0]);
 HAnimJoint93.SetSkinCoordWeight([0]);
 HAnimJoint94 := THAnimJointNode.Create;
 HAnimJoint94.X3DName := 'hanim_r_carpometacarpal_1';
-HAnimJoint94.X3DName := 'r_carpometacarpal_1';
+HAnimJoint94.FdName.Value := 'r_carpometacarpal_1';
 HAnimJoint94.Center := Vector3(-0.1899, 0.8502, -0.0473);
 HAnimJoint94.SetSkinCoordIndex([0]);
 HAnimJoint94.SetSkinCoordWeight([0]);
 HAnimJoint95 := THAnimJointNode.Create;
 HAnimJoint95.X3DName := 'hanim_r_metacarpophalangeal_1';
-HAnimJoint95.X3DName := 'r_metacarpophalangeal_1';
+HAnimJoint95.FdName.Value := 'r_metacarpophalangeal_1';
 HAnimJoint95.Center := Vector3(-0.1874, 0.8256, 0.0306);
-HAnimJoint95.SetSkinCoordIndex([0]);
-HAnimJoint95.SetSkinCoordWeight([0]);
 end;
 
 procedure InitHumanoid2NoSegSitePart12;
 begin
+HAnimJoint95.SetSkinCoordIndex([0]);
+HAnimJoint95.SetSkinCoordWeight([0]);
 HAnimJoint96 := THAnimJointNode.Create;
 HAnimJoint96.X3DName := 'hanim_r_carpal_interphalangeal_1';
-HAnimJoint96.X3DName := 'r_carpal_interphalangeal_1';
+HAnimJoint96.FdName.Value := 'r_carpal_interphalangeal_1';
 HAnimJoint96.Center := Vector3(-0.1864, 0.819, 0.0506);
 HAnimJoint96.SetSkinCoordIndex([0]);
 HAnimJoint96.SetSkinCoordWeight([0]);
@@ -665,25 +798,25 @@ HAnimJoint94.FdChildren.Add(HAnimJoint95);
 HAnimJoint93.FdChildren.Add(HAnimJoint94);
 HAnimJoint97 := THAnimJointNode.Create;
 HAnimJoint97.X3DName := 'hanim_r_carpometacarpal_2';
-HAnimJoint97.X3DName := 'r_carpometacarpal_2';
+HAnimJoint97.FdName.Value := 'r_carpometacarpal_2';
 HAnimJoint97.Center := Vector3(-0.1961, 0.8055, -0.0218);
 HAnimJoint97.SetSkinCoordIndex([0]);
 HAnimJoint97.SetSkinCoordWeight([0]);
 HAnimJoint98 := THAnimJointNode.Create;
 HAnimJoint98.X3DName := 'hanim_r_metacarpophalangeal_2';
-HAnimJoint98.X3DName := 'r_metacarpophalangeal_2';
+HAnimJoint98.FdName.Value := 'r_metacarpophalangeal_2';
 HAnimJoint98.Center := Vector3(-0.1961, 0.7846, -0.0218);
 HAnimJoint98.SetSkinCoordIndex([0]);
 HAnimJoint98.SetSkinCoordWeight([0]);
 HAnimJoint99 := THAnimJointNode.Create;
 HAnimJoint99.X3DName := 'hanim_r_carpal_proximal_interphalangeal_2';
-HAnimJoint99.X3DName := 'r_carpal_proximal_interphalangeal_2';
+HAnimJoint99.FdName.Value := 'r_carpal_proximal_interphalangeal_2';
 HAnimJoint99.Center := Vector3(-0.1954, 0.7393, -0.0185);
 HAnimJoint99.SetSkinCoordIndex([0]);
 HAnimJoint99.SetSkinCoordWeight([0]);
 HAnimJoint100 := THAnimJointNode.Create;
 HAnimJoint100.X3DName := 'hanim_r_carpal_distal_interphalangeal_2';
-HAnimJoint100.X3DName := 'r_carpal_distal_interphalangeal_2';
+HAnimJoint100.FdName.Value := 'r_carpal_distal_interphalangeal_2';
 HAnimJoint100.Center := Vector3(-0.1945, 0.7169, -0.0173);
 HAnimJoint100.SetSkinCoordIndex([0]);
 HAnimJoint100.SetSkinCoordWeight([0]);
@@ -692,30 +825,30 @@ HAnimJoint98.FdChildren.Add(HAnimJoint99);
 HAnimJoint97.FdChildren.Add(HAnimJoint98);
 HAnimJoint93.FdChildren.Add(HAnimJoint97);
 HAnimJoint101 := THAnimJointNode.Create;
-HAnimJoint101.X3DName := 'hanim_r_carpometacarpal_3';
-HAnimJoint101.X3DName := 'r_carpometacarpal_3';
 end;
 
 procedure InitHumanoid2NoSegSitePart13;
 begin
+HAnimJoint101.X3DName := 'hanim_r_carpometacarpal_3';
+HAnimJoint101.FdName.Value := 'r_carpometacarpal_3';
 HAnimJoint101.Center := Vector3(-0.1972, 0.806, -0.0468);
 HAnimJoint101.SetSkinCoordIndex([0]);
 HAnimJoint101.SetSkinCoordWeight([0]);
 HAnimJoint102 := THAnimJointNode.Create;
 HAnimJoint102.X3DName := 'hanim_r_metacarpophalangeal_3';
-HAnimJoint102.X3DName := 'r_metacarpophalangeal_3';
+HAnimJoint102.FdName.Value := 'r_metacarpophalangeal_3';
 HAnimJoint102.Center := Vector3(-0.1972, 0.7849, -0.0468);
 HAnimJoint102.SetSkinCoordIndex([0]);
 HAnimJoint102.SetSkinCoordWeight([0]);
 HAnimJoint103 := THAnimJointNode.Create;
 HAnimJoint103.X3DName := 'hanim_r_carpal_proximal_interphalangeal_3';
-HAnimJoint103.X3DName := 'r_carpal_proximal_interphalangeal_3';
+HAnimJoint103.FdName.Value := 'r_carpal_proximal_interphalangeal_3';
 HAnimJoint103.Center := Vector3(-0.195, 0.7304, -0.0441);
 HAnimJoint103.SetSkinCoordIndex([0]);
 HAnimJoint103.SetSkinCoordWeight([0]);
 HAnimJoint104 := THAnimJointNode.Create;
 HAnimJoint104.X3DName := 'hanim_r_carpal_distal_interphalangeal_3';
-HAnimJoint104.X3DName := 'r_carpal_distal_interphalangeal_3';
+HAnimJoint104.FdName.Value := 'r_carpal_distal_interphalangeal_3';
 HAnimJoint104.Center := Vector3(-0.1939, 0.7042, -0.0432);
 HAnimJoint104.SetSkinCoordIndex([0]);
 HAnimJoint104.SetSkinCoordWeight([0]);
@@ -725,29 +858,29 @@ HAnimJoint101.FdChildren.Add(HAnimJoint102);
 HAnimJoint93.FdChildren.Add(HAnimJoint101);
 HAnimJoint105 := THAnimJointNode.Create;
 HAnimJoint105.X3DName := 'hanim_r_carpometacarpal_4';
-HAnimJoint105.X3DName := 'r_carpometacarpal_4';
+HAnimJoint105.FdName.Value := 'r_carpometacarpal_4';
 HAnimJoint105.Center := Vector3(-0.1951, 0.8049, -0.0732);
 HAnimJoint105.SetSkinCoordIndex([0]);
 HAnimJoint105.SetSkinCoordWeight([0]);
 HAnimJoint106 := THAnimJointNode.Create;
 HAnimJoint106.X3DName := 'hanim_r_metacarpophalangeal_4';
-HAnimJoint106.X3DName := 'r_metacarpophalangeal_4';
+HAnimJoint106.FdName.Value := 'r_metacarpophalangeal_4';
 HAnimJoint106.Center := Vector3(-0.1951, 0.7845, -0.0732);
 HAnimJoint106.SetSkinCoordIndex([0]);
 HAnimJoint106.SetSkinCoordWeight([0]);
 HAnimJoint107 := THAnimJointNode.Create;
-HAnimJoint107.X3DName := 'hanim_r_carpal_proximal_interphalangeal_4';
-HAnimJoint107.X3DName := 'r_carpal_proximal_interphalangeal_4';
 end;
 
 procedure InitHumanoid2NoSegSitePart14;
 begin
+HAnimJoint107.X3DName := 'hanim_r_carpal_proximal_interphalangeal_4';
+HAnimJoint107.FdName.Value := 'r_carpal_proximal_interphalangeal_4';
 HAnimJoint107.Center := Vector3(-0.192, 0.7318, -0.0716);
 HAnimJoint107.SetSkinCoordIndex([0]);
 HAnimJoint107.SetSkinCoordWeight([0]);
 HAnimJoint108 := THAnimJointNode.Create;
 HAnimJoint108.X3DName := 'hanim_r_carpal_distal_interphalangeal_4';
-HAnimJoint108.X3DName := 'r_carpal_distal_interphalangeal_4';
+HAnimJoint108.FdName.Value := 'r_carpal_distal_interphalangeal_4';
 HAnimJoint108.Center := Vector3(-0.1908, 0.7077, -0.0706);
 HAnimJoint108.SetSkinCoordIndex([0]);
 HAnimJoint108.SetSkinCoordWeight([0]);
@@ -757,35 +890,35 @@ HAnimJoint105.FdChildren.Add(HAnimJoint106);
 HAnimJoint93.FdChildren.Add(HAnimJoint105);
 HAnimJoint109 := THAnimJointNode.Create;
 HAnimJoint109.X3DName := 'hanim_r_carpometacarpal_5';
-HAnimJoint109.X3DName := 'r_carpometacarpal_5';
+HAnimJoint109.FdName.Value := 'r_carpometacarpal_5';
 HAnimJoint109.Center := Vector3(-0.1926, 0.8096, -0.0975);
 HAnimJoint109.SetSkinCoordIndex([0]);
 HAnimJoint109.SetSkinCoordWeight([0]);
 HAnimJoint110 := THAnimJointNode.Create;
 HAnimJoint110.X3DName := 'hanim_r_metacarpophalangeal_5';
-HAnimJoint110.X3DName := 'r_metacarpophalangeal_5';
+HAnimJoint110.FdName.Value := 'r_metacarpophalangeal_5';
 HAnimJoint110.Center := Vector3(-0.1926, 0.7896, -0.0975);
 HAnimJoint110.SetSkinCoordIndex([0]);
 HAnimJoint110.SetSkinCoordWeight([0]);
 HAnimJoint111 := THAnimJointNode.Create;
 HAnimJoint111.X3DName := 'hanim_r_carpal_proximal_interphalangeal_5';
-HAnimJoint111.X3DName := 'r_carpal_proximal_interphalangeal_5';
+HAnimJoint111.FdName.Value := 'r_carpal_proximal_interphalangeal_5';
 HAnimJoint111.Center := Vector3(-0.1902, 0.7483, -0.0963);
 HAnimJoint111.SetSkinCoordIndex([0]);
 HAnimJoint111.SetSkinCoordWeight([0]);
 HAnimJoint112 := THAnimJointNode.Create;
 HAnimJoint112.X3DName := 'hanim_r_carpal_distal_interphalangeal_5';
-HAnimJoint112.X3DName := 'r_carpal_distal_interphalangeal_5';
+HAnimJoint112.FdName.Value := 'r_carpal_distal_interphalangeal_5';
 HAnimJoint112.Center := Vector3(-0.1908, 0.754, -0.096);
 HAnimJoint112.SetSkinCoordIndex([0]);
 HAnimJoint112.SetSkinCoordWeight([0]);
 HAnimJoint111.FdChildren.Add(HAnimJoint112);
-HAnimJoint110.FdChildren.Add(HAnimJoint111);
-HAnimJoint109.FdChildren.Add(HAnimJoint110);
 end;
 
 procedure InitHumanoid2NoSegSitePart15;
 begin
+HAnimJoint110.FdChildren.Add(HAnimJoint111);
+HAnimJoint109.FdChildren.Add(HAnimJoint110);
 HAnimJoint93.FdChildren.Add(HAnimJoint109);
 HAnimJoint92.FdChildren.Add(HAnimJoint93);
 HAnimJoint91.FdChildren.Add(HAnimJoint92);
@@ -824,12 +957,12 @@ HAnimHumanoid41.FdJoints.Add(HAnimJoint63);
 HAnimHumanoid41.FdJoints.Add(HAnimJoint64);
 HAnimHumanoid41.FdJoints.Add(HAnimJoint65);
 HAnimHumanoid41.FdJoints.Add(HAnimJoint66);
-HAnimHumanoid41.FdJoints.Add(HAnimJoint67);
-HAnimHumanoid41.FdJoints.Add(HAnimJoint68);
 end;
 
 procedure InitHumanoid2NoSegSitePart16;
 begin
+HAnimHumanoid41.FdJoints.Add(HAnimJoint67);
+HAnimHumanoid41.FdJoints.Add(HAnimJoint68);
 HAnimHumanoid41.FdJoints.Add(HAnimJoint69);
 HAnimHumanoid41.FdJoints.Add(HAnimJoint70);
 HAnimHumanoid41.FdJoints.Add(HAnimJoint71);
@@ -868,12 +1001,12 @@ HAnimHumanoid41.FdJoints.Add(HAnimJoint103);
 HAnimHumanoid41.FdJoints.Add(HAnimJoint104);
 HAnimHumanoid41.FdJoints.Add(HAnimJoint105);
 HAnimHumanoid41.FdJoints.Add(HAnimJoint106);
-HAnimHumanoid41.FdJoints.Add(HAnimJoint107);
-HAnimHumanoid41.FdJoints.Add(HAnimJoint108);
 end;
 
 procedure InitHumanoid2NoSegSitePart17;
 begin
+HAnimHumanoid41.FdJoints.Add(HAnimJoint107);
+HAnimHumanoid41.FdJoints.Add(HAnimJoint108);
 HAnimHumanoid41.FdJoints.Add(HAnimJoint109);
 HAnimHumanoid41.FdJoints.Add(HAnimJoint110);
 HAnimHumanoid41.FdJoints.Add(HAnimJoint111);
@@ -912,12 +1045,12 @@ Coordinate184.FdPoint.Items.Add(Vector3(-0.0773, 1.019, -0.12));
 Coordinate184.FdPoint.Items.Add(Vector3(0.0773, 1.019, -0.12));
 Coordinate184.FdPoint.Items.Add(Vector3(0.005, 1.0915, -0.1091));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.178, 1.4825, -0.0625));
-Coordinate184.FdPoint.Items.Add(Vector3(-0.17, 1.38, 0.007));
-Coordinate184.FdPoint.Items.Add(Vector3(-0.1884, 0.8676, -0.036));
 end;
 
 procedure InitHumanoid2NoSegSitePart18;
 begin
+Coordinate184.FdPoint.Items.Add(Vector3(-0.17, 1.38, 0.007));
+Coordinate184.FdPoint.Items.Add(Vector3(-0.1884, 0.8676, -0.036));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.16, 1.38, -0.127));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 1.1388, -0.08));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.244, 1.1388, -0.04));
@@ -956,12 +1089,12 @@ Coordinate184.FdPoint.Items.Add(Vector3(0.165, 0.01, 0.12));
 Coordinate184.FdPoint.Items.Add(Vector3(0.15, 0.07, 0));
 Coordinate184.FdPoint.Items.Add(Vector3(0.085, 0.086, 0.0125));
 Coordinate184.FdPoint.Items.Add(Vector3(0.09, 0.056, 0.0125));
-Coordinate184.FdPoint.Items.Add(Vector3(0.115, 0.02, 0.122));
-Coordinate184.FdPoint.Items.Add(Vector3(0.115, 0.04, -0.055));
 end;
 
 procedure InitHumanoid2NoSegSitePart19;
 begin
+Coordinate184.FdPoint.Items.Add(Vector3(0.115, 0.02, 0.122));
+Coordinate184.FdPoint.Items.Add(Vector3(0.115, 0.04, -0.055));
 Coordinate184.FdPoint.Items.Add(Vector3(0.11, 0.011, 0.19));
 Coordinate184.FdPoint.Items.Add(Vector3(0, 0.875, 0));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.0646, 1.5149, -0.038));
@@ -1000,12 +1133,12 @@ Coordinate184.FdPoint.Items.Add(Vector3(0.244, 1.1388, -0.04));
 Coordinate184.FdPoint.Items.Add(Vector3(0.165, 1.1388, -0.04));
 Coordinate184.FdPoint.Items.Add(Vector3(0.2, 1.1388, -0.08));
 Coordinate184.FdPoint.Items.Add(Vector3(0.2, 1.1388, -0.013));
-Coordinate184.FdPoint.Items.Add(Vector3(0.225, 1, -0.01));
-Coordinate184.FdPoint.Items.Add(Vector3(0.225, 1, -0.07));
 end;
 
 procedure InitHumanoid2NoSegSitePart20;
 begin
+Coordinate184.FdPoint.Items.Add(Vector3(0.225, 1, -0.01));
+Coordinate184.FdPoint.Items.Add(Vector3(0.225, 1, -0.07));
 Coordinate184.FdPoint.Items.Add(Vector3(0.185, 1, -0.01));
 Coordinate184.FdPoint.Items.Add(Vector3(0.185, 1, -0.07));
 Coordinate184.FdPoint.Items.Add(Vector3(0.2, 1.1388, -0.04));
@@ -1044,12 +1177,12 @@ Coordinate184.FdPoint.Items.Add(Vector3(0.2, 0.807, 0.057));
 Coordinate184.FdPoint.Items.Add(Vector3(0.2, 0.793, 0.035));
 Coordinate184.FdPoint.Items.Add(Vector3(0.2, 0.774, 0.076));
 Coordinate184.FdPoint.Items.Add(Vector3(0.212, 0.78, 0.07));
-Coordinate184.FdPoint.Items.Add(Vector3(0.188, 0.78, 0.07));
-Coordinate184.FdPoint.Items.Add(Vector3(0.2, 0.785, 0.075));
 end;
 
 procedure InitHumanoid2NoSegSitePart21;
 begin
+Coordinate184.FdPoint.Items.Add(Vector3(0.188, 0.78, 0.07));
+Coordinate184.FdPoint.Items.Add(Vector3(0.2, 0.785, 0.075));
 Coordinate184.FdPoint.Items.Add(Vector3(0.2, 0.77, 0.062));
 Coordinate184.FdPoint.Items.Add(Vector3(0.215, 0.793, -0.015));
 Coordinate184.FdPoint.Items.Add(Vector3(0.187, 0.793, -0.015));
@@ -1088,12 +1221,12 @@ Coordinate184.FdPoint.Items.Add(Vector3(0.2, 0.7142, -0.027));
 Coordinate184.FdPoint.Items.Add(Vector3(0.21, 0.68, -0.04));
 Coordinate184.FdPoint.Items.Add(Vector3(0.19, 0.68, -0.04));
 Coordinate184.FdPoint.Items.Add(Vector3(0.2, 0.68, -0.05));
-Coordinate184.FdPoint.Items.Add(Vector3(0.2, 0.68, -0.03));
-Coordinate184.FdPoint.Items.Add(Vector3(0.2, 0.67, -0.04));
 end;
 
 procedure InitHumanoid2NoSegSitePart22;
 begin
+Coordinate184.FdPoint.Items.Add(Vector3(0.2, 0.68, -0.03));
+Coordinate184.FdPoint.Items.Add(Vector3(0.2, 0.67, -0.04));
 Coordinate184.FdPoint.Items.Add(Vector3(0.212, 0.74, -0.065));
 Coordinate184.FdPoint.Items.Add(Vector3(0.188, 0.74, -0.065));
 Coordinate184.FdPoint.Items.Add(Vector3(0.2, 0.74, -0.0756));
@@ -1132,12 +1265,12 @@ Coordinate184.FdPoint.Items.Add(Vector3(-0.225, 1, -0.01));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.225, 1, -0.07));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.185, 1, -0.01));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.185, 1, -0.07));
-Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 1.1388, -0.04));
-Coordinate184.FdPoint.Items.Add(Vector3(-0.225, 0.92, -0.04));
 end;
 
 procedure InitHumanoid2NoSegSitePart23;
 begin
+Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 1.1388, -0.04));
+Coordinate184.FdPoint.Items.Add(Vector3(-0.225, 0.92, -0.04));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.175, 0.92, -0.04));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 0.92, -0.065));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 0.92, -0.015));
@@ -1176,12 +1309,12 @@ Coordinate184.FdPoint.Items.Add(Vector3(-0.188, 0.78, 0.07));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 0.785, 0.075));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 0.77, 0.062));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.215, 0.793, -0.015));
-Coordinate184.FdPoint.Items.Add(Vector3(-0.187, 0.793, -0.015));
-Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 0.793, -0.005));
 end;
 
 procedure InitHumanoid2NoSegSitePart24;
 begin
+Coordinate184.FdPoint.Items.Add(Vector3(-0.187, 0.793, -0.015));
+Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 0.793, -0.005));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.215, 0.788, -0.04));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.187, 0.788, -0.04));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.215, 0.793, -0.065));
@@ -1220,12 +1353,12 @@ Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 0.68, -0.03));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 0.67, -0.04));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.212, 0.74, -0.065));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.188, 0.74, -0.065));
-Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 0.74, -0.0756));
-Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 0.74, -0.0542));
 end;
 
 procedure InitHumanoid2NoSegSitePart25;
 begin
+Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 0.74, -0.0756));
+Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 0.74, -0.0542));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.21, 0.7177, -0.065));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.19, 0.7177, -0.065));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.2, 0.7177, -0.0751));
@@ -1264,12 +1397,12 @@ Coordinate184.FdPoint.Items.Add(Vector3(0.1375, 0.006, -0.03));
 Coordinate184.FdPoint.Items.Add(Vector3(0.095, 0.006, -0.03));
 Coordinate184.FdPoint.Items.Add(Vector3(0.115, 0.015, -0.045));
 Coordinate184.FdPoint.Items.Add(Vector3(0.115, 0.06, 0.1));
-Coordinate184.FdPoint.Items.Add(Vector3(0.115, 0, 0.07));
-Coordinate184.FdPoint.Items.Add(Vector3(0.165, 0, 0.07));
 end;
 
 procedure InitHumanoid2NoSegSitePart26;
 begin
+Coordinate184.FdPoint.Items.Add(Vector3(0.115, 0, 0.07));
+Coordinate184.FdPoint.Items.Add(Vector3(0.165, 0, 0.07));
 Coordinate184.FdPoint.Items.Add(Vector3(0.095, 0, 0.07));
 Coordinate184.FdPoint.Items.Add(Vector3(0.115, 0.04, 0.13));
 Coordinate184.FdPoint.Items.Add(Vector3(0.125, 0, 0.12));
@@ -1308,12 +1441,12 @@ Coordinate184.FdPoint.Items.Add(Vector3(-0.11, 0.011, 0.19));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.128, 0.011, 0.185));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.142, 0.011, 0.178));
 Coordinate184.FdPoint.Items.Add(Vector3(-0.154, 0.01, 0.168));
-HAnimHumanoid41.FdSkinCoord.Value := Coordinate184;
-Shape185 := TShapeNode.Create;
 end;
 
 procedure InitHumanoid2NoSegSitePart27;
 begin
+HAnimHumanoid41.FdSkinCoord.Value := Coordinate184;
+Shape185 := TShapeNode.Create;
 Shape185.X3DName := 'SkinShape';
 Appearance186 := TAppearanceNode.Create;
 Appearance186.X3DName := 'SkinAppearance';
@@ -1352,12 +1485,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(2);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(3);
-IndexedFaceSet189.FdCoordIndex.Items.Add(7);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart28;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(7);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(2);
 IndexedFaceSet189.FdCoordIndex.Items.Add(4);
 IndexedFaceSet189.FdCoordIndex.Items.Add(3);
@@ -1396,12 +1529,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(8);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(4);
 IndexedFaceSet189.FdCoordIndex.Items.Add(6);
-IndexedFaceSet189.FdCoordIndex.Items.Add(10);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart29;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(10);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(4);
 IndexedFaceSet189.FdCoordIndex.Items.Add(10);
 IndexedFaceSet189.FdCoordIndex.Items.Add(12);
@@ -1440,12 +1573,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(8);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(74);
 IndexedFaceSet189.FdCoordIndex.Items.Add(24);
-IndexedFaceSet189.FdCoordIndex.Items.Add(29);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart30;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(29);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(24);
 IndexedFaceSet189.FdCoordIndex.Items.Add(77);
 IndexedFaceSet189.FdCoordIndex.Items.Add(29);
@@ -1484,12 +1617,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(42);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(41);
 IndexedFaceSet189.FdCoordIndex.Items.Add(42);
-IndexedFaceSet189.FdCoordIndex.Items.Add(80);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart31;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(80);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(41);
 IndexedFaceSet189.FdCoordIndex.Items.Add(80);
 IndexedFaceSet189.FdCoordIndex.Items.Add(44);
@@ -1528,12 +1661,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(77);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(25);
 IndexedFaceSet189.FdCoordIndex.Items.Add(83);
-IndexedFaceSet189.FdCoordIndex.Items.Add(32);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart32;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(32);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(25);
 IndexedFaceSet189.FdCoordIndex.Items.Add(26);
 IndexedFaceSet189.FdCoordIndex.Items.Add(83);
@@ -1572,12 +1705,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(42);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(11);
 IndexedFaceSet189.FdCoordIndex.Items.Add(42);
-IndexedFaceSet189.FdCoordIndex.Items.Add(12);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart33;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(12);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(15);
 IndexedFaceSet189.FdCoordIndex.Items.Add(13);
 IndexedFaceSet189.FdCoordIndex.Items.Add(16);
@@ -1616,12 +1749,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(19);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(22);
 IndexedFaceSet189.FdCoordIndex.Items.Add(87);
-IndexedFaceSet189.FdCoordIndex.Items.Add(18);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart34;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(18);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(22);
 IndexedFaceSet189.FdCoordIndex.Items.Add(27);
 IndexedFaceSet189.FdCoordIndex.Items.Add(84);
@@ -1660,12 +1793,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(16);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(20);
 IndexedFaceSet189.FdCoordIndex.Items.Add(16);
-IndexedFaceSet189.FdCoordIndex.Items.Add(88);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart35;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(88);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(20);
 IndexedFaceSet189.FdCoordIndex.Items.Add(88);
 IndexedFaceSet189.FdCoordIndex.Items.Add(83);
@@ -1704,12 +1837,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(27);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(91);
 IndexedFaceSet189.FdCoordIndex.Items.Add(26);
-IndexedFaceSet189.FdCoordIndex.Items.Add(27);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart36;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(27);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(91);
 IndexedFaceSet189.FdCoordIndex.Items.Add(20);
 IndexedFaceSet189.FdCoordIndex.Items.Add(26);
@@ -1748,12 +1881,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(101);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(82);
 IndexedFaceSet189.FdCoordIndex.Items.Add(101);
-IndexedFaceSet189.FdCoordIndex.Items.Add(99);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart37;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(99);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(82);
 IndexedFaceSet189.FdCoordIndex.Items.Add(99);
 IndexedFaceSet189.FdCoordIndex.Items.Add(93);
@@ -1792,12 +1925,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(95);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(89);
 IndexedFaceSet189.FdCoordIndex.Items.Add(95);
-IndexedFaceSet189.FdCoordIndex.Items.Add(93);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart38;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(93);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(89);
 IndexedFaceSet189.FdCoordIndex.Items.Add(93);
 IndexedFaceSet189.FdCoordIndex.Items.Add(91);
@@ -1836,13 +1969,13 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(105);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(85);
 IndexedFaceSet189.FdCoordIndex.Items.Add(44);
-IndexedFaceSet189.FdCoordIndex.Items.Add(103);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart39;
 begin
 IndexedFaceSet189.FdCoordIndex.Items.Add(103);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet189.FdCoordIndex.Items.Add(103);
 IndexedFaceSet189.FdCoordIndex.Items.Add(44);
 IndexedFaceSet189.FdCoordIndex.Items.Add(104);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
@@ -1880,12 +2013,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(45);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(104);
 IndexedFaceSet189.FdCoordIndex.Items.Add(45);
-IndexedFaceSet189.FdCoordIndex.Items.Add(103);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart40;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(103);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(103);
 IndexedFaceSet189.FdCoordIndex.Items.Add(45);
 IndexedFaceSet189.FdCoordIndex.Items.Add(46);
@@ -1924,12 +2057,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(45);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(46);
 IndexedFaceSet189.FdCoordIndex.Items.Add(113);
-IndexedFaceSet189.FdCoordIndex.Items.Add(112);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart41;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(112);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(112);
 IndexedFaceSet189.FdCoordIndex.Items.Add(109);
 IndexedFaceSet189.FdCoordIndex.Items.Add(46);
@@ -1968,13 +2101,13 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(118);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(115);
 IndexedFaceSet189.FdCoordIndex.Items.Add(118);
-IndexedFaceSet189.FdCoordIndex.Items.Add(119);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart42;
 begin
 IndexedFaceSet189.FdCoordIndex.Items.Add(119);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet189.FdCoordIndex.Items.Add(119);
 IndexedFaceSet189.FdCoordIndex.Items.Add(118);
 IndexedFaceSet189.FdCoordIndex.Items.Add(122);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
@@ -2012,12 +2145,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(127);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(122);
 IndexedFaceSet189.FdCoordIndex.Items.Add(126);
-IndexedFaceSet189.FdCoordIndex.Items.Add(127);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart43;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(127);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(122);
 IndexedFaceSet189.FdCoordIndex.Items.Add(128);
 IndexedFaceSet189.FdCoordIndex.Items.Add(126);
@@ -2056,13 +2189,13 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(129);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(129);
 IndexedFaceSet189.FdCoordIndex.Items.Add(126);
-IndexedFaceSet189.FdCoordIndex.Items.Add(141);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart44;
 begin
 IndexedFaceSet189.FdCoordIndex.Items.Add(141);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet189.FdCoordIndex.Items.Add(141);
 IndexedFaceSet189.FdCoordIndex.Items.Add(126);
 IndexedFaceSet189.FdCoordIndex.Items.Add(143);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
@@ -2100,12 +2233,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(134);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(125);
 IndexedFaceSet189.FdCoordIndex.Items.Add(137);
-IndexedFaceSet189.FdCoordIndex.Items.Add(136);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart45;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(136);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(125);
 IndexedFaceSet189.FdCoordIndex.Items.Add(135);
 IndexedFaceSet189.FdCoordIndex.Items.Add(137);
@@ -2144,12 +2277,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(144);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(143);
 IndexedFaceSet189.FdCoordIndex.Items.Add(146);
-IndexedFaceSet189.FdCoordIndex.Items.Add(144);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart46;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(144);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(142);
 IndexedFaceSet189.FdCoordIndex.Items.Add(146);
 IndexedFaceSet189.FdCoordIndex.Items.Add(143);
@@ -2188,12 +2321,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(159);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(134);
 IndexedFaceSet189.FdCoordIndex.Items.Add(136);
-IndexedFaceSet189.FdCoordIndex.Items.Add(159);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart47;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(159);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(136);
 IndexedFaceSet189.FdCoordIndex.Items.Add(161);
 IndexedFaceSet189.FdCoordIndex.Items.Add(159);
@@ -2232,13 +2365,13 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(131);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(153);
 IndexedFaceSet189.FdCoordIndex.Items.Add(156);
-IndexedFaceSet189.FdCoordIndex.Items.Add(131);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart48;
 begin
 IndexedFaceSet189.FdCoordIndex.Items.Add(131);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet189.FdCoordIndex.Items.Add(131);
 IndexedFaceSet189.FdCoordIndex.Items.Add(138);
 IndexedFaceSet189.FdCoordIndex.Items.Add(153);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
@@ -2276,12 +2409,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(139);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(146);
 IndexedFaceSet189.FdCoordIndex.Items.Add(149);
-IndexedFaceSet189.FdCoordIndex.Items.Add(144);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart49;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(144);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(146);
 IndexedFaceSet189.FdCoordIndex.Items.Add(151);
 IndexedFaceSet189.FdCoordIndex.Items.Add(149);
@@ -2320,12 +2453,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(149);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(148);
 IndexedFaceSet189.FdCoordIndex.Items.Add(150);
-IndexedFaceSet189.FdCoordIndex.Items.Add(152);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart50;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(152);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(148);
 IndexedFaceSet189.FdCoordIndex.Items.Add(151);
 IndexedFaceSet189.FdCoordIndex.Items.Add(150);
@@ -2364,13 +2497,13 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(208);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(206);
 IndexedFaceSet189.FdCoordIndex.Items.Add(165);
-IndexedFaceSet189.FdCoordIndex.Items.Add(161);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart51;
 begin
 IndexedFaceSet189.FdCoordIndex.Items.Add(161);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet189.FdCoordIndex.Items.Add(161);
 IndexedFaceSet189.FdCoordIndex.Items.Add(165);
 IndexedFaceSet189.FdCoordIndex.Items.Add(159);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
@@ -2408,12 +2541,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(210);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(209);
 IndexedFaceSet189.FdCoordIndex.Items.Add(212);
-IndexedFaceSet189.FdCoordIndex.Items.Add(213);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart52;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(213);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(212);
 IndexedFaceSet189.FdCoordIndex.Items.Add(216);
 IndexedFaceSet189.FdCoordIndex.Items.Add(213);
@@ -2452,12 +2585,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(213);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(217);
 IndexedFaceSet189.FdCoordIndex.Items.Add(214);
-IndexedFaceSet189.FdCoordIndex.Items.Add(215);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart53;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(215);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(217);
 IndexedFaceSet189.FdCoordIndex.Items.Add(216);
 IndexedFaceSet189.FdCoordIndex.Items.Add(214);
@@ -2496,12 +2629,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(195);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(159);
 IndexedFaceSet189.FdCoordIndex.Items.Add(195);
-IndexedFaceSet189.FdCoordIndex.Items.Add(164);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart54;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(164);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(159);
 IndexedFaceSet189.FdCoordIndex.Items.Add(164);
 IndexedFaceSet189.FdCoordIndex.Items.Add(157);
@@ -2540,12 +2673,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(195);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(193);
 IndexedFaceSet189.FdCoordIndex.Items.Add(197);
-IndexedFaceSet189.FdCoordIndex.Items.Add(199);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart55;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(199);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(193);
 IndexedFaceSet189.FdCoordIndex.Items.Add(198);
 IndexedFaceSet189.FdCoordIndex.Items.Add(197);
@@ -2584,12 +2717,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(200);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(204);
 IndexedFaceSet189.FdCoordIndex.Items.Add(201);
-IndexedFaceSet189.FdCoordIndex.Items.Add(202);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart56;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(202);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(204);
 IndexedFaceSet189.FdCoordIndex.Items.Add(203);
 IndexedFaceSet189.FdCoordIndex.Items.Add(201);
@@ -2628,12 +2761,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(180);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(179);
 IndexedFaceSet189.FdCoordIndex.Items.Add(182);
-IndexedFaceSet189.FdCoordIndex.Items.Add(183);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart57;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(183);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(182);
 IndexedFaceSet189.FdCoordIndex.Items.Add(186);
 IndexedFaceSet189.FdCoordIndex.Items.Add(183);
@@ -2672,12 +2805,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(187);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(184);
 IndexedFaceSet189.FdCoordIndex.Items.Add(190);
-IndexedFaceSet189.FdCoordIndex.Items.Add(186);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart58;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(186);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(184);
 IndexedFaceSet189.FdCoordIndex.Items.Add(188);
 IndexedFaceSet189.FdCoordIndex.Items.Add(190);
@@ -2716,12 +2849,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(190);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(153);
 IndexedFaceSet189.FdCoordIndex.Items.Add(163);
-IndexedFaceSet189.FdCoordIndex.Items.Add(156);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart59;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(156);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(153);
 IndexedFaceSet189.FdCoordIndex.Items.Add(168);
 IndexedFaceSet189.FdCoordIndex.Items.Add(163);
@@ -2760,12 +2893,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(167);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(166);
 IndexedFaceSet189.FdCoordIndex.Items.Add(169);
-IndexedFaceSet189.FdCoordIndex.Items.Add(170);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart60;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(170);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(169);
 IndexedFaceSet189.FdCoordIndex.Items.Add(173);
 IndexedFaceSet189.FdCoordIndex.Items.Add(170);
@@ -2804,12 +2937,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(174);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(173);
 IndexedFaceSet189.FdCoordIndex.Items.Add(175);
-IndexedFaceSet189.FdCoordIndex.Items.Add(177);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart61;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(177);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(173);
 IndexedFaceSet189.FdCoordIndex.Items.Add(171);
 IndexedFaceSet189.FdCoordIndex.Items.Add(175);
@@ -2848,12 +2981,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(177);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(86);
 IndexedFaceSet189.FdCoordIndex.Items.Add(30);
-IndexedFaceSet189.FdCoordIndex.Items.Add(221);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart62;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(221);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(86);
 IndexedFaceSet189.FdCoordIndex.Items.Add(221);
 IndexedFaceSet189.FdCoordIndex.Items.Add(219);
@@ -2892,12 +3025,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(35);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(35);
 IndexedFaceSet189.FdCoordIndex.Items.Add(33);
-IndexedFaceSet189.FdCoordIndex.Items.Add(219);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart63;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(219);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(33);
 IndexedFaceSet189.FdCoordIndex.Items.Add(220);
 IndexedFaceSet189.FdCoordIndex.Items.Add(219);
@@ -2936,12 +3069,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(33);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(33);
 IndexedFaceSet189.FdCoordIndex.Items.Add(229);
-IndexedFaceSet189.FdCoordIndex.Items.Add(227);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart64;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(227);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(33);
 IndexedFaceSet189.FdCoordIndex.Items.Add(227);
 IndexedFaceSet189.FdCoordIndex.Items.Add(34);
@@ -2980,13 +3113,13 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(231);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(227);
 IndexedFaceSet189.FdCoordIndex.Items.Add(231);
-IndexedFaceSet189.FdCoordIndex.Items.Add(226);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart65;
 begin
 IndexedFaceSet189.FdCoordIndex.Items.Add(226);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet189.FdCoordIndex.Items.Add(226);
 IndexedFaceSet189.FdCoordIndex.Items.Add(231);
 IndexedFaceSet189.FdCoordIndex.Items.Add(234);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
@@ -3024,12 +3157,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(235);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(235);
 IndexedFaceSet189.FdCoordIndex.Items.Add(239);
-IndexedFaceSet189.FdCoordIndex.Items.Add(243);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart66;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(243);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(235);
 IndexedFaceSet189.FdCoordIndex.Items.Add(243);
 IndexedFaceSet189.FdCoordIndex.Items.Add(238);
@@ -3068,12 +3201,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(239);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(243);
 IndexedFaceSet189.FdCoordIndex.Items.Add(239);
-IndexedFaceSet189.FdCoordIndex.Items.Add(245);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart67;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(245);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(243);
 IndexedFaceSet189.FdCoordIndex.Items.Add(245);
 IndexedFaceSet189.FdCoordIndex.Items.Add(242);
@@ -3112,12 +3245,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(250);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(241);
 IndexedFaceSet189.FdCoordIndex.Items.Add(240);
-IndexedFaceSet189.FdCoordIndex.Items.Add(250);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart68;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(250);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(241);
 IndexedFaceSet189.FdCoordIndex.Items.Add(250);
 IndexedFaceSet189.FdCoordIndex.Items.Add(252);
@@ -3156,13 +3289,13 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(257);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(254);
 IndexedFaceSet189.FdCoordIndex.Items.Add(260);
-IndexedFaceSet189.FdCoordIndex.Items.Add(257);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart69;
 begin
 IndexedFaceSet189.FdCoordIndex.Items.Add(257);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet189.FdCoordIndex.Items.Add(257);
 IndexedFaceSet189.FdCoordIndex.Items.Add(260);
 IndexedFaceSet189.FdCoordIndex.Items.Add(259);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
@@ -3200,12 +3333,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(273);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(248);
 IndexedFaceSet189.FdCoordIndex.Items.Add(273);
-IndexedFaceSet189.FdCoordIndex.Items.Add(275);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart70;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(275);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(248);
 IndexedFaceSet189.FdCoordIndex.Items.Add(275);
 IndexedFaceSet189.FdCoordIndex.Items.Add(250);
@@ -3244,12 +3377,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(274);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(247);
 IndexedFaceSet189.FdCoordIndex.Items.Add(249);
-IndexedFaceSet189.FdCoordIndex.Items.Add(274);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart71;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(274);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(272);
 IndexedFaceSet189.FdCoordIndex.Items.Add(247);
 IndexedFaceSet189.FdCoordIndex.Items.Add(274);
@@ -3288,12 +3421,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(261);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(255);
 IndexedFaceSet189.FdCoordIndex.Items.Add(256);
-IndexedFaceSet189.FdCoordIndex.Items.Add(271);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart72;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(271);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(270);
 IndexedFaceSet189.FdCoordIndex.Items.Add(255);
 IndexedFaceSet189.FdCoordIndex.Items.Add(271);
@@ -3332,12 +3465,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(260);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(264);
 IndexedFaceSet189.FdCoordIndex.Items.Add(267);
-IndexedFaceSet189.FdCoordIndex.Items.Add(265);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart73;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(265);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(264);
 IndexedFaceSet189.FdCoordIndex.Items.Add(265);
 IndexedFaceSet189.FdCoordIndex.Items.Add(268);
@@ -3376,12 +3509,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(278);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(277);
 IndexedFaceSet189.FdCoordIndex.Items.Add(322);
-IndexedFaceSet189.FdCoordIndex.Items.Add(323);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart74;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(323);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(281);
 IndexedFaceSet189.FdCoordIndex.Items.Add(324);
 IndexedFaceSet189.FdCoordIndex.Items.Add(322);
@@ -3420,13 +3553,13 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(326);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(322);
 IndexedFaceSet189.FdCoordIndex.Items.Add(326);
-IndexedFaceSet189.FdCoordIndex.Items.Add(323);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart75;
 begin
 IndexedFaceSet189.FdCoordIndex.Items.Add(323);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet189.FdCoordIndex.Items.Add(323);
 IndexedFaceSet189.FdCoordIndex.Items.Add(326);
 IndexedFaceSet189.FdCoordIndex.Items.Add(327);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
@@ -3464,12 +3597,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(329);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(333);
 IndexedFaceSet189.FdCoordIndex.Items.Add(332);
-IndexedFaceSet189.FdCoordIndex.Items.Add(329);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart76;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(329);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(333);
 IndexedFaceSet189.FdCoordIndex.Items.Add(329);
 IndexedFaceSet189.FdCoordIndex.Items.Add(331);
@@ -3508,12 +3641,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(281);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(275);
 IndexedFaceSet189.FdCoordIndex.Items.Add(309);
-IndexedFaceSet189.FdCoordIndex.Items.Add(310);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart77;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(310);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(275);
 IndexedFaceSet189.FdCoordIndex.Items.Add(311);
 IndexedFaceSet189.FdCoordIndex.Items.Add(309);
@@ -3552,12 +3685,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(315);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(315);
 IndexedFaceSet189.FdCoordIndex.Items.Add(316);
-IndexedFaceSet189.FdCoordIndex.Items.Add(319);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart78;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(319);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(309);
 IndexedFaceSet189.FdCoordIndex.Items.Add(311);
 IndexedFaceSet189.FdCoordIndex.Items.Add(315);
@@ -3596,12 +3729,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(318);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(316);
 IndexedFaceSet189.FdCoordIndex.Items.Add(312);
-IndexedFaceSet189.FdCoordIndex.Items.Add(318);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart79;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(318);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(320);
 IndexedFaceSet189.FdCoordIndex.Items.Add(316);
 IndexedFaceSet189.FdCoordIndex.Items.Add(318);
@@ -3640,12 +3773,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(296);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(273);
 IndexedFaceSet189.FdCoordIndex.Items.Add(279);
-IndexedFaceSet189.FdCoordIndex.Items.Add(296);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart80;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(296);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(280);
 IndexedFaceSet189.FdCoordIndex.Items.Add(296);
 IndexedFaceSet189.FdCoordIndex.Items.Add(297);
@@ -3684,13 +3817,13 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(301);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(299);
 IndexedFaceSet189.FdCoordIndex.Items.Add(303);
-IndexedFaceSet189.FdCoordIndex.Items.Add(302);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart81;
 begin
 IndexedFaceSet189.FdCoordIndex.Items.Add(302);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet189.FdCoordIndex.Items.Add(302);
 IndexedFaceSet189.FdCoordIndex.Items.Add(303);
 IndexedFaceSet189.FdCoordIndex.Items.Add(306);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
@@ -3728,12 +3861,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(304);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(307);
 IndexedFaceSet189.FdCoordIndex.Items.Add(304);
-IndexedFaceSet189.FdCoordIndex.Items.Add(306);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart82;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(306);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(307);
 IndexedFaceSet189.FdCoordIndex.Items.Add(306);
 IndexedFaceSet189.FdCoordIndex.Items.Add(303);
@@ -3772,12 +3905,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(279);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(270);
 IndexedFaceSet189.FdCoordIndex.Items.Add(279);
-IndexedFaceSet189.FdCoordIndex.Items.Add(273);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart83;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(273);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(279);
 IndexedFaceSet189.FdCoordIndex.Items.Add(283);
 IndexedFaceSet189.FdCoordIndex.Items.Add(284);
@@ -3816,12 +3949,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(284);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(286);
 IndexedFaceSet189.FdCoordIndex.Items.Add(290);
-IndexedFaceSet189.FdCoordIndex.Items.Add(289);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart84;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(289);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(289);
 IndexedFaceSet189.FdCoordIndex.Items.Add(290);
 IndexedFaceSet189.FdCoordIndex.Items.Add(293);
@@ -3860,12 +3993,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(291);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(294);
 IndexedFaceSet189.FdCoordIndex.Items.Add(291);
-IndexedFaceSet189.FdCoordIndex.Items.Add(293);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart85;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(293);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(294);
 IndexedFaceSet189.FdCoordIndex.Items.Add(293);
 IndexedFaceSet189.FdCoordIndex.Items.Add(290);
@@ -3904,13 +4037,13 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(97);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(334);
 IndexedFaceSet189.FdCoordIndex.Items.Add(341);
-IndexedFaceSet189.FdCoordIndex.Items.Add(336);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart86;
 begin
 IndexedFaceSet189.FdCoordIndex.Items.Add(336);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet189.FdCoordIndex.Items.Add(336);
 IndexedFaceSet189.FdCoordIndex.Items.Add(341);
 IndexedFaceSet189.FdCoordIndex.Items.Add(338);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
@@ -3948,12 +4081,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(338);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(338);
 IndexedFaceSet189.FdCoordIndex.Items.Add(342);
-IndexedFaceSet189.FdCoordIndex.Items.Add(340);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart87;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(340);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(340);
 IndexedFaceSet189.FdCoordIndex.Items.Add(342);
 IndexedFaceSet189.FdCoordIndex.Items.Add(344);
@@ -3992,12 +4125,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(344);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(71);
 IndexedFaceSet189.FdCoordIndex.Items.Add(346);
-IndexedFaceSet189.FdCoordIndex.Items.Add(348);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart88;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(348);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(71);
 IndexedFaceSet189.FdCoordIndex.Items.Add(344);
 IndexedFaceSet189.FdCoordIndex.Items.Add(346);
@@ -4036,12 +4169,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(353);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(349);
 IndexedFaceSet189.FdCoordIndex.Items.Add(353);
-IndexedFaceSet189.FdCoordIndex.Items.Add(355);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart89;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(355);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(349);
 IndexedFaceSet189.FdCoordIndex.Items.Add(355);
 IndexedFaceSet189.FdCoordIndex.Items.Add(351);
@@ -4080,12 +4213,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(360);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(353);
 IndexedFaceSet189.FdCoordIndex.Items.Add(360);
-IndexedFaceSet189.FdCoordIndex.Items.Add(361);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart90;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(361);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(353);
 IndexedFaceSet189.FdCoordIndex.Items.Add(361);
 IndexedFaceSet189.FdCoordIndex.Items.Add(355);
@@ -4124,12 +4257,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(359);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(354);
 IndexedFaceSet189.FdCoordIndex.Items.Add(361);
-IndexedFaceSet189.FdCoordIndex.Items.Add(360);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart91;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(360);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(354);
 IndexedFaceSet189.FdCoordIndex.Items.Add(355);
 IndexedFaceSet189.FdCoordIndex.Items.Add(361);
@@ -4168,12 +4301,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(362);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(362);
 IndexedFaceSet189.FdCoordIndex.Items.Add(369);
-IndexedFaceSet189.FdCoordIndex.Items.Add(367);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart92;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(367);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(362);
 IndexedFaceSet189.FdCoordIndex.Items.Add(367);
 IndexedFaceSet189.FdCoordIndex.Items.Add(365);
@@ -4212,13 +4345,13 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(371);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(369);
 IndexedFaceSet189.FdCoordIndex.Items.Add(371);
-IndexedFaceSet189.FdCoordIndex.Items.Add(367);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart93;
 begin
 IndexedFaceSet189.FdCoordIndex.Items.Add(367);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet189.FdCoordIndex.Items.Add(367);
 IndexedFaceSet189.FdCoordIndex.Items.Add(371);
 IndexedFaceSet189.FdCoordIndex.Items.Add(368);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
@@ -4256,13 +4389,13 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(371);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(371);
 IndexedFaceSet189.FdCoordIndex.Items.Add(375);
-IndexedFaceSet189.FdCoordIndex.Items.Add(372);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart94;
 begin
 IndexedFaceSet189.FdCoordIndex.Items.Add(372);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet189.FdCoordIndex.Items.Add(372);
 IndexedFaceSet189.FdCoordIndex.Items.Add(375);
 IndexedFaceSet189.FdCoordIndex.Items.Add(376);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
@@ -4300,12 +4433,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(384);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(377);
 IndexedFaceSet189.FdCoordIndex.Items.Add(384);
-IndexedFaceSet189.FdCoordIndex.Items.Add(380);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart95;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(380);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(381);
 IndexedFaceSet189.FdCoordIndex.Items.Add(383);
 IndexedFaceSet189.FdCoordIndex.Items.Add(389);
@@ -4344,12 +4477,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(375);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(378);
 IndexedFaceSet189.FdCoordIndex.Items.Add(375);
-IndexedFaceSet189.FdCoordIndex.Items.Add(380);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart96;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(380);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(382);
 IndexedFaceSet189.FdCoordIndex.Items.Add(386);
 IndexedFaceSet189.FdCoordIndex.Items.Add(387);
@@ -4388,12 +4521,12 @@ IndexedFaceSet189.FdCoordIndex.Items.Add(385);
 IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet189.FdCoordIndex.Items.Add(382);
 IndexedFaceSet189.FdCoordIndex.Items.Add(385);
-IndexedFaceSet189.FdCoordIndex.Items.Add(386);
-IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitHumanoid2NoSegSitePart97;
 begin
+IndexedFaceSet189.FdCoordIndex.Items.Add(386);
+IndexedFaceSet189.FdCoordIndex.Items.Add(-1);
 Color190 := TColorNode.Create;
 Color190.FdColor.Items.Clear;
 Color190.FdColor.Items.Capacity := 693;
@@ -4432,12 +4565,12 @@ Color190.FdColor.Items.Add(Vector3(1, 1, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
-Color190.FdColor.Items.Add(Vector3(1, 1, 0));
-Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 end;
 
 procedure InitHumanoid2NoSegSitePart98;
 begin
+Color190.FdColor.Items.Add(Vector3(1, 1, 0));
+Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
@@ -4476,12 +4609,12 @@ Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
-Color190.FdColor.Items.Add(Vector3(0, 0, 1));
-Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 end;
 
 procedure InitHumanoid2NoSegSitePart99;
 begin
+Color190.FdColor.Items.Add(Vector3(0, 0, 1));
+Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
@@ -4520,12 +4653,12 @@ Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
-Color190.FdColor.Items.Add(Vector3(1, 1, 0));
-Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 end;
 
 procedure InitHumanoid2NoSegSitePart100;
 begin
+Color190.FdColor.Items.Add(Vector3(1, 1, 0));
+Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
@@ -4564,12 +4697,12 @@ Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
-Color190.FdColor.Items.Add(Vector3(0, 1, 0));
-Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 end;
 
 procedure InitHumanoid2NoSegSitePart101;
 begin
+Color190.FdColor.Items.Add(Vector3(0, 1, 0));
+Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
@@ -4608,12 +4741,12 @@ Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
-Color190.FdColor.Items.Add(Vector3(1, 0, 0));
-Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 end;
 
 procedure InitHumanoid2NoSegSitePart102;
 begin
+Color190.FdColor.Items.Add(Vector3(1, 0, 0));
+Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 1));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
@@ -4652,12 +4785,12 @@ Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
-Color190.FdColor.Items.Add(Vector3(0, 1, 0));
-Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 end;
 
 procedure InitHumanoid2NoSegSitePart103;
 begin
+Color190.FdColor.Items.Add(Vector3(0, 1, 0));
+Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
@@ -4696,12 +4829,12 @@ Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
-Color190.FdColor.Items.Add(Vector3(1, 0, 1));
-Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 end;
 
 procedure InitHumanoid2NoSegSitePart104;
 begin
+Color190.FdColor.Items.Add(Vector3(1, 0, 1));
+Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
@@ -4740,12 +4873,12 @@ Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
-Color190.FdColor.Items.Add(Vector3(0, 1, 0));
-Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 end;
 
 procedure InitHumanoid2NoSegSitePart105;
 begin
+Color190.FdColor.Items.Add(Vector3(0, 1, 0));
+Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
@@ -4784,12 +4917,12 @@ Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
-Color190.FdColor.Items.Add(Vector3(0, 1, 0));
-Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 end;
 
 procedure InitHumanoid2NoSegSitePart106;
 begin
+Color190.FdColor.Items.Add(Vector3(0, 1, 0));
+Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
@@ -4828,12 +4961,12 @@ Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
-Color190.FdColor.Items.Add(Vector3(0, 0, 1));
-Color190.FdColor.Items.Add(Vector3(0, 1, 1));
 end;
 
 procedure InitHumanoid2NoSegSitePart107;
 begin
+Color190.FdColor.Items.Add(Vector3(0, 0, 1));
+Color190.FdColor.Items.Add(Vector3(0, 1, 1));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
@@ -4872,12 +5005,12 @@ Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
-Color190.FdColor.Items.Add(Vector3(1, 1, 0));
-Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 end;
 
 procedure InitHumanoid2NoSegSitePart108;
 begin
+Color190.FdColor.Items.Add(Vector3(1, 1, 0));
+Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 1));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
@@ -4916,12 +5049,12 @@ Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
-Color190.FdColor.Items.Add(Vector3(0, 1, 0));
-Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 end;
 
 procedure InitHumanoid2NoSegSitePart109;
 begin
+Color190.FdColor.Items.Add(Vector3(0, 1, 0));
+Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
@@ -4960,12 +5093,12 @@ Color190.FdColor.Items.Add(Vector3(1, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
-Color190.FdColor.Items.Add(Vector3(1, 0, 1));
-Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 end;
 
 procedure InitHumanoid2NoSegSitePart110;
 begin
+Color190.FdColor.Items.Add(Vector3(1, 0, 1));
+Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
@@ -5004,14 +5137,10 @@ Color190.FdColor.Items.Add(Vector3(0, 1, 1));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
-Color190.FdColor.Items.Add(Vector3(0, 1, 0));
-Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 end;
 
 procedure InitHumanoid2NoSegSitePart111;
 begin
-Color190.FdColor.Items.Add(Vector3(1, 0, 1));
-Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
@@ -5021,6 +5150,10 @@ Color190.FdColor.Items.Add(Vector3(1, 0, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
+Color190.FdColor.Items.Add(Vector3(1, 0, 0));
+Color190.FdColor.Items.Add(Vector3(1, 0, 1));
+Color190.FdColor.Items.Add(Vector3(0, 0, 1));
+Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
@@ -5048,12 +5181,12 @@ Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
-Color190.FdColor.Items.Add(Vector3(0, 0, 1));
-Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 end;
 
 procedure InitHumanoid2NoSegSitePart112;
 begin
+Color190.FdColor.Items.Add(Vector3(0, 0, 1));
+Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
@@ -5092,13 +5225,13 @@ Color190.FdColor.Items.Add(Vector3(1, 0, 1));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
-Color190.FdColor.Items.Add(Vector3(0, 0, 1));
-Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 end;
 
 procedure InitHumanoid2NoSegSitePart113;
 begin
 Color190.FdColor.Items.Add(Vector3(0, 0, 1));
+Color190.FdColor.Items.Add(Vector3(0, 1, 0));
+Color190.FdColor.Items.Add(Vector3(0, 0, 1));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
@@ -5136,12 +5269,12 @@ Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 0, 1));
-Color190.FdColor.Items.Add(Vector3(0, 1, 0));
-Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 end;
 
 procedure InitHumanoid2NoSegSitePart114;
 begin
+Color190.FdColor.Items.Add(Vector3(0, 1, 0));
+Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
 Color190.FdColor.Items.Add(Vector3(0, 1, 0));
 Color190.FdColor.Items.Add(Vector3(1, 1, 0));
@@ -5298,6 +5431,8 @@ begin
   InitHumanoid2NoSegSiteGroup0;
   InitHumanoid2NoSegSiteGroup1;
   InitHumanoid2NoSegSiteGroup2;
+  HAnimHumanoid41.FixJoints;
+  HAnimHumanoid41.ApplyRestPose;
   Result := X3D0;
 end;
 

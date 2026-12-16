@@ -1,5 +1,7 @@
 unit Teapot;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -8,34 +10,163 @@ function CreateTeapot: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, Math;
 
 var
   X3D0: TX3DRootNode;
-  Group18: TGroupNode;
-  WorldInfo19: TWorldInfoNode;
-  Background20: TBackgroundNode;
-  Viewpoint21: TViewpointNode;
-  Shape22: TShapeNode;
+  Group16: TGroupNode;
+  WorldInfo17: TWorldInfoNode;
+  Background18: TBackgroundNode;
+  Viewpoint19: TViewpointNode;
+  Shape20: TShapeNode;
+  Appearance21: TAppearanceNode;
+  Material22: TMaterialNode;
   IndexedFaceSet23: TIndexedFaceSetNode;
   Coordinate24: TCoordinateNode;
-  Appearance25: TAppearanceNode;
-  Material26: TMaterialNode;
-  Shape27: TShapeNode;
-  IndexedLineSet28: TIndexedLineSetNode;
-  Coordinate29: TCoordinateNode;
-  Color30: TColorNode;
+  Shape25: TShapeNode;
+  IndexedLineSet26: TIndexedLineSetNode;
+  Color27: TColorNode;
+  Coordinate28: TCoordinateNode;
+
+procedure AddLinePickGeometry(const AParent: TX3DNode; const AGeometry: TX3DNode);
+var
+  CoordNode: TCoordinateNode;
+  Pts: TMFVec3f;
+  VC, CoordIdx: TMFInt32;
+  PtIdx, Seg, Cnt, S, Idx1, Idx2, I: Integer;
+  ParentGroup: TAbstractGroupingNode;
+
+  procedure AddProxyCylinder(const Pt1, Pt2: TVector3);
+  var
+    D, M, RAxis: TVector3;
+    L, ALen, CA, RAng: Single;
+    R: TVector4;
+    TN: TTransformNode;
+    SN: TShapeNode;
+    CN: TCylinderNode;
+    AN: TAppearanceNode;
+    MN: TMaterialNode;
+  begin
+    D := Pt2 - Pt1;
+    L := Sqrt(Sqr(D.X) + Sqr(D.Y) + Sqr(D.Z));
+    if L < 0.0001 then Exit;
+    D := Vector3(D.X / L, D.Y / L, D.Z / L);
+    M := Vector3((Pt1.X + Pt2.X) * 0.5, (Pt1.Y + Pt2.Y) * 0.5, (Pt1.Z + Pt2.Z) * 0.5);
+
+    if D.Y > 0.9999 then
+      R := Vector4(0, 1, 0, 0)
+    else if D.Y < -0.9999 then
+      R := Vector4(1, 0, 0, Pi)
+    else
+    begin
+      RAxis := Vector3(D.Z, 0, -D.X);
+      ALen := Sqrt(Sqr(RAxis.X) + Sqr(RAxis.Y) + Sqr(RAxis.Z));
+      if ALen > 0.0001 then
+        RAxis := Vector3(RAxis.X / ALen, RAxis.Y / ALen, RAxis.Z / ALen)
+      else
+        RAxis := Vector3(1, 0, 0);
+      CA := D.Y;
+      if CA > 1.0 then CA := 1.0 else if CA < -1.0 then CA := -1.0;
+      RAng := ArcCos(CA);
+      R := Vector4(RAxis.X, RAxis.Y, RAxis.Z, RAng);
+    end;
+
+    TN := TTransformNode.Create;
+    TN.FdTranslation.Value := M;
+    TN.FdRotation.Value := R;
+
+    SN := TShapeNode.Create;
+    CN := TCylinderNode.Create;
+    CN.FdRadius.Value := 0.025;
+    CN.FdHeight.Value := L;
+    SN.FdGeometry.Value := CN;
+
+    AN := TAppearanceNode.Create;
+    MN := TMaterialNode.Create;
+    MN.FdTransparency.Value := 0.99;
+    AN.FdMaterial.Value := MN;
+    SN.FdAppearance.Value := AN;
+
+    TN.FdChildren.Add(SN);
+    ParentGroup.FdChildren.Add(TN);
+  end;
+
+begin
+  if (AParent = nil) or (AGeometry = nil) then Exit;
+  if not (AParent is TAbstractGroupingNode) then Exit;
+  ParentGroup := AParent as TAbstractGroupingNode;
+
+  if AGeometry is TLineSetNode then
+  begin
+    if TLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    VC := TLineSetNode(AGeometry).FdVertexCount;
+    PtIdx := 0;
+    if VC.Count > 0 then
+    begin
+      for Seg := 0 to VC.Count - 1 do
+      begin
+        Cnt := VC.Items[Seg];
+        if Cnt >= 2 then
+        begin
+          for S := 0 to Cnt - 2 do
+            if PtIdx + S + 1 < Pts.Count then
+              AddProxyCylinder(Pts.Items[PtIdx + S], Pts.Items[PtIdx + S + 1]);
+        end;
+        Inc(PtIdx, Cnt);
+      end;
+    end
+    else
+    begin
+      for S := 0 to Pts.Count - 2 do
+        AddProxyCylinder(Pts.Items[S], Pts.Items[S + 1]);
+    end;
+  end
+  else if AGeometry is TIndexedLineSetNode then
+  begin
+    if TIndexedLineSetNode(AGeometry).FdCoord.Value = nil then Exit;
+    if not (TIndexedLineSetNode(AGeometry).FdCoord.Value is TCoordinateNode) then Exit;
+    CoordNode := TCoordinateNode(TIndexedLineSetNode(AGeometry).FdCoord.Value);
+    Pts := CoordNode.FdPoint;
+    if Pts.Count < 2 then Exit;
+
+    CoordIdx := TIndexedLineSetNode(AGeometry).FdCoordIndex;
+    I := 0;
+    while I < CoordIdx.Count - 1 do
+    begin
+      Idx1 := CoordIdx.Items[I];
+      if Idx1 = -1 then
+      begin
+        Inc(I);
+        Continue;
+      end;
+      Idx2 := CoordIdx.Items[I + 1];
+      if Idx2 = -1 then
+      begin
+        Inc(I, 2);
+        Continue;
+      end;
+      if (Idx1 >= 0) and (Idx1 < Pts.Count) and (Idx2 >= 0) and (Idx2 < Pts.Count) then
+        AddProxyCylinder(Pts.Items[Idx1], Pts.Items[Idx2]);
+      Inc(I);
+    end;
+  end;
+end;
 
 procedure InitTeapotPart0;
 begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Interchange';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 0;
+X3D0.ForceVersion.Minor := 1;
 X3D0.Meta['title'] := 'Teapot.x3d';
 X3D0.Meta['description'] := 'A watertight (solid) Utah Teapot Model converted from obj format.';
 X3D0.Meta['created'] := '20 March 2016';
-X3D0.Meta['modified'] := '20 October 2019';
+X3D0.Meta['modified'] := 'Fri, 11 Dec 2026 15:09:49 GMT';
 X3D0.Meta['creator'] := 'Pyarelal Knowles';
 X3D0.Meta['translator'] := 'Don Brutzman';
 X3D0.Meta['reference'] := 'wt_teapot.obj';
@@ -45,33 +176,39 @@ X3D0.Meta['reference'] := 'https://en.wikipedia.org/wiki/Utah_teapot';
 X3D0.Meta['reference'] := 'https://en.wikipedia.org/wiki/List_of_common_3D_test_models';
 X3D0.Meta['reference'] := 'http://www.realtimerendering.com/udacity/?load=demo/unit1-teapot-demo.js';
 X3D0.Meta['identifier'] := 'https://x3dgraphics.com/examples/X3dForAdvancedModeling/GeometricShapes/Teapot.x3d';
-X3D0.Meta['generator'] := 'Meshlab X3D Exported, http://meshlab.sourceforge.net';
-X3D0.Meta['generator'] := 'X3D-Edit 3.3, https://savage.nps.edu/X3D-Edit';
-X3D0.Meta['license'] := '../license.html';
-Group18 := TGroupNode.Create;
-WorldInfo19 := TWorldInfoNode.Create;
-WorldInfo19.Title := 'Teapot.x3d';
-Group18.FdChildren.Add(WorldInfo19);
-Background20 := TBackgroundNode.Create;
-Background20.SetSkyColor([Vector3(0.2, 0.4, 0.6)]);
-Group18.FdChildren.Add(Background20);
-Viewpoint21 := TViewpointNode.Create;
-Viewpoint21.CenterOfRotation := Vector3(0, 0.5, 0);
-Viewpoint21.Description := 'Newell Teapot';
-Viewpoint21.Position := Vector3(0, 0.5, 4);
-Group18.FdChildren.Add(Viewpoint21);
-Shape22 := TShapeNode.Create;
+X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';
+Group16 := TGroupNode.Create;
+WorldInfo17 := TWorldInfoNode.Create;
+WorldInfo17.Title := 'Teapot.x3d';
+Group16.FdChildren.Add(WorldInfo17);
+Background18 := TBackgroundNode.Create;
+Background18.SetSkyColor([Vector3(0.2, 0.4, 0.6)]);
+Group16.FdChildren.Add(Background18);
+Viewpoint19 := TViewpointNode.Create;
+Viewpoint19.Description := 'Newell Teapot';
+Viewpoint19.Position := Vector3(0, 0.5, 4);
+Viewpoint19.CenterOfRotation := Vector3(0, 0.5, 0);
+Group16.FdChildren.Add(Viewpoint19);
+Shape20 := TShapeNode.Create;
+Appearance21 := TAppearanceNode.Create;
+Material22 := TMaterialNode.Create;
+Material22.Transparency := 0.5;
+Appearance21.Material := Material22;
+Shape20.Appearance := Appearance21;
 IndexedFaceSet23 := TIndexedFaceSetNode.Create;
+IndexedFaceSet23.Solid := False;
 IndexedFaceSet23.Ccw := False;
-IndexedFaceSet23.ColorPerVertex := False;
-IndexedFaceSet23.FdCoordIndex.Items.Clear;
-IndexedFaceSet23.FdCoordIndex.Items.Capacity := 9856;
-IndexedFaceSet23.FdCoordIndex.Items.Add(0);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1);
+IndexedFaceSet23.CreaseAngle := 1.570796;
 end;
 
 procedure InitTeapotPart1;
 begin
+IndexedFaceSet23.ColorPerVertex := False;
+IndexedFaceSet23.NormalPerVertex := False;
+IndexedFaceSet23.FdCoordIndex.Items.Clear;
+IndexedFaceSet23.FdCoordIndex.Items.Capacity := 9856;
+IndexedFaceSet23.FdCoordIndex.Items.Add(0);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(2);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(3);
@@ -106,16 +243,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(11);
 IndexedFaceSet23.FdCoordIndex.Items.Add(10);
 IndexedFaceSet23.FdCoordIndex.Items.Add(12);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart2;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(13);
 IndexedFaceSet23.FdCoordIndex.Items.Add(11);
 IndexedFaceSet23.FdCoordIndex.Items.Add(12);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(13);
 IndexedFaceSet23.FdCoordIndex.Items.Add(12);
-end;
-
-procedure InitTeapotPart2;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(14);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(15);
@@ -150,16 +287,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(12);
 IndexedFaceSet23.FdCoordIndex.Items.Add(10);
 IndexedFaceSet23.FdCoordIndex.Items.Add(19);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart3;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(12);
 IndexedFaceSet23.FdCoordIndex.Items.Add(19);
 IndexedFaceSet23.FdCoordIndex.Items.Add(20);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(14);
 IndexedFaceSet23.FdCoordIndex.Items.Add(12);
-end;
-
-procedure InitTeapotPart3;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(20);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(14);
@@ -194,16 +331,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(19);
 IndexedFaceSet23.FdCoordIndex.Items.Add(24);
 IndexedFaceSet23.FdCoordIndex.Items.Add(25);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart4;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(20);
 IndexedFaceSet23.FdCoordIndex.Items.Add(19);
 IndexedFaceSet23.FdCoordIndex.Items.Add(25);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(20);
 IndexedFaceSet23.FdCoordIndex.Items.Add(25);
-end;
-
-procedure InitTeapotPart4;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(26);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(21);
@@ -238,16 +375,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(25);
 IndexedFaceSet23.FdCoordIndex.Items.Add(24);
 IndexedFaceSet23.FdCoordIndex.Items.Add(33);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart5;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(25);
 IndexedFaceSet23.FdCoordIndex.Items.Add(33);
 IndexedFaceSet23.FdCoordIndex.Items.Add(34);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(26);
 IndexedFaceSet23.FdCoordIndex.Items.Add(25);
-end;
-
-procedure InitTeapotPart5;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(34);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(26);
@@ -282,16 +419,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(33);
 IndexedFaceSet23.FdCoordIndex.Items.Add(40);
 IndexedFaceSet23.FdCoordIndex.Items.Add(41);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart6;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(34);
 IndexedFaceSet23.FdCoordIndex.Items.Add(33);
 IndexedFaceSet23.FdCoordIndex.Items.Add(41);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(34);
 IndexedFaceSet23.FdCoordIndex.Items.Add(41);
-end;
-
-procedure InitTeapotPart6;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(42);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(35);
@@ -326,16 +463,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(41);
 IndexedFaceSet23.FdCoordIndex.Items.Add(40);
 IndexedFaceSet23.FdCoordIndex.Items.Add(47);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart7;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(41);
 IndexedFaceSet23.FdCoordIndex.Items.Add(47);
 IndexedFaceSet23.FdCoordIndex.Items.Add(48);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(42);
 IndexedFaceSet23.FdCoordIndex.Items.Add(41);
-end;
-
-procedure InitTeapotPart7;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(48);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(42);
@@ -370,16 +507,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(47);
 IndexedFaceSet23.FdCoordIndex.Items.Add(45);
 IndexedFaceSet23.FdCoordIndex.Items.Add(55);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart8;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(48);
 IndexedFaceSet23.FdCoordIndex.Items.Add(47);
 IndexedFaceSet23.FdCoordIndex.Items.Add(55);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(48);
 IndexedFaceSet23.FdCoordIndex.Items.Add(55);
-end;
-
-procedure InitTeapotPart8;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(56);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(49);
@@ -414,16 +551,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(61);
 IndexedFaceSet23.FdCoordIndex.Items.Add(60);
 IndexedFaceSet23.FdCoordIndex.Items.Add(52);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart9;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(55);
 IndexedFaceSet23.FdCoordIndex.Items.Add(45);
 IndexedFaceSet23.FdCoordIndex.Items.Add(62);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(55);
 IndexedFaceSet23.FdCoordIndex.Items.Add(62);
-end;
-
-procedure InitTeapotPart9;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(63);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(56);
@@ -458,16 +595,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(59);
 IndexedFaceSet23.FdCoordIndex.Items.Add(66);
 IndexedFaceSet23.FdCoordIndex.Items.Add(67);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart10;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(52);
 IndexedFaceSet23.FdCoordIndex.Items.Add(54);
 IndexedFaceSet23.FdCoordIndex.Items.Add(68);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(69);
 IndexedFaceSet23.FdCoordIndex.Items.Add(70);
-end;
-
-procedure InitTeapotPart10;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(54);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(63);
@@ -502,16 +639,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(66);
 IndexedFaceSet23.FdCoordIndex.Items.Add(74);
 IndexedFaceSet23.FdCoordIndex.Items.Add(75);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart11;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(67);
 IndexedFaceSet23.FdCoordIndex.Items.Add(66);
 IndexedFaceSet23.FdCoordIndex.Items.Add(75);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(67);
 IndexedFaceSet23.FdCoordIndex.Items.Add(75);
-end;
-
-procedure InitTeapotPart11;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(76);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(68);
@@ -546,16 +683,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(74);
 IndexedFaceSet23.FdCoordIndex.Items.Add(79);
 IndexedFaceSet23.FdCoordIndex.Items.Add(80);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart12;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(75);
 IndexedFaceSet23.FdCoordIndex.Items.Add(74);
 IndexedFaceSet23.FdCoordIndex.Items.Add(80);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(75);
 IndexedFaceSet23.FdCoordIndex.Items.Add(80);
-end;
-
-procedure InitTeapotPart12;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(81);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(76);
@@ -590,16 +727,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(79);
 IndexedFaceSet23.FdCoordIndex.Items.Add(84);
 IndexedFaceSet23.FdCoordIndex.Items.Add(85);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart13;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(80);
 IndexedFaceSet23.FdCoordIndex.Items.Add(79);
 IndexedFaceSet23.FdCoordIndex.Items.Add(85);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(80);
 IndexedFaceSet23.FdCoordIndex.Items.Add(85);
-end;
-
-procedure InitTeapotPart13;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(86);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(81);
@@ -634,16 +771,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(85);
 IndexedFaceSet23.FdCoordIndex.Items.Add(84);
 IndexedFaceSet23.FdCoordIndex.Items.Add(3);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart14;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(85);
 IndexedFaceSet23.FdCoordIndex.Items.Add(3);
 IndexedFaceSet23.FdCoordIndex.Items.Add(7);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(86);
 IndexedFaceSet23.FdCoordIndex.Items.Add(85);
-end;
-
-procedure InitTeapotPart14;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(7);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(86);
@@ -678,16 +815,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(92);
 IndexedFaceSet23.FdCoordIndex.Items.Add(90);
 IndexedFaceSet23.FdCoordIndex.Items.Add(91);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(92);
-IndexedFaceSet23.FdCoordIndex.Items.Add(91);
-IndexedFaceSet23.FdCoordIndex.Items.Add(93);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(94);
-IndexedFaceSet23.FdCoordIndex.Items.Add(92);
 end;
 
 procedure InitTeapotPart15;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(92);
+IndexedFaceSet23.FdCoordIndex.Items.Add(91);
+IndexedFaceSet23.FdCoordIndex.Items.Add(93);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(94);
+IndexedFaceSet23.FdCoordIndex.Items.Add(92);
 IndexedFaceSet23.FdCoordIndex.Items.Add(93);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(94);
@@ -722,16 +859,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(91);
 IndexedFaceSet23.FdCoordIndex.Items.Add(14);
 IndexedFaceSet23.FdCoordIndex.Items.Add(21);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(91);
-IndexedFaceSet23.FdCoordIndex.Items.Add(21);
-IndexedFaceSet23.FdCoordIndex.Items.Add(102);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(93);
-IndexedFaceSet23.FdCoordIndex.Items.Add(91);
 end;
 
 procedure InitTeapotPart16;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(91);
+IndexedFaceSet23.FdCoordIndex.Items.Add(21);
+IndexedFaceSet23.FdCoordIndex.Items.Add(102);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(93);
+IndexedFaceSet23.FdCoordIndex.Items.Add(91);
 IndexedFaceSet23.FdCoordIndex.Items.Add(102);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(93);
@@ -766,16 +903,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(101);
 IndexedFaceSet23.FdCoordIndex.Items.Add(99);
 IndexedFaceSet23.FdCoordIndex.Items.Add(106);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart17;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(101);
 IndexedFaceSet23.FdCoordIndex.Items.Add(106);
 IndexedFaceSet23.FdCoordIndex.Items.Add(107);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(102);
 IndexedFaceSet23.FdCoordIndex.Items.Add(21);
-end;
-
-procedure InitTeapotPart17;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(27);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(102);
@@ -810,16 +947,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(106);
 IndexedFaceSet23.FdCoordIndex.Items.Add(105);
 IndexedFaceSet23.FdCoordIndex.Items.Add(111);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(106);
-IndexedFaceSet23.FdCoordIndex.Items.Add(111);
-IndexedFaceSet23.FdCoordIndex.Items.Add(112);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(107);
-IndexedFaceSet23.FdCoordIndex.Items.Add(106);
 end;
 
 procedure InitTeapotPart18;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(106);
+IndexedFaceSet23.FdCoordIndex.Items.Add(111);
+IndexedFaceSet23.FdCoordIndex.Items.Add(112);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(107);
+IndexedFaceSet23.FdCoordIndex.Items.Add(106);
 IndexedFaceSet23.FdCoordIndex.Items.Add(112);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(107);
@@ -854,16 +991,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(111);
 IndexedFaceSet23.FdCoordIndex.Items.Add(110);
 IndexedFaceSet23.FdCoordIndex.Items.Add(116);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart19;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(111);
 IndexedFaceSet23.FdCoordIndex.Items.Add(116);
 IndexedFaceSet23.FdCoordIndex.Items.Add(117);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(112);
 IndexedFaceSet23.FdCoordIndex.Items.Add(111);
-end;
-
-procedure InitTeapotPart19;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(117);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(112);
@@ -898,16 +1035,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(116);
 IndexedFaceSet23.FdCoordIndex.Items.Add(120);
 IndexedFaceSet23.FdCoordIndex.Items.Add(121);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart20;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(117);
 IndexedFaceSet23.FdCoordIndex.Items.Add(116);
 IndexedFaceSet23.FdCoordIndex.Items.Add(121);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(117);
 IndexedFaceSet23.FdCoordIndex.Items.Add(121);
-end;
-
-procedure InitTeapotPart20;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(122);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(118);
@@ -942,16 +1079,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(121);
 IndexedFaceSet23.FdCoordIndex.Items.Add(120);
 IndexedFaceSet23.FdCoordIndex.Items.Add(125);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart21;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(121);
 IndexedFaceSet23.FdCoordIndex.Items.Add(125);
 IndexedFaceSet23.FdCoordIndex.Items.Add(126);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(122);
 IndexedFaceSet23.FdCoordIndex.Items.Add(121);
-end;
-
-procedure InitTeapotPart21;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(126);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(122);
@@ -986,16 +1123,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(125);
 IndexedFaceSet23.FdCoordIndex.Items.Add(124);
 IndexedFaceSet23.FdCoordIndex.Items.Add(131);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart22;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(125);
 IndexedFaceSet23.FdCoordIndex.Items.Add(131);
 IndexedFaceSet23.FdCoordIndex.Items.Add(132);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(126);
 IndexedFaceSet23.FdCoordIndex.Items.Add(125);
-end;
-
-procedure InitTeapotPart22;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(132);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(126);
@@ -1030,16 +1167,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(131);
 IndexedFaceSet23.FdCoordIndex.Items.Add(67);
 IndexedFaceSet23.FdCoordIndex.Items.Add(139);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart23;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(132);
 IndexedFaceSet23.FdCoordIndex.Items.Add(131);
 IndexedFaceSet23.FdCoordIndex.Items.Add(139);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(132);
 IndexedFaceSet23.FdCoordIndex.Items.Add(139);
-end;
-
-procedure InitTeapotPart23;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(140);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(133);
@@ -1074,16 +1211,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(137);
 IndexedFaceSet23.FdCoordIndex.Items.Add(145);
 IndexedFaceSet23.FdCoordIndex.Items.Add(138);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart24;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(139);
 IndexedFaceSet23.FdCoordIndex.Items.Add(67);
 IndexedFaceSet23.FdCoordIndex.Items.Add(76);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(139);
 IndexedFaceSet23.FdCoordIndex.Items.Add(76);
-end;
-
-procedure InitTeapotPart24;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(146);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(140);
@@ -1118,16 +1255,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(137);
 IndexedFaceSet23.FdCoordIndex.Items.Add(149);
 IndexedFaceSet23.FdCoordIndex.Items.Add(145);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart25;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(150);
 IndexedFaceSet23.FdCoordIndex.Items.Add(129);
 IndexedFaceSet23.FdCoordIndex.Items.Add(151);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(150);
 IndexedFaceSet23.FdCoordIndex.Items.Add(123);
-end;
-
-procedure InitTeapotPart25;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(129);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(146);
@@ -1162,16 +1299,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(149);
 IndexedFaceSet23.FdCoordIndex.Items.Add(154);
 IndexedFaceSet23.FdCoordIndex.Items.Add(155);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart26;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(145);
 IndexedFaceSet23.FdCoordIndex.Items.Add(149);
 IndexedFaceSet23.FdCoordIndex.Items.Add(155);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(145);
 IndexedFaceSet23.FdCoordIndex.Items.Add(155);
-end;
-
-procedure InitTeapotPart26;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(156);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(143);
@@ -1206,16 +1343,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(154);
 IndexedFaceSet23.FdCoordIndex.Items.Add(159);
 IndexedFaceSet23.FdCoordIndex.Items.Add(160);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart27;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(155);
 IndexedFaceSet23.FdCoordIndex.Items.Add(154);
 IndexedFaceSet23.FdCoordIndex.Items.Add(160);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(155);
 IndexedFaceSet23.FdCoordIndex.Items.Add(160);
-end;
-
-procedure InitTeapotPart27;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(161);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(156);
@@ -1250,16 +1387,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(159);
 IndexedFaceSet23.FdCoordIndex.Items.Add(90);
 IndexedFaceSet23.FdCoordIndex.Items.Add(92);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart28;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(160);
 IndexedFaceSet23.FdCoordIndex.Items.Add(159);
 IndexedFaceSet23.FdCoordIndex.Items.Add(92);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(160);
 IndexedFaceSet23.FdCoordIndex.Items.Add(92);
-end;
-
-procedure InitTeapotPart28;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(94);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(161);
@@ -1294,16 +1431,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(167);
 IndexedFaceSet23.FdCoordIndex.Items.Add(168);
 IndexedFaceSet23.FdCoordIndex.Items.Add(169);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart29;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(170);
 IndexedFaceSet23.FdCoordIndex.Items.Add(167);
 IndexedFaceSet23.FdCoordIndex.Items.Add(171);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(170);
 IndexedFaceSet23.FdCoordIndex.Items.Add(171);
-end;
-
-procedure InitTeapotPart29;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(172);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(173);
@@ -1338,16 +1475,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(179);
 IndexedFaceSet23.FdCoordIndex.Items.Add(178);
 IndexedFaceSet23.FdCoordIndex.Items.Add(180);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart30;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(172);
 IndexedFaceSet23.FdCoordIndex.Items.Add(171);
 IndexedFaceSet23.FdCoordIndex.Items.Add(181);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(172);
 IndexedFaceSet23.FdCoordIndex.Items.Add(181);
-end;
-
-procedure InitTeapotPart30;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(182);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(174);
@@ -1382,16 +1519,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(180);
 IndexedFaceSet23.FdCoordIndex.Items.Add(185);
 IndexedFaceSet23.FdCoordIndex.Items.Add(186);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart31;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(187);
 IndexedFaceSet23.FdCoordIndex.Items.Add(181);
 IndexedFaceSet23.FdCoordIndex.Items.Add(188);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(189);
 IndexedFaceSet23.FdCoordIndex.Items.Add(188);
-end;
-
-procedure InitTeapotPart31;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(190);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(182);
@@ -1426,16 +1563,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(185);
 IndexedFaceSet23.FdCoordIndex.Items.Add(193);
 IndexedFaceSet23.FdCoordIndex.Items.Add(194);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart32;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(186);
 IndexedFaceSet23.FdCoordIndex.Items.Add(185);
 IndexedFaceSet23.FdCoordIndex.Items.Add(194);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(186);
 IndexedFaceSet23.FdCoordIndex.Items.Add(194);
-end;
-
-procedure InitTeapotPart32;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(195);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(191);
@@ -1470,16 +1607,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(194);
 IndexedFaceSet23.FdCoordIndex.Items.Add(199);
 IndexedFaceSet23.FdCoordIndex.Items.Add(200);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart33;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(195);
 IndexedFaceSet23.FdCoordIndex.Items.Add(194);
 IndexedFaceSet23.FdCoordIndex.Items.Add(200);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(195);
 IndexedFaceSet23.FdCoordIndex.Items.Add(200);
-end;
-
-procedure InitTeapotPart33;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(201);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(197);
@@ -1514,16 +1651,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(200);
 IndexedFaceSet23.FdCoordIndex.Items.Add(205);
 IndexedFaceSet23.FdCoordIndex.Items.Add(206);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart34;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(201);
 IndexedFaceSet23.FdCoordIndex.Items.Add(200);
 IndexedFaceSet23.FdCoordIndex.Items.Add(206);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(201);
 IndexedFaceSet23.FdCoordIndex.Items.Add(206);
-end;
-
-procedure InitTeapotPart34;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(207);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(203);
@@ -1558,16 +1695,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(206);
 IndexedFaceSet23.FdCoordIndex.Items.Add(211);
 IndexedFaceSet23.FdCoordIndex.Items.Add(212);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart35;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(207);
 IndexedFaceSet23.FdCoordIndex.Items.Add(206);
 IndexedFaceSet23.FdCoordIndex.Items.Add(212);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(207);
 IndexedFaceSet23.FdCoordIndex.Items.Add(212);
-end;
-
-procedure InitTeapotPart35;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(213);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(208);
@@ -1602,16 +1739,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(211);
 IndexedFaceSet23.FdCoordIndex.Items.Add(219);
 IndexedFaceSet23.FdCoordIndex.Items.Add(220);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart36;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(212);
 IndexedFaceSet23.FdCoordIndex.Items.Add(211);
 IndexedFaceSet23.FdCoordIndex.Items.Add(220);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(212);
 IndexedFaceSet23.FdCoordIndex.Items.Add(220);
-end;
-
-procedure InitTeapotPart36;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(221);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(213);
@@ -1646,16 +1783,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(220);
 IndexedFaceSet23.FdCoordIndex.Items.Add(225);
 IndexedFaceSet23.FdCoordIndex.Items.Add(226);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart37;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(221);
 IndexedFaceSet23.FdCoordIndex.Items.Add(220);
 IndexedFaceSet23.FdCoordIndex.Items.Add(226);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(221);
 IndexedFaceSet23.FdCoordIndex.Items.Add(226);
-end;
-
-procedure InitTeapotPart37;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(227);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(222);
@@ -1690,16 +1827,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(226);
 IndexedFaceSet23.FdCoordIndex.Items.Add(231);
 IndexedFaceSet23.FdCoordIndex.Items.Add(232);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart38;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(227);
 IndexedFaceSet23.FdCoordIndex.Items.Add(226);
 IndexedFaceSet23.FdCoordIndex.Items.Add(232);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(227);
 IndexedFaceSet23.FdCoordIndex.Items.Add(232);
-end;
-
-procedure InitTeapotPart38;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(233);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(228);
@@ -1734,16 +1871,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(232);
 IndexedFaceSet23.FdCoordIndex.Items.Add(231);
 IndexedFaceSet23.FdCoordIndex.Items.Add(240);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart39;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(232);
 IndexedFaceSet23.FdCoordIndex.Items.Add(240);
 IndexedFaceSet23.FdCoordIndex.Items.Add(241);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(233);
 IndexedFaceSet23.FdCoordIndex.Items.Add(232);
-end;
-
-procedure InitTeapotPart39;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(241);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(233);
@@ -1778,16 +1915,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(240);
 IndexedFaceSet23.FdCoordIndex.Items.Add(246);
 IndexedFaceSet23.FdCoordIndex.Items.Add(247);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart40;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(241);
 IndexedFaceSet23.FdCoordIndex.Items.Add(240);
 IndexedFaceSet23.FdCoordIndex.Items.Add(247);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(241);
 IndexedFaceSet23.FdCoordIndex.Items.Add(247);
-end;
-
-procedure InitTeapotPart40;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(248);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(242);
@@ -1822,16 +1959,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(247);
 IndexedFaceSet23.FdCoordIndex.Items.Add(246);
 IndexedFaceSet23.FdCoordIndex.Items.Add(170);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart41;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(247);
 IndexedFaceSet23.FdCoordIndex.Items.Add(170);
 IndexedFaceSet23.FdCoordIndex.Items.Add(173);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(248);
 IndexedFaceSet23.FdCoordIndex.Items.Add(247);
-end;
-
-procedure InitTeapotPart41;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(173);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(248);
@@ -1866,16 +2003,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(253);
 IndexedFaceSet23.FdCoordIndex.Items.Add(251);
 IndexedFaceSet23.FdCoordIndex.Items.Add(252);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(253);
-IndexedFaceSet23.FdCoordIndex.Items.Add(252);
-IndexedFaceSet23.FdCoordIndex.Items.Add(254);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(255);
-IndexedFaceSet23.FdCoordIndex.Items.Add(253);
 end;
 
 procedure InitTeapotPart42;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(253);
+IndexedFaceSet23.FdCoordIndex.Items.Add(252);
+IndexedFaceSet23.FdCoordIndex.Items.Add(254);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(255);
+IndexedFaceSet23.FdCoordIndex.Items.Add(253);
 IndexedFaceSet23.FdCoordIndex.Items.Add(254);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(255);
@@ -1910,16 +2047,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(252);
 IndexedFaceSet23.FdCoordIndex.Items.Add(180);
 IndexedFaceSet23.FdCoordIndex.Items.Add(186);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(252);
-IndexedFaceSet23.FdCoordIndex.Items.Add(186);
-IndexedFaceSet23.FdCoordIndex.Items.Add(263);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(254);
-IndexedFaceSet23.FdCoordIndex.Items.Add(252);
 end;
 
 procedure InitTeapotPart43;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(252);
+IndexedFaceSet23.FdCoordIndex.Items.Add(186);
+IndexedFaceSet23.FdCoordIndex.Items.Add(263);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(254);
+IndexedFaceSet23.FdCoordIndex.Items.Add(252);
 IndexedFaceSet23.FdCoordIndex.Items.Add(263);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(254);
@@ -1954,16 +2091,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(262);
 IndexedFaceSet23.FdCoordIndex.Items.Add(260);
 IndexedFaceSet23.FdCoordIndex.Items.Add(267);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart44;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(262);
 IndexedFaceSet23.FdCoordIndex.Items.Add(267);
 IndexedFaceSet23.FdCoordIndex.Items.Add(268);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(263);
 IndexedFaceSet23.FdCoordIndex.Items.Add(186);
-end;
-
-procedure InitTeapotPart44;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(195);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(263);
@@ -1998,16 +2135,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(267);
 IndexedFaceSet23.FdCoordIndex.Items.Add(266);
 IndexedFaceSet23.FdCoordIndex.Items.Add(272);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(267);
-IndexedFaceSet23.FdCoordIndex.Items.Add(272);
-IndexedFaceSet23.FdCoordIndex.Items.Add(273);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(268);
-IndexedFaceSet23.FdCoordIndex.Items.Add(267);
 end;
 
 procedure InitTeapotPart45;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(267);
+IndexedFaceSet23.FdCoordIndex.Items.Add(272);
+IndexedFaceSet23.FdCoordIndex.Items.Add(273);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(268);
+IndexedFaceSet23.FdCoordIndex.Items.Add(267);
 IndexedFaceSet23.FdCoordIndex.Items.Add(273);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(268);
@@ -2042,16 +2179,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(272);
 IndexedFaceSet23.FdCoordIndex.Items.Add(271);
 IndexedFaceSet23.FdCoordIndex.Items.Add(277);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart46;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(272);
 IndexedFaceSet23.FdCoordIndex.Items.Add(277);
 IndexedFaceSet23.FdCoordIndex.Items.Add(278);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(273);
 IndexedFaceSet23.FdCoordIndex.Items.Add(272);
-end;
-
-procedure InitTeapotPart46;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(278);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(273);
@@ -2086,16 +2223,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(277);
 IndexedFaceSet23.FdCoordIndex.Items.Add(276);
 IndexedFaceSet23.FdCoordIndex.Items.Add(282);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart47;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(277);
 IndexedFaceSet23.FdCoordIndex.Items.Add(282);
 IndexedFaceSet23.FdCoordIndex.Items.Add(283);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(278);
 IndexedFaceSet23.FdCoordIndex.Items.Add(277);
-end;
-
-procedure InitTeapotPart47;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(283);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(278);
@@ -2130,16 +2267,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(282);
 IndexedFaceSet23.FdCoordIndex.Items.Add(281);
 IndexedFaceSet23.FdCoordIndex.Items.Add(287);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart48;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(282);
 IndexedFaceSet23.FdCoordIndex.Items.Add(287);
 IndexedFaceSet23.FdCoordIndex.Items.Add(288);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(283);
 IndexedFaceSet23.FdCoordIndex.Items.Add(282);
-end;
-
-procedure InitTeapotPart48;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(288);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(283);
@@ -2174,16 +2311,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(287);
 IndexedFaceSet23.FdCoordIndex.Items.Add(213);
 IndexedFaceSet23.FdCoordIndex.Items.Add(222);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(287);
-IndexedFaceSet23.FdCoordIndex.Items.Add(222);
-IndexedFaceSet23.FdCoordIndex.Items.Add(293);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(288);
-IndexedFaceSet23.FdCoordIndex.Items.Add(287);
 end;
 
 procedure InitTeapotPart49;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(287);
+IndexedFaceSet23.FdCoordIndex.Items.Add(222);
+IndexedFaceSet23.FdCoordIndex.Items.Add(293);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(288);
+IndexedFaceSet23.FdCoordIndex.Items.Add(287);
 IndexedFaceSet23.FdCoordIndex.Items.Add(293);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(288);
@@ -2218,16 +2355,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(292);
 IndexedFaceSet23.FdCoordIndex.Items.Add(291);
 IndexedFaceSet23.FdCoordIndex.Items.Add(297);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart50;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(292);
 IndexedFaceSet23.FdCoordIndex.Items.Add(297);
 IndexedFaceSet23.FdCoordIndex.Items.Add(298);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(293);
 IndexedFaceSet23.FdCoordIndex.Items.Add(222);
-end;
-
-procedure InitTeapotPart50;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(228);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(293);
@@ -2262,16 +2399,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(297);
 IndexedFaceSet23.FdCoordIndex.Items.Add(296);
 IndexedFaceSet23.FdCoordIndex.Items.Add(302);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(297);
-IndexedFaceSet23.FdCoordIndex.Items.Add(302);
-IndexedFaceSet23.FdCoordIndex.Items.Add(303);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(298);
-IndexedFaceSet23.FdCoordIndex.Items.Add(297);
 end;
 
 procedure InitTeapotPart51;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(297);
+IndexedFaceSet23.FdCoordIndex.Items.Add(302);
+IndexedFaceSet23.FdCoordIndex.Items.Add(303);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(298);
+IndexedFaceSet23.FdCoordIndex.Items.Add(297);
 IndexedFaceSet23.FdCoordIndex.Items.Add(303);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(298);
@@ -2306,16 +2443,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(302);
 IndexedFaceSet23.FdCoordIndex.Items.Add(301);
 IndexedFaceSet23.FdCoordIndex.Items.Add(307);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart52;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(302);
 IndexedFaceSet23.FdCoordIndex.Items.Add(307);
 IndexedFaceSet23.FdCoordIndex.Items.Add(308);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(303);
 IndexedFaceSet23.FdCoordIndex.Items.Add(302);
-end;
-
-procedure InitTeapotPart52;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(308);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(303);
@@ -2350,16 +2487,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(307);
 IndexedFaceSet23.FdCoordIndex.Items.Add(306);
 IndexedFaceSet23.FdCoordIndex.Items.Add(312);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart53;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(307);
 IndexedFaceSet23.FdCoordIndex.Items.Add(312);
 IndexedFaceSet23.FdCoordIndex.Items.Add(313);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(308);
 IndexedFaceSet23.FdCoordIndex.Items.Add(307);
-end;
-
-procedure InitTeapotPart53;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(313);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(308);
@@ -2394,16 +2531,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(312);
 IndexedFaceSet23.FdCoordIndex.Items.Add(311);
 IndexedFaceSet23.FdCoordIndex.Items.Add(317);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart54;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(312);
 IndexedFaceSet23.FdCoordIndex.Items.Add(317);
 IndexedFaceSet23.FdCoordIndex.Items.Add(318);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(313);
 IndexedFaceSet23.FdCoordIndex.Items.Add(312);
-end;
-
-procedure InitTeapotPart54;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(318);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(313);
@@ -2438,16 +2575,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(317);
 IndexedFaceSet23.FdCoordIndex.Items.Add(250);
 IndexedFaceSet23.FdCoordIndex.Items.Add(179);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart55;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(317);
 IndexedFaceSet23.FdCoordIndex.Items.Add(179);
 IndexedFaceSet23.FdCoordIndex.Items.Add(251);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(318);
 IndexedFaceSet23.FdCoordIndex.Items.Add(317);
-end;
-
-procedure InitTeapotPart55;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(251);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(318);
@@ -2482,16 +2619,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(322);
 IndexedFaceSet23.FdCoordIndex.Items.Add(321);
 IndexedFaceSet23.FdCoordIndex.Items.Add(259);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart56;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(322);
 IndexedFaceSet23.FdCoordIndex.Items.Add(259);
 IndexedFaceSet23.FdCoordIndex.Items.Add(261);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(261);
 IndexedFaceSet23.FdCoordIndex.Items.Add(262);
-end;
-
-procedure InitTeapotPart56;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(323);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(310);
@@ -2526,16 +2663,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(261);
 IndexedFaceSet23.FdCoordIndex.Items.Add(332);
 IndexedFaceSet23.FdCoordIndex.Items.Add(330);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart57;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(286);
 IndexedFaceSet23.FdCoordIndex.Items.Add(292);
 IndexedFaceSet23.FdCoordIndex.Items.Add(327);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(274);
 IndexedFaceSet23.FdCoordIndex.Items.Add(280);
-end;
-
-procedure InitTeapotPart57;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(333);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(262);
@@ -2570,16 +2707,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(332);
 IndexedFaceSet23.FdCoordIndex.Items.Add(323);
 IndexedFaceSet23.FdCoordIndex.Items.Add(335);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart58;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(333);
 IndexedFaceSet23.FdCoordIndex.Items.Add(329);
 IndexedFaceSet23.FdCoordIndex.Items.Add(335);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(326);
 IndexedFaceSet23.FdCoordIndex.Items.Add(325);
-end;
-
-procedure InitTeapotPart58;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(335);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(325);
@@ -2614,16 +2751,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(342);
 IndexedFaceSet23.FdCoordIndex.Items.Add(340);
 IndexedFaceSet23.FdCoordIndex.Items.Add(341);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart59;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(342);
 IndexedFaceSet23.FdCoordIndex.Items.Add(341);
 IndexedFaceSet23.FdCoordIndex.Items.Add(343);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(344);
 IndexedFaceSet23.FdCoordIndex.Items.Add(342);
-end;
-
-procedure InitTeapotPart59;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(343);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(344);
@@ -2658,16 +2795,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(341);
 IndexedFaceSet23.FdCoordIndex.Items.Add(339);
 IndexedFaceSet23.FdCoordIndex.Items.Add(351);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart60;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(341);
 IndexedFaceSet23.FdCoordIndex.Items.Add(351);
 IndexedFaceSet23.FdCoordIndex.Items.Add(352);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(343);
 IndexedFaceSet23.FdCoordIndex.Items.Add(341);
-end;
-
-procedure InitTeapotPart60;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(352);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(343);
@@ -2702,16 +2839,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(351);
 IndexedFaceSet23.FdCoordIndex.Items.Add(350);
 IndexedFaceSet23.FdCoordIndex.Items.Add(357);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(351);
-IndexedFaceSet23.FdCoordIndex.Items.Add(357);
-IndexedFaceSet23.FdCoordIndex.Items.Add(358);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(352);
-IndexedFaceSet23.FdCoordIndex.Items.Add(351);
 end;
 
 procedure InitTeapotPart61;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(351);
+IndexedFaceSet23.FdCoordIndex.Items.Add(357);
+IndexedFaceSet23.FdCoordIndex.Items.Add(358);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(352);
+IndexedFaceSet23.FdCoordIndex.Items.Add(351);
 IndexedFaceSet23.FdCoordIndex.Items.Add(358);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(352);
@@ -2746,16 +2883,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(356);
 IndexedFaceSet23.FdCoordIndex.Items.Add(355);
 IndexedFaceSet23.FdCoordIndex.Items.Add(362);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart62;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(356);
 IndexedFaceSet23.FdCoordIndex.Items.Add(362);
 IndexedFaceSet23.FdCoordIndex.Items.Add(363);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(358);
 IndexedFaceSet23.FdCoordIndex.Items.Add(357);
-end;
-
-procedure InitTeapotPart62;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(364);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(358);
@@ -2790,16 +2927,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(362);
 IndexedFaceSet23.FdCoordIndex.Items.Add(361);
 IndexedFaceSet23.FdCoordIndex.Items.Add(368);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(362);
-IndexedFaceSet23.FdCoordIndex.Items.Add(368);
-IndexedFaceSet23.FdCoordIndex.Items.Add(369);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(363);
-IndexedFaceSet23.FdCoordIndex.Items.Add(362);
 end;
 
 procedure InitTeapotPart63;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(362);
+IndexedFaceSet23.FdCoordIndex.Items.Add(368);
+IndexedFaceSet23.FdCoordIndex.Items.Add(369);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(363);
+IndexedFaceSet23.FdCoordIndex.Items.Add(362);
 IndexedFaceSet23.FdCoordIndex.Items.Add(369);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(363);
@@ -2834,16 +2971,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(368);
 IndexedFaceSet23.FdCoordIndex.Items.Add(367);
 IndexedFaceSet23.FdCoordIndex.Items.Add(374);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart64;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(368);
 IndexedFaceSet23.FdCoordIndex.Items.Add(374);
 IndexedFaceSet23.FdCoordIndex.Items.Add(375);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(369);
 IndexedFaceSet23.FdCoordIndex.Items.Add(368);
-end;
-
-procedure InitTeapotPart64;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(375);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(369);
@@ -2878,16 +3015,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(374);
 IndexedFaceSet23.FdCoordIndex.Items.Add(373);
 IndexedFaceSet23.FdCoordIndex.Items.Add(380);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart65;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(374);
 IndexedFaceSet23.FdCoordIndex.Items.Add(380);
 IndexedFaceSet23.FdCoordIndex.Items.Add(381);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(375);
 IndexedFaceSet23.FdCoordIndex.Items.Add(374);
-end;
-
-procedure InitTeapotPart65;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(381);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(375);
@@ -2922,16 +3059,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(380);
 IndexedFaceSet23.FdCoordIndex.Items.Add(379);
 IndexedFaceSet23.FdCoordIndex.Items.Add(386);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart66;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(380);
 IndexedFaceSet23.FdCoordIndex.Items.Add(386);
 IndexedFaceSet23.FdCoordIndex.Items.Add(387);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(381);
 IndexedFaceSet23.FdCoordIndex.Items.Add(380);
-end;
-
-procedure InitTeapotPart66;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(387);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(381);
@@ -2966,16 +3103,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(386);
 IndexedFaceSet23.FdCoordIndex.Items.Add(385);
 IndexedFaceSet23.FdCoordIndex.Items.Add(392);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(386);
-IndexedFaceSet23.FdCoordIndex.Items.Add(392);
-IndexedFaceSet23.FdCoordIndex.Items.Add(393);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(387);
-IndexedFaceSet23.FdCoordIndex.Items.Add(386);
 end;
 
 procedure InitTeapotPart67;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(386);
+IndexedFaceSet23.FdCoordIndex.Items.Add(392);
+IndexedFaceSet23.FdCoordIndex.Items.Add(393);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(387);
+IndexedFaceSet23.FdCoordIndex.Items.Add(386);
 IndexedFaceSet23.FdCoordIndex.Items.Add(393);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(387);
@@ -3010,16 +3147,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(391);
 IndexedFaceSet23.FdCoordIndex.Items.Add(390);
 IndexedFaceSet23.FdCoordIndex.Items.Add(397);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart68;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(391);
 IndexedFaceSet23.FdCoordIndex.Items.Add(397);
 IndexedFaceSet23.FdCoordIndex.Items.Add(398);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(393);
 IndexedFaceSet23.FdCoordIndex.Items.Add(392);
-end;
-
-procedure InitTeapotPart68;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(399);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(393);
@@ -3054,16 +3191,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(397);
 IndexedFaceSet23.FdCoordIndex.Items.Add(396);
 IndexedFaceSet23.FdCoordIndex.Items.Add(403);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(397);
-IndexedFaceSet23.FdCoordIndex.Items.Add(403);
-IndexedFaceSet23.FdCoordIndex.Items.Add(404);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(398);
-IndexedFaceSet23.FdCoordIndex.Items.Add(397);
 end;
 
 procedure InitTeapotPart69;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(397);
+IndexedFaceSet23.FdCoordIndex.Items.Add(403);
+IndexedFaceSet23.FdCoordIndex.Items.Add(404);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(398);
+IndexedFaceSet23.FdCoordIndex.Items.Add(397);
 IndexedFaceSet23.FdCoordIndex.Items.Add(404);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(398);
@@ -3098,16 +3235,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(403);
 IndexedFaceSet23.FdCoordIndex.Items.Add(402);
 IndexedFaceSet23.FdCoordIndex.Items.Add(409);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart70;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(403);
 IndexedFaceSet23.FdCoordIndex.Items.Add(409);
 IndexedFaceSet23.FdCoordIndex.Items.Add(410);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(404);
 IndexedFaceSet23.FdCoordIndex.Items.Add(403);
-end;
-
-procedure InitTeapotPart70;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(410);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(404);
@@ -3142,16 +3279,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(409);
 IndexedFaceSet23.FdCoordIndex.Items.Add(408);
 IndexedFaceSet23.FdCoordIndex.Items.Add(415);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart71;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(409);
 IndexedFaceSet23.FdCoordIndex.Items.Add(415);
 IndexedFaceSet23.FdCoordIndex.Items.Add(416);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(410);
 IndexedFaceSet23.FdCoordIndex.Items.Add(409);
-end;
-
-procedure InitTeapotPart71;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(416);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(410);
@@ -3186,16 +3323,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(415);
 IndexedFaceSet23.FdCoordIndex.Items.Add(414);
 IndexedFaceSet23.FdCoordIndex.Items.Add(421);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart72;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(415);
 IndexedFaceSet23.FdCoordIndex.Items.Add(421);
 IndexedFaceSet23.FdCoordIndex.Items.Add(422);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(416);
 IndexedFaceSet23.FdCoordIndex.Items.Add(415);
-end;
-
-procedure InitTeapotPart72;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(422);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(416);
@@ -3230,16 +3367,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(421);
 IndexedFaceSet23.FdCoordIndex.Items.Add(420);
 IndexedFaceSet23.FdCoordIndex.Items.Add(426);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(421);
-IndexedFaceSet23.FdCoordIndex.Items.Add(426);
-IndexedFaceSet23.FdCoordIndex.Items.Add(427);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(422);
-IndexedFaceSet23.FdCoordIndex.Items.Add(421);
 end;
 
 procedure InitTeapotPart73;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(421);
+IndexedFaceSet23.FdCoordIndex.Items.Add(426);
+IndexedFaceSet23.FdCoordIndex.Items.Add(427);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(422);
+IndexedFaceSet23.FdCoordIndex.Items.Add(421);
 IndexedFaceSet23.FdCoordIndex.Items.Add(427);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(422);
@@ -3274,16 +3411,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(30);
 IndexedFaceSet23.FdCoordIndex.Items.Add(425);
 IndexedFaceSet23.FdCoordIndex.Items.Add(431);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart74;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(30);
 IndexedFaceSet23.FdCoordIndex.Items.Add(431);
 IndexedFaceSet23.FdCoordIndex.Items.Add(28);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(427);
 IndexedFaceSet23.FdCoordIndex.Items.Add(426);
-end;
-
-procedure InitTeapotPart74;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(432);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(427);
@@ -3318,16 +3455,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(431);
 IndexedFaceSet23.FdCoordIndex.Items.Add(430);
 IndexedFaceSet23.FdCoordIndex.Items.Add(436);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(431);
-IndexedFaceSet23.FdCoordIndex.Items.Add(436);
-IndexedFaceSet23.FdCoordIndex.Items.Add(437);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(28);
-IndexedFaceSet23.FdCoordIndex.Items.Add(431);
 end;
 
 procedure InitTeapotPart75;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(431);
+IndexedFaceSet23.FdCoordIndex.Items.Add(436);
+IndexedFaceSet23.FdCoordIndex.Items.Add(437);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(28);
+IndexedFaceSet23.FdCoordIndex.Items.Add(431);
 IndexedFaceSet23.FdCoordIndex.Items.Add(437);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(28);
@@ -3362,16 +3499,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(436);
 IndexedFaceSet23.FdCoordIndex.Items.Add(435);
 IndexedFaceSet23.FdCoordIndex.Items.Add(442);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart76;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(436);
 IndexedFaceSet23.FdCoordIndex.Items.Add(442);
 IndexedFaceSet23.FdCoordIndex.Items.Add(443);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(437);
 IndexedFaceSet23.FdCoordIndex.Items.Add(436);
-end;
-
-procedure InitTeapotPart76;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(443);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(437);
@@ -3406,16 +3543,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(442);
 IndexedFaceSet23.FdCoordIndex.Items.Add(441);
 IndexedFaceSet23.FdCoordIndex.Items.Add(448);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart77;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(442);
 IndexedFaceSet23.FdCoordIndex.Items.Add(448);
 IndexedFaceSet23.FdCoordIndex.Items.Add(449);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(443);
 IndexedFaceSet23.FdCoordIndex.Items.Add(442);
-end;
-
-procedure InitTeapotPart77;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(449);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(443);
@@ -3450,16 +3587,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(448);
 IndexedFaceSet23.FdCoordIndex.Items.Add(447);
 IndexedFaceSet23.FdCoordIndex.Items.Add(454);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart78;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(448);
 IndexedFaceSet23.FdCoordIndex.Items.Add(454);
 IndexedFaceSet23.FdCoordIndex.Items.Add(455);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(449);
 IndexedFaceSet23.FdCoordIndex.Items.Add(448);
-end;
-
-procedure InitTeapotPart78;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(455);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(449);
@@ -3494,16 +3631,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(454);
 IndexedFaceSet23.FdCoordIndex.Items.Add(453);
 IndexedFaceSet23.FdCoordIndex.Items.Add(460);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(454);
-IndexedFaceSet23.FdCoordIndex.Items.Add(460);
-IndexedFaceSet23.FdCoordIndex.Items.Add(461);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(455);
-IndexedFaceSet23.FdCoordIndex.Items.Add(454);
 end;
 
 procedure InitTeapotPart79;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(454);
+IndexedFaceSet23.FdCoordIndex.Items.Add(460);
+IndexedFaceSet23.FdCoordIndex.Items.Add(461);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(455);
+IndexedFaceSet23.FdCoordIndex.Items.Add(454);
 IndexedFaceSet23.FdCoordIndex.Items.Add(461);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(455);
@@ -3538,16 +3675,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(459);
 IndexedFaceSet23.FdCoordIndex.Items.Add(458);
 IndexedFaceSet23.FdCoordIndex.Items.Add(465);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart80;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(459);
 IndexedFaceSet23.FdCoordIndex.Items.Add(465);
 IndexedFaceSet23.FdCoordIndex.Items.Add(466);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(461);
 IndexedFaceSet23.FdCoordIndex.Items.Add(460);
-end;
-
-procedure InitTeapotPart80;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(467);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(461);
@@ -3582,16 +3719,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(465);
 IndexedFaceSet23.FdCoordIndex.Items.Add(464);
 IndexedFaceSet23.FdCoordIndex.Items.Add(471);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(465);
-IndexedFaceSet23.FdCoordIndex.Items.Add(471);
-IndexedFaceSet23.FdCoordIndex.Items.Add(472);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(466);
-IndexedFaceSet23.FdCoordIndex.Items.Add(465);
 end;
 
 procedure InitTeapotPart81;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(465);
+IndexedFaceSet23.FdCoordIndex.Items.Add(471);
+IndexedFaceSet23.FdCoordIndex.Items.Add(472);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(466);
+IndexedFaceSet23.FdCoordIndex.Items.Add(465);
 IndexedFaceSet23.FdCoordIndex.Items.Add(472);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(466);
@@ -3626,16 +3763,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(471);
 IndexedFaceSet23.FdCoordIndex.Items.Add(470);
 IndexedFaceSet23.FdCoordIndex.Items.Add(477);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart82;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(471);
 IndexedFaceSet23.FdCoordIndex.Items.Add(477);
 IndexedFaceSet23.FdCoordIndex.Items.Add(478);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(472);
 IndexedFaceSet23.FdCoordIndex.Items.Add(471);
-end;
-
-procedure InitTeapotPart82;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(478);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(472);
@@ -3670,16 +3807,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(477);
 IndexedFaceSet23.FdCoordIndex.Items.Add(476);
 IndexedFaceSet23.FdCoordIndex.Items.Add(483);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart83;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(477);
 IndexedFaceSet23.FdCoordIndex.Items.Add(483);
 IndexedFaceSet23.FdCoordIndex.Items.Add(484);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(478);
 IndexedFaceSet23.FdCoordIndex.Items.Add(477);
-end;
-
-procedure InitTeapotPart83;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(484);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(478);
@@ -3714,16 +3851,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(483);
 IndexedFaceSet23.FdCoordIndex.Items.Add(482);
 IndexedFaceSet23.FdCoordIndex.Items.Add(489);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart84;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(483);
 IndexedFaceSet23.FdCoordIndex.Items.Add(489);
 IndexedFaceSet23.FdCoordIndex.Items.Add(490);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(484);
 IndexedFaceSet23.FdCoordIndex.Items.Add(483);
-end;
-
-procedure InitTeapotPart84;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(490);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(484);
@@ -3758,16 +3895,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(489);
 IndexedFaceSet23.FdCoordIndex.Items.Add(488);
 IndexedFaceSet23.FdCoordIndex.Items.Add(495);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(489);
-IndexedFaceSet23.FdCoordIndex.Items.Add(495);
-IndexedFaceSet23.FdCoordIndex.Items.Add(496);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(490);
-IndexedFaceSet23.FdCoordIndex.Items.Add(489);
 end;
 
 procedure InitTeapotPart85;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(489);
+IndexedFaceSet23.FdCoordIndex.Items.Add(495);
+IndexedFaceSet23.FdCoordIndex.Items.Add(496);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(490);
+IndexedFaceSet23.FdCoordIndex.Items.Add(489);
 IndexedFaceSet23.FdCoordIndex.Items.Add(496);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(490);
@@ -3802,16 +3939,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(494);
 IndexedFaceSet23.FdCoordIndex.Items.Add(493);
 IndexedFaceSet23.FdCoordIndex.Items.Add(500);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart86;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(494);
 IndexedFaceSet23.FdCoordIndex.Items.Add(500);
 IndexedFaceSet23.FdCoordIndex.Items.Add(501);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(496);
 IndexedFaceSet23.FdCoordIndex.Items.Add(495);
-end;
-
-procedure InitTeapotPart86;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(337);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(337);
@@ -3846,16 +3983,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(500);
 IndexedFaceSet23.FdCoordIndex.Items.Add(499);
 IndexedFaceSet23.FdCoordIndex.Items.Add(344);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(500);
-IndexedFaceSet23.FdCoordIndex.Items.Add(344);
-IndexedFaceSet23.FdCoordIndex.Items.Add(346);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(501);
-IndexedFaceSet23.FdCoordIndex.Items.Add(500);
 end;
 
 procedure InitTeapotPart87;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(500);
+IndexedFaceSet23.FdCoordIndex.Items.Add(344);
+IndexedFaceSet23.FdCoordIndex.Items.Add(346);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(501);
+IndexedFaceSet23.FdCoordIndex.Items.Add(500);
 IndexedFaceSet23.FdCoordIndex.Items.Add(346);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(501);
@@ -3890,16 +4027,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(503);
 IndexedFaceSet23.FdCoordIndex.Items.Add(349);
 IndexedFaceSet23.FdCoordIndex.Items.Add(356);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(503);
-IndexedFaceSet23.FdCoordIndex.Items.Add(356);
-IndexedFaceSet23.FdCoordIndex.Items.Add(507);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(505);
-IndexedFaceSet23.FdCoordIndex.Items.Add(503);
 end;
 
 procedure InitTeapotPart88;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(503);
+IndexedFaceSet23.FdCoordIndex.Items.Add(356);
+IndexedFaceSet23.FdCoordIndex.Items.Add(507);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(505);
+IndexedFaceSet23.FdCoordIndex.Items.Add(503);
 IndexedFaceSet23.FdCoordIndex.Items.Add(507);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(505);
@@ -3934,16 +4071,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(513);
 IndexedFaceSet23.FdCoordIndex.Items.Add(190);
 IndexedFaceSet23.FdCoordIndex.Items.Add(512);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart89;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(513);
 IndexedFaceSet23.FdCoordIndex.Items.Add(512);
 IndexedFaceSet23.FdCoordIndex.Items.Add(514);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(507);
 IndexedFaceSet23.FdCoordIndex.Items.Add(356);
-end;
-
-procedure InitTeapotPart89;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(363);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(507);
@@ -3978,16 +4115,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(512);
 IndexedFaceSet23.FdCoordIndex.Items.Add(511);
 IndexedFaceSet23.FdCoordIndex.Items.Add(518);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(512);
-IndexedFaceSet23.FdCoordIndex.Items.Add(518);
-IndexedFaceSet23.FdCoordIndex.Items.Add(519);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(514);
-IndexedFaceSet23.FdCoordIndex.Items.Add(512);
 end;
 
 procedure InitTeapotPart90;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(512);
+IndexedFaceSet23.FdCoordIndex.Items.Add(518);
+IndexedFaceSet23.FdCoordIndex.Items.Add(519);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(514);
+IndexedFaceSet23.FdCoordIndex.Items.Add(512);
 IndexedFaceSet23.FdCoordIndex.Items.Add(519);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(514);
@@ -4022,16 +4159,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(518);
 IndexedFaceSet23.FdCoordIndex.Items.Add(517);
 IndexedFaceSet23.FdCoordIndex.Items.Add(523);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart91;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(518);
 IndexedFaceSet23.FdCoordIndex.Items.Add(523);
 IndexedFaceSet23.FdCoordIndex.Items.Add(524);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(519);
 IndexedFaceSet23.FdCoordIndex.Items.Add(518);
-end;
-
-procedure InitTeapotPart91;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(524);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(519);
@@ -4066,16 +4203,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(523);
 IndexedFaceSet23.FdCoordIndex.Items.Add(522);
 IndexedFaceSet23.FdCoordIndex.Items.Add(528);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart92;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(523);
 IndexedFaceSet23.FdCoordIndex.Items.Add(528);
 IndexedFaceSet23.FdCoordIndex.Items.Add(529);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(524);
 IndexedFaceSet23.FdCoordIndex.Items.Add(523);
-end;
-
-procedure InitTeapotPart92;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(529);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(524);
@@ -4110,16 +4247,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(528);
 IndexedFaceSet23.FdCoordIndex.Items.Add(527);
 IndexedFaceSet23.FdCoordIndex.Items.Add(533);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart93;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(528);
 IndexedFaceSet23.FdCoordIndex.Items.Add(533);
 IndexedFaceSet23.FdCoordIndex.Items.Add(534);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(529);
 IndexedFaceSet23.FdCoordIndex.Items.Add(528);
-end;
-
-procedure InitTeapotPart93;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(534);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(529);
@@ -4154,16 +4291,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(533);
 IndexedFaceSet23.FdCoordIndex.Items.Add(384);
 IndexedFaceSet23.FdCoordIndex.Items.Add(391);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart94;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(533);
 IndexedFaceSet23.FdCoordIndex.Items.Add(391);
 IndexedFaceSet23.FdCoordIndex.Items.Add(539);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(534);
 IndexedFaceSet23.FdCoordIndex.Items.Add(533);
-end;
-
-procedure InitTeapotPart94;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(539);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(534);
@@ -4198,16 +4335,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(538);
 IndexedFaceSet23.FdCoordIndex.Items.Add(537);
 IndexedFaceSet23.FdCoordIndex.Items.Add(543);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart95;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(538);
 IndexedFaceSet23.FdCoordIndex.Items.Add(543);
 IndexedFaceSet23.FdCoordIndex.Items.Add(544);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(539);
 IndexedFaceSet23.FdCoordIndex.Items.Add(391);
-end;
-
-procedure InitTeapotPart95;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(398);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(539);
@@ -4242,16 +4379,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(543);
 IndexedFaceSet23.FdCoordIndex.Items.Add(542);
 IndexedFaceSet23.FdCoordIndex.Items.Add(548);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart96;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(543);
 IndexedFaceSet23.FdCoordIndex.Items.Add(548);
 IndexedFaceSet23.FdCoordIndex.Items.Add(549);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(544);
 IndexedFaceSet23.FdCoordIndex.Items.Add(543);
-end;
-
-procedure InitTeapotPart96;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(549);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(544);
@@ -4286,16 +4423,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(548);
 IndexedFaceSet23.FdCoordIndex.Items.Add(547);
 IndexedFaceSet23.FdCoordIndex.Items.Add(553);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart97;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(548);
 IndexedFaceSet23.FdCoordIndex.Items.Add(553);
 IndexedFaceSet23.FdCoordIndex.Items.Add(554);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(549);
 IndexedFaceSet23.FdCoordIndex.Items.Add(548);
-end;
-
-procedure InitTeapotPart97;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(554);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(549);
@@ -4330,16 +4467,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(553);
 IndexedFaceSet23.FdCoordIndex.Items.Add(552);
 IndexedFaceSet23.FdCoordIndex.Items.Add(558);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart98;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(553);
 IndexedFaceSet23.FdCoordIndex.Items.Add(558);
 IndexedFaceSet23.FdCoordIndex.Items.Add(559);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(554);
 IndexedFaceSet23.FdCoordIndex.Items.Add(553);
-end;
-
-procedure InitTeapotPart98;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(559);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(554);
@@ -4374,16 +4511,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(558);
 IndexedFaceSet23.FdCoordIndex.Items.Add(557);
 IndexedFaceSet23.FdCoordIndex.Items.Add(2);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart99;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(558);
 IndexedFaceSet23.FdCoordIndex.Items.Add(2);
 IndexedFaceSet23.FdCoordIndex.Items.Add(83);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(559);
 IndexedFaceSet23.FdCoordIndex.Items.Add(558);
-end;
-
-procedure InitTeapotPart99;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(83);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(559);
@@ -4418,16 +4555,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(2);
 IndexedFaceSet23.FdCoordIndex.Items.Add(419);
 IndexedFaceSet23.FdCoordIndex.Items.Add(30);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart100;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(563);
 IndexedFaceSet23.FdCoordIndex.Items.Add(83);
 IndexedFaceSet23.FdCoordIndex.Items.Add(53);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(563);
 IndexedFaceSet23.FdCoordIndex.Items.Add(53);
-end;
-
-procedure InitTeapotPart100;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(567);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(564);
@@ -4462,16 +4599,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(567);
 IndexedFaceSet23.FdCoordIndex.Items.Add(570);
 IndexedFaceSet23.FdCoordIndex.Items.Add(571);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart101;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(568);
 IndexedFaceSet23.FdCoordIndex.Items.Add(567);
 IndexedFaceSet23.FdCoordIndex.Items.Add(571);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(568);
 IndexedFaceSet23.FdCoordIndex.Items.Add(571);
-end;
-
-procedure InitTeapotPart101;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(572);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(569);
@@ -4506,16 +4643,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(571);
 IndexedFaceSet23.FdCoordIndex.Items.Add(575);
 IndexedFaceSet23.FdCoordIndex.Items.Add(576);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart102;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(572);
 IndexedFaceSet23.FdCoordIndex.Items.Add(571);
 IndexedFaceSet23.FdCoordIndex.Items.Add(576);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(572);
 IndexedFaceSet23.FdCoordIndex.Items.Add(576);
-end;
-
-procedure InitTeapotPart102;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(577);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(573);
@@ -4550,16 +4687,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(575);
 IndexedFaceSet23.FdCoordIndex.Items.Add(581);
 IndexedFaceSet23.FdCoordIndex.Items.Add(582);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart103;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(576);
 IndexedFaceSet23.FdCoordIndex.Items.Add(575);
 IndexedFaceSet23.FdCoordIndex.Items.Add(582);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(576);
 IndexedFaceSet23.FdCoordIndex.Items.Add(582);
-end;
-
-procedure InitTeapotPart103;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(583);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(577);
@@ -4594,16 +4731,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(581);
 IndexedFaceSet23.FdCoordIndex.Items.Add(452);
 IndexedFaceSet23.FdCoordIndex.Items.Add(587);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart104;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(582);
 IndexedFaceSet23.FdCoordIndex.Items.Add(581);
 IndexedFaceSet23.FdCoordIndex.Items.Add(587);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(582);
 IndexedFaceSet23.FdCoordIndex.Items.Add(587);
-end;
-
-procedure InitTeapotPart104;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(588);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(583);
@@ -4638,16 +4775,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(586);
 IndexedFaceSet23.FdCoordIndex.Items.Add(591);
 IndexedFaceSet23.FdCoordIndex.Items.Add(592);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart105;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(587);
 IndexedFaceSet23.FdCoordIndex.Items.Add(452);
 IndexedFaceSet23.FdCoordIndex.Items.Add(459);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(587);
 IndexedFaceSet23.FdCoordIndex.Items.Add(459);
-end;
-
-procedure InitTeapotPart105;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(593);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(588);
@@ -4682,16 +4819,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(591);
 IndexedFaceSet23.FdCoordIndex.Items.Add(596);
 IndexedFaceSet23.FdCoordIndex.Items.Add(597);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart106;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(592);
 IndexedFaceSet23.FdCoordIndex.Items.Add(591);
 IndexedFaceSet23.FdCoordIndex.Items.Add(597);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(592);
 IndexedFaceSet23.FdCoordIndex.Items.Add(597);
-end;
-
-procedure InitTeapotPart106;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(598);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(593);
@@ -4726,16 +4863,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(596);
 IndexedFaceSet23.FdCoordIndex.Items.Add(601);
 IndexedFaceSet23.FdCoordIndex.Items.Add(602);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart107;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(597);
 IndexedFaceSet23.FdCoordIndex.Items.Add(596);
 IndexedFaceSet23.FdCoordIndex.Items.Add(602);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(597);
 IndexedFaceSet23.FdCoordIndex.Items.Add(602);
-end;
-
-procedure InitTeapotPart107;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(603);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(598);
@@ -4770,16 +4907,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(601);
 IndexedFaceSet23.FdCoordIndex.Items.Add(606);
 IndexedFaceSet23.FdCoordIndex.Items.Add(607);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart108;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(602);
 IndexedFaceSet23.FdCoordIndex.Items.Add(601);
 IndexedFaceSet23.FdCoordIndex.Items.Add(607);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(602);
 IndexedFaceSet23.FdCoordIndex.Items.Add(607);
-end;
-
-procedure InitTeapotPart108;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(608);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(603);
@@ -4814,16 +4951,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(606);
 IndexedFaceSet23.FdCoordIndex.Items.Add(611);
 IndexedFaceSet23.FdCoordIndex.Items.Add(612);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart109;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(607);
 IndexedFaceSet23.FdCoordIndex.Items.Add(606);
 IndexedFaceSet23.FdCoordIndex.Items.Add(612);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(607);
 IndexedFaceSet23.FdCoordIndex.Items.Add(612);
-end;
-
-procedure InitTeapotPart109;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(613);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(608);
@@ -4858,16 +4995,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(611);
 IndexedFaceSet23.FdCoordIndex.Items.Add(487);
 IndexedFaceSet23.FdCoordIndex.Items.Add(617);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart110;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(612);
 IndexedFaceSet23.FdCoordIndex.Items.Add(611);
 IndexedFaceSet23.FdCoordIndex.Items.Add(617);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(612);
 IndexedFaceSet23.FdCoordIndex.Items.Add(617);
-end;
-
-procedure InitTeapotPart110;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(618);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(613);
@@ -4902,16 +5039,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(616);
 IndexedFaceSet23.FdCoordIndex.Items.Add(621);
 IndexedFaceSet23.FdCoordIndex.Items.Add(622);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart111;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(617);
 IndexedFaceSet23.FdCoordIndex.Items.Add(487);
 IndexedFaceSet23.FdCoordIndex.Items.Add(494);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(617);
 IndexedFaceSet23.FdCoordIndex.Items.Add(494);
-end;
-
-procedure InitTeapotPart111;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(623);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(618);
@@ -4946,16 +5083,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(621);
 IndexedFaceSet23.FdCoordIndex.Items.Add(626);
 IndexedFaceSet23.FdCoordIndex.Items.Add(627);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart112;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(622);
 IndexedFaceSet23.FdCoordIndex.Items.Add(621);
 IndexedFaceSet23.FdCoordIndex.Items.Add(627);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(622);
 IndexedFaceSet23.FdCoordIndex.Items.Add(627);
-end;
-
-procedure InitTeapotPart112;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(628);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(623);
@@ -4990,16 +5127,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(626);
 IndexedFaceSet23.FdCoordIndex.Items.Add(631);
 IndexedFaceSet23.FdCoordIndex.Items.Add(164);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart113;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(627);
 IndexedFaceSet23.FdCoordIndex.Items.Add(626);
 IndexedFaceSet23.FdCoordIndex.Items.Add(164);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(627);
 IndexedFaceSet23.FdCoordIndex.Items.Add(164);
-end;
-
-procedure InitTeapotPart113;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(236);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(628);
@@ -5034,16 +5171,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(631);
 IndexedFaceSet23.FdCoordIndex.Items.Add(504);
 IndexedFaceSet23.FdCoordIndex.Items.Add(165);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart114;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(164);
 IndexedFaceSet23.FdCoordIndex.Items.Add(631);
 IndexedFaceSet23.FdCoordIndex.Items.Add(165);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(216);
 IndexedFaceSet23.FdCoordIndex.Items.Add(215);
-end;
-
-procedure InitTeapotPart114;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(632);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(633);
@@ -5078,16 +5215,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(639);
 IndexedFaceSet23.FdCoordIndex.Items.Add(638);
 IndexedFaceSet23.FdCoordIndex.Items.Add(640);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart115;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(215);
 IndexedFaceSet23.FdCoordIndex.Items.Add(513);
 IndexedFaceSet23.FdCoordIndex.Items.Add(514);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(215);
 IndexedFaceSet23.FdCoordIndex.Items.Add(514);
-end;
-
-procedure InitTeapotPart115;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(641);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(632);
@@ -5122,16 +5259,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(638);
 IndexedFaceSet23.FdCoordIndex.Items.Add(644);
 IndexedFaceSet23.FdCoordIndex.Items.Add(645);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart116;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(640);
 IndexedFaceSet23.FdCoordIndex.Items.Add(638);
 IndexedFaceSet23.FdCoordIndex.Items.Add(645);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(640);
 IndexedFaceSet23.FdCoordIndex.Items.Add(645);
-end;
-
-procedure InitTeapotPart116;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(646);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(641);
@@ -5166,16 +5303,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(644);
 IndexedFaceSet23.FdCoordIndex.Items.Add(649);
 IndexedFaceSet23.FdCoordIndex.Items.Add(650);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart117;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(645);
 IndexedFaceSet23.FdCoordIndex.Items.Add(644);
 IndexedFaceSet23.FdCoordIndex.Items.Add(650);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(645);
 IndexedFaceSet23.FdCoordIndex.Items.Add(650);
-end;
-
-procedure InitTeapotPart117;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(651);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(646);
@@ -5210,16 +5347,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(649);
 IndexedFaceSet23.FdCoordIndex.Items.Add(654);
 IndexedFaceSet23.FdCoordIndex.Items.Add(655);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart118;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(650);
 IndexedFaceSet23.FdCoordIndex.Items.Add(649);
 IndexedFaceSet23.FdCoordIndex.Items.Add(655);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(650);
 IndexedFaceSet23.FdCoordIndex.Items.Add(655);
-end;
-
-procedure InitTeapotPart118;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(656);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(651);
@@ -5254,16 +5391,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(654);
 IndexedFaceSet23.FdCoordIndex.Items.Add(659);
 IndexedFaceSet23.FdCoordIndex.Items.Add(660);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart119;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(655);
 IndexedFaceSet23.FdCoordIndex.Items.Add(654);
 IndexedFaceSet23.FdCoordIndex.Items.Add(660);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(655);
 IndexedFaceSet23.FdCoordIndex.Items.Add(660);
-end;
-
-procedure InitTeapotPart119;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(661);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(656);
@@ -5298,16 +5435,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(659);
 IndexedFaceSet23.FdCoordIndex.Items.Add(538);
 IndexedFaceSet23.FdCoordIndex.Items.Add(665);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart120;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(660);
 IndexedFaceSet23.FdCoordIndex.Items.Add(659);
 IndexedFaceSet23.FdCoordIndex.Items.Add(665);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(660);
 IndexedFaceSet23.FdCoordIndex.Items.Add(665);
-end;
-
-procedure InitTeapotPart120;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(666);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(661);
@@ -5342,16 +5479,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(664);
 IndexedFaceSet23.FdCoordIndex.Items.Add(669);
 IndexedFaceSet23.FdCoordIndex.Items.Add(670);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart121;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(665);
 IndexedFaceSet23.FdCoordIndex.Items.Add(538);
 IndexedFaceSet23.FdCoordIndex.Items.Add(544);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(665);
 IndexedFaceSet23.FdCoordIndex.Items.Add(544);
-end;
-
-procedure InitTeapotPart121;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(671);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(666);
@@ -5386,16 +5523,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(669);
 IndexedFaceSet23.FdCoordIndex.Items.Add(674);
 IndexedFaceSet23.FdCoordIndex.Items.Add(675);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart122;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(670);
 IndexedFaceSet23.FdCoordIndex.Items.Add(669);
 IndexedFaceSet23.FdCoordIndex.Items.Add(675);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(670);
 IndexedFaceSet23.FdCoordIndex.Items.Add(675);
-end;
-
-procedure InitTeapotPart122;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(676);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(671);
@@ -5430,16 +5567,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(674);
 IndexedFaceSet23.FdCoordIndex.Items.Add(679);
 IndexedFaceSet23.FdCoordIndex.Items.Add(680);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart123;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(675);
 IndexedFaceSet23.FdCoordIndex.Items.Add(674);
 IndexedFaceSet23.FdCoordIndex.Items.Add(680);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(675);
 IndexedFaceSet23.FdCoordIndex.Items.Add(680);
-end;
-
-procedure InitTeapotPart123;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(681);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(676);
@@ -5474,16 +5611,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(679);
 IndexedFaceSet23.FdCoordIndex.Items.Add(684);
 IndexedFaceSet23.FdCoordIndex.Items.Add(685);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart124;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(680);
 IndexedFaceSet23.FdCoordIndex.Items.Add(679);
 IndexedFaceSet23.FdCoordIndex.Items.Add(685);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(680);
 IndexedFaceSet23.FdCoordIndex.Items.Add(685);
-end;
-
-procedure InitTeapotPart124;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(686);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(681);
@@ -5518,16 +5655,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(684);
 IndexedFaceSet23.FdCoordIndex.Items.Add(689);
 IndexedFaceSet23.FdCoordIndex.Items.Add(690);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart125;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(685);
 IndexedFaceSet23.FdCoordIndex.Items.Add(684);
 IndexedFaceSet23.FdCoordIndex.Items.Add(690);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(685);
 IndexedFaceSet23.FdCoordIndex.Items.Add(690);
-end;
-
-procedure InitTeapotPart125;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(691);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(686);
@@ -5562,16 +5699,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(689);
 IndexedFaceSet23.FdCoordIndex.Items.Add(566);
 IndexedFaceSet23.FdCoordIndex.Items.Add(695);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart126;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(690);
 IndexedFaceSet23.FdCoordIndex.Items.Add(689);
 IndexedFaceSet23.FdCoordIndex.Items.Add(695);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(690);
 IndexedFaceSet23.FdCoordIndex.Items.Add(695);
-end;
-
-procedure InitTeapotPart126;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(151);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(691);
@@ -5606,16 +5743,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(694);
 IndexedFaceSet23.FdCoordIndex.Items.Add(698);
 IndexedFaceSet23.FdCoordIndex.Items.Add(699);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart127;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(696);
 IndexedFaceSet23.FdCoordIndex.Items.Add(151);
 IndexedFaceSet23.FdCoordIndex.Items.Add(700);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(696);
 IndexedFaceSet23.FdCoordIndex.Items.Add(700);
-end;
-
-procedure InitTeapotPart127;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(701);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(697);
@@ -5650,16 +5787,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(701);
 IndexedFaceSet23.FdCoordIndex.Items.Add(700);
 IndexedFaceSet23.FdCoordIndex.Items.Add(705);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart128;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(701);
 IndexedFaceSet23.FdCoordIndex.Items.Add(705);
 IndexedFaceSet23.FdCoordIndex.Items.Add(706);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(702);
 IndexedFaceSet23.FdCoordIndex.Items.Add(701);
-end;
-
-procedure InitTeapotPart128;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(706);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(702);
@@ -5694,16 +5831,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(705);
 IndexedFaceSet23.FdCoordIndex.Items.Add(144);
 IndexedFaceSet23.FdCoordIndex.Items.Add(710);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart129;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(705);
 IndexedFaceSet23.FdCoordIndex.Items.Add(710);
 IndexedFaceSet23.FdCoordIndex.Items.Add(711);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(706);
 IndexedFaceSet23.FdCoordIndex.Items.Add(705);
-end;
-
-procedure InitTeapotPart129;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(711);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(706);
@@ -5738,16 +5875,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(710);
 IndexedFaceSet23.FdCoordIndex.Items.Add(580);
 IndexedFaceSet23.FdCoordIndex.Items.Add(586);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(710);
-IndexedFaceSet23.FdCoordIndex.Items.Add(586);
-IndexedFaceSet23.FdCoordIndex.Items.Add(716);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(711);
-IndexedFaceSet23.FdCoordIndex.Items.Add(710);
 end;
 
 procedure InitTeapotPart130;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(710);
+IndexedFaceSet23.FdCoordIndex.Items.Add(586);
+IndexedFaceSet23.FdCoordIndex.Items.Add(716);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(711);
+IndexedFaceSet23.FdCoordIndex.Items.Add(710);
 IndexedFaceSet23.FdCoordIndex.Items.Add(716);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(711);
@@ -5782,16 +5919,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(715);
 IndexedFaceSet23.FdCoordIndex.Items.Add(714);
 IndexedFaceSet23.FdCoordIndex.Items.Add(720);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart131;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(715);
 IndexedFaceSet23.FdCoordIndex.Items.Add(720);
 IndexedFaceSet23.FdCoordIndex.Items.Add(721);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(716);
 IndexedFaceSet23.FdCoordIndex.Items.Add(586);
-end;
-
-procedure InitTeapotPart131;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(592);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(716);
@@ -5826,16 +5963,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(720);
 IndexedFaceSet23.FdCoordIndex.Items.Add(719);
 IndexedFaceSet23.FdCoordIndex.Items.Add(725);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(720);
-IndexedFaceSet23.FdCoordIndex.Items.Add(725);
-IndexedFaceSet23.FdCoordIndex.Items.Add(726);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(721);
-IndexedFaceSet23.FdCoordIndex.Items.Add(720);
 end;
 
 procedure InitTeapotPart132;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(720);
+IndexedFaceSet23.FdCoordIndex.Items.Add(725);
+IndexedFaceSet23.FdCoordIndex.Items.Add(726);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(721);
+IndexedFaceSet23.FdCoordIndex.Items.Add(720);
 IndexedFaceSet23.FdCoordIndex.Items.Add(726);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(721);
@@ -5870,16 +6007,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(725);
 IndexedFaceSet23.FdCoordIndex.Items.Add(724);
 IndexedFaceSet23.FdCoordIndex.Items.Add(730);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart133;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(725);
 IndexedFaceSet23.FdCoordIndex.Items.Add(730);
 IndexedFaceSet23.FdCoordIndex.Items.Add(731);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(726);
 IndexedFaceSet23.FdCoordIndex.Items.Add(725);
-end;
-
-procedure InitTeapotPart133;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(731);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(726);
@@ -5914,16 +6051,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(730);
 IndexedFaceSet23.FdCoordIndex.Items.Add(729);
 IndexedFaceSet23.FdCoordIndex.Items.Add(735);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart134;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(730);
 IndexedFaceSet23.FdCoordIndex.Items.Add(735);
 IndexedFaceSet23.FdCoordIndex.Items.Add(736);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(731);
 IndexedFaceSet23.FdCoordIndex.Items.Add(730);
-end;
-
-procedure InitTeapotPart134;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(736);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(731);
@@ -5958,16 +6095,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(735);
 IndexedFaceSet23.FdCoordIndex.Items.Add(734);
 IndexedFaceSet23.FdCoordIndex.Items.Add(740);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart135;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(735);
 IndexedFaceSet23.FdCoordIndex.Items.Add(740);
 IndexedFaceSet23.FdCoordIndex.Items.Add(741);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(736);
 IndexedFaceSet23.FdCoordIndex.Items.Add(735);
-end;
-
-procedure InitTeapotPart135;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(741);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(736);
@@ -6002,16 +6139,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(740);
 IndexedFaceSet23.FdCoordIndex.Items.Add(610);
 IndexedFaceSet23.FdCoordIndex.Items.Add(616);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(740);
-IndexedFaceSet23.FdCoordIndex.Items.Add(616);
-IndexedFaceSet23.FdCoordIndex.Items.Add(746);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(741);
-IndexedFaceSet23.FdCoordIndex.Items.Add(740);
 end;
 
 procedure InitTeapotPart136;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(740);
+IndexedFaceSet23.FdCoordIndex.Items.Add(616);
+IndexedFaceSet23.FdCoordIndex.Items.Add(746);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(741);
+IndexedFaceSet23.FdCoordIndex.Items.Add(740);
 IndexedFaceSet23.FdCoordIndex.Items.Add(746);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(741);
@@ -6046,16 +6183,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(745);
 IndexedFaceSet23.FdCoordIndex.Items.Add(744);
 IndexedFaceSet23.FdCoordIndex.Items.Add(750);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart137;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(745);
 IndexedFaceSet23.FdCoordIndex.Items.Add(750);
 IndexedFaceSet23.FdCoordIndex.Items.Add(751);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(746);
 IndexedFaceSet23.FdCoordIndex.Items.Add(616);
-end;
-
-procedure InitTeapotPart137;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(622);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(746);
@@ -6090,16 +6227,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(750);
 IndexedFaceSet23.FdCoordIndex.Items.Add(749);
 IndexedFaceSet23.FdCoordIndex.Items.Add(755);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(750);
-IndexedFaceSet23.FdCoordIndex.Items.Add(755);
-IndexedFaceSet23.FdCoordIndex.Items.Add(756);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(751);
-IndexedFaceSet23.FdCoordIndex.Items.Add(750);
 end;
 
 procedure InitTeapotPart138;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(750);
+IndexedFaceSet23.FdCoordIndex.Items.Add(755);
+IndexedFaceSet23.FdCoordIndex.Items.Add(756);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(751);
+IndexedFaceSet23.FdCoordIndex.Items.Add(750);
 IndexedFaceSet23.FdCoordIndex.Items.Add(756);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(751);
@@ -6134,16 +6271,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(755);
 IndexedFaceSet23.FdCoordIndex.Items.Add(754);
 IndexedFaceSet23.FdCoordIndex.Items.Add(760);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart139;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(755);
 IndexedFaceSet23.FdCoordIndex.Items.Add(760);
 IndexedFaceSet23.FdCoordIndex.Items.Add(761);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(756);
 IndexedFaceSet23.FdCoordIndex.Items.Add(755);
-end;
-
-procedure InitTeapotPart139;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(761);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(756);
@@ -6178,16 +6315,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(760);
 IndexedFaceSet23.FdCoordIndex.Items.Add(759);
 IndexedFaceSet23.FdCoordIndex.Items.Add(765);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(760);
-IndexedFaceSet23.FdCoordIndex.Items.Add(765);
-IndexedFaceSet23.FdCoordIndex.Items.Add(766);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(761);
-IndexedFaceSet23.FdCoordIndex.Items.Add(760);
 end;
 
 procedure InitTeapotPart140;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(760);
+IndexedFaceSet23.FdCoordIndex.Items.Add(765);
+IndexedFaceSet23.FdCoordIndex.Items.Add(766);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(761);
+IndexedFaceSet23.FdCoordIndex.Items.Add(760);
 IndexedFaceSet23.FdCoordIndex.Items.Add(766);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(761);
@@ -6222,16 +6359,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(767);
 IndexedFaceSet23.FdCoordIndex.Items.Add(766);
 IndexedFaceSet23.FdCoordIndex.Items.Add(633);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart141;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(767);
 IndexedFaceSet23.FdCoordIndex.Items.Add(633);
 IndexedFaceSet23.FdCoordIndex.Items.Add(635);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(768);
 IndexedFaceSet23.FdCoordIndex.Items.Add(767);
-end;
-
-procedure InitTeapotPart141;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(635);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(768);
@@ -6266,16 +6403,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(775);
 IndexedFaceSet23.FdCoordIndex.Items.Add(774);
 IndexedFaceSet23.FdCoordIndex.Items.Add(776);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(777);
-IndexedFaceSet23.FdCoordIndex.Items.Add(775);
-IndexedFaceSet23.FdCoordIndex.Items.Add(776);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(777);
-IndexedFaceSet23.FdCoordIndex.Items.Add(776);
 end;
 
 procedure InitTeapotPart142;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(777);
+IndexedFaceSet23.FdCoordIndex.Items.Add(775);
+IndexedFaceSet23.FdCoordIndex.Items.Add(776);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(777);
+IndexedFaceSet23.FdCoordIndex.Items.Add(776);
 IndexedFaceSet23.FdCoordIndex.Items.Add(778);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(779);
@@ -6310,16 +6447,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(776);
 IndexedFaceSet23.FdCoordIndex.Items.Add(774);
 IndexedFaceSet23.FdCoordIndex.Items.Add(782);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(776);
-IndexedFaceSet23.FdCoordIndex.Items.Add(782);
-IndexedFaceSet23.FdCoordIndex.Items.Add(783);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(778);
-IndexedFaceSet23.FdCoordIndex.Items.Add(776);
 end;
 
 procedure InitTeapotPart143;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(776);
+IndexedFaceSet23.FdCoordIndex.Items.Add(782);
+IndexedFaceSet23.FdCoordIndex.Items.Add(783);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(778);
+IndexedFaceSet23.FdCoordIndex.Items.Add(776);
 IndexedFaceSet23.FdCoordIndex.Items.Add(783);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(778);
@@ -6354,16 +6491,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(782);
 IndexedFaceSet23.FdCoordIndex.Items.Add(786);
 IndexedFaceSet23.FdCoordIndex.Items.Add(787);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(783);
-IndexedFaceSet23.FdCoordIndex.Items.Add(782);
-IndexedFaceSet23.FdCoordIndex.Items.Add(787);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(783);
-IndexedFaceSet23.FdCoordIndex.Items.Add(787);
 end;
 
 procedure InitTeapotPart144;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(783);
+IndexedFaceSet23.FdCoordIndex.Items.Add(782);
+IndexedFaceSet23.FdCoordIndex.Items.Add(787);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(783);
+IndexedFaceSet23.FdCoordIndex.Items.Add(787);
 IndexedFaceSet23.FdCoordIndex.Items.Add(788);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(784);
@@ -6398,16 +6535,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(787);
 IndexedFaceSet23.FdCoordIndex.Items.Add(786);
 IndexedFaceSet23.FdCoordIndex.Items.Add(791);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(787);
-IndexedFaceSet23.FdCoordIndex.Items.Add(791);
-IndexedFaceSet23.FdCoordIndex.Items.Add(792);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(788);
-IndexedFaceSet23.FdCoordIndex.Items.Add(787);
 end;
 
 procedure InitTeapotPart145;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(787);
+IndexedFaceSet23.FdCoordIndex.Items.Add(791);
+IndexedFaceSet23.FdCoordIndex.Items.Add(792);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(788);
+IndexedFaceSet23.FdCoordIndex.Items.Add(787);
 IndexedFaceSet23.FdCoordIndex.Items.Add(792);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(788);
@@ -6442,16 +6579,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(791);
 IndexedFaceSet23.FdCoordIndex.Items.Add(771);
 IndexedFaceSet23.FdCoordIndex.Items.Add(796);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(792);
-IndexedFaceSet23.FdCoordIndex.Items.Add(791);
-IndexedFaceSet23.FdCoordIndex.Items.Add(796);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(792);
-IndexedFaceSet23.FdCoordIndex.Items.Add(796);
 end;
 
 procedure InitTeapotPart146;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(792);
+IndexedFaceSet23.FdCoordIndex.Items.Add(791);
+IndexedFaceSet23.FdCoordIndex.Items.Add(796);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(792);
+IndexedFaceSet23.FdCoordIndex.Items.Add(796);
 IndexedFaceSet23.FdCoordIndex.Items.Add(797);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(793);
@@ -6486,60 +6623,60 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(751);
 IndexedFaceSet23.FdCoordIndex.Items.Add(800);
 IndexedFaceSet23.FdCoordIndex.Items.Add(745);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(796);
-IndexedFaceSet23.FdCoordIndex.Items.Add(771);
-IndexedFaceSet23.FdCoordIndex.Items.Add(801);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(797);
-IndexedFaceSet23.FdCoordIndex.Items.Add(796);
 end;
 
 procedure InitTeapotPart147;
 begin
-IndexedFaceSet23.FdCoordIndex.Items.Add(801);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(797);
-IndexedFaceSet23.FdCoordIndex.Items.Add(801);
-IndexedFaceSet23.FdCoordIndex.Items.Add(802);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(798);
-IndexedFaceSet23.FdCoordIndex.Items.Add(797);
-IndexedFaceSet23.FdCoordIndex.Items.Add(802);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(798);
-IndexedFaceSet23.FdCoordIndex.Items.Add(802);
-IndexedFaceSet23.FdCoordIndex.Items.Add(803);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(799);
-IndexedFaceSet23.FdCoordIndex.Items.Add(798);
-IndexedFaceSet23.FdCoordIndex.Items.Add(803);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(799);
-IndexedFaceSet23.FdCoordIndex.Items.Add(803);
-IndexedFaceSet23.FdCoordIndex.Items.Add(804);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(800);
-IndexedFaceSet23.FdCoordIndex.Items.Add(799);
-IndexedFaceSet23.FdCoordIndex.Items.Add(804);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(800);
-IndexedFaceSet23.FdCoordIndex.Items.Add(804);
-IndexedFaceSet23.FdCoordIndex.Items.Add(805);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(745);
-IndexedFaceSet23.FdCoordIndex.Items.Add(800);
-IndexedFaceSet23.FdCoordIndex.Items.Add(805);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(745);
-IndexedFaceSet23.FdCoordIndex.Items.Add(805);
-IndexedFaceSet23.FdCoordIndex.Items.Add(739);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(801);
+IndexedFaceSet23.FdCoordIndex.Items.Add(796);
 IndexedFaceSet23.FdCoordIndex.Items.Add(771);
+IndexedFaceSet23.FdCoordIndex.Items.Add(801);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(797);
+IndexedFaceSet23.FdCoordIndex.Items.Add(796);
+IndexedFaceSet23.FdCoordIndex.Items.Add(801);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(797);
+IndexedFaceSet23.FdCoordIndex.Items.Add(801);
+IndexedFaceSet23.FdCoordIndex.Items.Add(802);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(798);
+IndexedFaceSet23.FdCoordIndex.Items.Add(797);
+IndexedFaceSet23.FdCoordIndex.Items.Add(802);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(798);
+IndexedFaceSet23.FdCoordIndex.Items.Add(802);
+IndexedFaceSet23.FdCoordIndex.Items.Add(803);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(799);
+IndexedFaceSet23.FdCoordIndex.Items.Add(798);
+IndexedFaceSet23.FdCoordIndex.Items.Add(803);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(799);
+IndexedFaceSet23.FdCoordIndex.Items.Add(803);
+IndexedFaceSet23.FdCoordIndex.Items.Add(804);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(800);
+IndexedFaceSet23.FdCoordIndex.Items.Add(799);
+IndexedFaceSet23.FdCoordIndex.Items.Add(804);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(800);
+IndexedFaceSet23.FdCoordIndex.Items.Add(804);
+IndexedFaceSet23.FdCoordIndex.Items.Add(805);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(745);
+IndexedFaceSet23.FdCoordIndex.Items.Add(800);
+IndexedFaceSet23.FdCoordIndex.Items.Add(805);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 end;
 
 procedure InitTeapotPart148;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(745);
+IndexedFaceSet23.FdCoordIndex.Items.Add(805);
+IndexedFaceSet23.FdCoordIndex.Items.Add(739);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(801);
+IndexedFaceSet23.FdCoordIndex.Items.Add(771);
 IndexedFaceSet23.FdCoordIndex.Items.Add(806);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(802);
@@ -6574,16 +6711,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(805);
 IndexedFaceSet23.FdCoordIndex.Items.Add(809);
 IndexedFaceSet23.FdCoordIndex.Items.Add(810);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart149;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(739);
 IndexedFaceSet23.FdCoordIndex.Items.Add(805);
 IndexedFaceSet23.FdCoordIndex.Items.Add(810);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(739);
 IndexedFaceSet23.FdCoordIndex.Items.Add(810);
-end;
-
-procedure InitTeapotPart149;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(733);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(806);
@@ -6618,16 +6755,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(810);
 IndexedFaceSet23.FdCoordIndex.Items.Add(809);
 IndexedFaceSet23.FdCoordIndex.Items.Add(814);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(810);
-IndexedFaceSet23.FdCoordIndex.Items.Add(814);
-IndexedFaceSet23.FdCoordIndex.Items.Add(815);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(733);
-IndexedFaceSet23.FdCoordIndex.Items.Add(810);
 end;
 
 procedure InitTeapotPart150;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(810);
+IndexedFaceSet23.FdCoordIndex.Items.Add(814);
+IndexedFaceSet23.FdCoordIndex.Items.Add(815);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(733);
+IndexedFaceSet23.FdCoordIndex.Items.Add(810);
 IndexedFaceSet23.FdCoordIndex.Items.Add(815);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(733);
@@ -6662,16 +6799,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(814);
 IndexedFaceSet23.FdCoordIndex.Items.Add(818);
 IndexedFaceSet23.FdCoordIndex.Items.Add(819);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart151;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(815);
 IndexedFaceSet23.FdCoordIndex.Items.Add(814);
 IndexedFaceSet23.FdCoordIndex.Items.Add(819);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(815);
 IndexedFaceSet23.FdCoordIndex.Items.Add(819);
-end;
-
-procedure InitTeapotPart151;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(820);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(727);
@@ -6706,16 +6843,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(819);
 IndexedFaceSet23.FdCoordIndex.Items.Add(818);
 IndexedFaceSet23.FdCoordIndex.Items.Add(823);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(819);
-IndexedFaceSet23.FdCoordIndex.Items.Add(823);
-IndexedFaceSet23.FdCoordIndex.Items.Add(824);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(820);
-IndexedFaceSet23.FdCoordIndex.Items.Add(819);
 end;
 
 procedure InitTeapotPart152;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(819);
+IndexedFaceSet23.FdCoordIndex.Items.Add(823);
+IndexedFaceSet23.FdCoordIndex.Items.Add(824);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(820);
+IndexedFaceSet23.FdCoordIndex.Items.Add(819);
 IndexedFaceSet23.FdCoordIndex.Items.Add(824);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(820);
@@ -6750,16 +6887,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(823);
 IndexedFaceSet23.FdCoordIndex.Items.Add(827);
 IndexedFaceSet23.FdCoordIndex.Items.Add(828);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(824);
-IndexedFaceSet23.FdCoordIndex.Items.Add(823);
-IndexedFaceSet23.FdCoordIndex.Items.Add(828);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(824);
-IndexedFaceSet23.FdCoordIndex.Items.Add(828);
 end;
 
 procedure InitTeapotPart153;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(824);
+IndexedFaceSet23.FdCoordIndex.Items.Add(823);
+IndexedFaceSet23.FdCoordIndex.Items.Add(828);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(824);
+IndexedFaceSet23.FdCoordIndex.Items.Add(828);
 IndexedFaceSet23.FdCoordIndex.Items.Add(829);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(825);
@@ -6794,16 +6931,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(828);
 IndexedFaceSet23.FdCoordIndex.Items.Add(827);
 IndexedFaceSet23.FdCoordIndex.Items.Add(832);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(828);
-IndexedFaceSet23.FdCoordIndex.Items.Add(832);
-IndexedFaceSet23.FdCoordIndex.Items.Add(833);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(829);
-IndexedFaceSet23.FdCoordIndex.Items.Add(828);
 end;
 
 procedure InitTeapotPart154;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(828);
+IndexedFaceSet23.FdCoordIndex.Items.Add(832);
+IndexedFaceSet23.FdCoordIndex.Items.Add(833);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(829);
+IndexedFaceSet23.FdCoordIndex.Items.Add(828);
 IndexedFaceSet23.FdCoordIndex.Items.Add(833);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(829);
@@ -6838,16 +6975,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(832);
 IndexedFaceSet23.FdCoordIndex.Items.Add(836);
 IndexedFaceSet23.FdCoordIndex.Items.Add(837);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(833);
-IndexedFaceSet23.FdCoordIndex.Items.Add(832);
-IndexedFaceSet23.FdCoordIndex.Items.Add(837);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(833);
-IndexedFaceSet23.FdCoordIndex.Items.Add(837);
 end;
 
 procedure InitTeapotPart155;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(833);
+IndexedFaceSet23.FdCoordIndex.Items.Add(832);
+IndexedFaceSet23.FdCoordIndex.Items.Add(837);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(833);
+IndexedFaceSet23.FdCoordIndex.Items.Add(837);
 IndexedFaceSet23.FdCoordIndex.Items.Add(838);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(834);
@@ -6882,16 +7019,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(837);
 IndexedFaceSet23.FdCoordIndex.Items.Add(836);
 IndexedFaceSet23.FdCoordIndex.Items.Add(841);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(837);
-IndexedFaceSet23.FdCoordIndex.Items.Add(841);
-IndexedFaceSet23.FdCoordIndex.Items.Add(842);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(838);
-IndexedFaceSet23.FdCoordIndex.Items.Add(837);
 end;
 
 procedure InitTeapotPart156;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(837);
+IndexedFaceSet23.FdCoordIndex.Items.Add(841);
+IndexedFaceSet23.FdCoordIndex.Items.Add(842);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(838);
+IndexedFaceSet23.FdCoordIndex.Items.Add(837);
 IndexedFaceSet23.FdCoordIndex.Items.Add(842);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(838);
@@ -6926,16 +7063,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(841);
 IndexedFaceSet23.FdCoordIndex.Items.Add(771);
 IndexedFaceSet23.FdCoordIndex.Items.Add(846);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(842);
-IndexedFaceSet23.FdCoordIndex.Items.Add(841);
-IndexedFaceSet23.FdCoordIndex.Items.Add(846);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(842);
-IndexedFaceSet23.FdCoordIndex.Items.Add(846);
 end;
 
 procedure InitTeapotPart157;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(842);
+IndexedFaceSet23.FdCoordIndex.Items.Add(841);
+IndexedFaceSet23.FdCoordIndex.Items.Add(846);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(842);
+IndexedFaceSet23.FdCoordIndex.Items.Add(846);
 IndexedFaceSet23.FdCoordIndex.Items.Add(847);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(843);
@@ -6970,16 +7107,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(694);
 IndexedFaceSet23.FdCoordIndex.Items.Add(850);
 IndexedFaceSet23.FdCoordIndex.Items.Add(688);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(846);
-IndexedFaceSet23.FdCoordIndex.Items.Add(771);
-IndexedFaceSet23.FdCoordIndex.Items.Add(851);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(847);
-IndexedFaceSet23.FdCoordIndex.Items.Add(846);
 end;
 
 procedure InitTeapotPart158;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(846);
+IndexedFaceSet23.FdCoordIndex.Items.Add(771);
+IndexedFaceSet23.FdCoordIndex.Items.Add(851);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(847);
+IndexedFaceSet23.FdCoordIndex.Items.Add(846);
 IndexedFaceSet23.FdCoordIndex.Items.Add(851);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(847);
@@ -7014,16 +7151,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(688);
 IndexedFaceSet23.FdCoordIndex.Items.Add(850);
 IndexedFaceSet23.FdCoordIndex.Items.Add(855);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart159;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(688);
 IndexedFaceSet23.FdCoordIndex.Items.Add(855);
 IndexedFaceSet23.FdCoordIndex.Items.Add(682);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(851);
 IndexedFaceSet23.FdCoordIndex.Items.Add(771);
-end;
-
-procedure InitTeapotPart159;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(856);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(852);
@@ -7058,16 +7195,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(855);
 IndexedFaceSet23.FdCoordIndex.Items.Add(859);
 IndexedFaceSet23.FdCoordIndex.Items.Add(860);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart160;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(682);
 IndexedFaceSet23.FdCoordIndex.Items.Add(855);
 IndexedFaceSet23.FdCoordIndex.Items.Add(860);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(682);
 IndexedFaceSet23.FdCoordIndex.Items.Add(860);
-end;
-
-procedure InitTeapotPart160;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(676);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(856);
@@ -7102,16 +7239,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(860);
 IndexedFaceSet23.FdCoordIndex.Items.Add(859);
 IndexedFaceSet23.FdCoordIndex.Items.Add(864);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart161;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(860);
 IndexedFaceSet23.FdCoordIndex.Items.Add(864);
 IndexedFaceSet23.FdCoordIndex.Items.Add(865);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(676);
 IndexedFaceSet23.FdCoordIndex.Items.Add(860);
-end;
-
-procedure InitTeapotPart161;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(865);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(676);
@@ -7146,16 +7283,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(864);
 IndexedFaceSet23.FdCoordIndex.Items.Add(868);
 IndexedFaceSet23.FdCoordIndex.Items.Add(869);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart162;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(865);
 IndexedFaceSet23.FdCoordIndex.Items.Add(864);
 IndexedFaceSet23.FdCoordIndex.Items.Add(869);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(865);
 IndexedFaceSet23.FdCoordIndex.Items.Add(869);
-end;
-
-procedure InitTeapotPart162;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(870);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(670);
@@ -7190,16 +7327,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(869);
 IndexedFaceSet23.FdCoordIndex.Items.Add(868);
 IndexedFaceSet23.FdCoordIndex.Items.Add(873);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart163;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(869);
 IndexedFaceSet23.FdCoordIndex.Items.Add(873);
 IndexedFaceSet23.FdCoordIndex.Items.Add(874);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(870);
 IndexedFaceSet23.FdCoordIndex.Items.Add(869);
-end;
-
-procedure InitTeapotPart163;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(874);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(870);
@@ -7234,16 +7371,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(873);
 IndexedFaceSet23.FdCoordIndex.Items.Add(877);
 IndexedFaceSet23.FdCoordIndex.Items.Add(878);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart164;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(874);
 IndexedFaceSet23.FdCoordIndex.Items.Add(873);
 IndexedFaceSet23.FdCoordIndex.Items.Add(878);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(874);
 IndexedFaceSet23.FdCoordIndex.Items.Add(878);
-end;
-
-procedure InitTeapotPart164;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(879);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(875);
@@ -7278,16 +7415,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(878);
 IndexedFaceSet23.FdCoordIndex.Items.Add(877);
 IndexedFaceSet23.FdCoordIndex.Items.Add(882);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart165;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(878);
 IndexedFaceSet23.FdCoordIndex.Items.Add(882);
 IndexedFaceSet23.FdCoordIndex.Items.Add(883);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(879);
 IndexedFaceSet23.FdCoordIndex.Items.Add(878);
-end;
-
-procedure InitTeapotPart165;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(883);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(879);
@@ -7322,16 +7459,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(882);
 IndexedFaceSet23.FdCoordIndex.Items.Add(886);
 IndexedFaceSet23.FdCoordIndex.Items.Add(887);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart166;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(883);
 IndexedFaceSet23.FdCoordIndex.Items.Add(882);
 IndexedFaceSet23.FdCoordIndex.Items.Add(887);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(883);
 IndexedFaceSet23.FdCoordIndex.Items.Add(887);
-end;
-
-procedure InitTeapotPart166;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(888);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(884);
@@ -7366,16 +7503,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(887);
 IndexedFaceSet23.FdCoordIndex.Items.Add(886);
 IndexedFaceSet23.FdCoordIndex.Items.Add(770);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart167;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(887);
 IndexedFaceSet23.FdCoordIndex.Items.Add(770);
 IndexedFaceSet23.FdCoordIndex.Items.Add(773);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(888);
 IndexedFaceSet23.FdCoordIndex.Items.Add(887);
-end;
-
-procedure InitTeapotPart167;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(773);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(888);
@@ -7410,16 +7547,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(399);
 IndexedFaceSet23.FdCoordIndex.Items.Add(891);
 IndexedFaceSet23.FdCoordIndex.Items.Add(892);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart168;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(893);
 IndexedFaceSet23.FdCoordIndex.Items.Add(894);
 IndexedFaceSet23.FdCoordIndex.Items.Add(467);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(895);
 IndexedFaceSet23.FdCoordIndex.Items.Add(488);
-end;
-
-procedure InitTeapotPart168;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(481);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(896);
@@ -7454,16 +7591,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(904);
 IndexedFaceSet23.FdCoordIndex.Items.Add(903);
 IndexedFaceSet23.FdCoordIndex.Items.Add(905);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(904);
-IndexedFaceSet23.FdCoordIndex.Items.Add(905);
-IndexedFaceSet23.FdCoordIndex.Items.Add(906);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(906);
-IndexedFaceSet23.FdCoordIndex.Items.Add(905);
 end;
 
 procedure InitTeapotPart169;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(904);
+IndexedFaceSet23.FdCoordIndex.Items.Add(905);
+IndexedFaceSet23.FdCoordIndex.Items.Add(906);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(906);
+IndexedFaceSet23.FdCoordIndex.Items.Add(905);
 IndexedFaceSet23.FdCoordIndex.Items.Add(907);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(906);
@@ -7498,16 +7635,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(914);
 IndexedFaceSet23.FdCoordIndex.Items.Add(913);
 IndexedFaceSet23.FdCoordIndex.Items.Add(915);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(914);
-IndexedFaceSet23.FdCoordIndex.Items.Add(915);
-IndexedFaceSet23.FdCoordIndex.Items.Add(916);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(916);
-IndexedFaceSet23.FdCoordIndex.Items.Add(915);
 end;
 
 procedure InitTeapotPart170;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(914);
+IndexedFaceSet23.FdCoordIndex.Items.Add(915);
+IndexedFaceSet23.FdCoordIndex.Items.Add(916);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(916);
+IndexedFaceSet23.FdCoordIndex.Items.Add(915);
 IndexedFaceSet23.FdCoordIndex.Items.Add(917);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(916);
@@ -7542,16 +7679,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(924);
 IndexedFaceSet23.FdCoordIndex.Items.Add(923);
 IndexedFaceSet23.FdCoordIndex.Items.Add(925);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(924);
-IndexedFaceSet23.FdCoordIndex.Items.Add(925);
-IndexedFaceSet23.FdCoordIndex.Items.Add(926);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(926);
-IndexedFaceSet23.FdCoordIndex.Items.Add(925);
 end;
 
 procedure InitTeapotPart171;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(924);
+IndexedFaceSet23.FdCoordIndex.Items.Add(925);
+IndexedFaceSet23.FdCoordIndex.Items.Add(926);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(926);
+IndexedFaceSet23.FdCoordIndex.Items.Add(925);
 IndexedFaceSet23.FdCoordIndex.Items.Add(927);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(926);
@@ -7586,16 +7723,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(934);
 IndexedFaceSet23.FdCoordIndex.Items.Add(933);
 IndexedFaceSet23.FdCoordIndex.Items.Add(935);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(934);
-IndexedFaceSet23.FdCoordIndex.Items.Add(935);
-IndexedFaceSet23.FdCoordIndex.Items.Add(936);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(936);
-IndexedFaceSet23.FdCoordIndex.Items.Add(935);
 end;
 
 procedure InitTeapotPart172;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(934);
+IndexedFaceSet23.FdCoordIndex.Items.Add(935);
+IndexedFaceSet23.FdCoordIndex.Items.Add(936);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(936);
+IndexedFaceSet23.FdCoordIndex.Items.Add(935);
 IndexedFaceSet23.FdCoordIndex.Items.Add(937);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(936);
@@ -7630,16 +7767,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(944);
 IndexedFaceSet23.FdCoordIndex.Items.Add(943);
 IndexedFaceSet23.FdCoordIndex.Items.Add(945);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(944);
-IndexedFaceSet23.FdCoordIndex.Items.Add(945);
-IndexedFaceSet23.FdCoordIndex.Items.Add(946);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(946);
-IndexedFaceSet23.FdCoordIndex.Items.Add(945);
 end;
 
 procedure InitTeapotPart173;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(944);
+IndexedFaceSet23.FdCoordIndex.Items.Add(945);
+IndexedFaceSet23.FdCoordIndex.Items.Add(946);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(946);
+IndexedFaceSet23.FdCoordIndex.Items.Add(945);
 IndexedFaceSet23.FdCoordIndex.Items.Add(900);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(900);
@@ -7674,16 +7811,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(953);
 IndexedFaceSet23.FdCoordIndex.Items.Add(951);
 IndexedFaceSet23.FdCoordIndex.Items.Add(952);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(953);
-IndexedFaceSet23.FdCoordIndex.Items.Add(952);
-IndexedFaceSet23.FdCoordIndex.Items.Add(954);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(955);
-IndexedFaceSet23.FdCoordIndex.Items.Add(953);
 end;
 
 procedure InitTeapotPart174;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(953);
+IndexedFaceSet23.FdCoordIndex.Items.Add(952);
+IndexedFaceSet23.FdCoordIndex.Items.Add(954);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(955);
+IndexedFaceSet23.FdCoordIndex.Items.Add(953);
 IndexedFaceSet23.FdCoordIndex.Items.Add(954);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(955);
@@ -7718,16 +7855,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(952);
 IndexedFaceSet23.FdCoordIndex.Items.Add(950);
 IndexedFaceSet23.FdCoordIndex.Items.Add(960);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart175;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(952);
 IndexedFaceSet23.FdCoordIndex.Items.Add(960);
 IndexedFaceSet23.FdCoordIndex.Items.Add(961);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(954);
 IndexedFaceSet23.FdCoordIndex.Items.Add(952);
-end;
-
-procedure InitTeapotPart175;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(961);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(954);
@@ -7762,16 +7899,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(960);
 IndexedFaceSet23.FdCoordIndex.Items.Add(959);
 IndexedFaceSet23.FdCoordIndex.Items.Add(965);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart176;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(960);
 IndexedFaceSet23.FdCoordIndex.Items.Add(965);
 IndexedFaceSet23.FdCoordIndex.Items.Add(966);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(961);
 IndexedFaceSet23.FdCoordIndex.Items.Add(960);
-end;
-
-procedure InitTeapotPart176;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(966);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(961);
@@ -7806,16 +7943,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(965);
 IndexedFaceSet23.FdCoordIndex.Items.Add(906);
 IndexedFaceSet23.FdCoordIndex.Items.Add(908);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(965);
-IndexedFaceSet23.FdCoordIndex.Items.Add(908);
-IndexedFaceSet23.FdCoordIndex.Items.Add(971);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(966);
-IndexedFaceSet23.FdCoordIndex.Items.Add(965);
 end;
 
 procedure InitTeapotPart177;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(965);
+IndexedFaceSet23.FdCoordIndex.Items.Add(908);
+IndexedFaceSet23.FdCoordIndex.Items.Add(971);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(966);
+IndexedFaceSet23.FdCoordIndex.Items.Add(965);
 IndexedFaceSet23.FdCoordIndex.Items.Add(971);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(966);
@@ -7850,16 +7987,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(970);
 IndexedFaceSet23.FdCoordIndex.Items.Add(969);
 IndexedFaceSet23.FdCoordIndex.Items.Add(975);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart178;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(970);
 IndexedFaceSet23.FdCoordIndex.Items.Add(975);
 IndexedFaceSet23.FdCoordIndex.Items.Add(976);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(971);
 IndexedFaceSet23.FdCoordIndex.Items.Add(908);
-end;
-
-procedure InitTeapotPart178;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(910);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(971);
@@ -7894,16 +8031,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(975);
 IndexedFaceSet23.FdCoordIndex.Items.Add(974);
 IndexedFaceSet23.FdCoordIndex.Items.Add(980);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(975);
-IndexedFaceSet23.FdCoordIndex.Items.Add(980);
-IndexedFaceSet23.FdCoordIndex.Items.Add(981);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(976);
-IndexedFaceSet23.FdCoordIndex.Items.Add(975);
 end;
 
 procedure InitTeapotPart179;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(975);
+IndexedFaceSet23.FdCoordIndex.Items.Add(980);
+IndexedFaceSet23.FdCoordIndex.Items.Add(981);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(976);
+IndexedFaceSet23.FdCoordIndex.Items.Add(975);
 IndexedFaceSet23.FdCoordIndex.Items.Add(981);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(976);
@@ -7938,16 +8075,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(980);
 IndexedFaceSet23.FdCoordIndex.Items.Add(979);
 IndexedFaceSet23.FdCoordIndex.Items.Add(985);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart180;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(980);
 IndexedFaceSet23.FdCoordIndex.Items.Add(985);
 IndexedFaceSet23.FdCoordIndex.Items.Add(986);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(981);
 IndexedFaceSet23.FdCoordIndex.Items.Add(980);
-end;
-
-procedure InitTeapotPart180;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(986);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(981);
@@ -7982,16 +8119,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(985);
 IndexedFaceSet23.FdCoordIndex.Items.Add(984);
 IndexedFaceSet23.FdCoordIndex.Items.Add(990);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart181;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(985);
 IndexedFaceSet23.FdCoordIndex.Items.Add(990);
 IndexedFaceSet23.FdCoordIndex.Items.Add(991);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(986);
 IndexedFaceSet23.FdCoordIndex.Items.Add(985);
-end;
-
-procedure InitTeapotPart181;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(991);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(986);
@@ -8026,16 +8163,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(990);
 IndexedFaceSet23.FdCoordIndex.Items.Add(989);
 IndexedFaceSet23.FdCoordIndex.Items.Add(995);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart182;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(990);
 IndexedFaceSet23.FdCoordIndex.Items.Add(995);
 IndexedFaceSet23.FdCoordIndex.Items.Add(996);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(991);
 IndexedFaceSet23.FdCoordIndex.Items.Add(990);
-end;
-
-procedure InitTeapotPart182;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(996);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(991);
@@ -8070,16 +8207,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(995);
 IndexedFaceSet23.FdCoordIndex.Items.Add(916);
 IndexedFaceSet23.FdCoordIndex.Items.Add(918);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(995);
-IndexedFaceSet23.FdCoordIndex.Items.Add(918);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1001);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(996);
-IndexedFaceSet23.FdCoordIndex.Items.Add(995);
 end;
 
 procedure InitTeapotPart183;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(995);
+IndexedFaceSet23.FdCoordIndex.Items.Add(918);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1001);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(996);
+IndexedFaceSet23.FdCoordIndex.Items.Add(995);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1001);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(996);
@@ -8114,16 +8251,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1000);
 IndexedFaceSet23.FdCoordIndex.Items.Add(999);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1005);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart184;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1000);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1005);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1006);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1001);
 IndexedFaceSet23.FdCoordIndex.Items.Add(918);
-end;
-
-procedure InitTeapotPart184;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(920);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1001);
@@ -8158,16 +8295,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1005);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1004);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1010);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1005);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1010);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1011);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1006);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1005);
 end;
 
 procedure InitTeapotPart185;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1005);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1010);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1011);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1006);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1005);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1011);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1006);
@@ -8202,16 +8339,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1010);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1009);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1015);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart186;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1010);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1015);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1016);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1011);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1010);
-end;
-
-procedure InitTeapotPart186;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1016);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1011);
@@ -8246,16 +8383,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1015);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1014);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1020);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart187;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1015);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1020);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1021);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1016);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1015);
-end;
-
-procedure InitTeapotPart187;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1021);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1016);
@@ -8290,16 +8427,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1020);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1019);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1025);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart188;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1020);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1025);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1026);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1021);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1020);
-end;
-
-procedure InitTeapotPart188;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1026);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1021);
@@ -8334,16 +8471,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1025);
 IndexedFaceSet23.FdCoordIndex.Items.Add(926);
 IndexedFaceSet23.FdCoordIndex.Items.Add(928);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1025);
-IndexedFaceSet23.FdCoordIndex.Items.Add(928);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1031);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1026);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1025);
 end;
 
 procedure InitTeapotPart189;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1025);
+IndexedFaceSet23.FdCoordIndex.Items.Add(928);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1031);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1026);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1025);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1031);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1026);
@@ -8378,16 +8515,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1030);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1029);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1035);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart190;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1030);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1035);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1036);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1031);
 IndexedFaceSet23.FdCoordIndex.Items.Add(928);
-end;
-
-procedure InitTeapotPart190;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(930);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1031);
@@ -8422,16 +8559,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1035);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1034);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1040);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1035);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1040);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1041);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1036);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1035);
 end;
 
 procedure InitTeapotPart191;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1035);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1040);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1041);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1036);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1035);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1041);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1036);
@@ -8466,16 +8603,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1040);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1039);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1045);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart192;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1040);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1045);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1046);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1041);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1040);
-end;
-
-procedure InitTeapotPart192;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1046);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1041);
@@ -8510,16 +8647,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1045);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1044);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1050);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart193;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1045);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1050);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1051);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1046);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1045);
-end;
-
-procedure InitTeapotPart193;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1051);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1046);
@@ -8554,16 +8691,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1050);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1049);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1055);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart194;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1050);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1055);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1056);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1051);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1050);
-end;
-
-procedure InitTeapotPart194;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1056);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1051);
@@ -8598,16 +8735,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1055);
 IndexedFaceSet23.FdCoordIndex.Items.Add(936);
 IndexedFaceSet23.FdCoordIndex.Items.Add(938);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1055);
-IndexedFaceSet23.FdCoordIndex.Items.Add(938);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1061);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1056);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1055);
 end;
 
 procedure InitTeapotPart195;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1055);
+IndexedFaceSet23.FdCoordIndex.Items.Add(938);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1061);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1056);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1055);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1061);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1056);
@@ -8642,16 +8779,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1060);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1059);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1065);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart196;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1060);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1065);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1066);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1061);
 IndexedFaceSet23.FdCoordIndex.Items.Add(938);
-end;
-
-procedure InitTeapotPart196;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(940);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1061);
@@ -8686,16 +8823,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1065);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1064);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1070);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1065);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1070);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1071);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1066);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1065);
 end;
 
 procedure InitTeapotPart197;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1065);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1070);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1071);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1066);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1065);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1071);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1066);
@@ -8730,16 +8867,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1070);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1069);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1075);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart198;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1070);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1075);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1076);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1071);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1070);
-end;
-
-procedure InitTeapotPart198;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1076);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1071);
@@ -8774,16 +8911,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1075);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1074);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1080);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart199;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1075);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1080);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1081);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1076);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1075);
-end;
-
-procedure InitTeapotPart199;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1081);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1076);
@@ -8818,16 +8955,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1080);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1079);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1085);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart200;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1080);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1085);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1086);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1081);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1080);
-end;
-
-procedure InitTeapotPart200;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1086);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1081);
@@ -8862,16 +8999,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(946);
 IndexedFaceSet23.FdCoordIndex.Items.Add(899);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1085);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart201;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1085);
 IndexedFaceSet23.FdCoordIndex.Items.Add(899);
 IndexedFaceSet23.FdCoordIndex.Items.Add(947);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1086);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1085);
-end;
-
-procedure InitTeapotPart201;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(947);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1086);
@@ -8906,16 +9043,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1090);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1089);
 IndexedFaceSet23.FdCoordIndex.Items.Add(955);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart202;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1090);
 IndexedFaceSet23.FdCoordIndex.Items.Add(955);
 IndexedFaceSet23.FdCoordIndex.Items.Add(957);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1091);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1092);
-end;
-
-procedure InitTeapotPart202;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1093);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1094);
@@ -8950,16 +9087,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(900);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1099);
 IndexedFaceSet23.FdCoordIndex.Items.Add(901);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1093);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1092);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1100);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1095);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1093);
 end;
 
 procedure InitTeapotPart203;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1093);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1092);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1100);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1095);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1093);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1100);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1095);
@@ -8994,16 +9131,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1100);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1092);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1104);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1101);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1100);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1104);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1101);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1104);
 end;
 
 procedure InitTeapotPart204;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1101);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1100);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1104);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1101);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1104);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1105);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1102);
@@ -9038,16 +9175,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1105);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1104);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1108);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1105);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1108);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1109);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1106);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1105);
 end;
 
 procedure InitTeapotPart205;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1105);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1108);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1109);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1106);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1105);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1109);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1106);
@@ -9082,16 +9219,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1109);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1112);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1113);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1110);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1109);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1113);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1110);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1113);
 end;
 
 procedure InitTeapotPart206;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1110);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1109);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1113);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1110);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1113);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1114);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1111);
@@ -9126,16 +9263,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1114);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1113);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1117);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1114);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1117);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1118);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1115);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1114);
 end;
 
 procedure InitTeapotPart207;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1114);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1117);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1118);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1115);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1114);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1118);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1115);
@@ -9170,16 +9307,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1118);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1121);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1122);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1119);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1118);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1122);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1119);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1122);
 end;
 
 procedure InitTeapotPart208;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1119);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1118);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1122);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1119);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1122);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1123);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(911);
@@ -9214,16 +9351,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1123);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1122);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1126);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1123);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1126);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1127);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(913);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1123);
 end;
 
 procedure InitTeapotPart209;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1123);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1126);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1127);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(913);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1123);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1127);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(913);
@@ -9258,16 +9395,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1127);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1130);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1131);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart210;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(915);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1127);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1131);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(915);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1131);
-end;
-
-procedure InitTeapotPart210;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(917);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1128);
@@ -9302,16 +9439,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(917);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1131);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1135);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(917);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1135);
-IndexedFaceSet23.FdCoordIndex.Items.Add(919);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1132);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1092);
 end;
 
 procedure InitTeapotPart211;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(917);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1135);
+IndexedFaceSet23.FdCoordIndex.Items.Add(919);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1132);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1092);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1136);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1133);
@@ -9346,16 +9483,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(919);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1139);
 IndexedFaceSet23.FdCoordIndex.Items.Add(921);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1136);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1092);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1140);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1137);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1136);
 end;
 
 procedure InitTeapotPart212;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1136);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1092);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1140);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1137);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1136);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1140);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1137);
@@ -9390,16 +9527,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1140);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1092);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1144);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1141);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1140);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1144);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1141);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1144);
 end;
 
 procedure InitTeapotPart213;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1141);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1140);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1144);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1141);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1144);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1145);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1142);
@@ -9434,16 +9571,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1145);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1144);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1148);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1145);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1148);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1149);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1146);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1145);
 end;
 
 procedure InitTeapotPart214;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1145);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1148);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1149);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1146);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1145);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1149);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1146);
@@ -9478,16 +9615,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1149);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1152);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1153);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1150);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1149);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1153);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1150);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1153);
 end;
 
 procedure InitTeapotPart215;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1150);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1149);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1153);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1150);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1153);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1154);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1151);
@@ -9522,16 +9659,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1154);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1153);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1157);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1154);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1157);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1158);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1155);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1154);
 end;
 
 procedure InitTeapotPart216;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1154);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1157);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1158);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1155);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1154);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1158);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1155);
@@ -9566,16 +9703,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1158);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1161);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1162);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1159);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1158);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1162);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1159);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1162);
 end;
 
 procedure InitTeapotPart217;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1159);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1158);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1162);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1159);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1162);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1163);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(931);
@@ -9610,16 +9747,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1163);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1162);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1166);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1163);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1166);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1167);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(933);
-IndexedFaceSet23.FdCoordIndex.Items.Add(1163);
 end;
 
 procedure InitTeapotPart218;
 begin
+IndexedFaceSet23.FdCoordIndex.Items.Add(1163);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1166);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1167);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(933);
+IndexedFaceSet23.FdCoordIndex.Items.Add(1163);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1167);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(933);
@@ -9654,16 +9791,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1167);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1170);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1171);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart219;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(935);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1167);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1171);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(935);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1171);
-end;
-
-procedure InitTeapotPart219;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(937);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1168);
@@ -9698,16 +9835,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(937);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1171);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1175);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart220;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(937);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1175);
 IndexedFaceSet23.FdCoordIndex.Items.Add(939);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1172);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1092);
-end;
-
-procedure InitTeapotPart220;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1176);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1173);
@@ -9742,16 +9879,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(939);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1179);
 IndexedFaceSet23.FdCoordIndex.Items.Add(941);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart221;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1176);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1092);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1180);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1177);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1176);
-end;
-
-procedure InitTeapotPart221;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1180);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1177);
@@ -9786,16 +9923,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1180);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1092);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1184);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart222;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1181);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1180);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1184);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1181);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1184);
-end;
-
-procedure InitTeapotPart222;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1185);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1182);
@@ -9830,16 +9967,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1185);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1184);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1091);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart223;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1185);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1091);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1094);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1186);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1185);
-end;
-
-procedure InitTeapotPart223;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1094);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1186);
@@ -9874,16 +10011,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(958);
 IndexedFaceSet23.FdCoordIndex.Items.Add(964);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1190);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart224;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(976);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1191);
 IndexedFaceSet23.FdCoordIndex.Items.Add(970);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1048);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1192);
-end;
-
-procedure InitTeapotPart224;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1042);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1024);
@@ -9918,16 +10055,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1018);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1199);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1012);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart225;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1066);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1072);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1200);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1024);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1030);
-end;
-
-procedure InitTeapotPart225;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1193);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(988);
@@ -9962,16 +10099,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(988);
 IndexedFaceSet23.FdCoordIndex.Items.Add(994);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1201);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart226;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1072);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1078);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1207);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1193);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1188);
-end;
-
-procedure InitTeapotPart226;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(898);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1208);
@@ -10006,16 +10143,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(190);
 IndexedFaceSet23.FdCoordIndex.Items.Add(513);
 IndexedFaceSet23.FdCoordIndex.Items.Add(189);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart227;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(181);
 IndexedFaceSet23.FdCoordIndex.Items.Add(171);
 IndexedFaceSet23.FdCoordIndex.Items.Add(188);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(46);
 IndexedFaceSet23.FdCoordIndex.Items.Add(39);
-end;
-
-procedure InitTeapotPart227;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(37);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(37);
@@ -10050,16 +10187,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(16);
 IndexedFaceSet23.FdCoordIndex.Items.Add(5);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart228;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(0);
 IndexedFaceSet23.FdCoordIndex.Items.Add(16);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(566);
 IndexedFaceSet23.FdCoordIndex.Items.Add(569);
-end;
-
-procedure InitTeapotPart228;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(100);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(29);
@@ -10094,17 +10231,17 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(5);
 IndexedFaceSet23.FdCoordIndex.Items.Add(4);
 IndexedFaceSet23.FdCoordIndex.Items.Add(15);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(68);
-IndexedFaceSet23.FdCoordIndex.Items.Add(61);
-IndexedFaceSet23.FdCoordIndex.Items.Add(52);
-IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.FdCoordIndex.Items.Add(70);
-IndexedFaceSet23.FdCoordIndex.Items.Add(71);
 end;
 
 procedure InitTeapotPart229;
 begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(68);
+IndexedFaceSet23.FdCoordIndex.Items.Add(61);
+IndexedFaceSet23.FdCoordIndex.Items.Add(52);
+IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+IndexedFaceSet23.FdCoordIndex.Items.Add(70);
+IndexedFaceSet23.FdCoordIndex.Items.Add(71);
+IndexedFaceSet23.FdCoordIndex.Items.Add(68);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(53);
 IndexedFaceSet23.FdCoordIndex.Items.Add(89);
@@ -10138,16 +10275,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(237);
 IndexedFaceSet23.FdCoordIndex.Items.Add(244);
 IndexedFaceSet23.FdCoordIndex.Items.Add(229);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart230;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(223);
 IndexedFaceSet23.FdCoordIndex.Items.Add(217);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1210);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1211);
 IndexedFaceSet23.FdCoordIndex.Items.Add(214);
-end;
-
-procedure InitTeapotPart230;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(764);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(513);
@@ -10182,16 +10319,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(129);
 IndexedFaceSet23.FdCoordIndex.Items.Add(130);
 IndexedFaceSet23.FdCoordIndex.Items.Add(700);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart231;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(136);
 IndexedFaceSet23.FdCoordIndex.Items.Add(138);
 IndexedFaceSet23.FdCoordIndex.Items.Add(144);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(144);
 IndexedFaceSet23.FdCoordIndex.Items.Add(700);
-end;
-
-procedure InitTeapotPart231;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(136);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(135);
@@ -10226,16 +10363,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(216);
 IndexedFaceSet23.FdCoordIndex.Items.Add(765);
 IndexedFaceSet23.FdCoordIndex.Items.Add(214);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart232;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(579);
 IndexedFaceSet23.FdCoordIndex.Items.Add(157);
 IndexedFaceSet23.FdCoordIndex.Items.Add(163);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(143);
 IndexedFaceSet23.FdCoordIndex.Items.Add(579);
-end;
-
-procedure InitTeapotPart232;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(144);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(138);
@@ -10270,16 +10407,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(338);
 IndexedFaceSet23.FdCoordIndex.Items.Add(337);
 IndexedFaceSet23.FdCoordIndex.Items.Add(897);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart233;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(432);
 IndexedFaceSet23.FdCoordIndex.Items.Add(426);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1214);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(357);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1215);
-end;
-
-procedure InitTeapotPart233;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1216);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(357);
@@ -10314,16 +10451,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(371);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1217);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1219);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart234;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(481);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1220);
 IndexedFaceSet23.FdCoordIndex.Items.Add(895);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1221);
 IndexedFaceSet23.FdCoordIndex.Items.Add(453);
-end;
-
-procedure InitTeapotPart234;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(446);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(357);
@@ -10358,16 +10495,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1225);
 IndexedFaceSet23.FdCoordIndex.Items.Add(446);
 IndexedFaceSet23.FdCoordIndex.Items.Add(439);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart235;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(481);
 IndexedFaceSet23.FdCoordIndex.Items.Add(474);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1226);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1226);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1220);
-end;
-
-procedure InitTeapotPart235;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(481);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(392);
@@ -10402,16 +10539,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1224);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1228);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1202);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart236;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1230);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1220);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1207);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1220);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1226);
-end;
-
-procedure InitTeapotPart236;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1207);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1220);
@@ -10446,16 +10583,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1192);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1197);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1221);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart237;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1231);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1191);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1216);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1191);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1218);
-end;
-
-procedure InitTeapotPart237;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1216);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1189);
@@ -10490,16 +10627,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1226);
 IndexedFaceSet23.FdCoordIndex.Items.Add(894);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1200);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart238;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(896);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1199);
 IndexedFaceSet23.FdCoordIndex.Items.Add(898);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1214);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1188);
-end;
-
-procedure InitTeapotPart238;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1202);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1227);
@@ -10534,16 +10671,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(163);
 IndexedFaceSet23.FdCoordIndex.Items.Add(100);
 IndexedFaceSet23.FdCoordIndex.Items.Add(579);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart239;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(118);
 IndexedFaceSet23.FdCoordIndex.Items.Add(150);
 IndexedFaceSet23.FdCoordIndex.Items.Add(113);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(695);
 IndexedFaceSet23.FdCoordIndex.Items.Add(107);
-end;
-
-procedure InitTeapotPart239;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(113);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(513);
@@ -10578,16 +10715,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1213);
 IndexedFaceSet23.FdCoordIndex.Items.Add(202);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1212);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart240;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(169);
 IndexedFaceSet23.FdCoordIndex.Items.Add(510);
 IndexedFaceSet23.FdCoordIndex.Items.Add(188);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(169);
 IndexedFaceSet23.FdCoordIndex.Items.Add(188);
-end;
-
-procedure InitTeapotPart240;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(171);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(189);
@@ -10622,16 +10759,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(334);
 IndexedFaceSet23.FdCoordIndex.Items.Add(268);
 IndexedFaceSet23.FdCoordIndex.Items.Add(328);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart241;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(333);
 IndexedFaceSet23.FdCoordIndex.Items.Add(280);
 IndexedFaceSet23.FdCoordIndex.Items.Add(329);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(316);
 IndexedFaceSet23.FdCoordIndex.Items.Add(322);
-end;
-
-procedure InitTeapotPart241;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(331);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(310);
@@ -10666,16 +10803,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1214);
 IndexedFaceSet23.FdCoordIndex.Items.Add(426);
 IndexedFaceSet23.FdCoordIndex.Items.Add(898);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart242;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1036);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1202);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1188);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1189);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1191);
-end;
-
-procedure InitTeapotPart242;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(976);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(964);
@@ -10710,16 +10847,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1196);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1209);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1006);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart243;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1197);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1192);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1048);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1198);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1197);
-end;
-
-procedure InitTeapotPart243;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1054);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1199);
@@ -10754,16 +10891,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(970);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1231);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1205);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart244;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1206);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1203);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1084);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1066);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1200);
-end;
-
-procedure InitTeapotPart244;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1198);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(994);
@@ -10798,16 +10935,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(236);
 IndexedFaceSet23.FdCoordIndex.Items.Add(164);
 IndexedFaceSet23.FdCoordIndex.Items.Add(244);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart245;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(151);
 IndexedFaceSet23.FdCoordIndex.Items.Add(695);
 IndexedFaceSet23.FdCoordIndex.Items.Add(150);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(695);
 IndexedFaceSet23.FdCoordIndex.Items.Add(566);
-end;
-
-procedure InitTeapotPart245;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(107);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(896);
@@ -10842,16 +10979,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1215);
 IndexedFaceSet23.FdCoordIndex.Items.Add(350);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1222);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart246;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(891);
 IndexedFaceSet23.FdCoordIndex.Items.Add(392);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1227);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1223);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1196);
-end;
-
-procedure InitTeapotPart246;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(896);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1230);
@@ -10886,16 +11023,16 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(1228);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1214);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1202);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
+end;
+
+procedure InitTeapotPart247;
+begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(891);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1227);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1194);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(895);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1203);
-end;
-
-procedure InitTeapotPart247;
-begin
 IndexedFaceSet23.FdCoordIndex.Items.Add(1208);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
 IndexedFaceSet23.FdCoordIndex.Items.Add(223);
@@ -10910,9 +11047,6 @@ IndexedFaceSet23.FdCoordIndex.Items.Add(202);
 IndexedFaceSet23.FdCoordIndex.Items.Add(196);
 IndexedFaceSet23.FdCoordIndex.Items.Add(1212);
 IndexedFaceSet23.FdCoordIndex.Items.Add(-1);
-IndexedFaceSet23.CreaseAngle := 1.570796;
-IndexedFaceSet23.NormalPerVertex := False;
-IndexedFaceSet23.Solid := False;
 Coordinate24 := TCoordinateNode.Create;
 Coordinate24.X3DName := 'TeapotPoints';
 Coordinate24.FdPoint.Items.Clear;
@@ -10933,13 +11067,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.857869, 0.6068, 0.039883));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.861474, 0.574316, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.868564, 0.574316, 0.039883));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.526706, 0.651362, 0.039883));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.616848, 0.664299, 0.063813));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.712095, 0.66137, 0.063813));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.787321, 0.653419, 0.063813));
 end;
 
 procedure InitTeapotPart248;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(-0.616848, 0.664299, 0.063813));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.712095, 0.66137, 0.063813));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.787321, 0.653419, 0.063813));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.841868, 0.637931, 0.063813));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.875076, 0.612403, 0.063813));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.886292, 0.574316, 0.063813));
@@ -10977,13 +11111,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.499882, 0.682112, -0.139122));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.555408, 0.599133, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.526706, 0.651362, -0.039883));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.741245, 0.707456, -0.039883));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.832523, 0.695296, -0.039883));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.8978, 0.671612, -0.039883));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.937016, 0.632565, -0.039883));
 end;
 
 procedure InitTeapotPart249;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(-0.832523, 0.695296, -0.039883));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.8978, 0.671612, -0.039883));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.937016, 0.632565, -0.039883));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.950104, 0.574316, -0.039883));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.501666, 0.699221, -0.063813));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.508714, 0.682112, -0.071712));
@@ -11021,13 +11155,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.839022, 0.483916, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.844976, 0.480304, 0.039883));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.809626, 0.430737, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.814205, 0.426194, 0.039883));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.766936, 0.377559, 0));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.769651, 0.372307, 0.039883));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.710066, 0.328372, 0));
 end;
 
 procedure InitTeapotPart250;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(-0.766936, 0.377559, 0));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.769651, 0.372307, 0.039883));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.710066, 0.328372, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.710455, 0.322361, 0.039883));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.638129, 0.287158, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.631184, 0.277569, 0.039883));
@@ -11065,13 +11199,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.913428, 0.438781, -0.039883));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.866867, 0.37396, -0.039883));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.800855, 0.311909, -0.039883));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.714922, 0.253231, -0.039883));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.608884, 0.198682, -0.039883));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.713952, 0.268259, -0.063813));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.615553, 0.216807, -0.063813));
 end;
 
 procedure InitTeapotPart251;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(-0.608884, 0.198682, -0.039883));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.713952, 0.268259, -0.063813));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.615553, 0.216807, -0.063813));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.924011, 0.511234, -0.063813));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.898547, 0.447807, -0.063813));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.855419, 0.385315, -0.063813));
@@ -11109,13 +11243,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(0.730696, 0.501576, 0.073611));
 Coordinate24.FdPoint.Items.Add(Vector3(0.761767, 0.574316, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(0.768856, 0.565896, 0.060489));
 Coordinate24.FdPoint.Items.Add(Vector3(0.785843, 0.642561, 0));
-Coordinate24.FdPoint.Items.Add(Vector3(0.793721, 0.637899, 0.047367));
-Coordinate24.FdPoint.Items.Add(Vector3(0.813468, 0.709475, 0));
-Coordinate24.FdPoint.Items.Add(Vector3(0.823314, 0.707784, 0.037273));
 end;
 
 procedure InitTeapotPart252;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0.793721, 0.637899, 0.047367));
+Coordinate24.FdPoint.Items.Add(Vector3(0.813468, 0.709475, 0));
+Coordinate24.FdPoint.Items.Add(Vector3(0.823314, 0.707784, 0.037273));
 Coordinate24.FdPoint.Items.Add(Vector3(0.861474, 0.765755, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(0.875654, 0.765755, 0.033236));
 Coordinate24.FdPoint.Items.Add(Vector3(0.672055, 0.413907, 0.133928));
@@ -11153,13 +11287,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(0.946409, 0.686653, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(1.05291, 0.765755, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(0.625577, 0.219883, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(0.604276, 0.22124, 0.168176));
-Coordinate24.FdPoint.Items.Add(Vector3(0.596768, 0.166623, 0));
-Coordinate24.FdPoint.Items.Add(Vector3(0.711051, 0.266929, -0.083705));
-Coordinate24.FdPoint.Items.Add(Vector3(0.803175, 0.358128, -0.073611));
 end;
 
 procedure InitTeapotPart253;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0.596768, 0.166623, 0));
+Coordinate24.FdPoint.Items.Add(Vector3(0.711051, 0.266929, -0.083705));
+Coordinate24.FdPoint.Items.Add(Vector3(0.803175, 0.358128, -0.073611));
 Coordinate24.FdPoint.Items.Add(Vector3(0.850396, 0.46907, -0.060489));
 Coordinate24.FdPoint.Items.Add(Vector3(0.884319, 0.584297, -0.047367));
 Coordinate24.FdPoint.Items.Add(Vector3(0.936563, 0.688344, -0.037273));
@@ -11197,13 +11331,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(0.892235, 0.775943, 0.032236));
 Coordinate24.FdPoint.Items.Add(Vector3(0.891016, 0.781708, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(0.906073, 0.782101, 0.029666));
 Coordinate24.FdPoint.Items.Add(Vector3(0.901357, 0.783702, 0));
-Coordinate24.FdPoint.Items.Add(Vector3(0.915613, 0.7842, 0.026173));
-Coordinate24.FdPoint.Items.Add(Vector3(0.906379, 0.781708, 0));
-Coordinate24.FdPoint.Items.Add(Vector3(0.919292, 0.7822, 0.022403));
 end;
 
 procedure InitTeapotPart254;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0.915613, 0.7842, 0.026173));
+Coordinate24.FdPoint.Items.Add(Vector3(0.906379, 0.781708, 0));
+Coordinate24.FdPoint.Items.Add(Vector3(0.919292, 0.7822, 0.022403));
 Coordinate24.FdPoint.Items.Add(Vector3(0.904312, 0.775726, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(0.915553, 0.776064, 0.019003));
 Coordinate24.FdPoint.Items.Add(Vector3(0.89338, 0.765755, 0));
@@ -11241,13 +11375,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(1.02101, 0.765755, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(1.06591, 0.778419, -0.032251));
 Coordinate24.FdPoint.Items.Add(Vector3(1.07922, 0.786631, -0.029789));
 Coordinate24.FdPoint.Items.Add(Vector3(1.07954, 0.789934, -0.026589));
-Coordinate24.FdPoint.Items.Add(Vector3(1.06777, 0.787863, -0.023388));
-Coordinate24.FdPoint.Items.Add(Vector3(1.04481, 0.779957, -0.020926));
-Coordinate24.FdPoint.Items.Add(Vector3(1.01155, 0.765755, -0.019942));
 end;
 
 procedure InitTeapotPart255;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(1.06777, 0.787863, -0.023388));
+Coordinate24.FdPoint.Items.Add(Vector3(1.04481, 0.779957, -0.020926));
+Coordinate24.FdPoint.Items.Add(Vector3(1.01155, 0.765755, -0.019942));
 Coordinate24.FdPoint.Items.Add(Vector3(1.02816, 0.777879, -0.051602));
 Coordinate24.FdPoint.Items.Add(Vector3(1.04158, 0.785649, -0.047663));
 Coordinate24.FdPoint.Items.Add(Vector3(1.0439, 0.788686, -0.042542));
@@ -11285,13 +11419,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(0.877668, 0.750924, -0.000537));
 Coordinate24.FdPoint.Items.Add(Vector3(0.965261, 0.750924, 0.009317));
 Coordinate24.FdPoint.Items.Add(Vector3(0.908324, 0.750924, 0.019171));
 Coordinate24.FdPoint.Items.Add(Vector3(0.936793, 0.750924, -0.007312));
-Coordinate24.FdPoint.Items.Add(Vector3(0.440746, 0.783205, 0));
-Coordinate24.FdPoint.Items.Add(Vector3(0.44669, 0.765755, 0));
-Coordinate24.FdPoint.Items.Add(Vector3(0.430973, 0.765755, 0.119945));
 end;
 
 procedure InitTeapotPart256;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0.440746, 0.783205, 0));
+Coordinate24.FdPoint.Items.Add(Vector3(0.44669, 0.765755, 0));
+Coordinate24.FdPoint.Items.Add(Vector3(0.430973, 0.765755, 0.119945));
 Coordinate24.FdPoint.Items.Add(Vector3(0.425236, 0.783205, 0.118348));
 Coordinate24.FdPoint.Items.Add(Vector3(0.441668, 0.793673, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(0.426127, 0.793673, 0.118596));
@@ -11329,13 +11463,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(0.118348, 0.783205, 0.425237));
 Coordinate24.FdPoint.Items.Add(Vector3(0.118596, 0.793673, 0.426127));
 Coordinate24.FdPoint.Items.Add(Vector3(0.120212, 0.797164, 0.431937));
 Coordinate24.FdPoint.Items.Add(Vector3(0.122721, 0.793673, 0.44095));
-Coordinate24.FdPoint.Items.Add(Vector3(0.125646, 0.783205, 0.45146));
-Coordinate24.FdPoint.Items.Add(Vector3(0.128512, 0.765755, 0.461757));
-Coordinate24.FdPoint.Items.Add(Vector3(0, 0.765755, 0.44669));
 end;
 
 procedure InitTeapotPart257;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0.125646, 0.783205, 0.45146));
+Coordinate24.FdPoint.Items.Add(Vector3(0.128512, 0.765755, 0.461757));
+Coordinate24.FdPoint.Items.Add(Vector3(0, 0.765755, 0.44669));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.783205, 0.440746));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.793673, 0.441668));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.797164, 0.447686));
@@ -11373,13 +11507,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.414076, 0.765755, 0.243198));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.430974, 0.765755, 0.119945));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.425237, 0.783205, 0.118348));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.426127, 0.793673, 0.118596));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.431937, 0.797164, 0.120212));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.44095, 0.793673, 0.122721));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.451461, 0.783205, 0.125646));
 end;
 
 procedure InitTeapotPart258;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(-0.431937, 0.797164, 0.120212));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.44095, 0.793673, 0.122721));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.451461, 0.783205, 0.125646));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.461757, 0.765755, 0.128512));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.44669, 0.765755, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.440746, 0.783205, 0));
@@ -11417,13 +11551,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.243198, 0.765755, -0.414076));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.119945, 0.765755, -0.430973));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.118348, 0.783205, -0.425237));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.118596, 0.793673, -0.426127));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.120212, 0.797164, -0.431937));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.122721, 0.793673, -0.44095));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.125646, 0.783205, -0.45146));
 end;
 
 procedure InitTeapotPart259;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(-0.120212, 0.797164, -0.431937));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.122721, 0.793673, -0.44095));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.125646, 0.783205, -0.45146));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.128513, 0.765755, -0.461757));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.765755, -0.44669));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.783205, -0.440746));
@@ -11461,13 +11595,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(0.395416, 0.793673, -0.232239));
 Coordinate24.FdPoint.Items.Add(Vector3(0.404842, 0.783205, -0.237775));
 Coordinate24.FdPoint.Items.Add(Vector3(0.414076, 0.765755, -0.243198));
 Coordinate24.FdPoint.Items.Add(Vector3(0.430973, 0.765755, -0.119945));
-Coordinate24.FdPoint.Items.Add(Vector3(0.425236, 0.783205, -0.118348));
-Coordinate24.FdPoint.Items.Add(Vector3(0.426127, 0.793673, -0.118596));
-Coordinate24.FdPoint.Items.Add(Vector3(0.431936, 0.797164, -0.120212));
 end;
 
 procedure InitTeapotPart260;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0.425236, 0.783205, -0.118348));
+Coordinate24.FdPoint.Items.Add(Vector3(0.426127, 0.793673, -0.118596));
+Coordinate24.FdPoint.Items.Add(Vector3(0.431936, 0.797164, -0.120212));
 Coordinate24.FdPoint.Items.Add(Vector3(0.44095, 0.793673, -0.122721));
 Coordinate24.FdPoint.Items.Add(Vector3(0.45146, 0.783205, -0.125646));
 Coordinate24.FdPoint.Items.Add(Vector3(0.461756, 0.765755, -0.128512));
@@ -11505,13 +11639,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(0.171349, 0.287158, 0.615677));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.682112, 0.51811));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.599133, 0.555408));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.517481, 0.588275));
-Coordinate24.FdPoint.Items.Add(Vector3(0, 0.437827, 0.614496));
-Coordinate24.FdPoint.Items.Add(Vector3(0, 0.36083, 0.63185));
-Coordinate24.FdPoint.Items.Add(Vector3(0, 0.287158, 0.638129));
 end;
 
 procedure InitTeapotPart261;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0, 0.437827, 0.614496));
+Coordinate24.FdPoint.Items.Add(Vector3(0, 0.36083, 0.63185));
+Coordinate24.FdPoint.Items.Add(Vector3(0, 0.287158, 0.638129));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.139123, 0.682112, 0.499882));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.149138, 0.599133, 0.535866));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.157963, 0.517485, 0.567578));
@@ -11549,13 +11683,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.592873, 0.437827, -0.165003));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.609621, 0.36083, -0.169664));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.44826, 0.682112, -0.263277));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.48053, 0.599133, -0.28223));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.508969, 0.517485, -0.298931));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.531651, 0.437827, -0.312254));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.546669, 0.36083, -0.321075));
 end;
 
 procedure InitTeapotPart262;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(-0.508969, 0.517485, -0.298931));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.531651, 0.437827, -0.312254));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.546669, 0.36083, -0.321075));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.615677, 0.287158, -0.171349));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.5521, 0.287158, -0.324265));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.367859, 0.682112, -0.367859));
@@ -11593,13 +11727,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(0.28223, 0.599133, -0.48053));
 Coordinate24.FdPoint.Items.Add(Vector3(0.298931, 0.517485, -0.508969));
 Coordinate24.FdPoint.Items.Add(Vector3(0.312254, 0.437827, -0.531651));
 Coordinate24.FdPoint.Items.Add(Vector3(0.321074, 0.36083, -0.546669));
-Coordinate24.FdPoint.Items.Add(Vector3(0.324265, 0.287158, -0.5521));
-Coordinate24.FdPoint.Items.Add(Vector3(0.367859, 0.682112, -0.367859));
-Coordinate24.FdPoint.Items.Add(Vector3(0.394341, 0.599133, -0.394341));
 end;
 
 procedure InitTeapotPart263;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0.324265, 0.287158, -0.5521));
+Coordinate24.FdPoint.Items.Add(Vector3(0.367859, 0.682112, -0.367859));
+Coordinate24.FdPoint.Items.Add(Vector3(0.394341, 0.599133, -0.394341));
 Coordinate24.FdPoint.Items.Add(Vector3(0.417675, 0.517481, -0.417675));
 Coordinate24.FdPoint.Items.Add(Vector3(0.436292, 0.437827, -0.436292));
 Coordinate24.FdPoint.Items.Add(Vector3(0.448614, 0.36083, -0.448614));
@@ -11637,13 +11771,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(0.339803, 0.04786, 0.339804));
 Coordinate24.FdPoint.Items.Add(Vector3(0.318259, 0.22124, 0.541877));
 Coordinate24.FdPoint.Items.Add(Vector3(0.303247, 0.166623, 0.516317));
 Coordinate24.FdPoint.Items.Add(Vector3(0.283731, 0.12264, 0.483086));
-Coordinate24.FdPoint.Items.Add(Vector3(0.264215, 0.088629, 0.449859));
-Coordinate24.FdPoint.Items.Add(Vector3(0.249203, 0.063924, 0.424298));
-Coordinate24.FdPoint.Items.Add(Vector3(0.243198, 0.04786, 0.414076));
 end;
 
 procedure InitTeapotPart264;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0.264215, 0.088629, 0.449859));
+Coordinate24.FdPoint.Items.Add(Vector3(0.249203, 0.063924, 0.424298));
+Coordinate24.FdPoint.Items.Add(Vector3(0.243198, 0.04786, 0.414076));
 Coordinate24.FdPoint.Items.Add(Vector3(0.168176, 0.22124, 0.604276));
 Coordinate24.FdPoint.Items.Add(Vector3(0.160243, 0.166623, 0.575771));
 Coordinate24.FdPoint.Items.Add(Vector3(0.149931, 0.12264, 0.538718));
@@ -11681,13 +11815,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.449859, 0.088629, 0.264215));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.424299, 0.063924, 0.249203));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.414076, 0.04786, 0.243198));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.604277, 0.22124, 0.168176));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.538718, 0.12264, 0.149931));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.501662, 0.088629, 0.139618));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.47316, 0.063924, 0.131685));
 end;
 
 procedure InitTeapotPart265;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(-0.538718, 0.12264, 0.149931));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.501662, 0.088629, 0.139618));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.47316, 0.063924, 0.131685));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.461757, 0.04786, 0.128512));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.596769, 0.166623, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.558363, 0.12264, 0));
@@ -11725,13 +11859,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.131686, 0.063924, -0.47316));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.128513, 0.04786, -0.461757));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.22124, -0.626311));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.166623, -0.596769));
-Coordinate24.FdPoint.Items.Add(Vector3(0, 0.12264, -0.558363));
-Coordinate24.FdPoint.Items.Add(Vector3(0, 0.088629, -0.519957));
-Coordinate24.FdPoint.Items.Add(Vector3(0, 0.063924, -0.490415));
 end;
 
 procedure InitTeapotPart266;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0, 0.12264, -0.558363));
+Coordinate24.FdPoint.Items.Add(Vector3(0, 0.088629, -0.519957));
+Coordinate24.FdPoint.Items.Add(Vector3(0, 0.063924, -0.490415));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.04786, -0.478597));
 Coordinate24.FdPoint.Items.Add(Vector3(0.168176, 0.22124, -0.604276));
 Coordinate24.FdPoint.Items.Add(Vector3(0.160243, 0.166623, -0.575771));
@@ -11769,13 +11903,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(0.18652, 0.001883, -0.051911));
 Coordinate24.FdPoint.Items.Add(Vector3(0.326154, 0.00709, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(0.314679, 0.00709, -0.087579));
 Coordinate24.FdPoint.Items.Add(Vector3(0.409797, 0.014956, 0));
-Coordinate24.FdPoint.Items.Add(Vector3(0.395378, 0.014956, -0.110038));
-Coordinate24.FdPoint.Items.Add(Vector3(0.455554, 0.024816, 0));
-Coordinate24.FdPoint.Items.Add(Vector3(0.439524, 0.024816, -0.122325));
 end;
 
 procedure InitTeapotPart267;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0.395378, 0.014956, -0.110038));
+Coordinate24.FdPoint.Items.Add(Vector3(0.455554, 0.024816, 0));
+Coordinate24.FdPoint.Items.Add(Vector3(0.439524, 0.024816, -0.122325));
 Coordinate24.FdPoint.Items.Add(Vector3(0.47472, 0.036005, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(0.458017, 0.036005, -0.127471));
 Coordinate24.FdPoint.Items.Add(Vector3(0.167259, 0.001883, -0.098236));
@@ -11813,13 +11947,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.165735, 0.00709, -0.282185));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.208239, 0.014956, -0.354551));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.231489, 0.024816, -0.394137));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.241228, 0.036005, -0.410719));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.137259, 0.001883, -0.137259));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.23157, 0.00709, -0.23157));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.290957, 0.014956, -0.290957));
 end;
 
 procedure InitTeapotPart268;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(-0.137259, 0.001883, -0.137259));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.23157, 0.00709, -0.23157));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.290957, 0.014956, -0.290957));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.323442, 0.024816, -0.323442));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.337051, 0.036005, -0.33705));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.167259, 0.001883, -0.098236));
@@ -11857,13 +11991,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.165735, 0.00709, 0.282185));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.208239, 0.014956, 0.354551));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.231489, 0.024816, 0.394137));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.241228, 0.036005, 0.410719));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.051911, 0.001883, 0.18652));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.087579, 0.00709, 0.314679));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.110038, 0.014956, 0.395378));
 end;
 
 procedure InitTeapotPart269;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(-0.051911, 0.001883, 0.18652));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.087579, 0.00709, 0.314679));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.110038, 0.014956, 0.395378));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.122325, 0.024816, 0.439524));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.127471, 0.036005, 0.458017));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.001883, 0.193322));
@@ -11901,13 +12035,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.321639, 0.750009, 0.321639));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.750009, -0.453012));
 Coordinate24.FdPoint.Items.Add(Vector3(0.121642, 0.750009, -0.437072));
 Coordinate24.FdPoint.Items.Add(Vector3(0.391939, 0.750009, -0.230197));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.437073, 0.750009, 0.121642));
-Coordinate24.FdPoint.Items.Add(Vector3(0.453011, 0.750009, 0));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.453012, 0.750009, 0));
 end;
 
 procedure InitTeapotPart270;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(-0.437073, 0.750009, 0.121642));
+Coordinate24.FdPoint.Items.Add(Vector3(0.453011, 0.750009, 0));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.453012, 0.750009, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(0.063813, 0.861474, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(0.054654, 0.888729, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(0.052734, 0.888729, 0.014691));
@@ -11945,13 +12079,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.032427, 0.861474, -0.05521));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.014691, 0.888729, -0.052735));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.017135, 0.861474, -0.061568));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.888729, -0.054654));
-Coordinate24.FdPoint.Items.Add(Vector3(0, 0.861474, -0.063813));
-Coordinate24.FdPoint.Items.Add(Vector3(0.014691, 0.888729, -0.052735));
-Coordinate24.FdPoint.Items.Add(Vector3(0.017135, 0.861474, -0.061568));
 end;
 
 procedure InitTeapotPart271;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0, 0.861474, -0.063813));
+Coordinate24.FdPoint.Items.Add(Vector3(0.014691, 0.888729, -0.052735));
+Coordinate24.FdPoint.Items.Add(Vector3(0.017135, 0.861474, -0.061568));
 Coordinate24.FdPoint.Items.Add(Vector3(0.027792, 0.888729, -0.047296));
 Coordinate24.FdPoint.Items.Add(Vector3(0.032426, 0.861474, -0.05521));
 Coordinate24.FdPoint.Items.Add(Vector3(0.038821, 0.888729, -0.038821));
@@ -11989,13 +12123,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(0.093076, 0.826023, 0.158473));
 Coordinate24.FdPoint.Items.Add(Vector3(0.133759, 0.813615, 0.227741));
 Coordinate24.FdPoint.Items.Add(Vector3(0.17174, 0.801206, 0.292408));
 Coordinate24.FdPoint.Items.Add(Vector3(0.199813, 0.78614, 0.340206));
-Coordinate24.FdPoint.Items.Add(Vector3(0.210772, 0.765755, 0.358865));
-Coordinate24.FdPoint.Items.Add(Vector3(0.030065, 0.841089, 0.108029));
-Coordinate24.FdPoint.Items.Add(Vector3(0.049184, 0.826023, 0.176722));
 end;
 
 procedure InitTeapotPart272;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0.210772, 0.765755, 0.358865));
+Coordinate24.FdPoint.Items.Add(Vector3(0.030065, 0.841089, 0.108029));
+Coordinate24.FdPoint.Items.Add(Vector3(0.049184, 0.826023, 0.176722));
 Coordinate24.FdPoint.Items.Add(Vector3(0.070682, 0.813615, 0.253966));
 Coordinate24.FdPoint.Items.Add(Vector3(0.090752, 0.801206, 0.326081));
 Coordinate24.FdPoint.Items.Add(Vector3(0.105586, 0.78614, 0.379381));
@@ -12033,13 +12167,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.358865, 0.765755, 0.210772));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.108029, 0.841089, 0.030065));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.176722, 0.826023, 0.049184));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.253966, 0.813615, 0.070682));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.326081, 0.801206, 0.090752));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.379381, 0.78614, 0.105586));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.40019, 0.765755, 0.111377));
 end;
 
 procedure InitTeapotPart273;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(-0.326081, 0.801206, 0.090752));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.379381, 0.78614, 0.105586));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.40019, 0.765755, 0.111377));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.111968, 0.841089, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.183167, 0.826023, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.263228, 0.813615, 0));
@@ -12077,13 +12211,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.090752, 0.801206, -0.326081));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.105586, 0.78614, -0.379381));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.111377, 0.765755, -0.40019));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.841089, -0.111968));
-Coordinate24.FdPoint.Items.Add(Vector3(0, 0.826023, -0.183167));
-Coordinate24.FdPoint.Items.Add(Vector3(0, 0.813615, -0.263228));
-Coordinate24.FdPoint.Items.Add(Vector3(0, 0.801206, -0.337972));
 end;
 
 procedure InitTeapotPart274;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0, 0.826023, -0.183167));
+Coordinate24.FdPoint.Items.Add(Vector3(0, 0.813615, -0.263228));
+Coordinate24.FdPoint.Items.Add(Vector3(0, 0.801206, -0.337972));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.78614, -0.393218));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.765755, -0.414784));
 Coordinate24.FdPoint.Items.Add(Vector3(0.030065, 0.841089, -0.108029));
@@ -12121,13 +12255,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(0, 1.00505, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(0.085811, 0.997741, 0.023955));
 Coordinate24.FdPoint.Items.Add(Vector3(0.115809, 0.978466, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(0.111754, 0.978466, 0.031195));
-Coordinate24.FdPoint.Items.Add(Vector3(0.103696, 0.951211, 0));
-Coordinate24.FdPoint.Items.Add(Vector3(0.100064, 0.951211, 0.027927));
-Coordinate24.FdPoint.Items.Add(Vector3(0.07563, 0.919969, 0));
 end;
 
 procedure InitTeapotPart275;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0.103696, 0.951211, 0));
+Coordinate24.FdPoint.Items.Add(Vector3(0.100064, 0.951211, 0.027927));
+Coordinate24.FdPoint.Items.Add(Vector3(0.07563, 0.919969, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(0.072979, 0.919969, 0.020357));
 Coordinate24.FdPoint.Items.Add(Vector3(0.076985, 0.997741, 0.045285));
 Coordinate24.FdPoint.Items.Add(Vector3(0.100259, 0.978466, 0.058974));
@@ -12165,13 +12299,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.076986, 0.997741, 0.045285));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.100259, 0.978466, 0.058974));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.08977, 0.951211, 0.052799));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.065466, 0.919969, 0.038494));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.085811, 0.997741, 0.023955));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.111754, 0.978466, 0.031195));
-Coordinate24.FdPoint.Items.Add(Vector3(-0.100064, 0.951211, 0.027927));
 end;
 
 procedure InitTeapotPart276;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(-0.085811, 0.997741, 0.023955));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.111754, 0.978466, 0.031195));
+Coordinate24.FdPoint.Items.Add(Vector3(-0.100064, 0.951211, 0.027927));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.072979, 0.919969, 0.020357));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.088925, 0.997741, 0));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.115809, 0.978466, 0));
@@ -12209,13 +12343,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(0.045285, 0.997741, -0.076986));
 Coordinate24.FdPoint.Items.Add(Vector3(0.058974, 0.978466, -0.100259));
 Coordinate24.FdPoint.Items.Add(Vector3(0.052799, 0.951211, -0.089769));
 Coordinate24.FdPoint.Items.Add(Vector3(0.038494, 0.919969, -0.065466));
-Coordinate24.FdPoint.Items.Add(Vector3(0.063219, 0.997741, -0.063219));
-Coordinate24.FdPoint.Items.Add(Vector3(0.08233, 0.978466, -0.08233));
-Coordinate24.FdPoint.Items.Add(Vector3(0.073714, 0.951211, -0.073714));
 end;
 
 procedure InitTeapotPart277;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0.063219, 0.997741, -0.063219));
+Coordinate24.FdPoint.Items.Add(Vector3(0.08233, 0.978466, -0.08233));
+Coordinate24.FdPoint.Items.Add(Vector3(0.073714, 0.951211, -0.073714));
 Coordinate24.FdPoint.Items.Add(Vector3(0.053751, 0.919969, -0.053751));
 Coordinate24.FdPoint.Items.Add(Vector3(0.076985, 0.997741, -0.045285));
 Coordinate24.FdPoint.Items.Add(Vector3(0.100259, 0.978466, -0.058974));
@@ -12253,13 +12387,13 @@ Coordinate24.FdPoint.Items.Add(Vector3(0.619427, 0.283145, 0.137236));
 Coordinate24.FdPoint.Items.Add(Vector3(0.617684, 0.23593, 0.085941));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.437073, 0.750009, -0.121642));
 Coordinate24.FdPoint.Items.Add(Vector3(0.391939, 0.750009, 0.230197));
-Coordinate24.FdPoint.Items.Add(Vector3(0.321638, 0.750009, 0.321639));
-Coordinate24.FdPoint.Items.Add(Vector3(0.121642, 0.750009, 0.437072));
-Coordinate24.FdPoint.Items.Add(Vector3(0.230197, 0.750009, 0.39194));
 end;
 
 procedure InitTeapotPart278;
 begin
+Coordinate24.FdPoint.Items.Add(Vector3(0.321638, 0.750009, 0.321639));
+Coordinate24.FdPoint.Items.Add(Vector3(0.121642, 0.750009, 0.437072));
+Coordinate24.FdPoint.Items.Add(Vector3(0.230197, 0.750009, 0.39194));
 Coordinate24.FdPoint.Items.Add(Vector3(0, 0.750009, 0.453012));
 Coordinate24.FdPoint.Items.Add(Vector3(0.321638, 0.750009, -0.321639));
 Coordinate24.FdPoint.Items.Add(Vector3(-0.121642, 0.750009, -0.437072));
@@ -12274,29 +12408,24 @@ Coordinate24.FdPoint.Items.Add(Vector3(-0.30536, 0.750806, -0.30536));
 Coordinate24.FdPoint.Items.Add(Vector3(0.30536, 0.750806, -0.30536));
 Coordinate24.FdPoint.Items.Add(Vector3(0.30536, 0.750806, 0.30536));
 IndexedFaceSet23.Coord := Coordinate24;
-Shape22.Geometry := IndexedFaceSet23;
-Appearance25 := TAppearanceNode.Create;
-Material26 := TMaterialNode.Create;
-Material26.Transparency := 0.5;
-Appearance25.Material := Material26;
-Shape22.Appearance := Appearance25;
-Group18.FdChildren.Add(Shape22);
-Shape27 := TShapeNode.Create;
-Shape27.X3DName := 'AxisLinesShape';
-{ RGB lines showing XYZ axes }
-IndexedLineSet28 := TIndexedLineSetNode.Create;
-IndexedLineSet28.SetColorIndex([0, 1, 2]);
-IndexedLineSet28.ColorPerVertex := False;
-IndexedLineSet28.SetCoordIndex([0, 1, -1, 0, 2, -1, 0, 3, -1]);
-Coordinate29 := TCoordinateNode.Create;
-Coordinate29.SetPoint([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1)]);
-IndexedLineSet28.Coord := Coordinate29;
-Color30 := TColorNode.Create;
-Color30.SetColor([Vector3(1, 0, 0), Vector3(0, 0.6, 0), Vector3(0, 0, 1)]);
-IndexedLineSet28.Color := Color30;
-Shape27.Geometry := IndexedLineSet28;
-Group18.FdChildren.Add(Shape27);
-X3D0.AddChildren([Group18]);
+Shape20.Geometry := IndexedFaceSet23;
+Group16.FdChildren.Add(Shape20);
+Shape25 := TShapeNode.Create;
+Shape25.X3DName := 'AxisLinesShape';
+IndexedLineSet26 := TIndexedLineSetNode.Create;
+IndexedLineSet26.ColorPerVertex := False;
+IndexedLineSet26.SetColorIndex([0, 1, 2]);
+IndexedLineSet26.SetCoordIndex([0, 1, -1, 0, 2, -1, 0, 3, -1]);
+Color27 := TColorNode.Create;
+Color27.SetColor([Vector3(1, 0, 0), Vector3(0, 0.6, 0), Vector3(0, 0, 1)]);
+IndexedLineSet26.Color := Color27;
+Coordinate28 := TCoordinateNode.Create;
+Coordinate28.SetPoint([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1)]);
+IndexedLineSet26.Coord := Coordinate28;
+AddLinePickGeometry(Group16, IndexedLineSet26);
+Shape25.Geometry := IndexedLineSet26;
+Group16.FdChildren.Add(Shape25);
+X3D0.AddChildren([Group16]);
 end;
 
 procedure InitTeapotGroup0;

@@ -1,5 +1,7 @@
 unit CADPartChildNoTransformation;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -38,7 +40,7 @@ var
 procedure InitCADPartChildNoTransformationPart0;
 begin
 X3D0 := TX3DRootNode.Create;
-X3D0.Profile := 'CADInterchange';
+X3D0.Profile := 'Full';
 X3D0.ForceVersion.Major := 4;
 X3D0.ForceVersion.Minor := 1;
 X3D0.Components['CADGeometry'] := 2;
@@ -50,7 +52,7 @@ X3D0.Meta['translator'] := 'Vince Marchetti bushing generation using python scri
 X3D0.Meta['reference'] := 'https://www.web3d.org/member-only/mantis/view.php?id=528';
 X3D0.Meta['warning'] := 'This scene is intended for specification development only.';
 X3D0.Meta['created'] := '29 June 2012';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:54:54 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 17:54:00 GMT';
 X3D0.Meta['identifier'] := 'https://www.web3d.org/x3d/content/examples/Basic/CAD/CADPartChildNoTransformation.x3d';
 Group13 := TGroupNode.Create;
 WorldInfo14 := TWorldInfoNode.Create;

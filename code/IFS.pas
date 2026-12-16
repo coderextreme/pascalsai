@@ -1,5 +1,7 @@
 unit IFS;
 
+{$ifdef FPC}{$mode objfpc}{$H+}{$endif}
+
 interface
 
 uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
@@ -36,7 +38,7 @@ X3D0.Meta['identifier'] := 'https://www.web3d.org/x3d/content/examples/HumanoidA
 X3D0.Meta['description'] := 'An attempt at a standard LOA-4 skeleton';
 X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';
 X3D0.Meta['generator'] := 'h2.pl';
-X3D0.Meta['modified'] := 'Thu, 10 Dec 2026 07:55:58 GMT';
+X3D0.Meta['modified'] := 'Sat, 12 Dec 2026 16:47:16 GMT';
 Group9 := TGroupNode.Create;
 Group10 := TGroupNode.Create;
 Transform11 := TTransformNode.Create;
