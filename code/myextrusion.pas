@@ -17,10 +17,10 @@ implementation
 uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
 
 type
-  TScript14Script_JsTimerKind = (TScript14Script_tkSayLater, TScript14Script_tkDelayedBeep, TScript14Script_tkGeneric);
-  TScript14Script_JsTimer = record
+  TScript16Script_JsTimerKind = (TScript16Script_tkSayLater, TScript16Script_tkDelayedBeep, TScript16Script_tkGeneric);
+  TScript16Script_JsTimer = record
     Id: Integer;
-    Kind: TScript14Script_JsTimerKind;
+    Kind: TScript16Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -29,41 +29,41 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript14Script_JsTimerArray = array of TScript14Script_JsTimer;
-  TScript14Script_JsKeyEvent = record
+  TScript16Script_JsTimerArray = array of TScript16Script_JsTimer;
+  TScript16Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript14Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript14Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript14Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript14Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript14Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript14Script_MFVec3Array = array of TVector3;
-  TScript14Script = class
+  TScript16Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript16Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript16Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript16Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript16Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript16Script_MFVec3Array = array of TVector3;
+  TScript16Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
     FScriptNode: TScriptNode;
-    Fspine: TScript14Script_MFVec3Array;
+    Fspine: TScript16Script_MFVec3Array;
     FField_spine: TMFVec3f;
     FBack_spine: TMFVec3f;
     FDirty_spine: Boolean;
     FMasterGain: Single;
-    FTimers: TScript14Script_JsTimerArray;
+    FTimers: TScript16Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript14Script_JsBeepEvent;
-    FOnSpeak: TScript14Script_JsSpeechEvent;
-    FOnStopSpeech: TScript14Script_JsStopSpeechEvent;
-    FOnSaveText: TScript14Script_JsSaveTextEvent;
-    FOnApplyImport: TScript14Script_JsApplyImportEvent;
+    FOnBeep: TScript16Script_JsBeepEvent;
+    FOnSpeak: TScript16Script_JsSpeechEvent;
+    FOnStopSpeech: TScript16Script_JsStopSpeechEvent;
+    FOnSaveText: TScript16Script_JsSaveTextEvent;
+    FOnApplyImport: TScript16Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -71,25 +71,25 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript14Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript16Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_spine: TMFVec3f = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript14Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript16Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript14Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript14Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript14Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript14Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript14Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript16Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript16Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript16Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript16Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript16Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Set_cycle(Value: TX3DField; const Time: TX3DTime);
   end;
 
@@ -108,20 +108,20 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group7: TGroupNode;
-  Group8: TGroupNode;
-  Shape9: TShapeNode;
-  Appearance10: TAppearanceNode;
-  Material11: TMaterialNode;
+  Group9: TGroupNode;
+  Group10: TGroupNode;
+  Shape11: TShapeNode;
   Extrusion12: TExtrusionNode;
-  TimeSensor13: TTimeSensorNode;
-  Script14: TScriptNode;
-  FieldVal15: TX3DEvent;
-  FieldVal16: TMFVec3f;
-  CompiledScript14List: array of TScript14Script;
+  Appearance13: TAppearanceNode;
+  Material14: TMaterialNode;
+  TimeSensor15: TTimeSensorNode;
+  Script16: TScriptNode;
+  FieldVal17: TX3DEvent;
+  FieldVal18: TMFVec3f;
+  CompiledScript16List: array of TScript16Script;
   CompiledmyextrusionExtrusionHelper: TmyextrusionExtrusionHelper;
 
-constructor TScript14Script.Create(const AHandlerPrefix: String; const AField_spine: TMFVec3f = nil);
+constructor TScript16Script.Create(const AHandlerPrefix: String; const AField_spine: TMFVec3f = nil);
 var
   _i: Integer;
 begin
@@ -144,13 +144,13 @@ begin
   end;
 end;
 
-class function TScript14Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript14Script;
+class function TScript16Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript16Script;
 begin
-  Result := TScript14Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('spine') as TMFVec3f);
+  Result := TScript16Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('spine') as TMFVec3f);
   Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript14Script.Destroy;
+destructor TScript16Script.Destroy;
 begin
   FreeAndNil(FBack_spine);
     SetLength(FTimers, 0);
@@ -160,13 +160,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript14Script.Detach;
+procedure TScript16Script.Detach;
 begin
   FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript14Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript16Script.FlushOutputs(const Time: TX3DTime);
 var
   _i: Integer;
 begin
@@ -190,7 +190,7 @@ begin
   end;
 end;
 
-function TScript14Script.JsAudioInit: Boolean;
+function TScript16Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -200,12 +200,12 @@ begin
   end;
 end;
 
-procedure TScript14Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript16Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript14Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript16Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -328,7 +328,7 @@ begin
   end;
 end;
 
-procedure TScript14Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript16Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -336,7 +336,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript14Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript16Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -346,7 +346,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript14Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript16Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -454,7 +454,7 @@ begin
   end;
 end;
 
-procedure TScript14Script.JsSpeechCancel;
+procedure TScript16Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -514,7 +514,7 @@ begin
   {$endif}
 end;
 
-function TScript14Script.JsSetTimeout(const AKind: TScript14Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript16Script.JsSetTimeout(const AKind: TScript16Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -533,7 +533,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript14Script.JsClearTimeout(const AId: Integer);
+procedure TScript16Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -550,23 +550,23 @@ begin
   end;
 end;
 
-function TScript14Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript16Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript14Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript16Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript14Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript14Script.Consume(const E: String);
+procedure TScript16Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript14Script.Update(const SecondsPassed: Single);
+procedure TScript16Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript16Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript14Script_JsTimer;
+  _fired: array of TScript16Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -590,31 +590,31 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript14Script_tkSayLater:
+      TScript16Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript14Script_tkDelayedBeep:
+      TScript16Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript14Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript16Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_cycle', {$ifdef FPC}@{$endif}Set_cycle);
 end;
 
-procedure TScript14Script.Set_cycle(Value: TX3DField; const Time: TX3DTime);
+procedure TScript16Script.Set_cycle(Value: TX3DField; const Time: TX3DTime);
 var
   endA: TVector3;
   endB: TVector3;
-  tmpspine: TScript14Script_MFVec3Array;
+  tmpspine: TScript16Script_MFVec3Array;
 begin
   WriteLn((TSFTime(Value)).Value);
   endA := Vector3(Fspine[0].X * Random * 2, Fspine[0].Y * Random * 2, Fspine[0].Z * Random * 2);
@@ -642,14 +642,14 @@ begin
   FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script14_', UrlText) > 0 then
+  if Pos('=Script16_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript14List);
-    Prefix := 'Script14_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript16List);
+    Prefix := 'Script16_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'set_cycle=' + Prefix + 'set_cycle']);
-    SetLength(CompiledScript14List, Idx + 1);
-    CompiledScript14List[Idx] := TScript14Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript16List, Idx + 1);
+    CompiledScript16List[Idx] := TScript16Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -678,50 +678,52 @@ begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 1;
+X3D0.ForceVersion.Minor := 0;
 X3D0.Meta['creator'] := 'John W Carlson';
 X3D0.Meta['created'] := 'December 13 2015';
-X3D0.Meta['modified'] := 'Fri, 11 Dec 2026 15:04:51 GMT';
+X3D0.Meta['modified'] := 'November 9 2024';
 X3D0.Meta['title'] := 'myextrusion.x3d';
 X3D0.Meta['identifier'] := 'https://coderextreme.net/X3DJSONLD/src/main/data/myextrusion.x3d';
-Group7 := TGroupNode.Create;
-Group8 := TGroupNode.Create;
-Shape9 := TShapeNode.Create;
-Appearance10 := TAppearanceNode.Create;
-Material11 := TMaterialNode.Create;
-Material11.DiffuseColor := Vector3(0, 1, 0);
-Appearance10.Material := Material11;
-Shape9.Appearance := Appearance10;
+X3D0.Meta['description'] := 'beginnings of a force directed graph in 3D';
+X3D0.Meta['generator'] := 'Vim, X3D-Edit, https://savage.nps.edu/X3D-Edit';
+Group9 := TGroupNode.Create;
+Group10 := TGroupNode.Create;
+Shape11 := TShapeNode.Create;
 Extrusion12 := TExtrusionNode.Create;
 Extrusion12.X3DName := 'myextrusion';
+Extrusion12.SetSpine([Vector3(-50, -50, 0), Vector3(50, 50, 0)]);
 Extrusion12.CreaseAngle := 0.785;
 Extrusion12.SetCrossSection([Vector2(1, 0), Vector2(0.92, -0.38), Vector2(0.71, -0.71), Vector2(0.38, -0.92), Vector2(0, -1), Vector2(-0.38, -0.92), Vector2(-0.71, -0.71), Vector2(-0.92, -0.38), Vector2(-1, 0), Vector2(-0.92, 0.38), Vector2(-0.71, 0.71), Vector2(-0.38, 0.92), Vector2(0, 1), Vector2(0.38, 0.92), Vector2(0.71, 0.71), Vector2(0.92, 0.38), Vector2(1, 0)]);
-Extrusion12.SetSpine([Vector3(-50, -50, 0), Vector3(50, 50, 0)]);
-Shape9.Geometry := Extrusion12;
-Group8.FdChildren.Add(Shape9);
-TimeSensor13 := TTimeSensorNode.Create;
-TimeSensor13.X3DName := 'TourTime';
-TimeSensor13.Loop := True;
-Group8.FdChildren.Add(TimeSensor13);
-Script14 := TScriptNode.Create;
-Script14.X3DName := 'MoveCylinder';
-FieldVal15 := TSFTime.CreateEvent(Script14, 'set_cycle', True);
-Script14.AddCustomFieldOrEvent(FieldVal15);
-FieldVal16 := TMFVec3f.Create(Script14, True, 'spine', [Vector3(-50, -50, 0), Vector3(50, 50, 0)]);
-Script14.AddCustomFieldOrEvent(FieldVal16);
-Script14.SetUrl(['compiled:' + LineEnding +
-  'set_cycle=Script14_set_cycle']);
-Group8.FdChildren.Add(Script14);
-Group7.FdChildren.Add(Group8);
+Shape11.Geometry := Extrusion12;
+Appearance13 := TAppearanceNode.Create;
+Material14 := TMaterialNode.Create;
+Material14.DiffuseColor := Vector3(0, 1, 0);
+Appearance13.Material := Material14;
+Shape11.Appearance := Appearance13;
+Group10.FdChildren.Add(Shape11);
+TimeSensor15 := TTimeSensorNode.Create;
+TimeSensor15.X3DName := 'TourTime';
+TimeSensor15.Loop := True;
+Group10.FdChildren.Add(TimeSensor15);
+Script16 := TScriptNode.Create;
+Script16.X3DName := 'MoveCylinder';
+FieldVal17 := TSFTime.CreateEvent(Script16, 'set_cycle', True);
+Script16.AddCustomFieldOrEvent(FieldVal17);
+FieldVal18 := TMFVec3f.Create(Script16, True, 'spine', [Vector3(-50, -50, 0), Vector3(50, 50, 0)]);
+Script16.AddCustomFieldOrEvent(FieldVal18);
+Script16.SetUrl(['compiled:' + LineEnding +
+  'set_cycle=Script16_set_cycle']);
+Group10.FdChildren.Add(Script16);
 { ROUTE TourTime.cycleTime TO MoveCylinder.set_cycle }
-Group7.AddRoute(TimeSensor13.EventCycleTime, FieldVal15);
-{ ROUTE MoveCylinder.spine_changed TO myextrusion.set_spine }
+Group10.AddRoute(TimeSensor15.EventCycleTime, FieldVal17);
 end;
 
 procedure InitmyextrusionPart1;
 begin
-Group7.AddRoute(FieldVal16.EventOut, Extrusion12.EventSet_spine);
-X3D0.AddChildren([Group7]);
+{ ROUTE MoveCylinder.spine_changed TO myextrusion.set_spine }
+Group10.AddRoute(FieldVal18.EventOut, Extrusion12.EventSet_spine);
+Group9.FdChildren.Add(Group10);
+X3D0.AddChildren([Group9]);
 end;
 
 function Createmyextrusion: TX3DRootNode;
@@ -729,9 +731,9 @@ var
   Binder: TmyextrusionScriptBinder;
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript14List) do
-    FreeAndNil(CompiledScript14List[_i]);
-  SetLength(CompiledScript14List, 0);
+  for _i := 0 to High(CompiledScript16List) do
+    FreeAndNil(CompiledScript16List[_i]);
+  SetLength(CompiledScript16List, 0);
   InitmyextrusionPart0;
   InitmyextrusionPart1;
   Binder := TmyextrusionScriptBinder.Create;
@@ -752,9 +754,9 @@ var
 begin
   Randomize;
   if Scene <> nil then Scene.ListenPressRelease := True;
-  for _i := 0 to High(CompiledScript14List) do
+  for _i := 0 to High(CompiledScript16List) do
   begin
-    CompiledScript14List[_i].RegisterHandlers(Scene);
+    CompiledScript16List[_i].RegisterHandlers(Scene);
   end;
 end;
 
@@ -762,20 +764,20 @@ procedure DetachmyextrusionScripts;
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript14List) do
+  for _i := 0 to High(CompiledScript16List) do
   begin
-    CompiledScript14List[_i].Detach;
-    FreeAndNil(CompiledScript14List[_i]);
+    CompiledScript16List[_i].Detach;
+    FreeAndNil(CompiledScript16List[_i]);
   end;
-  SetLength(CompiledScript14List, 0);
+  SetLength(CompiledScript16List, 0);
 end;
 
 procedure UpdatemyextrusionScripts(const SecondsPassed: Single);
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript14List) do
-    CompiledScript14List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript16List) do
+    CompiledScript16List[_i].Update(SecondsPassed);
 end;
 
 function HandleKeymyextrusionScripts(const AKey: String; const AShift: Boolean; const AAlt: Boolean; const ACtrl: Boolean): Boolean;
@@ -784,10 +786,10 @@ begin
 end;
 
 finalization
-  while Length(CompiledScript14List) > 0 do
+  while Length(CompiledScript16List) > 0 do
   begin
-    FreeAndNil(CompiledScript14List[High(CompiledScript14List)]);
-    SetLength(CompiledScript14List, Length(CompiledScript14List) - 1);
+    FreeAndNil(CompiledScript16List[High(CompiledScript16List)]);
+    SetLength(CompiledScript16List, Length(CompiledScript16List) - 1);
   end;
   FreeAndNil(CompiledmyextrusionExtrusionHelper);
 end.

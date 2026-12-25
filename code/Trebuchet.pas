@@ -17,10 +17,10 @@ implementation
 uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
 
 type
-  TScript331Script_JsTimerKind = (TScript331Script_tkSayLater, TScript331Script_tkDelayedBeep, TScript331Script_tkGeneric);
-  TScript331Script_JsTimer = record
+  TScript333Script_JsTimerKind = (TScript333Script_tkSayLater, TScript333Script_tkDelayedBeep, TScript333Script_tkGeneric);
+  TScript333Script_JsTimer = record
     Id: Integer;
-    Kind: TScript331Script_JsTimerKind;
+    Kind: TScript333Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -29,20 +29,20 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript331Script_JsTimerArray = array of TScript331Script_JsTimer;
-  TScript331Script_JsKeyEvent = record
+  TScript333Script_JsTimerArray = array of TScript333Script_JsTimer;
+  TScript333Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript331Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript331Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript331Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript331Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript331Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript331Script = class
+  TScript333Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript333Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript333Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript333Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript333Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript333Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -56,17 +56,17 @@ type
     FBack_CounterWeight: TSFFloat;
     FDirty_CounterWeight: Boolean;
     FMasterGain: Single;
-    FTimers: TScript331Script_JsTimerArray;
+    FTimers: TScript333Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript331Script_JsBeepEvent;
-    FOnSpeak: TScript331Script_JsSpeechEvent;
-    FOnStopSpeech: TScript331Script_JsStopSpeechEvent;
-    FOnSaveText: TScript331Script_JsSaveTextEvent;
-    FOnApplyImport: TScript331Script_JsApplyImportEvent;
+    FOnBeep: TScript333Script_JsBeepEvent;
+    FOnSpeak: TScript333Script_JsSpeechEvent;
+    FOnStopSpeech: TScript333Script_JsStopSpeechEvent;
+    FOnSaveText: TScript333Script_JsSaveTextEvent;
+    FOnApplyImport: TScript333Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -74,7 +74,7 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript331Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript333Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
@@ -82,26 +82,26 @@ type
     function JsToFixed(const V: Double; const Digits: Integer): String;
   public
     constructor Create(const AHandlerPrefix: String; const AEvent_whichchoice: TX3DEvent = nil; const AEvent_CounterWeight: TX3DEvent = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript331Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript333Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript331Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript331Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript331Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript331Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript331Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript333Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript333Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript333Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript333Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript333Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure Set_boolean(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript335Script_JsTimerKind = (TScript335Script_tkSayLater, TScript335Script_tkDelayedBeep, TScript335Script_tkGeneric);
-  TScript335Script_JsTimer = record
+  TScript337Script_JsTimerKind = (TScript337Script_tkSayLater, TScript337Script_tkDelayedBeep, TScript337Script_tkGeneric);
+  TScript337Script_JsTimer = record
     Id: Integer;
-    Kind: TScript335Script_JsTimerKind;
+    Kind: TScript337Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -110,20 +110,20 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript335Script_JsTimerArray = array of TScript335Script_JsTimer;
-  TScript335Script_JsKeyEvent = record
+  TScript337Script_JsTimerArray = array of TScript337Script_JsTimer;
+  TScript337Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript335Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript335Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript335Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript335Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript335Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript335Script = class
+  TScript337Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript337Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript337Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript337Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript337Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript337Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -137,17 +137,17 @@ type
     FBack_ProjectileWeight: TSFFloat;
     FDirty_ProjectileWeight: Boolean;
     FMasterGain: Single;
-    FTimers: TScript335Script_JsTimerArray;
+    FTimers: TScript337Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript335Script_JsBeepEvent;
-    FOnSpeak: TScript335Script_JsSpeechEvent;
-    FOnStopSpeech: TScript335Script_JsStopSpeechEvent;
-    FOnSaveText: TScript335Script_JsSaveTextEvent;
-    FOnApplyImport: TScript335Script_JsApplyImportEvent;
+    FOnBeep: TScript337Script_JsBeepEvent;
+    FOnSpeak: TScript337Script_JsSpeechEvent;
+    FOnStopSpeech: TScript337Script_JsStopSpeechEvent;
+    FOnSaveText: TScript337Script_JsSaveTextEvent;
+    FOnApplyImport: TScript337Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -155,7 +155,7 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript335Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript337Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
@@ -163,25 +163,25 @@ type
     function JsToFixed(const V: Double; const Digits: Integer): String;
   public
     constructor Create(const AHandlerPrefix: String; const AEvent_whichchoice: TX3DEvent = nil; const AEvent_ProjectileWeight: TX3DEvent = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript335Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript337Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript335Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript335Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript335Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript335Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript335Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript337Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript337Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript337Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript337Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript337Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Set_boolean(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript339Script_JsTimerKind = (TScript339Script_tkSayLater, TScript339Script_tkDelayedBeep, TScript339Script_tkGeneric);
-  TScript339Script_JsTimer = record
+  TScript341Script_JsTimerKind = (TScript341Script_tkSayLater, TScript341Script_tkDelayedBeep, TScript341Script_tkGeneric);
+  TScript341Script_JsTimer = record
     Id: Integer;
-    Kind: TScript339Script_JsTimerKind;
+    Kind: TScript341Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -190,20 +190,20 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript339Script_JsTimerArray = array of TScript339Script_JsTimer;
-  TScript339Script_JsKeyEvent = record
+  TScript341Script_JsTimerArray = array of TScript341Script_JsTimer;
+  TScript341Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript339Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript339Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript339Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript339Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript339Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript339Script = class
+  TScript341Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript341Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript341Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript341Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript341Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript341Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -213,17 +213,17 @@ type
     FBack_whichchoice: TSFInt32;
     FDirty_whichchoice: Boolean;
     FMasterGain: Single;
-    FTimers: TScript339Script_JsTimerArray;
+    FTimers: TScript341Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript339Script_JsBeepEvent;
-    FOnSpeak: TScript339Script_JsSpeechEvent;
-    FOnStopSpeech: TScript339Script_JsStopSpeechEvent;
-    FOnSaveText: TScript339Script_JsSaveTextEvent;
-    FOnApplyImport: TScript339Script_JsApplyImportEvent;
+    FOnBeep: TScript341Script_JsBeepEvent;
+    FOnSpeak: TScript341Script_JsSpeechEvent;
+    FOnStopSpeech: TScript341Script_JsStopSpeechEvent;
+    FOnSaveText: TScript341Script_JsSaveTextEvent;
+    FOnApplyImport: TScript341Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -231,32 +231,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript339Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript341Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AEvent_whichchoice: TX3DEvent = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript339Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript341Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript339Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript339Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript339Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript339Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript339Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript341Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript341Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript341Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript341Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript341Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Set_boolean(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript342Script_JsTimerKind = (TScript342Script_tkSayLater, TScript342Script_tkDelayedBeep, TScript342Script_tkGeneric);
-  TScript342Script_JsTimer = record
+  TScript344Script_JsTimerKind = (TScript344Script_tkSayLater, TScript344Script_tkDelayedBeep, TScript344Script_tkGeneric);
+  TScript344Script_JsTimer = record
     Id: Integer;
-    Kind: TScript342Script_JsTimerKind;
+    Kind: TScript344Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -265,20 +265,20 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript342Script_JsTimerArray = array of TScript342Script_JsTimer;
-  TScript342Script_JsKeyEvent = record
+  TScript344Script_JsTimerArray = array of TScript344Script_JsTimer;
+  TScript344Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript342Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript342Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript342Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript342Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript342Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript342Script = class
+  TScript344Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript344Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript344Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript344Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript344Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript344Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -294,17 +294,17 @@ type
     FBack_value_changed: TSFVec3f;
     FDirty_value_changed: Boolean;
     FMasterGain: Single;
-    FTimers: TScript342Script_JsTimerArray;
+    FTimers: TScript344Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript342Script_JsBeepEvent;
-    FOnSpeak: TScript342Script_JsSpeechEvent;
-    FOnStopSpeech: TScript342Script_JsStopSpeechEvent;
-    FOnSaveText: TScript342Script_JsSaveTextEvent;
-    FOnApplyImport: TScript342Script_JsApplyImportEvent;
+    FOnBeep: TScript344Script_JsBeepEvent;
+    FOnSpeak: TScript344Script_JsSpeechEvent;
+    FOnStopSpeech: TScript344Script_JsStopSpeechEvent;
+    FOnSaveText: TScript344Script_JsSaveTextEvent;
+    FOnApplyImport: TScript344Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -312,7 +312,7 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript342Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript344Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
@@ -320,18 +320,18 @@ type
     function JsToFixed(const V: Double; const Digits: Integer): String;
   public
     constructor Create(const AHandlerPrefix: String; const AField_MassCounterWeight: TSFFloat = nil; const AField_MassProjectileWeight: TSFFloat = nil; const AEvent_transparent: TX3DEvent = nil; const AEvent_value_changed: TX3DEvent = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript342Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript344Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript342Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript342Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript342Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript342Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript342Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript344Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript344Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript344Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript344Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript344Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure Set_MassProjectileWeight(Value: TX3DField; const Time: TX3DTime);
     procedure Set_MassCounterWeight(Value: TX3DField; const Time: TX3DTime);
@@ -347,289 +347,289 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group15: TGroupNode;
-  WorldInfo16: TWorldInfoNode;
-  Background17: TBackgroundNode;
-  Sound18: TSoundNode;
-  AudioClip19: TAudioClipNode;
-  Shape20: TShapeNode;
-  Appearance21: TAppearanceNode;
-  ImageTexture22: TImageTextureNode;
+  Group17: TGroupNode;
+  WorldInfo18: TWorldInfoNode;
+  Background19: TBackgroundNode;
+  Sound20: TSoundNode;
+  AudioClip21: TAudioClipNode;
+  Shape22: TShapeNode;
   Box23: TBoxNode;
-  Transform24: TTransformNode;
-  Shape25: TShapeNode;
-  Appearance26: TAppearanceNode;
-  Material27: TMaterialNode;
-  Text28: TTextNode;
-  FontStyle29: TFontStyleNode;
-  Transform30: TTransformNode;
-  Switch31: TSwitchNode;
-  Group32: TGroupNode;
-  Shape33: TShapeNode;
-  Text35: TTextNode;
-  Group36: TGroupNode;
-  Shape37: TShapeNode;
-  Text39: TTextNode;
-  Group40: TGroupNode;
-  Shape41: TShapeNode;
-  Text43: TTextNode;
-  Group44: TGroupNode;
-  Shape45: TShapeNode;
-  Text47: TTextNode;
-  TouchSensor48: TTouchSensorNode;
-  Transform49: TTransformNode;
-  Shape50: TShapeNode;
-  Appearance51: TAppearanceNode;
-  Material52: TMaterialNode;
+  Appearance24: TAppearanceNode;
+  ImageTexture25: TImageTextureNode;
+  Transform26: TTransformNode;
+  Shape27: TShapeNode;
+  Appearance28: TAppearanceNode;
+  Material29: TMaterialNode;
+  Text30: TTextNode;
+  FontStyle31: TFontStyleNode;
+  Transform32: TTransformNode;
+  Switch33: TSwitchNode;
+  Group34: TGroupNode;
+  Shape35: TShapeNode;
+  Text37: TTextNode;
+  Group38: TGroupNode;
+  Shape39: TShapeNode;
+  Text41: TTextNode;
+  Group42: TGroupNode;
+  Shape43: TShapeNode;
+  Text45: TTextNode;
+  Group46: TGroupNode;
+  Shape47: TShapeNode;
+  Text49: TTextNode;
+  TouchSensor50: TTouchSensorNode;
+  Transform51: TTransformNode;
+  Shape52: TShapeNode;
   Box53: TBoxNode;
-  Transform54: TTransformNode;
-  Transform55: TTransformNode;
-  Billboard56: TBillboardNode;
-  Shape57: TShapeNode;
-  Appearance58: TAppearanceNode;
-  Material59: TMaterialNode;
-  Text60: TTextNode;
-  FontStyle61: TFontStyleNode;
-  Transform62: TTransformNode;
-  Shape63: TShapeNode;
-  Appearance64: TAppearanceNode;
-  Material65: TMaterialNode;
+  Appearance54: TAppearanceNode;
+  Material55: TMaterialNode;
+  Transform56: TTransformNode;
+  Transform57: TTransformNode;
+  Billboard58: TBillboardNode;
+  Shape59: TShapeNode;
+  Appearance60: TAppearanceNode;
+  Material61: TMaterialNode;
+  Text62: TTextNode;
+  FontStyle63: TFontStyleNode;
+  Transform64: TTransformNode;
+  Shape65: TShapeNode;
   Box66: TBoxNode;
-  Switch67: TSwitchNode;
-  Group68: TGroupNode;
-  Sound69: TSoundNode;
-  AudioClip70: TAudioClipNode;
-  Group71: TGroupNode;
-  Sound72: TSoundNode;
-  AudioClip73: TAudioClipNode;
-  TouchSensor74: TTouchSensorNode;
-  Transform75: TTransformNode;
-  Switch76: TSwitchNode;
-  Group77: TGroupNode;
-  Shape78: TShapeNode;
-  Text80: TTextNode;
-  FontStyle81: TFontStyleNode;
-  Sound82: TSoundNode;
-  AudioClip83: TAudioClipNode;
-  Group84: TGroupNode;
-  Shape85: TShapeNode;
-  Text87: TTextNode;
-  FontStyle88: TFontStyleNode;
-  Sound89: TSoundNode;
-  AudioClip90: TAudioClipNode;
-  Group91: TGroupNode;
-  Shape92: TShapeNode;
-  Text94: TTextNode;
-  FontStyle95: TFontStyleNode;
-  Sound96: TSoundNode;
-  AudioClip97: TAudioClipNode;
-  Transform98: TTransformNode;
-  Transform99: TTransformNode;
+  Appearance67: TAppearanceNode;
+  Material68: TMaterialNode;
+  Switch69: TSwitchNode;
+  Group70: TGroupNode;
+  Sound71: TSoundNode;
+  AudioClip72: TAudioClipNode;
+  Group73: TGroupNode;
+  Sound74: TSoundNode;
+  AudioClip75: TAudioClipNode;
+  TouchSensor76: TTouchSensorNode;
+  Transform77: TTransformNode;
+  Switch78: TSwitchNode;
+  Group79: TGroupNode;
+  Shape80: TShapeNode;
+  Text82: TTextNode;
+  FontStyle83: TFontStyleNode;
+  Sound84: TSoundNode;
+  AudioClip85: TAudioClipNode;
+  Group86: TGroupNode;
+  Shape87: TShapeNode;
+  Text89: TTextNode;
+  FontStyle90: TFontStyleNode;
+  Sound91: TSoundNode;
+  AudioClip92: TAudioClipNode;
+  Group93: TGroupNode;
+  Shape94: TShapeNode;
+  Text96: TTextNode;
+  FontStyle97: TFontStyleNode;
+  Sound98: TSoundNode;
+  AudioClip99: TAudioClipNode;
   Transform100: TTransformNode;
+  Transform101: TTransformNode;
   Transform102: TTransformNode;
-  Shape103: TShapeNode;
-  Appearance104: TAppearanceNode;
-  ImageTexture105: TImageTextureNode;
+  Transform104: TTransformNode;
+  Shape105: TShapeNode;
   Box106: TBoxNode;
-  Transform107: TTransformNode;
+  Appearance107: TAppearanceNode;
+  ImageTexture108: TImageTextureNode;
   Transform109: TTransformNode;
   Transform111: TTransformNode;
   Transform113: TTransformNode;
   Transform115: TTransformNode;
-  Transform116: TTransformNode;
+  Transform117: TTransformNode;
   Transform118: TTransformNode;
-  Shape119: TShapeNode;
-  Box121: TBoxNode;
-  Transform122: TTransformNode;
-  Transform123: TTransformNode;
-  Shape124: TShapeNode;
-  Extrusion126: TExtrusionNode;
-  Transform127: TTransformNode;
-  Transform128: TTransformNode;
-  Shape129: TShapeNode;
-  Box131: TBoxNode;
-  Transform132: TTransformNode;
-  Shape133: TShapeNode;
-  Box135: TBoxNode;
-  Transform136: TTransformNode;
-  Shape137: TShapeNode;
-  Appearance138: TAppearanceNode;
-  Material139: TMaterialNode;
-  Extrusion140: TExtrusionNode;
-  Transform141: TTransformNode;
-  Shape142: TShapeNode;
-  Appearance143: TAppearanceNode;
-  Sphere145: TSphereNode;
-  Transform146: TTransformNode;
-  Shape147: TShapeNode;
-  Appearance148: TAppearanceNode;
-  Material149: TMaterialNode;
+  Transform120: TTransformNode;
+  Shape121: TShapeNode;
+  Box122: TBoxNode;
+  Transform124: TTransformNode;
+  Transform125: TTransformNode;
+  Shape126: TShapeNode;
+  Extrusion127: TExtrusionNode;
+  Transform129: TTransformNode;
+  Transform130: TTransformNode;
+  Shape131: TShapeNode;
+  Box132: TBoxNode;
+  Transform134: TTransformNode;
+  Shape135: TShapeNode;
+  Box136: TBoxNode;
+  Transform138: TTransformNode;
+  Shape139: TShapeNode;
+  Appearance140: TAppearanceNode;
+  Material141: TMaterialNode;
+  Extrusion142: TExtrusionNode;
+  Transform143: TTransformNode;
+  Shape144: TShapeNode;
+  Appearance145: TAppearanceNode;
+  Sphere147: TSphereNode;
+  Transform148: TTransformNode;
+  Shape149: TShapeNode;
   Cylinder150: TCylinderNode;
-  Transform151: TTransformNode;
+  Appearance151: TAppearanceNode;
+  Material152: TMaterialNode;
   Transform153: TTransformNode;
-  Shape154: TShapeNode;
-  Sphere156: TSphereNode;
-  Transform157: TTransformNode;
-  Transform158: TTransformNode;
-  Shape159: TShapeNode;
-  Extrusion161: TExtrusionNode;
-  Transform162: TTransformNode;
-  Transform163: TTransformNode;
+  Transform155: TTransformNode;
+  Shape156: TShapeNode;
+  Sphere157: TSphereNode;
+  Transform159: TTransformNode;
+  Transform160: TTransformNode;
+  Shape161: TShapeNode;
+  Extrusion163: TExtrusionNode;
+  Transform164: TTransformNode;
   Transform165: TTransformNode;
-  Shape166: TShapeNode;
-  Sphere168: TSphereNode;
-  Transform169: TTransformNode;
-  Transform170: TTransformNode;
+  Transform167: TTransformNode;
+  Shape168: TShapeNode;
+  Sphere169: TSphereNode;
   Transform171: TTransformNode;
-  Shape172: TShapeNode;
-  Extrusion174: TExtrusionNode;
-  Shape175: TShapeNode;
-  Extrusion177: TExtrusionNode;
-  Transform178: TTransformNode;
-  Transform179: TTransformNode;
+  Transform172: TTransformNode;
+  Transform173: TTransformNode;
+  Shape174: TShapeNode;
+  Extrusion176: TExtrusionNode;
+  Shape177: TShapeNode;
+  Extrusion179: TExtrusionNode;
   Transform180: TTransformNode;
   Transform181: TTransformNode;
   Transform182: TTransformNode;
-  Shape183: TShapeNode;
-  Appearance184: TAppearanceNode;
-  Material185: TMaterialNode;
-  Extrusion186: TExtrusionNode;
-  Transform187: TTransformNode;
+  Transform183: TTransformNode;
+  Transform184: TTransformNode;
+  Shape185: TShapeNode;
+  Appearance186: TAppearanceNode;
+  Material187: TMaterialNode;
+  Extrusion188: TExtrusionNode;
   Transform189: TTransformNode;
-  Shape190: TShapeNode;
-  Sphere192: TSphereNode;
-  Transform193: TTransformNode;
+  Transform191: TTransformNode;
+  Shape192: TShapeNode;
+  Sphere194: TSphereNode;
   Transform195: TTransformNode;
   Transform197: TTransformNode;
-  Shape198: TShapeNode;
-  Sphere200: TSphereNode;
-  Transform201: TTransformNode;
-  Shape202: TShapeNode;
-  Extrusion204: TExtrusionNode;
-  TouchSensor205: TTouchSensorNode;
-  Transform206: TTransformNode;
-  Switch207: TSwitchNode;
-  Group208: TGroupNode;
-  Transform209: TTransformNode;
-  Shape210: TShapeNode;
-  Appearance211: TAppearanceNode;
-  Material212: TMaterialNode;
+  Transform199: TTransformNode;
+  Shape200: TShapeNode;
+  Sphere202: TSphereNode;
+  Transform203: TTransformNode;
+  Shape204: TShapeNode;
+  Extrusion205: TExtrusionNode;
+  TouchSensor207: TTouchSensorNode;
+  Transform208: TTransformNode;
+  Switch209: TSwitchNode;
+  Group210: TGroupNode;
+  Transform211: TTransformNode;
+  Shape212: TShapeNode;
   Sphere213: TSphereNode;
-  Group214: TGroupNode;
-  Transform215: TTransformNode;
-  Inline216: TInlineNode;
-  Group217: TGroupNode;
-  Transform218: TTransformNode;
-  Inline219: TInlineNode;
+  Appearance214: TAppearanceNode;
+  Material215: TMaterialNode;
+  Group216: TGroupNode;
+  Transform217: TTransformNode;
+  Inline218: TInlineNode;
+  Group219: TGroupNode;
   Transform220: TTransformNode;
-  Shape221: TShapeNode;
-  Appearance222: TAppearanceNode;
-  Material223: TMaterialNode;
+  Inline221: TInlineNode;
+  Transform222: TTransformNode;
+  Shape223: TShapeNode;
   Cylinder224: TCylinderNode;
-  Transform225: TTransformNode;
-  Transform226: TTransformNode;
-  Shape227: TShapeNode;
-  Box229: TBoxNode;
-  Transform230: TTransformNode;
-  Shape231: TShapeNode;
-  Box233: TBoxNode;
-  Transform234: TTransformNode;
-  Shape235: TShapeNode;
-  Appearance236: TAppearanceNode;
-  Material237: TMaterialNode;
+  Appearance225: TAppearanceNode;
+  Material226: TMaterialNode;
+  Transform227: TTransformNode;
+  Transform228: TTransformNode;
+  Shape229: TShapeNode;
+  Box230: TBoxNode;
+  Transform232: TTransformNode;
+  Shape233: TShapeNode;
+  Box234: TBoxNode;
+  Transform236: TTransformNode;
+  Shape237: TShapeNode;
   Cylinder238: TCylinderNode;
-  Transform239: TTransformNode;
-  Shape240: TShapeNode;
-  Appearance241: TAppearanceNode;
-  Material242: TMaterialNode;
+  Appearance239: TAppearanceNode;
+  Material240: TMaterialNode;
+  Transform241: TTransformNode;
+  Shape242: TShapeNode;
   Cylinder243: TCylinderNode;
-  Transform244: TTransformNode;
-  Transform245: TTransformNode;
+  Appearance244: TAppearanceNode;
+  Material245: TMaterialNode;
+  Transform246: TTransformNode;
   Transform247: TTransformNode;
-  Shape248: TShapeNode;
-  Appearance249: TAppearanceNode;
-  Material250: TMaterialNode;
+  Transform249: TTransformNode;
+  Shape250: TShapeNode;
   Cylinder251: TCylinderNode;
-  Transform252: TTransformNode;
+  Appearance252: TAppearanceNode;
+  Material253: TMaterialNode;
   Transform254: TTransformNode;
   Transform256: TTransformNode;
-  Transform262: TTransformNode;
+  Transform258: TTransformNode;
   Transform264: TTransformNode;
-  Transform265: TTransformNode;
+  Transform266: TTransformNode;
   Transform267: TTransformNode;
   Transform269: TTransformNode;
-  Shape270: TShapeNode;
-  Box272: TBoxNode;
-  Transform273: TTransformNode;
-  Shape274: TShapeNode;
-  Cylinder276: TCylinderNode;
-  Shape277: TShapeNode;
-  Sphere279: TSphereNode;
-  Transform280: TTransformNode;
-  Shape281: TShapeNode;
-  Sphere283: TSphereNode;
-  Transform284: TTransformNode;
-  Transform287: TTransformNode;
+  Transform271: TTransformNode;
+  Shape272: TShapeNode;
+  Box273: TBoxNode;
+  Transform275: TTransformNode;
+  Shape276: TShapeNode;
+  Cylinder277: TCylinderNode;
+  Shape279: TShapeNode;
+  Sphere280: TSphereNode;
+  Transform282: TTransformNode;
+  Shape283: TShapeNode;
+  Sphere284: TSphereNode;
+  Transform286: TTransformNode;
   Transform289: TTransformNode;
   Transform291: TTransformNode;
-  Transform294: TTransformNode;
+  Transform293: TTransformNode;
   Transform296: TTransformNode;
-  Transform299: TTransformNode;
+  Transform298: TTransformNode;
   Transform301: TTransformNode;
-  Transform302: TTransformNode;
-  Viewpoint303: TViewpointNode;
-  Transform305: TTransformNode;
-  Transform308: TTransformNode;
-  Shape309: TShapeNode;
-  Appearance310: TAppearanceNode;
-  Material311: TMaterialNode;
+  Transform303: TTransformNode;
+  Transform304: TTransformNode;
+  Viewpoint305: TViewpointNode;
+  Transform307: TTransformNode;
+  Transform310: TTransformNode;
+  Shape311: TShapeNode;
   Box312: TBoxNode;
-  Transform313: TTransformNode;
-  Transform316: TTransformNode;
-  Shape317: TShapeNode;
-  Appearance318: TAppearanceNode;
-  Material319: TMaterialNode;
+  Appearance313: TAppearanceNode;
+  Material314: TMaterialNode;
+  Transform315: TTransformNode;
+  Transform318: TTransformNode;
+  Shape319: TShapeNode;
   Box320: TBoxNode;
-  Transform321: TTransformNode;
+  Appearance321: TAppearanceNode;
+  Material322: TMaterialNode;
   Transform323: TTransformNode;
-  Viewpoint324: TViewpointNode;
   Transform325: TTransformNode;
-  Transform326: TTransformNode;
-  Viewpoint327: TViewpointNode;
+  Viewpoint326: TViewpointNode;
+  Transform327: TTransformNode;
   Transform328: TTransformNode;
-  Transform329: TTransformNode;
-  Viewpoint330: TViewpointNode;
-  Script331: TScriptNode;
-  FieldVal332: TX3DEvent;
-  FieldVal333: TX3DEvent;
+  Viewpoint329: TViewpointNode;
+  Transform330: TTransformNode;
+  Transform331: TTransformNode;
+  Viewpoint332: TViewpointNode;
+  Script333: TScriptNode;
   FieldVal334: TX3DEvent;
-  CompiledScript331List: array of TScript331Script;
-  Script335: TScriptNode;
+  FieldVal335: TX3DEvent;
   FieldVal336: TX3DEvent;
-  FieldVal337: TX3DEvent;
+  CompiledScript333List: array of TScript333Script;
+  Script337: TScriptNode;
   FieldVal338: TX3DEvent;
-  CompiledScript335List: array of TScript335Script;
-  Script339: TScriptNode;
+  FieldVal339: TX3DEvent;
   FieldVal340: TX3DEvent;
-  FieldVal341: TX3DEvent;
-  CompiledScript339List: array of TScript339Script;
-  Script342: TScriptNode;
+  CompiledScript337List: array of TScript337Script;
+  Script341: TScriptNode;
+  FieldVal342: TX3DEvent;
   FieldVal343: TX3DEvent;
-  FieldVal344: TX3DEvent;
+  CompiledScript341List: array of TScript341Script;
+  Script344: TScriptNode;
   FieldVal345: TX3DEvent;
-  FieldVal346: TSFFloat;
-  FieldVal347: TSFFloat;
-  FieldVal348: TX3DEvent;
-  FieldVal349: TX3DEvent;
-  CompiledScript342List: array of TScript342Script;
-  TimeSensor350: TTimeSensorNode;
-  PositionInterpolator351: TPositionInterpolatorNode;
-  OrientationInterpolator352: TOrientationInterpolatorNode;
+  FieldVal346: TX3DEvent;
+  FieldVal347: TX3DEvent;
+  FieldVal348: TSFFloat;
+  FieldVal349: TSFFloat;
+  FieldVal350: TX3DEvent;
+  FieldVal351: TX3DEvent;
+  CompiledScript344List: array of TScript344Script;
+  TimeSensor352: TTimeSensorNode;
   PositionInterpolator353: TPositionInterpolatorNode;
   OrientationInterpolator354: TOrientationInterpolatorNode;
   PositionInterpolator355: TPositionInterpolatorNode;
+  OrientationInterpolator356: TOrientationInterpolatorNode;
+  PositionInterpolator357: TPositionInterpolatorNode;
 
-constructor TScript331Script.Create(const AHandlerPrefix: String; const AEvent_whichchoice: TX3DEvent = nil; const AEvent_CounterWeight: TX3DEvent = nil);
+constructor TScript333Script.Create(const AHandlerPrefix: String; const AEvent_whichchoice: TX3DEvent = nil; const AEvent_CounterWeight: TX3DEvent = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
@@ -649,13 +649,13 @@ begin
   FEvent_CounterWeight := AEvent_CounterWeight;
 end;
 
-class function TScript331Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript331Script;
+class function TScript333Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript333Script;
 begin
-  Result := TScript331Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('whichchoice'), AScriptNode.AnyEvent('CounterWeight'));
+  Result := TScript333Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('whichchoice'), AScriptNode.AnyEvent('CounterWeight'));
   Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript331Script.Destroy;
+destructor TScript333Script.Destroy;
 begin
   FreeAndNil(FBack_whichchoice);
   FreeAndNil(FBack_CounterWeight);
@@ -666,13 +666,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript331Script.Detach;
+procedure TScript333Script.Detach;
 begin
   FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript331Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript333Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_whichchoice then
   begin
@@ -694,7 +694,7 @@ begin
   end;
 end;
 
-function TScript331Script.JsAudioInit: Boolean;
+function TScript333Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -704,12 +704,12 @@ begin
   end;
 end;
 
-procedure TScript331Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript333Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript331Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript333Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -832,7 +832,7 @@ begin
   end;
 end;
 
-procedure TScript331Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript333Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -840,7 +840,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript331Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript333Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -850,7 +850,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript331Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript333Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -958,7 +958,7 @@ begin
   end;
 end;
 
-procedure TScript331Script.JsSpeechCancel;
+procedure TScript333Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -1018,7 +1018,7 @@ begin
   {$endif}
 end;
 
-function TScript331Script.JsSetTimeout(const AKind: TScript331Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript333Script.JsSetTimeout(const AKind: TScript333Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -1037,7 +1037,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript331Script.JsClearTimeout(const AId: Integer);
+procedure TScript333Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -1054,23 +1054,23 @@ begin
   end;
 end;
 
-function TScript331Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript333Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript331Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript333Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript331Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript331Script.Consume(const E: String);
+procedure TScript333Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript331Script.Update(const SecondsPassed: Single);
+procedure TScript333Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript333Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript331Script_JsTimer;
+  _fired: array of TScript333Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -1094,20 +1094,20 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript331Script_tkSayLater:
+      TScript333Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript331Script_tkDelayedBeep:
+      TScript333Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-function TScript331Script.JsToFixed(const V: Double; const Digits: Integer): String;
+function TScript333Script.JsToFixed(const V: Double; const Digits: Integer): String;
 var
   FS: TFormatSettings;
   D: Integer;
@@ -1118,7 +1118,7 @@ begin
   Result := FloatToStrF(V, ffFixed, 18, D, FS);
 end;
 
-procedure TScript331Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript333Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
@@ -1126,7 +1126,7 @@ begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_boolean', {$ifdef FPC}@{$endif}Set_boolean);
 end;
 
-procedure TScript331Script.Initialize(Value: TX3DField; const Time: TX3DTime);
+procedure TScript333Script.Initialize(Value: TX3DField; const Time: TX3DTime);
 begin
   FScriptInitialized := True;
   Fwhichchoice := 0;
@@ -1136,7 +1136,7 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript331Script.Set_boolean(Value: TX3DField; const Time: TX3DTime);
+procedure TScript333Script.Set_boolean(Value: TX3DField; const Time: TX3DTime);
 begin
   if (TSFBool(Value)).Value = False then
   begin
@@ -1175,7 +1175,7 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript335Script.Create(const AHandlerPrefix: String; const AEvent_whichchoice: TX3DEvent = nil; const AEvent_ProjectileWeight: TX3DEvent = nil);
+constructor TScript337Script.Create(const AHandlerPrefix: String; const AEvent_whichchoice: TX3DEvent = nil; const AEvent_ProjectileWeight: TX3DEvent = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
@@ -1195,13 +1195,13 @@ begin
   FEvent_ProjectileWeight := AEvent_ProjectileWeight;
 end;
 
-class function TScript335Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript335Script;
+class function TScript337Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript337Script;
 begin
-  Result := TScript335Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('whichchoice'), AScriptNode.AnyEvent('ProjectileWeight'));
+  Result := TScript337Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('whichchoice'), AScriptNode.AnyEvent('ProjectileWeight'));
   Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript335Script.Destroy;
+destructor TScript337Script.Destroy;
 begin
   FreeAndNil(FBack_whichchoice);
   FreeAndNil(FBack_ProjectileWeight);
@@ -1212,13 +1212,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript335Script.Detach;
+procedure TScript337Script.Detach;
 begin
   FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript335Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript337Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_whichchoice then
   begin
@@ -1240,7 +1240,7 @@ begin
   end;
 end;
 
-function TScript335Script.JsAudioInit: Boolean;
+function TScript337Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -1250,12 +1250,12 @@ begin
   end;
 end;
 
-procedure TScript335Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript337Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript335Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript337Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -1378,7 +1378,7 @@ begin
   end;
 end;
 
-procedure TScript335Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript337Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -1386,7 +1386,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript335Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript337Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -1396,7 +1396,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript335Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript337Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -1504,7 +1504,7 @@ begin
   end;
 end;
 
-procedure TScript335Script.JsSpeechCancel;
+procedure TScript337Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -1564,7 +1564,7 @@ begin
   {$endif}
 end;
 
-function TScript335Script.JsSetTimeout(const AKind: TScript335Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript337Script.JsSetTimeout(const AKind: TScript337Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -1583,7 +1583,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript335Script.JsClearTimeout(const AId: Integer);
+procedure TScript337Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -1600,23 +1600,23 @@ begin
   end;
 end;
 
-function TScript335Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript337Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript335Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript337Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript335Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript335Script.Consume(const E: String);
+procedure TScript337Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript335Script.Update(const SecondsPassed: Single);
+procedure TScript337Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript337Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript335Script_JsTimer;
+  _fired: array of TScript337Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -1640,20 +1640,20 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript335Script_tkSayLater:
+      TScript337Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript335Script_tkDelayedBeep:
+      TScript337Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-function TScript335Script.JsToFixed(const V: Double; const Digits: Integer): String;
+function TScript337Script.JsToFixed(const V: Double; const Digits: Integer): String;
 var
   FS: TFormatSettings;
   D: Integer;
@@ -1664,14 +1664,14 @@ begin
   Result := FloatToStrF(V, ffFixed, 18, D, FS);
 end;
 
-procedure TScript335Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript337Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_boolean', {$ifdef FPC}@{$endif}Set_boolean);
 end;
 
-procedure TScript335Script.Set_boolean(Value: TX3DField; const Time: TX3DTime);
+procedure TScript337Script.Set_boolean(Value: TX3DField; const Time: TX3DTime);
 begin
   if (TSFBool(Value)).Value = False then
   begin
@@ -1705,7 +1705,7 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript339Script.Create(const AHandlerPrefix: String; const AEvent_whichchoice: TX3DEvent = nil);
+constructor TScript341Script.Create(const AHandlerPrefix: String; const AEvent_whichchoice: TX3DEvent = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
@@ -1720,13 +1720,13 @@ begin
   FEvent_whichchoice := AEvent_whichchoice;
 end;
 
-class function TScript339Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript339Script;
+class function TScript341Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript341Script;
 begin
-  Result := TScript339Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('whichchoice'));
+  Result := TScript341Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('whichchoice'));
   Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript339Script.Destroy;
+destructor TScript341Script.Destroy;
 begin
   FreeAndNil(FBack_whichchoice);
     SetLength(FTimers, 0);
@@ -1736,13 +1736,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript339Script.Detach;
+procedure TScript341Script.Detach;
 begin
   FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript339Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript341Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_whichchoice then
   begin
@@ -1755,7 +1755,7 @@ begin
   end;
 end;
 
-function TScript339Script.JsAudioInit: Boolean;
+function TScript341Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -1765,12 +1765,12 @@ begin
   end;
 end;
 
-procedure TScript339Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript341Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript339Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript341Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -1893,7 +1893,7 @@ begin
   end;
 end;
 
-procedure TScript339Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript341Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -1901,7 +1901,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript339Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript341Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -1911,7 +1911,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript339Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript341Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -2019,7 +2019,7 @@ begin
   end;
 end;
 
-procedure TScript339Script.JsSpeechCancel;
+procedure TScript341Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -2079,7 +2079,7 @@ begin
   {$endif}
 end;
 
-function TScript339Script.JsSetTimeout(const AKind: TScript339Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript341Script.JsSetTimeout(const AKind: TScript341Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -2098,7 +2098,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript339Script.JsClearTimeout(const AId: Integer);
+procedure TScript341Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -2115,23 +2115,23 @@ begin
   end;
 end;
 
-function TScript339Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript341Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript339Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript341Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript339Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript339Script.Consume(const E: String);
+procedure TScript341Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript339Script.Update(const SecondsPassed: Single);
+procedure TScript341Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript341Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript339Script_JsTimer;
+  _fired: array of TScript341Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -2155,27 +2155,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript339Script_tkSayLater:
+      TScript341Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript339Script_tkDelayedBeep:
+      TScript341Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript339Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript341Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_boolean', {$ifdef FPC}@{$endif}Set_boolean);
 end;
 
-procedure TScript339Script.Set_boolean(Value: TX3DField; const Time: TX3DTime);
+procedure TScript341Script.Set_boolean(Value: TX3DField; const Time: TX3DTime);
 begin
   if (TSFBool(Value)).Value = False then
   begin
@@ -2191,7 +2191,7 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript342Script.Create(const AHandlerPrefix: String; const AField_MassCounterWeight: TSFFloat = nil; const AField_MassProjectileWeight: TSFFloat = nil; const AEvent_transparent: TX3DEvent = nil; const AEvent_value_changed: TX3DEvent = nil);
+constructor TScript344Script.Create(const AHandlerPrefix: String; const AField_MassCounterWeight: TSFFloat = nil; const AField_MassProjectileWeight: TSFFloat = nil; const AEvent_transparent: TX3DEvent = nil; const AEvent_value_changed: TX3DEvent = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
@@ -2215,13 +2215,13 @@ begin
   FEvent_value_changed := AEvent_value_changed;
 end;
 
-class function TScript342Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript342Script;
+class function TScript344Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript344Script;
 begin
-  Result := TScript342Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('MassCounterWeight') as TSFFloat, AScriptNode.FieldOrEvent('MassProjectileWeight') as TSFFloat, AScriptNode.AnyEvent('transparent'), AScriptNode.AnyEvent('value_changed'));
+  Result := TScript344Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('MassCounterWeight') as TSFFloat, AScriptNode.FieldOrEvent('MassProjectileWeight') as TSFFloat, AScriptNode.AnyEvent('transparent'), AScriptNode.AnyEvent('value_changed'));
   Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript342Script.Destroy;
+destructor TScript344Script.Destroy;
 begin
   FreeAndNil(FBack_transparent);
   FreeAndNil(FBack_value_changed);
@@ -2232,13 +2232,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript342Script.Detach;
+procedure TScript344Script.Detach;
 begin
   FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript342Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript344Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_transparent then
   begin
@@ -2260,7 +2260,7 @@ begin
   end;
 end;
 
-function TScript342Script.JsAudioInit: Boolean;
+function TScript344Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -2270,12 +2270,12 @@ begin
   end;
 end;
 
-procedure TScript342Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript344Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript342Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript344Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -2398,7 +2398,7 @@ begin
   end;
 end;
 
-procedure TScript342Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript344Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -2406,7 +2406,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript342Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript344Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -2416,7 +2416,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript342Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript344Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -2524,7 +2524,7 @@ begin
   end;
 end;
 
-procedure TScript342Script.JsSpeechCancel;
+procedure TScript344Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -2584,7 +2584,7 @@ begin
   {$endif}
 end;
 
-function TScript342Script.JsSetTimeout(const AKind: TScript342Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript344Script.JsSetTimeout(const AKind: TScript344Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -2603,7 +2603,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript342Script.JsClearTimeout(const AId: Integer);
+procedure TScript344Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -2620,23 +2620,23 @@ begin
   end;
 end;
 
-function TScript342Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript344Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript342Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript344Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript342Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript342Script.Consume(const E: String);
+procedure TScript344Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript342Script.Update(const SecondsPassed: Single);
+procedure TScript344Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript344Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript342Script_JsTimer;
+  _fired: array of TScript344Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -2660,20 +2660,20 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript342Script_tkSayLater:
+      TScript344Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript342Script_tkDelayedBeep:
+      TScript344Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-function TScript342Script.JsToFixed(const V: Double; const Digits: Integer): String;
+function TScript344Script.JsToFixed(const V: Double; const Digits: Integer): String;
 var
   FS: TFormatSettings;
   D: Integer;
@@ -2684,7 +2684,7 @@ begin
   Result := FloatToStrF(V, ffFixed, 18, D, FS);
 end;
 
-procedure TScript342Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript344Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
@@ -2694,7 +2694,7 @@ begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_fraction', {$ifdef FPC}@{$endif}Set_fraction);
 end;
 
-procedure TScript342Script.Initialize(Value: TX3DField; const Time: TX3DTime);
+procedure TScript344Script.Initialize(Value: TX3DField; const Time: TX3DTime);
 begin
   FScriptInitialized := True;
   FMassCounterWeight := 100;
@@ -2704,21 +2704,21 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript342Script.Set_MassProjectileWeight(Value: TX3DField; const Time: TX3DTime);
+procedure TScript344Script.Set_MassProjectileWeight(Value: TX3DField; const Time: TX3DTime);
 begin
   FMassProjectileWeight := (TSFFloat(Value)).Value;
   WriteLn('new MassProjectileWeight =' + FloatToStr(FMassProjectileWeight));
   FlushOutputs(Time);
 end;
 
-procedure TScript342Script.Set_MassCounterWeight(Value: TX3DField; const Time: TX3DTime);
+procedure TScript344Script.Set_MassCounterWeight(Value: TX3DField; const Time: TX3DTime);
 begin
   FMassCounterWeight := (TSFFloat(Value)).Value;
   WriteLn('new MassCounterWeight =' + FloatToStr(FMassCounterWeight));
   FlushOutputs(Time);
 end;
 
-procedure TScript342Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
+procedure TScript344Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
 var
   TrebuchetHeight: Integer;
   Height: Integer;
@@ -2762,48 +2762,48 @@ begin
   FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script331_', UrlText) > 0 then
+  if Pos('=Script333_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript331List);
-    Prefix := 'Script331_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript333List);
+    Prefix := 'Script333_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'initialize=' + Prefix + 'initialize' + LineEnding +
       'set_boolean=' + Prefix + 'set_boolean']);
-    SetLength(CompiledScript331List, Idx + 1);
-    CompiledScript331List[Idx] := TScript331Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript333List, Idx + 1);
+    CompiledScript333List[Idx] := TScript333Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script335_', UrlText) > 0 then
+  if Pos('=Script337_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript335List);
-    Prefix := 'Script335_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript337List);
+    Prefix := 'Script337_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'set_boolean=' + Prefix + 'set_boolean']);
-    SetLength(CompiledScript335List, Idx + 1);
-    CompiledScript335List[Idx] := TScript335Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript337List, Idx + 1);
+    CompiledScript337List[Idx] := TScript337Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script339_', UrlText) > 0 then
+  if Pos('=Script341_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript339List);
-    Prefix := 'Script339_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript341List);
+    Prefix := 'Script341_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'set_boolean=' + Prefix + 'set_boolean']);
-    SetLength(CompiledScript339List, Idx + 1);
-    CompiledScript339List[Idx] := TScript339Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript341List, Idx + 1);
+    CompiledScript341List[Idx] := TScript341Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script342_', UrlText) > 0 then
+  if Pos('=Script344_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript342List);
-    Prefix := 'Script342_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript344List);
+    Prefix := 'Script344_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'initialize=' + Prefix + 'initialize' + LineEnding +
       'set_MassProjectileWeight=' + Prefix + 'set_MassProjectileWeight' + LineEnding +
       'set_MassCounterWeight=' + Prefix + 'set_MassCounterWeight' + LineEnding +
       'set_fraction=' + Prefix + 'set_fraction']);
-    SetLength(CompiledScript342List, Idx + 1);
-    CompiledScript342List[Idx] := TScript342Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript344List, Idx + 1);
+    CompiledScript344List[Idx] := TScript344Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -2813,12 +2813,12 @@ begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 1;
+X3D0.ForceVersion.Minor := 0;
 X3D0.Meta['title'] := 'Trebuchet.x3d';
 X3D0.Meta['description'] := 'Working model of a 14th century Trebuchet Catapult.';
 X3D0.Meta['creator'] := 'LT Joe Roth';
 X3D0.Meta['created'] := '20 June 2001';
-X3D0.Meta['modified'] := 'Fri, 11 Dec 2026 15:10:39 GMT';
+X3D0.Meta['modified'] := '20 October 2019';
 X3D0.Meta['version'] := '7.8';
 X3D0.Meta['identifier'] := 'https://www.web3d.org/x3d/content/examples/Basic/StudentProjects/Trebuchet.x3d';
 X3D0.Meta['reference'] := 'http://trebuchet.com';
@@ -2827,1132 +2827,1148 @@ X3D0.Meta['subject'] := 'trebuchet catapult Monty Python';
 X3D0.Meta['reference'] := 'Permission granted for use of the VRML chicken I own a copy of Monty Python and the Holy Grail I have requested permission to use for non profit use. No response received. I will use the sound clips under "Fair Use" clause of the DMCA';
 X3D0.Meta['reference'] := 'https://www.web3d.org/WorkingGroups/media/textures/nature/leaves_5.jpg.htm';
 X3D0.Meta['reference'] := 'http://www.revemonde.net/UniversalMedia/textures/nature/leaves_5.jpg.htm';
-Group15 := TGroupNode.Create;
-WorldInfo16 := TWorldInfoNode.Create;
-WorldInfo16.Title := 'Trebuchet.x3d';
-Group15.FdChildren.Add(WorldInfo16);
-Background17 := TBackgroundNode.Create;
-Background17.SetFrontUrl(['https://www.web3d.org/WorkingGroups/media/textures/panoramas/meadow_2_front.jpg']);
-Background17.SetBackUrl(['https://www.web3d.org/WorkingGroups/media/textures/panoramas/meadow_2_back.jpg']);
-Background17.SetLeftUrl(['https://www.web3d.org/WorkingGroups/media/textures/panoramas/meadow_2_left.jpg']);
-Background17.SetRightUrl(['https://www.web3d.org/WorkingGroups/media/textures/panoramas/meadow_2_right.jpg']);
-Background17.SetTopUrl(['https://www.web3d.org/WorkingGroups/media/textures/panoramas/meadow_2_top.jpg']);
-Background17.SetBottomUrl(['https://www.web3d.org/WorkingGroups/media/textures/panoramas/meadow_2_bottom.jpg']);
-Background17.SetSkyAngle([1.309, 1.57079]);
-Background17.SetSkyColor([Vector3(0, 0.2, 0.7), Vector3(0, 0.5, 1), Vector3(1, 1, 1)]);
-Background17.SetGroundAngle([1.309, 1.570796]);
-Background17.SetGroundColor([Vector3(0.1, 0.1, 0), Vector3(0.4, 0.25, 0.2), Vector3(0.6, 0.6, 0.6)]);
-Group15.FdChildren.Add(Background17);
-Sound18 := TSoundNode.Create;
-Sound18.MaxBack := 1000;
-Sound18.MaxFront := 1000;
-AudioClip19 := TAudioClipNode.Create;
-AudioClip19.X3DName := 'HolyGrail';
-AudioClip19.Description := 'HolyGrail';
-AudioClip19.SetUrl(['holygral.mp3', 'http://www.nps.navy.mil/code32/vrml/holygral.mp3']);
+X3D0.Meta['generator'] := 'X3D-Edit 4.0, https://savage.nps.edu/X3D-Edit';
+X3D0.Meta['license'] := '../license.html';
+Group17 := TGroupNode.Create;
+WorldInfo18 := TWorldInfoNode.Create;
+WorldInfo18.Title := 'Trebuchet.x3d';
+Group17.FdChildren.Add(WorldInfo18);
+Background19 := TBackgroundNode.Create;
+Background19.SetBackUrl(['https://www.web3d.org/WorkingGroups/media/textures/panoramas/meadow_2_back.jpg']);
+Background19.SetBottomUrl(['https://www.web3d.org/WorkingGroups/media/textures/panoramas/meadow_2_bottom.jpg']);
+Background19.SetFrontUrl(['https://www.web3d.org/WorkingGroups/media/textures/panoramas/meadow_2_front.jpg']);
+Background19.SetGroundAngle([1.309, 1.570796]);
+Background19.SetGroundColor([Vector3(0.1, 0.1, 0), Vector3(0.4, 0.25, 0.2), Vector3(0.6, 0.6, 0.6)]);
+Background19.SetLeftUrl(['https://www.web3d.org/WorkingGroups/media/textures/panoramas/meadow_2_left.jpg']);
+Background19.SetRightUrl(['https://www.web3d.org/WorkingGroups/media/textures/panoramas/meadow_2_right.jpg']);
+Background19.SetSkyAngle([1.309, 1.57079]);
+Background19.SetSkyColor([Vector3(0, 0.2, 0.7), Vector3(0, 0.5, 1), Vector3(1, 1, 1)]);
+Background19.SetTopUrl(['https://www.web3d.org/WorkingGroups/media/textures/panoramas/meadow_2_top.jpg']);
+Group17.FdChildren.Add(Background19);
+Sound20 := TSoundNode.Create;
+Sound20.MaxBack := 1000;
+Sound20.MaxFront := 1000;
+AudioClip21 := TAudioClipNode.Create;
+AudioClip21.X3DName := 'HolyGrail';
 end;
 
 procedure InitTrebuchetPart1;
 begin
-AudioClip19.Loop := True;
-Sound18.Source := AudioClip19;
-Group15.FdChildren.Add(Sound18);
-Shape20 := TShapeNode.Create;
-Appearance21 := TAppearanceNode.Create;
-ImageTexture22 := TImageTextureNode.Create;
-ImageTexture22.SetUrl(['grass.jpg', 'https://www.web3d.org/x3d/content/examples/Basic/StudentProjects/grass.jpg']);
-Appearance21.Texture := ImageTexture22;
-Shape20.Appearance := Appearance21;
+AudioClip21.Description := 'HolyGrail';
+AudioClip21.Loop := True;
+AudioClip21.SetUrl(['holygral.mp3', 'http://www.nps.navy.mil/code32/vrml/holygral.mp3']);
+Sound20.Source := AudioClip21;
+Group17.FdChildren.Add(Sound20);
+Shape22 := TShapeNode.Create;
 Box23 := TBoxNode.Create;
 Box23.Size := Vector3(10000, 1, 10000);
-Shape20.Geometry := Box23;
-Group15.FdChildren.Add(Shape20);
-Transform24 := TTransformNode.Create;
-Transform24.Translation := Vector3(10.5, 6.5, 4.5);
-Transform24.Rotation := Vector4(0, 1, 0, 1.57);
-Transform24.Scale := Vector3(0.5, 0.5, 0.5);
-Shape25 := TShapeNode.Create;
-Appearance26 := TAppearanceNode.Create;
-Appearance26.X3DName := 'TextAppearance';
-Material27 := TMaterialNode.Create;
-Material27.DiffuseColor := Vector3(1, 0, 0);
-Material27.EmissiveColor := Vector3(1, 1, 0);
-Appearance26.Material := Material27;
-Shape25.Appearance := Appearance26;
-Text28 := TTextNode.Create;
-Text28.SetText(['Click Sling to Select Projectile']);
-FontStyle29 := TFontStyleNode.Create;
-Text28.FontStyle := FontStyle29;
-Shape25.Geometry := Text28;
-Transform24.FdChildren.Add(Shape25);
-Group15.FdChildren.Add(Transform24);
-Transform30 := TTransformNode.Create;
-Transform30.Translation := Vector3(11, 5.5, 6);
-Transform30.Rotation := Vector4(0, 1, 0, 1.57);
-Transform30.Scale := Vector3(0.5, 0.5, 0.5);
-Switch31 := TSwitchNode.Create;
-Switch31.X3DName := 'Weight';
-Switch31.WhichChoice := 0;
-Group32 := TGroupNode.Create;
+Shape22.Geometry := Box23;
+Appearance24 := TAppearanceNode.Create;
+ImageTexture25 := TImageTextureNode.Create;
+ImageTexture25.SetUrl(['grass.jpg', 'https://www.web3d.org/x3d/content/examples/Basic/StudentProjects/grass.jpg']);
+Appearance24.Texture := ImageTexture25;
+Shape22.Appearance := Appearance24;
+Group17.FdChildren.Add(Shape22);
+Transform26 := TTransformNode.Create;
+Transform26.Rotation := Vector4(0, 1, 0, 1.57);
+Transform26.Scale := Vector3(0.5, 0.5, 0.5);
+Transform26.Translation := Vector3(10.5, 6.5, 4.5);
+Shape27 := TShapeNode.Create;
+Appearance28 := TAppearanceNode.Create;
+Appearance28.X3DName := 'TextAppearance';
+Material29 := TMaterialNode.Create;
+Material29.DiffuseColor := Vector3(1, 0, 0);
+Material29.EmissiveColor := Vector3(1, 1, 0);
+Appearance28.Material := Material29;
+Shape27.Appearance := Appearance28;
+Text30 := TTextNode.Create;
+Text30.SetText(['Click Sling to Select Projectile']);
+FontStyle31 := TFontStyleNode.Create;
+Text30.FontStyle := FontStyle31;
+Shape27.Geometry := Text30;
+Transform26.FdChildren.Add(Shape27);
+Group17.FdChildren.Add(Transform26);
+Transform32 := TTransformNode.Create;
+Transform32.Rotation := Vector4(0, 1, 0, 1.57);
+Transform32.Scale := Vector3(0.5, 0.5, 0.5);
+Transform32.Translation := Vector3(11, 5.5, 6);
+Switch33 := TSwitchNode.Create;
+Switch33.X3DName := 'Weight';
 end;
 
 procedure InitTrebuchetPart2;
 begin
-Shape33 := TShapeNode.Create;
-Shape33.Appearance := Appearance26;
-Text35 := TTextNode.Create;
-Text35.SetText(['Click Here to Change Counter Weight (50 lbs)']);
-Shape33.Geometry := Text35;
-Group32.FdChildren.Add(Shape33);
-Switch31.FdChildren.Add(Group32);
-Group36 := TGroupNode.Create;
-Shape37 := TShapeNode.Create;
-Shape37.Appearance := Appearance26;
-Text39 := TTextNode.Create;
-Text39.SetText(['Click Here to Change Counter Weight (500 lbs)']);
-Shape37.Geometry := Text39;
-Group36.FdChildren.Add(Shape37);
-Switch31.FdChildren.Add(Group36);
-Group40 := TGroupNode.Create;
-Shape41 := TShapeNode.Create;
-Shape41.Appearance := Appearance26;
-Text43 := TTextNode.Create;
-Text43.SetText(['Click Here to Change Counter Weight (1000 lbs)']);
-Shape41.Geometry := Text43;
-Group40.FdChildren.Add(Shape41);
-Switch31.FdChildren.Add(Group40);
-Group44 := TGroupNode.Create;
-Shape45 := TShapeNode.Create;
-Shape45.Appearance := Appearance26;
-Text47 := TTextNode.Create;
-Text47.SetText(['Click Here to Change Counter Weight (10000 lbs)']);
-Shape45.Geometry := Text47;
-Group44.FdChildren.Add(Shape45);
-Switch31.FdChildren.Add(Group44);
-Transform30.FdChildren.Add(Switch31);
-TouchSensor48 := TTouchSensorNode.Create;
-TouchSensor48.X3DName := 'weightselector';
-TouchSensor48.Description := 'weight selector';
-Transform30.FdChildren.Add(TouchSensor48);
-Transform49 := TTransformNode.Create;
-Transform49.Translation := Vector3(8, 0, 0);
-Shape50 := TShapeNode.Create;
-Appearance51 := TAppearanceNode.Create;
+Switch33.WhichChoice := 0;
+Group34 := TGroupNode.Create;
+Shape35 := TShapeNode.Create;
+Shape35.Appearance := Appearance28;
+Text37 := TTextNode.Create;
+Text37.SetText(['Click Here to Change Counter Weight (50 lbs)']);
+Shape35.Geometry := Text37;
+Group34.FdChildren.Add(Shape35);
+Switch33.FdChildren.Add(Group34);
+Group38 := TGroupNode.Create;
+Shape39 := TShapeNode.Create;
+Shape39.Appearance := Appearance28;
+Text41 := TTextNode.Create;
+Text41.SetText(['Click Here to Change Counter Weight (500 lbs)']);
+Shape39.Geometry := Text41;
+Group38.FdChildren.Add(Shape39);
+Switch33.FdChildren.Add(Group38);
+Group42 := TGroupNode.Create;
+Shape43 := TShapeNode.Create;
+Shape43.Appearance := Appearance28;
+Text45 := TTextNode.Create;
+Text45.SetText(['Click Here to Change Counter Weight (1000 lbs)']);
+Shape43.Geometry := Text45;
+Group42.FdChildren.Add(Shape43);
+Switch33.FdChildren.Add(Group42);
+Group46 := TGroupNode.Create;
+Shape47 := TShapeNode.Create;
+Shape47.Appearance := Appearance28;
+Text49 := TTextNode.Create;
+Text49.SetText(['Click Here to Change Counter Weight (10000 lbs)']);
+Shape47.Geometry := Text49;
+Group46.FdChildren.Add(Shape47);
+Switch33.FdChildren.Add(Group46);
+Transform32.FdChildren.Add(Switch33);
+TouchSensor50 := TTouchSensorNode.Create;
+TouchSensor50.X3DName := 'weightselector';
+TouchSensor50.Description := 'weight selector';
+Transform32.FdChildren.Add(TouchSensor50);
+Transform51 := TTransformNode.Create;
+Transform51.Translation := Vector3(8, 0, 0);
 end;
 
 procedure InitTrebuchetPart3;
 begin
-Material52 := TMaterialNode.Create;
-Material52.Transparency := 1;
-Appearance51.Material := Material52;
-Shape50.Appearance := Appearance51;
+Shape52 := TShapeNode.Create;
 Box53 := TBoxNode.Create;
 Box53.Size := Vector3(20, 1, 1);
-Shape50.Geometry := Box53;
-Transform49.FdChildren.Add(Shape50);
-Transform30.FdChildren.Add(Transform49);
-Group15.FdChildren.Add(Transform30);
-Transform54 := TTransformNode.Create;
-Transform54.Translation := Vector3(10, 0.5, 4.5);
-Transform54.Rotation := Vector4(0, 1, 0, 1.57);
-Transform55 := TTransformNode.Create;
-Transform55.X3DName := 'launch';
-Transform55.Translation := Vector3(0, 2, 5);
-Billboard56 := TBillboardNode.Create;
-Shape57 := TShapeNode.Create;
-Appearance58 := TAppearanceNode.Create;
-Material59 := TMaterialNode.Create;
-Material59.DiffuseColor := Vector3(1, 0, 0);
-Appearance58.Material := Material59;
-Shape57.Appearance := Appearance58;
-Text60 := TTextNode.Create;
-Text60.SetText(['LAUNCH']);
-FontStyle61 := TFontStyleNode.Create;
-Text60.FontStyle := FontStyle61;
-Shape57.Geometry := Text60;
-Billboard56.FdChildren.Add(Shape57);
-Transform62 := TTransformNode.Create;
-Transform62.Translation := Vector3(2, 0.3, 0);
-Shape63 := TShapeNode.Create;
-Appearance64 := TAppearanceNode.Create;
-Material65 := TMaterialNode.Create;
-Material65.Transparency := 1;
-Appearance64.Material := Material65;
-Shape63.Appearance := Appearance64;
+Shape52.Geometry := Box53;
+Appearance54 := TAppearanceNode.Create;
+Material55 := TMaterialNode.Create;
+Material55.Transparency := 1;
+Appearance54.Material := Material55;
+Shape52.Appearance := Appearance54;
+Transform51.FdChildren.Add(Shape52);
+Transform32.FdChildren.Add(Transform51);
+Group17.FdChildren.Add(Transform32);
+Transform56 := TTransformNode.Create;
+Transform56.Rotation := Vector4(0, 1, 0, 1.57);
+Transform56.Translation := Vector3(10, 0.5, 4.5);
+Transform57 := TTransformNode.Create;
+Transform57.X3DName := 'launch';
+Transform57.Translation := Vector3(0, 2, 5);
+Billboard58 := TBillboardNode.Create;
+Shape59 := TShapeNode.Create;
+Appearance60 := TAppearanceNode.Create;
+Material61 := TMaterialNode.Create;
+Material61.DiffuseColor := Vector3(1, 0, 0);
+Appearance60.Material := Material61;
+Shape59.Appearance := Appearance60;
+Text62 := TTextNode.Create;
+Text62.SetText(['LAUNCH']);
+FontStyle63 := TFontStyleNode.Create;
+Text62.FontStyle := FontStyle63;
+Shape59.Geometry := Text62;
+Billboard58.FdChildren.Add(Shape59);
+Transform64 := TTransformNode.Create;
+Transform64.Translation := Vector3(2, 0.3, 0);
+Shape65 := TShapeNode.Create;
 Box66 := TBoxNode.Create;
 Box66.Size := Vector3(5, 1, 1);
-Shape63.Geometry := Box66;
+Shape65.Geometry := Box66;
+Appearance67 := TAppearanceNode.Create;
+Material68 := TMaterialNode.Create;
+Material68.Transparency := 1;
 end;
 
 procedure InitTrebuchetPart4;
 begin
-Transform62.FdChildren.Add(Shape63);
-Billboard56.FdChildren.Add(Transform62);
-Switch67 := TSwitchNode.Create;
-Switch67.X3DName := 'PigdogMonk';
-Group68 := TGroupNode.Create;
-Sound69 := TSoundNode.Create;
-Sound69.MaxBack := 1000;
-Sound69.MaxFront := 1000;
-AudioClip70 := TAudioClipNode.Create;
-AudioClip70.X3DName := 'PigDogSound';
-AudioClip70.Description := 'PigDogSound';
-AudioClip70.SetUrl(['pigdog.wav', 'http://www.nps.navy.mil/code32/vrml/pigdog.wav']);
-Sound69.Source := AudioClip70;
-Group68.FdChildren.Add(Sound69);
-Switch67.FdChildren.Add(Group68);
-Group71 := TGroupNode.Create;
-Sound72 := TSoundNode.Create;
-Sound72.MaxBack := 1000;
-Sound72.MaxFront := 1000;
-AudioClip73 := TAudioClipNode.Create;
-AudioClip73.X3DName := 'MonkSound';
-AudioClip73.Description := 'MonkSound';
-AudioClip73.SetUrl(['monks.wav', 'http://www.nps.navy.mil/code32/vrml/monks.wav']);
-Sound72.Source := AudioClip73;
-Group71.FdChildren.Add(Sound72);
-Switch67.FdChildren.Add(Group71);
-Billboard56.FdChildren.Add(Switch67);
-Transform55.FdChildren.Add(Billboard56);
-TouchSensor74 := TTouchSensorNode.Create;
-TouchSensor74.X3DName := 'Launch';
-TouchSensor74.Description := 'launch!';
-Transform55.FdChildren.Add(TouchSensor74);
-Transform54.FdChildren.Add(Transform55);
-Transform75 := TTransformNode.Create;
-Switch76 := TSwitchNode.Create;
-Switch76.X3DName := 'projectilename';
-Switch76.WhichChoice := 0;
-Group77 := TGroupNode.Create;
-Shape78 := TShapeNode.Create;
-Shape78.Appearance := Appearance26;
+Appearance67.Material := Material68;
+Shape65.Appearance := Appearance67;
+Transform64.FdChildren.Add(Shape65);
+Billboard58.FdChildren.Add(Transform64);
+Switch69 := TSwitchNode.Create;
+Switch69.X3DName := 'PigdogMonk';
+Switch69.WhichChoice := -1;
+Group70 := TGroupNode.Create;
+Sound71 := TSoundNode.Create;
+Sound71.MaxBack := 1000;
+Sound71.MaxFront := 1000;
+AudioClip72 := TAudioClipNode.Create;
+AudioClip72.X3DName := 'PigDogSound';
+AudioClip72.Description := 'PigDogSound';
+AudioClip72.SetUrl(['pigdog.wav', 'http://www.nps.navy.mil/code32/vrml/pigdog.wav']);
+Sound71.Source := AudioClip72;
+Group70.FdChildren.Add(Sound71);
+Switch69.FdChildren.Add(Group70);
+Group73 := TGroupNode.Create;
+Sound74 := TSoundNode.Create;
+Sound74.MaxBack := 1000;
+Sound74.MaxFront := 1000;
+AudioClip75 := TAudioClipNode.Create;
+AudioClip75.X3DName := 'MonkSound';
+AudioClip75.Description := 'MonkSound';
+AudioClip75.SetUrl(['monks.wav', 'http://www.nps.navy.mil/code32/vrml/monks.wav']);
+Sound74.Source := AudioClip75;
+Group73.FdChildren.Add(Sound74);
+Switch69.FdChildren.Add(Group73);
+Billboard58.FdChildren.Add(Switch69);
+Transform57.FdChildren.Add(Billboard58);
+TouchSensor76 := TTouchSensorNode.Create;
+TouchSensor76.X3DName := 'Launch';
+TouchSensor76.Description := 'launch!';
+Transform57.FdChildren.Add(TouchSensor76);
+Transform56.FdChildren.Add(Transform57);
+Transform77 := TTransformNode.Create;
+Switch78 := TSwitchNode.Create;
+Switch78.X3DName := 'projectilename';
+Switch78.WhichChoice := 0;
 end;
 
 procedure InitTrebuchetPart5;
 begin
-Text80 := TTextNode.Create;
-Text80.SetText(['Bowling Ball (10 lbs)']);
-FontStyle81 := TFontStyleNode.Create;
-FontStyle81.Size := 0.5;
-Text80.FontStyle := FontStyle81;
-Shape78.Geometry := Text80;
-Group77.FdChildren.Add(Shape78);
-Sound82 := TSoundNode.Create;
-Sound82.MaxBack := 1000;
-Sound82.MaxFront := 1000;
-Sound82.Priority := 1;
-AudioClip83 := TAudioClipNode.Create;
-AudioClip83.X3DName := 'HolyHandGrenadeSound';
-AudioClip83.Description := 'HolyHandGrenadeSound';
-AudioClip83.SetUrl(['grenade.wav', 'http://www.nps.navy.mil/code32/vrml/grenade.wav']);
-Sound82.Source := AudioClip83;
-Group77.FdChildren.Add(Sound82);
-Switch76.FdChildren.Add(Group77);
-Group84 := TGroupNode.Create;
-Shape85 := TShapeNode.Create;
-Shape85.Appearance := Appearance26;
-Text87 := TTextNode.Create;
-Text87.SetText(['Cow (1000 lbs)']);
-FontStyle88 := TFontStyleNode.Create;
-FontStyle88.Size := 0.5;
-Text87.FontStyle := FontStyle88;
-Shape85.Geometry := Text87;
-Group84.FdChildren.Add(Shape85);
-Sound89 := TSoundNode.Create;
-Sound89.MaxBack := 1000;
-Sound89.MaxFront := 1000;
-AudioClip90 := TAudioClipNode.Create;
-AudioClip90.X3DName := 'CowSound';
-AudioClip90.Description := 'CowSound';
-AudioClip90.SetUrl(['lavache.wav', 'http://www.nps.navy.mil/code32/vrml/lavache.wav']);
-Sound89.Source := AudioClip90;
-Group84.FdChildren.Add(Sound89);
-Switch76.FdChildren.Add(Group84);
-Group91 := TGroupNode.Create;
-Shape92 := TShapeNode.Create;
+Group79 := TGroupNode.Create;
+Shape80 := TShapeNode.Create;
+Shape80.Appearance := Appearance28;
+Text82 := TTextNode.Create;
+Text82.SetText(['Bowling Ball (10 lbs)']);
+FontStyle83 := TFontStyleNode.Create;
+FontStyle83.Size := 0.5;
+Text82.FontStyle := FontStyle83;
+Shape80.Geometry := Text82;
+Group79.FdChildren.Add(Shape80);
+Sound84 := TSoundNode.Create;
+Sound84.MaxBack := 1000;
+Sound84.MaxFront := 1000;
+Sound84.Priority := 1;
+AudioClip85 := TAudioClipNode.Create;
+AudioClip85.X3DName := 'HolyHandGrenadeSound';
+AudioClip85.Description := 'HolyHandGrenadeSound';
+AudioClip85.SetUrl(['grenade.wav', 'http://www.nps.navy.mil/code32/vrml/grenade.wav']);
+Sound84.Source := AudioClip85;
+Group79.FdChildren.Add(Sound84);
+Switch78.FdChildren.Add(Group79);
+Group86 := TGroupNode.Create;
+Shape87 := TShapeNode.Create;
+Shape87.Appearance := Appearance28;
+Text89 := TTextNode.Create;
+Text89.SetText(['Cow (1000 lbs)']);
+FontStyle90 := TFontStyleNode.Create;
+FontStyle90.Size := 0.5;
+Text89.FontStyle := FontStyle90;
+Shape87.Geometry := Text89;
+Group86.FdChildren.Add(Shape87);
+Sound91 := TSoundNode.Create;
+Sound91.MaxBack := 1000;
+Sound91.MaxFront := 1000;
+AudioClip92 := TAudioClipNode.Create;
+AudioClip92.X3DName := 'CowSound';
+AudioClip92.Description := 'CowSound';
+AudioClip92.SetUrl(['lavache.wav', 'http://www.nps.navy.mil/code32/vrml/lavache.wav']);
+Sound91.Source := AudioClip92;
+Group86.FdChildren.Add(Sound91);
 end;
 
 procedure InitTrebuchetPart6;
 begin
-Shape92.Appearance := Appearance26;
-Text94 := TTextNode.Create;
-Text94.SetText(['Chicken (5 lbs)']);
-FontStyle95 := TFontStyleNode.Create;
-FontStyle95.Size := 0.5;
-Text94.FontStyle := FontStyle95;
-Shape92.Geometry := Text94;
-Group91.FdChildren.Add(Shape92);
-Sound96 := TSoundNode.Create;
-Sound96.MaxBack := 1000;
-Sound96.MaxFront := 1000;
-Sound96.Priority := 1;
-AudioClip97 := TAudioClipNode.Create;
-AudioClip97.X3DName := 'HamsterSound';
-AudioClip97.Description := 'HamsterSound';
-AudioClip97.SetUrl(['hamster.wav', 'http://www.nps.navy.mil/code32/vrml/hamster.wav']);
-Sound96.Source := AudioClip97;
-Group91.FdChildren.Add(Sound96);
-Switch76.FdChildren.Add(Group91);
-Transform75.FdChildren.Add(Switch76);
-Transform54.FdChildren.Add(Transform75);
-Group15.FdChildren.Add(Transform54);
-Transform98 := TTransformNode.Create;
-Transform98.Rotation := Vector4(0, 1, 0, -1.67);
-Transform99 := TTransformNode.Create;
-Transform99.X3DName := 'aft';
-Transform99.Translation := Vector3(5, 5, 15);
+Switch78.FdChildren.Add(Group86);
+Group93 := TGroupNode.Create;
+Shape94 := TShapeNode.Create;
+Shape94.Appearance := Appearance28;
+Text96 := TTextNode.Create;
+Text96.SetText(['Chicken (5 lbs)']);
+FontStyle97 := TFontStyleNode.Create;
+FontStyle97.Size := 0.5;
+Text96.FontStyle := FontStyle97;
+Shape94.Geometry := Text96;
+Group93.FdChildren.Add(Shape94);
+Sound98 := TSoundNode.Create;
+Sound98.MaxBack := 1000;
+Sound98.MaxFront := 1000;
+Sound98.Priority := 1;
+AudioClip99 := TAudioClipNode.Create;
+AudioClip99.X3DName := 'HamsterSound';
+AudioClip99.Description := 'HamsterSound';
+AudioClip99.SetUrl(['hamster.wav', 'http://www.nps.navy.mil/code32/vrml/hamster.wav']);
+Sound98.Source := AudioClip99;
+Group93.FdChildren.Add(Sound98);
+Switch78.FdChildren.Add(Group93);
+Transform77.FdChildren.Add(Switch78);
+Transform56.FdChildren.Add(Transform77);
+Group17.FdChildren.Add(Transform56);
 Transform100 := TTransformNode.Create;
-Transform100.Translation := Vector3(-2.5, -4.5, -2);
-Transform100.FdChildren.Add(Transform55);
-Transform99.FdChildren.Add(Transform100);
-Transform98.FdChildren.Add(Transform99);
-Group15.FdChildren.Add(Transform98);
+Transform100.Rotation := Vector4(0, 1, 0, -1.67);
+Transform101 := TTransformNode.Create;
+Transform101.X3DName := 'aft';
+Transform101.Translation := Vector3(5, 5, 15);
 Transform102 := TTransformNode.Create;
-Transform102.Translation := Vector3(0, 3, 0);
-Shape103 := TShapeNode.Create;
-Shape103.X3DName := 'plank';
-Appearance104 := TAppearanceNode.Create;
-Appearance104.X3DName := 'wood';
-ImageTexture105 := TImageTextureNode.Create;
+Transform102.Translation := Vector3(-2.5, -4.5, -2);
+Transform102.FdChildren.Add(Transform57);
+Transform101.FdChildren.Add(Transform102);
+Transform100.FdChildren.Add(Transform101);
+Group17.FdChildren.Add(Transform100);
+Transform104 := TTransformNode.Create;
+Transform104.Translation := Vector3(0, 3, 0);
+Shape105 := TShapeNode.Create;
+Shape105.X3DName := 'plank';
 end;
 
 procedure InitTrebuchetPart7;
 begin
-ImageTexture105.X3DName := 'woodTexture';
-ImageTexture105.SetUrl(['wood.gif', 'https://www.web3d.org/x3d/content/examples/Basic/StudentProjects/wood.gif']);
-Appearance104.Texture := ImageTexture105;
-Shape103.Appearance := Appearance104;
 Box106 := TBoxNode.Create;
 Box106.Size := Vector3(25, 1, 1);
-Shape103.Geometry := Box106;
-Transform102.FdChildren.Add(Shape103);
-Transform107 := TTransformNode.Create;
-Transform107.X3DName := 'angledsupport';
-Transform107.Translation := Vector3(-5, 10, 0);
-Transform107.Rotation := Vector4(0, 0, 1, 1);
-Transform107.FdChildren.Add(Shape103);
-Transform102.FdChildren.Add(Transform107);
+Shape105.Geometry := Box106;
+Appearance107 := TAppearanceNode.Create;
+Appearance107.X3DName := 'wood';
+ImageTexture108 := TImageTextureNode.Create;
+ImageTexture108.X3DName := 'woodTexture';
+ImageTexture108.SetUrl(['wood.gif', 'https://www.web3d.org/x3d/content/examples/Basic/StudentProjects/wood.gif']);
+Appearance107.Texture := ImageTexture108;
+Shape105.Appearance := Appearance107;
+Transform104.FdChildren.Add(Shape105);
 Transform109 := TTransformNode.Create;
-Transform109.X3DName := 'angledsupport2';
-Transform109.Translation := Vector3(5, 10, 0);
-Transform109.Rotation := Vector4(0, 0, 1, -1);
-Transform109.FdChildren.Add(Shape103);
-Transform102.FdChildren.Add(Transform109);
+Transform109.X3DName := 'angledsupport';
+Transform109.Rotation := Vector4(0, 0, 1, 1);
+Transform109.Translation := Vector3(-5, 10, 0);
+Transform109.FdChildren.Add(Shape105);
+Transform104.FdChildren.Add(Transform109);
 Transform111 := TTransformNode.Create;
-Transform111.X3DName := 'verticalsupport';
-Transform111.Translation := Vector3(0, 11, 0);
-Transform111.Rotation := Vector4(0, 0, 1, 1.57);
-Transform111.Scale := Vector3(0.9, 1, 1);
-Transform111.FdChildren.Add(Shape103);
-Transform102.FdChildren.Add(Transform111);
+Transform111.X3DName := 'angledsupport2';
+Transform111.Rotation := Vector4(0, 0, 1, -1);
+Transform111.Translation := Vector3(5, 10, 0);
+Transform111.FdChildren.Add(Shape105);
+Transform104.FdChildren.Add(Transform111);
 Transform113 := TTransformNode.Create;
-Transform113.X3DName := 'horizontalsupport';
-Transform113.Translation := Vector3(0, 10, 0);
-Transform113.Scale := Vector3(0.4, 1, 1);
-Transform113.FdChildren.Add(Shape103);
-Transform102.FdChildren.Add(Transform113);
+Transform113.X3DName := 'verticalsupport';
+Transform113.Rotation := Vector4(0, 0, 1, 1.57);
+Transform113.Scale := Vector3(0.9, 1, 1);
+Transform113.Translation := Vector3(0, 11, 0);
+Transform113.FdChildren.Add(Shape105);
+{ Main Verticle Support }
+Transform104.FdChildren.Add(Transform113);
 Transform115 := TTransformNode.Create;
-Transform115.Translation := Vector3(0, 5, 10);
-Transform115.Rotation := Vector4(0, 0, 1, 1.57);
-Transform115.Scale := Vector3(0.6, 1, 1);
-Transform116 := TTransformNode.Create;
-Transform116.Rotation := Vector4(0, 1, 0, 0.4);
-Transform116.FdChildren.Add(Shape103);
+Transform115.X3DName := 'horizontalsupport';
+Transform115.Scale := Vector3(0.4, 1, 1);
+Transform115.Translation := Vector3(0, 10, 0);
+Transform115.FdChildren.Add(Shape105);
+Transform104.FdChildren.Add(Transform115);
+Transform117 := TTransformNode.Create;
+Transform117.Rotation := Vector4(0, 0, 1, 1.57);
+Transform117.Scale := Vector3(0.6, 1, 1);
 end;
 
 procedure InitTrebuchetPart8;
 begin
-Transform115.FdChildren.Add(Transform116);
-Transform102.FdChildren.Add(Transform115);
+Transform117.Translation := Vector3(0, 5, 10);
 Transform118 := TTransformNode.Create;
-Transform118.X3DName := 'panel';
-Transform118.Translation := Vector3(0, 18.2, -0.3);
-Shape119 := TShapeNode.Create;
-Shape119.Appearance := Appearance104;
-Box121 := TBoxNode.Create;
-Box121.Size := Vector3(5, 5, 0.5);
-Shape119.Geometry := Box121;
-Transform118.FdChildren.Add(Shape119);
-Transform102.FdChildren.Add(Transform118);
-Transform122 := TTransformNode.Create;
-Transform122.Translation := Vector3(0, 0.6, 2.5);
-Transform122.Rotation := Vector4(1, 0, 0, -1.57);
-Transform123 := TTransformNode.Create;
-Transform123.Rotation := Vector4(0, 0, 1, 1.57);
-Shape124 := TShapeNode.Create;
-Shape124.Appearance := Appearance104;
-Extrusion126 := TExtrusionNode.Create;
-Extrusion126.BeginCap := False;
-Extrusion126.EndCap := False;
-Extrusion126.Solid := False;
-Extrusion126.SetCrossSection([Vector2(1, -0.38), Vector2(0.92, -0.38), Vector2(0.71, -0.71), Vector2(0.38, -0.92), Vector2(0, -1), Vector2(-0.38, -0.92), Vector2(-0.71, -0.71), Vector2(-0.92, -0.38), Vector2(-1, -0.38), Vector2(-1, -1.1), Vector2(1, -1.1), Vector2(1, -0.38)]);
-Extrusion126.SetSpine([Vector3(0, 6, 0), Vector3(0, -11, 0)]);
-Shape124.Geometry := Extrusion126;
-Transform123.FdChildren.Add(Shape124);
-Transform122.FdChildren.Add(Transform123);
-Transform102.FdChildren.Add(Transform122);
-Transform127 := TTransformNode.Create;
-Transform127.X3DName := 'flinger';
-Transform127.Translation := Vector3(-7, 18, 2.5);
-Transform127.Rotation := Vector4(0, 0, 1, 0.82);
-Transform127.Scale := Vector3(0.9, 1, 1);
-Transform127.Center := Vector3(7, 0, 0);
-Transform128 := TTransformNode.Create;
-Shape129 := TShapeNode.Create;
-Shape129.Appearance := Appearance104;
-Box131 := TBoxNode.Create;
-Box131.Size := Vector3(35, 1, 1);
+Transform118.Rotation := Vector4(0, 1, 0, 0.4);
+Transform118.FdChildren.Add(Shape105);
+Transform117.FdChildren.Add(Transform118);
+Transform104.FdChildren.Add(Transform117);
+Transform120 := TTransformNode.Create;
+Transform120.X3DName := 'panel';
+Transform120.Translation := Vector3(0, 18.2, -0.3);
+Shape121 := TShapeNode.Create;
+Box122 := TBoxNode.Create;
+Box122.Size := Vector3(5, 5, 0.5);
+Shape121.Geometry := Box122;
+Shape121.Appearance := Appearance107;
+Transform120.FdChildren.Add(Shape121);
+Transform104.FdChildren.Add(Transform120);
+Transform124 := TTransformNode.Create;
+Transform124.Rotation := Vector4(1, 0, 0, -1.57);
+Transform124.Translation := Vector3(0, 0.6, 2.5);
+Transform125 := TTransformNode.Create;
+Transform125.Rotation := Vector4(0, 0, 1, 1.57);
+Shape126 := TShapeNode.Create;
+Extrusion127 := TExtrusionNode.Create;
+Extrusion127.BeginCap := False;
+Extrusion127.SetCrossSection([Vector2(1, -0.38), Vector2(0.92, -0.38), Vector2(0.71, -0.71), Vector2(0.38, -0.92), Vector2(0, -1), Vector2(-0.38, -0.92), Vector2(-0.71, -0.71), Vector2(-0.92, -0.38), Vector2(-1, -0.38), Vector2(-1, -1.1), Vector2(1, -1.1), Vector2(1, -0.38)]);
+Extrusion127.EndCap := False;
+Extrusion127.Solid := False;
+Extrusion127.SetSpine([Vector3(0, 6, 0), Vector3(0, -11, 0)]);
+Shape126.Geometry := Extrusion127;
+Shape126.Appearance := Appearance107;
+Transform125.FdChildren.Add(Shape126);
+Transform124.FdChildren.Add(Transform125);
+Transform104.FdChildren.Add(Transform124);
+Transform129 := TTransformNode.Create;
+Transform129.X3DName := 'flinger';
+Transform129.Center := Vector3(7, 0, 0);
+Transform129.Rotation := Vector4(0, 0, 1, 0.82);
+Transform129.Scale := Vector3(0.9, 1, 1);
+Transform129.Translation := Vector3(-7, 18, 2.5);
+Transform130 := TTransformNode.Create;
 end;
 
 procedure InitTrebuchetPart9;
 begin
-Shape129.Geometry := Box131;
-Transform128.FdChildren.Add(Shape129);
-Transform132 := TTransformNode.Create;
-Transform132.Translation := Vector3(7, 0, 0);
-Shape133 := TShapeNode.Create;
-Shape133.Appearance := Appearance104;
-Box135 := TBoxNode.Create;
-Box135.Size := Vector3(8, 2, 2);
-Shape133.Geometry := Box135;
-Transform132.FdChildren.Add(Shape133);
-Transform128.FdChildren.Add(Transform132);
-Transform127.FdChildren.Add(Transform128);
-Transform136 := TTransformNode.Create;
-Transform136.Translation := Vector3(-15, -1, 0);
-Transform136.Rotation := Vector4(1, 0, 0, 1.57);
-Transform136.Scale := Vector3(0.2, 0.2, 0.2);
-Shape137 := TShapeNode.Create;
-Shape137.X3DName := 'Torus';
-Appearance138 := TAppearanceNode.Create;
-Material139 := TMaterialNode.Create;
-Material139.SpecularColor := Vector3(1, 1, 1);
-Appearance138.Material := Material139;
-Shape137.Appearance := Appearance138;
-Extrusion140 := TExtrusionNode.Create;
-Extrusion140.BeginCap := False;
-Extrusion140.EndCap := False;
-Extrusion140.Convex := False;
-Extrusion140.CreaseAngle := 1.57;
-Extrusion140.SetCrossSection([Vector2(0.9, 0), Vector2(0.81, -0.34), Vector2(0.63, -0.63), Vector2(0.34, -0.83), Vector2(0, -0.9), Vector2(-0.34, -0.81), Vector2(-0.63, -0.63), Vector2(-0.81, -0.34), Vector2(-0.9, 0), Vector2(-0.81, 0.34), Vector2(-0.63, 0.63), Vector2(-0.34, 0.81), Vector2(0, 0.9), Vector2(0.38, 0.81), Vector2(0.63, 0.63), Vector2(0.81, 0.34), Vector2(0.9, 0)]);
-Extrusion140.SetSpine([Vector3(2, 0, 0), Vector3(1.85, 0, 0.77), Vector3(1.41, 0, 1.41), Vector3(0.77, 0, 1.85), Vector3(0, 0, 2), Vector3(-0.77, 0, 1.85), Vector3(-1.41, 0, 1.41), Vector3(-1.85, 0, 0.77), Vector3(-2, 0, 0), Vector3(-1.85, 0, -0.77), Vector3(-1.41, 0, -1.41), Vector3(-0.77, 0, -1.85), Vector3(0, 0, -2), Vector3(0.77, 0, -1.85), Vector3(1.41, 0, -1.41), Vector3(1.85, 0, -0.77), Vector3(2, 0, 0)]);
-Shape137.Geometry := Extrusion140;
-Transform136.FdChildren.Add(Shape137);
-Transform141 := TTransformNode.Create;
-Transform141.Translation := Vector3(1, 0, 2);
-Shape142 := TShapeNode.Create;
-Appearance143 := TAppearanceNode.Create;
-Appearance143.X3DName := 'rope';
-Appearance143.Texture := ImageTexture105;
-Shape142.Appearance := Appearance143;
-Sphere145 := TSphereNode.Create;
+Shape131 := TShapeNode.Create;
+Box132 := TBoxNode.Create;
+Box132.Size := Vector3(35, 1, 1);
+Shape131.Geometry := Box132;
+Shape131.Appearance := Appearance107;
+Transform130.FdChildren.Add(Shape131);
+Transform134 := TTransformNode.Create;
+Transform134.Translation := Vector3(7, 0, 0);
+Shape135 := TShapeNode.Create;
+Box136 := TBoxNode.Create;
+Box136.Size := Vector3(8, 2, 2);
+Shape135.Geometry := Box136;
+Shape135.Appearance := Appearance107;
+Transform134.FdChildren.Add(Shape135);
+Transform130.FdChildren.Add(Transform134);
+Transform129.FdChildren.Add(Transform130);
+Transform138 := TTransformNode.Create;
+Transform138.Rotation := Vector4(1, 0, 0, 1.57);
+Transform138.Scale := Vector3(0.2, 0.2, 0.2);
+Transform138.Translation := Vector3(-15, -1, 0);
+Shape139 := TShapeNode.Create;
+Shape139.X3DName := 'Torus';
+Appearance140 := TAppearanceNode.Create;
+Material141 := TMaterialNode.Create;
+Material141.SpecularColor := Vector3(1, 1, 1);
+Appearance140.Material := Material141;
+Shape139.Appearance := Appearance140;
+Extrusion142 := TExtrusionNode.Create;
+Extrusion142.BeginCap := False;
+Extrusion142.Convex := False;
+Extrusion142.CreaseAngle := 1.57;
+Extrusion142.SetCrossSection([Vector2(0.9, 0), Vector2(0.81, -0.34), Vector2(0.63, -0.63), Vector2(0.34, -0.83), Vector2(0, -0.9), Vector2(-0.34, -0.81), Vector2(-0.63, -0.63), Vector2(-0.81, -0.34), Vector2(-0.9, 0), Vector2(-0.81, 0.34), Vector2(-0.63, 0.63), Vector2(-0.34, 0.81), Vector2(0, 0.9), Vector2(0.38, 0.81), Vector2(0.63, 0.63), Vector2(0.81, 0.34), Vector2(0.9, 0)]);
+Extrusion142.EndCap := False;
+Extrusion142.SetSpine([Vector3(2, 0, 0), Vector3(1.85, 0, 0.77), Vector3(1.41, 0, 1.41), Vector3(0.77, 0, 1.85), Vector3(0, 0, 2), Vector3(-0.77, 0, 1.85), Vector3(-1.41, 0, 1.41), Vector3(-1.85, 0, 0.77), Vector3(-2, 0, 0), Vector3(-1.85, 0, -0.77), Vector3(-1.41, 0, -1.41), Vector3(-0.77, 0, -1.85), Vector3(0, 0, -2), Vector3(0.77, 0, -1.85), Vector3(1.41, 0, -1.41), Vector3(1.85, 0, -0.77), Vector3(2, 0, 0)]);
+Shape139.Geometry := Extrusion142;
+Transform138.FdChildren.Add(Shape139);
+Transform143 := TTransformNode.Create;
+Transform143.Translation := Vector3(1, 0, 2);
+Shape144 := TShapeNode.Create;
+Appearance145 := TAppearanceNode.Create;
 end;
 
 procedure InitTrebuchetPart10;
 begin
-Sphere145.Radius := 1.5;
-Shape142.Geometry := Sphere145;
-Transform141.FdChildren.Add(Shape142);
-Transform136.FdChildren.Add(Transform141);
-Transform127.FdChildren.Add(Transform136);
-Transform146 := TTransformNode.Create;
-Transform146.Translation := Vector3(-18.3, 0.3, 0);
-Transform146.Rotation := Vector4(0, 0, 1, 1.2);
-Transform146.Scale := Vector3(0.2, 0.2, 0.2);
-Shape147 := TShapeNode.Create;
-Appearance148 := TAppearanceNode.Create;
-Material149 := TMaterialNode.Create;
-Material149.SpecularColor := Vector3(1, 1, 1);
-Appearance148.Material := Material149;
-Shape147.Appearance := Appearance148;
+Appearance145.X3DName := 'rope';
+Appearance145.Texture := ImageTexture108;
+Shape144.Appearance := Appearance145;
+Sphere147 := TSphereNode.Create;
+Sphere147.Radius := 1.5;
+Shape144.Geometry := Sphere147;
+Transform143.FdChildren.Add(Shape144);
+{ knott }
+Transform138.FdChildren.Add(Transform143);
+Transform129.FdChildren.Add(Transform138);
+{ The Unicorn }
+Transform148 := TTransformNode.Create;
+Transform148.Rotation := Vector4(0, 0, 1, 1.2);
+Transform148.Scale := Vector3(0.2, 0.2, 0.2);
+Transform148.Translation := Vector3(-18.3, 0.3, 0);
+Shape149 := TShapeNode.Create;
 Cylinder150 := TCylinderNode.Create;
 Cylinder150.Height := 10;
-Shape147.Geometry := Cylinder150;
-Transform146.FdChildren.Add(Shape147);
-Transform151 := TTransformNode.Create;
-Transform151.Translation := Vector3(0, -2.5, 0);
-Transform151.FdChildren.Add(Shape137);
+Shape149.Geometry := Cylinder150;
+Appearance151 := TAppearanceNode.Create;
+Material152 := TMaterialNode.Create;
+Material152.SpecularColor := Vector3(1, 1, 1);
+Appearance151.Material := Material152;
+Shape149.Appearance := Appearance151;
+Transform148.FdChildren.Add(Shape149);
 Transform153 := TTransformNode.Create;
-Transform153.Translation := Vector3(-2, 0, 0);
-Shape154 := TShapeNode.Create;
-Shape154.Appearance := Appearance143;
-Sphere156 := TSphereNode.Create;
-Sphere156.Radius := 1.5;
-Shape154.Geometry := Sphere156;
-Transform153.FdChildren.Add(Shape154);
-Transform151.FdChildren.Add(Transform153);
-Transform146.FdChildren.Add(Transform151);
-Transform157 := TTransformNode.Create;
-Transform157.Translation := Vector3(15, 55, -11);
-Transform157.Rotation := Vector4(0, 0, 1, 1.2);
-Transform158 := TTransformNode.Create;
-Transform158.Scale := Vector3(5, 5, 5);
-Shape159 := TShapeNode.Create;
-Shape159.Appearance := Appearance143;
-Extrusion161 := TExtrusionNode.Create;
+Transform153.Translation := Vector3(0, -2.5, 0);
+{ The Unicorn }
+Transform153.FdChildren.Add(Shape139);
+Transform155 := TTransformNode.Create;
+Transform155.Translation := Vector3(-2, 0, 0);
+Shape156 := TShapeNode.Create;
+Sphere157 := TSphereNode.Create;
+Sphere157.Radius := 1.5;
+Shape156.Geometry := Sphere157;
+Shape156.Appearance := Appearance145;
+Transform155.FdChildren.Add(Shape156);
+{ Knott }
+Transform153.FdChildren.Add(Transform155);
+Transform148.FdChildren.Add(Transform153);
 end;
 
 procedure InitTrebuchetPart11;
 begin
-Extrusion161.BeginCap := False;
-Extrusion161.EndCap := False;
-Extrusion161.Solid := False;
-Extrusion161.CreaseAngle := 0.76;
-Extrusion161.SetCrossSection([Vector2(0.1, 0), Vector2(0.092, -0.038), Vector2(0.071, -0.071), Vector2(0.038, -0.092), Vector2(0, -0.1), Vector2(-0.038, -0.092), Vector2(-0.071, -0.071), Vector2(-0.092, -0.038), Vector2(-0.1, 0), Vector2(-0.092, 0.038), Vector2(-0.071, 0.071), Vector2(-0.038, 0.092), Vector2(0, 0.1), Vector2(0.038, 0.092), Vector2(0.071, 0.071), Vector2(0.092, 0.038), Vector2(0.1, 0)]);
-Extrusion161.SetSpine([Vector3(-15.2, 1.4, 2.2), Vector3(-12, -0.8, 2.2)]);
-Shape159.Geometry := Extrusion161;
-Transform158.FdChildren.Add(Shape159);
-Transform157.FdChildren.Add(Transform158);
-Transform146.FdChildren.Add(Transform157);
-Transform127.FdChildren.Add(Transform146);
-Transform162 := TTransformNode.Create;
-Transform162.Translation := Vector3(-17, -4.5, 0);
-Transform162.Rotation := Vector4(1, 0, 0, -1.7);
-Transform163 := TTransformNode.Create;
-Transform163.Scale := Vector3(0.2, 0.2, 0.2);
-Transform163.FdChildren.Add(Shape137);
+Transform159 := TTransformNode.Create;
+Transform159.Rotation := Vector4(0, 0, 1, 1.2);
+Transform159.Translation := Vector3(15, 55, -11);
+Transform160 := TTransformNode.Create;
+Transform160.Scale := Vector3(5, 5, 5);
+Shape161 := TShapeNode.Create;
+Shape161.Appearance := Appearance145;
+Extrusion163 := TExtrusionNode.Create;
+Extrusion163.BeginCap := False;
+Extrusion163.CreaseAngle := 0.76;
+Extrusion163.SetCrossSection([Vector2(0.1, 0), Vector2(0.092, -0.038), Vector2(0.071, -0.071), Vector2(0.038, -0.092), Vector2(0, -0.1), Vector2(-0.038, -0.092), Vector2(-0.071, -0.071), Vector2(-0.092, -0.038), Vector2(-0.1, 0), Vector2(-0.092, 0.038), Vector2(-0.071, 0.071), Vector2(-0.038, 0.092), Vector2(0, 0.1), Vector2(0.038, 0.092), Vector2(0.071, 0.071), Vector2(0.092, 0.038), Vector2(0.1, 0)]);
+Extrusion163.EndCap := False;
+Extrusion163.Solid := False;
+Extrusion163.SetSpine([Vector3(-15.2, 1.4, 2.2), Vector3(-12, -0.8, 2.2)]);
+Shape161.Geometry := Extrusion163;
+Transform160.FdChildren.Add(Shape161);
+Transform159.FdChildren.Add(Transform160);
+Transform148.FdChildren.Add(Transform159);
+Transform129.FdChildren.Add(Transform148);
+Transform164 := TTransformNode.Create;
+Transform164.Rotation := Vector4(1, 0, 0, -1.7);
+Transform164.Translation := Vector3(-17, -4.5, 0);
 Transform165 := TTransformNode.Create;
-Transform165.Translation := Vector3(-1, 0, 1.7);
-Shape166 := TShapeNode.Create;
-Shape166.Appearance := Appearance143;
-Sphere168 := TSphereNode.Create;
-Sphere168.Radius := 1.5;
-Shape166.Geometry := Sphere168;
-Transform165.FdChildren.Add(Shape166);
-Transform163.FdChildren.Add(Transform165);
-Transform162.FdChildren.Add(Transform163);
-Transform127.FdChildren.Add(Transform162);
-Transform169 := TTransformNode.Create;
-Transform169.X3DName := 'RnS';
-Transform170 := TTransformNode.Create;
-Transform170.X3DName := 'ropes';
+Transform165.Scale := Vector3(0.2, 0.2, 0.2);
+{ Knot }
+Transform165.FdChildren.Add(Shape139);
+Transform167 := TTransformNode.Create;
+Transform167.Translation := Vector3(-1, 0, 1.7);
+Shape168 := TShapeNode.Create;
+Sphere169 := TSphereNode.Create;
+Sphere169.Radius := 1.5;
+Shape168.Geometry := Sphere169;
+Shape168.Appearance := Appearance145;
+Transform167.FdChildren.Add(Shape168);
+Transform165.FdChildren.Add(Transform167);
+Transform164.FdChildren.Add(Transform165);
+Transform129.FdChildren.Add(Transform164);
 Transform171 := TTransformNode.Create;
-Transform171.Translation := Vector3(7, -26, -2.5);
-Transform171.Rotation := Vector4(0, 0, 1, -0.82);
-Shape172 := TShapeNode.Create;
-Shape172.Appearance := Appearance143;
-Extrusion174 := TExtrusionNode.Create;
-Extrusion174.BeginCap := False;
-Extrusion174.EndCap := False;
+Transform171.X3DName := 'RnS';
+Transform172 := TTransformNode.Create;
 end;
 
 procedure InitTrebuchetPart12;
 begin
-Extrusion174.Solid := False;
-Extrusion174.CreaseAngle := 0.76;
-Extrusion174.SetCrossSection([Vector2(0.1, 0), Vector2(0.092, -0.038), Vector2(0.071, -0.071), Vector2(0.038, -0.092), Vector2(0, -0.1), Vector2(-0.038, -0.092), Vector2(-0.071, -0.071), Vector2(-0.092, -0.038), Vector2(-0.1, 0), Vector2(-0.092, 0.038), Vector2(-0.071, 0.071), Vector2(-0.038, 0.092), Vector2(0, 0.1), Vector2(0.038, 0.092), Vector2(0.071, 0.071), Vector2(0.092, 0.038), Vector2(0.1, 0)]);
-Extrusion174.SetSpine([Vector3(-33, 0.9, 2.5), Vector3(-18.5, 1.9, 2.55)]);
-Shape172.Geometry := Extrusion174;
-Transform171.FdChildren.Add(Shape172);
-Shape175 := TShapeNode.Create;
-Shape175.Appearance := Appearance143;
-Extrusion177 := TExtrusionNode.Create;
-Extrusion177.BeginCap := False;
-Extrusion177.EndCap := False;
-Extrusion177.Solid := False;
-Extrusion177.CreaseAngle := 0.76;
-Extrusion177.SetCrossSection([Vector2(0.1, 0), Vector2(0.092, -0.038), Vector2(0.071, -0.071), Vector2(0.038, -0.092), Vector2(0, -0.1), Vector2(-0.038, -0.092), Vector2(-0.071, -0.071), Vector2(-0.092, -0.038), Vector2(-0.1, 0), Vector2(-0.092, 0.038), Vector2(-0.071, 0.071), Vector2(-0.038, 0.092), Vector2(0, 0.1), Vector2(0.038, 0.092), Vector2(0.071, 0.071), Vector2(0.092, 0.038), Vector2(0.1, 0)]);
-Extrusion177.SetSpine([Vector3(-35.7, -0.8, 2.5), Vector3(-18.8, -0.8, 2.55)]);
-Shape175.Geometry := Extrusion177;
-Transform171.FdChildren.Add(Shape175);
-Transform170.FdChildren.Add(Transform171);
-Transform169.FdChildren.Add(Transform170);
-Transform178 := TTransformNode.Create;
-Transform178.X3DName := 'sling';
-Transform178.Translation := Vector3(-4, -15.3, 0);
-Transform178.Rotation := Vector4(0, 0, 1, -0.82);
-Transform179 := TTransformNode.Create;
+Transform172.X3DName := 'ropes';
+Transform173 := TTransformNode.Create;
+Transform173.Rotation := Vector4(0, 0, 1, -0.82);
+Transform173.Translation := Vector3(7, -26, -2.5);
+Shape174 := TShapeNode.Create;
+Shape174.Appearance := Appearance145;
+Extrusion176 := TExtrusionNode.Create;
+Extrusion176.BeginCap := False;
+Extrusion176.CreaseAngle := 0.76;
+Extrusion176.SetCrossSection([Vector2(0.1, 0), Vector2(0.092, -0.038), Vector2(0.071, -0.071), Vector2(0.038, -0.092), Vector2(0, -0.1), Vector2(-0.038, -0.092), Vector2(-0.071, -0.071), Vector2(-0.092, -0.038), Vector2(-0.1, 0), Vector2(-0.092, 0.038), Vector2(-0.071, 0.071), Vector2(-0.038, 0.092), Vector2(0, 0.1), Vector2(0.038, 0.092), Vector2(0.071, 0.071), Vector2(0.092, 0.038), Vector2(0.1, 0)]);
+Extrusion176.EndCap := False;
+Extrusion176.Solid := False;
+Extrusion176.SetSpine([Vector3(-33, 0.9, 2.5), Vector3(-18.5, 1.9, 2.55)]);
+Shape174.Geometry := Extrusion176;
+Transform173.FdChildren.Add(Shape174);
+Shape177 := TShapeNode.Create;
+Shape177.Appearance := Appearance145;
+Extrusion179 := TExtrusionNode.Create;
+Extrusion179.BeginCap := False;
+Extrusion179.CreaseAngle := 0.76;
+Extrusion179.SetCrossSection([Vector2(0.1, 0), Vector2(0.092, -0.038), Vector2(0.071, -0.071), Vector2(0.038, -0.092), Vector2(0, -0.1), Vector2(-0.038, -0.092), Vector2(-0.071, -0.071), Vector2(-0.092, -0.038), Vector2(-0.1, 0), Vector2(-0.092, 0.038), Vector2(-0.071, 0.071), Vector2(-0.038, 0.092), Vector2(0, 0.1), Vector2(0.038, 0.092), Vector2(0.071, 0.071), Vector2(0.092, 0.038), Vector2(0.1, 0)]);
+Extrusion179.EndCap := False;
+Extrusion179.Solid := False;
+Extrusion179.SetSpine([Vector3(-35.7, -0.8, 2.5), Vector3(-18.8, -0.8, 2.55)]);
+Shape177.Geometry := Extrusion179;
+Transform173.FdChildren.Add(Shape177);
+Transform172.FdChildren.Add(Transform173);
+Transform171.FdChildren.Add(Transform172);
 Transform180 := TTransformNode.Create;
-Transform180.Translation := Vector3(0.5, 0, -1);
-Transform180.Rotation := Vector4(0, 1, 0, -1.57);
-Transform180.Scale := Vector3(1, 1.3, 1);
+Transform180.X3DName := 'sling';
+Transform180.Rotation := Vector4(0, 0, 1, -0.82);
+Transform180.Translation := Vector3(-4, -15.3, 0);
 Transform181 := TTransformNode.Create;
-Transform181.Rotation := Vector4(0, 0, 1, 1.57);
 Transform182 := TTransformNode.Create;
-Transform182.Scale := Vector3(0.3, 0.3, 0.3);
-Shape183 := TShapeNode.Create;
-Shape183.X3DName := 'halfsling';
-Appearance184 := TAppearanceNode.Create;
-Appearance184.X3DName := 'clear';
-Material185 := TMaterialNode.Create;
-Material185.Transparency := 0.5;
-Appearance184.Material := Material185;
-Shape183.Appearance := Appearance184;
+Transform182.Rotation := Vector4(0, 1, 0, -1.57);
+Transform182.Scale := Vector3(1, 1.3, 1);
+Transform182.Translation := Vector3(0.5, 0, -1);
+Transform183 := TTransformNode.Create;
+Transform183.Rotation := Vector4(0, 0, 1, 1.57);
+Transform184 := TTransformNode.Create;
 end;
 
 procedure InitTrebuchetPart13;
 begin
-Extrusion186 := TExtrusionNode.Create;
-Extrusion186.SetCrossSection([Vector2(0, 0), Vector2(0, 5), Vector2(0.5, 7), Vector2(1, 8), Vector2(2, 9), Vector2(3, 11), Vector2(3.5, 11.2), Vector2(4, 11), Vector2(5, 9), Vector2(6, 8), Vector2(6.5, 7), Vector2(6.7, 5), Vector2(6.7, 0), Vector2(0, 0)]);
-Extrusion186.SetSpine([Vector3(0, 0, 0), Vector3(0.1, 0, 0)]);
-Shape183.Geometry := Extrusion186;
-Transform182.FdChildren.Add(Shape183);
-Transform187 := TTransformNode.Create;
-Transform187.Translation := Vector3(0, -3.5, 11.5);
-Transform187.Scale := Vector3(0.3, 0.3, 0.3);
-Transform187.FdChildren.Add(Shape137);
+Transform184.Scale := Vector3(0.3, 0.3, 0.3);
+Shape185 := TShapeNode.Create;
+Shape185.X3DName := 'halfsling';
+Appearance186 := TAppearanceNode.Create;
+Appearance186.X3DName := 'clear';
+Material187 := TMaterialNode.Create;
+Material187.Transparency := 0.5;
+Appearance186.Material := Material187;
+Shape185.Appearance := Appearance186;
+Extrusion188 := TExtrusionNode.Create;
+Extrusion188.SetCrossSection([Vector2(0, 0), Vector2(0, 5), Vector2(0.5, 7), Vector2(1, 8), Vector2(2, 9), Vector2(3, 11), Vector2(3.5, 11.2), Vector2(4, 11), Vector2(5, 9), Vector2(6, 8), Vector2(6.5, 7), Vector2(6.7, 5), Vector2(6.7, 0), Vector2(0, 0)]);
+Extrusion188.SetSpine([Vector3(0, 0, 0), Vector3(0.1, 0, 0)]);
+Shape185.Geometry := Extrusion188;
+Transform184.FdChildren.Add(Shape185);
 Transform189 := TTransformNode.Create;
-Transform189.Translation := Vector3(0, 0, 2);
-Shape190 := TShapeNode.Create;
-Shape190.Appearance := Appearance143;
-Sphere192 := TSphereNode.Create;
-Sphere192.Radius := 1.5;
-Shape190.Geometry := Sphere192;
-Transform189.FdChildren.Add(Shape190);
-Transform187.FdChildren.Add(Transform189);
-Transform182.FdChildren.Add(Transform187);
-Transform181.FdChildren.Add(Transform182);
-Transform193 := TTransformNode.Create;
-Transform193.Translation := Vector3(2, 0, 0);
-Transform193.Scale := Vector3(0.3, 0.3, 0.3);
-Transform193.FdChildren.Add(Shape183);
+Transform189.Scale := Vector3(0.3, 0.3, 0.3);
+Transform189.Translation := Vector3(0, -3.5, 11.5);
+Transform189.FdChildren.Add(Shape139);
+Transform191 := TTransformNode.Create;
+Transform191.Translation := Vector3(0, 0, 2);
+Shape192 := TShapeNode.Create;
+Shape192.Appearance := Appearance145;
+Sphere194 := TSphereNode.Create;
+Sphere194.Radius := 1.5;
+Shape192.Geometry := Sphere194;
+Transform191.FdChildren.Add(Shape192);
+Transform189.FdChildren.Add(Transform191);
+Transform184.FdChildren.Add(Transform189);
+Transform183.FdChildren.Add(Transform184);
 Transform195 := TTransformNode.Create;
-Transform195.Translation := Vector3(0, -3.5, 11.3);
 Transform195.Scale := Vector3(0.3, 0.3, 0.3);
-Transform195.FdChildren.Add(Shape137);
+Transform195.Translation := Vector3(2, 0, 0);
+Transform195.FdChildren.Add(Shape185);
 Transform197 := TTransformNode.Create;
-Transform197.Translation := Vector3(0, 0, 2);
-Shape198 := TShapeNode.Create;
-Shape198.Appearance := Appearance143;
-Sphere200 := TSphereNode.Create;
-Sphere200.Radius := 1.5;
-Shape198.Geometry := Sphere200;
-Transform197.FdChildren.Add(Shape198);
-Transform195.FdChildren.Add(Transform197);
-Transform193.FdChildren.Add(Transform195);
-Transform181.FdChildren.Add(Transform193);
-Transform201 := TTransformNode.Create;
+Transform197.Scale := Vector3(0.3, 0.3, 0.3);
+Transform197.Translation := Vector3(0, -3.5, 11.3);
+Transform197.FdChildren.Add(Shape139);
+Transform199 := TTransformNode.Create;
+Transform199.Translation := Vector3(0, 0, 2);
+Shape200 := TShapeNode.Create;
 end;
 
 procedure InitTrebuchetPart14;
 begin
-Transform201.Translation := Vector3(1, -1, 0);
-Shape202 := TShapeNode.Create;
-Shape202.Appearance := Appearance184;
-Extrusion204 := TExtrusionNode.Create;
-Extrusion204.BeginCap := False;
-Extrusion204.EndCap := False;
-Extrusion204.Solid := False;
-Extrusion204.CreaseAngle := 0.785;
-Extrusion204.SetCrossSection([Vector2(1, 0), Vector2(0.92, -0.38), Vector2(0.71, -0.71), Vector2(0.38, -0.92), Vector2(0, -1), Vector2(-0.38, -0.92), Vector2(-0.71, -0.71), Vector2(-0.92, -0.38), Vector2(-1, 0)]);
-Extrusion204.SetSpine([Vector3(0, -1, 0), Vector3(0, 1, 0)]);
-Shape202.Geometry := Extrusion204;
-Transform201.FdChildren.Add(Shape202);
-Transform181.FdChildren.Add(Transform201);
-Transform180.FdChildren.Add(Transform181);
-TouchSensor205 := TTouchSensorNode.Create;
-TouchSensor205.X3DName := 'LauncheeChoice';
-TouchSensor205.Description := 'launcher choice';
-Transform180.FdChildren.Add(TouchSensor205);
-Transform179.FdChildren.Add(Transform180);
-Transform206 := TTransformNode.Create;
-Transform206.X3DName := 'projectiletransform';
-Transform206.Scale := Vector3(0.01, 0.01, 0.01);
-Switch207 := TSwitchNode.Create;
-Switch207.X3DName := 'projectile';
-Switch207.WhichChoice := 0;
-Group208 := TGroupNode.Create;
-Transform209 := TTransformNode.Create;
-Transform209.Translation := Vector3(0, 0.7, 0);
-Shape210 := TShapeNode.Create;
-Appearance211 := TAppearanceNode.Create;
-Appearance211.X3DName := 'black';
-Material212 := TMaterialNode.Create;
-Material212.DiffuseColor := Vector3(0, 0, 0);
-Material212.SpecularColor := Vector3(1, 1, 1);
-Appearance211.Material := Material212;
-Shape210.Appearance := Appearance211;
+Shape200.Appearance := Appearance145;
+Sphere202 := TSphereNode.Create;
+Sphere202.Radius := 1.5;
+Shape200.Geometry := Sphere202;
+Transform199.FdChildren.Add(Shape200);
+Transform197.FdChildren.Add(Transform199);
+Transform195.FdChildren.Add(Transform197);
+Transform183.FdChildren.Add(Transform195);
+Transform203 := TTransformNode.Create;
+Transform203.Translation := Vector3(1, -1, 0);
+Shape204 := TShapeNode.Create;
+Extrusion205 := TExtrusionNode.Create;
+Extrusion205.BeginCap := False;
+Extrusion205.CreaseAngle := 0.785;
+Extrusion205.SetCrossSection([Vector2(1, 0), Vector2(0.92, -0.38), Vector2(0.71, -0.71), Vector2(0.38, -0.92), Vector2(0, -1), Vector2(-0.38, -0.92), Vector2(-0.71, -0.71), Vector2(-0.92, -0.38), Vector2(-1, 0)]);
+Extrusion205.EndCap := False;
+Extrusion205.Solid := False;
+Extrusion205.SetSpine([Vector3(0, -1, 0), Vector3(0, 1, 0)]);
+Shape204.Geometry := Extrusion205;
+Shape204.Appearance := Appearance186;
+Transform203.FdChildren.Add(Shape204);
+Transform183.FdChildren.Add(Transform203);
+Transform182.FdChildren.Add(Transform183);
+TouchSensor207 := TTouchSensorNode.Create;
+TouchSensor207.X3DName := 'LauncheeChoice';
+TouchSensor207.Description := 'launcher choice';
+Transform182.FdChildren.Add(TouchSensor207);
+Transform181.FdChildren.Add(Transform182);
+Transform208 := TTransformNode.Create;
+Transform208.X3DName := 'projectiletransform';
+Transform208.Scale := Vector3(0.01, 0.01, 0.01);
+Switch209 := TSwitchNode.Create;
+Switch209.X3DName := 'projectile';
+Switch209.WhichChoice := 0;
+Group210 := TGroupNode.Create;
+Transform211 := TTransformNode.Create;
+Transform211.Translation := Vector3(0, 0.7, 0);
+Shape212 := TShapeNode.Create;
 Sphere213 := TSphereNode.Create;
 Sphere213.Radius := 0.7;
-Shape210.Geometry := Sphere213;
-Transform209.FdChildren.Add(Shape210);
 end;
 
 procedure InitTrebuchetPart15;
 begin
-Group208.FdChildren.Add(Transform209);
-Switch207.FdChildren.Add(Group208);
-Group214 := TGroupNode.Create;
-Transform215 := TTransformNode.Create;
-Inline216 := TInlineNode.Create;
-Inline216.SetUrl(['cow.wrl', 'http://www.uoguelph.ca/~dchiu/cow.wrl']);
-Transform215.FdChildren.Add(Inline216);
-Group214.FdChildren.Add(Transform215);
-Switch207.FdChildren.Add(Group214);
-Group217 := TGroupNode.Create;
-Transform218 := TTransformNode.Create;
-Transform218.Translation := Vector3(0, 0.7, 0);
-Transform218.Rotation := Vector4(0, 1, 0, 1.57);
-Transform218.Scale := Vector3(0.4, 0.4, 0.4);
-Inline219 := TInlineNode.Create;
-Inline219.SetUrl(['vrml_ginger.wrl', 'http://home.inreach.com/ntamura/vrml/vrml_ginger.wrl']);
-Transform218.FdChildren.Add(Inline219);
-Group217.FdChildren.Add(Transform218);
-Switch207.FdChildren.Add(Group217);
-Transform206.FdChildren.Add(Switch207);
-Transform179.FdChildren.Add(Transform206);
-Transform178.FdChildren.Add(Transform179);
-Transform169.FdChildren.Add(Transform178);
-Transform127.FdChildren.Add(Transform169);
-Transform102.FdChildren.Add(Transform127);
+Shape212.Geometry := Sphere213;
+Appearance214 := TAppearanceNode.Create;
+Appearance214.X3DName := 'black';
+Material215 := TMaterialNode.Create;
+Material215.DiffuseColor := Vector3(0, 0, 0);
+Material215.SpecularColor := Vector3(1, 1, 1);
+Appearance214.Material := Material215;
+Shape212.Appearance := Appearance214;
+Transform211.FdChildren.Add(Shape212);
+Group210.FdChildren.Add(Transform211);
+Switch209.FdChildren.Add(Group210);
+Group216 := TGroupNode.Create;
+Transform217 := TTransformNode.Create;
+Inline218 := TInlineNode.Create;
+Inline218.SetUrl(['cow.wrl', 'http://www.uoguelph.ca/~dchiu/cow.wrl']);
+Transform217.FdChildren.Add(Inline218);
+Group216.FdChildren.Add(Transform217);
+Switch209.FdChildren.Add(Group216);
+Group219 := TGroupNode.Create;
 Transform220 := TTransformNode.Create;
-Transform220.Translation := Vector3(0, 18, 2.5);
-Transform220.Rotation := Vector4(1, 0, 0, 1.57);
-Shape221 := TShapeNode.Create;
-Appearance222 := TAppearanceNode.Create;
-Material223 := TMaterialNode.Create;
-Material223.DiffuseColor := Vector3(0, 0, 0);
-Material223.SpecularColor := Vector3(1, 1, 1);
-Appearance222.Material := Material223;
-Shape221.Appearance := Appearance222;
+Transform220.Rotation := Vector4(0, 1, 0, 1.57);
+Transform220.Scale := Vector3(0.4, 0.4, 0.4);
+Transform220.Translation := Vector3(0, 0.7, 0);
+Inline221 := TInlineNode.Create;
+Inline221.SetUrl(['vrml_ginger.wrl', 'http://home.inreach.com/ntamura/vrml/vrml_ginger.wrl']);
+Transform220.FdChildren.Add(Inline221);
+Group219.FdChildren.Add(Transform220);
+Switch209.FdChildren.Add(Group219);
+Transform208.FdChildren.Add(Switch209);
+Transform181.FdChildren.Add(Transform208);
+Transform180.FdChildren.Add(Transform181);
+Transform171.FdChildren.Add(Transform180);
+Transform129.FdChildren.Add(Transform171);
+Transform104.FdChildren.Add(Transform129);
+Transform222 := TTransformNode.Create;
+Transform222.Rotation := Vector4(1, 0, 0, 1.57);
+Transform222.Translation := Vector3(0, 18, 2.5);
+Shape223 := TShapeNode.Create;
 Cylinder224 := TCylinderNode.Create;
 Cylinder224.Height := 8;
-Cylinder224.Radius := 0.4;
-Shape221.Geometry := Cylinder224;
-Transform220.FdChildren.Add(Shape221);
 end;
 
 procedure InitTrebuchetPart16;
 begin
-Transform102.FdChildren.Add(Transform220);
-Transform225 := TTransformNode.Create;
-Transform225.X3DName := 'verticalweight';
-Transform226 := TTransformNode.Create;
-Transform226.Translation := Vector3(4, 18, 1.8);
-Shape227 := TShapeNode.Create;
-Shape227.Appearance := Appearance104;
-Box229 := TBoxNode.Create;
-Box229.Size := Vector3(1, 10, 0.5);
-Shape227.Geometry := Box229;
-Transform226.FdChildren.Add(Shape227);
-Transform225.FdChildren.Add(Transform226);
-Transform230 := TTransformNode.Create;
-Transform230.Translation := Vector3(4, 18, 3.2);
-Shape231 := TShapeNode.Create;
-Shape231.Appearance := Appearance104;
-Box233 := TBoxNode.Create;
-Box233.Size := Vector3(1, 10, 0.5);
-Shape231.Geometry := Box233;
-Transform230.FdChildren.Add(Shape231);
-Transform225.FdChildren.Add(Transform230);
-Transform234 := TTransformNode.Create;
-Transform234.Translation := Vector3(4, 14, 2.5);
-Shape235 := TShapeNode.Create;
-Appearance236 := TAppearanceNode.Create;
-Material237 := TMaterialNode.Create;
-Material237.DiffuseColor := Vector3(0, 0, 0);
-Material237.SpecularColor := Vector3(1, 1, 1);
-Appearance236.Material := Material237;
-Shape235.Appearance := Appearance236;
+Cylinder224.Radius := 0.4;
+Shape223.Geometry := Cylinder224;
+Appearance225 := TAppearanceNode.Create;
+Material226 := TMaterialNode.Create;
+Material226.DiffuseColor := Vector3(0, 0, 0);
+Material226.SpecularColor := Vector3(1, 1, 1);
+Appearance225.Material := Material226;
+Shape223.Appearance := Appearance225;
+Transform222.FdChildren.Add(Shape223);
+{ Top Pivot }
+Transform104.FdChildren.Add(Transform222);
+Transform227 := TTransformNode.Create;
+Transform227.X3DName := 'verticalweight';
+Transform228 := TTransformNode.Create;
+Transform228.Translation := Vector3(4, 18, 1.8);
+Shape229 := TShapeNode.Create;
+Box230 := TBoxNode.Create;
+Box230.Size := Vector3(1, 10, 0.5);
+Shape229.Geometry := Box230;
+Shape229.Appearance := Appearance107;
+Transform228.FdChildren.Add(Shape229);
+Transform227.FdChildren.Add(Transform228);
+Transform232 := TTransformNode.Create;
+Transform232.Translation := Vector3(4, 18, 3.2);
+Shape233 := TShapeNode.Create;
+Box234 := TBoxNode.Create;
+Box234.Size := Vector3(1, 10, 0.5);
+Shape233.Geometry := Box234;
+Shape233.Appearance := Appearance107;
+Transform232.FdChildren.Add(Shape233);
+Transform227.FdChildren.Add(Transform232);
+Transform236 := TTransformNode.Create;
+Transform236.Translation := Vector3(4, 14, 2.5);
+{ CounterWeight }
+Shape237 := TShapeNode.Create;
 Cylinder238 := TCylinderNode.Create;
 Cylinder238.Height := 4;
 Cylinder238.Radius := 1.5;
-Shape235.Geometry := Cylinder238;
-Transform234.FdChildren.Add(Shape235);
-Transform225.FdChildren.Add(Transform234);
-Transform239 := TTransformNode.Create;
-Transform239.Translation := Vector3(4, 22, 2.5);
-Transform239.Rotation := Vector4(1, 0, 0, 1.57);
-Shape240 := TShapeNode.Create;
+Shape237.Geometry := Cylinder238;
+Appearance239 := TAppearanceNode.Create;
 end;
 
 procedure InitTrebuchetPart17;
 begin
-Appearance241 := TAppearanceNode.Create;
-Material242 := TMaterialNode.Create;
-Material242.DiffuseColor := Vector3(0, 0, 0);
-Material242.SpecularColor := Vector3(1, 1, 1);
-Appearance241.Material := Material242;
-Shape240.Appearance := Appearance241;
+Material240 := TMaterialNode.Create;
+Material240.DiffuseColor := Vector3(0, 0, 0);
+Material240.SpecularColor := Vector3(1, 1, 1);
+Appearance239.Material := Material240;
+Shape237.Appearance := Appearance239;
+Transform236.FdChildren.Add(Shape237);
+Transform227.FdChildren.Add(Transform236);
+Transform241 := TTransformNode.Create;
+Transform241.Rotation := Vector4(1, 0, 0, 1.57);
+Transform241.Translation := Vector3(4, 22, 2.5);
+Shape242 := TShapeNode.Create;
 Cylinder243 := TCylinderNode.Create;
 Cylinder243.Height := 2.5;
 Cylinder243.Radius := 0.3;
-Shape240.Geometry := Cylinder243;
-Transform239.FdChildren.Add(Shape240);
-Transform225.FdChildren.Add(Transform239);
-Transform102.FdChildren.Add(Transform225);
-Transform244 := TTransformNode.Create;
-Transform244.Translation := Vector3(-11.5, -1, 2);
-Transform244.Rotation := Vector4(0, 0, 1, 1.57);
-Transform244.Scale := Vector3(0.2, 0.2, 0.2);
-Transform245 := TTransformNode.Create;
-Transform245.X3DName := 'screw';
-Transform245.Rotation := Vector4(1, 0, 0, 1.57);
-Transform245.FdChildren.Add(Shape137);
+Shape242.Geometry := Cylinder243;
+Appearance244 := TAppearanceNode.Create;
+Material245 := TMaterialNode.Create;
+Material245.DiffuseColor := Vector3(0, 0, 0);
+Material245.SpecularColor := Vector3(1, 1, 1);
+Appearance244.Material := Material245;
+Shape242.Appearance := Appearance244;
+Transform241.FdChildren.Add(Shape242);
+Transform227.FdChildren.Add(Transform241);
+Transform104.FdChildren.Add(Transform227);
+Transform246 := TTransformNode.Create;
+Transform246.Rotation := Vector4(0, 0, 1, 1.57);
+Transform246.Scale := Vector3(0.2, 0.2, 0.2);
+Transform246.Translation := Vector3(-11.5, -1, 2);
 Transform247 := TTransformNode.Create;
-Transform247.Translation := Vector3(0, 0, 7);
-Transform247.Rotation := Vector4(1, 0, 0, -1.57);
-Shape248 := TShapeNode.Create;
-Appearance249 := TAppearanceNode.Create;
-Material250 := TMaterialNode.Create;
-Material250.SpecularColor := Vector3(1, 1, 1);
-Appearance249.Material := Material250;
-Shape248.Appearance := Appearance249;
+Transform247.X3DName := 'screw';
+Transform247.Rotation := Vector4(1, 0, 0, 1.57);
+Transform247.FdChildren.Add(Shape139);
+Transform249 := TTransformNode.Create;
+Transform249.Rotation := Vector4(1, 0, 0, -1.57);
+Transform249.Translation := Vector3(0, 0, 7);
+Shape250 := TShapeNode.Create;
 Cylinder251 := TCylinderNode.Create;
 Cylinder251.Height := 10;
 Cylinder251.Radius := 0.7;
-Shape248.Geometry := Cylinder251;
-Transform247.FdChildren.Add(Shape248);
-Transform245.FdChildren.Add(Transform247);
-Transform244.FdChildren.Add(Transform245);
-Transform252 := TTransformNode.Create;
-Transform252.Translation := Vector3(0, 0, 7);
-Transform252.FdChildren.Add(Transform245);
+Shape250.Geometry := Cylinder251;
 end;
 
 procedure InitTrebuchetPart18;
 begin
-Transform244.FdChildren.Add(Transform252);
+Appearance252 := TAppearanceNode.Create;
+Material253 := TMaterialNode.Create;
+Material253.SpecularColor := Vector3(1, 1, 1);
+Appearance252.Material := Material253;
+Shape250.Appearance := Appearance252;
+Transform249.FdChildren.Add(Shape250);
+Transform247.FdChildren.Add(Transform249);
+Transform246.FdChildren.Add(Transform247);
 Transform254 := TTransformNode.Create;
-Transform254.X3DName := 'Pin';
-Transform254.Translation := Vector3(0, 0, -3);
-Transform254.Rotation := Vector4(1, 0, 0, -1.57);
-Transform254.FdChildren.Add(Transform245);
-Transform244.FdChildren.Add(Transform254);
-Transform102.FdChildren.Add(Transform244);
+Transform254.Translation := Vector3(0, 0, 7);
+Transform254.FdChildren.Add(Transform247);
+Transform246.FdChildren.Add(Transform254);
+{ Release Pin }
 Transform256 := TTransformNode.Create;
-Transform256.Translation := Vector3(0, 0, 5);
-Transform256.FdChildren.Add(Shape103);
-Transform256.FdChildren.Add(Transform107);
-Transform256.FdChildren.Add(Transform109);
-Transform256.FdChildren.Add(Transform111);
-Transform256.FdChildren.Add(Transform113);
-Transform262 := TTransformNode.Create;
-Transform262.Translation := Vector3(0, -11, -2.5);
-Transform262.Rotation := Vector4(0, 1, 0, 1.57);
-Transform262.Scale := Vector3(0.6, 1, 1);
-Transform262.FdChildren.Add(Transform113);
-Transform256.FdChildren.Add(Transform262);
+Transform256.X3DName := 'Pin';
+Transform256.Rotation := Vector4(1, 0, 0, -1.57);
+Transform256.Translation := Vector3(0, 0, -3);
+Transform256.FdChildren.Add(Transform247);
+Transform246.FdChildren.Add(Transform256);
+Transform104.FdChildren.Add(Transform246);
+Transform258 := TTransformNode.Create;
+Transform258.Translation := Vector3(0, 0, 5);
+Transform258.FdChildren.Add(Shape105);
+Transform258.FdChildren.Add(Transform109);
+Transform258.FdChildren.Add(Transform111);
+Transform258.FdChildren.Add(Transform113);
+Transform258.FdChildren.Add(Transform115);
 Transform264 := TTransformNode.Create;
-Transform264.Translation := Vector3(0, 5, -10);
-Transform264.Rotation := Vector4(0, 0, 1, -1.57);
+Transform264.Rotation := Vector4(0, 1, 0, 1.57);
 Transform264.Scale := Vector3(0.6, 1, 1);
-Transform265 := TTransformNode.Create;
-Transform265.Rotation := Vector4(0, 1, 0, 0.4);
-Transform265.FdChildren.Add(Shape103);
-Transform264.FdChildren.Add(Transform265);
-Transform256.FdChildren.Add(Transform264);
+Transform264.Translation := Vector3(0, -11, -2.5);
+Transform264.FdChildren.Add(Transform115);
+Transform258.FdChildren.Add(Transform264);
+Transform266 := TTransformNode.Create;
+Transform266.Rotation := Vector4(0, 0, 1, -1.57);
+Transform266.Scale := Vector3(0.6, 1, 1);
+Transform266.Translation := Vector3(0, 5, -10);
 Transform267 := TTransformNode.Create;
-Transform267.Translation := Vector3(0, 0, 0.6);
-Transform267.FdChildren.Add(Transform118);
-Transform256.FdChildren.Add(Transform267);
-Transform102.FdChildren.Add(Transform256);
-Transform269 := TTransformNode.Create;
-Transform269.Translation := Vector3(10, -1, 2.5);
-Shape270 := TShapeNode.Create;
-Shape270.X3DName := 'Axle';
-Shape270.Appearance := Appearance104;
+Transform267.Rotation := Vector4(0, 1, 0, 0.4);
+Transform267.FdChildren.Add(Shape105);
 end;
 
 procedure InitTrebuchetPart19;
 begin
-Box272 := TBoxNode.Create;
-Box272.Size := Vector3(1, 1, 8);
-Shape270.Geometry := Box272;
-Transform269.FdChildren.Add(Shape270);
-Transform273 := TTransformNode.Create;
-Transform273.Translation := Vector3(0, 0, 4.5);
-Transform273.Rotation := Vector4(1, 0, 0, 1.57);
-Shape274 := TShapeNode.Create;
-Shape274.X3DName := 'wheel';
-Shape274.Appearance := Appearance104;
-Cylinder276 := TCylinderNode.Create;
-Cylinder276.Radius := 2;
-Shape274.Geometry := Cylinder276;
-Transform273.FdChildren.Add(Shape274);
-Shape277 := TShapeNode.Create;
-Shape277.X3DName := 'tracks';
-Shape277.Appearance := Appearance211;
-Sphere279 := TSphereNode.Create;
-Sphere279.Radius := 1.5;
-Shape277.Geometry := Sphere279;
-Transform273.FdChildren.Add(Shape277);
-Transform280 := TTransformNode.Create;
-Transform280.Translation := Vector3(0, 0.55, 0);
-Shape281 := TShapeNode.Create;
-Shape281.X3DName := 'hub';
-Shape281.Appearance := Appearance211;
-Sphere283 := TSphereNode.Create;
-Sphere283.Radius := 1.5;
-Shape281.Geometry := Sphere283;
-Transform280.FdChildren.Add(Shape281);
-Transform273.FdChildren.Add(Transform280);
-Transform269.FdChildren.Add(Transform273);
-Transform284 := TTransformNode.Create;
-Transform284.Translation := Vector3(0, 0, -4.5);
-Transform284.Rotation := Vector4(1, 0, 0, 1.57);
-Transform284.FdChildren.Add(Shape274);
-Transform284.FdChildren.Add(Shape277);
-Transform287 := TTransformNode.Create;
-Transform287.Translation := Vector3(0, -0.55, 0);
-Transform287.FdChildren.Add(Shape281);
+Transform266.FdChildren.Add(Transform267);
+Transform258.FdChildren.Add(Transform266);
+Transform269 := TTransformNode.Create;
+Transform269.Translation := Vector3(0, 0, 0.6);
+Transform269.FdChildren.Add(Transform120);
+Transform258.FdChildren.Add(Transform269);
+Transform104.FdChildren.Add(Transform258);
+Transform271 := TTransformNode.Create;
+Transform271.Translation := Vector3(10, -1, 2.5);
+Shape272 := TShapeNode.Create;
+Shape272.X3DName := 'Axle';
+Box273 := TBoxNode.Create;
+Box273.Size := Vector3(1, 1, 8);
+Shape272.Geometry := Box273;
+Shape272.Appearance := Appearance107;
+Transform271.FdChildren.Add(Shape272);
+Transform275 := TTransformNode.Create;
+Transform275.Rotation := Vector4(1, 0, 0, 1.57);
+Transform275.Translation := Vector3(0, 0, 4.5);
+Shape276 := TShapeNode.Create;
+Shape276.X3DName := 'wheel';
+Cylinder277 := TCylinderNode.Create;
+Cylinder277.Radius := 2;
+Shape276.Geometry := Cylinder277;
+Shape276.Appearance := Appearance107;
+Transform275.FdChildren.Add(Shape276);
+Shape279 := TShapeNode.Create;
+Shape279.X3DName := 'tracks';
+Sphere280 := TSphereNode.Create;
+Sphere280.Radius := 1.5;
+Shape279.Geometry := Sphere280;
+Shape279.Appearance := Appearance214;
+Transform275.FdChildren.Add(Shape279);
+Transform282 := TTransformNode.Create;
+Transform282.Translation := Vector3(0, 0.55, 0);
+Shape283 := TShapeNode.Create;
+Shape283.X3DName := 'hub';
+Sphere284 := TSphereNode.Create;
+Sphere284.Radius := 1.5;
+Shape283.Geometry := Sphere284;
 end;
 
 procedure InitTrebuchetPart20;
 begin
-Transform284.FdChildren.Add(Transform287);
-Transform269.FdChildren.Add(Transform284);
-Transform102.FdChildren.Add(Transform269);
+Shape283.Appearance := Appearance214;
+Transform282.FdChildren.Add(Shape283);
+Transform275.FdChildren.Add(Transform282);
+Transform271.FdChildren.Add(Transform275);
+Transform286 := TTransformNode.Create;
+Transform286.Rotation := Vector4(1, 0, 0, 1.57);
+Transform286.Translation := Vector3(0, 0, -4.5);
+Transform286.FdChildren.Add(Shape276);
+Transform286.FdChildren.Add(Shape279);
 Transform289 := TTransformNode.Create;
-Transform289.Translation := Vector3(-10, -1, 2.5);
-Transform289.FdChildren.Add(Shape270);
+Transform289.Translation := Vector3(0, -0.55, 0);
+Transform289.FdChildren.Add(Shape283);
+Transform286.FdChildren.Add(Transform289);
+Transform271.FdChildren.Add(Transform286);
+Transform104.FdChildren.Add(Transform271);
 Transform291 := TTransformNode.Create;
-Transform291.Translation := Vector3(0, 0, 4.5);
-Transform291.Rotation := Vector4(1, 0, 0, 1.57);
-Transform291.FdChildren.Add(Shape274);
-Transform291.FdChildren.Add(Shape277);
-Transform294 := TTransformNode.Create;
-Transform294.Translation := Vector3(0, 0.55, 0);
-Transform294.FdChildren.Add(Shape281);
-Transform291.FdChildren.Add(Transform294);
-Transform289.FdChildren.Add(Transform291);
+Transform291.Translation := Vector3(-10, -1, 2.5);
+Transform291.FdChildren.Add(Shape272);
+Transform293 := TTransformNode.Create;
+Transform293.Rotation := Vector4(1, 0, 0, 1.57);
+Transform293.Translation := Vector3(0, 0, 4.5);
+Transform293.FdChildren.Add(Shape276);
+Transform293.FdChildren.Add(Shape279);
 Transform296 := TTransformNode.Create;
-Transform296.Translation := Vector3(0, 0, -4.5);
-Transform296.Rotation := Vector4(1, 0, 0, 1.57);
-Transform296.FdChildren.Add(Shape274);
-Transform296.FdChildren.Add(Shape277);
-Transform299 := TTransformNode.Create;
-Transform299.Translation := Vector3(0, -0.55, 0);
-Transform299.FdChildren.Add(Shape281);
-Transform296.FdChildren.Add(Transform299);
-Transform289.FdChildren.Add(Transform296);
+Transform296.Translation := Vector3(0, 0.55, 0);
+Transform296.FdChildren.Add(Shape283);
+Transform293.FdChildren.Add(Transform296);
+Transform291.FdChildren.Add(Transform293);
+Transform298 := TTransformNode.Create;
+Transform298.Rotation := Vector4(1, 0, 0, 1.57);
+Transform298.Translation := Vector3(0, 0, -4.5);
+Transform298.FdChildren.Add(Shape276);
+Transform298.FdChildren.Add(Shape279);
 Transform301 := TTransformNode.Create;
-Transform301.Translation := Vector3(0, 100, 400);
-Transform301.Rotation := Vector4(0, 1, 0, -0.6);
-Transform302 := TTransformNode.Create;
-Transform302.Translation := Vector3(1, 3, 0);
-Viewpoint303 := TViewpointNode.Create;
-Viewpoint303.Description := 'Side';
-Transform302.FdChildren.Add(Viewpoint303);
-Transform301.FdChildren.Add(Transform302);
-Transform301.FdChildren.Add(Transform55);
-Transform305 := TTransformNode.Create;
-Transform305.FdChildren.Add(TouchSensor205);
-Transform305.FdChildren.Add(Switch76);
-Transform308 := TTransformNode.Create;
+Transform301.Translation := Vector3(0, -0.55, 0);
+Transform301.FdChildren.Add(Shape283);
+Transform298.FdChildren.Add(Transform301);
+Transform291.FdChildren.Add(Transform298);
+Transform303 := TTransformNode.Create;
+Transform303.Rotation := Vector4(0, 1, 0, -0.6);
 end;
 
 procedure InitTrebuchetPart21;
 begin
-Transform308.Translation := Vector3(2.5, 0, 0);
-Shape309 := TShapeNode.Create;
-Appearance310 := TAppearanceNode.Create;
-Material311 := TMaterialNode.Create;
-Material311.Transparency := 1;
-Appearance310.Material := Material311;
-Shape309.Appearance := Appearance310;
+Transform303.Translation := Vector3(0, 100, 400);
+Transform304 := TTransformNode.Create;
+Transform304.Translation := Vector3(1, 3, 0);
+Viewpoint305 := TViewpointNode.Create;
+Viewpoint305.Description := 'Side';
+Transform304.FdChildren.Add(Viewpoint305);
+Transform303.FdChildren.Add(Transform304);
+Transform303.FdChildren.Add(Transform57);
+Transform307 := TTransformNode.Create;
+Transform307.FdChildren.Add(TouchSensor207);
+Transform307.FdChildren.Add(Switch78);
+Transform310 := TTransformNode.Create;
+Transform310.Translation := Vector3(2.5, 0, 0);
+Shape311 := TShapeNode.Create;
 Box312 := TBoxNode.Create;
 Box312.Size := Vector3(5, 0.5, 0.5);
-Shape309.Geometry := Box312;
-Transform308.FdChildren.Add(Shape309);
-Transform305.FdChildren.Add(Transform308);
-Transform301.FdChildren.Add(Transform305);
-Transform313 := TTransformNode.Create;
-Transform313.Translation := Vector3(0, -1, 0);
-Transform313.Scale := Vector3(0.5, 0.5, 0.5);
-Transform313.FdChildren.Add(TouchSensor48);
-Transform313.FdChildren.Add(Switch31);
-Transform316 := TTransformNode.Create;
-Transform316.Translation := Vector3(8, 0, 0);
-Shape317 := TShapeNode.Create;
-Appearance318 := TAppearanceNode.Create;
-Material319 := TMaterialNode.Create;
-Material319.Transparency := 1;
-Appearance318.Material := Material319;
-Shape317.Appearance := Appearance318;
+Shape311.Geometry := Box312;
+Appearance313 := TAppearanceNode.Create;
+Material314 := TMaterialNode.Create;
+Material314.Transparency := 1;
+Appearance313.Material := Material314;
+Shape311.Appearance := Appearance313;
+Transform310.FdChildren.Add(Shape311);
+Transform307.FdChildren.Add(Transform310);
+Transform303.FdChildren.Add(Transform307);
+Transform315 := TTransformNode.Create;
+Transform315.Scale := Vector3(0.5, 0.5, 0.5);
+Transform315.Translation := Vector3(0, -1, 0);
+Transform315.FdChildren.Add(TouchSensor50);
+Transform315.FdChildren.Add(Switch33);
+Transform318 := TTransformNode.Create;
+Transform318.Translation := Vector3(8, 0, 0);
+Shape319 := TShapeNode.Create;
 Box320 := TBoxNode.Create;
 Box320.Size := Vector3(17, 1, 0.5);
-Shape317.Geometry := Box320;
-Transform316.FdChildren.Add(Shape317);
-Transform313.FdChildren.Add(Transform316);
-Transform301.FdChildren.Add(Transform313);
-Transform289.FdChildren.Add(Transform301);
-Transform321 := TTransformNode.Create;
-Transform321.X3DName := 'ProjectileTransform';
-Transform321.Translation := Vector3(14.25, 1.25, 0);
-Transform321.FdChildren.Add(Switch207);
-Transform323 := TTransformNode.Create;
-Transform323.Translation := Vector3(0, 1, 0);
-Transform323.Rotation := Vector4(0, 1, 0, 1.57);
+Shape319.Geometry := Box320;
+Appearance321 := TAppearanceNode.Create;
+Material322 := TMaterialNode.Create;
+Material322.Transparency := 1;
+Appearance321.Material := Material322;
 end;
 
 procedure InitTrebuchetPart22;
 begin
-Viewpoint324 := TViewpointNode.Create;
-Viewpoint324.Description := 'Projectile Cam';
-Viewpoint324.Position := Vector3(0, 0, 15);
-Transform323.FdChildren.Add(Viewpoint324);
-Transform321.FdChildren.Add(Transform323);
-Transform289.FdChildren.Add(Transform321);
+Shape319.Appearance := Appearance321;
+Transform318.FdChildren.Add(Shape319);
+Transform315.FdChildren.Add(Transform318);
+Transform303.FdChildren.Add(Transform315);
+Transform291.FdChildren.Add(Transform303);
+Transform323 := TTransformNode.Create;
+Transform323.X3DName := 'ProjectileTransform';
+Transform323.Translation := Vector3(14.25, 1.25, 0);
+Transform323.FdChildren.Add(Switch209);
 Transform325 := TTransformNode.Create;
-Transform325.Translation := Vector3(20, 2, 0);
-Transform326 := TTransformNode.Create;
-Transform326.X3DName := 'Front';
-Transform326.Rotation := Vector4(0, 1, 0, 1.57);
-Viewpoint327 := TViewpointNode.Create;
-Viewpoint327.Description := 'Fore';
-Transform326.FdChildren.Add(Viewpoint327);
-Transform325.FdChildren.Add(Transform326);
-Transform289.FdChildren.Add(Transform325);
+Transform325.Rotation := Vector4(0, 1, 0, 1.57);
+Transform325.Translation := Vector3(0, 1, 0);
+Viewpoint326 := TViewpointNode.Create;
+Viewpoint326.Description := 'Projectile Cam';
+Viewpoint326.Position := Vector3(0, 0, 15);
+Transform325.FdChildren.Add(Viewpoint326);
+Transform323.FdChildren.Add(Transform325);
+Transform291.FdChildren.Add(Transform323);
+Transform327 := TTransformNode.Create;
+Transform327.Translation := Vector3(20, 2, 0);
 Transform328 := TTransformNode.Create;
-Transform328.Translation := Vector3(-8, 4, 0);
-Transform329 := TTransformNode.Create;
-Transform329.Rotation := Vector4(0, 1, 0, -1.57);
-Viewpoint330 := TViewpointNode.Create;
-Viewpoint330.Description := 'Aft';
-Transform329.FdChildren.Add(Viewpoint330);
-Transform328.FdChildren.Add(Transform329);
-Transform289.FdChildren.Add(Transform328);
-Script331 := TScriptNode.Create;
-Script331.X3DName := 'WeightScript';
-FieldVal332 := TSFBool.CreateEvent(Script331, 'set_boolean', True);
-Script331.AddCustomFieldOrEvent(FieldVal332);
-FieldVal333 := TSFInt32.CreateEvent(Script331, 'whichchoice', False);
-Script331.AddCustomFieldOrEvent(FieldVal333);
-FieldVal334 := TSFFloat.CreateEvent(Script331, 'CounterWeight', False);
-Script331.AddCustomFieldOrEvent(FieldVal334);
-Script331.SetUrl(['compiled:' + LineEnding +
-  'initialize=Script331_initialize' + LineEnding +
-  'set_boolean=Script331_set_boolean']);
-Transform289.FdChildren.Add(Script331);
-Script335 := TScriptNode.Create;
-Script335.X3DName := 'LauncheeScript';
-FieldVal336 := TSFBool.CreateEvent(Script335, 'set_boolean', True);
-Script335.AddCustomFieldOrEvent(FieldVal336);
-FieldVal337 := TSFInt32.CreateEvent(Script335, 'whichchoice', False);
+Transform328.X3DName := 'Front';
+Transform328.Rotation := Vector4(0, 1, 0, 1.57);
+Viewpoint329 := TViewpointNode.Create;
+Viewpoint329.Description := 'Fore';
+Transform328.FdChildren.Add(Viewpoint329);
+Transform327.FdChildren.Add(Transform328);
+Transform291.FdChildren.Add(Transform327);
+Transform330 := TTransformNode.Create;
+Transform330.Translation := Vector3(-8, 4, 0);
+Transform331 := TTransformNode.Create;
+Transform331.Rotation := Vector4(0, 1, 0, -1.57);
+Viewpoint332 := TViewpointNode.Create;
+Viewpoint332.Description := 'Aft';
+Transform331.FdChildren.Add(Viewpoint332);
+Transform330.FdChildren.Add(Transform331);
+Transform291.FdChildren.Add(Transform330);
+Script333 := TScriptNode.Create;
+Script333.X3DName := 'WeightScript';
+FieldVal334 := TSFBool.CreateEvent(Script333, 'set_boolean', True);
 end;
 
 procedure InitTrebuchetPart23;
 begin
-Script335.AddCustomFieldOrEvent(FieldVal337);
-FieldVal338 := TSFFloat.CreateEvent(Script335, 'ProjectileWeight', False);
-Script335.AddCustomFieldOrEvent(FieldVal338);
-Script335.SetUrl(['compiled:' + LineEnding +
-  'set_boolean=Script335_set_boolean']);
-Transform289.FdChildren.Add(Script335);
-Script339 := TScriptNode.Create;
-Script339.X3DName := 'PigdogMonkScript';
-FieldVal340 := TSFBool.CreateEvent(Script339, 'set_boolean', True);
-Script339.AddCustomFieldOrEvent(FieldVal340);
-FieldVal341 := TSFInt32.CreateEvent(Script339, 'whichchoice', False);
-Script339.AddCustomFieldOrEvent(FieldVal341);
-Script339.SetUrl(['compiled:' + LineEnding +
-  'set_boolean=Script339_set_boolean']);
-Transform289.FdChildren.Add(Script339);
-Script342 := TScriptNode.Create;
-Script342.X3DName := 'Mover';
-FieldVal343 := TSFFloat.CreateEvent(Script342, 'set_fraction', True);
-Script342.AddCustomFieldOrEvent(FieldVal343);
-FieldVal344 := TSFFloat.CreateEvent(Script342, 'set_MassCounterWeight', True);
-Script342.AddCustomFieldOrEvent(FieldVal344);
-FieldVal345 := TSFFloat.CreateEvent(Script342, 'set_MassProjectileWeight', True);
-Script342.AddCustomFieldOrEvent(FieldVal345);
-FieldVal346 := TSFFloat.Create(Script342, False, 'MassCounterWeight', 1);
-Script342.AddCustomFieldOrEvent(FieldVal346);
-FieldVal347 := TSFFloat.Create(Script342, False, 'MassProjectileWeight', 1);
-Script342.AddCustomFieldOrEvent(FieldVal347);
-FieldVal348 := TSFVec3f.CreateEvent(Script342, 'transparent', False);
-Script342.AddCustomFieldOrEvent(FieldVal348);
-FieldVal349 := TSFVec3f.CreateEvent(Script342, 'value_changed', False);
-Script342.AddCustomFieldOrEvent(FieldVal349);
-Script342.SetUrl(['compiled:' + LineEnding +
-  'initialize=Script342_initialize' + LineEnding +
-  'set_MassProjectileWeight=Script342_set_MassProjectileWeight' + LineEnding +
-  'set_MassCounterWeight=Script342_set_MassCounterWeight' + LineEnding +
-  'set_fraction=Script342_set_fraction']);
-Transform289.FdChildren.Add(Script342);
-Transform102.FdChildren.Add(Transform289);
-Group15.FdChildren.Add(Transform102);
-TimeSensor350 := TTimeSensorNode.Create;
-TimeSensor350.X3DName := 'clock';
-TimeSensor350.CycleInterval := 10;
-Group15.FdChildren.Add(TimeSensor350);
-PositionInterpolator351 := TPositionInterpolatorNode.Create;
-PositionInterpolator351.X3DName := 'verticalweightpath';
-PositionInterpolator351.SetKey([0, 0.1, 0.2, 0.2, 0.3, 0.9]);
+Script333.AddCustomFieldOrEvent(FieldVal334);
+FieldVal335 := TSFInt32.CreateEvent(Script333, 'whichchoice', False);
+Script333.AddCustomFieldOrEvent(FieldVal335);
+FieldVal336 := TSFFloat.CreateEvent(Script333, 'CounterWeight', False);
+Script333.AddCustomFieldOrEvent(FieldVal336);
+Script333.SetUrl(['compiled:' + LineEnding +
+  'initialize=Script333_initialize' + LineEnding +
+  'set_boolean=Script333_set_boolean']);
+Transform291.FdChildren.Add(Script333);
+Script337 := TScriptNode.Create;
+Script337.X3DName := 'LauncheeScript';
+FieldVal338 := TSFBool.CreateEvent(Script337, 'set_boolean', True);
+Script337.AddCustomFieldOrEvent(FieldVal338);
+FieldVal339 := TSFInt32.CreateEvent(Script337, 'whichchoice', False);
+Script337.AddCustomFieldOrEvent(FieldVal339);
+FieldVal340 := TSFFloat.CreateEvent(Script337, 'ProjectileWeight', False);
+Script337.AddCustomFieldOrEvent(FieldVal340);
+Script337.SetUrl(['compiled:' + LineEnding +
+  'set_boolean=Script337_set_boolean']);
+Transform291.FdChildren.Add(Script337);
+Script341 := TScriptNode.Create;
+Script341.X3DName := 'PigdogMonkScript';
+FieldVal342 := TSFBool.CreateEvent(Script341, 'set_boolean', True);
+Script341.AddCustomFieldOrEvent(FieldVal342);
+FieldVal343 := TSFInt32.CreateEvent(Script341, 'whichchoice', False);
+Script341.AddCustomFieldOrEvent(FieldVal343);
+Script341.SetUrl(['compiled:' + LineEnding +
+  'set_boolean=Script341_set_boolean']);
+Transform291.FdChildren.Add(Script341);
+Script344 := TScriptNode.Create;
+Script344.X3DName := 'Mover';
+FieldVal345 := TSFFloat.CreateEvent(Script344, 'set_fraction', True);
+Script344.AddCustomFieldOrEvent(FieldVal345);
+FieldVal346 := TSFFloat.CreateEvent(Script344, 'set_MassCounterWeight', True);
+Script344.AddCustomFieldOrEvent(FieldVal346);
+FieldVal347 := TSFFloat.CreateEvent(Script344, 'set_MassProjectileWeight', True);
+Script344.AddCustomFieldOrEvent(FieldVal347);
+FieldVal348 := TSFFloat.Create(Script344, False, 'MassCounterWeight', 1);
+Script344.AddCustomFieldOrEvent(FieldVal348);
+FieldVal349 := TSFFloat.Create(Script344, False, 'MassProjectileWeight', 1);
+Script344.AddCustomFieldOrEvent(FieldVal349);
+FieldVal350 := TSFVec3f.CreateEvent(Script344, 'transparent', False);
+Script344.AddCustomFieldOrEvent(FieldVal350);
+FieldVal351 := TSFVec3f.CreateEvent(Script344, 'value_changed', False);
 end;
 
 procedure InitTrebuchetPart24;
 begin
-PositionInterpolator351.SetKeyValue([Vector3(1.4, 1.6, 0), Vector3(1, -8, 0), Vector3(-3.5, -12, 0), Vector3(-3.5, -12, 0), Vector3(1.2, -8, 0), Vector3(1.4, 1.6, 0)]);
-Group15.FdChildren.Add(PositionInterpolator351);
-OrientationInterpolator352 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator352.X3DName := 'flingerangles';
-OrientationInterpolator352.SetKey([0, 0.1, 0.2, 0.2, 0.3, 0.9]);
-OrientationInterpolator352.SetKeyValue([Vector4(0, 0, 1, 0.82), Vector4(0, 0, 1, -0.77), Vector4(0, 0, 1, -1.57), Vector4(0, 0, 1, -1.57), Vector4(0, 0, 1, -0.77), Vector4(0, 0, 1, 0.82)]);
-Group15.FdChildren.Add(OrientationInterpolator352);
+Script344.AddCustomFieldOrEvent(FieldVal351);
+Script344.SetUrl(['compiled:' + LineEnding +
+  'initialize=Script344_initialize' + LineEnding +
+  'set_MassProjectileWeight=Script344_set_MassProjectileWeight' + LineEnding +
+  'set_MassCounterWeight=Script344_set_MassCounterWeight' + LineEnding +
+  'set_fraction=Script344_set_fraction']);
+Transform291.FdChildren.Add(Script344);
+Transform104.FdChildren.Add(Transform291);
+Group17.FdChildren.Add(Transform104);
+TimeSensor352 := TTimeSensorNode.Create;
+TimeSensor352.X3DName := 'clock';
+TimeSensor352.CycleInterval := 10;
+Group17.FdChildren.Add(TimeSensor352);
 PositionInterpolator353 := TPositionInterpolatorNode.Create;
-PositionInterpolator353.X3DName := 'pinpath';
-PositionInterpolator353.SetKey([0, 0.01, 0.95, 1]);
-PositionInterpolator353.SetKeyValue([Vector3(0, 0, -3), Vector3(0, 0, -10), Vector3(0, 0, -10), Vector3(0, 0, -3)]);
-Group15.FdChildren.Add(PositionInterpolator353);
+PositionInterpolator353.X3DName := 'verticalweightpath';
+PositionInterpolator353.SetKey([0, 0.1, 0.2, 0.2, 0.3, 0.9]);
+PositionInterpolator353.SetKeyValue([Vector3(1.4, 1.6, 0), Vector3(1, -8, 0), Vector3(-3.5, -12, 0), Vector3(-3.5, -12, 0), Vector3(1.2, -8, 0), Vector3(1.4, 1.6, 0)]);
+Group17.FdChildren.Add(PositionInterpolator353);
 OrientationInterpolator354 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator354.X3DName := 'RnSAngels';
-OrientationInterpolator354.SetKey([0, 0.7, 1]);
-OrientationInterpolator354.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -3.14), Vector4(0, 0, 1, 0)]);
-Group15.FdChildren.Add(OrientationInterpolator354);
+OrientationInterpolator354.X3DName := 'flingerangles';
+OrientationInterpolator354.SetKey([0, 0.1, 0.2, 0.2, 0.3, 0.9]);
+OrientationInterpolator354.SetKeyValue([Vector4(0, 0, 1, 0.82), Vector4(0, 0, 1, -0.77), Vector4(0, 0, 1, -1.57), Vector4(0, 0, 1, -1.57), Vector4(0, 0, 1, -0.77), Vector4(0, 0, 1, 0.82)]);
+Group17.FdChildren.Add(OrientationInterpolator354);
 PositionInterpolator355 := TPositionInterpolatorNode.Create;
-PositionInterpolator355.X3DName := 'invisiable';
-PositionInterpolator355.SetKey([0, 0.2, 0.98, 0.99]);
-PositionInterpolator355.SetKeyValue([Vector3(1, 1, 1), Vector3(0.01, 0.01, 0.01), Vector3(0.01, 0.01, 0.01), Vector3(1, 1, 1)]);
-Group15.FdChildren.Add(PositionInterpolator355);
+PositionInterpolator355.X3DName := 'pinpath';
+PositionInterpolator355.SetKey([0, 0.01, 0.95, 1]);
+PositionInterpolator355.SetKeyValue([Vector3(0, 0, -3), Vector3(0, 0, -10), Vector3(0, 0, -10), Vector3(0, 0, -3)]);
+Group17.FdChildren.Add(PositionInterpolator355);
+OrientationInterpolator356 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator356.X3DName := 'RnSAngels';
+OrientationInterpolator356.SetKey([0, 0.7, 1]);
+OrientationInterpolator356.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, -3.14), Vector4(0, 0, 1, 0)]);
+Group17.FdChildren.Add(OrientationInterpolator356);
+PositionInterpolator357 := TPositionInterpolatorNode.Create;
+PositionInterpolator357.X3DName := 'invisiable';
+PositionInterpolator357.SetKey([0, 0.2, 0.98, 0.99]);
+PositionInterpolator357.SetKeyValue([Vector3(1, 1, 1), Vector3(0.01, 0.01, 0.01), Vector3(0.01, 0.01, 0.01), Vector3(1, 1, 1)]);
+Group17.FdChildren.Add(PositionInterpolator357);
 { ROUTE clock.fraction_changed TO invisiable.set_fraction }
-Group15.AddRoute(TimeSensor350.AnyEvent('fraction_changed', True), PositionInterpolator355.EventSet_fraction);
+Group17.AddRoute(TimeSensor352.AnyEvent('fraction_changed', True), PositionInterpolator357.EventSet_fraction);
 { ROUTE invisiable.value_changed TO projectiletransform.set_scale }
-Group15.AddRoute(PositionInterpolator355.AnyEvent('value_changed', True), Transform206.FdScale.EventIn);
+Group17.AddRoute(PositionInterpolator357.AnyEvent('value_changed', True), Transform208.FdScale.EventIn);
 { ROUTE WeightScript.CounterWeight TO Mover.set_MassCounterWeight }
-Group15.AddRoute(FieldVal334, FieldVal344);
-{ ROUTE LauncheeScript.ProjectileWeight TO Mover.set_MassProjectileWeight }
-Group15.AddRoute(FieldVal338, FieldVal345);
-{ ROUTE clock.fraction_changed TO Mover.set_fraction }
-Group15.AddRoute(TimeSensor350.AnyEvent('fraction_changed', True), FieldVal343);
-{ ROUTE Mover.value_changed TO ProjectileTransform.set_translation }
-Group15.AddRoute(FieldVal349, Transform321.FdTranslation.EventIn);
-{ ROUTE Mover.transparent TO ProjectileTransform.set_scale }
-Group15.AddRoute(FieldVal348, Transform321.FdScale.EventIn);
-{ ROUTE Launch.touchTime TO clock.set_startTime }
-Group15.AddRoute(TouchSensor74.EventTouchTime, TimeSensor350.FdStartTime.EventIn);
-{ ROUTE Launch.isActive TO PigdogMonkScript.set_boolean }
-Group15.AddRoute(TouchSensor74.EventIsActive, FieldVal340);
+Group17.AddRoute(FieldVal336, FieldVal346);
 end;
 
 procedure InitTrebuchetPart25;
 begin
+{ ROUTE LauncheeScript.ProjectileWeight TO Mover.set_MassProjectileWeight }
+Group17.AddRoute(FieldVal340, FieldVal347);
+{ ROUTE clock.fraction_changed TO Mover.set_fraction }
+Group17.AddRoute(TimeSensor352.AnyEvent('fraction_changed', True), FieldVal345);
+{ ROUTE Mover.value_changed TO ProjectileTransform.set_translation }
+Group17.AddRoute(FieldVal351, Transform323.FdTranslation.EventIn);
+{ ROUTE Mover.transparent TO ProjectileTransform.set_scale }
+Group17.AddRoute(FieldVal350, Transform323.FdScale.EventIn);
+{ ROUTE Launch.touchTime TO clock.set_startTime }
+Group17.AddRoute(TouchSensor76.EventTouchTime, TimeSensor352.FdStartTime.EventIn);
+{ ROUTE Launch.isActive TO PigdogMonkScript.set_boolean }
+Group17.AddRoute(TouchSensor76.EventIsActive, FieldVal342);
 { ROUTE Launch.touchTime TO PigDogSound.set_startTime }
-Group15.AddRoute(TouchSensor74.EventTouchTime, AudioClip70.FdStartTime.EventIn);
+Group17.AddRoute(TouchSensor76.EventTouchTime, AudioClip72.FdStartTime.EventIn);
 { ROUTE Launch.touchTime TO MonkSound.set_startTime }
-Group15.AddRoute(TouchSensor74.EventTouchTime, AudioClip73.FdStartTime.EventIn);
-{ ROUTE PigdogMonkScript.whichchoice TO PigdogMonk.set_whichChoice }
-Group15.AddRoute(FieldVal341, Switch67.FdWhichChoice.EventIn);
+Group17.AddRoute(TouchSensor76.EventTouchTime, AudioClip75.FdStartTime.EventIn);
+{ ROUTE PigdogMonkScript.whichchoice TO PigdogMonk.whichChoice }
+Group17.AddRoute(FieldVal343, Switch69.FdWhichChoice.EventIn);
 { ROUTE LauncheeChoice.touchTime TO HolyHandGrenadeSound.set_startTime }
-Group15.AddRoute(TouchSensor205.EventTouchTime, AudioClip83.FdStartTime.EventIn);
+Group17.AddRoute(TouchSensor207.EventTouchTime, AudioClip85.FdStartTime.EventIn);
 { ROUTE LauncheeChoice.touchTime TO CowSound.set_startTime }
-Group15.AddRoute(TouchSensor205.EventTouchTime, AudioClip90.FdStartTime.EventIn);
+Group17.AddRoute(TouchSensor207.EventTouchTime, AudioClip92.FdStartTime.EventIn);
 { ROUTE LauncheeChoice.touchTime TO HamsterSound.set_startTime }
-Group15.AddRoute(TouchSensor205.EventTouchTime, AudioClip97.FdStartTime.EventIn);
+Group17.AddRoute(TouchSensor207.EventTouchTime, AudioClip99.FdStartTime.EventIn);
 { ROUTE LauncheeChoice.isActive TO LauncheeScript.set_boolean }
-Group15.AddRoute(TouchSensor205.EventIsActive, FieldVal336);
-{ ROUTE LauncheeScript.whichchoice TO projectile.set_whichChoice }
-Group15.AddRoute(FieldVal337, Switch207.FdWhichChoice.EventIn);
-{ ROUTE LauncheeScript.whichchoice TO projectilename.set_whichChoice }
-Group15.AddRoute(FieldVal337, Switch76.FdWhichChoice.EventIn);
+Group17.AddRoute(TouchSensor207.EventIsActive, FieldVal338);
+{ ROUTE LauncheeScript.whichchoice TO projectile.whichChoice }
+Group17.AddRoute(FieldVal339, Switch209.FdWhichChoice.EventIn);
+{ ROUTE LauncheeScript.whichchoice TO projectilename.whichChoice }
+Group17.AddRoute(FieldVal339, Switch78.FdWhichChoice.EventIn);
 { ROUTE weightselector.isActive TO WeightScript.set_boolean }
-Group15.AddRoute(TouchSensor48.EventIsActive, FieldVal332);
-{ ROUTE WeightScript.whichchoice TO Weight.set_whichChoice }
-Group15.AddRoute(FieldVal333, Switch31.FdWhichChoice.EventIn);
+Group17.AddRoute(TouchSensor50.EventIsActive, FieldVal334);
+{ ROUTE WeightScript.whichchoice TO Weight.whichChoice }
+Group17.AddRoute(FieldVal335, Switch33.FdWhichChoice.EventIn);
 { ROUTE clock.fraction_changed TO flingerangles.set_fraction }
-Group15.AddRoute(TimeSensor350.AnyEvent('fraction_changed', True), OrientationInterpolator352.EventSet_fraction);
+Group17.AddRoute(TimeSensor352.AnyEvent('fraction_changed', True), OrientationInterpolator354.EventSet_fraction);
 { ROUTE flingerangles.value_changed TO flinger.set_rotation }
-Group15.AddRoute(OrientationInterpolator352.AnyEvent('value_changed', True), Transform127.FdRotation.EventIn);
+Group17.AddRoute(OrientationInterpolator354.AnyEvent('value_changed', True), Transform129.FdRotation.EventIn);
 { ROUTE clock.fraction_changed TO verticalweightpath.set_fraction }
-Group15.AddRoute(TimeSensor350.AnyEvent('fraction_changed', True), PositionInterpolator351.EventSet_fraction);
+Group17.AddRoute(TimeSensor352.AnyEvent('fraction_changed', True), PositionInterpolator353.EventSet_fraction);
+end;
+
+procedure InitTrebuchetPart26;
+begin
 { ROUTE verticalweightpath.value_changed TO verticalweight.set_translation }
-Group15.AddRoute(PositionInterpolator351.AnyEvent('value_changed', True), Transform225.FdTranslation.EventIn);
+Group17.AddRoute(PositionInterpolator353.AnyEvent('value_changed', True), Transform227.FdTranslation.EventIn);
 { ROUTE clock.fraction_changed TO pinpath.set_fraction }
-Group15.AddRoute(TimeSensor350.AnyEvent('fraction_changed', True), PositionInterpolator353.EventSet_fraction);
+Group17.AddRoute(TimeSensor352.AnyEvent('fraction_changed', True), PositionInterpolator355.EventSet_fraction);
 { ROUTE pinpath.value_changed TO Pin.set_translation }
-Group15.AddRoute(PositionInterpolator353.AnyEvent('value_changed', True), Transform254.FdTranslation.EventIn);
-X3D0.AddChildren([Group15]);
+Group17.AddRoute(PositionInterpolator355.AnyEvent('value_changed', True), Transform256.FdTranslation.EventIn);
+X3D0.AddChildren([Group17]);
 end;
 
 function CreateTrebuchet: TX3DRootNode;
@@ -3960,18 +3976,18 @@ var
   Binder: TTrebuchetScriptBinder;
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript331List) do
-    FreeAndNil(CompiledScript331List[_i]);
-  SetLength(CompiledScript331List, 0);
-  for _i := 0 to High(CompiledScript335List) do
-    FreeAndNil(CompiledScript335List[_i]);
-  SetLength(CompiledScript335List, 0);
-  for _i := 0 to High(CompiledScript339List) do
-    FreeAndNil(CompiledScript339List[_i]);
-  SetLength(CompiledScript339List, 0);
-  for _i := 0 to High(CompiledScript342List) do
-    FreeAndNil(CompiledScript342List[_i]);
-  SetLength(CompiledScript342List, 0);
+  for _i := 0 to High(CompiledScript333List) do
+    FreeAndNil(CompiledScript333List[_i]);
+  SetLength(CompiledScript333List, 0);
+  for _i := 0 to High(CompiledScript337List) do
+    FreeAndNil(CompiledScript337List[_i]);
+  SetLength(CompiledScript337List, 0);
+  for _i := 0 to High(CompiledScript341List) do
+    FreeAndNil(CompiledScript341List[_i]);
+  SetLength(CompiledScript341List, 0);
+  for _i := 0 to High(CompiledScript344List) do
+    FreeAndNil(CompiledScript344List[_i]);
+  SetLength(CompiledScript344List, 0);
   InitTrebuchetPart0;
   InitTrebuchetPart1;
   InitTrebuchetPart2;
@@ -3998,6 +4014,7 @@ begin
   InitTrebuchetPart23;
   InitTrebuchetPart24;
   InitTrebuchetPart25;
+  InitTrebuchetPart26;
   Binder := TTrebuchetScriptBinder.Create;
   try
     X3D0.EnumerateNodes(TScriptNode, {$ifdef FPC}@{$endif}Binder.BindNode, False);
@@ -4013,25 +4030,25 @@ var
 begin
   Randomize;
   if Scene <> nil then Scene.ListenPressRelease := True;
-  for _i := 0 to High(CompiledScript331List) do
+  for _i := 0 to High(CompiledScript333List) do
   begin
-    CompiledScript331List[_i].RegisterHandlers(Scene);
-    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript331List[_i].Initialized) then
-      CompiledScript331List[_i].Initialize(nil, Scene.NextEventTime);
+    CompiledScript333List[_i].RegisterHandlers(Scene);
+    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript333List[_i].Initialized) then
+      CompiledScript333List[_i].Initialize(nil, Scene.NextEventTime);
   end;
-  for _i := 0 to High(CompiledScript335List) do
+  for _i := 0 to High(CompiledScript337List) do
   begin
-    CompiledScript335List[_i].RegisterHandlers(Scene);
+    CompiledScript337List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript339List) do
+  for _i := 0 to High(CompiledScript341List) do
   begin
-    CompiledScript339List[_i].RegisterHandlers(Scene);
+    CompiledScript341List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript342List) do
+  for _i := 0 to High(CompiledScript344List) do
   begin
-    CompiledScript342List[_i].RegisterHandlers(Scene);
-    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript342List[_i].Initialized) then
-      CompiledScript342List[_i].Initialize(nil, Scene.NextEventTime);
+    CompiledScript344List[_i].RegisterHandlers(Scene);
+    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript344List[_i].Initialized) then
+      CompiledScript344List[_i].Initialize(nil, Scene.NextEventTime);
   end;
 end;
 
@@ -4039,44 +4056,44 @@ procedure DetachTrebuchetScripts;
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript331List) do
+  for _i := 0 to High(CompiledScript333List) do
   begin
-    CompiledScript331List[_i].Detach;
-    FreeAndNil(CompiledScript331List[_i]);
+    CompiledScript333List[_i].Detach;
+    FreeAndNil(CompiledScript333List[_i]);
   end;
-  SetLength(CompiledScript331List, 0);
-  for _i := 0 to High(CompiledScript335List) do
+  SetLength(CompiledScript333List, 0);
+  for _i := 0 to High(CompiledScript337List) do
   begin
-    CompiledScript335List[_i].Detach;
-    FreeAndNil(CompiledScript335List[_i]);
+    CompiledScript337List[_i].Detach;
+    FreeAndNil(CompiledScript337List[_i]);
   end;
-  SetLength(CompiledScript335List, 0);
-  for _i := 0 to High(CompiledScript339List) do
+  SetLength(CompiledScript337List, 0);
+  for _i := 0 to High(CompiledScript341List) do
   begin
-    CompiledScript339List[_i].Detach;
-    FreeAndNil(CompiledScript339List[_i]);
+    CompiledScript341List[_i].Detach;
+    FreeAndNil(CompiledScript341List[_i]);
   end;
-  SetLength(CompiledScript339List, 0);
-  for _i := 0 to High(CompiledScript342List) do
+  SetLength(CompiledScript341List, 0);
+  for _i := 0 to High(CompiledScript344List) do
   begin
-    CompiledScript342List[_i].Detach;
-    FreeAndNil(CompiledScript342List[_i]);
+    CompiledScript344List[_i].Detach;
+    FreeAndNil(CompiledScript344List[_i]);
   end;
-  SetLength(CompiledScript342List, 0);
+  SetLength(CompiledScript344List, 0);
 end;
 
 procedure UpdateTrebuchetScripts(const SecondsPassed: Single);
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript331List) do
-    CompiledScript331List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript335List) do
-    CompiledScript335List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript339List) do
-    CompiledScript339List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript342List) do
-    CompiledScript342List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript333List) do
+    CompiledScript333List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript337List) do
+    CompiledScript337List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript341List) do
+    CompiledScript341List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript344List) do
+    CompiledScript344List[_i].Update(SecondsPassed);
 end;
 
 function HandleKeyTrebuchetScripts(const AKey: String; const AShift: Boolean; const AAlt: Boolean; const ACtrl: Boolean): Boolean;
@@ -4085,24 +4102,24 @@ begin
 end;
 
 finalization
-  while Length(CompiledScript331List) > 0 do
+  while Length(CompiledScript333List) > 0 do
   begin
-    FreeAndNil(CompiledScript331List[High(CompiledScript331List)]);
-    SetLength(CompiledScript331List, Length(CompiledScript331List) - 1);
+    FreeAndNil(CompiledScript333List[High(CompiledScript333List)]);
+    SetLength(CompiledScript333List, Length(CompiledScript333List) - 1);
   end;
-  while Length(CompiledScript335List) > 0 do
+  while Length(CompiledScript337List) > 0 do
   begin
-    FreeAndNil(CompiledScript335List[High(CompiledScript335List)]);
-    SetLength(CompiledScript335List, Length(CompiledScript335List) - 1);
+    FreeAndNil(CompiledScript337List[High(CompiledScript337List)]);
+    SetLength(CompiledScript337List, Length(CompiledScript337List) - 1);
   end;
-  while Length(CompiledScript339List) > 0 do
+  while Length(CompiledScript341List) > 0 do
   begin
-    FreeAndNil(CompiledScript339List[High(CompiledScript339List)]);
-    SetLength(CompiledScript339List, Length(CompiledScript339List) - 1);
+    FreeAndNil(CompiledScript341List[High(CompiledScript341List)]);
+    SetLength(CompiledScript341List, Length(CompiledScript341List) - 1);
   end;
-  while Length(CompiledScript342List) > 0 do
+  while Length(CompiledScript344List) > 0 do
   begin
-    FreeAndNil(CompiledScript342List[High(CompiledScript342List)]);
-    SetLength(CompiledScript342List, Length(CompiledScript342List) - 1);
+    FreeAndNil(CompiledScript344List[High(CompiledScript344List)]);
+    SetLength(CompiledScript344List, Length(CompiledScript344List) - 1);
   end;
 end.

@@ -41,10 +41,10 @@ begin
 end;
 
 type
-  TScript46Script_JsTimerKind = (TScript46Script_tkSayLater, TScript46Script_tkDelayedBeep, TScript46Script_tkGeneric);
-  TScript46Script_JsTimer = record
+  TScript50Script_JsTimerKind = (TScript50Script_tkSayLater, TScript50Script_tkDelayedBeep, TScript50Script_tkGeneric);
+  TScript50Script_JsTimer = record
     Id: Integer;
-    Kind: TScript46Script_JsTimerKind;
+    Kind: TScript50Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -53,24 +53,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript46Script_JsTimerArray = array of TScript46Script_JsTimer;
-  TScript46Script_JsKeyEvent = record
+  TScript50Script_JsTimerArray = array of TScript50Script_JsTimer;
+  TScript50Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript46Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript46Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript46Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript46Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript46Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript46Script_MFNodeArray = array of TX3DNode;
-  TScript46Script_MFFloatArray = array of Single;
-  TScript46Script_MFVec3Array = array of TVector3;
-  TScript46Script_MFVec4Array = array of TVector4;
-  TScript46Script = class
+  TScript50Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript50Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript50Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript50Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript50Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript50Script_MFNodeArray = array of TX3DNode;
+  TScript50Script_MFFloatArray = array of Single;
+  TScript50Script_MFVec3Array = array of TVector3;
+  TScript50Script_MFVec4Array = array of TVector4;
+  TScript50Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -99,7 +99,7 @@ type
     FField_farClipPlane: TSFFloat;
     FBack_farClipPlane: TSFFloat;
     FDirty_farClipPlane: Boolean;
-    Fshots: TScript46Script_MFNodeArray;
+    Fshots: TScript50Script_MFNodeArray;
     FField_shots: TMFNode;
     FBack_shots: TMFNode;
     FDirty_shots: Boolean;
@@ -139,15 +139,15 @@ type
     FNavInfoNode: TX3DNode;
     FCameraPI: TX3DNode;
     FCameraOI: TX3DNode;
-    Fkey: TScript46Script_MFFloatArray;
+    Fkey: TScript50Script_MFFloatArray;
     FField_key: TMFFloat;
     FBack_key: TMFFloat;
     FDirty_key: Boolean;
-    FkeyValuePosition: TScript46Script_MFVec3Array;
+    FkeyValuePosition: TScript50Script_MFVec3Array;
     FField_keyValuePosition: TMFVec3f;
     FBack_keyValuePosition: TMFVec3f;
     FDirty_keyValuePosition: Boolean;
-    FkeyValueOrientation: TScript46Script_MFVec4Array;
+    FkeyValueOrientation: TScript50Script_MFVec4Array;
     FField_keyValueOrientation: TMFRotation;
     FBack_keyValueOrientation: TMFRotation;
     FDirty_keyValueOrientation: Boolean;
@@ -180,17 +180,17 @@ type
     FLastTime_set_keyValueOrientation: TX3DTime;
     FLastTime_set_animated: TX3DTime;
     FMasterGain: Single;
-    FTimers: TScript46Script_JsTimerArray;
+    FTimers: TScript50Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript46Script_JsBeepEvent;
-    FOnSpeak: TScript46Script_JsSpeechEvent;
-    FOnStopSpeech: TScript46Script_JsStopSpeechEvent;
-    FOnSaveText: TScript46Script_JsSaveTextEvent;
-    FOnApplyImport: TScript46Script_JsApplyImportEvent;
+    FOnBeep: TScript50Script_JsBeepEvent;
+    FOnSpeak: TScript50Script_JsSpeechEvent;
+    FOnStopSpeech: TScript50Script_JsStopSpeechEvent;
+    FOnSaveText: TScript50Script_JsSaveTextEvent;
+    FOnApplyImport: TScript50Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -198,7 +198,7 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript46Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript50Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
@@ -217,30 +217,30 @@ type
     procedure SendNodeMFFloat(const Node: TX3DNode; const EventName: String; const Val: array of Single; const Time: TX3DTime);
     procedure SendNodeMFVec3(const Node: TX3DNode; const EventName: String; const Val: array of TVector3; const Time: TX3DTime);
     procedure SendNodeMFVec4(const Node: TX3DNode; const EventName: String; const Val: array of TVector4; const Time: TX3DTime);
-    function GetNodeMFFloat(const Node: TX3DNode; const FieldName: String): TScript46Script_MFFloatArray;
-    function GetNodeMFVec3(const Node: TX3DNode; const FieldName: String): TScript46Script_MFVec3Array;
-    function GetNodeMFVec4(const Node: TX3DNode; const FieldName: String): TScript46Script_MFVec4Array;
-    function FieldToMFNode(const Field: TX3DField): TScript46Script_MFNodeArray;
-    function FieldToMFFloat(const Field: TX3DField): TScript46Script_MFFloatArray;
-    function FieldToMFVec3(const Field: TX3DField): TScript46Script_MFVec3Array;
-    function FieldToMFVec4(const Field: TX3DField): TScript46Script_MFVec4Array;
+    function GetNodeMFFloat(const Node: TX3DNode; const FieldName: String): TScript50Script_MFFloatArray;
+    function GetNodeMFVec3(const Node: TX3DNode; const FieldName: String): TScript50Script_MFVec3Array;
+    function GetNodeMFVec4(const Node: TX3DNode; const FieldName: String): TScript50Script_MFVec4Array;
+    function FieldToMFNode(const Field: TX3DField): TScript50Script_MFNodeArray;
+    function FieldToMFFloat(const Field: TX3DField): TScript50Script_MFFloatArray;
+    function FieldToMFVec3(const Field: TX3DField): TScript50Script_MFVec3Array;
+    function FieldToMFVec4(const Field: TX3DField): TScript50Script_MFVec4Array;
   public
     constructor Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_position: TSFVec3f = nil; const AField_orientation: TSFRotation = nil; const AField_fieldOfView: TSFFloat = nil; const AField_nearClipPlane: TSFFloat = nil; const AField_farClipPlane: TSFFloat = nil; const AField_shots: TMFNode = nil; const AField_filterColor: TSFColor = nil; const AField_filterTransparency: TSFFloat = nil; const AField_upVector: TSFVec3f = nil; const AField_fStop: TSFFloat = nil; const AField_focusDistance: TSFFloat = nil; const AEvent_isActive: TX3DEvent = nil; const AEvent_totalDuration: TX3DEvent = nil; const AField_offlineRender: TSFNode = nil; const AField_ViewpointNode: TSFNode = nil; const AField_NavInfoNode: TSFNode = nil; const AField_CameraPI: TSFNode = nil; const AField_CameraOI: TSFNode = nil; const AField_key: TMFFloat = nil; const AField_keyValuePosition: TMFVec3f = nil; const AField_keyValueOrientation: TMFRotation = nil; const AField_animated: TSFBool = nil; const AField_initialized: TSFBool = nil; const AField_shotCount: TSFInt32 = nil; const AField_movesCount: TSFInt32 = nil; const AField_frameCount: TSFFloat = nil; const AField_startTime: TSFTime = nil; const AField_priorTraceTime: TSFTime = nil; const AField_traceEnabled: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript46Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript50Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript46Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript46Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript46Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript46Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript46Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript50Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript50Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript50Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript50Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript50Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure CheckShots(const eventValue: Boolean; const Time: TX3DTime);
-    function StripBrackets(const fieldArray: TScript46Script_MFFloatArray; const Time: TX3DTime): String;
+    function StripBrackets(const fieldArray: TScript50Script_MFFloatArray; const Time: TX3DTime): String;
     procedure Set_fraction(Value: TX3DField; const Time: TX3DTime);
     procedure Set_bind(Value: TX3DField; const Time: TX3DTime);
     procedure Set_description(Value: TX3DField; const Time: TX3DTime);
@@ -281,10 +281,10 @@ type
     procedure AlwaysPrint(const outputValue: String; const Time: TX3DTime);
   end;
 
-  TScript105Script_JsTimerKind = (TScript105Script_tkSayLater, TScript105Script_tkDelayedBeep, TScript105Script_tkGeneric);
-  TScript105Script_JsTimer = record
+  TScript107Script_JsTimerKind = (TScript107Script_tkSayLater, TScript107Script_tkDelayedBeep, TScript107Script_tkGeneric);
+  TScript107Script_JsTimer = record
     Id: Integer;
-    Kind: TScript105Script_JsTimerKind;
+    Kind: TScript107Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -293,24 +293,24 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript105Script_JsTimerArray = array of TScript105Script_JsTimer;
-  TScript105Script_JsKeyEvent = record
+  TScript107Script_JsTimerArray = array of TScript107Script_JsTimer;
+  TScript107Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript105Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript105Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript105Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript105Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript105Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript105Script_MFNodeArray = array of TX3DNode;
-  TScript105Script_MFFloatArray = array of Single;
-  TScript105Script_MFVec3Array = array of TVector3;
-  TScript105Script_MFVec4Array = array of TVector4;
-  TScript105Script = class
+  TScript107Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript107Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript107Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript107Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript107Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript107Script_MFNodeArray = array of TX3DNode;
+  TScript107Script_MFFloatArray = array of Single;
+  TScript107Script_MFVec3Array = array of TVector3;
+  TScript107Script_MFVec4Array = array of TVector4;
+  TScript107Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -323,7 +323,7 @@ type
     FField_enabled: TSFBool;
     FBack_enabled: TSFBool;
     FDirty_enabled: Boolean;
-    Fmoves: TScript105Script_MFNodeArray;
+    Fmoves: TScript107Script_MFNodeArray;
     FField_moves: TMFNode;
     FBack_moves: TMFNode;
     FDirty_moves: Boolean;
@@ -360,15 +360,15 @@ type
     FBack_isActive: TSFBool;
     FDirty_isActive: Boolean;
     FtraceEnabled: Boolean;
-    Fkey: TScript105Script_MFFloatArray;
+    Fkey: TScript107Script_MFFloatArray;
     FField_key: TMFFloat;
     FBack_key: TMFFloat;
     FDirty_key: Boolean;
-    FkeyValuePosition: TScript105Script_MFVec3Array;
+    FkeyValuePosition: TScript107Script_MFVec3Array;
     FField_keyValuePosition: TMFVec3f;
     FBack_keyValuePosition: TMFVec3f;
     FDirty_keyValuePosition: Boolean;
-    FkeyValueOrientation: TScript105Script_MFVec4Array;
+    FkeyValueOrientation: TScript107Script_MFVec4Array;
     FField_keyValueOrientation: TMFRotation;
     FBack_keyValueOrientation: TMFRotation;
     FDirty_keyValueOrientation: Boolean;
@@ -385,17 +385,17 @@ type
     FLastTime_set_keyValuePosition: TX3DTime;
     FLastTime_set_keyValueOrientation: TX3DTime;
     FMasterGain: Single;
-    FTimers: TScript105Script_JsTimerArray;
+    FTimers: TScript107Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript105Script_JsBeepEvent;
-    FOnSpeak: TScript105Script_JsSpeechEvent;
-    FOnStopSpeech: TScript105Script_JsStopSpeechEvent;
-    FOnSaveText: TScript105Script_JsSaveTextEvent;
-    FOnApplyImport: TScript105Script_JsApplyImportEvent;
+    FOnBeep: TScript107Script_JsBeepEvent;
+    FOnSpeak: TScript107Script_JsSpeechEvent;
+    FOnStopSpeech: TScript107Script_JsStopSpeechEvent;
+    FOnSaveText: TScript107Script_JsSaveTextEvent;
+    FOnApplyImport: TScript107Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -403,31 +403,31 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript105Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript107Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
     function GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
     function JsToFixed(const V: Double; const Digits: Integer): String;
-    function FieldToMFNode(const Field: TX3DField): TScript105Script_MFNodeArray;
-    function FieldToMFFloat(const Field: TX3DField): TScript105Script_MFFloatArray;
-    function FieldToMFVec3(const Field: TX3DField): TScript105Script_MFVec3Array;
-    function FieldToMFVec4(const Field: TX3DField): TScript105Script_MFVec4Array;
+    function FieldToMFNode(const Field: TX3DField): TScript107Script_MFNodeArray;
+    function FieldToMFFloat(const Field: TX3DField): TScript107Script_MFFloatArray;
+    function FieldToMFVec3(const Field: TX3DField): TScript107Script_MFVec3Array;
+    function FieldToMFVec4(const Field: TX3DField): TScript107Script_MFVec4Array;
   public
     constructor Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_enabled: TSFBool = nil; const AField_moves: TMFNode = nil; const AField_initialPosition: TSFVec3f = nil; const AField_initialOrientation: TSFRotation = nil; const AField_initialAimPoint: TSFVec3f = nil; const AField_initialFieldOfView: TSFFloat = nil; const AField_initialFStop: TSFFloat = nil; const AField_initialFocusDistance: TSFFloat = nil; const AEvent_shotDuration: TX3DEvent = nil; const AEvent_isActive: TX3DEvent = nil; const AField_traceEnabled: TSFBool = nil; const AField_key: TMFFloat = nil; const AField_keyValuePosition: TMFVec3f = nil; const AField_keyValueOrientation: TMFRotation = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript105Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript107Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript105Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript105Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript105Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript105Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript105Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript107Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript107Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript107Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript107Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript107Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure Set_description(Value: TX3DField; const Time: TX3DTime);
     procedure OnNotif_set_description(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
@@ -457,10 +457,10 @@ type
     procedure AlwaysPrint(const outputValue: String; const Time: TX3DTime);
   end;
 
-  TScript136Script_JsTimerKind = (TScript136Script_tkSayLater, TScript136Script_tkDelayedBeep, TScript136Script_tkGeneric);
-  TScript136Script_JsTimer = record
+  TScript138Script_JsTimerKind = (TScript138Script_tkSayLater, TScript138Script_tkDelayedBeep, TScript138Script_tkGeneric);
+  TScript138Script_JsTimer = record
     Id: Integer;
-    Kind: TScript136Script_JsTimerKind;
+    Kind: TScript138Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -469,20 +469,20 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript136Script_JsTimerArray = array of TScript136Script_JsTimer;
-  TScript136Script_JsKeyEvent = record
+  TScript138Script_JsTimerArray = array of TScript138Script_JsTimer;
+  TScript138Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript136Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript136Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript136Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript136Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript136Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript136Script = class
+  TScript138Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript138Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript138Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript138Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript138Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript138Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -543,17 +543,17 @@ type
     FLastTime_set_goalFStop: TX3DTime;
     FLastTime_set_goalFocusDistance: TX3DTime;
     FMasterGain: Single;
-    FTimers: TScript136Script_JsTimerArray;
+    FTimers: TScript138Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript136Script_JsBeepEvent;
-    FOnSpeak: TScript136Script_JsSpeechEvent;
-    FOnStopSpeech: TScript136Script_JsStopSpeechEvent;
-    FOnSaveText: TScript136Script_JsSaveTextEvent;
-    FOnApplyImport: TScript136Script_JsApplyImportEvent;
+    FOnBeep: TScript138Script_JsBeepEvent;
+    FOnSpeak: TScript138Script_JsSpeechEvent;
+    FOnStopSpeech: TScript138Script_JsStopSpeechEvent;
+    FOnSaveText: TScript138Script_JsSaveTextEvent;
+    FOnApplyImport: TScript138Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -561,7 +561,7 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript136Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript138Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
@@ -569,18 +569,18 @@ type
     function JsToFixed(const V: Double; const Digits: Integer): String;
   public
     constructor Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_enabled: TSFBool = nil; const AField_duration: TSFFloat = nil; const AField_goalPosition: TSFVec3f = nil; const AField_goalOrientation: TSFRotation = nil; const AField_tracking: TSFBool = nil; const AField_goalAimPoint: TSFVec3f = nil; const AField_goalFieldOfView: TSFFloat = nil; const AField_goalFStop: TSFFloat = nil; const AField_goalFocusDistance: TSFFloat = nil; const AEvent_isActive: TX3DEvent = nil; const AField_traceEnabled: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript136Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript138Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript136Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript136Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript136Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript136Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript136Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript138Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript138Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript138Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript138Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript138Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure Set_goalAimPoint(Value: TX3DField; const Time: TX3DTime);
     procedure OnNotif_set_goalAimPoint(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
@@ -606,10 +606,10 @@ type
     procedure AlwaysPrint(const outputValue: String; const Time: TX3DTime);
   end;
 
-  TScript163Script_JsTimerKind = (TScript163Script_tkSayLater, TScript163Script_tkDelayedBeep, TScript163Script_tkGeneric);
-  TScript163Script_JsTimer = record
+  TScript165Script_JsTimerKind = (TScript165Script_tkSayLater, TScript165Script_tkDelayedBeep, TScript165Script_tkGeneric);
+  TScript165Script_JsTimer = record
     Id: Integer;
-    Kind: TScript163Script_JsTimerKind;
+    Kind: TScript165Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -618,21 +618,21 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript163Script_JsTimerArray = array of TScript163Script_JsTimer;
-  TScript163Script_JsKeyEvent = record
+  TScript165Script_JsTimerArray = array of TScript165Script_JsTimer;
+  TScript165Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript163Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript163Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript163Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript163Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript163Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript163Script_MFStringArray = array of String;
-  TScript163Script = class
+  TScript165Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript165Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript165Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript165Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript165Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript165Script_MFStringArray = array of String;
+  TScript165Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -665,8 +665,8 @@ type
     FEvent_renderCompleteTime: TX3DEvent;
     FBack_renderCompleteTime: TSFTime;
     FDirty_renderCompleteTime: Boolean;
-    FmovieFormat: TScript163Script_MFStringArray;
-    FimageFormat: TScript163Script_MFStringArray;
+    FmovieFormat: TScript165Script_MFStringArray;
+    FimageFormat: TScript165Script_MFStringArray;
     FtraceEnabled: Boolean;
     FLastTime_set_description: TX3DTime;
     FLastTime_set_enabled: TX3DTime;
@@ -674,17 +674,17 @@ type
     FLastTime_set_frameSize: TX3DTime;
     FLastTime_set_pixelAspectRatio: TX3DTime;
     FMasterGain: Single;
-    FTimers: TScript163Script_JsTimerArray;
+    FTimers: TScript165Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript163Script_JsBeepEvent;
-    FOnSpeak: TScript163Script_JsSpeechEvent;
-    FOnStopSpeech: TScript163Script_JsStopSpeechEvent;
-    FOnSaveText: TScript163Script_JsSaveTextEvent;
-    FOnApplyImport: TScript163Script_JsApplyImportEvent;
+    FOnBeep: TScript165Script_JsBeepEvent;
+    FOnSpeak: TScript165Script_JsSpeechEvent;
+    FOnStopSpeech: TScript165Script_JsStopSpeechEvent;
+    FOnSaveText: TScript165Script_JsSaveTextEvent;
+    FOnApplyImport: TScript165Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -692,25 +692,25 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript163Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript165Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_enabled: TSFBool = nil; const AField_frameRate: TSFFloat = nil; const AField_frameSize: TSFVec2f = nil; const AField_pixelAspectRatio: TSFFloat = nil; const AEvent_progress: TX3DEvent = nil; const AEvent_renderCompleteTime: TX3DEvent = nil; const AField_movieFormat: TMFString = nil; const AField_imageFormat: TMFString = nil; const AField_traceEnabled: TSFBool = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript163Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript165Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript163Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript163Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript163Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript163Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript163Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript165Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript165Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript165Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript165Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript165Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure Set_description(Value: TX3DField; const Time: TX3DTime);
     procedure OnNotif_set_description(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
@@ -736,220 +736,220 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group14: TGroupNode;
-  ProtoDeclare15: TX3DPrototype;
-  FieldDecl17: TX3DInterfaceDeclaration;
-  FieldVal17: TSFString;
-  FieldDecl18: TX3DInterfaceDeclaration;
-  FieldVal18: TSFVec3f;
+  Group16: TGroupNode;
+  ProtoDeclare17: TX3DPrototype;
   FieldDecl19: TX3DInterfaceDeclaration;
-  FieldVal19: TSFRotation;
+  FieldVal19: TSFString;
   FieldDecl20: TX3DInterfaceDeclaration;
-  FieldVal20: TSFFloat;
+  FieldVal20: TSFVec3f;
   FieldDecl21: TX3DInterfaceDeclaration;
-  FieldVal21: TX3DEvent;
+  FieldVal21: TSFRotation;
   FieldDecl22: TX3DInterfaceDeclaration;
-  FieldVal22: TX3DEvent;
+  FieldVal22: TSFFloat;
   FieldDecl23: TX3DInterfaceDeclaration;
   FieldVal23: TX3DEvent;
   FieldDecl24: TX3DInterfaceDeclaration;
   FieldVal24: TX3DEvent;
   FieldDecl25: TX3DInterfaceDeclaration;
-  FieldVal25: TSFFloat;
+  FieldVal25: TX3DEvent;
   FieldDecl26: TX3DInterfaceDeclaration;
-  FieldVal26: TSFFloat;
+  FieldVal26: TX3DEvent;
   FieldDecl27: TX3DInterfaceDeclaration;
-  FieldVal27: TMFNode;
+  FieldVal27: TSFFloat;
   FieldDecl28: TX3DInterfaceDeclaration;
-  FieldVal28: TSFBool;
+  FieldVal28: TSFFloat;
   FieldDecl29: TX3DInterfaceDeclaration;
-  FieldVal29: TSFColor;
+  FieldVal29: TMFNode;
   FieldDecl30: TX3DInterfaceDeclaration;
-  FieldVal30: TSFFloat;
+  FieldVal30: TSFBool;
   FieldDecl31: TX3DInterfaceDeclaration;
   FieldVal31: TSFColor;
   FieldDecl32: TX3DInterfaceDeclaration;
   FieldVal32: TSFFloat;
   FieldDecl33: TX3DInterfaceDeclaration;
-  FieldVal33: TSFVec3f;
+  FieldVal33: TSFColor;
   FieldDecl34: TX3DInterfaceDeclaration;
   FieldVal34: TSFFloat;
   FieldDecl35: TX3DInterfaceDeclaration;
-  FieldVal35: TSFFloat;
+  FieldVal35: TSFVec3f;
   FieldDecl36: TX3DInterfaceDeclaration;
-  FieldVal36: TX3DEvent;
+  FieldVal36: TSFFloat;
   FieldDecl37: TX3DInterfaceDeclaration;
-  FieldVal37: TX3DEvent;
+  FieldVal37: TSFFloat;
   FieldDecl38: TX3DInterfaceDeclaration;
-  FieldVal38: TSFNode;
+  FieldVal38: TX3DEvent;
   FieldDecl39: TX3DInterfaceDeclaration;
-  FieldVal39: TSFBool;
-  Viewpoint41: TViewpointNode;
-  NavigationInfo42: TNavigationInfoNode;
-  DirectionalLight43: TDirectionalLightNode;
-  PositionInterpolator44: TPositionInterpolatorNode;
-  OrientationInterpolator45: TOrientationInterpolatorNode;
-  Script46: TScriptNode;
-  FieldVal47: TSFString;
-  FieldVal48: TSFVec3f;
-  FieldVal49: TSFRotation;
-  FieldVal50: TX3DEvent;
-  FieldVal51: TX3DEvent;
-  FieldVal52: TSFFloat;
-  FieldVal53: TSFFloat;
-  FieldVal54: TSFFloat;
-  FieldVal55: TMFNode;
-  FieldVal56: TSFColor;
+  FieldVal39: TX3DEvent;
+  FieldDecl40: TX3DInterfaceDeclaration;
+  FieldVal40: TSFNode;
+  FieldDecl41: TX3DInterfaceDeclaration;
+  FieldVal41: TSFBool;
+  Viewpoint43: TViewpointNode;
+  NavigationInfo44: TNavigationInfoNode;
+  DirectionalLight45: TDirectionalLightNode;
+  PositionInterpolator46: TPositionInterpolatorNode;
+  OrientationInterpolator47: TOrientationInterpolatorNode;
+  Script50: TScriptNode;
+  FieldVal51: TSFString;
+  FieldVal52: TSFVec3f;
+  FieldVal53: TSFRotation;
+  FieldVal54: TX3DEvent;
+  FieldVal55: TX3DEvent;
+  FieldVal56: TSFFloat;
   FieldVal57: TSFFloat;
-  FieldVal58: TSFVec3f;
-  FieldVal59: TSFFloat;
-  FieldVal60: TSFFloat;
-  FieldVal61: TX3DEvent;
-  FieldVal62: TX3DEvent;
-  FieldVal63: TSFNode;
-  FieldVal64: TSFNode;
-  FieldVal66: TSFNode;
+  FieldVal58: TSFFloat;
+  FieldVal59: TMFNode;
+  FieldVal60: TSFColor;
+  FieldVal61: TSFFloat;
+  FieldVal62: TSFVec3f;
+  FieldVal63: TSFFloat;
+  FieldVal64: TSFFloat;
+  FieldVal65: TX3DEvent;
+  FieldVal66: TX3DEvent;
+  FieldVal67: TSFNode;
   FieldVal68: TSFNode;
   FieldVal70: TSFNode;
-  FieldVal72: TMFFloat;
-  FieldVal73: TMFVec3f;
-  FieldVal74: TMFRotation;
-  FieldVal75: TSFBool;
-  FieldVal76: TSFBool;
-  FieldVal77: TSFInt32;
-  FieldVal78: TSFInt32;
-  FieldVal79: TSFFloat;
-  FieldVal80: TSFTime;
-  FieldVal81: TSFTime;
-  FieldVal82: TSFBool;
-  CompiledScript46List: array of TScript46Script;
-  ProtoDeclare90: TX3DPrototype;
-  FieldDecl92: TX3DInterfaceDeclaration;
-  FieldVal92: TSFString;
-  FieldDecl93: TX3DInterfaceDeclaration;
-  FieldVal93: TSFBool;
+  FieldVal72: TSFNode;
+  FieldVal74: TSFNode;
+  FieldVal76: TMFFloat;
+  FieldVal77: TMFVec3f;
+  FieldVal78: TMFRotation;
+  FieldVal79: TSFBool;
+  FieldVal80: TSFBool;
+  FieldVal81: TSFInt32;
+  FieldVal82: TSFInt32;
+  FieldVal83: TSFFloat;
+  FieldVal84: TSFTime;
+  FieldVal85: TSFTime;
+  FieldVal86: TSFBool;
+  CompiledScript50List: array of TScript50Script;
+  ProtoDeclare92: TX3DPrototype;
   FieldDecl94: TX3DInterfaceDeclaration;
-  FieldVal94: TMFNode;
+  FieldVal94: TSFString;
   FieldDecl95: TX3DInterfaceDeclaration;
-  FieldVal95: TSFVec3f;
+  FieldVal95: TSFBool;
   FieldDecl96: TX3DInterfaceDeclaration;
-  FieldVal96: TSFRotation;
+  FieldVal96: TMFNode;
   FieldDecl97: TX3DInterfaceDeclaration;
   FieldVal97: TSFVec3f;
   FieldDecl98: TX3DInterfaceDeclaration;
-  FieldVal98: TSFFloat;
+  FieldVal98: TSFRotation;
   FieldDecl99: TX3DInterfaceDeclaration;
-  FieldVal99: TSFFloat;
+  FieldVal99: TSFVec3f;
   FieldDecl100: TX3DInterfaceDeclaration;
   FieldVal100: TSFFloat;
   FieldDecl101: TX3DInterfaceDeclaration;
-  FieldVal101: TX3DEvent;
+  FieldVal101: TSFFloat;
   FieldDecl102: TX3DInterfaceDeclaration;
-  FieldVal102: TX3DEvent;
+  FieldVal102: TSFFloat;
   FieldDecl103: TX3DInterfaceDeclaration;
-  FieldVal103: TSFBool;
-  Script105: TScriptNode;
-  FieldVal106: TSFString;
-  FieldVal107: TSFBool;
-  FieldVal108: TMFNode;
-  FieldVal109: TSFVec3f;
-  FieldVal110: TSFRotation;
+  FieldVal103: TX3DEvent;
+  FieldDecl104: TX3DInterfaceDeclaration;
+  FieldVal104: TX3DEvent;
+  FieldDecl105: TX3DInterfaceDeclaration;
+  FieldVal105: TSFBool;
+  Script107: TScriptNode;
+  FieldVal108: TSFString;
+  FieldVal109: TSFBool;
+  FieldVal110: TMFNode;
   FieldVal111: TSFVec3f;
-  FieldVal112: TSFFloat;
-  FieldVal113: TSFFloat;
+  FieldVal112: TSFRotation;
+  FieldVal113: TSFVec3f;
   FieldVal114: TSFFloat;
-  FieldVal115: TX3DEvent;
-  FieldVal116: TX3DEvent;
-  FieldVal117: TSFBool;
-  FieldVal118: TMFFloat;
-  FieldVal119: TMFVec3f;
-  FieldVal120: TMFRotation;
-  CompiledScript105List: array of TScript105Script;
-  ProtoDeclare121: TX3DPrototype;
-  FieldDecl123: TX3DInterfaceDeclaration;
-  FieldVal123: TSFString;
-  FieldDecl124: TX3DInterfaceDeclaration;
-  FieldVal124: TSFBool;
+  FieldVal115: TSFFloat;
+  FieldVal116: TSFFloat;
+  FieldVal117: TX3DEvent;
+  FieldVal118: TX3DEvent;
+  FieldVal119: TSFBool;
+  FieldVal120: TMFFloat;
+  FieldVal121: TMFVec3f;
+  FieldVal122: TMFRotation;
+  CompiledScript107List: array of TScript107Script;
+  ProtoDeclare123: TX3DPrototype;
   FieldDecl125: TX3DInterfaceDeclaration;
-  FieldVal125: TSFFloat;
+  FieldVal125: TSFString;
   FieldDecl126: TX3DInterfaceDeclaration;
-  FieldVal126: TSFVec3f;
+  FieldVal126: TSFBool;
   FieldDecl127: TX3DInterfaceDeclaration;
-  FieldVal127: TSFRotation;
+  FieldVal127: TSFFloat;
   FieldDecl128: TX3DInterfaceDeclaration;
-  FieldVal128: TSFBool;
+  FieldVal128: TSFVec3f;
   FieldDecl129: TX3DInterfaceDeclaration;
-  FieldVal129: TSFVec3f;
+  FieldVal129: TSFRotation;
   FieldDecl130: TX3DInterfaceDeclaration;
-  FieldVal130: TSFFloat;
+  FieldVal130: TSFBool;
   FieldDecl131: TX3DInterfaceDeclaration;
-  FieldVal131: TSFFloat;
+  FieldVal131: TSFVec3f;
   FieldDecl132: TX3DInterfaceDeclaration;
   FieldVal132: TSFFloat;
   FieldDecl133: TX3DInterfaceDeclaration;
-  FieldVal133: TX3DEvent;
+  FieldVal133: TSFFloat;
   FieldDecl134: TX3DInterfaceDeclaration;
-  FieldVal134: TSFBool;
-  Script136: TScriptNode;
-  FieldVal137: TSFString;
-  FieldVal138: TSFBool;
-  FieldVal139: TSFFloat;
-  FieldVal140: TSFVec3f;
-  FieldVal141: TSFRotation;
-  FieldVal142: TSFBool;
-  FieldVal143: TSFVec3f;
-  FieldVal144: TSFFloat;
-  FieldVal145: TSFFloat;
+  FieldVal134: TSFFloat;
+  FieldDecl135: TX3DInterfaceDeclaration;
+  FieldVal135: TX3DEvent;
+  FieldDecl136: TX3DInterfaceDeclaration;
+  FieldVal136: TSFBool;
+  Script138: TScriptNode;
+  FieldVal139: TSFString;
+  FieldVal140: TSFBool;
+  FieldVal141: TSFFloat;
+  FieldVal142: TSFVec3f;
+  FieldVal143: TSFRotation;
+  FieldVal144: TSFBool;
+  FieldVal145: TSFVec3f;
   FieldVal146: TSFFloat;
-  FieldVal147: TX3DEvent;
-  FieldVal148: TSFBool;
-  CompiledScript136List: array of TScript136Script;
-  ProtoDeclare149: TX3DPrototype;
-  FieldDecl151: TX3DInterfaceDeclaration;
-  FieldVal151: TSFString;
-  FieldDecl152: TX3DInterfaceDeclaration;
-  FieldVal152: TSFBool;
+  FieldVal147: TSFFloat;
+  FieldVal148: TSFFloat;
+  FieldVal149: TX3DEvent;
+  FieldVal150: TSFBool;
+  CompiledScript138List: array of TScript138Script;
+  ProtoDeclare151: TX3DPrototype;
   FieldDecl153: TX3DInterfaceDeclaration;
-  FieldVal153: TSFFloat;
+  FieldVal153: TSFString;
   FieldDecl154: TX3DInterfaceDeclaration;
-  FieldVal154: TSFVec2f;
+  FieldVal154: TSFBool;
   FieldDecl155: TX3DInterfaceDeclaration;
   FieldVal155: TSFFloat;
   FieldDecl156: TX3DInterfaceDeclaration;
-  FieldVal156: TX3DEvent;
+  FieldVal156: TSFVec2f;
   FieldDecl157: TX3DInterfaceDeclaration;
-  FieldVal157: TX3DEvent;
+  FieldVal157: TSFFloat;
   FieldDecl158: TX3DInterfaceDeclaration;
   FieldVal158: TX3DEvent;
   FieldDecl159: TX3DInterfaceDeclaration;
-  FieldVal159: TMFString;
+  FieldVal159: TX3DEvent;
   FieldDecl160: TX3DInterfaceDeclaration;
-  FieldVal160: TMFString;
+  FieldVal160: TX3DEvent;
   FieldDecl161: TX3DInterfaceDeclaration;
-  FieldVal161: TSFBool;
-  Script163: TScriptNode;
-  FieldVal164: TSFString;
-  FieldVal165: TSFBool;
-  FieldVal166: TSFFloat;
-  FieldVal167: TSFVec2f;
+  FieldVal161: TMFString;
+  FieldDecl162: TX3DInterfaceDeclaration;
+  FieldVal162: TMFString;
+  FieldDecl163: TX3DInterfaceDeclaration;
+  FieldVal163: TSFBool;
+  Script165: TScriptNode;
+  FieldVal166: TSFString;
+  FieldVal167: TSFBool;
   FieldVal168: TSFFloat;
-  FieldVal169: TX3DEvent;
-  FieldVal170: TX3DEvent;
+  FieldVal169: TSFVec2f;
+  FieldVal170: TSFFloat;
   FieldVal171: TX3DEvent;
-  FieldVal172: TMFString;
-  FieldVal173: TMFString;
-  FieldVal174: TSFBool;
-  CompiledScript163List: array of TScript163Script;
-  Background175: TBackgroundNode;
-  Anchor176: TAnchorNode;
-  Transform177: TTransformNode;
-  Shape178: TShapeNode;
-  Appearance179: TAppearanceNode;
-  Material180: TMaterialNode;
+  FieldVal172: TX3DEvent;
+  FieldVal173: TX3DEvent;
+  FieldVal174: TMFString;
+  FieldVal175: TMFString;
+  FieldVal176: TSFBool;
+  CompiledScript165List: array of TScript165Script;
+  Background177: TBackgroundNode;
+  Anchor178: TAnchorNode;
+  Transform179: TTransformNode;
+  Shape180: TShapeNode;
   Text181: TTextNode;
   FontStyle182: TFontStyleNode;
+  Appearance183: TAppearanceNode;
+  Material184: TMaterialNode;
 
-constructor TScript46Script.Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_position: TSFVec3f = nil; const AField_orientation: TSFRotation = nil; const AField_fieldOfView: TSFFloat = nil; const AField_nearClipPlane: TSFFloat = nil; const AField_farClipPlane: TSFFloat = nil; const AField_shots: TMFNode = nil; const AField_filterColor: TSFColor = nil; const AField_filterTransparency: TSFFloat = nil; const AField_upVector: TSFVec3f = nil; const AField_fStop: TSFFloat = nil; const AField_focusDistance: TSFFloat = nil; const AEvent_isActive: TX3DEvent = nil; const AEvent_totalDuration: TX3DEvent = nil; const AField_offlineRender: TSFNode = nil; const AField_ViewpointNode: TSFNode = nil; const AField_NavInfoNode: TSFNode = nil; const AField_CameraPI: TSFNode = nil; const AField_CameraOI: TSFNode = nil; const AField_key: TMFFloat = nil; const AField_keyValuePosition: TMFVec3f = nil; const AField_keyValueOrientation: TMFRotation = nil; const AField_animated: TSFBool = nil; const AField_initialized: TSFBool = nil; const AField_shotCount: TSFInt32 = nil; const AField_movesCount: TSFInt32 = nil; const AField_frameCount: TSFFloat = nil; const AField_startTime: TSFTime = nil; const AField_priorTraceTime: TSFTime = nil; const AField_traceEnabled: TSFBool = nil);
+constructor TScript50Script.Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_position: TSFVec3f = nil; const AField_orientation: TSFRotation = nil; const AField_fieldOfView: TSFFloat = nil; const AField_nearClipPlane: TSFFloat = nil; const AField_farClipPlane: TSFFloat = nil; const AField_shots: TMFNode = nil; const AField_filterColor: TSFColor = nil; const AField_filterTransparency: TSFFloat = nil; const AField_upVector: TSFVec3f = nil; const AField_fStop: TSFFloat = nil; const AField_focusDistance: TSFFloat = nil; const AEvent_isActive: TX3DEvent = nil; const AEvent_totalDuration: TX3DEvent = nil; const AField_offlineRender: TSFNode = nil; const AField_ViewpointNode: TSFNode = nil; const AField_NavInfoNode: TSFNode = nil; const AField_CameraPI: TSFNode = nil; const AField_CameraOI: TSFNode = nil; const AField_key: TMFFloat = nil; const AField_keyValuePosition: TMFVec3f = nil; const AField_keyValueOrientation: TMFRotation = nil; const AField_animated: TSFBool = nil; const AField_initialized: TSFBool = nil; const AField_shotCount: TSFInt32 = nil; const AField_movesCount: TSFInt32 = nil; const AField_frameCount: TSFFloat = nil; const AField_startTime: TSFTime = nil; const AField_priorTraceTime: TSFTime = nil; const AField_traceEnabled: TSFBool = nil);
 var
   _i: Integer;
 begin
@@ -1166,13 +1166,13 @@ begin
     FField_animated.EventIn.AddNotification({$ifdef FPC}@{$endif}OnNotif_set_animated);
 end;
 
-class function TScript46Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript46Script;
+class function TScript50Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript50Script;
 begin
-  Result := TScript46Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('description') as TSFString, AScriptNode.FieldOrEvent('position') as TSFVec3f, AScriptNode.FieldOrEvent('orientation') as TSFRotation, AScriptNode.FieldOrEvent('fieldOfView') as TSFFloat, AScriptNode.FieldOrEvent('nearClipPlane') as TSFFloat, AScriptNode.FieldOrEvent('farClipPlane') as TSFFloat, AScriptNode.FieldOrEvent('shots') as TMFNode, AScriptNode.FieldOrEvent('filterColor') as TSFColor, AScriptNode.FieldOrEvent('filterTransparency') as TSFFloat, AScriptNode.FieldOrEvent('upVector') as TSFVec3f, AScriptNode.FieldOrEvent('fStop') as TSFFloat, AScriptNode.FieldOrEvent('focusDistance') as TSFFloat, AScriptNode.AnyEvent('isActive'), AScriptNode.AnyEvent('totalDuration'), AScriptNode.FieldOrEvent('offlineRender') as TSFNode, AScriptNode.FieldOrEvent('ViewpointNode') as TSFNode, AScriptNode.FieldOrEvent('NavInfoNode') as TSFNode, AScriptNode.FieldOrEvent('CameraPI') as TSFNode, AScriptNode.FieldOrEvent('CameraOI') as TSFNode, AScriptNode.FieldOrEvent('key') as TMFFloat, AScriptNode.FieldOrEvent('keyValuePosition') as TMFVec3f, AScriptNode.FieldOrEvent('keyValueOrientation') as TMFRotation, AScriptNode.FieldOrEvent('animated') as TSFBool, AScriptNode.FieldOrEvent('initialized') as TSFBool, AScriptNode.FieldOrEvent('shotCount') as TSFInt32, AScriptNode.FieldOrEvent('movesCount') as TSFInt32, AScriptNode.FieldOrEvent('frameCount') as TSFFloat, AScriptNode.FieldOrEvent('startTime') as TSFTime, AScriptNode.FieldOrEvent('priorTraceTime') as TSFTime, AScriptNode.FieldOrEvent('traceEnabled') as TSFBool);
+  Result := TScript50Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('description') as TSFString, AScriptNode.FieldOrEvent('position') as TSFVec3f, AScriptNode.FieldOrEvent('orientation') as TSFRotation, AScriptNode.FieldOrEvent('fieldOfView') as TSFFloat, AScriptNode.FieldOrEvent('nearClipPlane') as TSFFloat, AScriptNode.FieldOrEvent('farClipPlane') as TSFFloat, AScriptNode.FieldOrEvent('shots') as TMFNode, AScriptNode.FieldOrEvent('filterColor') as TSFColor, AScriptNode.FieldOrEvent('filterTransparency') as TSFFloat, AScriptNode.FieldOrEvent('upVector') as TSFVec3f, AScriptNode.FieldOrEvent('fStop') as TSFFloat, AScriptNode.FieldOrEvent('focusDistance') as TSFFloat, AScriptNode.AnyEvent('isActive'), AScriptNode.AnyEvent('totalDuration'), AScriptNode.FieldOrEvent('offlineRender') as TSFNode, AScriptNode.FieldOrEvent('ViewpointNode') as TSFNode, AScriptNode.FieldOrEvent('NavInfoNode') as TSFNode, AScriptNode.FieldOrEvent('CameraPI') as TSFNode, AScriptNode.FieldOrEvent('CameraOI') as TSFNode, AScriptNode.FieldOrEvent('key') as TMFFloat, AScriptNode.FieldOrEvent('keyValuePosition') as TMFVec3f, AScriptNode.FieldOrEvent('keyValueOrientation') as TMFRotation, AScriptNode.FieldOrEvent('animated') as TSFBool, AScriptNode.FieldOrEvent('initialized') as TSFBool, AScriptNode.FieldOrEvent('shotCount') as TSFInt32, AScriptNode.FieldOrEvent('movesCount') as TSFInt32, AScriptNode.FieldOrEvent('frameCount') as TSFFloat, AScriptNode.FieldOrEvent('startTime') as TSFTime, AScriptNode.FieldOrEvent('priorTraceTime') as TSFTime, AScriptNode.FieldOrEvent('traceEnabled') as TSFBool);
   Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript46Script.Destroy;
+destructor TScript50Script.Destroy;
 begin
   FreeAndNil(FBack_description);
   FreeAndNil(FBack_position);
@@ -1200,7 +1200,7 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript46Script.Detach;
+procedure TScript50Script.Detach;
 begin
   FScriptNode := nil;
   if FField_description <> nil then
@@ -1291,7 +1291,7 @@ begin
     SetLength(FTimers, 0);
 end;
 
-procedure TScript46Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript50Script.FlushOutputs(const Time: TX3DTime);
 var
   _i: Integer;
 begin
@@ -1556,7 +1556,7 @@ begin
   end;
 end;
 
-function TScript46Script.JsAudioInit: Boolean;
+function TScript50Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -1566,12 +1566,12 @@ begin
   end;
 end;
 
-procedure TScript46Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript50Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript46Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript50Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -1694,7 +1694,7 @@ begin
   end;
 end;
 
-procedure TScript46Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript50Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -1702,7 +1702,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript46Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript50Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -1712,7 +1712,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript46Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript50Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -1820,7 +1820,7 @@ begin
   end;
 end;
 
-procedure TScript46Script.JsSpeechCancel;
+procedure TScript50Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -1880,7 +1880,7 @@ begin
   {$endif}
 end;
 
-function TScript46Script.JsSetTimeout(const AKind: TScript46Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript50Script.JsSetTimeout(const AKind: TScript50Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -1899,7 +1899,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript46Script.JsClearTimeout(const AId: Integer);
+procedure TScript50Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -1916,23 +1916,23 @@ begin
   end;
 end;
 
-function TScript46Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript50Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript46Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript50Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript46Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript46Script.Consume(const E: String);
+procedure TScript50Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript46Script.Update(const SecondsPassed: Single);
+procedure TScript50Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript50Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript46Script_JsTimer;
+  _fired: array of TScript50Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -1956,20 +1956,20 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript46Script_tkSayLater:
+      TScript50Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript46Script_tkDelayedBeep:
+      TScript50Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript46Script.SetNodeMFFloatItem(const Node: TX3DNode; const FieldName: String; const Idx: Integer; const Val: Single; const Time: TX3DTime);
+procedure TScript50Script.SetNodeMFFloatItem(const Node: TX3DNode; const FieldName: String; const Idx: Integer; const Val: Single; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   F, Tmp: TMFFloat;
@@ -1995,7 +1995,7 @@ begin
     F.Changed;
 end;
 
-function TScript46Script.GetNodeFieldCount(const Node: TX3DNode; const FieldName: String): Integer;
+function TScript50Script.GetNodeFieldCount(const Node: TX3DNode; const FieldName: String): Integer;
 var
   FOE: TX3DFieldOrEvent;
 begin
@@ -2013,7 +2013,7 @@ begin
   else if FOE is TMFVec4f then Result := TMFVec4f(FOE).Items.Count;
 end;
 
-function TScript46Script.GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
+function TScript50Script.GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
 var
   FOE: TX3DFieldOrEvent;
 begin
@@ -2025,7 +2025,7 @@ begin
   else if FOE is TSFTime then Result := TSFTime(FOE).Value;
 end;
 
-function TScript46Script.GetNodeString(const Node: TX3DNode; const FieldName: String): String;
+function TScript50Script.GetNodeString(const Node: TX3DNode; const FieldName: String): String;
 var
   FOE: TX3DFieldOrEvent;
 begin
@@ -2035,7 +2035,7 @@ begin
   if FOE is TSFString then Result := TSFString(FOE).Value;
 end;
 
-function TScript46Script.JsToFixed(const V: Double; const Digits: Integer): String;
+function TScript50Script.JsToFixed(const V: Double; const Digits: Integer): String;
 var
   FS: TFormatSettings;
   D: Integer;
@@ -2046,7 +2046,7 @@ begin
   Result := FloatToStrF(V, ffFixed, 18, D, FS);
 end;
 
-function TScript46Script.GetNodeVec3(const Node: TX3DNode; const FieldName: String): TVector3;
+function TScript50Script.GetNodeVec3(const Node: TX3DNode; const FieldName: String): TVector3;
 var
   FOE: TX3DFieldOrEvent;
 begin
@@ -2057,7 +2057,7 @@ begin
   else if FOE is TSFColor then Result := TSFColor(FOE).Value;
 end;
 
-function TScript46Script.GetNodeVec4(const Node: TX3DNode; const FieldName: String): TVector4;
+function TScript50Script.GetNodeVec4(const Node: TX3DNode; const FieldName: String): TVector4;
 var
   FOE: TX3DFieldOrEvent;
 begin
@@ -2069,7 +2069,7 @@ begin
   else if FOE is TSFColorRGBA then Result := TSFColorRGBA(FOE).Value;
 end;
 
-function TScript46Script.GetNodeMFNodeItem(const Node: TX3DNode; const FieldName: String; const Idx: Integer): TX3DNode;
+function TScript50Script.GetNodeMFNodeItem(const Node: TX3DNode; const FieldName: String; const Idx: Integer): TX3DNode;
 var
   FOE: TX3DFieldOrEvent;
 begin
@@ -2080,7 +2080,7 @@ begin
     Result := TMFNode(FOE)[Idx];
 end;
 
-function TScript46Script.RotationBetweenVectors(const V1, V2: TVector3): TVector4;
+function TScript50Script.RotationBetweenVectors(const V1, V2: TVector3): TVector4;
 var
   N1, N2, Axis: TVector3;
   D, Angle: Single;
@@ -2104,7 +2104,7 @@ begin
   Result := Vector4(Axis, Angle);
 end;
 
-procedure TScript46Script.SendNodeVec4(const Node: TX3DNode; const EventName: String; const Val: TVector4; const Time: TX3DTime);
+procedure TScript50Script.SendNodeVec4(const Node: TX3DNode; const EventName: String; const Val: TVector4; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   E: TX3DEvent;
@@ -2122,7 +2122,7 @@ begin
   else if E is TSFColorRGBAEvent then TSFColorRGBAEvent(E).Send(Val, Time);
 end;
 
-function TScript46Script.GetNodeBool(const Node: TX3DNode; const FieldName: String): Boolean;
+function TScript50Script.GetNodeBool(const Node: TX3DNode; const FieldName: String): Boolean;
 var
   FOE: TX3DFieldOrEvent;
 begin
@@ -2132,7 +2132,7 @@ begin
   if FOE is TSFBool then Result := TSFBool(FOE).Value;
 end;
 
-procedure TScript46Script.SendNodeMFFloat(const Node: TX3DNode; const EventName: String; const Val: array of Single; const Time: TX3DTime);
+procedure TScript50Script.SendNodeMFFloat(const Node: TX3DNode; const EventName: String; const Val: array of Single; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   E: TX3DEvent;
@@ -2164,7 +2164,7 @@ begin
   end;
 end;
 
-procedure TScript46Script.SendNodeMFVec3(const Node: TX3DNode; const EventName: String; const Val: array of TVector3; const Time: TX3DTime);
+procedure TScript50Script.SendNodeMFVec3(const Node: TX3DNode; const EventName: String; const Val: array of TVector3; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   E: TX3DEvent;
@@ -2196,7 +2196,7 @@ begin
   end;
 end;
 
-procedure TScript46Script.SendNodeMFVec4(const Node: TX3DNode; const EventName: String; const Val: array of TVector4; const Time: TX3DTime);
+procedure TScript50Script.SendNodeMFVec4(const Node: TX3DNode; const EventName: String; const Val: array of TVector4; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   E: TX3DEvent;
@@ -2228,7 +2228,7 @@ begin
   end;
 end;
 
-function TScript46Script.GetNodeMFFloat(const Node: TX3DNode; const FieldName: String): TScript46Script_MFFloatArray;
+function TScript50Script.GetNodeMFFloat(const Node: TX3DNode; const FieldName: String): TScript50Script_MFFloatArray;
 var
   FOE: TX3DFieldOrEvent;
   _i: Integer;
@@ -2244,7 +2244,7 @@ begin
   end;
 end;
 
-function TScript46Script.GetNodeMFVec3(const Node: TX3DNode; const FieldName: String): TScript46Script_MFVec3Array;
+function TScript50Script.GetNodeMFVec3(const Node: TX3DNode; const FieldName: String): TScript50Script_MFVec3Array;
 var
   FOE: TX3DFieldOrEvent;
   _i: Integer;
@@ -2260,7 +2260,7 @@ begin
   end;
 end;
 
-function TScript46Script.GetNodeMFVec4(const Node: TX3DNode; const FieldName: String): TScript46Script_MFVec4Array;
+function TScript50Script.GetNodeMFVec4(const Node: TX3DNode; const FieldName: String): TScript50Script_MFVec4Array;
 var
   FOE: TX3DFieldOrEvent;
   _i: Integer;
@@ -2276,7 +2276,7 @@ begin
   end;
 end;
 
-function TScript46Script.FieldToMFNode(const Field: TX3DField): TScript46Script_MFNodeArray;
+function TScript50Script.FieldToMFNode(const Field: TX3DField): TScript50Script_MFNodeArray;
 var
   _i: Integer;
 begin
@@ -2289,7 +2289,7 @@ begin
   end;
 end;
 
-function TScript46Script.FieldToMFFloat(const Field: TX3DField): TScript46Script_MFFloatArray;
+function TScript50Script.FieldToMFFloat(const Field: TX3DField): TScript50Script_MFFloatArray;
 var
   _i: Integer;
 begin
@@ -2302,7 +2302,7 @@ begin
   end;
 end;
 
-function TScript46Script.FieldToMFVec3(const Field: TX3DField): TScript46Script_MFVec3Array;
+function TScript50Script.FieldToMFVec3(const Field: TX3DField): TScript50Script_MFVec3Array;
 var
   _i: Integer;
 begin
@@ -2315,7 +2315,7 @@ begin
   end;
 end;
 
-function TScript46Script.FieldToMFVec4(const Field: TX3DField): TScript46Script_MFVec4Array;
+function TScript50Script.FieldToMFVec4(const Field: TX3DField): TScript50Script_MFVec4Array;
 var
   _i: Integer;
 begin
@@ -2328,7 +2328,7 @@ begin
   end;
 end;
 
-procedure TScript46Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript50Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
@@ -2371,7 +2371,7 @@ begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'animated', {$ifdef FPC}@{$endif}Set_animated);
 end;
 
-procedure TScript46Script.Initialize(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Initialize(Value: TX3DField; const Time: TX3DTime);
 begin
   FScriptInitialized := True;
   SetNodeMFFloatItem(FNavInfoNode, 'avatarSize', 0, FnearClipPlane, Time);
@@ -2379,7 +2379,7 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.CheckShots(const eventValue: Boolean; const Time: TX3DTime);
+procedure TScript50Script.CheckShots(const eventValue: Boolean; const Time: TX3DTime);
 var
   i: Integer;
   k: Integer;
@@ -2529,7 +2529,7 @@ begin
   TracePrint('checkShots() complete', Time);
 end;
 
-function TScript46Script.StripBrackets(const fieldArray: TScript46Script_MFFloatArray; const Time: TX3DTime): String;
+function TScript50Script.StripBrackets(const fieldArray: TScript50Script_MFFloatArray; const Time: TX3DTime): String;
 var
   outputString: String;
   i: Integer;
@@ -2545,7 +2545,7 @@ begin
   Exit;
 end;
 
-procedure TScript46Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
 begin
   if Fanimated then
     CheckShots(True, Time);
@@ -2590,7 +2590,7 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.Set_bind(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_bind(Value: TX3DField; const Time: TX3DTime);
 begin
   if Finitialized = False then
   begin
@@ -2608,12 +2608,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_description(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_description(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_description(Value, Time);
 end;
 
-procedure TScript46Script.Set_description(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_description(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_description.Seconds) and (Time.PlusTicks = FLastTime_set_description.PlusTicks) then Exit;
   FLastTime_set_description := Time;
@@ -2622,12 +2622,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_position(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_position(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_position(Value, Time);
 end;
 
-procedure TScript46Script.Set_position(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_position(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_position.Seconds) and (Time.PlusTicks = FLastTime_set_position.PlusTicks) then Exit;
   FLastTime_set_position := Time;
@@ -2636,12 +2636,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_orientation(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_orientation(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_orientation(Value, Time);
 end;
 
-procedure TScript46Script.Set_orientation(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_orientation(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_orientation.Seconds) and (Time.PlusTicks = FLastTime_set_orientation.PlusTicks) then Exit;
   FLastTime_set_orientation := Time;
@@ -2650,12 +2650,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_fieldOfView(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_fieldOfView(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_fieldOfView(Value, Time);
 end;
 
-procedure TScript46Script.Set_fieldOfView(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_fieldOfView(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_fieldOfView.Seconds) and (Time.PlusTicks = FLastTime_set_fieldOfView.PlusTicks) then Exit;
   FLastTime_set_fieldOfView := Time;
@@ -2664,12 +2664,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_nearClipPlane(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_nearClipPlane(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_nearClipPlane(Value, Time);
 end;
 
-procedure TScript46Script.Set_nearClipPlane(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_nearClipPlane(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_nearClipPlane.Seconds) and (Time.PlusTicks = FLastTime_set_nearClipPlane.PlusTicks) then Exit;
   FLastTime_set_nearClipPlane := Time;
@@ -2678,12 +2678,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_farClipPlane(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_farClipPlane(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_farClipPlane(Value, Time);
 end;
 
-procedure TScript46Script.Set_farClipPlane(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_farClipPlane(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_farClipPlane.Seconds) and (Time.PlusTicks = FLastTime_set_farClipPlane.PlusTicks) then Exit;
   FLastTime_set_farClipPlane := Time;
@@ -2692,14 +2692,14 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_shots(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_shots(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_shots(Value, Time);
 end;
 
-procedure TScript46Script.Set_shots(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_shots(Value: TX3DField; const Time: TX3DTime);
 var
-  _arg_eventValue: TScript46Script_MFNodeArray;
+  _arg_eventValue: TScript50Script_MFNodeArray;
 begin
   if (Time.Seconds = FLastTime_set_shots.Seconds) and (Time.PlusTicks = FLastTime_set_shots.PlusTicks) then Exit;
   FLastTime_set_shots := Time;
@@ -2709,12 +2709,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_filterColor(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_filterColor(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_filterColor(Value, Time);
 end;
 
-procedure TScript46Script.Set_filterColor(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_filterColor(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_filterColor.Seconds) and (Time.PlusTicks = FLastTime_set_filterColor.PlusTicks) then Exit;
   FLastTime_set_filterColor := Time;
@@ -2723,12 +2723,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_filterTransparency(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_filterTransparency(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_filterTransparency(Value, Time);
 end;
 
-procedure TScript46Script.Set_filterTransparency(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_filterTransparency(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_filterTransparency.Seconds) and (Time.PlusTicks = FLastTime_set_filterTransparency.PlusTicks) then Exit;
   FLastTime_set_filterTransparency := Time;
@@ -2737,12 +2737,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_upVector(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_upVector(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_upVector(Value, Time);
 end;
 
-procedure TScript46Script.Set_upVector(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_upVector(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_upVector.Seconds) and (Time.PlusTicks = FLastTime_set_upVector.PlusTicks) then Exit;
   FLastTime_set_upVector := Time;
@@ -2751,12 +2751,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_fStop(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_fStop(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_fStop(Value, Time);
 end;
 
-procedure TScript46Script.Set_fStop(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_fStop(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_fStop.Seconds) and (Time.PlusTicks = FLastTime_set_fStop.PlusTicks) then Exit;
   FLastTime_set_fStop := Time;
@@ -2765,12 +2765,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_focusDistance(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_focusDistance(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_focusDistance(Value, Time);
 end;
 
-procedure TScript46Script.Set_focusDistance(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_focusDistance(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_focusDistance.Seconds) and (Time.PlusTicks = FLastTime_set_focusDistance.PlusTicks) then Exit;
   FLastTime_set_focusDistance := Time;
@@ -2779,12 +2779,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_offlineRender(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_offlineRender(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_offlineRender(Value, Time);
 end;
 
-procedure TScript46Script.Set_offlineRender(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_offlineRender(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_offlineRender.Seconds) and (Time.PlusTicks = FLastTime_set_offlineRender.PlusTicks) then Exit;
   FLastTime_set_offlineRender := Time;
@@ -2793,14 +2793,14 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_key(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_key(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_key(Value, Time);
 end;
 
-procedure TScript46Script.Set_key(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_key(Value: TX3DField; const Time: TX3DTime);
 var
-  _arg_eventValue: TScript46Script_MFFloatArray;
+  _arg_eventValue: TScript50Script_MFFloatArray;
 begin
   if (Time.Seconds = FLastTime_set_key.Seconds) and (Time.PlusTicks = FLastTime_set_key.PlusTicks) then Exit;
   FLastTime_set_key := Time;
@@ -2810,14 +2810,14 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_keyValuePosition(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_keyValuePosition(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_keyValuePosition(Value, Time);
 end;
 
-procedure TScript46Script.Set_keyValuePosition(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_keyValuePosition(Value: TX3DField; const Time: TX3DTime);
 var
-  _arg_eventValue: TScript46Script_MFVec3Array;
+  _arg_eventValue: TScript50Script_MFVec3Array;
 begin
   if (Time.Seconds = FLastTime_set_keyValuePosition.Seconds) and (Time.PlusTicks = FLastTime_set_keyValuePosition.PlusTicks) then Exit;
   FLastTime_set_keyValuePosition := Time;
@@ -2827,14 +2827,14 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_keyValueOrientation(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_keyValueOrientation(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_keyValueOrientation(Value, Time);
 end;
 
-procedure TScript46Script.Set_keyValueOrientation(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_keyValueOrientation(Value: TX3DField; const Time: TX3DTime);
 var
-  _arg_eventValue: TScript46Script_MFVec4Array;
+  _arg_eventValue: TScript50Script_MFVec4Array;
 begin
   if (Time.Seconds = FLastTime_set_keyValueOrientation.Seconds) and (Time.PlusTicks = FLastTime_set_keyValueOrientation.PlusTicks) then Exit;
   FLastTime_set_keyValueOrientation := Time;
@@ -2844,12 +2844,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.OnNotif_set_animated(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.OnNotif_set_animated(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_animated(Value, Time);
 end;
 
-procedure TScript46Script.Set_animated(Value: TX3DField; const Time: TX3DTime);
+procedure TScript50Script.Set_animated(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_animated.Seconds) and (Time.PlusTicks = FLastTime_set_animated.PlusTicks) then Exit;
   FLastTime_set_animated := Time;
@@ -2858,13 +2858,13 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript46Script.TracePrint(const outputValue: String; const Time: TX3DTime);
+procedure TScript50Script.TracePrint(const outputValue: String; const Time: TX3DTime);
 begin
   if FtraceEnabled then
     AlwaysPrint(outputValue, Time);
 end;
 
-procedure TScript46Script.AlwaysPrint(const outputValue: String; const Time: TX3DTime);
+procedure TScript50Script.AlwaysPrint(const outputValue: String; const Time: TX3DTime);
 var
   outputString: String;
 begin
@@ -2879,7 +2879,7 @@ begin
   end;
 end;
 
-constructor TScript105Script.Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_enabled: TSFBool = nil; const AField_moves: TMFNode = nil; const AField_initialPosition: TSFVec3f = nil; const AField_initialOrientation: TSFRotation = nil; const AField_initialAimPoint: TSFVec3f = nil; const AField_initialFieldOfView: TSFFloat = nil; const AField_initialFStop: TSFFloat = nil; const AField_initialFocusDistance: TSFFloat = nil; const AEvent_shotDuration: TX3DEvent = nil; const AEvent_isActive: TX3DEvent = nil; const AField_traceEnabled: TSFBool = nil; const AField_key: TMFFloat = nil; const AField_keyValuePosition: TMFVec3f = nil; const AField_keyValueOrientation: TMFRotation = nil);
+constructor TScript107Script.Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_enabled: TSFBool = nil; const AField_moves: TMFNode = nil; const AField_initialPosition: TSFVec3f = nil; const AField_initialOrientation: TSFRotation = nil; const AField_initialAimPoint: TSFVec3f = nil; const AField_initialFieldOfView: TSFFloat = nil; const AField_initialFStop: TSFFloat = nil; const AField_initialFocusDistance: TSFFloat = nil; const AEvent_shotDuration: TX3DEvent = nil; const AEvent_isActive: TX3DEvent = nil; const AField_traceEnabled: TSFBool = nil; const AField_key: TMFFloat = nil; const AField_keyValuePosition: TMFVec3f = nil; const AField_keyValueOrientation: TMFRotation = nil);
 var
   _i: Integer;
 begin
@@ -3031,13 +3031,13 @@ begin
     FField_keyValueOrientation.EventIn.AddNotification({$ifdef FPC}@{$endif}OnNotif_set_keyValueOrientation);
 end;
 
-class function TScript105Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript105Script;
+class function TScript107Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript107Script;
 begin
-  Result := TScript105Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('description') as TSFString, AScriptNode.FieldOrEvent('enabled') as TSFBool, AScriptNode.FieldOrEvent('moves') as TMFNode, AScriptNode.FieldOrEvent('initialPosition') as TSFVec3f, AScriptNode.FieldOrEvent('initialOrientation') as TSFRotation, AScriptNode.FieldOrEvent('initialAimPoint') as TSFVec3f, AScriptNode.FieldOrEvent('initialFieldOfView') as TSFFloat, AScriptNode.FieldOrEvent('initialFStop') as TSFFloat, AScriptNode.FieldOrEvent('initialFocusDistance') as TSFFloat, AScriptNode.AnyEvent('shotDuration'), AScriptNode.AnyEvent('isActive'), AScriptNode.FieldOrEvent('traceEnabled') as TSFBool, AScriptNode.FieldOrEvent('key') as TMFFloat, AScriptNode.FieldOrEvent('keyValuePosition') as TMFVec3f, AScriptNode.FieldOrEvent('keyValueOrientation') as TMFRotation);
+  Result := TScript107Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('description') as TSFString, AScriptNode.FieldOrEvent('enabled') as TSFBool, AScriptNode.FieldOrEvent('moves') as TMFNode, AScriptNode.FieldOrEvent('initialPosition') as TSFVec3f, AScriptNode.FieldOrEvent('initialOrientation') as TSFRotation, AScriptNode.FieldOrEvent('initialAimPoint') as TSFVec3f, AScriptNode.FieldOrEvent('initialFieldOfView') as TSFFloat, AScriptNode.FieldOrEvent('initialFStop') as TSFFloat, AScriptNode.FieldOrEvent('initialFocusDistance') as TSFFloat, AScriptNode.AnyEvent('shotDuration'), AScriptNode.AnyEvent('isActive'), AScriptNode.FieldOrEvent('traceEnabled') as TSFBool, AScriptNode.FieldOrEvent('key') as TMFFloat, AScriptNode.FieldOrEvent('keyValuePosition') as TMFVec3f, AScriptNode.FieldOrEvent('keyValueOrientation') as TMFRotation);
   Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript105Script.Destroy;
+destructor TScript107Script.Destroy;
 begin
   FreeAndNil(FBack_description);
   FreeAndNil(FBack_enabled);
@@ -3060,7 +3060,7 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript105Script.Detach;
+procedure TScript107Script.Detach;
 begin
   FScriptNode := nil;
   if FField_description <> nil then
@@ -3126,7 +3126,7 @@ begin
     SetLength(FTimers, 0);
 end;
 
-procedure TScript105Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript107Script.FlushOutputs(const Time: TX3DTime);
 var
   _i: Integer;
 begin
@@ -3326,7 +3326,7 @@ begin
   end;
 end;
 
-function TScript105Script.JsAudioInit: Boolean;
+function TScript107Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -3336,12 +3336,12 @@ begin
   end;
 end;
 
-procedure TScript105Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript107Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript105Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript107Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -3464,7 +3464,7 @@ begin
   end;
 end;
 
-procedure TScript105Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript107Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -3472,7 +3472,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript105Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript107Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -3482,7 +3482,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript105Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript107Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -3590,7 +3590,7 @@ begin
   end;
 end;
 
-procedure TScript105Script.JsSpeechCancel;
+procedure TScript107Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -3650,7 +3650,7 @@ begin
   {$endif}
 end;
 
-function TScript105Script.JsSetTimeout(const AKind: TScript105Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript107Script.JsSetTimeout(const AKind: TScript107Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -3669,7 +3669,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript105Script.JsClearTimeout(const AId: Integer);
+procedure TScript107Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -3686,23 +3686,23 @@ begin
   end;
 end;
 
-function TScript105Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript107Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript105Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript107Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript105Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript105Script.Consume(const E: String);
+procedure TScript107Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript105Script.Update(const SecondsPassed: Single);
+procedure TScript107Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript107Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript105Script_JsTimer;
+  _fired: array of TScript107Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -3726,20 +3726,20 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript105Script_tkSayLater:
+      TScript107Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript105Script_tkDelayedBeep:
+      TScript107Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-function TScript105Script.GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
+function TScript107Script.GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
 var
   FOE: TX3DFieldOrEvent;
 begin
@@ -3751,7 +3751,7 @@ begin
   else if FOE is TSFTime then Result := TSFTime(FOE).Value;
 end;
 
-function TScript105Script.JsToFixed(const V: Double; const Digits: Integer): String;
+function TScript107Script.JsToFixed(const V: Double; const Digits: Integer): String;
 var
   FS: TFormatSettings;
   D: Integer;
@@ -3762,7 +3762,7 @@ begin
   Result := FloatToStrF(V, ffFixed, 18, D, FS);
 end;
 
-function TScript105Script.FieldToMFNode(const Field: TX3DField): TScript105Script_MFNodeArray;
+function TScript107Script.FieldToMFNode(const Field: TX3DField): TScript107Script_MFNodeArray;
 var
   _i: Integer;
 begin
@@ -3775,7 +3775,7 @@ begin
   end;
 end;
 
-function TScript105Script.FieldToMFFloat(const Field: TX3DField): TScript105Script_MFFloatArray;
+function TScript107Script.FieldToMFFloat(const Field: TX3DField): TScript107Script_MFFloatArray;
 var
   _i: Integer;
 begin
@@ -3788,7 +3788,7 @@ begin
   end;
 end;
 
-function TScript105Script.FieldToMFVec3(const Field: TX3DField): TScript105Script_MFVec3Array;
+function TScript107Script.FieldToMFVec3(const Field: TX3DField): TScript107Script_MFVec3Array;
 var
   _i: Integer;
 begin
@@ -3801,7 +3801,7 @@ begin
   end;
 end;
 
-function TScript105Script.FieldToMFVec4(const Field: TX3DField): TScript105Script_MFVec4Array;
+function TScript107Script.FieldToMFVec4(const Field: TX3DField): TScript107Script_MFVec4Array;
 var
   _i: Integer;
 begin
@@ -3814,7 +3814,7 @@ begin
   end;
 end;
 
-procedure TScript105Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript107Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
@@ -3845,7 +3845,7 @@ begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'keyValueOrientation', {$ifdef FPC}@{$endif}Set_keyValueOrientation);
 end;
 
-procedure TScript105Script.Initialize(Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.Initialize(Value: TX3DField; const Time: TX3DTime);
 var
   i: Integer;
 begin
@@ -3861,12 +3861,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript105Script.OnNotif_set_description(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.OnNotif_set_description(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_description(Value, Time);
 end;
 
-procedure TScript105Script.Set_description(Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.Set_description(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_description.Seconds) and (Time.PlusTicks = FLastTime_set_description.PlusTicks) then Exit;
   FLastTime_set_description := Time;
@@ -3875,12 +3875,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript105Script.OnNotif_set_enabled(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.OnNotif_set_enabled(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_enabled(Value, Time);
 end;
 
-procedure TScript105Script.Set_enabled(Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.Set_enabled(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_enabled.Seconds) and (Time.PlusTicks = FLastTime_set_enabled.PlusTicks) then Exit;
   FLastTime_set_enabled := Time;
@@ -3889,14 +3889,14 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript105Script.OnNotif_set_moves(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.OnNotif_set_moves(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_moves(Value, Time);
 end;
 
-procedure TScript105Script.Set_moves(Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.Set_moves(Value: TX3DField; const Time: TX3DTime);
 var
-  _arg_eventValue: TScript105Script_MFNodeArray;
+  _arg_eventValue: TScript107Script_MFNodeArray;
 begin
   if (Time.Seconds = FLastTime_set_moves.Seconds) and (Time.PlusTicks = FLastTime_set_moves.PlusTicks) then Exit;
   FLastTime_set_moves := Time;
@@ -3906,12 +3906,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript105Script.OnNotif_set_initialPosition(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.OnNotif_set_initialPosition(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_initialPosition(Value, Time);
 end;
 
-procedure TScript105Script.Set_initialPosition(Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.Set_initialPosition(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_initialPosition.Seconds) and (Time.PlusTicks = FLastTime_set_initialPosition.PlusTicks) then Exit;
   FLastTime_set_initialPosition := Time;
@@ -3920,12 +3920,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript105Script.OnNotif_set_initialOrientation(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.OnNotif_set_initialOrientation(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_initialOrientation(Value, Time);
 end;
 
-procedure TScript105Script.Set_initialOrientation(Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.Set_initialOrientation(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_initialOrientation.Seconds) and (Time.PlusTicks = FLastTime_set_initialOrientation.PlusTicks) then Exit;
   FLastTime_set_initialOrientation := Time;
@@ -3934,12 +3934,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript105Script.OnNotif_set_initialAimPoint(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.OnNotif_set_initialAimPoint(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_initialAimPoint(Value, Time);
 end;
 
-procedure TScript105Script.Set_initialAimPoint(Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.Set_initialAimPoint(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_initialAimPoint.Seconds) and (Time.PlusTicks = FLastTime_set_initialAimPoint.PlusTicks) then Exit;
   FLastTime_set_initialAimPoint := Time;
@@ -3948,12 +3948,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript105Script.OnNotif_set_initialFieldOfView(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.OnNotif_set_initialFieldOfView(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_initialFieldOfView(Value, Time);
 end;
 
-procedure TScript105Script.Set_initialFieldOfView(Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.Set_initialFieldOfView(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_initialFieldOfView.Seconds) and (Time.PlusTicks = FLastTime_set_initialFieldOfView.PlusTicks) then Exit;
   FLastTime_set_initialFieldOfView := Time;
@@ -3962,12 +3962,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript105Script.OnNotif_set_initialFStop(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.OnNotif_set_initialFStop(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_initialFStop(Value, Time);
 end;
 
-procedure TScript105Script.Set_initialFStop(Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.Set_initialFStop(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_initialFStop.Seconds) and (Time.PlusTicks = FLastTime_set_initialFStop.PlusTicks) then Exit;
   FLastTime_set_initialFStop := Time;
@@ -3976,12 +3976,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript105Script.OnNotif_set_initialFocusDistance(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.OnNotif_set_initialFocusDistance(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_initialFocusDistance(Value, Time);
 end;
 
-procedure TScript105Script.Set_initialFocusDistance(Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.Set_initialFocusDistance(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_initialFocusDistance.Seconds) and (Time.PlusTicks = FLastTime_set_initialFocusDistance.PlusTicks) then Exit;
   FLastTime_set_initialFocusDistance := Time;
@@ -3990,14 +3990,14 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript105Script.OnNotif_set_key(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.OnNotif_set_key(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_key(Value, Time);
 end;
 
-procedure TScript105Script.Set_key(Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.Set_key(Value: TX3DField; const Time: TX3DTime);
 var
-  _arg_eventValue: TScript105Script_MFFloatArray;
+  _arg_eventValue: TScript107Script_MFFloatArray;
 begin
   if (Time.Seconds = FLastTime_set_key.Seconds) and (Time.PlusTicks = FLastTime_set_key.PlusTicks) then Exit;
   FLastTime_set_key := Time;
@@ -4007,14 +4007,14 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript105Script.OnNotif_set_keyValuePosition(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.OnNotif_set_keyValuePosition(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_keyValuePosition(Value, Time);
 end;
 
-procedure TScript105Script.Set_keyValuePosition(Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.Set_keyValuePosition(Value: TX3DField; const Time: TX3DTime);
 var
-  _arg_eventValue: TScript105Script_MFVec3Array;
+  _arg_eventValue: TScript107Script_MFVec3Array;
 begin
   if (Time.Seconds = FLastTime_set_keyValuePosition.Seconds) and (Time.PlusTicks = FLastTime_set_keyValuePosition.PlusTicks) then Exit;
   FLastTime_set_keyValuePosition := Time;
@@ -4024,14 +4024,14 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript105Script.OnNotif_set_keyValueOrientation(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.OnNotif_set_keyValueOrientation(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_keyValueOrientation(Value, Time);
 end;
 
-procedure TScript105Script.Set_keyValueOrientation(Value: TX3DField; const Time: TX3DTime);
+procedure TScript107Script.Set_keyValueOrientation(Value: TX3DField; const Time: TX3DTime);
 var
-  _arg_eventValue: TScript105Script_MFVec4Array;
+  _arg_eventValue: TScript107Script_MFVec4Array;
 begin
   if (Time.Seconds = FLastTime_set_keyValueOrientation.Seconds) and (Time.PlusTicks = FLastTime_set_keyValueOrientation.PlusTicks) then Exit;
   FLastTime_set_keyValueOrientation := Time;
@@ -4041,13 +4041,13 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript105Script.TracePrint(const outputValue: Single; const Time: TX3DTime);
+procedure TScript107Script.TracePrint(const outputValue: Single; const Time: TX3DTime);
 begin
   if FtraceEnabled then
     AlwaysPrint(FloatToStr(outputValue), Time);
 end;
 
-procedure TScript105Script.AlwaysPrint(const outputValue: String; const Time: TX3DTime);
+procedure TScript107Script.AlwaysPrint(const outputValue: String; const Time: TX3DTime);
 var
   outputString: String;
 begin
@@ -4062,7 +4062,7 @@ begin
   end;
 end;
 
-constructor TScript136Script.Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_enabled: TSFBool = nil; const AField_duration: TSFFloat = nil; const AField_goalPosition: TSFVec3f = nil; const AField_goalOrientation: TSFRotation = nil; const AField_tracking: TSFBool = nil; const AField_goalAimPoint: TSFVec3f = nil; const AField_goalFieldOfView: TSFFloat = nil; const AField_goalFStop: TSFFloat = nil; const AField_goalFocusDistance: TSFFloat = nil; const AEvent_isActive: TX3DEvent = nil; const AField_traceEnabled: TSFBool = nil);
+constructor TScript138Script.Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_enabled: TSFBool = nil; const AField_duration: TSFFloat = nil; const AField_goalPosition: TSFVec3f = nil; const AField_goalOrientation: TSFRotation = nil; const AField_tracking: TSFBool = nil; const AField_goalAimPoint: TSFVec3f = nil; const AField_goalFieldOfView: TSFFloat = nil; const AField_goalFStop: TSFFloat = nil; const AField_goalFocusDistance: TSFFloat = nil; const AEvent_isActive: TX3DEvent = nil; const AField_traceEnabled: TSFBool = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
@@ -4169,13 +4169,13 @@ begin
     FField_goalFocusDistance.EventIn.AddNotification({$ifdef FPC}@{$endif}OnNotif_set_goalFocusDistance);
 end;
 
-class function TScript136Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript136Script;
+class function TScript138Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript138Script;
 begin
-  Result := TScript136Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('description') as TSFString, AScriptNode.FieldOrEvent('enabled') as TSFBool, AScriptNode.FieldOrEvent('duration') as TSFFloat, AScriptNode.FieldOrEvent('goalPosition') as TSFVec3f, AScriptNode.FieldOrEvent('goalOrientation') as TSFRotation, AScriptNode.FieldOrEvent('tracking') as TSFBool, AScriptNode.FieldOrEvent('goalAimPoint') as TSFVec3f, AScriptNode.FieldOrEvent('goalFieldOfView') as TSFFloat, AScriptNode.FieldOrEvent('goalFStop') as TSFFloat, AScriptNode.FieldOrEvent('goalFocusDistance') as TSFFloat, AScriptNode.AnyEvent('isActive'), AScriptNode.FieldOrEvent('traceEnabled') as TSFBool);
+  Result := TScript138Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('description') as TSFString, AScriptNode.FieldOrEvent('enabled') as TSFBool, AScriptNode.FieldOrEvent('duration') as TSFFloat, AScriptNode.FieldOrEvent('goalPosition') as TSFVec3f, AScriptNode.FieldOrEvent('goalOrientation') as TSFRotation, AScriptNode.FieldOrEvent('tracking') as TSFBool, AScriptNode.FieldOrEvent('goalAimPoint') as TSFVec3f, AScriptNode.FieldOrEvent('goalFieldOfView') as TSFFloat, AScriptNode.FieldOrEvent('goalFStop') as TSFFloat, AScriptNode.FieldOrEvent('goalFocusDistance') as TSFFloat, AScriptNode.AnyEvent('isActive'), AScriptNode.FieldOrEvent('traceEnabled') as TSFBool);
   Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript136Script.Destroy;
+destructor TScript138Script.Destroy;
 begin
   FreeAndNil(FBack_description);
   FreeAndNil(FBack_enabled);
@@ -4195,7 +4195,7 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript136Script.Detach;
+procedure TScript138Script.Detach;
 begin
   FScriptNode := nil;
   if FField_goalAimPoint <> nil then
@@ -4251,7 +4251,7 @@ begin
     SetLength(FTimers, 0);
 end;
 
-procedure TScript136Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript138Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_description then
   begin
@@ -4394,7 +4394,7 @@ begin
   end;
 end;
 
-function TScript136Script.JsAudioInit: Boolean;
+function TScript138Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -4404,12 +4404,12 @@ begin
   end;
 end;
 
-procedure TScript136Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript138Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript136Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript138Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -4532,7 +4532,7 @@ begin
   end;
 end;
 
-procedure TScript136Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript138Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -4540,7 +4540,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript136Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript138Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -4550,7 +4550,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript136Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript138Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -4658,7 +4658,7 @@ begin
   end;
 end;
 
-procedure TScript136Script.JsSpeechCancel;
+procedure TScript138Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -4718,7 +4718,7 @@ begin
   {$endif}
 end;
 
-function TScript136Script.JsSetTimeout(const AKind: TScript136Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript138Script.JsSetTimeout(const AKind: TScript138Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -4737,7 +4737,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript136Script.JsClearTimeout(const AId: Integer);
+procedure TScript138Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -4754,23 +4754,23 @@ begin
   end;
 end;
 
-function TScript136Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript138Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript136Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript138Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript136Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript136Script.Consume(const E: String);
+procedure TScript138Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript136Script.Update(const SecondsPassed: Single);
+procedure TScript138Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript138Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript136Script_JsTimer;
+  _fired: array of TScript138Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -4794,20 +4794,20 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript136Script_tkSayLater:
+      TScript138Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript136Script_tkDelayedBeep:
+      TScript138Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-function TScript136Script.JsToFixed(const V: Double; const Digits: Integer): String;
+function TScript138Script.JsToFixed(const V: Double; const Digits: Integer): String;
 var
   FS: TFormatSettings;
   D: Integer;
@@ -4818,7 +4818,7 @@ begin
   Result := FloatToStrF(V, ffFixed, 18, D, FS);
 end;
 
-procedure TScript136Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript138Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
@@ -4845,7 +4845,7 @@ begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'goalFocusDistance', {$ifdef FPC}@{$endif}Set_goalFocusDistance);
 end;
 
-procedure TScript136Script.Initialize(Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.Initialize(Value: TX3DField; const Time: TX3DTime);
 begin
   FScriptInitialized := True;
   AlwaysPrint('initialize goalPosition=' + FgoalPosition.ToString + ', goalOrientation=' + FgoalOrientation.ToString + ', goalAimPoint=' + FgoalAimPoint.ToString, Time);
@@ -4863,12 +4863,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript136Script.OnNotif_set_goalAimPoint(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.OnNotif_set_goalAimPoint(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_goalAimPoint(Value, Time);
 end;
 
-procedure TScript136Script.Set_goalAimPoint(Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.Set_goalAimPoint(Value: TX3DField; const Time: TX3DTime);
 var
   goalAimPoint_changed: TVector3;
 begin
@@ -4879,12 +4879,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript136Script.OnNotif_set_description(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.OnNotif_set_description(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_description(Value, Time);
 end;
 
-procedure TScript136Script.Set_description(Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.Set_description(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_description.Seconds) and (Time.PlusTicks = FLastTime_set_description.PlusTicks) then Exit;
   FLastTime_set_description := Time;
@@ -4893,12 +4893,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript136Script.OnNotif_set_enabled(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.OnNotif_set_enabled(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_enabled(Value, Time);
 end;
 
-procedure TScript136Script.Set_enabled(Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.Set_enabled(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_enabled.Seconds) and (Time.PlusTicks = FLastTime_set_enabled.PlusTicks) then Exit;
   FLastTime_set_enabled := Time;
@@ -4907,12 +4907,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript136Script.OnNotif_set_duration(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.OnNotif_set_duration(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_duration(Value, Time);
 end;
 
-procedure TScript136Script.Set_duration(Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.Set_duration(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_duration.Seconds) and (Time.PlusTicks = FLastTime_set_duration.PlusTicks) then Exit;
   FLastTime_set_duration := Time;
@@ -4921,12 +4921,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript136Script.OnNotif_set_goalPosition(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.OnNotif_set_goalPosition(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_goalPosition(Value, Time);
 end;
 
-procedure TScript136Script.Set_goalPosition(Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.Set_goalPosition(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_goalPosition.Seconds) and (Time.PlusTicks = FLastTime_set_goalPosition.PlusTicks) then Exit;
   FLastTime_set_goalPosition := Time;
@@ -4935,12 +4935,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript136Script.OnNotif_set_goalOrientation(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.OnNotif_set_goalOrientation(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_goalOrientation(Value, Time);
 end;
 
-procedure TScript136Script.Set_goalOrientation(Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.Set_goalOrientation(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_goalOrientation.Seconds) and (Time.PlusTicks = FLastTime_set_goalOrientation.PlusTicks) then Exit;
   FLastTime_set_goalOrientation := Time;
@@ -4949,12 +4949,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript136Script.OnNotif_set_tracking(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.OnNotif_set_tracking(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_tracking(Value, Time);
 end;
 
-procedure TScript136Script.Set_tracking(Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.Set_tracking(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_tracking.Seconds) and (Time.PlusTicks = FLastTime_set_tracking.PlusTicks) then Exit;
   FLastTime_set_tracking := Time;
@@ -4963,12 +4963,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript136Script.OnNotif_set_goalFieldOfView(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.OnNotif_set_goalFieldOfView(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_goalFieldOfView(Value, Time);
 end;
 
-procedure TScript136Script.Set_goalFieldOfView(Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.Set_goalFieldOfView(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_goalFieldOfView.Seconds) and (Time.PlusTicks = FLastTime_set_goalFieldOfView.PlusTicks) then Exit;
   FLastTime_set_goalFieldOfView := Time;
@@ -4977,12 +4977,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript136Script.OnNotif_set_goalFStop(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.OnNotif_set_goalFStop(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_goalFStop(Value, Time);
 end;
 
-procedure TScript136Script.Set_goalFStop(Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.Set_goalFStop(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_goalFStop.Seconds) and (Time.PlusTicks = FLastTime_set_goalFStop.PlusTicks) then Exit;
   FLastTime_set_goalFStop := Time;
@@ -4991,12 +4991,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript136Script.OnNotif_set_goalFocusDistance(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.OnNotif_set_goalFocusDistance(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_goalFocusDistance(Value, Time);
 end;
 
-procedure TScript136Script.Set_goalFocusDistance(Value: TX3DField; const Time: TX3DTime);
+procedure TScript138Script.Set_goalFocusDistance(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_goalFocusDistance.Seconds) and (Time.PlusTicks = FLastTime_set_goalFocusDistance.PlusTicks) then Exit;
   FLastTime_set_goalFocusDistance := Time;
@@ -5005,13 +5005,13 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript136Script.TracePrint(const outputValue: String; const Time: TX3DTime);
+procedure TScript138Script.TracePrint(const outputValue: String; const Time: TX3DTime);
 begin
   if FtraceEnabled then
     AlwaysPrint(outputValue, Time);
 end;
 
-procedure TScript136Script.AlwaysPrint(const outputValue: String; const Time: TX3DTime);
+procedure TScript138Script.AlwaysPrint(const outputValue: String; const Time: TX3DTime);
 var
   outputString: String;
 begin
@@ -5026,7 +5026,7 @@ begin
   end;
 end;
 
-constructor TScript163Script.Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_enabled: TSFBool = nil; const AField_frameRate: TSFFloat = nil; const AField_frameSize: TSFVec2f = nil; const AField_pixelAspectRatio: TSFFloat = nil; const AEvent_progress: TX3DEvent = nil; const AEvent_renderCompleteTime: TX3DEvent = nil; const AField_movieFormat: TMFString = nil; const AField_imageFormat: TMFString = nil; const AField_traceEnabled: TSFBool = nil);
+constructor TScript165Script.Create(const AHandlerPrefix: String; const AField_description: TSFString = nil; const AField_enabled: TSFBool = nil; const AField_frameRate: TSFFloat = nil; const AField_frameSize: TSFVec2f = nil; const AField_pixelAspectRatio: TSFFloat = nil; const AEvent_progress: TX3DEvent = nil; const AEvent_renderCompleteTime: TX3DEvent = nil; const AField_movieFormat: TMFString = nil; const AField_imageFormat: TMFString = nil; const AField_traceEnabled: TSFBool = nil);
 var
   _i: Integer;
 begin
@@ -5109,13 +5109,13 @@ begin
     FField_pixelAspectRatio.EventIn.AddNotification({$ifdef FPC}@{$endif}OnNotif_set_pixelAspectRatio);
 end;
 
-class function TScript163Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript163Script;
+class function TScript165Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript165Script;
 begin
-  Result := TScript163Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('description') as TSFString, AScriptNode.FieldOrEvent('enabled') as TSFBool, AScriptNode.FieldOrEvent('frameRate') as TSFFloat, AScriptNode.FieldOrEvent('frameSize') as TSFVec2f, AScriptNode.FieldOrEvent('pixelAspectRatio') as TSFFloat, AScriptNode.AnyEvent('progress'), AScriptNode.AnyEvent('renderCompleteTime'), AScriptNode.FieldOrEvent('movieFormat') as TMFString, AScriptNode.FieldOrEvent('imageFormat') as TMFString, AScriptNode.FieldOrEvent('traceEnabled') as TSFBool);
+  Result := TScript165Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('description') as TSFString, AScriptNode.FieldOrEvent('enabled') as TSFBool, AScriptNode.FieldOrEvent('frameRate') as TSFFloat, AScriptNode.FieldOrEvent('frameSize') as TSFVec2f, AScriptNode.FieldOrEvent('pixelAspectRatio') as TSFFloat, AScriptNode.AnyEvent('progress'), AScriptNode.AnyEvent('renderCompleteTime'), AScriptNode.FieldOrEvent('movieFormat') as TMFString, AScriptNode.FieldOrEvent('imageFormat') as TMFString, AScriptNode.FieldOrEvent('traceEnabled') as TSFBool);
   Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript163Script.Destroy;
+destructor TScript165Script.Destroy;
 begin
   FreeAndNil(FBack_description);
   FreeAndNil(FBack_enabled);
@@ -5131,7 +5131,7 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript163Script.Detach;
+procedure TScript165Script.Detach;
 begin
   FScriptNode := nil;
   if FField_description <> nil then
@@ -5162,7 +5162,7 @@ begin
     SetLength(FTimers, 0);
 end;
 
-procedure TScript163Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript165Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_description then
   begin
@@ -5249,7 +5249,7 @@ begin
   end;
 end;
 
-function TScript163Script.JsAudioInit: Boolean;
+function TScript165Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -5259,12 +5259,12 @@ begin
   end;
 end;
 
-procedure TScript163Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript165Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript163Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript165Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -5387,7 +5387,7 @@ begin
   end;
 end;
 
-procedure TScript163Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript165Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -5395,7 +5395,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript163Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript165Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -5405,7 +5405,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript163Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript165Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -5513,7 +5513,7 @@ begin
   end;
 end;
 
-procedure TScript163Script.JsSpeechCancel;
+procedure TScript165Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -5573,7 +5573,7 @@ begin
   {$endif}
 end;
 
-function TScript163Script.JsSetTimeout(const AKind: TScript163Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript165Script.JsSetTimeout(const AKind: TScript165Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -5592,7 +5592,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript163Script.JsClearTimeout(const AId: Integer);
+procedure TScript165Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -5609,23 +5609,23 @@ begin
   end;
 end;
 
-function TScript163Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript165Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript163Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript165Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript163Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript163Script.Consume(const E: String);
+procedure TScript165Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript163Script.Update(const SecondsPassed: Single);
+procedure TScript165Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript165Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript163Script_JsTimer;
+  _fired: array of TScript165Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -5649,20 +5649,20 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript163Script_tkSayLater:
+      TScript165Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript163Script_tkDelayedBeep:
+      TScript165Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript163Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript165Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
@@ -5680,19 +5680,19 @@ begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_startTime', {$ifdef FPC}@{$endif}Set_startTime);
 end;
 
-procedure TScript163Script.Initialize(Value: TX3DField; const Time: TX3DTime);
+procedure TScript165Script.Initialize(Value: TX3DField; const Time: TX3DTime);
 begin
   FScriptInitialized := True;
   TracePrint('... initialize complete', Time);
   FlushOutputs(Time);
 end;
 
-procedure TScript163Script.OnNotif_set_description(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript165Script.OnNotif_set_description(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_description(Value, Time);
 end;
 
-procedure TScript163Script.Set_description(Value: TX3DField; const Time: TX3DTime);
+procedure TScript165Script.Set_description(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_description.Seconds) and (Time.PlusTicks = FLastTime_set_description.PlusTicks) then Exit;
   FLastTime_set_description := Time;
@@ -5701,12 +5701,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript163Script.OnNotif_set_enabled(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript165Script.OnNotif_set_enabled(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_enabled(Value, Time);
 end;
 
-procedure TScript163Script.Set_enabled(Value: TX3DField; const Time: TX3DTime);
+procedure TScript165Script.Set_enabled(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_enabled.Seconds) and (Time.PlusTicks = FLastTime_set_enabled.PlusTicks) then Exit;
   FLastTime_set_enabled := Time;
@@ -5715,12 +5715,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript163Script.OnNotif_set_frameRate(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript165Script.OnNotif_set_frameRate(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_frameRate(Value, Time);
 end;
 
-procedure TScript163Script.Set_frameRate(Value: TX3DField; const Time: TX3DTime);
+procedure TScript165Script.Set_frameRate(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_frameRate.Seconds) and (Time.PlusTicks = FLastTime_set_frameRate.PlusTicks) then Exit;
   FLastTime_set_frameRate := Time;
@@ -5729,12 +5729,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript163Script.OnNotif_set_frameSize(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript165Script.OnNotif_set_frameSize(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_frameSize(Value, Time);
 end;
 
-procedure TScript163Script.Set_frameSize(Value: TX3DField; const Time: TX3DTime);
+procedure TScript165Script.Set_frameSize(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_frameSize.Seconds) and (Time.PlusTicks = FLastTime_set_frameSize.PlusTicks) then Exit;
   FLastTime_set_frameSize := Time;
@@ -5743,12 +5743,12 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript163Script.OnNotif_set_pixelAspectRatio(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript165Script.OnNotif_set_pixelAspectRatio(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_pixelAspectRatio(Value, Time);
 end;
 
-procedure TScript163Script.Set_pixelAspectRatio(Value: TX3DField; const Time: TX3DTime);
+procedure TScript165Script.Set_pixelAspectRatio(Value: TX3DField; const Time: TX3DTime);
 begin
   if (Time.Seconds = FLastTime_set_pixelAspectRatio.Seconds) and (Time.PlusTicks = FLastTime_set_pixelAspectRatio.PlusTicks) then Exit;
   FLastTime_set_pixelAspectRatio := Time;
@@ -5757,18 +5757,18 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript163Script.Set_startTime(Value: TX3DField; const Time: TX3DTime);
+procedure TScript165Script.Set_startTime(Value: TX3DField; const Time: TX3DTime);
 begin
   FlushOutputs(Time);
 end;
 
-procedure TScript163Script.TracePrint(const outputValue: String; const Time: TX3DTime);
+procedure TScript165Script.TracePrint(const outputValue: String; const Time: TX3DTime);
 begin
   if FtraceEnabled then
     AlwaysPrint(outputValue, Time);
 end;
 
-procedure TScript163Script.AlwaysPrint(const outputValue: String; const Time: TX3DTime);
+procedure TScript165Script.AlwaysPrint(const outputValue: String; const Time: TX3DTime);
 var
   outputString: String;
 begin
@@ -5796,10 +5796,10 @@ begin
   FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script46_', UrlText) > 0 then
+  if Pos('=Script50_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript46List);
-    Prefix := 'Script46_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript50List);
+    Prefix := 'Script50_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'initialize=' + Prefix + 'initialize' + LineEnding +
       'set_fraction=' + Prefix + 'set_fraction' + LineEnding +
@@ -5838,14 +5838,14 @@ begin
       'keyValueOrientation=' + Prefix + 'keyValueOrientation' + LineEnding +
       'set_animated=' + Prefix + 'set_animated' + LineEnding +
       'animated=' + Prefix + 'animated']);
-    SetLength(CompiledScript46List, Idx + 1);
-    CompiledScript46List[Idx] := TScript46Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript50List, Idx + 1);
+    CompiledScript50List[Idx] := TScript50Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script105_', UrlText) > 0 then
+  if Pos('=Script107_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript105List);
-    Prefix := 'Script105_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript107List);
+    Prefix := 'Script107_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'initialize=' + Prefix + 'initialize' + LineEnding +
       'set_description=' + Prefix + 'set_description' + LineEnding +
@@ -5872,14 +5872,14 @@ begin
       'keyValuePosition=' + Prefix + 'keyValuePosition' + LineEnding +
       'set_keyValueOrientation=' + Prefix + 'set_keyValueOrientation' + LineEnding +
       'keyValueOrientation=' + Prefix + 'keyValueOrientation']);
-    SetLength(CompiledScript105List, Idx + 1);
-    CompiledScript105List[Idx] := TScript105Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript107List, Idx + 1);
+    CompiledScript107List[Idx] := TScript107Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script136_', UrlText) > 0 then
+  if Pos('=Script138_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript136List);
-    Prefix := 'Script136_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript138List);
+    Prefix := 'Script138_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'initialize=' + Prefix + 'initialize' + LineEnding +
       'set_goalAimPoint=' + Prefix + 'set_goalAimPoint' + LineEnding +
@@ -5902,14 +5902,14 @@ begin
       'goalFStop=' + Prefix + 'goalFStop' + LineEnding +
       'set_goalFocusDistance=' + Prefix + 'set_goalFocusDistance' + LineEnding +
       'goalFocusDistance=' + Prefix + 'goalFocusDistance']);
-    SetLength(CompiledScript136List, Idx + 1);
-    CompiledScript136List[Idx] := TScript136Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript138List, Idx + 1);
+    CompiledScript138List[Idx] := TScript138Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script163_', UrlText) > 0 then
+  if Pos('=Script165_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript163List);
-    Prefix := 'Script163_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript165List);
+    Prefix := 'Script165_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'initialize=' + Prefix + 'initialize' + LineEnding +
       'set_description=' + Prefix + 'set_description' + LineEnding +
@@ -5923,8 +5923,8 @@ begin
       'set_pixelAspectRatio=' + Prefix + 'set_pixelAspectRatio' + LineEnding +
       'pixelAspectRatio=' + Prefix + 'pixelAspectRatio' + LineEnding +
       'set_startTime=' + Prefix + 'set_startTime']);
-    SetLength(CompiledScript163List, Idx + 1);
-    CompiledScript163List[Idx] := TScript163Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript165List, Idx + 1);
+    CompiledScript165List[Idx] := TScript165Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -5934,12 +5934,12 @@ begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 1;
+X3D0.ForceVersion.Minor := 0;
 X3D0.Meta['title'] := 'CameraPrototypes.x3d';
 X3D0.Meta['description'] := 'Camera, CameraShot and CameraMovement prototypes that demonstrate storyboard capabilities and precise camera operation. This is a developmental effort for potential X3D Specification improvement.';
 X3D0.Meta['creator'] := 'Don Brutzman and Jeff Weekley';
 X3D0.Meta['created'] := '16 March 2009';
-X3D0.Meta['modified'] := 'Tue, 15 Dec 2026 14:15:36 GMT';
+X3D0.Meta['modified'] := '25 October 2016';
 X3D0.Meta['TODO'] := 'Schematron rules, backed up by initialize() checks';
 X3D0.Meta['reference'] := 'BeyondViewpointCameraNodesWeb3D2009.pdf';
 X3D0.Meta['reference'] := 'https://www.web3d.org/x3d/specifications/ISO-IEC-FDIS-19775-1.2-X3D-AbstractSpecification/Part01/components/navigation.html';
@@ -5947,758 +5947,777 @@ X3D0.Meta['subject'] := 'Camera nodes for Viewpoint navigation control';
 X3D0.Meta['reference'] := 'CameraExamples.x3d';
 X3D0.Meta['identifier'] := 'https://www.web3d.org/x3d/content/examples/Basic/development/CameraPrototypes.x3d';
 X3D0.Meta['reference'] := 'https://sourceforge.net/p/x3d/code/HEAD/tree/www.web3d.org/x3d/content/examples/Basic/development/CameraPrototypes.x3d';
-Group14 := TGroupNode.Create;
-ProtoDeclare15 := CreateEmptyPrototype('Camera');
-ProtoDeclare15.X3DName := 'Camera';
-FieldVal17 := TSFString.CreateUndefined(nil, True, 'description');
-FieldDecl17 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl17.FieldOrEvent := FieldVal17;
-FieldVal17.ParentInterfaceDeclaration := FieldDecl17;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl17);
-FieldVal18 := TSFVec3f.Create(nil, True, 'position', Vector3(0, 0, 10));
-FieldDecl18 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl18.FieldOrEvent := FieldVal18;
-FieldVal18.ParentInterfaceDeclaration := FieldDecl18;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl18);
-FieldVal19 := TSFRotation.CreateUndefined(nil, True, 'orientation');
+X3D0.Meta['generator'] := 'X3D-Edit 3.3, https://savage.nps.edu/X3D-Edit';
+X3D0.Meta['license'] := '../license.html';
+Group16 := TGroupNode.Create;
+{ =============== Camera ============== }
+ProtoDeclare17 := CreateEmptyPrototype('Camera');
+ProtoDeclare17.X3DName := 'Camera';
+FieldVal19 := TSFString.CreateUndefined(nil, True, 'description');
 FieldDecl19 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl19.FieldOrEvent := FieldVal19;
 FieldVal19.ParentInterfaceDeclaration := FieldDecl19;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl19);
-FieldVal20 := TSFFloat.Create(nil, True, 'fieldOfView', 0.7854);
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl19);
+FieldVal20 := TSFVec3f.Create(nil, True, 'position', Vector3(0, 0, 10));
 FieldDecl20 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl20.FieldOrEvent := FieldVal20;
 FieldVal20.ParentInterfaceDeclaration := FieldDecl20;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl20);
-FieldVal21 := TSFFloat.CreateEvent(nil, 'set_fraction', True);
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl20);
+FieldVal21 := TSFRotation.Create(nil, True, 'orientation', Vector4(0, 0, 1, 0));
+FieldDecl21 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl21.FieldOrEvent := FieldVal21;
+FieldVal21.ParentInterfaceDeclaration := FieldDecl21;
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl21);
+FieldVal22 := TSFFloat.Create(nil, True, 'fieldOfView', 0.7854);
+FieldDecl22 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl22.FieldOrEvent := FieldVal22;
 end;
 
 procedure InitCameraPrototypesPart1;
 begin
-FieldDecl21 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl21.FieldOrEvent := FieldVal21;
-FieldVal21.ParentInterfaceDeclaration := FieldDecl21;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl21);
-FieldVal22 := TSFBool.CreateEvent(nil, 'set_bind', True);
-FieldDecl22 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl22.FieldOrEvent := FieldVal22;
 FieldVal22.ParentInterfaceDeclaration := FieldDecl22;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl22);
-FieldVal23 := TSFTime.CreateEvent(nil, 'bindTime', False);
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl22);
+FieldVal23 := TSFFloat.CreateEvent(nil, 'set_fraction', True);
 FieldDecl23 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl23.FieldOrEvent := FieldVal23;
 FieldVal23.ParentInterfaceDeclaration := FieldDecl23;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl23);
-FieldVal24 := TSFBool.CreateEvent(nil, 'isBound', False);
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl23);
+FieldVal24 := TSFBool.CreateEvent(nil, 'set_bind', True);
 FieldDecl24 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl24.FieldOrEvent := FieldVal24;
 FieldVal24.ParentInterfaceDeclaration := FieldDecl24;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl24);
-FieldVal25 := TSFFloat.Create(nil, True, 'nearClipPlane', 0.25);
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl24);
+FieldVal25 := TSFTime.CreateEvent(nil, 'bindTime', False);
 FieldDecl25 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl25.FieldOrEvent := FieldVal25;
 FieldVal25.ParentInterfaceDeclaration := FieldDecl25;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl25);
-FieldVal26 := TSFFloat.CreateUndefined(nil, True, 'farClipPlane');
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl25);
+FieldVal26 := TSFBool.CreateEvent(nil, 'isBound', False);
 FieldDecl26 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl26.FieldOrEvent := FieldVal26;
 FieldVal26.ParentInterfaceDeclaration := FieldDecl26;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl26);
-FieldVal27 := TMFNode.CreateUndefined(nil, True, 'shots');
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl26);
+FieldVal27 := TSFFloat.Create(nil, True, 'nearClipPlane', 0.25);
 FieldDecl27 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl27.FieldOrEvent := FieldVal27;
 FieldVal27.ParentInterfaceDeclaration := FieldDecl27;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl27);
-FieldVal28 := TSFBool.Create(nil, True, 'headlight', True);
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl27);
+FieldVal28 := TSFFloat.Create(nil, True, 'farClipPlane', 0);
 FieldDecl28 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl28.FieldOrEvent := FieldVal28;
 FieldVal28.ParentInterfaceDeclaration := FieldDecl28;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl28);
-FieldVal29 := TSFColor.Create(nil, True, 'headlightColor', Vector3(1, 1, 1));
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl28);
+FieldVal29 := TMFNode.CreateUndefined(nil, True, 'shots');
+FieldDecl29 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl29.FieldOrEvent := FieldVal29;
+FieldVal29.ParentInterfaceDeclaration := FieldDecl29;
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl29);
+FieldVal30 := TSFBool.Create(nil, True, 'headlight', True);
+FieldDecl30 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl30.FieldOrEvent := FieldVal30;
 end;
 
 procedure InitCameraPrototypesPart2;
 begin
-FieldDecl29 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl29.FieldOrEvent := FieldVal29;
-FieldVal29.ParentInterfaceDeclaration := FieldDecl29;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl29);
-FieldVal30 := TSFFloat.Create(nil, True, 'headlightIntensity', 1);
-FieldDecl30 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl30.FieldOrEvent := FieldVal30;
 FieldVal30.ParentInterfaceDeclaration := FieldDecl30;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl30);
-FieldVal31 := TSFColor.Create(nil, True, 'filterColor', Vector3(1, 1, 1));
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl30);
+FieldVal31 := TSFColor.Create(nil, True, 'headlightColor', Vector3(1, 1, 1));
 FieldDecl31 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl31.FieldOrEvent := FieldVal31;
 FieldVal31.ParentInterfaceDeclaration := FieldDecl31;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl31);
-FieldVal32 := TSFFloat.Create(nil, True, 'filterTransparency', 1);
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl31);
+FieldVal32 := TSFFloat.Create(nil, True, 'headlightIntensity', 1);
 FieldDecl32 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl32.FieldOrEvent := FieldVal32;
 FieldVal32.ParentInterfaceDeclaration := FieldDecl32;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl32);
-FieldVal33 := TSFVec3f.Create(nil, True, 'upVector', Vector3(0, 1, 0));
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl32);
+FieldVal33 := TSFColor.Create(nil, True, 'filterColor', Vector3(1, 1, 1));
 FieldDecl33 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl33.FieldOrEvent := FieldVal33;
 FieldVal33.ParentInterfaceDeclaration := FieldDecl33;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl33);
-FieldVal34 := TSFFloat.Create(nil, True, 'fStop', 5.6);
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl33);
+FieldVal34 := TSFFloat.Create(nil, True, 'filterTransparency', 1);
 FieldDecl34 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl34.FieldOrEvent := FieldVal34;
 FieldVal34.ParentInterfaceDeclaration := FieldDecl34;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl34);
-FieldVal35 := TSFFloat.Create(nil, True, 'focusDistance', 10);
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl34);
+FieldVal35 := TSFVec3f.Create(nil, True, 'upVector', Vector3(0, 1, 0));
 FieldDecl35 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl35.FieldOrEvent := FieldVal35;
 FieldVal35.ParentInterfaceDeclaration := FieldDecl35;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl35);
-FieldVal36 := TSFBool.CreateEvent(nil, 'isActive', False);
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl35);
+FieldVal36 := TSFFloat.Create(nil, True, 'fStop', 5.6);
 FieldDecl36 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl36.FieldOrEvent := FieldVal36;
 FieldVal36.ParentInterfaceDeclaration := FieldDecl36;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl36);
-FieldVal37 := TSFTime.CreateEvent(nil, 'totalDuration', False);
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl36);
+FieldVal37 := TSFFloat.Create(nil, True, 'focusDistance', 10);
+FieldDecl37 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl37.FieldOrEvent := FieldVal37;
+FieldVal37.ParentInterfaceDeclaration := FieldDecl37;
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl37);
+FieldVal38 := TSFBool.CreateEvent(nil, 'isActive', False);
+FieldDecl38 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl38.FieldOrEvent := FieldVal38;
 end;
 
 procedure InitCameraPrototypesPart3;
 begin
-FieldDecl37 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl37.FieldOrEvent := FieldVal37;
-FieldVal37.ParentInterfaceDeclaration := FieldDecl37;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl37);
-FieldVal38 := TSFNode.CreateUndefined(nil, True, 'offlineRender');
-FieldDecl38 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl38.FieldOrEvent := FieldVal38;
 FieldVal38.ParentInterfaceDeclaration := FieldDecl38;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl38);
-FieldVal39 := TSFBool.CreateUndefined(nil, False, 'traceEnabled');
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl38);
+FieldVal39 := TSFTime.CreateEvent(nil, 'totalDuration', False);
 FieldDecl39 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl39.FieldOrEvent := FieldVal39;
 FieldVal39.ParentInterfaceDeclaration := FieldDecl39;
-ProtoDeclare15.InterfaceDeclarations.Add(FieldDecl39);
-Viewpoint41 := TViewpointNode.Create;
-Viewpoint41.X3DName := 'CameraViewpoint';
-Viewpoint41.FieldOrEvent('set_bind', True).IsClauseNamesAdd('set_bind');
-Viewpoint41.FieldOrEvent('description', True).IsClauseNamesAdd('description');
-Viewpoint41.FieldOrEvent('position', True).IsClauseNamesAdd('position');
-Viewpoint41.FieldOrEvent('orientation', True).IsClauseNamesAdd('orientation');
-Viewpoint41.FieldOrEvent('fieldOfView', True).IsClauseNamesAdd('fieldOfView');
-Viewpoint41.FieldOrEvent('isBound', True).IsClauseNamesAdd('isBound');
-Viewpoint41.FieldOrEvent('bindTime', True).IsClauseNamesAdd('bindTime');
-ProtoDeclare15.Node.FdChildren.Add(Viewpoint41);
-NavigationInfo42 := TNavigationInfoNode.Create;
-NavigationInfo42.X3DName := 'CameraNavInfo';
-NavigationInfo42.SetType(['EXAMINE', 'FLY', 'ANY']);
-NavigationInfo42.FieldOrEvent('set_bind', True).IsClauseNamesAdd('set_bind');
-NavigationInfo42.FieldOrEvent('headlight', True).IsClauseNamesAdd('headlight');
-NavigationInfo42.FieldOrEvent('visibilityLimit', True).IsClauseNamesAdd('farClipPlane');
-ProtoDeclare15.Node.FdChildren.Add(NavigationInfo42);
-DirectionalLight43 := TDirectionalLightNode.Create;
-DirectionalLight43.X3DName := 'CameraDirectionalLight';
-DirectionalLight43.Global := True;
-DirectionalLight43.FieldOrEvent('on', True).IsClauseNamesAdd('headlight');
-DirectionalLight43.FieldOrEvent('color', True).IsClauseNamesAdd('headlightColor');
-DirectionalLight43.FieldOrEvent('intensity', True).IsClauseNamesAdd('headlightIntensity');
-ProtoDeclare15.Node.FdChildren.Add(DirectionalLight43);
-PositionInterpolator44 := TPositionInterpolatorNode.Create;
-PositionInterpolator44.X3DName := 'CameraPositionInterpolator';
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl39);
+FieldVal40 := TSFNode.CreateUndefined(nil, True, 'offlineRender');
+FieldDecl40 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl40.FieldOrEvent := FieldVal40;
+FieldVal40.ParentInterfaceDeclaration := FieldDecl40;
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl40);
+FieldVal41 := TSFBool.Create(nil, False, 'traceEnabled', False);
+FieldDecl41 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl41.FieldOrEvent := FieldVal41;
+FieldVal41.ParentInterfaceDeclaration := FieldDecl41;
+ProtoDeclare17.InterfaceDeclarations.Add(FieldDecl41);
+Viewpoint43 := TViewpointNode.Create;
+Viewpoint43.X3DName := 'CameraViewpoint';
+Viewpoint43.FieldOrEvent('description', True).IsClauseNamesAdd('description');
+Viewpoint43.FieldOrEvent('position', True).IsClauseNamesAdd('position');
+Viewpoint43.FieldOrEvent('orientation', True).IsClauseNamesAdd('orientation');
+Viewpoint43.FieldOrEvent('fieldOfView', True).IsClauseNamesAdd('fieldOfView');
+Viewpoint43.FieldOrEvent('set_bind', True).IsClauseNamesAdd('set_bind');
+Viewpoint43.FieldOrEvent('bindTime', True).IsClauseNamesAdd('bindTime');
+Viewpoint43.FieldOrEvent('isBound', True).IsClauseNamesAdd('isBound');
+ProtoDeclare17.Node.FdChildren.Add(Viewpoint43);
+{ NavInfo EXAMINE used since some browsers (InstantReality) try to lock view to vertical when flying to avoid disorientation }
+NavigationInfo44 := TNavigationInfoNode.Create;
+NavigationInfo44.X3DName := 'CameraNavInfo';
+NavigationInfo44.SetType(['EXAMINE', 'FLY', 'ANY']);
+NavigationInfo44.FieldOrEvent('set_bind', True).IsClauseNamesAdd('set_bind');
+NavigationInfo44.FieldOrEvent('headlight', True).IsClauseNamesAdd('headlight');
+NavigationInfo44.FieldOrEvent('visibilityLimit', True).IsClauseNamesAdd('farClipPlane');
+ProtoDeclare17.Node.FdChildren.Add(NavigationInfo44);
+{ this DirectionalLight replaces NavigationInfo headlight in order to add color capability }
+DirectionalLight45 := TDirectionalLightNode.Create;
+DirectionalLight45.X3DName := 'CameraDirectionalLight';
+DirectionalLight45.Global := True;
+{ TODO confirm other default field values match NavigationInfo spec }
 end;
 
 procedure InitCameraPrototypesPart4;
 begin
-PositionInterpolator44.SetKey([0, 1]);
-PositionInterpolator44.SetKeyValue([Vector3(0, 0, 0), Vector3(0, 0, 0)]);
-PositionInterpolator44.FieldOrEvent('set_fraction', True).IsClauseNamesAdd('set_fraction');
-ProtoDeclare15.Node.FdChildren.Add(PositionInterpolator44);
-OrientationInterpolator45 := TOrientationInterpolatorNode.Create;
-OrientationInterpolator45.X3DName := 'CameraOrientationInterpolator';
-OrientationInterpolator45.SetKey([0, 1]);
-OrientationInterpolator45.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0)]);
-OrientationInterpolator45.FieldOrEvent('set_fraction', True).IsClauseNamesAdd('set_fraction');
-ProtoDeclare15.Node.FdChildren.Add(OrientationInterpolator45);
-Script46 := TScriptNode.Create;
-Script46.X3DName := 'CameraScript';
-Script46.DirectOutput := True;
-Script46.MustEvaluate := True;
-FieldVal47 := TSFString.CreateUndefined(Script46, True, 'description');
-Script46.AddCustomFieldOrEvent(FieldVal47);
-FieldVal48 := TSFVec3f.CreateUndefined(Script46, True, 'position');
-Script46.AddCustomFieldOrEvent(FieldVal48);
-FieldVal49 := TSFRotation.CreateUndefined(Script46, True, 'orientation');
-Script46.AddCustomFieldOrEvent(FieldVal49);
-FieldVal50 := TSFFloat.CreateEvent(Script46, 'set_fraction', True);
-Script46.AddCustomFieldOrEvent(FieldVal50);
-FieldVal51 := TSFBool.CreateEvent(Script46, 'set_bind', True);
-Script46.AddCustomFieldOrEvent(FieldVal51);
-FieldVal52 := TSFFloat.CreateUndefined(Script46, True, 'fieldOfView');
-Script46.AddCustomFieldOrEvent(FieldVal52);
-FieldVal53 := TSFFloat.CreateUndefined(Script46, True, 'nearClipPlane');
-Script46.AddCustomFieldOrEvent(FieldVal53);
-FieldVal54 := TSFFloat.CreateUndefined(Script46, True, 'farClipPlane');
-Script46.AddCustomFieldOrEvent(FieldVal54);
-FieldVal55 := TMFNode.CreateUndefined(Script46, True, 'shots');
-Script46.AddCustomFieldOrEvent(FieldVal55);
-FieldVal56 := TSFColor.CreateUndefined(Script46, True, 'filterColor');
-Script46.AddCustomFieldOrEvent(FieldVal56);
-FieldVal57 := TSFFloat.CreateUndefined(Script46, True, 'filterTransparency');
-Script46.AddCustomFieldOrEvent(FieldVal57);
-FieldVal58 := TSFVec3f.CreateUndefined(Script46, True, 'upVector');
-Script46.AddCustomFieldOrEvent(FieldVal58);
-FieldVal59 := TSFFloat.CreateUndefined(Script46, True, 'fStop');
-Script46.AddCustomFieldOrEvent(FieldVal59);
+DirectionalLight45.FieldOrEvent('on', True).IsClauseNamesAdd('headlight');
+DirectionalLight45.FieldOrEvent('color', True).IsClauseNamesAdd('headlightColor');
+DirectionalLight45.FieldOrEvent('intensity', True).IsClauseNamesAdd('headlightIntensity');
+ProtoDeclare17.Node.FdChildren.Add(DirectionalLight45);
+PositionInterpolator46 := TPositionInterpolatorNode.Create;
+PositionInterpolator46.X3DName := 'CameraPositionInterpolator';
+PositionInterpolator46.SetKey([0, 1]);
+PositionInterpolator46.SetKeyValue([Vector3(0, 0, 0), Vector3(0, 0, 0)]);
+PositionInterpolator46.FieldOrEvent('set_fraction', True).IsClauseNamesAdd('set_fraction');
+ProtoDeclare17.Node.FdChildren.Add(PositionInterpolator46);
+OrientationInterpolator47 := TOrientationInterpolatorNode.Create;
+OrientationInterpolator47.X3DName := 'CameraOrientationInterpolator';
+OrientationInterpolator47.SetKey([0, 1]);
+OrientationInterpolator47.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0)]);
+OrientationInterpolator47.FieldOrEvent('set_fraction', True).IsClauseNamesAdd('set_fraction');
+ProtoDeclare17.Node.FdChildren.Add(OrientationInterpolator47);
+{ ROUTE CameraPositionInterpolator.value_changed TO CameraViewpoint.position }
+ProtoDeclare17.Node.AddRoute(PositionInterpolator46.AnyEvent('value_changed', True), Viewpoint43.FdPosition.EventIn);
+{ ROUTE CameraOrientationInterpolator.value_changed TO CameraViewpoint.orientation }
+ProtoDeclare17.Node.AddRoute(OrientationInterpolator47.AnyEvent('value_changed', True), Viewpoint43.FdOrientation.EventIn);
+Script50 := TScriptNode.Create;
+Script50.X3DName := 'CameraScript';
+Script50.DirectOutput := True;
+Script50.MustEvaluate := True;
+{ binding is controlled externally, all camera operations proceed the same regardless of whether bound or not }
+FieldVal51 := TSFString.CreateUndefined(Script50, True, 'description');
+Script50.AddCustomFieldOrEvent(FieldVal51);
+FieldVal52 := TSFVec3f.CreateUndefined(Script50, True, 'position');
+Script50.AddCustomFieldOrEvent(FieldVal52);
+FieldVal53 := TSFRotation.CreateUndefined(Script50, True, 'orientation');
+Script50.AddCustomFieldOrEvent(FieldVal53);
+FieldVal54 := TSFFloat.CreateEvent(Script50, 'set_fraction', True);
+Script50.AddCustomFieldOrEvent(FieldVal54);
+FieldVal55 := TSFBool.CreateEvent(Script50, 'set_bind', True);
+Script50.AddCustomFieldOrEvent(FieldVal55);
+FieldVal56 := TSFFloat.CreateUndefined(Script50, True, 'fieldOfView');
+Script50.AddCustomFieldOrEvent(FieldVal56);
+FieldVal57 := TSFFloat.CreateUndefined(Script50, True, 'nearClipPlane');
+Script50.AddCustomFieldOrEvent(FieldVal57);
+FieldVal58 := TSFFloat.CreateUndefined(Script50, True, 'farClipPlane');
 end;
 
 procedure InitCameraPrototypesPart5;
 begin
-FieldVal60 := TSFFloat.CreateUndefined(Script46, True, 'focusDistance');
-Script46.AddCustomFieldOrEvent(FieldVal60);
-FieldVal61 := TSFBool.CreateEvent(Script46, 'isActive', False);
-Script46.AddCustomFieldOrEvent(FieldVal61);
-FieldVal62 := TSFTime.CreateEvent(Script46, 'totalDuration', False);
-Script46.AddCustomFieldOrEvent(FieldVal62);
-FieldVal63 := TSFNode.CreateUndefined(Script46, True, 'offlineRender');
-Script46.AddCustomFieldOrEvent(FieldVal63);
-FieldVal64 := TSFNode.CreateUndefined(Script46, False, 'ViewpointNode');
-Script46.AddCustomFieldOrEvent(FieldVal64);
-FieldVal64.Value := Viewpoint41;
-FieldVal66 := TSFNode.CreateUndefined(Script46, False, 'NavInfoNode');
-Script46.AddCustomFieldOrEvent(FieldVal66);
-FieldVal66.Value := NavigationInfo42;
-FieldVal68 := TSFNode.CreateUndefined(Script46, False, 'CameraPI');
-Script46.AddCustomFieldOrEvent(FieldVal68);
-FieldVal68.Value := PositionInterpolator44;
-FieldVal70 := TSFNode.CreateUndefined(Script46, False, 'CameraOI');
-Script46.AddCustomFieldOrEvent(FieldVal70);
-FieldVal70.Value := OrientationInterpolator45;
-FieldVal72 := TMFFloat.CreateUndefined(Script46, True, 'key');
-Script46.AddCustomFieldOrEvent(FieldVal72);
-FieldVal73 := TMFVec3f.CreateUndefined(Script46, True, 'keyValuePosition');
-Script46.AddCustomFieldOrEvent(FieldVal73);
-FieldVal74 := TMFRotation.CreateUndefined(Script46, True, 'keyValueOrientation');
-Script46.AddCustomFieldOrEvent(FieldVal74);
-FieldVal75 := TSFBool.CreateUndefined(Script46, True, 'animated');
-Script46.AddCustomFieldOrEvent(FieldVal75);
-FieldVal76 := TSFBool.CreateUndefined(Script46, False, 'initialized');
-Script46.AddCustomFieldOrEvent(FieldVal76);
-FieldVal77 := TSFInt32.CreateUndefined(Script46, False, 'shotCount');
-Script46.AddCustomFieldOrEvent(FieldVal77);
-FieldVal78 := TSFInt32.CreateUndefined(Script46, False, 'movesCount');
-Script46.AddCustomFieldOrEvent(FieldVal78);
-FieldVal79 := TSFFloat.CreateUndefined(Script46, False, 'frameCount');
-Script46.AddCustomFieldOrEvent(FieldVal79);
-FieldVal80 := TSFTime.Create(Script46, False, 'startTime', 0);
-Script46.AddCustomFieldOrEvent(FieldVal80);
-FieldVal81 := TSFTime.Create(Script46, False, 'priorTraceTime', 0);
-Script46.AddCustomFieldOrEvent(FieldVal81);
+Script50.AddCustomFieldOrEvent(FieldVal58);
+FieldVal59 := TMFNode.CreateUndefined(Script50, True, 'shots');
+Script50.AddCustomFieldOrEvent(FieldVal59);
+FieldVal60 := TSFColor.CreateUndefined(Script50, True, 'filterColor');
+Script50.AddCustomFieldOrEvent(FieldVal60);
+FieldVal61 := TSFFloat.CreateUndefined(Script50, True, 'filterTransparency');
+Script50.AddCustomFieldOrEvent(FieldVal61);
+FieldVal62 := TSFVec3f.CreateUndefined(Script50, True, 'upVector');
+Script50.AddCustomFieldOrEvent(FieldVal62);
+FieldVal63 := TSFFloat.CreateUndefined(Script50, True, 'fStop');
+Script50.AddCustomFieldOrEvent(FieldVal63);
+FieldVal64 := TSFFloat.CreateUndefined(Script50, True, 'focusDistance');
+Script50.AddCustomFieldOrEvent(FieldVal64);
+FieldVal65 := TSFBool.CreateEvent(Script50, 'isActive', False);
+Script50.AddCustomFieldOrEvent(FieldVal65);
+FieldVal66 := TSFTime.CreateEvent(Script50, 'totalDuration', False);
+Script50.AddCustomFieldOrEvent(FieldVal66);
+FieldVal67 := TSFNode.CreateUndefined(Script50, True, 'offlineRender');
+Script50.AddCustomFieldOrEvent(FieldVal67);
+FieldVal68 := TSFNode.CreateUndefined(Script50, False, 'ViewpointNode');
+Script50.AddCustomFieldOrEvent(FieldVal68);
+FieldVal68.Value := Viewpoint43;
+FieldVal70 := TSFNode.CreateUndefined(Script50, False, 'NavInfoNode');
+Script50.AddCustomFieldOrEvent(FieldVal70);
+FieldVal70.Value := NavigationInfo44;
+FieldVal72 := TSFNode.CreateUndefined(Script50, False, 'CameraPI');
+Script50.AddCustomFieldOrEvent(FieldVal72);
+FieldVal72.Value := PositionInterpolator46;
+FieldVal74 := TSFNode.CreateUndefined(Script50, False, 'CameraOI');
+Script50.AddCustomFieldOrEvent(FieldVal74);
+FieldVal74.Value := OrientationInterpolator47;
+FieldVal76 := TMFFloat.CreateUndefined(Script50, True, 'key');
+Script50.AddCustomFieldOrEvent(FieldVal76);
+FieldVal77 := TMFVec3f.CreateUndefined(Script50, True, 'keyValuePosition');
+Script50.AddCustomFieldOrEvent(FieldVal77);
+FieldVal78 := TMFRotation.CreateUndefined(Script50, True, 'keyValueOrientation');
+Script50.AddCustomFieldOrEvent(FieldVal78);
+FieldVal79 := TSFBool.Create(Script50, True, 'animated', False);
+Script50.AddCustomFieldOrEvent(FieldVal79);
+FieldVal80 := TSFBool.Create(Script50, False, 'initialized', False);
 end;
 
 procedure InitCameraPrototypesPart6;
 begin
-FieldVal82 := TSFBool.CreateUndefined(Script46, False, 'traceEnabled');
-Script46.AddCustomFieldOrEvent(FieldVal82);
-Script46.FieldOrEvent('description', True).IsClauseNamesAdd('description');
-Script46.FieldOrEvent('position', True).IsClauseNamesAdd('position');
-Script46.FieldOrEvent('orientation', True).IsClauseNamesAdd('orientation');
-Script46.FieldOrEvent('set_fraction', True).IsClauseNamesAdd('set_fraction');
-Script46.FieldOrEvent('set_bind', True).IsClauseNamesAdd('set_bind');
-Script46.FieldOrEvent('fieldOfView', True).IsClauseNamesAdd('fieldOfView');
-Script46.FieldOrEvent('nearClipPlane', True).IsClauseNamesAdd('nearClipPlane');
-Script46.FieldOrEvent('farClipPlane', True).IsClauseNamesAdd('farClipPlane');
-Script46.FieldOrEvent('shots', True).IsClauseNamesAdd('shots');
-Script46.FieldOrEvent('filterColor', True).IsClauseNamesAdd('filterColor');
-Script46.FieldOrEvent('filterTransparency', True).IsClauseNamesAdd('filterTransparency');
-Script46.FieldOrEvent('upVector', True).IsClauseNamesAdd('upVector');
-Script46.FieldOrEvent('fStop', True).IsClauseNamesAdd('fStop');
-Script46.FieldOrEvent('focusDistance', True).IsClauseNamesAdd('focusDistance');
-Script46.FieldOrEvent('isActive', True).IsClauseNamesAdd('isActive');
-Script46.FieldOrEvent('totalDuration', True).IsClauseNamesAdd('totalDuration');
-Script46.FieldOrEvent('offlineRender', True).IsClauseNamesAdd('offlineRender');
-Script46.FieldOrEvent('traceEnabled', True).IsClauseNamesAdd('traceEnabled');
-Script46.SetUrl(['compiled:' + LineEnding +
-  'initialize=Script46_initialize' + LineEnding +
-  'set_fraction=Script46_set_fraction' + LineEnding +
-  'set_bind=Script46_set_bind' + LineEnding +
-  'set_description=Script46_set_description' + LineEnding +
-  'description=Script46_description' + LineEnding +
-  'set_position=Script46_set_position' + LineEnding +
-  'position=Script46_position' + LineEnding +
-  'set_orientation=Script46_set_orientation' + LineEnding +
-  'orientation=Script46_orientation' + LineEnding +
-  'set_fieldOfView=Script46_set_fieldOfView' + LineEnding +
-  'fieldOfView=Script46_fieldOfView' + LineEnding +
-  'set_nearClipPlane=Script46_set_nearClipPlane' + LineEnding +
-  'nearClipPlane=Script46_nearClipPlane' + LineEnding +
-  'set_farClipPlane=Script46_set_farClipPlane' + LineEnding +
-  'farClipPlane=Script46_farClipPlane' + LineEnding +
-  'set_shots=Script46_set_shots' + LineEnding +
-  'shots=Script46_shots' + LineEnding +
-  'set_filterColor=Script46_set_filterColor' + LineEnding +
-  'filterColor=Script46_filterColor' + LineEnding +
-  'set_filterTransparency=Script46_set_filterTransparency' + LineEnding +
-  'filterTransparency=Script46_filterTransparency' + LineEnding +
-  'set_upVector=Script46_set_upVector' + LineEnding +
-  'upVector=Script46_upVector' + LineEnding +
-  'set_fStop=Script46_set_fStop' + LineEnding +
-  'fStop=Script46_fStop' + LineEnding +
-  'set_focusDistance=Script46_set_focusDistance' + LineEnding +
-  'focusDistance=Script46_focusDistance' + LineEnding +
-  'set_offlineRender=Script46_set_offlineRender' + LineEnding +
-  'offlineRender=Script46_offlineRender' + LineEnding +
-  'set_key=Script46_set_key' + LineEnding +
-  'key=Script46_key' + LineEnding +
-  'set_keyValuePosition=Script46_set_keyValuePosition' + LineEnding +
-  'keyValuePosition=Script46_keyValuePosition' + LineEnding +
-  'set_keyValueOrientation=Script46_set_keyValueOrientation' + LineEnding +
-  'keyValueOrientation=Script46_keyValueOrientation' + LineEnding +
-  'set_animated=Script46_set_animated' + LineEnding +
-  'animated=Script46_animated']);
-ProtoDeclare15.Node.FdChildren.Add(Script46);
-{ ROUTE CameraPositionInterpolator.value_changed TO CameraViewpoint.set_position }
-ProtoDeclare15.Node.AddRoute(PositionInterpolator44.AnyEvent('value_changed', True), Viewpoint41.FdPosition.EventIn);
-{ ROUTE CameraOrientationInterpolator.value_changed TO CameraViewpoint.set_orientation }
-ProtoDeclare15.Node.AddRoute(OrientationInterpolator45.AnyEvent('value_changed', True), Viewpoint41.FdOrientation.EventIn);
-{ ROUTE CameraScript.position_changed TO CameraViewpoint.set_position }
-ProtoDeclare15.Node.AddRoute(FieldVal48.EventOut, Viewpoint41.FdPosition.EventIn);
-{ ROUTE CameraScript.orientation_changed TO CameraViewpoint.set_orientation }
-ProtoDeclare15.Node.AddRoute(FieldVal49.EventOut, Viewpoint41.FdOrientation.EventIn);
+Script50.AddCustomFieldOrEvent(FieldVal80);
+FieldVal81 := TSFInt32.Create(Script50, False, 'shotCount', 0);
+Script50.AddCustomFieldOrEvent(FieldVal81);
+FieldVal82 := TSFInt32.Create(Script50, False, 'movesCount', 0);
+Script50.AddCustomFieldOrEvent(FieldVal82);
+FieldVal83 := TSFFloat.Create(Script50, False, 'frameCount', 0);
+Script50.AddCustomFieldOrEvent(FieldVal83);
+FieldVal84 := TSFTime.Create(Script50, False, 'startTime', 0);
+Script50.AddCustomFieldOrEvent(FieldVal84);
+FieldVal85 := TSFTime.Create(Script50, False, 'priorTraceTime', 0);
+Script50.AddCustomFieldOrEvent(FieldVal85);
+FieldVal86 := TSFBool.CreateUndefined(Script50, False, 'traceEnabled');
+Script50.AddCustomFieldOrEvent(FieldVal86);
+Script50.FieldOrEvent('description', True).IsClauseNamesAdd('description');
+Script50.FieldOrEvent('position', True).IsClauseNamesAdd('position');
+Script50.FieldOrEvent('orientation', True).IsClauseNamesAdd('orientation');
+Script50.FieldOrEvent('set_fraction', True).IsClauseNamesAdd('set_fraction');
+Script50.FieldOrEvent('set_bind', True).IsClauseNamesAdd('set_bind');
+Script50.FieldOrEvent('fieldOfView', True).IsClauseNamesAdd('fieldOfView');
+Script50.FieldOrEvent('nearClipPlane', True).IsClauseNamesAdd('nearClipPlane');
+Script50.FieldOrEvent('farClipPlane', True).IsClauseNamesAdd('farClipPlane');
+Script50.FieldOrEvent('shots', True).IsClauseNamesAdd('shots');
+Script50.FieldOrEvent('filterColor', True).IsClauseNamesAdd('filterColor');
+Script50.FieldOrEvent('filterTransparency', True).IsClauseNamesAdd('filterTransparency');
+Script50.FieldOrEvent('upVector', True).IsClauseNamesAdd('upVector');
+Script50.FieldOrEvent('fStop', True).IsClauseNamesAdd('fStop');
+Script50.FieldOrEvent('focusDistance', True).IsClauseNamesAdd('focusDistance');
+Script50.FieldOrEvent('isActive', True).IsClauseNamesAdd('isActive');
+Script50.FieldOrEvent('totalDuration', True).IsClauseNamesAdd('totalDuration');
+Script50.FieldOrEvent('offlineRender', True).IsClauseNamesAdd('offlineRender');
+Script50.FieldOrEvent('traceEnabled', True).IsClauseNamesAdd('traceEnabled');
+Script50.SetUrl(['compiled:' + LineEnding +
+  'initialize=Script50_initialize' + LineEnding +
+  'set_fraction=Script50_set_fraction' + LineEnding +
+  'set_bind=Script50_set_bind' + LineEnding +
+  'set_description=Script50_set_description' + LineEnding +
+  'description=Script50_description' + LineEnding +
+  'set_position=Script50_set_position' + LineEnding +
+  'position=Script50_position' + LineEnding +
+  'set_orientation=Script50_set_orientation' + LineEnding +
+  'orientation=Script50_orientation' + LineEnding +
+  'set_fieldOfView=Script50_set_fieldOfView' + LineEnding +
+  'fieldOfView=Script50_fieldOfView' + LineEnding +
+  'set_nearClipPlane=Script50_set_nearClipPlane' + LineEnding +
+  'nearClipPlane=Script50_nearClipPlane' + LineEnding +
+  'set_farClipPlane=Script50_set_farClipPlane' + LineEnding +
+  'farClipPlane=Script50_farClipPlane' + LineEnding +
+  'set_shots=Script50_set_shots' + LineEnding +
+  'shots=Script50_shots' + LineEnding +
+  'set_filterColor=Script50_set_filterColor' + LineEnding +
+  'filterColor=Script50_filterColor' + LineEnding +
+  'set_filterTransparency=Script50_set_filterTransparency' + LineEnding +
+  'filterTransparency=Script50_filterTransparency' + LineEnding +
+  'set_upVector=Script50_set_upVector' + LineEnding +
+  'upVector=Script50_upVector' + LineEnding +
+  'set_fStop=Script50_set_fStop' + LineEnding +
+  'fStop=Script50_fStop' + LineEnding +
+  'set_focusDistance=Script50_set_focusDistance' + LineEnding +
+  'focusDistance=Script50_focusDistance' + LineEnding +
+  'set_offlineRender=Script50_set_offlineRender' + LineEnding +
+  'offlineRender=Script50_offlineRender' + LineEnding +
+  'set_key=Script50_set_key' + LineEnding +
+  'key=Script50_key' + LineEnding +
+  'set_keyValuePosition=Script50_set_keyValuePosition' + LineEnding +
+  'keyValuePosition=Script50_keyValuePosition' + LineEnding +
+  'set_keyValueOrientation=Script50_set_keyValueOrientation' + LineEnding +
+  'keyValueOrientation=Script50_keyValueOrientation' + LineEnding +
+  'set_animated=Script50_set_animated' + LineEnding +
+  'animated=Script50_animated']);
+ProtoDeclare17.Node.FdChildren.Add(Script50);
+{ ROUTE CameraScript.position TO CameraViewpoint.position }
+ProtoDeclare17.Node.AddRoute(FieldVal52.EventOut, Viewpoint43.FdPosition.EventIn);
+{ ROUTE CameraScript.orientation TO CameraViewpoint.orientation }
+ProtoDeclare17.Node.AddRoute(FieldVal53.EventOut, Viewpoint43.FdOrientation.EventIn);
 { ROUTE CameraScript.isActive TO CameraViewpoint.set_bind }
-ProtoDeclare15.Node.AddRoute(FieldVal61, Viewpoint41.EventSet_bind);
+ProtoDeclare17.Node.AddRoute(FieldVal65, Viewpoint43.EventSet_bind);
 { ROUTE CameraScript.isActive TO CameraNavInfo.set_bind }
-ProtoDeclare15.Node.AddRoute(FieldVal61, NavigationInfo42.EventSet_bind);
-{ ROUTE CameraScript.isActive TO CameraDirectionalLight.set_on }
-ProtoDeclare15.Node.AddRoute(FieldVal61, DirectionalLight43.FdOn.EventIn);
-X3D0.AddPrototype(ProtoDeclare15);
-ProtoDeclare90 := CreateEmptyPrototype('CameraShot');
-ProtoDeclare90.X3DName := 'CameraShot';
-FieldVal92 := TSFString.CreateUndefined(nil, True, 'description');
 end;
 
 procedure InitCameraPrototypesPart7;
 begin
-FieldDecl92 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl92.FieldOrEvent := FieldVal92;
-FieldVal92.ParentInterfaceDeclaration := FieldDecl92;
-ProtoDeclare90.InterfaceDeclarations.Add(FieldDecl92);
-FieldVal93 := TSFBool.Create(nil, True, 'enabled', True);
-FieldDecl93 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl93.FieldOrEvent := FieldVal93;
-FieldVal93.ParentInterfaceDeclaration := FieldDecl93;
-ProtoDeclare90.InterfaceDeclarations.Add(FieldDecl93);
-FieldVal94 := TMFNode.CreateUndefined(nil, True, 'moves');
+ProtoDeclare17.Node.AddRoute(FieldVal65, NavigationInfo44.EventSet_bind);
+{ ROUTE CameraScript.isActive TO CameraDirectionalLight.on }
+ProtoDeclare17.Node.AddRoute(FieldVal65, DirectionalLight45.FdOn.EventIn);
+X3D0.AddPrototype(ProtoDeclare17);
+{ =============== CameraShot ============== }
+ProtoDeclare92 := CreateEmptyPrototype('CameraShot');
+ProtoDeclare92.X3DName := 'CameraShot';
+FieldVal94 := TSFString.CreateUndefined(nil, True, 'description');
 FieldDecl94 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl94.FieldOrEvent := FieldVal94;
 FieldVal94.ParentInterfaceDeclaration := FieldDecl94;
-ProtoDeclare90.InterfaceDeclarations.Add(FieldDecl94);
-FieldVal95 := TSFVec3f.Create(nil, True, 'initialPosition', Vector3(0, 0, 10));
+ProtoDeclare92.InterfaceDeclarations.Add(FieldDecl94);
+FieldVal95 := TSFBool.Create(nil, True, 'enabled', True);
 FieldDecl95 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl95.FieldOrEvent := FieldVal95;
 FieldVal95.ParentInterfaceDeclaration := FieldDecl95;
-ProtoDeclare90.InterfaceDeclarations.Add(FieldDecl95);
-FieldVal96 := TSFRotation.CreateUndefined(nil, True, 'initialOrientation');
+ProtoDeclare92.InterfaceDeclarations.Add(FieldDecl95);
+FieldVal96 := TMFNode.CreateUndefined(nil, True, 'moves');
 FieldDecl96 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl96.FieldOrEvent := FieldVal96;
 FieldVal96.ParentInterfaceDeclaration := FieldDecl96;
-ProtoDeclare90.InterfaceDeclarations.Add(FieldDecl96);
-FieldVal97 := TSFVec3f.CreateUndefined(nil, True, 'initialAimPoint');
+ProtoDeclare92.InterfaceDeclarations.Add(FieldDecl96);
+FieldVal97 := TSFVec3f.Create(nil, True, 'initialPosition', Vector3(0, 0, 10));
 FieldDecl97 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl97.FieldOrEvent := FieldVal97;
 FieldVal97.ParentInterfaceDeclaration := FieldDecl97;
-ProtoDeclare90.InterfaceDeclarations.Add(FieldDecl97);
-FieldVal98 := TSFFloat.Create(nil, True, 'initialFieldOfView', 0.7854);
+ProtoDeclare92.InterfaceDeclarations.Add(FieldDecl97);
+FieldVal98 := TSFRotation.Create(nil, True, 'initialOrientation', Vector4(0, 0, 1, 0));
 FieldDecl98 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl98.FieldOrEvent := FieldVal98;
 FieldVal98.ParentInterfaceDeclaration := FieldDecl98;
-ProtoDeclare90.InterfaceDeclarations.Add(FieldDecl98);
-FieldVal99 := TSFFloat.Create(nil, True, 'initialFStop', 5.6);
+ProtoDeclare92.InterfaceDeclarations.Add(FieldDecl98);
+FieldVal99 := TSFVec3f.Create(nil, True, 'initialAimPoint', Vector3(0, 0, 0));
 FieldDecl99 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl99.FieldOrEvent := FieldVal99;
 FieldVal99.ParentInterfaceDeclaration := FieldDecl99;
-ProtoDeclare90.InterfaceDeclarations.Add(FieldDecl99);
-FieldVal100 := TSFFloat.Create(nil, True, 'initialFocusDistance', 10);
+ProtoDeclare92.InterfaceDeclarations.Add(FieldDecl99);
+FieldVal100 := TSFFloat.Create(nil, True, 'initialFieldOfView', 0.7854);
+FieldDecl100 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl100.FieldOrEvent := FieldVal100;
 end;
 
 procedure InitCameraPrototypesPart8;
 begin
-FieldDecl100 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl100.FieldOrEvent := FieldVal100;
 FieldVal100.ParentInterfaceDeclaration := FieldDecl100;
-ProtoDeclare90.InterfaceDeclarations.Add(FieldDecl100);
-FieldVal101 := TSFTime.CreateEvent(nil, 'shotDuration', False);
+ProtoDeclare92.InterfaceDeclarations.Add(FieldDecl100);
+FieldVal101 := TSFFloat.Create(nil, True, 'initialFStop', 5.6);
 FieldDecl101 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl101.FieldOrEvent := FieldVal101;
 FieldVal101.ParentInterfaceDeclaration := FieldDecl101;
-ProtoDeclare90.InterfaceDeclarations.Add(FieldDecl101);
-FieldVal102 := TSFBool.CreateEvent(nil, 'isActive', False);
+ProtoDeclare92.InterfaceDeclarations.Add(FieldDecl101);
+FieldVal102 := TSFFloat.Create(nil, True, 'initialFocusDistance', 10);
 FieldDecl102 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl102.FieldOrEvent := FieldVal102;
 FieldVal102.ParentInterfaceDeclaration := FieldDecl102;
-ProtoDeclare90.InterfaceDeclarations.Add(FieldDecl102);
-FieldVal103 := TSFBool.CreateUndefined(nil, False, 'traceEnabled');
+ProtoDeclare92.InterfaceDeclarations.Add(FieldDecl102);
+FieldVal103 := TSFTime.CreateEvent(nil, 'shotDuration', False);
 FieldDecl103 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl103.FieldOrEvent := FieldVal103;
 FieldVal103.ParentInterfaceDeclaration := FieldDecl103;
-ProtoDeclare90.InterfaceDeclarations.Add(FieldDecl103);
-Script105 := TScriptNode.Create;
-Script105.X3DName := 'CameraShotScript';
-Script105.DirectOutput := True;
-Script105.MustEvaluate := True;
-FieldVal106 := TSFString.CreateUndefined(Script105, True, 'description');
-Script105.AddCustomFieldOrEvent(FieldVal106);
-FieldVal107 := TSFBool.CreateUndefined(Script105, True, 'enabled');
-Script105.AddCustomFieldOrEvent(FieldVal107);
-FieldVal108 := TMFNode.CreateUndefined(Script105, True, 'moves');
-Script105.AddCustomFieldOrEvent(FieldVal108);
-FieldVal109 := TSFVec3f.CreateUndefined(Script105, True, 'initialPosition');
-Script105.AddCustomFieldOrEvent(FieldVal109);
-FieldVal110 := TSFRotation.CreateUndefined(Script105, True, 'initialOrientation');
-Script105.AddCustomFieldOrEvent(FieldVal110);
-FieldVal111 := TSFVec3f.CreateUndefined(Script105, True, 'initialAimPoint');
-Script105.AddCustomFieldOrEvent(FieldVal111);
-FieldVal112 := TSFFloat.CreateUndefined(Script105, True, 'initialFieldOfView');
-Script105.AddCustomFieldOrEvent(FieldVal112);
-FieldVal113 := TSFFloat.CreateUndefined(Script105, True, 'initialFStop');
-Script105.AddCustomFieldOrEvent(FieldVal113);
-FieldVal114 := TSFFloat.CreateUndefined(Script105, True, 'initialFocusDistance');
+ProtoDeclare92.InterfaceDeclarations.Add(FieldDecl103);
+FieldVal104 := TSFBool.CreateEvent(nil, 'isActive', False);
+FieldDecl104 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl104.FieldOrEvent := FieldVal104;
+FieldVal104.ParentInterfaceDeclaration := FieldDecl104;
+ProtoDeclare92.InterfaceDeclarations.Add(FieldDecl104);
+FieldVal105 := TSFBool.Create(nil, False, 'traceEnabled', False);
+FieldDecl105 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl105.FieldOrEvent := FieldVal105;
+FieldVal105.ParentInterfaceDeclaration := FieldDecl105;
+ProtoDeclare92.InterfaceDeclarations.Add(FieldDecl105);
+Script107 := TScriptNode.Create;
+Script107.X3DName := 'CameraShotScript';
+Script107.DirectOutput := True;
+Script107.MustEvaluate := True;
+FieldVal108 := TSFString.CreateUndefined(Script107, True, 'description');
+Script107.AddCustomFieldOrEvent(FieldVal108);
+FieldVal109 := TSFBool.CreateUndefined(Script107, True, 'enabled');
+Script107.AddCustomFieldOrEvent(FieldVal109);
+FieldVal110 := TMFNode.CreateUndefined(Script107, True, 'moves');
+Script107.AddCustomFieldOrEvent(FieldVal110);
+FieldVal111 := TSFVec3f.CreateUndefined(Script107, True, 'initialPosition');
+Script107.AddCustomFieldOrEvent(FieldVal111);
+FieldVal112 := TSFRotation.CreateUndefined(Script107, True, 'initialOrientation');
 end;
 
 procedure InitCameraPrototypesPart9;
 begin
-Script105.AddCustomFieldOrEvent(FieldVal114);
-FieldVal115 := TSFTime.CreateEvent(Script105, 'shotDuration', False);
-Script105.AddCustomFieldOrEvent(FieldVal115);
-FieldVal116 := TSFBool.CreateEvent(Script105, 'isActive', False);
-Script105.AddCustomFieldOrEvent(FieldVal116);
-FieldVal117 := TSFBool.CreateUndefined(Script105, False, 'traceEnabled');
-Script105.AddCustomFieldOrEvent(FieldVal117);
-FieldVal118 := TMFFloat.CreateUndefined(Script105, True, 'key');
-Script105.AddCustomFieldOrEvent(FieldVal118);
-FieldVal119 := TMFVec3f.CreateUndefined(Script105, True, 'keyValuePosition');
-Script105.AddCustomFieldOrEvent(FieldVal119);
-FieldVal120 := TMFRotation.CreateUndefined(Script105, True, 'keyValueOrientation');
-Script105.AddCustomFieldOrEvent(FieldVal120);
-Script105.FieldOrEvent('description', True).IsClauseNamesAdd('description');
-Script105.FieldOrEvent('enabled', True).IsClauseNamesAdd('enabled');
-Script105.FieldOrEvent('moves', True).IsClauseNamesAdd('moves');
-Script105.FieldOrEvent('initialPosition', True).IsClauseNamesAdd('initialPosition');
-Script105.FieldOrEvent('initialOrientation', True).IsClauseNamesAdd('initialOrientation');
-Script105.FieldOrEvent('initialAimPoint', True).IsClauseNamesAdd('initialAimPoint');
-Script105.FieldOrEvent('initialFieldOfView', True).IsClauseNamesAdd('initialFieldOfView');
-Script105.FieldOrEvent('initialFStop', True).IsClauseNamesAdd('initialFStop');
-Script105.FieldOrEvent('initialFocusDistance', True).IsClauseNamesAdd('initialFocusDistance');
-Script105.FieldOrEvent('shotDuration', True).IsClauseNamesAdd('shotDuration');
-Script105.FieldOrEvent('isActive', True).IsClauseNamesAdd('isActive');
-Script105.FieldOrEvent('traceEnabled', True).IsClauseNamesAdd('traceEnabled');
-Script105.SetUrl(['compiled:' + LineEnding +
-  'initialize=Script105_initialize' + LineEnding +
-  'set_description=Script105_set_description' + LineEnding +
-  'description=Script105_description' + LineEnding +
-  'set_enabled=Script105_set_enabled' + LineEnding +
-  'enabled=Script105_enabled' + LineEnding +
-  'set_moves=Script105_set_moves' + LineEnding +
-  'moves=Script105_moves' + LineEnding +
-  'set_initialPosition=Script105_set_initialPosition' + LineEnding +
-  'initialPosition=Script105_initialPosition' + LineEnding +
-  'set_initialOrientation=Script105_set_initialOrientation' + LineEnding +
-  'initialOrientation=Script105_initialOrientation' + LineEnding +
-  'set_initialAimPoint=Script105_set_initialAimPoint' + LineEnding +
-  'initialAimPoint=Script105_initialAimPoint' + LineEnding +
-  'set_initialFieldOfView=Script105_set_initialFieldOfView' + LineEnding +
-  'initialFieldOfView=Script105_initialFieldOfView' + LineEnding +
-  'set_initialFStop=Script105_set_initialFStop' + LineEnding +
-  'initialFStop=Script105_initialFStop' + LineEnding +
-  'set_initialFocusDistance=Script105_set_initialFocusDistance' + LineEnding +
-  'initialFocusDistance=Script105_initialFocusDistance' + LineEnding +
-  'set_key=Script105_set_key' + LineEnding +
-  'key=Script105_key' + LineEnding +
-  'set_keyValuePosition=Script105_set_keyValuePosition' + LineEnding +
-  'keyValuePosition=Script105_keyValuePosition' + LineEnding +
-  'set_keyValueOrientation=Script105_set_keyValueOrientation' + LineEnding +
-  'keyValueOrientation=Script105_keyValueOrientation']);
-ProtoDeclare90.Node.FdChildren.Add(Script105);
-X3D0.AddPrototype(ProtoDeclare90);
-ProtoDeclare121 := CreateEmptyPrototype('CameraMovement');
-ProtoDeclare121.X3DName := 'CameraMovement';
-FieldVal123 := TSFString.CreateUndefined(nil, True, 'description');
-FieldDecl123 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl123.FieldOrEvent := FieldVal123;
-FieldVal123.ParentInterfaceDeclaration := FieldDecl123;
-ProtoDeclare121.InterfaceDeclarations.Add(FieldDecl123);
-FieldVal124 := TSFBool.Create(nil, True, 'enabled', True);
-FieldDecl124 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl124.FieldOrEvent := FieldVal124;
-FieldVal124.ParentInterfaceDeclaration := FieldDecl124;
-ProtoDeclare121.InterfaceDeclarations.Add(FieldDecl124);
+Script107.AddCustomFieldOrEvent(FieldVal112);
+FieldVal113 := TSFVec3f.CreateUndefined(Script107, True, 'initialAimPoint');
+Script107.AddCustomFieldOrEvent(FieldVal113);
+FieldVal114 := TSFFloat.CreateUndefined(Script107, True, 'initialFieldOfView');
+Script107.AddCustomFieldOrEvent(FieldVal114);
+FieldVal115 := TSFFloat.CreateUndefined(Script107, True, 'initialFStop');
+Script107.AddCustomFieldOrEvent(FieldVal115);
+FieldVal116 := TSFFloat.CreateUndefined(Script107, True, 'initialFocusDistance');
+Script107.AddCustomFieldOrEvent(FieldVal116);
+FieldVal117 := TSFTime.CreateEvent(Script107, 'shotDuration', False);
+Script107.AddCustomFieldOrEvent(FieldVal117);
+FieldVal118 := TSFBool.CreateEvent(Script107, 'isActive', False);
+Script107.AddCustomFieldOrEvent(FieldVal118);
+FieldVal119 := TSFBool.CreateUndefined(Script107, False, 'traceEnabled');
+Script107.AddCustomFieldOrEvent(FieldVal119);
+FieldVal120 := TMFFloat.CreateUndefined(Script107, True, 'key');
+Script107.AddCustomFieldOrEvent(FieldVal120);
+FieldVal121 := TMFVec3f.CreateUndefined(Script107, True, 'keyValuePosition');
+Script107.AddCustomFieldOrEvent(FieldVal121);
+FieldVal122 := TMFRotation.CreateUndefined(Script107, True, 'keyValueOrientation');
+Script107.AddCustomFieldOrEvent(FieldVal122);
+Script107.FieldOrEvent('description', True).IsClauseNamesAdd('description');
+Script107.FieldOrEvent('enabled', True).IsClauseNamesAdd('enabled');
+Script107.FieldOrEvent('moves', True).IsClauseNamesAdd('moves');
+Script107.FieldOrEvent('initialPosition', True).IsClauseNamesAdd('initialPosition');
+Script107.FieldOrEvent('initialOrientation', True).IsClauseNamesAdd('initialOrientation');
+Script107.FieldOrEvent('initialAimPoint', True).IsClauseNamesAdd('initialAimPoint');
+Script107.FieldOrEvent('initialFieldOfView', True).IsClauseNamesAdd('initialFieldOfView');
+Script107.FieldOrEvent('initialFStop', True).IsClauseNamesAdd('initialFStop');
+Script107.FieldOrEvent('initialFocusDistance', True).IsClauseNamesAdd('initialFocusDistance');
+Script107.FieldOrEvent('shotDuration', True).IsClauseNamesAdd('shotDuration');
+Script107.FieldOrEvent('isActive', True).IsClauseNamesAdd('isActive');
+Script107.FieldOrEvent('traceEnabled', True).IsClauseNamesAdd('traceEnabled');
+Script107.SetUrl(['compiled:' + LineEnding +
+  'initialize=Script107_initialize' + LineEnding +
+  'set_description=Script107_set_description' + LineEnding +
+  'description=Script107_description' + LineEnding +
+  'set_enabled=Script107_set_enabled' + LineEnding +
+  'enabled=Script107_enabled' + LineEnding +
+  'set_moves=Script107_set_moves' + LineEnding +
+  'moves=Script107_moves' + LineEnding +
+  'set_initialPosition=Script107_set_initialPosition' + LineEnding +
+  'initialPosition=Script107_initialPosition' + LineEnding +
+  'set_initialOrientation=Script107_set_initialOrientation' + LineEnding +
+  'initialOrientation=Script107_initialOrientation' + LineEnding +
+  'set_initialAimPoint=Script107_set_initialAimPoint' + LineEnding +
+  'initialAimPoint=Script107_initialAimPoint' + LineEnding +
+  'set_initialFieldOfView=Script107_set_initialFieldOfView' + LineEnding +
+  'initialFieldOfView=Script107_initialFieldOfView' + LineEnding +
+  'set_initialFStop=Script107_set_initialFStop' + LineEnding +
+  'initialFStop=Script107_initialFStop' + LineEnding +
+  'set_initialFocusDistance=Script107_set_initialFocusDistance' + LineEnding +
+  'initialFocusDistance=Script107_initialFocusDistance' + LineEnding +
+  'set_key=Script107_set_key' + LineEnding +
+  'key=Script107_key' + LineEnding +
+  'set_keyValuePosition=Script107_set_keyValuePosition' + LineEnding +
+  'keyValuePosition=Script107_keyValuePosition' + LineEnding +
+  'set_keyValueOrientation=Script107_set_keyValueOrientation' + LineEnding +
+  'keyValueOrientation=Script107_keyValueOrientation']);
+ProtoDeclare92.Node.FdChildren.Add(Script107);
+{ Add any ROUTEs here, going from Script to other nodes within ProtoBody }
+X3D0.AddPrototype(ProtoDeclare92);
+{ =============== CameraMovement ============== }
+ProtoDeclare123 := CreateEmptyPrototype('CameraMovement');
+ProtoDeclare123.X3DName := 'CameraMovement';
 end;
 
 procedure InitCameraPrototypesPart10;
 begin
-FieldVal125 := TSFFloat.CreateUndefined(nil, True, 'duration');
+FieldVal125 := TSFString.CreateUndefined(nil, True, 'description');
 FieldDecl125 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl125.FieldOrEvent := FieldVal125;
 FieldVal125.ParentInterfaceDeclaration := FieldDecl125;
-ProtoDeclare121.InterfaceDeclarations.Add(FieldDecl125);
-FieldVal126 := TSFVec3f.Create(nil, True, 'goalPosition', Vector3(0, 0, 10));
+ProtoDeclare123.InterfaceDeclarations.Add(FieldDecl125);
+FieldVal126 := TSFBool.Create(nil, True, 'enabled', True);
 FieldDecl126 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl126.FieldOrEvent := FieldVal126;
 FieldVal126.ParentInterfaceDeclaration := FieldDecl126;
-ProtoDeclare121.InterfaceDeclarations.Add(FieldDecl126);
-FieldVal127 := TSFRotation.CreateUndefined(nil, True, 'goalOrientation');
+ProtoDeclare123.InterfaceDeclarations.Add(FieldDecl126);
+FieldVal127 := TSFFloat.Create(nil, True, 'duration', 0);
 FieldDecl127 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl127.FieldOrEvent := FieldVal127;
 FieldVal127.ParentInterfaceDeclaration := FieldDecl127;
-ProtoDeclare121.InterfaceDeclarations.Add(FieldDecl127);
-FieldVal128 := TSFBool.CreateUndefined(nil, True, 'tracking');
+ProtoDeclare123.InterfaceDeclarations.Add(FieldDecl127);
+FieldVal128 := TSFVec3f.Create(nil, True, 'goalPosition', Vector3(0, 0, 10));
 FieldDecl128 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl128.FieldOrEvent := FieldVal128;
 FieldVal128.ParentInterfaceDeclaration := FieldDecl128;
-ProtoDeclare121.InterfaceDeclarations.Add(FieldDecl128);
-FieldVal129 := TSFVec3f.CreateUndefined(nil, True, 'goalAimPoint');
+ProtoDeclare123.InterfaceDeclarations.Add(FieldDecl128);
+FieldVal129 := TSFRotation.Create(nil, True, 'goalOrientation', Vector4(0, 0, 1, 0));
 FieldDecl129 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl129.FieldOrEvent := FieldVal129;
 FieldVal129.ParentInterfaceDeclaration := FieldDecl129;
-ProtoDeclare121.InterfaceDeclarations.Add(FieldDecl129);
-FieldVal130 := TSFFloat.Create(nil, True, 'goalFieldOfView', 0.7854);
+ProtoDeclare123.InterfaceDeclarations.Add(FieldDecl129);
+FieldVal130 := TSFBool.Create(nil, True, 'tracking', False);
 FieldDecl130 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl130.FieldOrEvent := FieldVal130;
 FieldVal130.ParentInterfaceDeclaration := FieldDecl130;
-ProtoDeclare121.InterfaceDeclarations.Add(FieldDecl130);
-FieldVal131 := TSFFloat.Create(nil, True, 'goalFStop', 5.6);
+ProtoDeclare123.InterfaceDeclarations.Add(FieldDecl130);
+FieldVal131 := TSFVec3f.Create(nil, True, 'goalAimPoint', Vector3(0, 0, 0));
 FieldDecl131 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl131.FieldOrEvent := FieldVal131;
 FieldVal131.ParentInterfaceDeclaration := FieldDecl131;
-ProtoDeclare121.InterfaceDeclarations.Add(FieldDecl131);
-FieldVal132 := TSFFloat.Create(nil, True, 'goalFocusDistance', 10);
+ProtoDeclare123.InterfaceDeclarations.Add(FieldDecl131);
+FieldVal132 := TSFFloat.Create(nil, True, 'goalFieldOfView', 0.7854);
 FieldDecl132 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl132.FieldOrEvent := FieldVal132;
 FieldVal132.ParentInterfaceDeclaration := FieldDecl132;
-ProtoDeclare121.InterfaceDeclarations.Add(FieldDecl132);
+ProtoDeclare123.InterfaceDeclarations.Add(FieldDecl132);
 end;
 
 procedure InitCameraPrototypesPart11;
 begin
-FieldVal133 := TSFBool.CreateEvent(nil, 'isActive', False);
+FieldVal133 := TSFFloat.Create(nil, True, 'goalFStop', 5.6);
 FieldDecl133 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl133.FieldOrEvent := FieldVal133;
 FieldVal133.ParentInterfaceDeclaration := FieldDecl133;
-ProtoDeclare121.InterfaceDeclarations.Add(FieldDecl133);
-FieldVal134 := TSFBool.CreateUndefined(nil, False, 'traceEnabled');
+ProtoDeclare123.InterfaceDeclarations.Add(FieldDecl133);
+FieldVal134 := TSFFloat.Create(nil, True, 'goalFocusDistance', 10);
 FieldDecl134 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl134.FieldOrEvent := FieldVal134;
 FieldVal134.ParentInterfaceDeclaration := FieldDecl134;
-ProtoDeclare121.InterfaceDeclarations.Add(FieldDecl134);
-Script136 := TScriptNode.Create;
-Script136.X3DName := 'CameraMovementScript';
-Script136.DirectOutput := True;
-Script136.MustEvaluate := True;
-FieldVal137 := TSFString.CreateUndefined(Script136, True, 'description');
-Script136.AddCustomFieldOrEvent(FieldVal137);
-FieldVal138 := TSFBool.CreateUndefined(Script136, True, 'enabled');
-Script136.AddCustomFieldOrEvent(FieldVal138);
-FieldVal139 := TSFFloat.CreateUndefined(Script136, True, 'duration');
-Script136.AddCustomFieldOrEvent(FieldVal139);
-FieldVal140 := TSFVec3f.CreateUndefined(Script136, True, 'goalPosition');
-Script136.AddCustomFieldOrEvent(FieldVal140);
-FieldVal141 := TSFRotation.CreateUndefined(Script136, True, 'goalOrientation');
-Script136.AddCustomFieldOrEvent(FieldVal141);
-FieldVal142 := TSFBool.CreateUndefined(Script136, True, 'tracking');
-Script136.AddCustomFieldOrEvent(FieldVal142);
-FieldVal143 := TSFVec3f.CreateUndefined(Script136, True, 'goalAimPoint');
-Script136.AddCustomFieldOrEvent(FieldVal143);
-FieldVal144 := TSFFloat.CreateUndefined(Script136, True, 'goalFieldOfView');
-Script136.AddCustomFieldOrEvent(FieldVal144);
-FieldVal145 := TSFFloat.CreateUndefined(Script136, True, 'goalFStop');
-Script136.AddCustomFieldOrEvent(FieldVal145);
-FieldVal146 := TSFFloat.CreateUndefined(Script136, True, 'goalFocusDistance');
-Script136.AddCustomFieldOrEvent(FieldVal146);
-FieldVal147 := TSFBool.CreateEvent(Script136, 'isActive', False);
-Script136.AddCustomFieldOrEvent(FieldVal147);
-FieldVal148 := TSFBool.CreateUndefined(Script136, False, 'traceEnabled');
-Script136.AddCustomFieldOrEvent(FieldVal148);
-Script136.FieldOrEvent('description', True).IsClauseNamesAdd('description');
-Script136.FieldOrEvent('enabled', True).IsClauseNamesAdd('enabled');
+ProtoDeclare123.InterfaceDeclarations.Add(FieldDecl134);
+FieldVal135 := TSFBool.CreateEvent(nil, 'isActive', False);
+FieldDecl135 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl135.FieldOrEvent := FieldVal135;
+FieldVal135.ParentInterfaceDeclaration := FieldDecl135;
+ProtoDeclare123.InterfaceDeclarations.Add(FieldDecl135);
+FieldVal136 := TSFBool.Create(nil, False, 'traceEnabled', False);
+FieldDecl136 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl136.FieldOrEvent := FieldVal136;
+FieldVal136.ParentInterfaceDeclaration := FieldDecl136;
+ProtoDeclare123.InterfaceDeclarations.Add(FieldDecl136);
+{ First node determines node type of this prototype }
+{ Subsequent nodes do not render, but still must be a valid X3D subgraph }
+{ Script holds CameraMovement initialization values for query by parent CameraShot, and also permits changing values via events }
+Script138 := TScriptNode.Create;
+Script138.X3DName := 'CameraMovementScript';
+Script138.DirectOutput := True;
+Script138.MustEvaluate := True;
+FieldVal139 := TSFString.CreateUndefined(Script138, True, 'description');
+Script138.AddCustomFieldOrEvent(FieldVal139);
+FieldVal140 := TSFBool.CreateUndefined(Script138, True, 'enabled');
+Script138.AddCustomFieldOrEvent(FieldVal140);
+FieldVal141 := TSFFloat.CreateUndefined(Script138, True, 'duration');
+Script138.AddCustomFieldOrEvent(FieldVal141);
+FieldVal142 := TSFVec3f.CreateUndefined(Script138, True, 'goalPosition');
+Script138.AddCustomFieldOrEvent(FieldVal142);
+FieldVal143 := TSFRotation.CreateUndefined(Script138, True, 'goalOrientation');
+Script138.AddCustomFieldOrEvent(FieldVal143);
+FieldVal144 := TSFBool.CreateUndefined(Script138, True, 'tracking');
+Script138.AddCustomFieldOrEvent(FieldVal144);
+FieldVal145 := TSFVec3f.CreateUndefined(Script138, True, 'goalAimPoint');
 end;
 
 procedure InitCameraPrototypesPart12;
 begin
-Script136.FieldOrEvent('duration', True).IsClauseNamesAdd('duration');
-Script136.FieldOrEvent('goalPosition', True).IsClauseNamesAdd('goalPosition');
-Script136.FieldOrEvent('goalOrientation', True).IsClauseNamesAdd('goalOrientation');
-Script136.FieldOrEvent('tracking', True).IsClauseNamesAdd('tracking');
-Script136.FieldOrEvent('goalAimPoint', True).IsClauseNamesAdd('goalAimPoint');
-Script136.FieldOrEvent('goalFieldOfView', True).IsClauseNamesAdd('goalFieldOfView');
-Script136.FieldOrEvent('goalFStop', True).IsClauseNamesAdd('goalFStop');
-Script136.FieldOrEvent('goalFocusDistance', True).IsClauseNamesAdd('goalFocusDistance');
-Script136.FieldOrEvent('isActive', True).IsClauseNamesAdd('isActive');
-Script136.FieldOrEvent('traceEnabled', True).IsClauseNamesAdd('traceEnabled');
-Script136.SetUrl(['compiled:' + LineEnding +
-  'initialize=Script136_initialize' + LineEnding +
-  'set_goalAimPoint=Script136_set_goalAimPoint' + LineEnding +
-  'goalAimPoint=Script136_goalAimPoint' + LineEnding +
-  'set_description=Script136_set_description' + LineEnding +
-  'description=Script136_description' + LineEnding +
-  'set_enabled=Script136_set_enabled' + LineEnding +
-  'enabled=Script136_enabled' + LineEnding +
-  'set_duration=Script136_set_duration' + LineEnding +
-  'duration=Script136_duration' + LineEnding +
-  'set_goalPosition=Script136_set_goalPosition' + LineEnding +
-  'goalPosition=Script136_goalPosition' + LineEnding +
-  'set_goalOrientation=Script136_set_goalOrientation' + LineEnding +
-  'goalOrientation=Script136_goalOrientation' + LineEnding +
-  'set_tracking=Script136_set_tracking' + LineEnding +
-  'tracking=Script136_tracking' + LineEnding +
-  'set_goalFieldOfView=Script136_set_goalFieldOfView' + LineEnding +
-  'goalFieldOfView=Script136_goalFieldOfView' + LineEnding +
-  'set_goalFStop=Script136_set_goalFStop' + LineEnding +
-  'goalFStop=Script136_goalFStop' + LineEnding +
-  'set_goalFocusDistance=Script136_set_goalFocusDistance' + LineEnding +
-  'goalFocusDistance=Script136_goalFocusDistance']);
-ProtoDeclare121.Node.FdChildren.Add(Script136);
-X3D0.AddPrototype(ProtoDeclare121);
-ProtoDeclare149 := CreateEmptyPrototype('OfflineRender');
-ProtoDeclare149.X3DName := 'OfflineRender';
-FieldVal151 := TSFString.CreateUndefined(nil, True, 'description');
-FieldDecl151 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl151.FieldOrEvent := FieldVal151;
-FieldVal151.ParentInterfaceDeclaration := FieldDecl151;
-ProtoDeclare149.InterfaceDeclarations.Add(FieldDecl151);
-FieldVal152 := TSFBool.Create(nil, True, 'enabled', True);
-FieldDecl152 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl152.FieldOrEvent := FieldVal152;
-FieldVal152.ParentInterfaceDeclaration := FieldDecl152;
-ProtoDeclare149.InterfaceDeclarations.Add(FieldDecl152);
-FieldVal153 := TSFFloat.Create(nil, True, 'frameRate', 30);
+Script138.AddCustomFieldOrEvent(FieldVal145);
+FieldVal146 := TSFFloat.CreateUndefined(Script138, True, 'goalFieldOfView');
+Script138.AddCustomFieldOrEvent(FieldVal146);
+FieldVal147 := TSFFloat.CreateUndefined(Script138, True, 'goalFStop');
+Script138.AddCustomFieldOrEvent(FieldVal147);
+FieldVal148 := TSFFloat.CreateUndefined(Script138, True, 'goalFocusDistance');
+Script138.AddCustomFieldOrEvent(FieldVal148);
+FieldVal149 := TSFBool.CreateEvent(Script138, 'isActive', False);
+Script138.AddCustomFieldOrEvent(FieldVal149);
+FieldVal150 := TSFBool.CreateUndefined(Script138, False, 'traceEnabled');
+Script138.AddCustomFieldOrEvent(FieldVal150);
+Script138.FieldOrEvent('description', True).IsClauseNamesAdd('description');
+Script138.FieldOrEvent('enabled', True).IsClauseNamesAdd('enabled');
+Script138.FieldOrEvent('duration', True).IsClauseNamesAdd('duration');
+Script138.FieldOrEvent('goalPosition', True).IsClauseNamesAdd('goalPosition');
+Script138.FieldOrEvent('goalOrientation', True).IsClauseNamesAdd('goalOrientation');
+Script138.FieldOrEvent('tracking', True).IsClauseNamesAdd('tracking');
+Script138.FieldOrEvent('goalAimPoint', True).IsClauseNamesAdd('goalAimPoint');
+Script138.FieldOrEvent('goalFieldOfView', True).IsClauseNamesAdd('goalFieldOfView');
+Script138.FieldOrEvent('goalFStop', True).IsClauseNamesAdd('goalFStop');
+Script138.FieldOrEvent('goalFocusDistance', True).IsClauseNamesAdd('goalFocusDistance');
+Script138.FieldOrEvent('isActive', True).IsClauseNamesAdd('isActive');
+Script138.FieldOrEvent('traceEnabled', True).IsClauseNamesAdd('traceEnabled');
+Script138.SetUrl(['compiled:' + LineEnding +
+  'initialize=Script138_initialize' + LineEnding +
+  'set_goalAimPoint=Script138_set_goalAimPoint' + LineEnding +
+  'goalAimPoint=Script138_goalAimPoint' + LineEnding +
+  'set_description=Script138_set_description' + LineEnding +
+  'description=Script138_description' + LineEnding +
+  'set_enabled=Script138_set_enabled' + LineEnding +
+  'enabled=Script138_enabled' + LineEnding +
+  'set_duration=Script138_set_duration' + LineEnding +
+  'duration=Script138_duration' + LineEnding +
+  'set_goalPosition=Script138_set_goalPosition' + LineEnding +
+  'goalPosition=Script138_goalPosition' + LineEnding +
+  'set_goalOrientation=Script138_set_goalOrientation' + LineEnding +
+  'goalOrientation=Script138_goalOrientation' + LineEnding +
+  'set_tracking=Script138_set_tracking' + LineEnding +
+  'tracking=Script138_tracking' + LineEnding +
+  'set_goalFieldOfView=Script138_set_goalFieldOfView' + LineEnding +
+  'goalFieldOfView=Script138_goalFieldOfView' + LineEnding +
+  'set_goalFStop=Script138_set_goalFStop' + LineEnding +
+  'goalFStop=Script138_goalFStop' + LineEnding +
+  'set_goalFocusDistance=Script138_set_goalFocusDistance' + LineEnding +
+  'goalFocusDistance=Script138_goalFocusDistance']);
+ProtoDeclare123.Node.FdChildren.Add(Script138);
+{ Add any ROUTEs here, going from Script to other nodes within ProtoBody }
+X3D0.AddPrototype(ProtoDeclare123);
+{ =============== OfflineRender ============== }
+ProtoDeclare151 := CreateEmptyPrototype('OfflineRender');
+ProtoDeclare151.X3DName := 'OfflineRender';
+FieldVal153 := TSFString.CreateUndefined(nil, True, 'description');
 FieldDecl153 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl153.FieldOrEvent := FieldVal153;
 FieldVal153.ParentInterfaceDeclaration := FieldDecl153;
-ProtoDeclare149.InterfaceDeclarations.Add(FieldDecl153);
-FieldVal154 := TSFVec2f.Create(nil, True, 'frameSize', Vector2(640, 480));
+ProtoDeclare151.InterfaceDeclarations.Add(FieldDecl153);
+FieldVal154 := TSFBool.Create(nil, True, 'enabled', True);
 FieldDecl154 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl154.FieldOrEvent := FieldVal154;
 FieldVal154.ParentInterfaceDeclaration := FieldDecl154;
-ProtoDeclare149.InterfaceDeclarations.Add(FieldDecl154);
-FieldVal155 := TSFFloat.Create(nil, True, 'pixelAspectRatio', 1.33);
-FieldDecl155 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl155.FieldOrEvent := FieldVal155;
-FieldVal155.ParentInterfaceDeclaration := FieldDecl155;
-ProtoDeclare149.InterfaceDeclarations.Add(FieldDecl155);
+ProtoDeclare151.InterfaceDeclarations.Add(FieldDecl154);
 end;
 
 procedure InitCameraPrototypesPart13;
 begin
-FieldVal156 := TSFTime.CreateEvent(nil, 'set_startTime', True);
+FieldVal155 := TSFFloat.Create(nil, True, 'frameRate', 30);
+FieldDecl155 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl155.FieldOrEvent := FieldVal155;
+FieldVal155.ParentInterfaceDeclaration := FieldDecl155;
+ProtoDeclare151.InterfaceDeclarations.Add(FieldDecl155);
+FieldVal156 := TSFVec2f.Create(nil, True, 'frameSize', Vector2(640, 480));
 FieldDecl156 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl156.FieldOrEvent := FieldVal156;
 FieldVal156.ParentInterfaceDeclaration := FieldDecl156;
-ProtoDeclare149.InterfaceDeclarations.Add(FieldDecl156);
-FieldVal157 := TSFFloat.CreateEvent(nil, 'progress', False);
+ProtoDeclare151.InterfaceDeclarations.Add(FieldDecl156);
+FieldVal157 := TSFFloat.Create(nil, True, 'pixelAspectRatio', 1.33);
 FieldDecl157 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl157.FieldOrEvent := FieldVal157;
 FieldVal157.ParentInterfaceDeclaration := FieldDecl157;
-ProtoDeclare149.InterfaceDeclarations.Add(FieldDecl157);
-FieldVal158 := TSFTime.CreateEvent(nil, 'renderCompleteTime', False);
+ProtoDeclare151.InterfaceDeclarations.Add(FieldDecl157);
+FieldVal158 := TSFTime.CreateEvent(nil, 'set_startTime', True);
 FieldDecl158 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl158.FieldOrEvent := FieldVal158;
 FieldVal158.ParentInterfaceDeclaration := FieldDecl158;
-ProtoDeclare149.InterfaceDeclarations.Add(FieldDecl158);
-FieldVal159 := TMFString.Create(nil, False, 'movieFormat', ['mpeg', 'png']);
+ProtoDeclare151.InterfaceDeclarations.Add(FieldDecl158);
+FieldVal159 := TSFFloat.CreateEvent(nil, 'progress', False);
 FieldDecl159 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl159.FieldOrEvent := FieldVal159;
 FieldVal159.ParentInterfaceDeclaration := FieldDecl159;
-ProtoDeclare149.InterfaceDeclarations.Add(FieldDecl159);
-FieldVal160 := TMFString.Create(nil, False, 'imageFormat', ['png', 'mpeg']);
+ProtoDeclare151.InterfaceDeclarations.Add(FieldDecl159);
+FieldVal160 := TSFTime.CreateEvent(nil, 'renderCompleteTime', False);
 FieldDecl160 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl160.FieldOrEvent := FieldVal160;
 FieldVal160.ParentInterfaceDeclaration := FieldDecl160;
-ProtoDeclare149.InterfaceDeclarations.Add(FieldDecl160);
-FieldVal161 := TSFBool.CreateUndefined(nil, False, 'traceEnabled');
+ProtoDeclare151.InterfaceDeclarations.Add(FieldDecl160);
+FieldVal161 := TMFString.Create(nil, False, 'movieFormat', ['mpeg', 'png']);
 FieldDecl161 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl161.FieldOrEvent := FieldVal161;
 FieldVal161.ParentInterfaceDeclaration := FieldDecl161;
-ProtoDeclare149.InterfaceDeclarations.Add(FieldDecl161);
-Script163 := TScriptNode.Create;
-Script163.X3DName := 'OfflineRenderScript';
-Script163.MustEvaluate := True;
-FieldVal164 := TSFString.CreateUndefined(Script163, True, 'description');
-Script163.AddCustomFieldOrEvent(FieldVal164);
-FieldVal165 := TSFBool.CreateUndefined(Script163, True, 'enabled');
-Script163.AddCustomFieldOrEvent(FieldVal165);
-FieldVal166 := TSFFloat.CreateUndefined(Script163, True, 'frameRate');
-Script163.AddCustomFieldOrEvent(FieldVal166);
-FieldVal167 := TSFVec2f.CreateUndefined(Script163, True, 'frameSize');
+ProtoDeclare151.InterfaceDeclarations.Add(FieldDecl161);
+FieldVal162 := TMFString.Create(nil, False, 'imageFormat', ['png', 'mpeg']);
+FieldDecl162 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl162.FieldOrEvent := FieldVal162;
+FieldVal162.ParentInterfaceDeclaration := FieldDecl162;
+ProtoDeclare151.InterfaceDeclarations.Add(FieldDecl162);
 end;
 
 procedure InitCameraPrototypesPart14;
 begin
-Script163.AddCustomFieldOrEvent(FieldVal167);
-FieldVal168 := TSFFloat.CreateUndefined(Script163, True, 'pixelAspectRatio');
-Script163.AddCustomFieldOrEvent(FieldVal168);
-FieldVal169 := TSFTime.CreateEvent(Script163, 'set_startTime', True);
-Script163.AddCustomFieldOrEvent(FieldVal169);
-FieldVal170 := TSFFloat.CreateEvent(Script163, 'progress', False);
-Script163.AddCustomFieldOrEvent(FieldVal170);
-FieldVal171 := TSFTime.CreateEvent(Script163, 'renderCompleteTime', False);
-Script163.AddCustomFieldOrEvent(FieldVal171);
-FieldVal172 := TMFString.CreateUndefined(Script163, False, 'movieFormat');
-Script163.AddCustomFieldOrEvent(FieldVal172);
-FieldVal173 := TMFString.CreateUndefined(Script163, False, 'imageFormat');
-Script163.AddCustomFieldOrEvent(FieldVal173);
-FieldVal174 := TSFBool.CreateUndefined(Script163, False, 'traceEnabled');
-Script163.AddCustomFieldOrEvent(FieldVal174);
-Script163.FieldOrEvent('description', True).IsClauseNamesAdd('description');
-Script163.FieldOrEvent('enabled', True).IsClauseNamesAdd('enabled');
-Script163.FieldOrEvent('frameRate', True).IsClauseNamesAdd('frameRate');
-Script163.FieldOrEvent('frameSize', True).IsClauseNamesAdd('frameSize');
-Script163.FieldOrEvent('pixelAspectRatio', True).IsClauseNamesAdd('pixelAspectRatio');
-Script163.FieldOrEvent('set_startTime', True).IsClauseNamesAdd('set_startTime');
-Script163.FieldOrEvent('progress', True).IsClauseNamesAdd('progress');
-Script163.FieldOrEvent('renderCompleteTime', True).IsClauseNamesAdd('renderCompleteTime');
-Script163.FieldOrEvent('movieFormat', True).IsClauseNamesAdd('movieFormat');
-Script163.FieldOrEvent('imageFormat', True).IsClauseNamesAdd('imageFormat');
-Script163.FieldOrEvent('traceEnabled', True).IsClauseNamesAdd('traceEnabled');
-Script163.SetUrl(['compiled:' + LineEnding +
-  'initialize=Script163_initialize' + LineEnding +
-  'set_description=Script163_set_description' + LineEnding +
-  'description=Script163_description' + LineEnding +
-  'set_enabled=Script163_set_enabled' + LineEnding +
-  'enabled=Script163_enabled' + LineEnding +
-  'set_frameRate=Script163_set_frameRate' + LineEnding +
-  'frameRate=Script163_frameRate' + LineEnding +
-  'set_frameSize=Script163_set_frameSize' + LineEnding +
-  'frameSize=Script163_frameSize' + LineEnding +
-  'set_pixelAspectRatio=Script163_set_pixelAspectRatio' + LineEnding +
-  'pixelAspectRatio=Script163_pixelAspectRatio' + LineEnding +
-  'set_startTime=Script163_set_startTime']);
-ProtoDeclare149.Node.FdChildren.Add(Script163);
-X3D0.AddPrototype(ProtoDeclare149);
-Background175 := TBackgroundNode.Create;
-Background175.SetSkyColor([Vector3(0.282353, 0.380392, 0.470588)]);
-Group14.FdChildren.Add(Background175);
-Anchor176 := TAnchorNode.Create;
-Anchor176.Description := 'launch CameraExample scene';
-Anchor176.SetUrl(['CameraExamples.x3d', 'https://www.web3d.org/x3d/content/examples/Basic/development/CameraExamples.x3d', 'CameraExamples.wrl', 'https://www.web3d.org/x3d/content/examples/Basic/development/CameraExamples.wrl']);
-Transform177 := TTransformNode.Create;
-Shape178 := TShapeNode.Create;
-Appearance179 := TAppearanceNode.Create;
-Material180 := TMaterialNode.Create;
-Material180.DiffuseColor := Vector3(1, 1, 0.2);
+FieldVal163 := TSFBool.Create(nil, False, 'traceEnabled', False);
+FieldDecl163 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl163.FieldOrEvent := FieldVal163;
+FieldVal163.ParentInterfaceDeclaration := FieldDecl163;
+ProtoDeclare151.InterfaceDeclarations.Add(FieldDecl163);
+{ First node determines node type of this prototype }
+{ Subsequent nodes do not render, but still must be a valid X3D subgraph }
+Script165 := TScriptNode.Create;
+Script165.X3DName := 'OfflineRenderScript';
+Script165.MustEvaluate := True;
+FieldVal166 := TSFString.CreateUndefined(Script165, True, 'description');
+Script165.AddCustomFieldOrEvent(FieldVal166);
+FieldVal167 := TSFBool.CreateUndefined(Script165, True, 'enabled');
+Script165.AddCustomFieldOrEvent(FieldVal167);
+FieldVal168 := TSFFloat.CreateUndefined(Script165, True, 'frameRate');
+Script165.AddCustomFieldOrEvent(FieldVal168);
+FieldVal169 := TSFVec2f.CreateUndefined(Script165, True, 'frameSize');
+Script165.AddCustomFieldOrEvent(FieldVal169);
+FieldVal170 := TSFFloat.CreateUndefined(Script165, True, 'pixelAspectRatio');
+Script165.AddCustomFieldOrEvent(FieldVal170);
+FieldVal171 := TSFTime.CreateEvent(Script165, 'set_startTime', True);
+Script165.AddCustomFieldOrEvent(FieldVal171);
+FieldVal172 := TSFFloat.CreateEvent(Script165, 'progress', False);
+Script165.AddCustomFieldOrEvent(FieldVal172);
+FieldVal173 := TSFTime.CreateEvent(Script165, 'renderCompleteTime', False);
+Script165.AddCustomFieldOrEvent(FieldVal173);
+FieldVal174 := TMFString.CreateUndefined(Script165, False, 'movieFormat');
+Script165.AddCustomFieldOrEvent(FieldVal174);
+FieldVal175 := TMFString.CreateUndefined(Script165, False, 'imageFormat');
+Script165.AddCustomFieldOrEvent(FieldVal175);
+FieldVal176 := TSFBool.CreateUndefined(Script165, False, 'traceEnabled');
+Script165.AddCustomFieldOrEvent(FieldVal176);
+Script165.FieldOrEvent('description', True).IsClauseNamesAdd('description');
+Script165.FieldOrEvent('enabled', True).IsClauseNamesAdd('enabled');
+Script165.FieldOrEvent('frameRate', True).IsClauseNamesAdd('frameRate');
+Script165.FieldOrEvent('frameSize', True).IsClauseNamesAdd('frameSize');
+Script165.FieldOrEvent('pixelAspectRatio', True).IsClauseNamesAdd('pixelAspectRatio');
+Script165.FieldOrEvent('set_startTime', True).IsClauseNamesAdd('set_startTime');
+Script165.FieldOrEvent('progress', True).IsClauseNamesAdd('progress');
+Script165.FieldOrEvent('renderCompleteTime', True).IsClauseNamesAdd('renderCompleteTime');
 end;
 
 procedure InitCameraPrototypesPart15;
 begin
-Appearance179.Material := Material180;
-Shape178.Appearance := Appearance179;
+Script165.FieldOrEvent('movieFormat', True).IsClauseNamesAdd('movieFormat');
+Script165.FieldOrEvent('imageFormat', True).IsClauseNamesAdd('imageFormat');
+Script165.FieldOrEvent('traceEnabled', True).IsClauseNamesAdd('traceEnabled');
+Script165.SetUrl(['compiled:' + LineEnding +
+  'initialize=Script165_initialize' + LineEnding +
+  'set_description=Script165_set_description' + LineEnding +
+  'description=Script165_description' + LineEnding +
+  'set_enabled=Script165_set_enabled' + LineEnding +
+  'enabled=Script165_enabled' + LineEnding +
+  'set_frameRate=Script165_set_frameRate' + LineEnding +
+  'frameRate=Script165_frameRate' + LineEnding +
+  'set_frameSize=Script165_set_frameSize' + LineEnding +
+  'frameSize=Script165_frameSize' + LineEnding +
+  'set_pixelAspectRatio=Script165_set_pixelAspectRatio' + LineEnding +
+  'pixelAspectRatio=Script165_pixelAspectRatio' + LineEnding +
+  'set_startTime=Script165_set_startTime']);
+ProtoDeclare151.Node.FdChildren.Add(Script165);
+{ Add any ROUTEs here, going from Script to other nodes within ProtoBody }
+X3D0.AddPrototype(ProtoDeclare151);
+{ =============== Launch Prototype Example ============== }
+Background177 := TBackgroundNode.Create;
+Background177.SetSkyColor([Vector3(0.282353, 0.380392, 0.470588)]);
+Group16.FdChildren.Add(Background177);
+Anchor178 := TAnchorNode.Create;
+Anchor178.Description := 'launch CameraExample scene';
+Anchor178.SetUrl(['CameraExamples.x3d', 'https://www.web3d.org/x3d/content/examples/Basic/development/CameraExamples.x3d', 'CameraExamples.wrl', 'https://www.web3d.org/x3d/content/examples/Basic/development/CameraExamples.wrl']);
+Transform179 := TTransformNode.Create;
+Shape180 := TShapeNode.Create;
 Text181 := TTextNode.Create;
 Text181.SetText(['CameraPrototypes.x3d', 'defines multiple prototype nodes', 'Click on this text to see', 'CameraExamples.x3d scene']);
 FontStyle182 := TFontStyleNode.Create;
 FontStyle182.Justify := fjMiddle;
 FontStyle182.JustifyMinor := fjMiddle;
 Text181.FontStyle := FontStyle182;
-Shape178.Geometry := Text181;
-Transform177.FdChildren.Add(Shape178);
-Anchor176.FdChildren.Add(Transform177);
-Group14.FdChildren.Add(Anchor176);
-X3D0.AddChildren([Group14]);
+Shape180.Geometry := Text181;
+Appearance183 := TAppearanceNode.Create;
+Material184 := TMaterialNode.Create;
+Material184.DiffuseColor := Vector3(1, 1, 0.2);
+Appearance183.Material := Material184;
+Shape180.Appearance := Appearance183;
+Transform179.FdChildren.Add(Shape180);
+Anchor178.FdChildren.Add(Transform179);
+Group16.FdChildren.Add(Anchor178);
+X3D0.AddChildren([Group16]);
 end;
 
 function CreateCameraPrototypes: TX3DRootNode;
@@ -6706,18 +6725,18 @@ var
   Binder: TCameraPrototypesScriptBinder;
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript46List) do
-    FreeAndNil(CompiledScript46List[_i]);
-  SetLength(CompiledScript46List, 0);
-  for _i := 0 to High(CompiledScript105List) do
-    FreeAndNil(CompiledScript105List[_i]);
-  SetLength(CompiledScript105List, 0);
-  for _i := 0 to High(CompiledScript136List) do
-    FreeAndNil(CompiledScript136List[_i]);
-  SetLength(CompiledScript136List, 0);
-  for _i := 0 to High(CompiledScript163List) do
-    FreeAndNil(CompiledScript163List[_i]);
-  SetLength(CompiledScript163List, 0);
+  for _i := 0 to High(CompiledScript50List) do
+    FreeAndNil(CompiledScript50List[_i]);
+  SetLength(CompiledScript50List, 0);
+  for _i := 0 to High(CompiledScript107List) do
+    FreeAndNil(CompiledScript107List[_i]);
+  SetLength(CompiledScript107List, 0);
+  for _i := 0 to High(CompiledScript138List) do
+    FreeAndNil(CompiledScript138List[_i]);
+  SetLength(CompiledScript138List, 0);
+  for _i := 0 to High(CompiledScript165List) do
+    FreeAndNil(CompiledScript165List[_i]);
+  SetLength(CompiledScript165List, 0);
   InitCameraPrototypesPart0;
   InitCameraPrototypesPart1;
   InitCameraPrototypesPart2;
@@ -6749,29 +6768,29 @@ var
 begin
   Randomize;
   if Scene <> nil then Scene.ListenPressRelease := True;
-  for _i := 0 to High(CompiledScript46List) do
+  for _i := 0 to High(CompiledScript50List) do
   begin
-    CompiledScript46List[_i].RegisterHandlers(Scene);
-    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript46List[_i].Initialized) then
-      CompiledScript46List[_i].Initialize(nil, Scene.NextEventTime);
+    CompiledScript50List[_i].RegisterHandlers(Scene);
+    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript50List[_i].Initialized) then
+      CompiledScript50List[_i].Initialize(nil, Scene.NextEventTime);
   end;
-  for _i := 0 to High(CompiledScript105List) do
+  for _i := 0 to High(CompiledScript107List) do
   begin
-    CompiledScript105List[_i].RegisterHandlers(Scene);
-    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript105List[_i].Initialized) then
-      CompiledScript105List[_i].Initialize(nil, Scene.NextEventTime);
+    CompiledScript107List[_i].RegisterHandlers(Scene);
+    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript107List[_i].Initialized) then
+      CompiledScript107List[_i].Initialize(nil, Scene.NextEventTime);
   end;
-  for _i := 0 to High(CompiledScript136List) do
+  for _i := 0 to High(CompiledScript138List) do
   begin
-    CompiledScript136List[_i].RegisterHandlers(Scene);
-    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript136List[_i].Initialized) then
-      CompiledScript136List[_i].Initialize(nil, Scene.NextEventTime);
+    CompiledScript138List[_i].RegisterHandlers(Scene);
+    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript138List[_i].Initialized) then
+      CompiledScript138List[_i].Initialize(nil, Scene.NextEventTime);
   end;
-  for _i := 0 to High(CompiledScript163List) do
+  for _i := 0 to High(CompiledScript165List) do
   begin
-    CompiledScript163List[_i].RegisterHandlers(Scene);
-    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript163List[_i].Initialized) then
-      CompiledScript163List[_i].Initialize(nil, Scene.NextEventTime);
+    CompiledScript165List[_i].RegisterHandlers(Scene);
+    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript165List[_i].Initialized) then
+      CompiledScript165List[_i].Initialize(nil, Scene.NextEventTime);
   end;
 end;
 
@@ -6779,44 +6798,44 @@ procedure DetachCameraPrototypesScripts;
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript46List) do
+  for _i := 0 to High(CompiledScript50List) do
   begin
-    CompiledScript46List[_i].Detach;
-    FreeAndNil(CompiledScript46List[_i]);
+    CompiledScript50List[_i].Detach;
+    FreeAndNil(CompiledScript50List[_i]);
   end;
-  SetLength(CompiledScript46List, 0);
-  for _i := 0 to High(CompiledScript105List) do
+  SetLength(CompiledScript50List, 0);
+  for _i := 0 to High(CompiledScript107List) do
   begin
-    CompiledScript105List[_i].Detach;
-    FreeAndNil(CompiledScript105List[_i]);
+    CompiledScript107List[_i].Detach;
+    FreeAndNil(CompiledScript107List[_i]);
   end;
-  SetLength(CompiledScript105List, 0);
-  for _i := 0 to High(CompiledScript136List) do
+  SetLength(CompiledScript107List, 0);
+  for _i := 0 to High(CompiledScript138List) do
   begin
-    CompiledScript136List[_i].Detach;
-    FreeAndNil(CompiledScript136List[_i]);
+    CompiledScript138List[_i].Detach;
+    FreeAndNil(CompiledScript138List[_i]);
   end;
-  SetLength(CompiledScript136List, 0);
-  for _i := 0 to High(CompiledScript163List) do
+  SetLength(CompiledScript138List, 0);
+  for _i := 0 to High(CompiledScript165List) do
   begin
-    CompiledScript163List[_i].Detach;
-    FreeAndNil(CompiledScript163List[_i]);
+    CompiledScript165List[_i].Detach;
+    FreeAndNil(CompiledScript165List[_i]);
   end;
-  SetLength(CompiledScript163List, 0);
+  SetLength(CompiledScript165List, 0);
 end;
 
 procedure UpdateCameraPrototypesScripts(const SecondsPassed: Single);
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript46List) do
-    CompiledScript46List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript105List) do
-    CompiledScript105List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript136List) do
-    CompiledScript136List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript163List) do
-    CompiledScript163List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript50List) do
+    CompiledScript50List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript107List) do
+    CompiledScript107List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript138List) do
+    CompiledScript138List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript165List) do
+    CompiledScript165List[_i].Update(SecondsPassed);
 end;
 
 function HandleKeyCameraPrototypesScripts(const AKey: String; const AShift: Boolean; const AAlt: Boolean; const ACtrl: Boolean): Boolean;
@@ -6825,24 +6844,24 @@ begin
 end;
 
 finalization
-  while Length(CompiledScript46List) > 0 do
+  while Length(CompiledScript50List) > 0 do
   begin
-    FreeAndNil(CompiledScript46List[High(CompiledScript46List)]);
-    SetLength(CompiledScript46List, Length(CompiledScript46List) - 1);
+    FreeAndNil(CompiledScript50List[High(CompiledScript50List)]);
+    SetLength(CompiledScript50List, Length(CompiledScript50List) - 1);
   end;
-  while Length(CompiledScript105List) > 0 do
+  while Length(CompiledScript107List) > 0 do
   begin
-    FreeAndNil(CompiledScript105List[High(CompiledScript105List)]);
-    SetLength(CompiledScript105List, Length(CompiledScript105List) - 1);
+    FreeAndNil(CompiledScript107List[High(CompiledScript107List)]);
+    SetLength(CompiledScript107List, Length(CompiledScript107List) - 1);
   end;
-  while Length(CompiledScript136List) > 0 do
+  while Length(CompiledScript138List) > 0 do
   begin
-    FreeAndNil(CompiledScript136List[High(CompiledScript136List)]);
-    SetLength(CompiledScript136List, Length(CompiledScript136List) - 1);
+    FreeAndNil(CompiledScript138List[High(CompiledScript138List)]);
+    SetLength(CompiledScript138List, Length(CompiledScript138List) - 1);
   end;
-  while Length(CompiledScript163List) > 0 do
+  while Length(CompiledScript165List) > 0 do
   begin
-    FreeAndNil(CompiledScript163List[High(CompiledScript163List)]);
-    SetLength(CompiledScript163List, Length(CompiledScript163List) - 1);
+    FreeAndNil(CompiledScript165List[High(CompiledScript165List)]);
+    SetLength(CompiledScript165List, Length(CompiledScript165List) - 1);
   end;
 end.

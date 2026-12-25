@@ -41,10 +41,10 @@ begin
 end;
 
 type
-  TScript19Script_JsTimerKind = (TScript19Script_tkSayLater, TScript19Script_tkDelayedBeep, TScript19Script_tkGeneric);
-  TScript19Script_JsTimer = record
+  TScript21Script_JsTimerKind = (TScript21Script_tkSayLater, TScript21Script_tkDelayedBeep, TScript21Script_tkGeneric);
+  TScript21Script_JsTimer = record
     Id: Integer;
-    Kind: TScript19Script_JsTimerKind;
+    Kind: TScript21Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -53,42 +53,42 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript19Script_JsTimerArray = array of TScript19Script_JsTimer;
-  TScript19Script_JsKeyEvent = record
+  TScript21Script_JsTimerArray = array of TScript21Script_JsTimer;
+  TScript21Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript19Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript19Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript19Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript19Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript19Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript19Script_MFStringArray = array of String;
-  TScript19Script = class
+  TScript21Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript21Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript21Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript21Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript21Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript21Script_MFStringArray = array of String;
+  TScript21Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
     FScriptNode: TScriptNode;
-    FlotteryTickets: TScript19Script_MFStringArray;
+    FlotteryTickets: TScript21Script_MFStringArray;
     FField_lotteryTickets: TMFString;
     FBack_lotteryTickets: TMFString;
     FDirty_lotteryTickets: Boolean;
     FLastTime_set_lotteryTickets: TX3DTime;
     FMasterGain: Single;
-    FTimers: TScript19Script_JsTimerArray;
+    FTimers: TScript21Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript19Script_JsBeepEvent;
-    FOnSpeak: TScript19Script_JsSpeechEvent;
-    FOnStopSpeech: TScript19Script_JsStopSpeechEvent;
-    FOnSaveText: TScript19Script_JsSaveTextEvent;
-    FOnApplyImport: TScript19Script_JsApplyImportEvent;
+    FOnBeep: TScript21Script_JsBeepEvent;
+    FOnSpeak: TScript21Script_JsSpeechEvent;
+    FOnStopSpeech: TScript21Script_JsStopSpeechEvent;
+    FOnSaveText: TScript21Script_JsSaveTextEvent;
+    FOnApplyImport: TScript21Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -96,26 +96,26 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript19Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript21Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
-    function FieldToMFString(const Field: TX3DField): TScript19Script_MFStringArray;
+    function FieldToMFString(const Field: TX3DField): TScript21Script_MFStringArray;
   public
     constructor Create(const AHandlerPrefix: String; const AField_lotteryTickets: TMFString = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript19Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript21Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript19Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript19Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript19Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript19Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript19Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript21Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript21Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript21Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript21Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript21Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Set_lotteryTickets(Value: TX3DField; const Time: TX3DTime);
     procedure OnNotif_set_lotteryTickets(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
   end;
@@ -129,24 +129,24 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group8: TGroupNode;
-  ProtoDeclare9: TX3DPrototype;
-  FieldDecl11: TX3DInterfaceDeclaration;
-  FieldVal11: TMFString;
-  Group13: TGroupNode;
-  Shape14: TShapeNode;
-  Appearance15: TAppearanceNode;
-  Material16: TMaterialNode;
-  Text17: TTextNode;
-  FontStyle18: TFontStyleNode;
-  Script19: TScriptNode;
-  FieldVal20: TMFString;
-  CompiledScript19List: array of TScript19Script;
-  WorldInfo21: TWorldInfoNode;
-  ProtoInstance22: TX3DPrototypeNode;
-  ProtoInstance22Inst: TX3DNode;
+  Group9: TGroupNode;
+  WorldInfo10: TWorldInfoNode;
+  ProtoDeclare11: TX3DPrototype;
+  FieldDecl13: TX3DInterfaceDeclaration;
+  FieldVal13: TMFString;
+  Group15: TGroupNode;
+  Shape16: TShapeNode;
+  Appearance17: TAppearanceNode;
+  Material18: TMaterialNode;
+  Text19: TTextNode;
+  FontStyle20: TFontStyleNode;
+  Script21: TScriptNode;
+  FieldVal22: TMFString;
+  CompiledScript21List: array of TScript21Script;
+  ProtoInstance23: TX3DPrototypeNode;
+  ProtoInstance23Inst: TX3DNode;
 
-constructor TScript19Script.Create(const AHandlerPrefix: String; const AField_lotteryTickets: TMFString = nil);
+constructor TScript21Script.Create(const AHandlerPrefix: String; const AField_lotteryTickets: TMFString = nil);
 var
   _i: Integer;
 begin
@@ -172,13 +172,13 @@ begin
     FField_lotteryTickets.EventIn.AddNotification({$ifdef FPC}@{$endif}OnNotif_set_lotteryTickets);
 end;
 
-class function TScript19Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript19Script;
+class function TScript21Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript21Script;
 begin
-  Result := TScript19Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('lotteryTickets') as TMFString);
+  Result := TScript21Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('lotteryTickets') as TMFString);
   Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript19Script.Destroy;
+destructor TScript21Script.Destroy;
 begin
   FreeAndNil(FBack_lotteryTickets);
     SetLength(FTimers, 0);
@@ -188,7 +188,7 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript19Script.Detach;
+procedure TScript21Script.Detach;
 begin
   FScriptNode := nil;
   if FField_lotteryTickets <> nil then
@@ -199,7 +199,7 @@ begin
     SetLength(FTimers, 0);
 end;
 
-procedure TScript19Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript21Script.FlushOutputs(const Time: TX3DTime);
 var
   _i: Integer;
 begin
@@ -223,7 +223,7 @@ begin
   end;
 end;
 
-function TScript19Script.JsAudioInit: Boolean;
+function TScript21Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -233,12 +233,12 @@ begin
   end;
 end;
 
-procedure TScript19Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript21Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript19Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript21Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -361,7 +361,7 @@ begin
   end;
 end;
 
-procedure TScript19Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript21Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -369,7 +369,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript19Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript21Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -379,7 +379,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript19Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript21Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -487,7 +487,7 @@ begin
   end;
 end;
 
-procedure TScript19Script.JsSpeechCancel;
+procedure TScript21Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -547,7 +547,7 @@ begin
   {$endif}
 end;
 
-function TScript19Script.JsSetTimeout(const AKind: TScript19Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript21Script.JsSetTimeout(const AKind: TScript21Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -566,7 +566,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript19Script.JsClearTimeout(const AId: Integer);
+procedure TScript21Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -583,23 +583,23 @@ begin
   end;
 end;
 
-function TScript19Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript21Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript19Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript21Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript19Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript19Script.Consume(const E: String);
+procedure TScript21Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript19Script.Update(const SecondsPassed: Single);
+procedure TScript21Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript21Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript19Script_JsTimer;
+  _fired: array of TScript21Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -623,20 +623,20 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript19Script_tkSayLater:
+      TScript21Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript19Script_tkDelayedBeep:
+      TScript21Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-function TScript19Script.FieldToMFString(const Field: TX3DField): TScript19Script_MFStringArray;
+function TScript21Script.FieldToMFString(const Field: TX3DField): TScript21Script_MFStringArray;
 var
   _i: Integer;
 begin
@@ -649,7 +649,7 @@ begin
   end;
 end;
 
-procedure TScript19Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript21Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
@@ -657,14 +657,14 @@ begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'lotteryTickets', {$ifdef FPC}@{$endif}Set_lotteryTickets);
 end;
 
-procedure TScript19Script.OnNotif_set_lotteryTickets(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript21Script.OnNotif_set_lotteryTickets(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
   Set_lotteryTickets(Value, Time);
 end;
 
-procedure TScript19Script.Set_lotteryTickets(Value: TX3DField; const Time: TX3DTime);
+procedure TScript21Script.Set_lotteryTickets(Value: TX3DField; const Time: TX3DTime);
 var
-  _arg_value: TScript19Script_MFStringArray;
+  _arg_value: TScript21Script_MFStringArray;
 begin
   if (Time.Seconds = FLastTime_set_lotteryTickets.Seconds) and (Time.PlusTicks = FLastTime_set_lotteryTickets.PlusTicks) then Exit;
   FLastTime_set_lotteryTickets := Time;
@@ -685,15 +685,15 @@ begin
   FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script19_', UrlText) > 0 then
+  if Pos('=Script21_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript19List);
-    Prefix := 'Script19_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript21List);
+    Prefix := 'Script21_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'set_lotteryTickets=' + Prefix + 'set_lotteryTickets' + LineEnding +
       'lotteryTickets=' + Prefix + 'lotteryTickets']);
-    SetLength(CompiledScript19List, Idx + 1);
-    CompiledScript19List[Idx] := TScript19Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript21List, Idx + 1);
+    CompiledScript21List[Idx] := TScript21Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -709,55 +709,57 @@ X3D0.Meta['description'] := 'Example of two strings, Scratcher and Power Ball be
 X3D0.Meta['creator'] := 'John Carlson';
 X3D0.Meta['created'] := '11 Dec 2026';
 X3D0.Meta['identifier'] := 'https://coderextreme.net/X3DJSONLD/src/main/data/I_have_not_uploaded_yet/Lottery.x3d';
-X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';
-Group8 := TGroupNode.Create;
-ProtoDeclare9 := CreateEmptyPrototype('Lottery');
-ProtoDeclare9.X3DName := 'Lottery';
-FieldVal11 := TMFString.Create(nil, True, 'lotteryTickets', ['Overwritten', 'Buggy']);
-FieldDecl11 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl11.FieldOrEvent := FieldVal11;
-FieldVal11.ParentInterfaceDeclaration := FieldDecl11;
-ProtoDeclare9.InterfaceDeclarations.Add(FieldDecl11);
-Group13 := TGroupNode.Create;
-Shape14 := TShapeNode.Create;
-Appearance15 := TAppearanceNode.Create;
-Material16 := TMaterialNode.Create;
-Material16.DiffuseColor := Vector3(1, 1, 1);
-Appearance15.Material := Material16;
-Shape14.Appearance := Appearance15;
-Text17 := TTextNode.Create;
-FontStyle18 := TFontStyleNode.Create;
-FontStyle18.Size := 0.23;
-Text17.FontStyle := FontStyle18;
-Text17.FieldOrEvent('string', True).IsClauseNamesAdd('lotteryTickets');
-Shape14.Geometry := Text17;
-Group13.FdChildren.Add(Shape14);
-Script19 := TScriptNode.Create;
-Script19.X3DName := 'protoValueTransformerScript';
-Script19.DirectOutput := True;
-Script19.MustEvaluate := True;
-FieldVal20 := TMFString.CreateUndefined(Script19, True, 'lotteryTickets');
-Script19.AddCustomFieldOrEvent(FieldVal20);
-Script19.FieldOrEvent('lotteryTickets', True).IsClauseNamesAdd('lotteryTickets');
-Script19.SetUrl(['compiled:' + LineEnding +
-  'set_lotteryTickets=Script19_set_lotteryTickets' + LineEnding +
-  'lotteryTickets=Script19_lotteryTickets']);
+X3D0.Meta['generator'] := 'NeoVim';
+X3D0.Meta['license'] := 'license.html';
+Group9 := TGroupNode.Create;
+WorldInfo10 := TWorldInfoNode.Create;
+WorldInfo10.Title := 'Lottery.x3d';
+Group9.FdChildren.Add(WorldInfo10);
+ProtoDeclare11 := CreateEmptyPrototype('Lottery');
+ProtoDeclare11.X3DName := 'Lottery';
+FieldVal13 := TMFString.Create(nil, True, 'lotteryTickets', ['Overwritten', 'Buggy']);
+FieldDecl13 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl13.FieldOrEvent := FieldVal13;
+FieldVal13.ParentInterfaceDeclaration := FieldDecl13;
+ProtoDeclare11.InterfaceDeclarations.Add(FieldDecl13);
+Group15 := TGroupNode.Create;
+Shape16 := TShapeNode.Create;
+Appearance17 := TAppearanceNode.Create;
+Material18 := TMaterialNode.Create;
+Material18.DiffuseColor := Vector3(1, 1, 1);
+Appearance17.Material := Material18;
+Shape16.Appearance := Appearance17;
+Text19 := TTextNode.Create;
+Text19.SetText(['Initial']);
+Text19.FieldOrEvent('string', True).IsClauseNamesAdd('lotteryTickets');
+FontStyle20 := TFontStyleNode.Create;
+FontStyle20.Size := 0.23;
+Text19.FontStyle := FontStyle20;
+Shape16.Geometry := Text19;
+Group15.FdChildren.Add(Shape16);
+Script21 := TScriptNode.Create;
+Script21.X3DName := 'protoValueTransformerScript';
+Script21.DirectOutput := True;
 end;
 
 procedure InitLotteryPart1;
 begin
-Group13.FdChildren.Add(Script19);
-ProtoDeclare9.Node.FdChildren.Add(Group13);
-X3D0.AddPrototype(ProtoDeclare9);
-WorldInfo21 := TWorldInfoNode.Create;
-WorldInfo21.Title := 'Lottery.x3d';
-Group8.FdChildren.Add(WorldInfo21);
-ProtoInstance22 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare9);
-ProtoInstance22.X3DName := 'lotto';
-if ProtoInstance22.Field('lotteryTickets') <> nil then (ProtoInstance22.Field('lotteryTickets') as TMFString).Send(['Scratcher', 'Power Ball']);
-ProtoInstance22Inst := ProtoInstance22.Instantiate;
-Group8.FdChildren.Add(ProtoInstance22Inst);
-X3D0.AddChildren([Group8]);
+Script21.MustEvaluate := True;
+FieldVal22 := TMFString.CreateUndefined(Script21, True, 'lotteryTickets');
+Script21.AddCustomFieldOrEvent(FieldVal22);
+Script21.FieldOrEvent('lotteryTickets', True).IsClauseNamesAdd('lotteryTickets');
+Script21.SetUrl(['compiled:' + LineEnding +
+  'set_lotteryTickets=Script21_set_lotteryTickets' + LineEnding +
+  'lotteryTickets=Script21_lotteryTickets']);
+Group15.FdChildren.Add(Script21);
+ProtoDeclare11.Node.FdChildren.Add(Group15);
+X3D0.AddPrototype(ProtoDeclare11);
+ProtoInstance23 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
+ProtoInstance23.X3DName := 'lotto';
+if ProtoInstance23.Field('lotteryTickets') <> nil then (ProtoInstance23.Field('lotteryTickets') as TMFString).Send(['Scratcher', 'Power Ball']);
+ProtoInstance23Inst := ProtoInstance23.Instantiate;
+Group9.FdChildren.Add(ProtoInstance23Inst);
+X3D0.AddChildren([Group9]);
 end;
 
 function CreateLottery: TX3DRootNode;
@@ -765,9 +767,9 @@ var
   Binder: TLotteryScriptBinder;
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript19List) do
-    FreeAndNil(CompiledScript19List[_i]);
-  SetLength(CompiledScript19List, 0);
+  for _i := 0 to High(CompiledScript21List) do
+    FreeAndNil(CompiledScript21List[_i]);
+  SetLength(CompiledScript21List, 0);
   InitLotteryPart0;
   InitLotteryPart1;
   Binder := TLotteryScriptBinder.Create;
@@ -785,9 +787,9 @@ var
 begin
   Randomize;
   if Scene <> nil then Scene.ListenPressRelease := True;
-  for _i := 0 to High(CompiledScript19List) do
+  for _i := 0 to High(CompiledScript21List) do
   begin
-    CompiledScript19List[_i].RegisterHandlers(Scene);
+    CompiledScript21List[_i].RegisterHandlers(Scene);
   end;
 end;
 
@@ -795,20 +797,20 @@ procedure DetachLotteryScripts;
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript19List) do
+  for _i := 0 to High(CompiledScript21List) do
   begin
-    CompiledScript19List[_i].Detach;
-    FreeAndNil(CompiledScript19List[_i]);
+    CompiledScript21List[_i].Detach;
+    FreeAndNil(CompiledScript21List[_i]);
   end;
-  SetLength(CompiledScript19List, 0);
+  SetLength(CompiledScript21List, 0);
 end;
 
 procedure UpdateLotteryScripts(const SecondsPassed: Single);
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript19List) do
-    CompiledScript19List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript21List) do
+    CompiledScript21List[_i].Update(SecondsPassed);
 end;
 
 function HandleKeyLotteryScripts(const AKey: String; const AShift: Boolean; const AAlt: Boolean; const ACtrl: Boolean): Boolean;
@@ -817,9 +819,9 @@ begin
 end;
 
 finalization
-  while Length(CompiledScript19List) > 0 do
+  while Length(CompiledScript21List) > 0 do
   begin
-    FreeAndNil(CompiledScript19List[High(CompiledScript19List)]);
-    SetLength(CompiledScript19List, Length(CompiledScript19List) - 1);
+    FreeAndNil(CompiledScript21List[High(CompiledScript21List)]);
+    SetLength(CompiledScript21List, Length(CompiledScript21List) - 1);
   end;
 end.

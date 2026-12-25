@@ -14,29 +14,30 @@ uses CastleVectors;
 
 var
   X3D0: TX3DRootNode;
-  Group5: TGroupNode;
-  Shape6: TShapeNode;
-  IndexedFaceSet7: TIndexedFaceSetNode;
-  Coordinate8: TCoordinateNode;
+  Group6: TGroupNode;
+  Shape7: TShapeNode;
+  IndexedFaceSet8: TIndexedFaceSetNode;
+  Coordinate9: TCoordinateNode;
 
 procedure InitSmokeTestProgramOutput_MeshLabImportPart0;
 begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
-X3D0.ForceVersion.Major := 4;
+X3D0.ForceVersion.Major := 3;
 X3D0.ForceVersion.Minor := 1;
 X3D0.Meta['title'] := 'CleatClamp.MeshLab.x3d';
 X3D0.Meta['description'] := 'Generated from Meshlab X3D Exported';
 X3D0.Meta['created'] := '9 June 2021';
-Group5 := TGroupNode.Create;
-Shape6 := TShapeNode.Create;
-IndexedFaceSet7 := TIndexedFaceSetNode.Create;
-IndexedFaceSet7.Solid := False;
-Coordinate8 := TCoordinateNode.Create;
-IndexedFaceSet7.Coord := Coordinate8;
-Shape6.Geometry := IndexedFaceSet7;
-Group5.FdChildren.Add(Shape6);
-X3D0.AddChildren([Group5]);
+X3D0.Meta['generator'] := 'Meshlab X3D Exported, http://meshlab.sourceforge.net';
+Group6 := TGroupNode.Create;
+Shape7 := TShapeNode.Create;
+IndexedFaceSet8 := TIndexedFaceSetNode.Create;
+IndexedFaceSet8.Solid := False;
+Coordinate9 := TCoordinateNode.Create;
+IndexedFaceSet8.Coord := Coordinate9;
+Shape7.Geometry := IndexedFaceSet8;
+Group6.FdChildren.Add(Shape7);
+X3D0.AddChildren([Group6]);
 end;
 
 function CreateSmokeTestProgramOutput_MeshLabImport: TX3DRootNode;

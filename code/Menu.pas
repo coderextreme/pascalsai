@@ -41,10 +41,10 @@ begin
 end;
 
 type
-  TScript53Script_JsTimerKind = (TScript53Script_tkSayLater, TScript53Script_tkDelayedBeep, TScript53Script_tkGeneric);
-  TScript53Script_JsTimer = record
+  TScript55Script_JsTimerKind = (TScript55Script_tkSayLater, TScript55Script_tkDelayedBeep, TScript55Script_tkGeneric);
+  TScript55Script_JsTimer = record
     Id: Integer;
-    Kind: TScript53Script_JsTimerKind;
+    Kind: TScript55Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -53,26 +53,26 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript53Script_JsTimerArray = array of TScript53Script_JsTimer;
-  TScript53Script_JsKeyEvent = record
+  TScript55Script_JsTimerArray = array of TScript55Script_JsTimer;
+  TScript55Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript53Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript53Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript53Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript53Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript53Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript53Script_MFStringArray = array of String;
-  TScript53Script = class
+  TScript55Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript55Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript55Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript55Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript55Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript55Script_MFStringArray = array of String;
+  TScript55Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
     FScriptNode: TScriptNode;
-    FmenuItems: TScript53Script_MFStringArray;
+    FmenuItems: TScript55Script_MFStringArray;
     Fselection: Int32;
     FEvent_selection: TX3DEvent;
     FBack_selection: TSFInt32;
@@ -82,17 +82,17 @@ type
     FmenuCenterY: Single;
     FitemHeight: Single;
     FMasterGain: Single;
-    FTimers: TScript53Script_JsTimerArray;
+    FTimers: TScript55Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript53Script_JsBeepEvent;
-    FOnSpeak: TScript53Script_JsSpeechEvent;
-    FOnStopSpeech: TScript53Script_JsStopSpeechEvent;
-    FOnSaveText: TScript53Script_JsSaveTextEvent;
-    FOnApplyImport: TScript53Script_JsApplyImportEvent;
+    FOnBeep: TScript55Script_JsBeepEvent;
+    FOnSpeak: TScript55Script_JsSpeechEvent;
+    FOnStopSpeech: TScript55Script_JsStopSpeechEvent;
+    FOnSaveText: TScript55Script_JsSaveTextEvent;
+    FOnApplyImport: TScript55Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -100,25 +100,25 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript53Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript55Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_menuItems: TMFString = nil; const AEvent_selection: TX3DEvent = nil; const AField_spacing: TSFFloat = nil; const AField_size: TSFFloat = nil; const AField_menuCenterY: TSFFloat = nil; const AField_itemHeight: TSFFloat = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript53Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript55Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript53Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript53Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript53Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript53Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript53Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript55Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript55Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript55Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript55Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript55Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure TouchPoint(Value: TX3DField; const Time: TX3DTime);
   end;
@@ -132,26 +132,25 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group4: TGroupNode;
-  ProtoDeclare5: TX3DPrototype;
-  FieldDecl7: TX3DInterfaceDeclaration;
-  FieldVal7: TMFString;
-  Group9: TGroupNode;
-  Transform10: TTransformNode;
-  TouchSensor11: TTouchSensorNode;
-  Shape12: TShapeNode;
-  Appearance13: TAppearanceNode;
-  Material14: TMaterialNode;
-  Text15: TTextNode;
-  FontStyle16: TFontStyleNode;
-  Shape17: TShapeNode;
-  Appearance18: TAppearanceNode;
-  Material19: TMaterialNode;
-  IndexedFaceSet20: TIndexedFaceSetNode;
-  Coordinate21: TCoordinateNode;
-  Switch22: TSwitchNode;
-  Inline23: TInlineNode;
-  Inline24: TInlineNode;
+  Group5: TGroupNode;
+  Viewpoint6: TViewpointNode;
+  ProtoDeclare7: TX3DPrototype;
+  FieldDecl9: TX3DInterfaceDeclaration;
+  FieldVal9: TMFString;
+  Group11: TGroupNode;
+  Transform12: TTransformNode;
+  TouchSensor13: TTouchSensorNode;
+  Shape14: TShapeNode;
+  Appearance15: TAppearanceNode;
+  Material16: TMaterialNode;
+  Text17: TTextNode;
+  FontStyle18: TFontStyleNode;
+  Shape19: TShapeNode;
+  Appearance20: TAppearanceNode;
+  Material21: TMaterialNode;
+  IndexedFaceSet22: TIndexedFaceSetNode;
+  Coordinate23: TCoordinateNode;
+  Switch24: TSwitchNode;
   Inline25: TInlineNode;
   Inline26: TInlineNode;
   Inline27: TInlineNode;
@@ -180,20 +179,21 @@ var
   Inline50: TInlineNode;
   Inline51: TInlineNode;
   Inline52: TInlineNode;
-  Script53: TScriptNode;
-  FieldVal54: TMFString;
-  FieldVal55: TX3DEvent;
-  FieldVal56: TX3DEvent;
-  FieldVal57: TSFFloat;
-  FieldVal58: TSFFloat;
+  Inline53: TInlineNode;
+  Inline54: TInlineNode;
+  Script55: TScriptNode;
+  FieldVal56: TMFString;
+  FieldVal57: TX3DEvent;
+  FieldVal58: TX3DEvent;
   FieldVal59: TSFFloat;
   FieldVal60: TSFFloat;
-  CompiledScript53List: array of TScript53Script;
-  Viewpoint63: TViewpointNode;
-  ProtoInstance64: TX3DPrototypeNode;
-  ProtoInstance64Inst: TX3DNode;
+  FieldVal61: TSFFloat;
+  FieldVal62: TSFFloat;
+  CompiledScript55List: array of TScript55Script;
+  ProtoInstance65: TX3DPrototypeNode;
+  ProtoInstance65Inst: TX3DNode;
 
-constructor TScript53Script.Create(const AHandlerPrefix: String; const AField_menuItems: TMFString = nil; const AEvent_selection: TX3DEvent = nil; const AField_spacing: TSFFloat = nil; const AField_size: TSFFloat = nil; const AField_menuCenterY: TSFFloat = nil; const AField_itemHeight: TSFFloat = nil);
+constructor TScript55Script.Create(const AHandlerPrefix: String; const AField_menuItems: TMFString = nil; const AEvent_selection: TX3DEvent = nil; const AField_spacing: TSFFloat = nil; const AField_size: TSFFloat = nil; const AField_menuCenterY: TSFFloat = nil; const AField_itemHeight: TSFFloat = nil);
 var
   _i: Integer;
 begin
@@ -225,13 +225,13 @@ begin
   if AField_itemHeight <> nil then FitemHeight := AField_itemHeight.Value;
 end;
 
-class function TScript53Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript53Script;
+class function TScript55Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript55Script;
 begin
-  Result := TScript53Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('menuItems') as TMFString, AScriptNode.AnyEvent('selection'), AScriptNode.FieldOrEvent('spacing') as TSFFloat, AScriptNode.FieldOrEvent('size') as TSFFloat, AScriptNode.FieldOrEvent('menuCenterY') as TSFFloat, AScriptNode.FieldOrEvent('itemHeight') as TSFFloat);
+  Result := TScript55Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('menuItems') as TMFString, AScriptNode.AnyEvent('selection'), AScriptNode.FieldOrEvent('spacing') as TSFFloat, AScriptNode.FieldOrEvent('size') as TSFFloat, AScriptNode.FieldOrEvent('menuCenterY') as TSFFloat, AScriptNode.FieldOrEvent('itemHeight') as TSFFloat);
   Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript53Script.Destroy;
+destructor TScript55Script.Destroy;
 begin
   FreeAndNil(FBack_selection);
     SetLength(FTimers, 0);
@@ -241,13 +241,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript53Script.Detach;
+procedure TScript55Script.Detach;
 begin
   FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript53Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript55Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_selection then
   begin
@@ -260,7 +260,7 @@ begin
   end;
 end;
 
-function TScript53Script.JsAudioInit: Boolean;
+function TScript55Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -270,12 +270,12 @@ begin
   end;
 end;
 
-procedure TScript53Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript55Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript53Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript55Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -398,7 +398,7 @@ begin
   end;
 end;
 
-procedure TScript53Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript55Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -406,7 +406,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript53Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript55Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -416,7 +416,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript53Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript55Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -524,7 +524,7 @@ begin
   end;
 end;
 
-procedure TScript53Script.JsSpeechCancel;
+procedure TScript55Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -584,7 +584,7 @@ begin
   {$endif}
 end;
 
-function TScript53Script.JsSetTimeout(const AKind: TScript53Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript55Script.JsSetTimeout(const AKind: TScript55Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -603,7 +603,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript53Script.JsClearTimeout(const AId: Integer);
+procedure TScript55Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -620,23 +620,23 @@ begin
   end;
 end;
 
-function TScript53Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript55Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript53Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript55Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript53Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript53Script.Consume(const E: String);
+procedure TScript55Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript53Script.Update(const SecondsPassed: Single);
+procedure TScript55Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript55Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript53Script_JsTimer;
+  _fired: array of TScript55Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -660,20 +660,20 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript53Script_tkSayLater:
+      TScript55Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript53Script_tkDelayedBeep:
+      TScript55Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript53Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript55Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
@@ -681,7 +681,7 @@ begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchPoint', {$ifdef FPC}@{$endif}TouchPoint);
 end;
 
-procedure TScript53Script.Initialize(Value: TX3DField; const Time: TX3DTime);
+procedure TScript55Script.Initialize(Value: TX3DField; const Time: TX3DTime);
 var
   spacingBetweenGlyphs: Single;
   menuHeight: Single;
@@ -696,7 +696,7 @@ begin
   FlushOutputs(Time);
 end;
 
-procedure TScript53Script.TouchPoint(Value: TX3DField; const Time: TX3DTime);
+procedure TScript55Script.TouchPoint(Value: TX3DField; const Time: TX3DTime);
 var
   index: Integer;
 begin
@@ -724,15 +724,15 @@ begin
   FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script53_', UrlText) > 0 then
+  if Pos('=Script55_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript53List);
-    Prefix := 'Script53_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript55List);
+    Prefix := 'Script55_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'initialize=' + Prefix + 'initialize' + LineEnding +
       'touchPoint=' + Prefix + 'touchPoint']);
-    SetLength(CompiledScript53List, Idx + 1);
-    CompiledScript53List[Idx] := TScript53Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript55List, Idx + 1);
+    CompiledScript55List[Idx] := TScript55Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -742,236 +742,241 @@ begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 1;
+X3D0.ForceVersion.Minor := 0;
 X3D0.Meta['title'] := 'Menu.x3d';
 X3D0.Meta['creator'] := 'John Carlson';
-Group4 := TGroupNode.Create;
-ProtoDeclare5 := CreateEmptyPrototype('Menu');
-ProtoDeclare5.X3DName := 'Menu';
-FieldVal7 := TMFString.CreateUndefined(nil, False, 'menuItems');
-FieldDecl7 := TX3DInterfaceDeclaration.Create(nil);
-FieldDecl7.FieldOrEvent := FieldVal7;
-FieldVal7.ParentInterfaceDeclaration := FieldDecl7;
-ProtoDeclare5.InterfaceDeclarations.Add(FieldDecl7);
-Group9 := TGroupNode.Create;
-Transform10 := TTransformNode.Create;
-Transform10.X3DName := 'TextMenuTransform';
-Transform10.Translation := Vector3(48, 27, 0);
-TouchSensor11 := TTouchSensorNode.Create;
-TouchSensor11.X3DName := 'MenuTouchSensor';
-Transform10.FdChildren.Add(TouchSensor11);
-Shape12 := TShapeNode.Create;
-Appearance13 := TAppearanceNode.Create;
-Material14 := TMaterialNode.Create;
-Material14.DiffuseColor := Vector3(1, 1, 1);
-Appearance13.Material := Material14;
-Shape12.Appearance := Appearance13;
-Text15 := TTextNode.Create;
-Text15.X3DName := 'MenuText';
-FontStyle16 := TFontStyleNode.Create;
-FontStyle16.Size := 2.4;
-FontStyle16.Spacing := 1.2;
-FontStyle16.Justify := fjMiddle;
-FontStyle16.JustifyMinor := fjMiddle;
-Text15.FontStyle := FontStyle16;
-Text15.FieldOrEvent('string', True).IsClauseNamesAdd('menuItems');
-Shape12.Geometry := Text15;
-Transform10.FdChildren.Add(Shape12);
-Shape17 := TShapeNode.Create;
-Appearance18 := TAppearanceNode.Create;
+X3D0.Meta['description'] := 'X3D scene with a Switch of Inlines controlled by a menu';
+Group5 := TGroupNode.Create;
+{ Viewpoint and any other scene setup }
+Viewpoint6 := TViewpointNode.Create;
+Viewpoint6.Position := Vector3(0, 20, 110);
+Group5.FdChildren.Add(Viewpoint6);
+{ Menu prototype declaration }
+ProtoDeclare7 := CreateEmptyPrototype('Menu');
+ProtoDeclare7.X3DName := 'Menu';
+FieldVal9 := TMFString.CreateUndefined(nil, False, 'menuItems');
+FieldDecl9 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl9.FieldOrEvent := FieldVal9;
+FieldVal9.ParentInterfaceDeclaration := FieldDecl9;
+ProtoDeclare7.InterfaceDeclarations.Add(FieldDecl9);
+Group11 := TGroupNode.Create;
+Transform12 := TTransformNode.Create;
+Transform12.X3DName := 'TextMenuTransform';
+Transform12.Translation := Vector3(48, 27, 0);
+TouchSensor13 := TTouchSensorNode.Create;
+TouchSensor13.X3DName := 'MenuTouchSensor';
+Transform12.FdChildren.Add(TouchSensor13);
+Shape14 := TShapeNode.Create;
+Appearance15 := TAppearanceNode.Create;
+Material16 := TMaterialNode.Create;
+Material16.DiffuseColor := Vector3(1, 1, 1);
+Appearance15.Material := Material16;
+Shape14.Appearance := Appearance15;
+Text17 := TTextNode.Create;
+Text17.X3DName := 'MenuText';
+Text17.FieldOrEvent('string', True).IsClauseNamesAdd('menuItems');
+FontStyle18 := TFontStyleNode.Create;
+FontStyle18.Size := 2.4;
+FontStyle18.Spacing := 1.2;
+FontStyle18.Justify := fjMiddle;
 end;
 
 procedure InitMenuPart1;
 begin
-Material19 := TMaterialNode.Create;
-Material19.DiffuseColor := Vector3(0, 0, 1);
-Appearance18.Material := Material19;
-Shape17.Appearance := Appearance18;
-IndexedFaceSet20 := TIndexedFaceSetNode.Create;
-IndexedFaceSet20.X3DName := 'Backing';
-IndexedFaceSet20.SetCoordIndex([0, 1, 2, 3, -1]);
-Coordinate21 := TCoordinateNode.Create;
-Coordinate21.SetPoint([Vector3(25, 36, -0.01), Vector3(-25, 36, -0.01), Vector3(-25, -51, -0.01), Vector3(25, -51, -0.01)]);
-IndexedFaceSet20.Coord := Coordinate21;
-Shape17.Geometry := IndexedFaceSet20;
-Transform10.FdChildren.Add(Shape17);
-Group9.FdChildren.Add(Transform10);
-Switch22 := TSwitchNode.Create;
-Switch22.X3DName := 'SceneSwitcher';
-Switch22.WhichChoice := 0;
-Inline23 := TInlineNode.Create;
-Inline23.X3DName := 'OPTION1';
-Inline23.SetUrl(['../resources/JinInnerBrowRaiser.x3d', 'JinInnerBrowRaiser.x3d']);
-Switch22.FdChildren.Add(Inline23);
-Inline24 := TInlineNode.Create;
-Inline24.X3DName := 'OPTION2';
-Inline24.SetUrl(['../resources/JinOuterBrowRaiser.x3d', 'JinOuterBrowRaiser.x3d']);
-Switch22.FdChildren.Add(Inline24);
+FontStyle18.JustifyMinor := fjMiddle;
+Text17.FontStyle := FontStyle18;
+Shape14.Geometry := Text17;
+Transform12.FdChildren.Add(Shape14);
+Shape19 := TShapeNode.Create;
+Appearance20 := TAppearanceNode.Create;
+Material21 := TMaterialNode.Create;
+Material21.DiffuseColor := Vector3(0, 0, 1);
+Appearance20.Material := Material21;
+Shape19.Appearance := Appearance20;
+IndexedFaceSet22 := TIndexedFaceSetNode.Create;
+IndexedFaceSet22.X3DName := 'Backing';
+IndexedFaceSet22.SetCoordIndex([0, 1, 2, 3, -1]);
+Coordinate23 := TCoordinateNode.Create;
+Coordinate23.SetPoint([Vector3(25, 36, -0.01), Vector3(-25, 36, -0.01), Vector3(-25, -51, -0.01), Vector3(25, -51, -0.01)]);
+IndexedFaceSet22.Coord := Coordinate23;
+Shape19.Geometry := IndexedFaceSet22;
+Transform12.FdChildren.Add(Shape19);
+Group11.FdChildren.Add(Transform12);
+Switch24 := TSwitchNode.Create;
+Switch24.X3DName := 'SceneSwitcher';
+Switch24.WhichChoice := 0;
 Inline25 := TInlineNode.Create;
-Inline25.X3DName := 'OPTION3';
-Inline25.SetUrl(['../resources/JinBrowLowerer.x3d', 'JinBrowLowerer.x3d']);
-Switch22.FdChildren.Add(Inline25);
+Inline25.X3DName := 'OPTION1';
+Inline25.SetUrl(['../resources/JinInnerBrowRaiser.x3d', 'JinInnerBrowRaiser.x3d']);
+Switch24.FdChildren.Add(Inline25);
 Inline26 := TInlineNode.Create;
-Inline26.X3DName := 'OPTION4';
-Inline26.SetUrl(['../resources/JinUpperLidRaiser.x3d', 'JinUpperLidRaiser.x3d']);
-Switch22.FdChildren.Add(Inline26);
+Inline26.X3DName := 'OPTION2';
+Inline26.SetUrl(['../resources/JinOuterBrowRaiser.x3d', 'JinOuterBrowRaiser.x3d']);
+Switch24.FdChildren.Add(Inline26);
 Inline27 := TInlineNode.Create;
-Inline27.X3DName := 'OPTION5';
-Inline27.SetUrl(['../resources/JinCheekRaiser.x3d', 'JinCheekRaiser.x3d']);
-Switch22.FdChildren.Add(Inline27);
+Inline27.X3DName := 'OPTION3';
+Inline27.SetUrl(['../resources/JinBrowLowerer.x3d', 'JinBrowLowerer.x3d']);
+Switch24.FdChildren.Add(Inline27);
 Inline28 := TInlineNode.Create;
-Inline28.X3DName := 'OPTION6';
-Inline28.SetUrl(['../resources/JinLidTightener.x3d', 'JinLidTightener.x3d']);
-Switch22.FdChildren.Add(Inline28);
+Inline28.X3DName := 'OPTION4';
+Inline28.SetUrl(['../resources/JinUpperLidRaiser.x3d', 'JinUpperLidRaiser.x3d']);
+Switch24.FdChildren.Add(Inline28);
+Inline29 := TInlineNode.Create;
+Inline29.X3DName := 'OPTION5';
 end;
 
 procedure InitMenuPart2;
 begin
-Inline29 := TInlineNode.Create;
-Inline29.X3DName := 'OPTION7';
-Inline29.SetUrl(['../resources/JinNoseWrinkler.x3d', 'JinNoseWrinkler.x3d']);
-Switch22.FdChildren.Add(Inline29);
+Inline29.SetUrl(['../resources/JinCheekRaiser.x3d', 'JinCheekRaiser.x3d']);
+Switch24.FdChildren.Add(Inline29);
 Inline30 := TInlineNode.Create;
-Inline30.X3DName := 'OPTION8';
-Inline30.SetUrl(['../resources/JinUpperLipRaiser.x3d', 'JinUpperLipRaiser.x3d']);
-Switch22.FdChildren.Add(Inline30);
+Inline30.X3DName := 'OPTION6';
+Inline30.SetUrl(['../resources/JinLidTightener.x3d', 'JinLidTightener.x3d']);
+Switch24.FdChildren.Add(Inline30);
 Inline31 := TInlineNode.Create;
-Inline31.X3DName := 'OPTION9';
-Inline31.SetUrl(['../resources/JinNasolabialDeepener.x3d', 'JinNasolabialDeepener.x3d']);
-Switch22.FdChildren.Add(Inline31);
+Inline31.X3DName := 'OPTION7';
+Inline31.SetUrl(['../resources/JinNoseWrinkler.x3d', 'JinNoseWrinkler.x3d']);
+Switch24.FdChildren.Add(Inline31);
 Inline32 := TInlineNode.Create;
-Inline32.X3DName := 'OPTION10';
-Inline32.SetUrl(['../resources/JinLipCornerPuller.x3d', 'JinLipCornerPuller.x3d']);
-Switch22.FdChildren.Add(Inline32);
+Inline32.X3DName := 'OPTION8';
+Inline32.SetUrl(['../resources/JinUpperLipRaiser.x3d', 'JinUpperLipRaiser.x3d']);
+Switch24.FdChildren.Add(Inline32);
 Inline33 := TInlineNode.Create;
-Inline33.X3DName := 'OPTION11';
-Inline33.SetUrl(['../resources/JinCheekPuffer.x3d', 'JinCheekPuffer.x3d']);
-Switch22.FdChildren.Add(Inline33);
+Inline33.X3DName := 'OPTION9';
+Inline33.SetUrl(['../resources/JinNasolabialDeepener.x3d', 'JinNasolabialDeepener.x3d']);
+Switch24.FdChildren.Add(Inline33);
 Inline34 := TInlineNode.Create;
-Inline34.X3DName := 'OPTION12';
-Inline34.SetUrl(['../resources/JinDimpler.x3d', 'JinDimpler.x3d']);
-Switch22.FdChildren.Add(Inline34);
+Inline34.X3DName := 'OPTION10';
+Inline34.SetUrl(['../resources/JinLipCornerPuller.x3d', 'JinLipCornerPuller.x3d']);
+Switch24.FdChildren.Add(Inline34);
 Inline35 := TInlineNode.Create;
-Inline35.X3DName := 'OPTION13';
-Inline35.SetUrl(['../resources/JinLipCornerDepressor.x3d', 'JinLipCornerDepressor.x3d']);
-Switch22.FdChildren.Add(Inline35);
+Inline35.X3DName := 'OPTION11';
+Inline35.SetUrl(['../resources/JinCheekPuffer.x3d', 'JinCheekPuffer.x3d']);
+Switch24.FdChildren.Add(Inline35);
 Inline36 := TInlineNode.Create;
-Inline36.X3DName := 'OPTION14';
-Inline36.SetUrl(['../resources/JinLowerLipDepressor.x3d', 'JinLowerLipDepressor.x3d']);
-Switch22.FdChildren.Add(Inline36);
+Inline36.X3DName := 'OPTION12';
+Inline36.SetUrl(['../resources/JinDimpler.x3d', 'JinDimpler.x3d']);
+Switch24.FdChildren.Add(Inline36);
 Inline37 := TInlineNode.Create;
-Inline37.X3DName := 'OPTION15';
-Inline37.SetUrl(['../resources/JinChinRaiser.x3d', 'JinChinRaiser.x3d']);
-Switch22.FdChildren.Add(Inline37);
+Inline37.X3DName := 'OPTION13';
+Inline37.SetUrl(['../resources/JinLipCornerDepressor.x3d', 'JinLipCornerDepressor.x3d']);
+Switch24.FdChildren.Add(Inline37);
 Inline38 := TInlineNode.Create;
-Inline38.X3DName := 'OPTION16';
-Inline38.SetUrl(['../resources/JinLipPuckerer.x3d', 'JinLipPuckerer.x3d']);
-Switch22.FdChildren.Add(Inline38);
+Inline38.X3DName := 'OPTION14';
+Inline38.SetUrl(['../resources/JinLowerLipDepressor.x3d', 'JinLowerLipDepressor.x3d']);
+Switch24.FdChildren.Add(Inline38);
+Inline39 := TInlineNode.Create;
+Inline39.X3DName := 'OPTION15';
 end;
 
 procedure InitMenuPart3;
 begin
-Inline39 := TInlineNode.Create;
-Inline39.X3DName := 'OPTION17';
-Inline39.SetUrl(['../resources/JinLipStretcher.x3d', 'JinLipStretcher.x3d']);
-Switch22.FdChildren.Add(Inline39);
+Inline39.SetUrl(['../resources/JinChinRaiser.x3d', 'JinChinRaiser.x3d']);
+Switch24.FdChildren.Add(Inline39);
 Inline40 := TInlineNode.Create;
-Inline40.X3DName := 'OPTION18';
-Inline40.SetUrl(['../resources/JinLipFunneler.x3d', 'JinLipFunneler.x3d']);
-Switch22.FdChildren.Add(Inline40);
+Inline40.X3DName := 'OPTION16';
+Inline40.SetUrl(['../resources/JinLipPuckerer.x3d', 'JinLipPuckerer.x3d']);
+Switch24.FdChildren.Add(Inline40);
 Inline41 := TInlineNode.Create;
-Inline41.X3DName := 'OPTION19';
-Inline41.SetUrl(['../resources/JinLipTightener.x3d', 'JinLipTightener.x3d']);
-Switch22.FdChildren.Add(Inline41);
+Inline41.X3DName := 'OPTION17';
+Inline41.SetUrl(['../resources/JinLipStretcher.x3d', 'JinLipStretcher.x3d']);
+Switch24.FdChildren.Add(Inline41);
 Inline42 := TInlineNode.Create;
-Inline42.X3DName := 'OPTION20';
-Inline42.SetUrl(['../resources/JinLipPressor.x3d', 'JinLipPressor.x3d']);
-Switch22.FdChildren.Add(Inline42);
+Inline42.X3DName := 'OPTION18';
+Inline42.SetUrl(['../resources/JinLipFunneler.x3d', 'JinLipFunneler.x3d']);
+Switch24.FdChildren.Add(Inline42);
 Inline43 := TInlineNode.Create;
-Inline43.X3DName := 'OPTION21';
-Inline43.SetUrl(['../resources/JinLipsPart.x3d', 'JinLipsPart.x3d']);
-Switch22.FdChildren.Add(Inline43);
+Inline43.X3DName := 'OPTION19';
+Inline43.SetUrl(['../resources/JinLipTightener.x3d', 'JinLipTightener.x3d']);
+Switch24.FdChildren.Add(Inline43);
 Inline44 := TInlineNode.Create;
-Inline44.X3DName := 'OPTION22';
-Inline44.SetUrl(['../resources/JinJawDrop.x3d', 'JinJawDrop.x3d']);
-Switch22.FdChildren.Add(Inline44);
+Inline44.X3DName := 'OPTION20';
+Inline44.SetUrl(['../resources/JinLipPressor.x3d', 'JinLipPressor.x3d']);
+Switch24.FdChildren.Add(Inline44);
 Inline45 := TInlineNode.Create;
-Inline45.X3DName := 'OPTION23';
-Inline45.SetUrl(['../resources/JinMouthStretch.x3d', 'JinMouthStretch.x3d']);
-Switch22.FdChildren.Add(Inline45);
+Inline45.X3DName := 'OPTION21';
+Inline45.SetUrl(['../resources/JinLipsPart.x3d', 'JinLipsPart.x3d']);
+Switch24.FdChildren.Add(Inline45);
 Inline46 := TInlineNode.Create;
-Inline46.X3DName := 'OPTION24';
-Inline46.SetUrl(['../resources/JinLipSuck.x3d', 'JinLipSuck.x3d']);
-Switch22.FdChildren.Add(Inline46);
+Inline46.X3DName := 'OPTION22';
+Inline46.SetUrl(['../resources/JinJawDrop.x3d', 'JinJawDrop.x3d']);
+Switch24.FdChildren.Add(Inline46);
 Inline47 := TInlineNode.Create;
-Inline47.X3DName := 'OPTION25';
-Inline47.SetUrl(['../resources/JinLidDroop.x3d', 'JinLidDroop.x3d']);
-Switch22.FdChildren.Add(Inline47);
+Inline47.X3DName := 'OPTION23';
+Inline47.SetUrl(['../resources/JinMouthStretch.x3d', 'JinMouthStretch.x3d']);
+Switch24.FdChildren.Add(Inline47);
 Inline48 := TInlineNode.Create;
-Inline48.X3DName := 'OPTION26';
-Inline48.SetUrl(['../resources/JinSlit.x3d', 'JinSlit.x3d']);
-Switch22.FdChildren.Add(Inline48);
+Inline48.X3DName := 'OPTION24';
+Inline48.SetUrl(['../resources/JinLipSuck.x3d', 'JinLipSuck.x3d']);
+Switch24.FdChildren.Add(Inline48);
+Inline49 := TInlineNode.Create;
+Inline49.X3DName := 'OPTION25';
 end;
 
 procedure InitMenuPart4;
 begin
-Inline49 := TInlineNode.Create;
-Inline49.X3DName := 'OPTION27';
-Inline49.SetUrl(['../resources/JinEyesClosed.x3d', 'JinEyesClosed.x3d']);
-Switch22.FdChildren.Add(Inline49);
+Inline49.SetUrl(['../resources/JinLidDroop.x3d', 'JinLidDroop.x3d']);
+Switch24.FdChildren.Add(Inline49);
 Inline50 := TInlineNode.Create;
-Inline50.X3DName := 'OPTION28';
-Inline50.SetUrl(['../resources/JinSquint.x3d', 'JinSquint.x3d']);
-Switch22.FdChildren.Add(Inline50);
+Inline50.X3DName := 'OPTION26';
+Inline50.SetUrl(['../resources/JinSlit.x3d', 'JinSlit.x3d']);
+Switch24.FdChildren.Add(Inline50);
 Inline51 := TInlineNode.Create;
-Inline51.X3DName := 'OPTION29';
-Inline51.SetUrl(['../resources/JinBlink.x3d', 'JinBlink.x3d']);
-Switch22.FdChildren.Add(Inline51);
+Inline51.X3DName := 'OPTION27';
+Inline51.SetUrl(['../resources/JinEyesClosed.x3d', 'JinEyesClosed.x3d']);
+Switch24.FdChildren.Add(Inline51);
 Inline52 := TInlineNode.Create;
-Inline52.X3DName := 'OPTION30';
-Inline52.SetUrl(['../resources/JinWink.x3d', 'JinWink.x3d']);
-Switch22.FdChildren.Add(Inline52);
-Group9.FdChildren.Add(Switch22);
-Script53 := TScriptNode.Create;
-Script53.X3DName := 'MenuScript';
-FieldVal54 := TMFString.CreateUndefined(Script53, False, 'menuItems');
-Script53.AddCustomFieldOrEvent(FieldVal54);
-FieldVal55 := TSFInt32.CreateEvent(Script53, 'selection', False);
-Script53.AddCustomFieldOrEvent(FieldVal55);
-FieldVal56 := TSFVec3f.CreateEvent(Script53, 'touchPoint', True);
-Script53.AddCustomFieldOrEvent(FieldVal56);
-FieldVal57 := TSFFloat.Create(Script53, False, 'spacing', 1.2);
-Script53.AddCustomFieldOrEvent(FieldVal57);
-FieldVal58 := TSFFloat.Create(Script53, False, 'size', 2.4);
-Script53.AddCustomFieldOrEvent(FieldVal58);
-FieldVal59 := TSFFloat.CreateUndefined(Script53, False, 'menuCenterY');
-Script53.AddCustomFieldOrEvent(FieldVal59);
-FieldVal60 := TSFFloat.CreateUndefined(Script53, False, 'itemHeight');
-Script53.AddCustomFieldOrEvent(FieldVal60);
-Script53.FieldOrEvent('menuItems', True).IsClauseNamesAdd('menuItems');
-Script53.SetUrl(['compiled:' + LineEnding +
-  'initialize=Script53_initialize' + LineEnding +
-  'touchPoint=Script53_touchPoint']);
-Group9.FdChildren.Add(Script53);
-ProtoDeclare5.Node.FdChildren.Add(Group9);
-{ ROUTE MenuTouchSensor.hitPoint_changed TO MenuScript.touchPoint }
-ProtoDeclare5.Node.AddRoute(TouchSensor11.AnyEvent('hitPoint_changed', True), FieldVal56);
-{ ROUTE MenuScript.selection TO SceneSwitcher.set_whichChoice }
+Inline52.X3DName := 'OPTION28';
+Inline52.SetUrl(['../resources/JinSquint.x3d', 'JinSquint.x3d']);
+Switch24.FdChildren.Add(Inline52);
+Inline53 := TInlineNode.Create;
+Inline53.X3DName := 'OPTION29';
+Inline53.SetUrl(['../resources/JinBlink.x3d', 'JinBlink.x3d']);
+Switch24.FdChildren.Add(Inline53);
+Inline54 := TInlineNode.Create;
+Inline54.X3DName := 'OPTION30';
+Inline54.SetUrl(['../resources/JinWink.x3d', 'JinWink.x3d']);
+Switch24.FdChildren.Add(Inline54);
+Group11.FdChildren.Add(Switch24);
+{ Script to handle selection logic }
+Script55 := TScriptNode.Create;
+Script55.X3DName := 'MenuScript';
+FieldVal56 := TMFString.CreateUndefined(Script55, False, 'menuItems');
+Script55.AddCustomFieldOrEvent(FieldVal56);
+FieldVal57 := TSFInt32.CreateEvent(Script55, 'selection', False);
+Script55.AddCustomFieldOrEvent(FieldVal57);
+FieldVal58 := TSFVec3f.CreateEvent(Script55, 'touchPoint', True);
+Script55.AddCustomFieldOrEvent(FieldVal58);
+FieldVal59 := TSFFloat.Create(Script55, False, 'spacing', 1.2);
+Script55.AddCustomFieldOrEvent(FieldVal59);
+FieldVal60 := TSFFloat.Create(Script55, False, 'size', 2.4);
+Script55.AddCustomFieldOrEvent(FieldVal60);
+FieldVal61 := TSFFloat.CreateUndefined(Script55, False, 'menuCenterY');
+Script55.AddCustomFieldOrEvent(FieldVal61);
+FieldVal62 := TSFFloat.CreateUndefined(Script55, False, 'itemHeight');
+Script55.AddCustomFieldOrEvent(FieldVal62);
 end;
 
 procedure InitMenuPart5;
 begin
-ProtoDeclare5.Node.AddRoute(FieldVal55, Switch22.FdWhichChoice.EventIn);
-X3D0.AddPrototype(ProtoDeclare5);
-Viewpoint63 := TViewpointNode.Create;
-Viewpoint63.Position := Vector3(0, 20, 110);
-Group4.FdChildren.Add(Viewpoint63);
-ProtoInstance64 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare5);
-ProtoInstance64.X3DName := 'MainMenu';
-if ProtoInstance64.Field('menuItems') <> nil then (ProtoInstance64.Field('menuItems') as TMFString).Send(['JinInnerBrowRaiser.x3d', 'JinOuterBrowRaiser.x3d', 'JinBrowLowerer.x3d', 'JinUpperLidRaiser.x3d', 'JinCheekRaiser.x3d', 'JinLidTightener.x3d', 'JinNoseWrinkler.x3d', 'JinUpperLipRaiser.x3d', 'JinNasolabialDeepener.x3d', 'JinLipCornerPuller.x3d', 'JinCheekPuffer.x3d', 'JinDimpler.x3d', 'JinLipCornerDepressor.x3d', 'JinLowerLipDepressor.x3d', 'JinChinRaiser.x3d', 'JinLipPuckerer.x3d', 'JinLipStretcher.x3d', 'JinLipFunneler.x3d', 'JinLipTightener.x3d', 'JinLipPressor.x3d', 'JinLipsPart.x3d', 'JinJawDrop.x3d', 'JinMouthStretch.x3d', 'JinLipSuck.x3d', 'JinLidDroop.x3d', 'JinSlit.x3d', 'JinEyesClosed.x3d', 'JinSquint.x3d', 'JinBlink.x3d', 'JinWink.x3d']);
-ProtoInstance64Inst := ProtoInstance64.Instantiate;
-Group4.FdChildren.Add(ProtoInstance64Inst);
-X3D0.AddChildren([Group4]);
+Script55.FieldOrEvent('menuItems', True).IsClauseNamesAdd('menuItems');
+Script55.SetUrl(['compiled:' + LineEnding +
+  'initialize=Script55_initialize' + LineEnding +
+  'touchPoint=Script55_touchPoint']);
+Group11.FdChildren.Add(Script55);
+{ ROUTEs to connect everything }
+{ ROUTE MenuTouchSensor.hitPoint_changed TO MenuScript.touchPoint }
+Group11.AddRoute(TouchSensor13.AnyEvent('hitPoint_changed', True), FieldVal58);
+{ ROUTE MenuScript.selection TO SceneSwitcher.whichChoice }
+Group11.AddRoute(FieldVal57, Switch24.FdWhichChoice.EventIn);
+ProtoDeclare7.Node.FdChildren.Add(Group11);
+X3D0.AddPrototype(ProtoDeclare7);
+ProtoInstance65 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare7);
+ProtoInstance65.X3DName := 'MainMenu';
+if ProtoInstance65.Field('menuItems') <> nil then (ProtoInstance65.Field('menuItems') as TMFString).Send(['JinInnerBrowRaiser.x3d', 'JinOuterBrowRaiser.x3d', 'JinBrowLowerer.x3d', 'JinUpperLidRaiser.x3d', 'JinCheekRaiser.x3d', 'JinLidTightener.x3d', 'JinNoseWrinkler.x3d', 'JinUpperLipRaiser.x3d', 'JinNasolabialDeepener.x3d', 'JinLipCornerPuller.x3d', 'JinCheekPuffer.x3d', 'JinDimpler.x3d', 'JinLipCornerDepressor.x3d', 'JinLowerLipDepressor.x3d', 'JinChinRaiser.x3d', 'JinLipPuckerer.x3d', 'JinLipStretcher.x3d', 'JinLipFunneler.x3d', 'JinLipTightener.x3d', 'JinLipPressor.x3d', 'JinLipsPart.x3d', 'JinJawDrop.x3d', 'JinMouthStretch.x3d', 'JinLipSuck.x3d', 'JinLidDroop.x3d', 'JinSlit.x3d', 'JinEyesClosed.x3d', 'JinSquint.x3d', 'JinBlink.x3d', 'JinWink.x3d']);
+ProtoInstance65Inst := ProtoInstance65.Instantiate;
+Group5.FdChildren.Add(ProtoInstance65Inst);
+X3D0.AddChildren([Group5]);
 end;
 
 function CreateMenu: TX3DRootNode;
@@ -979,9 +984,9 @@ var
   Binder: TMenuScriptBinder;
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript53List) do
-    FreeAndNil(CompiledScript53List[_i]);
-  SetLength(CompiledScript53List, 0);
+  for _i := 0 to High(CompiledScript55List) do
+    FreeAndNil(CompiledScript55List[_i]);
+  SetLength(CompiledScript55List, 0);
   InitMenuPart0;
   InitMenuPart1;
   InitMenuPart2;
@@ -1003,11 +1008,11 @@ var
 begin
   Randomize;
   if Scene <> nil then Scene.ListenPressRelease := True;
-  for _i := 0 to High(CompiledScript53List) do
+  for _i := 0 to High(CompiledScript55List) do
   begin
-    CompiledScript53List[_i].RegisterHandlers(Scene);
-    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript53List[_i].Initialized) then
-      CompiledScript53List[_i].Initialize(nil, Scene.NextEventTime);
+    CompiledScript55List[_i].RegisterHandlers(Scene);
+    if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript55List[_i].Initialized) then
+      CompiledScript55List[_i].Initialize(nil, Scene.NextEventTime);
   end;
 end;
 
@@ -1015,20 +1020,20 @@ procedure DetachMenuScripts;
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript53List) do
+  for _i := 0 to High(CompiledScript55List) do
   begin
-    CompiledScript53List[_i].Detach;
-    FreeAndNil(CompiledScript53List[_i]);
+    CompiledScript55List[_i].Detach;
+    FreeAndNil(CompiledScript55List[_i]);
   end;
-  SetLength(CompiledScript53List, 0);
+  SetLength(CompiledScript55List, 0);
 end;
 
 procedure UpdateMenuScripts(const SecondsPassed: Single);
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript53List) do
-    CompiledScript53List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript55List) do
+    CompiledScript55List[_i].Update(SecondsPassed);
 end;
 
 function HandleKeyMenuScripts(const AKey: String; const AShift: Boolean; const AAlt: Boolean; const ACtrl: Boolean): Boolean;
@@ -1037,9 +1042,9 @@ begin
 end;
 
 finalization
-  while Length(CompiledScript53List) > 0 do
+  while Length(CompiledScript55List) > 0 do
   begin
-    FreeAndNil(CompiledScript53List[High(CompiledScript53List)]);
-    SetLength(CompiledScript53List, Length(CompiledScript53List) - 1);
+    FreeAndNil(CompiledScript55List[High(CompiledScript55List)]);
+    SetLength(CompiledScript55List, Length(CompiledScript55List) - 1);
   end;
 end.

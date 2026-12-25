@@ -26,9 +26,7 @@ uses Classes, SysUtils,
  arc4,
  ArchHalf,
  ArchPrototype,
- {
  arcold,
- }
  ArtDecoExamples,
  ArtDecoPrototypes,
  asmallbox,
@@ -40,9 +38,7 @@ uses Classes, SysUtils,
  ballx3dom,
  ballx_ite,
  blenderSkeleton,
- {
  bobblespheres,
- }
  BoxEm,
  browser,
  bub,
@@ -51,14 +47,13 @@ uses Classes, SysUtils,
  bubs,
  bubs2,
  bubs3,
- {
  bumpyfreewrljsonverse,
- }
  bumpyfreewrl,
  bumpyfreewrlsliders,
  bumpyx_ite,
  {
  bumpyx_itesliders,
+ bumpyx_itesliders_sai,
  }
  Bushes,
  CADPartChildNoTransformation,
@@ -227,7 +222,7 @@ uses Classes, SysUtils,
  KoreanCharacterMotionAnnexB01Jin,
  KoreanCharacterMotionAnnexC01Jin,
  KoreanCharacterMotionAnnexD01Jin,
- LayerSet,
+ MyLayerSet,
  Leif5Final,
  Leif8Final,
  Lily5Final,
@@ -295,8 +290,8 @@ uses Classes, SysUtils,
  SmokeTestProgramOutput_ReloadedDOM,
  SmokeTestProgramOutputTidy,
  SmokeTestProgramOutputTidy_CommandLine,
- }
  SpatialAudioCameraAnimation,
+ }
  sphereflowers,
  SplitChannels,
  SquawLOD023,
@@ -333,7 +328,7 @@ const
   { Shadow volumes are finicky; set false to check plain lighting first. }
   UseShadows = false;
   { Seconds each scene stays on screen before advancing. }
-  SceneViewDuration = 6.0;
+  SceneViewDuration = 2.0;
 
 type
   TCreateRootFunc = function: TX3DRootNode;
@@ -426,6 +421,7 @@ begin
   AddEntry('rubikFurnace', @CreaterubikFurnace);
   AddEntry('cgeflowers', @Createcgeflowers);
   AddEntry('allflowers', @Createallflowers, @RegisterallflowersScripts, @DetachallflowersScripts);
+  AddEntry('bobblespheres', @Createbobblespheres);
   AddEntry('variationalflowers', @Createvariationalflowers, @RegistervariationalflowersScripts, @DetachvariationalflowersScripts);
   AddEntry('abox', @Createabox);
   AddEntry('AllenBox', @CreateAllenBox);
@@ -597,7 +593,9 @@ begin
   AddEntry('SimpleShader', @CreateSimpleShader);
   AddEntry('SingleMenuJin', @CreateSingleMenuJin, @RegisterSingleMenuJinScripts, @DetachSingleMenuJinScripts);
   AddEntry('SmokeTestProgramOutput_MeshLabImport', @CreateSmokeTestProgramOutput_MeshLabImport);
+  {
   AddEntry('SpatialAudioCameraAnimation', @CreateSpatialAudioCameraAnimation);
+  }
   AddEntry('StandardHumanoid', @CreateStandardHumanoid);
   AddEntry('StringArrayEncodingExamples', @CreateStringArrayEncodingExamples);
   AddEntry('Teapot', @CreateTeapot);

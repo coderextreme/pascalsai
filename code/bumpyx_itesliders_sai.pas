@@ -4,7 +4,7 @@ unit bumpyx_itesliders_sai;
 
 interface
 
-uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported, CastleSceneCore{$ifdef MSWINDOWS}, Variants{$endif}, DOM;
+uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported, CastleSceneCore{$ifdef MSWINDOWS}, Variants{$endif};
 
 function Createbumpyx_itesliders_sai: TX3DRootNode;
 procedure Registerbumpyx_itesliders_saiScripts(const Scene: TCastleSceneCore);
@@ -14,7 +14,7 @@ function HandleKeybumpyx_itesliders_saiScripts(const AKey: String; const AShift:
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, XMLRead, XMLWrite, CastleXmlUtils, CastleStringUtils, CastleRenderOptions;
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -271,8 +271,8 @@ type
   TScript185Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
   TScript185Script_MFVec3Array = array of TVector3;
   TScript185Script_MFInt32Array = array of Int32;
+  TScript185Script_MFFloatArray = array of Single;
   TScript185Script_MFStringArray = array of String;
-  TScript185Script_DomNodeArray = array of TDOMNode;
   TScript185Script = class
   private
     FScriptHandlerPrefix: String;
@@ -293,7 +293,6 @@ type
     FScene: TCastleSceneCore;
     FNamedKeys: array of String;
     FNamedNodes: array of TX3DNode;
-    FJsDomDocs: array of TXMLDocument;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -309,16 +308,18 @@ type
     function X3DCreateNode(const AName: String): TX3DNode;
     function GetNodeString(const Node: TX3DNode; const FieldName: String): String;
     procedure X3DAddNamedNode(const AName: String; const ANode: TX3DNode);
-    procedure SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
     function GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
-    function JsDomChildElements(const N: TDOMNode): TScript185Script_DomNodeArray;
+    procedure SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
+    function GetNodeMFNodeItem(const Node: TX3DNode; const FieldName: String; const Idx: Integer): TX3DNode;
+    function GetNodeSFNode(const Node: TX3DNode; const FieldName: String): TX3DNode;
     procedure SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
     procedure SendNodeSFNode(const Node: TX3DNode; const EventName: String; const Val: TX3DNode; const Time: TX3DTime);
     procedure SendNodeMFVec3(const Node: TX3DNode; const EventName: String; const Val: array of TVector3; const Time: TX3DTime);
     procedure SendNodeMFInt32(const Node: TX3DNode; const EventName: String; const Val: array of Int32; const Time: TX3DTime);
+    procedure X3DPushNode(const Parent: TX3DNode; const FieldName: String; const Child: TX3DNode);
     function X3DGetNamedNode(const AName: String): TX3DNode;
+    function JsSplit(const S, Sep: String): TScript185Script_MFStringArray;
     function FieldToMFString(const Field: TX3DField): TScript185Script_MFStringArray;
-    procedure JsDomFreeAll;
   public
     constructor Create(const AHandlerPrefix: String);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript185Script;
@@ -335,11 +336,11 @@ type
     property OnApplyImport: TScript185Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     function AddHAnimJoint(const node: TX3DNode; const Time: TX3DTime): TX3DNode;
     procedure UpdateJointPosition(const node: TX3DNode; const hAnimJoint: TX3DNode; const Time: TX3DTime);
-    procedure UpdateJointSphere(const node: TX3DNode; const hAnimSegment: TDOMNode; const Time: TX3DTime);
+    procedure UpdateJointSphere(const node: TX3DNode; const hAnimSegment: TX3DNode; const Time: TX3DTime);
     function AddHAnimSegment(const link: String; const sourceNode: TX3DNode; const targetNode: TX3DNode; const Time: TX3DTime): TX3DNode;
-    procedure AddChild(const node: TDOMNode; const value: TX3DNode; const Time: TX3DTime);
-    function EnsureHumanoidExists(const nick: String; const humanoidGroup: TDOMNode; const Time: TX3DTime): TX3DNode;
-    function X3d_serveravatar(const usernumber: Integer; const dml: TX3DNode; const allowedToken: TX3DNode; const Time: TX3DTime): Boolean;
+    procedure AddChild(const node: TX3DNode; const value: TX3DNode; const Time: TX3DTime);
+    function EnsureHumanoidExists(const nick: String; const humanoidGroup: TX3DNode; const Time: TX3DTime): TX3DNode;
+    function X3d_serveravatar(const usernumber: Integer; const dml: TScript185Script_MFFloatArray; const allowedToken: TX3DNode; const Time: TX3DTime): Boolean;
     procedure AvatarData(Value: TX3DField; const Time: TX3DTime);
   end;
 
@@ -1826,7 +1827,6 @@ end;
 
 destructor TScript185Script.Destroy;
 begin
-  JsDomFreeAll;
     SetLength(FTimers, 0);
     {$ifdef MSWINDOWS}
     FSapiVoice := Unassigned;
@@ -2301,6 +2301,18 @@ begin
   FNamedNodes[High(FNamedNodes)] := ANode;
 end;
 
+function TScript185Script.GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
+var
+  FOE: TX3DFieldOrEvent;
+begin
+  Result := 0.0;
+  if Node = nil then Exit;
+  FOE := Node.FieldOrEvent(FieldName);
+  if FOE is TSFFloat then Result := TSFFloat(FOE).Value
+  else if FOE is TSFDouble then Result := TSFDouble(FOE).Value
+  else if FOE is TSFTime then Result := TSFTime(FOE).Value;
+end;
+
 procedure TScript185Script.SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
@@ -2318,35 +2330,25 @@ begin
   else if E is TSFColorEvent then TSFColorEvent(E).Send(Val, Time);
 end;
 
-function TScript185Script.GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
+function TScript185Script.GetNodeMFNodeItem(const Node: TX3DNode; const FieldName: String; const Idx: Integer): TX3DNode;
 var
   FOE: TX3DFieldOrEvent;
 begin
-  Result := 0.0;
+  Result := nil;
   if Node = nil then Exit;
   FOE := Node.FieldOrEvent(FieldName);
-  if FOE is TSFFloat then Result := TSFFloat(FOE).Value
-  else if FOE is TSFDouble then Result := TSFDouble(FOE).Value
-  else if FOE is TSFTime then Result := TSFTime(FOE).Value;
+  if (FOE is TMFNode) and (Idx >= 0) and (Idx < TMFNode(FOE).Count) then
+    Result := TMFNode(FOE)[Idx];
 end;
 
-function TScript185Script.JsDomChildElements(const N: TDOMNode): TScript185Script_DomNodeArray;
+function TScript185Script.GetNodeSFNode(const Node: TX3DNode; const FieldName: String): TX3DNode;
 var
-  L: TDOMNodeList;
-  I, Cnt: Integer;
+  FOE: TX3DFieldOrEvent;
 begin
   Result := nil;
-  if N = nil then Exit;
-  L := N.ChildNodes;
-  SetLength(Result, L.Count);
-  Cnt := 0;
-  for I := 0 to Integer(L.Count) - 1 do
-    if L[I].NodeType = ELEMENT_NODE then
-    begin
-      Result[Cnt] := L[I];
-      Inc(Cnt);
-    end;
-  SetLength(Result, Cnt);
+  if Node = nil then Exit;
+  FOE := Node.FieldOrEvent(FieldName);
+  if FOE is TSFNode then Result := TSFNode(FOE).Value;
 end;
 
 procedure TScript185Script.SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
@@ -2449,6 +2451,18 @@ begin
   end;
 end;
 
+procedure TScript185Script.X3DPushNode(const Parent: TX3DNode; const FieldName: String; const Child: TX3DNode);
+var
+  FOE: TX3DFieldOrEvent;
+begin
+  if (Parent = nil) or (Child = nil) then Exit;
+  FOE := Parent.FieldOrEvent(FieldName);
+  if FOE is TMFNode then
+    TMFNode(FOE).Add(Child)
+  else if FOE is TSFNode then
+    TSFNode(FOE).Value := Child;
+end;
+
 function TScript185Script.X3DGetNamedNode(const AName: String): TX3DNode;
 var
   _i: Integer;
@@ -2461,9 +2475,37 @@ begin
       Exit;
     end;
   if (FScene <> nil) and (FScene.RootNode <> nil) then
-    Result := FScene.RootNode.FindNode(AName);
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
   if Result = nil then
     raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+function TScript185Script.JsSplit(const S, Sep: String): TScript185Script_MFStringArray;
+var
+  CurPos, MatchPos, SepLen: Integer;
+begin
+  Result := nil;
+  SepLen := Length(Sep);
+  if SepLen = 0 then
+  begin
+    SetLength(Result, Length(S));
+    for CurPos := 1 to Length(S) do
+      Result[CurPos - 1] := S[CurPos];
+    Exit;
+  end;
+  CurPos := 1;
+  while True do
+  begin
+    MatchPos := Pos(Sep, Copy(S, CurPos, Length(S) - CurPos + 1));
+    SetLength(Result, Length(Result) + 1);
+    if MatchPos = 0 then
+    begin
+      Result[High(Result)] := Copy(S, CurPos, Length(S) - CurPos + 1);
+      Break;
+    end;
+    Result[High(Result)] := Copy(S, CurPos, MatchPos - 1);
+    CurPos := CurPos + MatchPos - 1 + SepLen;
+  end;
 end;
 
 function TScript185Script.FieldToMFString(const Field: TX3DField): TScript185Script_MFStringArray;
@@ -2477,15 +2519,6 @@ begin
     for _i := 0 to TMFString(Field).Items.Count - 1 do
       Result[_i] := TMFString(Field).Items[_i];
   end;
-end;
-
-procedure TScript185Script.JsDomFreeAll;
-var
-  I: Integer;
-begin
-  for I := 0 to High(FJsDomDocs) do
-    FreeAndNil(FJsDomDocs[I]);
-  FJsDomDocs := nil;
 end;
 
 procedure TScript185Script.RegisterHandlers(const Scene: TCastleSceneCore);
@@ -2509,15 +2542,15 @@ end;
 
 procedure TScript185Script.UpdateJointPosition(const node: TX3DNode; const hAnimJoint: TX3DNode; const Time: TX3DTime);
 begin
-  SendNodeVec3(hAnimJoint, 'center', Vector3(node.X, node.Y, node.Z), Time);
+  SendNodeVec3(hAnimJoint, 'center', Vector3(GetNodeFloat(node, 'x'), GetNodeFloat(node, 'y'), GetNodeFloat(node, 'z')), Time);
   SendNodeVec3(hAnimJoint, 'translation', Vector3(GetNodeFloat(node, 'offsetx'), GetNodeFloat(node, 'offsety'), GetNodeFloat(node, 'offsetz')), Time);
 end;
 
-procedure TScript185Script.UpdateJointSphere(const node: TX3DNode; const hAnimSegment: TDOMNode; const Time: TX3DTime);
+procedure TScript185Script.UpdateJointSphere(const node: TX3DNode; const hAnimSegment: TX3DNode; const Time: TX3DTime);
 begin
-  JsDomChildElements(JsDomChildElements(hAnimSegment)[0])[0].appearance.material.diffuseColor := Vector3(GetNodeFloat(node, 'red'), GetNodeFloat(node, 'green'), GetNodeFloat(node, 'blue'));
-  JsDomChildElements(JsDomChildElements(hAnimSegment)[0])[0].appearance.material.emissiveColor := Vector3(GetNodeFloat(node, 'red'), GetNodeFloat(node, 'green'), GetNodeFloat(node, 'blue'));
-  JsDomChildElements(hAnimSegment)[0].translation := Vector3(node.X + GetNodeFloat(node, 'offsetx'), node.Y + GetNodeFloat(node, 'offsety'), node.Z + GetNodeFloat(node, 'offsetz'));
+  SendNodeVec3(GetNodeSFNode(GetNodeSFNode(GetNodeMFNodeItem(GetNodeMFNodeItem(hAnimSegment, 'children', 0), 'children', 0), 'appearance'), 'material'), 'diffuseColor', Vector3(GetNodeFloat(node, 'red'), GetNodeFloat(node, 'green'), GetNodeFloat(node, 'blue')), Time);
+  SendNodeVec3(GetNodeSFNode(GetNodeSFNode(GetNodeMFNodeItem(GetNodeMFNodeItem(hAnimSegment, 'children', 0), 'children', 0), 'appearance'), 'material'), 'emissiveColor', Vector3(GetNodeFloat(node, 'red'), GetNodeFloat(node, 'green'), GetNodeFloat(node, 'blue')), Time);
+  SendNodeVec3(GetNodeMFNodeItem(hAnimSegment, 'children', 0), 'translation', Vector3(GetNodeFloat(node, 'x') + GetNodeFloat(node, 'offsetx'), GetNodeFloat(node, 'y') + GetNodeFloat(node, 'offsety'), GetNodeFloat(node, 'z') + GetNodeFloat(node, 'offsetz')), Time);
 end;
 
 function TScript185Script.AddHAnimSegment(const link: String; const sourceNode: TX3DNode; const targetNode: TX3DNode; const Time: TX3DTime): TX3DNode;
@@ -2561,8 +2594,8 @@ begin
   if (((coordinate) <> nil)) and (True) then
   begin
     SetLength(_mf0, 2);
-    _mf0[0] := Vector3(sourceNode.X + GetNodeFloat(sourceNode, 'offsetx'), sourceNode.Y + GetNodeFloat(sourceNode, 'offsety'), sourceNode.Z + GetNodeFloat(sourceNode, 'offsetz'));
-    _mf0[1] := Vector3(targetNode.X + GetNodeFloat(targetNode, 'offsetx'), targetNode.Y + GetNodeFloat(targetNode, 'offsety'), targetNode.Z + GetNodeFloat(targetNode, 'offsetz'));
+    _mf0[0] := Vector3(GetNodeFloat(sourceNode, 'x') + GetNodeFloat(sourceNode, 'offsetx'), GetNodeFloat(sourceNode, 'y') + GetNodeFloat(sourceNode, 'offsety'), GetNodeFloat(sourceNode, 'z') + GetNodeFloat(sourceNode, 'offsetz'));
+    _mf0[1] := Vector3(GetNodeFloat(targetNode, 'x') + GetNodeFloat(targetNode, 'offsetx'), GetNodeFloat(targetNode, 'y') + GetNodeFloat(targetNode, 'offsety'), GetNodeFloat(targetNode, 'z') + GetNodeFloat(targetNode, 'offsetz'));
     SendNodeMFVec3(coordinate, 'point', _mf0, Time);
   end;
   X3DAddNamedNode('point' + link, coordinate);
@@ -2577,13 +2610,12 @@ begin
   Exit;
 end;
 
-procedure TScript185Script.AddChild(const node: TDOMNode; const value: TX3DNode; const Time: TX3DTime);
+procedure TScript185Script.AddChild(const node: TX3DNode; const value: TX3DNode; const Time: TX3DTime);
 begin
-  SetLength(JsDomChildElements(node), Length(JsDomChildElements(node)) + 1);
-  JsDomChildElements(node)[High(JsDomChildElements(node))] := value;
+  X3DPushNode(node, 'children', value);
 end;
 
-function TScript185Script.EnsureHumanoidExists(const nick: String; const humanoidGroup: TDOMNode; const Time: TX3DTime): TX3DNode;
+function TScript185Script.EnsureHumanoidExists(const nick: String; const humanoidGroup: TX3DNode; const Time: TX3DTime): TX3DNode;
 var
   hAnimHumanoid: TX3DNode;
   humanoidDEF: String;
@@ -2595,17 +2627,19 @@ begin
   except
     hAnimHumanoid := X3DCreateNode('HAnimHumanoid');
     X3DAddNamedNode(humanoidDEF, hAnimHumanoid);
-    SetLength(JsDomChildElements(humanoidGroup), Length(JsDomChildElements(humanoidGroup)) + 1);
-    JsDomChildElements(humanoidGroup)[High(JsDomChildElements(humanoidGroup))] := hAnimHumanoid;
+    X3DPushNode(humanoidGroup, 'children', hAnimHumanoid);
   end;
   Result := hAnimHumanoid;
   Exit;
 end;
 
-function TScript185Script.X3d_serveravatar(const usernumber: Integer; const dml: TX3DNode; const allowedToken: TX3DNode; const Time: TX3DTime): Boolean;
+function TScript185Script.X3d_serveravatar(const usernumber: Integer; const dml: TScript185Script_MFFloatArray; const allowedToken: TX3DNode; const Time: TX3DTime): Boolean;
 var
   header: TScript185Script_MFStringArray;
   command: TScript185Script_MFStringArray;
+  _fe_i_0: Integer;
+  line: Single;
+  index: Integer;
   header_command: TScript185Script_MFStringArray;
   timestamp: Integer;
   sequence: Integer;
@@ -2624,10 +2658,10 @@ var
   OFFSET_X: Integer;
   OFFSET_Y: Integer;
   OFFSET_Z: Integer;
-  nick: String;
+  nick_2: String;
   humanoidGroup: TX3DNode;
   hAnimHumanoid: TX3DNode;
-  sql: String;
+  sql_2: String;
   link: String;
   coordinate: TX3DNode;
 begin
@@ -2636,7 +2670,78 @@ begin
   header[1] := '0';
   SetLength(command, 1);
   command[0] := 'DUMMY';
-  { Browser/DOM statement omitted }
+  for _fe_i_0 := 0 to (Length(dml)) - 1 do
+  begin
+    line := dml[_fe_i_0];
+    index := _fe_i_0;
+    header_command := line.split(',');
+    if Length(header_command) = 1 then
+    begin
+      command := JsSplit(header_command[0], '|');
+    end
+    else if Length(header_command) = 2 then
+    begin
+      header := JsSplit(header_command[0], '|');
+      command := JsSplit(header_command[1], '|');
+    end;
+    timestamp := StrToIntDef(SysUtils.Trim(header[0]), 0);
+    sequence := StrToIntDef(SysUtils.Trim(header[1]), 0);
+    NICK := 0;
+    GEOMETRY := 1;
+    ID := 2;
+    SQL := 3;
+    RED := 4;
+    SOURCE := 4;
+    GREEN := 5;
+    TARGET := 5;
+    BLUE := 6;
+    X := 7;
+    Y := 8;
+    Z := 9;
+    OFFSET_X := 10;
+    OFFSET_Y := 11;
+    OFFSET_Z := 12;
+    nick_2 := command[NICK];
+    if command[GEOMETRY] = 'J' then
+    begin
+      { Browser/DOM variable omitted: node }
+      { Browser/DOM conditional omitted }
+      { Browser/DOM statement omitted }
+      { Browser/DOM statement omitted }
+      { Browser/DOM statement omitted }
+      { Browser/DOM statement omitted }
+      { Browser/DOM statement omitted }
+      { Browser/DOM statement omitted }
+      { Browser/DOM statement omitted }
+      { Browser/DOM statement omitted }
+      { Browser/DOM statement omitted }
+      { Browser/DOM statement omitted }
+      { Browser/DOM statement omitted }
+      humanoidGroup := X3DGetNamedNode('humanoidGroup');
+      hAnimHumanoid := EnsureHumanoidExists(nick_2, humanoidGroup, Time);
+      { Browser/DOM variable omitted: hAnimJoint }
+      try
+        { Browser/DOM statement omitted }
+      except
+        { Browser/DOM statement omitted }
+      end;
+      { Browser/DOM conditional omitted }
+      { Browser/DOM conditional omitted }
+      { Browser/DOM conditional omitted }
+    end
+    else if command[GEOMETRY] = 'S' then
+    begin
+      { Browser/DOM variable omitted: sourceNode }
+      { Browser/DOM variable omitted: targetNode }
+      sql_2 := command[SQL];
+      link := nick_2 + command[SOURCE] + command[TARGET];
+      { Browser/DOM conditional omitted }
+    end
+    else
+    begin
+      WriteLn('DEBUG', line);
+    end;
+  end;
 end;
 
 procedure TScript185Script.AvatarData(Value: TX3DField; const Time: TX3DTime);
@@ -2710,7 +2815,7 @@ X3D0.Meta['title'] := 'bumpyx_itesliders_sai.x3d';
 X3D0.Meta['description'] := '*Bumpy flower with prototype sliders*';
 X3D0.Meta['creator'] := 'Doug Sanden, Christoph Valentin, John Carlson';
 X3D0.Meta['identifier'] := 'https://github.com/coderextreme/JSONverse/public/x3d/bumpyx_itesliders_sai.x3d';
-X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';
+X3D0.Meta['generator'] := 'x3d-tidy V3.2.8, https://www.npmjs.com/package/x3d-tidy';
 Group15 := TGroupNode.Create;
 ProtoDeclare16 := CreateEmptyPrototype('SliderProto');
 ProtoDeclare16.X3DName := 'SliderProto';

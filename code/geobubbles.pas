@@ -17,10 +17,10 @@ implementation
 uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleProjection;
 
 type
-  TScript17Script_JsTimerKind = (TScript17Script_tkSayLater, TScript17Script_tkDelayedBeep, TScript17Script_tkGeneric);
-  TScript17Script_JsTimer = record
+  TScript18Script_JsTimerKind = (TScript18Script_tkSayLater, TScript18Script_tkDelayedBeep, TScript18Script_tkGeneric);
+  TScript18Script_JsTimer = record
     Id: Integer;
-    Kind: TScript17Script_JsTimerKind;
+    Kind: TScript18Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -29,21 +29,21 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript17Script_JsTimerArray = array of TScript17Script_JsTimer;
-  TScript17Script_JsKeyEvent = record
+  TScript18Script_JsTimerArray = array of TScript18Script_JsTimer;
+  TScript18Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript17Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript17Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript17Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript17Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript17Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript17Script_MFVec3DoubleArray = array of TVector3Double;
-  TScript17Script = class
+  TScript18Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript18Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript18Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript18Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript18Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript18Script_MFVec3DoubleArray = array of TVector3Double;
+  TScript18Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -52,26 +52,26 @@ type
     FField_val: TSFFloat;
     FBack_val: TSFFloat;
     FDirty_val: Boolean;
-    Fpositions: TScript17Script_MFVec3DoubleArray;
+    Fpositions: TScript18Script_MFVec3DoubleArray;
     FField_positions: TMFVec3d;
     FBack_positions: TMFVec3d;
     FDirty_positions: Boolean;
-    Fposition: TScript17Script_MFVec3DoubleArray;
+    Fposition: TScript18Script_MFVec3DoubleArray;
     FField_position: TMFVec3d;
     FBack_position: TMFVec3d;
     FDirty_position: Boolean;
     FMasterGain: Single;
-    FTimers: TScript17Script_JsTimerArray;
+    FTimers: TScript18Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript17Script_JsBeepEvent;
-    FOnSpeak: TScript17Script_JsSpeechEvent;
-    FOnStopSpeech: TScript17Script_JsStopSpeechEvent;
-    FOnSaveText: TScript17Script_JsSaveTextEvent;
-    FOnApplyImport: TScript17Script_JsApplyImportEvent;
+    FOnBeep: TScript18Script_JsBeepEvent;
+    FOnSpeak: TScript18Script_JsSpeechEvent;
+    FOnStopSpeech: TScript18Script_JsStopSpeechEvent;
+    FOnSaveText: TScript18Script_JsSaveTextEvent;
+    FOnApplyImport: TScript18Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -79,25 +79,25 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript17Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript18Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_val: TSFFloat = nil; const AField_positions: TMFVec3d = nil; const AField_position: TMFVec3d = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript17Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript18Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript17Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript17Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript17Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript17Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript17Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript18Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript18Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript18Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript18Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript18Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Set_cycle(Value: TX3DField; const Time: TX3DTime);
   end;
 
@@ -115,29 +115,29 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group7: TGroupNode;
-  GeoViewpoint8: TGeoViewpointNode;
-  Background9: TBackgroundNode;
-  Transform10: TTransformNode;
-  Shape11: TShapeNode;
-  Appearance12: TAppearanceNode;
-  Material13: TMaterialNode;
-  Sphere14: TSphereNode;
-  TimeSensor15: TTimeSensorNode;
-  GeoPositionInterpolator16: TGeoPositionInterpolatorNode;
-  Script17: TScriptNode;
-  FieldVal18: TX3DEvent;
-  FieldVal19: TSFFloat;
-  FieldVal20: TMFVec3d;
+  Group8: TGroupNode;
+  GeoViewpoint9: TGeoViewpointNode;
+  Background10: TBackgroundNode;
+  Transform11: TTransformNode;
+  Shape12: TShapeNode;
+  Sphere13: TSphereNode;
+  Appearance14: TAppearanceNode;
+  Material15: TMaterialNode;
+  TimeSensor16: TTimeSensorNode;
+  GeoPositionInterpolator17: TGeoPositionInterpolatorNode;
+  Script18: TScriptNode;
+  FieldVal19: TX3DEvent;
+  FieldVal20: TSFFloat;
   FieldVal21: TMFVec3d;
-  CompiledScript17List: array of TScript17Script;
+  FieldVal22: TMFVec3d;
+  CompiledScript18List: array of TScript18Script;
 
 class function TSafeGeoViewpointNode.ProjectionType: TProjectionType;
 begin
   Result := ptPerspective;
 end;
 
-constructor TScript17Script.Create(const AHandlerPrefix: String; const AField_val: TSFFloat = nil; const AField_positions: TMFVec3d = nil; const AField_position: TMFVec3d = nil);
+constructor TScript18Script.Create(const AHandlerPrefix: String; const AField_val: TSFFloat = nil; const AField_positions: TMFVec3d = nil; const AField_position: TMFVec3d = nil);
 var
   _i: Integer;
 begin
@@ -177,13 +177,13 @@ begin
   end;
 end;
 
-class function TScript17Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript17Script;
+class function TScript18Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript18Script;
 begin
-  Result := TScript17Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('val') as TSFFloat, AScriptNode.FieldOrEvent('positions') as TMFVec3d, AScriptNode.FieldOrEvent('position') as TMFVec3d);
+  Result := TScript18Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('val') as TSFFloat, AScriptNode.FieldOrEvent('positions') as TMFVec3d, AScriptNode.FieldOrEvent('position') as TMFVec3d);
   Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript17Script.Destroy;
+destructor TScript18Script.Destroy;
 begin
   FreeAndNil(FBack_val);
   FreeAndNil(FBack_positions);
@@ -195,13 +195,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript17Script.Detach;
+procedure TScript18Script.Detach;
 begin
   FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript17Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript18Script.FlushOutputs(const Time: TX3DTime);
 var
   _i: Integer;
 begin
@@ -256,7 +256,7 @@ begin
   end;
 end;
 
-function TScript17Script.JsAudioInit: Boolean;
+function TScript18Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -266,12 +266,12 @@ begin
   end;
 end;
 
-procedure TScript17Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript18Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript17Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript18Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -394,7 +394,7 @@ begin
   end;
 end;
 
-procedure TScript17Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript18Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -402,7 +402,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript17Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript18Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -412,7 +412,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript17Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript18Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -520,7 +520,7 @@ begin
   end;
 end;
 
-procedure TScript17Script.JsSpeechCancel;
+procedure TScript18Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -580,7 +580,7 @@ begin
   {$endif}
 end;
 
-function TScript17Script.JsSetTimeout(const AKind: TScript17Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript18Script.JsSetTimeout(const AKind: TScript18Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -599,7 +599,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript17Script.JsClearTimeout(const AId: Integer);
+procedure TScript18Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -616,23 +616,23 @@ begin
   end;
 end;
 
-function TScript17Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript18Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript17Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript18Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript17Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript17Script.Consume(const E: String);
+procedure TScript18Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript17Script.Update(const SecondsPassed: Single);
+procedure TScript18Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript18Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript17Script_JsTimer;
+  _fired: array of TScript18Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -656,27 +656,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript17Script_tkSayLater:
+      TScript18Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript17Script_tkDelayedBeep:
+      TScript18Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript17Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript18Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_cycle', {$ifdef FPC}@{$endif}Set_cycle);
 end;
 
-procedure TScript17Script.Set_cycle(Value: TX3DField; const Time: TX3DTime);
+procedure TScript18Script.Set_cycle(Value: TX3DField; const Time: TX3DTime);
 var
   cartesianMult: Integer;
   ov: Single;
@@ -716,14 +716,14 @@ begin
   FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script17_', UrlText) > 0 then
+  if Pos('=Script18_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript17List);
-    Prefix := 'Script17_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript18List);
+    Prefix := 'Script18_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'set_cycle=' + Prefix + 'set_cycle']);
-    SetLength(CompiledScript17List, Idx + 1);
-    CompiledScript17List[Idx] := TScript17Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript18List, Idx + 1);
+    CompiledScript18List[Idx] := TScript18Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -733,74 +733,78 @@ begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 1;
+X3D0.ForceVersion.Minor := 0;
 X3D0.Components['Geospatial'] := 1;
 X3D0.Meta['title'] := 'geobubbles.x3d';
 X3D0.Meta['creator'] := 'John Carlson';
-X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';
 X3D0.Meta['generator'] := 'manual';
-Group7 := TGroupNode.Create;
-GeoViewpoint8 := TSafeGeoViewpointNode.Create;
-GeoViewpoint8.X3DName := 'Tour';
-GeoViewpoint8.Description := 'Tour Views';
-GeoViewpoint8.Position := Vector3(0.000549465825381313, 0.00102133417479992, 3.99999637529254);
-Group7.FdChildren.Add(GeoViewpoint8);
-Background9 := TBackgroundNode.Create;
-Background9.SetFrontUrl(['../resources/images/FR.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/FR.png']);
-Background9.SetBackUrl(['../resources/images/BK.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/BK.png']);
-Background9.SetLeftUrl(['../resources/images/LF.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/LF.png']);
-Background9.SetRightUrl(['../resources/images/RT.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/RT.png']);
-Background9.SetTopUrl(['../resources/images/TP.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/TP.png']);
-Background9.SetBottomUrl(['../resources/images/BT.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/BT.png']);
-Group7.FdChildren.Add(Background9);
-Transform10 := TTransformNode.Create;
-Shape11 := TShapeNode.Create;
-Appearance12 := TAppearanceNode.Create;
-Material13 := TMaterialNode.Create;
-Material13.DiffuseColor := Vector3(0.7, 0.7, 0.7);
-Material13.SpecularColor := Vector3(0.5, 0.5, 0.5);
-Appearance12.Material := Material13;
-Shape11.Appearance := Appearance12;
-Sphere14 := TSphereNode.Create;
-Shape11.Geometry := Sphere14;
-Transform10.FdChildren.Add(Shape11);
-Group7.FdChildren.Add(Transform10);
-TimeSensor15 := TTimeSensorNode.Create;
-TimeSensor15.X3DName := 'TourTime';
-TimeSensor15.CycleInterval := 5;
-TimeSensor15.Loop := True;
-Group7.FdChildren.Add(TimeSensor15);
+X3D0.Meta['identifier'] := 'https://coderextreme.net/X3DJSONLD/src/main/data/geobubbles.x3d';
+X3D0.Meta['description'] := 'geo bubbles';
+Group8 := TGroupNode.Create;
+{ Viewpoint DEF='Tour' position='0 0 4' orientation='1 0 0 0' description='Tour Views'/ }
+{ PositionInterpolator DEF='TourPosition' key='0 1' keyValue='-0.5 -0.5 4 -0.5 0.5 4'/ }
+GeoViewpoint9 := TSafeGeoViewpointNode.Create;
+GeoViewpoint9.X3DName := 'Tour';
+GeoViewpoint9.Position := Vector3(0, 0, 4);
+GeoViewpoint9.Orientation := Vector4(1, 0, 0, 0);
+GeoViewpoint9.Description := 'Tour Views';
+Group8.FdChildren.Add(GeoViewpoint9);
+Background10 := TBackgroundNode.Create;
+Background10.SetBackUrl(['../resources/images/BK.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/BK.png']);
+Background10.SetBottomUrl(['../resources/images/BT.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/BT.png']);
+Background10.SetFrontUrl(['../resources/images/FR.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/FR.png']);
+Background10.SetLeftUrl(['../resources/images/LF.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/LF.png']);
+Background10.SetRightUrl(['../resources/images/RT.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/RT.png']);
+Background10.SetTopUrl(['../resources/images/TP.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/TP.png']);
+Group8.FdChildren.Add(Background10);
+Transform11 := TTransformNode.Create;
+Shape12 := TShapeNode.Create;
+Sphere13 := TSphereNode.Create;
+Shape12.Geometry := Sphere13;
+Appearance14 := TAppearanceNode.Create;
+Material15 := TMaterialNode.Create;
+Material15.DiffuseColor := Vector3(0.7, 0.7, 0.7);
+Material15.SpecularColor := Vector3(0.5, 0.5, 0.5);
+Appearance14.Material := Material15;
+Shape12.Appearance := Appearance14;
+Transform11.FdChildren.Add(Shape12);
+Group8.FdChildren.Add(Transform11);
+TimeSensor16 := TTimeSensorNode.Create;
 end;
 
 procedure InitgeobubblesPart1;
 begin
-GeoPositionInterpolator16 := TGeoPositionInterpolatorNode.Create;
-GeoPositionInterpolator16.X3DName := 'TourPosition';
-GeoPositionInterpolator16.SetKey([0, 1]);
-GeoPositionInterpolator16.SetKeyValue([Vector3Double(0.0015708, 0, 4), Vector3Double(0, 0.0015708, 4)]);
-Group7.FdChildren.Add(GeoPositionInterpolator16);
-Script17 := TScriptNode.Create;
-Script17.X3DName := 'RandomTourTime';
-FieldVal18 := TSFTime.CreateEvent(Script17, 'set_cycle', True);
-Script17.AddCustomFieldOrEvent(FieldVal18);
-FieldVal19 := TSFFloat.CreateUndefined(Script17, True, 'val');
-Script17.AddCustomFieldOrEvent(FieldVal19);
-FieldVal20 := TMFVec3d.Create(Script17, True, 'positions', [Vector3Double(0.0015708, 0, 4), Vector3Double(0, 0.0015708, 4)]);
-Script17.AddCustomFieldOrEvent(FieldVal20);
-FieldVal21 := TMFVec3d.Create(Script17, True, 'position', [Vector3Double(0.0015708, 0, 4), Vector3Double(0, 0.0015708, 4)]);
-Script17.AddCustomFieldOrEvent(FieldVal21);
-Script17.SetUrl(['compiled:' + LineEnding +
-  'set_cycle=Script17_set_cycle']);
-Group7.FdChildren.Add(Script17);
+TimeSensor16.X3DName := 'TourTime';
+TimeSensor16.CycleInterval := 5;
+TimeSensor16.Loop := True;
+Group8.FdChildren.Add(TimeSensor16);
+GeoPositionInterpolator17 := TGeoPositionInterpolatorNode.Create;
+GeoPositionInterpolator17.X3DName := 'TourPosition';
+GeoPositionInterpolator17.SetKey([0, 1]);
+GeoPositionInterpolator17.SetKeyValue([Vector3Double(0.0015708, 0, 4), Vector3Double(0, 0.0015708, 4)]);
+Group8.FdChildren.Add(GeoPositionInterpolator17);
+Script18 := TScriptNode.Create;
+Script18.X3DName := 'RandomTourTime';
+FieldVal19 := TSFTime.CreateEvent(Script18, 'set_cycle', True);
+Script18.AddCustomFieldOrEvent(FieldVal19);
+FieldVal20 := TSFFloat.Create(Script18, True, 'val', 0);
+Script18.AddCustomFieldOrEvent(FieldVal20);
+FieldVal21 := TMFVec3d.Create(Script18, True, 'positions', [Vector3Double(0.0015708, 0, 4), Vector3Double(0, 0.0015708, 4)]);
+Script18.AddCustomFieldOrEvent(FieldVal21);
+FieldVal22 := TMFVec3d.Create(Script18, True, 'position', [Vector3Double(0.0015708, 0, 4), Vector3Double(0, 0.0015708, 4)]);
+Script18.AddCustomFieldOrEvent(FieldVal22);
+Script18.SetUrl(['compiled:' + LineEnding +
+  'set_cycle=Script18_set_cycle']);
+Group8.FdChildren.Add(Script18);
 { ROUTE TourTime.cycleTime TO RandomTourTime.set_cycle }
-Group7.AddRoute(TimeSensor15.EventCycleTime, FieldVal18);
-{ ROUTE RandomTourTime.position_changed TO TourPosition.set_keyValue }
-Group7.AddRoute(FieldVal21.EventOut, GeoPositionInterpolator16.FdKeyValue.EventIn);
+Group8.AddRoute(TimeSensor16.EventCycleTime, FieldVal19);
+{ ROUTE RandomTourTime.position TO TourPosition.keyValue }
+Group8.AddRoute(FieldVal22.EventOut, GeoPositionInterpolator17.FdKeyValue.EventIn);
 { ROUTE TourTime.fraction_changed TO TourPosition.set_fraction }
-Group7.AddRoute(TimeSensor15.AnyEvent('fraction_changed', True), GeoPositionInterpolator16.EventSet_fraction);
+Group8.AddRoute(TimeSensor16.AnyEvent('fraction_changed', True), GeoPositionInterpolator17.EventSet_fraction);
 { ROUTE TourPosition.geovalue_changed TO Tour.set_position }
-Group7.AddRoute(GeoPositionInterpolator16.AnyEvent('geovalue_changed', True), GeoViewpoint8.FdPosition.EventIn);
-X3D0.AddChildren([Group7]);
+Group8.AddRoute(GeoPositionInterpolator17.AnyEvent('geovalue_changed', True), GeoViewpoint9.FdPosition.EventIn);
+X3D0.AddChildren([Group8]);
 end;
 
 function Creategeobubbles: TX3DRootNode;
@@ -808,9 +812,9 @@ var
   Binder: TgeobubblesScriptBinder;
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript17List) do
-    FreeAndNil(CompiledScript17List[_i]);
-  SetLength(CompiledScript17List, 0);
+  for _i := 0 to High(CompiledScript18List) do
+    FreeAndNil(CompiledScript18List[_i]);
+  SetLength(CompiledScript18List, 0);
   InitgeobubblesPart0;
   InitgeobubblesPart1;
   Binder := TgeobubblesScriptBinder.Create;
@@ -828,9 +832,9 @@ var
 begin
   Randomize;
   if Scene <> nil then Scene.ListenPressRelease := True;
-  for _i := 0 to High(CompiledScript17List) do
+  for _i := 0 to High(CompiledScript18List) do
   begin
-    CompiledScript17List[_i].RegisterHandlers(Scene);
+    CompiledScript18List[_i].RegisterHandlers(Scene);
   end;
 end;
 
@@ -838,20 +842,20 @@ procedure DetachgeobubblesScripts;
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript17List) do
+  for _i := 0 to High(CompiledScript18List) do
   begin
-    CompiledScript17List[_i].Detach;
-    FreeAndNil(CompiledScript17List[_i]);
+    CompiledScript18List[_i].Detach;
+    FreeAndNil(CompiledScript18List[_i]);
   end;
-  SetLength(CompiledScript17List, 0);
+  SetLength(CompiledScript18List, 0);
 end;
 
 procedure UpdategeobubblesScripts(const SecondsPassed: Single);
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript17List) do
-    CompiledScript17List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript18List) do
+    CompiledScript18List[_i].Update(SecondsPassed);
 end;
 
 function HandleKeygeobubblesScripts(const AKey: String; const AShift: Boolean; const AAlt: Boolean; const ACtrl: Boolean): Boolean;
@@ -860,9 +864,9 @@ begin
 end;
 
 finalization
-  while Length(CompiledScript17List) > 0 do
+  while Length(CompiledScript18List) > 0 do
   begin
-    FreeAndNil(CompiledScript17List[High(CompiledScript17List)]);
-    SetLength(CompiledScript17List, Length(CompiledScript17List) - 1);
+    FreeAndNil(CompiledScript18List[High(CompiledScript18List)]);
+    SetLength(CompiledScript18List, Length(CompiledScript18List) - 1);
   end;
 end.

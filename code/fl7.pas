@@ -17,10 +17,10 @@ implementation
 uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions;
 
 type
-  TScript63Script_JsTimerKind = (TScript63Script_tkSayLater, TScript63Script_tkDelayedBeep, TScript63Script_tkGeneric);
-  TScript63Script_JsTimer = record
+  TScript64Script_JsTimerKind = (TScript64Script_tkSayLater, TScript64Script_tkDelayedBeep, TScript64Script_tkGeneric);
+  TScript64Script_JsTimer = record
     Id: Integer;
-    Kind: TScript63Script_JsTimerKind;
+    Kind: TScript64Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -29,52 +29,52 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript63Script_JsTimerArray = array of TScript63Script_JsTimer;
-  TScript63Script_JsKeyEvent = record
+  TScript64Script_JsTimerArray = array of TScript64Script_JsTimer;
+  TScript64Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript63Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript63Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript63Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript63Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript63Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript63Script_MFStringArray = array of String;
-  TScript63Script = class
+  TScript64Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript64Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript64Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript64Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript64Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript64Script_MFStringArray = array of String;
+  TScript64Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
     FScriptNode: TScriptNode;
-    FfrontUrls: TScript63Script_MFStringArray;
-    FbackUrls: TScript63Script_MFStringArray;
-    FleftUrls: TScript63Script_MFStringArray;
-    FrightUrls: TScript63Script_MFStringArray;
-    FtopUrls: TScript63Script_MFStringArray;
-    FbottomUrls: TScript63Script_MFStringArray;
-    Ffront: TScript63Script_MFStringArray;
+    FfrontUrls: TScript64Script_MFStringArray;
+    FbackUrls: TScript64Script_MFStringArray;
+    FleftUrls: TScript64Script_MFStringArray;
+    FrightUrls: TScript64Script_MFStringArray;
+    FtopUrls: TScript64Script_MFStringArray;
+    FbottomUrls: TScript64Script_MFStringArray;
+    Ffront: TScript64Script_MFStringArray;
     FField_front: TMFString;
     FBack_front: TMFString;
     FDirty_front: Boolean;
-    Fback: TScript63Script_MFStringArray;
+    Fback: TScript64Script_MFStringArray;
     FField_back: TMFString;
     FBack_back: TMFString;
     FDirty_back: Boolean;
-    Fleft: TScript63Script_MFStringArray;
+    Fleft: TScript64Script_MFStringArray;
     FField_left: TMFString;
     FBack_left: TMFString;
     FDirty_left: Boolean;
-    Fright: TScript63Script_MFStringArray;
+    Fright: TScript64Script_MFStringArray;
     FField_right: TMFString;
     FBack_right: TMFString;
     FDirty_right: Boolean;
-    Ftop: TScript63Script_MFStringArray;
+    Ftop: TScript64Script_MFStringArray;
     FField_top: TMFString;
     FBack_top: TMFString;
     FDirty_top: Boolean;
-    Fbottom: TScript63Script_MFStringArray;
+    Fbottom: TScript64Script_MFStringArray;
     FField_bottom: TMFString;
     FBack_bottom: TMFString;
     FDirty_bottom: Boolean;
@@ -83,17 +83,17 @@ type
     FBack_old: TSFInt32;
     FDirty_old: Boolean;
     FMasterGain: Single;
-    FTimers: TScript63Script_JsTimerArray;
+    FTimers: TScript64Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript63Script_JsBeepEvent;
-    FOnSpeak: TScript63Script_JsSpeechEvent;
-    FOnStopSpeech: TScript63Script_JsStopSpeechEvent;
-    FOnSaveText: TScript63Script_JsSaveTextEvent;
-    FOnApplyImport: TScript63Script_JsApplyImportEvent;
+    FOnBeep: TScript64Script_JsBeepEvent;
+    FOnSpeak: TScript64Script_JsSpeechEvent;
+    FOnStopSpeech: TScript64Script_JsStopSpeechEvent;
+    FOnSaveText: TScript64Script_JsSaveTextEvent;
+    FOnApplyImport: TScript64Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -101,32 +101,32 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript63Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript64Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_frontUrls: TMFString = nil; const AField_backUrls: TMFString = nil; const AField_leftUrls: TMFString = nil; const AField_rightUrls: TMFString = nil; const AField_topUrls: TMFString = nil; const AField_bottomUrls: TMFString = nil; const AField_front: TMFString = nil; const AField_back: TMFString = nil; const AField_left: TMFString = nil; const AField_right: TMFString = nil; const AField_top: TMFString = nil; const AField_bottom: TMFString = nil; const AField_old: TSFInt32 = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript63Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript64Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript63Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript63Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript63Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript63Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript63Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript64Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript64Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript64Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript64Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript64Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Set_fraction(Value: TX3DField; const Time: TX3DTime);
   end;
 
-  TScript78Script_JsTimerKind = (TScript78Script_tkSayLater, TScript78Script_tkDelayedBeep, TScript78Script_tkGeneric);
-  TScript78Script_JsTimer = record
+  TScript79Script_JsTimerKind = (TScript79Script_tkSayLater, TScript79Script_tkDelayedBeep, TScript79Script_tkGeneric);
+  TScript79Script_JsTimer = record
     Id: Integer;
-    Kind: TScript78Script_JsTimerKind;
+    Kind: TScript79Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -135,20 +135,20 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript78Script_JsTimerArray = array of TScript78Script_JsTimer;
-  TScript78Script_JsKeyEvent = record
+  TScript79Script_JsTimerArray = array of TScript79Script_JsTimer;
+  TScript79Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript78Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript78Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript78Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript78Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript78Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript78Script = class
+  TScript79Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript79Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript79Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript79Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript79Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript79Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -178,17 +178,17 @@ type
     FBack_pdelta: TSFFloat;
     FDirty_pdelta: Boolean;
     FMasterGain: Single;
-    FTimers: TScript78Script_JsTimerArray;
+    FTimers: TScript79Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript78Script_JsBeepEvent;
-    FOnSpeak: TScript78Script_JsSpeechEvent;
-    FOnStopSpeech: TScript78Script_JsStopSpeechEvent;
-    FOnSaveText: TScript78Script_JsSaveTextEvent;
-    FOnApplyImport: TScript78Script_JsApplyImportEvent;
+    FOnBeep: TScript79Script_JsBeepEvent;
+    FOnSpeak: TScript79Script_JsSpeechEvent;
+    FOnStopSpeech: TScript79Script_JsStopSpeechEvent;
+    FOnSaveText: TScript79Script_JsSaveTextEvent;
+    FOnApplyImport: TScript79Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -196,25 +196,25 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript78Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript79Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
     constructor Create(const AHandlerPrefix: String; const AField_a: TSFFloat = nil; const AField_b: TSFFloat = nil; const AField_c: TSFFloat = nil; const AField_d: TSFFloat = nil; const AField_tdelta: TSFFloat = nil; const AField_pdelta: TSFFloat = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript78Script;
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript79Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript78Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript78Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript78Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript78Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript78Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
+    property OnBeep: TScript79Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript79Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript79Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript79Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript79Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Set_fraction(Value: TX3DField; const Time: TX3DTime);
   end;
 
@@ -227,27 +227,26 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group16: TGroupNode;
-  WorldInfo17: TWorldInfoNode;
-  NavigationInfo18: TNavigationInfoNode;
-  Background19: TBackgroundNode;
-  Viewpoint20: TViewpointNode;
-  Transform21: TTransformNode;
-  Shape22: TShapeNode;
-  Appearance23: TAppearanceNode;
-  Material24: TMaterialNode;
-  ComposedCubeMapTexture25: TComposedCubeMapTextureNode;
-  ImageTexture26: TImageTextureNode;
+  Group17: TGroupNode;
+  WorldInfo18: TWorldInfoNode;
+  NavigationInfo19: TNavigationInfoNode;
+  Background20: TBackgroundNode;
+  Viewpoint21: TViewpointNode;
+  Transform22: TTransformNode;
+  Shape23: TShapeNode;
+  Appearance24: TAppearanceNode;
+  Material25: TMaterialNode;
+  ComposedCubeMapTexture26: TComposedCubeMapTextureNode;
   ImageTexture27: TImageTextureNode;
   ImageTexture28: TImageTextureNode;
   ImageTexture29: TImageTextureNode;
   ImageTexture30: TImageTextureNode;
   ImageTexture31: TImageTextureNode;
-  ComposedShader32: TComposedShaderNode;
-  ShaderPart33: TShaderPartNode;
-  ShaderPart34: TShaderPartNode;
-  FieldVal35: TSFNode;
-  FieldVal37: TSFVec3f;
+  ImageTexture32: TImageTextureNode;
+  ComposedShader33: TComposedShaderNode;
+  FieldVal34: TSFNode;
+  FieldVal36: TSFVec3f;
+  FieldVal37: TSFFloat;
   FieldVal38: TSFFloat;
   FieldVal39: TSFFloat;
   FieldVal40: TSFFloat;
@@ -256,12 +255,12 @@ var
   FieldVal43: TSFFloat;
   FieldVal44: TSFFloat;
   FieldVal45: TSFFloat;
-  FieldVal46: TSFFloat;
-  ComposedShader47: TComposedShaderNode;
-  ShaderPart48: TShaderPartNode;
-  ShaderPart49: TShaderPartNode;
-  FieldVal50: TSFNode;
-  FieldVal52: TSFVec3f;
+  ShaderPart46: TShaderPartNode;
+  ShaderPart47: TShaderPartNode;
+  ComposedShader48: TComposedShaderNode;
+  FieldVal49: TSFNode;
+  FieldVal51: TSFVec3f;
+  FieldVal52: TX3DEvent;
   FieldVal53: TX3DEvent;
   FieldVal54: TX3DEvent;
   FieldVal55: TX3DEvent;
@@ -270,10 +269,10 @@ var
   FieldVal58: TX3DEvent;
   FieldVal59: TX3DEvent;
   FieldVal60: TX3DEvent;
-  FieldVal61: TX3DEvent;
-  Sphere62: TSphereNode;
-  Script63: TScriptNode;
-  FieldVal64: TMFString;
+  ShaderPart61: TShaderPartNode;
+  ShaderPart62: TShaderPartNode;
+  Sphere63: TSphereNode;
+  Script64: TScriptNode;
   FieldVal65: TMFString;
   FieldVal66: TMFString;
   FieldVal67: TMFString;
@@ -285,21 +284,22 @@ var
   FieldVal73: TMFString;
   FieldVal74: TMFString;
   FieldVal75: TMFString;
-  FieldVal76: TX3DEvent;
-  FieldVal77: TSFInt32;
-  CompiledScript63List: array of TScript63Script;
-  Script78: TScriptNode;
-  FieldVal79: TX3DEvent;
-  FieldVal80: TSFFloat;
+  FieldVal76: TMFString;
+  FieldVal77: TX3DEvent;
+  FieldVal78: TSFInt32;
+  CompiledScript64List: array of TScript64Script;
+  Script79: TScriptNode;
+  FieldVal80: TX3DEvent;
   FieldVal81: TSFFloat;
   FieldVal82: TSFFloat;
   FieldVal83: TSFFloat;
   FieldVal84: TSFFloat;
   FieldVal85: TSFFloat;
-  CompiledScript78List: array of TScript78Script;
-  TimeSensor86: TTimeSensorNode;
+  FieldVal86: TSFFloat;
+  CompiledScript79List: array of TScript79Script;
+  TimeSensor87: TTimeSensorNode;
 
-constructor TScript63Script.Create(const AHandlerPrefix: String; const AField_frontUrls: TMFString = nil; const AField_backUrls: TMFString = nil; const AField_leftUrls: TMFString = nil; const AField_rightUrls: TMFString = nil; const AField_topUrls: TMFString = nil; const AField_bottomUrls: TMFString = nil; const AField_front: TMFString = nil; const AField_back: TMFString = nil; const AField_left: TMFString = nil; const AField_right: TMFString = nil; const AField_top: TMFString = nil; const AField_bottom: TMFString = nil; const AField_old: TSFInt32 = nil);
+constructor TScript64Script.Create(const AHandlerPrefix: String; const AField_frontUrls: TMFString = nil; const AField_backUrls: TMFString = nil; const AField_leftUrls: TMFString = nil; const AField_rightUrls: TMFString = nil; const AField_topUrls: TMFString = nil; const AField_bottomUrls: TMFString = nil; const AField_front: TMFString = nil; const AField_back: TMFString = nil; const AField_left: TMFString = nil; const AField_right: TMFString = nil; const AField_top: TMFString = nil; const AField_bottom: TMFString = nil; const AField_old: TSFInt32 = nil);
 var
   _i: Integer;
 begin
@@ -425,13 +425,13 @@ begin
   if AField_old <> nil then Fold := AField_old.Value;
 end;
 
-class function TScript63Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript63Script;
+class function TScript64Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript64Script;
 begin
-  Result := TScript63Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('frontUrls') as TMFString, AScriptNode.FieldOrEvent('backUrls') as TMFString, AScriptNode.FieldOrEvent('leftUrls') as TMFString, AScriptNode.FieldOrEvent('rightUrls') as TMFString, AScriptNode.FieldOrEvent('topUrls') as TMFString, AScriptNode.FieldOrEvent('bottomUrls') as TMFString, AScriptNode.FieldOrEvent('front') as TMFString, AScriptNode.FieldOrEvent('back') as TMFString, AScriptNode.FieldOrEvent('left') as TMFString, AScriptNode.FieldOrEvent('right') as TMFString, AScriptNode.FieldOrEvent('top') as TMFString, AScriptNode.FieldOrEvent('bottom') as TMFString, AScriptNode.FieldOrEvent('old') as TSFInt32);
+  Result := TScript64Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('frontUrls') as TMFString, AScriptNode.FieldOrEvent('backUrls') as TMFString, AScriptNode.FieldOrEvent('leftUrls') as TMFString, AScriptNode.FieldOrEvent('rightUrls') as TMFString, AScriptNode.FieldOrEvent('topUrls') as TMFString, AScriptNode.FieldOrEvent('bottomUrls') as TMFString, AScriptNode.FieldOrEvent('front') as TMFString, AScriptNode.FieldOrEvent('back') as TMFString, AScriptNode.FieldOrEvent('left') as TMFString, AScriptNode.FieldOrEvent('right') as TMFString, AScriptNode.FieldOrEvent('top') as TMFString, AScriptNode.FieldOrEvent('bottom') as TMFString, AScriptNode.FieldOrEvent('old') as TSFInt32);
   Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript63Script.Destroy;
+destructor TScript64Script.Destroy;
 begin
   FreeAndNil(FBack_front);
   FreeAndNil(FBack_back);
@@ -447,13 +447,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript63Script.Detach;
+procedure TScript64Script.Detach;
 begin
   FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript63Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript64Script.FlushOutputs(const Time: TX3DTime);
 var
   _i: Integer;
 begin
@@ -580,7 +580,7 @@ begin
   end;
 end;
 
-function TScript63Script.JsAudioInit: Boolean;
+function TScript64Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -590,12 +590,12 @@ begin
   end;
 end;
 
-procedure TScript63Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript64Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript63Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript64Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -718,7 +718,7 @@ begin
   end;
 end;
 
-procedure TScript63Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript64Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -726,7 +726,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript63Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript64Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -736,7 +736,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript63Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript64Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -844,7 +844,7 @@ begin
   end;
 end;
 
-procedure TScript63Script.JsSpeechCancel;
+procedure TScript64Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -904,7 +904,7 @@ begin
   {$endif}
 end;
 
-function TScript63Script.JsSetTimeout(const AKind: TScript63Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript64Script.JsSetTimeout(const AKind: TScript64Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -923,7 +923,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript63Script.JsClearTimeout(const AId: Integer);
+procedure TScript64Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -940,23 +940,23 @@ begin
   end;
 end;
 
-function TScript63Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript64Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript63Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript64Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript63Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript63Script.Consume(const E: String);
+procedure TScript64Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript63Script.Update(const SecondsPassed: Single);
+procedure TScript64Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript64Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript63Script_JsTimer;
+  _fired: array of TScript64Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -980,27 +980,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript63Script_tkSayLater:
+      TScript64Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript63Script_tkDelayedBeep:
+      TScript64Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript63Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript64Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_fraction', {$ifdef FPC}@{$endif}Set_fraction);
 end;
 
-procedure TScript63Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
+procedure TScript64Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
 var
   side: Integer;
 begin
@@ -1035,7 +1035,7 @@ begin
   FlushOutputs(Time);
 end;
 
-constructor TScript78Script.Create(const AHandlerPrefix: String; const AField_a: TSFFloat = nil; const AField_b: TSFFloat = nil; const AField_c: TSFFloat = nil; const AField_d: TSFFloat = nil; const AField_tdelta: TSFFloat = nil; const AField_pdelta: TSFFloat = nil);
+constructor TScript79Script.Create(const AHandlerPrefix: String; const AField_a: TSFFloat = nil; const AField_b: TSFFloat = nil; const AField_c: TSFFloat = nil; const AField_d: TSFFloat = nil; const AField_tdelta: TSFFloat = nil; const AField_pdelta: TSFFloat = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
@@ -1081,13 +1081,13 @@ begin
   if AField_pdelta <> nil then Fpdelta := AField_pdelta.Value;
 end;
 
-class function TScript78Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript78Script;
+class function TScript79Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript79Script;
 begin
-  Result := TScript78Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('a') as TSFFloat, AScriptNode.FieldOrEvent('b') as TSFFloat, AScriptNode.FieldOrEvent('c') as TSFFloat, AScriptNode.FieldOrEvent('d') as TSFFloat, AScriptNode.FieldOrEvent('tdelta') as TSFFloat, AScriptNode.FieldOrEvent('pdelta') as TSFFloat);
+  Result := TScript79Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('a') as TSFFloat, AScriptNode.FieldOrEvent('b') as TSFFloat, AScriptNode.FieldOrEvent('c') as TSFFloat, AScriptNode.FieldOrEvent('d') as TSFFloat, AScriptNode.FieldOrEvent('tdelta') as TSFFloat, AScriptNode.FieldOrEvent('pdelta') as TSFFloat);
   Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript78Script.Destroy;
+destructor TScript79Script.Destroy;
 begin
   FreeAndNil(FBack_a);
   FreeAndNil(FBack_b);
@@ -1102,13 +1102,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript78Script.Detach;
+procedure TScript79Script.Detach;
 begin
   FScriptNode := nil;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript78Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript79Script.FlushOutputs(const Time: TX3DTime);
 begin
   if FDirty_a then
   begin
@@ -1190,7 +1190,7 @@ begin
   end;
 end;
 
-function TScript78Script.JsAudioInit: Boolean;
+function TScript79Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -1200,12 +1200,12 @@ begin
   end;
 end;
 
-procedure TScript78Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript79Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript78Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript79Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -1328,7 +1328,7 @@ begin
   end;
 end;
 
-procedure TScript78Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript79Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -1336,7 +1336,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript78Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript79Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -1346,7 +1346,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript78Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript79Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -1454,7 +1454,7 @@ begin
   end;
 end;
 
-procedure TScript78Script.JsSpeechCancel;
+procedure TScript79Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -1514,7 +1514,7 @@ begin
   {$endif}
 end;
 
-function TScript78Script.JsSetTimeout(const AKind: TScript78Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript79Script.JsSetTimeout(const AKind: TScript79Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -1533,7 +1533,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript78Script.JsClearTimeout(const AId: Integer);
+procedure TScript79Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -1550,23 +1550,23 @@ begin
   end;
 end;
 
-function TScript78Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript79Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript78Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript79Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript78Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript78Script.Consume(const E: String);
+procedure TScript79Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript78Script.Update(const SecondsPassed: Single);
+procedure TScript79Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript79Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript78Script_JsTimer;
+  _fired: array of TScript79Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -1590,27 +1590,27 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript78Script_tkSayLater:
+      TScript79Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript78Script_tkDelayedBeep:
+      TScript79Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-procedure TScript78Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript79Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_fraction', {$ifdef FPC}@{$endif}Set_fraction);
 end;
 
-procedure TScript78Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
+procedure TScript79Script.Set_fraction(Value: TX3DField; const Time: TX3DTime);
 var
   choice: Integer;
 begin
@@ -1687,24 +1687,24 @@ begin
   FBound[High(FBound)] := S;
   if S.FdUrl.Items.Count = 0 then Exit;
   UrlText := S.FdUrl.Items.Text;
-  if Pos('=Script63_', UrlText) > 0 then
+  if Pos('=Script64_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript63List);
-    Prefix := 'Script63_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript64List);
+    Prefix := 'Script64_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'set_fraction=' + Prefix + 'set_fraction']);
-    SetLength(CompiledScript63List, Idx + 1);
-    CompiledScript63List[Idx] := TScript63Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript64List, Idx + 1);
+    CompiledScript64List[Idx] := TScript64Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script78_', UrlText) > 0 then
+  if Pos('=Script79_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript78List);
-    Prefix := 'Script78_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript79List);
+    Prefix := 'Script79_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
       'set_fraction=' + Prefix + 'set_fraction']);
-    SetLength(CompiledScript78List, Idx + 1);
-    CompiledScript78List[Idx] := TScript78Script.CreateForNode(S, Prefix);
+    SetLength(CompiledScript79List, Idx + 1);
+    CompiledScript79List[Idx] := TScript79Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -1714,7 +1714,7 @@ begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Immersive';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 1;
+X3D0.ForceVersion.Minor := 0;
 X3D0.Components['Scripting'] := 1;
 X3D0.Components['EnvironmentalEffects'] := 3;
 X3D0.Components['Shaders'] := 1;
@@ -1726,241 +1726,247 @@ X3D0.Components['Grouping'] := 3;
 X3D0.Components['Core'] := 1;
 X3D0.Meta['title'] := 'flowers7.x3d';
 X3D0.Meta['creator'] := 'John Carlson';
-X3D0.Meta['generator'] := 'x3d-tidy V3.2.7, https://www.npmjs.com/package/x3d-tidy';
 X3D0.Meta['generator'] := 'manual';
 X3D0.Meta['identifier'] := 'https://coderextreme.net/X3DJSONLD/src/main/data/flowers7.x3d';
-Group16 := TGroupNode.Create;
-WorldInfo17 := TWorldInfoNode.Create;
-WorldInfo17.Title := 'flowers7.x3d';
-Group16.FdChildren.Add(WorldInfo17);
-NavigationInfo18 := TNavigationInfoNode.Create;
-Group16.FdChildren.Add(NavigationInfo18);
-Background19 := TBackgroundNode.Create;
-Background19.X3DName := 'background';
-Background19.SetFrontUrl(['../resources/images/all_probes/beach_cross/beach_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_front.png']);
-Background19.SetBackUrl(['../resources/images/all_probes/beach_cross/beach_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_back.png']);
-Background19.SetLeftUrl(['../resources/images/all_probes/beach_cross/beach_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_left.png']);
-Background19.SetRightUrl(['../resources/images/all_probes/beach_cross/beach_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_right.png']);
-Background19.SetTopUrl(['../resources/images/all_probes/beach_cross/beach_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_top.png']);
-Background19.SetBottomUrl(['../resources/images/all_probes/beach_cross/beach_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_bottom.png']);
-Group16.FdChildren.Add(Background19);
-Viewpoint20 := TViewpointNode.Create;
-Viewpoint20.Description := 'Transparent rose';
-Viewpoint20.Position := Vector3(0, 0, 40);
-Group16.FdChildren.Add(Viewpoint20);
-Transform21 := TTransformNode.Create;
-Shape22 := TShapeNode.Create;
-Appearance23 := TAppearanceNode.Create;
+X3D0.Meta['description'] := 'a flower';
+X3D0.Meta['license'] := 'https://www.web3d.org/x3d/content/examples/license.html';
+Group17 := TGroupNode.Create;
+WorldInfo18 := TWorldInfoNode.Create;
+WorldInfo18.Title := 'flowers7.x3d';
+Group17.FdChildren.Add(WorldInfo18);
+NavigationInfo19 := TNavigationInfoNode.Create;
+Group17.FdChildren.Add(NavigationInfo19);
+{ Images courtesy of Paul Debevec's Light Probe Image Gallery }
+Background20 := TBackgroundNode.Create;
+Background20.X3DName := 'background';
+Background20.SetBackUrl(['../resources/images/all_probes/beach_cross/beach_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_back.png']);
+Background20.SetBottomUrl(['../resources/images/all_probes/beach_cross/beach_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_bottom.png']);
+Background20.SetFrontUrl(['../resources/images/all_probes/beach_cross/beach_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_front.png']);
+Background20.SetLeftUrl(['../resources/images/all_probes/beach_cross/beach_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_left.png']);
+Background20.SetRightUrl(['../resources/images/all_probes/beach_cross/beach_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_right.png']);
+Background20.SetTopUrl(['../resources/images/all_probes/beach_cross/beach_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_top.png']);
+Group17.FdChildren.Add(Background20);
+Viewpoint21 := TViewpointNode.Create;
+Viewpoint21.Description := 'Transparent rose';
+Viewpoint21.Position := Vector3(0, 0, 40);
+Group17.FdChildren.Add(Viewpoint21);
+Transform22 := TTransformNode.Create;
 end;
 
 procedure Initfl7Part1;
 begin
-Material24 := TMaterialNode.Create;
-Material24.DiffuseColor := Vector3(0.7, 0.7, 0.7);
-Material24.SpecularColor := Vector3(0.5, 0.5, 0.5);
-Appearance23.Material := Material24;
-ComposedCubeMapTexture25 := TComposedCubeMapTextureNode.Create;
-ComposedCubeMapTexture25.X3DName := 'texture';
-ImageTexture26 := TImageTextureNode.Create;
-ImageTexture26.X3DName := 'frontShader';
-ImageTexture26.SetUrl(['../resources/images/all_probes/beach_cross/beach_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_front.png']);
-ComposedCubeMapTexture25.Front := ImageTexture26;
+Shape23 := TShapeNode.Create;
+Appearance24 := TAppearanceNode.Create;
+Material25 := TMaterialNode.Create;
+Material25.DiffuseColor := Vector3(0.7, 0.7, 0.7);
+Material25.SpecularColor := Vector3(0.5, 0.5, 0.5);
+Appearance24.Material := Material25;
+ComposedCubeMapTexture26 := TComposedCubeMapTextureNode.Create;
+ComposedCubeMapTexture26.X3DName := 'texture';
 ImageTexture27 := TImageTextureNode.Create;
 ImageTexture27.X3DName := 'backShader';
 ImageTexture27.SetUrl(['../resources/images/all_probes/beach_cross/beach_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_back.png']);
-ComposedCubeMapTexture25.Back := ImageTexture27;
+ComposedCubeMapTexture26.Back := ImageTexture27;
 ImageTexture28 := TImageTextureNode.Create;
-ImageTexture28.X3DName := 'leftShader';
-ImageTexture28.SetUrl(['../resources/images/all_probes/beach_cross/beach_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_left.png']);
-ComposedCubeMapTexture25.Left := ImageTexture28;
+ImageTexture28.X3DName := 'bottomShader';
+ImageTexture28.SetUrl(['../resources/images/all_probes/beach_cross/beach_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_bottom.png']);
+ComposedCubeMapTexture26.Bottom := ImageTexture28;
 ImageTexture29 := TImageTextureNode.Create;
-ImageTexture29.X3DName := 'rightShader';
-ImageTexture29.SetUrl(['../resources/images/all_probes/beach_cross/beach_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_right.png']);
-ComposedCubeMapTexture25.Right := ImageTexture29;
+ImageTexture29.X3DName := 'frontShader';
+ImageTexture29.SetUrl(['../resources/images/all_probes/beach_cross/beach_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_front.png']);
+ComposedCubeMapTexture26.Front := ImageTexture29;
 ImageTexture30 := TImageTextureNode.Create;
-ImageTexture30.X3DName := 'topShader';
-ImageTexture30.SetUrl(['../resources/images/all_probes/beach_cross/beach_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_top.png']);
-ComposedCubeMapTexture25.Top := ImageTexture30;
+ImageTexture30.X3DName := 'leftShader';
+ImageTexture30.SetUrl(['../resources/images/all_probes/beach_cross/beach_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_left.png']);
+ComposedCubeMapTexture26.Left := ImageTexture30;
 ImageTexture31 := TImageTextureNode.Create;
-ImageTexture31.X3DName := 'bottomShader';
-ImageTexture31.SetUrl(['../resources/images/all_probes/beach_cross/beach_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_bottom.png']);
-ComposedCubeMapTexture25.Bottom := ImageTexture31;
-Appearance23.Texture := ComposedCubeMapTexture25;
-ComposedShader32 := TComposedShaderNode.Create;
-ComposedShader32.X3DName := 'x3dom';
-ComposedShader32.Language := slGLSL;
-ShaderPart33 := TShaderPartNode.Create;
-ShaderPart33.SetUrl(['https://coderextreme.net/X3DJSONLD/src/main/shaders/x3dom_flowers_chromatic.vs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/x3dom_flowers_chromatic.vs']);
-ComposedShader32.FdParts.Add(ShaderPart33);
-ShaderPart34 := TShaderPartNode.Create;
-ShaderPart34.ShaderType := stFragment;
-ShaderPart34.SetUrl(['https://coderextreme.net/X3DJSONLD/src/main/shaders/common.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/common.fs']);
+ImageTexture31.X3DName := 'rightShader';
+ImageTexture31.SetUrl(['../resources/images/all_probes/beach_cross/beach_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_right.png']);
+ComposedCubeMapTexture26.Right := ImageTexture31;
+ImageTexture32 := TImageTextureNode.Create;
+ImageTexture32.X3DName := 'topShader';
+ImageTexture32.SetUrl(['../resources/images/all_probes/beach_cross/beach_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_top.png']);
+ComposedCubeMapTexture26.Top := ImageTexture32;
+Appearance24.Texture := ComposedCubeMapTexture26;
+ComposedShader33 := TComposedShaderNode.Create;
+ComposedShader33.X3DName := 'x3dom';
+ComposedShader33.Language := slGLSL;
+{ TODO VERIFY <field name='cube' type='SFInt32' accessType='inputOutput' value='0'></field> }
+FieldVal34 := TSFNode.CreateUndefined(ComposedShader33, True, 'cube');
+ComposedShader33.AddCustomFieldOrEvent(FieldVal34);
+FieldVal34.Value := ComposedCubeMapTexture26;
 end;
 
 procedure Initfl7Part2;
 begin
-ComposedShader32.FdParts.Add(ShaderPart34);
-FieldVal35 := TSFNode.CreateUndefined(ComposedShader32, True, 'cube');
-ComposedShader32.AddCustomFieldOrEvent(FieldVal35);
-FieldVal35.Value := ComposedCubeMapTexture25;
-FieldVal37 := TSFVec3f.Create(ComposedShader32, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
-ComposedShader32.AddCustomFieldOrEvent(FieldVal37);
-FieldVal38 := TSFFloat.Create(ComposedShader32, True, 'bias', 0.5);
-ComposedShader32.AddCustomFieldOrEvent(FieldVal38);
-FieldVal39 := TSFFloat.Create(ComposedShader32, True, 'scale', 0.5);
-ComposedShader32.AddCustomFieldOrEvent(FieldVal39);
-FieldVal40 := TSFFloat.Create(ComposedShader32, True, 'power', 2);
-ComposedShader32.AddCustomFieldOrEvent(FieldVal40);
-FieldVal41 := TSFFloat.Create(ComposedShader32, True, 'a', 10);
-ComposedShader32.AddCustomFieldOrEvent(FieldVal41);
-FieldVal42 := TSFFloat.Create(ComposedShader32, True, 'b', 1);
-ComposedShader32.AddCustomFieldOrEvent(FieldVal42);
-FieldVal43 := TSFFloat.Create(ComposedShader32, True, 'c', 20);
-ComposedShader32.AddCustomFieldOrEvent(FieldVal43);
-FieldVal44 := TSFFloat.Create(ComposedShader32, True, 'd', 20);
-ComposedShader32.AddCustomFieldOrEvent(FieldVal44);
-FieldVal45 := TSFFloat.CreateUndefined(ComposedShader32, True, 'tdelta');
-ComposedShader32.AddCustomFieldOrEvent(FieldVal45);
-FieldVal46 := TSFFloat.CreateUndefined(ComposedShader32, True, 'pdelta');
-ComposedShader32.AddCustomFieldOrEvent(FieldVal46);
-Appearance23.FdShaders.Add(ComposedShader32);
-ComposedShader47 := TComposedShaderNode.Create;
-ComposedShader47.X3DName := 'x_ite';
-ComposedShader47.Language := slGLSL;
-ShaderPart48 := TShaderPartNode.Create;
-ShaderPart48.SetUrl(['https://coderextreme.net/X3DJSONLD/src/main/shaders/x_ite_flowers_chromatic.vs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/x_ite_flowers_chromatic.vs']);
-ComposedShader47.FdParts.Add(ShaderPart48);
-ShaderPart49 := TShaderPartNode.Create;
-ShaderPart49.ShaderType := stFragment;
-ShaderPart49.SetUrl(['https://coderextreme.net/X3DJSONLD/src/main/shaders/x_ite.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/x_ite.fs']);
-ComposedShader47.FdParts.Add(ShaderPart49);
-FieldVal50 := TSFNode.CreateUndefined(ComposedShader47, True, 'cube');
-ComposedShader47.AddCustomFieldOrEvent(FieldVal50);
-FieldVal50.Value := ComposedCubeMapTexture25;
-FieldVal52 := TSFVec3f.Create(ComposedShader47, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
-ComposedShader47.AddCustomFieldOrEvent(FieldVal52);
+FieldVal36 := TSFVec3f.Create(ComposedShader33, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+ComposedShader33.AddCustomFieldOrEvent(FieldVal36);
+FieldVal37 := TSFFloat.Create(ComposedShader33, True, 'bias', 0.5);
+ComposedShader33.AddCustomFieldOrEvent(FieldVal37);
+FieldVal38 := TSFFloat.Create(ComposedShader33, True, 'scale', 0.5);
+ComposedShader33.AddCustomFieldOrEvent(FieldVal38);
+FieldVal39 := TSFFloat.Create(ComposedShader33, True, 'power', 2);
+ComposedShader33.AddCustomFieldOrEvent(FieldVal39);
+FieldVal40 := TSFFloat.Create(ComposedShader33, True, 'a', 10);
+ComposedShader33.AddCustomFieldOrEvent(FieldVal40);
+FieldVal41 := TSFFloat.Create(ComposedShader33, True, 'b', 1);
+ComposedShader33.AddCustomFieldOrEvent(FieldVal41);
+FieldVal42 := TSFFloat.Create(ComposedShader33, True, 'c', 20);
+ComposedShader33.AddCustomFieldOrEvent(FieldVal42);
+FieldVal43 := TSFFloat.Create(ComposedShader33, True, 'd', 20);
+ComposedShader33.AddCustomFieldOrEvent(FieldVal43);
+FieldVal44 := TSFFloat.Create(ComposedShader33, True, 'tdelta', 0);
+ComposedShader33.AddCustomFieldOrEvent(FieldVal44);
+FieldVal45 := TSFFloat.Create(ComposedShader33, True, 'pdelta', 0);
+ComposedShader33.AddCustomFieldOrEvent(FieldVal45);
+ShaderPart46 := TShaderPartNode.Create;
+ShaderPart46.SetUrl(['https://coderextreme.net/X3DJSONLD/src/main/shaders/x3dom_flowers_chromatic.vs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/x3dom_flowers_chromatic.vs']);
+ShaderPart46.ShaderType := stVertex;
+ComposedShader33.FdParts.Add(ShaderPart46);
+ShaderPart47 := TShaderPartNode.Create;
+ShaderPart47.ShaderType := stFragment;
+ShaderPart47.SetUrl(['https://coderextreme.net/X3DJSONLD/src/main/shaders/common.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/common.fs']);
+ComposedShader33.FdParts.Add(ShaderPart47);
+Appearance24.FdShaders.Add(ComposedShader33);
+ComposedShader48 := TComposedShaderNode.Create;
+ComposedShader48.X3DName := 'x_ite';
+ComposedShader48.Language := slGLSL;
+FieldVal49 := TSFNode.CreateUndefined(ComposedShader48, True, 'cube');
+ComposedShader48.AddCustomFieldOrEvent(FieldVal49);
+FieldVal49.Value := ComposedCubeMapTexture26;
+FieldVal51 := TSFVec3f.Create(ComposedShader48, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+ComposedShader48.AddCustomFieldOrEvent(FieldVal51);
+FieldVal52 := TSFFloat.CreateEvent(ComposedShader48, 'bias', True);
+ComposedShader48.AddCustomFieldOrEvent(FieldVal52);
+FieldVal53 := TSFFloat.CreateEvent(ComposedShader48, 'scale', True);
 end;
 
 procedure Initfl7Part3;
 begin
-FieldVal53 := TSFFloat.CreateEvent(ComposedShader47, 'bias', True);
-ComposedShader47.AddCustomFieldOrEvent(FieldVal53);
-FieldVal54 := TSFFloat.CreateEvent(ComposedShader47, 'scale', True);
-ComposedShader47.AddCustomFieldOrEvent(FieldVal54);
-FieldVal55 := TSFFloat.CreateEvent(ComposedShader47, 'power', True);
-ComposedShader47.AddCustomFieldOrEvent(FieldVal55);
-FieldVal56 := TSFFloat.CreateEvent(ComposedShader47, 'a', True);
-ComposedShader47.AddCustomFieldOrEvent(FieldVal56);
-FieldVal57 := TSFFloat.CreateEvent(ComposedShader47, 'b', True);
-ComposedShader47.AddCustomFieldOrEvent(FieldVal57);
-FieldVal58 := TSFFloat.CreateEvent(ComposedShader47, 'c', True);
-ComposedShader47.AddCustomFieldOrEvent(FieldVal58);
-FieldVal59 := TSFFloat.CreateEvent(ComposedShader47, 'd', True);
-ComposedShader47.AddCustomFieldOrEvent(FieldVal59);
-FieldVal60 := TSFFloat.CreateEvent(ComposedShader47, 'tdelta', True);
-ComposedShader47.AddCustomFieldOrEvent(FieldVal60);
-FieldVal61 := TSFFloat.CreateEvent(ComposedShader47, 'pdelta', True);
-ComposedShader47.AddCustomFieldOrEvent(FieldVal61);
-Appearance23.FdShaders.Add(ComposedShader47);
-Shape22.Appearance := Appearance23;
-Sphere62 := TSphereNode.Create;
-Shape22.Geometry := Sphere62;
-Transform21.FdChildren.Add(Shape22);
-Group16.FdChildren.Add(Transform21);
-Script63 := TScriptNode.Create;
-Script63.X3DName := 'UrlSelector';
-Script63.DirectOutput := True;
-FieldVal64 := TMFString.Create(Script63, False, 'frontUrls', ['https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/building_cross/building_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/campus_cross/campus_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/galileo_cross/galileo_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/grace_cross/grace_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/kitchen_cross/kitchen_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/rnl_cross/rnl_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/uffizi_cross/uffizi_front.png']);
-Script63.AddCustomFieldOrEvent(FieldVal64);
-FieldVal65 := TMFString.Create(Script63, False, 'backUrls', ['https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/building_cross/building_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/campus_cross/campus_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/galileo_cross/galileo_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/grace_cross/grace_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/kitchen_cross/kitchen_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/rnl_cross/rnl_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/uffizi_cross/uffizi_back.png']);
-Script63.AddCustomFieldOrEvent(FieldVal65);
-FieldVal66 := TMFString.Create(Script63, False, 'leftUrls', ['https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/building_cross/building_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/campus_cross/campus_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/galileo_cross/galileo_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/grace_cross/grace_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/kitchen_cross/kitchen_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/rnl_cross/rnl_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/uffizi_cross/uffizi_left.png']);
-Script63.AddCustomFieldOrEvent(FieldVal66);
-FieldVal67 := TMFString.Create(Script63, False, 'rightUrls', ['https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/building_cross/building_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/campus_cross/campus_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/galileo_cross/galileo_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/grace_cross/grace_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/kitchen_cross/kitchen_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/rnl_cross/rnl_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/uffizi_cross/uffizi_right.png']);
-Script63.AddCustomFieldOrEvent(FieldVal67);
-FieldVal68 := TMFString.Create(Script63, False, 'topUrls', ['https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/building_cross/building_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/campus_cross/campus_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/galileo_cross/galileo_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/grace_cross/grace_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/kitchen_cross/kitchen_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/rnl_cross/rnl_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/uffizi_cross/uffizi_top.png']);
-Script63.AddCustomFieldOrEvent(FieldVal68);
-FieldVal69 := TMFString.Create(Script63, False, 'bottomUrls', ['https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/building_cross/building_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/campus_cross/campus_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/galileo_cross/galileo_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/grace_cross/grace_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/kitchen_cross/kitchen_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/rnl_cross/rnl_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/uffizi_cross/uffizi_bottom.png']);
-Script63.AddCustomFieldOrEvent(FieldVal69);
-FieldVal70 := TMFString.CreateUndefined(Script63, True, 'front');
+ComposedShader48.AddCustomFieldOrEvent(FieldVal53);
+FieldVal54 := TSFFloat.CreateEvent(ComposedShader48, 'power', True);
+ComposedShader48.AddCustomFieldOrEvent(FieldVal54);
+FieldVal55 := TSFFloat.CreateEvent(ComposedShader48, 'a', True);
+ComposedShader48.AddCustomFieldOrEvent(FieldVal55);
+FieldVal56 := TSFFloat.CreateEvent(ComposedShader48, 'b', True);
+ComposedShader48.AddCustomFieldOrEvent(FieldVal56);
+FieldVal57 := TSFFloat.CreateEvent(ComposedShader48, 'c', True);
+ComposedShader48.AddCustomFieldOrEvent(FieldVal57);
+FieldVal58 := TSFFloat.CreateEvent(ComposedShader48, 'd', True);
+ComposedShader48.AddCustomFieldOrEvent(FieldVal58);
+FieldVal59 := TSFFloat.CreateEvent(ComposedShader48, 'tdelta', True);
+ComposedShader48.AddCustomFieldOrEvent(FieldVal59);
+FieldVal60 := TSFFloat.CreateEvent(ComposedShader48, 'pdelta', True);
+ComposedShader48.AddCustomFieldOrEvent(FieldVal60);
+ShaderPart61 := TShaderPartNode.Create;
+ShaderPart61.SetUrl(['https://coderextreme.net/X3DJSONLD/src/main/shaders/x_ite_flowers_chromatic.vs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/x_ite_flowers_chromatic.vs']);
+ShaderPart61.ShaderType := stVertex;
+ComposedShader48.FdParts.Add(ShaderPart61);
+ShaderPart62 := TShaderPartNode.Create;
+ShaderPart62.ShaderType := stFragment;
+ShaderPart62.SetUrl(['https://coderextreme.net/X3DJSONLD/src/main/shaders/x_ite.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/x_ite.fs']);
+ComposedShader48.FdParts.Add(ShaderPart62);
+Appearance24.FdShaders.Add(ComposedShader48);
+Shape23.Appearance := Appearance24;
+Sphere63 := TSphereNode.Create;
+Shape23.Geometry := Sphere63;
+Transform22.FdChildren.Add(Shape23);
+Group17.FdChildren.Add(Transform22);
+Script64 := TScriptNode.Create;
+Script64.X3DName := 'UrlSelector';
+Script64.DirectOutput := True;
+FieldVal65 := TMFString.Create(Script64, False, 'frontUrls', ['https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/building_cross/building_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/campus_cross/campus_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/galileo_cross/galileo_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/grace_cross/grace_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/kitchen_cross/kitchen_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/rnl_cross/rnl_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/uffizi_cross/uffizi_front.png']);
+Script64.AddCustomFieldOrEvent(FieldVal65);
+FieldVal66 := TMFString.Create(Script64, False, 'backUrls', ['https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/building_cross/building_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/campus_cross/campus_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/galileo_cross/galileo_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/grace_cross/grace_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/kitchen_cross/kitchen_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/rnl_cross/rnl_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_back.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/uffizi_cross/uffizi_back.png']);
+Script64.AddCustomFieldOrEvent(FieldVal66);
+FieldVal67 := TMFString.Create(Script64, False, 'leftUrls', ['https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/building_cross/building_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/campus_cross/campus_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/galileo_cross/galileo_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/grace_cross/grace_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/kitchen_cross/kitchen_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/rnl_cross/rnl_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/uffizi_cross/uffizi_left.png']);
+Script64.AddCustomFieldOrEvent(FieldVal67);
+FieldVal68 := TMFString.Create(Script64, False, 'rightUrls', ['https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/building_cross/building_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/campus_cross/campus_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/galileo_cross/galileo_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/grace_cross/grace_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/kitchen_cross/kitchen_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/rnl_cross/rnl_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/uffizi_cross/uffizi_right.png']);
+Script64.AddCustomFieldOrEvent(FieldVal68);
 end;
 
 procedure Initfl7Part4;
 begin
-Script63.AddCustomFieldOrEvent(FieldVal70);
-FieldVal71 := TMFString.CreateUndefined(Script63, True, 'back');
-Script63.AddCustomFieldOrEvent(FieldVal71);
-FieldVal72 := TMFString.CreateUndefined(Script63, True, 'left');
-Script63.AddCustomFieldOrEvent(FieldVal72);
-FieldVal73 := TMFString.CreateUndefined(Script63, True, 'right');
-Script63.AddCustomFieldOrEvent(FieldVal73);
-FieldVal74 := TMFString.CreateUndefined(Script63, True, 'top');
-Script63.AddCustomFieldOrEvent(FieldVal74);
-FieldVal75 := TMFString.CreateUndefined(Script63, True, 'bottom');
-Script63.AddCustomFieldOrEvent(FieldVal75);
-FieldVal76 := TSFFloat.CreateEvent(Script63, 'set_fraction', True);
-Script63.AddCustomFieldOrEvent(FieldVal76);
-FieldVal77 := TSFInt32.Create(Script63, True, 'old', -1);
-Script63.AddCustomFieldOrEvent(FieldVal77);
-Script63.SetUrl(['compiled:' + LineEnding +
-  'set_fraction=Script63_set_fraction']);
-Group16.FdChildren.Add(Script63);
-Script78 := TScriptNode.Create;
-Script78.X3DName := 'Animate';
-Script78.DirectOutput := True;
-FieldVal79 := TSFFloat.CreateEvent(Script78, 'set_fraction', True);
-Script78.AddCustomFieldOrEvent(FieldVal79);
-FieldVal80 := TSFFloat.Create(Script78, True, 'a', 10);
-Script78.AddCustomFieldOrEvent(FieldVal80);
-FieldVal81 := TSFFloat.Create(Script78, True, 'b', 1);
-Script78.AddCustomFieldOrEvent(FieldVal81);
-FieldVal82 := TSFFloat.Create(Script78, True, 'c', 20);
-Script78.AddCustomFieldOrEvent(FieldVal82);
-FieldVal83 := TSFFloat.Create(Script78, True, 'd', 20);
-Script78.AddCustomFieldOrEvent(FieldVal83);
-FieldVal84 := TSFFloat.CreateUndefined(Script78, True, 'tdelta');
-Script78.AddCustomFieldOrEvent(FieldVal84);
-FieldVal85 := TSFFloat.CreateUndefined(Script78, True, 'pdelta');
-Script78.AddCustomFieldOrEvent(FieldVal85);
-Script78.SetUrl(['compiled:' + LineEnding +
-  'set_fraction=Script78_set_fraction']);
-Group16.FdChildren.Add(Script78);
-TimeSensor86 := TTimeSensorNode.Create;
-TimeSensor86.X3DName := 'TourTime';
-TimeSensor86.CycleInterval := 5;
-TimeSensor86.Loop := True;
+FieldVal69 := TMFString.Create(Script64, False, 'topUrls', ['https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/building_cross/building_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/campus_cross/campus_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/galileo_cross/galileo_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/grace_cross/grace_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/kitchen_cross/kitchen_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/rnl_cross/rnl_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/uffizi_cross/uffizi_top.png']);
+Script64.AddCustomFieldOrEvent(FieldVal69);
+FieldVal70 := TMFString.Create(Script64, False, 'bottomUrls', ['https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/beach_cross/beach_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/building_cross/building_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/campus_cross/campus_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/galileo_cross/galileo_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/grace_cross/grace_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/kitchen_cross/kitchen_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/rnl_cross/rnl_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/uffizi_cross/uffizi_bottom.png']);
+Script64.AddCustomFieldOrEvent(FieldVal70);
+FieldVal71 := TMFString.CreateUndefined(Script64, True, 'front');
+Script64.AddCustomFieldOrEvent(FieldVal71);
+FieldVal72 := TMFString.CreateUndefined(Script64, True, 'back');
+Script64.AddCustomFieldOrEvent(FieldVal72);
+FieldVal73 := TMFString.CreateUndefined(Script64, True, 'left');
+Script64.AddCustomFieldOrEvent(FieldVal73);
+FieldVal74 := TMFString.CreateUndefined(Script64, True, 'right');
+Script64.AddCustomFieldOrEvent(FieldVal74);
+FieldVal75 := TMFString.CreateUndefined(Script64, True, 'top');
+Script64.AddCustomFieldOrEvent(FieldVal75);
+FieldVal76 := TMFString.CreateUndefined(Script64, True, 'bottom');
+Script64.AddCustomFieldOrEvent(FieldVal76);
+FieldVal77 := TSFFloat.CreateEvent(Script64, 'set_fraction', True);
+Script64.AddCustomFieldOrEvent(FieldVal77);
+FieldVal78 := TSFInt32.Create(Script64, True, 'old', -1);
+Script64.AddCustomFieldOrEvent(FieldVal78);
+Script64.SetUrl(['compiled:' + LineEnding +
+  'set_fraction=Script64_set_fraction']);
+Group17.FdChildren.Add(Script64);
+{ <TimeSensor DEF="Clock" cycleInterval="45" loop='true'/> <ROUTE fromNode='Clock' fromField='fraction_changed' toNode='UrlSelector' toField='set_fraction'/> <ROUTE fromNode='UrlSelector' fromField='front' toNode='background' toField='frontUrl'/> <ROUTE fromNode='UrlSelector' fromField='back' toNode='background' toField='backUrl'/> <ROUTE fromNode='UrlSelector' fromField='left' toNode='background' toField='leftUrl'/> <ROUTE fromNode='UrlSelector' fromField='right' toNode='background' toField='rightUrl'/> <ROUTE fromNode='UrlSelector' fromField='top' toNode='background' toField='topUrl'/> <ROUTE fromNode='UrlSelector' fromField='bottom' toNode='background' toField='bottomUrl'/> <ROUTE fromNode='UrlSelector' fromField='front' toNode='frontShader' toField='url'/> <ROUTE fromNode='UrlSelector' fromField='back' toNode='backShader' toField='url'/> <ROUTE fromNode='UrlSelector' fromField='left' toNode='leftShader' toField='url'/> <ROUTE fromNode='UrlSelector' fromField='right' toNode='rightShader' toField='url'/> <ROUTE fromNode='UrlSelector' fromField='top' toNode='topShader' toField='url'/> <ROUTE fromNode='UrlSelector' fromField='bottom' toNode='bottomShader' toField='url'/> }
+Script79 := TScriptNode.Create;
+Script79.X3DName := 'Animate';
+Script79.DirectOutput := True;
+FieldVal80 := TSFFloat.CreateEvent(Script79, 'set_fraction', True);
+Script79.AddCustomFieldOrEvent(FieldVal80);
+FieldVal81 := TSFFloat.Create(Script79, True, 'a', 10);
+Script79.AddCustomFieldOrEvent(FieldVal81);
+FieldVal82 := TSFFloat.Create(Script79, True, 'b', 1);
+Script79.AddCustomFieldOrEvent(FieldVal82);
+FieldVal83 := TSFFloat.Create(Script79, True, 'c', 20);
+Script79.AddCustomFieldOrEvent(FieldVal83);
+FieldVal84 := TSFFloat.Create(Script79, True, 'd', 20);
+Script79.AddCustomFieldOrEvent(FieldVal84);
+FieldVal85 := TSFFloat.Create(Script79, True, 'tdelta', 0);
+Script79.AddCustomFieldOrEvent(FieldVal85);
+FieldVal86 := TSFFloat.Create(Script79, True, 'pdelta', 0);
+Script79.AddCustomFieldOrEvent(FieldVal86);
 end;
 
 procedure Initfl7Part5;
 begin
-Group16.FdChildren.Add(TimeSensor86);
+Script79.SetUrl(['compiled:' + LineEnding +
+  'set_fraction=Script79_set_fraction']);
+Group17.FdChildren.Add(Script79);
+TimeSensor87 := TTimeSensorNode.Create;
+TimeSensor87.X3DName := 'TourTime';
+TimeSensor87.CycleInterval := 5;
+TimeSensor87.Loop := True;
+Group17.FdChildren.Add(TimeSensor87);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-Group16.AddRoute(TimeSensor86.AnyEvent('fraction_changed', True), FieldVal79);
-{ ROUTE Animate.a_changed TO x_ite.a }
-Group16.AddRoute(FieldVal80.EventOut, FieldVal56);
-{ ROUTE Animate.b_changed TO x_ite.b }
-Group16.AddRoute(FieldVal81.EventOut, FieldVal57);
-{ ROUTE Animate.c_changed TO x_ite.c }
-Group16.AddRoute(FieldVal82.EventOut, FieldVal58);
-{ ROUTE Animate.d_changed TO x_ite.d }
-Group16.AddRoute(FieldVal83.EventOut, FieldVal59);
-{ ROUTE Animate.pdelta_changed TO x_ite.pdelta }
-Group16.AddRoute(FieldVal85.EventOut, FieldVal61);
-{ ROUTE Animate.tdelta_changed TO x_ite.tdelta }
-Group16.AddRoute(FieldVal84.EventOut, FieldVal60);
-{ ROUTE Animate.a_changed TO x3dom.set_a }
-Group16.AddRoute(FieldVal80.EventOut, FieldVal41.EventIn);
-{ ROUTE Animate.b_changed TO x3dom.set_b }
-Group16.AddRoute(FieldVal81.EventOut, FieldVal42.EventIn);
-{ ROUTE Animate.c_changed TO x3dom.set_c }
-Group16.AddRoute(FieldVal82.EventOut, FieldVal43.EventIn);
-{ ROUTE Animate.d_changed TO x3dom.set_d }
-Group16.AddRoute(FieldVal83.EventOut, FieldVal44.EventIn);
-{ ROUTE Animate.pdelta_changed TO x3dom.set_pdelta }
-Group16.AddRoute(FieldVal85.EventOut, FieldVal46.EventIn);
-{ ROUTE Animate.tdelta_changed TO x3dom.set_tdelta }
-Group16.AddRoute(FieldVal84.EventOut, FieldVal45.EventIn);
-X3D0.AddChildren([Group16]);
+Group17.AddRoute(TimeSensor87.AnyEvent('fraction_changed', True), FieldVal80);
+{ ROUTE Animate.a TO x_ite.a }
+Group17.AddRoute(FieldVal81.EventOut, FieldVal55);
+{ ROUTE Animate.b TO x_ite.b }
+Group17.AddRoute(FieldVal82.EventOut, FieldVal56);
+{ ROUTE Animate.c TO x_ite.c }
+Group17.AddRoute(FieldVal83.EventOut, FieldVal57);
+{ ROUTE Animate.d TO x_ite.d }
+Group17.AddRoute(FieldVal84.EventOut, FieldVal58);
+{ ROUTE Animate.pdelta TO x_ite.pdelta }
+Group17.AddRoute(FieldVal86.EventOut, FieldVal60);
+{ ROUTE Animate.tdelta TO x_ite.tdelta }
+Group17.AddRoute(FieldVal85.EventOut, FieldVal59);
+{ ROUTE Animate.a TO x3dom.a }
+Group17.AddRoute(FieldVal81.EventOut, FieldVal40.EventIn);
+{ ROUTE Animate.b TO x3dom.b }
+Group17.AddRoute(FieldVal82.EventOut, FieldVal41.EventIn);
+{ ROUTE Animate.c TO x3dom.c }
+Group17.AddRoute(FieldVal83.EventOut, FieldVal42.EventIn);
+{ ROUTE Animate.d TO x3dom.d }
+Group17.AddRoute(FieldVal84.EventOut, FieldVal43.EventIn);
+{ ROUTE Animate.pdelta TO x3dom.pdelta }
+Group17.AddRoute(FieldVal86.EventOut, FieldVal45.EventIn);
+{ ROUTE Animate.tdelta TO x3dom.tdelta }
+Group17.AddRoute(FieldVal85.EventOut, FieldVal44.EventIn);
+X3D0.AddChildren([Group17]);
 end;
 
 function Createfl7: TX3DRootNode;
@@ -1968,12 +1974,12 @@ var
   Binder: Tfl7ScriptBinder;
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript63List) do
-    FreeAndNil(CompiledScript63List[_i]);
-  SetLength(CompiledScript63List, 0);
-  for _i := 0 to High(CompiledScript78List) do
-    FreeAndNil(CompiledScript78List[_i]);
-  SetLength(CompiledScript78List, 0);
+  for _i := 0 to High(CompiledScript64List) do
+    FreeAndNil(CompiledScript64List[_i]);
+  SetLength(CompiledScript64List, 0);
+  for _i := 0 to High(CompiledScript79List) do
+    FreeAndNil(CompiledScript79List[_i]);
+  SetLength(CompiledScript79List, 0);
   Initfl7Part0;
   Initfl7Part1;
   Initfl7Part2;
@@ -1995,13 +2001,13 @@ var
 begin
   Randomize;
   if Scene <> nil then Scene.ListenPressRelease := True;
-  for _i := 0 to High(CompiledScript63List) do
+  for _i := 0 to High(CompiledScript64List) do
   begin
-    CompiledScript63List[_i].RegisterHandlers(Scene);
+    CompiledScript64List[_i].RegisterHandlers(Scene);
   end;
-  for _i := 0 to High(CompiledScript78List) do
+  for _i := 0 to High(CompiledScript79List) do
   begin
-    CompiledScript78List[_i].RegisterHandlers(Scene);
+    CompiledScript79List[_i].RegisterHandlers(Scene);
   end;
 end;
 
@@ -2009,28 +2015,28 @@ procedure Detachfl7Scripts;
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript63List) do
+  for _i := 0 to High(CompiledScript64List) do
   begin
-    CompiledScript63List[_i].Detach;
-    FreeAndNil(CompiledScript63List[_i]);
+    CompiledScript64List[_i].Detach;
+    FreeAndNil(CompiledScript64List[_i]);
   end;
-  SetLength(CompiledScript63List, 0);
-  for _i := 0 to High(CompiledScript78List) do
+  SetLength(CompiledScript64List, 0);
+  for _i := 0 to High(CompiledScript79List) do
   begin
-    CompiledScript78List[_i].Detach;
-    FreeAndNil(CompiledScript78List[_i]);
+    CompiledScript79List[_i].Detach;
+    FreeAndNil(CompiledScript79List[_i]);
   end;
-  SetLength(CompiledScript78List, 0);
+  SetLength(CompiledScript79List, 0);
 end;
 
 procedure Updatefl7Scripts(const SecondsPassed: Single);
 var
   _i: Integer;
 begin
-  for _i := 0 to High(CompiledScript63List) do
-    CompiledScript63List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript78List) do
-    CompiledScript78List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript64List) do
+    CompiledScript64List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript79List) do
+    CompiledScript79List[_i].Update(SecondsPassed);
 end;
 
 function HandleKeyfl7Scripts(const AKey: String; const AShift: Boolean; const AAlt: Boolean; const ACtrl: Boolean): Boolean;
@@ -2039,14 +2045,14 @@ begin
 end;
 
 finalization
-  while Length(CompiledScript63List) > 0 do
+  while Length(CompiledScript64List) > 0 do
   begin
-    FreeAndNil(CompiledScript63List[High(CompiledScript63List)]);
-    SetLength(CompiledScript63List, Length(CompiledScript63List) - 1);
+    FreeAndNil(CompiledScript64List[High(CompiledScript64List)]);
+    SetLength(CompiledScript64List, Length(CompiledScript64List) - 1);
   end;
-  while Length(CompiledScript78List) > 0 do
+  while Length(CompiledScript79List) > 0 do
   begin
-    FreeAndNil(CompiledScript78List[High(CompiledScript78List)]);
-    SetLength(CompiledScript78List, Length(CompiledScript78List) - 1);
+    FreeAndNil(CompiledScript79List[High(CompiledScript79List)]);
+    SetLength(CompiledScript79List, Length(CompiledScript79List) - 1);
   end;
 end.
