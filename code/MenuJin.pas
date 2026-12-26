@@ -17777,7 +17777,7 @@ Script10.SetUrl(['compiled:' + LineEnding +
 Group9.FdChildren.Add(Script10);
 Inline13 := TInlineNode.Create;
 Inline13.X3DName := 'JinBlink';
-Inline13.SetUrl(['../resources/JinBlink.x3d', 'JinBlink.x3d']);
+Inline13.SetUrl(['JinBlink.x3d']);
 Group9.FdChildren.Add(Inline13);
 Switch8.FdChildren.Add(Group9);
 Group14 := TGroupNode.Create;
@@ -17797,7 +17797,7 @@ end;
 procedure InitMenuJinPart1;
 begin
 Inline18.X3DName := 'JinBrowLowerer';
-Inline18.SetUrl(['../resources/JinBrowLowerer.x3d', 'JinBrowLowerer.x3d']);
+Inline18.SetUrl(['JinBrowLowerer.x3d']);
 Group14.FdChildren.Add(Inline18);
 Switch8.FdChildren.Add(Group14);
 Group19 := TGroupNode.Create;
@@ -17813,7 +17813,7 @@ Script20.SetUrl(['compiled:' + LineEnding +
 Group19.FdChildren.Add(Script20);
 Inline23 := TInlineNode.Create;
 Inline23.X3DName := 'JinCheekPuffer';
-Inline23.SetUrl(['../resources/JinCheekPuffer.x3d', 'JinCheekPuffer.x3d']);
+Inline23.SetUrl(['JinCheekPuffer.x3d']);
 Group19.FdChildren.Add(Inline23);
 Switch8.FdChildren.Add(Group19);
 Group24 := TGroupNode.Create;
@@ -17829,7 +17829,7 @@ Script25.SetUrl(['compiled:' + LineEnding +
 Group24.FdChildren.Add(Script25);
 Inline28 := TInlineNode.Create;
 Inline28.X3DName := 'JinCheekRaiser';
-Inline28.SetUrl(['../resources/JinCheekRaiser.x3d', 'JinCheekRaiser.x3d']);
+Inline28.SetUrl(['JinCheekRaiser.x3d']);
 Group24.FdChildren.Add(Inline28);
 Switch8.FdChildren.Add(Group24);
 Group29 := TGroupNode.Create;
@@ -17849,7 +17849,7 @@ begin
 Group29.FdChildren.Add(Script30);
 Inline33 := TInlineNode.Create;
 Inline33.X3DName := 'JinChinRaiser';
-Inline33.SetUrl(['../resources/JinChinRaiser.x3d', 'JinChinRaiser.x3d']);
+Inline33.SetUrl(['JinChinRaiser.x3d']);
 Group29.FdChildren.Add(Inline33);
 Switch8.FdChildren.Add(Group29);
 Group34 := TGroupNode.Create;
@@ -17865,7 +17865,7 @@ Script35.SetUrl(['compiled:' + LineEnding +
 Group34.FdChildren.Add(Script35);
 Inline38 := TInlineNode.Create;
 Inline38.X3DName := 'JinDimpler';
-Inline38.SetUrl(['../resources/JinDimpler.x3d', 'JinDimpler.x3d']);
+Inline38.SetUrl(['JinDimpler.x3d']);
 Group34.FdChildren.Add(Inline38);
 Switch8.FdChildren.Add(Group34);
 Group39 := TGroupNode.Create;
@@ -17881,7 +17881,7 @@ Script40.SetUrl(['compiled:' + LineEnding +
 Group39.FdChildren.Add(Script40);
 Inline43 := TInlineNode.Create;
 Inline43.X3DName := 'JinEyesClosed';
-Inline43.SetUrl(['../resources/JinEyesClosed.x3d', 'JinEyesClosed.x3d']);
+Inline43.SetUrl(['JinEyesClosed.x3d']);
 Group39.FdChildren.Add(Inline43);
 Switch8.FdChildren.Add(Group39);
 Group44 := TGroupNode.Create;
@@ -17901,7 +17901,7 @@ Script45.SetUrl(['compiled:' + LineEnding +
 Group44.FdChildren.Add(Script45);
 Inline48 := TInlineNode.Create;
 Inline48.X3DName := 'JinInnerBrowRaiser';
-Inline48.SetUrl(['../resources/JinInnerBrowRaiser.x3d', 'JinInnerBrowRaiser.x3d']);
+Inline48.SetUrl(['JinInnerBrowRaiser.x3d']);
 Group44.FdChildren.Add(Inline48);
 Switch8.FdChildren.Add(Group44);
 Group49 := TGroupNode.Create;
@@ -17917,7 +17917,7 @@ Script50.SetUrl(['compiled:' + LineEnding +
 Group49.FdChildren.Add(Script50);
 Inline53 := TInlineNode.Create;
 Inline53.X3DName := 'JinJawDrop';
-Inline53.SetUrl(['../resources/JinJawDrop.x3d', 'JinJawDrop.x3d']);
+Inline53.SetUrl(['JinJawDrop.x3d']);
 Group49.FdChildren.Add(Inline53);
 Switch8.FdChildren.Add(Group49);
 Group54 := TGroupNode.Create;
@@ -17933,7 +17933,7 @@ Script55.SetUrl(['compiled:' + LineEnding +
 Group54.FdChildren.Add(Script55);
 Inline58 := TInlineNode.Create;
 Inline58.X3DName := 'JinLidDroop';
-Inline58.SetUrl(['../resources/JinLidDroop.x3d', 'JinLidDroop.x3d']);
+Inline58.SetUrl(['JinLidDroop.x3d']);
 Group54.FdChildren.Add(Inline58);
 Switch8.FdChildren.Add(Group54);
 Group59 := TGroupNode.Create;
@@ -17953,7 +17953,7 @@ Script60.SetUrl(['compiled:' + LineEnding +
 Group59.FdChildren.Add(Script60);
 Inline63 := TInlineNode.Create;
 Inline63.X3DName := 'JinLidTightener';
-Inline63.SetUrl(['../resources/JinLidTightener.x3d', 'JinLidTightener.x3d']);
+Inline63.SetUrl(['JinLidTightener.x3d']);
 Group59.FdChildren.Add(Inline63);
 Switch8.FdChildren.Add(Group59);
 Group64 := TGroupNode.Create;
@@ -17969,7 +17969,7 @@ Script65.SetUrl(['compiled:' + LineEnding +
 Group64.FdChildren.Add(Script65);
 Inline68 := TInlineNode.Create;
 Inline68.X3DName := 'JinLipCornerDepressor';
-Inline68.SetUrl(['../resources/JinLipCornerDepressor.x3d', 'JinLipCornerDepressor.x3d']);
+Inline68.SetUrl(['JinLipCornerDepressor.x3d']);
 Group64.FdChildren.Add(Inline68);
 Switch8.FdChildren.Add(Group64);
 Group69 := TGroupNode.Create;
@@ -17985,7 +17985,7 @@ Script70.SetUrl(['compiled:' + LineEnding +
 Group69.FdChildren.Add(Script70);
 Inline73 := TInlineNode.Create;
 Inline73.X3DName := 'JinLipCornerPuller';
-Inline73.SetUrl(['../resources/JinLipCornerPuller.x3d', 'JinLipCornerPuller.x3d']);
+Inline73.SetUrl(['JinLipCornerPuller.x3d']);
 Group69.FdChildren.Add(Inline73);
 Switch8.FdChildren.Add(Group69);
 Group74 := TGroupNode.Create;
@@ -18005,7 +18005,7 @@ Script75.SetUrl(['compiled:' + LineEnding +
 Group74.FdChildren.Add(Script75);
 Inline78 := TInlineNode.Create;
 Inline78.X3DName := 'JinLipFunneler';
-Inline78.SetUrl(['../resources/JinLipFunneler.x3d', 'JinLipFunneler.x3d']);
+Inline78.SetUrl(['JinLipFunneler.x3d']);
 Group74.FdChildren.Add(Inline78);
 Switch8.FdChildren.Add(Group74);
 Group79 := TGroupNode.Create;
@@ -18021,7 +18021,7 @@ Script80.SetUrl(['compiled:' + LineEnding +
 Group79.FdChildren.Add(Script80);
 Inline83 := TInlineNode.Create;
 Inline83.X3DName := 'JinLipPressor';
-Inline83.SetUrl(['../resources/JinLipPressor.x3d', 'JinLipPressor.x3d']);
+Inline83.SetUrl(['JinLipPressor.x3d']);
 Group79.FdChildren.Add(Inline83);
 Switch8.FdChildren.Add(Group79);
 Group84 := TGroupNode.Create;
@@ -18037,7 +18037,7 @@ Script85.SetUrl(['compiled:' + LineEnding +
 Group84.FdChildren.Add(Script85);
 Inline88 := TInlineNode.Create;
 Inline88.X3DName := 'JinLipPuckerer';
-Inline88.SetUrl(['../resources/JinLipPuckerer.x3d', 'JinLipPuckerer.x3d']);
+Inline88.SetUrl(['JinLipPuckerer.x3d']);
 Group84.FdChildren.Add(Inline88);
 Switch8.FdChildren.Add(Group84);
 end;
@@ -18057,7 +18057,7 @@ Script90.SetUrl(['compiled:' + LineEnding +
 Group89.FdChildren.Add(Script90);
 Inline93 := TInlineNode.Create;
 Inline93.X3DName := 'JinLipsPart';
-Inline93.SetUrl(['../resources/JinLipsPart.x3d', 'JinLipsPart.x3d']);
+Inline93.SetUrl(['JinLipsPart.x3d']);
 Group89.FdChildren.Add(Inline93);
 Switch8.FdChildren.Add(Group89);
 Group94 := TGroupNode.Create;
@@ -18073,7 +18073,7 @@ Script95.SetUrl(['compiled:' + LineEnding +
 Group94.FdChildren.Add(Script95);
 Inline98 := TInlineNode.Create;
 Inline98.X3DName := 'JinLipStretcher';
-Inline98.SetUrl(['../resources/JinLipStretcher.x3d', 'JinLipStretcher.x3d']);
+Inline98.SetUrl(['JinLipStretcher.x3d']);
 Group94.FdChildren.Add(Inline98);
 Switch8.FdChildren.Add(Group94);
 Group99 := TGroupNode.Create;
@@ -18089,7 +18089,7 @@ Script100.SetUrl(['compiled:' + LineEnding +
 Group99.FdChildren.Add(Script100);
 Inline103 := TInlineNode.Create;
 Inline103.X3DName := 'JinLipSuck';
-Inline103.SetUrl(['../resources/JinLipSuck.x3d', 'JinLipSuck.x3d']);
+Inline103.SetUrl(['JinLipSuck.x3d']);
 end;
 
 procedure InitMenuJinPart7;
@@ -18109,7 +18109,7 @@ Script105.SetUrl(['compiled:' + LineEnding +
 Group104.FdChildren.Add(Script105);
 Inline108 := TInlineNode.Create;
 Inline108.X3DName := 'JinLipTightener';
-Inline108.SetUrl(['../resources/JinLipTightener.x3d', 'JinLipTightener.x3d']);
+Inline108.SetUrl(['JinLipTightener.x3d']);
 Group104.FdChildren.Add(Inline108);
 Switch8.FdChildren.Add(Group104);
 Group109 := TGroupNode.Create;
@@ -18125,7 +18125,7 @@ Script110.SetUrl(['compiled:' + LineEnding +
 Group109.FdChildren.Add(Script110);
 Inline113 := TInlineNode.Create;
 Inline113.X3DName := 'JinLowerLipDepressor';
-Inline113.SetUrl(['../resources/JinLowerLipDepressor.x3d', 'JinLowerLipDepressor.x3d']);
+Inline113.SetUrl(['JinLowerLipDepressor.x3d']);
 Group109.FdChildren.Add(Inline113);
 Switch8.FdChildren.Add(Group109);
 Group114 := TGroupNode.Create;
@@ -18145,7 +18145,7 @@ end;
 procedure InitMenuJinPart8;
 begin
 Inline118.X3DName := 'JinMouthStretch';
-Inline118.SetUrl(['../resources/JinMouthStretch.x3d', 'JinMouthStretch.x3d']);
+Inline118.SetUrl(['JinMouthStretch.x3d']);
 Group114.FdChildren.Add(Inline118);
 Switch8.FdChildren.Add(Group114);
 Group119 := TGroupNode.Create;
@@ -18161,7 +18161,7 @@ Script120.SetUrl(['compiled:' + LineEnding +
 Group119.FdChildren.Add(Script120);
 Inline123 := TInlineNode.Create;
 Inline123.X3DName := 'JinNasolabialDeepener';
-Inline123.SetUrl(['../resources/JinNasolabialDeepener.x3d', 'JinNasolabialDeepener.x3d']);
+Inline123.SetUrl(['JinNasolabialDeepener.x3d']);
 Group119.FdChildren.Add(Inline123);
 Switch8.FdChildren.Add(Group119);
 Group124 := TGroupNode.Create;
@@ -18177,7 +18177,7 @@ Script125.SetUrl(['compiled:' + LineEnding +
 Group124.FdChildren.Add(Script125);
 Inline128 := TInlineNode.Create;
 Inline128.X3DName := 'JinNoseWrinkler';
-Inline128.SetUrl(['../resources/JinNoseWrinkler.x3d', 'JinNoseWrinkler.x3d']);
+Inline128.SetUrl(['JinNoseWrinkler.x3d']);
 Group124.FdChildren.Add(Inline128);
 Switch8.FdChildren.Add(Group124);
 Group129 := TGroupNode.Create;
@@ -18197,7 +18197,7 @@ begin
 Group129.FdChildren.Add(Script130);
 Inline133 := TInlineNode.Create;
 Inline133.X3DName := 'JinOuterBrowRaiser';
-Inline133.SetUrl(['../resources/JinOuterBrowRaiser.x3d', 'JinOuterBrowRaiser.x3d']);
+Inline133.SetUrl(['JinOuterBrowRaiser.x3d']);
 Group129.FdChildren.Add(Inline133);
 Switch8.FdChildren.Add(Group129);
 Group134 := TGroupNode.Create;
@@ -18213,7 +18213,7 @@ Script135.SetUrl(['compiled:' + LineEnding +
 Group134.FdChildren.Add(Script135);
 Inline138 := TInlineNode.Create;
 Inline138.X3DName := 'JinSlit';
-Inline138.SetUrl(['../resources/JinSlit.x3d', 'JinSlit.x3d']);
+Inline138.SetUrl(['JinSlit.x3d']);
 Group134.FdChildren.Add(Inline138);
 Switch8.FdChildren.Add(Group134);
 Group139 := TGroupNode.Create;
@@ -18229,7 +18229,7 @@ Script140.SetUrl(['compiled:' + LineEnding +
 Group139.FdChildren.Add(Script140);
 Inline143 := TInlineNode.Create;
 Inline143.X3DName := 'JinSquint';
-Inline143.SetUrl(['../resources/JinSquint.x3d', 'JinSquint.x3d']);
+Inline143.SetUrl(['JinSquint.x3d']);
 Group139.FdChildren.Add(Inline143);
 Switch8.FdChildren.Add(Group139);
 Group144 := TGroupNode.Create;
@@ -18249,7 +18249,7 @@ Script145.SetUrl(['compiled:' + LineEnding +
 Group144.FdChildren.Add(Script145);
 Inline148 := TInlineNode.Create;
 Inline148.X3DName := 'JinUpperLidRaiser';
-Inline148.SetUrl(['../resources/JinUpperLidRaiser.x3d', 'JinUpperLidRaiser.x3d']);
+Inline148.SetUrl(['JinUpperLidRaiser.x3d']);
 Group144.FdChildren.Add(Inline148);
 Switch8.FdChildren.Add(Group144);
 Group149 := TGroupNode.Create;
@@ -18265,7 +18265,7 @@ Script150.SetUrl(['compiled:' + LineEnding +
 Group149.FdChildren.Add(Script150);
 Inline153 := TInlineNode.Create;
 Inline153.X3DName := 'JinUpperLipRaiser';
-Inline153.SetUrl(['../resources/JinUpperLipRaiser.x3d', 'JinUpperLipRaiser.x3d']);
+Inline153.SetUrl(['JinUpperLipRaiser.x3d']);
 Group149.FdChildren.Add(Inline153);
 Switch8.FdChildren.Add(Group149);
 Group154 := TGroupNode.Create;
@@ -18281,7 +18281,7 @@ Script155.SetUrl(['compiled:' + LineEnding +
 Group154.FdChildren.Add(Script155);
 Inline158 := TInlineNode.Create;
 Inline158.X3DName := 'JinWink';
-Inline158.SetUrl(['../resources/JinWink.x3d', 'JinWink.x3d']);
+Inline158.SetUrl(['JinWink.x3d']);
 Group154.FdChildren.Add(Inline158);
 Switch8.FdChildren.Add(Group154);
 Group7.FdChildren.Add(Switch8);

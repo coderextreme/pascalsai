@@ -71,6 +71,9 @@ type
     FOnStopSpeech: TScript2995Script_JsStopSpeechEvent;
     FOnSaveText: TScript2995Script_JsSaveTextEvent;
     FOnApplyImport: TScript2995Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -83,6 +86,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript2995Script;
@@ -154,6 +160,9 @@ type
     FOnStopSpeech: TScript3017Script_JsStopSpeechEvent;
     FOnSaveText: TScript3017Script_JsSaveTextEvent;
     FOnApplyImport: TScript3017Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -166,6 +175,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3017Script;
@@ -237,6 +249,9 @@ type
     FOnStopSpeech: TScript3039Script_JsStopSpeechEvent;
     FOnSaveText: TScript3039Script_JsSaveTextEvent;
     FOnApplyImport: TScript3039Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -249,6 +264,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3039Script;
@@ -320,6 +338,9 @@ type
     FOnStopSpeech: TScript3061Script_JsStopSpeechEvent;
     FOnSaveText: TScript3061Script_JsSaveTextEvent;
     FOnApplyImport: TScript3061Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -332,6 +353,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3061Script;
@@ -403,6 +427,9 @@ type
     FOnStopSpeech: TScript3083Script_JsStopSpeechEvent;
     FOnSaveText: TScript3083Script_JsSaveTextEvent;
     FOnApplyImport: TScript3083Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -415,6 +442,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3083Script;
@@ -486,6 +516,9 @@ type
     FOnStopSpeech: TScript3105Script_JsStopSpeechEvent;
     FOnSaveText: TScript3105Script_JsSaveTextEvent;
     FOnApplyImport: TScript3105Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -498,6 +531,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3105Script;
@@ -569,6 +605,9 @@ type
     FOnStopSpeech: TScript3127Script_JsStopSpeechEvent;
     FOnSaveText: TScript3127Script_JsSaveTextEvent;
     FOnApplyImport: TScript3127Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -581,6 +620,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3127Script;
@@ -652,6 +694,9 @@ type
     FOnStopSpeech: TScript3149Script_JsStopSpeechEvent;
     FOnSaveText: TScript3149Script_JsSaveTextEvent;
     FOnApplyImport: TScript3149Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -664,6 +709,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3149Script;
@@ -735,6 +783,9 @@ type
     FOnStopSpeech: TScript3171Script_JsStopSpeechEvent;
     FOnSaveText: TScript3171Script_JsSaveTextEvent;
     FOnApplyImport: TScript3171Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -747,6 +798,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3171Script;
@@ -818,6 +872,9 @@ type
     FOnStopSpeech: TScript3193Script_JsStopSpeechEvent;
     FOnSaveText: TScript3193Script_JsSaveTextEvent;
     FOnApplyImport: TScript3193Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -830,6 +887,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3193Script;
@@ -901,6 +961,9 @@ type
     FOnStopSpeech: TScript3215Script_JsStopSpeechEvent;
     FOnSaveText: TScript3215Script_JsSaveTextEvent;
     FOnApplyImport: TScript3215Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -913,6 +976,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3215Script;
@@ -984,6 +1050,9 @@ type
     FOnStopSpeech: TScript3237Script_JsStopSpeechEvent;
     FOnSaveText: TScript3237Script_JsSaveTextEvent;
     FOnApplyImport: TScript3237Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -996,6 +1065,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3237Script;
@@ -1067,6 +1139,9 @@ type
     FOnStopSpeech: TScript3259Script_JsStopSpeechEvent;
     FOnSaveText: TScript3259Script_JsSaveTextEvent;
     FOnApplyImport: TScript3259Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1079,6 +1154,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3259Script;
@@ -1150,6 +1228,9 @@ type
     FOnStopSpeech: TScript3281Script_JsStopSpeechEvent;
     FOnSaveText: TScript3281Script_JsSaveTextEvent;
     FOnApplyImport: TScript3281Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1162,6 +1243,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3281Script;
@@ -1233,6 +1317,9 @@ type
     FOnStopSpeech: TScript3303Script_JsStopSpeechEvent;
     FOnSaveText: TScript3303Script_JsSaveTextEvent;
     FOnApplyImport: TScript3303Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1245,6 +1332,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3303Script;
@@ -1316,6 +1406,9 @@ type
     FOnStopSpeech: TScript3325Script_JsStopSpeechEvent;
     FOnSaveText: TScript3325Script_JsSaveTextEvent;
     FOnApplyImport: TScript3325Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1328,6 +1421,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3325Script;
@@ -1399,6 +1495,9 @@ type
     FOnStopSpeech: TScript3347Script_JsStopSpeechEvent;
     FOnSaveText: TScript3347Script_JsSaveTextEvent;
     FOnApplyImport: TScript3347Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1411,6 +1510,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3347Script;
@@ -1482,6 +1584,9 @@ type
     FOnStopSpeech: TScript3369Script_JsStopSpeechEvent;
     FOnSaveText: TScript3369Script_JsSaveTextEvent;
     FOnApplyImport: TScript3369Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1494,6 +1599,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3369Script;
@@ -1565,6 +1673,9 @@ type
     FOnStopSpeech: TScript3391Script_JsStopSpeechEvent;
     FOnSaveText: TScript3391Script_JsSaveTextEvent;
     FOnApplyImport: TScript3391Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1577,6 +1688,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3391Script;
@@ -1648,6 +1762,9 @@ type
     FOnStopSpeech: TScript3413Script_JsStopSpeechEvent;
     FOnSaveText: TScript3413Script_JsSaveTextEvent;
     FOnApplyImport: TScript3413Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1660,6 +1777,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3413Script;
@@ -1731,6 +1851,9 @@ type
     FOnStopSpeech: TScript3435Script_JsStopSpeechEvent;
     FOnSaveText: TScript3435Script_JsSaveTextEvent;
     FOnApplyImport: TScript3435Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1743,6 +1866,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3435Script;
@@ -1814,6 +1940,9 @@ type
     FOnStopSpeech: TScript3457Script_JsStopSpeechEvent;
     FOnSaveText: TScript3457Script_JsSaveTextEvent;
     FOnApplyImport: TScript3457Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1826,6 +1955,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3457Script;
@@ -1897,6 +2029,9 @@ type
     FOnStopSpeech: TScript3479Script_JsStopSpeechEvent;
     FOnSaveText: TScript3479Script_JsSaveTextEvent;
     FOnApplyImport: TScript3479Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1909,6 +2044,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3479Script;
@@ -1980,6 +2118,9 @@ type
     FOnStopSpeech: TScript3501Script_JsStopSpeechEvent;
     FOnSaveText: TScript3501Script_JsSaveTextEvent;
     FOnApplyImport: TScript3501Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -1992,6 +2133,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3501Script;
@@ -2063,6 +2207,9 @@ type
     FOnStopSpeech: TScript3523Script_JsStopSpeechEvent;
     FOnSaveText: TScript3523Script_JsSaveTextEvent;
     FOnApplyImport: TScript3523Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -2075,6 +2222,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3523Script;
@@ -2146,6 +2296,9 @@ type
     FOnStopSpeech: TScript3545Script_JsStopSpeechEvent;
     FOnSaveText: TScript3545Script_JsSaveTextEvent;
     FOnApplyImport: TScript3545Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -2158,6 +2311,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3545Script;
@@ -2229,6 +2385,9 @@ type
     FOnStopSpeech: TScript3567Script_JsStopSpeechEvent;
     FOnSaveText: TScript3567Script_JsSaveTextEvent;
     FOnApplyImport: TScript3567Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -2241,6 +2400,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3567Script;
@@ -2312,6 +2474,9 @@ type
     FOnStopSpeech: TScript3589Script_JsStopSpeechEvent;
     FOnSaveText: TScript3589Script_JsSaveTextEvent;
     FOnApplyImport: TScript3589Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -2324,6 +2489,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3589Script;
@@ -2395,6 +2563,9 @@ type
     FOnStopSpeech: TScript3611Script_JsStopSpeechEvent;
     FOnSaveText: TScript3611Script_JsSaveTextEvent;
     FOnApplyImport: TScript3611Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -2407,6 +2578,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3611Script;
@@ -2478,6 +2652,9 @@ type
     FOnStopSpeech: TScript3633Script_JsStopSpeechEvent;
     FOnSaveText: TScript3633Script_JsSaveTextEvent;
     FOnApplyImport: TScript3633Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -2490,6 +2667,9 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript3633Script;
@@ -4678,6 +4858,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -4707,6 +4888,7 @@ end;
 procedure TScript2995Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -5166,10 +5348,44 @@ begin
     end;
   end;
 end;
+function TScript2995Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript2995Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript2995Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript2995Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -5180,10 +5396,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinBlink'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -5193,7 +5408,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinBlink'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -5224,6 +5439,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -5253,6 +5469,7 @@ end;
 procedure TScript3017Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -5712,10 +5929,44 @@ begin
     end;
   end;
 end;
+function TScript3017Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3017Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3017Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3017Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -5726,10 +5977,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinBrowLowerer'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -5739,7 +5989,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinBrowLowerer'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -5770,6 +6020,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -5799,6 +6050,7 @@ end;
 procedure TScript3039Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -6258,10 +6510,44 @@ begin
     end;
   end;
 end;
+function TScript3039Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3039Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3039Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3039Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -6272,10 +6558,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinCheekPuffer'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -6285,7 +6570,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinCheekPuffer'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -6316,6 +6601,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -6345,6 +6631,7 @@ end;
 procedure TScript3061Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -6804,10 +7091,44 @@ begin
     end;
   end;
 end;
+function TScript3061Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3061Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3061Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3061Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -6818,10 +7139,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinCheekRaiser'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -6831,7 +7151,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinCheekRaiser'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -6862,6 +7182,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -6891,6 +7212,7 @@ end;
 procedure TScript3083Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -7350,10 +7672,44 @@ begin
     end;
   end;
 end;
+function TScript3083Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3083Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3083Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3083Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -7364,10 +7720,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinChinRaiser'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -7377,7 +7732,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinChinRaiser'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -7408,6 +7763,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -7437,6 +7793,7 @@ end;
 procedure TScript3105Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -7896,10 +8253,44 @@ begin
     end;
   end;
 end;
+function TScript3105Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3105Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3105Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3105Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -7910,10 +8301,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinDimpler'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -7923,7 +8313,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinDimpler'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -7954,6 +8344,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -7983,6 +8374,7 @@ end;
 procedure TScript3127Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -8442,10 +8834,44 @@ begin
     end;
   end;
 end;
+function TScript3127Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3127Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3127Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3127Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -8456,10 +8882,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinEyesClosed'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -8469,7 +8894,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinEyesClosed'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -8500,6 +8925,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -8529,6 +8955,7 @@ end;
 procedure TScript3149Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -8988,10 +9415,44 @@ begin
     end;
   end;
 end;
+function TScript3149Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3149Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3149Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3149Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -9002,10 +9463,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinInnerBrowRaiser'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -9015,7 +9475,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinInnerBrowRaiser'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -9046,6 +9506,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -9075,6 +9536,7 @@ end;
 procedure TScript3171Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -9534,10 +9996,44 @@ begin
     end;
   end;
 end;
+function TScript3171Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3171Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3171Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3171Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -9548,10 +10044,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinJawDrop'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -9561,7 +10056,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinJawDrop'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -9592,6 +10087,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -9621,6 +10117,7 @@ end;
 procedure TScript3193Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -10080,10 +10577,44 @@ begin
     end;
   end;
 end;
+function TScript3193Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3193Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3193Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3193Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -10094,10 +10625,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLidDroop'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -10107,7 +10637,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLidDroop'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -10138,6 +10668,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -10167,6 +10698,7 @@ end;
 procedure TScript3215Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -10626,10 +11158,44 @@ begin
     end;
   end;
 end;
+function TScript3215Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3215Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3215Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3215Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -10640,10 +11206,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLidTightener'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -10653,7 +11218,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLidTightener'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -10684,6 +11249,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -10713,6 +11279,7 @@ end;
 procedure TScript3237Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -11172,10 +11739,44 @@ begin
     end;
   end;
 end;
+function TScript3237Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3237Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3237Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3237Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -11186,10 +11787,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipCornerDepressor'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -11199,7 +11799,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipCornerDepressor'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -11230,6 +11830,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -11259,6 +11860,7 @@ end;
 procedure TScript3259Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -11718,10 +12320,44 @@ begin
     end;
   end;
 end;
+function TScript3259Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3259Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3259Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3259Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -11732,10 +12368,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipCornerPuller'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -11745,7 +12380,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipCornerPuller'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -11776,6 +12411,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -11805,6 +12441,7 @@ end;
 procedure TScript3281Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -12264,10 +12901,44 @@ begin
     end;
   end;
 end;
+function TScript3281Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3281Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3281Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3281Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -12278,10 +12949,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipFunneler'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -12291,7 +12961,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipFunneler'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -12322,6 +12992,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -12351,6 +13022,7 @@ end;
 procedure TScript3303Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -12810,10 +13482,44 @@ begin
     end;
   end;
 end;
+function TScript3303Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3303Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3303Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3303Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -12824,10 +13530,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipPressor'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -12837,7 +13542,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipPressor'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -12868,6 +13573,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -12897,6 +13603,7 @@ end;
 procedure TScript3325Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -13356,10 +14063,44 @@ begin
     end;
   end;
 end;
+function TScript3325Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3325Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3325Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3325Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -13370,10 +14111,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipPuckerer'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -13383,7 +14123,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipPuckerer'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -13414,6 +14154,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -13443,6 +14184,7 @@ end;
 procedure TScript3347Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -13902,10 +14644,44 @@ begin
     end;
   end;
 end;
+function TScript3347Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3347Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3347Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3347Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -13916,10 +14692,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipsPart'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -13929,7 +14704,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipsPart'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -13960,6 +14735,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -13989,6 +14765,7 @@ end;
 procedure TScript3369Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -14448,10 +15225,44 @@ begin
     end;
   end;
 end;
+function TScript3369Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3369Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3369Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3369Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -14462,10 +15273,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipStretcher'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -14475,7 +15285,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipStretcher'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -14506,6 +15316,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -14535,6 +15346,7 @@ end;
 procedure TScript3391Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -14994,10 +15806,44 @@ begin
     end;
   end;
 end;
+function TScript3391Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3391Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3391Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3391Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -15008,10 +15854,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipSuck'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -15021,7 +15866,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipSuck'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -15052,6 +15897,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -15081,6 +15927,7 @@ end;
 procedure TScript3413Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -15540,10 +16387,44 @@ begin
     end;
   end;
 end;
+function TScript3413Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3413Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3413Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3413Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -15554,10 +16435,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipTightener'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -15567,7 +16447,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLipTightener'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -15598,6 +16478,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -15627,6 +16508,7 @@ end;
 procedure TScript3435Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -16086,10 +16968,44 @@ begin
     end;
   end;
 end;
+function TScript3435Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3435Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3435Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3435Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -16100,10 +17016,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLowerLipDepressor'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -16113,7 +17028,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinLowerLipDepressor'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -16144,6 +17059,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -16173,6 +17089,7 @@ end;
 procedure TScript3457Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -16632,10 +17549,44 @@ begin
     end;
   end;
 end;
+function TScript3457Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3457Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3457Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3457Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -16646,10 +17597,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinMouthStretch'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -16659,7 +17609,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinMouthStretch'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -16690,6 +17640,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -16719,6 +17670,7 @@ end;
 procedure TScript3479Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -17178,10 +18130,44 @@ begin
     end;
   end;
 end;
+function TScript3479Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3479Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3479Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3479Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -17192,10 +18178,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinNasolabialDeepener'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -17205,7 +18190,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinNasolabialDeepener'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -17236,6 +18221,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -17265,6 +18251,7 @@ end;
 procedure TScript3501Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -17724,10 +18711,44 @@ begin
     end;
   end;
 end;
+function TScript3501Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3501Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3501Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3501Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -17738,10 +18759,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinNoseWrinkler'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -17751,7 +18771,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinNoseWrinkler'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -17782,6 +18802,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -17811,6 +18832,7 @@ end;
 procedure TScript3523Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -18270,10 +19292,44 @@ begin
     end;
   end;
 end;
+function TScript3523Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3523Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3523Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3523Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -18284,10 +19340,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinOuterBrowRaiser'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -18297,7 +19352,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinOuterBrowRaiser'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -18328,6 +19383,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -18357,6 +19413,7 @@ end;
 procedure TScript3545Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -18816,10 +19873,44 @@ begin
     end;
   end;
 end;
+function TScript3545Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3545Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3545Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3545Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -18830,10 +19921,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinSlit'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -18843,7 +19933,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinSlit'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -18874,6 +19964,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -18903,6 +19994,7 @@ end;
 procedure TScript3567Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -19362,10 +20454,44 @@ begin
     end;
   end;
 end;
+function TScript3567Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3567Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3567Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3567Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -19376,10 +20502,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinSquint'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -19389,7 +20514,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinSquint'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -19420,6 +20545,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -19449,6 +20575,7 @@ end;
 procedure TScript3589Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -19908,10 +21035,44 @@ begin
     end;
   end;
 end;
+function TScript3589Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3589Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3589Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3589Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -19922,10 +21083,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinUpperLidRaiser'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -19935,7 +21095,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinUpperLidRaiser'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -19966,6 +21126,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -19995,6 +21156,7 @@ end;
 procedure TScript3611Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -20454,10 +21616,44 @@ begin
     end;
   end;
 end;
+function TScript3611Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3611Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3611Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3611Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -20468,10 +21664,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinUpperLipRaiser'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -20481,7 +21676,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinUpperLipRaiser'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;
@@ -20512,6 +21707,7 @@ begin
   FField_checked := nil;
   FBack_checked := TSFBool.Create(nil, False, 'checked', False);
   FDirty_checked := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -20541,6 +21737,7 @@ end;
 procedure TScript3633Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -21000,10 +22197,44 @@ begin
     end;
   end;
 end;
+function TScript3633Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
+procedure TScript3633Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript3633Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript3633Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -21014,10 +22245,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinWink'), 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -21027,7 +22257,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', X3DGetNamedNode('AnimationAdapter_JinWink'), 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;

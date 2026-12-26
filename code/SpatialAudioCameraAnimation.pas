@@ -177,7 +177,7 @@ Text42 := TTextNode.Create;
 Text42.SetText(['Violin']);
 FontStyle43 := TFontStyleNode.Create;
 FontStyle43.X3DName := 'ModelFontStyle';
-FontStyle43.Family := ffTimes;
+FontStyle43.Family := ffSans;
 FontStyle43.Style := fsBold;
 Text42.FontStyle := FontStyle43;
 Shape39.Geometry := Text42;

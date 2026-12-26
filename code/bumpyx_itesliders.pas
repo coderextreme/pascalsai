@@ -331,6 +331,19 @@ type
   TScript206Script_MFInt32Array = array of Int32;
   TScript206Script_MFFloatArray = array of Single;
   TScript206Script_MFStringArray = array of String;
+  TScript206Script_JsObject = class
+    id: String;
+    sql: String;
+    red: Single;
+    green: Single;
+    blue: Single;
+    x: Single;
+    y: Single;
+    z: Single;
+    offsetx: Single;
+    offsety: Single;
+    offsetz: Single;
+  end;
   TScript206Script = class
   private
     FScriptHandlerPrefix: String;
@@ -355,6 +368,7 @@ type
     FScene: TCastleSceneCore;
     FNamedKeys: array of String;
     FNamedNodes: array of TX3DNode;
+    FJsOwned: array of TScript206Script_JsObject;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -368,9 +382,7 @@ type
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
     function X3DCreateNode(const AName: String): TX3DNode;
-    function GetNodeString(const Node: TX3DNode; const FieldName: String): String;
     procedure X3DAddNamedNode(const AName: String; const ANode: TX3DNode);
-    function GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
     procedure SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
     function GetNodeMFNodeItem(const Node: TX3DNode; const FieldName: String; const Idx: Integer): TX3DNode;
     function GetNodeSFNode(const Node: TX3DNode; const FieldName: String): TX3DNode;
@@ -381,7 +393,11 @@ type
     procedure X3DPushNode(const Parent: TX3DNode; const FieldName: String; const Child: TX3DNode);
     function X3DGetNamedNode(const AName: String): TX3DNode;
     function JsSplit(const S, Sep: String): TScript206Script_MFStringArray;
+    function JsParseFloat(const S: String): Single;
+    function GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
     function GetNodeMFFloatItem(const Node: TX3DNode; const FieldName: String; const Idx: Integer): Single;
+    function NewJsObject: TScript206Script_JsObject;
+    function FindObjectBy_id(const A: array of TScript206Script_JsObject; const V: String): TScript206Script_JsObject;
   public
     constructor Create(const AHandlerPrefix: String; const AField_nodes: TSFNode = nil; const AField_n: TSFNode = nil; const AField_hAnimJoints: TMFNode = nil; const AField_linksShapes: TMFNode = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript206Script;
@@ -396,10 +412,10 @@ type
     property OnStopSpeech: TScript206Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
     property OnSaveText: TScript206Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
     property OnApplyImport: TScript206Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
-    function AddHAnimJoint(const node: TX3DNode; const Time: TX3DTime): TX3DNode;
-    procedure UpdateJointPosition(const node: TX3DNode; const hAnimJoint: TX3DNode; const Time: TX3DTime);
-    procedure UpdateJointSphere(const node: TX3DNode; const hAnimSegment: TX3DNode; const Time: TX3DTime);
-    function AddHAnimSegment(const link: String; const sourceNode: TX3DNode; const targetNode: TX3DNode; const Time: TX3DTime): TX3DNode;
+    function AddHAnimJoint(const node: TScript206Script_JsObject; const Time: TX3DTime): TX3DNode;
+    procedure UpdateJointPosition(const node: TScript206Script_JsObject; const hAnimJoint: TX3DNode; const Time: TX3DTime);
+    procedure UpdateJointSphere(const node: TScript206Script_JsObject; const hAnimSegment: TX3DNode; const Time: TX3DTime);
+    function AddHAnimSegment(const link: String; const sourceNode: TScript206Script_JsObject; const targetNode: TScript206Script_JsObject; const Time: TX3DTime): TX3DNode;
     procedure AddChild(const node: TX3DNode; const value: TX3DNode; const Time: TX3DTime);
     function EnsureHumanoidExists(const nick: String; const humanoidGroup: TX3DNode; const Time: TX3DTime): TX3DNode;
     function X3d_serveravatar(const usernumber: Single; const dml: TScript206Script_MFFloatArray; const allowedToken: Single; const Time: TX3DTime): Boolean;
@@ -2525,6 +2541,11 @@ begin
     {$ifdef MSWINDOWS}
     FSapiVoice := Unassigned;
     {$endif}
+    while Length(FJsOwned) > 0 do
+    begin
+      FJsOwned[High(FJsOwned)].Free;
+      SetLength(FJsOwned, Length(FJsOwned) - 1);
+    end;
   inherited Destroy;
 end;
 
@@ -2967,16 +2988,6 @@ begin
   else raise Exception.Create('createNode: unsupported node type ' + AName);
 end;
 
-function TScript206Script.GetNodeString(const Node: TX3DNode; const FieldName: String): String;
-var
-  FOE: TX3DFieldOrEvent;
-begin
-  Result := '';
-  if Node = nil then Exit;
-  FOE := Node.FieldOrEvent(FieldName);
-  if FOE is TSFString then Result := TSFString(FOE).Value;
-end;
-
 procedure TScript206Script.X3DAddNamedNode(const AName: String; const ANode: TX3DNode);
 var
   _i: Integer;
@@ -2993,18 +3004,6 @@ begin
   SetLength(FNamedNodes, Length(FNamedNodes) + 1);
   FNamedKeys[High(FNamedKeys)] := AName;
   FNamedNodes[High(FNamedNodes)] := ANode;
-end;
-
-function TScript206Script.GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
-var
-  FOE: TX3DFieldOrEvent;
-begin
-  Result := 0.0;
-  if Node = nil then Exit;
-  FOE := Node.FieldOrEvent(FieldName);
-  if FOE is TSFFloat then Result := TSFFloat(FOE).Value
-  else if FOE is TSFDouble then Result := TSFDouble(FOE).Value
-  else if FOE is TSFTime then Result := TSFTime(FOE).Value;
 end;
 
 procedure TScript206Script.SendNodeVec3(const Node: TX3DNode; const EventName: String; const Val: TVector3; const Time: TX3DTime);
@@ -3202,6 +3201,66 @@ begin
   end;
 end;
 
+function TScript206Script.JsParseFloat(const S: String): Single;
+var
+  T, NumPart: String;
+  _i, _n: Integer;
+  HasDot, HasExp, HasDigit: Boolean;
+  FS: TFormatSettings;
+  V: Double;
+begin
+  T := SysUtils.Trim(S);
+  _n := Length(T);
+  _i := 1;
+  HasDot := False; HasExp := False; HasDigit := False;
+  if (_i <= _n) and ((T[_i] = '+') or (T[_i] = '-')) then Inc(_i);
+  while _i <= _n do
+  begin
+    if (T[_i] >= '0') and (T[_i] <= '9') then
+    begin
+      HasDigit := True;
+      Inc(_i);
+    end
+    else if (T[_i] = '.') and not HasDot and not HasExp then
+    begin
+      HasDot := True;
+      Inc(_i);
+    end
+    else if ((T[_i] = 'e') or (T[_i] = 'E')) and HasDigit and not HasExp then
+    begin
+      HasExp := True;
+      Inc(_i);
+      if (_i <= _n) and ((T[_i] = '+') or (T[_i] = '-')) then Inc(_i);
+    end
+    else
+      Break;
+  end;
+  if not HasDigit then
+  begin
+    Result := NaN;
+    Exit;
+  end;
+  NumPart := System.Copy(T, 1, _i - 1);
+  FillChar(FS, SizeOf(FS), 0);
+  FS.DecimalSeparator := '.';
+  if TryStrToFloat(NumPart, V, FS) then
+    Result := V
+  else
+    Result := NaN;
+end;
+
+function TScript206Script.GetNodeFloat(const Node: TX3DNode; const FieldName: String): Single;
+var
+  FOE: TX3DFieldOrEvent;
+begin
+  Result := 0.0;
+  if Node = nil then Exit;
+  FOE := Node.FieldOrEvent(FieldName);
+  if FOE is TSFFloat then Result := TSFFloat(FOE).Value
+  else if FOE is TSFDouble then Result := TSFDouble(FOE).Value
+  else if FOE is TSFTime then Result := TSFTime(FOE).Value;
+end;
+
 function TScript206Script.GetNodeMFFloatItem(const Node: TX3DNode; const FieldName: String; const Idx: Integer): Single;
 var
   FOE: TX3DFieldOrEvent;
@@ -3213,6 +3272,26 @@ begin
     Result := TMFFloat(FOE).Items[Idx];
 end;
 
+function TScript206Script.NewJsObject: TScript206Script_JsObject;
+begin
+  Result := TScript206Script_JsObject.Create;
+  SetLength(FJsOwned, Length(FJsOwned) + 1);
+  FJsOwned[High(FJsOwned)] := Result;
+end;
+
+function TScript206Script.FindObjectBy_id(const A: array of TScript206Script_JsObject; const V: String): TScript206Script_JsObject;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(A) do
+    if A[_i].id = V then
+    begin
+      Result := A[_i];
+      Exit;
+    end;
+end;
+
 procedure TScript206Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
@@ -3220,31 +3299,31 @@ begin
   FScene := Scene;
 end;
 
-function TScript206Script.AddHAnimJoint(const node: TX3DNode; const Time: TX3DTime): TX3DNode;
+function TScript206Script.AddHAnimJoint(const node: TScript206Script_JsObject; const Time: TX3DTime): TX3DNode;
 var
   hAnimJoint: TX3DNode;
 begin
   hAnimJoint := X3DCreateNode('HAnimJoint');
-  X3DAddNamedNode(GetNodeString(node, 'id'), hAnimJoint);
+  X3DAddNamedNode(node.id, hAnimJoint);
   UpdateJointPosition(node, hAnimJoint, Time);
   Result := hAnimJoint;
   Exit;
 end;
 
-procedure TScript206Script.UpdateJointPosition(const node: TX3DNode; const hAnimJoint: TX3DNode; const Time: TX3DTime);
+procedure TScript206Script.UpdateJointPosition(const node: TScript206Script_JsObject; const hAnimJoint: TX3DNode; const Time: TX3DTime);
 begin
-  SendNodeVec3(hAnimJoint, 'center', Vector3(GetNodeFloat(node, 'x'), GetNodeFloat(node, 'y'), GetNodeFloat(node, 'z')), Time);
-  SendNodeVec3(hAnimJoint, 'translation', Vector3(GetNodeFloat(node, 'offsetx'), GetNodeFloat(node, 'offsety'), GetNodeFloat(node, 'offsetz')), Time);
+  SendNodeVec3(hAnimJoint, 'center', Vector3(node.X, node.Y, node.Z), Time);
+  SendNodeVec3(hAnimJoint, 'translation', Vector3(node.offsetx, node.offsety, node.offsetz), Time);
 end;
 
-procedure TScript206Script.UpdateJointSphere(const node: TX3DNode; const hAnimSegment: TX3DNode; const Time: TX3DTime);
+procedure TScript206Script.UpdateJointSphere(const node: TScript206Script_JsObject; const hAnimSegment: TX3DNode; const Time: TX3DTime);
 begin
-  SendNodeVec3(GetNodeSFNode(GetNodeSFNode(GetNodeMFNodeItem(GetNodeMFNodeItem(hAnimSegment, 'children', 0), 'children', 0), 'appearance'), 'material'), 'diffuseColor', Vector3(GetNodeFloat(node, 'red'), GetNodeFloat(node, 'green'), GetNodeFloat(node, 'blue')), Time);
-  SendNodeVec3(GetNodeSFNode(GetNodeSFNode(GetNodeMFNodeItem(GetNodeMFNodeItem(hAnimSegment, 'children', 0), 'children', 0), 'appearance'), 'material'), 'emissiveColor', Vector3(GetNodeFloat(node, 'red'), GetNodeFloat(node, 'green'), GetNodeFloat(node, 'blue')), Time);
-  SendNodeVec3(GetNodeMFNodeItem(hAnimSegment, 'children', 0), 'translation', Vector3(GetNodeFloat(node, 'x') + GetNodeFloat(node, 'offsetx'), GetNodeFloat(node, 'y') + GetNodeFloat(node, 'offsety'), GetNodeFloat(node, 'z') + GetNodeFloat(node, 'offsetz')), Time);
+  SendNodeVec3(GetNodeSFNode(GetNodeSFNode(GetNodeMFNodeItem(GetNodeMFNodeItem(hAnimSegment, 'children', 0), 'children', 0), 'appearance'), 'material'), 'diffuseColor', Vector3(node.red, node.green, node.blue), Time);
+  SendNodeVec3(GetNodeSFNode(GetNodeSFNode(GetNodeMFNodeItem(GetNodeMFNodeItem(hAnimSegment, 'children', 0), 'children', 0), 'appearance'), 'material'), 'emissiveColor', Vector3(node.red, node.green, node.blue), Time);
+  SendNodeVec3(GetNodeMFNodeItem(hAnimSegment, 'children', 0), 'translation', Vector3(node.X + node.offsetx, node.Y + node.offsety, node.Z + node.offsetz), Time);
 end;
 
-function TScript206Script.AddHAnimSegment(const link: String; const sourceNode: TX3DNode; const targetNode: TX3DNode; const Time: TX3DTime): TX3DNode;
+function TScript206Script.AddHAnimSegment(const link: String; const sourceNode: TScript206Script_JsObject; const targetNode: TScript206Script_JsObject; const Time: TX3DTime): TX3DNode;
 var
   shape: TX3DNode;
   appearance: TX3DNode;
@@ -3285,8 +3364,8 @@ begin
   if (((coordinate) <> nil)) and (True) then
   begin
     SetLength(_mf0, 2);
-    _mf0[0] := Vector3(GetNodeFloat(sourceNode, 'x') + GetNodeFloat(sourceNode, 'offsetx'), GetNodeFloat(sourceNode, 'y') + GetNodeFloat(sourceNode, 'offsety'), GetNodeFloat(sourceNode, 'z') + GetNodeFloat(sourceNode, 'offsetz'));
-    _mf0[1] := Vector3(GetNodeFloat(targetNode, 'x') + GetNodeFloat(targetNode, 'offsetx'), GetNodeFloat(targetNode, 'y') + GetNodeFloat(targetNode, 'offsety'), GetNodeFloat(targetNode, 'z') + GetNodeFloat(targetNode, 'offsetz'));
+    _mf0[0] := Vector3(sourceNode.X + sourceNode.offsetx, sourceNode.Y + sourceNode.offsety, sourceNode.Z + sourceNode.offsetz);
+    _mf0[1] := Vector3(targetNode.X + targetNode.offsetx, targetNode.Y + targetNode.offsety, targetNode.Z + targetNode.offsetz);
     SendNodeMFVec3(coordinate, 'point', _mf0, Time);
   end;
   X3DAddNamedNode('point' + link, coordinate);
@@ -3350,11 +3429,17 @@ var
   OFFSET_Y: Integer;
   OFFSET_Z: Integer;
   nick_2: String;
+  node: TScript206Script_JsObject;
   humanoidGroup: TX3DNode;
   hAnimHumanoid: TX3DNode;
+  hAnimJoint: TX3DNode;
+  sourceNode: TScript206Script_JsObject;
+  targetNode: TScript206Script_JsObject;
   sql_2: String;
   link: String;
+  hAnimSegment: TX3DNode;
   coordinate: TX3DNode;
+  _mf2: TScript206Script_MFVec3Array;
 begin
   SetLength(header, 2);
   header[0] := '0';
@@ -3395,38 +3480,101 @@ begin
     nick_2 := command[NICK];
     if command[GEOMETRY] = 'J' then
     begin
-      { Browser/DOM variable omitted: node }
-      { Browser/DOM conditional omitted }
-      { Browser/DOM statement omitted }
-      { Browser/DOM statement omitted }
-      { Browser/DOM statement omitted }
-      { Browser/DOM statement omitted }
-      { Browser/DOM statement omitted }
-      { Browser/DOM statement omitted }
-      { Browser/DOM statement omitted }
-      { Browser/DOM statement omitted }
-      { Browser/DOM statement omitted }
-      { Browser/DOM statement omitted }
-      { Browser/DOM statement omitted }
+      node := FindObjectBy_id(Fnodes, nick_2 + command[ID]);
+      if node = nil then
+      begin
+        node := NewJsObject;
+      end;
+      node.id := nick_2 + command[ID];
+      node.sql := command[SQL];
+      node.red := JsParseFloat(command[RED]);
+      node.green := JsParseFloat(command[GREEN]);
+      node.blue := JsParseFloat(command[BLUE]);
+      node.X := 10 * JsParseFloat(command[X]);
+      node.Y := 10 * JsParseFloat(command[Y]);
+      node.Z := JsParseFloat(command[Z]);
+      node.offsetx := JsParseFloat(command[OFFSET_X]);
+      node.offsety := JsParseFloat(command[OFFSET_Y]);
+      node.offsetz := JsParseFloat(command[OFFSET_Z]);
       humanoidGroup := X3DGetNamedNode('humanoidGroup');
       hAnimHumanoid := EnsureHumanoidExists(nick_2, humanoidGroup, Time);
-      { Browser/DOM variable omitted: hAnimJoint }
+      hAnimJoint := nil;
       try
-        { Browser/DOM statement omitted }
+        hAnimJoint := X3DGetNamedNode(node.id);
       except
-        { Browser/DOM statement omitted }
+        hAnimJoint := nil;
       end;
-      { Browser/DOM conditional omitted }
-      { Browser/DOM conditional omitted }
-      { Browser/DOM conditional omitted }
+      if hAnimJoint = nil then
+      begin
+        hAnimJoint := AddHAnimJoint(node, Time);
+      end;
+      if node.sql = 'U' then
+      begin
+        UpdateJointPosition(node, hAnimJoint, Time);
+      end;
+      if not (((FhAnimJoints[System.Trunc(node.id)]) <> nil)) then
+      begin
+        if hAnimHumanoid <> nil then
+        begin
+          X3DPushNode(hAnimHumanoid, 'skeleton', hAnimJoint);
+        end
+        else
+        begin
+          WriteLn('FATAL JOINT', node.id);
+        end;
+        if (System.Trunc(node.id)) >= Length(FhAnimJoints) then SetLength(FhAnimJoints, (System.Trunc(node.id)) + 1);
+        FhAnimJoints[System.Trunc(node.id)] := hAnimJoint;
+        SetLength(Fnodes, Length(Fnodes) + 1);
+        Fnodes[High(Fnodes)] := node;
+      end
+      else
+      begin
+        if (System.Trunc(node.id)) >= Length(FhAnimJoints) then SetLength(FhAnimJoints, (System.Trunc(node.id)) + 1);
+        FhAnimJoints[System.Trunc(node.id)] := hAnimJoint;
+      end;
     end
     else if command[GEOMETRY] = 'S' then
     begin
-      { Browser/DOM variable omitted: sourceNode }
-      { Browser/DOM variable omitted: targetNode }
+      sourceNode := FindObjectBy_id(Fnodes, nick_2 + command[SOURCE]);
+      targetNode := FindObjectBy_id(Fnodes, nick_2 + command[TARGET]);
       sql_2 := command[SQL];
       link := nick_2 + command[SOURCE] + command[TARGET];
-      { Browser/DOM conditional omitted }
+      if (sourceNode <> nil) and (targetNode <> nil) then
+      begin
+        hAnimSegment := nil;
+        try
+          hAnimSegment := X3DGetNamedNode('trans' + link);
+        except
+          hAnimSegment := nil;
+        end;
+        if hAnimSegment = nil then
+        begin
+          hAnimSegment := AddHAnimSegment(link, sourceNode, targetNode, Time);
+          if (hAnimSegment <> nil) and (not (((FlinksShapes[System.Trunc('' + sourceNode.id + '-' + targetNode.id + '-' + link)]) <> nil))) then
+          begin
+            if (System.Trunc('' + sourceNode.id + '-' + targetNode.id + '-' + link)) >= Length(FlinksShapes) then SetLength(FlinksShapes, (System.Trunc('' + sourceNode.id + '-' + targetNode.id + '-' + link)) + 1);
+            FlinksShapes[System.Trunc('' + sourceNode.id + '-' + targetNode.id + '-' + link)] := hAnimSegment;
+            AddChild(FhAnimJoints[System.Trunc(sourceNode.id)], hAnimSegment, Time);
+            WriteLn('SUCCESSFUL SEGMENT', link, sourceNode.id, targetNode.id);
+          end;
+        end;
+        UpdateJointSphere(sourceNode, hAnimSegment, Time);
+        if sql_2 = 'U' then
+        begin
+          coordinate := X3DGetNamedNode('point' + link);
+          if ((coordinate) <> nil) then
+          begin
+            SetLength(_mf2, 2);
+            _mf2[0] := Vector3(sourceNode.X + sourceNode.offsetx, sourceNode.Y + sourceNode.offsety, sourceNode.Z + sourceNode.offsetz);
+            _mf2[1] := Vector3(targetNode.X + targetNode.offsetx, targetNode.Y + targetNode.offsety, targetNode.Z + targetNode.offsetz);
+            SendNodeMFVec3(coordinate, 'point', _mf2, Time);
+          end
+          else
+          begin
+            WriteLn('COULDN''T FIND COORDINATE', link);
+          end;
+        end;
+      end;
     end
     else
     begin

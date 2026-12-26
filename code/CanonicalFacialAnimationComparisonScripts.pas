@@ -99,6 +99,9 @@ type
     FOnStopSpeech: TScript1035Script_JsStopSpeechEvent;
     FOnSaveText: TScript1035Script_JsSaveTextEvent;
     FOnApplyImport: TScript1035Script_JsApplyImportEvent;
+    FScene: TCastleSceneCore;
+    FNamedKeys: array of String;
+    FNamedNodes: array of TX3DNode;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -111,7 +114,10 @@ type
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
+    function X3DGetNamedNode(const AName: String): TX3DNode;
     procedure SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_fraction: TSFFloat = nil; const AField_diffuseColor: TSFColor = nil; const AField_checked: TSFBool = nil; const AField_adapter: TSFNode = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript1035Script;
@@ -867,6 +873,7 @@ begin
   FField_adapter := nil;
   FBack_adapter := TSFNode.CreateUndefined(nil, False, 'adapter');
   FDirty_adapter := False;
+  FScene := nil;
   FField_fraction := AField_fraction;
   if AField_fraction <> nil then Ffraction := AField_fraction.Value;
   FField_diffuseColor := AField_diffuseColor;
@@ -899,6 +906,7 @@ end;
 procedure TScript1035Script.Detach;
 begin
   FScriptNode := nil;
+  FScene := nil;
     SetLength(FTimers, 0);
 end;
 
@@ -1371,6 +1379,23 @@ begin
     end;
   end;
 end;
+function TScript1035Script.X3DGetNamedNode(const AName: String): TX3DNode;
+var
+  _i: Integer;
+begin
+  Result := nil;
+  for _i := 0 to High(FNamedKeys) do
+    if FNamedKeys[_i] = AName then
+    begin
+      Result := FNamedNodes[_i];
+      Exit;
+    end;
+  if (FScene <> nil) and (FScene.RootNode <> nil) then
+    Result := FScene.RootNode.FindNode(TX3DNode, AName);
+  if Result = nil then
+    raise Exception.Create('getNamedNode: no node named ' + AName);
+end;
+
 procedure TScript1035Script.SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
@@ -1391,10 +1416,27 @@ begin
   else if E is TSFBoolEvent then TSFBoolEvent(E).Send(Val <> 0, Time);
 end;
 
+procedure TScript1035Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript1035Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript1035Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
     Scene.ListenPressRelease := True;
+  FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -1405,10 +1447,9 @@ begin
     Fchecked := not (Fchecked);
     FDirty_checked := True;
   end;
-  { Browser/DOM statement omitted }
   if Fchecked then
   begin
-    { Browser/DOM statement omitted }
+    X3DAddRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', Fadapter, 'set_fraction');
     FdiffuseColor.Y := 1;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 0;
@@ -1417,7 +1458,7 @@ begin
   end
   else
   begin
-    { Browser/DOM statement omitted }
+    X3DDeleteRoute(X3DGetNamedNode('Main_Clock'), 'fraction_changed', Fadapter, 'set_fraction');
     FdiffuseColor.Y := 0;
     FDirty_diffuseColor := True;
     FdiffuseColor.Z := 1;

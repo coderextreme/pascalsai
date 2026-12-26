@@ -264,6 +264,8 @@ type
     function GetNodeVec3(const Node: TX3DNode; const FieldName: String): TVector3;
     function GetNodeSFNode(const Node: TX3DNode; const FieldName: String): TX3DNode;
     procedure SetNodeMFVec3Item(const Node: TX3DNode; const FieldName: String; const Idx: Integer; const Val: TVector3; const Time: TX3DTime);
+    procedure X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+    procedure X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
   public
     constructor Create(const AHandlerPrefix: String; const AField_routeDimension: TSFInt32 = nil; const AField_output: TSFNode = nil; const AField_input: TSFNode = nil; const AField_geometry: TSFNode = nil; const AField_self: TSFNode = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript82Script;
@@ -2116,6 +2118,22 @@ begin
     F.Changed;
 end;
 
+procedure TScript82Script.X3DAddRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+begin
+  X3DDeleteRoute(AFrom, AFromName, ATo, AToName);
+  AFrom.AddRoute(AFrom.AnyEvent(AFromName), ATo.AnyEvent(AToName));
+end;
+
+procedure TScript82Script.X3DDeleteRoute(const AFrom: TX3DNode; const AFromName: String; const ATo: TX3DNode; const AToName: String);
+var
+  _i: Integer;
+begin
+  for _i := AFrom.RoutesCount - 1 downto 0 do
+    if (AFrom.Routes[_i].SourceEvent = AFrom.AnyEvent(AFromName)) and
+       (AFrom.Routes[_i].DestinationEvent = ATo.AnyEvent(AToName)) then
+      AFrom.RemoveRoute(_i);
+end;
+
 procedure TScript82Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
   if Scene <> nil then
@@ -2127,8 +2145,8 @@ end;
 procedure TScript82Script.Initialize(Value: TX3DField; const Time: TX3DTime);
 begin
   FScriptInitialized := True;
-  { Browser/DOM statement omitted }
-  { Browser/DOM statement omitted }
+  X3DAddRoute(Foutput, 'translation_changed', Fself, 'set_translation');
+  X3DAddRoute(Finput, 'translation_changed', Fself, 'set_translation');
   Set_translation(nil, Time);
 end;
 

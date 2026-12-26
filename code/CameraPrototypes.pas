@@ -240,7 +240,9 @@ type
     property OnApplyImport: TScript50Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure Initialize(Value: TX3DField; const Time: TX3DTime);
     procedure CheckShots(const eventValue: Boolean; const Time: TX3DTime);
-    function StripBrackets(const fieldArray: TScript50Script_MFFloatArray; const Time: TX3DTime): String;
+    function StripBrackets(const fieldArray: TScript50Script_MFFloatArray; const Time: TX3DTime): String; overload;
+    function StripBrackets(const fieldArray: TScript50Script_MFVec3Array; const Time: TX3DTime): String; overload;
+    function StripBrackets(const fieldArray: TScript50Script_MFVec4Array; const Time: TX3DTime): String; overload;
     procedure Set_fraction(Value: TX3DField; const Time: TX3DTime);
     procedure Set_bind(Value: TX3DField; const Time: TX3DTime);
     procedure Set_description(Value: TX3DField; const Time: TX3DTime);
@@ -2538,6 +2540,38 @@ begin
   for i := 0 to (Length(fieldArray)) - 1 do
   begin
     outputString := outputString + (FloatToStr(fieldArray[i]));
+    if i < Length(fieldArray) - 1 then
+      outputString := outputString + (' ');
+  end;
+  Result := outputString;
+  Exit;
+end;
+
+function TScript50Script.StripBrackets(const fieldArray: TScript50Script_MFVec3Array; const Time: TX3DTime): String;
+var
+  outputString: String;
+  i: Integer;
+begin
+  outputString := '';
+  for i := 0 to (Length(fieldArray)) - 1 do
+  begin
+    outputString := outputString + (fieldArray[i].ToString);
+    if i < Length(fieldArray) - 1 then
+      outputString := outputString + (' ');
+  end;
+  Result := outputString;
+  Exit;
+end;
+
+function TScript50Script.StripBrackets(const fieldArray: TScript50Script_MFVec4Array; const Time: TX3DTime): String;
+var
+  outputString: String;
+  i: Integer;
+begin
+  outputString := '';
+  for i := 0 to (Length(fieldArray)) - 1 do
+  begin
+    outputString := outputString + (fieldArray[i].ToString);
     if i < Length(fieldArray) - 1 then
       outputString := outputString + (' ');
   end;
