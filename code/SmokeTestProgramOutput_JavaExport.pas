@@ -4,7 +4,7 @@ unit SmokeTestProgramOutput_JavaExport;
 
 interface
 
-uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported, CastleSceneCore{$ifdef MSWINDOWS}, Variants{$endif};
+uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleSceneCore{$ifdef MSWINDOWS}, Variants{$endif};
 
 function CreateSmokeTestProgramOutput_JavaExport: TX3DRootNode;
 procedure RegisterSmokeTestProgramOutput_JavaExportScripts(const Scene: TCastleSceneCore);

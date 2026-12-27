@@ -150,7 +150,6 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group17: TGroupNode;
   LayerSet18: TLayerSetNode;
   Layer19: TLayerNode;
   NavigationInfo20: TNavigationInfoNode;
@@ -975,7 +974,6 @@ X3D0.Meta['description'] := 'Bumpy Orbitals with Sliders for FreeWRL';
 X3D0.Meta['creator'] := 'Doug Sanden, Christoph Valentin, John Carlson';
 X3D0.Meta['identifier'] := 'https:/coderextreme.net/X3DJSONLD/src/main/data/bumpyfreewrlsliders.x3d';
 X3D0.Meta['license'] := 'license.html';
-Group17 := TGroupNode.Create;
 { LayerSet with two layers, navigation happens in layer 1 }
 LayerSet18 := TLayerSetNode.Create;
 LayerSet18.ActiveLayer := 1;
@@ -996,11 +994,11 @@ DirectionalLight21.AmbientIntensity := 0.2;
 DirectionalLight21.Direction := Vector3(0, -1, 0);
 Layer19.FdChildren.Add(DirectionalLight21);
 DirectionalLight22 := TDirectionalLightNode.Create;
+DirectionalLight22.AmbientIntensity := 0.2;
 end;
 
 procedure InitbumpyfreewrlslidersPart1;
 begin
-DirectionalLight22.AmbientIntensity := 0.2;
 DirectionalLight22.Direction := Vector3(-1, -0.1, -1);
 Layer19.FdChildren.Add(DirectionalLight22);
 Viewpoint23 := TViewpointNode.Create;
@@ -1040,11 +1038,11 @@ Cone32.Height := 3;
 Shape31.Geometry := Cone32;
 Appearance33 := TAppearanceNode.Create;
 Appearance33.Material := Material29;
+Shape31.Appearance := Appearance33;
 end;
 
 procedure InitbumpyfreewrlslidersPart2;
 begin
-Shape31.Appearance := Appearance33;
 Transform30.FdChildren.Add(Shape31);
 Group24.FdChildren.Add(Transform30);
 { Arrow Y }
@@ -1084,11 +1082,11 @@ Material49.EmissiveColor := Vector3(0, 0, 1);
 Appearance48.Material := Material49;
 Shape46.Appearance := Appearance48;
 Transform45.FdChildren.Add(Shape46);
+Group24.FdChildren.Add(Transform45);
 end;
 
 procedure InitbumpyfreewrlslidersPart3;
 begin
-Group24.FdChildren.Add(Transform45);
 Transform50 := TTransformNode.Create;
 Transform50.Translation := Vector3(0, 0, 50);
 Transform50.Rotation := Vector4(1, 0, 0, 1.57);
@@ -1112,7 +1110,6 @@ Background56.SetFrontUrl(['../resources/images/all_probes/stpeters_cross/stpeter
 Background56.SetLeftUrl(['../resources/images/all_probes/stpeters_cross/stpeters_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_left.png']);
 Background56.SetRightUrl(['../resources/images/all_probes/stpeters_cross/stpeters_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_right.png']);
 Background56.SetTopUrl(['../resources/images/all_probes/stpeters_cross/stpeters_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_top.png']);
-Transform55.FdChildren.Add(Background56);
 Transform57 := TTransformNode.Create;
 Shape58 := TShapeNode.Create;
 Sphere59 := TSphereNode.Create;
@@ -1128,12 +1125,12 @@ Material61.SpecularColor := Vector3(0.5, 0.5, 0.5);
 Appearance60.Material := Material61;
 ComposedCubeMapTexture62 := TComposedCubeMapTextureNode.Create;
 ComposedCubeMapTexture62.X3DName := 'texture';
+ImageTexture63 := TImageTextureNode.Create;
+ImageTexture63.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_back.png', 'https://coderextreme.net/src/main/resources/images/all_probes/stpeters_cross/stpeters_back.png']);
 end;
 
 procedure InitbumpyfreewrlslidersPart4;
 begin
-ImageTexture63 := TImageTextureNode.Create;
-ImageTexture63.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_back.png', 'https://coderextreme.net/src/main/resources/images/all_probes/stpeters_cross/stpeters_back.png']);
 ComposedCubeMapTexture62.Back := ImageTexture63;
 ImageTexture64 := TImageTextureNode.Create;
 ImageTexture64.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_bottom.png', 'https://coderextreme.net/src/main/resources/images/all_probes/stpeters_cross/stpeters_bottom.png']);
@@ -1172,12 +1169,12 @@ FieldVal77 := TSFFloat.Create(ComposedShader69, True, 'c', 20);
 ComposedShader69.AddCustomFieldOrEvent(FieldVal77);
 FieldVal78 := TSFFloat.Create(ComposedShader69, True, 'd', 20);
 ComposedShader69.AddCustomFieldOrEvent(FieldVal78);
+FieldVal79 := TSFFloat.Create(ComposedShader69, True, 'tdelta', 0);
+ComposedShader69.AddCustomFieldOrEvent(FieldVal79);
 end;
 
 procedure InitbumpyfreewrlslidersPart5;
 begin
-FieldVal79 := TSFFloat.Create(ComposedShader69, True, 'tdelta', 0);
-ComposedShader69.AddCustomFieldOrEvent(FieldVal79);
 FieldVal80 := TSFFloat.Create(ComposedShader69, True, 'pdelta', 0);
 ComposedShader69.AddCustomFieldOrEvent(FieldVal80);
 { <field name='cube' type='SFNode' accessType="inputOutput"> }
@@ -1216,12 +1213,12 @@ Appearance60.FdShaders.Add(ComposedShader69);
 { </ShaderPart> }
 { </ComposedShader> }
 Shape58.Appearance := Appearance60;
+Transform57.FdChildren.Add(Shape58);
+Transform55.FdChildren.Add(Transform57);
 end;
 
 procedure InitbumpyfreewrlslidersPart6;
 begin
-Transform57.FdChildren.Add(Shape58);
-Transform55.FdChildren.Add(Transform57);
 Layer19.FdChildren.Add(Transform55);
 { <Script DEF="OrbitScript"> }
 { <field accessType="inputOutput" name="coordinates" type="MFVec3f"/> }
@@ -1260,12 +1257,12 @@ DISEntityTypeMapping87.SetUrl(['../data/Gramps8Final.x3d', 'https://coderextreme
 DISEntityManager83.FdChildren.Add(DISEntityTypeMapping87);
 Layer19.FdChildren.Add(DISEntityManager83);
 Collision88 := TCollisionNode.Create;
+Group89 := TGroupNode.Create;
+Group89.X3DName := 'AvatarHolder';
 end;
 
 procedure InitbumpyfreewrlslidersPart7;
 begin
-Group89 := TGroupNode.Create;
-Group89.X3DName := 'AvatarHolder';
 Collision88.Proxy := Group89;
 Layer19.FdChildren.Add(Collision88);
 { ROUTE EntityManager.addedEntities TO AvatarHolder.addChildren }
@@ -1304,12 +1301,12 @@ Text101.X3DName := 'equation';
 Text101.SetText(['r = a + b * cos(c * theta + tdelta) * cos (d * phi + pdelta)']);
 FontStyle102 := TFontStyleNode.Create;
 FontStyle102.Size := 0.09;
+Text101.FontStyle := FontStyle102;
+Shape100.Geometry := Text101;
 end;
 
 procedure InitbumpyfreewrlslidersPart8;
 begin
-Text101.FontStyle := FontStyle102;
-Shape100.Geometry := Text101;
 Appearance103 := TAppearanceNode.Create;
 Material104 := TMaterialNode.Create;
 Material104.DiffuseColor := Vector3(0, 1, 1);
@@ -1348,12 +1345,12 @@ ProtoDeclare105.InterfaceDeclarations.Add(FieldDecl111);
 FieldVal112 := TSFString.Create(nil, True, 'parameterName', 'a');
 FieldDecl112 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl112.FieldOrEvent := FieldVal112;
+FieldVal112.ParentInterfaceDeclaration := FieldDecl112;
+ProtoDeclare105.InterfaceDeclarations.Add(FieldDecl112);
 end;
 
 procedure InitbumpyfreewrlslidersPart9;
 begin
-FieldVal112.ParentInterfaceDeclaration := FieldDecl112;
-ProtoDeclare105.InterfaceDeclarations.Add(FieldDecl112);
 FieldVal113 := TSFFloat.Create(nil, True, 'parameterScale', 30);
 FieldDecl113 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl113.FieldOrEvent := FieldVal113;
@@ -1392,12 +1389,12 @@ Text124.FieldOrEvent('string', True).IsClauseNamesAdd('textString');
 FontStyle125 := TFontStyleNode.Create;
 FontStyle125.Size := 0.2;
 Text124.FontStyle := FontStyle125;
+Shape123.Geometry := Text124;
+Appearance126 := TAppearanceNode.Create;
 end;
 
 procedure InitbumpyfreewrlslidersPart10;
 begin
-Shape123.Geometry := Text124;
-Appearance126 := TAppearanceNode.Create;
 Material127 := TMaterialNode.Create;
 Material127.DiffuseColor := Vector3(1, 1, 1);
 Appearance126.Material := Material127;
@@ -1436,12 +1433,12 @@ Script134.AddCustomFieldOrEvent(FieldVal137);
 FieldVal138 := TSFFloat.Create(Script134, True, 'protoValue_changed', 1);
 Script134.AddCustomFieldOrEvent(FieldVal138);
 FieldVal139 := TMFString.Create(Script134, True, 'protoNumber_changed', ['0.0']);
+Script134.AddCustomFieldOrEvent(FieldVal139);
+FieldVal140 := TSFString.Create(Script134, True, 'protoParameterName', 'a');
 end;
 
 procedure InitbumpyfreewrlslidersPart11;
 begin
-Script134.AddCustomFieldOrEvent(FieldVal139);
-FieldVal140 := TSFString.Create(Script134, True, 'protoParameterName', 'a');
 Script134.AddCustomFieldOrEvent(FieldVal140);
 Script134.FieldOrEvent('protoScale', True).IsClauseNamesAdd('parameterScale');
 Script134.FieldOrEvent('protoParameterName', True).IsClauseNamesAdd('parameterName');
@@ -1482,12 +1479,12 @@ if ProtoInstance154.Field('parameterScale') <> nil then (ProtoInstance154.Field(
 if ProtoInstance154.Field('shaderNode') <> nil then (ProtoInstance154.Field('shaderNode') as TSFNode).Value := ComposedShader69;
 ProtoInstance154Inst := ProtoInstance154.Instantiate;
 LayoutLayer92.FdChildren.Add(ProtoInstance154Inst);
+ProtoInstance164 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare105);
+ProtoInstance164.X3DName := 'cPI';
 end;
 
 procedure InitbumpyfreewrlslidersPart12;
 begin
-ProtoInstance164 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare105);
-ProtoInstance164.X3DName := 'cPI';
 if ProtoInstance164.Field('sliderTranslation') <> nil then (ProtoInstance164.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.1, 0);
 if ProtoInstance164.Field('transformTranslation') <> nil then (ProtoInstance164.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
 if ProtoInstance164.Field('sensorTranslation') <> nil then (ProtoInstance164.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
@@ -1526,12 +1523,12 @@ ProtoInstance194 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10
 ProtoInstance194.X3DName := 'pdeltaPI';
 if ProtoInstance194.Field('sliderTranslation') <> nil then (ProtoInstance194.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.8, 0);
 if ProtoInstance194.Field('transformTranslation') <> nil then (ProtoInstance194.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
+if ProtoInstance194.Field('sensorTranslation') <> nil then (ProtoInstance194.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance194.Field('numberTranslation') <> nil then (ProtoInstance194.Field('numberTranslation') as TSFVec3f).Value := Vector3(0.8, 0, 0);
 end;
 
 procedure InitbumpyfreewrlslidersPart13;
 begin
-if ProtoInstance194.Field('sensorTranslation') <> nil then (ProtoInstance194.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-if ProtoInstance194.Field('numberTranslation') <> nil then (ProtoInstance194.Field('numberTranslation') as TSFVec3f).Value := Vector3(0.8, 0, 0);
 if ProtoInstance194.Field('textString') <> nil then (ProtoInstance194.Field('textString') as TMFString).Send(['pdelta=']);
 if ProtoInstance194.Field('parameterName') <> nil then (ProtoInstance194.Field('parameterName') as TSFString).Value := 'pdelta';
 if ProtoInstance194.Field('parameterScale') <> nil then (ProtoInstance194.Field('parameterScale') as TSFFloat).Value := 6.28;
@@ -1545,8 +1542,8 @@ LayoutLayer92.Layout := Layout204;
 Viewport205 := TViewportNode.Create;
 LayoutLayer92.FdViewport.Value := Viewport205;
 LayerSet18.FdLayers.Add(LayoutLayer92);
-Group17.FdChildren.Add(LayerSet18);
-X3D0.AddChildren([Group17]);
+Layer19.FdChildren.Add(Background56);
+X3D0.FdChildren.Add(LayerSet18);
 end;
 
 function Createbumpyfreewrlsliders: TX3DRootNode;

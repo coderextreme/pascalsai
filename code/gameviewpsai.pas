@@ -12,7 +12,6 @@ uses Classes, X3DNodes,
   CastleVectorsInternalDouble,
   CastleVectorsInternalSingle,
   CastleUIControls, CastleControls, CastleKeysMouse,
-  HAnimDisplacerSupport,
   CastleImages,
   CastleScene, CastleColors, CastleSceneCore, X3DFields;
 

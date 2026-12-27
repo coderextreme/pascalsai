@@ -291,7 +291,6 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group15: TGroupNode;
   LayerSet16: TLayerSetNode;
   Layer17: TLayerNode;
   NavigationInfo18: TNavigationInfoNode;
@@ -2129,7 +2128,6 @@ X3D0.Meta['creator'] := 'Doug Sanden, Christoph Valentin, John Carlson';
 X3D0.Meta['identifier'] := 'https://www.coderextreme.net/X3DJSONLD/src/main/data/sliders.x3d';
 X3D0.Meta['license'] := 'license.html';
 X3D0.Meta['generator'] := 'Vim, VI Improved';
-Group15 := TGroupNode.Create;
 LayerSet16 := TLayerSetNode.Create;
 LayerSet16.ActiveLayer := 1;
 LayerSet16.SetOrder([1, 2, 3]);
@@ -2151,11 +2149,11 @@ Layer17.FdChildren.Add(DirectionalLight20);
 Viewpoint21 := TViewpointNode.Create;
 Viewpoint21.Description := 'My Overview';
 Viewpoint21.FieldOfView := 1.570796;
+Viewpoint21.Position := Vector3(0, 1.75, 60);
 end;
 
 procedure InitslidersPart1;
 begin
-Viewpoint21.Position := Vector3(0, 1.75, 60);
 Layer17.FdChildren.Add(Viewpoint21);
 Group22 := TGroupNode.Create;
 { Arrow X }
@@ -2195,11 +2193,11 @@ Group22.FdChildren.Add(Transform28);
 Transform33 := TTransformNode.Create;
 Transform33.Translation := Vector3(0, 25, 0);
 Shape34 := TShapeNode.Create;
+Shape34.Geometry := Cylinder25;
 end;
 
 procedure InitslidersPart2;
 begin
-Shape34.Geometry := Cylinder25;
 Appearance36 := TAppearanceNode.Create;
 Material37 := TMaterialNode.Create;
 Material37.X3DName := 'GREEN';
@@ -2239,11 +2237,11 @@ Transform48.Rotation := Vector4(1, 0, 0, 1.57);
 Shape49 := TShapeNode.Create;
 Shape49.Geometry := Cone30;
 Appearance51 := TAppearanceNode.Create;
+Appearance51.Material := Material47;
 end;
 
 procedure InitslidersPart3;
 begin
-Appearance51.Material := Material47;
 Shape49.Appearance := Appearance51;
 Transform48.FdChildren.Add(Shape49);
 Group22.FdChildren.Add(Transform48);
@@ -2283,11 +2281,11 @@ FieldVal65 := TSFFloat.Create(Script60, True, 'c', 5);
 Script60.AddCustomFieldOrEvent(FieldVal65);
 FieldVal66 := TSFFloat.Create(Script60, True, 'd', 5);
 Script60.AddCustomFieldOrEvent(FieldVal66);
+FieldVal67 := TSFFloat.Create(Script60, True, 'pdelta', 0);
 end;
 
 procedure InitslidersPart4;
 begin
-FieldVal67 := TSFFloat.Create(Script60, True, 'pdelta', 0);
 Script60.AddCustomFieldOrEvent(FieldVal67);
 FieldVal68 := TSFFloat.Create(Script60, True, 'tdelta', 0);
 Script60.AddCustomFieldOrEvent(FieldVal68);
@@ -2342,11 +2340,11 @@ Transform75.FdChildren.Add(Shape76);
 LayoutLayer72.FdChildren.Add(Transform75);
 Transform80 := TTransformNode.Create;
 Transform80.X3DName := 'equationTransform';
+Transform81 := TTransformNode.Create;
 end;
 
 procedure InitslidersPart5;
 begin
-Transform81 := TTransformNode.Create;
 Transform81.Translation := Vector3(0, 0, -20);
 Shape82 := TShapeNode.Create;
 Text83 := TTextNode.Create;
@@ -2386,11 +2384,11 @@ FieldVal92 := TSFString.Create(nil, True, 'parameterName', 'x');
 FieldDecl92 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl92.FieldOrEvent := FieldVal92;
 FieldVal92.ParentInterfaceDeclaration := FieldDecl92;
+ProtoDeclare87.InterfaceDeclarations.Add(FieldDecl92);
 end;
 
 procedure InitslidersPart6;
 begin
-ProtoDeclare87.InterfaceDeclarations.Add(FieldDecl92);
 FieldVal93 := TSFNode.CreateUndefined(nil, True, 'orbScript');
 FieldDecl93 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl93.FieldOrEvent := FieldVal93;
@@ -2430,11 +2428,11 @@ Shape102.Geometry := Text103;
 Appearance105 := TAppearanceNode.Create;
 Material106 := TMaterialNode.Create;
 Appearance105.Material := Material106;
+Shape102.Appearance := Appearance105;
 end;
 
 procedure InitslidersPart7;
 begin
-Shape102.Appearance := Appearance105;
 Transform101.FdChildren.Add(Shape102);
 Transform97.FdChildren.Add(Transform101);
 Transform96.FdChildren.Add(Transform97);
@@ -2485,11 +2483,11 @@ if ProtoInstance117.Field('parameterScale') <> nil then (ProtoInstance117.Field(
 if ProtoInstance117.Field('parameterName') <> nil then (ProtoInstance117.Field('parameterName') as TSFString).Value := 'a';
 if ProtoInstance117.Field('orbScript') <> nil then (ProtoInstance117.Field('orbScript') as TSFNode).Value := Script60;
 ProtoInstance117Inst := ProtoInstance117.Instantiate;
+LayoutLayer72.FdChildren.Add(ProtoInstance117Inst);
 end;
 
 procedure InitslidersPart8;
 begin
-LayoutLayer72.FdChildren.Add(ProtoInstance117Inst);
 ProtoInstance124 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance124.X3DName := 'bPI';
 if ProtoInstance124.Field('sliderTranslation') <> nil then (ProtoInstance124.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.4, 0);
@@ -2529,11 +2527,11 @@ LayoutLayer72.FdChildren.Add(ProtoInstance145Inst);
 ProtoInstance152 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance152.X3DName := 'pdeltaPI';
 if ProtoInstance152.Field('sliderTranslation') <> nil then (ProtoInstance152.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.8, 0);
+if ProtoInstance152.Field('textString') <> nil then (ProtoInstance152.Field('textString') as TMFString).Send(['pdelta=']);
 end;
 
 procedure InitslidersPart9;
 begin
-if ProtoInstance152.Field('textString') <> nil then (ProtoInstance152.Field('textString') as TMFString).Send(['pdelta=']);
 if ProtoInstance152.Field('parameterScale') <> nil then (ProtoInstance152.Field('parameterScale') as TSFFloat).Value := 6.28;
 if ProtoInstance152.Field('parameterName') <> nil then (ProtoInstance152.Field('parameterName') as TSFString).Value := 'pdelta';
 if ProtoInstance152.Field('orbScript') <> nil then (ProtoInstance152.Field('orbScript') as TSFNode).Value := Script60;
@@ -2549,8 +2547,7 @@ Viewpoint160.FieldOfView := 1.570796;
 Viewpoint160.Position := Vector3(0, 1.75, 80);
 Layer159.FdChildren.Add(Viewpoint160);
 LayerSet16.FdLayers.Add(Layer159);
-Group15.FdChildren.Add(LayerSet16);
-X3D0.AddChildren([Group15]);
+X3D0.FdChildren.Add(LayerSet16);
 end;
 
 function Createsliders: TX3DRootNode;

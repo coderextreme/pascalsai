@@ -401,7 +401,6 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group16: TGroupNode;
   LayerSet17: TLayerSetNode;
   Layer18: TLayerNode;
   NavigationInfo19: TNavigationInfoNode;
@@ -3237,7 +3236,6 @@ X3D0.Meta['license'] := 'license.html';
 { "The Flower Review (TPREV)", a simple MU scene using DIS Sensor Event Distribution, }
 { It is assumed the reviewers (users) have a non-X3D voice channel (e.g. TeamSpeak) }
 { open for their "discussion about the teapot" }
-Group16 := TGroupNode.Create;
 { LayerSet with two layers, navigation happens in layer 1 }
 LayerSet17 := TLayerSetNode.Create;
 LayerSet17.ActiveLayer := 1;
@@ -3254,11 +3252,11 @@ Layer18.FdChildren.Add(NavigationInfo19);
 DirectionalLight20 := TDirectionalLightNode.Create;
 DirectionalLight20.AmbientIntensity := 0.2;
 DirectionalLight20.Direction := Vector3(0, -1, 0);
+Layer18.FdChildren.Add(DirectionalLight20);
 end;
 
 procedure Initbumpyx_itesliders_saiPart1;
 begin
-Layer18.FdChildren.Add(DirectionalLight20);
 DirectionalLight21 := TDirectionalLightNode.Create;
 DirectionalLight21.AmbientIntensity := 0.2;
 DirectionalLight21.Direction := Vector3(-1, -0.1, -1);
@@ -3298,11 +3296,11 @@ Cone31.X3DName := 'Tip';
 Cone31.BottomRadius := 0.8;
 Cone31.Height := 3;
 Shape30.Geometry := Cone31;
+Appearance32 := TAppearanceNode.Create;
 end;
 
 procedure Initbumpyx_itesliders_saiPart2;
 begin
-Appearance32 := TAppearanceNode.Create;
 Appearance32.Material := Material28;
 Shape30.Appearance := Appearance32;
 Transform29.FdChildren.Add(Shape30);
@@ -3342,11 +3340,11 @@ Material48.X3DName := 'BLUE';
 Material48.DiffuseColor := Vector3(0, 0, 1);
 Material48.EmissiveColor := Vector3(0, 0, 1);
 Appearance47.Material := Material48;
+Shape45.Appearance := Appearance47;
 end;
 
 procedure Initbumpyx_itesliders_saiPart3;
 begin
-Shape45.Appearance := Appearance47;
 Transform44.FdChildren.Add(Shape45);
 Group23.FdChildren.Add(Transform44);
 Transform49 := TTransformNode.Create;
@@ -3372,7 +3370,6 @@ Background55.SetFrontUrl(['../resources/images/all_probes/stpeters_cross/stpeter
 Background55.SetLeftUrl(['../resources/images/all_probes/stpeters_cross/stpeters_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_left.png']);
 Background55.SetRightUrl(['../resources/images/all_probes/stpeters_cross/stpeters_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_right.png']);
 Background55.SetTopUrl(['../resources/images/all_probes/stpeters_cross/stpeters_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_top.png']);
-Transform54.FdChildren.Add(Background55);
 Transform56 := TTransformNode.Create;
 Shape57 := TShapeNode.Create;
 { <Sphere radius='40'></Sphere> }
@@ -3386,12 +3383,12 @@ Shape57.Geometry := IndexedFaceSet58;
 Appearance60 := TAppearanceNode.Create;
 Material61 := TMaterialNode.Create;
 Material61.DiffuseColor := Vector3(0.7, 0.7, 0.7);
+Material61.SpecularColor := Vector3(0.5, 0.5, 0.5);
+Appearance60.Material := Material61;
 end;
 
 procedure Initbumpyx_itesliders_saiPart4;
 begin
-Material61.SpecularColor := Vector3(0.5, 0.5, 0.5);
-Appearance60.Material := Material61;
 ComposedCubeMapTexture62 := TComposedCubeMapTextureNode.Create;
 ComposedCubeMapTexture62.X3DName := 'texture';
 ImageTexture63 := TImageTextureNode.Create;
@@ -3430,12 +3427,12 @@ ComposedShader69.AddCustomFieldOrEvent(FieldVal75);
 FieldVal76 := TSFFloat.Create(ComposedShader69, True, 'a', 15);
 ComposedShader69.AddCustomFieldOrEvent(FieldVal76);
 FieldVal77 := TSFFloat.Create(ComposedShader69, True, 'b', 5);
+ComposedShader69.AddCustomFieldOrEvent(FieldVal77);
+FieldVal78 := TSFFloat.Create(ComposedShader69, True, 'c', 5);
 end;
 
 procedure Initbumpyx_itesliders_saiPart5;
 begin
-ComposedShader69.AddCustomFieldOrEvent(FieldVal77);
-FieldVal78 := TSFFloat.Create(ComposedShader69, True, 'c', 5);
 ComposedShader69.AddCustomFieldOrEvent(FieldVal78);
 FieldVal79 := TSFFloat.Create(ComposedShader69, True, 'd', 5);
 ComposedShader69.AddCustomFieldOrEvent(FieldVal79);
@@ -3474,12 +3471,12 @@ Script84.AddCustomFieldOrEvent(FieldVal89);
 FieldVal90 := TSFFloat.Create(Script84, True, 'd', 2);
 Script84.AddCustomFieldOrEvent(FieldVal90);
 FieldVal91 := TSFFloat.Create(Script84, True, 'pdelta', 0);
+Script84.AddCustomFieldOrEvent(FieldVal91);
+FieldVal92 := TSFFloat.Create(Script84, True, 'tdelta', 0);
 end;
 
 procedure Initbumpyx_itesliders_saiPart6;
 begin
-Script84.AddCustomFieldOrEvent(FieldVal91);
-FieldVal92 := TSFFloat.Create(Script84, True, 'tdelta', 0);
 Script84.AddCustomFieldOrEvent(FieldVal92);
 Script84.SetUrl(['compiled:' + LineEnding +
   'initialize=Script84_initialize' + LineEnding +
@@ -3531,12 +3528,12 @@ Transform103.X3DName := 'equationTransform';
 Transform104 := TTransformNode.Create;
 Transform104.Translation := Vector3(0, 0, -20);
 Shape105 := TShapeNode.Create;
+Text106 := TTextNode.Create;
+Text106.X3DName := 'equation';
 end;
 
 procedure Initbumpyx_itesliders_saiPart7;
 begin
-Text106 := TTextNode.Create;
-Text106.X3DName := 'equation';
 Text106.SetText(['r = a + b * cos(c * theta + tdelta) * cos (d * phi + pdelta)']);
 FontStyle107 := TFontStyleNode.Create;
 FontStyle107.Size := 0.09;
@@ -3575,12 +3572,12 @@ ProtoDeclare110.InterfaceDeclarations.Add(FieldDecl115);
 FieldVal116 := TSFFloat.Create(nil, True, 'parameterScale', 30);
 FieldDecl116 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl116.FieldOrEvent := FieldVal116;
+FieldVal116.ParentInterfaceDeclaration := FieldDecl116;
+ProtoDeclare110.InterfaceDeclarations.Add(FieldDecl116);
 end;
 
 procedure Initbumpyx_itesliders_saiPart8;
 begin
-FieldVal116.ParentInterfaceDeclaration := FieldDecl116;
-ProtoDeclare110.InterfaceDeclarations.Add(FieldDecl116);
 FieldVal117 := TSFString.Create(nil, True, 'parameterName', 'a');
 FieldDecl117 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl117.FieldOrEvent := FieldVal117;
@@ -3619,12 +3616,12 @@ Text127.SetText(['a=']);
 Text127.FieldOrEvent('string', True).IsClauseNamesAdd('textString');
 FontStyle128 := TFontStyleNode.Create;
 FontStyle128.Size := 0.23;
+Text127.FontStyle := FontStyle128;
+Shape126.Geometry := Text127;
 end;
 
 procedure Initbumpyx_itesliders_saiPart9;
 begin
-Text127.FontStyle := FontStyle128;
-Shape126.Geometry := Text127;
 Appearance129 := TAppearanceNode.Create;
 Material130 := TMaterialNode.Create;
 Appearance129.Material := Material130;
@@ -3671,12 +3668,12 @@ Group121.AddRoute(PlaneSensor124.AnyEvent('translation_changed', True), Transfor
 Group121.AddRoute(PlaneSensor124.AnyEvent('translation_changed', True), FieldVal136);
 { ROUTE protoValueTransformerScript.protoText_changed TO protoText.string }
 Group121.AddRoute(FieldVal138, Text127.FdString.EventIn);
+ProtoDeclare110.Node.FdChildren.Add(Group121);
+X3D0.AddPrototype(ProtoDeclare110);
 end;
 
 procedure Initbumpyx_itesliders_saiPart10;
 begin
-ProtoDeclare110.Node.FdChildren.Add(Group121);
-X3D0.AddPrototype(ProtoDeclare110);
 ProtoInstance142 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare110);
 ProtoInstance142.X3DName := 'aPI';
 if ProtoInstance142.Field('sliderTranslation') <> nil then (ProtoInstance142.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.7, 0);
@@ -3715,12 +3712,12 @@ ProtoInstance162Inst := ProtoInstance162.Instantiate;
 LayoutLayer95.FdChildren.Add(ProtoInstance162Inst);
 ProtoInstance172 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare110);
 ProtoInstance172.X3DName := 'dPI';
+if ProtoInstance172.Field('sliderTranslation') <> nil then (ProtoInstance172.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.2, 0);
+if ProtoInstance172.Field('transformTranslation') <> nil then (ProtoInstance172.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
 end;
 
 procedure Initbumpyx_itesliders_saiPart11;
 begin
-if ProtoInstance172.Field('sliderTranslation') <> nil then (ProtoInstance172.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.2, 0);
-if ProtoInstance172.Field('transformTranslation') <> nil then (ProtoInstance172.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
 if ProtoInstance172.Field('sensorTranslation') <> nil then (ProtoInstance172.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
 if ProtoInstance172.Field('textString') <> nil then (ProtoInstance172.Field('textString') as TMFString).Send(['d=']);
 if ProtoInstance172.Field('parameterScale') <> nil then (ProtoInstance172.Field('parameterScale') as TSFFloat).Value := 20;
@@ -3759,12 +3756,12 @@ Layer202.Pickable := True;
 Layer202.SetObjectType(['ALL']);
 Viewpoint203 := TViewpointNode.Create;
 Viewpoint203.Description := 'My Humanoids';
+Viewpoint203.FieldOfView := 1.570796;
+Viewpoint203.Position := Vector3(0, 1.75, 80);
 end;
 
 procedure Initbumpyx_itesliders_saiPart12;
 begin
-Viewpoint203.FieldOfView := 1.570796;
-Viewpoint203.Position := Vector3(0, 1.75, 80);
 Layer202.FdChildren.Add(Viewpoint203);
 Script204 := TScriptNode.Create;
 Script204.X3DName := 'HumanoidScript';
@@ -3779,8 +3776,8 @@ Group206 := TGroupNode.Create;
 Group206.X3DName := 'humanoidGroup';
 Layer202.FdChildren.Add(Group206);
 LayerSet17.FdLayers.Add(Layer202);
-Group16.FdChildren.Add(LayerSet17);
-X3D0.AddChildren([Group16]);
+Layer18.FdChildren.Add(Background55);
+X3D0.FdChildren.Add(LayerSet17);
 end;
 
 function Createbumpyx_itesliders_sai: TX3DRootNode;

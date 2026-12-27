@@ -1817,7 +1817,6 @@ procedure InitbumpyfreewrljsonversePart1;
 begin
 NavigationInfo31.SetType(['EXAMINE']);
 NavigationInfo31.SetAvatarSize([0.25, 1.75, 0.75]);
-Group30.FdChildren.Add(NavigationInfo31);
 DirectionalLight32 := TDirectionalLightNode.Create;
 DirectionalLight32.AmbientIntensity := 0.2;
 DirectionalLight32.Direction := Vector3(0, -1, 0);
@@ -1855,11 +1854,11 @@ Cylinder40.Height := 50;
 Shape39.Geometry := Cylinder40;
 Appearance41 := TAppearanceNode.Create;
 Material42 := TMaterialNode.Create;
+Material42.X3DName := 'RED';
 end;
 
 procedure InitbumpyfreewrljsonversePart2;
 begin
-Material42.X3DName := 'RED';
 Material42.DiffuseColor := Vector3(1, 0, 0);
 Material42.EmissiveColor := Vector3(1, 0, 0);
 Appearance41.Material := Material42;
@@ -1899,11 +1898,11 @@ Transform53.Translation := Vector3(0, 50, 0);
 Shape54 := TShapeNode.Create;
 Shape54.Geometry := Cone45;
 Appearance56 := TAppearanceNode.Create;
+Appearance56.Material := Material52;
 end;
 
 procedure InitbumpyfreewrljsonversePart3;
 begin
-Appearance56.Material := Material52;
 Shape54.Appearance := Appearance56;
 Transform53.FdChildren.Add(Shape54);
 Group37.FdChildren.Add(Transform53);
@@ -1943,13 +1942,12 @@ Background69.SetBackUrl(['../resources/images/all_probes/stpeters_cross/stpeters
 Background69.SetBottomUrl(['../resources/images/all_probes/stpeters_cross/stpeters_bottom.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_bottom.png']);
 Background69.SetFrontUrl(['../resources/images/all_probes/stpeters_cross/stpeters_front.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_front.png']);
 Background69.SetLeftUrl(['../resources/images/all_probes/stpeters_cross/stpeters_left.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_left.png']);
+Background69.SetRightUrl(['../resources/images/all_probes/stpeters_cross/stpeters_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_right.png']);
 end;
 
 procedure InitbumpyfreewrljsonversePart4;
 begin
-Background69.SetRightUrl(['../resources/images/all_probes/stpeters_cross/stpeters_right.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_right.png']);
 Background69.SetTopUrl(['../resources/images/all_probes/stpeters_cross/stpeters_top.png', 'https://coderextreme.net/X3DJSONLD/src/main/resources/images/all_probes/stpeters_cross/stpeters_top.png']);
-Transform68.FdChildren.Add(Background69);
 Transform70 := TTransformNode.Create;
 Shape71 := TShapeNode.Create;
 { <Sphere radius='40'></Sphere> }
@@ -1987,12 +1985,12 @@ ImageTexture82.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_t
 ComposedCubeMapTexture76.Top := ImageTexture82;
 Appearance74.Texture := ComposedCubeMapTexture76;
 ComposedShader83 := TComposedShaderNode.Create;
+ComposedShader83.X3DName := 'freewrlShader';
+ComposedShader83.Language := slGLSL;
 end;
 
 procedure InitbumpyfreewrljsonversePart5;
 begin
-ComposedShader83.X3DName := 'freewrlShader';
-ComposedShader83.Language := slGLSL;
 FieldVal84 := TSFVec3f.CreateEvent(ComposedShader83, 'chromaticDispertion', True);
 ComposedShader83.AddCustomFieldOrEvent(FieldVal84);
 FieldVal85 := TSFInt32.CreateEvent(ComposedShader83, 'fw_textureCoordGenType', True);
@@ -2031,12 +2029,12 @@ Shape71.Appearance := Appearance74;
 Transform70.FdChildren.Add(Shape71);
 Transform68.FdChildren.Add(Transform70);
 Layer36.FdChildren.Add(Transform68);
+Script97 := TScriptNode.Create;
+Script97.X3DName := 'OrbitScript';
 end;
 
 procedure InitbumpyfreewrljsonversePart6;
 begin
-Script97 := TScriptNode.Create;
-Script97.X3DName := 'OrbitScript';
 FieldVal98 := TMFVec3f.CreateUndefined(Script97, True, 'coordinates');
 Script97.AddCustomFieldOrEvent(FieldVal98);
 FieldVal99 := TMFInt32.CreateEvent(Script97, 'coordIndexes', False);
@@ -2076,12 +2074,12 @@ DISEntityManager108.FdChildren.Add(DISEntityTypeMapping110);
 DISEntityTypeMapping111 := TDISEntityTypeMappingNode.Create;
 DISEntityTypeMapping111.Category := 77;
 DISEntityTypeMapping111.Specific := 3;
+DISEntityTypeMapping111.SetUrl(['../data/Lily8Final.x3d', 'https://coderextreme.net/X3DJSONLD/src/main/data/Lily8Final.x3d']);
+DISEntityManager108.FdChildren.Add(DISEntityTypeMapping111);
 end;
 
 procedure InitbumpyfreewrljsonversePart7;
 begin
-DISEntityTypeMapping111.SetUrl(['../data/Lily8Final.x3d', 'https://coderextreme.net/X3DJSONLD/src/main/data/Lily8Final.x3d']);
-DISEntityManager108.FdChildren.Add(DISEntityTypeMapping111);
 DISEntityTypeMapping112 := TDISEntityTypeMappingNode.Create;
 DISEntityTypeMapping112.Category := 77;
 DISEntityTypeMapping112.Specific := 4;
@@ -2120,12 +2118,12 @@ Box122.Size := Vector3(100, 100, 0.02);
 Shape119.Geometry := Box122;
 Transform118.FdChildren.Add(Shape119);
 LayoutLayer117.FdChildren.Add(Transform118);
+Transform123 := TTransformNode.Create;
+Transform123.X3DName := 'equationTransform';
 end;
 
 procedure InitbumpyfreewrljsonversePart8;
 begin
-Transform123 := TTransformNode.Create;
-Transform123.X3DName := 'equationTransform';
 Transform124 := TTransformNode.Create;
 Transform124.Translation := Vector3(0, 0, -20);
 Shape125 := TShapeNode.Create;
@@ -2164,12 +2162,12 @@ ProtoDeclare130.InterfaceDeclarations.Add(FieldDecl134);
 FieldVal135 := TMFString.Create(nil, True, 'textString', ['a=']);
 FieldDecl135 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl135.FieldOrEvent := FieldVal135;
+FieldVal135.ParentInterfaceDeclaration := FieldDecl135;
+ProtoDeclare130.InterfaceDeclarations.Add(FieldDecl135);
 end;
 
 procedure InitbumpyfreewrljsonversePart9;
 begin
-FieldVal135.ParentInterfaceDeclaration := FieldDecl135;
-ProtoDeclare130.InterfaceDeclarations.Add(FieldDecl135);
 FieldVal136 := TSFFloat.Create(nil, True, 'parameterScale', 30);
 FieldDecl136 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl136.FieldOrEvent := FieldVal136;
@@ -2208,12 +2206,12 @@ Transform146 := TTransformNode.Create;
 Shape147 := TShapeNode.Create;
 Text148 := TTextNode.Create;
 Text148.X3DName := 'protoText';
+Text148.SetText(['a=']);
+Text148.FieldOrEvent('string', True).IsClauseNamesAdd('textString');
 end;
 
 procedure InitbumpyfreewrljsonversePart10;
 begin
-Text148.SetText(['a=']);
-Text148.FieldOrEvent('string', True).IsClauseNamesAdd('textString');
 FontStyle149 := TFontStyleNode.Create;
 FontStyle149.Size := 0.23;
 Text148.FontStyle := FontStyle149;
@@ -2253,12 +2251,12 @@ Group140.AddRoute(PlaneSensor143.AnyEvent('translation_changed', True), Transfor
 { ROUTE protoSensor.translation_changed TO protoValueTransformerScript.newTranslation }
 Group140.AddRoute(PlaneSensor143.AnyEvent('translation_changed', True), FieldVal156);
 { ROUTE protoValueTransformerScript.protoText_changed TO protoText.string }
+Group140.AddRoute(FieldVal158, Text148.FdString.EventIn);
+ProtoDeclare130.Node.FdChildren.Add(Group140);
 end;
 
 procedure InitbumpyfreewrljsonversePart11;
 begin
-Group140.AddRoute(FieldVal158, Text148.FdString.EventIn);
-ProtoDeclare130.Node.FdChildren.Add(Group140);
 X3D0.AddPrototype(ProtoDeclare130);
 ProtoInstance162 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare130);
 ProtoInstance162.X3DName := 'aPI';
@@ -2297,12 +2295,12 @@ ProtoInstance189 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare13
 ProtoInstance189.X3DName := 'dPI';
 if ProtoInstance189.Field('sliderTranslation') <> nil then (ProtoInstance189.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.2, 0);
 if ProtoInstance189.Field('transformTranslation') <> nil then (ProtoInstance189.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
+if ProtoInstance189.Field('sensorTranslation') <> nil then (ProtoInstance189.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if ProtoInstance189.Field('textString') <> nil then (ProtoInstance189.Field('textString') as TMFString).Send(['d=']);
 end;
 
 procedure InitbumpyfreewrljsonversePart12;
 begin
-if ProtoInstance189.Field('sensorTranslation') <> nil then (ProtoInstance189.Field('sensorTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-if ProtoInstance189.Field('textString') <> nil then (ProtoInstance189.Field('textString') as TMFString).Send(['d=']);
 if ProtoInstance189.Field('parameterScale') <> nil then (ProtoInstance189.Field('parameterScale') as TSFFloat).Value := 20;
 if ProtoInstance189.Field('parameterName') <> nil then (ProtoInstance189.Field('parameterName') as TSFString).Value := 'd';
 if ProtoInstance189.Field('shaderNode') <> nil then (ProtoInstance189.Field('shaderNode') as TSFNode).Value := ComposedShader83;
@@ -2341,12 +2339,14 @@ LayoutLayer117.Layout := Layout216;
 Viewport217 := TViewportNode.Create;
 Viewport217.SetClipBoundary([0, 1, 0, 1]);
 LayoutLayer117.FdViewport.Value := Viewport217;
+LayerSet35.FdLayers.Add(LayoutLayer117);
+Layer36.FdChildren.Add(NavigationInfo31);
 end;
 
 procedure InitbumpyfreewrljsonversePart13;
 begin
-LayerSet35.FdLayers.Add(LayoutLayer117);
-Group30.FdChildren.Add(LayerSet35);
+Layer36.FdChildren.Add(Background69);
+X3D0.FdChildren.Add(LayerSet35);
 X3D0.AddChildren([Group30]);
 end;
 

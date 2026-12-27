@@ -14,7 +14,6 @@ uses CastleVectors;
 
 var
   X3D0: TX3DRootNode;
-  Group10: TGroupNode;
   LayerSet11: TLayerSetNode;
   Layer12: TLayerNode;
   Background13: TBackgroundNode;
@@ -49,7 +48,6 @@ X3D0.Meta['title'] := 'MyLayerSet.x3d';
 X3D0.Meta['description'] := 'A ProximitySensor keeps the Text locked in front of the viewer, centered over the Box. Mouse or trackpad navigation rotates the Box; the Text does not rotate.';
 X3D0.Meta['created'] := '27 October 2026';
 X3D0.Meta['creator'] := 'John Carlson';
-Group10 := TGroupNode.Create;
 LayerSet11 := TLayerSetNode.Create;
 LayerSet11.ActiveLayer := 1;
 LayerSet11.SetOrder([1, 2]);
@@ -77,11 +75,11 @@ Material19 := TMaterialNode.Create;
 Material19.DiffuseColor := Vector3(0.2, 0.7, 0.9);
 Appearance18.Material := Material19;
 Shape17.Appearance := Appearance18;
+Box20 := TBoxNode.Create;
 end;
 
 procedure InitMyLayerSetPart1;
 begin
-Box20 := TBoxNode.Create;
 Box20.Size := Vector3(1.5, 1.5, 1.5);
 Shape17.Geometry := Box20;
 Transform16.FdChildren.Add(Shape17);
@@ -121,19 +119,13 @@ Shape25.Geometry := Text28;
 Transform24.FdChildren.Add(Shape25);
 Layer21.FdChildren.Add(Transform24);
 LayerSet11.FdLayers.Add(Layer21);
-end;
-
-procedure InitMyLayerSetPart2;
-begin
-Group10.FdChildren.Add(LayerSet11);
-X3D0.AddChildren([Group10]);
+X3D0.FdChildren.Add(LayerSet11);
 end;
 
 function CreateMyLayerSet: TX3DRootNode;
 begin
   InitMyLayerSetPart0;
   InitMyLayerSetPart1;
-  InitMyLayerSetPart2;
   Result := X3D0;
 end;
 

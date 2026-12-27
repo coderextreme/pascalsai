@@ -2,7 +2,7 @@ unit AllBonesLOA5SkeletonsInlineAnimation;
 
 interface
 
-uses opensslsockets, X3DNodes, X3DFields, CastleColors, CastleInternalNodesUnsupported;
+uses opensslsockets, X3DNodes, X3DFields, CastleColors;
 
 function CreateAllBonesLOA5SkeletonsInlineAnimation: TX3DRootNode;
 

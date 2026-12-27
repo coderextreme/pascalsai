@@ -1634,7 +1634,7 @@ MetadataString34.SetValue(['Top-level root Metadata node beneath Scene needs to 
 Group26.FdMetadata.Value := MetadataString34;
 LayerSet35 := TLayerSetNode.Create;
 LayerSet35.X3DName := 'scene.addChildLayerSetTest';
-Group26.FdChildren.Add(LayerSet35);
+X3D0.FdChildren.Add(LayerSet35);
 Transform36 := TTransformNode.Create;
 Transform36.X3DName := 'LogoGeometryTransform';
 Transform36.Translation := Vector3(0, 1.5, 0);

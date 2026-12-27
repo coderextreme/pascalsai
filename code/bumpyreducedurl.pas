@@ -393,7 +393,6 @@ type
 
 var
   X3D0: TX3DRootNode;
-  Group16: TGroupNode;
   LayerSet17: TLayerSetNode;
   Layer18: TLayerNode;
   NavigationInfo19: TNavigationInfoNode;
@@ -3185,7 +3184,6 @@ X3D0.Meta['creator'] := 'Doug Sanden, Christoph Valentin, John Carlson';
 X3D0.Meta['generator'] := 'NeoVim';
 X3D0.Meta['identifier'] := 'https://coderextreme.net/X3DJSONLD/src/main/data/bumpyreducedurl.x3d';
 X3D0.Meta['license'] := 'license.html';
-Group16 := TGroupNode.Create;
 { LayerSet with three layers, navigation happens in layer 1 }
 LayerSet17 := TLayerSetNode.Create;
 LayerSet17.ActiveLayer := 1;
@@ -3207,11 +3205,11 @@ DirectionalLight21 := TDirectionalLightNode.Create;
 DirectionalLight21.AmbientIntensity := 0.2;
 DirectionalLight21.Direction := Vector3(-1, -0.1, -1);
 Layer18.FdChildren.Add(DirectionalLight21);
+Viewpoint22 := TViewpointNode.Create;
 end;
 
 procedure InitbumpyreducedurlPart1;
 begin
-Viewpoint22 := TViewpointNode.Create;
 Viewpoint22.Description := 'My Overview';
 Viewpoint22.FieldOfView := 1.570796;
 Viewpoint22.Position := Vector3(0, 1.75, 60);
@@ -3251,11 +3249,11 @@ Appearance32.Material := Material28;
 Shape30.Appearance := Appearance32;
 Transform29.FdChildren.Add(Shape30);
 Group23.FdChildren.Add(Transform29);
+{ Arrow Y }
 end;
 
 procedure InitbumpyreducedurlPart2;
 begin
-{ Arrow Y }
 Transform34 := TTransformNode.Create;
 Transform34.Translation := Vector3(0, 25, 0);
 Shape35 := TShapeNode.Create;
@@ -3295,11 +3293,11 @@ Transform44.FdChildren.Add(Shape45);
 Group23.FdChildren.Add(Transform44);
 Transform49 := TTransformNode.Create;
 Transform49.Translation := Vector3(0, 0, 50);
+Transform49.Rotation := Vector4(1, 0, 0, 1.57);
 end;
 
 procedure InitbumpyreducedurlPart3;
 begin
-Transform49.Rotation := Vector4(1, 0, 0, 1.57);
 Shape50 := TShapeNode.Create;
 Shape50.Geometry := Cone31;
 Appearance52 := TAppearanceNode.Create;
@@ -3314,7 +3312,6 @@ Transform54.X3DName := 'FlowerTransform';
 Background55 := TBackgroundNode.Create;
 Background55.SetGroundColor([Vector3(0, 1, 0)]);
 Background55.SetSkyColor([Vector3(0, 0, 1)]);
-Transform54.FdChildren.Add(Background55);
 Transform56 := TTransformNode.Create;
 Shape57 := TShapeNode.Create;
 { <Sphere radius='40'></Sphere> }
@@ -3339,12 +3336,12 @@ ComposedShader62.AddCustomFieldOrEvent(FieldVal63);
 FieldVal64 := TSFFloat.CreateEvent(ComposedShader62, 'bias', True);
 ComposedShader62.AddCustomFieldOrEvent(FieldVal64);
 FieldVal65 := TSFFloat.CreateEvent(ComposedShader62, 'scale', True);
+ComposedShader62.AddCustomFieldOrEvent(FieldVal65);
+FieldVal66 := TSFFloat.CreateEvent(ComposedShader62, 'power', True);
 end;
 
 procedure InitbumpyreducedurlPart4;
 begin
-ComposedShader62.AddCustomFieldOrEvent(FieldVal65);
-FieldVal66 := TSFFloat.CreateEvent(ComposedShader62, 'power', True);
 ComposedShader62.AddCustomFieldOrEvent(FieldVal66);
 FieldVal67 := TSFFloat.Create(ComposedShader62, True, 'a', 15);
 ComposedShader62.AddCustomFieldOrEvent(FieldVal67);
@@ -3383,12 +3380,12 @@ Script75.AddCustomFieldOrEvent(FieldVal77);
 FieldVal78 := TSFFloat.Create(Script75, True, 'a', 10);
 Script75.AddCustomFieldOrEvent(FieldVal78);
 FieldVal79 := TSFFloat.Create(Script75, True, 'b', 10);
+Script75.AddCustomFieldOrEvent(FieldVal79);
+FieldVal80 := TSFFloat.Create(Script75, True, 'c', 2);
 end;
 
 procedure InitbumpyreducedurlPart5;
 begin
-Script75.AddCustomFieldOrEvent(FieldVal79);
-FieldVal80 := TSFFloat.Create(Script75, True, 'c', 2);
 Script75.AddCustomFieldOrEvent(FieldVal80);
 FieldVal81 := TSFFloat.Create(Script75, True, 'd', 2);
 Script75.AddCustomFieldOrEvent(FieldVal81);
@@ -3440,12 +3437,12 @@ Box93 := TBoxNode.Create;
 Box93.Size := Vector3(100, 100, 0.02);
 Shape90.Geometry := Box93;
 Transform89.FdChildren.Add(Shape90);
+LayoutLayer86.FdChildren.Add(Transform89);
+Transform94 := TTransformNode.Create;
 end;
 
 procedure InitbumpyreducedurlPart6;
 begin
-LayoutLayer86.FdChildren.Add(Transform89);
-Transform94 := TTransformNode.Create;
 Transform94.X3DName := 'equationTransform';
 Transform95 := TTransformNode.Create;
 Transform95.Translation := Vector3(0, 0, -20);
@@ -3484,12 +3481,12 @@ FieldVal105.ParentInterfaceDeclaration := FieldDecl105;
 ProtoDeclare101.InterfaceDeclarations.Add(FieldDecl105);
 FieldVal106 := TMFString.Create(nil, True, 'textString', ['a=']);
 FieldDecl106 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl106.FieldOrEvent := FieldVal106;
+FieldVal106.ParentInterfaceDeclaration := FieldDecl106;
 end;
 
 procedure InitbumpyreducedurlPart7;
 begin
-FieldDecl106.FieldOrEvent := FieldVal106;
-FieldVal106.ParentInterfaceDeclaration := FieldDecl106;
 ProtoDeclare101.InterfaceDeclarations.Add(FieldDecl106);
 FieldVal107 := TSFFloat.Create(nil, True, 'parameterScale', 30);
 FieldDecl107 := TX3DInterfaceDeclaration.Create(nil);
@@ -3528,12 +3525,12 @@ Transform114.FdChildren.Add(PlaneSensor115);
 Transform116 := TTransformNode.Create;
 Shape117 := TShapeNode.Create;
 Text118 := TTextNode.Create;
+Text118.X3DName := 'protoText';
+Text118.SetText(['a=']);
 end;
 
 procedure InitbumpyreducedurlPart8;
 begin
-Text118.X3DName := 'protoText';
-Text118.SetText(['a=']);
 Text118.FieldOrEvent('string', True).IsClauseNamesAdd('textString');
 FontStyle119 := TFontStyleNode.Create;
 FontStyle119.Size := 0.23;
@@ -3580,12 +3577,12 @@ Script122.SetUrl(['compiled:' + LineEnding +
   'newTranslation=Script122_newTranslation']);
 Group112.FdChildren.Add(Script122);
 { ROUTE protoSensor.translation_changed TO protoTransform.set_translation }
+Group112.AddRoute(PlaneSensor115.AnyEvent('translation_changed', True), Transform114.FdTranslation.EventIn);
+{ ROUTE protoSensor.translation_changed TO protoValueTransformerScript.newTranslation }
 end;
 
 procedure InitbumpyreducedurlPart9;
 begin
-Group112.AddRoute(PlaneSensor115.AnyEvent('translation_changed', True), Transform114.FdTranslation.EventIn);
-{ ROUTE protoSensor.translation_changed TO protoValueTransformerScript.newTranslation }
 Group112.AddRoute(PlaneSensor115.AnyEvent('translation_changed', True), FieldVal127);
 { ROUTE protoValueTransformerScript.protoText_changed TO protoText.string }
 Group112.AddRoute(FieldVal129, Text118.FdString.EventIn);
@@ -3624,12 +3621,12 @@ if ProtoInstance153.Field('textString') <> nil then (ProtoInstance153.Field('tex
 if ProtoInstance153.Field('parameterScale') <> nil then (ProtoInstance153.Field('parameterScale') as TSFFloat).Value := 20;
 if ProtoInstance153.Field('parameterName') <> nil then (ProtoInstance153.Field('parameterName') as TSFString).Value := 'c';
 if ProtoInstance153.Field('petNames') <> nil then (ProtoInstance153.Field('petNames') as TMFString).Send(['yottzumm', 'yottzumm2', 'group1-petname']);
+if ProtoInstance153.Field('shaderNode') <> nil then (ProtoInstance153.Field('shaderNode') as TSFNode).Value := ComposedShader62;
+ProtoInstance153Inst := ProtoInstance153.Instantiate;
 end;
 
 procedure InitbumpyreducedurlPart10;
 begin
-if ProtoInstance153.Field('shaderNode') <> nil then (ProtoInstance153.Field('shaderNode') as TSFNode).Value := ComposedShader62;
-ProtoInstance153Inst := ProtoInstance153.Instantiate;
 LayoutLayer86.FdChildren.Add(ProtoInstance153Inst);
 ProtoInstance163 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare101);
 ProtoInstance163.X3DName := 'dPI';
@@ -3668,12 +3665,12 @@ if ProtoInstance183.Field('shaderNode') <> nil then (ProtoInstance183.Field('sha
 ProtoInstance183Inst := ProtoInstance183.Instantiate;
 LayoutLayer86.FdChildren.Add(ProtoInstance183Inst);
 LayerSet17.FdLayers.Add(LayoutLayer86);
+Layer193 := TLayerNode.Create;
+Layer193.Pickable := True;
 end;
 
 procedure InitbumpyreducedurlPart11;
 begin
-Layer193 := TLayerNode.Create;
-Layer193.Pickable := True;
 Layer193.SetObjectType(['ALL']);
 Viewpoint194 := TViewpointNode.Create;
 Viewpoint194.Description := 'My Humanoids';
@@ -3693,8 +3690,8 @@ Group197 := TGroupNode.Create;
 Group197.X3DName := 'humanoidGroup';
 Layer193.FdChildren.Add(Group197);
 LayerSet17.FdLayers.Add(Layer193);
-Group16.FdChildren.Add(LayerSet17);
-X3D0.AddChildren([Group16]);
+Layer18.FdChildren.Add(Background55);
+X3D0.FdChildren.Add(LayerSet17);
 end;
 
 function Createbumpyreducedurl: TX3DRootNode;

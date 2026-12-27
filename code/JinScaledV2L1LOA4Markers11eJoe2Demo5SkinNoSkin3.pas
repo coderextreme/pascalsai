@@ -61584,8 +61584,7 @@ Group9979.AddRoute(OrientationInterpolator4317.AnyEvent('value_changed', True), 
 Group9979.AddRoute(OrientationInterpolator4343.AnyEvent('value_changed', True), HAnimJoint9997.FdRotation.EventIn);
 { ROUTE PoseA_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
 Group9979.AddRoute(OrientationInterpolator4344.AnyEvent('value_changed', True), HAnimJoint9998.FdRotation.EventIn);
-{ ROUTE Default_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
-Group9979.AddRoute(OrientationInterpolator3459.AnyEvent('value_changed', True), HAnimJoint9999.FdRotation.EventIn);
+{ Skipped duplicate ROUTE Default_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
 { Pose H Animation to Skin_Joints }
 { ROUTE PoseH_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
 Group9979.AddRoute(PositionInterpolator4665.AnyEvent('value_changed', True), HAnimJoint9982.FdTranslation.EventIn);
@@ -61602,11 +61601,11 @@ Group9979.AddRoute(OrientationInterpolator4670.AnyEvent('value_changed', True), 
 { ROUTE PoseH_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
 Group9979.AddRoute(OrientationInterpolator4674.AnyEvent('value_changed', True), HAnimJoint9987.FdRotation.EventIn);
 { ROUTE PoseH_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
+Group9979.AddRoute(OrientationInterpolator4696.AnyEvent('value_changed', True), HAnimJoint9988.FdRotation.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1297;
 begin
-Group9979.AddRoute(OrientationInterpolator4696.AnyEvent('value_changed', True), HAnimJoint9988.FdRotation.EventIn);
 { ROUTE PoseH_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
 Group9979.AddRoute(OrientationInterpolator4697.AnyEvent('value_changed', True), HAnimJoint9989.FdRotation.EventIn);
 { ROUTE PoseH_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
@@ -61646,11 +61645,11 @@ Group9979.AddRoute(OrientationInterpolator5113.AnyEvent('value_changed', True), 
 Group9979.AddRoute(OrientationInterpolator5117.AnyEvent('value_changed', True), HAnimJoint9987.FdRotation.EventIn);
 { ROUTE Pitch1_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
 Group9979.AddRoute(OrientationInterpolator5139.AnyEvent('value_changed', True), HAnimJoint9988.FdRotation.EventIn);
+{ ROUTE Pitch1_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1298;
 begin
-{ ROUTE Pitch1_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
 Group9979.AddRoute(OrientationInterpolator5140.AnyEvent('value_changed', True), HAnimJoint9989.FdRotation.EventIn);
 { ROUTE Pitch1_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
 Group9979.AddRoute(OrientationInterpolator5141.AnyEvent('value_changed', True), HAnimJoint9990.FdRotation.EventIn);
@@ -61690,11 +61689,11 @@ Group9979.AddRoute(OrientationInterpolator5560.AnyEvent('value_changed', True), 
 { ROUTE Pitch2_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
 Group9979.AddRoute(OrientationInterpolator5582.AnyEvent('value_changed', True), HAnimJoint9988.FdRotation.EventIn);
 { ROUTE Pitch2_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
+Group9979.AddRoute(OrientationInterpolator5583.AnyEvent('value_changed', True), HAnimJoint9989.FdRotation.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1299;
 begin
-Group9979.AddRoute(OrientationInterpolator5583.AnyEvent('value_changed', True), HAnimJoint9989.FdRotation.EventIn);
 { ROUTE Pitch2_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
 Group9979.AddRoute(OrientationInterpolator5584.AnyEvent('value_changed', True), HAnimJoint9990.FdRotation.EventIn);
 { ROUTE Pitch2_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
@@ -61734,11 +61733,11 @@ Group9979.AddRoute(OrientationInterpolator6003.AnyEvent('value_changed', True), 
 Group9979.AddRoute(OrientationInterpolator6025.AnyEvent('value_changed', True), HAnimJoint9988.FdRotation.EventIn);
 { ROUTE Yaw1_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
 Group9979.AddRoute(OrientationInterpolator6026.AnyEvent('value_changed', True), HAnimJoint9989.FdRotation.EventIn);
+{ ROUTE Yaw1_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1300;
 begin
-{ ROUTE Yaw1_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
 Group9979.AddRoute(OrientationInterpolator6027.AnyEvent('value_changed', True), HAnimJoint9990.FdRotation.EventIn);
 { ROUTE Yaw1_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
 Group9979.AddRoute(OrientationInterpolator6031.AnyEvent('value_changed', True), HAnimJoint9991.FdRotation.EventIn);
@@ -61778,11 +61777,11 @@ Group9979.AddRoute(OrientationInterpolator6468.AnyEvent('value_changed', True), 
 { ROUTE Yaw2_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
 Group9979.AddRoute(OrientationInterpolator6469.AnyEvent('value_changed', True), HAnimJoint9989.FdRotation.EventIn);
 { ROUTE Yaw2_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
+Group9979.AddRoute(OrientationInterpolator6470.AnyEvent('value_changed', True), HAnimJoint9990.FdRotation.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1301;
 begin
-Group9979.AddRoute(OrientationInterpolator6470.AnyEvent('value_changed', True), HAnimJoint9990.FdRotation.EventIn);
 { ROUTE Yaw2_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
 Group9979.AddRoute(OrientationInterpolator6474.AnyEvent('value_changed', True), HAnimJoint9991.FdRotation.EventIn);
 { ROUTE Yaw2_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
@@ -61822,11 +61821,11 @@ Group9979.AddRoute(OrientationInterpolator6911.AnyEvent('value_changed', True), 
 Group9979.AddRoute(OrientationInterpolator6912.AnyEvent('value_changed', True), HAnimJoint9989.FdRotation.EventIn);
 { ROUTE Roll1_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
 Group9979.AddRoute(OrientationInterpolator6913.AnyEvent('value_changed', True), HAnimJoint9990.FdRotation.EventIn);
+{ ROUTE Roll1_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1302;
 begin
-{ ROUTE Roll1_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
 Group9979.AddRoute(OrientationInterpolator6917.AnyEvent('value_changed', True), HAnimJoint9991.FdRotation.EventIn);
 { ROUTE Roll1_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
 Group9979.AddRoute(OrientationInterpolator6939.AnyEvent('value_changed', True), HAnimJoint9992.FdRotation.EventIn);
@@ -61866,11 +61865,11 @@ Group9979.AddRoute(OrientationInterpolator7355.AnyEvent('value_changed', True), 
 { ROUTE Roll2_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
 Group9979.AddRoute(OrientationInterpolator7356.AnyEvent('value_changed', True), HAnimJoint9990.FdRotation.EventIn);
 { ROUTE Roll2_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
+Group9979.AddRoute(OrientationInterpolator7360.AnyEvent('value_changed', True), HAnimJoint9991.FdRotation.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1303;
 begin
-Group9979.AddRoute(OrientationInterpolator7360.AnyEvent('value_changed', True), HAnimJoint9991.FdRotation.EventIn);
 { ROUTE Roll2_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
 Group9979.AddRoute(OrientationInterpolator7382.AnyEvent('value_changed', True), HAnimJoint9992.FdRotation.EventIn);
 { ROUTE Roll2_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
@@ -61910,11 +61909,11 @@ Group9979.AddRoute(OrientationInterpolator7798.AnyEvent('value_changed', True), 
 Group9979.AddRoute(OrientationInterpolator7799.AnyEvent('value_changed', True), HAnimJoint9990.FdRotation.EventIn);
 { ROUTE Walk_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
 Group9979.AddRoute(OrientationInterpolator7803.AnyEvent('value_changed', True), HAnimJoint9991.FdRotation.EventIn);
+{ ROUTE Walk_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1304;
 begin
-{ ROUTE Walk_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
 Group9979.AddRoute(OrientationInterpolator7825.AnyEvent('value_changed', True), HAnimJoint9992.FdRotation.EventIn);
 { ROUTE Walk_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
 Group9979.AddRoute(OrientationInterpolator7849.AnyEvent('value_changed', True), HAnimJoint9993.FdRotation.EventIn);
@@ -61954,11 +61953,11 @@ Group9979.AddRoute(OrientationInterpolator8242.AnyEvent('value_changed', True), 
 { ROUTE Run_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
 Group9979.AddRoute(OrientationInterpolator8246.AnyEvent('value_changed', True), HAnimJoint9991.FdRotation.EventIn);
 { ROUTE Run_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
+Group9979.AddRoute(OrientationInterpolator8268.AnyEvent('value_changed', True), HAnimJoint9992.FdRotation.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1305;
 begin
-Group9979.AddRoute(OrientationInterpolator8268.AnyEvent('value_changed', True), HAnimJoint9992.FdRotation.EventIn);
 { ROUTE Run_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
 Group9979.AddRoute(OrientationInterpolator8292.AnyEvent('value_changed', True), HAnimJoint9993.FdRotation.EventIn);
 { ROUTE Run_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
@@ -61998,11 +61997,11 @@ Group9979.AddRoute(OrientationInterpolator8685.AnyEvent('value_changed', True), 
 Group9979.AddRoute(OrientationInterpolator8689.AnyEvent('value_changed', True), HAnimJoint9991.FdRotation.EventIn);
 { ROUTE Jump_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
 Group9979.AddRoute(OrientationInterpolator8711.AnyEvent('value_changed', True), HAnimJoint9992.FdRotation.EventIn);
+{ ROUTE Jump_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1306;
 begin
-{ ROUTE Jump_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
 Group9979.AddRoute(OrientationInterpolator8735.AnyEvent('value_changed', True), HAnimJoint9993.FdRotation.EventIn);
 { ROUTE Jump_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
 Group9979.AddRoute(OrientationInterpolator8745.AnyEvent('value_changed', True), HAnimJoint9994.FdRotation.EventIn);
@@ -62042,11 +62041,11 @@ Group9979.AddRoute(OrientationInterpolator9132.AnyEvent('value_changed', True), 
 { ROUTE Kick1_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
 Group9979.AddRoute(OrientationInterpolator9154.AnyEvent('value_changed', True), HAnimJoint9992.FdRotation.EventIn);
 { ROUTE Kick1_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
+Group9979.AddRoute(OrientationInterpolator9178.AnyEvent('value_changed', True), HAnimJoint9993.FdRotation.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1307;
 begin
-Group9979.AddRoute(OrientationInterpolator9178.AnyEvent('value_changed', True), HAnimJoint9993.FdRotation.EventIn);
 { ROUTE Kick1_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
 Group9979.AddRoute(OrientationInterpolator9188.AnyEvent('value_changed', True), HAnimJoint9994.FdRotation.EventIn);
 { ROUTE Kick1_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
@@ -62086,11 +62085,11 @@ Group9979.AddRoute(OrientationInterpolator9575.AnyEvent('value_changed', True), 
 Group9979.AddRoute(OrientationInterpolator9597.AnyEvent('value_changed', True), HAnimJoint9992.FdRotation.EventIn);
 { ROUTE Kick2_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
 Group9979.AddRoute(OrientationInterpolator9621.AnyEvent('value_changed', True), HAnimJoint9993.FdRotation.EventIn);
+{ ROUTE Kick2_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1308;
 begin
-{ ROUTE Kick2_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
 Group9979.AddRoute(OrientationInterpolator9631.AnyEvent('value_changed', True), HAnimJoint9994.FdRotation.EventIn);
 { ROUTE Kick2_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
 Group9979.AddRoute(OrientationInterpolator9632.AnyEvent('value_changed', True), HAnimJoint9995.FdRotation.EventIn);
@@ -62130,11 +62129,11 @@ Group10293.AddRoute(TouchSensor72.EventTouchTime, TimeSensor7765.FdStopTime.Even
 { ROUTE Default_Touch.touchTime TO RunTimer.set_stopTime }
 Group10293.AddRoute(TouchSensor72.EventTouchTime, TimeSensor8208.FdStopTime.EventIn);
 { ROUTE Default_Touch.touchTime TO JumpTimer.set_stopTime }
+Group10293.AddRoute(TouchSensor72.EventTouchTime, TimeSensor8651.FdStopTime.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1309;
 begin
-Group10293.AddRoute(TouchSensor72.EventTouchTime, TimeSensor8651.FdStopTime.EventIn);
 { ROUTE Default_Touch.touchTime TO Kick1Timer.set_stopTime }
 Group10293.AddRoute(TouchSensor72.EventTouchTime, TimeSensor9094.FdStopTime.EventIn);
 { ROUTE Default_Touch.touchTime TO Kick2Timer.set_stopTime }
@@ -62174,11 +62173,11 @@ Group10293.AddRoute(TouchSensor84.EventTouchTime, TimeSensor3778.FdStartTime.Eve
 { ROUTE Test_A_Touch.touchTime TO DefaultTimer.set_stopTime }
 Group10293.AddRoute(TouchSensor95.EventTouchTime, TimeSensor3335.FdStopTime.EventIn);
 { ROUTE Test_A_Touch.touchTime TO PoseTTimer.set_stopTime }
+Group10293.AddRoute(TouchSensor95.EventTouchTime, TimeSensor3778.FdStopTime.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1310;
 begin
-Group10293.AddRoute(TouchSensor95.EventTouchTime, TimeSensor3778.FdStopTime.EventIn);
 { ROUTE Test_A_Touch.touchTime TO PoseHTimer.set_stopTime }
 Group10293.AddRoute(TouchSensor95.EventTouchTime, TimeSensor4664.FdStopTime.EventIn);
 { ROUTE Test_A_Touch.touchTime TO Pitch1Timer.set_stopTime }
@@ -62218,11 +62217,11 @@ Group10293.AddRoute(TouchSensor102.EventTouchTime, TimeSensor5550.FdStopTime.Eve
 { ROUTE Test_H_Touch.touchTime TO Yaw1Timer.set_stopTime }
 Group10293.AddRoute(TouchSensor102.EventTouchTime, TimeSensor5993.FdStopTime.EventIn);
 { ROUTE Test_H_Touch.touchTime TO Yaw2Timer.set_stopTime }
+Group10293.AddRoute(TouchSensor102.EventTouchTime, TimeSensor6436.FdStopTime.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1311;
 begin
-Group10293.AddRoute(TouchSensor102.EventTouchTime, TimeSensor6436.FdStopTime.EventIn);
 { ROUTE Test_H_Touch.touchTime TO Roll1Timer.set_stopTime }
 Group10293.AddRoute(TouchSensor102.EventTouchTime, TimeSensor6879.FdStopTime.EventIn);
 { ROUTE Test_H_Touch.touchTime TO Roll2Timer.set_stopTime }
@@ -62262,11 +62261,11 @@ Group10293.AddRoute(TouchSensor109.EventTouchTime, TimeSensor7765.FdStopTime.Eve
 { ROUTE Pitch1_Touch.touchTime TO RunTimer.set_stopTime }
 Group10293.AddRoute(TouchSensor109.EventTouchTime, TimeSensor8208.FdStopTime.EventIn);
 { ROUTE Pitch1_Touch.touchTime TO JumpTimer.set_stopTime }
+Group10293.AddRoute(TouchSensor109.EventTouchTime, TimeSensor8651.FdStopTime.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1312;
 begin
-Group10293.AddRoute(TouchSensor109.EventTouchTime, TimeSensor8651.FdStopTime.EventIn);
 { ROUTE Pitch1_Touch.touchTime TO Kick1Timer.set_stopTime }
 Group10293.AddRoute(TouchSensor109.EventTouchTime, TimeSensor9094.FdStopTime.EventIn);
 { ROUTE Pitch1_Touch.touchTime TO Kick2Timer.set_stopTime }
@@ -62306,11 +62305,11 @@ Group10293.AddRoute(TouchSensor116.EventTouchTime, TimeSensor5550.FdStartTime.Ev
 { ROUTE Yaw1_Touch.touchTime TO DefaultTimer.set_stopTime }
 Group10293.AddRoute(TouchSensor123.EventTouchTime, TimeSensor3335.FdStopTime.EventIn);
 { ROUTE Yaw1_Touch.touchTime TO PoseTTimer.set_stopTime }
+Group10293.AddRoute(TouchSensor123.EventTouchTime, TimeSensor3778.FdStopTime.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1313;
 begin
-Group10293.AddRoute(TouchSensor123.EventTouchTime, TimeSensor3778.FdStopTime.EventIn);
 { ROUTE Yaw1_Touch.touchTime TO PoseATimer.set_stopTime }
 Group10293.AddRoute(TouchSensor123.EventTouchTime, TimeSensor4221.FdStopTime.EventIn);
 { ROUTE Yaw1_Touch.touchTime TO PoseHTimer.set_stopTime }
@@ -62350,11 +62349,11 @@ Group10293.AddRoute(TouchSensor130.EventTouchTime, TimeSensor5107.FdStopTime.Eve
 { ROUTE Yaw2_Touch.touchTime TO Pitch2Timer.set_stopTime }
 Group10293.AddRoute(TouchSensor130.EventTouchTime, TimeSensor5550.FdStopTime.EventIn);
 { ROUTE Yaw2_Touch.touchTime TO Yaw1Timer.set_stopTime }
+Group10293.AddRoute(TouchSensor130.EventTouchTime, TimeSensor5993.FdStopTime.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1314;
 begin
-Group10293.AddRoute(TouchSensor130.EventTouchTime, TimeSensor5993.FdStopTime.EventIn);
 { ROUTE Yaw2_Touch.touchTime TO Roll1Timer.set_stopTime }
 Group10293.AddRoute(TouchSensor130.EventTouchTime, TimeSensor6879.FdStopTime.EventIn);
 { ROUTE Yaw2_Touch.touchTime TO Roll2Timer.set_stopTime }
@@ -62394,11 +62393,11 @@ Group10293.AddRoute(TouchSensor137.EventTouchTime, TimeSensor7765.FdStopTime.Eve
 { ROUTE Roll1_Touch.touchTime TO RunTimer.set_stopTime }
 Group10293.AddRoute(TouchSensor137.EventTouchTime, TimeSensor8208.FdStopTime.EventIn);
 { ROUTE Roll1_Touch.touchTime TO JumpTimer.set_stopTime }
+Group10293.AddRoute(TouchSensor137.EventTouchTime, TimeSensor8651.FdStopTime.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1315;
 begin
-Group10293.AddRoute(TouchSensor137.EventTouchTime, TimeSensor8651.FdStopTime.EventIn);
 { ROUTE Roll1_Touch.touchTime TO Kick1Timer.set_stopTime }
 Group10293.AddRoute(TouchSensor137.EventTouchTime, TimeSensor9094.FdStopTime.EventIn);
 { ROUTE Roll1_Touch.touchTime TO Kick2Timer.set_stopTime }
@@ -62438,11 +62437,11 @@ Group10293.AddRoute(TouchSensor144.EventTouchTime, TimeSensor7322.FdStartTime.Ev
 { ROUTE Walk_Touch.touchTime TO DefaultTimer.set_stopTime }
 Group10293.AddRoute(TouchSensor151.EventTouchTime, TimeSensor3335.FdStopTime.EventIn);
 { ROUTE Walk_Touch.touchTime TO PoseTTimer.set_stopTime }
+Group10293.AddRoute(TouchSensor151.EventTouchTime, TimeSensor3778.FdStopTime.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1316;
 begin
-Group10293.AddRoute(TouchSensor151.EventTouchTime, TimeSensor3778.FdStopTime.EventIn);
 { ROUTE Walk_Touch.touchTime TO PoseATimer.set_stopTime }
 Group10293.AddRoute(TouchSensor151.EventTouchTime, TimeSensor4221.FdStopTime.EventIn);
 { ROUTE Walk_Touch.touchTime TO PoseHTimer.set_stopTime }
@@ -62482,11 +62481,11 @@ Group10293.AddRoute(TouchSensor158.EventTouchTime, TimeSensor5107.FdStopTime.Eve
 { ROUTE Run_Touch.touchTime TO Pitch2Timer.set_stopTime }
 Group10293.AddRoute(TouchSensor158.EventTouchTime, TimeSensor5550.FdStopTime.EventIn);
 { ROUTE Run_Touch.touchTime TO Yaw1Timer.set_stopTime }
+Group10293.AddRoute(TouchSensor158.EventTouchTime, TimeSensor5993.FdStopTime.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1317;
 begin
-Group10293.AddRoute(TouchSensor158.EventTouchTime, TimeSensor5993.FdStopTime.EventIn);
 { ROUTE Run_Touch.touchTime TO Yaw2Timer.set_stopTime }
 Group10293.AddRoute(TouchSensor158.EventTouchTime, TimeSensor6436.FdStopTime.EventIn);
 { ROUTE Run_Touch.touchTime TO Roll1Timer.set_stopTime }
@@ -62526,11 +62525,11 @@ Group10293.AddRoute(TouchSensor165.EventTouchTime, TimeSensor7322.FdStopTime.Eve
 { ROUTE Jump_Touch.touchTime TO WalkTimer.set_stopTime }
 Group10293.AddRoute(TouchSensor165.EventTouchTime, TimeSensor7765.FdStopTime.EventIn);
 { ROUTE Jump_Touch.touchTime TO RunTimer.set_stopTime }
+Group10293.AddRoute(TouchSensor165.EventTouchTime, TimeSensor8208.FdStopTime.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1318;
 begin
-Group10293.AddRoute(TouchSensor165.EventTouchTime, TimeSensor8208.FdStopTime.EventIn);
 { ROUTE Jump_Touch.touchTime TO Kick1Timer.set_stopTime }
 Group10293.AddRoute(TouchSensor165.EventTouchTime, TimeSensor9094.FdStopTime.EventIn);
 { ROUTE Jump_Touch.touchTime TO Kick2Timer.set_stopTime }
@@ -62570,11 +62569,11 @@ Group10293.AddRoute(TouchSensor172.EventTouchTime, TimeSensor9094.FdStartTime.Ev
 { ROUTE Kick2_Touch.touchTime TO DefaultTimer.set_stopTime }
 Group10293.AddRoute(TouchSensor179.EventTouchTime, TimeSensor3335.FdStopTime.EventIn);
 { ROUTE Kick2_Touch.touchTime TO PoseTTimer.set_stopTime }
+Group10293.AddRoute(TouchSensor179.EventTouchTime, TimeSensor3778.FdStopTime.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1319;
 begin
-Group10293.AddRoute(TouchSensor179.EventTouchTime, TimeSensor3778.FdStopTime.EventIn);
 { ROUTE Kick2_Touch.touchTime TO PoseATimer.set_stopTime }
 Group10293.AddRoute(TouchSensor179.EventTouchTime, TimeSensor4221.FdStopTime.EventIn);
 { ROUTE Kick2_Touch.touchTime TO PoseHTimer.set_stopTime }
@@ -62614,11 +62613,11 @@ Group10293.AddRoute(TouchSensor186.EventTouchTime, TimeSensor5107.FdStopTime.Eve
 { ROUTE StopTimer_Touch.touchTime TO Pitch2Timer.set_stopTime }
 Group10293.AddRoute(TouchSensor186.EventTouchTime, TimeSensor5550.FdStopTime.EventIn);
 { ROUTE StopTimer_Touch.touchTime TO Yaw1Timer.set_stopTime }
+Group10293.AddRoute(TouchSensor186.EventTouchTime, TimeSensor5993.FdStopTime.EventIn);
 end;
 
 procedure InitJinScaledV2L1LOA4Markers11eJoe2Demo5SkinNoSkin3Part1320;
 begin
-Group10293.AddRoute(TouchSensor186.EventTouchTime, TimeSensor5993.FdStopTime.EventIn);
 { ROUTE StopTimer_Touch.touchTime TO Yaw2Timer.set_stopTime }
 Group10293.AddRoute(TouchSensor186.EventTouchTime, TimeSensor6436.FdStopTime.EventIn);
 { ROUTE StopTimer_Touch.touchTime TO Roll1Timer.set_stopTime }

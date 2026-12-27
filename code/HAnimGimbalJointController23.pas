@@ -13747,10 +13747,10 @@ X3D0.Meta['generator'] := 'Gemini Flash https://ai.dev/';
 Group12 := TGroupNode.Create;
 NavigationInfo13 := TNavigationInfoNode.Create;
 NavigationInfo13.SetType(['EXAMINE']);
-Group12.FdChildren.Add(NavigationInfo13);
 LayerSet14 := TLayerSetNode.Create;
 LayerSet14.ActiveLayer := 1;
 LayerSet14.SetOrder([2, 1]);
+{ WARNING: LayerSet.order is bottom-to-top in X3D/CGE (order="2 1", activeLayer="1"); the active layer renders on top and may occlude other layers. }
 Layer15 := TLayerNode.Create;
 Layer15.X3DName := 'Model';
 Layer15.Pickable := True;
@@ -27222,9 +27222,11 @@ end;
 
 procedure InitHAnimGimbalJointController23Part300;
 begin
-Layer2459.FdChildren.Add(Script3081);
+{ Moved cross-layer Script to Layer 0 so each Layer retains ownership of its Node.Scene }
+Group12.FdChildren.Add(Script3081);
 LayerSet14.FdLayers.Add(Layer2459);
-Group12.FdChildren.Add(LayerSet14);
+Layer15.FdChildren.Add(NavigationInfo13);
+X3D0.FdChildren.Add(LayerSet14);
 { ==================== GIMBAL SENSOR & BUTTON ROUTES ==================== }
 { ROUTE csGX.rotation_changed TO controller.rotX }
 Group12.AddRoute(CylinderSensor2463.AnyEvent('rotation_changed', True), FieldVal3863);
@@ -27260,12 +27262,12 @@ Group12.AddRoute(TouchSensor40.EventTouchTime, FieldVal3876);
 { ROUTE ts_l_hip.touchTime TO controller.pick_l_hip }
 Group12.AddRoute(TouchSensor59.EventTouchTime, FieldVal3877);
 { ROUTE ts_l_knee.touchTime TO controller.pick_l_knee }
-Group12.AddRoute(TouchSensor74.EventTouchTime, FieldVal3878);
-{ ROUTE ts_l_talocrural.touchTime TO controller.pick_l_talocrural }
 end;
 
 procedure InitHAnimGimbalJointController23Part301;
 begin
+Group12.AddRoute(TouchSensor74.EventTouchTime, FieldVal3878);
+{ ROUTE ts_l_talocrural.touchTime TO controller.pick_l_talocrural }
 Group12.AddRoute(TouchSensor89.EventTouchTime, FieldVal3879);
 { ROUTE ts_l_talocalcaneonavicular.touchTime TO controller.pick_l_talocalcaneonavicular }
 Group12.AddRoute(TouchSensor108.EventTouchTime, FieldVal3880);
@@ -27304,12 +27306,12 @@ Group12.AddRoute(TouchSensor356.EventTouchTime, FieldVal3896);
 { ROUTE ts_l_tarsometatarsal_4.touchTime TO controller.pick_l_tarsometatarsal_4 }
 Group12.AddRoute(TouchSensor375.EventTouchTime, FieldVal3897);
 { ROUTE ts_l_metatarsophalangeal_4.touchTime TO controller.pick_l_metatarsophalangeal_4 }
-Group12.AddRoute(TouchSensor390.EventTouchTime, FieldVal3898);
-{ ROUTE ts_l_tarsal_proximal_interphalangeal_4.touchTime TO controller.pick_l_tarsal_proximal_interphalangeal_4 }
 end;
 
 procedure InitHAnimGimbalJointController23Part302;
 begin
+Group12.AddRoute(TouchSensor390.EventTouchTime, FieldVal3898);
+{ ROUTE ts_l_tarsal_proximal_interphalangeal_4.touchTime TO controller.pick_l_tarsal_proximal_interphalangeal_4 }
 Group12.AddRoute(TouchSensor405.EventTouchTime, FieldVal3899);
 { ROUTE ts_l_tarsal_distal_interphalangeal_4.touchTime TO controller.pick_l_tarsal_distal_interphalangeal_4 }
 Group12.AddRoute(TouchSensor421.EventTouchTime, FieldVal3900);
@@ -27348,12 +27350,12 @@ Group12.AddRoute(TouchSensor672.EventTouchTime, FieldVal3916);
 { ROUTE ts_r_tarsal_distal_interphalangeal_2.touchTime TO controller.pick_r_tarsal_distal_interphalangeal_2 }
 Group12.AddRoute(TouchSensor688.EventTouchTime, FieldVal3917);
 { ROUTE ts_r_cuneonavicular_3.touchTime TO controller.pick_r_cuneonavicular_3 }
-Group12.AddRoute(TouchSensor702.EventTouchTime, FieldVal3918);
-{ ROUTE ts_r_tarsometatarsal_3.touchTime TO controller.pick_r_tarsometatarsal_3 }
 end;
 
 procedure InitHAnimGimbalJointController23Part303;
 begin
+Group12.AddRoute(TouchSensor702.EventTouchTime, FieldVal3918);
+{ ROUTE ts_r_tarsometatarsal_3.touchTime TO controller.pick_r_tarsometatarsal_3 }
 Group12.AddRoute(TouchSensor717.EventTouchTime, FieldVal3919);
 { ROUTE ts_r_metatarsophalangeal_3.touchTime TO controller.pick_r_metatarsophalangeal_3 }
 Group12.AddRoute(TouchSensor732.EventTouchTime, FieldVal3920);
@@ -27392,12 +27394,12 @@ Group12.AddRoute(TouchSensor976.EventTouchTime, FieldVal3936);
 { ROUTE ts_vl1.touchTime TO controller.pick_vl1 }
 Group12.AddRoute(TouchSensor991.EventTouchTime, FieldVal3937);
 { ROUTE ts_vt12.touchTime TO controller.pick_vt12 }
-Group12.AddRoute(TouchSensor1006.EventTouchTime, FieldVal3938);
-{ ROUTE ts_vt11.touchTime TO controller.pick_vt11 }
 end;
 
 procedure InitHAnimGimbalJointController23Part304;
 begin
+Group12.AddRoute(TouchSensor1006.EventTouchTime, FieldVal3938);
+{ ROUTE ts_vt11.touchTime TO controller.pick_vt11 }
 Group12.AddRoute(TouchSensor1021.EventTouchTime, FieldVal3939);
 { ROUTE ts_vt10.touchTime TO controller.pick_vt10 }
 Group12.AddRoute(TouchSensor1036.EventTouchTime, FieldVal3940);
@@ -27436,12 +27438,12 @@ Group12.AddRoute(TouchSensor1284.EventTouchTime, FieldVal3956);
 { ROUTE ts_skullbase.touchTime TO controller.pick_skullbase }
 Group12.AddRoute(TouchSensor1299.EventTouchTime, FieldVal3957);
 { ROUTE ts_l_eyelid_joint.touchTime TO controller.pick_l_eyelid_joint }
-Group12.AddRoute(TouchSensor1339.EventTouchTime, FieldVal3958);
-{ ROUTE ts_r_eyelid_joint.touchTime TO controller.pick_r_eyelid_joint }
 end;
 
 procedure InitHAnimGimbalJointController23Part305;
 begin
+Group12.AddRoute(TouchSensor1339.EventTouchTime, FieldVal3958);
+{ ROUTE ts_r_eyelid_joint.touchTime TO controller.pick_r_eyelid_joint }
 Group12.AddRoute(TouchSensor1354.EventTouchTime, FieldVal3959);
 { ROUTE ts_l_eyeball_joint.touchTime TO controller.pick_l_eyeball_joint }
 Group12.AddRoute(TouchSensor1369.EventTouchTime, FieldVal3960);
@@ -27480,12 +27482,12 @@ Group12.AddRoute(TouchSensor1620.EventTouchTime, FieldVal3976);
 { ROUTE ts_l_carpal_proximal_interphalangeal_2.touchTime TO controller.pick_l_carpal_proximal_interphalangeal_2 }
 Group12.AddRoute(TouchSensor1635.EventTouchTime, FieldVal3977);
 { ROUTE ts_l_carpal_distal_interphalangeal_2.touchTime TO controller.pick_l_carpal_distal_interphalangeal_2 }
-Group12.AddRoute(TouchSensor1651.EventTouchTime, FieldVal3978);
-{ ROUTE ts_l_midcarpal_3.touchTime TO controller.pick_l_midcarpal_3 }
 end;
 
 procedure InitHAnimGimbalJointController23Part306;
 begin
+Group12.AddRoute(TouchSensor1651.EventTouchTime, FieldVal3978);
+{ ROUTE ts_l_midcarpal_3.touchTime TO controller.pick_l_midcarpal_3 }
 Group12.AddRoute(TouchSensor1665.EventTouchTime, FieldVal3979);
 { ROUTE ts_l_carpometacarpal_3.touchTime TO controller.pick_l_carpometacarpal_3 }
 Group12.AddRoute(TouchSensor1680.EventTouchTime, FieldVal3980);
@@ -27524,12 +27526,12 @@ Group12.AddRoute(TouchSensor1924.EventTouchTime, FieldVal3996);
 { ROUTE ts_r_radiocarpal.touchTime TO controller.pick_r_radiocarpal }
 Group12.AddRoute(TouchSensor1939.EventTouchTime, FieldVal3997);
 { ROUTE ts_r_midcarpal_1.touchTime TO controller.pick_r_midcarpal_1 }
-Group12.AddRoute(TouchSensor1966.EventTouchTime, FieldVal3998);
-{ ROUTE ts_r_carpometacarpal_1.touchTime TO controller.pick_r_carpometacarpal_1 }
 end;
 
 procedure InitHAnimGimbalJointController23Part307;
 begin
+Group12.AddRoute(TouchSensor1966.EventTouchTime, FieldVal3998);
+{ ROUTE ts_r_carpometacarpal_1.touchTime TO controller.pick_r_carpometacarpal_1 }
 Group12.AddRoute(TouchSensor1981.EventTouchTime, FieldVal3999);
 { ROUTE ts_r_metacarpophalangeal_1.touchTime TO controller.pick_r_metacarpophalangeal_1 }
 Group12.AddRoute(TouchSensor1996.EventTouchTime, FieldVal4000);
@@ -27568,12 +27570,12 @@ Group12.AddRoute(TouchSensor2241.EventTouchTime, FieldVal4016);
 { ROUTE ts_r_carpometacarpal_5.touchTime TO controller.pick_r_carpometacarpal_5 }
 Group12.AddRoute(TouchSensor2255.EventTouchTime, FieldVal4017);
 { ROUTE ts_r_metacarpophalangeal_5.touchTime TO controller.pick_r_metacarpophalangeal_5 }
-Group12.AddRoute(TouchSensor2270.EventTouchTime, FieldVal4018);
-{ ROUTE ts_r_carpal_proximal_interphalangeal_5.touchTime TO controller.pick_r_carpal_proximal_interphalangeal_5 }
 end;
 
 procedure InitHAnimGimbalJointController23Part308;
 begin
+Group12.AddRoute(TouchSensor2270.EventTouchTime, FieldVal4018);
+{ ROUTE ts_r_carpal_proximal_interphalangeal_5.touchTime TO controller.pick_r_carpal_proximal_interphalangeal_5 }
 Group12.AddRoute(TouchSensor2285.EventTouchTime, FieldVal4019);
 { ROUTE ts_r_carpal_distal_interphalangeal_5.touchTime TO controller.pick_r_carpal_distal_interphalangeal_5 }
 Group12.AddRoute(TouchSensor2301.EventTouchTime, FieldVal4020);
@@ -27612,12 +27614,12 @@ Group12.AddRoute(StringSensor3080.EventEnteredText, FieldVal4077);
 { ROUTE strSensT.finalText TO controller.typedFinalT }
 Group12.AddRoute(StringSensor3080.EventFinalText, FieldVal4078);
 { ROUTE tsTReset.touchTime TO controller.resetT }
-Group12.AddRoute(TouchSensor3042.EventTouchTime, FieldVal4079);
-{ ==================== ACCESSIBILITY ROUTES (isOver / isActive -> sounds, speech, highlights) ==================== }
 end;
 
 procedure InitHAnimGimbalJointController23Part309;
 begin
+Group12.AddRoute(TouchSensor3042.EventTouchTime, FieldVal4079);
+{ ==================== ACCESSIBILITY ROUTES (isOver / isActive -> sounds, speech, highlights) ==================== }
 { ROUTE ts_humanoid_root.isOver TO controller.ovJ_humanoid_root }
 Group12.AddRoute(TouchSensor21.EventIsOver, FieldVal4112);
 { ROUTE ts_sacroiliac.isOver TO controller.ovJ_sacroiliac }
@@ -27656,12 +27658,12 @@ Group12.AddRoute(TouchSensor281.EventIsOver, FieldVal4128);
 Group12.AddRoute(TouchSensor296.EventIsOver, FieldVal4129);
 { ROUTE ts_l_tarsal_proximal_interphalangeal_3.isOver TO controller.ovJ_l_tarsal_proximal_interphalangeal_3 }
 Group12.AddRoute(TouchSensor311.EventIsOver, FieldVal4130);
-{ ROUTE ts_l_tarsal_distal_interphalangeal_3.isOver TO controller.ovJ_l_tarsal_distal_interphalangeal_3 }
-Group12.AddRoute(TouchSensor327.EventIsOver, FieldVal4131);
 end;
 
 procedure InitHAnimGimbalJointController23Part310;
 begin
+{ ROUTE ts_l_tarsal_distal_interphalangeal_3.isOver TO controller.ovJ_l_tarsal_distal_interphalangeal_3 }
+Group12.AddRoute(TouchSensor327.EventIsOver, FieldVal4131);
 { ROUTE ts_l_calcaneocuboid.isOver TO controller.ovJ_l_calcaneocuboid }
 Group12.AddRoute(TouchSensor341.EventIsOver, FieldVal4132);
 { ROUTE ts_l_transversetarsal.isOver TO controller.ovJ_l_transversetarsal }
@@ -27700,12 +27702,12 @@ Group12.AddRoute(TouchSensor597.EventIsOver, FieldVal4148);
 Group12.AddRoute(TouchSensor613.EventIsOver, FieldVal4149);
 { ROUTE ts_r_cuneonavicular_2.isOver TO controller.ovJ_r_cuneonavicular_2 }
 Group12.AddRoute(TouchSensor627.EventIsOver, FieldVal4150);
-{ ROUTE ts_r_tarsometatarsal_2.isOver TO controller.ovJ_r_tarsometatarsal_2 }
-Group12.AddRoute(TouchSensor642.EventIsOver, FieldVal4151);
 end;
 
 procedure InitHAnimGimbalJointController23Part311;
 begin
+{ ROUTE ts_r_tarsometatarsal_2.isOver TO controller.ovJ_r_tarsometatarsal_2 }
+Group12.AddRoute(TouchSensor642.EventIsOver, FieldVal4151);
 { ROUTE ts_r_metatarsophalangeal_2.isOver TO controller.ovJ_r_metatarsophalangeal_2 }
 Group12.AddRoute(TouchSensor657.EventIsOver, FieldVal4152);
 { ROUTE ts_r_tarsal_proximal_interphalangeal_2.isOver TO controller.ovJ_r_tarsal_proximal_interphalangeal_2 }
@@ -27744,12 +27746,12 @@ Group12.AddRoute(TouchSensor901.EventIsOver, FieldVal4168);
 Group12.AddRoute(TouchSensor917.EventIsOver, FieldVal4169);
 { ROUTE ts_vl5.isOver TO controller.ovJ_vl5 }
 Group12.AddRoute(TouchSensor931.EventIsOver, FieldVal4170);
-{ ROUTE ts_vl4.isOver TO controller.ovJ_vl4 }
-Group12.AddRoute(TouchSensor946.EventIsOver, FieldVal4171);
 end;
 
 procedure InitHAnimGimbalJointController23Part312;
 begin
+{ ROUTE ts_vl4.isOver TO controller.ovJ_vl4 }
+Group12.AddRoute(TouchSensor946.EventIsOver, FieldVal4171);
 { ROUTE ts_vl3.isOver TO controller.ovJ_vl3 }
 Group12.AddRoute(TouchSensor961.EventIsOver, FieldVal4172);
 { ROUTE ts_vl2.isOver TO controller.ovJ_vl2 }
@@ -27788,12 +27790,12 @@ Group12.AddRoute(TouchSensor1209.EventIsOver, FieldVal4188);
 Group12.AddRoute(TouchSensor1224.EventIsOver, FieldVal4189);
 { ROUTE ts_vc4.isOver TO controller.ovJ_vc4 }
 Group12.AddRoute(TouchSensor1239.EventIsOver, FieldVal4190);
-{ ROUTE ts_vc3.isOver TO controller.ovJ_vc3 }
-Group12.AddRoute(TouchSensor1254.EventIsOver, FieldVal4191);
 end;
 
 procedure InitHAnimGimbalJointController23Part313;
 begin
+{ ROUTE ts_vc3.isOver TO controller.ovJ_vc3 }
+Group12.AddRoute(TouchSensor1254.EventIsOver, FieldVal4191);
 { ROUTE ts_vc2.isOver TO controller.ovJ_vc2 }
 Group12.AddRoute(TouchSensor1269.EventIsOver, FieldVal4192);
 { ROUTE ts_vc1.isOver TO controller.ovJ_vc1 }
@@ -27832,12 +27834,12 @@ Group12.AddRoute(TouchSensor1545.EventIsOver, FieldVal4208);
 Group12.AddRoute(TouchSensor1560.EventIsOver, FieldVal4209);
 { ROUTE ts_l_carpal_interphalangeal_1.isOver TO controller.ovJ_l_carpal_interphalangeal_1 }
 Group12.AddRoute(TouchSensor1576.EventIsOver, FieldVal4210);
-{ ROUTE ts_l_midcarpal_2.isOver TO controller.ovJ_l_midcarpal_2 }
-Group12.AddRoute(TouchSensor1590.EventIsOver, FieldVal4211);
 end;
 
 procedure InitHAnimGimbalJointController23Part314;
 begin
+{ ROUTE ts_l_midcarpal_2.isOver TO controller.ovJ_l_midcarpal_2 }
+Group12.AddRoute(TouchSensor1590.EventIsOver, FieldVal4211);
 { ROUTE ts_l_carpometacarpal_2.isOver TO controller.ovJ_l_carpometacarpal_2 }
 Group12.AddRoute(TouchSensor1605.EventIsOver, FieldVal4212);
 { ROUTE ts_l_metacarpophalangeal_2.isOver TO controller.ovJ_l_metacarpophalangeal_2 }
@@ -27876,12 +27878,12 @@ Group12.AddRoute(TouchSensor1849.EventIsOver, FieldVal4228);
 Group12.AddRoute(TouchSensor1865.EventIsOver, FieldVal4229);
 { ROUTE ts_r_sternoclavicular.isOver TO controller.ovJ_r_sternoclavicular }
 Group12.AddRoute(TouchSensor1879.EventIsOver, FieldVal4230);
-{ ROUTE ts_r_acromioclavicular.isOver TO controller.ovJ_r_acromioclavicular }
-Group12.AddRoute(TouchSensor1894.EventIsOver, FieldVal4231);
 end;
 
 procedure InitHAnimGimbalJointController23Part315;
 begin
+{ ROUTE ts_r_acromioclavicular.isOver TO controller.ovJ_r_acromioclavicular }
+Group12.AddRoute(TouchSensor1894.EventIsOver, FieldVal4231);
 { ROUTE ts_r_shoulder.isOver TO controller.ovJ_r_shoulder }
 Group12.AddRoute(TouchSensor1909.EventIsOver, FieldVal4232);
 { ROUTE ts_r_elbow.isOver TO controller.ovJ_r_elbow }
@@ -27920,12 +27922,12 @@ Group12.AddRoute(TouchSensor2162.EventIsOver, FieldVal4248);
 Group12.AddRoute(TouchSensor2176.EventIsOver, FieldVal4249);
 { ROUTE ts_r_carpometacarpal_4.isOver TO controller.ovJ_r_carpometacarpal_4 }
 Group12.AddRoute(TouchSensor2195.EventIsOver, FieldVal4250);
-{ ROUTE ts_r_metacarpophalangeal_4.isOver TO controller.ovJ_r_metacarpophalangeal_4 }
-Group12.AddRoute(TouchSensor2210.EventIsOver, FieldVal4251);
 end;
 
 procedure InitHAnimGimbalJointController23Part316;
 begin
+{ ROUTE ts_r_metacarpophalangeal_4.isOver TO controller.ovJ_r_metacarpophalangeal_4 }
+Group12.AddRoute(TouchSensor2210.EventIsOver, FieldVal4251);
 { ROUTE ts_r_carpal_proximal_interphalangeal_4.isOver TO controller.ovJ_r_carpal_proximal_interphalangeal_4 }
 Group12.AddRoute(TouchSensor2225.EventIsOver, FieldVal4252);
 { ROUTE ts_r_carpal_distal_interphalangeal_4.isOver TO controller.ovJ_r_carpal_distal_interphalangeal_4 }
@@ -27964,12 +27966,12 @@ Group12.AddRoute(TouchSensor3042.EventIsOver, FieldVal4268);
 Group12.AddRoute(TouchSensor2643.EventTouchTime, FieldVal3874);
 { ROUTE tsSound.isOver TO controller.ovB11 }
 Group12.AddRoute(TouchSensor2643.EventIsOver, FieldVal4269);
-{ ROUTE psX.isOver TO controller.ovSl0 }
-Group12.AddRoute(PlaneSensor2696.EventIsOver, FieldVal4270);
 end;
 
 procedure InitHAnimGimbalJointController23Part317;
 begin
+{ ROUTE psX.isOver TO controller.ovSl0 }
+Group12.AddRoute(PlaneSensor2696.EventIsOver, FieldVal4270);
 { ROUTE psX.isActive TO controller.acSl0 }
 Group12.AddRoute(PlaneSensor2696.EventIsActive, FieldVal4275);
 { ROUTE psTX.isOver TO controller.ovTSl0 }
@@ -28008,12 +28010,12 @@ Group12.AddRoute(PlaneSensor2804.EventIsActive, FieldVal4291);
 Group12.AddRoute(PlaneSensor3010.EventIsOver, FieldVal4287);
 { ROUTE psTZ.isActive TO controller.acTSl2 }
 Group12.AddRoute(PlaneSensor3010.EventIsActive, FieldVal4292);
-{ ROUTE csGZ.isOver TO controller.ovRg2 }
-Group12.AddRoute(CylinderSensor2479.EventIsOver, FieldVal4288);
 end;
 
 procedure InitHAnimGimbalJointController23Part318;
 begin
+{ ROUTE csGZ.isOver TO controller.ovRg2 }
+Group12.AddRoute(CylinderSensor2479.EventIsOver, FieldVal4288);
 { ROUTE csGZ.isActive TO controller.acRg2 }
 Group12.AddRoute(CylinderSensor2479.EventIsActive, FieldVal4293);
 { ROUTE tsInZ.isOver TO controller.ovIn2 }
