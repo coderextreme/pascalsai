@@ -14,7 +14,22 @@ function HandleKeyflowers2Scripts(const AKey: String; const AShift: Boolean = Fa
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -1071,35 +1086,57 @@ Script32.SetUrl(['compiled:' + LineEnding +
   'set_fraction=Script32_set_fraction']);
 Group23.FdChildren.Add(Script32);
 { ROUTE OrbitScript.coordIndexes TO Orbit.set_coordIndex }
-Group23.AddRoute(FieldVal35.EventOut, IndexedFaceSet30.EventSet_coordIndex);
+SafeAddRoute(Group23, FieldVal35.EventOut, IndexedFaceSet30.EventSet_coordIndex);
 { ROUTE OrbitScript.coordinates TO OrbitCoordinates.point }
-Group23.AddRoute(FieldVal34.EventOut, Coordinate31.FdPoint.EventIn);
+SafeAddRoute(Group23, FieldVal34.EventOut, Coordinate31.FdPoint.EventIn);
 { ROUTE Clock.fraction_changed TO OrbitScript.set_fraction }
-Group23.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), FieldVal33);
+SafeAddRoute(Group23, TimeSensor24.AnyEvent('fraction_changed', False), FieldVal33);
 { ROUTE OrbitPath.value_changed TO OrbitTransform.rotation }
-Group23.AddRoute(OrientationInterpolator25.AnyEvent('value_changed', True), Transform26.FdRotation.EventIn);
+SafeAddRoute(Group23, OrientationInterpolator25.AnyEvent('value_changed', False), Transform26.FdRotation.EventIn);
 { ROUTE Clock.fraction_changed TO OrbitPath.set_fraction }
-Group23.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), OrientationInterpolator25.EventSet_fraction);
+SafeAddRoute(Group23, TimeSensor24.AnyEvent('fraction_changed', False), OrientationInterpolator25.EventSet_fraction);
 ProtoDeclare16.Node.FdChildren.Add(Group23);
 X3D0.AddPrototype(ProtoDeclare16);
 ProtoInstance46 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare16);
-if ProtoInstance46.Field('translation') <> nil then (ProtoInstance46.Field('translation') as TSFVec3f).Value := Vector3(-8, 0, 0);
-if ProtoInstance46.Field('diffuseColor') <> nil then (ProtoInstance46.Field('diffuseColor') as TSFColor).Value := Vector3(1, 0.5, 0);
-if ProtoInstance46.Field('specularColor') <> nil then (ProtoInstance46.Field('specularColor') as TSFColor).Value := Vector3(1, 0.5, 0);
-if ProtoInstance46.Field('transparency') <> nil then (ProtoInstance46.Field('transparency') as TSFFloat).Value := 0.75;
+if (ProtoInstance46 <> nil) and (ProtoInstance46.Field('translation') <> nil) then (ProtoInstance46.Field('translation') as TSFVec3f).Value := Vector3(-8, 0, 0);
+if (ProtoInstance46 <> nil) and (ProtoInstance46.Field('diffuseColor') <> nil) then (ProtoInstance46.Field('diffuseColor') as TSFColor).Value := Vector3(1, 0.5, 0);
+if (ProtoInstance46 <> nil) and (ProtoInstance46.Field('specularColor') <> nil) then (ProtoInstance46.Field('specularColor') as TSFColor).Value := Vector3(1, 0.5, 0);
+if (ProtoInstance46 <> nil) and (ProtoInstance46.Field('transparency') <> nil) then (ProtoInstance46.Field('transparency') as TSFFloat).Value := 0.75;
 end;
 
 procedure Initflowers2Part3;
 begin
-ProtoInstance46Inst := ProtoInstance46.Instantiate;
-Group14.FdChildren.Add(ProtoInstance46Inst);
+ProtoInstance46Inst := nil;
+if ProtoInstance46 <> nil then
+  try
+    ProtoInstance46Inst := ProtoInstance46.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance46);
+      ProtoInstance46Inst := nil;
+    end;
+  end;
+if ProtoInstance46Inst <> nil then Group14.FdChildren.Add(ProtoInstance46Inst);
 ProtoInstance51 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare16);
-if ProtoInstance51.Field('translation') <> nil then (ProtoInstance51.Field('translation') as TSFVec3f).Value := Vector3(8, 0, 0);
-if ProtoInstance51.Field('diffuseColor') <> nil then (ProtoInstance51.Field('diffuseColor') as TSFColor).Value := Vector3(0, 0.5, 1);
-if ProtoInstance51.Field('specularColor') <> nil then (ProtoInstance51.Field('specularColor') as TSFColor).Value := Vector3(0, 0.5, 1);
-if ProtoInstance51.Field('transparency') <> nil then (ProtoInstance51.Field('transparency') as TSFFloat).Value := 0.5;
-ProtoInstance51Inst := ProtoInstance51.Instantiate;
-Group14.FdChildren.Add(ProtoInstance51Inst);
+if (ProtoInstance51 <> nil) and (ProtoInstance51.Field('translation') <> nil) then (ProtoInstance51.Field('translation') as TSFVec3f).Value := Vector3(8, 0, 0);
+if (ProtoInstance51 <> nil) and (ProtoInstance51.Field('diffuseColor') <> nil) then (ProtoInstance51.Field('diffuseColor') as TSFColor).Value := Vector3(0, 0.5, 1);
+if (ProtoInstance51 <> nil) and (ProtoInstance51.Field('specularColor') <> nil) then (ProtoInstance51.Field('specularColor') as TSFColor).Value := Vector3(0, 0.5, 1);
+if (ProtoInstance51 <> nil) and (ProtoInstance51.Field('transparency') <> nil) then (ProtoInstance51.Field('transparency') as TSFFloat).Value := 0.5;
+ProtoInstance51Inst := nil;
+if ProtoInstance51 <> nil then
+  try
+    ProtoInstance51Inst := ProtoInstance51.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance51);
+      ProtoInstance51Inst := nil;
+    end;
+  end;
+if ProtoInstance51Inst <> nil then Group14.FdChildren.Add(ProtoInstance51Inst);
 Group11.FdChildren.Add(Group14);
 X3D0.AddChildren([Group11]);
 end;

@@ -10,7 +10,22 @@ function CreateMultiTextureTeapot: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -12488,7 +12503,7 @@ TouchSensor57.X3DName := 'SPHERE_REFLECTTouchSensor';
 TouchSensor57.Description := 'click for SPHERE_REFLECT mode';
 Transform43.FdChildren.Add(TouchSensor57);
 { ROUTE SPHERE_REFLECTTouchSensor.isActive TO TeapotRow1Column1View.set_bind }
-Transform43.AddRoute(TouchSensor57.EventIsActive, Viewpoint31.EventSet_bind);
+SafeAddRoute(Transform43, TouchSensor57.EventIsActive, Viewpoint31.EventSet_bind);
 Transform42.FdChildren.Add(Transform43);
 Transform59 := TTransformNode.Create;
 Transform59.X3DName := 'TeapotRow1Column2';
@@ -23374,7 +23389,7 @@ TouchSensor71.X3DName := 'SPHERETouchSensor';
 TouchSensor71.Description := 'click for SPHERE mode';
 Transform59.FdChildren.Add(TouchSensor71);
 { ROUTE SPHERETouchSensor.isActive TO TeapotRow1Column2View.set_bind }
-Transform59.AddRoute(TouchSensor71.EventIsActive, Viewpoint32.EventSet_bind);
+SafeAddRoute(Transform59, TouchSensor71.EventIsActive, Viewpoint32.EventSet_bind);
 Transform42.FdChildren.Add(Transform59);
 Group28.FdChildren.Add(Transform42);
 Transform73 := TTransformNode.Create;
@@ -34269,7 +34284,7 @@ TouchSensor86.X3DName := 'SPHERE_REFLECT_LOCALTouchSensor';
 TouchSensor86.Description := 'click for SPHERE_REFLECT_LOCAL mode';
 Transform74.FdChildren.Add(TouchSensor86);
 { ROUTE SPHERE_REFLECT_LOCALTouchSensor.isActive TO TeapotRow2Column1View.set_bind }
-Transform74.AddRoute(TouchSensor86.EventIsActive, Viewpoint33.EventSet_bind);
+SafeAddRoute(Transform74, TouchSensor86.EventIsActive, Viewpoint33.EventSet_bind);
 Transform73.FdChildren.Add(Transform74);
 Transform88 := TTransformNode.Create;
 Transform88.X3DName := 'TeapotRow2Column2';
@@ -45155,7 +45170,7 @@ TouchSensor100.X3DName := 'CAMERA_SPACE_REFLECTION_VECTOR_TouchSensor';
 TouchSensor100.Description := 'click for CAMERA_SPACE_REFLECTION_VECTOR mode';
 Transform88.FdChildren.Add(TouchSensor100);
 { ROUTE CAMERA_SPACE_REFLECTION_VECTOR_TouchSensor.isActive TO TeapotRow2Column2View.set_bind }
-Transform88.AddRoute(TouchSensor100.EventIsActive, Viewpoint34.EventSet_bind);
+SafeAddRoute(Transform88, TouchSensor100.EventIsActive, Viewpoint34.EventSet_bind);
 Transform73.FdChildren.Add(Transform88);
 Group28.FdChildren.Add(Transform73);
 X3D0.AddChildren([Group28]);

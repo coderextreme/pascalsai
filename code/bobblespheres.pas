@@ -14,7 +14,22 @@ function HandleKeybobblespheresScripts(const AKey: String; const AShift: Boolean
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TScript41Script_JsTimerKind = (TScript41Script_tkSayLater, TScript41Script_tkDelayedBeep, TScript41Script_tkGeneric);
@@ -1452,17 +1467,17 @@ Script41.SetUrl(['compiled:' + LineEnding +
   'set_roughness=Script41_set_roughness']);
 Group6.FdChildren.Add(Script41);
 { ROUTE C_0.fraction_changed TO PI_0.set_fraction }
-Group6.AddRoute(TimeSensor37.AnyEvent('fraction_changed', True), PositionInterpolator38.EventSet_fraction);
+SafeAddRoute(Group6, TimeSensor37.AnyEvent('fraction_changed', False), PositionInterpolator38.EventSet_fraction);
 { ROUTE PI_0.value_changed TO T_0.set_translation }
-Group6.AddRoute(PositionInterpolator38.AnyEvent('value_changed', True), Transform32.FdTranslation.EventIn);
+SafeAddRoute(Group6, PositionInterpolator38.AnyEvent('value_changed', False), Transform32.AnyEvent('set_translation', False));
 { ROUTE C_0.fraction_changed TO CI_0.set_fraction }
-Group6.AddRoute(TimeSensor37.AnyEvent('fraction_changed', True), ColorInterpolator39.EventSet_fraction);
+SafeAddRoute(Group6, TimeSensor37.AnyEvent('fraction_changed', False), ColorInterpolator39.EventSet_fraction);
 { ROUTE CI_0.value_changed TO Animator_0.set_color }
-Group6.AddRoute(ColorInterpolator39.AnyEvent('value_changed', True), FieldVal42);
+SafeAddRoute(Group6, ColorInterpolator39.AnyEvent('value_changed', False), FieldVal42);
 { ROUTE C_0.fraction_changed TO SI_0.set_fraction }
-Group6.AddRoute(TimeSensor37.AnyEvent('fraction_changed', True), ScalarInterpolator40.EventSet_fraction);
+SafeAddRoute(Group6, TimeSensor37.AnyEvent('fraction_changed', False), ScalarInterpolator40.EventSet_fraction);
 { ROUTE SI_0.value_changed TO Animator_0.set_roughness }
-Group6.AddRoute(ScalarInterpolator40.AnyEvent('value_changed', True), FieldVal43);
+SafeAddRoute(Group6, ScalarInterpolator40.AnyEvent('value_changed', False), FieldVal43);
 { Example: Metal Sphere with animated roughness (Using initialize()) }
 Transform52 := TTransformNode.Create;
 Transform52.X3DName := 'T_1';
@@ -1511,13 +1526,13 @@ Script60.SetUrl(['compiled:' + LineEnding +
   'set_roughness=Script60_set_roughness']);
 Group6.FdChildren.Add(Script60);
 { ROUTE C_1.fraction_changed TO PI_1.set_fraction }
-Group6.AddRoute(TimeSensor57.AnyEvent('fraction_changed', True), PositionInterpolator58.EventSet_fraction);
+SafeAddRoute(Group6, TimeSensor57.AnyEvent('fraction_changed', False), PositionInterpolator58.EventSet_fraction);
 { ROUTE PI_1.value_changed TO T_1.set_translation }
-Group6.AddRoute(PositionInterpolator58.AnyEvent('value_changed', True), Transform52.FdTranslation.EventIn);
+SafeAddRoute(Group6, PositionInterpolator58.AnyEvent('value_changed', False), Transform52.AnyEvent('set_translation', False));
 { ROUTE C_1.fraction_changed TO SI_1.set_fraction }
-Group6.AddRoute(TimeSensor57.AnyEvent('fraction_changed', True), ScalarInterpolator59.EventSet_fraction);
+SafeAddRoute(Group6, TimeSensor57.AnyEvent('fraction_changed', False), ScalarInterpolator59.EventSet_fraction);
 { ROUTE SI_1.value_changed TO Animator_1.set_roughness }
-Group6.AddRoute(ScalarInterpolator59.AnyEvent('value_changed', True), FieldVal61);
+SafeAddRoute(Group6, ScalarInterpolator59.AnyEvent('value_changed', False), FieldVal61);
 { The extension-based spheres were already correct and need no changes }
 Transform68 := TTransformNode.Create;
 Transform68.X3DName := 'T_2';
@@ -1558,13 +1573,13 @@ ScalarInterpolator76.SetKey([0, 0.5, 1]);
 ScalarInterpolator76.SetKeyValue([1.4, 1.7, 1.4]);
 Group6.FdChildren.Add(ScalarInterpolator76);
 { ROUTE C_2.fraction_changed TO PI_2.set_fraction }
-Group6.AddRoute(TimeSensor74.AnyEvent('fraction_changed', True), PositionInterpolator75.EventSet_fraction);
+SafeAddRoute(Group6, TimeSensor74.AnyEvent('fraction_changed', False), PositionInterpolator75.EventSet_fraction);
 { ROUTE PI_2.value_changed TO T_2.set_translation }
-Group6.AddRoute(PositionInterpolator75.AnyEvent('value_changed', True), Transform68.FdTranslation.EventIn);
+SafeAddRoute(Group6, PositionInterpolator75.AnyEvent('value_changed', False), Transform68.AnyEvent('set_translation', False));
 { ROUTE C_2.fraction_changed TO SI_2.set_fraction }
-Group6.AddRoute(TimeSensor74.AnyEvent('fraction_changed', True), ScalarInterpolator76.EventSet_fraction);
+SafeAddRoute(Group6, TimeSensor74.AnyEvent('fraction_changed', False), ScalarInterpolator76.EventSet_fraction);
 { ROUTE SI_2.value_changed TO IOR_2.set_indexOfRefraction }
-Group6.AddRoute(ScalarInterpolator76.AnyEvent('value_changed', True), IORMaterialExtension72.FdIndexOfRefraction.EventIn);
+SafeAddRoute(Group6, ScalarInterpolator76.AnyEvent('value_changed', False), IORMaterialExtension72.AnyEvent('set_indexOfRefraction', False));
 Transform81 := TTransformNode.Create;
 Transform81.X3DName := 'T_3';
 Transform81.Translation := Vector3(-10.518, 0.2, -7.283);
@@ -1607,17 +1622,17 @@ ScalarInterpolator89.SetKey([0, 0.5, 1]);
 ScalarInterpolator89.SetKeyValue([100, 700, 100]);
 Group6.FdChildren.Add(ScalarInterpolator89);
 { ROUTE C_3.fraction_changed TO PI_3.set_fraction }
-Group6.AddRoute(TimeSensor87.AnyEvent('fraction_changed', True), PositionInterpolator88.EventSet_fraction);
+SafeAddRoute(Group6, TimeSensor87.AnyEvent('fraction_changed', False), PositionInterpolator88.EventSet_fraction);
 { ROUTE PI_3.value_changed TO T_3.set_translation }
-Group6.AddRoute(PositionInterpolator88.AnyEvent('value_changed', True), Transform81.FdTranslation.EventIn);
+SafeAddRoute(Group6, PositionInterpolator88.AnyEvent('value_changed', False), Transform81.AnyEvent('set_translation', False));
 { ROUTE C_3.fraction_changed TO SI_3.set_fraction }
-Group6.AddRoute(TimeSensor87.AnyEvent('fraction_changed', True), ScalarInterpolator89.EventSet_fraction);
+SafeAddRoute(Group6, TimeSensor87.AnyEvent('fraction_changed', False), ScalarInterpolator89.EventSet_fraction);
 end;
 
 procedure InitbobblespheresPart7;
 begin
 { ROUTE SI_3.value_changed TO IRI_3.set_iridescenceThicknessMaximum }
-Group6.AddRoute(ScalarInterpolator89.AnyEvent('value_changed', True), IridescenceMaterialExtension85.FdIridescenceThicknessMaximum.EventIn);
+SafeAddRoute(Group6, ScalarInterpolator89.AnyEvent('value_changed', False), IridescenceMaterialExtension85.AnyEvent('set_iridescenceThicknessMaximum', False));
 X3D0.AddChildren([Group6]);
 end;
 

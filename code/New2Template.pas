@@ -10,7 +10,22 @@ function CreateNew2Template: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -719436,7 +719451,7 @@ end;
 procedure InitNew2TemplatePart16344;
 begin
 { ROUTE Toddler_Pitch012Interpolator.value_changed TO Toddler_r_carpal_distal_interphalangeal_5.set_rotation }
-Group17.AddRoute(OrientationInterpolator299.AnyEvent('value_changed', True), HAnimJoint286.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator299.AnyEvent('value_changed', False), HAnimJoint286.AnyEvent('set_rotation', False));
 X3D0.AddChildren([Group17]);
 end;
 

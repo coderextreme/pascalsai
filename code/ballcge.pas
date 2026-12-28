@@ -93,7 +93,7 @@ Material23.SpecularColor := Vector3(0.5, 0.5, 0.5);
 Appearance22.Material := Material23;
 ComposedShader24 := TComposedShaderNode.Create;
 ComposedShader24.Language := slGLSL;
-FieldVal25 := TSFVec3f.Create(ComposedShader24, False, 'chromaticDispertion', Vector3(0.980000019073486, 1, 1.03299999237061));
+FieldVal25 := TSFVec3f.Create(ComposedShader24, False, 'chromaticDispersion', Vector3(0.980000019073486, 1, 1.03299999237061));
 ComposedShader24.AddCustomFieldOrEvent(FieldVal25);
 FieldVal26 := TSFNode.CreateUndefined(ComposedShader24, False, 'cube');
 ComposedShader24.AddCustomFieldOrEvent(FieldVal26);

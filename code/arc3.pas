@@ -14,7 +14,22 @@ function HandleKeyarc3Scripts(const AKey: String; const AShift: Boolean = False;
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TScript16Script_JsTimerKind = (TScript16Script_tkSayLater, TScript16Script_tkDelayedBeep, TScript16Script_tkGeneric);
@@ -2369,13 +2384,13 @@ TimeSensor21.CycleInterval := 3;
 TimeSensor21.Loop := True;
 Transform10.FdChildren.Add(TimeSensor21);
 { ROUTE DECLpoint_G1_CL1.cycleTime TO DECLpoint_G1_MB1.set_location }
-Transform10.AddRoute(TimeSensor21.EventCycleTime, FieldVal19.EventIn);
+SafeAddRoute(Transform10, TimeSensor21.EventCycleTime, FieldVal19.EventIn);
 { ROUTE DECLpoint_G1_CL1.fraction_changed TO DECLpoint_G1_PI1.set_fraction }
-Transform10.AddRoute(TimeSensor21.AnyEvent('fraction_changed', True), PositionInterpolator15.EventSet_fraction);
+SafeAddRoute(Transform10, TimeSensor21.AnyEvent('fraction_changed', False), PositionInterpolator15.EventSet_fraction);
 { ROUTE DECLpoint_G1_MB1.keyValue TO DECLpoint_G1_PI1.keyValue }
-Transform10.AddRoute(FieldVal20.EventOut, PositionInterpolator15.FdKeyValue.EventIn);
+SafeAddRoute(Transform10, FieldVal20.EventOut, PositionInterpolator15.FdKeyValue.EventIn);
 { ROUTE DECLpoint_G1_PI1.value_changed TO DECLpoint_G1_node.set_translation }
-Transform10.AddRoute(PositionInterpolator15.AnyEvent('value_changed', True), Transform10.FdTranslation.EventIn);
+SafeAddRoute(Transform10, PositionInterpolator15.AnyEvent('value_changed', False), Transform10.AnyEvent('set_translation', False));
 Group7.FdChildren.Add(Transform10);
 Transform26 := TTransformNode.Create;
 Transform26.X3DName := 'DECLpoint_G2_node';
@@ -2418,13 +2433,13 @@ TimeSensor37.CycleInterval := 3;
 TimeSensor37.Loop := True;
 Transform26.FdChildren.Add(TimeSensor37);
 { ROUTE DECLpoint_G2_CL1.cycleTime TO DECLpoint_G2_MB1.set_location }
-Transform26.AddRoute(TimeSensor37.EventCycleTime, FieldVal35.EventIn);
+SafeAddRoute(Transform26, TimeSensor37.EventCycleTime, FieldVal35.EventIn);
 { ROUTE DECLpoint_G2_CL1.fraction_changed TO DECLpoint_G2_PI1.set_fraction }
-Transform26.AddRoute(TimeSensor37.AnyEvent('fraction_changed', True), PositionInterpolator31.EventSet_fraction);
+SafeAddRoute(Transform26, TimeSensor37.AnyEvent('fraction_changed', False), PositionInterpolator31.EventSet_fraction);
 { ROUTE DECLpoint_G2_MB1.keyValue TO DECLpoint_G2_PI1.keyValue }
-Transform26.AddRoute(FieldVal36.EventOut, PositionInterpolator31.FdKeyValue.EventIn);
+SafeAddRoute(Transform26, FieldVal36.EventOut, PositionInterpolator31.FdKeyValue.EventIn);
 { ROUTE DECLpoint_G2_PI1.value_changed TO DECLpoint_G2_node.set_translation }
-Transform26.AddRoute(PositionInterpolator31.AnyEvent('value_changed', True), Transform26.FdTranslation.EventIn);
+SafeAddRoute(Transform26, PositionInterpolator31.AnyEvent('value_changed', False), Transform26.AnyEvent('set_translation', False));
 Group7.FdChildren.Add(Transform26);
 Group42 := TGroupNode.Create;
 Transform43 := TTransformNode.Create;
@@ -2475,9 +2490,9 @@ Script49.SetUrl(['compiled:' + LineEnding +
 Group42.FdChildren.Add(Script49);
 Group7.FdChildren.Add(Group42);
 { ROUTE DECLpoint_G1_node.translation TO DECLx3dconnector_connector1_S1.set_startpoint }
-Group7.AddRoute(Transform10.FdTranslation.EventOut, FieldVal58.EventIn);
+SafeAddRoute(Group7, Transform10.FdTranslation.EventOut, FieldVal58.EventIn);
 { ROUTE DECLpoint_G2_node.translation TO DECLx3dconnector_connector1_S1.set_endpoint }
-Group7.AddRoute(Transform26.FdTranslation.EventOut, FieldVal59.EventIn);
+SafeAddRoute(Group7, Transform26.FdTranslation.EventOut, FieldVal59.EventIn);
 X3D0.AddChildren([Group7]);
 end;
 

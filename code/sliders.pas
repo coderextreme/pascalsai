@@ -14,7 +14,22 @@ function HandleKeyslidersScripts(const AKey: String; const AShift: Boolean = Fal
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -2309,9 +2324,9 @@ Script60.SetUrl(['compiled:' + LineEnding +
   'set_resolution=Script60_set_resolution']);
 Layer17.FdChildren.Add(Script60);
 { ROUTE OrbitScript.coordIndexes TO Orbit.set_coordIndex }
-Layer17.AddRoute(FieldVal62.EventOut, IndexedFaceSet56.EventSet_coordIndex);
+SafeAddRoute(Layer17, FieldVal62.EventOut, IndexedFaceSet56.EventSet_coordIndex);
 { ROUTE OrbitScript.coordinates TO OrbitCoordinates.set_point }
-Layer17.AddRoute(FieldVal61.EventOut, Coordinate57.FdPoint.EventIn);
+SafeAddRoute(Layer17, FieldVal61.EventOut, Coordinate57.AnyEvent('set_point', False));
 LayerSet16.FdLayers.Add(Layer17);
 LayoutLayer72 := TLayoutLayerNode.Create;
 LayoutLayer72.Pickable := True;
@@ -2468,75 +2483,141 @@ Script107.SetUrl(['compiled:' + LineEnding +
   'newTranslation=Script107_newTranslation']);
 Group95.FdChildren.Add(Script107);
 { ROUTE protoSensor.translation_changed TO protoTransform.set_translation }
-Group95.AddRoute(PlaneSensor98.AnyEvent('translation_changed', True), Transform97.FdTranslation.EventIn);
+SafeAddRoute(Group95, PlaneSensor98.AnyEvent('translation_changed', False), Transform97.AnyEvent('set_translation', False));
 { ROUTE protoSensor.translation_changed TO protoValueTransformerScript.newTranslation }
-Group95.AddRoute(PlaneSensor98.AnyEvent('translation_changed', True), FieldVal110);
+SafeAddRoute(Group95, PlaneSensor98.AnyEvent('translation_changed', False), FieldVal110);
 { ROUTE protoValueTransformerScript.protoText TO protoText.string }
-Group95.AddRoute(FieldVal113.EventOut, Text103.FdString.EventIn);
+SafeAddRoute(Group95, FieldVal113.EventOut, Text103.FdString.EventIn);
 ProtoDeclare87.Node.FdChildren.Add(Group95);
 X3D0.AddPrototype(ProtoDeclare87);
 ProtoInstance117 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance117.X3DName := 'aPI';
-if ProtoInstance117.Field('sliderTranslation') <> nil then (ProtoInstance117.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.7, 0);
-if ProtoInstance117.Field('textString') <> nil then (ProtoInstance117.Field('textString') as TMFString).Send(['a=']);
-if ProtoInstance117.Field('parameterScale') <> nil then (ProtoInstance117.Field('parameterScale') as TSFFloat).Value := 30;
-if ProtoInstance117.Field('parameterName') <> nil then (ProtoInstance117.Field('parameterName') as TSFString).Value := 'a';
-if ProtoInstance117.Field('orbScript') <> nil then (ProtoInstance117.Field('orbScript') as TSFNode).Value := Script60;
-ProtoInstance117Inst := ProtoInstance117.Instantiate;
-LayoutLayer72.FdChildren.Add(ProtoInstance117Inst);
+if (ProtoInstance117 <> nil) and (ProtoInstance117.Field('sliderTranslation') <> nil) then (ProtoInstance117.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.7, 0);
+if (ProtoInstance117 <> nil) and (ProtoInstance117.Field('textString') <> nil) then (ProtoInstance117.Field('textString') as TMFString).Send(['a=']);
+if (ProtoInstance117 <> nil) and (ProtoInstance117.Field('parameterScale') <> nil) then (ProtoInstance117.Field('parameterScale') as TSFFloat).Value := 30;
+if (ProtoInstance117 <> nil) and (ProtoInstance117.Field('parameterName') <> nil) then (ProtoInstance117.Field('parameterName') as TSFString).Value := 'a';
+if (ProtoInstance117 <> nil) and (ProtoInstance117.Field('orbScript') <> nil) then (ProtoInstance117.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance117Inst := nil;
+if ProtoInstance117 <> nil then
+  try
+    ProtoInstance117Inst := ProtoInstance117.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance117);
+      ProtoInstance117Inst := nil;
+    end;
+  end;
+if ProtoInstance117Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance117Inst);
 end;
 
 procedure InitslidersPart8;
 begin
 ProtoInstance124 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance124.X3DName := 'bPI';
-if ProtoInstance124.Field('sliderTranslation') <> nil then (ProtoInstance124.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.4, 0);
-if ProtoInstance124.Field('textString') <> nil then (ProtoInstance124.Field('textString') as TMFString).Send(['b=']);
-if ProtoInstance124.Field('parameterScale') <> nil then (ProtoInstance124.Field('parameterScale') as TSFFloat).Value := 30;
-if ProtoInstance124.Field('parameterName') <> nil then (ProtoInstance124.Field('parameterName') as TSFString).Value := 'b';
-if ProtoInstance124.Field('orbScript') <> nil then (ProtoInstance124.Field('orbScript') as TSFNode).Value := Script60;
-ProtoInstance124Inst := ProtoInstance124.Instantiate;
-LayoutLayer72.FdChildren.Add(ProtoInstance124Inst);
+if (ProtoInstance124 <> nil) and (ProtoInstance124.Field('sliderTranslation') <> nil) then (ProtoInstance124.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.4, 0);
+if (ProtoInstance124 <> nil) and (ProtoInstance124.Field('textString') <> nil) then (ProtoInstance124.Field('textString') as TMFString).Send(['b=']);
+if (ProtoInstance124 <> nil) and (ProtoInstance124.Field('parameterScale') <> nil) then (ProtoInstance124.Field('parameterScale') as TSFFloat).Value := 30;
+if (ProtoInstance124 <> nil) and (ProtoInstance124.Field('parameterName') <> nil) then (ProtoInstance124.Field('parameterName') as TSFString).Value := 'b';
+if (ProtoInstance124 <> nil) and (ProtoInstance124.Field('orbScript') <> nil) then (ProtoInstance124.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance124Inst := nil;
+if ProtoInstance124 <> nil then
+  try
+    ProtoInstance124Inst := ProtoInstance124.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance124);
+      ProtoInstance124Inst := nil;
+    end;
+  end;
+if ProtoInstance124Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance124Inst);
 ProtoInstance131 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance131.X3DName := 'cPI';
-if ProtoInstance131.Field('sliderTranslation') <> nil then (ProtoInstance131.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.1, 0);
-if ProtoInstance131.Field('textString') <> nil then (ProtoInstance131.Field('textString') as TMFString).Send(['c=']);
-if ProtoInstance131.Field('parameterScale') <> nil then (ProtoInstance131.Field('parameterScale') as TSFFloat).Value := 20;
-if ProtoInstance131.Field('parameterName') <> nil then (ProtoInstance131.Field('parameterName') as TSFString).Value := 'c';
-if ProtoInstance131.Field('orbScript') <> nil then (ProtoInstance131.Field('orbScript') as TSFNode).Value := Script60;
-ProtoInstance131Inst := ProtoInstance131.Instantiate;
-LayoutLayer72.FdChildren.Add(ProtoInstance131Inst);
+if (ProtoInstance131 <> nil) and (ProtoInstance131.Field('sliderTranslation') <> nil) then (ProtoInstance131.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.1, 0);
+if (ProtoInstance131 <> nil) and (ProtoInstance131.Field('textString') <> nil) then (ProtoInstance131.Field('textString') as TMFString).Send(['c=']);
+if (ProtoInstance131 <> nil) and (ProtoInstance131.Field('parameterScale') <> nil) then (ProtoInstance131.Field('parameterScale') as TSFFloat).Value := 20;
+if (ProtoInstance131 <> nil) and (ProtoInstance131.Field('parameterName') <> nil) then (ProtoInstance131.Field('parameterName') as TSFString).Value := 'c';
+if (ProtoInstance131 <> nil) and (ProtoInstance131.Field('orbScript') <> nil) then (ProtoInstance131.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance131Inst := nil;
+if ProtoInstance131 <> nil then
+  try
+    ProtoInstance131Inst := ProtoInstance131.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance131);
+      ProtoInstance131Inst := nil;
+    end;
+  end;
+if ProtoInstance131Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance131Inst);
 ProtoInstance138 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance138.X3DName := 'dPI';
-if ProtoInstance138.Field('sliderTranslation') <> nil then (ProtoInstance138.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.2, 0);
-if ProtoInstance138.Field('textString') <> nil then (ProtoInstance138.Field('textString') as TMFString).Send(['d=']);
-if ProtoInstance138.Field('parameterScale') <> nil then (ProtoInstance138.Field('parameterScale') as TSFFloat).Value := 20;
-if ProtoInstance138.Field('parameterName') <> nil then (ProtoInstance138.Field('parameterName') as TSFString).Value := 'd';
-if ProtoInstance138.Field('orbScript') <> nil then (ProtoInstance138.Field('orbScript') as TSFNode).Value := Script60;
-ProtoInstance138Inst := ProtoInstance138.Instantiate;
-LayoutLayer72.FdChildren.Add(ProtoInstance138Inst);
+if (ProtoInstance138 <> nil) and (ProtoInstance138.Field('sliderTranslation') <> nil) then (ProtoInstance138.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.2, 0);
+if (ProtoInstance138 <> nil) and (ProtoInstance138.Field('textString') <> nil) then (ProtoInstance138.Field('textString') as TMFString).Send(['d=']);
+if (ProtoInstance138 <> nil) and (ProtoInstance138.Field('parameterScale') <> nil) then (ProtoInstance138.Field('parameterScale') as TSFFloat).Value := 20;
+if (ProtoInstance138 <> nil) and (ProtoInstance138.Field('parameterName') <> nil) then (ProtoInstance138.Field('parameterName') as TSFString).Value := 'd';
+if (ProtoInstance138 <> nil) and (ProtoInstance138.Field('orbScript') <> nil) then (ProtoInstance138.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance138Inst := nil;
+if ProtoInstance138 <> nil then
+  try
+    ProtoInstance138Inst := ProtoInstance138.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance138);
+      ProtoInstance138Inst := nil;
+    end;
+  end;
+if ProtoInstance138Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance138Inst);
 ProtoInstance145 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance145.X3DName := 'tdeltaPI';
-if ProtoInstance145.Field('sliderTranslation') <> nil then (ProtoInstance145.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.5, 0);
-if ProtoInstance145.Field('textString') <> nil then (ProtoInstance145.Field('textString') as TMFString).Send(['tdelta=']);
-if ProtoInstance145.Field('parameterScale') <> nil then (ProtoInstance145.Field('parameterScale') as TSFFloat).Value := 6.28;
-if ProtoInstance145.Field('parameterName') <> nil then (ProtoInstance145.Field('parameterName') as TSFString).Value := 'tdelta';
-if ProtoInstance145.Field('orbScript') <> nil then (ProtoInstance145.Field('orbScript') as TSFNode).Value := Script60;
-ProtoInstance145Inst := ProtoInstance145.Instantiate;
-LayoutLayer72.FdChildren.Add(ProtoInstance145Inst);
+if (ProtoInstance145 <> nil) and (ProtoInstance145.Field('sliderTranslation') <> nil) then (ProtoInstance145.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.5, 0);
+if (ProtoInstance145 <> nil) and (ProtoInstance145.Field('textString') <> nil) then (ProtoInstance145.Field('textString') as TMFString).Send(['tdelta=']);
+if (ProtoInstance145 <> nil) and (ProtoInstance145.Field('parameterScale') <> nil) then (ProtoInstance145.Field('parameterScale') as TSFFloat).Value := 6.28;
+if (ProtoInstance145 <> nil) and (ProtoInstance145.Field('parameterName') <> nil) then (ProtoInstance145.Field('parameterName') as TSFString).Value := 'tdelta';
+if (ProtoInstance145 <> nil) and (ProtoInstance145.Field('orbScript') <> nil) then (ProtoInstance145.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance145Inst := nil;
+if ProtoInstance145 <> nil then
+  try
+    ProtoInstance145Inst := ProtoInstance145.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance145);
+      ProtoInstance145Inst := nil;
+    end;
+  end;
+if ProtoInstance145Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance145Inst);
 ProtoInstance152 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
 ProtoInstance152.X3DName := 'pdeltaPI';
-if ProtoInstance152.Field('sliderTranslation') <> nil then (ProtoInstance152.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.8, 0);
-if ProtoInstance152.Field('textString') <> nil then (ProtoInstance152.Field('textString') as TMFString).Send(['pdelta=']);
+if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('sliderTranslation') <> nil) then (ProtoInstance152.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.8, 0);
+if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('textString') <> nil) then (ProtoInstance152.Field('textString') as TMFString).Send(['pdelta=']);
 end;
 
 procedure InitslidersPart9;
 begin
-if ProtoInstance152.Field('parameterScale') <> nil then (ProtoInstance152.Field('parameterScale') as TSFFloat).Value := 6.28;
-if ProtoInstance152.Field('parameterName') <> nil then (ProtoInstance152.Field('parameterName') as TSFString).Value := 'pdelta';
-if ProtoInstance152.Field('orbScript') <> nil then (ProtoInstance152.Field('orbScript') as TSFNode).Value := Script60;
-ProtoInstance152Inst := ProtoInstance152.Instantiate;
-LayoutLayer72.FdChildren.Add(ProtoInstance152Inst);
+if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('parameterScale') <> nil) then (ProtoInstance152.Field('parameterScale') as TSFFloat).Value := 6.28;
+if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('parameterName') <> nil) then (ProtoInstance152.Field('parameterName') as TSFString).Value := 'pdelta';
+if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('orbScript') <> nil) then (ProtoInstance152.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance152Inst := nil;
+if ProtoInstance152 <> nil then
+  try
+    ProtoInstance152Inst := ProtoInstance152.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance152);
+      ProtoInstance152Inst := nil;
+    end;
+  end;
+if ProtoInstance152Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance152Inst);
 LayerSet16.FdLayers.Add(LayoutLayer72);
 Layer159 := TLayerNode.Create;
 Layer159.Pickable := True;

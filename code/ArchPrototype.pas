@@ -10,7 +10,22 @@ function CreateArchPrototype: TX3DRootNode;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors;
+uses Classes, SysUtils, X3DLoad, CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -288,24 +303,35 @@ Script40.FieldOrEvent('archHalfFilled', True).IsClauseNamesAdd('archHalfFilled')
 Script40.FieldOrEvent('lintel', True).IsClauseNamesAdd('lintel');
 ProtoDeclare17.Node.FdChildren.Add(Script40);
 { ROUTE ArchPrototypeScript.computedScale TO ArchTransform.scale }
-ProtoDeclare17.Node.AddRoute(FieldVal53, Transform34.FdScale.EventIn);
+SafeAddRoute(ProtoDeclare17.Node, FieldVal53, Transform34.FdScale.EventIn);
 { ROUTE ArchPrototypeScript.pointOut TO ArchChord.point }
-ProtoDeclare17.Node.AddRoute(FieldVal54, Coordinate37.FdPoint.EventIn);
+SafeAddRoute(ProtoDeclare17.Node, FieldVal54, Coordinate37.FdPoint.EventIn);
 { ROUTE ArchPrototypeScript.indexOut TO ArchIndex.set_coordIndex }
-ProtoDeclare17.Node.AddRoute(FieldVal55, IndexedFaceSet36.EventSet_coordIndex);
+SafeAddRoute(ProtoDeclare17.Node, FieldVal55, IndexedFaceSet36.EventSet_coordIndex);
 X3D0.AddPrototype(ProtoDeclare17);
 ProtoInstance59 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare17);
 ProtoInstance59.X3DName := 'ArchInstance';
-if ProtoInstance59.Field('diffuseColor') <> nil then (ProtoInstance59.Field('diffuseColor') as TSFColor).Value := Vector3(0.5, 0.3, 0.6);
-if ProtoInstance59.Field('emissiveColor') <> nil then (ProtoInstance59.Field('emissiveColor') as TSFColor).Value := Vector3(0.5, 0.3, 0.6);
-if ProtoInstance59.Field('clearSpanWidth') <> nil then (ProtoInstance59.Field('clearSpanWidth') as TSFFloat).Value := 5;
-if ProtoInstance59.Field('riseHeight') <> nil then (ProtoInstance59.Field('riseHeight') as TSFFloat).Value := 2.5;
-if ProtoInstance59.Field('depth') <> nil then (ProtoInstance59.Field('depth') as TSFFloat).Value := 2;
-if ProtoInstance59.Field('topAbutmentHeight') <> nil then (ProtoInstance59.Field('topAbutmentHeight') as TSFFloat).Value := 0.6;
-if ProtoInstance59.Field('pierWidth') <> nil then (ProtoInstance59.Field('pierWidth') as TSFFloat).Value := 1;
-if ProtoInstance59.Field('pierHeight') <> nil then (ProtoInstance59.Field('pierHeight') as TSFFloat).Value := 2;
-ProtoInstance59Inst := ProtoInstance59.Instantiate;
-Group15.FdChildren.Add(ProtoInstance59Inst);
+if (ProtoInstance59 <> nil) and (ProtoInstance59.Field('diffuseColor') <> nil) then (ProtoInstance59.Field('diffuseColor') as TSFColor).Value := Vector3(0.5, 0.3, 0.6);
+if (ProtoInstance59 <> nil) and (ProtoInstance59.Field('emissiveColor') <> nil) then (ProtoInstance59.Field('emissiveColor') as TSFColor).Value := Vector3(0.5, 0.3, 0.6);
+if (ProtoInstance59 <> nil) and (ProtoInstance59.Field('clearSpanWidth') <> nil) then (ProtoInstance59.Field('clearSpanWidth') as TSFFloat).Value := 5;
+if (ProtoInstance59 <> nil) and (ProtoInstance59.Field('riseHeight') <> nil) then (ProtoInstance59.Field('riseHeight') as TSFFloat).Value := 2.5;
+if (ProtoInstance59 <> nil) and (ProtoInstance59.Field('depth') <> nil) then (ProtoInstance59.Field('depth') as TSFFloat).Value := 2;
+if (ProtoInstance59 <> nil) and (ProtoInstance59.Field('topAbutmentHeight') <> nil) then (ProtoInstance59.Field('topAbutmentHeight') as TSFFloat).Value := 0.6;
+if (ProtoInstance59 <> nil) and (ProtoInstance59.Field('pierWidth') <> nil) then (ProtoInstance59.Field('pierWidth') as TSFFloat).Value := 1;
+if (ProtoInstance59 <> nil) and (ProtoInstance59.Field('pierHeight') <> nil) then (ProtoInstance59.Field('pierHeight') as TSFFloat).Value := 2;
+ProtoInstance59Inst := nil;
+if ProtoInstance59 <> nil then
+  try
+    ProtoInstance59Inst := ProtoInstance59.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance59);
+      ProtoInstance59Inst := nil;
+    end;
+  end;
+if ProtoInstance59Inst <> nil then Group15.FdChildren.Add(ProtoInstance59Inst);
 Shape68 := TShapeNode.Create;
 Text69 := TTextNode.Create;
 Text69.SetText(['TODO: internal and external', 'prototype tests', 'ArchPrototype.x3d']);

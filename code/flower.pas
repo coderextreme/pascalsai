@@ -14,7 +14,22 @@ function HandleKeyflowerScripts(const AKey: String; const AShift: Boolean = Fals
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TScript18Script_JsTimerKind = (TScript18Script_tkSayLater, TScript18Script_tkDelayedBeep, TScript18Script_tkGeneric);
@@ -853,11 +868,11 @@ TimeSensor22.CycleInterval := 16;
 TimeSensor22.Loop := True;
 Group7.FdChildren.Add(TimeSensor22);
 { ROUTE OrbitScript.coordIndexes TO Orbit.set_coordIndex }
-Group7.AddRoute(FieldVal21, IndexedFaceSet16.EventSet_coordIndex);
+SafeAddRoute(Group7, FieldVal21, IndexedFaceSet16.EventSet_coordIndex);
 { ROUTE OrbitScript.coordinates TO OrbitCoordinates.point }
-Group7.AddRoute(FieldVal20, Coordinate17.FdPoint.EventIn);
+SafeAddRoute(Group7, FieldVal20, Coordinate17.FdPoint.EventIn);
 { ROUTE Clock.fraction_changed TO OrbitScript.set_fraction }
-Group7.AddRoute(TimeSensor22.AnyEvent('fraction_changed', True), FieldVal19);
+SafeAddRoute(Group7, TimeSensor22.AnyEvent('fraction_changed', False), FieldVal19);
 X3D0.AddChildren([Group7]);
 end;
 

@@ -10,7 +10,22 @@ function CreateJinSkeletonAndOneMeshToBeScaled4: TX3DRootNode;
 
 implementation
 
-uses CastleVectors, Math;
+uses CastleVectors, Math, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -4663,9 +4678,9 @@ Transform166.FdChildren.Add(Shape58);
 Transform45.FdChildren.Add(Transform166);
 Transform44.FdChildren.Add(Transform45);
 { ROUTE HudProx.position_changed TO HudXform.set_translation }
-Transform44.AddRoute(ProximitySensor43.AnyEvent('position_changed', True), Transform44.FdTranslation.EventIn);
+SafeAddRoute(Transform44, ProximitySensor43.AnyEvent('position_changed', False), Transform44.AnyEvent('set_translation', False));
 { ROUTE HudProx.orientation_changed TO HudXform.set_rotation }
-Transform44.AddRoute(ProximitySensor43.AnyEvent('orientation_changed', True), Transform44.FdRotation.EventIn);
+SafeAddRoute(Transform44, ProximitySensor43.AnyEvent('orientation_changed', False), Transform44.AnyEvent('set_rotation', False));
 { </Group> HUD includes DEFs of shapes for Jin, Jin appears near Menu. }
 { Joint center and Joint hierarchy connections }
 Transform175 := TTransformNode.Create;
@@ -11931,327 +11946,327 @@ OrientationInterpolator2474.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0
 Group2326.FdChildren.Add(OrientationInterpolator2474);
 { Timer to Interpolators }
 { ROUTE DefaultTimer.fraction_changed TO Default_humanoid_root_TranslationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), PositionInterpolator2328.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), PositionInterpolator2328.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_humanoid_root_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2329.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2329.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_sacroiliac_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2330.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2330.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_hip_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2331.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2331.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_knee_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2332.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2332.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_talocrural_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2333.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2333.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2334.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2334.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2335.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2335.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2336.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2336.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part178;
 begin
 { ROUTE DefaultTimer.fraction_changed TO Default_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2337.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2337.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2338.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2338.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2339.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2339.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2340.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2340.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2341.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2341.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2342.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2342.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2343.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2343.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2344.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2344.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2345.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2345.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2346.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2346.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2347.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2347.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2348.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2348.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_calcaneocuboid_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2349.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2349.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_transversetarsal_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2350.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2350.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2351.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2351.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2352.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2352.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2353.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2353.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2354.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2354.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2355.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2355.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2356.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2356.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part179;
 begin
 { ROUTE DefaultTimer.fraction_changed TO Default_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2357.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2357.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2358.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2358.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_hip_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2359.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2359.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_knee_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2360.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2360.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_talocrural_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2361.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2361.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2362.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2362.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2363.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2363.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2364.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2364.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2365.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2365.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2366.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2366.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2367.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2367.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2368.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2368.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2369.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2369.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2370.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2370.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2371.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2371.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2372.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2372.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2373.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2373.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2374.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2374.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2375.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2375.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2376.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2376.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part180;
 begin
 { ROUTE DefaultTimer.fraction_changed TO Default_r_calcaneocuboid_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2377.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2377.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_transversetarsal_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2378.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2378.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2379.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2379.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2380.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2380.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2381.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2381.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2382.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2382.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2383.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2383.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2384.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2384.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2385.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2385.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2386.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2386.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vl5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2387.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2387.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vl4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2388.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2388.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vl3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2389.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2389.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vl2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2390.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2390.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vl1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2391.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2391.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vt12_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2392.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2392.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vt11_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2393.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2393.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vt10_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2394.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2394.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vt9_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2395.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2395.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vt8_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2396.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2396.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part181;
 begin
 { ROUTE DefaultTimer.fraction_changed TO Default_vt7_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2397.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2397.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vt6_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2398.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2398.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vt5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2399.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2399.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vt4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2400.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2400.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vt3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2401.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2401.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vt2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2402.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2402.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vt1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2403.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2403.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vc7_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2404.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2404.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vc6_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2405.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2405.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vc5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2406.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2406.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vc4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2407.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2407.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vc3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2408.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2408.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vc2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2409.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2409.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_vc1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2410.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2410.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_skullbase_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2411.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2411.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_eyelid_joint_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2412.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2412.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_eyelid_joint_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2413.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2413.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2414.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2414.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2415.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2415.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2416.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2416.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part182;
 begin
 { ROUTE DefaultTimer.fraction_changed TO Default_r_eyebrow_joint_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2417.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2417.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_temporomandibular_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2418.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2418.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_sternoclavicular_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2419.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2419.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_acromioclavicular_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2420.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2420.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_shoulder_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2421.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2421.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_elbow_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2422.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2422.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_radiocarpal_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2423.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2423.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_midcarpal_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2424.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2424.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2425.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2425.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2426.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2426.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2427.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2427.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_midcarpal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2428.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2428.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2429.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2429.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2430.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2430.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2431.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2431.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2432.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2432.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_midcarpal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2433.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2433.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2434.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2434.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2435.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2435.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2436.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2436.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part183;
 begin
 { ROUTE DefaultTimer.fraction_changed TO Default_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2437.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2437.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2438.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2438.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2439.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2439.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2440.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2440.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2441.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2441.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2442.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2442.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2443.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2443.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2444.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2444.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2445.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2445.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2446.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2446.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2447.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2447.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2448.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2448.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_shoulder_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2449.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2449.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_elbow_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2450.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2450.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_radiocarpal_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2451.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2451.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_midcarpal_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2452.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2452.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2453.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2453.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2454.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2454.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2455.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2455.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_midcarpal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2456.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2456.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part184;
 begin
 { ROUTE DefaultTimer.fraction_changed TO Default_r_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2457.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2457.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2458.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2458.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2459.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2459.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2460.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2460.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_midcarpal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2461.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2461.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2462.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2462.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2463.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2463.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2464.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2464.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2465.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2465.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2466.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2466.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2467.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2467.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2468.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2468.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2469.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2469.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2470.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2470.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2471.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2471.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2472.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2472.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2473.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2473.EventSet_fraction);
 { ROUTE DefaultTimer.fraction_changed TO Default_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2326.AddRoute(TimeSensor2327.AnyEvent('fraction_changed', True), OrientationInterpolator2474.EventSet_fraction);
+SafeAddRoute(Group2326, TimeSensor2327.AnyEvent('fraction_changed', False), OrientationInterpolator2474.EventSet_fraction);
 { Interpolators to Joints Deleted }
 Group3.FdChildren.Add(Group2326);
 Group2622 := TGroupNode.Create;
@@ -13075,327 +13090,327 @@ OrientationInterpolator2770.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0
 Group2622.FdChildren.Add(OrientationInterpolator2770);
 { Timer to Interpolators }
 { ROUTE PoseTTimer.fraction_changed TO PoseT_humanoid_root_TranslationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), PositionInterpolator2624.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), PositionInterpolator2624.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_humanoid_root_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2625.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2625.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_sacroiliac_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2626.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2626.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_hip_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2627.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2627.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_knee_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2628.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2628.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_talocrural_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2629.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2629.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2630.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2630.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2631.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2631.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2632.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2632.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part204;
 begin
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2633.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2633.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2634.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2634.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2635.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2635.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2636.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2636.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2637.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2637.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2638.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2638.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2639.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2639.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2640.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2640.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2641.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2641.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2642.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2642.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2643.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2643.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2644.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2644.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_calcaneocuboid_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2645.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2645.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_transversetarsal_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2646.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2646.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2647.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2647.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2648.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2648.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2649.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2649.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2650.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2650.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2651.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2651.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2652.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2652.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part205;
 begin
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2653.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2653.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2654.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2654.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_hip_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2655.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2655.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_knee_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2656.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2656.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_talocrural_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2657.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2657.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2658.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2658.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2659.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2659.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2660.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2660.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2661.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2661.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2662.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2662.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2663.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2663.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2664.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2664.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2665.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2665.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2666.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2666.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2667.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2667.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2668.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2668.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2669.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2669.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2670.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2670.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2671.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2671.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2672.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2672.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part206;
 begin
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_calcaneocuboid_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2673.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2673.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_transversetarsal_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2674.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2674.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2675.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2675.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2676.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2676.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2677.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2677.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2678.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2678.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2679.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2679.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2680.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2680.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2681.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2681.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2682.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2682.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vl5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2683.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2683.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vl4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2684.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2684.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vl3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2685.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2685.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vl2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2686.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2686.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vl1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2687.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2687.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vt12_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2688.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2688.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vt11_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2689.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2689.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vt10_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2690.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2690.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vt9_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2691.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2691.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vt8_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2692.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2692.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part207;
 begin
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vt7_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2693.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2693.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vt6_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2694.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2694.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vt5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2695.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2695.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vt4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2696.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2696.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vt3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2697.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2697.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vt2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2698.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2698.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vt1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2699.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2699.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vc7_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2700.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2700.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vc6_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2701.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2701.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vc5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2702.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2702.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vc4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2703.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2703.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vc3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2704.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2704.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vc2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2705.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2705.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_vc1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2706.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2706.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_skullbase_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2707.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2707.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_eyelid_joint_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2708.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2708.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_eyelid_joint_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2709.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2709.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2710.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2710.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2711.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2711.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2712.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2712.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part208;
 begin
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_eyebrow_joint_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2713.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2713.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_temporomandibular_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2714.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2714.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_sternoclavicular_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2715.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2715.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_acromioclavicular_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2716.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2716.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_shoulder_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2717.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2717.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_elbow_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2718.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2718.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_radiocarpal_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2719.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2719.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_midcarpal_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2720.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2720.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2721.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2721.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2722.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2722.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2723.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2723.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_midcarpal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2724.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2724.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2725.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2725.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2726.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2726.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2727.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2727.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2728.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2728.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_midcarpal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2729.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2729.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2730.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2730.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2731.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2731.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2732.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2732.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part209;
 begin
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2733.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2733.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2734.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2734.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2735.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2735.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2736.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2736.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2737.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2737.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2738.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2738.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2739.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2739.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2740.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2740.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2741.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2741.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2742.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2742.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2743.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2743.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2744.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2744.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_shoulder_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2745.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2745.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_elbow_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2746.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2746.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_radiocarpal_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2747.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2747.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_midcarpal_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2748.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2748.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2749.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2749.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2750.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2750.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2751.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2751.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_midcarpal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2752.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2752.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part210;
 begin
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2753.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2753.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2754.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2754.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2755.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2755.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2756.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2756.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_midcarpal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2757.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2757.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2758.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2758.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2759.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2759.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2760.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2760.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2761.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2761.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2762.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2762.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2763.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2763.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2764.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2764.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2765.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2765.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2766.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2766.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2767.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2767.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2768.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2768.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2769.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2769.EventSet_fraction);
 { ROUTE PoseTTimer.fraction_changed TO PoseT_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2622.AddRoute(TimeSensor2623.AnyEvent('fraction_changed', True), OrientationInterpolator2770.EventSet_fraction);
+SafeAddRoute(Group2622, TimeSensor2623.AnyEvent('fraction_changed', False), OrientationInterpolator2770.EventSet_fraction);
 { Interpolators to Joints Deleted }
 Group3.FdChildren.Add(Group2622);
 Group2918 := TGroupNode.Create;
@@ -14219,327 +14234,327 @@ OrientationInterpolator3066.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0
 Group2918.FdChildren.Add(OrientationInterpolator3066);
 { Timer to Interpolators }
 { ROUTE PoseATimer.fraction_changed TO PoseA_humanoid_root_TranslationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), PositionInterpolator2920.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), PositionInterpolator2920.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_humanoid_root_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2921.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2921.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_sacroiliac_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2922.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2922.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_hip_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2923.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2923.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_knee_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2924.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2924.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_talocrural_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2925.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2925.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2926.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2926.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2927.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2927.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2928.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2928.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part230;
 begin
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2929.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2929.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2930.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2930.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2931.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2931.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2932.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2932.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2933.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2933.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2934.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2934.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2935.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2935.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2936.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2936.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2937.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2937.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2938.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2938.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2939.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2939.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2940.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2940.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_calcaneocuboid_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2941.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2941.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_transversetarsal_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2942.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2942.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2943.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2943.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2944.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2944.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2945.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2945.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2946.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2946.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2947.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2947.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2948.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2948.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part231;
 begin
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2949.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2949.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2950.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2950.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_hip_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2951.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2951.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_knee_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2952.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2952.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_talocrural_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2953.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2953.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2954.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2954.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2955.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2955.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2956.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2956.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2957.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2957.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2958.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2958.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2959.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2959.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2960.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2960.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2961.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2961.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2962.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2962.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2963.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2963.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2964.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2964.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2965.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2965.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2966.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2966.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2967.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2967.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2968.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2968.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part232;
 begin
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_calcaneocuboid_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2969.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2969.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_transversetarsal_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2970.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2970.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2971.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2971.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2972.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2972.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2973.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2973.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2974.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2974.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2975.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2975.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2976.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2976.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2977.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2977.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2978.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2978.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vl5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2979.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2979.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vl4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2980.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2980.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vl3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2981.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2981.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vl2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2982.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2982.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vl1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2983.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2983.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vt12_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2984.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2984.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vt11_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2985.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2985.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vt10_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2986.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2986.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vt9_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2987.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2987.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vt8_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2988.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2988.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part233;
 begin
 { ROUTE PoseATimer.fraction_changed TO PoseA_vt7_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2989.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2989.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vt6_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2990.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2990.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vt5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2991.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2991.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vt4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2992.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2992.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vt3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2993.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2993.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vt2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2994.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2994.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vt1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2995.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2995.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vc7_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2996.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2996.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vc6_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2997.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2997.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vc5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2998.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2998.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vc4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator2999.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator2999.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vc3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3000.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3000.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vc2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3001.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3001.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_vc1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3002.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3002.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_skullbase_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3003.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3003.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_eyelid_joint_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3004.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3004.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_eyelid_joint_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3005.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3005.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3006.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3006.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3007.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3007.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3008.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3008.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part234;
 begin
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_eyebrow_joint_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3009.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3009.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_temporomandibular_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3010.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3010.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_sternoclavicular_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3011.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3011.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_acromioclavicular_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3012.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3012.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_shoulder_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3013.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3013.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_elbow_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3014.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3014.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_radiocarpal_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3015.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3015.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_midcarpal_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3016.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3016.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3017.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3017.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3018.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3018.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3019.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3019.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_midcarpal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3020.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3020.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3021.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3021.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3022.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3022.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3023.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3023.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3024.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3024.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_midcarpal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3025.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3025.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3026.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3026.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3027.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3027.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3028.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3028.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part235;
 begin
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3029.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3029.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3030.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3030.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3031.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3031.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3032.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3032.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3033.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3033.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3034.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3034.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3035.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3035.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3036.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3036.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3037.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3037.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3038.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3038.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3039.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3039.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3040.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3040.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_shoulder_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3041.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3041.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_elbow_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3042.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3042.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_radiocarpal_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3043.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3043.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_midcarpal_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3044.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3044.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3045.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3045.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3046.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3046.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3047.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3047.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_midcarpal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3048.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3048.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part236;
 begin
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3049.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3049.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3050.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3050.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3051.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3051.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3052.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3052.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_midcarpal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3053.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3053.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3054.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3054.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3055.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3055.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3056.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3056.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3057.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3057.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3058.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3058.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3059.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3059.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3060.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3060.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3061.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3061.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3062.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3062.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3063.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3063.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3064.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3064.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3065.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3065.EventSet_fraction);
 { ROUTE PoseATimer.fraction_changed TO PoseA_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group2918.AddRoute(TimeSensor2919.AnyEvent('fraction_changed', True), OrientationInterpolator3066.EventSet_fraction);
+SafeAddRoute(Group2918, TimeSensor2919.AnyEvent('fraction_changed', False), OrientationInterpolator3066.EventSet_fraction);
 { Interpolators to Joints Deleted }
 Group3.FdChildren.Add(Group2918);
 Group3214 := TGroupNode.Create;
@@ -15363,327 +15378,327 @@ OrientationInterpolator3362.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0
 Group3214.FdChildren.Add(OrientationInterpolator3362);
 { Timer to Interpolators }
 { ROUTE PoseHTimer.fraction_changed TO PoseH_humanoid_root_TranslationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), PositionInterpolator3216.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), PositionInterpolator3216.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_humanoid_root_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3217.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3217.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_sacroiliac_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3218.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3218.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_hip_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3219.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3219.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_knee_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3220.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3220.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_talocrural_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3221.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3221.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3222.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3222.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3223.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3223.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3224.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3224.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part256;
 begin
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3225.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3225.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3226.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3226.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3227.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3227.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3228.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3228.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3229.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3229.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3230.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3230.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3231.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3231.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3232.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3232.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3233.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3233.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3234.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3234.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3235.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3235.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3236.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3236.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_calcaneocuboid_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3237.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3237.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_transversetarsal_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3238.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3238.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3239.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3239.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3240.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3240.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3241.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3241.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3242.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3242.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3243.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3243.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3244.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3244.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part257;
 begin
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3245.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3245.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3246.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3246.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_hip_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3247.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3247.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_knee_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3248.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3248.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_talocrural_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3249.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3249.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3250.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3250.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3251.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3251.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3252.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3252.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3253.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3253.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3254.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3254.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3255.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3255.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3256.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3256.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3257.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3257.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3258.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3258.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3259.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3259.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3260.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3260.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3261.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3261.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3262.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3262.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3263.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3263.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3264.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3264.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part258;
 begin
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_calcaneocuboid_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3265.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3265.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_transversetarsal_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3266.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3266.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3267.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3267.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3268.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3268.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3269.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3269.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3270.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3270.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3271.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3271.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3272.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3272.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3273.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3273.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3274.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3274.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vl5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3275.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3275.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vl4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3276.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3276.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vl3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3277.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3277.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vl2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3278.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3278.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vl1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3279.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3279.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vt12_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3280.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3280.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vt11_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3281.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3281.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vt10_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3282.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3282.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vt9_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3283.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3283.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vt8_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3284.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3284.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part259;
 begin
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vt7_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3285.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3285.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vt6_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3286.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3286.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vt5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3287.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3287.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vt4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3288.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3288.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vt3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3289.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3289.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vt2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3290.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3290.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vt1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3291.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3291.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vc7_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3292.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3292.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vc6_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3293.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3293.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vc5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3294.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3294.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vc4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3295.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3295.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vc3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3296.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3296.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vc2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3297.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3297.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_vc1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3298.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3298.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_skullbase_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3299.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3299.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_eyelid_joint_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3300.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3300.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_eyelid_joint_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3301.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3301.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3302.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3302.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3303.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3303.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3304.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3304.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part260;
 begin
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_eyebrow_joint_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3305.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3305.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_temporomandibular_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3306.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3306.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_sternoclavicular_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3307.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3307.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_acromioclavicular_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3308.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3308.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_shoulder_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3309.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3309.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_elbow_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3310.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3310.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_radiocarpal_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3311.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3311.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_midcarpal_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3312.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3312.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3313.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3313.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3314.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3314.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3315.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3315.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_midcarpal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3316.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3316.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3317.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3317.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3318.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3318.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3319.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3319.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3320.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3320.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_midcarpal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3321.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3321.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3322.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3322.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3323.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3323.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3324.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3324.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part261;
 begin
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3325.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3325.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3326.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3326.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3327.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3327.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3328.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3328.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3329.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3329.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3330.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3330.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3331.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3331.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3332.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3332.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3333.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3333.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3334.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3334.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3335.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3335.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3336.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3336.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_shoulder_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3337.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3337.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_elbow_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3338.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3338.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_radiocarpal_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3339.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3339.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_midcarpal_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3340.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3340.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3341.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3341.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3342.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3342.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3343.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3343.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_midcarpal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3344.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3344.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part262;
 begin
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3345.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3345.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3346.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3346.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3347.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3347.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3348.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3348.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_midcarpal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3349.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3349.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3350.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3350.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3351.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3351.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3352.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3352.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3353.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3353.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3354.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3354.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3355.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3355.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3356.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3356.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3357.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3357.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3358.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3358.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3359.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3359.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3360.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3360.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3361.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3361.EventSet_fraction);
 { ROUTE PoseHTimer.fraction_changed TO PoseH_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3214.AddRoute(TimeSensor3215.AnyEvent('fraction_changed', True), OrientationInterpolator3362.EventSet_fraction);
+SafeAddRoute(Group3214, TimeSensor3215.AnyEvent('fraction_changed', False), OrientationInterpolator3362.EventSet_fraction);
 { Interpolators to Joints Deleted }
 Group3.FdChildren.Add(Group3214);
 Group3510 := TGroupNode.Create;
@@ -16506,327 +16521,327 @@ OrientationInterpolator3658.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0
 Group3510.FdChildren.Add(OrientationInterpolator3658);
 { Timer to Interpolators }
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_humanoid_root_TranslationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), PositionInterpolator3512.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), PositionInterpolator3512.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_humanoid_root_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3513.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3513.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_sacroiliac_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3514.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3514.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_hip_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3515.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3515.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_knee_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3516.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3516.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_talocrural_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3517.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3517.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3518.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3518.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3519.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3519.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3520.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3520.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part282;
 begin
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3521.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3521.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3522.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3522.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3523.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3523.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3524.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3524.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3525.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3525.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3526.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3526.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3527.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3527.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3528.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3528.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3529.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3529.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3530.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3530.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3531.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3531.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3532.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3532.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_calcaneocuboid_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3533.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3533.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_transversetarsal_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3534.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3534.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3535.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3535.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3536.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3536.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3537.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3537.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3538.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3538.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3539.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3539.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3540.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3540.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part283;
 begin
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3541.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3541.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3542.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3542.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_hip_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3543.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3543.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_knee_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3544.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3544.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_talocrural_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3545.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3545.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3546.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3546.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3547.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3547.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3548.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3548.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3549.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3549.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3550.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3550.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3551.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3551.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3552.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3552.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3553.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3553.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3554.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3554.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3555.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3555.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3556.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3556.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3557.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3557.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3558.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3558.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3559.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3559.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3560.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3560.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_calcaneocuboid_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part284;
 begin
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3561.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3561.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_transversetarsal_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3562.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3562.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3563.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3563.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3564.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3564.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3565.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3565.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3566.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3566.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3567.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3567.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3568.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3568.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3569.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3569.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3570.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3570.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vl5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3571.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3571.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vl4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3572.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3572.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vl3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3573.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3573.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vl2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3574.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3574.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vl1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3575.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3575.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vt12_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3576.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3576.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vt11_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3577.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3577.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vt10_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3578.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3578.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vt9_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3579.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3579.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vt8_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3580.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3580.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vt7_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part285;
 begin
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3581.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3581.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vt6_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3582.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3582.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vt5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3583.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3583.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vt4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3584.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3584.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vt3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3585.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3585.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vt2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3586.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3586.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vt1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3587.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3587.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vc7_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3588.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3588.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vc6_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3589.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3589.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vc5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3590.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3590.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vc4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3591.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3591.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vc3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3592.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3592.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vc2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3593.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3593.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_vc1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3594.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3594.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_skullbase_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3595.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3595.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_eyelid_joint_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3596.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3596.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_eyelid_joint_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3597.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3597.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3598.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3598.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3599.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3599.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3600.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3600.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_eyebrow_joint_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part286;
 begin
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3601.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3601.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_temporomandibular_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3602.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3602.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_sternoclavicular_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3603.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3603.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_acromioclavicular_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3604.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3604.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_shoulder_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3605.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3605.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_elbow_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3606.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3606.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_radiocarpal_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3607.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3607.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_midcarpal_1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3608.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3608.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3609.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3609.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3610.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3610.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3611.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3611.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_midcarpal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3612.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3612.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3613.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3613.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3614.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3614.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3615.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3615.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3616.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3616.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_midcarpal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3617.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3617.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3618.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3618.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3619.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3619.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3620.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3620.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part287;
 begin
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3621.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3621.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3622.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3622.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3623.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3623.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3624.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3624.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3625.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3625.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3626.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3626.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3627.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3627.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3628.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3628.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3629.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3629.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3630.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3630.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3631.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3631.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3632.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3632.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_shoulder_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3633.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3633.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_elbow_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3634.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3634.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_radiocarpal_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3635.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3635.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_midcarpal_1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3636.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3636.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3637.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3637.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3638.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3638.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3639.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3639.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_midcarpal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3640.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3640.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_carpometacarpal_2_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part288;
 begin
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3641.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3641.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3642.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3642.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3643.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3643.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3644.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3644.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_midcarpal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3645.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3645.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3646.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3646.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3647.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3647.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3648.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3648.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3649.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3649.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3650.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3650.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3651.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3651.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3652.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3652.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3653.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3653.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3654.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3654.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3655.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3655.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3656.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3656.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3657.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3657.EventSet_fraction);
 { ROUTE Pitch1Timer.fraction_changed TO Pitch1_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3510.AddRoute(TimeSensor3511.AnyEvent('fraction_changed', True), OrientationInterpolator3658.EventSet_fraction);
+SafeAddRoute(Group3510, TimeSensor3511.AnyEvent('fraction_changed', False), OrientationInterpolator3658.EventSet_fraction);
 { Interpolators to Joints Deleted }
 Group3.FdChildren.Add(Group3510);
 Group3806 := TGroupNode.Create;
@@ -17649,327 +17664,327 @@ OrientationInterpolator3954.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0
 Group3806.FdChildren.Add(OrientationInterpolator3954);
 { Timer to Interpolators }
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_humanoid_root_TranslationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), PositionInterpolator3808.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), PositionInterpolator3808.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_humanoid_root_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3809.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3809.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_sacroiliac_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3810.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3810.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_hip_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3811.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3811.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_knee_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3812.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3812.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_talocrural_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3813.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3813.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3814.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3814.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3815.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3815.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3816.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3816.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3817.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3817.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part308;
 begin
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3818.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3818.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3819.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3819.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3820.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3820.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3821.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3821.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3822.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3822.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3823.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3823.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3824.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3824.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3825.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3825.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3826.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3826.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3827.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3827.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3828.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3828.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_calcaneocuboid_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3829.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3829.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_transversetarsal_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3830.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3830.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3831.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3831.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3832.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3832.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3833.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3833.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3834.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3834.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3835.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3835.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3836.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3836.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3837.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3837.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part309;
 begin
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3838.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3838.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_hip_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3839.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3839.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_knee_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3840.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3840.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_talocrural_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3841.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3841.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3842.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3842.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3843.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3843.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3844.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3844.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3845.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3845.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3846.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3846.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3847.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3847.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3848.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3848.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3849.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3849.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3850.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3850.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3851.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3851.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3852.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3852.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3853.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3853.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3854.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3854.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3855.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3855.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3856.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3856.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_calcaneocuboid_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3857.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3857.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part310;
 begin
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_transversetarsal_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3858.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3858.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3859.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3859.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3860.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3860.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3861.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3861.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3862.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3862.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3863.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3863.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3864.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3864.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3865.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3865.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3866.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3866.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vl5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3867.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3867.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vl4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3868.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3868.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vl3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3869.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3869.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vl2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3870.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3870.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vl1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3871.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3871.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vt12_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3872.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3872.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vt11_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3873.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3873.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vt10_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3874.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3874.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vt9_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3875.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3875.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vt8_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3876.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3876.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vt7_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3877.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3877.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part311;
 begin
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vt6_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3878.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3878.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vt5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3879.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3879.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vt4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3880.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3880.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vt3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3881.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3881.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vt2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3882.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3882.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vt1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3883.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3883.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vc7_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3884.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3884.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vc6_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3885.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3885.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vc5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3886.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3886.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vc4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3887.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3887.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vc3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3888.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3888.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vc2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3889.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3889.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_vc1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3890.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3890.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_skullbase_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3891.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3891.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_eyelid_joint_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3892.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3892.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_eyelid_joint_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3893.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3893.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3894.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3894.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3895.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3895.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3896.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3896.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_eyebrow_joint_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3897.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3897.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part312;
 begin
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_temporomandibular_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3898.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3898.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_sternoclavicular_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3899.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3899.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_acromioclavicular_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3900.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3900.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_shoulder_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3901.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3901.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_elbow_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3902.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3902.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_radiocarpal_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3903.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3903.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_midcarpal_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3904.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3904.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3905.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3905.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3906.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3906.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3907.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3907.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_midcarpal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3908.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3908.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3909.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3909.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3910.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3910.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3911.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3911.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3912.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3912.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_midcarpal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3913.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3913.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3914.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3914.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3915.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3915.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3916.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3916.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3917.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3917.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part313;
 begin
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3918.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3918.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3919.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3919.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3920.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3920.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3921.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3921.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3922.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3922.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3923.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3923.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3924.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3924.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3925.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3925.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3926.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3926.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3927.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3927.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3928.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3928.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_shoulder_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3929.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3929.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_elbow_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3930.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3930.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_radiocarpal_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3931.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3931.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_midcarpal_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3932.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3932.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3933.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3933.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3934.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3934.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3935.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3935.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_midcarpal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3936.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3936.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3937.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3937.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part314;
 begin
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3938.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3938.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3939.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3939.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3940.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3940.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_midcarpal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3941.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3941.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3942.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3942.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3943.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3943.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3944.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3944.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3945.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3945.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3946.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3946.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3947.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3947.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3948.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3948.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3949.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3949.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3950.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3950.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3951.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3951.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3952.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3952.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3953.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3953.EventSet_fraction);
 { ROUTE Pitch2Timer.fraction_changed TO Pitch2_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group3806.AddRoute(TimeSensor3807.AnyEvent('fraction_changed', True), OrientationInterpolator3954.EventSet_fraction);
+SafeAddRoute(Group3806, TimeSensor3807.AnyEvent('fraction_changed', False), OrientationInterpolator3954.EventSet_fraction);
 { Interpolators to Joints Deleted }
 Group3.FdChildren.Add(Group3806);
 Group4102 := TGroupNode.Create;
@@ -18792,327 +18807,327 @@ OrientationInterpolator4250.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 1, 0, 0
 Group4102.FdChildren.Add(OrientationInterpolator4250);
 { Timer to Interpolators }
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_humanoid_root_TranslationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), PositionInterpolator4104.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), PositionInterpolator4104.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_humanoid_root_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4105.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4105.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_sacroiliac_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4106.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4106.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_hip_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4107.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4107.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_knee_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4108.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4108.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_talocrural_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4109.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4109.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4110.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4110.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4111.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4111.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4112.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4112.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4113.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4113.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part334;
 begin
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4114.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4114.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4115.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4115.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4116.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4116.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4117.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4117.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4118.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4118.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4119.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4119.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4120.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4120.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4121.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4121.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4122.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4122.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4123.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4123.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4124.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4124.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_calcaneocuboid_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4125.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4125.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_transversetarsal_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4126.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4126.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4127.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4127.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4128.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4128.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4129.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4129.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4130.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4130.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4131.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4131.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4132.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4132.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4133.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4133.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part335;
 begin
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4134.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4134.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_hip_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4135.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4135.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_knee_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4136.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4136.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_talocrural_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4137.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4137.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4138.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4138.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4139.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4139.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4140.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4140.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4141.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4141.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4142.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4142.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4143.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4143.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4144.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4144.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4145.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4145.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4146.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4146.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4147.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4147.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4148.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4148.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4149.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4149.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4150.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4150.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4151.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4151.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4152.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4152.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_calcaneocuboid_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4153.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4153.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_transversetarsal_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part336;
 begin
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4154.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4154.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4155.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4155.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4156.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4156.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4157.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4157.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4158.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4158.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4159.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4159.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4160.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4160.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4161.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4161.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4162.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4162.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vl5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4163.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4163.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vl4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4164.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4164.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vl3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4165.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4165.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vl2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4166.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4166.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vl1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4167.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4167.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vt12_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4168.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4168.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vt11_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4169.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4169.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vt10_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4170.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4170.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vt9_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4171.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4171.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vt8_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4172.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4172.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vt7_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4173.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4173.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vt6_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part337;
 begin
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4174.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4174.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vt5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4175.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4175.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vt4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4176.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4176.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vt3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4177.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4177.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vt2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4178.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4178.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vt1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4179.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4179.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vc7_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4180.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4180.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vc6_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4181.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4181.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vc5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4182.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4182.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vc4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4183.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4183.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vc3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4184.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4184.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vc2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4185.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4185.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_vc1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4186.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4186.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_skullbase_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4187.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4187.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_eyelid_joint_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4188.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4188.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_eyelid_joint_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4189.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4189.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4190.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4190.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4191.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4191.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4192.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4192.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_eyebrow_joint_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4193.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4193.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_temporomandibular_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part338;
 begin
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4194.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4194.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_sternoclavicular_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4195.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4195.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_acromioclavicular_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4196.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4196.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_shoulder_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4197.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4197.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_elbow_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4198.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4198.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_radiocarpal_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4199.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4199.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_midcarpal_1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4200.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4200.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4201.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4201.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4202.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4202.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4203.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4203.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_midcarpal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4204.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4204.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4205.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4205.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4206.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4206.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4207.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4207.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4208.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4208.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_midcarpal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4209.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4209.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4210.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4210.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4211.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4211.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4212.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4212.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4213.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4213.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_midcarpal_4_5_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part339;
 begin
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4214.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4214.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4215.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4215.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4216.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4216.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4217.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4217.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4218.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4218.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4219.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4219.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4220.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4220.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4221.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4221.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4222.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4222.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4223.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4223.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4224.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4224.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_shoulder_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4225.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4225.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_elbow_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4226.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4226.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_radiocarpal_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4227.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4227.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_midcarpal_1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4228.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4228.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4229.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4229.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4230.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4230.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4231.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4231.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_midcarpal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4232.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4232.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4233.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4233.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part340;
 begin
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4234.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4234.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4235.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4235.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4236.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4236.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_midcarpal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4237.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4237.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4238.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4238.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4239.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4239.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4240.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4240.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4241.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4241.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4242.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4242.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4243.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4243.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4244.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4244.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4245.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4245.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4246.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4246.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4247.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4247.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4248.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4248.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4249.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4249.EventSet_fraction);
 { ROUTE Yaw1Timer.fraction_changed TO Yaw1_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4102.AddRoute(TimeSensor4103.AnyEvent('fraction_changed', True), OrientationInterpolator4250.EventSet_fraction);
+SafeAddRoute(Group4102, TimeSensor4103.AnyEvent('fraction_changed', False), OrientationInterpolator4250.EventSet_fraction);
 { Interpolators to Joints Deleted }
 Group3.FdChildren.Add(Group4102);
 Group4398 := TGroupNode.Create;
@@ -19935,327 +19950,327 @@ OrientationInterpolator4546.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0
 Group4398.FdChildren.Add(OrientationInterpolator4546);
 { Timer to Interpolators }
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_humanoid_root_TranslationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), PositionInterpolator4400.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), PositionInterpolator4400.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_humanoid_root_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4401.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4401.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_sacroiliac_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4402.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4402.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_hip_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4403.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4403.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_knee_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4404.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4404.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_talocrural_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4405.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4405.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4406.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4406.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4407.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4407.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4408.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4408.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4409.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4409.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4410.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4410.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part360;
 begin
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4411.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4411.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4412.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4412.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4413.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4413.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4414.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4414.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4415.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4415.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4416.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4416.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4417.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4417.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4418.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4418.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4419.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4419.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4420.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4420.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_calcaneocuboid_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4421.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4421.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_transversetarsal_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4422.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4422.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4423.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4423.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4424.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4424.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4425.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4425.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4426.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4426.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4427.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4427.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4428.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4428.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4429.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4429.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4430.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4430.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part361;
 begin
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_hip_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4431.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4431.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_knee_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4432.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4432.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_talocrural_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4433.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4433.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4434.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4434.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4435.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4435.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4436.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4436.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4437.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4437.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4438.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4438.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4439.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4439.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4440.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4440.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4441.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4441.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4442.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4442.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4443.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4443.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4444.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4444.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4445.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4445.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4446.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4446.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4447.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4447.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4448.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4448.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_calcaneocuboid_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4449.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4449.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_transversetarsal_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4450.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4450.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part362;
 begin
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4451.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4451.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4452.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4452.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4453.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4453.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4454.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4454.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4455.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4455.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4456.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4456.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4457.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4457.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4458.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4458.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vl5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4459.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4459.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vl4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4460.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4460.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vl3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4461.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4461.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vl2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4462.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4462.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vl1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4463.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4463.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vt12_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4464.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4464.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vt11_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4465.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4465.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vt10_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4466.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4466.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vt9_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4467.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4467.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vt8_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4468.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4468.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vt7_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4469.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4469.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vt6_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4470.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4470.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part363;
 begin
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vt5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4471.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4471.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vt4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4472.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4472.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vt3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4473.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4473.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vt2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4474.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4474.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vt1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4475.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4475.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vc7_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4476.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4476.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vc6_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4477.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4477.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vc5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4478.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4478.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vc4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4479.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4479.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vc3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4480.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4480.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vc2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4481.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4481.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_vc1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4482.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4482.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_skullbase_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4483.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4483.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_eyelid_joint_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4484.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4484.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_eyelid_joint_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4485.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4485.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4486.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4486.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4487.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4487.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4488.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4488.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_eyebrow_joint_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4489.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4489.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_temporomandibular_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4490.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4490.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part364;
 begin
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_sternoclavicular_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4491.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4491.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_acromioclavicular_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4492.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4492.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_shoulder_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4493.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4493.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_elbow_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4494.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4494.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_radiocarpal_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4495.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4495.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_midcarpal_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4496.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4496.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4497.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4497.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4498.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4498.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4499.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4499.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_midcarpal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4500.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4500.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4501.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4501.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4502.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4502.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4503.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4503.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4504.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4504.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_midcarpal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4505.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4505.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4506.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4506.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4507.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4507.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4508.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4508.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4509.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4509.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4510.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4510.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part365;
 begin
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4511.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4511.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4512.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4512.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4513.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4513.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4514.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4514.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4515.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4515.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4516.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4516.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4517.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4517.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4518.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4518.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4519.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4519.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4520.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4520.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_shoulder_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4521.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4521.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_elbow_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4522.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4522.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_radiocarpal_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4523.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4523.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_midcarpal_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4524.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4524.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4525.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4525.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4526.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4526.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4527.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4527.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_midcarpal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4528.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4528.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4529.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4529.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4530.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4530.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part366;
 begin
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4531.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4531.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4532.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4532.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_midcarpal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4533.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4533.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4534.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4534.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4535.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4535.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4536.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4536.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4537.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4537.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4538.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4538.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4539.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4539.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4540.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4540.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4541.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4541.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4542.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4542.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4543.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4543.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4544.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4544.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4545.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4545.EventSet_fraction);
 { ROUTE Yaw2Timer.fraction_changed TO Yaw2_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4398.AddRoute(TimeSensor4399.AnyEvent('fraction_changed', True), OrientationInterpolator4546.EventSet_fraction);
+SafeAddRoute(Group4398, TimeSensor4399.AnyEvent('fraction_changed', False), OrientationInterpolator4546.EventSet_fraction);
 { Interpolators to Joints Deleted }
 Group3.FdChildren.Add(Group4398);
 Group4694 := TGroupNode.Create;
@@ -21078,327 +21093,327 @@ OrientationInterpolator4842.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0
 Group4694.FdChildren.Add(OrientationInterpolator4842);
 { Timer to Interpolators }
 { ROUTE Roll1Timer.fraction_changed TO Roll1_humanoid_root_TranslationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), PositionInterpolator4696.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), PositionInterpolator4696.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_humanoid_root_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4697.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4697.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_sacroiliac_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4698.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4698.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_hip_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4699.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4699.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_knee_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4700.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4700.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_talocrural_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4701.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4701.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4702.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4702.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4703.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4703.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4704.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4704.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4705.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4705.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4706.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4706.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_cuneonavicular_2_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part386;
 begin
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4707.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4707.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4708.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4708.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4709.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4709.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4710.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4710.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4711.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4711.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4712.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4712.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4713.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4713.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4714.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4714.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4715.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4715.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4716.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4716.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_calcaneocuboid_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4717.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4717.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_transversetarsal_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4718.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4718.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4719.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4719.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4720.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4720.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4721.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4721.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4722.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4722.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4723.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4723.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4724.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4724.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4725.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4725.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4726.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4726.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_hip_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part387;
 begin
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4727.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4727.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_knee_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4728.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4728.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_talocrural_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4729.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4729.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4730.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4730.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4731.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4731.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4732.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4732.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4733.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4733.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4734.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4734.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4735.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4735.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4736.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4736.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4737.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4737.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4738.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4738.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4739.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4739.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4740.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4740.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4741.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4741.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4742.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4742.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4743.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4743.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4744.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4744.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_calcaneocuboid_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4745.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4745.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_transversetarsal_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4746.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4746.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_tarsometatarsal_4_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part388;
 begin
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4747.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4747.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4748.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4748.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4749.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4749.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4750.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4750.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4751.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4751.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4752.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4752.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4753.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4753.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4754.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4754.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vl5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4755.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4755.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vl4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4756.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4756.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vl3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4757.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4757.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vl2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4758.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4758.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vl1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4759.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4759.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vt12_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4760.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4760.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vt11_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4761.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4761.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vt10_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4762.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4762.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vt9_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4763.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4763.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vt8_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4764.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4764.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vt7_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4765.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4765.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vt6_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4766.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4766.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vt5_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part389;
 begin
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4767.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4767.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vt4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4768.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4768.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vt3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4769.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4769.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vt2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4770.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4770.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vt1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4771.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4771.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vc7_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4772.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4772.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vc6_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4773.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4773.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vc5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4774.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4774.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vc4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4775.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4775.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vc3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4776.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4776.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vc2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4777.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4777.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_vc1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4778.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4778.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_skullbase_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4779.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4779.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_eyelid_joint_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4780.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4780.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_eyelid_joint_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4781.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4781.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4782.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4782.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4783.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4783.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4784.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4784.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_eyebrow_joint_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4785.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4785.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_temporomandibular_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4786.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4786.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_sternoclavicular_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part390;
 begin
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4787.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4787.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_acromioclavicular_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4788.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4788.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_shoulder_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4789.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4789.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_elbow_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4790.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4790.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_radiocarpal_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4791.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4791.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_midcarpal_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4792.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4792.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4793.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4793.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4794.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4794.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4795.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4795.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_midcarpal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4796.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4796.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4797.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4797.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4798.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4798.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4799.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4799.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4800.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4800.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_midcarpal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4801.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4801.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4802.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4802.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4803.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4803.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4804.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4804.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4805.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4805.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4806.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4806.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_carpometacarpal_4_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part391;
 begin
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4807.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4807.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4808.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4808.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4809.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4809.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4810.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4810.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4811.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4811.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4812.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4812.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4813.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4813.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4814.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4814.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4815.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4815.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4816.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4816.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_shoulder_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4817.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4817.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_elbow_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4818.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4818.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_radiocarpal_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4819.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4819.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_midcarpal_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4820.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4820.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4821.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4821.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4822.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4822.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4823.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4823.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_midcarpal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4824.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4824.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4825.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4825.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4826.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4826.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part392;
 begin
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4827.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4827.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4828.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4828.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_midcarpal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4829.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4829.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4830.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4830.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4831.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4831.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4832.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4832.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4833.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4833.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4834.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4834.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4835.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4835.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4836.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4836.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4837.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4837.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4838.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4838.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4839.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4839.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4840.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4840.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4841.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4841.EventSet_fraction);
 { ROUTE Roll1Timer.fraction_changed TO Roll1_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4694.AddRoute(TimeSensor4695.AnyEvent('fraction_changed', True), OrientationInterpolator4842.EventSet_fraction);
+SafeAddRoute(Group4694, TimeSensor4695.AnyEvent('fraction_changed', False), OrientationInterpolator4842.EventSet_fraction);
 { Interpolators to Joints Deleted }
 Group3.FdChildren.Add(Group4694);
 Group4990 := TGroupNode.Create;
@@ -22221,327 +22236,327 @@ OrientationInterpolator5138.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0
 Group4990.FdChildren.Add(OrientationInterpolator5138);
 { Timer to Interpolators }
 { ROUTE Roll2Timer.fraction_changed TO Roll2_humanoid_root_TranslationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), PositionInterpolator4992.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), PositionInterpolator4992.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_humanoid_root_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator4993.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator4993.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_sacroiliac_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator4994.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator4994.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_hip_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator4995.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator4995.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_knee_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator4996.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator4996.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_talocrural_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator4997.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator4997.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator4998.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator4998.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator4999.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator4999.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5000.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5000.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5001.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5001.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5002.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5002.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5003.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5003.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part412;
 begin
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5004.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5004.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5005.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5005.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5006.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5006.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5007.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5007.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5008.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5008.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5009.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5009.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5010.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5010.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5011.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5011.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5012.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5012.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_calcaneocuboid_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5013.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5013.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_transversetarsal_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5014.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5014.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5015.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5015.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5016.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5016.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5017.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5017.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5018.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5018.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5019.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5019.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5020.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5020.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5021.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5021.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5022.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5022.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_hip_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5023.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5023.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part413;
 begin
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_knee_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5024.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5024.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_talocrural_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5025.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5025.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5026.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5026.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5027.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5027.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5028.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5028.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5029.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5029.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5030.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5030.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5031.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5031.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5032.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5032.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5033.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5033.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5034.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5034.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5035.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5035.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5036.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5036.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5037.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5037.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5038.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5038.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5039.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5039.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5040.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5040.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_calcaneocuboid_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5041.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5041.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_transversetarsal_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5042.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5042.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5043.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5043.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part414;
 begin
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5044.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5044.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5045.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5045.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5046.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5046.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5047.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5047.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5048.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5048.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5049.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5049.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5050.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5050.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vl5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5051.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5051.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vl4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5052.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5052.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vl3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5053.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5053.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vl2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5054.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5054.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vl1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5055.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5055.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vt12_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5056.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5056.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vt11_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5057.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5057.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vt10_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5058.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5058.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vt9_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5059.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5059.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vt8_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5060.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5060.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vt7_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5061.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5061.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vt6_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5062.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5062.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vt5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5063.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5063.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part415;
 begin
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vt4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5064.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5064.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vt3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5065.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5065.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vt2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5066.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5066.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vt1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5067.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5067.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vc7_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5068.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5068.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vc6_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5069.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5069.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vc5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5070.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5070.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vc4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5071.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5071.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vc3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5072.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5072.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vc2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5073.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5073.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_vc1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5074.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5074.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_skullbase_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5075.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5075.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_eyelid_joint_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5076.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5076.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_eyelid_joint_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5077.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5077.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5078.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5078.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5079.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5079.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5080.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5080.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_eyebrow_joint_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5081.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5081.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_temporomandibular_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5082.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5082.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_sternoclavicular_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5083.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5083.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part416;
 begin
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_acromioclavicular_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5084.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5084.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_shoulder_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5085.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5085.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_elbow_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5086.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5086.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_radiocarpal_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5087.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5087.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_midcarpal_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5088.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5088.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5089.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5089.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5090.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5090.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5091.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5091.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_midcarpal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5092.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5092.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5093.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5093.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5094.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5094.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5095.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5095.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5096.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5096.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_midcarpal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5097.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5097.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5098.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5098.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5099.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5099.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5100.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5100.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5101.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5101.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5102.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5102.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5103.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5103.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part417;
 begin
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5104.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5104.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5105.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5105.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5106.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5106.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5107.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5107.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5108.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5108.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5109.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5109.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5110.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5110.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5111.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5111.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5112.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5112.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_shoulder_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5113.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5113.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_elbow_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5114.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5114.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_radiocarpal_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5115.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5115.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_midcarpal_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5116.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5116.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5117.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5117.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5118.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5118.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5119.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5119.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_midcarpal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5120.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5120.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5121.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5121.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5122.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5122.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5123.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5123.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part418;
 begin
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5124.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5124.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_midcarpal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5125.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5125.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5126.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5126.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5127.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5127.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5128.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5128.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5129.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5129.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5130.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5130.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5131.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5131.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5132.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5132.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5133.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5133.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5134.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5134.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5135.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5135.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5136.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5136.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5137.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5137.EventSet_fraction);
 { ROUTE Roll2Timer.fraction_changed TO Roll2_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group4990.AddRoute(TimeSensor4991.AnyEvent('fraction_changed', True), OrientationInterpolator5138.EventSet_fraction);
+SafeAddRoute(Group4990, TimeSensor4991.AnyEvent('fraction_changed', False), OrientationInterpolator5138.EventSet_fraction);
 { Interpolators to Joints Deleted }
 Group3.FdChildren.Add(Group4990);
 Group5286 := TGroupNode.Create;
@@ -23365,327 +23380,327 @@ OrientationInterpolator5434.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0
 Group5286.FdChildren.Add(OrientationInterpolator5434);
 { Timer to Interpolators }
 { ROUTE WalkTimer.fraction_changed TO Walk_humanoid_root_TranslationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), PositionInterpolator5288.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), PositionInterpolator5288.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_humanoid_root_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5289.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5289.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_sacroiliac_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5290.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5290.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_hip_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5291.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5291.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_knee_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5292.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5292.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_talocrural_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5293.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5293.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5294.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5294.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5295.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5295.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5296.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5296.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5297.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5297.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5298.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5298.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5299.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5299.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part438;
 begin
 { ROUTE WalkTimer.fraction_changed TO Walk_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5300.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5300.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5301.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5301.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5302.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5302.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5303.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5303.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5304.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5304.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5305.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5305.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5306.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5306.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5307.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5307.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5308.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5308.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_calcaneocuboid_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5309.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5309.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_transversetarsal_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5310.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5310.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5311.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5311.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5312.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5312.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5313.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5313.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5314.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5314.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5315.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5315.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5316.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5316.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5317.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5317.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5318.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5318.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_hip_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5319.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5319.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part439;
 begin
 { ROUTE WalkTimer.fraction_changed TO Walk_r_knee_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5320.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5320.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_talocrural_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5321.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5321.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5322.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5322.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5323.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5323.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5324.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5324.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5325.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5325.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5326.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5326.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5327.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5327.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5328.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5328.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5329.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5329.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5330.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5330.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5331.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5331.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5332.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5332.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5333.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5333.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5334.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5334.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5335.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5335.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5336.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5336.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_calcaneocuboid_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5337.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5337.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_transversetarsal_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5338.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5338.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5339.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5339.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part440;
 begin
 { ROUTE WalkTimer.fraction_changed TO Walk_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5340.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5340.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5341.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5341.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5342.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5342.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5343.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5343.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5344.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5344.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5345.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5345.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5346.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5346.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vl5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5347.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5347.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vl4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5348.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5348.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vl3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5349.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5349.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vl2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5350.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5350.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vl1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5351.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5351.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vt12_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5352.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5352.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vt11_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5353.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5353.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vt10_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5354.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5354.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vt9_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5355.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5355.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vt8_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5356.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5356.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vt7_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5357.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5357.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vt6_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5358.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5358.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vt5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5359.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5359.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part441;
 begin
 { ROUTE WalkTimer.fraction_changed TO Walk_vt4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5360.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5360.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vt3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5361.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5361.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vt2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5362.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5362.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vt1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5363.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5363.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vc7_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5364.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5364.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vc6_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5365.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5365.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vc5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5366.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5366.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vc4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5367.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5367.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vc3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5368.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5368.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vc2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5369.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5369.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_vc1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5370.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5370.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_skullbase_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5371.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5371.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_eyelid_joint_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5372.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5372.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_eyelid_joint_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5373.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5373.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5374.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5374.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5375.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5375.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5376.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5376.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_eyebrow_joint_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5377.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5377.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_temporomandibular_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5378.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5378.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_sternoclavicular_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5379.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5379.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part442;
 begin
 { ROUTE WalkTimer.fraction_changed TO Walk_l_acromioclavicular_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5380.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5380.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_shoulder_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5381.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5381.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_elbow_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5382.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5382.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_radiocarpal_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5383.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5383.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_midcarpal_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5384.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5384.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5385.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5385.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5386.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5386.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5387.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5387.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_midcarpal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5388.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5388.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5389.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5389.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5390.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5390.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5391.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5391.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5392.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5392.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_midcarpal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5393.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5393.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5394.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5394.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5395.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5395.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5396.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5396.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5397.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5397.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5398.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5398.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5399.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5399.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part443;
 begin
 { ROUTE WalkTimer.fraction_changed TO Walk_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5400.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5400.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5401.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5401.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5402.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5402.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5403.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5403.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5404.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5404.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5405.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5405.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5406.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5406.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5407.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5407.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5408.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5408.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_shoulder_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5409.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5409.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_elbow_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5410.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5410.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_radiocarpal_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5411.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5411.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_midcarpal_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5412.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5412.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5413.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5413.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5414.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5414.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5415.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5415.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_midcarpal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5416.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5416.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5417.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5417.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5418.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5418.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5419.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5419.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part444;
 begin
 { ROUTE WalkTimer.fraction_changed TO Walk_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5420.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5420.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_midcarpal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5421.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5421.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5422.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5422.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5423.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5423.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5424.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5424.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5425.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5425.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5426.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5426.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5427.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5427.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5428.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5428.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5429.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5429.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5430.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5430.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5431.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5431.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5432.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5432.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5433.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5433.EventSet_fraction);
 { ROUTE WalkTimer.fraction_changed TO Walk_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5286.AddRoute(TimeSensor5287.AnyEvent('fraction_changed', True), OrientationInterpolator5434.EventSet_fraction);
+SafeAddRoute(Group5286, TimeSensor5287.AnyEvent('fraction_changed', False), OrientationInterpolator5434.EventSet_fraction);
 { Interpolators to Joints Deleted }
 Group3.FdChildren.Add(Group5286);
 Group5582 := TGroupNode.Create;
@@ -24508,327 +24523,327 @@ OrientationInterpolator5730.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0
 Group5582.FdChildren.Add(OrientationInterpolator5730);
 { Timer to Interpolators }
 { ROUTE RunTimer.fraction_changed TO Run_humanoid_root_TranslationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), PositionInterpolator5584.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), PositionInterpolator5584.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_humanoid_root_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5585.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5585.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_sacroiliac_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5586.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5586.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_hip_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5587.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5587.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_knee_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5588.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5588.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_talocrural_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5589.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5589.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5590.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5590.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5591.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5591.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5592.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5592.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5593.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5593.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5594.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5594.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5595.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5595.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part464;
 begin
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5596.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5596.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5597.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5597.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5598.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5598.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5599.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5599.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5600.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5600.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5601.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5601.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5602.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5602.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5603.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5603.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5604.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5604.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_calcaneocuboid_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5605.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5605.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_transversetarsal_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5606.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5606.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5607.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5607.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5608.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5608.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5609.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5609.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5610.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5610.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5611.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5611.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5612.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5612.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5613.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5613.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5614.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5614.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_hip_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5615.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5615.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_knee_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part465;
 begin
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5616.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5616.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_talocrural_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5617.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5617.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5618.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5618.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5619.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5619.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5620.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5620.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5621.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5621.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5622.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5622.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5623.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5623.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5624.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5624.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5625.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5625.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5626.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5626.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5627.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5627.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5628.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5628.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5629.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5629.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5630.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5630.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5631.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5631.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5632.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5632.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_calcaneocuboid_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5633.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5633.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_transversetarsal_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5634.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5634.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5635.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5635.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part466;
 begin
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5636.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5636.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5637.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5637.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5638.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5638.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5639.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5639.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5640.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5640.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5641.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5641.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5642.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5642.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vl5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5643.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5643.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vl4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5644.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5644.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vl3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5645.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5645.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vl2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5646.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5646.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vl1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5647.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5647.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vt12_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5648.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5648.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vt11_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5649.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5649.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vt10_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5650.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5650.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vt9_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5651.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5651.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vt8_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5652.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5652.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vt7_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5653.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5653.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vt6_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5654.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5654.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vt5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5655.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5655.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vt4_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part467;
 begin
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5656.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5656.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vt3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5657.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5657.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vt2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5658.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5658.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vt1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5659.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5659.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vc7_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5660.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5660.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vc6_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5661.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5661.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vc5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5662.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5662.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vc4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5663.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5663.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vc3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5664.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5664.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vc2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5665.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5665.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_vc1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5666.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5666.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_skullbase_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5667.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5667.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_eyelid_joint_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5668.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5668.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_eyelid_joint_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5669.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5669.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5670.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5670.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5671.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5671.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5672.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5672.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_eyebrow_joint_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5673.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5673.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_temporomandibular_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5674.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5674.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_sternoclavicular_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5675.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5675.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_acromioclavicular_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part468;
 begin
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5676.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5676.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_shoulder_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5677.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5677.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_elbow_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5678.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5678.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_radiocarpal_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5679.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5679.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_midcarpal_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5680.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5680.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5681.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5681.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5682.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5682.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5683.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5683.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_midcarpal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5684.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5684.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5685.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5685.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5686.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5686.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5687.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5687.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5688.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5688.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_midcarpal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5689.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5689.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5690.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5690.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5691.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5691.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5692.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5692.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5693.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5693.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5694.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5694.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5695.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5695.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part469;
 begin
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5696.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5696.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5697.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5697.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5698.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5698.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5699.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5699.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5700.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5700.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5701.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5701.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5702.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5702.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5703.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5703.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5704.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5704.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_shoulder_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5705.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5705.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_elbow_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5706.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5706.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_radiocarpal_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5707.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5707.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_midcarpal_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5708.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5708.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5709.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5709.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5710.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5710.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5711.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5711.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_midcarpal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5712.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5712.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5713.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5713.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5714.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5714.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5715.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5715.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part470;
 begin
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5716.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5716.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_midcarpal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5717.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5717.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5718.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5718.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5719.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5719.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5720.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5720.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5721.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5721.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5722.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5722.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5723.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5723.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5724.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5724.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5725.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5725.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5726.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5726.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5727.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5727.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5728.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5728.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5729.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5729.EventSet_fraction);
 { ROUTE RunTimer.fraction_changed TO Run_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5582.AddRoute(TimeSensor5583.AnyEvent('fraction_changed', True), OrientationInterpolator5730.EventSet_fraction);
+SafeAddRoute(Group5582, TimeSensor5583.AnyEvent('fraction_changed', False), OrientationInterpolator5730.EventSet_fraction);
 { Interpolators to Joints Deleted }
 Group3.FdChildren.Add(Group5582);
 Group5878 := TGroupNode.Create;
@@ -25651,327 +25666,327 @@ OrientationInterpolator6026.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0
 Group5878.FdChildren.Add(OrientationInterpolator6026);
 { Timer toInterpolators }
 { ROUTE JumpTimer.fraction_changed TO Jump_humanoid_root_TranslationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), PositionInterpolator5880.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), PositionInterpolator5880.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_humanoid_root_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5881.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5881.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_sacroiliac_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5882.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5882.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_hip_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5883.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5883.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_knee_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5884.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5884.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_talocrural_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5885.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5885.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5886.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5886.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5887.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5887.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5888.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5888.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5889.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5889.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5890.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5890.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5891.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5891.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5892.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5892.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part490;
 begin
 { ROUTE JumpTimer.fraction_changed TO Jump_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5893.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5893.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5894.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5894.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5895.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5895.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5896.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5896.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5897.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5897.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5898.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5898.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5899.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5899.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5900.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5900.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_calcaneocuboid_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5901.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5901.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_transversetarsal_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5902.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5902.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5903.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5903.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5904.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5904.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5905.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5905.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5906.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5906.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5907.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5907.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5908.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5908.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5909.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5909.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5910.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5910.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_hip_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5911.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5911.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_knee_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5912.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5912.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part491;
 begin
 { ROUTE JumpTimer.fraction_changed TO Jump_r_talocrural_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5913.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5913.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5914.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5914.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5915.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5915.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5916.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5916.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5917.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5917.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5918.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5918.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5919.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5919.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5920.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5920.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5921.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5921.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5922.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5922.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5923.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5923.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5924.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5924.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5925.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5925.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5926.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5926.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5927.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5927.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5928.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5928.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_calcaneocuboid_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5929.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5929.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_transversetarsal_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5930.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5930.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5931.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5931.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5932.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5932.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part492;
 begin
 { ROUTE JumpTimer.fraction_changed TO Jump_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5933.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5933.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5934.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5934.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5935.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5935.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5936.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5936.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5937.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5937.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5938.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5938.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vl5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5939.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5939.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vl4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5940.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5940.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vl3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5941.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5941.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vl2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5942.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5942.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vl1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5943.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5943.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vt12_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5944.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5944.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vt11_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5945.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5945.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vt10_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5946.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5946.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vt9_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5947.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5947.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vt8_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5948.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5948.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vt7_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5949.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5949.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vt6_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5950.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5950.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vt5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5951.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5951.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vt4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5952.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5952.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part493;
 begin
 { ROUTE JumpTimer.fraction_changed TO Jump_vt3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5953.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5953.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vt2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5954.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5954.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vt1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5955.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5955.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vc7_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5956.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5956.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vc6_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5957.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5957.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vc5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5958.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5958.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vc4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5959.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5959.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vc3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5960.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5960.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vc2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5961.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5961.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_vc1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5962.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5962.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_skullbase_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5963.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5963.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_eyelid_joint_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5964.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5964.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_eyelid_joint_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5965.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5965.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5966.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5966.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5967.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5967.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5968.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5968.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_eyebrow_joint_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5969.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5969.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_temporomandibular_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5970.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5970.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_sternoclavicular_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5971.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5971.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_acromioclavicular_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5972.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5972.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part494;
 begin
 { ROUTE JumpTimer.fraction_changed TO Jump_l_shoulder_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5973.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5973.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_elbow_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5974.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5974.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_radiocarpal_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5975.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5975.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_midcarpal_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5976.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5976.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5977.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5977.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5978.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5978.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5979.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5979.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_midcarpal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5980.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5980.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5981.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5981.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5982.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5982.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5983.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5983.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5984.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5984.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_midcarpal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5985.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5985.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5986.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5986.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5987.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5987.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5988.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5988.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5989.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5989.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5990.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5990.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5991.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5991.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5992.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5992.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part495;
 begin
 { ROUTE JumpTimer.fraction_changed TO Jump_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5993.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5993.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5994.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5994.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5995.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5995.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5996.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5996.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5997.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5997.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5998.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5998.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator5999.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator5999.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6000.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6000.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_shoulder_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6001.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6001.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_elbow_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6002.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6002.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_radiocarpal_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6003.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6003.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_midcarpal_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6004.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6004.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6005.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6005.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6006.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6006.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6007.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6007.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_midcarpal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6008.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6008.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6009.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6009.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6010.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6010.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6011.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6011.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6012.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6012.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part496;
 begin
 { ROUTE JumpTimer.fraction_changed TO Jump_r_midcarpal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6013.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6013.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6014.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6014.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6015.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6015.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6016.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6016.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6017.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6017.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6018.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6018.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6019.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6019.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6020.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6020.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6021.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6021.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6022.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6022.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6023.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6023.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6024.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6024.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6025.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6025.EventSet_fraction);
 { ROUTE JumpTimer.fraction_changed TO Jump_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group5878.AddRoute(TimeSensor5879.AnyEvent('fraction_changed', True), OrientationInterpolator6026.EventSet_fraction);
+SafeAddRoute(Group5878, TimeSensor5879.AnyEvent('fraction_changed', False), OrientationInterpolator6026.EventSet_fraction);
 { Inerpolators toJoints Deleted }
 Group3.FdChildren.Add(Group5878);
 Group6174 := TGroupNode.Create;
@@ -26793,327 +26808,327 @@ OrientationInterpolator6322.SetKey([0, 0.5, 1]);
 OrientationInterpolator6322.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group6174.FdChildren.Add(OrientationInterpolator6322);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_humanoid_root_TranslationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), PositionInterpolator6176.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), PositionInterpolator6176.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_humanoid_root_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6177.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6177.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_sacroiliac_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6178.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6178.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_hip_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6179.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6179.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_knee_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6180.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6180.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_talocrural_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6181.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6181.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6182.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6182.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6183.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6183.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6184.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6184.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6185.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6185.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6186.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6186.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6187.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6187.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6188.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6188.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6189.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6189.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part516;
 begin
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6190.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6190.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6191.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6191.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6192.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6192.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6193.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6193.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6194.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6194.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6195.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6195.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6196.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6196.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_calcaneocuboid_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6197.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6197.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_transversetarsal_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6198.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6198.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6199.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6199.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6200.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6200.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6201.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6201.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6202.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6202.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6203.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6203.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6204.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6204.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6205.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6205.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6206.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6206.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_hip_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6207.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6207.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_knee_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6208.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6208.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_talocrural_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6209.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6209.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part517;
 begin
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6210.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6210.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6211.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6211.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6212.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6212.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6213.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6213.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6214.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6214.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6215.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6215.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6216.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6216.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6217.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6217.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6218.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6218.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6219.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6219.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6220.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6220.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6221.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6221.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6222.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6222.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6223.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6223.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6224.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6224.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_calcaneocuboid_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6225.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6225.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_transversetarsal_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6226.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6226.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6227.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6227.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6228.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6228.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6229.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6229.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part518;
 begin
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6230.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6230.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6231.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6231.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6232.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6232.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6233.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6233.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6234.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6234.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vl5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6235.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6235.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vl4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6236.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6236.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vl3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6237.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6237.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vl2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6238.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6238.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vl1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6239.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6239.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vt12_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6240.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6240.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vt11_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6241.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6241.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vt10_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6242.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6242.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vt9_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6243.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6243.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vt8_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6244.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6244.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vt7_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6245.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6245.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vt6_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6246.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6246.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vt5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6247.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6247.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vt4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6248.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6248.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vt3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6249.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6249.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part519;
 begin
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vt2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6250.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6250.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vt1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6251.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6251.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vc7_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6252.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6252.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vc6_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6253.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6253.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vc5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6254.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6254.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vc4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6255.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6255.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vc3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6256.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6256.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vc2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6257.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6257.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_vc1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6258.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6258.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_skullbase_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6259.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6259.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_eyelid_joint_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6260.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6260.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_eyelid_joint_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6261.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6261.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6262.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6262.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6263.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6263.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6264.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6264.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_eyebrow_joint_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6265.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6265.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_temporomandibular_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6266.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6266.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_sternoclavicular_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6267.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6267.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_acromioclavicular_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6268.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6268.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_shoulder_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6269.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6269.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part520;
 begin
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_elbow_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6270.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6270.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_radiocarpal_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6271.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6271.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_midcarpal_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6272.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6272.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6273.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6273.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6274.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6274.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6275.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6275.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_midcarpal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6276.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6276.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6277.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6277.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6278.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6278.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6279.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6279.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6280.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6280.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_midcarpal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6281.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6281.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6282.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6282.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6283.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6283.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6284.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6284.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6285.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6285.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6286.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6286.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6287.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6287.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6288.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6288.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6289.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6289.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part521;
 begin
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6290.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6290.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6291.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6291.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6292.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6292.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6293.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6293.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6294.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6294.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6295.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6295.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6296.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6296.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_shoulder_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6297.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6297.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_elbow_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6298.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6298.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_radiocarpal_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6299.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6299.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_midcarpal_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6300.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6300.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6301.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6301.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6302.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6302.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6303.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6303.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_midcarpal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6304.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6304.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6305.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6305.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6306.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6306.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6307.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6307.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6308.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6308.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_midcarpal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6309.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6309.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part522;
 begin
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6310.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6310.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6311.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6311.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6312.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6312.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6313.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6313.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6314.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6314.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6315.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6315.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6316.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6316.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6317.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6317.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6318.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6318.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6319.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6319.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6320.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6320.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6321.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6321.EventSet_fraction);
 { ROUTE Kick1Timer.fraction_changed TO Kick1_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6174.AddRoute(TimeSensor6175.AnyEvent('fraction_changed', True), OrientationInterpolator6322.EventSet_fraction);
+SafeAddRoute(Group6174, TimeSensor6175.AnyEvent('fraction_changed', False), OrientationInterpolator6322.EventSet_fraction);
 { interpolators to Joints Deleted }
 Group3.FdChildren.Add(Group6174);
 Group6470 := TGroupNode.Create;
@@ -27935,327 +27950,327 @@ OrientationInterpolator6618.SetKey([0, 0.5, 0.75, 1]);
 OrientationInterpolator6618.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 1.5), Vector4(0, 0, 1, 0)]);
 Group6470.FdChildren.Add(OrientationInterpolator6618);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_humanoid_root_TranslationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), PositionInterpolator6472.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), PositionInterpolator6472.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_humanoid_root_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6473.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6473.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_sacroiliac_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6474.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6474.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_hip_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6475.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6475.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_knee_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6476.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6476.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_talocrural_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6477.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6477.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6478.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6478.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6479.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6479.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6480.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6480.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6481.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6481.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6482.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6482.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6483.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6483.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6484.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6484.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6485.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6485.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6486.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6486.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part542;
 begin
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6487.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6487.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6488.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6488.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6489.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6489.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6490.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6490.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6491.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6491.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6492.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6492.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_calcaneocuboid_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6493.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6493.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_transversetarsal_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6494.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6494.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6495.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6495.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6496.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6496.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6497.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6497.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6498.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6498.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6499.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6499.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6500.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6500.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6501.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6501.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6502.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6502.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_hip_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6503.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6503.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_knee_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6504.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6504.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_talocrural_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6505.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6505.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_talocalcaneonavicular_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6506.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6506.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part543;
 begin
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_cuneonavicular_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6507.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6507.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_tarsometatarsal_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6508.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6508.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_metatarsophalangeal_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6509.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6509.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_tarsal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6510.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6510.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_cuneonavicular_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6511.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6511.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_tarsometatarsal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6512.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6512.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_metatarsophalangeal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6513.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6513.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_tarsal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6514.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6514.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_tarsal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6515.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6515.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_cuneonavicular_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6516.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6516.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_tarsometatarsal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6517.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6517.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_metatarsophalangeal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6518.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6518.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_tarsal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6519.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6519.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_tarsal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6520.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6520.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_calcaneocuboid_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6521.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6521.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_transversetarsal_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6522.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6522.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_tarsometatarsal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6523.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6523.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_metatarsophalangeal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6524.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6524.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_tarsal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6525.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6525.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_tarsal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6526.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6526.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part544;
 begin
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_tarsometatarsal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6527.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6527.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_metatarsophalangeal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6528.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6528.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_tarsal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6529.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6529.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_tarsal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6530.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6530.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vl5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6531.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6531.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vl4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6532.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6532.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vl3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6533.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6533.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vl2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6534.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6534.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vl1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6535.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6535.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vt12_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6536.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6536.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vt11_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6537.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6537.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vt10_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6538.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6538.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vt9_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6539.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6539.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vt8_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6540.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6540.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vt7_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6541.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6541.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vt6_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6542.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6542.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vt5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6543.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6543.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vt4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6544.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6544.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vt3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6545.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6545.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vt2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6546.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6546.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part545;
 begin
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vt1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6547.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6547.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vc7_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6548.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6548.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vc6_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6549.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6549.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vc5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6550.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6550.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vc4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6551.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6551.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vc3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6552.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6552.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vc2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6553.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6553.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_vc1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6554.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6554.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_skullbase_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6555.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6555.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_eyelid_joint_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6556.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6556.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_eyelid_joint_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6557.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6557.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_eyeball_joint_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6558.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6558.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_eyeball_joint_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6559.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6559.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_eyebrow_joint_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6560.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6560.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_eyebrow_joint_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6561.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6561.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_temporomandibular_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6562.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6562.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_sternoclavicular_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6563.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6563.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_acromioclavicular_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6564.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6564.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_shoulder_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6565.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6565.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_elbow_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6566.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6566.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part546;
 begin
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_radiocarpal_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6567.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6567.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_midcarpal_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6568.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6568.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6569.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6569.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6570.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6570.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6571.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6571.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_midcarpal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6572.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6572.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6573.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6573.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6574.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6574.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6575.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6575.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6576.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6576.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_midcarpal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6577.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6577.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6578.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6578.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6579.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6579.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6580.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6580.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6581.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6581.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6582.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6582.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6583.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6583.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6584.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6584.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6585.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6585.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6586.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6586.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part547;
 begin
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6587.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6587.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6588.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6588.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6589.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6589.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_l_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6590.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6590.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_sternoclavicular_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6591.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6591.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_acromioclavicular_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6592.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6592.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_shoulder_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6593.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6593.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_elbow_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6594.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6594.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_radiocarpal_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6595.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6595.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_midcarpal_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6596.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6596.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_carpometacarpal_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6597.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6597.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_metacarpophalangeal_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6598.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6598.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_carpal_interphalangeal_1_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6599.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6599.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_midcarpal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6600.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6600.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_carpometacarpal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6601.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6601.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_metacarpophalangeal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6602.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6602.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_carpal_proximal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6603.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6603.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_carpal_distal_interphalangeal_2_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6604.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6604.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_midcarpal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6605.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6605.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_carpometacarpal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6606.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6606.EventSet_fraction);
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part548;
 begin
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_metacarpophalangeal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6607.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6607.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_carpal_proximal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6608.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6608.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_carpal_distal_interphalangeal_3_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6609.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6609.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_midcarpal_4_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6610.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6610.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_carpometacarpal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6611.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6611.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_metacarpophalangeal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6612.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6612.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_carpal_proximal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6613.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6613.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_carpal_distal_interphalangeal_4_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6614.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6614.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_carpometacarpal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6615.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6615.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_metacarpophalangeal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6616.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6616.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_carpal_proximal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6617.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6617.EventSet_fraction);
 { ROUTE Kick2Timer.fraction_changed TO Kick2_r_carpal_distal_interphalangeal_5_RotationInterpolator.set_fraction }
-Group6470.AddRoute(TimeSensor6471.AnyEvent('fraction_changed', True), OrientationInterpolator6618.EventSet_fraction);
+SafeAddRoute(Group6470, TimeSensor6471.AnyEvent('fraction_changed', False), OrientationInterpolator6618.EventSet_fraction);
 { Interpolators to Joints Deleted }
 Group3.FdChildren.Add(Group6470);
 Group6766 := TGroupNode.Create;
@@ -53726,644 +53741,644 @@ Group6766.FdChildren.Add(Transform6767);
 { for model scaling }
 { Default Interpolators to Skin_Joints }
 { ROUTE Default_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
-Group6766.AddRoute(PositionInterpolator2328.AnyEvent('value_changed', True), HAnimJoint6769.FdTranslation.EventIn);
+SafeAddRoute(Group6766, PositionInterpolator2328.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_translation', False));
 { ROUTE Default_humanoid_root_RotationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2329.AnyEvent('value_changed', True), HAnimJoint6769.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2329.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_rotation', False));
 { ROUTE Default_sacroiliac_RotationInterpolator.value_changed TO Skin_hanim_sacroiliac.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2330.AnyEvent('value_changed', True), HAnimJoint6770.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2330.AnyEvent('value_changed', False), HAnimJoint6770.AnyEvent('set_rotation', False));
 { ROUTE Default_l_hip_RotationInterpolator.value_changed TO Skin_hanim_l_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2331.AnyEvent('value_changed', True), HAnimJoint6771.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2331.AnyEvent('value_changed', False), HAnimJoint6771.AnyEvent('set_rotation', False));
 { ROUTE Default_l_knee_RotationInterpolator.value_changed TO Skin_hanim_l_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2332.AnyEvent('value_changed', True), HAnimJoint6772.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2332.AnyEvent('value_changed', False), HAnimJoint6772.AnyEvent('set_rotation', False));
 { ROUTE Default_l_talocrural_RotationInterpolator.value_changed TO Skin_hanim_l_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2333.AnyEvent('value_changed', True), HAnimJoint6773.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2333.AnyEvent('value_changed', False), HAnimJoint6773.AnyEvent('set_rotation', False));
 { ROUTE Default_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2337.AnyEvent('value_changed', True), HAnimJoint6774.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2337.AnyEvent('value_changed', False), HAnimJoint6774.AnyEvent('set_rotation', False));
 { ROUTE Default_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2359.AnyEvent('value_changed', True), HAnimJoint6775.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2359.AnyEvent('value_changed', False), HAnimJoint6775.AnyEvent('set_rotation', False));
 { ROUTE Default_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2360.AnyEvent('value_changed', True), HAnimJoint6776.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2360.AnyEvent('value_changed', False), HAnimJoint6776.AnyEvent('set_rotation', False));
 { ROUTE Default_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2361.AnyEvent('value_changed', True), HAnimJoint6777.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2361.AnyEvent('value_changed', False), HAnimJoint6777.AnyEvent('set_rotation', False));
 { ROUTE Default_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2365.AnyEvent('value_changed', True), HAnimJoint6778.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2365.AnyEvent('value_changed', False), HAnimJoint6778.AnyEvent('set_rotation', False));
 { ROUTE Default_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1128;
 begin
-Group6766.AddRoute(OrientationInterpolator2387.AnyEvent('value_changed', True), HAnimJoint6779.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2387.AnyEvent('value_changed', False), HAnimJoint6779.AnyEvent('set_rotation', False));
 { ROUTE Default_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2411.AnyEvent('value_changed', True), HAnimJoint6780.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2411.AnyEvent('value_changed', False), HAnimJoint6780.AnyEvent('set_rotation', False));
 { ROUTE Default_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2421.AnyEvent('value_changed', True), HAnimJoint6781.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2421.AnyEvent('value_changed', False), HAnimJoint6781.AnyEvent('set_rotation', False));
 { ROUTE Default_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2422.AnyEvent('value_changed', True), HAnimJoint6782.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2422.AnyEvent('value_changed', False), HAnimJoint6782.AnyEvent('set_rotation', False));
 { ROUTE Default_l_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_l_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2423.AnyEvent('value_changed', True), HAnimJoint6783.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2423.AnyEvent('value_changed', False), HAnimJoint6783.AnyEvent('set_rotation', False));
 { ROUTE Default_r_shoulder_RotationInterpolator.value_changed TO Skin_hanim_r_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2449.AnyEvent('value_changed', True), HAnimJoint6784.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2449.AnyEvent('value_changed', False), HAnimJoint6784.AnyEvent('set_rotation', False));
 { ROUTE Default_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2450.AnyEvent('value_changed', True), HAnimJoint6785.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2450.AnyEvent('value_changed', False), HAnimJoint6785.AnyEvent('set_rotation', False));
 { ROUTE Default_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2451.AnyEvent('value_changed', True), HAnimJoint6786.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2451.AnyEvent('value_changed', False), HAnimJoint6786.AnyEvent('set_rotation', False));
 { Pose_T_Animation to Skin_Joints }
 { ROUTE PoseT_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
-Group6766.AddRoute(PositionInterpolator2624.AnyEvent('value_changed', True), HAnimJoint6769.FdTranslation.EventIn);
+SafeAddRoute(Group6766, PositionInterpolator2624.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_translation', False));
 { ROUTE PoseT_humanoid_root_RotationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2625.AnyEvent('value_changed', True), HAnimJoint6769.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2625.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_rotation', False));
 { ROUTE PoseT_sacroiliac_RotationInterpolator.value_changed TO Skin_hanim_sacroiliac.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2626.AnyEvent('value_changed', True), HAnimJoint6770.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2626.AnyEvent('value_changed', False), HAnimJoint6770.AnyEvent('set_rotation', False));
 { ROUTE PoseT_l_hip_RotationInterpolator.value_changed TO Skin_hanim_l_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2627.AnyEvent('value_changed', True), HAnimJoint6771.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2627.AnyEvent('value_changed', False), HAnimJoint6771.AnyEvent('set_rotation', False));
 { ROUTE PoseT_l_knee_RotationInterpolator.value_changed TO Skin_hanim_l_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2628.AnyEvent('value_changed', True), HAnimJoint6772.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2628.AnyEvent('value_changed', False), HAnimJoint6772.AnyEvent('set_rotation', False));
 { ROUTE PoseT_l_talocrural_RotationInterpolator.value_changed TO Skin_hanim_l_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2629.AnyEvent('value_changed', True), HAnimJoint6773.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2629.AnyEvent('value_changed', False), HAnimJoint6773.AnyEvent('set_rotation', False));
 { ROUTE PoseT_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2633.AnyEvent('value_changed', True), HAnimJoint6774.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2633.AnyEvent('value_changed', False), HAnimJoint6774.AnyEvent('set_rotation', False));
 { ROUTE PoseT_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2655.AnyEvent('value_changed', True), HAnimJoint6775.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2655.AnyEvent('value_changed', False), HAnimJoint6775.AnyEvent('set_rotation', False));
 { ROUTE PoseT_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2656.AnyEvent('value_changed', True), HAnimJoint6776.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2656.AnyEvent('value_changed', False), HAnimJoint6776.AnyEvent('set_rotation', False));
 { ROUTE PoseT_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2657.AnyEvent('value_changed', True), HAnimJoint6777.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2657.AnyEvent('value_changed', False), HAnimJoint6777.AnyEvent('set_rotation', False));
 { ROUTE PoseT_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2661.AnyEvent('value_changed', True), HAnimJoint6778.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2661.AnyEvent('value_changed', False), HAnimJoint6778.AnyEvent('set_rotation', False));
 { ROUTE PoseT_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2683.AnyEvent('value_changed', True), HAnimJoint6779.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2683.AnyEvent('value_changed', False), HAnimJoint6779.AnyEvent('set_rotation', False));
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1129;
 begin
 { ROUTE PoseT_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2707.AnyEvent('value_changed', True), HAnimJoint6780.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2707.AnyEvent('value_changed', False), HAnimJoint6780.AnyEvent('set_rotation', False));
 { ROUTE PoseT_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2717.AnyEvent('value_changed', True), HAnimJoint6781.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2717.AnyEvent('value_changed', False), HAnimJoint6781.AnyEvent('set_rotation', False));
 { ROUTE PoseT_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2718.AnyEvent('value_changed', True), HAnimJoint6782.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2718.AnyEvent('value_changed', False), HAnimJoint6782.AnyEvent('set_rotation', False));
 { ROUTE PoseT_l_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_l_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2719.AnyEvent('value_changed', True), HAnimJoint6783.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2719.AnyEvent('value_changed', False), HAnimJoint6783.AnyEvent('set_rotation', False));
 { ROUTE PoseT_r_shoulder_RotationInterpolator.value_changed TO Skin_hanim_r_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2745.AnyEvent('value_changed', True), HAnimJoint6784.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2745.AnyEvent('value_changed', False), HAnimJoint6784.AnyEvent('set_rotation', False));
 { ROUTE PoseT_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2746.AnyEvent('value_changed', True), HAnimJoint6785.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2746.AnyEvent('value_changed', False), HAnimJoint6785.AnyEvent('set_rotation', False));
 { ROUTE PoseT_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2747.AnyEvent('value_changed', True), HAnimJoint6786.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2747.AnyEvent('value_changed', False), HAnimJoint6786.AnyEvent('set_rotation', False));
 { Pose_A_Animation to Skin_Joints }
 { ROUTE PoseA_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
-Group6766.AddRoute(PositionInterpolator2920.AnyEvent('value_changed', True), HAnimJoint6769.FdTranslation.EventIn);
+SafeAddRoute(Group6766, PositionInterpolator2920.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_translation', False));
 { ROUTE PoseA_humanoid_root_RotationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2921.AnyEvent('value_changed', True), HAnimJoint6769.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2921.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_rotation', False));
 { ROUTE PoseA_sacroiliac_RotationInterpolator.value_changed TO Skin_hanim_sacroiliac.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2922.AnyEvent('value_changed', True), HAnimJoint6770.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2922.AnyEvent('value_changed', False), HAnimJoint6770.AnyEvent('set_rotation', False));
 { ROUTE PoseA_l_hip_RotationInterpolator.value_changed TO Skin_hanim_l_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2923.AnyEvent('value_changed', True), HAnimJoint6771.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2923.AnyEvent('value_changed', False), HAnimJoint6771.AnyEvent('set_rotation', False));
 { ROUTE PoseA_l_knee_RotationInterpolator.value_changed TO Skin_hanim_l_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2924.AnyEvent('value_changed', True), HAnimJoint6772.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2924.AnyEvent('value_changed', False), HAnimJoint6772.AnyEvent('set_rotation', False));
 { ROUTE PoseA_l_talocrural_RotationInterpolator.value_changed TO Skin_hanim_l_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2925.AnyEvent('value_changed', True), HAnimJoint6773.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2925.AnyEvent('value_changed', False), HAnimJoint6773.AnyEvent('set_rotation', False));
 { ROUTE PoseA_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2929.AnyEvent('value_changed', True), HAnimJoint6774.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2929.AnyEvent('value_changed', False), HAnimJoint6774.AnyEvent('set_rotation', False));
 { ROUTE PoseA_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2951.AnyEvent('value_changed', True), HAnimJoint6775.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2951.AnyEvent('value_changed', False), HAnimJoint6775.AnyEvent('set_rotation', False));
 { ROUTE PoseA_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2952.AnyEvent('value_changed', True), HAnimJoint6776.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2952.AnyEvent('value_changed', False), HAnimJoint6776.AnyEvent('set_rotation', False));
 { ROUTE PoseA_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2953.AnyEvent('value_changed', True), HAnimJoint6777.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2953.AnyEvent('value_changed', False), HAnimJoint6777.AnyEvent('set_rotation', False));
 { ROUTE PoseA_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2957.AnyEvent('value_changed', True), HAnimJoint6778.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2957.AnyEvent('value_changed', False), HAnimJoint6778.AnyEvent('set_rotation', False));
 { ROUTE PoseA_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
-Group6766.AddRoute(OrientationInterpolator2979.AnyEvent('value_changed', True), HAnimJoint6779.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator2979.AnyEvent('value_changed', False), HAnimJoint6779.AnyEvent('set_rotation', False));
 { ROUTE PoseA_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1130;
 begin
-Group6766.AddRoute(OrientationInterpolator3003.AnyEvent('value_changed', True), HAnimJoint6780.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3003.AnyEvent('value_changed', False), HAnimJoint6780.AnyEvent('set_rotation', False));
 { ROUTE PoseA_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3013.AnyEvent('value_changed', True), HAnimJoint6781.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3013.AnyEvent('value_changed', False), HAnimJoint6781.AnyEvent('set_rotation', False));
 { ROUTE PoseA_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3014.AnyEvent('value_changed', True), HAnimJoint6782.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3014.AnyEvent('value_changed', False), HAnimJoint6782.AnyEvent('set_rotation', False));
 { ROUTE PoseA_l_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_l_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3015.AnyEvent('value_changed', True), HAnimJoint6783.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3015.AnyEvent('value_changed', False), HAnimJoint6783.AnyEvent('set_rotation', False));
 { ROUTE PoseA_r_shoulder_RotationInterpolator.value_changed TO Skin_hanim_r_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3041.AnyEvent('value_changed', True), HAnimJoint6784.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3041.AnyEvent('value_changed', False), HAnimJoint6784.AnyEvent('set_rotation', False));
 { ROUTE PoseA_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3042.AnyEvent('value_changed', True), HAnimJoint6785.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3042.AnyEvent('value_changed', False), HAnimJoint6785.AnyEvent('set_rotation', False));
 { Skipped duplicate ROUTE Default_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
 { Pose_H_Animation to Skin_Joints }
 { ROUTE PoseH_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
-Group6766.AddRoute(PositionInterpolator3216.AnyEvent('value_changed', True), HAnimJoint6769.FdTranslation.EventIn);
+SafeAddRoute(Group6766, PositionInterpolator3216.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_translation', False));
 { ROUTE PoseH_humanoid_root_RotationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3217.AnyEvent('value_changed', True), HAnimJoint6769.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3217.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_rotation', False));
 { ROUTE PoseH_sacroiliac_RotationInterpolator.value_changed TO Skin_hanim_sacroiliac.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3218.AnyEvent('value_changed', True), HAnimJoint6770.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3218.AnyEvent('value_changed', False), HAnimJoint6770.AnyEvent('set_rotation', False));
 { ROUTE PoseH_l_hip_RotationInterpolator.value_changed TO Skin_hanim_l_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3219.AnyEvent('value_changed', True), HAnimJoint6771.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3219.AnyEvent('value_changed', False), HAnimJoint6771.AnyEvent('set_rotation', False));
 { ROUTE PoseH_l_knee_RotationInterpolator.value_changed TO Skin_hanim_l_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3220.AnyEvent('value_changed', True), HAnimJoint6772.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3220.AnyEvent('value_changed', False), HAnimJoint6772.AnyEvent('set_rotation', False));
 { ROUTE PoseH_l_talocrural_RotationInterpolator.value_changed TO Skin_hanim_l_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3221.AnyEvent('value_changed', True), HAnimJoint6773.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3221.AnyEvent('value_changed', False), HAnimJoint6773.AnyEvent('set_rotation', False));
 { ROUTE PoseH_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3225.AnyEvent('value_changed', True), HAnimJoint6774.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3225.AnyEvent('value_changed', False), HAnimJoint6774.AnyEvent('set_rotation', False));
 { ROUTE PoseH_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3247.AnyEvent('value_changed', True), HAnimJoint6775.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3247.AnyEvent('value_changed', False), HAnimJoint6775.AnyEvent('set_rotation', False));
 { ROUTE PoseH_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3248.AnyEvent('value_changed', True), HAnimJoint6776.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3248.AnyEvent('value_changed', False), HAnimJoint6776.AnyEvent('set_rotation', False));
 { ROUTE PoseH_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3249.AnyEvent('value_changed', True), HAnimJoint6777.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3249.AnyEvent('value_changed', False), HAnimJoint6777.AnyEvent('set_rotation', False));
 { ROUTE PoseH_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3253.AnyEvent('value_changed', True), HAnimJoint6778.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3253.AnyEvent('value_changed', False), HAnimJoint6778.AnyEvent('set_rotation', False));
 { ROUTE PoseH_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3275.AnyEvent('value_changed', True), HAnimJoint6779.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3275.AnyEvent('value_changed', False), HAnimJoint6779.AnyEvent('set_rotation', False));
 { ROUTE PoseH_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3299.AnyEvent('value_changed', True), HAnimJoint6780.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3299.AnyEvent('value_changed', False), HAnimJoint6780.AnyEvent('set_rotation', False));
 { ROUTE PoseH_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1131;
 begin
-Group6766.AddRoute(OrientationInterpolator3309.AnyEvent('value_changed', True), HAnimJoint6781.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3309.AnyEvent('value_changed', False), HAnimJoint6781.AnyEvent('set_rotation', False));
 { ROUTE PoseH_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3310.AnyEvent('value_changed', True), HAnimJoint6782.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3310.AnyEvent('value_changed', False), HAnimJoint6782.AnyEvent('set_rotation', False));
 { ROUTE PoseH_l_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_l_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3311.AnyEvent('value_changed', True), HAnimJoint6783.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3311.AnyEvent('value_changed', False), HAnimJoint6783.AnyEvent('set_rotation', False));
 { ROUTE PoseH_r_shoulder_RotationInterpolator.value_changed TO Skin_hanim_r_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3337.AnyEvent('value_changed', True), HAnimJoint6784.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3337.AnyEvent('value_changed', False), HAnimJoint6784.AnyEvent('set_rotation', False));
 { ROUTE PoseH_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3338.AnyEvent('value_changed', True), HAnimJoint6785.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3338.AnyEvent('value_changed', False), HAnimJoint6785.AnyEvent('set_rotation', False));
 { ROUTE PoseH_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3339.AnyEvent('value_changed', True), HAnimJoint6786.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3339.AnyEvent('value_changed', False), HAnimJoint6786.AnyEvent('set_rotation', False));
 { Pitch1Animation to Skin_Joints }
 { ROUTE Pitch1_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
-Group6766.AddRoute(PositionInterpolator3512.AnyEvent('value_changed', True), HAnimJoint6769.FdTranslation.EventIn);
+SafeAddRoute(Group6766, PositionInterpolator3512.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_translation', False));
 { ROUTE Pitch1_humanoid_root_RotationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3513.AnyEvent('value_changed', True), HAnimJoint6769.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3513.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_sacroiliac_RotationInterpolator.value_changed TO Skin_hanim_sacroiliac.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3514.AnyEvent('value_changed', True), HAnimJoint6770.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3514.AnyEvent('value_changed', False), HAnimJoint6770.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_l_hip_RotationInterpolator.value_changed TO Skin_hanim_l_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3515.AnyEvent('value_changed', True), HAnimJoint6771.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3515.AnyEvent('value_changed', False), HAnimJoint6771.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_l_knee_RotationInterpolator.value_changed TO Skin_hanim_l_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3516.AnyEvent('value_changed', True), HAnimJoint6772.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3516.AnyEvent('value_changed', False), HAnimJoint6772.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_l_talocrural_RotationInterpolator.value_changed TO Skin_hanim_l_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3517.AnyEvent('value_changed', True), HAnimJoint6773.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3517.AnyEvent('value_changed', False), HAnimJoint6773.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3521.AnyEvent('value_changed', True), HAnimJoint6774.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3521.AnyEvent('value_changed', False), HAnimJoint6774.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3543.AnyEvent('value_changed', True), HAnimJoint6775.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3543.AnyEvent('value_changed', False), HAnimJoint6775.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3544.AnyEvent('value_changed', True), HAnimJoint6776.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3544.AnyEvent('value_changed', False), HAnimJoint6776.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3545.AnyEvent('value_changed', True), HAnimJoint6777.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3545.AnyEvent('value_changed', False), HAnimJoint6777.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3549.AnyEvent('value_changed', True), HAnimJoint6778.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3549.AnyEvent('value_changed', False), HAnimJoint6778.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3571.AnyEvent('value_changed', True), HAnimJoint6779.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3571.AnyEvent('value_changed', False), HAnimJoint6779.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3595.AnyEvent('value_changed', True), HAnimJoint6780.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3595.AnyEvent('value_changed', False), HAnimJoint6780.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3605.AnyEvent('value_changed', True), HAnimJoint6781.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3605.AnyEvent('value_changed', False), HAnimJoint6781.AnyEvent('set_rotation', False));
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1132;
 begin
 { ROUTE Pitch1_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3606.AnyEvent('value_changed', True), HAnimJoint6782.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3606.AnyEvent('value_changed', False), HAnimJoint6782.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_l_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_l_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3607.AnyEvent('value_changed', True), HAnimJoint6783.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3607.AnyEvent('value_changed', False), HAnimJoint6783.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_r_shoulder_RotationInterpolator.value_changed TO Skin_hanim_r_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3633.AnyEvent('value_changed', True), HAnimJoint6784.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3633.AnyEvent('value_changed', False), HAnimJoint6784.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3634.AnyEvent('value_changed', True), HAnimJoint6785.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3634.AnyEvent('value_changed', False), HAnimJoint6785.AnyEvent('set_rotation', False));
 { ROUTE Pitch1_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3635.AnyEvent('value_changed', True), HAnimJoint6786.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3635.AnyEvent('value_changed', False), HAnimJoint6786.AnyEvent('set_rotation', False));
 { Pitch2Animation to Skin_Joints }
 { ROUTE Pitch2_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
-Group6766.AddRoute(PositionInterpolator3808.AnyEvent('value_changed', True), HAnimJoint6769.FdTranslation.EventIn);
+SafeAddRoute(Group6766, PositionInterpolator3808.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_translation', False));
 { ROUTE Pitch2_humanoid_root_RotationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3809.AnyEvent('value_changed', True), HAnimJoint6769.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3809.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_sacroiliac_RotationInterpolator.value_changed TO Skin_hanim_sacroiliac.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3810.AnyEvent('value_changed', True), HAnimJoint6770.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3810.AnyEvent('value_changed', False), HAnimJoint6770.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_l_hip_RotationInterpolator.value_changed TO Skin_hanim_l_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3811.AnyEvent('value_changed', True), HAnimJoint6771.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3811.AnyEvent('value_changed', False), HAnimJoint6771.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_l_knee_RotationInterpolator.value_changed TO Skin_hanim_l_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3812.AnyEvent('value_changed', True), HAnimJoint6772.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3812.AnyEvent('value_changed', False), HAnimJoint6772.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_l_talocrural_RotationInterpolator.value_changed TO Skin_hanim_l_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3813.AnyEvent('value_changed', True), HAnimJoint6773.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3813.AnyEvent('value_changed', False), HAnimJoint6773.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3817.AnyEvent('value_changed', True), HAnimJoint6774.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3817.AnyEvent('value_changed', False), HAnimJoint6774.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3839.AnyEvent('value_changed', True), HAnimJoint6775.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3839.AnyEvent('value_changed', False), HAnimJoint6775.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3840.AnyEvent('value_changed', True), HAnimJoint6776.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3840.AnyEvent('value_changed', False), HAnimJoint6776.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3841.AnyEvent('value_changed', True), HAnimJoint6777.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3841.AnyEvent('value_changed', False), HAnimJoint6777.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3845.AnyEvent('value_changed', True), HAnimJoint6778.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3845.AnyEvent('value_changed', False), HAnimJoint6778.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3867.AnyEvent('value_changed', True), HAnimJoint6779.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3867.AnyEvent('value_changed', False), HAnimJoint6779.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3891.AnyEvent('value_changed', True), HAnimJoint6780.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3891.AnyEvent('value_changed', False), HAnimJoint6780.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3901.AnyEvent('value_changed', True), HAnimJoint6781.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3901.AnyEvent('value_changed', False), HAnimJoint6781.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1133;
 begin
-Group6766.AddRoute(OrientationInterpolator3902.AnyEvent('value_changed', True), HAnimJoint6782.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3902.AnyEvent('value_changed', False), HAnimJoint6782.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_l_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_l_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3903.AnyEvent('value_changed', True), HAnimJoint6783.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3903.AnyEvent('value_changed', False), HAnimJoint6783.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_r_shoulder_RotationInterpolator.value_changed TO Skin_hanim_r_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3929.AnyEvent('value_changed', True), HAnimJoint6784.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3929.AnyEvent('value_changed', False), HAnimJoint6784.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3930.AnyEvent('value_changed', True), HAnimJoint6785.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3930.AnyEvent('value_changed', False), HAnimJoint6785.AnyEvent('set_rotation', False));
 { ROUTE Pitch2_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator3931.AnyEvent('value_changed', True), HAnimJoint6786.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator3931.AnyEvent('value_changed', False), HAnimJoint6786.AnyEvent('set_rotation', False));
 { Yaw1Animation to Skin_Joints }
 { ROUTE Yaw1_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
-Group6766.AddRoute(PositionInterpolator4104.AnyEvent('value_changed', True), HAnimJoint6769.FdTranslation.EventIn);
+SafeAddRoute(Group6766, PositionInterpolator4104.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_translation', False));
 { ROUTE Yaw1_humanoid_root_RotationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4105.AnyEvent('value_changed', True), HAnimJoint6769.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4105.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_sacroiliac_RotationInterpolator.value_changed TO Skin_hanim_sacroiliac.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4106.AnyEvent('value_changed', True), HAnimJoint6770.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4106.AnyEvent('value_changed', False), HAnimJoint6770.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_l_hip_RotationInterpolator.value_changed TO Skin_hanim_l_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4107.AnyEvent('value_changed', True), HAnimJoint6771.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4107.AnyEvent('value_changed', False), HAnimJoint6771.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_l_knee_RotationInterpolator.value_changed TO Skin_hanim_l_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4108.AnyEvent('value_changed', True), HAnimJoint6772.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4108.AnyEvent('value_changed', False), HAnimJoint6772.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_l_talocrural_RotationInterpolator.value_changed TO Skin_hanim_l_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4109.AnyEvent('value_changed', True), HAnimJoint6773.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4109.AnyEvent('value_changed', False), HAnimJoint6773.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4113.AnyEvent('value_changed', True), HAnimJoint6774.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4113.AnyEvent('value_changed', False), HAnimJoint6774.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4135.AnyEvent('value_changed', True), HAnimJoint6775.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4135.AnyEvent('value_changed', False), HAnimJoint6775.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4136.AnyEvent('value_changed', True), HAnimJoint6776.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4136.AnyEvent('value_changed', False), HAnimJoint6776.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4137.AnyEvent('value_changed', True), HAnimJoint6777.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4137.AnyEvent('value_changed', False), HAnimJoint6777.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4141.AnyEvent('value_changed', True), HAnimJoint6778.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4141.AnyEvent('value_changed', False), HAnimJoint6778.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4163.AnyEvent('value_changed', True), HAnimJoint6779.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4163.AnyEvent('value_changed', False), HAnimJoint6779.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4187.AnyEvent('value_changed', True), HAnimJoint6780.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4187.AnyEvent('value_changed', False), HAnimJoint6780.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4197.AnyEvent('value_changed', True), HAnimJoint6781.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4197.AnyEvent('value_changed', False), HAnimJoint6781.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4198.AnyEvent('value_changed', True), HAnimJoint6782.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4198.AnyEvent('value_changed', False), HAnimJoint6782.AnyEvent('set_rotation', False));
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1134;
 begin
 { ROUTE Yaw1_l_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_l_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4199.AnyEvent('value_changed', True), HAnimJoint6783.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4199.AnyEvent('value_changed', False), HAnimJoint6783.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_r_shoulder_RotationInterpolator.value_changed TO Skin_hanim_r_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4225.AnyEvent('value_changed', True), HAnimJoint6784.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4225.AnyEvent('value_changed', False), HAnimJoint6784.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4226.AnyEvent('value_changed', True), HAnimJoint6785.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4226.AnyEvent('value_changed', False), HAnimJoint6785.AnyEvent('set_rotation', False));
 { ROUTE Yaw1_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4227.AnyEvent('value_changed', True), HAnimJoint6786.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4227.AnyEvent('value_changed', False), HAnimJoint6786.AnyEvent('set_rotation', False));
 { Yaw2Animation to Skin_Joints }
 { ROUTE Yaw2_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
-Group6766.AddRoute(PositionInterpolator4400.AnyEvent('value_changed', True), HAnimJoint6769.FdTranslation.EventIn);
+SafeAddRoute(Group6766, PositionInterpolator4400.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_translation', False));
 { ROUTE Yaw2_humanoid_root_RotationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4401.AnyEvent('value_changed', True), HAnimJoint6769.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4401.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_sacroiliac_RotationInterpolator.value_changed TO Skin_hanim_sacroiliac.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4402.AnyEvent('value_changed', True), HAnimJoint6770.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4402.AnyEvent('value_changed', False), HAnimJoint6770.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_l_hip_RotationInterpolator.value_changed TO Skin_hanim_l_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4403.AnyEvent('value_changed', True), HAnimJoint6771.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4403.AnyEvent('value_changed', False), HAnimJoint6771.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_l_knee_RotationInterpolator.value_changed TO Skin_hanim_l_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4404.AnyEvent('value_changed', True), HAnimJoint6772.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4404.AnyEvent('value_changed', False), HAnimJoint6772.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_l_talocrural_RotationInterpolator.value_changed TO Skin_hanim_l_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4405.AnyEvent('value_changed', True), HAnimJoint6773.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4405.AnyEvent('value_changed', False), HAnimJoint6773.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4409.AnyEvent('value_changed', True), HAnimJoint6774.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4409.AnyEvent('value_changed', False), HAnimJoint6774.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4431.AnyEvent('value_changed', True), HAnimJoint6775.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4431.AnyEvent('value_changed', False), HAnimJoint6775.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4432.AnyEvent('value_changed', True), HAnimJoint6776.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4432.AnyEvent('value_changed', False), HAnimJoint6776.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4433.AnyEvent('value_changed', True), HAnimJoint6777.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4433.AnyEvent('value_changed', False), HAnimJoint6777.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4437.AnyEvent('value_changed', True), HAnimJoint6778.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4437.AnyEvent('value_changed', False), HAnimJoint6778.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4459.AnyEvent('value_changed', True), HAnimJoint6779.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4459.AnyEvent('value_changed', False), HAnimJoint6779.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4483.AnyEvent('value_changed', True), HAnimJoint6780.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4483.AnyEvent('value_changed', False), HAnimJoint6780.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4493.AnyEvent('value_changed', True), HAnimJoint6781.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4493.AnyEvent('value_changed', False), HAnimJoint6781.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4494.AnyEvent('value_changed', True), HAnimJoint6782.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4494.AnyEvent('value_changed', False), HAnimJoint6782.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_l_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_l_radiocarpal.set_rotation }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1135;
 begin
-Group6766.AddRoute(OrientationInterpolator4495.AnyEvent('value_changed', True), HAnimJoint6783.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4495.AnyEvent('value_changed', False), HAnimJoint6783.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_r_shoulder_RotationInterpolator.value_changed TO Skin_hanim_r_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4521.AnyEvent('value_changed', True), HAnimJoint6784.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4521.AnyEvent('value_changed', False), HAnimJoint6784.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4522.AnyEvent('value_changed', True), HAnimJoint6785.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4522.AnyEvent('value_changed', False), HAnimJoint6785.AnyEvent('set_rotation', False));
 { ROUTE Yaw2_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4523.AnyEvent('value_changed', True), HAnimJoint6786.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4523.AnyEvent('value_changed', False), HAnimJoint6786.AnyEvent('set_rotation', False));
 { Roll1Animation to Skin_Joints }
 { ROUTE Roll1_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
-Group6766.AddRoute(PositionInterpolator4696.AnyEvent('value_changed', True), HAnimJoint6769.FdTranslation.EventIn);
+SafeAddRoute(Group6766, PositionInterpolator4696.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_translation', False));
 { ROUTE Roll1_humanoid_root_RotationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4697.AnyEvent('value_changed', True), HAnimJoint6769.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4697.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_rotation', False));
 { ROUTE Roll1_sacroiliac_RotationInterpolator.value_changed TO Skin_hanim_sacroiliac.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4698.AnyEvent('value_changed', True), HAnimJoint6770.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4698.AnyEvent('value_changed', False), HAnimJoint6770.AnyEvent('set_rotation', False));
 { ROUTE Roll1_l_hip_RotationInterpolator.value_changed TO Skin_hanim_l_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4699.AnyEvent('value_changed', True), HAnimJoint6771.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4699.AnyEvent('value_changed', False), HAnimJoint6771.AnyEvent('set_rotation', False));
 { ROUTE Roll1_l_knee_RotationInterpolator.value_changed TO Skin_hanim_l_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4700.AnyEvent('value_changed', True), HAnimJoint6772.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4700.AnyEvent('value_changed', False), HAnimJoint6772.AnyEvent('set_rotation', False));
 { ROUTE Roll1_l_talocrural_RotationInterpolator.value_changed TO Skin_hanim_l_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4701.AnyEvent('value_changed', True), HAnimJoint6773.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4701.AnyEvent('value_changed', False), HAnimJoint6773.AnyEvent('set_rotation', False));
 { ROUTE Roll1_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4705.AnyEvent('value_changed', True), HAnimJoint6774.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4705.AnyEvent('value_changed', False), HAnimJoint6774.AnyEvent('set_rotation', False));
 { ROUTE Roll1_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4727.AnyEvent('value_changed', True), HAnimJoint6775.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4727.AnyEvent('value_changed', False), HAnimJoint6775.AnyEvent('set_rotation', False));
 { ROUTE Roll1_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4728.AnyEvent('value_changed', True), HAnimJoint6776.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4728.AnyEvent('value_changed', False), HAnimJoint6776.AnyEvent('set_rotation', False));
 { ROUTE Roll1_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4729.AnyEvent('value_changed', True), HAnimJoint6777.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4729.AnyEvent('value_changed', False), HAnimJoint6777.AnyEvent('set_rotation', False));
 { ROUTE Roll1_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4733.AnyEvent('value_changed', True), HAnimJoint6778.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4733.AnyEvent('value_changed', False), HAnimJoint6778.AnyEvent('set_rotation', False));
 { ROUTE Roll1_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4755.AnyEvent('value_changed', True), HAnimJoint6779.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4755.AnyEvent('value_changed', False), HAnimJoint6779.AnyEvent('set_rotation', False));
 { ROUTE Roll1_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4779.AnyEvent('value_changed', True), HAnimJoint6780.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4779.AnyEvent('value_changed', False), HAnimJoint6780.AnyEvent('set_rotation', False));
 { ROUTE Roll1_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4789.AnyEvent('value_changed', True), HAnimJoint6781.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4789.AnyEvent('value_changed', False), HAnimJoint6781.AnyEvent('set_rotation', False));
 { ROUTE Roll1_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4790.AnyEvent('value_changed', True), HAnimJoint6782.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4790.AnyEvent('value_changed', False), HAnimJoint6782.AnyEvent('set_rotation', False));
 { ROUTE Roll1_l_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_l_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4791.AnyEvent('value_changed', True), HAnimJoint6783.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4791.AnyEvent('value_changed', False), HAnimJoint6783.AnyEvent('set_rotation', False));
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1136;
 begin
 { ROUTE Roll1_r_shoulder_RotationInterpolator.value_changed TO Skin_hanim_r_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4817.AnyEvent('value_changed', True), HAnimJoint6784.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4817.AnyEvent('value_changed', False), HAnimJoint6784.AnyEvent('set_rotation', False));
 { ROUTE Roll1_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4818.AnyEvent('value_changed', True), HAnimJoint6785.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4818.AnyEvent('value_changed', False), HAnimJoint6785.AnyEvent('set_rotation', False));
 { ROUTE Roll1_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4819.AnyEvent('value_changed', True), HAnimJoint6786.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4819.AnyEvent('value_changed', False), HAnimJoint6786.AnyEvent('set_rotation', False));
 { Roll2Animation to Skin_Joints }
 { ROUTE Roll2_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
-Group6766.AddRoute(PositionInterpolator4992.AnyEvent('value_changed', True), HAnimJoint6769.FdTranslation.EventIn);
+SafeAddRoute(Group6766, PositionInterpolator4992.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_translation', False));
 { ROUTE Roll2_humanoid_root_RotationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4993.AnyEvent('value_changed', True), HAnimJoint6769.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4993.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_rotation', False));
 { ROUTE Roll2_sacroiliac_RotationInterpolator.value_changed TO Skin_hanim_sacroiliac.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4994.AnyEvent('value_changed', True), HAnimJoint6770.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4994.AnyEvent('value_changed', False), HAnimJoint6770.AnyEvent('set_rotation', False));
 { ROUTE Roll2_l_hip_RotationInterpolator.value_changed TO Skin_hanim_l_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4995.AnyEvent('value_changed', True), HAnimJoint6771.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4995.AnyEvent('value_changed', False), HAnimJoint6771.AnyEvent('set_rotation', False));
 { ROUTE Roll2_l_knee_RotationInterpolator.value_changed TO Skin_hanim_l_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4996.AnyEvent('value_changed', True), HAnimJoint6772.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4996.AnyEvent('value_changed', False), HAnimJoint6772.AnyEvent('set_rotation', False));
 { ROUTE Roll2_l_talocrural_RotationInterpolator.value_changed TO Skin_hanim_l_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator4997.AnyEvent('value_changed', True), HAnimJoint6773.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator4997.AnyEvent('value_changed', False), HAnimJoint6773.AnyEvent('set_rotation', False));
 { ROUTE Roll2_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5001.AnyEvent('value_changed', True), HAnimJoint6774.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5001.AnyEvent('value_changed', False), HAnimJoint6774.AnyEvent('set_rotation', False));
 { ROUTE Roll2_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5023.AnyEvent('value_changed', True), HAnimJoint6775.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5023.AnyEvent('value_changed', False), HAnimJoint6775.AnyEvent('set_rotation', False));
 { ROUTE Roll2_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5024.AnyEvent('value_changed', True), HAnimJoint6776.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5024.AnyEvent('value_changed', False), HAnimJoint6776.AnyEvent('set_rotation', False));
 { ROUTE Roll2_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5025.AnyEvent('value_changed', True), HAnimJoint6777.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5025.AnyEvent('value_changed', False), HAnimJoint6777.AnyEvent('set_rotation', False));
 { ROUTE Roll2_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5029.AnyEvent('value_changed', True), HAnimJoint6778.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5029.AnyEvent('value_changed', False), HAnimJoint6778.AnyEvent('set_rotation', False));
 { ROUTE Roll2_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5051.AnyEvent('value_changed', True), HAnimJoint6779.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5051.AnyEvent('value_changed', False), HAnimJoint6779.AnyEvent('set_rotation', False));
 { ROUTE Roll2_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5075.AnyEvent('value_changed', True), HAnimJoint6780.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5075.AnyEvent('value_changed', False), HAnimJoint6780.AnyEvent('set_rotation', False));
 { ROUTE Roll2_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5085.AnyEvent('value_changed', True), HAnimJoint6781.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5085.AnyEvent('value_changed', False), HAnimJoint6781.AnyEvent('set_rotation', False));
 { ROUTE Roll2_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5086.AnyEvent('value_changed', True), HAnimJoint6782.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5086.AnyEvent('value_changed', False), HAnimJoint6782.AnyEvent('set_rotation', False));
 { ROUTE Roll2_l_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_l_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5087.AnyEvent('value_changed', True), HAnimJoint6783.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5087.AnyEvent('value_changed', False), HAnimJoint6783.AnyEvent('set_rotation', False));
 { ROUTE Roll2_r_shoulder_RotationInterpolator.value_changed TO Skin_hanim_r_shoulder.set_rotation }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1137;
 begin
-Group6766.AddRoute(OrientationInterpolator5113.AnyEvent('value_changed', True), HAnimJoint6784.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5113.AnyEvent('value_changed', False), HAnimJoint6784.AnyEvent('set_rotation', False));
 { ROUTE Roll2_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5114.AnyEvent('value_changed', True), HAnimJoint6785.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5114.AnyEvent('value_changed', False), HAnimJoint6785.AnyEvent('set_rotation', False));
 { ROUTE Roll2_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5115.AnyEvent('value_changed', True), HAnimJoint6786.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5115.AnyEvent('value_changed', False), HAnimJoint6786.AnyEvent('set_rotation', False));
 { WalkAnimation to Skin_Joints }
 { ROUTE Walk_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
-Group6766.AddRoute(PositionInterpolator5288.AnyEvent('value_changed', True), HAnimJoint6769.FdTranslation.EventIn);
+SafeAddRoute(Group6766, PositionInterpolator5288.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_translation', False));
 { ROUTE Walk_humanoid_root_RotationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5289.AnyEvent('value_changed', True), HAnimJoint6769.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5289.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_rotation', False));
 { ROUTE Walk_sacroiliac_RotationInterpolator.value_changed TO Skin_hanim_sacroiliac.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5290.AnyEvent('value_changed', True), HAnimJoint6770.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5290.AnyEvent('value_changed', False), HAnimJoint6770.AnyEvent('set_rotation', False));
 { ROUTE Walk_l_hip_RotationInterpolator.value_changed TO Skin_hanim_l_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5291.AnyEvent('value_changed', True), HAnimJoint6771.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5291.AnyEvent('value_changed', False), HAnimJoint6771.AnyEvent('set_rotation', False));
 { ROUTE Walk_l_knee_RotationInterpolator.value_changed TO Skin_hanim_l_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5292.AnyEvent('value_changed', True), HAnimJoint6772.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5292.AnyEvent('value_changed', False), HAnimJoint6772.AnyEvent('set_rotation', False));
 { ROUTE Walk_l_talocrural_RotationInterpolator.value_changed TO Skin_hanim_l_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5293.AnyEvent('value_changed', True), HAnimJoint6773.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5293.AnyEvent('value_changed', False), HAnimJoint6773.AnyEvent('set_rotation', False));
 { ROUTE Walk_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5297.AnyEvent('value_changed', True), HAnimJoint6774.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5297.AnyEvent('value_changed', False), HAnimJoint6774.AnyEvent('set_rotation', False));
 { ROUTE Walk_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5319.AnyEvent('value_changed', True), HAnimJoint6775.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5319.AnyEvent('value_changed', False), HAnimJoint6775.AnyEvent('set_rotation', False));
 { ROUTE Walk_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5320.AnyEvent('value_changed', True), HAnimJoint6776.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5320.AnyEvent('value_changed', False), HAnimJoint6776.AnyEvent('set_rotation', False));
 { ROUTE Walk_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5321.AnyEvent('value_changed', True), HAnimJoint6777.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5321.AnyEvent('value_changed', False), HAnimJoint6777.AnyEvent('set_rotation', False));
 { ROUTE Walk_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5325.AnyEvent('value_changed', True), HAnimJoint6778.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5325.AnyEvent('value_changed', False), HAnimJoint6778.AnyEvent('set_rotation', False));
 { ROUTE Walk_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5347.AnyEvent('value_changed', True), HAnimJoint6779.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5347.AnyEvent('value_changed', False), HAnimJoint6779.AnyEvent('set_rotation', False));
 { ROUTE Walk_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5371.AnyEvent('value_changed', True), HAnimJoint6780.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5371.AnyEvent('value_changed', False), HAnimJoint6780.AnyEvent('set_rotation', False));
 { ROUTE Walk_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5381.AnyEvent('value_changed', True), HAnimJoint6781.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5381.AnyEvent('value_changed', False), HAnimJoint6781.AnyEvent('set_rotation', False));
 { ROUTE Walk_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5382.AnyEvent('value_changed', True), HAnimJoint6782.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5382.AnyEvent('value_changed', False), HAnimJoint6782.AnyEvent('set_rotation', False));
 { ROUTE Walk_l_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_l_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5383.AnyEvent('value_changed', True), HAnimJoint6783.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5383.AnyEvent('value_changed', False), HAnimJoint6783.AnyEvent('set_rotation', False));
 { ROUTE Walk_r_shoulder_RotationInterpolator.value_changed TO Skin_hanim_r_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5409.AnyEvent('value_changed', True), HAnimJoint6784.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5409.AnyEvent('value_changed', False), HAnimJoint6784.AnyEvent('set_rotation', False));
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1138;
 begin
 { ROUTE Walk_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5410.AnyEvent('value_changed', True), HAnimJoint6785.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5410.AnyEvent('value_changed', False), HAnimJoint6785.AnyEvent('set_rotation', False));
 { ROUTE Walk_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5411.AnyEvent('value_changed', True), HAnimJoint6786.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5411.AnyEvent('value_changed', False), HAnimJoint6786.AnyEvent('set_rotation', False));
 { RunAnimation to Skin_Joints }
 { ROUTE Run_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
-Group6766.AddRoute(PositionInterpolator5584.AnyEvent('value_changed', True), HAnimJoint6769.FdTranslation.EventIn);
+SafeAddRoute(Group6766, PositionInterpolator5584.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_translation', False));
 { ROUTE Run_humanoid_root_RotationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5585.AnyEvent('value_changed', True), HAnimJoint6769.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5585.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_rotation', False));
 { ROUTE Run_sacroiliac_RotationInterpolator.value_changed TO Skin_hanim_sacroiliac.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5586.AnyEvent('value_changed', True), HAnimJoint6770.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5586.AnyEvent('value_changed', False), HAnimJoint6770.AnyEvent('set_rotation', False));
 { ROUTE Run_l_hip_RotationInterpolator.value_changed TO Skin_hanim_l_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5587.AnyEvent('value_changed', True), HAnimJoint6771.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5587.AnyEvent('value_changed', False), HAnimJoint6771.AnyEvent('set_rotation', False));
 { ROUTE Run_l_knee_RotationInterpolator.value_changed TO Skin_hanim_l_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5588.AnyEvent('value_changed', True), HAnimJoint6772.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5588.AnyEvent('value_changed', False), HAnimJoint6772.AnyEvent('set_rotation', False));
 { ROUTE Run_l_talocrural_RotationInterpolator.value_changed TO Skin_hanim_l_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5589.AnyEvent('value_changed', True), HAnimJoint6773.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5589.AnyEvent('value_changed', False), HAnimJoint6773.AnyEvent('set_rotation', False));
 { ROUTE Run_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5593.AnyEvent('value_changed', True), HAnimJoint6774.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5593.AnyEvent('value_changed', False), HAnimJoint6774.AnyEvent('set_rotation', False));
 { ROUTE Run_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5615.AnyEvent('value_changed', True), HAnimJoint6775.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5615.AnyEvent('value_changed', False), HAnimJoint6775.AnyEvent('set_rotation', False));
 { ROUTE Run_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5616.AnyEvent('value_changed', True), HAnimJoint6776.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5616.AnyEvent('value_changed', False), HAnimJoint6776.AnyEvent('set_rotation', False));
 { ROUTE Run_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5617.AnyEvent('value_changed', True), HAnimJoint6777.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5617.AnyEvent('value_changed', False), HAnimJoint6777.AnyEvent('set_rotation', False));
 { ROUTE Run_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5621.AnyEvent('value_changed', True), HAnimJoint6778.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5621.AnyEvent('value_changed', False), HAnimJoint6778.AnyEvent('set_rotation', False));
 { ROUTE Run_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5643.AnyEvent('value_changed', True), HAnimJoint6779.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5643.AnyEvent('value_changed', False), HAnimJoint6779.AnyEvent('set_rotation', False));
 { ROUTE Run_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5667.AnyEvent('value_changed', True), HAnimJoint6780.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5667.AnyEvent('value_changed', False), HAnimJoint6780.AnyEvent('set_rotation', False));
 { ROUTE Run_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5677.AnyEvent('value_changed', True), HAnimJoint6781.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5677.AnyEvent('value_changed', False), HAnimJoint6781.AnyEvent('set_rotation', False));
 { ROUTE Run_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5678.AnyEvent('value_changed', True), HAnimJoint6782.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5678.AnyEvent('value_changed', False), HAnimJoint6782.AnyEvent('set_rotation', False));
 { ROUTE Run_l_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_l_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5679.AnyEvent('value_changed', True), HAnimJoint6783.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5679.AnyEvent('value_changed', False), HAnimJoint6783.AnyEvent('set_rotation', False));
 { ROUTE Run_r_shoulder_RotationInterpolator.value_changed TO Skin_hanim_r_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5705.AnyEvent('value_changed', True), HAnimJoint6784.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5705.AnyEvent('value_changed', False), HAnimJoint6784.AnyEvent('set_rotation', False));
 { ROUTE Run_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1139;
 begin
-Group6766.AddRoute(OrientationInterpolator5706.AnyEvent('value_changed', True), HAnimJoint6785.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5706.AnyEvent('value_changed', False), HAnimJoint6785.AnyEvent('set_rotation', False));
 { ROUTE Run_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5707.AnyEvent('value_changed', True), HAnimJoint6786.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5707.AnyEvent('value_changed', False), HAnimJoint6786.AnyEvent('set_rotation', False));
 { Kick1Animation to Skin_Joints }
 { ROUTE Jump_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
-Group6766.AddRoute(PositionInterpolator5880.AnyEvent('value_changed', True), HAnimJoint6769.FdTranslation.EventIn);
+SafeAddRoute(Group6766, PositionInterpolator5880.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_translation', False));
 { ROUTE Jump_humanoid_root_RotationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5881.AnyEvent('value_changed', True), HAnimJoint6769.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5881.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_rotation', False));
 { ROUTE Jump_sacroiliac_RotationInterpolator.value_changed TO Skin_hanim_sacroiliac.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5882.AnyEvent('value_changed', True), HAnimJoint6770.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5882.AnyEvent('value_changed', False), HAnimJoint6770.AnyEvent('set_rotation', False));
 { ROUTE Jump_l_hip_RotationInterpolator.value_changed TO Skin_hanim_l_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5883.AnyEvent('value_changed', True), HAnimJoint6771.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5883.AnyEvent('value_changed', False), HAnimJoint6771.AnyEvent('set_rotation', False));
 { ROUTE Jump_l_knee_RotationInterpolator.value_changed TO Skin_hanim_l_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5884.AnyEvent('value_changed', True), HAnimJoint6772.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5884.AnyEvent('value_changed', False), HAnimJoint6772.AnyEvent('set_rotation', False));
 { ROUTE Jump_l_talocrural_RotationInterpolator.value_changed TO Skin_hanim_l_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5885.AnyEvent('value_changed', True), HAnimJoint6773.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5885.AnyEvent('value_changed', False), HAnimJoint6773.AnyEvent('set_rotation', False));
 { ROUTE Jump_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5889.AnyEvent('value_changed', True), HAnimJoint6774.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5889.AnyEvent('value_changed', False), HAnimJoint6774.AnyEvent('set_rotation', False));
 { ROUTE Jump_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5911.AnyEvent('value_changed', True), HAnimJoint6775.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5911.AnyEvent('value_changed', False), HAnimJoint6775.AnyEvent('set_rotation', False));
 { ROUTE Jump_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5912.AnyEvent('value_changed', True), HAnimJoint6776.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5912.AnyEvent('value_changed', False), HAnimJoint6776.AnyEvent('set_rotation', False));
 { ROUTE Jump_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5913.AnyEvent('value_changed', True), HAnimJoint6777.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5913.AnyEvent('value_changed', False), HAnimJoint6777.AnyEvent('set_rotation', False));
 { ROUTE Jump_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5917.AnyEvent('value_changed', True), HAnimJoint6778.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5917.AnyEvent('value_changed', False), HAnimJoint6778.AnyEvent('set_rotation', False));
 { ROUTE Jump_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5939.AnyEvent('value_changed', True), HAnimJoint6779.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5939.AnyEvent('value_changed', False), HAnimJoint6779.AnyEvent('set_rotation', False));
 { ROUTE Jump_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5963.AnyEvent('value_changed', True), HAnimJoint6780.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5963.AnyEvent('value_changed', False), HAnimJoint6780.AnyEvent('set_rotation', False));
 { ROUTE Jump_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5973.AnyEvent('value_changed', True), HAnimJoint6781.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5973.AnyEvent('value_changed', False), HAnimJoint6781.AnyEvent('set_rotation', False));
 { ROUTE Jump_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5974.AnyEvent('value_changed', True), HAnimJoint6782.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5974.AnyEvent('value_changed', False), HAnimJoint6782.AnyEvent('set_rotation', False));
 { ROUTE Jump_l_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_l_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator5975.AnyEvent('value_changed', True), HAnimJoint6783.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator5975.AnyEvent('value_changed', False), HAnimJoint6783.AnyEvent('set_rotation', False));
 { ROUTE Jump_r_shoulder_RotationInterpolator.value_changed TO Skin_hanim_r_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6001.AnyEvent('value_changed', True), HAnimJoint6784.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6001.AnyEvent('value_changed', False), HAnimJoint6784.AnyEvent('set_rotation', False));
 { ROUTE Jump_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6002.AnyEvent('value_changed', True), HAnimJoint6785.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6002.AnyEvent('value_changed', False), HAnimJoint6785.AnyEvent('set_rotation', False));
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1140;
 begin
 { ROUTE Jump_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6003.AnyEvent('value_changed', True), HAnimJoint6786.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6003.AnyEvent('value_changed', False), HAnimJoint6786.AnyEvent('set_rotation', False));
 { Kick2Animation to Skin_Joints }
 { ROUTE Kick1_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
-Group6766.AddRoute(PositionInterpolator6176.AnyEvent('value_changed', True), HAnimJoint6769.FdTranslation.EventIn);
+SafeAddRoute(Group6766, PositionInterpolator6176.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_translation', False));
 { ROUTE Kick1_humanoid_root_RotationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6177.AnyEvent('value_changed', True), HAnimJoint6769.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6177.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_rotation', False));
 { ROUTE Kick1_sacroiliac_RotationInterpolator.value_changed TO Skin_hanim_sacroiliac.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6178.AnyEvent('value_changed', True), HAnimJoint6770.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6178.AnyEvent('value_changed', False), HAnimJoint6770.AnyEvent('set_rotation', False));
 { ROUTE Kick1_l_hip_RotationInterpolator.value_changed TO Skin_hanim_l_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6179.AnyEvent('value_changed', True), HAnimJoint6771.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6179.AnyEvent('value_changed', False), HAnimJoint6771.AnyEvent('set_rotation', False));
 { ROUTE Kick1_l_knee_RotationInterpolator.value_changed TO Skin_hanim_l_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6180.AnyEvent('value_changed', True), HAnimJoint6772.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6180.AnyEvent('value_changed', False), HAnimJoint6772.AnyEvent('set_rotation', False));
 { ROUTE Kick1_l_talocrural_RotationInterpolator.value_changed TO Skin_hanim_l_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6181.AnyEvent('value_changed', True), HAnimJoint6773.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6181.AnyEvent('value_changed', False), HAnimJoint6773.AnyEvent('set_rotation', False));
 { ROUTE Kick1_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6185.AnyEvent('value_changed', True), HAnimJoint6774.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6185.AnyEvent('value_changed', False), HAnimJoint6774.AnyEvent('set_rotation', False));
 { ROUTE Kick1_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6207.AnyEvent('value_changed', True), HAnimJoint6775.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6207.AnyEvent('value_changed', False), HAnimJoint6775.AnyEvent('set_rotation', False));
 { ROUTE Kick1_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6208.AnyEvent('value_changed', True), HAnimJoint6776.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6208.AnyEvent('value_changed', False), HAnimJoint6776.AnyEvent('set_rotation', False));
 { ROUTE Kick1_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6209.AnyEvent('value_changed', True), HAnimJoint6777.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6209.AnyEvent('value_changed', False), HAnimJoint6777.AnyEvent('set_rotation', False));
 { ROUTE Kick1_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6213.AnyEvent('value_changed', True), HAnimJoint6778.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6213.AnyEvent('value_changed', False), HAnimJoint6778.AnyEvent('set_rotation', False));
 { ROUTE Kick1_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6235.AnyEvent('value_changed', True), HAnimJoint6779.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6235.AnyEvent('value_changed', False), HAnimJoint6779.AnyEvent('set_rotation', False));
 { ROUTE Kick1_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6259.AnyEvent('value_changed', True), HAnimJoint6780.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6259.AnyEvent('value_changed', False), HAnimJoint6780.AnyEvent('set_rotation', False));
 { ROUTE Kick1_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6269.AnyEvent('value_changed', True), HAnimJoint6781.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6269.AnyEvent('value_changed', False), HAnimJoint6781.AnyEvent('set_rotation', False));
 { ROUTE Kick1_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6270.AnyEvent('value_changed', True), HAnimJoint6782.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6270.AnyEvent('value_changed', False), HAnimJoint6782.AnyEvent('set_rotation', False));
 { ROUTE Kick1_l_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_l_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6271.AnyEvent('value_changed', True), HAnimJoint6783.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6271.AnyEvent('value_changed', False), HAnimJoint6783.AnyEvent('set_rotation', False));
 { ROUTE Kick1_r_shoulder_RotationInterpolator.value_changed TO Skin_hanim_r_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6297.AnyEvent('value_changed', True), HAnimJoint6784.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6297.AnyEvent('value_changed', False), HAnimJoint6784.AnyEvent('set_rotation', False));
 { ROUTE Kick1_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6298.AnyEvent('value_changed', True), HAnimJoint6785.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6298.AnyEvent('value_changed', False), HAnimJoint6785.AnyEvent('set_rotation', False));
 { ROUTE Kick1_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1141;
 begin
-Group6766.AddRoute(OrientationInterpolator6299.AnyEvent('value_changed', True), HAnimJoint6786.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6299.AnyEvent('value_changed', False), HAnimJoint6786.AnyEvent('set_rotation', False));
 { Kick2Animation to Skin_Joints }
 { ROUTE Kick2_humanoid_root_TranslationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_translation }
-Group6766.AddRoute(PositionInterpolator6472.AnyEvent('value_changed', True), HAnimJoint6769.FdTranslation.EventIn);
+SafeAddRoute(Group6766, PositionInterpolator6472.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_translation', False));
 { ROUTE Kick2_humanoid_root_RotationInterpolator.value_changed TO Skin_hanim_humanoid_root.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6473.AnyEvent('value_changed', True), HAnimJoint6769.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6473.AnyEvent('value_changed', False), HAnimJoint6769.AnyEvent('set_rotation', False));
 { ROUTE Kick2_sacroiliac_RotationInterpolator.value_changed TO Skin_hanim_sacroiliac.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6474.AnyEvent('value_changed', True), HAnimJoint6770.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6474.AnyEvent('value_changed', False), HAnimJoint6770.AnyEvent('set_rotation', False));
 { ROUTE Kick2_l_hip_RotationInterpolator.value_changed TO Skin_hanim_l_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6475.AnyEvent('value_changed', True), HAnimJoint6771.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6475.AnyEvent('value_changed', False), HAnimJoint6771.AnyEvent('set_rotation', False));
 { ROUTE Kick2_l_knee_RotationInterpolator.value_changed TO Skin_hanim_l_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6476.AnyEvent('value_changed', True), HAnimJoint6772.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6476.AnyEvent('value_changed', False), HAnimJoint6772.AnyEvent('set_rotation', False));
 { ROUTE Kick2_l_talocrural_RotationInterpolator.value_changed TO Skin_hanim_l_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6477.AnyEvent('value_changed', True), HAnimJoint6773.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6477.AnyEvent('value_changed', False), HAnimJoint6773.AnyEvent('set_rotation', False));
 { ROUTE Kick2_l_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_l_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6481.AnyEvent('value_changed', True), HAnimJoint6774.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6481.AnyEvent('value_changed', False), HAnimJoint6774.AnyEvent('set_rotation', False));
 { ROUTE Kick2_r_hip_RotationInterpolator.value_changed TO Skin_hanim_r_hip.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6503.AnyEvent('value_changed', True), HAnimJoint6775.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6503.AnyEvent('value_changed', False), HAnimJoint6775.AnyEvent('set_rotation', False));
 { ROUTE Kick2_r_knee_RotationInterpolator.value_changed TO Skin_hanim_r_knee.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6504.AnyEvent('value_changed', True), HAnimJoint6776.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6504.AnyEvent('value_changed', False), HAnimJoint6776.AnyEvent('set_rotation', False));
 { ROUTE Kick2_r_talocrural_RotationInterpolator.value_changed TO Skin_hanim_r_talocrural.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6505.AnyEvent('value_changed', True), HAnimJoint6777.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6505.AnyEvent('value_changed', False), HAnimJoint6777.AnyEvent('set_rotation', False));
 { ROUTE Kick2_r_metatarsophalangeal_1_RotationInterpolator.value_changed TO Skin_hanim_r_metatarsophalangeal_1.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6509.AnyEvent('value_changed', True), HAnimJoint6778.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6509.AnyEvent('value_changed', False), HAnimJoint6778.AnyEvent('set_rotation', False));
 { ROUTE Kick2_vl5_RotationInterpolator.value_changed TO Skin_hanim_vl5.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6531.AnyEvent('value_changed', True), HAnimJoint6779.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6531.AnyEvent('value_changed', False), HAnimJoint6779.AnyEvent('set_rotation', False));
 { ROUTE Kick2_skullbase_RotationInterpolator.value_changed TO Skin_hanim_skullbase.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6555.AnyEvent('value_changed', True), HAnimJoint6780.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6555.AnyEvent('value_changed', False), HAnimJoint6780.AnyEvent('set_rotation', False));
 { ROUTE Kick2_l_shoulder_RotationInterpolator.value_changed TO Skin_hanim_l_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6565.AnyEvent('value_changed', True), HAnimJoint6781.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6565.AnyEvent('value_changed', False), HAnimJoint6781.AnyEvent('set_rotation', False));
 { ROUTE Kick2_l_elbow_RotationInterpolator.value_changed TO Skin_hanim_l_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6566.AnyEvent('value_changed', True), HAnimJoint6782.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6566.AnyEvent('value_changed', False), HAnimJoint6782.AnyEvent('set_rotation', False));
 { ROUTE Kick2_l_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_l_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6567.AnyEvent('value_changed', True), HAnimJoint6783.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6567.AnyEvent('value_changed', False), HAnimJoint6783.AnyEvent('set_rotation', False));
 { ROUTE Kick2_r_shoulder_RotationInterpolator.value_changed TO Skin_hanim_r_shoulder.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6593.AnyEvent('value_changed', True), HAnimJoint6784.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6593.AnyEvent('value_changed', False), HAnimJoint6784.AnyEvent('set_rotation', False));
 { ROUTE Kick2_r_elbow_RotationInterpolator.value_changed TO Skin_hanim_r_elbow.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6594.AnyEvent('value_changed', True), HAnimJoint6785.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6594.AnyEvent('value_changed', False), HAnimJoint6785.AnyEvent('set_rotation', False));
 { ROUTE Kick2_r_radiocarpal_RotationInterpolator.value_changed TO Skin_hanim_r_radiocarpal.set_rotation }
-Group6766.AddRoute(OrientationInterpolator6595.AnyEvent('value_changed', True), HAnimJoint6786.FdRotation.EventIn);
+SafeAddRoute(Group6766, OrientationInterpolator6595.AnyEvent('value_changed', False), HAnimJoint6786.AnyEvent('set_rotation', False));
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1142;
@@ -54374,533 +54389,533 @@ Group3.FdChildren.Add(Group6766);
 Group7080 := TGroupNode.Create;
 Group7080.X3DName := 'TimerControls';
 { ROUTE Default_Touch.touchTime TO PoseTTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor53.EventTouchTime, TimeSensor2623.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor53.EventTouchTime, TimeSensor2623.AnyEvent('set_stopTime', False));
 { ROUTE Default_Touch.touchTime TO PoseATimer.set_stopTime }
-Group7080.AddRoute(TouchSensor53.EventTouchTime, TimeSensor2919.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor53.EventTouchTime, TimeSensor2919.AnyEvent('set_stopTime', False));
 { ROUTE Default_Touch.touchTime TO PoseHTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor53.EventTouchTime, TimeSensor3215.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor53.EventTouchTime, TimeSensor3215.AnyEvent('set_stopTime', False));
 { ROUTE Default_Touch.touchTime TO Pitch1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor53.EventTouchTime, TimeSensor3511.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor53.EventTouchTime, TimeSensor3511.AnyEvent('set_stopTime', False));
 { ROUTE Default_Touch.touchTime TO Pitch2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor53.EventTouchTime, TimeSensor3807.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor53.EventTouchTime, TimeSensor3807.AnyEvent('set_stopTime', False));
 { ROUTE Default_Touch.touchTime TO Yaw1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor53.EventTouchTime, TimeSensor4103.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor53.EventTouchTime, TimeSensor4103.AnyEvent('set_stopTime', False));
 { ROUTE Default_Touch.touchTime TO Yaw2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor53.EventTouchTime, TimeSensor4399.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor53.EventTouchTime, TimeSensor4399.AnyEvent('set_stopTime', False));
 { ROUTE Default_Touch.touchTime TO Roll1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor53.EventTouchTime, TimeSensor4695.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor53.EventTouchTime, TimeSensor4695.AnyEvent('set_stopTime', False));
 { ROUTE Default_Touch.touchTime TO Roll2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor53.EventTouchTime, TimeSensor4991.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor53.EventTouchTime, TimeSensor4991.AnyEvent('set_stopTime', False));
 { ROUTE Default_Touch.touchTime TO WalkTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor53.EventTouchTime, TimeSensor5287.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor53.EventTouchTime, TimeSensor5287.AnyEvent('set_stopTime', False));
 { ROUTE Default_Touch.touchTime TO RunTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor53.EventTouchTime, TimeSensor5583.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor53.EventTouchTime, TimeSensor5583.AnyEvent('set_stopTime', False));
 { ROUTE Default_Touch.touchTime TO JumpTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor53.EventTouchTime, TimeSensor5879.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor53.EventTouchTime, TimeSensor5879.AnyEvent('set_stopTime', False));
 { ROUTE Default_Touch.touchTime TO Kick1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor53.EventTouchTime, TimeSensor6175.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor53.EventTouchTime, TimeSensor6175.AnyEvent('set_stopTime', False));
 { ROUTE Default_Touch.touchTime TO Kick2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor53.EventTouchTime, TimeSensor6471.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor53.EventTouchTime, TimeSensor6471.AnyEvent('set_stopTime', False));
 { ROUTE Default_Touch.touchTime TO DefaultTimer.set_startTime }
-Group7080.AddRoute(TouchSensor53.EventTouchTime, TimeSensor2327.FdStartTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor53.EventTouchTime, TimeSensor2327.AnyEvent('set_startTime', False));
 { ROUTE Test_T_Touch.touchTime TO DefaultTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor65.EventTouchTime, TimeSensor2327.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor65.EventTouchTime, TimeSensor2327.AnyEvent('set_stopTime', False));
 { ROUTE Test_T_Touch.touchTime TO PoseHTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor65.EventTouchTime, TimeSensor3215.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor65.EventTouchTime, TimeSensor3215.AnyEvent('set_stopTime', False));
 { ROUTE Test_T_Touch.touchTime TO PoseATimer.set_stopTime }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1143;
 begin
-Group7080.AddRoute(TouchSensor65.EventTouchTime, TimeSensor2919.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor65.EventTouchTime, TimeSensor2919.AnyEvent('set_stopTime', False));
 { ROUTE Test_T_Touch.touchTime TO Pitch1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor65.EventTouchTime, TimeSensor3511.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor65.EventTouchTime, TimeSensor3511.AnyEvent('set_stopTime', False));
 { ROUTE Test_T_Touch.touchTime TO Pitch2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor65.EventTouchTime, TimeSensor3807.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor65.EventTouchTime, TimeSensor3807.AnyEvent('set_stopTime', False));
 { ROUTE Test_T_Touch.touchTime TO Yaw1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor65.EventTouchTime, TimeSensor4103.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor65.EventTouchTime, TimeSensor4103.AnyEvent('set_stopTime', False));
 { ROUTE Test_T_Touch.touchTime TO Yaw2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor65.EventTouchTime, TimeSensor4399.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor65.EventTouchTime, TimeSensor4399.AnyEvent('set_stopTime', False));
 { ROUTE Test_T_Touch.touchTime TO Roll1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor65.EventTouchTime, TimeSensor4695.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor65.EventTouchTime, TimeSensor4695.AnyEvent('set_stopTime', False));
 { ROUTE Test_T_Touch.touchTime TO Roll2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor65.EventTouchTime, TimeSensor4991.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor65.EventTouchTime, TimeSensor4991.AnyEvent('set_stopTime', False));
 { ROUTE Test_T_Touch.touchTime TO WalkTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor65.EventTouchTime, TimeSensor5287.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor65.EventTouchTime, TimeSensor5287.AnyEvent('set_stopTime', False));
 { ROUTE Test_T_Touch.touchTime TO RunTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor65.EventTouchTime, TimeSensor5583.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor65.EventTouchTime, TimeSensor5583.AnyEvent('set_stopTime', False));
 { ROUTE Test_T_Touch.touchTime TO JumpTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor65.EventTouchTime, TimeSensor5879.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor65.EventTouchTime, TimeSensor5879.AnyEvent('set_stopTime', False));
 { ROUTE Test_T_Touch.touchTime TO Kick1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor65.EventTouchTime, TimeSensor6175.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor65.EventTouchTime, TimeSensor6175.AnyEvent('set_stopTime', False));
 { ROUTE Test_T_Touch.touchTime TO Kick2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor65.EventTouchTime, TimeSensor6471.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor65.EventTouchTime, TimeSensor6471.AnyEvent('set_stopTime', False));
 { ROUTE Test_T_Touch.touchTime TO PoseTTimer.set_startTime }
-Group7080.AddRoute(TouchSensor65.EventTouchTime, TimeSensor2623.FdStartTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor65.EventTouchTime, TimeSensor2623.AnyEvent('set_startTime', False));
 { ROUTE Test_A_Touch.touchTime TO DefaultTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor76.EventTouchTime, TimeSensor2327.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor76.EventTouchTime, TimeSensor2327.AnyEvent('set_stopTime', False));
 { ROUTE Test_A_Touch.touchTime TO PoseTTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor76.EventTouchTime, TimeSensor2623.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor76.EventTouchTime, TimeSensor2623.AnyEvent('set_stopTime', False));
 { ROUTE Test_A_Touch.touchTime TO PoseHTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor76.EventTouchTime, TimeSensor3215.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor76.EventTouchTime, TimeSensor3215.AnyEvent('set_stopTime', False));
 { ROUTE Test_A_Touch.touchTime TO Pitch1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor76.EventTouchTime, TimeSensor3511.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor76.EventTouchTime, TimeSensor3511.AnyEvent('set_stopTime', False));
 { ROUTE Test_A_Touch.touchTime TO Pitch2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor76.EventTouchTime, TimeSensor3807.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor76.EventTouchTime, TimeSensor3807.AnyEvent('set_stopTime', False));
 { ROUTE Test_A_Touch.touchTime TO Yaw1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor76.EventTouchTime, TimeSensor4103.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor76.EventTouchTime, TimeSensor4103.AnyEvent('set_stopTime', False));
 { ROUTE Test_A_Touch.touchTime TO Yaw2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor76.EventTouchTime, TimeSensor4399.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor76.EventTouchTime, TimeSensor4399.AnyEvent('set_stopTime', False));
 { ROUTE Test_A_Touch.touchTime TO Roll1Timer.set_stopTime }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1144;
 begin
-Group7080.AddRoute(TouchSensor76.EventTouchTime, TimeSensor4695.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor76.EventTouchTime, TimeSensor4695.AnyEvent('set_stopTime', False));
 { ROUTE Test_A_Touch.touchTime TO Roll2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor76.EventTouchTime, TimeSensor4991.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor76.EventTouchTime, TimeSensor4991.AnyEvent('set_stopTime', False));
 { ROUTE Test_A_Touch.touchTime TO WalkTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor76.EventTouchTime, TimeSensor5287.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor76.EventTouchTime, TimeSensor5287.AnyEvent('set_stopTime', False));
 { ROUTE Test_A_Touch.touchTime TO RunTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor76.EventTouchTime, TimeSensor5583.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor76.EventTouchTime, TimeSensor5583.AnyEvent('set_stopTime', False));
 { ROUTE Test_A_Touch.touchTime TO JumpTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor76.EventTouchTime, TimeSensor5879.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor76.EventTouchTime, TimeSensor5879.AnyEvent('set_stopTime', False));
 { ROUTE Test_A_Touch.touchTime TO Kick1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor76.EventTouchTime, TimeSensor6175.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor76.EventTouchTime, TimeSensor6175.AnyEvent('set_stopTime', False));
 { ROUTE Test_A_Touch.touchTime TO Kick2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor76.EventTouchTime, TimeSensor6471.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor76.EventTouchTime, TimeSensor6471.AnyEvent('set_stopTime', False));
 { ROUTE Test_A_Touch.touchTime TO PoseATimer.set_startTime }
-Group7080.AddRoute(TouchSensor76.EventTouchTime, TimeSensor2919.FdStartTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor76.EventTouchTime, TimeSensor2919.AnyEvent('set_startTime', False));
 { ROUTE Test_H_Touch.touchTime TO DefaultTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor83.EventTouchTime, TimeSensor2327.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor83.EventTouchTime, TimeSensor2327.AnyEvent('set_stopTime', False));
 { ROUTE Test_H_Touch.touchTime TO PoseTTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor83.EventTouchTime, TimeSensor2623.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor83.EventTouchTime, TimeSensor2623.AnyEvent('set_stopTime', False));
 { ROUTE Test_H_Touch.touchTime TO PoseATimer.set_stopTime }
-Group7080.AddRoute(TouchSensor83.EventTouchTime, TimeSensor2919.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor83.EventTouchTime, TimeSensor2919.AnyEvent('set_stopTime', False));
 { ROUTE Test_H_Touch.touchTime TO Pitch1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor83.EventTouchTime, TimeSensor3511.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor83.EventTouchTime, TimeSensor3511.AnyEvent('set_stopTime', False));
 { ROUTE Test_H_Touch.touchTime TO Pitch2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor83.EventTouchTime, TimeSensor3807.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor83.EventTouchTime, TimeSensor3807.AnyEvent('set_stopTime', False));
 { ROUTE Test_H_Touch.touchTime TO Yaw1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor83.EventTouchTime, TimeSensor4103.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor83.EventTouchTime, TimeSensor4103.AnyEvent('set_stopTime', False));
 { ROUTE Test_H_Touch.touchTime TO Yaw2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor83.EventTouchTime, TimeSensor4399.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor83.EventTouchTime, TimeSensor4399.AnyEvent('set_stopTime', False));
 { ROUTE Test_H_Touch.touchTime TO Roll1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor83.EventTouchTime, TimeSensor4695.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor83.EventTouchTime, TimeSensor4695.AnyEvent('set_stopTime', False));
 { ROUTE Test_H_Touch.touchTime TO Roll2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor83.EventTouchTime, TimeSensor4991.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor83.EventTouchTime, TimeSensor4991.AnyEvent('set_stopTime', False));
 { ROUTE Test_H_Touch.touchTime TO WalkTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor83.EventTouchTime, TimeSensor5287.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor83.EventTouchTime, TimeSensor5287.AnyEvent('set_stopTime', False));
 { ROUTE Test_H_Touch.touchTime TO RunTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor83.EventTouchTime, TimeSensor5583.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor83.EventTouchTime, TimeSensor5583.AnyEvent('set_stopTime', False));
 { ROUTE Test_H_Touch.touchTime TO JumpTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor83.EventTouchTime, TimeSensor5879.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor83.EventTouchTime, TimeSensor5879.AnyEvent('set_stopTime', False));
 { ROUTE Test_H_Touch.touchTime TO Kick1Timer.set_stopTime }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1145;
 begin
-Group7080.AddRoute(TouchSensor83.EventTouchTime, TimeSensor6175.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor83.EventTouchTime, TimeSensor6175.AnyEvent('set_stopTime', False));
 { ROUTE Test_H_Touch.touchTime TO Kick2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor83.EventTouchTime, TimeSensor6471.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor83.EventTouchTime, TimeSensor6471.AnyEvent('set_stopTime', False));
 { ROUTE Test_H_Touch.touchTime TO PoseHTimer.set_startTime }
-Group7080.AddRoute(TouchSensor83.EventTouchTime, TimeSensor3215.FdStartTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor83.EventTouchTime, TimeSensor3215.AnyEvent('set_startTime', False));
 { ROUTE Pitch1_Touch.touchTime TO DefaultTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor90.EventTouchTime, TimeSensor2327.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor90.EventTouchTime, TimeSensor2327.AnyEvent('set_stopTime', False));
 { ROUTE Pitch1_Touch.touchTime TO PoseTTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor90.EventTouchTime, TimeSensor2623.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor90.EventTouchTime, TimeSensor2623.AnyEvent('set_stopTime', False));
 { ROUTE Pitch1_Touch.touchTime TO PoseATimer.set_stopTime }
-Group7080.AddRoute(TouchSensor90.EventTouchTime, TimeSensor2919.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor90.EventTouchTime, TimeSensor2919.AnyEvent('set_stopTime', False));
 { ROUTE Pitch1_Touch.touchTime TO PoseHTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor90.EventTouchTime, TimeSensor3215.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor90.EventTouchTime, TimeSensor3215.AnyEvent('set_stopTime', False));
 { ROUTE Pitch1_Touch.touchTime TO Pitch2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor90.EventTouchTime, TimeSensor3807.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor90.EventTouchTime, TimeSensor3807.AnyEvent('set_stopTime', False));
 { ROUTE Pitch1_Touch.touchTime TO Yaw1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor90.EventTouchTime, TimeSensor4103.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor90.EventTouchTime, TimeSensor4103.AnyEvent('set_stopTime', False));
 { ROUTE Pitch1_Touch.touchTime TO Yaw2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor90.EventTouchTime, TimeSensor4399.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor90.EventTouchTime, TimeSensor4399.AnyEvent('set_stopTime', False));
 { ROUTE Pitch1_Touch.touchTime TO Roll1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor90.EventTouchTime, TimeSensor4695.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor90.EventTouchTime, TimeSensor4695.AnyEvent('set_stopTime', False));
 { ROUTE Pitch1_Touch.touchTime TO Roll2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor90.EventTouchTime, TimeSensor4991.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor90.EventTouchTime, TimeSensor4991.AnyEvent('set_stopTime', False));
 { ROUTE Pitch1_Touch.touchTime TO WalkTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor90.EventTouchTime, TimeSensor5287.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor90.EventTouchTime, TimeSensor5287.AnyEvent('set_stopTime', False));
 { ROUTE Pitch1_Touch.touchTime TO RunTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor90.EventTouchTime, TimeSensor5583.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor90.EventTouchTime, TimeSensor5583.AnyEvent('set_stopTime', False));
 { ROUTE Pitch1_Touch.touchTime TO JumpTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor90.EventTouchTime, TimeSensor5879.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor90.EventTouchTime, TimeSensor5879.AnyEvent('set_stopTime', False));
 { ROUTE Pitch1_Touch.touchTime TO Kick1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor90.EventTouchTime, TimeSensor6175.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor90.EventTouchTime, TimeSensor6175.AnyEvent('set_stopTime', False));
 { ROUTE Pitch1_Touch.touchTime TO Kick2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor90.EventTouchTime, TimeSensor6471.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor90.EventTouchTime, TimeSensor6471.AnyEvent('set_stopTime', False));
 { ROUTE Pitch1_Touch.touchTime TO Pitch1Timer.set_startTime }
-Group7080.AddRoute(TouchSensor90.EventTouchTime, TimeSensor3511.FdStartTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor90.EventTouchTime, TimeSensor3511.AnyEvent('set_startTime', False));
 { ROUTE Pitch2_Touch.touchTime TO DefaultTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor97.EventTouchTime, TimeSensor2327.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor97.EventTouchTime, TimeSensor2327.AnyEvent('set_stopTime', False));
 { ROUTE Pitch2_Touch.touchTime TO PoseTTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor97.EventTouchTime, TimeSensor2623.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor97.EventTouchTime, TimeSensor2623.AnyEvent('set_stopTime', False));
 { ROUTE Pitch2_Touch.touchTime TO PoseATimer.set_stopTime }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1146;
 begin
-Group7080.AddRoute(TouchSensor97.EventTouchTime, TimeSensor2919.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor97.EventTouchTime, TimeSensor2919.AnyEvent('set_stopTime', False));
 { ROUTE Pitch2_Touch.touchTime TO PoseHTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor97.EventTouchTime, TimeSensor3215.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor97.EventTouchTime, TimeSensor3215.AnyEvent('set_stopTime', False));
 { ROUTE Pitch2_Touch.touchTime TO Pitch1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor97.EventTouchTime, TimeSensor3511.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor97.EventTouchTime, TimeSensor3511.AnyEvent('set_stopTime', False));
 { ROUTE Pitch2_Touch.touchTime TO Yaw1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor97.EventTouchTime, TimeSensor4103.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor97.EventTouchTime, TimeSensor4103.AnyEvent('set_stopTime', False));
 { ROUTE Pitch2_Touch.touchTime TO Yaw2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor97.EventTouchTime, TimeSensor4399.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor97.EventTouchTime, TimeSensor4399.AnyEvent('set_stopTime', False));
 { ROUTE Pitch2_Touch.touchTime TO Roll1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor97.EventTouchTime, TimeSensor4695.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor97.EventTouchTime, TimeSensor4695.AnyEvent('set_stopTime', False));
 { ROUTE Pitch2_Touch.touchTime TO Roll2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor97.EventTouchTime, TimeSensor4991.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor97.EventTouchTime, TimeSensor4991.AnyEvent('set_stopTime', False));
 { ROUTE Pitch2_Touch.touchTime TO WalkTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor97.EventTouchTime, TimeSensor5287.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor97.EventTouchTime, TimeSensor5287.AnyEvent('set_stopTime', False));
 { ROUTE Pitch2_Touch.touchTime TO RunTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor97.EventTouchTime, TimeSensor5583.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor97.EventTouchTime, TimeSensor5583.AnyEvent('set_stopTime', False));
 { ROUTE Pitch2_Touch.touchTime TO JumpTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor97.EventTouchTime, TimeSensor5879.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor97.EventTouchTime, TimeSensor5879.AnyEvent('set_stopTime', False));
 { ROUTE Pitch2_Touch.touchTime TO Kick1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor97.EventTouchTime, TimeSensor6175.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor97.EventTouchTime, TimeSensor6175.AnyEvent('set_stopTime', False));
 { ROUTE Pitch2_Touch.touchTime TO Kick2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor97.EventTouchTime, TimeSensor6471.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor97.EventTouchTime, TimeSensor6471.AnyEvent('set_stopTime', False));
 { ROUTE Pitch2_Touch.touchTime TO Pitch2Timer.set_startTime }
-Group7080.AddRoute(TouchSensor97.EventTouchTime, TimeSensor3807.FdStartTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor97.EventTouchTime, TimeSensor3807.AnyEvent('set_startTime', False));
 { ROUTE Yaw1_Touch.touchTime TO DefaultTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor104.EventTouchTime, TimeSensor2327.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor104.EventTouchTime, TimeSensor2327.AnyEvent('set_stopTime', False));
 { ROUTE Yaw1_Touch.touchTime TO PoseTTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor104.EventTouchTime, TimeSensor2623.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor104.EventTouchTime, TimeSensor2623.AnyEvent('set_stopTime', False));
 { ROUTE Yaw1_Touch.touchTime TO PoseATimer.set_stopTime }
-Group7080.AddRoute(TouchSensor104.EventTouchTime, TimeSensor2919.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor104.EventTouchTime, TimeSensor2919.AnyEvent('set_stopTime', False));
 { ROUTE Yaw1_Touch.touchTime TO PoseHTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor104.EventTouchTime, TimeSensor3215.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor104.EventTouchTime, TimeSensor3215.AnyEvent('set_stopTime', False));
 { ROUTE Yaw1_Touch.touchTime TO Pitch1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor104.EventTouchTime, TimeSensor3511.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor104.EventTouchTime, TimeSensor3511.AnyEvent('set_stopTime', False));
 { ROUTE Yaw1_Touch.touchTime TO Pitch2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor104.EventTouchTime, TimeSensor3807.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor104.EventTouchTime, TimeSensor3807.AnyEvent('set_stopTime', False));
 { ROUTE Yaw1_Touch.touchTime TO Yaw2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor104.EventTouchTime, TimeSensor4399.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor104.EventTouchTime, TimeSensor4399.AnyEvent('set_stopTime', False));
 { ROUTE Yaw1_Touch.touchTime TO Roll1Timer.set_stopTime }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1147;
 begin
-Group7080.AddRoute(TouchSensor104.EventTouchTime, TimeSensor4695.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor104.EventTouchTime, TimeSensor4695.AnyEvent('set_stopTime', False));
 { ROUTE Yaw1_Touch.touchTime TO Roll2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor104.EventTouchTime, TimeSensor4991.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor104.EventTouchTime, TimeSensor4991.AnyEvent('set_stopTime', False));
 { ROUTE Yaw1_Touch.touchTime TO WalkTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor104.EventTouchTime, TimeSensor5287.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor104.EventTouchTime, TimeSensor5287.AnyEvent('set_stopTime', False));
 { ROUTE Yaw1_Touch.touchTime TO RunTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor104.EventTouchTime, TimeSensor5583.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor104.EventTouchTime, TimeSensor5583.AnyEvent('set_stopTime', False));
 { ROUTE Yaw1_Touch.touchTime TO JumpTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor104.EventTouchTime, TimeSensor5879.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor104.EventTouchTime, TimeSensor5879.AnyEvent('set_stopTime', False));
 { ROUTE Yaw1_Touch.touchTime TO Kick1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor104.EventTouchTime, TimeSensor6175.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor104.EventTouchTime, TimeSensor6175.AnyEvent('set_stopTime', False));
 { ROUTE Yaw1_Touch.touchTime TO Kick2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor104.EventTouchTime, TimeSensor6471.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor104.EventTouchTime, TimeSensor6471.AnyEvent('set_stopTime', False));
 { ROUTE Yaw1_Touch.touchTime TO Yaw1Timer.set_startTime }
-Group7080.AddRoute(TouchSensor104.EventTouchTime, TimeSensor4103.FdStartTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor104.EventTouchTime, TimeSensor4103.AnyEvent('set_startTime', False));
 { ROUTE Yaw2_Touch.touchTime TO DefaultTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor111.EventTouchTime, TimeSensor2327.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor111.EventTouchTime, TimeSensor2327.AnyEvent('set_stopTime', False));
 { ROUTE Yaw2_Touch.touchTime TO PoseTTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor111.EventTouchTime, TimeSensor2623.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor111.EventTouchTime, TimeSensor2623.AnyEvent('set_stopTime', False));
 { ROUTE Yaw2_Touch.touchTime TO PoseATimer.set_stopTime }
-Group7080.AddRoute(TouchSensor111.EventTouchTime, TimeSensor2919.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor111.EventTouchTime, TimeSensor2919.AnyEvent('set_stopTime', False));
 { ROUTE Yaw2_Touch.touchTime TO PoseHTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor111.EventTouchTime, TimeSensor3215.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor111.EventTouchTime, TimeSensor3215.AnyEvent('set_stopTime', False));
 { ROUTE Yaw2_Touch.touchTime TO Pitch1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor111.EventTouchTime, TimeSensor3511.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor111.EventTouchTime, TimeSensor3511.AnyEvent('set_stopTime', False));
 { ROUTE Yaw2_Touch.touchTime TO Pitch2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor111.EventTouchTime, TimeSensor3807.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor111.EventTouchTime, TimeSensor3807.AnyEvent('set_stopTime', False));
 { ROUTE Yaw2_Touch.touchTime TO Yaw1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor111.EventTouchTime, TimeSensor4103.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor111.EventTouchTime, TimeSensor4103.AnyEvent('set_stopTime', False));
 { ROUTE Yaw2_Touch.touchTime TO Roll1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor111.EventTouchTime, TimeSensor4695.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor111.EventTouchTime, TimeSensor4695.AnyEvent('set_stopTime', False));
 { ROUTE Yaw2_Touch.touchTime TO Roll2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor111.EventTouchTime, TimeSensor4991.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor111.EventTouchTime, TimeSensor4991.AnyEvent('set_stopTime', False));
 { ROUTE Yaw2_Touch.touchTime TO WalkTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor111.EventTouchTime, TimeSensor5287.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor111.EventTouchTime, TimeSensor5287.AnyEvent('set_stopTime', False));
 { ROUTE Yaw2_Touch.touchTime TO RunTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor111.EventTouchTime, TimeSensor5583.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor111.EventTouchTime, TimeSensor5583.AnyEvent('set_stopTime', False));
 { ROUTE Yaw2_Touch.touchTime TO JumpTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor111.EventTouchTime, TimeSensor5879.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor111.EventTouchTime, TimeSensor5879.AnyEvent('set_stopTime', False));
 { ROUTE Yaw2_Touch.touchTime TO Kick1Timer.set_stopTime }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1148;
 begin
-Group7080.AddRoute(TouchSensor111.EventTouchTime, TimeSensor6175.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor111.EventTouchTime, TimeSensor6175.AnyEvent('set_stopTime', False));
 { ROUTE Yaw2_Touch.touchTime TO Kick2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor111.EventTouchTime, TimeSensor6471.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor111.EventTouchTime, TimeSensor6471.AnyEvent('set_stopTime', False));
 { ROUTE Yaw2_Touch.touchTime TO Yaw2Timer.set_startTime }
-Group7080.AddRoute(TouchSensor111.EventTouchTime, TimeSensor4399.FdStartTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor111.EventTouchTime, TimeSensor4399.AnyEvent('set_startTime', False));
 { ROUTE Roll1_Touch.touchTime TO DefaultTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor118.EventTouchTime, TimeSensor2327.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor118.EventTouchTime, TimeSensor2327.AnyEvent('set_stopTime', False));
 { ROUTE Roll1_Touch.touchTime TO PoseTTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor118.EventTouchTime, TimeSensor2623.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor118.EventTouchTime, TimeSensor2623.AnyEvent('set_stopTime', False));
 { ROUTE Roll1_Touch.touchTime TO PoseATimer.set_stopTime }
-Group7080.AddRoute(TouchSensor118.EventTouchTime, TimeSensor2919.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor118.EventTouchTime, TimeSensor2919.AnyEvent('set_stopTime', False));
 { ROUTE Roll1_Touch.touchTime TO PoseHTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor118.EventTouchTime, TimeSensor3215.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor118.EventTouchTime, TimeSensor3215.AnyEvent('set_stopTime', False));
 { ROUTE Roll1_Touch.touchTime TO Pitch1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor118.EventTouchTime, TimeSensor3511.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor118.EventTouchTime, TimeSensor3511.AnyEvent('set_stopTime', False));
 { ROUTE Roll1_Touch.touchTime TO Pitch2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor118.EventTouchTime, TimeSensor3807.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor118.EventTouchTime, TimeSensor3807.AnyEvent('set_stopTime', False));
 { ROUTE Roll1_Touch.touchTime TO Yaw1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor118.EventTouchTime, TimeSensor4103.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor118.EventTouchTime, TimeSensor4103.AnyEvent('set_stopTime', False));
 { ROUTE Roll1_Touch.touchTime TO Yaw2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor118.EventTouchTime, TimeSensor4399.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor118.EventTouchTime, TimeSensor4399.AnyEvent('set_stopTime', False));
 { ROUTE Roll1_Touch.touchTime TO Roll2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor118.EventTouchTime, TimeSensor4991.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor118.EventTouchTime, TimeSensor4991.AnyEvent('set_stopTime', False));
 { ROUTE Roll1_Touch.touchTime TO WalkTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor118.EventTouchTime, TimeSensor5287.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor118.EventTouchTime, TimeSensor5287.AnyEvent('set_stopTime', False));
 { ROUTE Roll1_Touch.touchTime TO RunTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor118.EventTouchTime, TimeSensor5583.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor118.EventTouchTime, TimeSensor5583.AnyEvent('set_stopTime', False));
 { ROUTE Roll1_Touch.touchTime TO JumpTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor118.EventTouchTime, TimeSensor5879.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor118.EventTouchTime, TimeSensor5879.AnyEvent('set_stopTime', False));
 { ROUTE Roll1_Touch.touchTime TO Kick1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor118.EventTouchTime, TimeSensor6175.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor118.EventTouchTime, TimeSensor6175.AnyEvent('set_stopTime', False));
 { ROUTE Roll1_Touch.touchTime TO Kick2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor118.EventTouchTime, TimeSensor6471.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor118.EventTouchTime, TimeSensor6471.AnyEvent('set_stopTime', False));
 { ROUTE Roll1_Touch.touchTime TO Roll1Timer.set_startTime }
-Group7080.AddRoute(TouchSensor118.EventTouchTime, TimeSensor4695.FdStartTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor118.EventTouchTime, TimeSensor4695.AnyEvent('set_startTime', False));
 { ROUTE Roll2_Touch.touchTime TO DefaultTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor125.EventTouchTime, TimeSensor2327.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor125.EventTouchTime, TimeSensor2327.AnyEvent('set_stopTime', False));
 { ROUTE Roll2_Touch.touchTime TO PoseTTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor125.EventTouchTime, TimeSensor2623.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor125.EventTouchTime, TimeSensor2623.AnyEvent('set_stopTime', False));
 { ROUTE Roll2_Touch.touchTime TO PoseATimer.set_stopTime }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1149;
 begin
-Group7080.AddRoute(TouchSensor125.EventTouchTime, TimeSensor2919.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor125.EventTouchTime, TimeSensor2919.AnyEvent('set_stopTime', False));
 { ROUTE Roll2_Touch.touchTime TO PoseHTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor125.EventTouchTime, TimeSensor3215.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor125.EventTouchTime, TimeSensor3215.AnyEvent('set_stopTime', False));
 { ROUTE Roll2_Touch.touchTime TO Pitch1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor125.EventTouchTime, TimeSensor3511.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor125.EventTouchTime, TimeSensor3511.AnyEvent('set_stopTime', False));
 { ROUTE Roll2_Touch.touchTime TO Pitch2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor125.EventTouchTime, TimeSensor3807.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor125.EventTouchTime, TimeSensor3807.AnyEvent('set_stopTime', False));
 { ROUTE Roll2_Touch.touchTime TO Yaw1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor125.EventTouchTime, TimeSensor4103.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor125.EventTouchTime, TimeSensor4103.AnyEvent('set_stopTime', False));
 { ROUTE Roll2_Touch.touchTime TO Yaw2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor125.EventTouchTime, TimeSensor4399.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor125.EventTouchTime, TimeSensor4399.AnyEvent('set_stopTime', False));
 { ROUTE Roll2_Touch.touchTime TO Roll1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor125.EventTouchTime, TimeSensor4695.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor125.EventTouchTime, TimeSensor4695.AnyEvent('set_stopTime', False));
 { ROUTE Roll2_Touch.touchTime TO WalkTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor125.EventTouchTime, TimeSensor5287.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor125.EventTouchTime, TimeSensor5287.AnyEvent('set_stopTime', False));
 { ROUTE Roll2_Touch.touchTime TO RunTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor125.EventTouchTime, TimeSensor5583.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor125.EventTouchTime, TimeSensor5583.AnyEvent('set_stopTime', False));
 { ROUTE Roll2_Touch.touchTime TO JumpTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor125.EventTouchTime, TimeSensor5879.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor125.EventTouchTime, TimeSensor5879.AnyEvent('set_stopTime', False));
 { ROUTE Roll2_Touch.touchTime TO Kick1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor125.EventTouchTime, TimeSensor6175.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor125.EventTouchTime, TimeSensor6175.AnyEvent('set_stopTime', False));
 { ROUTE Roll2_Touch.touchTime TO Kick2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor125.EventTouchTime, TimeSensor6471.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor125.EventTouchTime, TimeSensor6471.AnyEvent('set_stopTime', False));
 { ROUTE Roll2_Touch.touchTime TO Roll2Timer.set_startTime }
-Group7080.AddRoute(TouchSensor125.EventTouchTime, TimeSensor4991.FdStartTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor125.EventTouchTime, TimeSensor4991.AnyEvent('set_startTime', False));
 { ROUTE Walk_Touch.touchTime TO DefaultTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor132.EventTouchTime, TimeSensor2327.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor132.EventTouchTime, TimeSensor2327.AnyEvent('set_stopTime', False));
 { ROUTE Walk_Touch.touchTime TO PoseTTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor132.EventTouchTime, TimeSensor2623.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor132.EventTouchTime, TimeSensor2623.AnyEvent('set_stopTime', False));
 { ROUTE Walk_Touch.touchTime TO PoseATimer.set_stopTime }
-Group7080.AddRoute(TouchSensor132.EventTouchTime, TimeSensor2919.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor132.EventTouchTime, TimeSensor2919.AnyEvent('set_stopTime', False));
 { ROUTE Walk_Touch.touchTime TO PoseHTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor132.EventTouchTime, TimeSensor3215.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor132.EventTouchTime, TimeSensor3215.AnyEvent('set_stopTime', False));
 { ROUTE Walk_Touch.touchTime TO Pitch1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor132.EventTouchTime, TimeSensor3511.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor132.EventTouchTime, TimeSensor3511.AnyEvent('set_stopTime', False));
 { ROUTE Walk_Touch.touchTime TO Pitch2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor132.EventTouchTime, TimeSensor3807.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor132.EventTouchTime, TimeSensor3807.AnyEvent('set_stopTime', False));
 { ROUTE Walk_Touch.touchTime TO Yaw1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor132.EventTouchTime, TimeSensor4103.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor132.EventTouchTime, TimeSensor4103.AnyEvent('set_stopTime', False));
 { ROUTE Walk_Touch.touchTime TO Yaw2Timer.set_stopTime }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1150;
 begin
-Group7080.AddRoute(TouchSensor132.EventTouchTime, TimeSensor4399.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor132.EventTouchTime, TimeSensor4399.AnyEvent('set_stopTime', False));
 { ROUTE Walk_Touch.touchTime TO Roll1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor132.EventTouchTime, TimeSensor4695.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor132.EventTouchTime, TimeSensor4695.AnyEvent('set_stopTime', False));
 { ROUTE Walk_Touch.touchTime TO Roll2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor132.EventTouchTime, TimeSensor4991.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor132.EventTouchTime, TimeSensor4991.AnyEvent('set_stopTime', False));
 { ROUTE Walk_Touch.touchTime TO RunTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor132.EventTouchTime, TimeSensor5583.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor132.EventTouchTime, TimeSensor5583.AnyEvent('set_stopTime', False));
 { ROUTE Walk_Touch.touchTime TO JumpTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor132.EventTouchTime, TimeSensor5879.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor132.EventTouchTime, TimeSensor5879.AnyEvent('set_stopTime', False));
 { ROUTE Walk_Touch.touchTime TO Kick1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor132.EventTouchTime, TimeSensor6175.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor132.EventTouchTime, TimeSensor6175.AnyEvent('set_stopTime', False));
 { ROUTE Walk_Touch.touchTime TO Kick2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor132.EventTouchTime, TimeSensor6471.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor132.EventTouchTime, TimeSensor6471.AnyEvent('set_stopTime', False));
 { ROUTE Walk_Touch.touchTime TO WalkTimer.set_startTime }
-Group7080.AddRoute(TouchSensor132.EventTouchTime, TimeSensor5287.FdStartTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor132.EventTouchTime, TimeSensor5287.AnyEvent('set_startTime', False));
 { ROUTE Run_Touch.touchTime TO DefaultTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor139.EventTouchTime, TimeSensor2327.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor139.EventTouchTime, TimeSensor2327.AnyEvent('set_stopTime', False));
 { ROUTE Run_Touch.touchTime TO PoseTTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor139.EventTouchTime, TimeSensor2623.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor139.EventTouchTime, TimeSensor2623.AnyEvent('set_stopTime', False));
 { ROUTE Run_Touch.touchTime TO PoseATimer.set_stopTime }
-Group7080.AddRoute(TouchSensor139.EventTouchTime, TimeSensor2919.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor139.EventTouchTime, TimeSensor2919.AnyEvent('set_stopTime', False));
 { ROUTE Run_Touch.touchTime TO PoseHTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor139.EventTouchTime, TimeSensor3215.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor139.EventTouchTime, TimeSensor3215.AnyEvent('set_stopTime', False));
 { ROUTE Run_Touch.touchTime TO Pitch1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor139.EventTouchTime, TimeSensor3511.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor139.EventTouchTime, TimeSensor3511.AnyEvent('set_stopTime', False));
 { ROUTE Run_Touch.touchTime TO Pitch2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor139.EventTouchTime, TimeSensor3807.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor139.EventTouchTime, TimeSensor3807.AnyEvent('set_stopTime', False));
 { ROUTE Run_Touch.touchTime TO Yaw1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor139.EventTouchTime, TimeSensor4103.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor139.EventTouchTime, TimeSensor4103.AnyEvent('set_stopTime', False));
 { ROUTE Run_Touch.touchTime TO Yaw2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor139.EventTouchTime, TimeSensor4399.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor139.EventTouchTime, TimeSensor4399.AnyEvent('set_stopTime', False));
 { ROUTE Run_Touch.touchTime TO Roll1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor139.EventTouchTime, TimeSensor4695.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor139.EventTouchTime, TimeSensor4695.AnyEvent('set_stopTime', False));
 { ROUTE Run_Touch.touchTime TO Roll2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor139.EventTouchTime, TimeSensor4991.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor139.EventTouchTime, TimeSensor4991.AnyEvent('set_stopTime', False));
 { ROUTE Run_Touch.touchTime TO WalkTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor139.EventTouchTime, TimeSensor5287.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor139.EventTouchTime, TimeSensor5287.AnyEvent('set_stopTime', False));
 { ROUTE Run_Touch.touchTime TO JumpTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor139.EventTouchTime, TimeSensor5879.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor139.EventTouchTime, TimeSensor5879.AnyEvent('set_stopTime', False));
 { ROUTE Run_Touch.touchTime TO Kick1Timer.set_stopTime }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1151;
 begin
-Group7080.AddRoute(TouchSensor139.EventTouchTime, TimeSensor6175.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor139.EventTouchTime, TimeSensor6175.AnyEvent('set_stopTime', False));
 { ROUTE Run_Touch.touchTime TO Kick2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor139.EventTouchTime, TimeSensor6471.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor139.EventTouchTime, TimeSensor6471.AnyEvent('set_stopTime', False));
 { ROUTE Run_Touch.touchTime TO RunTimer.set_startTime }
-Group7080.AddRoute(TouchSensor139.EventTouchTime, TimeSensor5583.FdStartTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor139.EventTouchTime, TimeSensor5583.AnyEvent('set_startTime', False));
 { ROUTE Jump_Touch.touchTime TO DefaultTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor146.EventTouchTime, TimeSensor2327.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor146.EventTouchTime, TimeSensor2327.AnyEvent('set_stopTime', False));
 { ROUTE Jump_Touch.touchTime TO PoseTTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor146.EventTouchTime, TimeSensor2623.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor146.EventTouchTime, TimeSensor2623.AnyEvent('set_stopTime', False));
 { ROUTE Jump_Touch.touchTime TO PoseATimer.set_stopTime }
-Group7080.AddRoute(TouchSensor146.EventTouchTime, TimeSensor2919.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor146.EventTouchTime, TimeSensor2919.AnyEvent('set_stopTime', False));
 { ROUTE Jump_Touch.touchTime TO PoseHTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor146.EventTouchTime, TimeSensor3215.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor146.EventTouchTime, TimeSensor3215.AnyEvent('set_stopTime', False));
 { ROUTE Jump_Touch.touchTime TO Pitch1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor146.EventTouchTime, TimeSensor3511.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor146.EventTouchTime, TimeSensor3511.AnyEvent('set_stopTime', False));
 { ROUTE Jump_Touch.touchTime TO Pitch2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor146.EventTouchTime, TimeSensor3807.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor146.EventTouchTime, TimeSensor3807.AnyEvent('set_stopTime', False));
 { ROUTE Jump_Touch.touchTime TO Yaw1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor146.EventTouchTime, TimeSensor4103.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor146.EventTouchTime, TimeSensor4103.AnyEvent('set_stopTime', False));
 { ROUTE Jump_Touch.touchTime TO Yaw2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor146.EventTouchTime, TimeSensor4399.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor146.EventTouchTime, TimeSensor4399.AnyEvent('set_stopTime', False));
 { ROUTE Jump_Touch.touchTime TO Roll1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor146.EventTouchTime, TimeSensor4695.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor146.EventTouchTime, TimeSensor4695.AnyEvent('set_stopTime', False));
 { ROUTE Jump_Touch.touchTime TO Roll2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor146.EventTouchTime, TimeSensor4991.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor146.EventTouchTime, TimeSensor4991.AnyEvent('set_stopTime', False));
 { ROUTE Jump_Touch.touchTime TO WalkTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor146.EventTouchTime, TimeSensor5287.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor146.EventTouchTime, TimeSensor5287.AnyEvent('set_stopTime', False));
 { ROUTE Jump_Touch.touchTime TO RunTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor146.EventTouchTime, TimeSensor5583.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor146.EventTouchTime, TimeSensor5583.AnyEvent('set_stopTime', False));
 { ROUTE Jump_Touch.touchTime TO Kick1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor146.EventTouchTime, TimeSensor6175.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor146.EventTouchTime, TimeSensor6175.AnyEvent('set_stopTime', False));
 { ROUTE Jump_Touch.touchTime TO Kick2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor146.EventTouchTime, TimeSensor6471.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor146.EventTouchTime, TimeSensor6471.AnyEvent('set_stopTime', False));
 { ROUTE Jump_Touch.touchTime TO JumpTimer.set_startTime }
-Group7080.AddRoute(TouchSensor146.EventTouchTime, TimeSensor5879.FdStartTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor146.EventTouchTime, TimeSensor5879.AnyEvent('set_startTime', False));
 { ROUTE Kick1_Touch.touchTime TO DefaultTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor153.EventTouchTime, TimeSensor2327.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor153.EventTouchTime, TimeSensor2327.AnyEvent('set_stopTime', False));
 { ROUTE Kick1_Touch.touchTime TO PoseTTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor153.EventTouchTime, TimeSensor2623.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor153.EventTouchTime, TimeSensor2623.AnyEvent('set_stopTime', False));
 { ROUTE Kick1_Touch.touchTime TO PoseATimer.set_stopTime }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1152;
 begin
-Group7080.AddRoute(TouchSensor153.EventTouchTime, TimeSensor2919.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor153.EventTouchTime, TimeSensor2919.AnyEvent('set_stopTime', False));
 { ROUTE Kick1_Touch.touchTime TO PoseHTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor153.EventTouchTime, TimeSensor3215.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor153.EventTouchTime, TimeSensor3215.AnyEvent('set_stopTime', False));
 { ROUTE Kick1_Touch.touchTime TO Pitch1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor153.EventTouchTime, TimeSensor3511.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor153.EventTouchTime, TimeSensor3511.AnyEvent('set_stopTime', False));
 { ROUTE Kick1_Touch.touchTime TO Pitch2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor153.EventTouchTime, TimeSensor3807.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor153.EventTouchTime, TimeSensor3807.AnyEvent('set_stopTime', False));
 { ROUTE Kick1_Touch.touchTime TO Yaw1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor153.EventTouchTime, TimeSensor4103.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor153.EventTouchTime, TimeSensor4103.AnyEvent('set_stopTime', False));
 { ROUTE Kick1_Touch.touchTime TO Yaw2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor153.EventTouchTime, TimeSensor4399.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor153.EventTouchTime, TimeSensor4399.AnyEvent('set_stopTime', False));
 { ROUTE Kick1_Touch.touchTime TO Roll1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor153.EventTouchTime, TimeSensor4695.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor153.EventTouchTime, TimeSensor4695.AnyEvent('set_stopTime', False));
 { ROUTE Kick1_Touch.touchTime TO Roll2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor153.EventTouchTime, TimeSensor4991.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor153.EventTouchTime, TimeSensor4991.AnyEvent('set_stopTime', False));
 { ROUTE Kick1_Touch.touchTime TO WalkTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor153.EventTouchTime, TimeSensor5287.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor153.EventTouchTime, TimeSensor5287.AnyEvent('set_stopTime', False));
 { ROUTE Kick1_Touch.touchTime TO RunTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor153.EventTouchTime, TimeSensor5583.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor153.EventTouchTime, TimeSensor5583.AnyEvent('set_stopTime', False));
 { ROUTE Kick1_Touch.touchTime TO JumpTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor153.EventTouchTime, TimeSensor5879.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor153.EventTouchTime, TimeSensor5879.AnyEvent('set_stopTime', False));
 { ROUTE Kick1_Touch.touchTime TO Kick2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor153.EventTouchTime, TimeSensor6471.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor153.EventTouchTime, TimeSensor6471.AnyEvent('set_stopTime', False));
 { ROUTE Kick1_Touch.touchTime TO Kick1Timer.set_startTime }
-Group7080.AddRoute(TouchSensor153.EventTouchTime, TimeSensor6175.FdStartTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor153.EventTouchTime, TimeSensor6175.AnyEvent('set_startTime', False));
 { ROUTE Kick2_Touch.touchTime TO DefaultTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor160.EventTouchTime, TimeSensor2327.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor160.EventTouchTime, TimeSensor2327.AnyEvent('set_stopTime', False));
 { ROUTE Kick2_Touch.touchTime TO PoseTTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor160.EventTouchTime, TimeSensor2623.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor160.EventTouchTime, TimeSensor2623.AnyEvent('set_stopTime', False));
 { ROUTE Kick2_Touch.touchTime TO PoseATimer.set_stopTime }
-Group7080.AddRoute(TouchSensor160.EventTouchTime, TimeSensor2919.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor160.EventTouchTime, TimeSensor2919.AnyEvent('set_stopTime', False));
 { ROUTE Kick2_Touch.touchTime TO PoseHTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor160.EventTouchTime, TimeSensor3215.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor160.EventTouchTime, TimeSensor3215.AnyEvent('set_stopTime', False));
 { ROUTE Kick2_Touch.touchTime TO Pitch1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor160.EventTouchTime, TimeSensor3511.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor160.EventTouchTime, TimeSensor3511.AnyEvent('set_stopTime', False));
 { ROUTE Kick2_Touch.touchTime TO Pitch2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor160.EventTouchTime, TimeSensor3807.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor160.EventTouchTime, TimeSensor3807.AnyEvent('set_stopTime', False));
 { ROUTE Kick2_Touch.touchTime TO Yaw1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor160.EventTouchTime, TimeSensor4103.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor160.EventTouchTime, TimeSensor4103.AnyEvent('set_stopTime', False));
 { ROUTE Kick2_Touch.touchTime TO Yaw2Timer.set_stopTime }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1153;
 begin
-Group7080.AddRoute(TouchSensor160.EventTouchTime, TimeSensor4399.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor160.EventTouchTime, TimeSensor4399.AnyEvent('set_stopTime', False));
 { ROUTE Kick2_Touch.touchTime TO Roll1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor160.EventTouchTime, TimeSensor4695.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor160.EventTouchTime, TimeSensor4695.AnyEvent('set_stopTime', False));
 { ROUTE Kick2_Touch.touchTime TO Roll2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor160.EventTouchTime, TimeSensor4991.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor160.EventTouchTime, TimeSensor4991.AnyEvent('set_stopTime', False));
 { ROUTE Kick2_Touch.touchTime TO WalkTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor160.EventTouchTime, TimeSensor5287.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor160.EventTouchTime, TimeSensor5287.AnyEvent('set_stopTime', False));
 { ROUTE Kick2_Touch.touchTime TO RunTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor160.EventTouchTime, TimeSensor5583.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor160.EventTouchTime, TimeSensor5583.AnyEvent('set_stopTime', False));
 { ROUTE Kick2_Touch.touchTime TO JumpTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor160.EventTouchTime, TimeSensor5879.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor160.EventTouchTime, TimeSensor5879.AnyEvent('set_stopTime', False));
 { ROUTE Kick2_Touch.touchTime TO Kick1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor160.EventTouchTime, TimeSensor6175.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor160.EventTouchTime, TimeSensor6175.AnyEvent('set_stopTime', False));
 { ROUTE Kick2_Touch.touchTime TO Kick2Timer.set_startTime }
-Group7080.AddRoute(TouchSensor160.EventTouchTime, TimeSensor6471.FdStartTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor160.EventTouchTime, TimeSensor6471.AnyEvent('set_startTime', False));
 { ROUTE StopTimer_Touch.touchTime TO DefaultTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor167.EventTouchTime, TimeSensor2327.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor167.EventTouchTime, TimeSensor2327.AnyEvent('set_stopTime', False));
 { ROUTE StopTimer_Touch.touchTime TO PoseTTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor167.EventTouchTime, TimeSensor2623.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor167.EventTouchTime, TimeSensor2623.AnyEvent('set_stopTime', False));
 { ROUTE StopTimer_Touch.touchTime TO PoseATimer.set_stopTime }
-Group7080.AddRoute(TouchSensor167.EventTouchTime, TimeSensor2919.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor167.EventTouchTime, TimeSensor2919.AnyEvent('set_stopTime', False));
 { ROUTE StopTimer_Touch.touchTime TO PoseHTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor167.EventTouchTime, TimeSensor3215.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor167.EventTouchTime, TimeSensor3215.AnyEvent('set_stopTime', False));
 { ROUTE StopTimer_Touch.touchTime TO Pitch1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor167.EventTouchTime, TimeSensor3511.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor167.EventTouchTime, TimeSensor3511.AnyEvent('set_stopTime', False));
 { ROUTE StopTimer_Touch.touchTime TO Pitch2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor167.EventTouchTime, TimeSensor3807.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor167.EventTouchTime, TimeSensor3807.AnyEvent('set_stopTime', False));
 { ROUTE StopTimer_Touch.touchTime TO Yaw1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor167.EventTouchTime, TimeSensor4103.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor167.EventTouchTime, TimeSensor4103.AnyEvent('set_stopTime', False));
 { ROUTE StopTimer_Touch.touchTime TO Yaw2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor167.EventTouchTime, TimeSensor4399.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor167.EventTouchTime, TimeSensor4399.AnyEvent('set_stopTime', False));
 { ROUTE StopTimer_Touch.touchTime TO Roll1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor167.EventTouchTime, TimeSensor4695.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor167.EventTouchTime, TimeSensor4695.AnyEvent('set_stopTime', False));
 { ROUTE StopTimer_Touch.touchTime TO Roll2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor167.EventTouchTime, TimeSensor4991.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor167.EventTouchTime, TimeSensor4991.AnyEvent('set_stopTime', False));
 { ROUTE StopTimer_Touch.touchTime TO WalkTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor167.EventTouchTime, TimeSensor5287.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor167.EventTouchTime, TimeSensor5287.AnyEvent('set_stopTime', False));
 { ROUTE StopTimer_Touch.touchTime TO RunTimer.set_stopTime }
-Group7080.AddRoute(TouchSensor167.EventTouchTime, TimeSensor5583.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor167.EventTouchTime, TimeSensor5583.AnyEvent('set_stopTime', False));
 { ROUTE StopTimer_Touch.touchTime TO JumpTimer.set_stopTime }
 end;
 
 procedure InitJinSkeletonAndOneMeshToBeScaled4Part1154;
 begin
-Group7080.AddRoute(TouchSensor167.EventTouchTime, TimeSensor5879.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor167.EventTouchTime, TimeSensor5879.AnyEvent('set_stopTime', False));
 { ROUTE StopTimer_Touch.touchTime TO Kick1Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor167.EventTouchTime, TimeSensor6175.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor167.EventTouchTime, TimeSensor6175.AnyEvent('set_stopTime', False));
 { ROUTE StopTimer_Touch.touchTime TO Kick2Timer.set_stopTime }
-Group7080.AddRoute(TouchSensor167.EventTouchTime, TimeSensor6471.FdStopTime.EventIn);
+SafeAddRoute(Group7080, TouchSensor167.EventTouchTime, TimeSensor6471.AnyEvent('set_stopTime', False));
 Group3.FdChildren.Add(Group7080);
 X3D0.AddChildren([Group3]);
 end;

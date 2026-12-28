@@ -14,7 +14,22 @@ function HandleKeyflowers4Scripts(const AKey: String; const AShift: Boolean = Fa
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions;
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TScript40Script_JsTimerKind = (TScript40Script_tkSayLater, TScript40Script_tkDelayedBeep, TScript40Script_tkGeneric);
@@ -964,7 +979,7 @@ ComposedShader30.X3DName := 'shader';
 ComposedShader30.Language := slGLSL;
 FieldVal31 := TSFInt32.Create(ComposedShader30, True, 'cube', 0);
 ComposedShader30.AddCustomFieldOrEvent(FieldVal31);
-FieldVal32 := TSFVec3f.Create(ComposedShader30, True, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+FieldVal32 := TSFVec3f.Create(ComposedShader30, True, 'chromaticDispersion', Vector3(0.98, 1, 1.033));
 ComposedShader30.AddCustomFieldOrEvent(FieldVal32);
 FieldVal33 := TSFFloat.Create(ComposedShader30, True, 'bias', 0.5);
 ComposedShader30.AddCustomFieldOrEvent(FieldVal33);
@@ -1022,11 +1037,11 @@ TimeSensor48.CycleInterval := 16;
 TimeSensor48.Loop := True;
 Group16.FdChildren.Add(TimeSensor48);
 { ROUTE OrbitScript.coordIndexes TO Orbit.set_coordIndex }
-Group16.AddRoute(FieldVal43, IndexedFaceSet38.EventSet_coordIndex);
+SafeAddRoute(Group16, FieldVal43, IndexedFaceSet38.EventSet_coordIndex);
 { ROUTE OrbitScript.coordinates TO OrbitCoordinates.set_point }
-Group16.AddRoute(FieldVal42.EventOut, Coordinate39.FdPoint.EventIn);
+SafeAddRoute(Group16, FieldVal42.EventOut, Coordinate39.AnyEvent('set_point', False));
 { ROUTE Clock.fraction_changed TO OrbitScript.set_fraction }
-Group16.AddRoute(TimeSensor48.AnyEvent('fraction_changed', True), FieldVal41);
+SafeAddRoute(Group16, TimeSensor48.AnyEvent('fraction_changed', False), FieldVal41);
 X3D0.AddChildren([Group16]);
 end;
 

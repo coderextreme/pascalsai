@@ -10,7 +10,22 @@ function CreateSpatialAudioCameraAnimation: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -118,13 +133,13 @@ OrientationInterpolator22.SetKey([0, 0.25, 0.5, 0.75, 1]);
 OrientationInterpolator22.SetKeyValue([Vector4(1, 0, 0, -0.523599), Vector4(0.99999, 0.003554, 0.002727, -1.309007), Vector4(0, -0.965926, -0.258819, -3.141593), Vector4(0.002282, -0.793351, -0.60876, -3.135645), Vector4(1, -0.000001, 0, -0.523599)]);
 Group15.FdChildren.Add(OrientationInterpolator22);
 { ROUTE TIMER.fraction_changed TO Camera001_POS_INTERP.set_fraction }
-Group15.AddRoute(TimeSensor20.AnyEvent('fraction_changed', True), PositionInterpolator21.EventSet_fraction);
+SafeAddRoute(Group15, TimeSensor20.AnyEvent('fraction_changed', False), PositionInterpolator21.EventSet_fraction);
 { ROUTE Camera001_POS_INTERP.value_changed TO Camera001.set_position }
-Group15.AddRoute(PositionInterpolator21.AnyEvent('value_changed', True), Viewpoint19.FdPosition.EventIn);
+SafeAddRoute(Group15, PositionInterpolator21.AnyEvent('value_changed', False), Viewpoint19.AnyEvent('set_position', False));
 { ROUTE TIMER.fraction_changed TO Camera001_ROT_INTERP.set_fraction }
-Group15.AddRoute(TimeSensor20.AnyEvent('fraction_changed', True), OrientationInterpolator22.EventSet_fraction);
+SafeAddRoute(Group15, TimeSensor20.AnyEvent('fraction_changed', False), OrientationInterpolator22.EventSet_fraction);
 { ROUTE Camera001_ROT_INTERP.value_changed TO Camera001.set_orientation }
-Group15.AddRoute(OrientationInterpolator22.AnyEvent('value_changed', True), Viewpoint19.FdOrientation.EventIn);
+SafeAddRoute(Group15, OrientationInterpolator22.AnyEvent('value_changed', False), Viewpoint19.AnyEvent('set_orientation', False));
 Transform27 := TTransformNode.Create;
 Transform27.X3DName := 'Floor';
 Transform27.Translation := Vector3(1.241, 0, 0.358);

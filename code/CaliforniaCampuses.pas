@@ -10,7 +10,22 @@ function CreateCaliforniaCampuses: TX3DRootNode;
 
 implementation
 
-uses CastleVectors, CastleProjection, CastleDownload;
+uses CastleVectors, CastleProjection, CastleDownload, SysUtils, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TSafeGeoViewpointNode = class(TGeoViewpointNode)
@@ -451,16 +466,32 @@ FieldDecl66.FieldOrEvent := FieldVal66;
 FieldVal66.ParentInterfaceDeclaration := FieldDecl66;
 X3DExternalPrototype61.InterfaceDeclarations.Add(FieldDecl66);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype61.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype61.BaseUrl := 'castle-data:/';
-X3DExternalPrototype61.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype61.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype61);
 ProtoInstance67 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype61);
 ProtoInstance67.X3DName := 'CrossHairInstance';
-if ProtoInstance67.Field('enabled') <> nil then (ProtoInstance67.Field('enabled') as TSFBool).Value := True;
-if ProtoInstance67.Field('markerColor') <> nil then (ProtoInstance67.Field('markerColor') as TSFColor).Value := Vector3(0.1, 0.8, 0.1);
-if ProtoInstance67.Field('scale') <> nil then (ProtoInstance67.Field('scale') as TSFVec3f).Value := Vector3(0.5, 0.5, 0.5);
-if ProtoInstance67.Field('positionOffsetFromCamera') <> nil then (ProtoInstance67.Field('positionOffsetFromCamera') as TSFVec3f).Value := Vector3(0, 0, -5);
-ProtoInstance67Inst := ProtoInstance67.Instantiate;
-Group20.FdChildren.Add(ProtoInstance67Inst);
+if (ProtoInstance67 <> nil) and (ProtoInstance67.Field('enabled') <> nil) then (ProtoInstance67.Field('enabled') as TSFBool).Value := True;
+if (ProtoInstance67 <> nil) and (ProtoInstance67.Field('markerColor') <> nil) then (ProtoInstance67.Field('markerColor') as TSFColor).Value := Vector3(0.1, 0.8, 0.1);
+if (ProtoInstance67 <> nil) and (ProtoInstance67.Field('scale') <> nil) then (ProtoInstance67.Field('scale') as TSFVec3f).Value := Vector3(0.5, 0.5, 0.5);
+if (ProtoInstance67 <> nil) and (ProtoInstance67.Field('positionOffsetFromCamera') <> nil) then (ProtoInstance67.Field('positionOffsetFromCamera') as TSFVec3f).Value := Vector3(0, 0, -5);
+ProtoInstance67Inst := nil;
+if ProtoInstance67 <> nil then
+  try
+    ProtoInstance67Inst := ProtoInstance67.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance67);
+      ProtoInstance67Inst := nil;
+    end;
+  end;
+if ProtoInstance67Inst <> nil then Group20.FdChildren.Add(ProtoInstance67Inst);
 { ==================== }
 X3DExternalPrototype72 := TX3DExternalPrototype.Create;
 X3DExternalPrototype72.X3DName := 'HeadsUpDisplay';
@@ -486,7 +517,12 @@ FieldDecl76.FieldOrEvent := FieldVal76;
 FieldVal76.ParentInterfaceDeclaration := FieldDecl76;
 X3DExternalPrototype72.InterfaceDeclarations.Add(FieldDecl76);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype72.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype72.BaseUrl := 'castle-data:/';
-X3DExternalPrototype72.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype72.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 end;
 
 procedure InitCaliforniaCampusesPart8;
@@ -551,62 +587,78 @@ FieldDecl87.FieldOrEvent := FieldVal87;
 FieldVal87.ParentInterfaceDeclaration := FieldDecl87;
 X3DExternalPrototype77.InterfaceDeclarations.Add(FieldDecl87);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype77.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype77.BaseUrl := 'castle-data:/';
-X3DExternalPrototype77.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype77.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype77);
 ProtoInstance88 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype77);
 ProtoInstance88.X3DName := 'ViewpointTour';
-if ProtoInstance88.Field('interval') <> nil then (ProtoInstance88.Field('interval') as TSFTime).Value := 30;
-if ProtoInstance88.Field('enabled') <> nil then (ProtoInstance88.Field('enabled') as TSFBool).Value := True;
-if ProtoInstance88.Field('toggleMessage') <> nil then (ProtoInstance88.Field('toggleMessage') as TMFString).Send(['ViewpointSequencer tour']);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Clear;
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint26);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint27);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint28);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint29);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint30);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint31);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint32);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint33);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint34);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint35);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint36);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint37);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint38);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint39);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint40);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint41);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('interval') <> nil) then (ProtoInstance88.Field('interval') as TSFTime).Value := 30;
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('enabled') <> nil) then (ProtoInstance88.Field('enabled') as TSFBool).Value := True;
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('toggleMessage') <> nil) then (ProtoInstance88.Field('toggleMessage') as TMFString).Send(['ViewpointSequencer tour']);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Clear;
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint26);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint27);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint28);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint29);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint30);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint31);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint32);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint33);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint34);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint35);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint36);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint37);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint38);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint39);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint40);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint41);
 end;
 
 procedure InitCaliforniaCampusesPart10;
 begin
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint42);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint43);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint44);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint45);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint46);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint47);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint48);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint49);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint50);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint51);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint52);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint53);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint54);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint55);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint56);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint57);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint58);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint59);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint60);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint42);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint43);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint44);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint45);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint46);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint47);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint48);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint49);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint50);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint51);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint52);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint53);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint54);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint55);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint56);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint57);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint58);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint59);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(GeoViewpoint60);
 Viewpoint128 := TViewpointNode.Create;
 Viewpoint128.X3DName := 'View4';
 Viewpoint128.Description := 'View four (-X axis)';
 Viewpoint128.Orientation := Vector4(0, 1, 0, -1.57);
 Viewpoint128.Position := Vector3(-10, 0, 0);
-if ProtoInstance88.Field('viewpoints') <> nil then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(Viewpoint128);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('viewpoints') <> nil) then (ProtoInstance88.Field('viewpoints') as TMFNode).Add(Viewpoint128);
 { initially enabled is off, scene provides selectable text to activate }
-ProtoInstance88Inst := ProtoInstance88.Instantiate;
-Group20.FdChildren.Add(ProtoInstance88Inst);
+ProtoInstance88Inst := nil;
+if ProtoInstance88 <> nil then
+  try
+    ProtoInstance88Inst := ProtoInstance88.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance88);
+      ProtoInstance88Inst := nil;
+    end;
+  end;
+if ProtoInstance88Inst <> nil then Group20.FdChildren.Add(ProtoInstance88Inst);
 { ==================== }
 GeoLocation129 := TGeoLocationNode.Create;
 GeoLocation129.GeoCoords := Vector3Double(36.595599, -121.877148, 624990);
@@ -642,9 +694,9 @@ BooleanToggle137 := TBooleanToggleNode.Create;
 BooleanToggle137.X3DName := 'TourToggle';
 GeoLocation129.FdChildren.Add(BooleanToggle137);
 { ROUTE TourTouch.isActive TO TourToggle.set_boolean }
-GeoLocation129.AddRoute(TouchSensor136.EventIsActive, BooleanToggle137.EventSet_boolean);
+SafeAddRoute(GeoLocation129, TouchSensor136.EventIsActive, BooleanToggle137.EventSet_boolean);
 { ROUTE TourToggle.toggle TO ViewpointTour.set_enabled }
-GeoLocation129.AddRoute(BooleanToggle137.FdToggle.EventOut, ProtoInstance88.FieldOrEvent('set_enabled'));
+if ProtoInstance88 <> nil then SafeAddRoute(GeoLocation129, BooleanToggle137.FdToggle.EventOut, ProtoInstance88.FieldOrEvent('set_enabled'));
 Group20.FdChildren.Add(GeoLocation129);
 { ==================== }
 X3DExternalPrototype140 := TX3DExternalPrototype.Create;
@@ -685,13 +737,29 @@ FieldDecl146.FieldOrEvent := FieldVal146;
 FieldVal146.ParentInterfaceDeclaration := FieldDecl146;
 X3DExternalPrototype140.InterfaceDeclarations.Add(FieldDecl146);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype140.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype140.BaseUrl := 'castle-data:/';
-X3DExternalPrototype140.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype140.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype140);
 ProtoInstance147 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype140);
 ProtoInstance147.X3DName := 'ExampleViewPositionOrientation';
-if ProtoInstance147.Field('enabled') <> nil then (ProtoInstance147.Field('enabled') as TSFBool).Value := False;
-ProtoInstance147Inst := ProtoInstance147.Instantiate;
-Group20.FdChildren.Add(ProtoInstance147Inst);
+if (ProtoInstance147 <> nil) and (ProtoInstance147.Field('enabled') <> nil) then (ProtoInstance147.Field('enabled') as TSFBool).Value := False;
+ProtoInstance147Inst := nil;
+if ProtoInstance147 <> nil then
+  try
+    ProtoInstance147Inst := ProtoInstance147.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance147);
+      ProtoInstance147Inst := nil;
+    end;
+  end;
+if ProtoInstance147Inst <> nil then Group20.FdChildren.Add(ProtoInstance147Inst);
 { ==================== }
 X3D0.AddChildren([Group20]);
 end;

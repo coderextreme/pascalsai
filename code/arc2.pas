@@ -14,7 +14,22 @@ function HandleKeyarc2Scripts(const AKey: String; const AShift: Boolean = False;
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TScript17Script_JsTimerKind = (TScript17Script_tkSayLater, TScript17Script_tkDelayedBeep, TScript17Script_tkGeneric);
@@ -2112,15 +2127,15 @@ TimeSensor22.CycleInterval := 3;
 TimeSensor22.Loop := True;
 Transform11.FdChildren.Add(TimeSensor22);
 { ROUTE DECLpoint_INSTANCE_CL1.cycleTime TO DECLpoint_INSTANCE_MB1.set_location }
-Transform11.AddRoute(TimeSensor22.EventCycleTime, FieldVal20);
+SafeAddRoute(Transform11, TimeSensor22.EventCycleTime, FieldVal20);
 { ROUTE DECLpoint_INSTANCE_CL1.fraction_changed TO DECLpoint_INSTANCE_PI1.set_fraction }
-Transform11.AddRoute(TimeSensor22.AnyEvent('fraction_changed', True), PositionInterpolator16.EventSet_fraction);
+SafeAddRoute(Transform11, TimeSensor22.AnyEvent('fraction_changed', False), PositionInterpolator16.EventSet_fraction);
 { ROUTE DECLpoint_INSTANCE_MB1.keyValue TO DECLpoint_INSTANCE_PI1.keyValue }
-Transform11.AddRoute(FieldVal21.EventOut, PositionInterpolator16.FdKeyValue.EventIn);
+SafeAddRoute(Transform11, FieldVal21.EventOut, PositionInterpolator16.FdKeyValue.EventIn);
 { ROUTE DECLpoint_INSTANCE_PI1.value_changed TO DECLpoint_INSTANCE_node.set_translation }
-Transform11.AddRoute(PositionInterpolator16.AnyEvent('value_changed', True), Transform11.FdTranslation.EventIn);
+SafeAddRoute(Transform11, PositionInterpolator16.AnyEvent('value_changed', False), Transform11.AnyEvent('set_translation', False));
 { ROUTE DECLpoint_INSTANCE_MB1.translation_changed TO DECLpoint_INSTANCE_node.set_translation }
-Transform11.AddRoute(FieldVal18.EventOut, Transform11.FdTranslation.EventIn);
+SafeAddRoute(Transform11, FieldVal18.EventOut, Transform11.AnyEvent('set_translation', False));
 Transform10.FdChildren.Add(Transform11);
 Group7.FdChildren.Add(Transform10);
 Transform28 := TTransformNode.Create;
@@ -2165,15 +2180,15 @@ TimeSensor40.CycleInterval := 3;
 TimeSensor40.Loop := True;
 Transform29.FdChildren.Add(TimeSensor40);
 { ROUTE DECLpoint_INSTANCE1000_CL1.cycleTime TO DECLpoint_INSTANCE1000_MB1.set_location }
-Transform29.AddRoute(TimeSensor40.EventCycleTime, FieldVal38);
+SafeAddRoute(Transform29, TimeSensor40.EventCycleTime, FieldVal38);
 { ROUTE DECLpoint_INSTANCE1000_CL1.fraction_changed TO DECLpoint_INSTANCE1000_PI1.set_fraction }
-Transform29.AddRoute(TimeSensor40.AnyEvent('fraction_changed', True), PositionInterpolator34.EventSet_fraction);
+SafeAddRoute(Transform29, TimeSensor40.AnyEvent('fraction_changed', False), PositionInterpolator34.EventSet_fraction);
 { ROUTE DECLpoint_INSTANCE1000_MB1.keyValue TO DECLpoint_INSTANCE1000_PI1.keyValue }
-Transform29.AddRoute(FieldVal39.EventOut, PositionInterpolator34.FdKeyValue.EventIn);
+SafeAddRoute(Transform29, FieldVal39.EventOut, PositionInterpolator34.FdKeyValue.EventIn);
 { ROUTE DECLpoint_INSTANCE1000_PI1.value_changed TO DECLpoint_INSTANCE1000_node.set_translation }
-Transform29.AddRoute(PositionInterpolator34.AnyEvent('value_changed', True), Transform29.FdTranslation.EventIn);
+SafeAddRoute(Transform29, PositionInterpolator34.AnyEvent('value_changed', False), Transform29.AnyEvent('set_translation', False));
 { ROUTE DECLpoint_INSTANCE1000_MB1.translation_changed TO DECLpoint_INSTANCE1000_node.set_translation }
-Transform29.AddRoute(FieldVal36.EventOut, Transform29.FdTranslation.EventIn);
+SafeAddRoute(Transform29, FieldVal36.EventOut, Transform29.AnyEvent('set_translation', False));
 Transform28.FdChildren.Add(Transform29);
 Group7.FdChildren.Add(Transform28);
 Transform46 := TTransformNode.Create;
@@ -2221,9 +2236,9 @@ Script52.SetUrl(['compiled:' + LineEnding +
   'set_endpoint=Script52_set_endpoint']);
 Group7.FdChildren.Add(Script52);
 { ROUTE G1.translation_changed TO DECLx3dconnector_connector1_S1.set_startpoint }
-Group7.AddRoute(Transform10.AnyEvent('translation_changed', True), FieldVal61);
+SafeAddRoute(Group7, Transform10.AnyEvent('translation_changed', False), FieldVal61);
 { ROUTE G2.translation_changed TO DECLx3dconnector_connector1_S1.set_endpoint }
-Group7.AddRoute(Transform28.AnyEvent('translation_changed', True), FieldVal62);
+SafeAddRoute(Group7, Transform28.AnyEvent('translation_changed', False), FieldVal62);
 X3D0.AddChildren([Group7]);
 end;
 

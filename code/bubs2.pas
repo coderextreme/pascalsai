@@ -14,7 +14,22 @@ function HandleKeybubs2Scripts(const AKey: String; const AShift: Boolean = False
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -860,33 +875,77 @@ TimeSensor27.CycleInterval := 10;
 TimeSensor27.Loop := True;
 Transform16.FdChildren.Add(TimeSensor27);
 { ROUTE bounce.translation_changed TO body_trans.set_translation }
-Transform16.AddRoute(FieldVal23.EventOut, Transform16.FdTranslation.EventIn);
+SafeAddRoute(Transform16, FieldVal23.EventOut, Transform16.AnyEvent('set_translation', False));
 { ROUTE bounce.scale_changed TO body_trans.set_scale }
-Transform16.AddRoute(FieldVal22.EventOut, Transform16.FdScale.EventIn);
+SafeAddRoute(Transform16, FieldVal22.EventOut, Transform16.AnyEvent('set_scale', False));
 { ROUTE bubbleClock.fraction_changed TO bounce.set_fraction }
-Transform16.AddRoute(TimeSensor27.AnyEvent('fraction_changed', True), FieldVal26);
+SafeAddRoute(Transform16, TimeSensor27.AnyEvent('fraction_changed', False), FieldVal26);
 ProtoDeclare14.Node.FdChildren.Add(Transform16);
 X3D0.AddPrototype(ProtoDeclare14);
 ProtoInstance31 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
 ProtoInstance31.X3DName := 'bubbleA';
-ProtoInstance31Inst := ProtoInstance31.Instantiate;
-Group10.FdChildren.Add(ProtoInstance31Inst);
+ProtoInstance31Inst := nil;
+if ProtoInstance31 <> nil then
+  try
+    ProtoInstance31Inst := ProtoInstance31.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance31);
+      ProtoInstance31Inst := nil;
+    end;
+  end;
+if ProtoInstance31Inst <> nil then Group10.FdChildren.Add(ProtoInstance31Inst);
 ProtoInstance32 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
 ProtoInstance32.X3DName := 'bubbleB';
-ProtoInstance32Inst := ProtoInstance32.Instantiate;
-Group10.FdChildren.Add(ProtoInstance32Inst);
+ProtoInstance32Inst := nil;
+if ProtoInstance32 <> nil then
+  try
+    ProtoInstance32Inst := ProtoInstance32.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance32);
+      ProtoInstance32Inst := nil;
+    end;
+  end;
+if ProtoInstance32Inst <> nil then Group10.FdChildren.Add(ProtoInstance32Inst);
 ProtoInstance33 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
 end;
 
 procedure Initbubs2Part2;
 begin
 ProtoInstance33.X3DName := 'bubbleC';
-ProtoInstance33Inst := ProtoInstance33.Instantiate;
-Group10.FdChildren.Add(ProtoInstance33Inst);
+ProtoInstance33Inst := nil;
+if ProtoInstance33 <> nil then
+  try
+    ProtoInstance33Inst := ProtoInstance33.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance33);
+      ProtoInstance33Inst := nil;
+    end;
+  end;
+if ProtoInstance33Inst <> nil then Group10.FdChildren.Add(ProtoInstance33Inst);
 ProtoInstance34 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
 ProtoInstance34.X3DName := 'bubbleD';
-ProtoInstance34Inst := ProtoInstance34.Instantiate;
-Group10.FdChildren.Add(ProtoInstance34Inst);
+ProtoInstance34Inst := nil;
+if ProtoInstance34 <> nil then
+  try
+    ProtoInstance34Inst := ProtoInstance34.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance34);
+      ProtoInstance34Inst := nil;
+    end;
+  end;
+if ProtoInstance34Inst <> nil then Group10.FdChildren.Add(ProtoInstance34Inst);
 X3D0.AddChildren([Group10]);
 end;
 

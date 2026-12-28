@@ -10,7 +10,22 @@ function CreateCleanedWink: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -47630,11 +47645,11 @@ HAnimJoint28.FdChildren.Add(HAnimJoint33);
 HAnimHumanoid27.FdSkeleton.Add(HAnimJoint28);
 Group22.FdChildren.Add(HAnimHumanoid27);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Left_upper_eyelid_MorphInterpolator_JinWink.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer192.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer192.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinWink.value_changed TO Left_lower_eyelid_MorphInterpolator_JinWink.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer135.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer135.FdWeight.EventIn);
 { ROUTE JinWink_Clock.fraction_changed TO AnimationAdapter_JinWink.set_fraction }
-Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpolator26.EventSet_fraction);
+SafeAddRoute(Group22, TimeSensor24.AnyEvent('fraction_changed', False), ScalarInterpolator26.EventSet_fraction);
 X3D0.AddChildren([Group22]);
 end;
 

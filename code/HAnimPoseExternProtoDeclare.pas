@@ -10,7 +10,7 @@ function CreateHAnimPoseExternProtoDeclare: TX3DRootNode;
 
 implementation
 
-uses CastleVectors, CastleDownload;
+uses CastleVectors, CastleDownload, SysUtils, CastleLog;
 
 var
   X3D0: TX3DRootNode;
@@ -190,7 +190,12 @@ FieldDecl39.FieldOrEvent := FieldVal39;
 FieldVal39.ParentInterfaceDeclaration := FieldDecl39;
 X3DExternalPrototype24.InterfaceDeclarations.Add(FieldDecl39);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype24.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype24.BaseUrl := 'castle-data:/';
-X3DExternalPrototype24.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype24.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype24);
 Viewpoint40 := TViewpointNode.Create;
 Viewpoint40.Description := 'HAnimPoseExternProtoDeclare description';

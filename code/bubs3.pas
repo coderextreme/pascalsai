@@ -14,7 +14,22 @@ function HandleKeybubs3Scripts(const AKey: String; const AShift: Boolean = False
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TScript16Script_JsTimerKind = (TScript16Script_tkSayLater, TScript16Script_tkDelayedBeep, TScript16Script_tkGeneric);
@@ -2949,11 +2964,11 @@ TimeSensor22.CycleInterval := 10;
 TimeSensor22.Loop := True;
 Transform11.FdChildren.Add(TimeSensor22);
 { ROUTE DECLBubble_bubbleA_bounce.translation_changed TO DECLBubble_transformA.set_translation }
-Transform11.AddRoute(FieldVal18.EventOut, Transform11.FdTranslation.EventIn);
+SafeAddRoute(Transform11, FieldVal18.EventOut, Transform11.AnyEvent('set_translation', False));
 { ROUTE DECLBubble_bubbleA_bounce.scale_changed TO DECLBubble_transformA.set_scale }
-Transform11.AddRoute(FieldVal17.EventOut, Transform11.FdScale.EventIn);
+SafeAddRoute(Transform11, FieldVal17.EventOut, Transform11.AnyEvent('set_scale', False));
 { ROUTE DECLBubble_bubbleA_bubbleClock.fraction_changed TO DECLBubble_bubbleA_bounce.set_fraction }
-Transform11.AddRoute(TimeSensor22.AnyEvent('fraction_changed', True), FieldVal21);
+SafeAddRoute(Transform11, TimeSensor22.AnyEvent('fraction_changed', False), FieldVal21);
 Group7.FdChildren.Add(Transform11);
 Transform26 := TTransformNode.Create;
 Transform26.X3DName := 'DECLBubble_transformB';
@@ -2994,11 +3009,11 @@ TimeSensor37.CycleInterval := 10;
 TimeSensor37.Loop := True;
 Transform26.FdChildren.Add(TimeSensor37);
 { ROUTE DECLBubble_bubbleB_bounce.translation_changed TO DECLBubble_transformB.set_translation }
-Transform26.AddRoute(FieldVal33.EventOut, Transform26.FdTranslation.EventIn);
+SafeAddRoute(Transform26, FieldVal33.EventOut, Transform26.AnyEvent('set_translation', False));
 { ROUTE DECLBubble_bubbleB_bounce.scale_changed TO DECLBubble_transformB.set_scale }
-Transform26.AddRoute(FieldVal32.EventOut, Transform26.FdScale.EventIn);
+SafeAddRoute(Transform26, FieldVal32.EventOut, Transform26.AnyEvent('set_scale', False));
 { ROUTE DECLBubble_bubbleB_bubbleClock.fraction_changed TO DECLBubble_bubbleB_bounce.set_fraction }
-Transform26.AddRoute(TimeSensor37.AnyEvent('fraction_changed', True), FieldVal36);
+SafeAddRoute(Transform26, TimeSensor37.AnyEvent('fraction_changed', False), FieldVal36);
 Group7.FdChildren.Add(Transform26);
 Transform41 := TTransformNode.Create;
 Transform41.X3DName := 'DECLBubble_transformC';
@@ -3039,11 +3054,11 @@ TimeSensor52.CycleInterval := 10;
 TimeSensor52.Loop := True;
 Transform41.FdChildren.Add(TimeSensor52);
 { ROUTE DECLBubble_bubbleC_bounce.translation_changed TO DECLBubble_transformC.set_translation }
-Transform41.AddRoute(FieldVal48.EventOut, Transform41.FdTranslation.EventIn);
+SafeAddRoute(Transform41, FieldVal48.EventOut, Transform41.AnyEvent('set_translation', False));
 { ROUTE DECLBubble_bubbleC_bounce.scale_changed TO DECLBubble_transformC.set_scale }
-Transform41.AddRoute(FieldVal47.EventOut, Transform41.FdScale.EventIn);
+SafeAddRoute(Transform41, FieldVal47.EventOut, Transform41.AnyEvent('set_scale', False));
 { ROUTE DECLBubble_bubbleC_bubbleClock.fraction_changed TO DECLBubble_bubbleC_bounce.set_fraction }
-Transform41.AddRoute(TimeSensor52.AnyEvent('fraction_changed', True), FieldVal51);
+SafeAddRoute(Transform41, TimeSensor52.AnyEvent('fraction_changed', False), FieldVal51);
 Group7.FdChildren.Add(Transform41);
 Transform56 := TTransformNode.Create;
 Transform56.X3DName := 'DECLBubble_transformD';
@@ -3084,11 +3099,11 @@ TimeSensor67.CycleInterval := 10;
 TimeSensor67.Loop := True;
 Transform56.FdChildren.Add(TimeSensor67);
 { ROUTE DECLBubble_bubbleD_bounce.translation_changed TO DECLBubble_transformD.set_translation }
-Transform56.AddRoute(FieldVal63.EventOut, Transform56.FdTranslation.EventIn);
+SafeAddRoute(Transform56, FieldVal63.EventOut, Transform56.AnyEvent('set_translation', False));
 { ROUTE DECLBubble_bubbleD_bounce.scale_changed TO DECLBubble_transformD.set_scale }
-Transform56.AddRoute(FieldVal62.EventOut, Transform56.FdScale.EventIn);
+SafeAddRoute(Transform56, FieldVal62.EventOut, Transform56.AnyEvent('set_scale', False));
 { ROUTE DECLBubble_bubbleD_bubbleClock.fraction_changed TO DECLBubble_bubbleD_bounce.set_fraction }
-Transform56.AddRoute(TimeSensor67.AnyEvent('fraction_changed', True), FieldVal66);
+SafeAddRoute(Transform56, TimeSensor67.AnyEvent('fraction_changed', False), FieldVal66);
 Group7.FdChildren.Add(Transform56);
 X3D0.AddChildren([Group7]);
 end;

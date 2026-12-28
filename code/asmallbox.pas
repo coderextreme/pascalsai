@@ -10,7 +10,7 @@ function Createasmallbox: TX3DRootNode;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors;
+uses Classes, SysUtils, X3DLoad, CastleVectors, CastleLog;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -99,22 +99,44 @@ FieldVal17.Add(Shape18);
 Transform21 := TTransformNode.Create;
 ProtoInstance22 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
 ProtoInstance22.FieldOrEvent('myShape', True).IsClauseNamesAdd('myShape');
-ProtoInstance22Inst := ProtoInstance22.Instantiate;
+ProtoInstance22Inst := nil;
+if ProtoInstance22 <> nil then
+  try
+    ProtoInstance22Inst := ProtoInstance22.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance22);
+      ProtoInstance22Inst := nil;
+    end;
+  end;
 end;
 
 procedure InitasmallboxPart1;
 begin
-Transform21.FdChildren.Add(ProtoInstance22Inst);
+if ProtoInstance22Inst <> nil then Transform21.FdChildren.Add(ProtoInstance22Inst);
 ProtoDeclare15.Node.FdChildren.Add(Transform21);
 X3D0.AddPrototype(ProtoDeclare15);
 ProtoInstance23 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
 Shape25 := TShapeNode.Create;
 Box26 := TBoxNode.Create;
 Shape25.Geometry := Box26;
-if ProtoInstance23.Field('myShape') <> nil then (ProtoInstance23.Field('myShape') as TMFNode).Clear;
-if ProtoInstance23.Field('myShape') <> nil then (ProtoInstance23.Field('myShape') as TMFNode).Add(Shape25);
-ProtoInstance23Inst := ProtoInstance23.Instantiate;
-Group7.FdChildren.Add(ProtoInstance23Inst);
+if (ProtoInstance23 <> nil) and (ProtoInstance23.Field('myShape') <> nil) then (ProtoInstance23.Field('myShape') as TMFNode).Clear;
+if (ProtoInstance23 <> nil) and (ProtoInstance23.Field('myShape') <> nil) then (ProtoInstance23.Field('myShape') as TMFNode).Add(Shape25);
+ProtoInstance23Inst := nil;
+if ProtoInstance23 <> nil then
+  try
+    ProtoInstance23Inst := ProtoInstance23.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance23);
+      ProtoInstance23Inst := nil;
+    end;
+  end;
+if ProtoInstance23Inst <> nil then Group7.FdChildren.Add(ProtoInstance23Inst);
 X3D0.AddChildren([Group7]);
 end;
 

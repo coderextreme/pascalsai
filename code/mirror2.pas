@@ -14,7 +14,22 @@ function HandleKeymirror2Scripts(const AKey: String; const AShift: Boolean = Fal
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions;
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TScript46Script_JsTimerKind = (TScript46Script_tkSayLater, TScript46Script_tkDelayedBeep, TScript46Script_tkGeneric);
@@ -933,7 +948,7 @@ ComposedShader29 := TComposedShaderNode.Create;
 ComposedShader29.X3DName := 'x_ite';
 ComposedShader29.Language := slGLSL;
 { http://hypertextbook.com/facts/2005/JustinChe.shtml }
-FieldVal30 := TSFVec3f.Create(ComposedShader29, True, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+FieldVal30 := TSFVec3f.Create(ComposedShader29, True, 'chromaticDispersion', Vector3(0.98, 1, 1.033));
 ComposedShader29.AddCustomFieldOrEvent(FieldVal30);
 FieldVal31 := TSFInt32.Create(ComposedShader29, True, 'cube', 0);
 ComposedShader29.AddCustomFieldOrEvent(FieldVal31);
@@ -959,7 +974,7 @@ Appearance20.FdShaders.Add(ComposedShader29);
 ComposedShader37 := TComposedShaderNode.Create;
 ComposedShader37.X3DName := 'x3dom';
 ComposedShader37.Language := slGLSL;
-FieldVal38 := TSFVec3f.Create(ComposedShader37, True, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+FieldVal38 := TSFVec3f.Create(ComposedShader37, True, 'chromaticDispersion', Vector3(0.98, 1, 1.033));
 ComposedShader37.AddCustomFieldOrEvent(FieldVal38);
 FieldVal39 := TSFInt32.Create(ComposedShader37, True, 'cube', 0);
 ComposedShader37.AddCustomFieldOrEvent(FieldVal39);
@@ -1027,35 +1042,35 @@ TimeSensor61.CycleInterval := 45;
 TimeSensor61.Loop := True;
 Transform18.FdChildren.Add(TimeSensor61);
 { ROUTE Clock.fraction_changed TO UrlSelector.set_fraction }
-Transform18.AddRoute(TimeSensor61.AnyEvent('fraction_changed', True), FieldVal59);
+SafeAddRoute(Transform18, TimeSensor61.AnyEvent('fraction_changed', False), FieldVal59);
 { ROUTE UrlSelector.front_changed TO cube.frontUrl }
-Transform18.AddRoute(FieldVal53, Background17.FdFrontUrl.EventIn);
+SafeAddRoute(Transform18, FieldVal53, Background17.FdFrontUrl.EventIn);
 { ROUTE UrlSelector.back_changed TO cube.backUrl }
-Transform18.AddRoute(FieldVal54, Background17.FdBackUrl.EventIn);
+SafeAddRoute(Transform18, FieldVal54, Background17.FdBackUrl.EventIn);
 { ROUTE UrlSelector.left_changed TO cube.leftUrl }
 end;
 
 procedure Initmirror2Part4;
 begin
-Transform18.AddRoute(FieldVal55, Background17.FdLeftUrl.EventIn);
+SafeAddRoute(Transform18, FieldVal55, Background17.FdLeftUrl.EventIn);
 { ROUTE UrlSelector.right_changed TO cube.rightUrl }
-Transform18.AddRoute(FieldVal56, Background17.FdRightUrl.EventIn);
+SafeAddRoute(Transform18, FieldVal56, Background17.FdRightUrl.EventIn);
 { ROUTE UrlSelector.top_changed TO cube.topUrl }
-Transform18.AddRoute(FieldVal57, Background17.FdTopUrl.EventIn);
+SafeAddRoute(Transform18, FieldVal57, Background17.FdTopUrl.EventIn);
 { ROUTE UrlSelector.bottom_changed TO cube.bottomUrl }
-Transform18.AddRoute(FieldVal58, Background17.FdBottomUrl.EventIn);
+SafeAddRoute(Transform18, FieldVal58, Background17.FdBottomUrl.EventIn);
 { ROUTE UrlSelector.front_changed TO frontShader.url }
-Transform18.AddRoute(FieldVal53, ImageTexture25.FdUrl.EventIn);
+SafeAddRoute(Transform18, FieldVal53, ImageTexture25.FdUrl.EventIn);
 { ROUTE UrlSelector.back_changed TO backShader.url }
-Transform18.AddRoute(FieldVal54, ImageTexture23.FdUrl.EventIn);
+SafeAddRoute(Transform18, FieldVal54, ImageTexture23.FdUrl.EventIn);
 { ROUTE UrlSelector.left_changed TO leftShader.url }
-Transform18.AddRoute(FieldVal55, ImageTexture26.FdUrl.EventIn);
+SafeAddRoute(Transform18, FieldVal55, ImageTexture26.FdUrl.EventIn);
 { ROUTE UrlSelector.right_changed TO rightShader.url }
-Transform18.AddRoute(FieldVal56, ImageTexture27.FdUrl.EventIn);
+SafeAddRoute(Transform18, FieldVal56, ImageTexture27.FdUrl.EventIn);
 { ROUTE UrlSelector.top_changed TO topShader.url }
-Transform18.AddRoute(FieldVal57, ImageTexture28.FdUrl.EventIn);
+SafeAddRoute(Transform18, FieldVal57, ImageTexture28.FdUrl.EventIn);
 { ROUTE UrlSelector.bottom_changed TO bottomShader.url }
-Transform18.AddRoute(FieldVal58, ImageTexture24.FdUrl.EventIn);
+SafeAddRoute(Transform18, FieldVal58, ImageTexture24.FdUrl.EventIn);
 Group15.FdChildren.Add(Transform18);
 X3D0.AddChildren([Group15]);
 end;

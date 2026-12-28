@@ -14,7 +14,22 @@ function HandleKeybubbleScripts(const AKey: String; const AShift: Boolean = Fals
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -842,17 +857,28 @@ TimeSensor23.CycleInterval := 10;
 TimeSensor23.Loop := True;
 Transform12.FdChildren.Add(TimeSensor23);
 { ROUTE bounce.translation_changed TO transform.set_translation }
-Transform12.AddRoute(FieldVal19.EventOut, Transform12.FdTranslation.EventIn);
+SafeAddRoute(Transform12, FieldVal19.EventOut, Transform12.AnyEvent('set_translation', False));
 { ROUTE bounce.scale_changed TO transform.set_scale }
-Transform12.AddRoute(FieldVal18.EventOut, Transform12.FdScale.EventIn);
+SafeAddRoute(Transform12, FieldVal18.EventOut, Transform12.AnyEvent('set_scale', False));
 { ROUTE bubbleClock.fraction_changed TO bounce.set_fraction }
-Transform12.AddRoute(TimeSensor23.AnyEvent('fraction_changed', True), FieldVal22);
+SafeAddRoute(Transform12, TimeSensor23.AnyEvent('fraction_changed', False), FieldVal22);
 ProtoDeclare10.Node.FdChildren.Add(Transform12);
 X3D0.AddPrototype(ProtoDeclare10);
 ProtoInstance27 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10);
 ProtoInstance27.X3DName := 'bubbleA';
-ProtoInstance27Inst := ProtoInstance27.Instantiate;
-Group7.FdChildren.Add(ProtoInstance27Inst);
+ProtoInstance27Inst := nil;
+if ProtoInstance27 <> nil then
+  try
+    ProtoInstance27Inst := ProtoInstance27.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance27);
+      ProtoInstance27Inst := nil;
+    end;
+  end;
+if ProtoInstance27Inst <> nil then Group7.FdChildren.Add(ProtoInstance27Inst);
 X3D0.AddChildren([Group7]);
 end;
 

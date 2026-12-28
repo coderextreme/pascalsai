@@ -10,7 +10,7 @@ function CreateSimpleShader: TX3DRootNode;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, CastleRenderOptions;
+uses Classes, SysUtils, X3DLoad, CastleVectors, CastleRenderOptions, CastleLog;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -208,8 +208,19 @@ MetadataSet41.FdValue.Add(MetadataSet46);
 WorldInfo40.FdMetadata.Value := MetadataSet41;
 Group22.FdChildren.Add(WorldInfo40);
 ProtoInstance50 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare23);
-ProtoInstance50Inst := ProtoInstance50.Instantiate;
-Group22.FdChildren.Add(ProtoInstance50Inst);
+ProtoInstance50Inst := nil;
+if ProtoInstance50 <> nil then
+  try
+    ProtoInstance50Inst := ProtoInstance50.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance50);
+      ProtoInstance50Inst := nil;
+    end;
+  end;
+if ProtoInstance50Inst <> nil then Group22.FdChildren.Add(ProtoInstance50Inst);
 X3D0.AddChildren([Group22]);
 end;
 

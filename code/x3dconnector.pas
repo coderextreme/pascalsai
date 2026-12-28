@@ -14,7 +14,22 @@ function HandleKeyx3dconnectorScripts(const AKey: String; const AShift: Boolean 
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -832,7 +847,7 @@ PlaneSensor15.Description := 'Grab to move';
 PlaneSensor15.X3DName := 'PS1';
 Transform10.FdChildren.Add(PlaneSensor15);
 { ROUTE PS1.translation_changed TO G1.set_translation }
-Transform10.AddRoute(PlaneSensor15.AnyEvent('translation_changed', True), Transform10.FdTranslation.EventIn);
+SafeAddRoute(Transform10, PlaneSensor15.AnyEvent('translation_changed', False), Transform10.AnyEvent('set_translation', False));
 Group7.FdChildren.Add(Transform10);
 Transform17 := TTransformNode.Create;
 Transform17.X3DName := 'G2';
@@ -857,7 +872,7 @@ PlaneSensor22.Offset := Vector3(1, -1, 0.01);
 PlaneSensor22.X3DName := 'PS2';
 Transform17.FdChildren.Add(PlaneSensor22);
 { ROUTE PS2.translation_changed TO G2.set_translation }
-Transform17.AddRoute(PlaneSensor22.AnyEvent('translation_changed', True), Transform17.FdTranslation.EventIn);
+SafeAddRoute(Transform17, PlaneSensor22.AnyEvent('translation_changed', False), Transform17.AnyEvent('set_translation', False));
 Group7.FdChildren.Add(Transform17);
 Transform24 := TTransformNode.Create;
 Transform24.X3DName := 'transC1';
@@ -944,20 +959,31 @@ ProtoDeclare30.Node.FdChildren.Add(Script39);
 X3D0.AddPrototype(ProtoDeclare30);
 ProtoInstance46 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare30);
 ProtoInstance46.X3DName := 'connector1';
-if ProtoInstance46.Field('startnode') <> nil then (ProtoInstance46.Field('startnode') as TSFNode).Value := Transform10;
-if ProtoInstance46.Field('endnode') <> nil then (ProtoInstance46.Field('endnode') as TSFNode).Value := Transform17;
-if ProtoInstance46.Field('transnode') <> nil then (ProtoInstance46.Field('transnode') as TSFNode).Value := Transform24;
-if ProtoInstance46.Field('rotscalenode') <> nil then (ProtoInstance46.Field('rotscalenode') as TSFNode).Value := Transform25;
+if (ProtoInstance46 <> nil) and (ProtoInstance46.Field('startnode') <> nil) then (ProtoInstance46.Field('startnode') as TSFNode).Value := Transform10;
+if (ProtoInstance46 <> nil) and (ProtoInstance46.Field('endnode') <> nil) then (ProtoInstance46.Field('endnode') as TSFNode).Value := Transform17;
+if (ProtoInstance46 <> nil) and (ProtoInstance46.Field('transnode') <> nil) then (ProtoInstance46.Field('transnode') as TSFNode).Value := Transform24;
+if (ProtoInstance46 <> nil) and (ProtoInstance46.Field('rotscalenode') <> nil) then (ProtoInstance46.Field('rotscalenode') as TSFNode).Value := Transform25;
 { <fieldValue name='set_startpoint'> }
 { </fieldValue> }
 { <fieldValue name='set_endpoint'> }
 { </fieldValue> }
-ProtoInstance46Inst := ProtoInstance46.Instantiate;
-Group7.FdChildren.Add(ProtoInstance46Inst);
+ProtoInstance46Inst := nil;
+if ProtoInstance46 <> nil then
+  try
+    ProtoInstance46Inst := ProtoInstance46.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance46);
+      ProtoInstance46Inst := nil;
+    end;
+  end;
+if ProtoInstance46Inst <> nil then Group7.FdChildren.Add(ProtoInstance46Inst);
 { ROUTE G1.translation_changed TO connector1.set_startpoint }
-Group7.AddRoute(Transform10.AnyEvent('translation_changed', True), ProtoInstance46.FieldOrEvent('set_startpoint'));
+if ProtoInstance46 <> nil then SafeAddRoute(Group7, Transform10.AnyEvent('translation_changed', False), ProtoInstance46.FieldOrEvent('set_startpoint'));
 { ROUTE G2.translation_changed TO connector1.set_endpoint }
-Group7.AddRoute(Transform17.AnyEvent('translation_changed', True), ProtoInstance46.FieldOrEvent('set_endpoint'));
+if ProtoInstance46 <> nil then SafeAddRoute(Group7, Transform17.AnyEvent('translation_changed', False), ProtoInstance46.FieldOrEvent('set_endpoint'));
 X3D0.AddChildren([Group7]);
 end;
 

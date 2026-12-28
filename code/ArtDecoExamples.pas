@@ -10,7 +10,22 @@ function CreateArtDecoExamples: TX3DRootNode;
 
 implementation
 
-uses CastleVectors, CastleDownload;
+uses CastleVectors, CastleDownload, SysUtils, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -513,67 +528,117 @@ WorldInfo14.Title := 'ArtDecoExamples.x3d';
 Group13.FdChildren.Add(WorldInfo14);
 X3DExternalPrototype15 := TX3DExternalPrototype.Create;
 X3DExternalPrototype15.X3DName := 'ArtDeco00';
-X3DExternalPrototype15.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco00', '../data/ArtDecoPrototypes.json#ArtDeco00', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco00', 'ArtDecoPrototypes.wrl#ArtDeco00', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco00']);
+X3DExternalPrototype15.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco00', '../data/ArtDecoPrototypes.x3d#ArtDeco00', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco00', 'ArtDecoPrototypes.wrl#ArtDeco00', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco00']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype15.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype15.BaseUrl := 'castle-data:/';
-X3DExternalPrototype15.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype15.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype15);
 X3DExternalPrototype16 := TX3DExternalPrototype.Create;
 X3DExternalPrototype16.X3DName := 'ArtDeco01';
-X3DExternalPrototype16.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco01', '../data/ArtDecoPrototypes.json#ArtDeco01', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco01', 'ArtDecoPrototypes.wrl#ArtDeco01', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco01']);
+X3DExternalPrototype16.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco01', '../data/ArtDecoPrototypes.x3d#ArtDeco01', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco01', 'ArtDecoPrototypes.wrl#ArtDeco01', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco01']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype16.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype16.BaseUrl := 'castle-data:/';
-X3DExternalPrototype16.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype16.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype16);
 X3DExternalPrototype17 := TX3DExternalPrototype.Create;
 X3DExternalPrototype17.X3DName := 'ArtDeco02';
-X3DExternalPrototype17.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco02', '../data/ArtDecoPrototypes.json#ArtDeco02', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco02', 'ArtDecoPrototypes.wrl#ArtDeco02', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco02']);
+X3DExternalPrototype17.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco02', '../data/ArtDecoPrototypes.x3d#ArtDeco02', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco02', 'ArtDecoPrototypes.wrl#ArtDeco02', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco02']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype17.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype17.BaseUrl := 'castle-data:/';
-X3DExternalPrototype17.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype17.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype17);
 X3DExternalPrototype18 := TX3DExternalPrototype.Create;
 X3DExternalPrototype18.X3DName := 'ArtDeco03';
-X3DExternalPrototype18.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco03', '../data/ArtDecoPrototypes.json#ArtDeco03', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco03', 'ArtDecoPrototypes.wrl#ArtDeco03', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco03']);
+X3DExternalPrototype18.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco03', '../data/ArtDecoPrototypes.x3d#ArtDeco03', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco03', 'ArtDecoPrototypes.wrl#ArtDeco03', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco03']);
 end;
 
 procedure InitArtDecoExamplesPart1;
 begin
 if X3D0.BaseUrl <> '' then X3DExternalPrototype18.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype18.BaseUrl := 'castle-data:/';
-X3DExternalPrototype18.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype18.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype18);
 X3DExternalPrototype19 := TX3DExternalPrototype.Create;
 X3DExternalPrototype19.X3DName := 'ArtDeco04';
-X3DExternalPrototype19.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco04', '../data/ArtDecoPrototypes.json#ArtDeco04', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco04', 'ArtDecoPrototypes.wrl#ArtDeco04', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco04']);
+X3DExternalPrototype19.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco04', '../data/ArtDecoPrototypes.x3d#ArtDeco04', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco04', 'ArtDecoPrototypes.wrl#ArtDeco04', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco04']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype19.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype19.BaseUrl := 'castle-data:/';
-X3DExternalPrototype19.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype19.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype19);
 X3DExternalPrototype20 := TX3DExternalPrototype.Create;
 X3DExternalPrototype20.X3DName := 'ArtDeco05';
-X3DExternalPrototype20.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco05', '../data/ArtDecoPrototypes.json#ArtDeco05', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco05', 'ArtDecoPrototypes.wrl#ArtDeco05', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco05']);
+X3DExternalPrototype20.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco05', '../data/ArtDecoPrototypes.x3d#ArtDeco05', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco05', 'ArtDecoPrototypes.wrl#ArtDeco05', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco05']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype20.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype20.BaseUrl := 'castle-data:/';
-X3DExternalPrototype20.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype20.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype20);
 X3DExternalPrototype21 := TX3DExternalPrototype.Create;
 X3DExternalPrototype21.X3DName := 'ArtDeco06';
-X3DExternalPrototype21.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco06', '../data/ArtDecoPrototypes.json#ArtDeco06', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco06', 'ArtDecoPrototypes.wrl#ArtDeco06', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco06']);
+X3DExternalPrototype21.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco06', '../data/ArtDecoPrototypes.x3d#ArtDeco06', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco06', 'ArtDecoPrototypes.wrl#ArtDeco06', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco06']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype21.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype21.BaseUrl := 'castle-data:/';
-X3DExternalPrototype21.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype21.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype21);
 X3DExternalPrototype22 := TX3DExternalPrototype.Create;
 X3DExternalPrototype22.X3DName := 'ArtDeco07';
-X3DExternalPrototype22.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco07', '../data/ArtDecoPrototypes.json#ArtDeco07', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco07', 'ArtDecoPrototypes.wrl#ArtDeco07', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco07']);
+X3DExternalPrototype22.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco07', '../data/ArtDecoPrototypes.x3d#ArtDeco07', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco07', 'ArtDecoPrototypes.wrl#ArtDeco07', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco07']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype22.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype22.BaseUrl := 'castle-data:/';
-X3DExternalPrototype22.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype22.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype22);
 X3DExternalPrototype23 := TX3DExternalPrototype.Create;
 X3DExternalPrototype23.X3DName := 'ArtDeco08';
-X3DExternalPrototype23.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco08', '../data/ArtDecoPrototypes.json#ArtDeco08', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco08', 'ArtDecoPrototypes.wrl#ArtDeco08', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco08']);
+X3DExternalPrototype23.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco08', '../data/ArtDecoPrototypes.x3d#ArtDeco08', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco08', 'ArtDecoPrototypes.wrl#ArtDeco08', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco08']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype23.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype23.BaseUrl := 'castle-data:/';
-X3DExternalPrototype23.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype23.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype23);
 X3DExternalPrototype24 := TX3DExternalPrototype.Create;
 X3DExternalPrototype24.X3DName := 'ArtDeco09';
-X3DExternalPrototype24.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco09', '../data/ArtDecoPrototypes.json#ArtDeco09', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco09', 'ArtDecoPrototypes.wrl#ArtDeco09', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco09']);
+X3DExternalPrototype24.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco09', '../data/ArtDecoPrototypes.x3d#ArtDeco09', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco09', 'ArtDecoPrototypes.wrl#ArtDeco09', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco09']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype24.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype24.BaseUrl := 'castle-data:/';
-X3DExternalPrototype24.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype24.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype24);
 X3DExternalPrototype25 := TX3DExternalPrototype.Create;
 end;
@@ -581,45 +646,80 @@ end;
 procedure InitArtDecoExamplesPart2;
 begin
 X3DExternalPrototype25.X3DName := 'ArtDeco10';
-X3DExternalPrototype25.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco10', '../data/ArtDecoPrototypes.json#ArtDeco10', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco10', 'ArtDecoPrototypes.wrl#ArtDeco10', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco10']);
+X3DExternalPrototype25.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco10', '../data/ArtDecoPrototypes.x3d#ArtDeco10', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco10', 'ArtDecoPrototypes.wrl#ArtDeco10', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco10']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype25.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype25.BaseUrl := 'castle-data:/';
-X3DExternalPrototype25.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype25.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype25);
 X3DExternalPrototype26 := TX3DExternalPrototype.Create;
 X3DExternalPrototype26.X3DName := 'ArtDeco11';
-X3DExternalPrototype26.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco11', '../data/ArtDecoPrototypes.json#ArtDeco11', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco11', 'ArtDecoPrototypes.wrl#ArtDeco11', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco11']);
+X3DExternalPrototype26.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco11', '../data/ArtDecoPrototypes.x3d#ArtDeco11', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco11', 'ArtDecoPrototypes.wrl#ArtDeco11', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco11']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype26.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype26.BaseUrl := 'castle-data:/';
-X3DExternalPrototype26.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype26.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype26);
 X3DExternalPrototype27 := TX3DExternalPrototype.Create;
 X3DExternalPrototype27.X3DName := 'ArtDeco12';
-X3DExternalPrototype27.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco12', '../data/ArtDecoPrototypes.json#ArtDeco12', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco12', 'ArtDecoPrototypes.wrl#ArtDeco12', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco12']);
+X3DExternalPrototype27.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco12', '../data/ArtDecoPrototypes.x3d#ArtDeco12', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco12', 'ArtDecoPrototypes.wrl#ArtDeco12', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco12']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype27.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype27.BaseUrl := 'castle-data:/';
-X3DExternalPrototype27.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype27.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype27);
 X3DExternalPrototype28 := TX3DExternalPrototype.Create;
 X3DExternalPrototype28.X3DName := 'ArtDeco13';
-X3DExternalPrototype28.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco13', '../data/ArtDecoPrototypes.json#ArtDeco13', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco13', 'ArtDecoPrototypes.wrl#ArtDeco13', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco13']);
+X3DExternalPrototype28.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco13', '../data/ArtDecoPrototypes.x3d#ArtDeco13', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco13', 'ArtDecoPrototypes.wrl#ArtDeco13', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco13']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype28.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype28.BaseUrl := 'castle-data:/';
-X3DExternalPrototype28.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype28.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype28);
 X3DExternalPrototype29 := TX3DExternalPrototype.Create;
 X3DExternalPrototype29.X3DName := 'ArtDeco14';
-X3DExternalPrototype29.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco14', '../data/ArtDecoPrototypes.json#ArtDeco14', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco14', 'ArtDecoPrototypes.wrl#ArtDeco14', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco14']);
+X3DExternalPrototype29.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco14', '../data/ArtDecoPrototypes.x3d#ArtDeco14', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco14', 'ArtDecoPrototypes.wrl#ArtDeco14', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco14']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype29.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype29.BaseUrl := 'castle-data:/';
-X3DExternalPrototype29.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype29.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype29);
 X3DExternalPrototype30 := TX3DExternalPrototype.Create;
 X3DExternalPrototype30.X3DName := 'ArtDeco15';
-X3DExternalPrototype30.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco15', '../data/ArtDecoPrototypes.json#ArtDeco15', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco15', 'ArtDecoPrototypes.wrl#ArtDeco15', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco15']);
+X3DExternalPrototype30.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco15', '../data/ArtDecoPrototypes.x3d#ArtDeco15', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco15', 'ArtDecoPrototypes.wrl#ArtDeco15', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco15']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype30.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype30.BaseUrl := 'castle-data:/';
-X3DExternalPrototype30.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype30.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype30);
 X3DExternalPrototype31 := TX3DExternalPrototype.Create;
 X3DExternalPrototype31.X3DName := 'ArtDeco16';
-X3DExternalPrototype31.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco16', '../data/ArtDecoPrototypes.json#ArtDeco16', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco16', 'ArtDecoPrototypes.wrl#ArtDeco16', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco16']);
+X3DExternalPrototype31.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco16', '../data/ArtDecoPrototypes.x3d#ArtDeco16', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco16', 'ArtDecoPrototypes.wrl#ArtDeco16', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco16']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype31.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype31.BaseUrl := 'castle-data:/';
-X3DExternalPrototype31.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype31.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 end;
 
 procedure InitArtDecoExamplesPart3;
@@ -627,85 +727,150 @@ begin
 X3D0.AddPrototype(X3DExternalPrototype31);
 X3DExternalPrototype32 := TX3DExternalPrototype.Create;
 X3DExternalPrototype32.X3DName := 'ArtDeco17';
-X3DExternalPrototype32.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco17', '../data/ArtDecoPrototypes.json#ArtDeco17', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco17', 'ArtDecoPrototypes.wrl#ArtDeco17', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco17']);
+X3DExternalPrototype32.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco17', '../data/ArtDecoPrototypes.x3d#ArtDeco17', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco17', 'ArtDecoPrototypes.wrl#ArtDeco17', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco17']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype32.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype32.BaseUrl := 'castle-data:/';
-X3DExternalPrototype32.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype32.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype32);
 X3DExternalPrototype33 := TX3DExternalPrototype.Create;
 X3DExternalPrototype33.X3DName := 'ArtDeco18';
-X3DExternalPrototype33.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco18', '../data/ArtDecoPrototypes.json#ArtDeco18', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco18', 'ArtDecoPrototypes.wrl#ArtDeco18', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco18']);
+X3DExternalPrototype33.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco18', '../data/ArtDecoPrototypes.x3d#ArtDeco18', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco18', 'ArtDecoPrototypes.wrl#ArtDeco18', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco18']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype33.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype33.BaseUrl := 'castle-data:/';
-X3DExternalPrototype33.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype33.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype33);
 X3DExternalPrototype34 := TX3DExternalPrototype.Create;
 X3DExternalPrototype34.X3DName := 'ArtDeco19';
-X3DExternalPrototype34.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco19', '../data/ArtDecoPrototypes.json#ArtDeco19', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco19', 'ArtDecoPrototypes.wrl#ArtDeco19', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco19']);
+X3DExternalPrototype34.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco19', '../data/ArtDecoPrototypes.x3d#ArtDeco19', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco19', 'ArtDecoPrototypes.wrl#ArtDeco19', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco19']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype34.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype34.BaseUrl := 'castle-data:/';
-X3DExternalPrototype34.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype34.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype34);
 X3DExternalPrototype35 := TX3DExternalPrototype.Create;
 X3DExternalPrototype35.X3DName := 'ArtDeco20';
-X3DExternalPrototype35.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco20', '../data/ArtDecoPrototypes.json#ArtDeco20', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco20', 'ArtDecoPrototypes.wrl#ArtDeco20', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco20']);
+X3DExternalPrototype35.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco20', '../data/ArtDecoPrototypes.x3d#ArtDeco20', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco20', 'ArtDecoPrototypes.wrl#ArtDeco20', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco20']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype35.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype35.BaseUrl := 'castle-data:/';
-X3DExternalPrototype35.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype35.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype35);
 X3DExternalPrototype36 := TX3DExternalPrototype.Create;
 X3DExternalPrototype36.X3DName := 'ArtDeco21';
-X3DExternalPrototype36.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco21', '../data/ArtDecoPrototypes.json#ArtDeco21', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco21', 'ArtDecoPrototypes.wrl#ArtDeco21', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco21']);
+X3DExternalPrototype36.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco21', '../data/ArtDecoPrototypes.x3d#ArtDeco21', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco21', 'ArtDecoPrototypes.wrl#ArtDeco21', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco21']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype36.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype36.BaseUrl := 'castle-data:/';
-X3DExternalPrototype36.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype36.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype36);
 X3DExternalPrototype37 := TX3DExternalPrototype.Create;
 X3DExternalPrototype37.X3DName := 'ArtDeco22';
-X3DExternalPrototype37.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco22', '../data/ArtDecoPrototypes.json#ArtDeco22', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco22', 'ArtDecoPrototypes.wrl#ArtDeco22', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco22']);
+X3DExternalPrototype37.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco22', '../data/ArtDecoPrototypes.x3d#ArtDeco22', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco22', 'ArtDecoPrototypes.wrl#ArtDeco22', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco22']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype37.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype37.BaseUrl := 'castle-data:/';
-X3DExternalPrototype37.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype37.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype37);
 X3DExternalPrototype38 := TX3DExternalPrototype.Create;
 X3DExternalPrototype38.X3DName := 'ArtDeco23';
-X3DExternalPrototype38.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco23', '../data/ArtDecoPrototypes.json#ArtDeco23', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco23', 'ArtDecoPrototypes.wrl#ArtDeco23', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco23']);
+X3DExternalPrototype38.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco23', '../data/ArtDecoPrototypes.x3d#ArtDeco23', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco23', 'ArtDecoPrototypes.wrl#ArtDeco23', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco23']);
 end;
 
 procedure InitArtDecoExamplesPart4;
 begin
 if X3D0.BaseUrl <> '' then X3DExternalPrototype38.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype38.BaseUrl := 'castle-data:/';
-X3DExternalPrototype38.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype38.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype38);
 X3DExternalPrototype39 := TX3DExternalPrototype.Create;
 X3DExternalPrototype39.X3DName := 'ArtDeco24';
-X3DExternalPrototype39.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco24', '../data/ArtDecoPrototypes.json#ArtDeco24', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco24', 'ArtDecoPrototypes.wrl#ArtDeco24', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco24']);
+X3DExternalPrototype39.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco24', '../data/ArtDecoPrototypes.x3d#ArtDeco24', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco24', 'ArtDecoPrototypes.wrl#ArtDeco24', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco24']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype39.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype39.BaseUrl := 'castle-data:/';
-X3DExternalPrototype39.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype39.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype39);
 X3DExternalPrototype40 := TX3DExternalPrototype.Create;
 X3DExternalPrototype40.X3DName := 'ArtDeco25';
-X3DExternalPrototype40.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco25', '../data/ArtDecoPrototypes.json#ArtDeco25', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco25', 'ArtDecoPrototypes.wrl#ArtDeco25', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco25']);
+X3DExternalPrototype40.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco25', '../data/ArtDecoPrototypes.x3d#ArtDeco25', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco25', 'ArtDecoPrototypes.wrl#ArtDeco25', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco25']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype40.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype40.BaseUrl := 'castle-data:/';
-X3DExternalPrototype40.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype40.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype40);
 X3DExternalPrototype41 := TX3DExternalPrototype.Create;
 X3DExternalPrototype41.X3DName := 'ArtDeco26';
-X3DExternalPrototype41.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco26', '../data/ArtDecoPrototypes.json#ArtDeco26', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco26', 'ArtDecoPrototypes.wrl#ArtDeco26', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco26']);
+X3DExternalPrototype41.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco26', '../data/ArtDecoPrototypes.x3d#ArtDeco26', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco26', 'ArtDecoPrototypes.wrl#ArtDeco26', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco26']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype41.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype41.BaseUrl := 'castle-data:/';
-X3DExternalPrototype41.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype41.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype41);
 X3DExternalPrototype42 := TX3DExternalPrototype.Create;
 X3DExternalPrototype42.X3DName := 'ArtDeco27';
-X3DExternalPrototype42.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco27', '../data/ArtDecoPrototypes.json#ArtDeco27', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco27', 'ArtDecoPrototypes.wrl#ArtDeco27', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco27']);
+X3DExternalPrototype42.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco27', '../data/ArtDecoPrototypes.x3d#ArtDeco27', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco27', 'ArtDecoPrototypes.wrl#ArtDeco27', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco27']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype42.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype42.BaseUrl := 'castle-data:/';
-X3DExternalPrototype42.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype42.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype42);
 X3DExternalPrototype43 := TX3DExternalPrototype.Create;
 X3DExternalPrototype43.X3DName := 'ArtDeco28';
-X3DExternalPrototype43.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco28', '../data/ArtDecoPrototypes.json#ArtDeco28', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco28', 'ArtDecoPrototypes.wrl#ArtDeco28', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco28']);
+X3DExternalPrototype43.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco28', '../data/ArtDecoPrototypes.x3d#ArtDeco28', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco28', 'ArtDecoPrototypes.wrl#ArtDeco28', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco28']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype43.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype43.BaseUrl := 'castle-data:/';
-X3DExternalPrototype43.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype43.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype43);
 X3DExternalPrototype44 := TX3DExternalPrototype.Create;
 X3DExternalPrototype44.X3DName := 'ArtDeco29';
-X3DExternalPrototype44.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco29', '../data/ArtDecoPrototypes.json#ArtDeco29', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco29', 'ArtDecoPrototypes.wrl#ArtDeco29', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco29']);
+X3DExternalPrototype44.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco29', '../data/ArtDecoPrototypes.x3d#ArtDeco29', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco29', 'ArtDecoPrototypes.wrl#ArtDeco29', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco29']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype44.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype44.BaseUrl := 'castle-data:/';
-X3DExternalPrototype44.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype44.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype44);
 X3DExternalPrototype45 := TX3DExternalPrototype.Create;
 end;
@@ -713,33 +878,58 @@ end;
 procedure InitArtDecoExamplesPart5;
 begin
 X3DExternalPrototype45.X3DName := 'ArtDeco30';
-X3DExternalPrototype45.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco30', '../data/ArtDecoPrototypes.json#ArtDeco30', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco30', 'ArtDecoPrototypes.wrl#ArtDeco30', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco30']);
+X3DExternalPrototype45.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco30', '../data/ArtDecoPrototypes.x3d#ArtDeco30', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco30', 'ArtDecoPrototypes.wrl#ArtDeco30', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco30']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype45.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype45.BaseUrl := 'castle-data:/';
-X3DExternalPrototype45.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype45.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype45);
 X3DExternalPrototype46 := TX3DExternalPrototype.Create;
 X3DExternalPrototype46.X3DName := 'ArtDeco31';
-X3DExternalPrototype46.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco31', '../data/ArtDecoPrototypes.json#ArtDeco31', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco31', 'ArtDecoPrototypes.wrl#ArtDeco31', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco31']);
+X3DExternalPrototype46.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco31', '../data/ArtDecoPrototypes.x3d#ArtDeco31', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco31', 'ArtDecoPrototypes.wrl#ArtDeco31', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco31']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype46.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype46.BaseUrl := 'castle-data:/';
-X3DExternalPrototype46.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype46.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype46);
 X3DExternalPrototype47 := TX3DExternalPrototype.Create;
 X3DExternalPrototype47.X3DName := 'ArtDeco32';
-X3DExternalPrototype47.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco32', '../data/ArtDecoPrototypes.json#ArtDeco32', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco32', 'ArtDecoPrototypes.wrl#ArtDeco32', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco32']);
+X3DExternalPrototype47.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco32', '../data/ArtDecoPrototypes.x3d#ArtDeco32', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco32', 'ArtDecoPrototypes.wrl#ArtDeco32', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco32']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype47.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype47.BaseUrl := 'castle-data:/';
-X3DExternalPrototype47.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype47.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype47);
 X3DExternalPrototype48 := TX3DExternalPrototype.Create;
 X3DExternalPrototype48.X3DName := 'ArtDeco33';
-X3DExternalPrototype48.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco33', '../data/ArtDecoPrototypes.json#ArtDeco33', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco33', 'ArtDecoPrototypes.wrl#ArtDeco33', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco33']);
+X3DExternalPrototype48.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco33', '../data/ArtDecoPrototypes.x3d#ArtDeco33', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco33', 'ArtDecoPrototypes.wrl#ArtDeco33', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco33']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype48.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype48.BaseUrl := 'castle-data:/';
-X3DExternalPrototype48.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype48.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype48);
 X3DExternalPrototype49 := TX3DExternalPrototype.Create;
 X3DExternalPrototype49.X3DName := 'ArtDeco34';
-X3DExternalPrototype49.UrlList.Send(['../data/ArtDecoPrototypes.x3dj#ArtDeco34', '../data/ArtDecoPrototypes.json#ArtDeco34', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco34', 'ArtDecoPrototypes.wrl#ArtDeco34', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco34']);
+X3DExternalPrototype49.UrlList.Send(['../data/ArtDecoPrototypes.x3d#ArtDeco34', '../data/ArtDecoPrototypes.x3d#ArtDeco34', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.x3d#ArtDeco34', 'ArtDecoPrototypes.wrl#ArtDeco34', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/ArtDecoPrototypes.wrl#ArtDeco34']);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype49.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype49.BaseUrl := 'castle-data:/';
-X3DExternalPrototype49.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype49.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype49);
 Group50 := TGroupNode.Create;
 NavigationInfo51 := TNavigationInfoNode.Create;
@@ -807,7 +997,7 @@ Anchor62.SetUrl(['#Front']);
 Transform63 := TTransformNode.Create;
 Transform63.Translation := Vector3(0, 0, -0.5);
 Inline64 := TInlineNode.Create;
-Inline64.SetUrl(['../data/gridBack.x3dj', '../data/gridBack.json', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/gridBack.x3d', 'gridBack.wrl', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/gridBack.wrl']);
+Inline64.SetUrl(['../data/gridBack.x3d', '../data/gridBack.x3d', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/gridBack.x3d', 'gridBack.wrl', 'https://www.web3d.org/x3d/content/examples/Basic/UniversalMediaMaterials/gridBack.wrl']);
 Transform63.FdChildren.Add(Inline64);
 Anchor62.FdChildren.Add(Transform63);
 Group50.FdChildren.Add(Anchor62);
@@ -824,8 +1014,19 @@ Anchor67.SetUrl(['#View00']);
 Shape68 := TShapeNode.Create;
 Appearance69 := TAppearanceNode.Create;
 ProtoInstance70 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype15);
-ProtoInstance70Inst := ProtoInstance70.Instantiate;
-Appearance69.FdMaterial.Value := ProtoInstance70Inst;
+ProtoInstance70Inst := nil;
+if ProtoInstance70 <> nil then
+  try
+    ProtoInstance70Inst := ProtoInstance70.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance70);
+      ProtoInstance70Inst := nil;
+    end;
+  end;
+if ProtoInstance70Inst <> nil then Appearance69.FdMaterial.Value := ProtoInstance70Inst;
 Shape68.Appearance := Appearance69;
 Sphere71 := TSphereNode.Create;
 Sphere71.X3DName := 'Ball';
@@ -878,8 +1079,19 @@ Anchor81.SetUrl(['#View01']);
 Shape82 := TShapeNode.Create;
 Appearance83 := TAppearanceNode.Create;
 ProtoInstance84 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype16);
-ProtoInstance84Inst := ProtoInstance84.Instantiate;
-Appearance83.FdMaterial.Value := ProtoInstance84Inst;
+ProtoInstance84Inst := nil;
+if ProtoInstance84 <> nil then
+  try
+    ProtoInstance84Inst := ProtoInstance84.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance84);
+      ProtoInstance84Inst := nil;
+    end;
+  end;
+if ProtoInstance84Inst <> nil then Appearance83.FdMaterial.Value := ProtoInstance84Inst;
 Shape82.Appearance := Appearance83;
 Shape82.Geometry := Sphere71;
 Anchor81.FdChildren.Add(Shape82);
@@ -919,8 +1131,19 @@ Anchor95.SetUrl(['#View02']);
 Shape96 := TShapeNode.Create;
 Appearance97 := TAppearanceNode.Create;
 ProtoInstance98 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype17);
-ProtoInstance98Inst := ProtoInstance98.Instantiate;
-Appearance97.FdMaterial.Value := ProtoInstance98Inst;
+ProtoInstance98Inst := nil;
+if ProtoInstance98 <> nil then
+  try
+    ProtoInstance98Inst := ProtoInstance98.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance98);
+      ProtoInstance98Inst := nil;
+    end;
+  end;
+if ProtoInstance98Inst <> nil then Appearance97.FdMaterial.Value := ProtoInstance98Inst;
 Shape96.Appearance := Appearance97;
 Shape96.Geometry := Sphere71;
 Anchor95.FdChildren.Add(Shape96);
@@ -960,8 +1183,19 @@ Anchor109.SetUrl(['#View03']);
 Shape110 := TShapeNode.Create;
 Appearance111 := TAppearanceNode.Create;
 ProtoInstance112 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype18);
-ProtoInstance112Inst := ProtoInstance112.Instantiate;
-Appearance111.FdMaterial.Value := ProtoInstance112Inst;
+ProtoInstance112Inst := nil;
+if ProtoInstance112 <> nil then
+  try
+    ProtoInstance112Inst := ProtoInstance112.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance112);
+      ProtoInstance112Inst := nil;
+    end;
+  end;
+if ProtoInstance112Inst <> nil then Appearance111.FdMaterial.Value := ProtoInstance112Inst;
 Shape110.Appearance := Appearance111;
 Shape110.Geometry := Sphere71;
 Anchor109.FdChildren.Add(Shape110);
@@ -1001,8 +1235,19 @@ Anchor123.SetUrl(['#View04']);
 Shape124 := TShapeNode.Create;
 Appearance125 := TAppearanceNode.Create;
 ProtoInstance126 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype19);
-ProtoInstance126Inst := ProtoInstance126.Instantiate;
-Appearance125.FdMaterial.Value := ProtoInstance126Inst;
+ProtoInstance126Inst := nil;
+if ProtoInstance126 <> nil then
+  try
+    ProtoInstance126Inst := ProtoInstance126.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance126);
+      ProtoInstance126Inst := nil;
+    end;
+  end;
+if ProtoInstance126Inst <> nil then Appearance125.FdMaterial.Value := ProtoInstance126Inst;
 Shape124.Appearance := Appearance125;
 Shape124.Geometry := Sphere71;
 Anchor123.FdChildren.Add(Shape124);
@@ -1042,8 +1287,19 @@ Anchor137.SetUrl(['#View05']);
 Shape138 := TShapeNode.Create;
 Appearance139 := TAppearanceNode.Create;
 ProtoInstance140 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype20);
-ProtoInstance140Inst := ProtoInstance140.Instantiate;
-Appearance139.FdMaterial.Value := ProtoInstance140Inst;
+ProtoInstance140Inst := nil;
+if ProtoInstance140 <> nil then
+  try
+    ProtoInstance140Inst := ProtoInstance140.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance140);
+      ProtoInstance140Inst := nil;
+    end;
+  end;
+if ProtoInstance140Inst <> nil then Appearance139.FdMaterial.Value := ProtoInstance140Inst;
 Shape138.Appearance := Appearance139;
 Shape138.Geometry := Sphere71;
 Anchor137.FdChildren.Add(Shape138);
@@ -1083,8 +1339,19 @@ Anchor151.SetUrl(['#View06']);
 Shape152 := TShapeNode.Create;
 Appearance153 := TAppearanceNode.Create;
 ProtoInstance154 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype21);
-ProtoInstance154Inst := ProtoInstance154.Instantiate;
-Appearance153.FdMaterial.Value := ProtoInstance154Inst;
+ProtoInstance154Inst := nil;
+if ProtoInstance154 <> nil then
+  try
+    ProtoInstance154Inst := ProtoInstance154.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance154);
+      ProtoInstance154Inst := nil;
+    end;
+  end;
+if ProtoInstance154Inst <> nil then Appearance153.FdMaterial.Value := ProtoInstance154Inst;
 Shape152.Appearance := Appearance153;
 Shape152.Geometry := Sphere71;
 Anchor151.FdChildren.Add(Shape152);
@@ -1124,8 +1391,19 @@ Anchor165.SetUrl(['#View07']);
 Shape166 := TShapeNode.Create;
 Appearance167 := TAppearanceNode.Create;
 ProtoInstance168 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype22);
-ProtoInstance168Inst := ProtoInstance168.Instantiate;
-Appearance167.FdMaterial.Value := ProtoInstance168Inst;
+ProtoInstance168Inst := nil;
+if ProtoInstance168 <> nil then
+  try
+    ProtoInstance168Inst := ProtoInstance168.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance168);
+      ProtoInstance168Inst := nil;
+    end;
+  end;
+if ProtoInstance168Inst <> nil then Appearance167.FdMaterial.Value := ProtoInstance168Inst;
 Shape166.Appearance := Appearance167;
 Shape166.Geometry := Sphere71;
 Anchor165.FdChildren.Add(Shape166);
@@ -1165,8 +1443,19 @@ Anchor179.SetUrl(['#View08']);
 Shape180 := TShapeNode.Create;
 Appearance181 := TAppearanceNode.Create;
 ProtoInstance182 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype23);
-ProtoInstance182Inst := ProtoInstance182.Instantiate;
-Appearance181.FdMaterial.Value := ProtoInstance182Inst;
+ProtoInstance182Inst := nil;
+if ProtoInstance182 <> nil then
+  try
+    ProtoInstance182Inst := ProtoInstance182.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance182);
+      ProtoInstance182Inst := nil;
+    end;
+  end;
+if ProtoInstance182Inst <> nil then Appearance181.FdMaterial.Value := ProtoInstance182Inst;
 Shape180.Appearance := Appearance181;
 Shape180.Geometry := Sphere71;
 Anchor179.FdChildren.Add(Shape180);
@@ -1206,8 +1495,19 @@ Anchor193.SetUrl(['#View09']);
 Shape194 := TShapeNode.Create;
 Appearance195 := TAppearanceNode.Create;
 ProtoInstance196 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype24);
-ProtoInstance196Inst := ProtoInstance196.Instantiate;
-Appearance195.FdMaterial.Value := ProtoInstance196Inst;
+ProtoInstance196Inst := nil;
+if ProtoInstance196 <> nil then
+  try
+    ProtoInstance196Inst := ProtoInstance196.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance196);
+      ProtoInstance196Inst := nil;
+    end;
+  end;
+if ProtoInstance196Inst <> nil then Appearance195.FdMaterial.Value := ProtoInstance196Inst;
 Shape194.Appearance := Appearance195;
 Shape194.Geometry := Sphere71;
 Anchor193.FdChildren.Add(Shape194);
@@ -1247,8 +1547,19 @@ Anchor207.SetUrl(['#View10']);
 Shape208 := TShapeNode.Create;
 Appearance209 := TAppearanceNode.Create;
 ProtoInstance210 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype25);
-ProtoInstance210Inst := ProtoInstance210.Instantiate;
-Appearance209.FdMaterial.Value := ProtoInstance210Inst;
+ProtoInstance210Inst := nil;
+if ProtoInstance210 <> nil then
+  try
+    ProtoInstance210Inst := ProtoInstance210.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance210);
+      ProtoInstance210Inst := nil;
+    end;
+  end;
+if ProtoInstance210Inst <> nil then Appearance209.FdMaterial.Value := ProtoInstance210Inst;
 Shape208.Appearance := Appearance209;
 Shape208.Geometry := Sphere71;
 Anchor207.FdChildren.Add(Shape208);
@@ -1288,8 +1599,19 @@ Anchor221.SetUrl(['#View11']);
 Shape222 := TShapeNode.Create;
 Appearance223 := TAppearanceNode.Create;
 ProtoInstance224 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype26);
-ProtoInstance224Inst := ProtoInstance224.Instantiate;
-Appearance223.FdMaterial.Value := ProtoInstance224Inst;
+ProtoInstance224Inst := nil;
+if ProtoInstance224 <> nil then
+  try
+    ProtoInstance224Inst := ProtoInstance224.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance224);
+      ProtoInstance224Inst := nil;
+    end;
+  end;
+if ProtoInstance224Inst <> nil then Appearance223.FdMaterial.Value := ProtoInstance224Inst;
 Shape222.Appearance := Appearance223;
 Shape222.Geometry := Sphere71;
 Anchor221.FdChildren.Add(Shape222);
@@ -1329,8 +1651,19 @@ end;
 procedure InitArtDecoExamplesPart19;
 begin
 ProtoInstance238 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype27);
-ProtoInstance238Inst := ProtoInstance238.Instantiate;
-Appearance237.FdMaterial.Value := ProtoInstance238Inst;
+ProtoInstance238Inst := nil;
+if ProtoInstance238 <> nil then
+  try
+    ProtoInstance238Inst := ProtoInstance238.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance238);
+      ProtoInstance238Inst := nil;
+    end;
+  end;
+if ProtoInstance238Inst <> nil then Appearance237.FdMaterial.Value := ProtoInstance238Inst;
 Shape236.Appearance := Appearance237;
 Shape236.Geometry := Sphere71;
 Anchor235.FdChildren.Add(Shape236);
@@ -1366,8 +1699,19 @@ Anchor249.SetUrl(['#View13']);
 Shape250 := TShapeNode.Create;
 Appearance251 := TAppearanceNode.Create;
 ProtoInstance252 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype28);
-ProtoInstance252Inst := ProtoInstance252.Instantiate;
-Appearance251.FdMaterial.Value := ProtoInstance252Inst;
+ProtoInstance252Inst := nil;
+if ProtoInstance252 <> nil then
+  try
+    ProtoInstance252Inst := ProtoInstance252.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance252);
+      ProtoInstance252Inst := nil;
+    end;
+  end;
+if ProtoInstance252Inst <> nil then Appearance251.FdMaterial.Value := ProtoInstance252Inst;
 end;
 
 procedure InitArtDecoExamplesPart20;
@@ -1407,8 +1751,19 @@ Anchor263.SetUrl(['#View14']);
 Shape264 := TShapeNode.Create;
 Appearance265 := TAppearanceNode.Create;
 ProtoInstance266 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype29);
-ProtoInstance266Inst := ProtoInstance266.Instantiate;
-Appearance265.FdMaterial.Value := ProtoInstance266Inst;
+ProtoInstance266Inst := nil;
+if ProtoInstance266 <> nil then
+  try
+    ProtoInstance266Inst := ProtoInstance266.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance266);
+      ProtoInstance266Inst := nil;
+    end;
+  end;
+if ProtoInstance266Inst <> nil then Appearance265.FdMaterial.Value := ProtoInstance266Inst;
 Shape264.Appearance := Appearance265;
 Shape264.Geometry := Sphere71;
 Anchor263.FdChildren.Add(Shape264);
@@ -1448,8 +1803,19 @@ Anchor277.SetUrl(['#View15']);
 Shape278 := TShapeNode.Create;
 Appearance279 := TAppearanceNode.Create;
 ProtoInstance280 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype30);
-ProtoInstance280Inst := ProtoInstance280.Instantiate;
-Appearance279.FdMaterial.Value := ProtoInstance280Inst;
+ProtoInstance280Inst := nil;
+if ProtoInstance280 <> nil then
+  try
+    ProtoInstance280Inst := ProtoInstance280.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance280);
+      ProtoInstance280Inst := nil;
+    end;
+  end;
+if ProtoInstance280Inst <> nil then Appearance279.FdMaterial.Value := ProtoInstance280Inst;
 Shape278.Appearance := Appearance279;
 Shape278.Geometry := Sphere71;
 Anchor277.FdChildren.Add(Shape278);
@@ -1489,8 +1855,19 @@ Anchor291.SetUrl(['#View16']);
 Shape292 := TShapeNode.Create;
 Appearance293 := TAppearanceNode.Create;
 ProtoInstance294 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype31);
-ProtoInstance294Inst := ProtoInstance294.Instantiate;
-Appearance293.FdMaterial.Value := ProtoInstance294Inst;
+ProtoInstance294Inst := nil;
+if ProtoInstance294 <> nil then
+  try
+    ProtoInstance294Inst := ProtoInstance294.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance294);
+      ProtoInstance294Inst := nil;
+    end;
+  end;
+if ProtoInstance294Inst <> nil then Appearance293.FdMaterial.Value := ProtoInstance294Inst;
 Shape292.Appearance := Appearance293;
 Shape292.Geometry := Sphere71;
 Anchor291.FdChildren.Add(Shape292);
@@ -1530,8 +1907,19 @@ Anchor305.SetUrl(['#View17']);
 Shape306 := TShapeNode.Create;
 Appearance307 := TAppearanceNode.Create;
 ProtoInstance308 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype32);
-ProtoInstance308Inst := ProtoInstance308.Instantiate;
-Appearance307.FdMaterial.Value := ProtoInstance308Inst;
+ProtoInstance308Inst := nil;
+if ProtoInstance308 <> nil then
+  try
+    ProtoInstance308Inst := ProtoInstance308.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance308);
+      ProtoInstance308Inst := nil;
+    end;
+  end;
+if ProtoInstance308Inst <> nil then Appearance307.FdMaterial.Value := ProtoInstance308Inst;
 Shape306.Appearance := Appearance307;
 Shape306.Geometry := Sphere71;
 Anchor305.FdChildren.Add(Shape306);
@@ -1571,8 +1959,19 @@ Anchor319.SetUrl(['#View18']);
 Shape320 := TShapeNode.Create;
 Appearance321 := TAppearanceNode.Create;
 ProtoInstance322 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype33);
-ProtoInstance322Inst := ProtoInstance322.Instantiate;
-Appearance321.FdMaterial.Value := ProtoInstance322Inst;
+ProtoInstance322Inst := nil;
+if ProtoInstance322 <> nil then
+  try
+    ProtoInstance322Inst := ProtoInstance322.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance322);
+      ProtoInstance322Inst := nil;
+    end;
+  end;
+if ProtoInstance322Inst <> nil then Appearance321.FdMaterial.Value := ProtoInstance322Inst;
 Shape320.Appearance := Appearance321;
 Shape320.Geometry := Sphere71;
 Anchor319.FdChildren.Add(Shape320);
@@ -1612,8 +2011,19 @@ Anchor333.SetUrl(['#View19']);
 Shape334 := TShapeNode.Create;
 Appearance335 := TAppearanceNode.Create;
 ProtoInstance336 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype34);
-ProtoInstance336Inst := ProtoInstance336.Instantiate;
-Appearance335.FdMaterial.Value := ProtoInstance336Inst;
+ProtoInstance336Inst := nil;
+if ProtoInstance336 <> nil then
+  try
+    ProtoInstance336Inst := ProtoInstance336.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance336);
+      ProtoInstance336Inst := nil;
+    end;
+  end;
+if ProtoInstance336Inst <> nil then Appearance335.FdMaterial.Value := ProtoInstance336Inst;
 Shape334.Appearance := Appearance335;
 Shape334.Geometry := Sphere71;
 Anchor333.FdChildren.Add(Shape334);
@@ -1653,8 +2063,19 @@ Anchor347.SetUrl(['#View20']);
 Shape348 := TShapeNode.Create;
 Appearance349 := TAppearanceNode.Create;
 ProtoInstance350 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype35);
-ProtoInstance350Inst := ProtoInstance350.Instantiate;
-Appearance349.FdMaterial.Value := ProtoInstance350Inst;
+ProtoInstance350Inst := nil;
+if ProtoInstance350 <> nil then
+  try
+    ProtoInstance350Inst := ProtoInstance350.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance350);
+      ProtoInstance350Inst := nil;
+    end;
+  end;
+if ProtoInstance350Inst <> nil then Appearance349.FdMaterial.Value := ProtoInstance350Inst;
 Shape348.Appearance := Appearance349;
 Shape348.Geometry := Sphere71;
 Anchor347.FdChildren.Add(Shape348);
@@ -1694,8 +2115,19 @@ Anchor361.SetUrl(['#View21']);
 Shape362 := TShapeNode.Create;
 Appearance363 := TAppearanceNode.Create;
 ProtoInstance364 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype36);
-ProtoInstance364Inst := ProtoInstance364.Instantiate;
-Appearance363.FdMaterial.Value := ProtoInstance364Inst;
+ProtoInstance364Inst := nil;
+if ProtoInstance364 <> nil then
+  try
+    ProtoInstance364Inst := ProtoInstance364.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance364);
+      ProtoInstance364Inst := nil;
+    end;
+  end;
+if ProtoInstance364Inst <> nil then Appearance363.FdMaterial.Value := ProtoInstance364Inst;
 Shape362.Appearance := Appearance363;
 Shape362.Geometry := Sphere71;
 Anchor361.FdChildren.Add(Shape362);
@@ -1735,8 +2167,19 @@ Anchor375.SetUrl(['#View22']);
 Shape376 := TShapeNode.Create;
 Appearance377 := TAppearanceNode.Create;
 ProtoInstance378 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype37);
-ProtoInstance378Inst := ProtoInstance378.Instantiate;
-Appearance377.FdMaterial.Value := ProtoInstance378Inst;
+ProtoInstance378Inst := nil;
+if ProtoInstance378 <> nil then
+  try
+    ProtoInstance378Inst := ProtoInstance378.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance378);
+      ProtoInstance378Inst := nil;
+    end;
+  end;
+if ProtoInstance378Inst <> nil then Appearance377.FdMaterial.Value := ProtoInstance378Inst;
 Shape376.Appearance := Appearance377;
 Shape376.Geometry := Sphere71;
 Anchor375.FdChildren.Add(Shape376);
@@ -1776,8 +2219,19 @@ Anchor389.SetUrl(['#View23']);
 Shape390 := TShapeNode.Create;
 Appearance391 := TAppearanceNode.Create;
 ProtoInstance392 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype38);
-ProtoInstance392Inst := ProtoInstance392.Instantiate;
-Appearance391.FdMaterial.Value := ProtoInstance392Inst;
+ProtoInstance392Inst := nil;
+if ProtoInstance392 <> nil then
+  try
+    ProtoInstance392Inst := ProtoInstance392.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance392);
+      ProtoInstance392Inst := nil;
+    end;
+  end;
+if ProtoInstance392Inst <> nil then Appearance391.FdMaterial.Value := ProtoInstance392Inst;
 Shape390.Appearance := Appearance391;
 Shape390.Geometry := Sphere71;
 Anchor389.FdChildren.Add(Shape390);
@@ -1817,8 +2271,19 @@ Anchor403.SetUrl(['#View24']);
 Shape404 := TShapeNode.Create;
 Appearance405 := TAppearanceNode.Create;
 ProtoInstance406 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype39);
-ProtoInstance406Inst := ProtoInstance406.Instantiate;
-Appearance405.FdMaterial.Value := ProtoInstance406Inst;
+ProtoInstance406Inst := nil;
+if ProtoInstance406 <> nil then
+  try
+    ProtoInstance406Inst := ProtoInstance406.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance406);
+      ProtoInstance406Inst := nil;
+    end;
+  end;
+if ProtoInstance406Inst <> nil then Appearance405.FdMaterial.Value := ProtoInstance406Inst;
 Shape404.Appearance := Appearance405;
 Shape404.Geometry := Sphere71;
 Anchor403.FdChildren.Add(Shape404);
@@ -1858,8 +2323,19 @@ procedure InitArtDecoExamplesPart31;
 begin
 Appearance419 := TAppearanceNode.Create;
 ProtoInstance420 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype40);
-ProtoInstance420Inst := ProtoInstance420.Instantiate;
-Appearance419.FdMaterial.Value := ProtoInstance420Inst;
+ProtoInstance420Inst := nil;
+if ProtoInstance420 <> nil then
+  try
+    ProtoInstance420Inst := ProtoInstance420.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance420);
+      ProtoInstance420Inst := nil;
+    end;
+  end;
+if ProtoInstance420Inst <> nil then Appearance419.FdMaterial.Value := ProtoInstance420Inst;
 Shape418.Appearance := Appearance419;
 Shape418.Geometry := Sphere71;
 Anchor417.FdChildren.Add(Shape418);
@@ -1895,12 +2371,23 @@ Anchor431.SetUrl(['#View26']);
 Shape432 := TShapeNode.Create;
 Appearance433 := TAppearanceNode.Create;
 ProtoInstance434 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype41);
-ProtoInstance434Inst := ProtoInstance434.Instantiate;
+ProtoInstance434Inst := nil;
+if ProtoInstance434 <> nil then
+  try
+    ProtoInstance434Inst := ProtoInstance434.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance434);
+      ProtoInstance434Inst := nil;
+    end;
+  end;
 end;
 
 procedure InitArtDecoExamplesPart32;
 begin
-Appearance433.FdMaterial.Value := ProtoInstance434Inst;
+if ProtoInstance434Inst <> nil then Appearance433.FdMaterial.Value := ProtoInstance434Inst;
 Shape432.Appearance := Appearance433;
 Shape432.Geometry := Sphere71;
 Anchor431.FdChildren.Add(Shape432);
@@ -1936,8 +2423,19 @@ Anchor445.SetUrl(['#View27']);
 Shape446 := TShapeNode.Create;
 Appearance447 := TAppearanceNode.Create;
 ProtoInstance448 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype42);
-ProtoInstance448Inst := ProtoInstance448.Instantiate;
-Appearance447.FdMaterial.Value := ProtoInstance448Inst;
+ProtoInstance448Inst := nil;
+if ProtoInstance448 <> nil then
+  try
+    ProtoInstance448Inst := ProtoInstance448.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance448);
+      ProtoInstance448Inst := nil;
+    end;
+  end;
+if ProtoInstance448Inst <> nil then Appearance447.FdMaterial.Value := ProtoInstance448Inst;
 Shape446.Appearance := Appearance447;
 Shape446.Geometry := Sphere71;
 end;
@@ -1977,8 +2475,19 @@ Anchor459.SetUrl(['#View28']);
 Shape460 := TShapeNode.Create;
 Appearance461 := TAppearanceNode.Create;
 ProtoInstance462 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype43);
-ProtoInstance462Inst := ProtoInstance462.Instantiate;
-Appearance461.FdMaterial.Value := ProtoInstance462Inst;
+ProtoInstance462Inst := nil;
+if ProtoInstance462 <> nil then
+  try
+    ProtoInstance462Inst := ProtoInstance462.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance462);
+      ProtoInstance462Inst := nil;
+    end;
+  end;
+if ProtoInstance462Inst <> nil then Appearance461.FdMaterial.Value := ProtoInstance462Inst;
 Shape460.Appearance := Appearance461;
 Shape460.Geometry := Sphere71;
 Anchor459.FdChildren.Add(Shape460);
@@ -2018,8 +2527,19 @@ Anchor473.SetUrl(['#View29']);
 Shape474 := TShapeNode.Create;
 Appearance475 := TAppearanceNode.Create;
 ProtoInstance476 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype44);
-ProtoInstance476Inst := ProtoInstance476.Instantiate;
-Appearance475.FdMaterial.Value := ProtoInstance476Inst;
+ProtoInstance476Inst := nil;
+if ProtoInstance476 <> nil then
+  try
+    ProtoInstance476Inst := ProtoInstance476.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance476);
+      ProtoInstance476Inst := nil;
+    end;
+  end;
+if ProtoInstance476Inst <> nil then Appearance475.FdMaterial.Value := ProtoInstance476Inst;
 Shape474.Appearance := Appearance475;
 Shape474.Geometry := Sphere71;
 Anchor473.FdChildren.Add(Shape474);
@@ -2059,8 +2579,19 @@ Anchor487.SetUrl(['#View30']);
 Shape488 := TShapeNode.Create;
 Appearance489 := TAppearanceNode.Create;
 ProtoInstance490 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype45);
-ProtoInstance490Inst := ProtoInstance490.Instantiate;
-Appearance489.FdMaterial.Value := ProtoInstance490Inst;
+ProtoInstance490Inst := nil;
+if ProtoInstance490 <> nil then
+  try
+    ProtoInstance490Inst := ProtoInstance490.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance490);
+      ProtoInstance490Inst := nil;
+    end;
+  end;
+if ProtoInstance490Inst <> nil then Appearance489.FdMaterial.Value := ProtoInstance490Inst;
 Shape488.Appearance := Appearance489;
 Shape488.Geometry := Sphere71;
 Anchor487.FdChildren.Add(Shape488);
@@ -2100,8 +2631,19 @@ Anchor501.SetUrl(['#View31']);
 Shape502 := TShapeNode.Create;
 Appearance503 := TAppearanceNode.Create;
 ProtoInstance504 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype46);
-ProtoInstance504Inst := ProtoInstance504.Instantiate;
-Appearance503.FdMaterial.Value := ProtoInstance504Inst;
+ProtoInstance504Inst := nil;
+if ProtoInstance504 <> nil then
+  try
+    ProtoInstance504Inst := ProtoInstance504.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance504);
+      ProtoInstance504Inst := nil;
+    end;
+  end;
+if ProtoInstance504Inst <> nil then Appearance503.FdMaterial.Value := ProtoInstance504Inst;
 Shape502.Appearance := Appearance503;
 Shape502.Geometry := Sphere71;
 Anchor501.FdChildren.Add(Shape502);
@@ -2141,8 +2683,19 @@ Anchor515.SetUrl(['#View32']);
 Shape516 := TShapeNode.Create;
 Appearance517 := TAppearanceNode.Create;
 ProtoInstance518 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype47);
-ProtoInstance518Inst := ProtoInstance518.Instantiate;
-Appearance517.FdMaterial.Value := ProtoInstance518Inst;
+ProtoInstance518Inst := nil;
+if ProtoInstance518 <> nil then
+  try
+    ProtoInstance518Inst := ProtoInstance518.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance518);
+      ProtoInstance518Inst := nil;
+    end;
+  end;
+if ProtoInstance518Inst <> nil then Appearance517.FdMaterial.Value := ProtoInstance518Inst;
 Shape516.Appearance := Appearance517;
 Shape516.Geometry := Sphere71;
 Anchor515.FdChildren.Add(Shape516);
@@ -2182,8 +2735,19 @@ Anchor529.SetUrl(['#View33']);
 Shape530 := TShapeNode.Create;
 Appearance531 := TAppearanceNode.Create;
 ProtoInstance532 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype48);
-ProtoInstance532Inst := ProtoInstance532.Instantiate;
-Appearance531.FdMaterial.Value := ProtoInstance532Inst;
+ProtoInstance532Inst := nil;
+if ProtoInstance532 <> nil then
+  try
+    ProtoInstance532Inst := ProtoInstance532.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance532);
+      ProtoInstance532Inst := nil;
+    end;
+  end;
+if ProtoInstance532Inst <> nil then Appearance531.FdMaterial.Value := ProtoInstance532Inst;
 Shape530.Appearance := Appearance531;
 Shape530.Geometry := Sphere71;
 Anchor529.FdChildren.Add(Shape530);
@@ -2223,8 +2787,19 @@ Anchor543.SetUrl(['#View34']);
 Shape544 := TShapeNode.Create;
 Appearance545 := TAppearanceNode.Create;
 ProtoInstance546 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype49);
-ProtoInstance546Inst := ProtoInstance546.Instantiate;
-Appearance545.FdMaterial.Value := ProtoInstance546Inst;
+ProtoInstance546Inst := nil;
+if ProtoInstance546 <> nil then
+  try
+    ProtoInstance546Inst := ProtoInstance546.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance546);
+      ProtoInstance546Inst := nil;
+    end;
+  end;
+if ProtoInstance546Inst <> nil then Appearance545.FdMaterial.Value := ProtoInstance546Inst;
 Shape544.Appearance := Appearance545;
 Shape544.Geometry := Sphere71;
 Anchor543.FdChildren.Add(Shape544);
@@ -2253,9 +2828,9 @@ end;
 procedure InitArtDecoExamplesPart40;
 begin
 { ROUTE Close_Time.fraction_changed TO Close_Mover.set_fraction }
-Group13.AddRoute(TimeSensor58.AnyEvent('fraction_changed', True), PositionInterpolator57.EventSet_fraction);
+SafeAddRoute(Group13, TimeSensor58.AnyEvent('fraction_changed', False), PositionInterpolator57.EventSet_fraction);
 { ROUTE Close_Mover.value_changed TO Close_travel.set_translation }
-Group13.AddRoute(PositionInterpolator57.AnyEvent('value_changed', True), Transform56.FdTranslation.EventIn);
+SafeAddRoute(Group13, PositionInterpolator57.AnyEvent('value_changed', False), Transform56.AnyEvent('set_translation', False));
 X3D0.AddChildren([Group13]);
 end;
 

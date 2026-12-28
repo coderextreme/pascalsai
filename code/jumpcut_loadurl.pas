@@ -10,7 +10,22 @@ function Createjumpcut_loadurl: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -103,7 +118,7 @@ FieldVal31 := TSFBool.CreateEvent(Script28, 'trigger_event', True);
 Script28.AddCustomFieldOrEvent(FieldVal31);
 Group16.FdChildren.Add(Script28);
 { ROUTE STARTER.isActive TO MYSCRIPT.trigger_event }
-Group16.AddRoute(TouchSensor22.EventIsActive, FieldVal31);
+SafeAddRoute(Group16, TouchSensor22.EventIsActive, FieldVal31);
 X3D0.AddChildren([Group16]);
 end;
 

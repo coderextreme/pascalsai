@@ -14,7 +14,22 @@ function HandleKeySmokeTestProgramOutputTidyScripts(const AKey: String; const AS
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions, CastleDownload;
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions, CastleDownload, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -2261,9 +2276,9 @@ begin
 TimeSensor56.Loop := True;
 Group32.FdChildren.Add(TimeSensor56);
 { ROUTE OrbitClock.fraction_changed TO BoxPathAnimator.set_fraction }
-Group32.AddRoute(TimeSensor56.AnyEvent('fraction_changed', True), PositionInterpolator55.EventSet_fraction);
+SafeAddRoute(Group32, TimeSensor56.AnyEvent('fraction_changed', False), PositionInterpolator55.EventSet_fraction);
 { ROUTE BoxPathAnimator.value_changed TO LogoGeometryTransform.set_translation }
-Group32.AddRoute(PositionInterpolator55.AnyEvent('value_changed', True), Transform43.FdTranslation.EventIn);
+SafeAddRoute(Group32, PositionInterpolator55.AnyEvent('value_changed', False), Transform43.AnyEvent('set_translation', False));
 Transform59 := TTransformNode.Create;
 Transform59.X3DName := 'TextTransform';
 Transform59.Translation := Vector3(0, -1.5, 0);
@@ -2325,9 +2340,9 @@ TimeSensor72.CycleInterval := 5;
 TimeSensor72.Loop := True;
 Group32.FdChildren.Add(TimeSensor72);
 { ROUTE SpinClock.fraction_changed TO SpinInterpolator.set_fraction }
-Group32.AddRoute(TimeSensor72.AnyEvent('fraction_changed', True), OrientationInterpolator71.EventSet_fraction);
+SafeAddRoute(Group32, TimeSensor72.AnyEvent('fraction_changed', False), OrientationInterpolator71.EventSet_fraction);
 { ROUTE SpinInterpolator.value_changed TO TextTransform.rotation }
-Group32.AddRoute(OrientationInterpolator71.AnyEvent('value_changed', True), Transform59.FdRotation.EventIn);
+SafeAddRoute(Group32, OrientationInterpolator71.AnyEvent('value_changed', False), Transform59.FdRotation.EventIn);
 Group75 := TGroupNode.Create;
 Group75.X3DName := 'BackgroundGroup';
 Background76 := TBackgroundNode.Create;
@@ -2358,11 +2373,11 @@ TimeSensor81.CycleInterval := 60;
 TimeSensor81.Loop := True;
 Group75.FdChildren.Add(TimeSensor81);
 { ROUTE colorTypeConversionScript.colorsOutput TO GradualBackground.skyColor }
-Group75.AddRoute(FieldVal79, Background76.FdSkyColor.EventIn);
+SafeAddRoute(Group75, FieldVal79, Background76.FdSkyColor.EventIn);
 { ROUTE ColorAnimator.value_changed TO colorTypeConversionScript.colorInput }
-Group75.AddRoute(ColorInterpolator80.AnyEvent('value_changed', True), FieldVal78);
+SafeAddRoute(Group75, ColorInterpolator80.AnyEvent('value_changed', False), FieldVal78);
 { ROUTE ColorClock.fraction_changed TO ColorAnimator.set_fraction }
-Group75.AddRoute(TimeSensor81.AnyEvent('fraction_changed', True), ColorInterpolator80.EventSet_fraction);
+SafeAddRoute(Group75, TimeSensor81.AnyEvent('fraction_changed', False), ColorInterpolator80.EventSet_fraction);
 Group32.FdChildren.Add(Group75);
 ProtoDeclare85 := CreateEmptyPrototype('ArtDeco01');
 ProtoDeclare85.X3DName := 'ArtDeco01';
@@ -2405,7 +2420,12 @@ FieldDecl93.FieldOrEvent := FieldVal93;
 FieldVal93.ParentInterfaceDeclaration := FieldDecl93;
 X3DExternalPrototype92.InterfaceDeclarations.Add(FieldDecl93);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype92.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype92.BaseUrl := 'castle-data:/';
-X3DExternalPrototype92.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype92.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype92);
 { Tested ArtDeco01ProtoInstance, ArtDeco02ProtoInstance for improper node type when ProtoInstance is added in wrong place }
 Shape94 := TShapeNode.Create;
@@ -2415,9 +2435,20 @@ Appearance95.X3DName := 'TestAppearance1';
 { ArtDeco01Material prototype goes here... }
 ProtoInstance96 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare85);
 { [SmokeTestProgram diagnostic] ArtDeco01ProtoInstance.getNodeType()="Material" }
-if ProtoInstance96.Field('description') <> nil then (ProtoInstance96.Field('description') as TSFString).Value := 'ArtDeco01Material can substitute for a Material node';
-ProtoInstance96Inst := ProtoInstance96.Instantiate;
-Appearance95.FdMaterial.Value := ProtoInstance96Inst;
+if (ProtoInstance96 <> nil) and (ProtoInstance96.Field('description') <> nil) then (ProtoInstance96.Field('description') as TSFString).Value := 'ArtDeco01Material can substitute for a Material node';
+ProtoInstance96Inst := nil;
+if ProtoInstance96 <> nil then
+  try
+    ProtoInstance96Inst := ProtoInstance96.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance96);
+      ProtoInstance96Inst := nil;
+    end;
+  end;
+if ProtoInstance96Inst <> nil then Appearance95.FdMaterial.Value := ProtoInstance96Inst;
 Shape94.Appearance := Appearance95;
 Sphere98 := TSphereNode.Create;
 Sphere98.Radius := 0.001;
@@ -2435,8 +2466,19 @@ end;
 
 procedure InitSmokeTestProgramOutputTidyPart7;
 begin
-ProtoInstance101Inst := ProtoInstance101.Instantiate;
-Appearance100.FdMaterial.Value := ProtoInstance101Inst;
+ProtoInstance101Inst := nil;
+if ProtoInstance101 <> nil then
+  try
+    ProtoInstance101Inst := ProtoInstance101.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance101);
+      ProtoInstance101Inst := nil;
+    end;
+  end;
+if ProtoInstance101Inst <> nil then Appearance100.FdMaterial.Value := ProtoInstance101Inst;
 Shape99.Appearance := Appearance100;
 Cone102 := TConeNode.Create;
 Cone102.BottomRadius := 0.001;
@@ -2448,7 +2490,7 @@ Shape103.X3DName := 'TestShape3';
 Appearance104 := TAppearanceNode.Create;
 Appearance104.X3DName := 'TestAppearance3';
 { ArtDeco02Material ProtoInstance USE goes here. Note that name field is REQUIRED as part of ProtoInstance USE. }
-Appearance104.FdMaterial.Value := ProtoInstance101Inst;
+if ProtoInstance101Inst <> nil then Appearance104.FdMaterial.Value := ProtoInstance101Inst;
 Shape103.Appearance := Appearance104;
 Cylinder106 := TCylinderNode.Create;
 Cylinder106.Height := 0.001;
@@ -2553,8 +2595,19 @@ Appearance129.X3DName := 'DeclarativeAppearanceExample';
 { DeclarativeMaterialExample gets overridden by subsequently added MaterialModulator ProtoInstance }
 ProtoInstance130 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare110);
 ProtoInstance130.X3DName := 'MyMaterialModulator';
-ProtoInstance130Inst := ProtoInstance130.Instantiate;
-Appearance129.FdMaterial.Value := ProtoInstance130Inst;
+ProtoInstance130Inst := nil;
+if ProtoInstance130 <> nil then
+  try
+    ProtoInstance130Inst := ProtoInstance130.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance130);
+      ProtoInstance130Inst := nil;
+    end;
+  end;
+if ProtoInstance130Inst <> nil then Appearance129.FdMaterial.Value := ProtoInstance130Inst;
 Shape127.Appearance := Appearance129;
 Cone131 := TConeNode.Create;
 Cone131.Bottom := False;
@@ -2642,17 +2695,39 @@ ProtoDeclare142.Node.FdChildren.Add(WorldInfo146);
 X3D0.AddPrototype(ProtoDeclare142);
 ProtoInstance147 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare142);
 ProtoInstance147.X3DName := 'Proto1';
-if ProtoInstance147.Field('description') <> nil then (ProtoInstance147.Field('description') as TSFString).Value := 'testing 1 2 3';
-ProtoInstance147Inst := ProtoInstance147.Instantiate;
-Group141.FdChildren.Add(ProtoInstance147Inst);
+if (ProtoInstance147 <> nil) and (ProtoInstance147.Field('description') <> nil) then (ProtoInstance147.Field('description') as TSFString).Value := 'testing 1 2 3';
+ProtoInstance147Inst := nil;
+if ProtoInstance147 <> nil then
+  try
+    ProtoInstance147Inst := ProtoInstance147.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance147);
+      ProtoInstance147Inst := nil;
+    end;
+  end;
+if ProtoInstance147Inst <> nil then Group141.FdChildren.Add(ProtoInstance147Inst);
 Group149 := TGroupNode.Create;
 Group149.X3DName := 'Node2';
 { intentionally empty }
 Group141.FdChildren.Add(Group149);
 ProtoInstance150 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare142);
 ProtoInstance150.X3DName := 'Proto3';
-ProtoInstance150Inst := ProtoInstance150.Instantiate;
-Group141.FdChildren.Add(ProtoInstance150Inst);
+ProtoInstance150Inst := nil;
+if ProtoInstance150 <> nil then
+  try
+    ProtoInstance150Inst := ProtoInstance150.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance150);
+      ProtoInstance150Inst := nil;
+    end;
+  end;
+if ProtoInstance150Inst <> nil then Group141.FdChildren.Add(ProtoInstance150Inst);
 Transform151 := TTransformNode.Create;
 Transform151.X3DName := 'Node4';
 end;
@@ -2680,8 +2755,19 @@ ProgramShader157.FdPrograms.Add(ShaderProgram158);
 Appearance156.FdShaders.Add(ProgramShader157);
 ProtoInstance159 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare152);
 ProtoInstance159.X3DName := 'TestShader3';
-ProtoInstance159Inst := ProtoInstance159.Instantiate;
-Appearance156.FdShaders.Add(ProtoInstance159Inst);
+ProtoInstance159Inst := nil;
+if ProtoInstance159 <> nil then
+  try
+    ProtoInstance159Inst := ProtoInstance159.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance159);
+      ProtoInstance159Inst := nil;
+    end;
+  end;
+if ProtoInstance159Inst <> nil then Appearance156.FdShaders.Add(ProtoInstance159Inst);
 ComposedShader160 := TComposedShaderNode.Create;
 ComposedShader160.X3DName := 'TestShader4';
 ShaderPart161 := TShaderPartNode.Create;

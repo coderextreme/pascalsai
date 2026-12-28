@@ -10,7 +10,22 @@ function CreateBubbles: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -321,49 +336,49 @@ Shape72.Geometry := Sphere75;
 Transform71.FdChildren.Add(Shape72);
 Transform25.FdChildren.Add(Transform71);
 { ROUTE BubbleClock.fraction_changed TO BubblePath1.set_fraction }
-Transform25.AddRoute(TimeSensor14.AnyEvent('fraction_changed', True), PositionInterpolator15.EventSet_fraction);
+SafeAddRoute(Transform25, TimeSensor14.AnyEvent('fraction_changed', False), PositionInterpolator15.EventSet_fraction);
 { ROUTE BubbleClock.fraction_changed TO BubblePath2.set_fraction }
-Transform25.AddRoute(TimeSensor14.AnyEvent('fraction_changed', True), PositionInterpolator16.EventSet_fraction);
+SafeAddRoute(Transform25, TimeSensor14.AnyEvent('fraction_changed', False), PositionInterpolator16.EventSet_fraction);
 { ROUTE BubbleClock.fraction_changed TO BubblePath3.set_fraction }
-Transform25.AddRoute(TimeSensor14.AnyEvent('fraction_changed', True), PositionInterpolator17.EventSet_fraction);
+SafeAddRoute(Transform25, TimeSensor14.AnyEvent('fraction_changed', False), PositionInterpolator17.EventSet_fraction);
 { ROUTE BubbleClock.fraction_changed TO BubblePath4.set_fraction }
-Transform25.AddRoute(TimeSensor14.AnyEvent('fraction_changed', True), PositionInterpolator18.EventSet_fraction);
+SafeAddRoute(Transform25, TimeSensor14.AnyEvent('fraction_changed', False), PositionInterpolator18.EventSet_fraction);
 { ROUTE BubbleClock.fraction_changed TO BubblePath5.set_fraction }
-Transform25.AddRoute(TimeSensor14.AnyEvent('fraction_changed', True), PositionInterpolator19.EventSet_fraction);
+SafeAddRoute(Transform25, TimeSensor14.AnyEvent('fraction_changed', False), PositionInterpolator19.EventSet_fraction);
 { ROUTE BubbleClock.fraction_changed TO BubblePath6.set_fraction }
-Transform25.AddRoute(TimeSensor14.AnyEvent('fraction_changed', True), PositionInterpolator20.EventSet_fraction);
+SafeAddRoute(Transform25, TimeSensor14.AnyEvent('fraction_changed', False), PositionInterpolator20.EventSet_fraction);
 { ROUTE BubbleClock.fraction_changed TO BubblePath7.set_fraction }
-Transform25.AddRoute(TimeSensor14.AnyEvent('fraction_changed', True), PositionInterpolator21.EventSet_fraction);
+SafeAddRoute(Transform25, TimeSensor14.AnyEvent('fraction_changed', False), PositionInterpolator21.EventSet_fraction);
 { ROUTE BubbleClock.fraction_changed TO BubblePath8.set_fraction }
-Transform25.AddRoute(TimeSensor14.AnyEvent('fraction_changed', True), PositionInterpolator22.EventSet_fraction);
+SafeAddRoute(Transform25, TimeSensor14.AnyEvent('fraction_changed', False), PositionInterpolator22.EventSet_fraction);
 { ROUTE BubbleClock.fraction_changed TO BubblePath9.set_fraction }
-Transform25.AddRoute(TimeSensor14.AnyEvent('fraction_changed', True), PositionInterpolator23.EventSet_fraction);
+SafeAddRoute(Transform25, TimeSensor14.AnyEvent('fraction_changed', False), PositionInterpolator23.EventSet_fraction);
 { ROUTE BubbleClock.fraction_changed TO BubblePath10.set_fraction }
-Transform25.AddRoute(TimeSensor14.AnyEvent('fraction_changed', True), PositionInterpolator24.EventSet_fraction);
+SafeAddRoute(Transform25, TimeSensor14.AnyEvent('fraction_changed', False), PositionInterpolator24.EventSet_fraction);
 { ROUTE BubblePath1.value_changed TO bubble1.set_translation }
-Transform25.AddRoute(PositionInterpolator15.AnyEvent('value_changed', True), Transform26.FdTranslation.EventIn);
+SafeAddRoute(Transform25, PositionInterpolator15.AnyEvent('value_changed', False), Transform26.AnyEvent('set_translation', False));
 { ROUTE BubblePath2.value_changed TO bubble2.set_translation }
-Transform25.AddRoute(PositionInterpolator16.AnyEvent('value_changed', True), Transform31.FdTranslation.EventIn);
+SafeAddRoute(Transform25, PositionInterpolator16.AnyEvent('value_changed', False), Transform31.AnyEvent('set_translation', False));
 end;
 
 procedure InitBubblesPart6;
 begin
 { ROUTE BubblePath3.value_changed TO bubble3.set_translation }
-Transform25.AddRoute(PositionInterpolator17.AnyEvent('value_changed', True), Transform36.FdTranslation.EventIn);
+SafeAddRoute(Transform25, PositionInterpolator17.AnyEvent('value_changed', False), Transform36.AnyEvent('set_translation', False));
 { ROUTE BubblePath4.value_changed TO bubble4.set_translation }
-Transform25.AddRoute(PositionInterpolator18.AnyEvent('value_changed', True), Transform41.FdTranslation.EventIn);
+SafeAddRoute(Transform25, PositionInterpolator18.AnyEvent('value_changed', False), Transform41.AnyEvent('set_translation', False));
 { ROUTE BubblePath5.value_changed TO bubble5.set_translation }
-Transform25.AddRoute(PositionInterpolator19.AnyEvent('value_changed', True), Transform46.FdTranslation.EventIn);
+SafeAddRoute(Transform25, PositionInterpolator19.AnyEvent('value_changed', False), Transform46.AnyEvent('set_translation', False));
 { ROUTE BubblePath6.value_changed TO bubble6.set_translation }
-Transform25.AddRoute(PositionInterpolator20.AnyEvent('value_changed', True), Transform51.FdTranslation.EventIn);
+SafeAddRoute(Transform25, PositionInterpolator20.AnyEvent('value_changed', False), Transform51.AnyEvent('set_translation', False));
 { ROUTE BubblePath7.value_changed TO bubble7.set_translation }
-Transform25.AddRoute(PositionInterpolator21.AnyEvent('value_changed', True), Transform56.FdTranslation.EventIn);
+SafeAddRoute(Transform25, PositionInterpolator21.AnyEvent('value_changed', False), Transform56.AnyEvent('set_translation', False));
 { ROUTE BubblePath8.value_changed TO bubble8.set_translation }
-Transform25.AddRoute(PositionInterpolator22.AnyEvent('value_changed', True), Transform61.FdTranslation.EventIn);
+SafeAddRoute(Transform25, PositionInterpolator22.AnyEvent('value_changed', False), Transform61.AnyEvent('set_translation', False));
 { ROUTE BubblePath9.value_changed TO bubble9.set_translation }
-Transform25.AddRoute(PositionInterpolator23.AnyEvent('value_changed', True), Transform66.FdTranslation.EventIn);
+SafeAddRoute(Transform25, PositionInterpolator23.AnyEvent('value_changed', False), Transform66.AnyEvent('set_translation', False));
 { ROUTE BubblePath10.value_changed TO bubble10.set_translation }
-Transform25.AddRoute(PositionInterpolator24.AnyEvent('value_changed', True), Transform71.FdTranslation.EventIn);
+SafeAddRoute(Transform25, PositionInterpolator24.AnyEvent('value_changed', False), Transform71.AnyEvent('set_translation', False));
 Group13.FdChildren.Add(Transform25);
 Transform12.FdChildren.Add(Group13);
 Group10.FdChildren.Add(Transform12);

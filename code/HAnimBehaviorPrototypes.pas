@@ -10,7 +10,22 @@ function CreateHAnimBehaviorPrototypes: TX3DRootNode;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors;
+uses Classes, SysUtils, X3DLoad, CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -4699,7 +4714,7 @@ procedure InitHAnimBehaviorPrototypesPart74;
 begin
 ProtoDeclare21.Node.FdChildren.Add(PositionInterpolator607);
 { ROUTE BehaviorClock.fraction_changed TO HumanoidRootPI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), PositionInterpolator607.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), PositionInterpolator607.EventSet_fraction);
 OrientationInterpolator609 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator609.X3DName := 'HumanoidRootOI';
 OrientationInterpolator609.FieldOrEvent('key', True).IsClauseNamesAdd('HumanoidRoot_rotation_key');
@@ -4707,7 +4722,7 @@ OrientationInterpolator609.FieldOrEvent('keyValue', True).IsClauseNamesAdd('Huma
 OrientationInterpolator609.FieldOrEvent('value_changed', True).IsClauseNamesAdd('HumanoidRoot_rotation_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator609);
 { ROUTE BehaviorClock.fraction_changed TO HumanoidRootOI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator609.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator609.EventSet_fraction);
 OrientationInterpolator611 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator611.X3DName := 'c1_OI';
 OrientationInterpolator611.FieldOrEvent('key', True).IsClauseNamesAdd('c1_key');
@@ -4715,7 +4730,7 @@ OrientationInterpolator611.FieldOrEvent('keyValue', True).IsClauseNamesAdd('c1_k
 OrientationInterpolator611.FieldOrEvent('value_changed', True).IsClauseNamesAdd('c1_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator611);
 { ROUTE BehaviorClock.fraction_changed TO c1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator611.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator611.EventSet_fraction);
 OrientationInterpolator613 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator613.X3DName := 'c2_OI';
 OrientationInterpolator613.FieldOrEvent('key', True).IsClauseNamesAdd('c2_key');
@@ -4723,7 +4738,7 @@ OrientationInterpolator613.FieldOrEvent('keyValue', True).IsClauseNamesAdd('c2_k
 OrientationInterpolator613.FieldOrEvent('value_changed', True).IsClauseNamesAdd('c2_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator613);
 { ROUTE BehaviorClock.fraction_changed TO c2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator613.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator613.EventSet_fraction);
 OrientationInterpolator615 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator615.X3DName := 'c3_OI';
 OrientationInterpolator615.FieldOrEvent('key', True).IsClauseNamesAdd('c3_key');
@@ -4731,7 +4746,7 @@ OrientationInterpolator615.FieldOrEvent('keyValue', True).IsClauseNamesAdd('c3_k
 OrientationInterpolator615.FieldOrEvent('value_changed', True).IsClauseNamesAdd('c3_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator615);
 { ROUTE BehaviorClock.fraction_changed TO c3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator615.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator615.EventSet_fraction);
 OrientationInterpolator617 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator617.X3DName := 'c4_OI';
 OrientationInterpolator617.FieldOrEvent('key', True).IsClauseNamesAdd('c4_key');
@@ -4743,7 +4758,7 @@ procedure InitHAnimBehaviorPrototypesPart75;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator617);
 { ROUTE BehaviorClock.fraction_changed TO c4_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator617.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator617.EventSet_fraction);
 OrientationInterpolator619 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator619.X3DName := 'c5_OI';
 OrientationInterpolator619.FieldOrEvent('key', True).IsClauseNamesAdd('c5_key');
@@ -4751,7 +4766,7 @@ OrientationInterpolator619.FieldOrEvent('keyValue', True).IsClauseNamesAdd('c5_k
 OrientationInterpolator619.FieldOrEvent('value_changed', True).IsClauseNamesAdd('c5_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator619);
 { ROUTE BehaviorClock.fraction_changed TO c5_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator619.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator619.EventSet_fraction);
 OrientationInterpolator621 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator621.X3DName := 'c6_OI';
 OrientationInterpolator621.FieldOrEvent('key', True).IsClauseNamesAdd('c6_key');
@@ -4759,7 +4774,7 @@ OrientationInterpolator621.FieldOrEvent('keyValue', True).IsClauseNamesAdd('c6_k
 OrientationInterpolator621.FieldOrEvent('value_changed', True).IsClauseNamesAdd('c6_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator621);
 { ROUTE BehaviorClock.fraction_changed TO c6_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator621.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator621.EventSet_fraction);
 OrientationInterpolator623 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator623.X3DName := 'c7_OI';
 OrientationInterpolator623.FieldOrEvent('key', True).IsClauseNamesAdd('c7_key');
@@ -4767,7 +4782,7 @@ OrientationInterpolator623.FieldOrEvent('keyValue', True).IsClauseNamesAdd('c7_k
 OrientationInterpolator623.FieldOrEvent('value_changed', True).IsClauseNamesAdd('c7_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator623);
 { ROUTE BehaviorClock.fraction_changed TO c7_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator623.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator623.EventSet_fraction);
 OrientationInterpolator625 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator625.X3DName := 'jaw_OI';
 OrientationInterpolator625.FieldOrEvent('key', True).IsClauseNamesAdd('jaw_key');
@@ -4775,7 +4790,7 @@ OrientationInterpolator625.FieldOrEvent('keyValue', True).IsClauseNamesAdd('jaw_
 OrientationInterpolator625.FieldOrEvent('value_changed', True).IsClauseNamesAdd('jaw_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator625);
 { ROUTE BehaviorClock.fraction_changed TO jaw_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator625.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator625.EventSet_fraction);
 OrientationInterpolator627 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator627.X3DName := 'l1_OI';
 OrientationInterpolator627.FieldOrEvent('key', True).IsClauseNamesAdd('l1_key');
@@ -4787,7 +4802,7 @@ procedure InitHAnimBehaviorPrototypesPart76;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator627);
 { ROUTE BehaviorClock.fraction_changed TO l1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator627.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator627.EventSet_fraction);
 OrientationInterpolator629 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator629.X3DName := 'l2_OI';
 OrientationInterpolator629.FieldOrEvent('key', True).IsClauseNamesAdd('l2_key');
@@ -4795,7 +4810,7 @@ OrientationInterpolator629.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l2_k
 OrientationInterpolator629.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l2_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator629);
 { ROUTE BehaviorClock.fraction_changed TO l2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator629.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator629.EventSet_fraction);
 OrientationInterpolator631 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator631.X3DName := 'l3_OI';
 OrientationInterpolator631.FieldOrEvent('key', True).IsClauseNamesAdd('l3_key');
@@ -4803,7 +4818,7 @@ OrientationInterpolator631.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l3_k
 OrientationInterpolator631.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l3_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator631);
 { ROUTE BehaviorClock.fraction_changed TO l3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator631.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator631.EventSet_fraction);
 OrientationInterpolator633 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator633.X3DName := 'l4_OI';
 OrientationInterpolator633.FieldOrEvent('key', True).IsClauseNamesAdd('l4_key');
@@ -4811,7 +4826,7 @@ OrientationInterpolator633.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l4_k
 OrientationInterpolator633.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l4_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator633);
 { ROUTE BehaviorClock.fraction_changed TO l4_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator633.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator633.EventSet_fraction);
 OrientationInterpolator635 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator635.X3DName := 'l5_OI';
 OrientationInterpolator635.FieldOrEvent('key', True).IsClauseNamesAdd('l5_key');
@@ -4819,7 +4834,7 @@ OrientationInterpolator635.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l5_k
 OrientationInterpolator635.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l5_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator635);
 { ROUTE BehaviorClock.fraction_changed TO l5_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator635.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator635.EventSet_fraction);
 OrientationInterpolator637 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator637.X3DName := 'l_acromioclavicular_OI';
 OrientationInterpolator637.FieldOrEvent('key', True).IsClauseNamesAdd('l_acromioclavicular_key');
@@ -4831,7 +4846,7 @@ procedure InitHAnimBehaviorPrototypesPart77;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator637);
 { ROUTE BehaviorClock.fraction_changed TO l_acromioclavicular_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator637.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator637.EventSet_fraction);
 OrientationInterpolator639 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator639.X3DName := 'l_ankle_OI';
 OrientationInterpolator639.FieldOrEvent('key', True).IsClauseNamesAdd('l_ankle_key');
@@ -4839,7 +4854,7 @@ OrientationInterpolator639.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_an
 OrientationInterpolator639.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_ankle_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator639);
 { ROUTE BehaviorClock.fraction_changed TO l_ankle_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator639.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator639.EventSet_fraction);
 OrientationInterpolator641 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator641.X3DName := 'l_calf_OI';
 OrientationInterpolator641.FieldOrEvent('key', True).IsClauseNamesAdd('l_calf_key');
@@ -4847,7 +4862,7 @@ OrientationInterpolator641.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_ca
 OrientationInterpolator641.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_calf_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator641);
 { ROUTE BehaviorClock.fraction_changed TO l_calf_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator641.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator641.EventSet_fraction);
 OrientationInterpolator643 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator643.X3DName := 'l_clavicle_OI';
 OrientationInterpolator643.FieldOrEvent('key', True).IsClauseNamesAdd('l_clavicle_key');
@@ -4855,7 +4870,7 @@ OrientationInterpolator643.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_cl
 OrientationInterpolator643.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_clavicle_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator643);
 { ROUTE BehaviorClock.fraction_changed TO l_clavicle_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator643.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator643.EventSet_fraction);
 OrientationInterpolator645 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator645.X3DName := 'l_elbow_OI';
 OrientationInterpolator645.FieldOrEvent('key', True).IsClauseNamesAdd('l_elbow_key');
@@ -4863,7 +4878,7 @@ OrientationInterpolator645.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_el
 OrientationInterpolator645.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_elbow_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator645);
 { ROUTE BehaviorClock.fraction_changed TO l_elbow_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator645.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator645.EventSet_fraction);
 OrientationInterpolator647 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator647.X3DName := 'l_eyeball_OI';
 OrientationInterpolator647.FieldOrEvent('key', True).IsClauseNamesAdd('l_eyeball_key');
@@ -4875,7 +4890,7 @@ procedure InitHAnimBehaviorPrototypesPart78;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator647);
 { ROUTE BehaviorClock.fraction_changed TO l_eyeball_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator647.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator647.EventSet_fraction);
 OrientationInterpolator649 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator649.X3DName := 'l_eyeball_joint_OI';
 OrientationInterpolator649.FieldOrEvent('key', True).IsClauseNamesAdd('l_eyeball_joint_key');
@@ -4883,7 +4898,7 @@ OrientationInterpolator649.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_ey
 OrientationInterpolator649.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_eyeball_joint_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator649);
 { ROUTE BehaviorClock.fraction_changed TO l_eyeball_joint_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator649.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator649.EventSet_fraction);
 OrientationInterpolator651 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator651.X3DName := 'l_eyebrow_OI';
 OrientationInterpolator651.FieldOrEvent('key', True).IsClauseNamesAdd('l_eyebrow_key');
@@ -4891,7 +4906,7 @@ OrientationInterpolator651.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_ey
 OrientationInterpolator651.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_eyebrow_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator651);
 { ROUTE BehaviorClock.fraction_changed TO l_eyebrow_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator651.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator651.EventSet_fraction);
 OrientationInterpolator653 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator653.X3DName := 'l_eyebrow_joint_OI';
 OrientationInterpolator653.FieldOrEvent('key', True).IsClauseNamesAdd('l_eyebrow_joint_key');
@@ -4899,7 +4914,7 @@ OrientationInterpolator653.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_ey
 OrientationInterpolator653.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_eyebrow_joint_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator653);
 { ROUTE BehaviorClock.fraction_changed TO l_eyebrow_joint_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator653.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator653.EventSet_fraction);
 OrientationInterpolator655 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator655.X3DName := 'l_eyelid_OI';
 OrientationInterpolator655.FieldOrEvent('key', True).IsClauseNamesAdd('l_eyelid_key');
@@ -4907,7 +4922,7 @@ OrientationInterpolator655.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_ey
 OrientationInterpolator655.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_eyelid_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator655);
 { ROUTE BehaviorClock.fraction_changed TO l_eyelid_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator655.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator655.EventSet_fraction);
 OrientationInterpolator657 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator657.X3DName := 'l_eyelid_joint_OI';
 OrientationInterpolator657.FieldOrEvent('key', True).IsClauseNamesAdd('l_eyelid_joint_key');
@@ -4919,7 +4934,7 @@ procedure InitHAnimBehaviorPrototypesPart79;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator657);
 { ROUTE BehaviorClock.fraction_changed TO l_eyelid_joint_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator657.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator657.EventSet_fraction);
 OrientationInterpolator659 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator659.X3DName := 'l_forearm_OI';
 OrientationInterpolator659.FieldOrEvent('key', True).IsClauseNamesAdd('l_forearm_key');
@@ -4927,7 +4942,7 @@ OrientationInterpolator659.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_fo
 OrientationInterpolator659.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_forearm_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator659);
 { ROUTE BehaviorClock.fraction_changed TO l_forearm_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator659.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator659.EventSet_fraction);
 OrientationInterpolator661 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator661.X3DName := 'l_forefoot_OI';
 OrientationInterpolator661.FieldOrEvent('key', True).IsClauseNamesAdd('l_forefoot_key');
@@ -4935,7 +4950,7 @@ OrientationInterpolator661.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_fo
 OrientationInterpolator661.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_forefoot_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator661);
 { ROUTE BehaviorClock.fraction_changed TO l_forefoot_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator661.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator661.EventSet_fraction);
 OrientationInterpolator663 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator663.X3DName := 'l_hand_OI';
 OrientationInterpolator663.FieldOrEvent('key', True).IsClauseNamesAdd('l_hand_key');
@@ -4943,7 +4958,7 @@ OrientationInterpolator663.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_ha
 OrientationInterpolator663.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_hand_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator663);
 { ROUTE BehaviorClock.fraction_changed TO l_hand_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator663.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator663.EventSet_fraction);
 OrientationInterpolator665 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator665.X3DName := 'l_hindfoot_OI';
 OrientationInterpolator665.FieldOrEvent('key', True).IsClauseNamesAdd('l_hindfoot_key');
@@ -4951,7 +4966,7 @@ OrientationInterpolator665.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_hi
 OrientationInterpolator665.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_hindfoot_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator665);
 { ROUTE BehaviorClock.fraction_changed TO l_hindfoot_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator665.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator665.EventSet_fraction);
 OrientationInterpolator667 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator667.X3DName := 'l_hip_OI';
 OrientationInterpolator667.FieldOrEvent('key', True).IsClauseNamesAdd('l_hip_key');
@@ -4963,7 +4978,7 @@ procedure InitHAnimBehaviorPrototypesPart80;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator667);
 { ROUTE BehaviorClock.fraction_changed TO l_hip_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator667.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator667.EventSet_fraction);
 OrientationInterpolator669 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator669.X3DName := 'l_index0_OI';
 OrientationInterpolator669.FieldOrEvent('key', True).IsClauseNamesAdd('l_index0_key');
@@ -4971,7 +4986,7 @@ OrientationInterpolator669.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_in
 OrientationInterpolator669.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_index0_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator669);
 { ROUTE BehaviorClock.fraction_changed TO l_index0_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator669.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator669.EventSet_fraction);
 OrientationInterpolator671 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator671.X3DName := 'l_index1_OI';
 OrientationInterpolator671.FieldOrEvent('key', True).IsClauseNamesAdd('l_index1_key');
@@ -4979,7 +4994,7 @@ OrientationInterpolator671.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_in
 OrientationInterpolator671.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_index1_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator671);
 { ROUTE BehaviorClock.fraction_changed TO l_index1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator671.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator671.EventSet_fraction);
 OrientationInterpolator673 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator673.X3DName := 'l_index2_OI';
 OrientationInterpolator673.FieldOrEvent('key', True).IsClauseNamesAdd('l_index2_key');
@@ -4987,7 +5002,7 @@ OrientationInterpolator673.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_in
 OrientationInterpolator673.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_index2_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator673);
 { ROUTE BehaviorClock.fraction_changed TO l_index2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator673.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator673.EventSet_fraction);
 OrientationInterpolator675 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator675.X3DName := 'l_index3_OI';
 OrientationInterpolator675.FieldOrEvent('key', True).IsClauseNamesAdd('l_index3_key');
@@ -4995,7 +5010,7 @@ OrientationInterpolator675.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_in
 OrientationInterpolator675.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_index3_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator675);
 { ROUTE BehaviorClock.fraction_changed TO l_index3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator675.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator675.EventSet_fraction);
 OrientationInterpolator677 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator677.X3DName := 'l_index_distal_OI';
 OrientationInterpolator677.FieldOrEvent('key', True).IsClauseNamesAdd('l_index_distal_key');
@@ -5007,7 +5022,7 @@ procedure InitHAnimBehaviorPrototypesPart81;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator677);
 { ROUTE BehaviorClock.fraction_changed TO l_index_distal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator677.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator677.EventSet_fraction);
 OrientationInterpolator679 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator679.X3DName := 'l_index_metacarpal_OI';
 OrientationInterpolator679.FieldOrEvent('key', True).IsClauseNamesAdd('l_index_metacarpal_key');
@@ -5015,7 +5030,7 @@ OrientationInterpolator679.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_in
 OrientationInterpolator679.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_index_metacarpal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator679);
 { ROUTE BehaviorClock.fraction_changed TO l_index_metacarpal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator679.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator679.EventSet_fraction);
 OrientationInterpolator681 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator681.X3DName := 'l_index_middle_OI';
 OrientationInterpolator681.FieldOrEvent('key', True).IsClauseNamesAdd('l_index_middle_key');
@@ -5023,7 +5038,7 @@ OrientationInterpolator681.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_in
 OrientationInterpolator681.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_index_middle_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator681);
 { ROUTE BehaviorClock.fraction_changed TO l_index_middle_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator681.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator681.EventSet_fraction);
 OrientationInterpolator683 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator683.X3DName := 'l_index_proximal_OI';
 OrientationInterpolator683.FieldOrEvent('key', True).IsClauseNamesAdd('l_index_proximal_key');
@@ -5031,7 +5046,7 @@ OrientationInterpolator683.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_in
 OrientationInterpolator683.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_index_proximal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator683);
 { ROUTE BehaviorClock.fraction_changed TO l_index_proximal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator683.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator683.EventSet_fraction);
 OrientationInterpolator685 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator685.X3DName := 'l_knee_OI';
 OrientationInterpolator685.FieldOrEvent('key', True).IsClauseNamesAdd('l_knee_key');
@@ -5039,7 +5054,7 @@ OrientationInterpolator685.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_kn
 OrientationInterpolator685.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_knee_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator685);
 { ROUTE BehaviorClock.fraction_changed TO l_knee_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator685.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator685.EventSet_fraction);
 OrientationInterpolator687 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator687.X3DName := 'l_metatarsal_OI';
 OrientationInterpolator687.FieldOrEvent('key', True).IsClauseNamesAdd('l_metatarsal_key');
@@ -5051,7 +5066,7 @@ procedure InitHAnimBehaviorPrototypesPart82;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator687);
 { ROUTE BehaviorClock.fraction_changed TO l_metatarsal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator687.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator687.EventSet_fraction);
 OrientationInterpolator689 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator689.X3DName := 'l_middistal_OI';
 OrientationInterpolator689.FieldOrEvent('key', True).IsClauseNamesAdd('l_middistal_key');
@@ -5059,7 +5074,7 @@ OrientationInterpolator689.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_mi
 OrientationInterpolator689.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_middistal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator689);
 { ROUTE BehaviorClock.fraction_changed TO l_middistal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator689.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator689.EventSet_fraction);
 OrientationInterpolator691 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator691.X3DName := 'l_middle0_OI';
 OrientationInterpolator691.FieldOrEvent('key', True).IsClauseNamesAdd('l_middle0_key');
@@ -5067,7 +5082,7 @@ OrientationInterpolator691.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_mi
 OrientationInterpolator691.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_middle0_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator691);
 { ROUTE BehaviorClock.fraction_changed TO l_middle0_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator691.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator691.EventSet_fraction);
 OrientationInterpolator693 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator693.X3DName := 'l_middle1_OI';
 OrientationInterpolator693.FieldOrEvent('key', True).IsClauseNamesAdd('l_middle1_key');
@@ -5075,7 +5090,7 @@ OrientationInterpolator693.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_mi
 OrientationInterpolator693.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_middle1_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator693);
 { ROUTE BehaviorClock.fraction_changed TO l_middle1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator693.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator693.EventSet_fraction);
 OrientationInterpolator695 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator695.X3DName := 'l_middle2_OI';
 OrientationInterpolator695.FieldOrEvent('key', True).IsClauseNamesAdd('l_middle2_key');
@@ -5083,7 +5098,7 @@ OrientationInterpolator695.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_mi
 OrientationInterpolator695.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_middle2_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator695);
 { ROUTE BehaviorClock.fraction_changed TO l_middle2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator695.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator695.EventSet_fraction);
 OrientationInterpolator697 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator697.X3DName := 'l_middle3_OI';
 OrientationInterpolator697.FieldOrEvent('key', True).IsClauseNamesAdd('l_middle3_key');
@@ -5095,7 +5110,7 @@ procedure InitHAnimBehaviorPrototypesPart83;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator697);
 { ROUTE BehaviorClock.fraction_changed TO l_middle3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator697.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator697.EventSet_fraction);
 OrientationInterpolator699 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator699.X3DName := 'l_middle_distal_OI';
 OrientationInterpolator699.FieldOrEvent('key', True).IsClauseNamesAdd('l_middle_distal_key');
@@ -5103,7 +5118,7 @@ OrientationInterpolator699.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_mi
 OrientationInterpolator699.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_middle_distal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator699);
 { ROUTE BehaviorClock.fraction_changed TO l_middle_distal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator699.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator699.EventSet_fraction);
 OrientationInterpolator701 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator701.X3DName := 'l_middle_metacarpal_OI';
 OrientationInterpolator701.FieldOrEvent('key', True).IsClauseNamesAdd('l_middle_metacarpal_key');
@@ -5111,7 +5126,7 @@ OrientationInterpolator701.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_mi
 OrientationInterpolator701.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_middle_metacarpal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator701);
 { ROUTE BehaviorClock.fraction_changed TO l_middle_metacarpal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator701.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator701.EventSet_fraction);
 OrientationInterpolator703 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator703.X3DName := 'l_middle_middle_OI';
 OrientationInterpolator703.FieldOrEvent('key', True).IsClauseNamesAdd('l_middle_middle_key');
@@ -5119,7 +5134,7 @@ OrientationInterpolator703.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_mi
 OrientationInterpolator703.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_middle_middle_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator703);
 { ROUTE BehaviorClock.fraction_changed TO l_middle_middle_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator703.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator703.EventSet_fraction);
 OrientationInterpolator705 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator705.X3DName := 'l_middle_proximal_OI';
 OrientationInterpolator705.FieldOrEvent('key', True).IsClauseNamesAdd('l_middle_proximal_key');
@@ -5127,7 +5142,7 @@ OrientationInterpolator705.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_mi
 OrientationInterpolator705.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_middle_proximal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator705);
 { ROUTE BehaviorClock.fraction_changed TO l_middle_proximal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator705.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator705.EventSet_fraction);
 OrientationInterpolator707 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator707.X3DName := 'l_midproximal_OI';
 OrientationInterpolator707.FieldOrEvent('key', True).IsClauseNamesAdd('l_midproximal_key');
@@ -5139,7 +5154,7 @@ procedure InitHAnimBehaviorPrototypesPart84;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator707);
 { ROUTE BehaviorClock.fraction_changed TO l_midproximal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator707.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator707.EventSet_fraction);
 OrientationInterpolator709 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator709.X3DName := 'l_midtarsal_OI';
 OrientationInterpolator709.FieldOrEvent('key', True).IsClauseNamesAdd('l_midtarsal_key');
@@ -5147,7 +5162,7 @@ OrientationInterpolator709.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_mi
 OrientationInterpolator709.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_midtarsal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator709);
 { ROUTE BehaviorClock.fraction_changed TO l_midtarsal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator709.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator709.EventSet_fraction);
 OrientationInterpolator711 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator711.X3DName := 'l_pinky0_OI';
 OrientationInterpolator711.FieldOrEvent('key', True).IsClauseNamesAdd('l_pinky0_key');
@@ -5155,7 +5170,7 @@ OrientationInterpolator711.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_pi
 OrientationInterpolator711.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_pinky0_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator711);
 { ROUTE BehaviorClock.fraction_changed TO l_pinky0_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator711.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator711.EventSet_fraction);
 OrientationInterpolator713 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator713.X3DName := 'l_pinky1_OI';
 OrientationInterpolator713.FieldOrEvent('key', True).IsClauseNamesAdd('l_pinky1_key');
@@ -5163,7 +5178,7 @@ OrientationInterpolator713.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_pi
 OrientationInterpolator713.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_pinky1_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator713);
 { ROUTE BehaviorClock.fraction_changed TO l_pinky1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator713.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator713.EventSet_fraction);
 OrientationInterpolator715 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator715.X3DName := 'l_pinky2_OI';
 OrientationInterpolator715.FieldOrEvent('key', True).IsClauseNamesAdd('l_pinky2_key');
@@ -5171,7 +5186,7 @@ OrientationInterpolator715.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_pi
 OrientationInterpolator715.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_pinky2_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator715);
 { ROUTE BehaviorClock.fraction_changed TO l_pinky2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator715.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator715.EventSet_fraction);
 OrientationInterpolator717 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator717.X3DName := 'l_pinky3_OI';
 OrientationInterpolator717.FieldOrEvent('key', True).IsClauseNamesAdd('l_pinky3_key');
@@ -5183,7 +5198,7 @@ procedure InitHAnimBehaviorPrototypesPart85;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator717);
 { ROUTE BehaviorClock.fraction_changed TO l_pinky3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator717.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator717.EventSet_fraction);
 OrientationInterpolator719 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator719.X3DName := 'l_pinky_distal_OI';
 OrientationInterpolator719.FieldOrEvent('key', True).IsClauseNamesAdd('l_pinky_distal_key');
@@ -5191,7 +5206,7 @@ OrientationInterpolator719.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_pi
 OrientationInterpolator719.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_pinky_distal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator719);
 { ROUTE BehaviorClock.fraction_changed TO l_pinky_distal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator719.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator719.EventSet_fraction);
 OrientationInterpolator721 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator721.X3DName := 'l_pinky_metacarpal_OI';
 OrientationInterpolator721.FieldOrEvent('key', True).IsClauseNamesAdd('l_pinky_metacarpal_key');
@@ -5199,7 +5214,7 @@ OrientationInterpolator721.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_pi
 OrientationInterpolator721.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_pinky_metacarpal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator721);
 { ROUTE BehaviorClock.fraction_changed TO l_pinky_metacarpal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator721.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator721.EventSet_fraction);
 OrientationInterpolator723 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator723.X3DName := 'l_pinky_middle_OI';
 OrientationInterpolator723.FieldOrEvent('key', True).IsClauseNamesAdd('l_pinky_middle_key');
@@ -5207,7 +5222,7 @@ OrientationInterpolator723.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_pi
 OrientationInterpolator723.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_pinky_middle_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator723);
 { ROUTE BehaviorClock.fraction_changed TO l_pinky_middle_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator723.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator723.EventSet_fraction);
 OrientationInterpolator725 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator725.X3DName := 'l_pinky_proximal_OI';
 OrientationInterpolator725.FieldOrEvent('key', True).IsClauseNamesAdd('l_pinky_proximal_key');
@@ -5215,7 +5230,7 @@ OrientationInterpolator725.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_pi
 OrientationInterpolator725.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_pinky_proximal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator725);
 { ROUTE BehaviorClock.fraction_changed TO l_pinky_proximal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator725.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator725.EventSet_fraction);
 OrientationInterpolator727 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator727.X3DName := 'l_ring0_OI';
 OrientationInterpolator727.FieldOrEvent('key', True).IsClauseNamesAdd('l_ring0_key');
@@ -5227,7 +5242,7 @@ procedure InitHAnimBehaviorPrototypesPart86;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator727);
 { ROUTE BehaviorClock.fraction_changed TO l_ring0_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator727.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator727.EventSet_fraction);
 OrientationInterpolator729 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator729.X3DName := 'l_ring1_OI';
 OrientationInterpolator729.FieldOrEvent('key', True).IsClauseNamesAdd('l_ring1_key');
@@ -5235,7 +5250,7 @@ OrientationInterpolator729.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_ri
 OrientationInterpolator729.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_ring1_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator729);
 { ROUTE BehaviorClock.fraction_changed TO l_ring1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator729.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator729.EventSet_fraction);
 OrientationInterpolator731 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator731.X3DName := 'l_ring2_OI';
 OrientationInterpolator731.FieldOrEvent('key', True).IsClauseNamesAdd('l_ring2_key');
@@ -5243,7 +5258,7 @@ OrientationInterpolator731.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_ri
 OrientationInterpolator731.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_ring2_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator731);
 { ROUTE BehaviorClock.fraction_changed TO l_ring2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator731.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator731.EventSet_fraction);
 OrientationInterpolator733 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator733.X3DName := 'l_ring3_OI';
 OrientationInterpolator733.FieldOrEvent('key', True).IsClauseNamesAdd('l_ring3_key');
@@ -5251,7 +5266,7 @@ OrientationInterpolator733.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_ri
 OrientationInterpolator733.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_ring3_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator733);
 { ROUTE BehaviorClock.fraction_changed TO l_ring3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator733.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator733.EventSet_fraction);
 OrientationInterpolator735 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator735.X3DName := 'l_ring_distal_OI';
 OrientationInterpolator735.FieldOrEvent('key', True).IsClauseNamesAdd('l_ring_distal_key');
@@ -5259,7 +5274,7 @@ OrientationInterpolator735.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_ri
 OrientationInterpolator735.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_ring_distal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator735);
 { ROUTE BehaviorClock.fraction_changed TO l_ring_distal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator735.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator735.EventSet_fraction);
 OrientationInterpolator737 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator737.X3DName := 'l_ring_metacarpal_OI';
 OrientationInterpolator737.FieldOrEvent('key', True).IsClauseNamesAdd('l_ring_metacarpal_key');
@@ -5271,7 +5286,7 @@ procedure InitHAnimBehaviorPrototypesPart87;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator737);
 { ROUTE BehaviorClock.fraction_changed TO l_ring_metacarpal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator737.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator737.EventSet_fraction);
 OrientationInterpolator739 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator739.X3DName := 'l_ring_middle_OI';
 OrientationInterpolator739.FieldOrEvent('key', True).IsClauseNamesAdd('l_ring_middle_key');
@@ -5279,7 +5294,7 @@ OrientationInterpolator739.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_ri
 OrientationInterpolator739.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_ring_middle_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator739);
 { ROUTE BehaviorClock.fraction_changed TO l_ring_middle_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator739.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator739.EventSet_fraction);
 OrientationInterpolator741 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator741.X3DName := 'l_ring_proximal_OI';
 OrientationInterpolator741.FieldOrEvent('key', True).IsClauseNamesAdd('l_ring_proximal_key');
@@ -5287,7 +5302,7 @@ OrientationInterpolator741.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_ri
 OrientationInterpolator741.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_ring_proximal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator741);
 { ROUTE BehaviorClock.fraction_changed TO l_ring_proximal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator741.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator741.EventSet_fraction);
 OrientationInterpolator743 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator743.X3DName := 'l_scapula_OI';
 OrientationInterpolator743.FieldOrEvent('key', True).IsClauseNamesAdd('l_scapula_key');
@@ -5295,7 +5310,7 @@ OrientationInterpolator743.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_sc
 OrientationInterpolator743.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_scapula_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator743);
 { ROUTE BehaviorClock.fraction_changed TO l_scapula_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator743.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator743.EventSet_fraction);
 OrientationInterpolator745 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator745.X3DName := 'l_shoulder_OI';
 OrientationInterpolator745.FieldOrEvent('key', True).IsClauseNamesAdd('l_shoulder_key');
@@ -5303,7 +5318,7 @@ OrientationInterpolator745.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_sh
 OrientationInterpolator745.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_shoulder_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator745);
 { ROUTE BehaviorClock.fraction_changed TO l_shoulder_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator745.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator745.EventSet_fraction);
 OrientationInterpolator747 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator747.X3DName := 'l_sternoclavicular_OI';
 OrientationInterpolator747.FieldOrEvent('key', True).IsClauseNamesAdd('l_sternoclavicular_key');
@@ -5315,7 +5330,7 @@ procedure InitHAnimBehaviorPrototypesPart88;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator747);
 { ROUTE BehaviorClock.fraction_changed TO l_sternoclavicular_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator747.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator747.EventSet_fraction);
 OrientationInterpolator749 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator749.X3DName := 'l_subtalar_OI';
 OrientationInterpolator749.FieldOrEvent('key', True).IsClauseNamesAdd('l_subtalar_key');
@@ -5323,7 +5338,7 @@ OrientationInterpolator749.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_su
 OrientationInterpolator749.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_subtalar_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator749);
 { ROUTE BehaviorClock.fraction_changed TO l_subtalar_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator749.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator749.EventSet_fraction);
 OrientationInterpolator751 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator751.X3DName := 'l_thigh_OI';
 OrientationInterpolator751.FieldOrEvent('key', True).IsClauseNamesAdd('l_thigh_key');
@@ -5331,7 +5346,7 @@ OrientationInterpolator751.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_th
 OrientationInterpolator751.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_thigh_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator751);
 { ROUTE BehaviorClock.fraction_changed TO l_thigh_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator751.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator751.EventSet_fraction);
 OrientationInterpolator753 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator753.X3DName := 'l_thumb1_OI';
 OrientationInterpolator753.FieldOrEvent('key', True).IsClauseNamesAdd('l_thumb1_key');
@@ -5339,7 +5354,7 @@ OrientationInterpolator753.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_th
 OrientationInterpolator753.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_thumb1_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator753);
 { ROUTE BehaviorClock.fraction_changed TO l_thumb1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator753.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator753.EventSet_fraction);
 OrientationInterpolator755 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator755.X3DName := 'l_thumb2_OI';
 OrientationInterpolator755.FieldOrEvent('key', True).IsClauseNamesAdd('l_thumb2_key');
@@ -5347,7 +5362,7 @@ OrientationInterpolator755.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_th
 OrientationInterpolator755.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_thumb2_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator755);
 { ROUTE BehaviorClock.fraction_changed TO l_thumb2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator755.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator755.EventSet_fraction);
 OrientationInterpolator757 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator757.X3DName := 'l_thumb3_OI';
 OrientationInterpolator757.FieldOrEvent('key', True).IsClauseNamesAdd('l_thumb3_key');
@@ -5359,7 +5374,7 @@ procedure InitHAnimBehaviorPrototypesPart89;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator757);
 { ROUTE BehaviorClock.fraction_changed TO l_thumb3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator757.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator757.EventSet_fraction);
 OrientationInterpolator759 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator759.X3DName := 'l_thumb_distal_OI';
 OrientationInterpolator759.FieldOrEvent('key', True).IsClauseNamesAdd('l_thumb_distal_key');
@@ -5367,7 +5382,7 @@ OrientationInterpolator759.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_th
 OrientationInterpolator759.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_thumb_distal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator759);
 { ROUTE BehaviorClock.fraction_changed TO l_thumb_distal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator759.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator759.EventSet_fraction);
 OrientationInterpolator761 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator761.X3DName := 'l_thumb_metacarpal_OI';
 OrientationInterpolator761.FieldOrEvent('key', True).IsClauseNamesAdd('l_thumb_metacarpal_key');
@@ -5375,7 +5390,7 @@ OrientationInterpolator761.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_th
 OrientationInterpolator761.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_thumb_metacarpal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator761);
 { ROUTE BehaviorClock.fraction_changed TO l_thumb_metacarpal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator761.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator761.EventSet_fraction);
 OrientationInterpolator763 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator763.X3DName := 'l_thumb_proximal_OI';
 OrientationInterpolator763.FieldOrEvent('key', True).IsClauseNamesAdd('l_thumb_proximal_key');
@@ -5383,7 +5398,7 @@ OrientationInterpolator763.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_th
 OrientationInterpolator763.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_thumb_proximal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator763);
 { ROUTE BehaviorClock.fraction_changed TO l_thumb_proximal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator763.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator763.EventSet_fraction);
 OrientationInterpolator765 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator765.X3DName := 'l_upperarm_OI';
 OrientationInterpolator765.FieldOrEvent('key', True).IsClauseNamesAdd('l_upperarm_key');
@@ -5391,7 +5406,7 @@ OrientationInterpolator765.FieldOrEvent('keyValue', True).IsClauseNamesAdd('l_up
 OrientationInterpolator765.FieldOrEvent('value_changed', True).IsClauseNamesAdd('l_upperarm_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator765);
 { ROUTE BehaviorClock.fraction_changed TO l_upperarm_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator765.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator765.EventSet_fraction);
 OrientationInterpolator767 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator767.X3DName := 'l_wrist_OI';
 OrientationInterpolator767.FieldOrEvent('key', True).IsClauseNamesAdd('l_wrist_key');
@@ -5403,7 +5418,7 @@ procedure InitHAnimBehaviorPrototypesPart90;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator767);
 { ROUTE BehaviorClock.fraction_changed TO l_wrist_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator767.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator767.EventSet_fraction);
 OrientationInterpolator769 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator769.X3DName := 'pelvis_OI';
 OrientationInterpolator769.FieldOrEvent('key', True).IsClauseNamesAdd('pelvis_key');
@@ -5411,7 +5426,7 @@ OrientationInterpolator769.FieldOrEvent('keyValue', True).IsClauseNamesAdd('pelv
 OrientationInterpolator769.FieldOrEvent('value_changed', True).IsClauseNamesAdd('pelvis_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator769);
 { ROUTE BehaviorClock.fraction_changed TO pelvis_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator769.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator769.EventSet_fraction);
 OrientationInterpolator771 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator771.X3DName := 'r_acromioclavicular_OI';
 OrientationInterpolator771.FieldOrEvent('key', True).IsClauseNamesAdd('r_acromioclavicular_key');
@@ -5419,7 +5434,7 @@ OrientationInterpolator771.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_ac
 OrientationInterpolator771.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_acromioclavicular_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator771);
 { ROUTE BehaviorClock.fraction_changed TO r_acromioclavicular_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator771.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator771.EventSet_fraction);
 OrientationInterpolator773 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator773.X3DName := 'r_ankle_OI';
 OrientationInterpolator773.FieldOrEvent('key', True).IsClauseNamesAdd('r_ankle_key');
@@ -5427,7 +5442,7 @@ OrientationInterpolator773.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_an
 OrientationInterpolator773.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_ankle_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator773);
 { ROUTE BehaviorClock.fraction_changed TO r_ankle_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator773.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator773.EventSet_fraction);
 OrientationInterpolator775 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator775.X3DName := 'r_calf_OI';
 OrientationInterpolator775.FieldOrEvent('key', True).IsClauseNamesAdd('r_calf_key');
@@ -5435,7 +5450,7 @@ OrientationInterpolator775.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_ca
 OrientationInterpolator775.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_calf_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator775);
 { ROUTE BehaviorClock.fraction_changed TO r_calf_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator775.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator775.EventSet_fraction);
 OrientationInterpolator777 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator777.X3DName := 'r_clavicle_OI';
 OrientationInterpolator777.FieldOrEvent('key', True).IsClauseNamesAdd('r_clavicle_key');
@@ -5447,7 +5462,7 @@ procedure InitHAnimBehaviorPrototypesPart91;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator777);
 { ROUTE BehaviorClock.fraction_changed TO r_clavicle_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator777.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator777.EventSet_fraction);
 OrientationInterpolator779 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator779.X3DName := 'r_elbow_OI';
 OrientationInterpolator779.FieldOrEvent('key', True).IsClauseNamesAdd('r_elbow_key');
@@ -5455,7 +5470,7 @@ OrientationInterpolator779.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_el
 OrientationInterpolator779.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_elbow_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator779);
 { ROUTE BehaviorClock.fraction_changed TO r_elbow_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator779.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator779.EventSet_fraction);
 OrientationInterpolator781 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator781.X3DName := 'r_eyeball_OI';
 OrientationInterpolator781.FieldOrEvent('key', True).IsClauseNamesAdd('r_eyeball_key');
@@ -5463,7 +5478,7 @@ OrientationInterpolator781.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_ey
 OrientationInterpolator781.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_eyeball_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator781);
 { ROUTE BehaviorClock.fraction_changed TO r_eyeball_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator781.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator781.EventSet_fraction);
 OrientationInterpolator783 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator783.X3DName := 'r_eyeball_joint_OI';
 OrientationInterpolator783.FieldOrEvent('key', True).IsClauseNamesAdd('r_eyeball_joint_key');
@@ -5471,7 +5486,7 @@ OrientationInterpolator783.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_ey
 OrientationInterpolator783.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_eyeball_joint_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator783);
 { ROUTE BehaviorClock.fraction_changed TO r_eyeball_joint_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator783.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator783.EventSet_fraction);
 OrientationInterpolator785 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator785.X3DName := 'r_eyebrow_OI';
 OrientationInterpolator785.FieldOrEvent('key', True).IsClauseNamesAdd('r_eyebrow_key');
@@ -5479,7 +5494,7 @@ OrientationInterpolator785.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_ey
 OrientationInterpolator785.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_eyebrow_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator785);
 { ROUTE BehaviorClock.fraction_changed TO r_eyebrow_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator785.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator785.EventSet_fraction);
 OrientationInterpolator787 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator787.X3DName := 'r_eyebrow_joint_OI';
 OrientationInterpolator787.FieldOrEvent('key', True).IsClauseNamesAdd('r_eyebrow_joint_key');
@@ -5491,7 +5506,7 @@ procedure InitHAnimBehaviorPrototypesPart92;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator787);
 { ROUTE BehaviorClock.fraction_changed TO r_eyebrow_joint_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator787.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator787.EventSet_fraction);
 OrientationInterpolator789 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator789.X3DName := 'r_eyelid_OI';
 OrientationInterpolator789.FieldOrEvent('key', True).IsClauseNamesAdd('r_eyelid_key');
@@ -5499,7 +5514,7 @@ OrientationInterpolator789.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_ey
 OrientationInterpolator789.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_eyelid_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator789);
 { ROUTE BehaviorClock.fraction_changed TO r_eyelid_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator789.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator789.EventSet_fraction);
 OrientationInterpolator791 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator791.X3DName := 'r_eyelid_joint_OI';
 OrientationInterpolator791.FieldOrEvent('key', True).IsClauseNamesAdd('r_eyelid_joint_key');
@@ -5507,7 +5522,7 @@ OrientationInterpolator791.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_ey
 OrientationInterpolator791.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_eyelid_joint_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator791);
 { ROUTE BehaviorClock.fraction_changed TO r_eyelid_joint_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator791.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator791.EventSet_fraction);
 OrientationInterpolator793 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator793.X3DName := 'r_forearm_OI';
 OrientationInterpolator793.FieldOrEvent('key', True).IsClauseNamesAdd('r_forearm_key');
@@ -5515,7 +5530,7 @@ OrientationInterpolator793.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_fo
 OrientationInterpolator793.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_forearm_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator793);
 { ROUTE BehaviorClock.fraction_changed TO r_forearm_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator793.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator793.EventSet_fraction);
 OrientationInterpolator795 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator795.X3DName := 'r_forefoot_OI';
 OrientationInterpolator795.FieldOrEvent('key', True).IsClauseNamesAdd('r_forefoot_key');
@@ -5523,7 +5538,7 @@ OrientationInterpolator795.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_fo
 OrientationInterpolator795.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_forefoot_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator795);
 { ROUTE BehaviorClock.fraction_changed TO r_forefoot_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator795.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator795.EventSet_fraction);
 OrientationInterpolator797 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator797.X3DName := 'r_hand_OI';
 OrientationInterpolator797.FieldOrEvent('key', True).IsClauseNamesAdd('r_hand_key');
@@ -5535,7 +5550,7 @@ procedure InitHAnimBehaviorPrototypesPart93;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator797);
 { ROUTE BehaviorClock.fraction_changed TO r_hand_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator797.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator797.EventSet_fraction);
 OrientationInterpolator799 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator799.X3DName := 'r_hindfoot_OI';
 OrientationInterpolator799.FieldOrEvent('key', True).IsClauseNamesAdd('r_hindfoot_key');
@@ -5543,7 +5558,7 @@ OrientationInterpolator799.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_hi
 OrientationInterpolator799.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_hindfoot_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator799);
 { ROUTE BehaviorClock.fraction_changed TO r_hindfoot_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator799.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator799.EventSet_fraction);
 OrientationInterpolator801 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator801.X3DName := 'r_hip_OI';
 OrientationInterpolator801.FieldOrEvent('key', True).IsClauseNamesAdd('r_hip_key');
@@ -5551,7 +5566,7 @@ OrientationInterpolator801.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_hi
 OrientationInterpolator801.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_hip_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator801);
 { ROUTE BehaviorClock.fraction_changed TO r_hip_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator801.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator801.EventSet_fraction);
 OrientationInterpolator803 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator803.X3DName := 'r_index0_OI';
 OrientationInterpolator803.FieldOrEvent('key', True).IsClauseNamesAdd('r_index0_key');
@@ -5559,7 +5574,7 @@ OrientationInterpolator803.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_in
 OrientationInterpolator803.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_index0_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator803);
 { ROUTE BehaviorClock.fraction_changed TO r_index0_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator803.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator803.EventSet_fraction);
 OrientationInterpolator805 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator805.X3DName := 'r_index1_OI';
 OrientationInterpolator805.FieldOrEvent('key', True).IsClauseNamesAdd('r_index1_key');
@@ -5567,7 +5582,7 @@ OrientationInterpolator805.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_in
 OrientationInterpolator805.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_index1_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator805);
 { ROUTE BehaviorClock.fraction_changed TO r_index1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator805.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator805.EventSet_fraction);
 OrientationInterpolator807 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator807.X3DName := 'r_index2_OI';
 OrientationInterpolator807.FieldOrEvent('key', True).IsClauseNamesAdd('r_index2_key');
@@ -5579,7 +5594,7 @@ procedure InitHAnimBehaviorPrototypesPart94;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator807);
 { ROUTE BehaviorClock.fraction_changed TO r_index2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator807.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator807.EventSet_fraction);
 OrientationInterpolator809 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator809.X3DName := 'r_index3_OI';
 OrientationInterpolator809.FieldOrEvent('key', True).IsClauseNamesAdd('r_index3_key');
@@ -5587,7 +5602,7 @@ OrientationInterpolator809.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_in
 OrientationInterpolator809.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_index3_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator809);
 { ROUTE BehaviorClock.fraction_changed TO r_index3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator809.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator809.EventSet_fraction);
 OrientationInterpolator811 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator811.X3DName := 'r_index_distal_OI';
 OrientationInterpolator811.FieldOrEvent('key', True).IsClauseNamesAdd('r_index_distal_key');
@@ -5595,7 +5610,7 @@ OrientationInterpolator811.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_in
 OrientationInterpolator811.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_index_distal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator811);
 { ROUTE BehaviorClock.fraction_changed TO r_index_distal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator811.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator811.EventSet_fraction);
 OrientationInterpolator813 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator813.X3DName := 'r_index_metacarpal_OI';
 OrientationInterpolator813.FieldOrEvent('key', True).IsClauseNamesAdd('r_index_metacarpal_key');
@@ -5603,7 +5618,7 @@ OrientationInterpolator813.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_in
 OrientationInterpolator813.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_index_metacarpal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator813);
 { ROUTE BehaviorClock.fraction_changed TO r_index_metacarpal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator813.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator813.EventSet_fraction);
 OrientationInterpolator815 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator815.X3DName := 'r_index_middle_OI';
 OrientationInterpolator815.FieldOrEvent('key', True).IsClauseNamesAdd('r_index_middle_key');
@@ -5611,7 +5626,7 @@ OrientationInterpolator815.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_in
 OrientationInterpolator815.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_index_middle_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator815);
 { ROUTE BehaviorClock.fraction_changed TO r_index_middle_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator815.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator815.EventSet_fraction);
 OrientationInterpolator817 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator817.X3DName := 'r_index_proximal_OI';
 OrientationInterpolator817.FieldOrEvent('key', True).IsClauseNamesAdd('r_index_proximal_key');
@@ -5623,7 +5638,7 @@ procedure InitHAnimBehaviorPrototypesPart95;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator817);
 { ROUTE BehaviorClock.fraction_changed TO r_index_proximal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator817.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator817.EventSet_fraction);
 OrientationInterpolator819 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator819.X3DName := 'r_knee_OI';
 OrientationInterpolator819.FieldOrEvent('key', True).IsClauseNamesAdd('r_knee_key');
@@ -5631,7 +5646,7 @@ OrientationInterpolator819.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_kn
 OrientationInterpolator819.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_knee_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator819);
 { ROUTE BehaviorClock.fraction_changed TO r_knee_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator819.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator819.EventSet_fraction);
 OrientationInterpolator821 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator821.X3DName := 'r_metatarsal_OI';
 OrientationInterpolator821.FieldOrEvent('key', True).IsClauseNamesAdd('r_metatarsal_key');
@@ -5639,7 +5654,7 @@ OrientationInterpolator821.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_me
 OrientationInterpolator821.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_metatarsal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator821);
 { ROUTE BehaviorClock.fraction_changed TO r_metatarsal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator821.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator821.EventSet_fraction);
 OrientationInterpolator823 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator823.X3DName := 'r_middistal_OI';
 OrientationInterpolator823.FieldOrEvent('key', True).IsClauseNamesAdd('r_middistal_key');
@@ -5647,7 +5662,7 @@ OrientationInterpolator823.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_mi
 OrientationInterpolator823.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_middistal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator823);
 { ROUTE BehaviorClock.fraction_changed TO r_middistal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator823.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator823.EventSet_fraction);
 OrientationInterpolator825 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator825.X3DName := 'r_middle0_OI';
 OrientationInterpolator825.FieldOrEvent('key', True).IsClauseNamesAdd('r_middle0_key');
@@ -5655,7 +5670,7 @@ OrientationInterpolator825.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_mi
 OrientationInterpolator825.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_middle0_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator825);
 { ROUTE BehaviorClock.fraction_changed TO r_middle0_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator825.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator825.EventSet_fraction);
 OrientationInterpolator827 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator827.X3DName := 'r_middle1_OI';
 OrientationInterpolator827.FieldOrEvent('key', True).IsClauseNamesAdd('r_middle1_key');
@@ -5667,7 +5682,7 @@ procedure InitHAnimBehaviorPrototypesPart96;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator827);
 { ROUTE BehaviorClock.fraction_changed TO r_middle1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator827.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator827.EventSet_fraction);
 OrientationInterpolator829 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator829.X3DName := 'r_middle2_OI';
 OrientationInterpolator829.FieldOrEvent('key', True).IsClauseNamesAdd('r_middle2_key');
@@ -5675,7 +5690,7 @@ OrientationInterpolator829.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_mi
 OrientationInterpolator829.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_middle2_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator829);
 { ROUTE BehaviorClock.fraction_changed TO r_middle2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator829.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator829.EventSet_fraction);
 OrientationInterpolator831 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator831.X3DName := 'r_middle3_OI';
 OrientationInterpolator831.FieldOrEvent('key', True).IsClauseNamesAdd('r_middle3_key');
@@ -5683,7 +5698,7 @@ OrientationInterpolator831.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_mi
 OrientationInterpolator831.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_middle3_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator831);
 { ROUTE BehaviorClock.fraction_changed TO r_middle3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator831.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator831.EventSet_fraction);
 OrientationInterpolator833 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator833.X3DName := 'r_middle_distal_OI';
 OrientationInterpolator833.FieldOrEvent('key', True).IsClauseNamesAdd('r_middle_distal_key');
@@ -5691,7 +5706,7 @@ OrientationInterpolator833.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_mi
 OrientationInterpolator833.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_middle_distal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator833);
 { ROUTE BehaviorClock.fraction_changed TO r_middle_distal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator833.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator833.EventSet_fraction);
 OrientationInterpolator835 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator835.X3DName := 'r_middle_metacarpal_OI';
 OrientationInterpolator835.FieldOrEvent('key', True).IsClauseNamesAdd('r_middle_metacarpal_key');
@@ -5699,7 +5714,7 @@ OrientationInterpolator835.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_mi
 OrientationInterpolator835.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_middle_metacarpal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator835);
 { ROUTE BehaviorClock.fraction_changed TO r_middle_metacarpal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator835.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator835.EventSet_fraction);
 OrientationInterpolator837 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator837.X3DName := 'r_middle_middle_OI';
 OrientationInterpolator837.FieldOrEvent('key', True).IsClauseNamesAdd('r_middle_middle_key');
@@ -5711,7 +5726,7 @@ procedure InitHAnimBehaviorPrototypesPart97;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator837);
 { ROUTE BehaviorClock.fraction_changed TO r_middle_middle_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator837.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator837.EventSet_fraction);
 OrientationInterpolator839 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator839.X3DName := 'r_middle_proximal_OI';
 OrientationInterpolator839.FieldOrEvent('key', True).IsClauseNamesAdd('r_middle_proximal_key');
@@ -5719,7 +5734,7 @@ OrientationInterpolator839.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_mi
 OrientationInterpolator839.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_middle_proximal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator839);
 { ROUTE BehaviorClock.fraction_changed TO r_middle_proximal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator839.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator839.EventSet_fraction);
 OrientationInterpolator841 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator841.X3DName := 'r_midproximal_OI';
 OrientationInterpolator841.FieldOrEvent('key', True).IsClauseNamesAdd('r_midproximal_key');
@@ -5727,7 +5742,7 @@ OrientationInterpolator841.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_mi
 OrientationInterpolator841.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_midproximal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator841);
 { ROUTE BehaviorClock.fraction_changed TO r_midproximal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator841.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator841.EventSet_fraction);
 OrientationInterpolator843 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator843.X3DName := 'r_midtarsal_OI';
 OrientationInterpolator843.FieldOrEvent('key', True).IsClauseNamesAdd('r_midtarsal_key');
@@ -5735,7 +5750,7 @@ OrientationInterpolator843.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_mi
 OrientationInterpolator843.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_midtarsal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator843);
 { ROUTE BehaviorClock.fraction_changed TO r_midtarsal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator843.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator843.EventSet_fraction);
 OrientationInterpolator845 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator845.X3DName := 'r_pinky0_OI';
 OrientationInterpolator845.FieldOrEvent('key', True).IsClauseNamesAdd('r_pinky0_key');
@@ -5743,7 +5758,7 @@ OrientationInterpolator845.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_pi
 OrientationInterpolator845.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_pinky0_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator845);
 { ROUTE BehaviorClock.fraction_changed TO r_pinky0_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator845.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator845.EventSet_fraction);
 OrientationInterpolator847 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator847.X3DName := 'r_pinky1_OI';
 OrientationInterpolator847.FieldOrEvent('key', True).IsClauseNamesAdd('r_pinky1_key');
@@ -5755,7 +5770,7 @@ procedure InitHAnimBehaviorPrototypesPart98;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator847);
 { ROUTE BehaviorClock.fraction_changed TO r_pinky1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator847.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator847.EventSet_fraction);
 OrientationInterpolator849 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator849.X3DName := 'r_pinky2_OI';
 OrientationInterpolator849.FieldOrEvent('key', True).IsClauseNamesAdd('r_pinky2_key');
@@ -5763,7 +5778,7 @@ OrientationInterpolator849.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_pi
 OrientationInterpolator849.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_pinky2_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator849);
 { ROUTE BehaviorClock.fraction_changed TO r_pinky2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator849.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator849.EventSet_fraction);
 OrientationInterpolator851 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator851.X3DName := 'r_pinky3_OI';
 OrientationInterpolator851.FieldOrEvent('key', True).IsClauseNamesAdd('r_pinky3_key');
@@ -5771,7 +5786,7 @@ OrientationInterpolator851.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_pi
 OrientationInterpolator851.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_pinky3_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator851);
 { ROUTE BehaviorClock.fraction_changed TO r_pinky3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator851.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator851.EventSet_fraction);
 OrientationInterpolator853 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator853.X3DName := 'r_pinky_distal_OI';
 OrientationInterpolator853.FieldOrEvent('key', True).IsClauseNamesAdd('r_pinky_distal_key');
@@ -5779,7 +5794,7 @@ OrientationInterpolator853.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_pi
 OrientationInterpolator853.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_pinky_distal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator853);
 { ROUTE BehaviorClock.fraction_changed TO r_pinky_distal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator853.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator853.EventSet_fraction);
 OrientationInterpolator855 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator855.X3DName := 'r_pinky_metacarpal_OI';
 OrientationInterpolator855.FieldOrEvent('key', True).IsClauseNamesAdd('r_pinky_metacarpal_key');
@@ -5787,7 +5802,7 @@ OrientationInterpolator855.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_pi
 OrientationInterpolator855.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_pinky_metacarpal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator855);
 { ROUTE BehaviorClock.fraction_changed TO r_pinky_metacarpal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator855.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator855.EventSet_fraction);
 OrientationInterpolator857 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator857.X3DName := 'r_pinky_middle_OI';
 OrientationInterpolator857.FieldOrEvent('key', True).IsClauseNamesAdd('r_pinky_middle_key');
@@ -5799,7 +5814,7 @@ procedure InitHAnimBehaviorPrototypesPart99;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator857);
 { ROUTE BehaviorClock.fraction_changed TO r_pinky_middle_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator857.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator857.EventSet_fraction);
 OrientationInterpolator859 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator859.X3DName := 'r_pinky_proximal_OI';
 OrientationInterpolator859.FieldOrEvent('key', True).IsClauseNamesAdd('r_pinky_proximal_key');
@@ -5807,7 +5822,7 @@ OrientationInterpolator859.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_pi
 OrientationInterpolator859.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_pinky_proximal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator859);
 { ROUTE BehaviorClock.fraction_changed TO r_pinky_proximal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator859.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator859.EventSet_fraction);
 OrientationInterpolator861 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator861.X3DName := 'r_ring0_OI';
 OrientationInterpolator861.FieldOrEvent('key', True).IsClauseNamesAdd('r_ring0_key');
@@ -5815,7 +5830,7 @@ OrientationInterpolator861.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_ri
 OrientationInterpolator861.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_ring0_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator861);
 { ROUTE BehaviorClock.fraction_changed TO r_ring0_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator861.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator861.EventSet_fraction);
 OrientationInterpolator863 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator863.X3DName := 'r_ring1_OI';
 OrientationInterpolator863.FieldOrEvent('key', True).IsClauseNamesAdd('r_ring1_key');
@@ -5823,7 +5838,7 @@ OrientationInterpolator863.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_ri
 OrientationInterpolator863.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_ring1_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator863);
 { ROUTE BehaviorClock.fraction_changed TO r_ring1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator863.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator863.EventSet_fraction);
 OrientationInterpolator865 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator865.X3DName := 'r_ring2_OI';
 OrientationInterpolator865.FieldOrEvent('key', True).IsClauseNamesAdd('r_ring2_key');
@@ -5831,7 +5846,7 @@ OrientationInterpolator865.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_ri
 OrientationInterpolator865.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_ring2_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator865);
 { ROUTE BehaviorClock.fraction_changed TO r_ring2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator865.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator865.EventSet_fraction);
 OrientationInterpolator867 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator867.X3DName := 'r_ring3_OI';
 OrientationInterpolator867.FieldOrEvent('key', True).IsClauseNamesAdd('r_ring3_key');
@@ -5843,7 +5858,7 @@ procedure InitHAnimBehaviorPrototypesPart100;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator867);
 { ROUTE BehaviorClock.fraction_changed TO r_ring3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator867.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator867.EventSet_fraction);
 OrientationInterpolator869 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator869.X3DName := 'r_ring_distal_OI';
 OrientationInterpolator869.FieldOrEvent('key', True).IsClauseNamesAdd('r_ring_distal_key');
@@ -5851,7 +5866,7 @@ OrientationInterpolator869.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_ri
 OrientationInterpolator869.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_ring_distal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator869);
 { ROUTE BehaviorClock.fraction_changed TO r_ring_distal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator869.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator869.EventSet_fraction);
 OrientationInterpolator871 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator871.X3DName := 'r_ring_metacarpal_OI';
 OrientationInterpolator871.FieldOrEvent('key', True).IsClauseNamesAdd('r_ring_metacarpal_key');
@@ -5859,7 +5874,7 @@ OrientationInterpolator871.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_ri
 OrientationInterpolator871.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_ring_metacarpal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator871);
 { ROUTE BehaviorClock.fraction_changed TO r_ring_metacarpal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator871.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator871.EventSet_fraction);
 OrientationInterpolator873 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator873.X3DName := 'r_ring_middle_OI';
 OrientationInterpolator873.FieldOrEvent('key', True).IsClauseNamesAdd('r_ring_middle_key');
@@ -5867,7 +5882,7 @@ OrientationInterpolator873.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_ri
 OrientationInterpolator873.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_ring_middle_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator873);
 { ROUTE BehaviorClock.fraction_changed TO r_ring_middle_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator873.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator873.EventSet_fraction);
 OrientationInterpolator875 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator875.X3DName := 'r_ring_proximal_OI';
 OrientationInterpolator875.FieldOrEvent('key', True).IsClauseNamesAdd('r_ring_proximal_key');
@@ -5875,7 +5890,7 @@ OrientationInterpolator875.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_ri
 OrientationInterpolator875.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_ring_proximal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator875);
 { ROUTE BehaviorClock.fraction_changed TO r_ring_proximal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator875.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator875.EventSet_fraction);
 OrientationInterpolator877 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator877.X3DName := 'r_scapula_OI';
 OrientationInterpolator877.FieldOrEvent('key', True).IsClauseNamesAdd('r_scapula_key');
@@ -5887,7 +5902,7 @@ procedure InitHAnimBehaviorPrototypesPart101;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator877);
 { ROUTE BehaviorClock.fraction_changed TO r_scapula_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator877.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator877.EventSet_fraction);
 OrientationInterpolator879 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator879.X3DName := 'r_shoulder_OI';
 OrientationInterpolator879.FieldOrEvent('key', True).IsClauseNamesAdd('r_shoulder_key');
@@ -5895,7 +5910,7 @@ OrientationInterpolator879.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_sh
 OrientationInterpolator879.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_shoulder_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator879);
 { ROUTE BehaviorClock.fraction_changed TO r_shoulder_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator879.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator879.EventSet_fraction);
 OrientationInterpolator881 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator881.X3DName := 'r_sternoclavicular_OI';
 OrientationInterpolator881.FieldOrEvent('key', True).IsClauseNamesAdd('r_sternoclavicular_key');
@@ -5903,7 +5918,7 @@ OrientationInterpolator881.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_st
 OrientationInterpolator881.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_sternoclavicular_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator881);
 { ROUTE BehaviorClock.fraction_changed TO r_sternoclavicular_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator881.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator881.EventSet_fraction);
 OrientationInterpolator883 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator883.X3DName := 'r_subtalar_OI';
 OrientationInterpolator883.FieldOrEvent('key', True).IsClauseNamesAdd('r_subtalar_key');
@@ -5911,7 +5926,7 @@ OrientationInterpolator883.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_su
 OrientationInterpolator883.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_subtalar_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator883);
 { ROUTE BehaviorClock.fraction_changed TO r_subtalar_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator883.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator883.EventSet_fraction);
 OrientationInterpolator885 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator885.X3DName := 'r_thigh_OI';
 OrientationInterpolator885.FieldOrEvent('key', True).IsClauseNamesAdd('r_thigh_key');
@@ -5919,7 +5934,7 @@ OrientationInterpolator885.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_th
 OrientationInterpolator885.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_thigh_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator885);
 { ROUTE BehaviorClock.fraction_changed TO r_thigh_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator885.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator885.EventSet_fraction);
 OrientationInterpolator887 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator887.X3DName := 'r_thumb1_OI';
 OrientationInterpolator887.FieldOrEvent('key', True).IsClauseNamesAdd('r_thumb1_key');
@@ -5931,7 +5946,7 @@ procedure InitHAnimBehaviorPrototypesPart102;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator887);
 { ROUTE BehaviorClock.fraction_changed TO r_thumb1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator887.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator887.EventSet_fraction);
 OrientationInterpolator889 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator889.X3DName := 'r_thumb2_OI';
 OrientationInterpolator889.FieldOrEvent('key', True).IsClauseNamesAdd('r_thumb2_key');
@@ -5939,7 +5954,7 @@ OrientationInterpolator889.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_th
 OrientationInterpolator889.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_thumb2_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator889);
 { ROUTE BehaviorClock.fraction_changed TO r_thumb2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator889.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator889.EventSet_fraction);
 OrientationInterpolator891 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator891.X3DName := 'r_thumb3_OI';
 OrientationInterpolator891.FieldOrEvent('key', True).IsClauseNamesAdd('r_thumb3_key');
@@ -5947,7 +5962,7 @@ OrientationInterpolator891.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_th
 OrientationInterpolator891.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_thumb3_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator891);
 { ROUTE BehaviorClock.fraction_changed TO r_thumb3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator891.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator891.EventSet_fraction);
 OrientationInterpolator893 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator893.X3DName := 'r_thumb_distal_OI';
 OrientationInterpolator893.FieldOrEvent('key', True).IsClauseNamesAdd('r_thumb_distal_key');
@@ -5955,7 +5970,7 @@ OrientationInterpolator893.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_th
 OrientationInterpolator893.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_thumb_distal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator893);
 { ROUTE BehaviorClock.fraction_changed TO r_thumb_distal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator893.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator893.EventSet_fraction);
 OrientationInterpolator895 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator895.X3DName := 'r_thumb_metacarpal_OI';
 OrientationInterpolator895.FieldOrEvent('key', True).IsClauseNamesAdd('r_thumb_metacarpal_key');
@@ -5963,7 +5978,7 @@ OrientationInterpolator895.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_th
 OrientationInterpolator895.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_thumb_metacarpal_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator895);
 { ROUTE BehaviorClock.fraction_changed TO r_thumb_metacarpal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator895.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator895.EventSet_fraction);
 OrientationInterpolator897 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator897.X3DName := 'r_thumb_proximal_OI';
 OrientationInterpolator897.FieldOrEvent('key', True).IsClauseNamesAdd('r_thumb_proximal_key');
@@ -5975,7 +5990,7 @@ procedure InitHAnimBehaviorPrototypesPart103;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator897);
 { ROUTE BehaviorClock.fraction_changed TO r_thumb_proximal_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator897.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator897.EventSet_fraction);
 OrientationInterpolator899 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator899.X3DName := 'r_upperarm_OI';
 OrientationInterpolator899.FieldOrEvent('key', True).IsClauseNamesAdd('r_upperarm_key');
@@ -5983,7 +5998,7 @@ OrientationInterpolator899.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_up
 OrientationInterpolator899.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_upperarm_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator899);
 { ROUTE BehaviorClock.fraction_changed TO r_upperarm_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator899.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator899.EventSet_fraction);
 OrientationInterpolator901 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator901.X3DName := 'r_wrist_OI';
 OrientationInterpolator901.FieldOrEvent('key', True).IsClauseNamesAdd('r_wrist_key');
@@ -5991,7 +6006,7 @@ OrientationInterpolator901.FieldOrEvent('keyValue', True).IsClauseNamesAdd('r_wr
 OrientationInterpolator901.FieldOrEvent('value_changed', True).IsClauseNamesAdd('r_wrist_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator901);
 { ROUTE BehaviorClock.fraction_changed TO r_wrist_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator901.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator901.EventSet_fraction);
 OrientationInterpolator903 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator903.X3DName := 'sacroiliac_OI';
 OrientationInterpolator903.FieldOrEvent('key', True).IsClauseNamesAdd('sacroiliac_key');
@@ -5999,7 +6014,7 @@ OrientationInterpolator903.FieldOrEvent('keyValue', True).IsClauseNamesAdd('sacr
 OrientationInterpolator903.FieldOrEvent('value_changed', True).IsClauseNamesAdd('sacroiliac_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator903);
 { ROUTE BehaviorClock.fraction_changed TO sacroiliac_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator903.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator903.EventSet_fraction);
 OrientationInterpolator905 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator905.X3DName := 'sacrum_OI';
 OrientationInterpolator905.FieldOrEvent('key', True).IsClauseNamesAdd('sacrum_key');
@@ -6007,7 +6022,7 @@ OrientationInterpolator905.FieldOrEvent('keyValue', True).IsClauseNamesAdd('sacr
 OrientationInterpolator905.FieldOrEvent('value_changed', True).IsClauseNamesAdd('sacrum_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator905);
 { ROUTE BehaviorClock.fraction_changed TO sacrum_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator905.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator905.EventSet_fraction);
 OrientationInterpolator907 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator907.X3DName := 'skull_OI';
 OrientationInterpolator907.FieldOrEvent('key', True).IsClauseNamesAdd('skull_key');
@@ -6019,7 +6034,7 @@ procedure InitHAnimBehaviorPrototypesPart104;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator907);
 { ROUTE BehaviorClock.fraction_changed TO skull_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator907.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator907.EventSet_fraction);
 OrientationInterpolator909 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator909.X3DName := 'skullbase_OI';
 OrientationInterpolator909.FieldOrEvent('key', True).IsClauseNamesAdd('skullbase_key');
@@ -6027,7 +6042,7 @@ OrientationInterpolator909.FieldOrEvent('keyValue', True).IsClauseNamesAdd('skul
 OrientationInterpolator909.FieldOrEvent('value_changed', True).IsClauseNamesAdd('skullbase_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator909);
 { ROUTE BehaviorClock.fraction_changed TO skullbase_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator909.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator909.EventSet_fraction);
 OrientationInterpolator911 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator911.X3DName := 't1_OI';
 OrientationInterpolator911.FieldOrEvent('key', True).IsClauseNamesAdd('t1_key');
@@ -6035,7 +6050,7 @@ OrientationInterpolator911.FieldOrEvent('keyValue', True).IsClauseNamesAdd('t1_k
 OrientationInterpolator911.FieldOrEvent('value_changed', True).IsClauseNamesAdd('t1_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator911);
 { ROUTE BehaviorClock.fraction_changed TO t1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator911.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator911.EventSet_fraction);
 OrientationInterpolator913 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator913.X3DName := 't2_OI';
 OrientationInterpolator913.FieldOrEvent('key', True).IsClauseNamesAdd('t2_key');
@@ -6043,7 +6058,7 @@ OrientationInterpolator913.FieldOrEvent('keyValue', True).IsClauseNamesAdd('t2_k
 OrientationInterpolator913.FieldOrEvent('value_changed', True).IsClauseNamesAdd('t2_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator913);
 { ROUTE BehaviorClock.fraction_changed TO t2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator913.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator913.EventSet_fraction);
 OrientationInterpolator915 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator915.X3DName := 't3_OI';
 OrientationInterpolator915.FieldOrEvent('key', True).IsClauseNamesAdd('t3_key');
@@ -6051,7 +6066,7 @@ OrientationInterpolator915.FieldOrEvent('keyValue', True).IsClauseNamesAdd('t3_k
 OrientationInterpolator915.FieldOrEvent('value_changed', True).IsClauseNamesAdd('t3_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator915);
 { ROUTE BehaviorClock.fraction_changed TO t3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator915.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator915.EventSet_fraction);
 OrientationInterpolator917 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator917.X3DName := 't4_OI';
 OrientationInterpolator917.FieldOrEvent('key', True).IsClauseNamesAdd('t4_key');
@@ -6063,7 +6078,7 @@ procedure InitHAnimBehaviorPrototypesPart105;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator917);
 { ROUTE BehaviorClock.fraction_changed TO t4_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator917.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator917.EventSet_fraction);
 OrientationInterpolator919 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator919.X3DName := 't5_OI';
 OrientationInterpolator919.FieldOrEvent('key', True).IsClauseNamesAdd('t5_key');
@@ -6071,7 +6086,7 @@ OrientationInterpolator919.FieldOrEvent('keyValue', True).IsClauseNamesAdd('t5_k
 OrientationInterpolator919.FieldOrEvent('value_changed', True).IsClauseNamesAdd('t5_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator919);
 { ROUTE BehaviorClock.fraction_changed TO t5_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator919.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator919.EventSet_fraction);
 OrientationInterpolator921 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator921.X3DName := 't6_OI';
 OrientationInterpolator921.FieldOrEvent('key', True).IsClauseNamesAdd('t6_key');
@@ -6079,7 +6094,7 @@ OrientationInterpolator921.FieldOrEvent('keyValue', True).IsClauseNamesAdd('t6_k
 OrientationInterpolator921.FieldOrEvent('value_changed', True).IsClauseNamesAdd('t6_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator921);
 { ROUTE BehaviorClock.fraction_changed TO t6_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator921.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator921.EventSet_fraction);
 OrientationInterpolator923 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator923.X3DName := 't7_OI';
 OrientationInterpolator923.FieldOrEvent('key', True).IsClauseNamesAdd('t7_key');
@@ -6087,7 +6102,7 @@ OrientationInterpolator923.FieldOrEvent('keyValue', True).IsClauseNamesAdd('t7_k
 OrientationInterpolator923.FieldOrEvent('value_changed', True).IsClauseNamesAdd('t7_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator923);
 { ROUTE BehaviorClock.fraction_changed TO t7_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator923.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator923.EventSet_fraction);
 OrientationInterpolator925 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator925.X3DName := 't8_OI';
 OrientationInterpolator925.FieldOrEvent('key', True).IsClauseNamesAdd('t8_key');
@@ -6095,7 +6110,7 @@ OrientationInterpolator925.FieldOrEvent('keyValue', True).IsClauseNamesAdd('t8_k
 OrientationInterpolator925.FieldOrEvent('value_changed', True).IsClauseNamesAdd('t8_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator925);
 { ROUTE BehaviorClock.fraction_changed TO t8_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator925.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator925.EventSet_fraction);
 OrientationInterpolator927 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator927.X3DName := 't9_OI';
 OrientationInterpolator927.FieldOrEvent('key', True).IsClauseNamesAdd('t9_key');
@@ -6107,7 +6122,7 @@ procedure InitHAnimBehaviorPrototypesPart106;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator927);
 { ROUTE BehaviorClock.fraction_changed TO t9_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator927.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator927.EventSet_fraction);
 OrientationInterpolator929 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator929.X3DName := 't10_OI';
 OrientationInterpolator929.FieldOrEvent('key', True).IsClauseNamesAdd('t10_key');
@@ -6115,7 +6130,7 @@ OrientationInterpolator929.FieldOrEvent('keyValue', True).IsClauseNamesAdd('t10_
 OrientationInterpolator929.FieldOrEvent('value_changed', True).IsClauseNamesAdd('t10_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator929);
 { ROUTE BehaviorClock.fraction_changed TO t10_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator929.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator929.EventSet_fraction);
 OrientationInterpolator931 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator931.X3DName := 't11_OI';
 OrientationInterpolator931.FieldOrEvent('key', True).IsClauseNamesAdd('t11_key');
@@ -6123,7 +6138,7 @@ OrientationInterpolator931.FieldOrEvent('keyValue', True).IsClauseNamesAdd('t11_
 OrientationInterpolator931.FieldOrEvent('value_changed', True).IsClauseNamesAdd('t11_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator931);
 { ROUTE BehaviorClock.fraction_changed TO t11_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator931.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator931.EventSet_fraction);
 OrientationInterpolator933 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator933.X3DName := 't12_OI';
 OrientationInterpolator933.FieldOrEvent('key', True).IsClauseNamesAdd('t12_key');
@@ -6131,7 +6146,7 @@ OrientationInterpolator933.FieldOrEvent('keyValue', True).IsClauseNamesAdd('t12_
 OrientationInterpolator933.FieldOrEvent('value_changed', True).IsClauseNamesAdd('t12_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator933);
 { ROUTE BehaviorClock.fraction_changed TO t12_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator933.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator933.EventSet_fraction);
 OrientationInterpolator935 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator935.X3DName := 'temporomandibular_OI';
 OrientationInterpolator935.FieldOrEvent('key', True).IsClauseNamesAdd('temporomandibular_key');
@@ -6139,7 +6154,7 @@ OrientationInterpolator935.FieldOrEvent('keyValue', True).IsClauseNamesAdd('temp
 OrientationInterpolator935.FieldOrEvent('value_changed', True).IsClauseNamesAdd('temporomandibular_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator935);
 { ROUTE BehaviorClock.fraction_changed TO temporomandibular_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator935.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator935.EventSet_fraction);
 OrientationInterpolator937 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator937.X3DName := 'vc1_OI';
 OrientationInterpolator937.FieldOrEvent('key', True).IsClauseNamesAdd('vc1_key');
@@ -6151,7 +6166,7 @@ procedure InitHAnimBehaviorPrototypesPart107;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator937);
 { ROUTE BehaviorClock.fraction_changed TO vc1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator937.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator937.EventSet_fraction);
 OrientationInterpolator939 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator939.X3DName := 'vc2_OI';
 OrientationInterpolator939.FieldOrEvent('key', True).IsClauseNamesAdd('vc2_key');
@@ -6159,7 +6174,7 @@ OrientationInterpolator939.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vc2_
 OrientationInterpolator939.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vc2_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator939);
 { ROUTE BehaviorClock.fraction_changed TO vc2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator939.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator939.EventSet_fraction);
 OrientationInterpolator941 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator941.X3DName := 'vc3_OI';
 OrientationInterpolator941.FieldOrEvent('key', True).IsClauseNamesAdd('vc3_key');
@@ -6167,7 +6182,7 @@ OrientationInterpolator941.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vc3_
 OrientationInterpolator941.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vc3_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator941);
 { ROUTE BehaviorClock.fraction_changed TO vc3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator941.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator941.EventSet_fraction);
 OrientationInterpolator943 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator943.X3DName := 'vc4_OI';
 OrientationInterpolator943.FieldOrEvent('key', True).IsClauseNamesAdd('vc4_key');
@@ -6175,7 +6190,7 @@ OrientationInterpolator943.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vc4_
 OrientationInterpolator943.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vc4_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator943);
 { ROUTE BehaviorClock.fraction_changed TO vc4_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator943.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator943.EventSet_fraction);
 OrientationInterpolator945 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator945.X3DName := 'vc5_OI';
 OrientationInterpolator945.FieldOrEvent('key', True).IsClauseNamesAdd('vc5_key');
@@ -6183,7 +6198,7 @@ OrientationInterpolator945.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vc5_
 OrientationInterpolator945.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vc5_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator945);
 { ROUTE BehaviorClock.fraction_changed TO vc5_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator945.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator945.EventSet_fraction);
 OrientationInterpolator947 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator947.X3DName := 'vc6_OI';
 OrientationInterpolator947.FieldOrEvent('key', True).IsClauseNamesAdd('vc6_key');
@@ -6195,7 +6210,7 @@ procedure InitHAnimBehaviorPrototypesPart108;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator947);
 { ROUTE BehaviorClock.fraction_changed TO vc6_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator947.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator947.EventSet_fraction);
 OrientationInterpolator949 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator949.X3DName := 'vc7_OI';
 OrientationInterpolator949.FieldOrEvent('key', True).IsClauseNamesAdd('vc7_key');
@@ -6203,7 +6218,7 @@ OrientationInterpolator949.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vc7_
 OrientationInterpolator949.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vc7_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator949);
 { ROUTE BehaviorClock.fraction_changed TO vc7_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator949.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator949.EventSet_fraction);
 OrientationInterpolator951 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator951.X3DName := 'vl1_OI';
 OrientationInterpolator951.FieldOrEvent('key', True).IsClauseNamesAdd('vl1_key');
@@ -6211,7 +6226,7 @@ OrientationInterpolator951.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vl1_
 OrientationInterpolator951.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vl1_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator951);
 { ROUTE BehaviorClock.fraction_changed TO vl1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator951.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator951.EventSet_fraction);
 OrientationInterpolator953 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator953.X3DName := 'vl2_OI';
 OrientationInterpolator953.FieldOrEvent('key', True).IsClauseNamesAdd('vl2_key');
@@ -6219,7 +6234,7 @@ OrientationInterpolator953.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vl2_
 OrientationInterpolator953.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vl2_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator953);
 { ROUTE BehaviorClock.fraction_changed TO vl2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator953.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator953.EventSet_fraction);
 OrientationInterpolator955 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator955.X3DName := 'vl3_OI';
 OrientationInterpolator955.FieldOrEvent('key', True).IsClauseNamesAdd('vl3_key');
@@ -6227,7 +6242,7 @@ OrientationInterpolator955.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vl3_
 OrientationInterpolator955.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vl3_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator955);
 { ROUTE BehaviorClock.fraction_changed TO vl3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator955.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator955.EventSet_fraction);
 OrientationInterpolator957 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator957.X3DName := 'vl4_OI';
 OrientationInterpolator957.FieldOrEvent('key', True).IsClauseNamesAdd('vl4_key');
@@ -6239,7 +6254,7 @@ procedure InitHAnimBehaviorPrototypesPart109;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator957);
 { ROUTE BehaviorClock.fraction_changed TO vl4_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator957.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator957.EventSet_fraction);
 OrientationInterpolator959 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator959.X3DName := 'vl5_OI';
 OrientationInterpolator959.FieldOrEvent('key', True).IsClauseNamesAdd('vl5_key');
@@ -6247,7 +6262,7 @@ OrientationInterpolator959.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vl5_
 OrientationInterpolator959.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vl5_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator959);
 { ROUTE BehaviorClock.fraction_changed TO vl5_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator959.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator959.EventSet_fraction);
 OrientationInterpolator961 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator961.X3DName := 'vt1_OI';
 OrientationInterpolator961.FieldOrEvent('key', True).IsClauseNamesAdd('vt1_key');
@@ -6255,7 +6270,7 @@ OrientationInterpolator961.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vt1_
 OrientationInterpolator961.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vt1_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator961);
 { ROUTE BehaviorClock.fraction_changed TO vt1_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator961.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator961.EventSet_fraction);
 OrientationInterpolator963 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator963.X3DName := 'vt2_OI';
 OrientationInterpolator963.FieldOrEvent('key', True).IsClauseNamesAdd('vt2_key');
@@ -6263,7 +6278,7 @@ OrientationInterpolator963.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vt2_
 OrientationInterpolator963.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vt2_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator963);
 { ROUTE BehaviorClock.fraction_changed TO vt2_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator963.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator963.EventSet_fraction);
 OrientationInterpolator965 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator965.X3DName := 'vt3_OI';
 OrientationInterpolator965.FieldOrEvent('key', True).IsClauseNamesAdd('vt3_key');
@@ -6271,7 +6286,7 @@ OrientationInterpolator965.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vt3_
 OrientationInterpolator965.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vt3_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator965);
 { ROUTE BehaviorClock.fraction_changed TO vt3_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator965.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator965.EventSet_fraction);
 OrientationInterpolator967 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator967.X3DName := 'vt4_OI';
 OrientationInterpolator967.FieldOrEvent('key', True).IsClauseNamesAdd('vt4_key');
@@ -6283,7 +6298,7 @@ procedure InitHAnimBehaviorPrototypesPart110;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator967);
 { ROUTE BehaviorClock.fraction_changed TO vt4_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator967.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator967.EventSet_fraction);
 OrientationInterpolator969 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator969.X3DName := 'vt5_OI';
 OrientationInterpolator969.FieldOrEvent('key', True).IsClauseNamesAdd('vt5_key');
@@ -6291,7 +6306,7 @@ OrientationInterpolator969.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vt5_
 OrientationInterpolator969.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vt5_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator969);
 { ROUTE BehaviorClock.fraction_changed TO vt5_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator969.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator969.EventSet_fraction);
 OrientationInterpolator971 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator971.X3DName := 'vt6_OI';
 OrientationInterpolator971.FieldOrEvent('key', True).IsClauseNamesAdd('vt6_key');
@@ -6299,7 +6314,7 @@ OrientationInterpolator971.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vt6_
 OrientationInterpolator971.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vt6_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator971);
 { ROUTE BehaviorClock.fraction_changed TO vt6_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator971.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator971.EventSet_fraction);
 OrientationInterpolator973 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator973.X3DName := 'vt7_OI';
 OrientationInterpolator973.FieldOrEvent('key', True).IsClauseNamesAdd('vt7_key');
@@ -6307,7 +6322,7 @@ OrientationInterpolator973.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vt7_
 OrientationInterpolator973.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vt7_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator973);
 { ROUTE BehaviorClock.fraction_changed TO vt7_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator973.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator973.EventSet_fraction);
 OrientationInterpolator975 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator975.X3DName := 'vt8_OI';
 OrientationInterpolator975.FieldOrEvent('key', True).IsClauseNamesAdd('vt8_key');
@@ -6315,7 +6330,7 @@ OrientationInterpolator975.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vt8_
 OrientationInterpolator975.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vt8_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator975);
 { ROUTE BehaviorClock.fraction_changed TO vt8_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator975.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator975.EventSet_fraction);
 OrientationInterpolator977 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator977.X3DName := 'vt9_OI';
 OrientationInterpolator977.FieldOrEvent('key', True).IsClauseNamesAdd('vt9_key');
@@ -6327,7 +6342,7 @@ procedure InitHAnimBehaviorPrototypesPart111;
 begin
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator977);
 { ROUTE BehaviorClock.fraction_changed TO vt9_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator977.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator977.EventSet_fraction);
 OrientationInterpolator979 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator979.X3DName := 'vt10_OI';
 OrientationInterpolator979.FieldOrEvent('key', True).IsClauseNamesAdd('vt10_key');
@@ -6335,7 +6350,7 @@ OrientationInterpolator979.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vt10
 OrientationInterpolator979.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vt10_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator979);
 { ROUTE BehaviorClock.fraction_changed TO vt10_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator979.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator979.EventSet_fraction);
 OrientationInterpolator981 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator981.X3DName := 'vt11_OI';
 OrientationInterpolator981.FieldOrEvent('key', True).IsClauseNamesAdd('vt11_key');
@@ -6343,7 +6358,7 @@ OrientationInterpolator981.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vt11
 OrientationInterpolator981.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vt11_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator981);
 { ROUTE BehaviorClock.fraction_changed TO vt11_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator981.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator981.EventSet_fraction);
 OrientationInterpolator983 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator983.X3DName := 'vt12_OI';
 OrientationInterpolator983.FieldOrEvent('key', True).IsClauseNamesAdd('vt12_key');
@@ -6351,7 +6366,7 @@ OrientationInterpolator983.FieldOrEvent('keyValue', True).IsClauseNamesAdd('vt12
 OrientationInterpolator983.FieldOrEvent('value_changed', True).IsClauseNamesAdd('vt12_changed');
 ProtoDeclare21.Node.FdChildren.Add(OrientationInterpolator983);
 { ROUTE BehaviorClock.fraction_changed TO vt12_OI.set_fraction }
-ProtoDeclare21.Node.AddRoute(TimeSensor605.AnyEvent('fraction_changed', True), OrientationInterpolator983.EventSet_fraction);
+SafeAddRoute(ProtoDeclare21.Node, TimeSensor605.AnyEvent('fraction_changed', False), OrientationInterpolator983.EventSet_fraction);
 X3D0.AddPrototype(ProtoDeclare21);
 ProtoDeclare985 := CreateEmptyPrototype('HAnimBodyBehaviorChooser');
 ProtoDeclare985.X3DName := 'HAnimBodyBehaviorChooser';
@@ -6485,12 +6500,23 @@ ProtoInstance1016 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare2
 ProtoInstance1016.X3DName := 'BehaviorTest1';
 { only one PositionInterpolator key/keyValue definition for entire humanoid - optional }
 { must have paired overrides of each key/keyValue array being defined }
-if ProtoInstance1016.Field('HumanoidRoot_translation_key') <> nil then (ProtoInstance1016.Field('HumanoidRoot_translation_key') as TMFFloat).Send([0, 0.25, 0.5, 0.75, 1]);
-if ProtoInstance1016.Field('HumanoidRoot_translation_keyValue') <> nil then (ProtoInstance1016.Field('HumanoidRoot_translation_keyValue') as TMFVec3f).Send([Vector3(0, 0, 0), Vector3(0, 0, 10), Vector3(0, 0, 20), Vector3(0, 0, 30), Vector3(0, 0, 40), Vector3(0, 0, 50)]);
-if ProtoInstance1016.Field('r_ankle_key') <> nil then (ProtoInstance1016.Field('r_ankle_key') as TMFFloat).Send([0, 0.5, 1]);
-if ProtoInstance1016.Field('r_ankle_keyValue') <> nil then (ProtoInstance1016.Field('r_ankle_keyValue') as TMFRotation).Send([Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0.2), Vector4(0, 1, 0, 0.4)]);
-ProtoInstance1016Inst := ProtoInstance1016.Instantiate;
-Group19.FdChildren.Add(ProtoInstance1016Inst);
+if (ProtoInstance1016 <> nil) and (ProtoInstance1016.Field('HumanoidRoot_translation_key') <> nil) then (ProtoInstance1016.Field('HumanoidRoot_translation_key') as TMFFloat).Send([0, 0.25, 0.5, 0.75, 1]);
+if (ProtoInstance1016 <> nil) and (ProtoInstance1016.Field('HumanoidRoot_translation_keyValue') <> nil) then (ProtoInstance1016.Field('HumanoidRoot_translation_keyValue') as TMFVec3f).Send([Vector3(0, 0, 0), Vector3(0, 0, 10), Vector3(0, 0, 20), Vector3(0, 0, 30), Vector3(0, 0, 40), Vector3(0, 0, 50)]);
+if (ProtoInstance1016 <> nil) and (ProtoInstance1016.Field('r_ankle_key') <> nil) then (ProtoInstance1016.Field('r_ankle_key') as TMFFloat).Send([0, 0.5, 1]);
+if (ProtoInstance1016 <> nil) and (ProtoInstance1016.Field('r_ankle_keyValue') <> nil) then (ProtoInstance1016.Field('r_ankle_keyValue') as TMFRotation).Send([Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0.2), Vector4(0, 1, 0, 0.4)]);
+ProtoInstance1016Inst := nil;
+if ProtoInstance1016 <> nil then
+  try
+    ProtoInstance1016Inst := ProtoInstance1016.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance1016);
+      ProtoInstance1016Inst := nil;
+    end;
+  end;
+if ProtoInstance1016Inst <> nil then Group19.FdChildren.Add(ProtoInstance1016Inst);
 ProtoInstance1021 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare985);
 ProtoInstance1021.X3DName := 'ChooserTest';
 HAnimHumanoid1023 := THAnimHumanoidNode.Create;
@@ -6501,14 +6527,25 @@ end;
 
 procedure InitHAnimBehaviorPrototypesPart115;
 begin
-if ProtoInstance1021.Field('HumanoidArray') <> nil then (ProtoInstance1021.Field('HumanoidArray') as TMFNode).Clear;
-if ProtoInstance1021.Field('HumanoidArray') <> nil then (ProtoInstance1021.Field('HumanoidArray') as TMFNode).Add(HAnimHumanoid1023);
-if ProtoInstance1021.Field('whichBody') <> nil then (ProtoInstance1021.Field('whichBody') as TSFInt32).Value := 0;
-if ProtoInstance1021.Field('hAnimBehaviorNodes') <> nil then (ProtoInstance1021.Field('hAnimBehaviorNodes') as TMFNode).Clear;
-if ProtoInstance1021.Field('hAnimBehaviorNodes') <> nil then (ProtoInstance1021.Field('hAnimBehaviorNodes') as TMFNode).Add(ProtoInstance1016Inst);
-if ProtoInstance1021.Field('enabledBehaviorsArray') <> nil then (ProtoInstance1021.Field('enabledBehaviorsArray') as TMFBool).Send([True]);
-ProtoInstance1021Inst := ProtoInstance1021.Instantiate;
-Group19.FdChildren.Add(ProtoInstance1021Inst);
+if (ProtoInstance1021 <> nil) and (ProtoInstance1021.Field('HumanoidArray') <> nil) then (ProtoInstance1021.Field('HumanoidArray') as TMFNode).Clear;
+if (ProtoInstance1021 <> nil) and (ProtoInstance1021.Field('HumanoidArray') <> nil) then (ProtoInstance1021.Field('HumanoidArray') as TMFNode).Add(HAnimHumanoid1023);
+if (ProtoInstance1021 <> nil) and (ProtoInstance1021.Field('whichBody') <> nil) then (ProtoInstance1021.Field('whichBody') as TSFInt32).Value := 0;
+if (ProtoInstance1021 <> nil) and (ProtoInstance1021.Field('hAnimBehaviorNodes') <> nil) then (ProtoInstance1021.Field('hAnimBehaviorNodes') as TMFNode).Clear;
+if (ProtoInstance1016Inst <> nil) and (ProtoInstance1021 <> nil) and (ProtoInstance1021.Field('hAnimBehaviorNodes') <> nil) then (ProtoInstance1021.Field('hAnimBehaviorNodes') as TMFNode).Add(ProtoInstance1016Inst);
+if (ProtoInstance1021 <> nil) and (ProtoInstance1021.Field('enabledBehaviorsArray') <> nil) then (ProtoInstance1021.Field('enabledBehaviorsArray') as TMFBool).Send([True]);
+ProtoInstance1021Inst := nil;
+if ProtoInstance1021 <> nil then
+  try
+    ProtoInstance1021Inst := ProtoInstance1021.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance1021);
+      ProtoInstance1021Inst := nil;
+    end;
+  end;
+if ProtoInstance1021Inst <> nil then Group19.FdChildren.Add(ProtoInstance1021Inst);
 X3D0.AddChildren([Group19]);
 end;
 

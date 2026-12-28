@@ -123,7 +123,7 @@ Appearance23.Texture := ComposedCubeMapTexture25;
 ComposedShader32 := TComposedShaderNode.Create;
 ComposedShader32.X3DName := 'freewrlShader';
 ComposedShader32.Language := slGLSL;
-FieldVal33 := TSFVec3f.CreateEvent(ComposedShader32, 'chromaticDispertion', True);
+FieldVal33 := TSFVec3f.CreateEvent(ComposedShader32, 'chromaticDispersion', True);
 ComposedShader32.AddCustomFieldOrEvent(FieldVal33);
 FieldVal34 := TSFInt32.CreateEvent(ComposedShader32, 'fw_textureCoordGenType', True);
 ComposedShader32.AddCustomFieldOrEvent(FieldVal34);
@@ -154,7 +154,7 @@ ShaderPart44.SetUrl(['../shaders/freewrl_flowers_chromatic.vs', 'https://coderex
 ShaderPart44.ShaderType := stVertex;
 ComposedShader32.FdParts.Add(ShaderPart44);
 ShaderPart45 := TShaderPartNode.Create;
-ShaderPart45.SetUrl(['../shaders/freewrl_bubbles.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/freewrl_bubbles.fs']);
+ShaderPart45.SetUrl(['../shaders/freewrl.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/freewrl.fs']);
 ShaderPart45.ShaderType := stFragment;
 ComposedShader32.FdParts.Add(ShaderPart45);
 Appearance23.FdShaders.Add(ComposedShader32);

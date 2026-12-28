@@ -10,7 +10,22 @@ function CreateTongue: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -2449,9 +2464,9 @@ HAnimJoint26.FdChildren.Add(HAnimJoint31);
 HAnimHumanoid25.FdSkeleton.Add(HAnimJoint26);
 Group20.FdChildren.Add(HAnimHumanoid25);
 { ROUTE AnimationAdapter_JinMouthStretch.value_changed TO Tongue_MorphInterpolator_JinMouthStretch.weight }
-Group20.AddRoute(ScalarInterpolator24.AnyEvent('value_changed', True), HAnimDisplacer42.FdWeight.EventIn);
+SafeAddRoute(Group20, ScalarInterpolator24.AnyEvent('value_changed', False), HAnimDisplacer42.FdWeight.EventIn);
 { ROUTE JinMouthStretch_Clock.fraction_changed TO AnimationAdapter_JinMouthStretch.set_fraction }
-Group20.AddRoute(TimeSensor22.AnyEvent('fraction_changed', True), ScalarInterpolator24.EventSet_fraction);
+SafeAddRoute(Group20, TimeSensor22.AnyEvent('fraction_changed', False), ScalarInterpolator24.EventSet_fraction);
 X3D0.AddChildren([Group20]);
 end;
 

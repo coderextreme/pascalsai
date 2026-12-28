@@ -10,7 +10,7 @@ function Createplainflowers: TX3DRootNode;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, CastleDownload;
+uses Classes, SysUtils, X3DLoad, CastleVectors, CastleDownload, CastleLog;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -101,7 +101,12 @@ FieldDecl13.FieldOrEvent := FieldVal13;
 FieldVal13.ParentInterfaceDeclaration := FieldDecl13;
 X3DExternalPrototype11.InterfaceDeclarations.Add(FieldDecl13);
 if X3D0.BaseUrl <> '' then X3DExternalPrototype11.BaseUrl := X3D0.BaseUrl else X3DExternalPrototype11.BaseUrl := 'castle-data:/';
-X3DExternalPrototype11.LoadReferenced(X3D0.ForceVersion);
+try
+  X3DExternalPrototype11.LoadReferenced(X3D0.ForceVersion);
+except
+  on E: Exception do
+    WriteLnWarning('EXTERNPROTO', E.Message);
+end;
 X3D0.AddPrototype(X3DExternalPrototype11);
 ProtoDeclare14 := CreateEmptyPrototype('flower');
 ProtoDeclare14.X3DName := 'flower';
@@ -111,30 +116,107 @@ end;
 procedure InitplainflowersPart1;
 begin
 ProtoInstance17 := TX3DPrototypeNode.CreatePrototypeNode('', '', X3DExternalPrototype11);
-if ProtoInstance17.Field('vertex') <> nil then (ProtoInstance17.Field('vertex') as TMFString).Send(['../shaders/gl_flowers_plain.vs']);
-if ProtoInstance17.Field('fragment') <> nil then (ProtoInstance17.Field('fragment') as TMFString).Send(['../shaders/plain.fs']);
-ProtoInstance17Inst := ProtoInstance17.Instantiate;
-Group16.FdChildren.Add(ProtoInstance17Inst);
+if (ProtoInstance17 <> nil) and (ProtoInstance17.Field('vertex') <> nil) then (ProtoInstance17.Field('vertex') as TMFString).Send(['../shaders/gl_flowers_plain.vs']);
+if (ProtoInstance17 <> nil) and (ProtoInstance17.Field('fragment') <> nil) then (ProtoInstance17.Field('fragment') as TMFString).Send(['../shaders/plain.fs']);
+ProtoInstance17Inst := nil;
+if ProtoInstance17 <> nil then
+  try
+    ProtoInstance17Inst := ProtoInstance17.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance17);
+      ProtoInstance17Inst := nil;
+    end;
+  end;
+if ProtoInstance17Inst <> nil then Group16.FdChildren.Add(ProtoInstance17Inst);
 ProtoDeclare14.Node.FdChildren.Add(Group16);
 X3D0.AddPrototype(ProtoDeclare14);
 ProtoInstance20 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
-ProtoInstance20Inst := ProtoInstance20.Instantiate;
-Group10.FdChildren.Add(ProtoInstance20Inst);
+ProtoInstance20Inst := nil;
+if ProtoInstance20 <> nil then
+  try
+    ProtoInstance20Inst := ProtoInstance20.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance20);
+      ProtoInstance20Inst := nil;
+    end;
+  end;
+if ProtoInstance20Inst <> nil then Group10.FdChildren.Add(ProtoInstance20Inst);
 ProtoInstance21 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
-ProtoInstance21Inst := ProtoInstance21.Instantiate;
-Group10.FdChildren.Add(ProtoInstance21Inst);
+ProtoInstance21Inst := nil;
+if ProtoInstance21 <> nil then
+  try
+    ProtoInstance21Inst := ProtoInstance21.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance21);
+      ProtoInstance21Inst := nil;
+    end;
+  end;
+if ProtoInstance21Inst <> nil then Group10.FdChildren.Add(ProtoInstance21Inst);
 ProtoInstance22 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
-ProtoInstance22Inst := ProtoInstance22.Instantiate;
-Group10.FdChildren.Add(ProtoInstance22Inst);
+ProtoInstance22Inst := nil;
+if ProtoInstance22 <> nil then
+  try
+    ProtoInstance22Inst := ProtoInstance22.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance22);
+      ProtoInstance22Inst := nil;
+    end;
+  end;
+if ProtoInstance22Inst <> nil then Group10.FdChildren.Add(ProtoInstance22Inst);
 ProtoInstance23 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
-ProtoInstance23Inst := ProtoInstance23.Instantiate;
-Group10.FdChildren.Add(ProtoInstance23Inst);
+ProtoInstance23Inst := nil;
+if ProtoInstance23 <> nil then
+  try
+    ProtoInstance23Inst := ProtoInstance23.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance23);
+      ProtoInstance23Inst := nil;
+    end;
+  end;
+if ProtoInstance23Inst <> nil then Group10.FdChildren.Add(ProtoInstance23Inst);
 ProtoInstance24 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
-ProtoInstance24Inst := ProtoInstance24.Instantiate;
-Group10.FdChildren.Add(ProtoInstance24Inst);
+ProtoInstance24Inst := nil;
+if ProtoInstance24 <> nil then
+  try
+    ProtoInstance24Inst := ProtoInstance24.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance24);
+      ProtoInstance24Inst := nil;
+    end;
+  end;
+if ProtoInstance24Inst <> nil then Group10.FdChildren.Add(ProtoInstance24Inst);
 ProtoInstance25 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
-ProtoInstance25Inst := ProtoInstance25.Instantiate;
-Group10.FdChildren.Add(ProtoInstance25Inst);
+ProtoInstance25Inst := nil;
+if ProtoInstance25 <> nil then
+  try
+    ProtoInstance25Inst := ProtoInstance25.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance25);
+      ProtoInstance25Inst := nil;
+    end;
+  end;
+if ProtoInstance25Inst <> nil then Group10.FdChildren.Add(ProtoInstance25Inst);
 Group7.FdChildren.Add(Group10);
 X3D0.AddChildren([Group7]);
 end;

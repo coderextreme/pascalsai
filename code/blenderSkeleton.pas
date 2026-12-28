@@ -10,7 +10,22 @@ function CreateblenderSkeleton: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -5030,7 +5045,7 @@ ProximitySensor1204.X3DName := 'Armature_Close';
 ProximitySensor1204.Size := Vector3(1000000, 1000000, 1000000);
 Group8.FdChildren.Add(ProximitySensor1204);
 { ROUTE Armature_Close.enterTime TO Armature_Clock.startTime }
-Group8.AddRoute(ProximitySensor1204.EventEnterTime, TimeSensor1203.FdStartTime.EventIn);
+SafeAddRoute(Group8, ProximitySensor1204.EventEnterTime, TimeSensor1203.FdStartTime.EventIn);
 OrientationInterpolator1206 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator1206.X3DName := 'Armature_OI_sacrum';
 OrientationInterpolator1206.SetKey([0, 1]);
@@ -5834,645 +5849,645 @@ OrientationInterpolator1351.SetKey([0, 1]);
 OrientationInterpolator1351.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 Group8.FdChildren.Add(OrientationInterpolator1351);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_sacrum.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1206.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1206.EventSet_fraction);
 { ROUTE Armature_OI_sacrum.value_changed TO hanim_sacrum.rotation }
-Group8.AddRoute(OrientationInterpolator1206.AnyEvent('value_changed', True), HAnimJoint35.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1206.AnyEvent('value_changed', False), HAnimJoint35.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_pelvis.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1207.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1207.EventSet_fraction);
 { ROUTE Armature_OI_pelvis.value_changed TO hanim_pelvis.rotation }
-Group8.AddRoute(OrientationInterpolator1207.AnyEvent('value_changed', True), HAnimJoint43.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1207.AnyEvent('value_changed', False), HAnimJoint43.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_thigh.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1208.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1208.EventSet_fraction);
 { ROUTE Armature_OI_l_thigh.value_changed TO hanim_l_thigh.rotation }
-Group8.AddRoute(OrientationInterpolator1208.AnyEvent('value_changed', True), HAnimJoint51.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1208.AnyEvent('value_changed', False), HAnimJoint51.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_calf.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1209.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1209.EventSet_fraction);
 { ROUTE Armature_OI_l_calf.value_changed TO hanim_l_calf.rotation }
-Group8.AddRoute(OrientationInterpolator1209.AnyEvent('value_changed', True), HAnimJoint59.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1209.AnyEvent('value_changed', False), HAnimJoint59.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_talus.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1210.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1210.EventSet_fraction);
 { ROUTE Armature_OI_l_talus.value_changed TO hanim_l_talus.rotation }
-Group8.AddRoute(OrientationInterpolator1210.AnyEvent('value_changed', True), HAnimJoint67.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1210.AnyEvent('value_changed', False), HAnimJoint67.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_navicular.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1211.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1211.EventSet_fraction);
 { ROUTE Armature_OI_l_navicular.value_changed TO hanim_l_navicular.rotation }
-Group8.AddRoute(OrientationInterpolator1211.AnyEvent('value_changed', True), HAnimJoint75.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1211.AnyEvent('value_changed', False), HAnimJoint75.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_cuneiform_1.set_fraction }
 end;
 
 procedure InitblenderSkeletonPart109;
 begin
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1212.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1212.EventSet_fraction);
 { ROUTE Armature_OI_l_cuneiform_1.value_changed TO hanim_l_cuneiform_1.rotation }
-Group8.AddRoute(OrientationInterpolator1212.AnyEvent('value_changed', True), HAnimJoint83.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1212.AnyEvent('value_changed', False), HAnimJoint83.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metatarsal_1.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1213.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1213.EventSet_fraction);
 { ROUTE Armature_OI_l_metatarsal_1.value_changed TO hanim_l_metatarsal_1.rotation }
-Group8.AddRoute(OrientationInterpolator1213.AnyEvent('value_changed', True), HAnimJoint91.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1213.AnyEvent('value_changed', False), HAnimJoint91.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_proximal_phalanx_1.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1214.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1214.EventSet_fraction);
 { ROUTE Armature_OI_l_tarsal_proximal_phalanx_1.value_changed TO hanim_l_tarsal_proximal_phalanx_1.rotation }
-Group8.AddRoute(OrientationInterpolator1214.AnyEvent('value_changed', True), HAnimJoint99.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1214.AnyEvent('value_changed', False), HAnimJoint99.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_distal_phalanx_1.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1215.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1215.EventSet_fraction);
 { ROUTE Armature_OI_l_tarsal_distal_phalanx_1.value_changed TO hanim_l_tarsal_distal_phalanx_1.rotation }
-Group8.AddRoute(OrientationInterpolator1215.AnyEvent('value_changed', True), HAnimJoint107.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1215.AnyEvent('value_changed', False), HAnimJoint107.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_cuneiform_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1216.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1216.EventSet_fraction);
 { ROUTE Armature_OI_l_cuneiform_2.value_changed TO hanim_l_cuneiform_2.rotation }
-Group8.AddRoute(OrientationInterpolator1216.AnyEvent('value_changed', True), HAnimJoint115.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1216.AnyEvent('value_changed', False), HAnimJoint115.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metatarsal_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1217.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1217.EventSet_fraction);
 { ROUTE Armature_OI_l_metatarsal_2.value_changed TO hanim_l_metatarsal_2.rotation }
-Group8.AddRoute(OrientationInterpolator1217.AnyEvent('value_changed', True), HAnimJoint123.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1217.AnyEvent('value_changed', False), HAnimJoint123.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_proximal_phalanx_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1218.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1218.EventSet_fraction);
 { ROUTE Armature_OI_l_tarsal_proximal_phalanx_2.value_changed TO hanim_l_tarsal_proximal_phalanx_2.rotation }
-Group8.AddRoute(OrientationInterpolator1218.AnyEvent('value_changed', True), HAnimJoint131.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1218.AnyEvent('value_changed', False), HAnimJoint131.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_middle_phalanx_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1219.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1219.EventSet_fraction);
 { ROUTE Armature_OI_l_tarsal_middle_phalanx_2.value_changed TO hanim_l_tarsal_middle_phalanx_2.rotation }
-Group8.AddRoute(OrientationInterpolator1219.AnyEvent('value_changed', True), HAnimJoint139.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1219.AnyEvent('value_changed', False), HAnimJoint139.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_distal_phalanx_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1220.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1220.EventSet_fraction);
 { ROUTE Armature_OI_l_tarsal_distal_phalanx_2.value_changed TO hanim_l_tarsal_distal_phalanx_2.rotation }
-Group8.AddRoute(OrientationInterpolator1220.AnyEvent('value_changed', True), HAnimJoint147.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1220.AnyEvent('value_changed', False), HAnimJoint147.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_cuneiform_3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1221.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1221.EventSet_fraction);
 { ROUTE Armature_OI_l_cuneiform_3.value_changed TO hanim_l_cuneiform_3.rotation }
-Group8.AddRoute(OrientationInterpolator1221.AnyEvent('value_changed', True), HAnimJoint155.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1221.AnyEvent('value_changed', False), HAnimJoint155.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metatarsal_3.set_fraction }
 end;
 
 procedure InitblenderSkeletonPart110;
 begin
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1222.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1222.EventSet_fraction);
 { ROUTE Armature_OI_l_metatarsal_3.value_changed TO hanim_l_metatarsal_3.rotation }
-Group8.AddRoute(OrientationInterpolator1222.AnyEvent('value_changed', True), HAnimJoint163.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1222.AnyEvent('value_changed', False), HAnimJoint163.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_proximal_phalanx_3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1223.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1223.EventSet_fraction);
 { ROUTE Armature_OI_l_tarsal_proximal_phalanx_3.value_changed TO hanim_l_tarsal_proximal_phalanx_3.rotation }
-Group8.AddRoute(OrientationInterpolator1223.AnyEvent('value_changed', True), HAnimJoint171.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1223.AnyEvent('value_changed', False), HAnimJoint171.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_middle_phalanx_3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1224.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1224.EventSet_fraction);
 { ROUTE Armature_OI_l_tarsal_middle_phalanx_3.value_changed TO hanim_l_tarsal_middle_phalanx_3.rotation }
-Group8.AddRoute(OrientationInterpolator1224.AnyEvent('value_changed', True), HAnimJoint179.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1224.AnyEvent('value_changed', False), HAnimJoint179.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_distal_phalanx_3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1225.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1225.EventSet_fraction);
 { ROUTE Armature_OI_l_tarsal_distal_phalanx_3.value_changed TO hanim_l_tarsal_distal_phalanx_3.rotation }
-Group8.AddRoute(OrientationInterpolator1225.AnyEvent('value_changed', True), HAnimJoint187.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1225.AnyEvent('value_changed', False), HAnimJoint187.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_calcaneus.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1226.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1226.EventSet_fraction);
 { ROUTE Armature_OI_l_calcaneus.value_changed TO hanim_l_calcaneus.rotation }
-Group8.AddRoute(OrientationInterpolator1226.AnyEvent('value_changed', True), HAnimJoint195.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1226.AnyEvent('value_changed', False), HAnimJoint195.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_cuboid.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1227.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1227.EventSet_fraction);
 { ROUTE Armature_OI_l_cuboid.value_changed TO hanim_l_cuboid.rotation }
-Group8.AddRoute(OrientationInterpolator1227.AnyEvent('value_changed', True), HAnimJoint203.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1227.AnyEvent('value_changed', False), HAnimJoint203.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metatarsal_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1228.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1228.EventSet_fraction);
 { ROUTE Armature_OI_l_metatarsal_4.value_changed TO hanim_l_metatarsal_4.rotation }
-Group8.AddRoute(OrientationInterpolator1228.AnyEvent('value_changed', True), HAnimJoint211.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1228.AnyEvent('value_changed', False), HAnimJoint211.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_proximal_phalanx_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1229.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1229.EventSet_fraction);
 { ROUTE Armature_OI_l_tarsal_proximal_phalanx_4.value_changed TO hanim_l_tarsal_proximal_phalanx_4.rotation }
-Group8.AddRoute(OrientationInterpolator1229.AnyEvent('value_changed', True), HAnimJoint219.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1229.AnyEvent('value_changed', False), HAnimJoint219.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_middle_phalanx_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1230.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1230.EventSet_fraction);
 { ROUTE Armature_OI_l_tarsal_middle_phalanx_4.value_changed TO hanim_l_tarsal_middle_phalanx_4.rotation }
-Group8.AddRoute(OrientationInterpolator1230.AnyEvent('value_changed', True), HAnimJoint227.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1230.AnyEvent('value_changed', False), HAnimJoint227.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_distal_phalanx_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1231.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1231.EventSet_fraction);
 { ROUTE Armature_OI_l_tarsal_distal_phalanx_4.value_changed TO hanim_l_tarsal_distal_phalanx_4.rotation }
-Group8.AddRoute(OrientationInterpolator1231.AnyEvent('value_changed', True), HAnimJoint235.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1231.AnyEvent('value_changed', False), HAnimJoint235.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metatarsal_5.set_fraction }
 end;
 
 procedure InitblenderSkeletonPart111;
 begin
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1232.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1232.EventSet_fraction);
 { ROUTE Armature_OI_l_metatarsal_5.value_changed TO hanim_l_metatarsal_5.rotation }
-Group8.AddRoute(OrientationInterpolator1232.AnyEvent('value_changed', True), HAnimJoint243.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1232.AnyEvent('value_changed', False), HAnimJoint243.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_proximal_phalanx_5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1233.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1233.EventSet_fraction);
 { ROUTE Armature_OI_l_tarsal_proximal_phalanx_5.value_changed TO hanim_l_tarsal_proximal_phalanx_5.rotation }
-Group8.AddRoute(OrientationInterpolator1233.AnyEvent('value_changed', True), HAnimJoint251.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1233.AnyEvent('value_changed', False), HAnimJoint251.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_middle_phalanx_5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1234.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1234.EventSet_fraction);
 { ROUTE Armature_OI_l_tarsal_middle_phalanx_5.value_changed TO hanim_l_tarsal_middle_phalanx_5.rotation }
-Group8.AddRoute(OrientationInterpolator1234.AnyEvent('value_changed', True), HAnimJoint259.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1234.AnyEvent('value_changed', False), HAnimJoint259.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_tarsal_distal_phalanx_5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1235.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1235.EventSet_fraction);
 { ROUTE Armature_OI_l_tarsal_distal_phalanx_5.value_changed TO hanim_l_tarsal_distal_phalanx_5.rotation }
-Group8.AddRoute(OrientationInterpolator1235.AnyEvent('value_changed', True), HAnimJoint267.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1235.AnyEvent('value_changed', False), HAnimJoint267.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_thigh.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1236.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1236.EventSet_fraction);
 { ROUTE Armature_OI_r_thigh.value_changed TO hanim_r_thigh.rotation }
-Group8.AddRoute(OrientationInterpolator1236.AnyEvent('value_changed', True), HAnimJoint275.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1236.AnyEvent('value_changed', False), HAnimJoint275.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_calf.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1237.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1237.EventSet_fraction);
 { ROUTE Armature_OI_r_calf.value_changed TO hanim_r_calf.rotation }
-Group8.AddRoute(OrientationInterpolator1237.AnyEvent('value_changed', True), HAnimJoint283.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1237.AnyEvent('value_changed', False), HAnimJoint283.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_talus.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1238.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1238.EventSet_fraction);
 { ROUTE Armature_OI_r_talus.value_changed TO hanim_r_talus.rotation }
-Group8.AddRoute(OrientationInterpolator1238.AnyEvent('value_changed', True), HAnimJoint291.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1238.AnyEvent('value_changed', False), HAnimJoint291.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_navicular.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1239.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1239.EventSet_fraction);
 { ROUTE Armature_OI_r_navicular.value_changed TO hanim_r_navicular.rotation }
-Group8.AddRoute(OrientationInterpolator1239.AnyEvent('value_changed', True), HAnimJoint299.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1239.AnyEvent('value_changed', False), HAnimJoint299.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_cuneiform_1.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1240.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1240.EventSet_fraction);
 { ROUTE Armature_OI_r_cuneiform_1.value_changed TO hanim_r_cuneiform_1.rotation }
-Group8.AddRoute(OrientationInterpolator1240.AnyEvent('value_changed', True), HAnimJoint307.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1240.AnyEvent('value_changed', False), HAnimJoint307.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metatarsal_1.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1241.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1241.EventSet_fraction);
 { ROUTE Armature_OI_r_metatarsal_1.value_changed TO hanim_r_metatarsal_1.rotation }
-Group8.AddRoute(OrientationInterpolator1241.AnyEvent('value_changed', True), HAnimJoint315.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1241.AnyEvent('value_changed', False), HAnimJoint315.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_proximal_phalanx_1.set_fraction }
 end;
 
 procedure InitblenderSkeletonPart112;
 begin
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1242.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1242.EventSet_fraction);
 { ROUTE Armature_OI_r_tarsal_proximal_phalanx_1.value_changed TO hanim_r_tarsal_proximal_phalanx_1.rotation }
-Group8.AddRoute(OrientationInterpolator1242.AnyEvent('value_changed', True), HAnimJoint323.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1242.AnyEvent('value_changed', False), HAnimJoint323.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_distal_phalanx_1.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1243.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1243.EventSet_fraction);
 { ROUTE Armature_OI_r_tarsal_distal_phalanx_1.value_changed TO hanim_r_tarsal_distal_phalanx_1.rotation }
-Group8.AddRoute(OrientationInterpolator1243.AnyEvent('value_changed', True), HAnimJoint331.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1243.AnyEvent('value_changed', False), HAnimJoint331.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_cuneiform_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1244.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1244.EventSet_fraction);
 { ROUTE Armature_OI_r_cuneiform_2.value_changed TO hanim_r_cuneiform_2.rotation }
-Group8.AddRoute(OrientationInterpolator1244.AnyEvent('value_changed', True), HAnimJoint339.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1244.AnyEvent('value_changed', False), HAnimJoint339.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metatarsal_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1245.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1245.EventSet_fraction);
 { ROUTE Armature_OI_r_metatarsal_2.value_changed TO hanim_r_metatarsal_2.rotation }
-Group8.AddRoute(OrientationInterpolator1245.AnyEvent('value_changed', True), HAnimJoint347.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1245.AnyEvent('value_changed', False), HAnimJoint347.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_proximal_phalanx_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1246.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1246.EventSet_fraction);
 { ROUTE Armature_OI_r_tarsal_proximal_phalanx_2.value_changed TO hanim_r_tarsal_proximal_phalanx_2.rotation }
-Group8.AddRoute(OrientationInterpolator1246.AnyEvent('value_changed', True), HAnimJoint355.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1246.AnyEvent('value_changed', False), HAnimJoint355.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_middle_phalanx_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1247.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1247.EventSet_fraction);
 { ROUTE Armature_OI_r_tarsal_middle_phalanx_2.value_changed TO hanim_r_tarsal_middle_phalanx_2.rotation }
-Group8.AddRoute(OrientationInterpolator1247.AnyEvent('value_changed', True), HAnimJoint363.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1247.AnyEvent('value_changed', False), HAnimJoint363.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_distal_phalanx_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1248.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1248.EventSet_fraction);
 { ROUTE Armature_OI_r_tarsal_distal_phalanx_2.value_changed TO hanim_r_tarsal_distal_phalanx_2.rotation }
-Group8.AddRoute(OrientationInterpolator1248.AnyEvent('value_changed', True), HAnimJoint371.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1248.AnyEvent('value_changed', False), HAnimJoint371.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_cuneiform_3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1249.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1249.EventSet_fraction);
 { ROUTE Armature_OI_r_cuneiform_3.value_changed TO hanim_r_cuneiform_3.rotation }
-Group8.AddRoute(OrientationInterpolator1249.AnyEvent('value_changed', True), HAnimJoint379.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1249.AnyEvent('value_changed', False), HAnimJoint379.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metatarsal_3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1250.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1250.EventSet_fraction);
 { ROUTE Armature_OI_r_metatarsal_3.value_changed TO hanim_r_metatarsal_3.rotation }
-Group8.AddRoute(OrientationInterpolator1250.AnyEvent('value_changed', True), HAnimJoint387.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1250.AnyEvent('value_changed', False), HAnimJoint387.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_proximal_phalanx_3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1251.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1251.EventSet_fraction);
 { ROUTE Armature_OI_r_tarsal_proximal_phalanx_3.value_changed TO hanim_r_tarsal_proximal_phalanx_3.rotation }
-Group8.AddRoute(OrientationInterpolator1251.AnyEvent('value_changed', True), HAnimJoint395.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1251.AnyEvent('value_changed', False), HAnimJoint395.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_middle_phalanx_3.set_fraction }
 end;
 
 procedure InitblenderSkeletonPart113;
 begin
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1252.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1252.EventSet_fraction);
 { ROUTE Armature_OI_r_tarsal_middle_phalanx_3.value_changed TO hanim_r_tarsal_middle_phalanx_3.rotation }
-Group8.AddRoute(OrientationInterpolator1252.AnyEvent('value_changed', True), HAnimJoint403.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1252.AnyEvent('value_changed', False), HAnimJoint403.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_distal_phalanx_3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1253.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1253.EventSet_fraction);
 { ROUTE Armature_OI_r_tarsal_distal_phalanx_3.value_changed TO hanim_r_tarsal_distal_phalanx_3.rotation }
-Group8.AddRoute(OrientationInterpolator1253.AnyEvent('value_changed', True), HAnimJoint411.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1253.AnyEvent('value_changed', False), HAnimJoint411.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_calcaneus.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1254.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1254.EventSet_fraction);
 { ROUTE Armature_OI_r_calcaneus.value_changed TO hanim_r_calcaneus.rotation }
-Group8.AddRoute(OrientationInterpolator1254.AnyEvent('value_changed', True), HAnimJoint419.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1254.AnyEvent('value_changed', False), HAnimJoint419.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_cuboid.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1255.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1255.EventSet_fraction);
 { ROUTE Armature_OI_r_cuboid.value_changed TO hanim_r_cuboid.rotation }
-Group8.AddRoute(OrientationInterpolator1255.AnyEvent('value_changed', True), HAnimJoint427.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1255.AnyEvent('value_changed', False), HAnimJoint427.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metatarsal_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1256.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1256.EventSet_fraction);
 { ROUTE Armature_OI_r_metatarsal_4.value_changed TO hanim_r_metatarsal_4.rotation }
-Group8.AddRoute(OrientationInterpolator1256.AnyEvent('value_changed', True), HAnimJoint435.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1256.AnyEvent('value_changed', False), HAnimJoint435.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_proximal_phalanx_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1257.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1257.EventSet_fraction);
 { ROUTE Armature_OI_r_tarsal_proximal_phalanx_4.value_changed TO hanim_r_tarsal_proximal_phalanx_4.rotation }
-Group8.AddRoute(OrientationInterpolator1257.AnyEvent('value_changed', True), HAnimJoint443.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1257.AnyEvent('value_changed', False), HAnimJoint443.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_middle_phalanx_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1258.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1258.EventSet_fraction);
 { ROUTE Armature_OI_r_tarsal_middle_phalanx_4.value_changed TO hanim_r_tarsal_middle_phalanx_4.rotation }
-Group8.AddRoute(OrientationInterpolator1258.AnyEvent('value_changed', True), HAnimJoint451.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1258.AnyEvent('value_changed', False), HAnimJoint451.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_distal_phalanx_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1259.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1259.EventSet_fraction);
 { ROUTE Armature_OI_r_tarsal_distal_phalanx_4.value_changed TO hanim_r_tarsal_distal_phalanx_4.rotation }
-Group8.AddRoute(OrientationInterpolator1259.AnyEvent('value_changed', True), HAnimJoint459.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1259.AnyEvent('value_changed', False), HAnimJoint459.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metatarsal_5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1260.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1260.EventSet_fraction);
 { ROUTE Armature_OI_r_metatarsal_5.value_changed TO hanim_r_metatarsal_5.rotation }
-Group8.AddRoute(OrientationInterpolator1260.AnyEvent('value_changed', True), HAnimJoint467.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1260.AnyEvent('value_changed', False), HAnimJoint467.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_proximal_phalanx_5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1261.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1261.EventSet_fraction);
 { ROUTE Armature_OI_r_tarsal_proximal_phalanx_5.value_changed TO hanim_r_tarsal_proximal_phalanx_5.rotation }
-Group8.AddRoute(OrientationInterpolator1261.AnyEvent('value_changed', True), HAnimJoint475.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1261.AnyEvent('value_changed', False), HAnimJoint475.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_middle_phalanx_5.set_fraction }
 end;
 
 procedure InitblenderSkeletonPart114;
 begin
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1262.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1262.EventSet_fraction);
 { ROUTE Armature_OI_r_tarsal_middle_phalanx_5.value_changed TO hanim_r_tarsal_middle_phalanx_5.rotation }
-Group8.AddRoute(OrientationInterpolator1262.AnyEvent('value_changed', True), HAnimJoint483.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1262.AnyEvent('value_changed', False), HAnimJoint483.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_tarsal_distal_phalanx_5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1263.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1263.EventSet_fraction);
 { ROUTE Armature_OI_r_tarsal_distal_phalanx_5.value_changed TO hanim_r_tarsal_distal_phalanx_5.rotation }
-Group8.AddRoute(OrientationInterpolator1263.AnyEvent('value_changed', True), HAnimJoint491.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1263.AnyEvent('value_changed', False), HAnimJoint491.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1264.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1264.EventSet_fraction);
 { ROUTE Armature_OI_l5.value_changed TO hanim_l5.rotation }
-Group8.AddRoute(OrientationInterpolator1264.AnyEvent('value_changed', True), HAnimJoint499.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1264.AnyEvent('value_changed', False), HAnimJoint499.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1265.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1265.EventSet_fraction);
 { ROUTE Armature_OI_l4.value_changed TO hanim_l4.rotation }
-Group8.AddRoute(OrientationInterpolator1265.AnyEvent('value_changed', True), HAnimJoint507.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1265.AnyEvent('value_changed', False), HAnimJoint507.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1266.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1266.EventSet_fraction);
 { ROUTE Armature_OI_l3.value_changed TO hanim_l3.rotation }
-Group8.AddRoute(OrientationInterpolator1266.AnyEvent('value_changed', True), HAnimJoint515.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1266.AnyEvent('value_changed', False), HAnimJoint515.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1267.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1267.EventSet_fraction);
 { ROUTE Armature_OI_l2.value_changed TO hanim_l2.rotation }
-Group8.AddRoute(OrientationInterpolator1267.AnyEvent('value_changed', True), HAnimJoint523.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1267.AnyEvent('value_changed', False), HAnimJoint523.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l1.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1268.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1268.EventSet_fraction);
 { ROUTE Armature_OI_l1.value_changed TO hanim_l1.rotation }
-Group8.AddRoute(OrientationInterpolator1268.AnyEvent('value_changed', True), HAnimJoint531.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1268.AnyEvent('value_changed', False), HAnimJoint531.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_t12.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1269.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1269.EventSet_fraction);
 { ROUTE Armature_OI_t12.value_changed TO hanim_t12.rotation }
-Group8.AddRoute(OrientationInterpolator1269.AnyEvent('value_changed', True), HAnimJoint539.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1269.AnyEvent('value_changed', False), HAnimJoint539.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_t11.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1270.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1270.EventSet_fraction);
 { ROUTE Armature_OI_t11.value_changed TO hanim_t11.rotation }
-Group8.AddRoute(OrientationInterpolator1270.AnyEvent('value_changed', True), HAnimJoint547.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1270.AnyEvent('value_changed', False), HAnimJoint547.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_t10.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1271.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1271.EventSet_fraction);
 { ROUTE Armature_OI_t10.value_changed TO hanim_t10.rotation }
-Group8.AddRoute(OrientationInterpolator1271.AnyEvent('value_changed', True), HAnimJoint555.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1271.AnyEvent('value_changed', False), HAnimJoint555.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_t9.set_fraction }
 end;
 
 procedure InitblenderSkeletonPart115;
 begin
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1272.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1272.EventSet_fraction);
 { ROUTE Armature_OI_t9.value_changed TO hanim_t9.rotation }
-Group8.AddRoute(OrientationInterpolator1272.AnyEvent('value_changed', True), HAnimJoint563.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1272.AnyEvent('value_changed', False), HAnimJoint563.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_t8.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1273.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1273.EventSet_fraction);
 { ROUTE Armature_OI_t8.value_changed TO hanim_t8.rotation }
-Group8.AddRoute(OrientationInterpolator1273.AnyEvent('value_changed', True), HAnimJoint571.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1273.AnyEvent('value_changed', False), HAnimJoint571.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_t7.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1274.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1274.EventSet_fraction);
 { ROUTE Armature_OI_t7.value_changed TO hanim_t7.rotation }
-Group8.AddRoute(OrientationInterpolator1274.AnyEvent('value_changed', True), HAnimJoint579.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1274.AnyEvent('value_changed', False), HAnimJoint579.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_t6.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1275.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1275.EventSet_fraction);
 { ROUTE Armature_OI_t6.value_changed TO hanim_t6.rotation }
-Group8.AddRoute(OrientationInterpolator1275.AnyEvent('value_changed', True), HAnimJoint587.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1275.AnyEvent('value_changed', False), HAnimJoint587.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_t5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1276.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1276.EventSet_fraction);
 { ROUTE Armature_OI_t5.value_changed TO hanim_t5.rotation }
-Group8.AddRoute(OrientationInterpolator1276.AnyEvent('value_changed', True), HAnimJoint595.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1276.AnyEvent('value_changed', False), HAnimJoint595.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_t4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1277.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1277.EventSet_fraction);
 { ROUTE Armature_OI_t4.value_changed TO hanim_t4.rotation }
-Group8.AddRoute(OrientationInterpolator1277.AnyEvent('value_changed', True), HAnimJoint603.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1277.AnyEvent('value_changed', False), HAnimJoint603.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_t3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1278.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1278.EventSet_fraction);
 { ROUTE Armature_OI_t3.value_changed TO hanim_t3.rotation }
-Group8.AddRoute(OrientationInterpolator1278.AnyEvent('value_changed', True), HAnimJoint611.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1278.AnyEvent('value_changed', False), HAnimJoint611.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_t2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1279.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1279.EventSet_fraction);
 { ROUTE Armature_OI_t2.value_changed TO hanim_t2.rotation }
-Group8.AddRoute(OrientationInterpolator1279.AnyEvent('value_changed', True), HAnimJoint619.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1279.AnyEvent('value_changed', False), HAnimJoint619.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_t1.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1280.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1280.EventSet_fraction);
 { ROUTE Armature_OI_t1.value_changed TO hanim_t1.rotation }
-Group8.AddRoute(OrientationInterpolator1280.AnyEvent('value_changed', True), HAnimJoint627.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1280.AnyEvent('value_changed', False), HAnimJoint627.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_c7.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1281.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1281.EventSet_fraction);
 { ROUTE Armature_OI_c7.value_changed TO hanim_c7.rotation }
-Group8.AddRoute(OrientationInterpolator1281.AnyEvent('value_changed', True), HAnimJoint635.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1281.AnyEvent('value_changed', False), HAnimJoint635.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_c6.set_fraction }
 end;
 
 procedure InitblenderSkeletonPart116;
 begin
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1282.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1282.EventSet_fraction);
 { ROUTE Armature_OI_c6.value_changed TO hanim_c6.rotation }
-Group8.AddRoute(OrientationInterpolator1282.AnyEvent('value_changed', True), HAnimJoint643.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1282.AnyEvent('value_changed', False), HAnimJoint643.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_c5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1283.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1283.EventSet_fraction);
 { ROUTE Armature_OI_c5.value_changed TO hanim_c5.rotation }
-Group8.AddRoute(OrientationInterpolator1283.AnyEvent('value_changed', True), HAnimJoint651.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1283.AnyEvent('value_changed', False), HAnimJoint651.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_c4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1284.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1284.EventSet_fraction);
 { ROUTE Armature_OI_c4.value_changed TO hanim_c4.rotation }
-Group8.AddRoute(OrientationInterpolator1284.AnyEvent('value_changed', True), HAnimJoint659.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1284.AnyEvent('value_changed', False), HAnimJoint659.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_c3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1285.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1285.EventSet_fraction);
 { ROUTE Armature_OI_c3.value_changed TO hanim_c3.rotation }
-Group8.AddRoute(OrientationInterpolator1285.AnyEvent('value_changed', True), HAnimJoint667.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1285.AnyEvent('value_changed', False), HAnimJoint667.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_c2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1286.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1286.EventSet_fraction);
 { ROUTE Armature_OI_c2.value_changed TO hanim_c2.rotation }
-Group8.AddRoute(OrientationInterpolator1286.AnyEvent('value_changed', True), HAnimJoint675.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1286.AnyEvent('value_changed', False), HAnimJoint675.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_c1.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1287.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1287.EventSet_fraction);
 { ROUTE Armature_OI_c1.value_changed TO hanim_c1.rotation }
-Group8.AddRoute(OrientationInterpolator1287.AnyEvent('value_changed', True), HAnimJoint683.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1287.AnyEvent('value_changed', False), HAnimJoint683.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_skull.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1288.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1288.EventSet_fraction);
 { ROUTE Armature_OI_skull.value_changed TO hanim_skull.rotation }
-Group8.AddRoute(OrientationInterpolator1288.AnyEvent('value_changed', True), HAnimJoint691.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1288.AnyEvent('value_changed', False), HAnimJoint691.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_eyelid.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1289.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1289.EventSet_fraction);
 { ROUTE Armature_OI_l_eyelid.value_changed TO hanim_l_eyelid.rotation }
-Group8.AddRoute(OrientationInterpolator1289.AnyEvent('value_changed', True), HAnimJoint699.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1289.AnyEvent('value_changed', False), HAnimJoint699.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_eyelid.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1290.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1290.EventSet_fraction);
 { ROUTE Armature_OI_r_eyelid.value_changed TO hanim_r_eyelid.rotation }
-Group8.AddRoute(OrientationInterpolator1290.AnyEvent('value_changed', True), HAnimJoint707.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1290.AnyEvent('value_changed', False), HAnimJoint707.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_eyeball.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1291.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1291.EventSet_fraction);
 { ROUTE Armature_OI_l_eyeball.value_changed TO hanim_l_eyeball.rotation }
-Group8.AddRoute(OrientationInterpolator1291.AnyEvent('value_changed', True), HAnimJoint715.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1291.AnyEvent('value_changed', False), HAnimJoint715.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_eyeball.set_fraction }
 end;
 
 procedure InitblenderSkeletonPart117;
 begin
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1292.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1292.EventSet_fraction);
 { ROUTE Armature_OI_r_eyeball.value_changed TO hanim_r_eyeball.rotation }
-Group8.AddRoute(OrientationInterpolator1292.AnyEvent('value_changed', True), HAnimJoint723.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1292.AnyEvent('value_changed', False), HAnimJoint723.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_eyebrow.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1293.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1293.EventSet_fraction);
 { ROUTE Armature_OI_l_eyebrow.value_changed TO hanim_l_eyebrow.rotation }
-Group8.AddRoute(OrientationInterpolator1293.AnyEvent('value_changed', True), HAnimJoint731.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1293.AnyEvent('value_changed', False), HAnimJoint731.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_eyebrow.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1294.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1294.EventSet_fraction);
 { ROUTE Armature_OI_r_eyebrow.value_changed TO hanim_r_eyebrow.rotation }
-Group8.AddRoute(OrientationInterpolator1294.AnyEvent('value_changed', True), HAnimJoint739.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1294.AnyEvent('value_changed', False), HAnimJoint739.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_jaw.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1295.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1295.EventSet_fraction);
 { ROUTE Armature_OI_jaw.value_changed TO hanim_jaw.rotation }
-Group8.AddRoute(OrientationInterpolator1295.AnyEvent('value_changed', True), HAnimJoint747.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1295.AnyEvent('value_changed', False), HAnimJoint747.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_clavicle.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1296.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1296.EventSet_fraction);
 { ROUTE Armature_OI_l_clavicle.value_changed TO hanim_l_clavicle.rotation }
-Group8.AddRoute(OrientationInterpolator1296.AnyEvent('value_changed', True), HAnimJoint755.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1296.AnyEvent('value_changed', False), HAnimJoint755.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_scapula.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1297.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1297.EventSet_fraction);
 { ROUTE Armature_OI_l_scapula.value_changed TO hanim_l_scapula.rotation }
-Group8.AddRoute(OrientationInterpolator1297.AnyEvent('value_changed', True), HAnimJoint763.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1297.AnyEvent('value_changed', False), HAnimJoint763.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_upperarm.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1298.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1298.EventSet_fraction);
 { ROUTE Armature_OI_l_upperarm.value_changed TO hanim_l_upperarm.rotation }
-Group8.AddRoute(OrientationInterpolator1298.AnyEvent('value_changed', True), HAnimJoint771.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1298.AnyEvent('value_changed', False), HAnimJoint771.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_forearm.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1299.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1299.EventSet_fraction);
 { ROUTE Armature_OI_l_forearm.value_changed TO hanim_l_forearm.rotation }
-Group8.AddRoute(OrientationInterpolator1299.AnyEvent('value_changed', True), HAnimJoint779.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1299.AnyEvent('value_changed', False), HAnimJoint779.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1300.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1300.EventSet_fraction);
 { ROUTE Armature_OI_l_carpal.value_changed TO hanim_l_carpal.rotation }
-Group8.AddRoute(OrientationInterpolator1300.AnyEvent('value_changed', True), HAnimJoint787.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1300.AnyEvent('value_changed', False), HAnimJoint787.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_trapezium.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1301.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1301.EventSet_fraction);
 { ROUTE Armature_OI_l_trapezium.value_changed TO hanim_l_trapezium.rotation }
-Group8.AddRoute(OrientationInterpolator1301.AnyEvent('value_changed', True), HAnimJoint795.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1301.AnyEvent('value_changed', False), HAnimJoint795.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metacarpal_1.set_fraction }
 end;
 
 procedure InitblenderSkeletonPart118;
 begin
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1302.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1302.EventSet_fraction);
 { ROUTE Armature_OI_l_metacarpal_1.value_changed TO hanim_l_metacarpal_1.rotation }
-Group8.AddRoute(OrientationInterpolator1302.AnyEvent('value_changed', True), HAnimJoint803.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1302.AnyEvent('value_changed', False), HAnimJoint803.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_proximal_phalanx_1.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1303.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1303.EventSet_fraction);
 { ROUTE Armature_OI_l_carpal_proximal_phalanx_1.value_changed TO hanim_l_carpal_proximal_phalanx_1.rotation }
-Group8.AddRoute(OrientationInterpolator1303.AnyEvent('value_changed', True), HAnimJoint811.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1303.AnyEvent('value_changed', False), HAnimJoint811.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_distal_phalanx_1.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1304.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1304.EventSet_fraction);
 { ROUTE Armature_OI_l_carpal_distal_phalanx_1.value_changed TO hanim_l_carpal_distal_phalanx_1.rotation }
-Group8.AddRoute(OrientationInterpolator1304.AnyEvent('value_changed', True), HAnimJoint819.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1304.AnyEvent('value_changed', False), HAnimJoint819.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_trapezoid.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1305.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1305.EventSet_fraction);
 { ROUTE Armature_OI_l_trapezoid.value_changed TO hanim_l_trapezoid.rotation }
-Group8.AddRoute(OrientationInterpolator1305.AnyEvent('value_changed', True), HAnimJoint827.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1305.AnyEvent('value_changed', False), HAnimJoint827.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metacarpal_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1306.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1306.EventSet_fraction);
 { ROUTE Armature_OI_l_metacarpal_2.value_changed TO hanim_l_metacarpal_2.rotation }
-Group8.AddRoute(OrientationInterpolator1306.AnyEvent('value_changed', True), HAnimJoint835.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1306.AnyEvent('value_changed', False), HAnimJoint835.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_proximal_phalanx_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1307.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1307.EventSet_fraction);
 { ROUTE Armature_OI_l_carpal_proximal_phalanx_2.value_changed TO hanim_l_carpal_proximal_phalanx_2.rotation }
-Group8.AddRoute(OrientationInterpolator1307.AnyEvent('value_changed', True), HAnimJoint843.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1307.AnyEvent('value_changed', False), HAnimJoint843.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_middle_phalanx_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1308.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1308.EventSet_fraction);
 { ROUTE Armature_OI_l_carpal_middle_phalanx_2.value_changed TO hanim_l_carpal_middle_phalanx_2.rotation }
-Group8.AddRoute(OrientationInterpolator1308.AnyEvent('value_changed', True), HAnimJoint851.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1308.AnyEvent('value_changed', False), HAnimJoint851.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_distal_phalanx_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1309.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1309.EventSet_fraction);
 { ROUTE Armature_OI_l_carpal_distal_phalanx_2.value_changed TO hanim_l_carpal_distal_phalanx_2.rotation }
-Group8.AddRoute(OrientationInterpolator1309.AnyEvent('value_changed', True), HAnimJoint859.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1309.AnyEvent('value_changed', False), HAnimJoint859.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_capitate.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1310.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1310.EventSet_fraction);
 { ROUTE Armature_OI_l_capitate.value_changed TO hanim_l_capitate.rotation }
-Group8.AddRoute(OrientationInterpolator1310.AnyEvent('value_changed', True), HAnimJoint867.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1310.AnyEvent('value_changed', False), HAnimJoint867.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metacarpal_3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1311.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1311.EventSet_fraction);
 { ROUTE Armature_OI_l_metacarpal_3.value_changed TO hanim_l_metacarpal_3.rotation }
-Group8.AddRoute(OrientationInterpolator1311.AnyEvent('value_changed', True), HAnimJoint875.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1311.AnyEvent('value_changed', False), HAnimJoint875.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_proximal_phalanx_3.set_fraction }
 end;
 
 procedure InitblenderSkeletonPart119;
 begin
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1312.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1312.EventSet_fraction);
 { ROUTE Armature_OI_l_carpal_proximal_phalanx_3.value_changed TO hanim_l_carpal_proximal_phalanx_3.rotation }
-Group8.AddRoute(OrientationInterpolator1312.AnyEvent('value_changed', True), HAnimJoint883.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1312.AnyEvent('value_changed', False), HAnimJoint883.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_middle_phalanx_3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1313.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1313.EventSet_fraction);
 { ROUTE Armature_OI_l_carpal_middle_phalanx_3.value_changed TO hanim_l_carpal_middle_phalanx_3.rotation }
-Group8.AddRoute(OrientationInterpolator1313.AnyEvent('value_changed', True), HAnimJoint891.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1313.AnyEvent('value_changed', False), HAnimJoint891.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_distal_phalanx_3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1314.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1314.EventSet_fraction);
 { ROUTE Armature_OI_l_carpal_distal_phalanx_3.value_changed TO hanim_l_carpal_distal_phalanx_3.rotation }
-Group8.AddRoute(OrientationInterpolator1314.AnyEvent('value_changed', True), HAnimJoint899.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1314.AnyEvent('value_changed', False), HAnimJoint899.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_hamate.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1315.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1315.EventSet_fraction);
 { ROUTE Armature_OI_l_hamate.value_changed TO hanim_l_hamate.rotation }
-Group8.AddRoute(OrientationInterpolator1315.AnyEvent('value_changed', True), HAnimJoint907.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1315.AnyEvent('value_changed', False), HAnimJoint907.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metacarpal_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1316.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1316.EventSet_fraction);
 { ROUTE Armature_OI_l_metacarpal_4.value_changed TO hanim_l_metacarpal_4.rotation }
-Group8.AddRoute(OrientationInterpolator1316.AnyEvent('value_changed', True), HAnimJoint915.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1316.AnyEvent('value_changed', False), HAnimJoint915.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_proximal_phalanx_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1317.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1317.EventSet_fraction);
 { ROUTE Armature_OI_l_carpal_proximal_phalanx_4.value_changed TO hanim_l_carpal_proximal_phalanx_4.rotation }
-Group8.AddRoute(OrientationInterpolator1317.AnyEvent('value_changed', True), HAnimJoint923.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1317.AnyEvent('value_changed', False), HAnimJoint923.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_middle_phalanx_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1318.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1318.EventSet_fraction);
 { ROUTE Armature_OI_l_carpal_middle_phalanx_4.value_changed TO hanim_l_carpal_middle_phalanx_4.rotation }
-Group8.AddRoute(OrientationInterpolator1318.AnyEvent('value_changed', True), HAnimJoint931.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1318.AnyEvent('value_changed', False), HAnimJoint931.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_distal_phalanx_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1319.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1319.EventSet_fraction);
 { ROUTE Armature_OI_l_carpal_distal_phalanx_4.value_changed TO hanim_l_carpal_distal_phalanx_4.rotation }
-Group8.AddRoute(OrientationInterpolator1319.AnyEvent('value_changed', True), HAnimJoint939.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1319.AnyEvent('value_changed', False), HAnimJoint939.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_metacarpal_5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1320.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1320.EventSet_fraction);
 { ROUTE Armature_OI_l_metacarpal_5.value_changed TO hanim_l_metacarpal_5.rotation }
-Group8.AddRoute(OrientationInterpolator1320.AnyEvent('value_changed', True), HAnimJoint947.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1320.AnyEvent('value_changed', False), HAnimJoint947.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_proximal_phalanx_5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1321.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1321.EventSet_fraction);
 { ROUTE Armature_OI_l_carpal_proximal_phalanx_5.value_changed TO hanim_l_carpal_proximal_phalanx_5.rotation }
-Group8.AddRoute(OrientationInterpolator1321.AnyEvent('value_changed', True), HAnimJoint955.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1321.AnyEvent('value_changed', False), HAnimJoint955.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_middle_phalanx_5.set_fraction }
 end;
 
 procedure InitblenderSkeletonPart120;
 begin
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1322.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1322.EventSet_fraction);
 { ROUTE Armature_OI_l_carpal_middle_phalanx_5.value_changed TO hanim_l_carpal_middle_phalanx_5.rotation }
-Group8.AddRoute(OrientationInterpolator1322.AnyEvent('value_changed', True), HAnimJoint963.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1322.AnyEvent('value_changed', False), HAnimJoint963.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_l_carpal_distal_phalanx_5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1323.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1323.EventSet_fraction);
 { ROUTE Armature_OI_l_carpal_distal_phalanx_5.value_changed TO hanim_l_carpal_distal_phalanx_5.rotation }
-Group8.AddRoute(OrientationInterpolator1323.AnyEvent('value_changed', True), HAnimJoint971.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1323.AnyEvent('value_changed', False), HAnimJoint971.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_clavicle.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1324.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1324.EventSet_fraction);
 { ROUTE Armature_OI_r_clavicle.value_changed TO hanim_r_clavicle.rotation }
-Group8.AddRoute(OrientationInterpolator1324.AnyEvent('value_changed', True), HAnimJoint979.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1324.AnyEvent('value_changed', False), HAnimJoint979.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_scapula.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1325.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1325.EventSet_fraction);
 { ROUTE Armature_OI_r_scapula.value_changed TO hanim_r_scapula.rotation }
-Group8.AddRoute(OrientationInterpolator1325.AnyEvent('value_changed', True), HAnimJoint987.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1325.AnyEvent('value_changed', False), HAnimJoint987.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_upperarm.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1326.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1326.EventSet_fraction);
 { ROUTE Armature_OI_r_upperarm.value_changed TO hanim_r_upperarm.rotation }
-Group8.AddRoute(OrientationInterpolator1326.AnyEvent('value_changed', True), HAnimJoint995.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1326.AnyEvent('value_changed', False), HAnimJoint995.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_forearm.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1327.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1327.EventSet_fraction);
 { ROUTE Armature_OI_r_forearm.value_changed TO hanim_r_forearm.rotation }
-Group8.AddRoute(OrientationInterpolator1327.AnyEvent('value_changed', True), HAnimJoint1003.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1327.AnyEvent('value_changed', False), HAnimJoint1003.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1328.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1328.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal.value_changed TO hanim_r_carpal.rotation }
-Group8.AddRoute(OrientationInterpolator1328.AnyEvent('value_changed', True), HAnimJoint1011.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1328.AnyEvent('value_changed', False), HAnimJoint1011.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_trapezium.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1329.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1329.EventSet_fraction);
 { ROUTE Armature_OI_r_trapezium.value_changed TO hanim_r_trapezium.rotation }
-Group8.AddRoute(OrientationInterpolator1329.AnyEvent('value_changed', True), HAnimJoint1019.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1329.AnyEvent('value_changed', False), HAnimJoint1019.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metacarpal_1.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1330.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1330.EventSet_fraction);
 { ROUTE Armature_OI_r_metacarpal_1.value_changed TO hanim_r_metacarpal_1.rotation }
-Group8.AddRoute(OrientationInterpolator1330.AnyEvent('value_changed', True), HAnimJoint1027.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1330.AnyEvent('value_changed', False), HAnimJoint1027.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_proximal_phalanx_1.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1331.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1331.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_proximal_phalanx_1.value_changed TO hanim_r_carpal_proximal_phalanx_1.rotation }
-Group8.AddRoute(OrientationInterpolator1331.AnyEvent('value_changed', True), HAnimJoint1035.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1331.AnyEvent('value_changed', False), HAnimJoint1035.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_distal_phalanx_1.set_fraction }
 end;
 
 procedure InitblenderSkeletonPart121;
 begin
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1332.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1332.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_distal_phalanx_1.value_changed TO hanim_r_carpal_distal_phalanx_1.rotation }
-Group8.AddRoute(OrientationInterpolator1332.AnyEvent('value_changed', True), HAnimJoint1043.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1332.AnyEvent('value_changed', False), HAnimJoint1043.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_trapezoid.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1333.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1333.EventSet_fraction);
 { ROUTE Armature_OI_r_trapezoid.value_changed TO hanim_r_trapezoid.rotation }
-Group8.AddRoute(OrientationInterpolator1333.AnyEvent('value_changed', True), HAnimJoint1051.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1333.AnyEvent('value_changed', False), HAnimJoint1051.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metacarpal_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1334.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1334.EventSet_fraction);
 { ROUTE Armature_OI_r_metacarpal_2.value_changed TO hanim_r_metacarpal_2.rotation }
-Group8.AddRoute(OrientationInterpolator1334.AnyEvent('value_changed', True), HAnimJoint1059.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1334.AnyEvent('value_changed', False), HAnimJoint1059.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_proximal_phalanx_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1335.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1335.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_proximal_phalanx_2.value_changed TO hanim_r_carpal_proximal_phalanx_2.rotation }
-Group8.AddRoute(OrientationInterpolator1335.AnyEvent('value_changed', True), HAnimJoint1067.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1335.AnyEvent('value_changed', False), HAnimJoint1067.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_middle_phalanx_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1336.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1336.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_middle_phalanx_2.value_changed TO hanim_r_carpal_middle_phalanx_2.rotation }
-Group8.AddRoute(OrientationInterpolator1336.AnyEvent('value_changed', True), HAnimJoint1075.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1336.AnyEvent('value_changed', False), HAnimJoint1075.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_distal_phalanx_2.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1337.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1337.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_distal_phalanx_2.value_changed TO hanim_r_carpal_distal_phalanx_2.rotation }
-Group8.AddRoute(OrientationInterpolator1337.AnyEvent('value_changed', True), HAnimJoint1083.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1337.AnyEvent('value_changed', False), HAnimJoint1083.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_capitate.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1338.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1338.EventSet_fraction);
 { ROUTE Armature_OI_r_capitate.value_changed TO hanim_r_capitate.rotation }
-Group8.AddRoute(OrientationInterpolator1338.AnyEvent('value_changed', True), HAnimJoint1091.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1338.AnyEvent('value_changed', False), HAnimJoint1091.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metacarpal_3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1339.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1339.EventSet_fraction);
 { ROUTE Armature_OI_r_metacarpal_3.value_changed TO hanim_r_metacarpal_3.rotation }
-Group8.AddRoute(OrientationInterpolator1339.AnyEvent('value_changed', True), HAnimJoint1099.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1339.AnyEvent('value_changed', False), HAnimJoint1099.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_proximal_phalanx_3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1340.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1340.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_proximal_phalanx_3.value_changed TO hanim_r_carpal_proximal_phalanx_3.rotation }
-Group8.AddRoute(OrientationInterpolator1340.AnyEvent('value_changed', True), HAnimJoint1107.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1340.AnyEvent('value_changed', False), HAnimJoint1107.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_middle_phalanx_3.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1341.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1341.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_middle_phalanx_3.value_changed TO hanim_r_carpal_middle_phalanx_3.rotation }
-Group8.AddRoute(OrientationInterpolator1341.AnyEvent('value_changed', True), HAnimJoint1115.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1341.AnyEvent('value_changed', False), HAnimJoint1115.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_distal_phalanx_3.set_fraction }
 end;
 
 procedure InitblenderSkeletonPart122;
 begin
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1342.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1342.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_distal_phalanx_3.value_changed TO hanim_r_carpal_distal_phalanx_3.rotation }
-Group8.AddRoute(OrientationInterpolator1342.AnyEvent('value_changed', True), HAnimJoint1123.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1342.AnyEvent('value_changed', False), HAnimJoint1123.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_hamate.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1343.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1343.EventSet_fraction);
 { ROUTE Armature_OI_r_hamate.value_changed TO hanim_r_hamate.rotation }
-Group8.AddRoute(OrientationInterpolator1343.AnyEvent('value_changed', True), HAnimJoint1131.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1343.AnyEvent('value_changed', False), HAnimJoint1131.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metacarpal_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1344.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1344.EventSet_fraction);
 { ROUTE Armature_OI_r_metacarpal_4.value_changed TO hanim_r_metacarpal_4.rotation }
-Group8.AddRoute(OrientationInterpolator1344.AnyEvent('value_changed', True), HAnimJoint1139.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1344.AnyEvent('value_changed', False), HAnimJoint1139.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_proximal_phalanx_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1345.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1345.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_proximal_phalanx_4.value_changed TO hanim_r_carpal_proximal_phalanx_4.rotation }
-Group8.AddRoute(OrientationInterpolator1345.AnyEvent('value_changed', True), HAnimJoint1147.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1345.AnyEvent('value_changed', False), HAnimJoint1147.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_middle_phalanx_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1346.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1346.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_middle_phalanx_4.value_changed TO hanim_r_carpal_middle_phalanx_4.rotation }
-Group8.AddRoute(OrientationInterpolator1346.AnyEvent('value_changed', True), HAnimJoint1155.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1346.AnyEvent('value_changed', False), HAnimJoint1155.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_distal_phalanx_4.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1347.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1347.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_distal_phalanx_4.value_changed TO hanim_r_carpal_distal_phalanx_4.rotation }
-Group8.AddRoute(OrientationInterpolator1347.AnyEvent('value_changed', True), HAnimJoint1163.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1347.AnyEvent('value_changed', False), HAnimJoint1163.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_metacarpal_5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1348.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1348.EventSet_fraction);
 { ROUTE Armature_OI_r_metacarpal_5.value_changed TO hanim_r_metacarpal_5.rotation }
-Group8.AddRoute(OrientationInterpolator1348.AnyEvent('value_changed', True), HAnimJoint1171.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1348.AnyEvent('value_changed', False), HAnimJoint1171.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_proximal_phalanx_5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1349.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1349.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_proximal_phalanx_5.value_changed TO hanim_r_carpal_proximal_phalanx_5.rotation }
-Group8.AddRoute(OrientationInterpolator1349.AnyEvent('value_changed', True), HAnimJoint1179.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1349.AnyEvent('value_changed', False), HAnimJoint1179.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_middle_phalanx_5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1350.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1350.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_middle_phalanx_5.value_changed TO hanim_r_carpal_middle_phalanx_5.rotation }
-Group8.AddRoute(OrientationInterpolator1350.AnyEvent('value_changed', True), HAnimJoint1187.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1350.AnyEvent('value_changed', False), HAnimJoint1187.FdRotation.EventIn);
 { ROUTE Armature_Clock.fraction_changed TO Armature_OI_r_carpal_distal_phalanx_5.set_fraction }
-Group8.AddRoute(TimeSensor1203.AnyEvent('fraction_changed', True), OrientationInterpolator1351.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor1203.AnyEvent('fraction_changed', False), OrientationInterpolator1351.EventSet_fraction);
 { ROUTE Armature_OI_r_carpal_distal_phalanx_5.value_changed TO hanim_r_carpal_distal_phalanx_5.rotation }
-Group8.AddRoute(OrientationInterpolator1351.AnyEvent('value_changed', True), HAnimJoint1195.FdRotation.EventIn);
+SafeAddRoute(Group8, OrientationInterpolator1351.AnyEvent('value_changed', False), HAnimJoint1195.FdRotation.EventIn);
 X3D0.AddChildren([Group8]);
 end;
 

@@ -14,7 +14,22 @@ function HandleKeyMenuScripts(const AKey: String; const AShift: Boolean = False;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -966,16 +981,27 @@ Script55.SetUrl(['compiled:' + LineEnding +
 Group11.FdChildren.Add(Script55);
 { ROUTEs to connect everything }
 { ROUTE MenuTouchSensor.hitPoint_changed TO MenuScript.touchPoint }
-Group11.AddRoute(TouchSensor13.AnyEvent('hitPoint_changed', True), FieldVal58);
+SafeAddRoute(Group11, TouchSensor13.AnyEvent('hitPoint_changed', False), FieldVal58);
 { ROUTE MenuScript.selection TO SceneSwitcher.whichChoice }
-Group11.AddRoute(FieldVal57, Switch24.FdWhichChoice.EventIn);
+SafeAddRoute(Group11, FieldVal57, Switch24.FdWhichChoice.EventIn);
 ProtoDeclare7.Node.FdChildren.Add(Group11);
 X3D0.AddPrototype(ProtoDeclare7);
 ProtoInstance65 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare7);
 ProtoInstance65.X3DName := 'MainMenu';
-if ProtoInstance65.Field('menuItems') <> nil then (ProtoInstance65.Field('menuItems') as TMFString).Send(['JinInnerBrowRaiser.x3d', 'JinOuterBrowRaiser.x3d', 'JinBrowLowerer.x3d', 'JinUpperLidRaiser.x3d', 'JinCheekRaiser.x3d', 'JinLidTightener.x3d', 'JinNoseWrinkler.x3d', 'JinUpperLipRaiser.x3d', 'JinNasolabialDeepener.x3d', 'JinLipCornerPuller.x3d', 'JinCheekPuffer.x3d', 'JinDimpler.x3d', 'JinLipCornerDepressor.x3d', 'JinLowerLipDepressor.x3d', 'JinChinRaiser.x3d', 'JinLipPuckerer.x3d', 'JinLipStretcher.x3d', 'JinLipFunneler.x3d', 'JinLipTightener.x3d', 'JinLipPressor.x3d', 'JinLipsPart.x3d', 'JinJawDrop.x3d', 'JinMouthStretch.x3d', 'JinLipSuck.x3d', 'JinLidDroop.x3d', 'JinSlit.x3d', 'JinEyesClosed.x3d', 'JinSquint.x3d', 'JinBlink.x3d', 'JinWink.x3d']);
-ProtoInstance65Inst := ProtoInstance65.Instantiate;
-Group5.FdChildren.Add(ProtoInstance65Inst);
+if (ProtoInstance65 <> nil) and (ProtoInstance65.Field('menuItems') <> nil) then (ProtoInstance65.Field('menuItems') as TMFString).Send(['JinInnerBrowRaiser.x3d', 'JinOuterBrowRaiser.x3d', 'JinBrowLowerer.x3d', 'JinUpperLidRaiser.x3d', 'JinCheekRaiser.x3d', 'JinLidTightener.x3d', 'JinNoseWrinkler.x3d', 'JinUpperLipRaiser.x3d', 'JinNasolabialDeepener.x3d', 'JinLipCornerPuller.x3d', 'JinCheekPuffer.x3d', 'JinDimpler.x3d', 'JinLipCornerDepressor.x3d', 'JinLowerLipDepressor.x3d', 'JinChinRaiser.x3d', 'JinLipPuckerer.x3d', 'JinLipStretcher.x3d', 'JinLipFunneler.x3d', 'JinLipTightener.x3d', 'JinLipPressor.x3d', 'JinLipsPart.x3d', 'JinJawDrop.x3d', 'JinMouthStretch.x3d', 'JinLipSuck.x3d', 'JinLidDroop.x3d', 'JinSlit.x3d', 'JinEyesClosed.x3d', 'JinSquint.x3d', 'JinBlink.x3d', 'JinWink.x3d']);
+ProtoInstance65Inst := nil;
+if ProtoInstance65 <> nil then
+  try
+    ProtoInstance65Inst := ProtoInstance65.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance65);
+      ProtoInstance65Inst := nil;
+    end;
+  end;
+if ProtoInstance65Inst <> nil then Group5.FdChildren.Add(ProtoInstance65Inst);
 X3D0.AddChildren([Group5]);
 end;
 

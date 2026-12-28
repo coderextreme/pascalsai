@@ -10,7 +10,7 @@ function Createasteroids: TX3DRootNode;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors;
+uses Classes, SysUtils, X3DLoad, CastleVectors, CastleLog;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -76,8 +76,19 @@ Transform14.FieldOrEvent('children', True).IsClauseNamesAdd('myShape');
 ProtoDeclare8.Node.FdChildren.Add(Transform14);
 X3D0.AddPrototype(ProtoDeclare8);
 ProtoInstance15 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare8);
-ProtoInstance15Inst := ProtoInstance15.Instantiate;
-Group7.FdChildren.Add(ProtoInstance15Inst);
+ProtoInstance15Inst := nil;
+if ProtoInstance15 <> nil then
+  try
+    ProtoInstance15Inst := ProtoInstance15.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance15);
+      ProtoInstance15Inst := nil;
+    end;
+  end;
+if ProtoInstance15Inst <> nil then Group7.FdChildren.Add(ProtoInstance15Inst);
 X3D0.AddChildren([Group7]);
 end;
 

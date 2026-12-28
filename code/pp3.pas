@@ -14,7 +14,22 @@ function HandleKeypp3Scripts(const AKey: String; const AShift: Boolean = False; 
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -2102,27 +2117,27 @@ Script66.SetUrl(['compiled:' + LineEnding +
   'set_centerstring=Script66_set_centerstring']);
 ProtoDeclare11.Node.FdChildren.Add(Script66);
 { ROUTE CenterSensor.enteredText TO CenterSingleToMultiString.set_centerstring }
-ProtoDeclare11.Node.AddRoute(StringSensor58.EventEnteredText, FieldVal67);
+SafeAddRoute(ProtoDeclare11.Node, StringSensor58.EventEnteredText, FieldVal67);
 { ROUTE CenterSingleToMultiString.centerlines TO CenterString.set_string }
-ProtoDeclare11.Node.AddRoute(FieldVal68, Text57.FdString.EventIn);
+SafeAddRoute(ProtoDeclare11.Node, FieldVal68, Text57.AnyEvent('set_string', False));
 { ROUTE CenterTouch.isOver TO CenterSensor.set_enabled }
-ProtoDeclare11.Node.AddRoute(TouchSensor59.EventIsOver, StringSensor58.FdEnabled.EventIn);
+SafeAddRoute(ProtoDeclare11.Node, TouchSensor59.EventIsOver, StringSensor58.AnyEvent('set_enabled', False));
 { ROUTE RightSensor.enteredText TO RightSingleToMultiString.set_rightstring }
-ProtoDeclare11.Node.AddRoute(StringSensor29.EventEnteredText, FieldVal61);
+SafeAddRoute(ProtoDeclare11.Node, StringSensor29.EventEnteredText, FieldVal61);
 { ROUTE RightSingleToMultiString.rightlines TO RightString.set_string }
-ProtoDeclare11.Node.AddRoute(FieldVal62, Text28.FdString.EventIn);
+SafeAddRoute(ProtoDeclare11.Node, FieldVal62, Text28.AnyEvent('set_string', False));
 { ROUTE RightTouch.isOver TO RightSensor.set_enabled }
-ProtoDeclare11.Node.AddRoute(TouchSensor30.EventIsOver, StringSensor29.FdEnabled.EventIn);
+SafeAddRoute(ProtoDeclare11.Node, TouchSensor30.EventIsOver, StringSensor29.AnyEvent('set_enabled', False));
 { ROUTE UpSensor.enteredText TO UpSingleToMultiString.set_upstring }
-ProtoDeclare11.Node.AddRoute(StringSensor41.EventEnteredText, FieldVal64);
+SafeAddRoute(ProtoDeclare11.Node, StringSensor41.EventEnteredText, FieldVal64);
 end;
 
 procedure Initpp3Part5;
 begin
 { ROUTE UpSingleToMultiString.uplines TO UpString.set_string }
-ProtoDeclare11.Node.AddRoute(FieldVal65, Text40.FdString.EventIn);
+SafeAddRoute(ProtoDeclare11.Node, FieldVal65, Text40.AnyEvent('set_string', False));
 { ROUTE UpTouch.isOver TO UpSensor.set_enabled }
-ProtoDeclare11.Node.AddRoute(TouchSensor42.EventIsOver, StringSensor41.FdEnabled.EventIn);
+SafeAddRoute(ProtoDeclare11.Node, TouchSensor42.EventIsOver, StringSensor41.AnyEvent('set_enabled', False));
 X3D0.AddPrototype(ProtoDeclare11);
 NavigationInfo78 := TNavigationInfoNode.Create;
 Group10.FdChildren.Add(NavigationInfo78);
@@ -2134,19 +2149,52 @@ Group10.FdChildren.Add(Viewpoint79);
 Transform80 := TTransformNode.Create;
 Transform80.Translation := Vector3(0, -2.5, 0);
 ProtoInstance81 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
-ProtoInstance81Inst := ProtoInstance81.Instantiate;
-Transform80.FdChildren.Add(ProtoInstance81Inst);
+ProtoInstance81Inst := nil;
+if ProtoInstance81 <> nil then
+  try
+    ProtoInstance81Inst := ProtoInstance81.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance81);
+      ProtoInstance81Inst := nil;
+    end;
+  end;
+if ProtoInstance81Inst <> nil then Transform80.FdChildren.Add(ProtoInstance81Inst);
 Group10.FdChildren.Add(Transform80);
 Transform82 := TTransformNode.Create;
 ProtoInstance83 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
-ProtoInstance83Inst := ProtoInstance83.Instantiate;
-Transform82.FdChildren.Add(ProtoInstance83Inst);
+ProtoInstance83Inst := nil;
+if ProtoInstance83 <> nil then
+  try
+    ProtoInstance83Inst := ProtoInstance83.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance83);
+      ProtoInstance83Inst := nil;
+    end;
+  end;
+if ProtoInstance83Inst <> nil then Transform82.FdChildren.Add(ProtoInstance83Inst);
 Group10.FdChildren.Add(Transform82);
 Transform84 := TTransformNode.Create;
 Transform84.Translation := Vector3(0, 2.5, 0);
 ProtoInstance85 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
-ProtoInstance85Inst := ProtoInstance85.Instantiate;
-Transform84.FdChildren.Add(ProtoInstance85Inst);
+ProtoInstance85Inst := nil;
+if ProtoInstance85 <> nil then
+  try
+    ProtoInstance85Inst := ProtoInstance85.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance85);
+      ProtoInstance85Inst := nil;
+    end;
+  end;
+if ProtoInstance85Inst <> nil then Transform84.FdChildren.Add(ProtoInstance85Inst);
 Group10.FdChildren.Add(Transform84);
 X3D0.AddChildren([Group10]);
 end;

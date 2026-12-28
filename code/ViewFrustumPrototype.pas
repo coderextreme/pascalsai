@@ -10,7 +10,22 @@ function CreateViewFrustumPrototype: TX3DRootNode;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, X3DTime, Math;
+uses Classes, SysUtils, X3DLoad, CastleVectors, X3DTime, Math, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -412,17 +427,17 @@ Script43.FieldOrEvent('aspectRatio', True).IsClauseNamesAdd('aspectRatio');
 Script43.FieldOrEvent('trace', True).IsClauseNamesAdd('trace');
 ProtoDeclare17.Node.FdChildren.Add(Script43);
 { ROUTE GeometryComputationScript.visibilitySwitchSelection TO VisibilitySwitch.whichChoice }
-ProtoDeclare17.Node.AddRoute(FieldVal45, Switch28.FdWhichChoice.EventIn);
+SafeAddRoute(ProtoDeclare17.Node, FieldVal45, Switch28.FdWhichChoice.EventIn);
 { ROUTE GeometryComputationScript.position_changed TO PositionTransform.translation }
-ProtoDeclare17.Node.AddRoute(FieldVal54, Transform29.FdTranslation.EventIn);
+SafeAddRoute(ProtoDeclare17.Node, FieldVal54, Transform29.FdTranslation.EventIn);
 { ROUTE GeometryComputationScript.orientation_changed TO OrientationTransform.rotation }
-ProtoDeclare17.Node.AddRoute(FieldVal55, Transform30.FdRotation.EventIn);
+SafeAddRoute(ProtoDeclare17.Node, FieldVal55, Transform30.FdRotation.EventIn);
 { ROUTE GeometryComputationScript.spine_changed TO FrustumExtrusion.set_spine }
-ProtoDeclare17.Node.AddRoute(FieldVal56, Extrusion37.EventSet_spine);
+SafeAddRoute(ProtoDeclare17.Node, FieldVal56, Extrusion37.EventSet_spine);
 { ROUTE GeometryComputationScript.scale_changed TO FrustumExtrusion.set_scale }
-ProtoDeclare17.Node.AddRoute(FieldVal57, Extrusion37.EventSet_scale);
+SafeAddRoute(ProtoDeclare17.Node, FieldVal57, Extrusion37.EventSet_scale);
 { ROUTE GeometryComputationScript.point_changed TO FrustumCoordinate.point }
-ProtoDeclare17.Node.AddRoute(FieldVal58, Coordinate33.FdPoint.EventIn);
+SafeAddRoute(ProtoDeclare17.Node, FieldVal58, Coordinate33.FdPoint.EventIn);
 end;
 
 procedure InitViewFrustumPrototypePart4;

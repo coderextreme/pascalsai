@@ -14,7 +14,22 @@ function HandleKeymyextrusionScripts(const AKey: String; const AShift: Boolean =
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TScript16Script_JsTimerKind = (TScript16Script_tkSayLater, TScript16Script_tkDelayedBeep, TScript16Script_tkGeneric);
@@ -715,13 +730,13 @@ Script16.SetUrl(['compiled:' + LineEnding +
   'set_cycle=Script16_set_cycle']);
 Group10.FdChildren.Add(Script16);
 { ROUTE TourTime.cycleTime TO MoveCylinder.set_cycle }
-Group10.AddRoute(TimeSensor15.EventCycleTime, FieldVal17);
+SafeAddRoute(Group10, TimeSensor15.EventCycleTime, FieldVal17);
 end;
 
 procedure InitmyextrusionPart1;
 begin
 { ROUTE MoveCylinder.spine_changed TO myextrusion.set_spine }
-Group10.AddRoute(FieldVal18.EventOut, Extrusion12.EventSet_spine);
+SafeAddRoute(Group10, FieldVal18.EventOut, Extrusion12.EventSet_spine);
 Group9.FdChildren.Add(Group10);
 X3D0.AddChildren([Group9]);
 end;

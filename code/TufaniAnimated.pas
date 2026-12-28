@@ -10,7 +10,22 @@ function CreateTufaniAnimated: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -605,15 +620,15 @@ TimeTrigger32 := TTimeTriggerNode.Create;
 TimeTrigger32.X3DName := 'Tufani_z100sTimerTRIGGER';
 Group24.FdChildren.Add(TimeTrigger32);
 { ROUTE Tufani_StartTIME.cycleTime TO Tufani_StartTIME.set_stopTime }
-Group24.AddRoute(TimeSensor28.EventCycleTime, TimeSensor28.FdStopTime.EventIn);
+SafeAddRoute(Group24, TimeSensor28.EventCycleTime, TimeSensor28.AnyEvent('set_stopTime', False));
 { ROUTE Tufani_StartTIME.stopTime_changed TO Tufani_DelayTIME.set_startTime }
-Group24.AddRoute(TimeSensor28.AnyEvent('stopTime_changed', True), TimeSensor29.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeSensor28.AnyEvent('stopTime_changed', False), TimeSensor29.AnyEvent('set_startTime', False));
 { ROUTE Tufani_DelayTIME.isActive TO Tufani_DelayFILTER.set_boolean }
-Group24.AddRoute(TimeSensor29.EventIsActive, BooleanFilter31.EventSet_boolean);
+SafeAddRoute(Group24, TimeSensor29.EventIsActive, BooleanFilter31.EventSet_boolean);
 { ROUTE Tufani_DelayFILTER.inputFalse TO Tufani_z100sTimerTRIGGER.set_boolean }
-Group24.AddRoute(BooleanFilter31.EventInputFalse, TimeTrigger32.EventSet_boolean);
+SafeAddRoute(Group24, BooleanFilter31.EventInputFalse, TimeTrigger32.EventSet_boolean);
 { ROUTE Tufani_z100sTimerTRIGGER.triggerTime TO Tufani_z100sTimer.set_startTime }
-Group24.AddRoute(TimeTrigger32.EventTriggerTime, TimeSensor30.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeTrigger32.EventTriggerTime, TimeSensor30.AnyEvent('set_startTime', False));
 Transform38 := TTransformNode.Create;
 Transform38.X3DName := 'TufaniView';
 Transform39 := TTransformNode.Create;
@@ -718210,147 +718225,147 @@ OrientationInterpolator350.SetKey([0, 0.2, 0.4, 0.5, 0.8, 1]);
 OrientationInterpolator350.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0.3), Vector4(0, 0, 1, 0.35), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0)]);
 Group320.FdChildren.Add(OrientationInterpolator350);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_r_talocruralRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator323.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator323.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_r_kneeRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator324.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator324.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_r_hipRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator325.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator325.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_l_talocruralRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator326.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator326.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_l_kneeRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator327.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator327.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_l_hipRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator328.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator328.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_lower_bodyRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator337.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator337.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_r_radiocarpalRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator329.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator329.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_r_elbowRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator330.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator330.EventSet_fraction);
 end;
 
 procedure InitTufaniAnimatedPart16311;
 begin
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_r_shoulderRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator331.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator331.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_l_radiocarpalRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator332.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator332.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_l_elbowRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator333.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator333.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_l_shoulderRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator334.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator334.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_headRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator335.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator335.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_neckRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator336.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator336.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_upper_bodyRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator338.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator338.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_whole_bodyRotInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator339.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator339.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_whole_bodyTransInterp.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), PositionInterpolator340.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), PositionInterpolator340.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_l_sternoclavicularRoll.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator341.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator341.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_r_sternoclavicularRoll.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator342.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator342.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_r_metatarsophalangeal_2Pitch.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator322.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator322.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_sacroiliacYaw.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator343.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator343.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_vl5Yaw.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator344.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator344.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_vc6Yaw.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator345.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator345.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_l_carpometacarpal_1Pitch.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator346.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator346.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_r_carpometacarpal_1Pitch.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator347.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator347.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_r_carpal_proximal_interphalangeal_2Roll.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator348.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator348.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_r_metacarpophalangeal_2Roll.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator349.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator349.EventSet_fraction);
 { ROUTE Tufani_Stand010Timer.fraction_changed TO Tufani_Stand010_r_carpal_distal_interphalangeal_2Roll.set_fraction }
-Group320.AddRoute(TimeSensor321.AnyEvent('fraction_changed', True), OrientationInterpolator350.EventSet_fraction);
+SafeAddRoute(Group320, TimeSensor321.AnyEvent('fraction_changed', False), OrientationInterpolator350.EventSet_fraction);
 end;
 
 procedure InitTufaniAnimatedPart16312;
 begin
 { ROUTE Tufani_Stand010_r_talocruralRotInterp.value_changed TO Tufani_r_talocrural.set_rotation }
-Group320.AddRoute(OrientationInterpolator323.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator323.AnyEvent('value_changed', False), HAnimJoint82.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_kneeRotInterp.value_changed TO Tufani_r_knee.set_rotation }
-Group320.AddRoute(OrientationInterpolator324.AnyEvent('value_changed', True), HAnimJoint77.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator324.AnyEvent('value_changed', False), HAnimJoint77.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_hipRotInterp.value_changed TO Tufani_r_hip.set_rotation }
-Group320.AddRoute(OrientationInterpolator325.AnyEvent('value_changed', True), HAnimJoint72.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator325.AnyEvent('value_changed', False), HAnimJoint72.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_l_talocruralRotInterp.value_changed TO Tufani_l_talocrural.set_rotation }
-Group320.AddRoute(OrientationInterpolator326.AnyEvent('value_changed', True), HAnimJoint62.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator326.AnyEvent('value_changed', False), HAnimJoint62.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_l_kneeRotInterp.value_changed TO Tufani_l_knee.set_rotation }
-Group320.AddRoute(OrientationInterpolator327.AnyEvent('value_changed', True), HAnimJoint57.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator327.AnyEvent('value_changed', False), HAnimJoint57.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_l_hipRotInterp.value_changed TO Tufani_l_hip.set_rotation }
-Group320.AddRoute(OrientationInterpolator328.AnyEvent('value_changed', True), HAnimJoint52.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator328.AnyEvent('value_changed', False), HAnimJoint52.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_radiocarpalRotInterp.value_changed TO Tufani_r_radiocarpal.set_rotation }
-Group320.AddRoute(OrientationInterpolator329.AnyEvent('value_changed', True), HAnimJoint232.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator329.AnyEvent('value_changed', False), HAnimJoint232.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_elbowRotInterp.value_changed TO Tufani_r_elbow.set_rotation }
-Group320.AddRoute(OrientationInterpolator330.AnyEvent('value_changed', True), HAnimJoint227.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator330.AnyEvent('value_changed', False), HAnimJoint227.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_shoulderRotInterp.value_changed TO Tufani_r_shoulder.set_rotation }
-Group320.AddRoute(OrientationInterpolator331.AnyEvent('value_changed', True), HAnimJoint222.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator331.AnyEvent('value_changed', False), HAnimJoint222.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_l_radiocarpalRotInterp.value_changed TO Tufani_l_radiocarpal.set_rotation }
-Group320.AddRoute(OrientationInterpolator332.AnyEvent('value_changed', True), HAnimJoint137.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator332.AnyEvent('value_changed', False), HAnimJoint137.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_l_elbowRotInterp.value_changed TO Tufani_l_elbow.set_rotation }
-Group320.AddRoute(OrientationInterpolator333.AnyEvent('value_changed', True), HAnimJoint132.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator333.AnyEvent('value_changed', False), HAnimJoint132.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_l_shoulderRotInterp.value_changed TO Tufani_l_shoulder.set_rotation }
-Group320.AddRoute(OrientationInterpolator334.AnyEvent('value_changed', True), HAnimJoint127.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator334.AnyEvent('value_changed', False), HAnimJoint127.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_headRotInterp.value_changed TO Tufani_skullbase.set_rotation }
-Group320.AddRoute(OrientationInterpolator335.AnyEvent('value_changed', True), HAnimJoint117.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator335.AnyEvent('value_changed', False), HAnimJoint117.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_lower_bodyRotInterp.value_changed TO Tufani_sacroiliac.set_rotation }
-Group320.AddRoute(OrientationInterpolator337.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator337.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_whole_bodyRotInterp.value_changed TO Tufani_humanoid_root.set_rotation }
-Group320.AddRoute(OrientationInterpolator339.AnyEvent('value_changed', True), HAnimJoint42.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator339.AnyEvent('value_changed', False), HAnimJoint42.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_whole_bodyTransInterp.value_changed TO Tufani_humanoid_root.set_translation }
-Group320.AddRoute(PositionInterpolator340.AnyEvent('value_changed', True), HAnimJoint42.FdTranslation.EventIn);
+SafeAddRoute(Group320, PositionInterpolator340.AnyEvent('value_changed', False), HAnimJoint42.AnyEvent('set_translation', False));
 { ROUTE Tufani_Stand010_l_sternoclavicularRoll.value_changed TO Tufani_l_sternoclavicular.set_rotation }
-Group320.AddRoute(OrientationInterpolator341.AnyEvent('value_changed', True), HAnimJoint122.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator341.AnyEvent('value_changed', False), HAnimJoint122.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_sternoclavicularRoll.value_changed TO Tufani_r_sternoclavicular.set_rotation }
-Group320.AddRoute(OrientationInterpolator342.AnyEvent('value_changed', True), HAnimJoint217.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator342.AnyEvent('value_changed', False), HAnimJoint217.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_metatarsophalangeal_2Pitch.value_changed TO Tufani_l_metatarsophalangeal_2.set_rotation }
-Group320.AddRoute(OrientationInterpolator322.AnyEvent('value_changed', True), HAnimJoint67.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator322.AnyEvent('value_changed', False), HAnimJoint67.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_metatarsophalangeal_2Pitch.value_changed TO Tufani_r_metatarsophalangeal_2.set_rotation }
-Group320.AddRoute(OrientationInterpolator322.AnyEvent('value_changed', True), HAnimJoint87.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator322.AnyEvent('value_changed', False), HAnimJoint87.AnyEvent('set_rotation', False));
 end;
 
 procedure InitTufaniAnimatedPart16313;
 begin
 { ROUTE Tufani_Stand010_sacroiliacYaw.value_changed TO Tufani_sacroiliac.set_rotation }
-Group320.AddRoute(OrientationInterpolator343.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator343.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_vl5Yaw.value_changed TO Tufani_vl5.set_rotation }
-Group320.AddRoute(OrientationInterpolator344.AnyEvent('value_changed', True), HAnimJoint92.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator344.AnyEvent('value_changed', False), HAnimJoint92.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_l_carpometacarpal_1Pitch.value_changed TO Tufani_l_carpometacarpal_1.set_rotation }
-Group320.AddRoute(OrientationInterpolator346.AnyEvent('value_changed', True), HAnimJoint142.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator346.AnyEvent('value_changed', False), HAnimJoint142.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_carpometacarpal_1Pitch.value_changed TO Tufani_r_carpometacarpal_1.set_rotation }
-Group320.AddRoute(OrientationInterpolator347.AnyEvent('value_changed', True), HAnimJoint237.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator347.AnyEvent('value_changed', False), HAnimJoint237.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Tufani_r_carpal_proximal_interphalangeal_2.set_rotation }
-Group320.AddRoute(OrientationInterpolator348.AnyEvent('value_changed', True), HAnimJoint252.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator348.AnyEvent('value_changed', False), HAnimJoint252.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_metacarpophalangeal_2.set_rotation }
-Group320.AddRoute(OrientationInterpolator349.AnyEvent('value_changed', True), HAnimJoint257.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator349.AnyEvent('value_changed', False), HAnimJoint257.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_carpal_distal_interphalangeal_2.set_rotation }
-Group320.AddRoute(OrientationInterpolator349.AnyEvent('value_changed', True), HAnimJoint262.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator349.AnyEvent('value_changed', False), HAnimJoint262.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Tufani_r_carpal_proximal_interphalangeal_3.set_rotation }
-Group320.AddRoute(OrientationInterpolator348.AnyEvent('value_changed', True), HAnimJoint267.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator348.AnyEvent('value_changed', False), HAnimJoint267.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_metacarpophalangeal_3.set_rotation }
-Group320.AddRoute(OrientationInterpolator349.AnyEvent('value_changed', True), HAnimJoint272.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator349.AnyEvent('value_changed', False), HAnimJoint272.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_carpal_distal_interphalangeal_3.set_rotation }
-Group320.AddRoute(OrientationInterpolator349.AnyEvent('value_changed', True), HAnimJoint277.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator349.AnyEvent('value_changed', False), HAnimJoint277.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Tufani_r_carpal_proximal_interphalangeal_4.set_rotation }
-Group320.AddRoute(OrientationInterpolator348.AnyEvent('value_changed', True), HAnimJoint282.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator348.AnyEvent('value_changed', False), HAnimJoint282.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_metacarpophalangeal_4.set_rotation }
-Group320.AddRoute(OrientationInterpolator349.AnyEvent('value_changed', True), HAnimJoint287.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator349.AnyEvent('value_changed', False), HAnimJoint287.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_carpal_distal_interphalangeal_4.set_rotation }
-Group320.AddRoute(OrientationInterpolator349.AnyEvent('value_changed', True), HAnimJoint292.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator349.AnyEvent('value_changed', False), HAnimJoint292.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Tufani_r_carpal_proximal_interphalangeal_5.set_rotation }
-Group320.AddRoute(OrientationInterpolator348.AnyEvent('value_changed', True), HAnimJoint297.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator348.AnyEvent('value_changed', False), HAnimJoint297.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_metacarpophalangeal_5.set_rotation }
-Group320.AddRoute(OrientationInterpolator349.AnyEvent('value_changed', True), HAnimJoint302.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator349.AnyEvent('value_changed', False), HAnimJoint302.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_carpal_distal_interphalangeal_5.set_rotation }
-Group320.AddRoute(OrientationInterpolator349.AnyEvent('value_changed', True), HAnimJoint307.FdRotation.EventIn);
+SafeAddRoute(Group320, OrientationInterpolator349.AnyEvent('value_changed', False), HAnimJoint307.AnyEvent('set_rotation', False));
 Group24.FdChildren.Add(Group320);
 Group416 := TGroupNode.Create;
 Group416.X3DName := 'Tufani_Run011Animation';
@@ -718507,115 +718522,115 @@ OrientationInterpolator443.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
 OrientationInterpolator443.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, -0.25), Vector4(1, 0, 0, -0.7), Vector4(1, 0, 0, -0.27), Vector4(1, 0, 0, -0.2), Vector4(0, 0, 1, 0)]);
 Group416.FdChildren.Add(OrientationInterpolator443);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_r_talocruralRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator424.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator424.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_r_kneeRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator423.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator423.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_r_hipRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator422.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator422.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_l_talocruralRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator421.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator421.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_l_kneeRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator420.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator420.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_l_hipRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator419.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator419.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_lower_bodyRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator431.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator431.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_r_radiocarpalRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator430.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator430.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_r_elbowRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator429.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator429.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_r_shoulderRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator428.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator428.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_l_radiocarpalRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator427.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator427.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_l_elbowRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator426.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator426.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_l_shoulderRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator425.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator425.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_headRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator432.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator432.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_neckRotInterp_Tufani_Run011.set_fraction }
 end;
 
 procedure InitTufaniAnimatedPart16318;
 begin
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator433.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator433.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_upper_bodyRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator434.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator434.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_whole_bodyRotInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator435.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator435.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_whole_bodyTranInterp_Tufani_Run011.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), PositionInterpolator436.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), PositionInterpolator436.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_l_sternoclavicularRoll.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator437.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator437.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_r_sternoclavicularRoll.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator438.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator438.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_r_metatarsophalangeal_2Pitch.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator418.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator418.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_sacroiliacYaw.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator439.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator439.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_vl5Yaw.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator440.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator440.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_vc6Yaw.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator441.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator441.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_l_carpometacarpal_1Pitch.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator442.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator442.EventSet_fraction);
 { ROUTE Tufani_Run011Timer.fraction_changed TO Tufani_Run011_r_carpometacarpal_1Pitch.set_fraction }
-Group416.AddRoute(TimeSensor417.AnyEvent('fraction_changed', True), OrientationInterpolator443.EventSet_fraction);
+SafeAddRoute(Group416, TimeSensor417.AnyEvent('fraction_changed', False), OrientationInterpolator443.EventSet_fraction);
 { ROUTE Tufani_Run011_r_talocruralRotInterp_Tufani_Run011.value_changed TO Tufani_r_talocrural.set_rotation }
-Group416.AddRoute(OrientationInterpolator424.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator424.AnyEvent('value_changed', False), HAnimJoint82.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_r_kneeRotInterp_Tufani_Run011.value_changed TO Tufani_r_knee.set_rotation }
-Group416.AddRoute(OrientationInterpolator423.AnyEvent('value_changed', True), HAnimJoint77.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator423.AnyEvent('value_changed', False), HAnimJoint77.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_r_hipRotInterp_Tufani_Run011.value_changed TO Tufani_r_hip.set_rotation }
-Group416.AddRoute(OrientationInterpolator422.AnyEvent('value_changed', True), HAnimJoint72.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator422.AnyEvent('value_changed', False), HAnimJoint72.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_l_talocruralRotInterp_Tufani_Run011.value_changed TO Tufani_l_talocrural.set_rotation }
-Group416.AddRoute(OrientationInterpolator421.AnyEvent('value_changed', True), HAnimJoint62.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator421.AnyEvent('value_changed', False), HAnimJoint62.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_l_kneeRotInterp_Tufani_Run011.value_changed TO Tufani_l_knee.set_rotation }
-Group416.AddRoute(OrientationInterpolator420.AnyEvent('value_changed', True), HAnimJoint57.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator420.AnyEvent('value_changed', False), HAnimJoint57.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_l_hipRotInterp_Tufani_Run011.value_changed TO Tufani_l_hip.set_rotation }
-Group416.AddRoute(OrientationInterpolator419.AnyEvent('value_changed', True), HAnimJoint52.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator419.AnyEvent('value_changed', False), HAnimJoint52.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_r_radiocarpalRotInterp_Tufani_Run011.value_changed TO Tufani_r_radiocarpal.set_rotation }
-Group416.AddRoute(OrientationInterpolator430.AnyEvent('value_changed', True), HAnimJoint232.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator430.AnyEvent('value_changed', False), HAnimJoint232.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_r_elbowRotInterp_Tufani_Run011.value_changed TO Tufani_r_elbow.set_rotation }
-Group416.AddRoute(OrientationInterpolator429.AnyEvent('value_changed', True), HAnimJoint227.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator429.AnyEvent('value_changed', False), HAnimJoint227.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_r_shoulderRotInterp_Tufani_Run011.value_changed TO Tufani_r_shoulder.set_rotation }
 end;
 
 procedure InitTufaniAnimatedPart16319;
 begin
-Group416.AddRoute(OrientationInterpolator428.AnyEvent('value_changed', True), HAnimJoint222.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator428.AnyEvent('value_changed', False), HAnimJoint222.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_l_radiocarpalRotInterp_Tufani_Run011.value_changed TO Tufani_l_radiocarpal.set_rotation }
-Group416.AddRoute(OrientationInterpolator427.AnyEvent('value_changed', True), HAnimJoint137.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator427.AnyEvent('value_changed', False), HAnimJoint137.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_l_elbowRotInterp_Tufani_Run011.value_changed TO Tufani_l_elbow.set_rotation }
-Group416.AddRoute(OrientationInterpolator426.AnyEvent('value_changed', True), HAnimJoint132.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator426.AnyEvent('value_changed', False), HAnimJoint132.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_l_shoulderRotInterp_Tufani_Run011.value_changed TO Tufani_l_shoulder.set_rotation }
-Group416.AddRoute(OrientationInterpolator425.AnyEvent('value_changed', True), HAnimJoint127.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator425.AnyEvent('value_changed', False), HAnimJoint127.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_lower_bodyRotInterp_Tufani_Run011.value_changed TO Tufani_sacroiliac.set_rotation }
-Group416.AddRoute(OrientationInterpolator431.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator431.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_headRotInterp_Tufani_Run011.value_changed TO Tufani_skullbase.set_rotation }
-Group416.AddRoute(OrientationInterpolator432.AnyEvent('value_changed', True), HAnimJoint117.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator432.AnyEvent('value_changed', False), HAnimJoint117.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_neckRotInterp_Tufani_Run011.value_changed TO Tufani_vc4.set_rotation }
-Group416.AddRoute(OrientationInterpolator433.AnyEvent('value_changed', True), HAnimJoint112.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator433.AnyEvent('value_changed', False), HAnimJoint112.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_whole_bodyRotInterp_Tufani_Run011.value_changed TO Tufani_humanoid_root.set_rotation }
-Group416.AddRoute(OrientationInterpolator435.AnyEvent('value_changed', True), HAnimJoint42.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator435.AnyEvent('value_changed', False), HAnimJoint42.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_whole_bodyTranInterp_Tufani_Run011.value_changed TO Tufani_humanoid_root.set_translation }
-Group416.AddRoute(PositionInterpolator436.AnyEvent('value_changed', True), HAnimJoint42.FdTranslation.EventIn);
+SafeAddRoute(Group416, PositionInterpolator436.AnyEvent('value_changed', False), HAnimJoint42.AnyEvent('set_translation', False));
 { ROUTE Tufani_Run011_l_sternoclavicularRoll.value_changed TO Tufani_l_sternoclavicular.set_rotation }
-Group416.AddRoute(OrientationInterpolator437.AnyEvent('value_changed', True), HAnimJoint122.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator437.AnyEvent('value_changed', False), HAnimJoint122.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_r_sternoclavicularRoll.value_changed TO Tufani_r_sternoclavicular.set_rotation }
-Group416.AddRoute(OrientationInterpolator438.AnyEvent('value_changed', True), HAnimJoint217.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator438.AnyEvent('value_changed', False), HAnimJoint217.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_r_metatarsophalangeal_2Pitch.value_changed TO Tufani_l_metatarsophalangeal_2.set_rotation }
-Group416.AddRoute(OrientationInterpolator418.AnyEvent('value_changed', True), HAnimJoint67.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator418.AnyEvent('value_changed', False), HAnimJoint67.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_r_metatarsophalangeal_2Pitch.value_changed TO Tufani_r_metatarsophalangeal_2.set_rotation }
-Group416.AddRoute(OrientationInterpolator418.AnyEvent('value_changed', True), HAnimJoint87.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator418.AnyEvent('value_changed', False), HAnimJoint87.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_sacroiliacYaw.value_changed TO Tufani_sacroiliac.set_rotation }
-Group416.AddRoute(OrientationInterpolator439.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator439.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_vl5Yaw.value_changed TO Tufani_vl5.set_rotation }
-Group416.AddRoute(OrientationInterpolator440.AnyEvent('value_changed', True), HAnimJoint92.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator440.AnyEvent('value_changed', False), HAnimJoint92.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_l_carpometacarpal_1Pitch.value_changed TO Tufani_l_carpometacarpal_1.set_rotation }
-Group416.AddRoute(OrientationInterpolator442.AnyEvent('value_changed', True), HAnimJoint142.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator442.AnyEvent('value_changed', False), HAnimJoint142.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Run011_r_carpometacarpal_1Pitch.value_changed TO Tufani_r_carpometacarpal_1.set_rotation }
-Group416.AddRoute(OrientationInterpolator443.AnyEvent('value_changed', True), HAnimJoint237.FdRotation.EventIn);
+SafeAddRoute(Group416, OrientationInterpolator443.AnyEvent('value_changed', False), HAnimJoint237.AnyEvent('set_rotation', False));
 Group24.FdChildren.Add(Group416);
 Group495 := TGroupNode.Create;
 Group495.X3DName := 'Tufani_Turn012sAnimation';
@@ -718772,115 +718787,115 @@ OrientationInterpolator522.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
 OrientationInterpolator522.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group495.FdChildren.Add(OrientationInterpolator522);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_r_talocruralRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator498.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator498.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_r_kneeRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator499.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator499.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_r_hipRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator500.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator500.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_l_talocruralRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator501.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator501.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_l_kneeRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator502.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator502.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_l_hipRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator503.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator503.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_lower_bodyRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator513.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator513.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_r_radiocarpalRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator504.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator504.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_r_elbowRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator505.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator505.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_r_shoulderRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator506.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator506.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_l_radiocarpalRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator507.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator507.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_l_elbowRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator508.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator508.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_l_shoulderRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator509.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator509.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_headRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator510.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator510.EventSet_fraction);
 end;
 
 procedure InitTufaniAnimatedPart16324;
 begin
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_neckRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator511.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator511.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_upper_bodyRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator512.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator512.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_whole_bodyRotInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator514.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator514.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012s_whole_bodyTransInterp.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), PositionInterpolator515.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), PositionInterpolator515.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012_l_sternoclavicularRoll.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator516.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator516.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012_r_sternoclavicularRoll.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator517.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator517.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012_r_metatarsophalangeal_2Pitch.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator497.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator497.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012_sacroiliacTufani_Turn012.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator518.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator518.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012_vl5Tufani_Turn012.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator519.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator519.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012_vc6Tufani_Turn012.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator520.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator520.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012_l_carpometacarpal_1Pitch.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator521.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator521.EventSet_fraction);
 { ROUTE Tufani_Turn012Timer.fraction_changed TO Tufani_Turn012_r_carpometacarpal_1Pitch.set_fraction }
-Group495.AddRoute(TimeSensor496.AnyEvent('fraction_changed', True), OrientationInterpolator522.EventSet_fraction);
+SafeAddRoute(Group495, TimeSensor496.AnyEvent('fraction_changed', False), OrientationInterpolator522.EventSet_fraction);
 { ROUTE Tufani_Turn012s_r_talocruralRotInterp.value_changed TO Tufani_r_talocrural.set_rotation }
-Group495.AddRoute(OrientationInterpolator498.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator498.AnyEvent('value_changed', False), HAnimJoint82.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012s_r_kneeRotInterp.value_changed TO Tufani_r_knee.set_rotation }
-Group495.AddRoute(OrientationInterpolator499.AnyEvent('value_changed', True), HAnimJoint77.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator499.AnyEvent('value_changed', False), HAnimJoint77.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012s_r_hipRotInterp.value_changed TO Tufani_r_hip.set_rotation }
-Group495.AddRoute(OrientationInterpolator500.AnyEvent('value_changed', True), HAnimJoint72.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator500.AnyEvent('value_changed', False), HAnimJoint72.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012s_l_talocruralRotInterp.value_changed TO Tufani_l_talocrural.set_rotation }
-Group495.AddRoute(OrientationInterpolator501.AnyEvent('value_changed', True), HAnimJoint62.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator501.AnyEvent('value_changed', False), HAnimJoint62.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012s_l_kneeRotInterp.value_changed TO Tufani_l_knee.set_rotation }
-Group495.AddRoute(OrientationInterpolator502.AnyEvent('value_changed', True), HAnimJoint57.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator502.AnyEvent('value_changed', False), HAnimJoint57.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012s_l_hipRotInterp.value_changed TO Tufani_l_hip.set_rotation }
-Group495.AddRoute(OrientationInterpolator503.AnyEvent('value_changed', True), HAnimJoint52.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator503.AnyEvent('value_changed', False), HAnimJoint52.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012s_lower_bodyRotInterp.value_changed TO Tufani_sacroiliac.set_rotation }
-Group495.AddRoute(OrientationInterpolator513.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator513.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012s_r_radiocarpalRotInterp.value_changed TO Tufani_r_radiocarpal.set_rotation }
-Group495.AddRoute(OrientationInterpolator504.AnyEvent('value_changed', True), HAnimJoint232.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator504.AnyEvent('value_changed', False), HAnimJoint232.AnyEvent('set_rotation', False));
 end;
 
 procedure InitTufaniAnimatedPart16325;
 begin
 { ROUTE Tufani_Turn012s_r_elbowRotInterp.value_changed TO Tufani_r_elbow.set_rotation }
-Group495.AddRoute(OrientationInterpolator505.AnyEvent('value_changed', True), HAnimJoint227.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator505.AnyEvent('value_changed', False), HAnimJoint227.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012s_r_shoulderRotInterp.value_changed TO Tufani_r_shoulder.set_rotation }
-Group495.AddRoute(OrientationInterpolator506.AnyEvent('value_changed', True), HAnimJoint222.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator506.AnyEvent('value_changed', False), HAnimJoint222.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012s_l_radiocarpalRotInterp.value_changed TO Tufani_l_radiocarpal.set_rotation }
-Group495.AddRoute(OrientationInterpolator507.AnyEvent('value_changed', True), HAnimJoint137.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator507.AnyEvent('value_changed', False), HAnimJoint137.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012s_l_elbowRotInterp.value_changed TO Tufani_l_elbow.set_rotation }
-Group495.AddRoute(OrientationInterpolator508.AnyEvent('value_changed', True), HAnimJoint132.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator508.AnyEvent('value_changed', False), HAnimJoint132.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012s_l_shoulderRotInterp.value_changed TO Tufani_l_shoulder.set_rotation }
-Group495.AddRoute(OrientationInterpolator509.AnyEvent('value_changed', True), HAnimJoint127.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator509.AnyEvent('value_changed', False), HAnimJoint127.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012s_headRotInterp.value_changed TO Tufani_skullbase.set_rotation }
-Group495.AddRoute(OrientationInterpolator510.AnyEvent('value_changed', True), HAnimJoint117.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator510.AnyEvent('value_changed', False), HAnimJoint117.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012s_neckRotInterp.value_changed TO Tufani_vc4.set_rotation }
-Group495.AddRoute(OrientationInterpolator511.AnyEvent('value_changed', True), HAnimJoint112.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator511.AnyEvent('value_changed', False), HAnimJoint112.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012s_whole_bodyRotInterp.value_changed TO Tufani_humanoid_root.set_rotation }
-Group495.AddRoute(OrientationInterpolator514.AnyEvent('value_changed', True), HAnimJoint42.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator514.AnyEvent('value_changed', False), HAnimJoint42.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012s_whole_bodyTransInterp.value_changed TO Tufani_humanoid_root.set_translation }
-Group495.AddRoute(PositionInterpolator515.AnyEvent('value_changed', True), HAnimJoint42.FdTranslation.EventIn);
+SafeAddRoute(Group495, PositionInterpolator515.AnyEvent('value_changed', False), HAnimJoint42.AnyEvent('set_translation', False));
 { ROUTE Tufani_Turn012_l_sternoclavicularRoll.value_changed TO Tufani_l_sternoclavicular.set_rotation }
-Group495.AddRoute(OrientationInterpolator516.AnyEvent('value_changed', True), HAnimJoint122.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator516.AnyEvent('value_changed', False), HAnimJoint122.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012_r_sternoclavicularRoll.value_changed TO Tufani_r_sternoclavicular.set_rotation }
-Group495.AddRoute(OrientationInterpolator517.AnyEvent('value_changed', True), HAnimJoint217.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator517.AnyEvent('value_changed', False), HAnimJoint217.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012_r_metatarsophalangeal_2Pitch.value_changed TO Tufani_l_metatarsophalangeal_2.set_rotation }
-Group495.AddRoute(OrientationInterpolator497.AnyEvent('value_changed', True), HAnimJoint67.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator497.AnyEvent('value_changed', False), HAnimJoint67.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012_r_metatarsophalangeal_2Pitch.value_changed TO Tufani_r_metatarsophalangeal_2.set_rotation }
-Group495.AddRoute(OrientationInterpolator497.AnyEvent('value_changed', True), HAnimJoint87.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator497.AnyEvent('value_changed', False), HAnimJoint87.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012_sacroiliacTufani_Turn012.value_changed TO Tufani_sacroiliac.set_rotation }
-Group495.AddRoute(OrientationInterpolator518.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator518.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012_vl5Tufani_Turn012.value_changed TO Tufani_vl5.set_rotation }
-Group495.AddRoute(OrientationInterpolator519.AnyEvent('value_changed', True), HAnimJoint92.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator519.AnyEvent('value_changed', False), HAnimJoint92.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012_l_carpometacarpal_1Pitch.value_changed TO Tufani_l_carpometacarpal_1.set_rotation }
-Group495.AddRoute(OrientationInterpolator521.AnyEvent('value_changed', True), HAnimJoint142.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator521.AnyEvent('value_changed', False), HAnimJoint142.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Turn012_r_carpometacarpal_1Pitch.value_changed TO Tufani_r_carpometacarpal_1.set_rotation }
-Group495.AddRoute(OrientationInterpolator522.AnyEvent('value_changed', True), HAnimJoint237.FdRotation.EventIn);
+SafeAddRoute(Group495, OrientationInterpolator522.AnyEvent('value_changed', False), HAnimJoint237.AnyEvent('set_rotation', False));
 Group24.FdChildren.Add(Group495);
 Group574 := TGroupNode.Create;
 Group574.X3DName := 'Tufani_Walk013Animation';
@@ -719047,125 +719062,125 @@ OrientationInterpolator603.SetKey([0, 0.2, 0.4, 0.6, 0.8, 1]);
 OrientationInterpolator603.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, -0.25), Vector4(1, 0, 0, -0.5), Vector4(1, 0, 0, -0.7), Vector4(1, 0, 0, -0.2), Vector4(0, 0, 1, 0)]);
 Group574.FdChildren.Add(OrientationInterpolator603);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_r_ankleRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator577.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator577.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_r_kneeRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator578.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator578.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_r_hipRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator579.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator579.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_l_ankleRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator580.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator580.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_l_kneeRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator581.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator581.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_l_hipRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator582.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator582.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_lower_bodyRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator583.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator583.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_r_wristRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator584.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator584.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_r_elbowRotInterp.set_fraction }
 end;
 
 procedure InitTufaniAnimatedPart16330;
 begin
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator585.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator585.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_r_shoulderRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator586.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator586.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_l_wristRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator587.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator587.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_l_elbowRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator588.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator588.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_l_shoulderRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator589.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator589.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_headRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator590.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator590.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_neckRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator591.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator591.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_upper_bodyRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator592.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator592.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_whole_bodyRotInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator593.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator593.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_whole_bodyTranInterp.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), PositionInterpolator594.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), PositionInterpolator594.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_l_sternoclavicularRoll.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator595.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator595.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_l_acromioclavicularRoll.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator596.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator596.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_r_sternoclavicularRoll.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator597.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator597.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_r_acromioclavicularRoll.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator598.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator598.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_r_metatarsalPitch.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator576.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator576.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_sacroiliacYaw.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator599.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator599.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_vl5Yaw.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator600.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator600.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_vc6Yaw.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator601.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator601.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_l_thumb1Pitch.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator602.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator602.EventSet_fraction);
 { ROUTE Tufani_Walk013Timer.fraction_changed TO Tufani_Walk013_r_thumb1Pitch.set_fraction }
-Group574.AddRoute(TimeSensor575.AnyEvent('fraction_changed', True), OrientationInterpolator603.EventSet_fraction);
+SafeAddRoute(Group574, TimeSensor575.AnyEvent('fraction_changed', False), OrientationInterpolator603.EventSet_fraction);
 { ROUTE Tufani_Walk013_r_ankleRotInterp.value_changed TO Tufani_r_talocrural.set_rotation }
 end;
 
 procedure InitTufaniAnimatedPart16331;
 begin
-Group574.AddRoute(OrientationInterpolator577.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator577.AnyEvent('value_changed', False), HAnimJoint82.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_r_kneeRotInterp.value_changed TO Tufani_r_knee.set_rotation }
-Group574.AddRoute(OrientationInterpolator578.AnyEvent('value_changed', True), HAnimJoint77.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator578.AnyEvent('value_changed', False), HAnimJoint77.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_r_hipRotInterp.value_changed TO Tufani_r_hip.set_rotation }
-Group574.AddRoute(OrientationInterpolator579.AnyEvent('value_changed', True), HAnimJoint72.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator579.AnyEvent('value_changed', False), HAnimJoint72.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_l_ankleRotInterp.value_changed TO Tufani_l_talocrural.set_rotation }
-Group574.AddRoute(OrientationInterpolator580.AnyEvent('value_changed', True), HAnimJoint62.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator580.AnyEvent('value_changed', False), HAnimJoint62.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_l_kneeRotInterp.value_changed TO Tufani_l_knee.set_rotation }
-Group574.AddRoute(OrientationInterpolator581.AnyEvent('value_changed', True), HAnimJoint57.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator581.AnyEvent('value_changed', False), HAnimJoint57.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_l_hipRotInterp.value_changed TO Tufani_l_hip.set_rotation }
-Group574.AddRoute(OrientationInterpolator582.AnyEvent('value_changed', True), HAnimJoint52.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator582.AnyEvent('value_changed', False), HAnimJoint52.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_lower_bodyRotInterp.value_changed TO Tufani_sacroiliac.set_rotation }
-Group574.AddRoute(OrientationInterpolator583.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator583.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_r_wristRotInterp.value_changed TO Tufani_r_radiocarpal.set_rotation }
-Group574.AddRoute(OrientationInterpolator584.AnyEvent('value_changed', True), HAnimJoint232.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator584.AnyEvent('value_changed', False), HAnimJoint232.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_r_elbowRotInterp.value_changed TO Tufani_r_elbow.set_rotation }
-Group574.AddRoute(OrientationInterpolator585.AnyEvent('value_changed', True), HAnimJoint227.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator585.AnyEvent('value_changed', False), HAnimJoint227.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_r_shoulderRotInterp.value_changed TO Tufani_r_shoulder.set_rotation }
-Group574.AddRoute(OrientationInterpolator586.AnyEvent('value_changed', True), HAnimJoint222.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator586.AnyEvent('value_changed', False), HAnimJoint222.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_l_wristRotInterp.value_changed TO Tufani_l_radiocarpal.set_rotation }
-Group574.AddRoute(OrientationInterpolator587.AnyEvent('value_changed', True), HAnimJoint137.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator587.AnyEvent('value_changed', False), HAnimJoint137.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_l_elbowRotInterp.value_changed TO Tufani_l_elbow.set_rotation }
-Group574.AddRoute(OrientationInterpolator588.AnyEvent('value_changed', True), HAnimJoint132.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator588.AnyEvent('value_changed', False), HAnimJoint132.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_l_shoulderRotInterp.value_changed TO Tufani_l_shoulder.set_rotation }
-Group574.AddRoute(OrientationInterpolator589.AnyEvent('value_changed', True), HAnimJoint127.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator589.AnyEvent('value_changed', False), HAnimJoint127.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_headRotInterp.value_changed TO Tufani_skullbase.set_rotation }
-Group574.AddRoute(OrientationInterpolator590.AnyEvent('value_changed', True), HAnimJoint117.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator590.AnyEvent('value_changed', False), HAnimJoint117.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_neckRotInterp.value_changed TO Tufani_vc4.set_rotation }
-Group574.AddRoute(OrientationInterpolator591.AnyEvent('value_changed', True), HAnimJoint112.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator591.AnyEvent('value_changed', False), HAnimJoint112.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_upper_bodyRotInterp.value_changed TO Tufani_vl2.set_rotation }
-Group574.AddRoute(OrientationInterpolator592.AnyEvent('value_changed', True), HAnimJoint97.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator592.AnyEvent('value_changed', False), HAnimJoint97.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_whole_bodyRotInterp.value_changed TO Tufani_humanoid_root.set_rotation }
-Group574.AddRoute(OrientationInterpolator593.AnyEvent('value_changed', True), HAnimJoint42.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator593.AnyEvent('value_changed', False), HAnimJoint42.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_whole_bodyTranInterp.value_changed TO Tufani_humanoid_root.set_translation }
-Group574.AddRoute(PositionInterpolator594.AnyEvent('value_changed', True), HAnimJoint42.FdTranslation.EventIn);
+SafeAddRoute(Group574, PositionInterpolator594.AnyEvent('value_changed', False), HAnimJoint42.AnyEvent('set_translation', False));
 { ROUTE Tufani_Walk013_l_sternoclavicularRoll.value_changed TO Tufani_l_sternoclavicular.set_rotation }
-Group574.AddRoute(OrientationInterpolator595.AnyEvent('value_changed', True), HAnimJoint122.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator595.AnyEvent('value_changed', False), HAnimJoint122.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_r_sternoclavicularRoll.value_changed TO Tufani_r_sternoclavicular.set_rotation }
-Group574.AddRoute(OrientationInterpolator597.AnyEvent('value_changed', True), HAnimJoint217.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator597.AnyEvent('value_changed', False), HAnimJoint217.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_r_metatarsalPitch.value_changed TO Tufani_l_metatarsophalangeal_2.set_rotation }
 end;
 
 procedure InitTufaniAnimatedPart16332;
 begin
-Group574.AddRoute(OrientationInterpolator576.AnyEvent('value_changed', True), HAnimJoint67.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator576.AnyEvent('value_changed', False), HAnimJoint67.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_r_metatarsalPitch.value_changed TO Tufani_r_metatarsophalangeal_2.set_rotation }
-Group574.AddRoute(OrientationInterpolator576.AnyEvent('value_changed', True), HAnimJoint87.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator576.AnyEvent('value_changed', False), HAnimJoint87.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_sacroiliacYaw.value_changed TO Tufani_sacroiliac.set_rotation }
-Group574.AddRoute(OrientationInterpolator599.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator599.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_vl5Yaw.value_changed TO Tufani_vl5.set_rotation }
-Group574.AddRoute(OrientationInterpolator600.AnyEvent('value_changed', True), HAnimJoint92.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator600.AnyEvent('value_changed', False), HAnimJoint92.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_l_thumb1Pitch.value_changed TO Tufani_l_carpometacarpal_1.set_rotation }
-Group574.AddRoute(OrientationInterpolator602.AnyEvent('value_changed', True), HAnimJoint142.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator602.AnyEvent('value_changed', False), HAnimJoint142.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Walk013_r_thumb1Pitch.value_changed TO Tufani_r_carpometacarpal_1.set_rotation }
-Group574.AddRoute(OrientationInterpolator603.AnyEvent('value_changed', True), HAnimJoint237.FdRotation.EventIn);
+SafeAddRoute(Group574, OrientationInterpolator603.AnyEvent('value_changed', False), HAnimJoint237.AnyEvent('set_rotation', False));
 Group24.FdChildren.Add(Group574);
 Group658 := TGroupNode.Create;
 Group658.X3DName := 'Tufani_Skip014Animation';
@@ -719269,81 +719284,81 @@ OrientationInterpolator676.SetKey([0, 0.1, 0.4, 0.6, 1]);
 OrientationInterpolator676.SetKeyValue([Vector4(-1, 0, 0, 0.5), Vector4(-1, 0, 0, 0.5), Vector4(1, 0, 0, 0.1), Vector4(1, 0, 0, 0.5), Vector4(1, 0, 0, 0.5)]);
 Group658.FdChildren.Add(OrientationInterpolator676);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO r_ankleRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator660.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator660.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO r_kneeRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator661.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator661.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO r_hipRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator662.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator662.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO l_ankleRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator663.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator663.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO l_kneeRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator664.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator664.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO l_hipRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator665.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator665.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO lower_bodyRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator674.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator674.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO r_wristRotInterp.set_fraction }
 end;
 
 procedure InitTufaniAnimatedPart16335;
 begin
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator666.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator666.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO r_elbowRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator667.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator667.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO r_shoulderRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator668.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator668.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO l_wristRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator669.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator669.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO l_elbowRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator670.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator670.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO l_shoulderRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator671.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator671.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO headRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator672.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator672.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO neckRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator673.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator673.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO upper_bodyRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator675.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator675.EventSet_fraction);
 { ROUTE Tufani_Skip014Timer.fraction_changed TO whole_bodyRotInterp.set_fraction }
-Group658.AddRoute(TimeSensor659.AnyEvent('fraction_changed', True), OrientationInterpolator676.EventSet_fraction);
+SafeAddRoute(Group658, TimeSensor659.AnyEvent('fraction_changed', False), OrientationInterpolator676.EventSet_fraction);
 { ROUTE r_ankleRotInterp.value_changed TO Tufani_r_talocrural.set_rotation }
-Group658.AddRoute(OrientationInterpolator660.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator660.AnyEvent('value_changed', False), HAnimJoint82.AnyEvent('set_rotation', False));
 { ROUTE r_kneeRotInterp.value_changed TO Tufani_r_knee.set_rotation }
-Group658.AddRoute(OrientationInterpolator661.AnyEvent('value_changed', True), HAnimJoint77.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator661.AnyEvent('value_changed', False), HAnimJoint77.AnyEvent('set_rotation', False));
 { ROUTE r_hipRotInterp.value_changed TO Tufani_r_hip.set_rotation }
-Group658.AddRoute(OrientationInterpolator662.AnyEvent('value_changed', True), HAnimJoint72.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator662.AnyEvent('value_changed', False), HAnimJoint72.AnyEvent('set_rotation', False));
 { ROUTE l_ankleRotInterp.value_changed TO Tufani_l_talocrural.set_rotation }
-Group658.AddRoute(OrientationInterpolator663.AnyEvent('value_changed', True), HAnimJoint62.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator663.AnyEvent('value_changed', False), HAnimJoint62.AnyEvent('set_rotation', False));
 { ROUTE l_kneeRotInterp.value_changed TO Tufani_l_knee.set_rotation }
-Group658.AddRoute(OrientationInterpolator664.AnyEvent('value_changed', True), HAnimJoint57.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator664.AnyEvent('value_changed', False), HAnimJoint57.AnyEvent('set_rotation', False));
 { ROUTE l_hipRotInterp.value_changed TO Tufani_l_hip.set_rotation }
-Group658.AddRoute(OrientationInterpolator665.AnyEvent('value_changed', True), HAnimJoint52.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator665.AnyEvent('value_changed', False), HAnimJoint52.AnyEvent('set_rotation', False));
 { ROUTE lower_bodyRotInterp.value_changed TO Tufani_sacroiliac.set_rotation }
-Group658.AddRoute(OrientationInterpolator674.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator674.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE r_wristRotInterp.value_changed TO Tufani_r_radiocarpal.set_rotation }
-Group658.AddRoute(OrientationInterpolator666.AnyEvent('value_changed', True), HAnimJoint232.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator666.AnyEvent('value_changed', False), HAnimJoint232.AnyEvent('set_rotation', False));
 { ROUTE r_elbowRotInterp.value_changed TO Tufani_r_elbow.set_rotation }
-Group658.AddRoute(OrientationInterpolator667.AnyEvent('value_changed', True), HAnimJoint227.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator667.AnyEvent('value_changed', False), HAnimJoint227.AnyEvent('set_rotation', False));
 { ROUTE r_shoulderRotInterp.value_changed TO Tufani_r_shoulder.set_rotation }
-Group658.AddRoute(OrientationInterpolator668.AnyEvent('value_changed', True), HAnimJoint222.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator668.AnyEvent('value_changed', False), HAnimJoint222.AnyEvent('set_rotation', False));
 { ROUTE l_wristRotInterp.value_changed TO Tufani_l_radiocarpal.set_rotation }
 end;
 
 procedure InitTufaniAnimatedPart16336;
 begin
-Group658.AddRoute(OrientationInterpolator669.AnyEvent('value_changed', True), HAnimJoint137.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator669.AnyEvent('value_changed', False), HAnimJoint137.AnyEvent('set_rotation', False));
 { ROUTE l_elbowRotInterp.value_changed TO Tufani_l_elbow.set_rotation }
-Group658.AddRoute(OrientationInterpolator670.AnyEvent('value_changed', True), HAnimJoint132.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator670.AnyEvent('value_changed', False), HAnimJoint132.AnyEvent('set_rotation', False));
 { ROUTE l_shoulderRotInterp.value_changed TO Tufani_l_shoulder.set_rotation }
-Group658.AddRoute(OrientationInterpolator671.AnyEvent('value_changed', True), HAnimJoint127.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator671.AnyEvent('value_changed', False), HAnimJoint127.AnyEvent('set_rotation', False));
 { ROUTE headRotInterp.value_changed TO Tufani_skullbase.set_rotation }
-Group658.AddRoute(OrientationInterpolator672.AnyEvent('value_changed', True), HAnimJoint117.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator672.AnyEvent('value_changed', False), HAnimJoint117.AnyEvent('set_rotation', False));
 { ROUTE neckRotInterp.value_changed TO Tufani_vc4.set_rotation }
-Group658.AddRoute(OrientationInterpolator673.AnyEvent('value_changed', True), HAnimJoint112.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator673.AnyEvent('value_changed', False), HAnimJoint112.AnyEvent('set_rotation', False));
 { ROUTE upper_bodyRotInterp.value_changed TO Tufani_vl2.set_rotation }
-Group658.AddRoute(OrientationInterpolator675.AnyEvent('value_changed', True), HAnimJoint97.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator675.AnyEvent('value_changed', False), HAnimJoint97.AnyEvent('set_rotation', False));
 { ROUTE whole_bodyRotInterp.value_changed TO Tufani_humanoid_root.set_rotation }
-Group658.AddRoute(OrientationInterpolator676.AnyEvent('value_changed', True), HAnimJoint42.FdRotation.EventIn);
+SafeAddRoute(Group658, OrientationInterpolator676.AnyEvent('value_changed', False), HAnimJoint42.AnyEvent('set_rotation', False));
 Group24.FdChildren.Add(Group658);
 Group711 := TGroupNode.Create;
 Group711.X3DName := 'Tufani_Stand015Animation';
@@ -719515,147 +719530,147 @@ OrientationInterpolator741.SetKey([0, 0.2, 0.4, 0.5, 0.8, 1]);
 OrientationInterpolator741.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0.3), Vector4(0, 0, 1, 0.35), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0)]);
 Group711.FdChildren.Add(OrientationInterpolator741);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_r_talocruralRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator714.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator714.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_r_kneeRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator715.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator715.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_r_hipRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator716.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator716.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_l_talocruralRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator717.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator717.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_l_kneeRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator718.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator718.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_l_hipRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator719.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator719.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_lower_bodyRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator728.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator728.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_r_radiocarpalRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator720.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator720.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_r_elbowRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator721.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator721.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_r_shoulderRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator722.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator722.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_l_radiocarpalRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator723.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator723.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_l_elbowRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator724.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator724.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_l_shoulderRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator725.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator725.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_headRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator726.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator726.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_neckRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator727.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator727.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_upper_bodyRotInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator729.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator729.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_whole_bodyRotInterp.set_fraction }
 end;
 
 procedure InitTufaniAnimatedPart16341;
 begin
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator730.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator730.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_whole_bodyTransInterp.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), PositionInterpolator731.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), PositionInterpolator731.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_l_sternoclavicularRoll.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator732.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator732.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_r_sternoclavicularRoll.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator733.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator733.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_r_metatarsophalangeal_2Pitch.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator713.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator713.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_sacroiliacYaw.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator734.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator734.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_vl5Yaw.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator735.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator735.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_vc6Yaw.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator736.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator736.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_l_carpometacarpal_1Pitch.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator737.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator737.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_r_carpometacarpal_1Pitch.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator738.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator738.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_r_carpal_proximal_interphalangeal_2Roll.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator739.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator739.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_r_metacarpophalangeal_2Roll.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator740.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator740.EventSet_fraction);
 { ROUTE Tufani_Stand015Timer.fraction_changed TO Tufani_Stand015_r_carpal_distal_interphalangeal_2Roll.set_fraction }
-Group711.AddRoute(TimeSensor712.AnyEvent('fraction_changed', True), OrientationInterpolator741.EventSet_fraction);
+SafeAddRoute(Group711, TimeSensor712.AnyEvent('fraction_changed', False), OrientationInterpolator741.EventSet_fraction);
 { ROUTE Tufani_Stand015_r_talocruralRotInterp.value_changed TO Tufani_r_talocrural.set_rotation }
-Group711.AddRoute(OrientationInterpolator714.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator714.AnyEvent('value_changed', False), HAnimJoint82.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_kneeRotInterp.value_changed TO Tufani_r_knee.set_rotation }
-Group711.AddRoute(OrientationInterpolator715.AnyEvent('value_changed', True), HAnimJoint77.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator715.AnyEvent('value_changed', False), HAnimJoint77.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_hipRotInterp.value_changed TO Tufani_r_hip.set_rotation }
-Group711.AddRoute(OrientationInterpolator716.AnyEvent('value_changed', True), HAnimJoint72.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator716.AnyEvent('value_changed', False), HAnimJoint72.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_l_talocruralRotInterp.value_changed TO Tufani_l_talocrural.set_rotation }
-Group711.AddRoute(OrientationInterpolator717.AnyEvent('value_changed', True), HAnimJoint62.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator717.AnyEvent('value_changed', False), HAnimJoint62.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_l_kneeRotInterp.value_changed TO Tufani_l_knee.set_rotation }
-Group711.AddRoute(OrientationInterpolator718.AnyEvent('value_changed', True), HAnimJoint57.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator718.AnyEvent('value_changed', False), HAnimJoint57.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_l_hipRotInterp.value_changed TO Tufani_l_hip.set_rotation }
-Group711.AddRoute(OrientationInterpolator719.AnyEvent('value_changed', True), HAnimJoint52.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator719.AnyEvent('value_changed', False), HAnimJoint52.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_radiocarpalRotInterp.value_changed TO Tufani_r_radiocarpal.set_rotation }
-Group711.AddRoute(OrientationInterpolator720.AnyEvent('value_changed', True), HAnimJoint232.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator720.AnyEvent('value_changed', False), HAnimJoint232.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_elbowRotInterp.value_changed TO Tufani_r_elbow.set_rotation }
 end;
 
 procedure InitTufaniAnimatedPart16342;
 begin
-Group711.AddRoute(OrientationInterpolator721.AnyEvent('value_changed', True), HAnimJoint227.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator721.AnyEvent('value_changed', False), HAnimJoint227.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_shoulderRotInterp.value_changed TO Tufani_r_shoulder.set_rotation }
-Group711.AddRoute(OrientationInterpolator722.AnyEvent('value_changed', True), HAnimJoint222.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator722.AnyEvent('value_changed', False), HAnimJoint222.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_l_radiocarpalRotInterp.value_changed TO Tufani_l_radiocarpal.set_rotation }
-Group711.AddRoute(OrientationInterpolator723.AnyEvent('value_changed', True), HAnimJoint137.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator723.AnyEvent('value_changed', False), HAnimJoint137.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_l_elbowRotInterp.value_changed TO Tufani_l_elbow.set_rotation }
-Group711.AddRoute(OrientationInterpolator724.AnyEvent('value_changed', True), HAnimJoint132.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator724.AnyEvent('value_changed', False), HAnimJoint132.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_l_shoulderRotInterp.value_changed TO Tufani_l_shoulder.set_rotation }
-Group711.AddRoute(OrientationInterpolator725.AnyEvent('value_changed', True), HAnimJoint127.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator725.AnyEvent('value_changed', False), HAnimJoint127.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_headRotInterp.value_changed TO Tufani_skullbase.set_rotation }
-Group711.AddRoute(OrientationInterpolator726.AnyEvent('value_changed', True), HAnimJoint117.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator726.AnyEvent('value_changed', False), HAnimJoint117.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_lower_bodyRotInterp.value_changed TO Tufani_sacroiliac.set_rotation }
-Group711.AddRoute(OrientationInterpolator728.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator728.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_whole_bodyRotInterp.value_changed TO Tufani_humanoid_root.set_rotation }
-Group711.AddRoute(OrientationInterpolator730.AnyEvent('value_changed', True), HAnimJoint42.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator730.AnyEvent('value_changed', False), HAnimJoint42.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_whole_bodyTransInterp.value_changed TO Tufani_humanoid_root.set_translation }
-Group711.AddRoute(PositionInterpolator731.AnyEvent('value_changed', True), HAnimJoint42.FdTranslation.EventIn);
+SafeAddRoute(Group711, PositionInterpolator731.AnyEvent('value_changed', False), HAnimJoint42.AnyEvent('set_translation', False));
 { ROUTE Tufani_Stand015_l_sternoclavicularRoll.value_changed TO Tufani_l_sternoclavicular.set_rotation }
-Group711.AddRoute(OrientationInterpolator732.AnyEvent('value_changed', True), HAnimJoint122.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator732.AnyEvent('value_changed', False), HAnimJoint122.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_sternoclavicularRoll.value_changed TO Tufani_r_sternoclavicular.set_rotation }
-Group711.AddRoute(OrientationInterpolator733.AnyEvent('value_changed', True), HAnimJoint217.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator733.AnyEvent('value_changed', False), HAnimJoint217.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_metatarsophalangeal_2Pitch.value_changed TO Tufani_l_metatarsophalangeal_2.set_rotation }
-Group711.AddRoute(OrientationInterpolator713.AnyEvent('value_changed', True), HAnimJoint67.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator713.AnyEvent('value_changed', False), HAnimJoint67.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_metatarsophalangeal_2Pitch.value_changed TO Tufani_r_metatarsophalangeal_2.set_rotation }
-Group711.AddRoute(OrientationInterpolator713.AnyEvent('value_changed', True), HAnimJoint87.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator713.AnyEvent('value_changed', False), HAnimJoint87.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_sacroiliacYaw.value_changed TO Tufani_sacroiliac.set_rotation }
-Group711.AddRoute(OrientationInterpolator734.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator734.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_vl5Yaw.value_changed TO Tufani_vl5.set_rotation }
-Group711.AddRoute(OrientationInterpolator735.AnyEvent('value_changed', True), HAnimJoint92.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator735.AnyEvent('value_changed', False), HAnimJoint92.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_l_carpometacarpal_1Pitch.value_changed TO Tufani_l_carpometacarpal_1.set_rotation }
-Group711.AddRoute(OrientationInterpolator737.AnyEvent('value_changed', True), HAnimJoint142.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator737.AnyEvent('value_changed', False), HAnimJoint142.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_carpometacarpal_1Pitch.value_changed TO Tufani_r_carpometacarpal_1.set_rotation }
-Group711.AddRoute(OrientationInterpolator738.AnyEvent('value_changed', True), HAnimJoint237.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator738.AnyEvent('value_changed', False), HAnimJoint237.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Tufani_r_carpal_proximal_interphalangeal_2.set_rotation }
-Group711.AddRoute(OrientationInterpolator739.AnyEvent('value_changed', True), HAnimJoint252.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator739.AnyEvent('value_changed', False), HAnimJoint252.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_metacarpophalangeal_2.set_rotation }
-Group711.AddRoute(OrientationInterpolator740.AnyEvent('value_changed', True), HAnimJoint257.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator740.AnyEvent('value_changed', False), HAnimJoint257.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_carpal_distal_interphalangeal_2.set_rotation }
-Group711.AddRoute(OrientationInterpolator740.AnyEvent('value_changed', True), HAnimJoint262.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator740.AnyEvent('value_changed', False), HAnimJoint262.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Tufani_r_carpal_proximal_interphalangeal_3.set_rotation }
 end;
 
 procedure InitTufaniAnimatedPart16343;
 begin
-Group711.AddRoute(OrientationInterpolator739.AnyEvent('value_changed', True), HAnimJoint267.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator739.AnyEvent('value_changed', False), HAnimJoint267.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_metacarpophalangeal_3.set_rotation }
-Group711.AddRoute(OrientationInterpolator740.AnyEvent('value_changed', True), HAnimJoint272.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator740.AnyEvent('value_changed', False), HAnimJoint272.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_carpal_distal_interphalangeal_3.set_rotation }
-Group711.AddRoute(OrientationInterpolator740.AnyEvent('value_changed', True), HAnimJoint277.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator740.AnyEvent('value_changed', False), HAnimJoint277.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Tufani_r_carpal_proximal_interphalangeal_4.set_rotation }
-Group711.AddRoute(OrientationInterpolator739.AnyEvent('value_changed', True), HAnimJoint282.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator739.AnyEvent('value_changed', False), HAnimJoint282.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_metacarpophalangeal_4.set_rotation }
-Group711.AddRoute(OrientationInterpolator740.AnyEvent('value_changed', True), HAnimJoint287.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator740.AnyEvent('value_changed', False), HAnimJoint287.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_carpal_distal_interphalangeal_4.set_rotation }
-Group711.AddRoute(OrientationInterpolator740.AnyEvent('value_changed', True), HAnimJoint292.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator740.AnyEvent('value_changed', False), HAnimJoint292.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Tufani_r_carpal_proximal_interphalangeal_5.set_rotation }
-Group711.AddRoute(OrientationInterpolator739.AnyEvent('value_changed', True), HAnimJoint297.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator739.AnyEvent('value_changed', False), HAnimJoint297.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_metacarpophalangeal_5.set_rotation }
-Group711.AddRoute(OrientationInterpolator740.AnyEvent('value_changed', True), HAnimJoint302.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator740.AnyEvent('value_changed', False), HAnimJoint302.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_carpal_distal_interphalangeal_5.set_rotation }
-Group711.AddRoute(OrientationInterpolator740.AnyEvent('value_changed', True), HAnimJoint307.FdRotation.EventIn);
+SafeAddRoute(Group711, OrientationInterpolator740.AnyEvent('value_changed', False), HAnimJoint307.AnyEvent('set_rotation', False));
 Group24.FdChildren.Add(Group711);
 Group807 := TGroupNode.Create;
 Group807.X3DName := 'Tufani_Stand016Animation';
@@ -719827,147 +719842,147 @@ OrientationInterpolator837.SetKey([0, 0.2, 0.4, 0.5, 0.8, 1]);
 OrientationInterpolator837.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0.3), Vector4(0, 0, 1, 0.35), Vector4(0, 0, 1, 0.2), Vector4(0, 0, 1, 0)]);
 Group807.FdChildren.Add(OrientationInterpolator837);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_r_talocruralRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator810.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator810.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_r_kneeRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator811.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator811.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_r_hipRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator812.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator812.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_l_talocruralRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator813.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator813.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_l_kneeRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator814.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator814.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_l_hipRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator815.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator815.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_lower_bodyRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator824.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator824.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_r_radiocarpalRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator816.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator816.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_r_elbowRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator817.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator817.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_r_shoulderRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator818.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator818.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_l_radiocarpalRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator819.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator819.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_l_elbowRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator820.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator820.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_l_shoulderRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator821.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator821.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_headRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator822.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator822.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_neckRotInterp.set_fraction }
 end;
 
 procedure InitTufaniAnimatedPart16348;
 begin
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator823.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator823.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_upper_bodyRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator825.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator825.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_whole_bodyRotInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator826.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator826.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_whole_bodyTransInterp.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), PositionInterpolator827.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), PositionInterpolator827.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_l_sternoclavicularRoll.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator828.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator828.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_r_sternoclavicularRoll.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator829.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator829.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_r_metatarsophalangeal_2Pitch.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator809.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator809.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_sacroiliacYaw.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator830.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator830.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_vl5Yaw.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator831.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator831.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_vc6Yaw.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator832.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator832.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_l_carpometacarpal_1Pitch.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator833.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator833.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_r_carpometacarpal_1Pitch.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator834.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator834.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_r_carpal_proximal_interphalangeal_2Roll.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator835.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator835.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_r_metacarpophalangeal_2Roll.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator836.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator836.EventSet_fraction);
 { ROUTE Tufani_Stand016Timer.fraction_changed TO Tufani_Stand016_r_carpal_distal_interphalangeal_2Roll.set_fraction }
-Group807.AddRoute(TimeSensor808.AnyEvent('fraction_changed', True), OrientationInterpolator837.EventSet_fraction);
+SafeAddRoute(Group807, TimeSensor808.AnyEvent('fraction_changed', False), OrientationInterpolator837.EventSet_fraction);
 { ROUTE Tufani_Stand016_r_talocruralRotInterp.value_changed TO Tufani_r_talocrural.set_rotation }
-Group807.AddRoute(OrientationInterpolator810.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator810.AnyEvent('value_changed', False), HAnimJoint82.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_kneeRotInterp.value_changed TO Tufani_r_knee.set_rotation }
-Group807.AddRoute(OrientationInterpolator811.AnyEvent('value_changed', True), HAnimJoint77.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator811.AnyEvent('value_changed', False), HAnimJoint77.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_hipRotInterp.value_changed TO Tufani_r_hip.set_rotation }
-Group807.AddRoute(OrientationInterpolator812.AnyEvent('value_changed', True), HAnimJoint72.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator812.AnyEvent('value_changed', False), HAnimJoint72.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_l_talocruralRotInterp.value_changed TO Tufani_l_talocrural.set_rotation }
-Group807.AddRoute(OrientationInterpolator813.AnyEvent('value_changed', True), HAnimJoint62.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator813.AnyEvent('value_changed', False), HAnimJoint62.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_l_kneeRotInterp.value_changed TO Tufani_l_knee.set_rotation }
-Group807.AddRoute(OrientationInterpolator814.AnyEvent('value_changed', True), HAnimJoint57.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator814.AnyEvent('value_changed', False), HAnimJoint57.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_l_hipRotInterp.value_changed TO Tufani_l_hip.set_rotation }
 end;
 
 procedure InitTufaniAnimatedPart16349;
 begin
-Group807.AddRoute(OrientationInterpolator815.AnyEvent('value_changed', True), HAnimJoint52.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator815.AnyEvent('value_changed', False), HAnimJoint52.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_radiocarpalRotInterp.value_changed TO Tufani_r_radiocarpal.set_rotation }
-Group807.AddRoute(OrientationInterpolator816.AnyEvent('value_changed', True), HAnimJoint232.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator816.AnyEvent('value_changed', False), HAnimJoint232.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_elbowRotInterp.value_changed TO Tufani_r_elbow.set_rotation }
-Group807.AddRoute(OrientationInterpolator817.AnyEvent('value_changed', True), HAnimJoint227.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator817.AnyEvent('value_changed', False), HAnimJoint227.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_shoulderRotInterp.value_changed TO Tufani_r_shoulder.set_rotation }
-Group807.AddRoute(OrientationInterpolator818.AnyEvent('value_changed', True), HAnimJoint222.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator818.AnyEvent('value_changed', False), HAnimJoint222.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_l_radiocarpalRotInterp.value_changed TO Tufani_l_radiocarpal.set_rotation }
-Group807.AddRoute(OrientationInterpolator819.AnyEvent('value_changed', True), HAnimJoint137.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator819.AnyEvent('value_changed', False), HAnimJoint137.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_l_elbowRotInterp.value_changed TO Tufani_l_elbow.set_rotation }
-Group807.AddRoute(OrientationInterpolator820.AnyEvent('value_changed', True), HAnimJoint132.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator820.AnyEvent('value_changed', False), HAnimJoint132.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_l_shoulderRotInterp.value_changed TO Tufani_l_shoulder.set_rotation }
-Group807.AddRoute(OrientationInterpolator821.AnyEvent('value_changed', True), HAnimJoint127.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator821.AnyEvent('value_changed', False), HAnimJoint127.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_headRotInterp.value_changed TO Tufani_skullbase.set_rotation }
-Group807.AddRoute(OrientationInterpolator822.AnyEvent('value_changed', True), HAnimJoint117.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator822.AnyEvent('value_changed', False), HAnimJoint117.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_lower_bodyRotInterp.value_changed TO Tufani_sacroiliac.set_rotation }
-Group807.AddRoute(OrientationInterpolator824.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator824.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_whole_bodyRotInterp.value_changed TO Tufani_humanoid_root.set_rotation }
-Group807.AddRoute(OrientationInterpolator826.AnyEvent('value_changed', True), HAnimJoint42.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator826.AnyEvent('value_changed', False), HAnimJoint42.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_whole_bodyTransInterp.value_changed TO Tufani_humanoid_root.set_translation }
-Group807.AddRoute(PositionInterpolator827.AnyEvent('value_changed', True), HAnimJoint42.FdTranslation.EventIn);
+SafeAddRoute(Group807, PositionInterpolator827.AnyEvent('value_changed', False), HAnimJoint42.AnyEvent('set_translation', False));
 { ROUTE Tufani_Stand016_l_sternoclavicularRoll.value_changed TO Tufani_l_sternoclavicular.set_rotation }
-Group807.AddRoute(OrientationInterpolator828.AnyEvent('value_changed', True), HAnimJoint122.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator828.AnyEvent('value_changed', False), HAnimJoint122.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_sternoclavicularRoll.value_changed TO Tufani_r_sternoclavicular.set_rotation }
-Group807.AddRoute(OrientationInterpolator829.AnyEvent('value_changed', True), HAnimJoint217.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator829.AnyEvent('value_changed', False), HAnimJoint217.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_metatarsophalangeal_2Pitch.value_changed TO Tufani_l_metatarsophalangeal_2.set_rotation }
-Group807.AddRoute(OrientationInterpolator809.AnyEvent('value_changed', True), HAnimJoint67.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator809.AnyEvent('value_changed', False), HAnimJoint67.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_metatarsophalangeal_2Pitch.value_changed TO Tufani_r_metatarsophalangeal_2.set_rotation }
-Group807.AddRoute(OrientationInterpolator809.AnyEvent('value_changed', True), HAnimJoint87.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator809.AnyEvent('value_changed', False), HAnimJoint87.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_sacroiliacYaw.value_changed TO Tufani_sacroiliac.set_rotation }
-Group807.AddRoute(OrientationInterpolator830.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator830.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_vl5Yaw.value_changed TO Tufani_vl5.set_rotation }
-Group807.AddRoute(OrientationInterpolator831.AnyEvent('value_changed', True), HAnimJoint92.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator831.AnyEvent('value_changed', False), HAnimJoint92.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_l_carpometacarpal_1Pitch.value_changed TO Tufani_l_carpometacarpal_1.set_rotation }
-Group807.AddRoute(OrientationInterpolator833.AnyEvent('value_changed', True), HAnimJoint142.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator833.AnyEvent('value_changed', False), HAnimJoint142.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_carpometacarpal_1Pitch.value_changed TO Tufani_r_carpometacarpal_1.set_rotation }
-Group807.AddRoute(OrientationInterpolator834.AnyEvent('value_changed', True), HAnimJoint237.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator834.AnyEvent('value_changed', False), HAnimJoint237.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Tufani_r_carpal_proximal_interphalangeal_2.set_rotation }
-Group807.AddRoute(OrientationInterpolator835.AnyEvent('value_changed', True), HAnimJoint252.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator835.AnyEvent('value_changed', False), HAnimJoint252.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_metacarpophalangeal_2.set_rotation }
 end;
 
 procedure InitTufaniAnimatedPart16350;
 begin
-Group807.AddRoute(OrientationInterpolator836.AnyEvent('value_changed', True), HAnimJoint257.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator836.AnyEvent('value_changed', False), HAnimJoint257.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_carpal_distal_interphalangeal_2.set_rotation }
-Group807.AddRoute(OrientationInterpolator836.AnyEvent('value_changed', True), HAnimJoint262.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator836.AnyEvent('value_changed', False), HAnimJoint262.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Tufani_r_carpal_proximal_interphalangeal_3.set_rotation }
-Group807.AddRoute(OrientationInterpolator835.AnyEvent('value_changed', True), HAnimJoint267.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator835.AnyEvent('value_changed', False), HAnimJoint267.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_metacarpophalangeal_3.set_rotation }
-Group807.AddRoute(OrientationInterpolator836.AnyEvent('value_changed', True), HAnimJoint272.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator836.AnyEvent('value_changed', False), HAnimJoint272.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_carpal_distal_interphalangeal_3.set_rotation }
-Group807.AddRoute(OrientationInterpolator836.AnyEvent('value_changed', True), HAnimJoint277.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator836.AnyEvent('value_changed', False), HAnimJoint277.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Tufani_r_carpal_proximal_interphalangeal_4.set_rotation }
-Group807.AddRoute(OrientationInterpolator835.AnyEvent('value_changed', True), HAnimJoint282.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator835.AnyEvent('value_changed', False), HAnimJoint282.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_metacarpophalangeal_4.set_rotation }
-Group807.AddRoute(OrientationInterpolator836.AnyEvent('value_changed', True), HAnimJoint287.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator836.AnyEvent('value_changed', False), HAnimJoint287.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_carpal_distal_interphalangeal_4.set_rotation }
-Group807.AddRoute(OrientationInterpolator836.AnyEvent('value_changed', True), HAnimJoint292.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator836.AnyEvent('value_changed', False), HAnimJoint292.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Tufani_r_carpal_proximal_interphalangeal_5.set_rotation }
-Group807.AddRoute(OrientationInterpolator835.AnyEvent('value_changed', True), HAnimJoint297.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator835.AnyEvent('value_changed', False), HAnimJoint297.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_metacarpophalangeal_5.set_rotation }
-Group807.AddRoute(OrientationInterpolator836.AnyEvent('value_changed', True), HAnimJoint302.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator836.AnyEvent('value_changed', False), HAnimJoint302.AnyEvent('set_rotation', False));
 { ROUTE Tufani_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Tufani_r_carpal_distal_interphalangeal_5.set_rotation }
-Group807.AddRoute(OrientationInterpolator836.AnyEvent('value_changed', True), HAnimJoint307.FdRotation.EventIn);
+SafeAddRoute(Group807, OrientationInterpolator836.AnyEvent('value_changed', False), HAnimJoint307.AnyEvent('set_rotation', False));
 Group24.FdChildren.Add(Group807);
 BooleanSequencer903 := TBooleanSequencerNode.Create;
 BooleanSequencer903.X3DName := 'Tufani_Stand010BooleanSequencer';
@@ -719994,27 +720009,27 @@ begin
 TimeTrigger908.X3DName := 'Tufani_Stand010OnTimeTrigger';
 Group24.FdChildren.Add(TimeTrigger908);
 { ROUTE Tufani_z100sTimer.cycleTime TO Tufani_Stand010Timer.set_startTime }
-Group24.AddRoute(TimeSensor30.EventCycleTime, TimeSensor321.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeSensor30.EventCycleTime, TimeSensor321.AnyEvent('set_startTime', False));
 { ROUTE Tufani_z100sTimer.isActive TO Tufani_z100sTimer.set_enabled }
-Group24.AddRoute(TimeSensor30.EventIsActive, TimeSensor30.FdEnabled.EventIn);
+SafeAddRoute(Group24, TimeSensor30.EventIsActive, TimeSensor30.AnyEvent('set_enabled', False));
 { ROUTE Tufani_z100sTimer.isActive TO Tufani_Stand010SPLITTERBooleanFilter.set_boolean }
-Group24.AddRoute(TimeSensor30.EventIsActive, BooleanFilter904.EventSet_boolean);
+SafeAddRoute(Group24, TimeSensor30.EventIsActive, BooleanFilter904.EventSet_boolean);
 { ROUTE Tufani_z100sTimer.fraction_changed TO Tufani_Stand010BooleanSequencer.set_fraction }
-Group24.AddRoute(TimeSensor30.AnyEvent('fraction_changed', True), BooleanSequencer903.EventSet_fraction);
+SafeAddRoute(Group24, TimeSensor30.AnyEvent('fraction_changed', False), BooleanSequencer903.EventSet_fraction);
 { ROUTE Tufani_Stand010BooleanSequencer.value_changed TO Tufani_Stand010SPLITTERBooleanFilter.set_boolean }
-Group24.AddRoute(BooleanSequencer903.AnyEvent('value_changed', True), BooleanFilter904.EventSet_boolean);
+SafeAddRoute(Group24, BooleanSequencer903.AnyEvent('value_changed', False), BooleanFilter904.EventSet_boolean);
 { ROUTE Tufani_Stand010SPLITTERBooleanFilter.inputTrue TO Tufani_Stand010OnTimeTrigger.set_boolean }
-Group24.AddRoute(BooleanFilter904.EventInputTrue, TimeTrigger908.EventSet_boolean);
+SafeAddRoute(Group24, BooleanFilter904.EventInputTrue, TimeTrigger908.EventSet_boolean);
 { ROUTE Tufani_Stand010SPLITTERBooleanFilter.inputFalse TO Tufani_Stand010OffTimeTrigger.set_boolean }
-Group24.AddRoute(BooleanFilter904.EventInputFalse, TimeTrigger907.EventSet_boolean);
+SafeAddRoute(Group24, BooleanFilter904.EventInputFalse, TimeTrigger907.EventSet_boolean);
 { ROUTE Tufani_Stand010SPLITTERBooleanFilter.inputTrue TO Tufani_Stand010Timer.set_enabled }
-Group24.AddRoute(BooleanFilter904.EventInputTrue, TimeSensor321.FdEnabled.EventIn);
+SafeAddRoute(Group24, BooleanFilter904.EventInputTrue, TimeSensor321.AnyEvent('set_enabled', False));
 { ROUTE Tufani_Stand010SPLITTERBooleanFilter.inputFalse TO Tufani_Stand010Timer.set_enabled }
-Group24.AddRoute(BooleanFilter904.EventInputFalse, TimeSensor321.FdEnabled.EventIn);
+SafeAddRoute(Group24, BooleanFilter904.EventInputFalse, TimeSensor321.AnyEvent('set_enabled', False));
 { ROUTE Tufani_Stand010OffTimeTrigger.triggerTime TO Tufani_Stand010Timer.set_stopTime }
-Group24.AddRoute(TimeTrigger907.EventTriggerTime, TimeSensor321.FdStopTime.EventIn);
+SafeAddRoute(Group24, TimeTrigger907.EventTriggerTime, TimeSensor321.AnyEvent('set_stopTime', False));
 { ROUTE Tufani_Stand010OnTimeTrigger.triggerTime TO Tufani_Stand010Timer.set_startTime }
-Group24.AddRoute(TimeTrigger908.EventTriggerTime, TimeSensor321.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeTrigger908.EventTriggerTime, TimeSensor321.AnyEvent('set_startTime', False));
 BooleanSequencer920 := TBooleanSequencerNode.Create;
 BooleanSequencer920.X3DName := 'Tufani_Run011BooleanSequencer';
 BooleanSequencer920.SetKey([0, 0.23, 0.433, 1]);
@@ -720040,21 +720055,21 @@ TimeTrigger925 := TTimeTriggerNode.Create;
 TimeTrigger925.X3DName := 'Tufani_Run011OnTimeTrigger';
 Group24.FdChildren.Add(TimeTrigger925);
 { ROUTE Tufani_z100sTimer.fraction_changed TO Tufani_Run011BooleanSequencer.set_fraction }
-Group24.AddRoute(TimeSensor30.AnyEvent('fraction_changed', True), BooleanSequencer920.EventSet_fraction);
+SafeAddRoute(Group24, TimeSensor30.AnyEvent('fraction_changed', False), BooleanSequencer920.EventSet_fraction);
 { ROUTE Tufani_Run011BooleanSequencer.value_changed TO Tufani_Run011SPLITTERBooleanFilter.set_boolean }
-Group24.AddRoute(BooleanSequencer920.AnyEvent('value_changed', True), BooleanFilter921.EventSet_boolean);
+SafeAddRoute(Group24, BooleanSequencer920.AnyEvent('value_changed', False), BooleanFilter921.EventSet_boolean);
 { ROUTE Tufani_Run011SPLITTERBooleanFilter.inputTrue TO Tufani_Run011OnTimeTrigger.set_boolean }
-Group24.AddRoute(BooleanFilter921.EventInputTrue, TimeTrigger925.EventSet_boolean);
+SafeAddRoute(Group24, BooleanFilter921.EventInputTrue, TimeTrigger925.EventSet_boolean);
 { ROUTE Tufani_Run011SPLITTERBooleanFilter.inputFalse TO Tufani_Run011OffTimeTrigger.set_boolean }
-Group24.AddRoute(BooleanFilter921.EventInputFalse, TimeTrigger924.EventSet_boolean);
+SafeAddRoute(Group24, BooleanFilter921.EventInputFalse, TimeTrigger924.EventSet_boolean);
 { ROUTE Tufani_Run011SPLITTERBooleanFilter.inputTrue TO Tufani_Run011Timer.set_enabled }
-Group24.AddRoute(BooleanFilter921.EventInputTrue, TimeSensor417.FdEnabled.EventIn);
+SafeAddRoute(Group24, BooleanFilter921.EventInputTrue, TimeSensor417.AnyEvent('set_enabled', False));
 { ROUTE Tufani_Run011SPLITTERBooleanFilter.inputFalse TO Tufani_Run011Timer.set_enabled }
-Group24.AddRoute(BooleanFilter921.EventInputFalse, TimeSensor417.FdEnabled.EventIn);
+SafeAddRoute(Group24, BooleanFilter921.EventInputFalse, TimeSensor417.AnyEvent('set_enabled', False));
 { ROUTE Tufani_Run011OffTimeTrigger.triggerTime TO Tufani_Run011Timer.set_stopTime }
-Group24.AddRoute(TimeTrigger924.EventTriggerTime, TimeSensor417.FdStopTime.EventIn);
+SafeAddRoute(Group24, TimeTrigger924.EventTriggerTime, TimeSensor417.AnyEvent('set_stopTime', False));
 { ROUTE Tufani_Run011OnTimeTrigger.triggerTime TO Tufani_Run011Timer.set_startTime }
-Group24.AddRoute(TimeTrigger925.EventTriggerTime, TimeSensor417.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeTrigger925.EventTriggerTime, TimeSensor417.AnyEvent('set_startTime', False));
 BooleanSequencer934 := TBooleanSequencerNode.Create;
 BooleanSequencer934.X3DName := 'Tufani_Turn012BooleanSequencer';
 BooleanSequencer934.SetKey([0, 0.433, 0.55, 1]);
@@ -720080,21 +720095,21 @@ end;
 procedure InitTufaniAnimatedPart16353;
 begin
 { ROUTE Tufani_z100sTimer.fraction_changed TO Tufani_Turn012BooleanSequencer.set_fraction }
-Group24.AddRoute(TimeSensor30.AnyEvent('fraction_changed', True), BooleanSequencer934.EventSet_fraction);
+SafeAddRoute(Group24, TimeSensor30.AnyEvent('fraction_changed', False), BooleanSequencer934.EventSet_fraction);
 { ROUTE Tufani_Turn012BooleanSequencer.value_changed TO Tufani_Turn012SPLITTERBooleanFilter.set_boolean }
-Group24.AddRoute(BooleanSequencer934.AnyEvent('value_changed', True), BooleanFilter935.EventSet_boolean);
+SafeAddRoute(Group24, BooleanSequencer934.AnyEvent('value_changed', False), BooleanFilter935.EventSet_boolean);
 { ROUTE Tufani_Turn012SPLITTERBooleanFilter.inputTrue TO Tufani_Turn012OnTimeTrigger.set_boolean }
-Group24.AddRoute(BooleanFilter935.EventInputTrue, TimeTrigger939.EventSet_boolean);
+SafeAddRoute(Group24, BooleanFilter935.EventInputTrue, TimeTrigger939.EventSet_boolean);
 { ROUTE Tufani_Turn012SPLITTERBooleanFilter.inputFalse TO Tufani_Turn012OffTimeTrigger.set_boolean }
-Group24.AddRoute(BooleanFilter935.EventInputFalse, TimeTrigger938.EventSet_boolean);
+SafeAddRoute(Group24, BooleanFilter935.EventInputFalse, TimeTrigger938.EventSet_boolean);
 { ROUTE Tufani_Turn012SPLITTERBooleanFilter.inputTrue TO Tufani_Turn012Timer.set_enabled }
-Group24.AddRoute(BooleanFilter935.EventInputTrue, TimeSensor496.FdEnabled.EventIn);
+SafeAddRoute(Group24, BooleanFilter935.EventInputTrue, TimeSensor496.AnyEvent('set_enabled', False));
 { ROUTE Tufani_Turn012SPLITTERBooleanFilter.inputFalse TO Tufani_Turn012Timer.set_enabled }
-Group24.AddRoute(BooleanFilter935.EventInputFalse, TimeSensor496.FdEnabled.EventIn);
+SafeAddRoute(Group24, BooleanFilter935.EventInputFalse, TimeSensor496.AnyEvent('set_enabled', False));
 { ROUTE Tufani_Turn012OffTimeTrigger.triggerTime TO Tufani_Turn012Timer.set_stopTime }
-Group24.AddRoute(TimeTrigger938.EventTriggerTime, TimeSensor496.FdStopTime.EventIn);
+SafeAddRoute(Group24, TimeTrigger938.EventTriggerTime, TimeSensor496.AnyEvent('set_stopTime', False));
 { ROUTE Tufani_Turn012OnTimeTrigger.triggerTime TO Tufani_Turn012Timer.set_startTime }
-Group24.AddRoute(TimeTrigger939.EventTriggerTime, TimeSensor496.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeTrigger939.EventTriggerTime, TimeSensor496.AnyEvent('set_startTime', False));
 BooleanSequencer948 := TBooleanSequencerNode.Create;
 BooleanSequencer948.X3DName := 'Tufani_Walk013BooleanSequencer';
 BooleanSequencer948.SetKey([0, 0.55, 0.73, 1]);
@@ -720116,25 +720131,25 @@ TimeTrigger953 := TTimeTriggerNode.Create;
 TimeTrigger953.X3DName := 'Tufani_Walk013OnTimeTrigger';
 Group24.FdChildren.Add(TimeTrigger953);
 { ROUTE Tufani_z100sTimer.fraction_changed TO Tufani_Walk013BooleanSequencer.set_fraction }
-Group24.AddRoute(TimeSensor30.AnyEvent('fraction_changed', True), BooleanSequencer948.EventSet_fraction);
+SafeAddRoute(Group24, TimeSensor30.AnyEvent('fraction_changed', False), BooleanSequencer948.EventSet_fraction);
 { ROUTE Tufani_Walk013BooleanSequencer.value_changed TO Tufani_Walk013SPLITTERBooleanFilter.set_boolean }
-Group24.AddRoute(BooleanSequencer948.AnyEvent('value_changed', True), BooleanFilter949.EventSet_boolean);
+SafeAddRoute(Group24, BooleanSequencer948.AnyEvent('value_changed', False), BooleanFilter949.EventSet_boolean);
 end;
 
 procedure InitTufaniAnimatedPart16354;
 begin
 { ROUTE Tufani_Walk013SPLITTERBooleanFilter.inputTrue TO Tufani_Walk013OnTimeTrigger.set_boolean }
-Group24.AddRoute(BooleanFilter949.EventInputTrue, TimeTrigger953.EventSet_boolean);
+SafeAddRoute(Group24, BooleanFilter949.EventInputTrue, TimeTrigger953.EventSet_boolean);
 { ROUTE Tufani_Walk013SPLITTERBooleanFilter.inputFalse TO Tufani_Walk013OffTimeTrigger.set_boolean }
-Group24.AddRoute(BooleanFilter949.EventInputFalse, TimeTrigger952.EventSet_boolean);
+SafeAddRoute(Group24, BooleanFilter949.EventInputFalse, TimeTrigger952.EventSet_boolean);
 { ROUTE Tufani_Walk013SPLITTERBooleanFilter.inputTrue TO Tufani_Walk013Timer.set_enabled }
-Group24.AddRoute(BooleanFilter949.EventInputTrue, TimeSensor575.FdEnabled.EventIn);
+SafeAddRoute(Group24, BooleanFilter949.EventInputTrue, TimeSensor575.AnyEvent('set_enabled', False));
 { ROUTE Tufani_Walk013SPLITTERBooleanFilter.inputFalse TO Tufani_Walk013Timer.set_enabled }
-Group24.AddRoute(BooleanFilter949.EventInputFalse, TimeSensor575.FdEnabled.EventIn);
+SafeAddRoute(Group24, BooleanFilter949.EventInputFalse, TimeSensor575.AnyEvent('set_enabled', False));
 { ROUTE Tufani_Walk013OffTimeTrigger.triggerTime TO Tufani_Walk013Timer.set_stopTime }
-Group24.AddRoute(TimeTrigger952.EventTriggerTime, TimeSensor575.FdStopTime.EventIn);
+SafeAddRoute(Group24, TimeTrigger952.EventTriggerTime, TimeSensor575.AnyEvent('set_stopTime', False));
 { ROUTE Tufani_Walk013OnTimeTrigger.triggerTime TO Tufani_Walk013Timer.set_startTime }
-Group24.AddRoute(TimeTrigger953.EventTriggerTime, TimeSensor575.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeTrigger953.EventTriggerTime, TimeSensor575.AnyEvent('set_startTime', False));
 BooleanSequencer962 := TBooleanSequencerNode.Create;
 BooleanSequencer962.X3DName := 'Tufani_Skip014BooleanSequencer';
 BooleanSequencer962.SetKey([0, 0.73, 0.85, 1]);
@@ -720156,25 +720171,25 @@ TimeTrigger967 := TTimeTriggerNode.Create;
 TimeTrigger967.X3DName := 'Tufani_Skip014OnTimeTrigger';
 Group24.FdChildren.Add(TimeTrigger967);
 { ROUTE Tufani_z100sTimer.fraction_changed TO Tufani_Skip014BooleanSequencer.set_fraction }
-Group24.AddRoute(TimeSensor30.AnyEvent('fraction_changed', True), BooleanSequencer962.EventSet_fraction);
+SafeAddRoute(Group24, TimeSensor30.AnyEvent('fraction_changed', False), BooleanSequencer962.EventSet_fraction);
 { ROUTE Tufani_Skip014BooleanSequencer.value_changed TO Tufani_Skip014SPLITTERBooleanFilter.set_boolean }
-Group24.AddRoute(BooleanSequencer962.AnyEvent('value_changed', True), BooleanFilter963.EventSet_boolean);
+SafeAddRoute(Group24, BooleanSequencer962.AnyEvent('value_changed', False), BooleanFilter963.EventSet_boolean);
 { ROUTE Tufani_Skip014SPLITTERBooleanFilter.inputTrue TO Tufani_Skip014OnTimeTrigger.set_boolean }
-Group24.AddRoute(BooleanFilter963.EventInputTrue, TimeTrigger967.EventSet_boolean);
+SafeAddRoute(Group24, BooleanFilter963.EventInputTrue, TimeTrigger967.EventSet_boolean);
 { ROUTE Tufani_Skip014SPLITTERBooleanFilter.inputFalse TO Tufani_Skip014OffTimeTrigger.set_boolean }
-Group24.AddRoute(BooleanFilter963.EventInputFalse, TimeTrigger966.EventSet_boolean);
+SafeAddRoute(Group24, BooleanFilter963.EventInputFalse, TimeTrigger966.EventSet_boolean);
 end;
 
 procedure InitTufaniAnimatedPart16355;
 begin
 { ROUTE Tufani_Skip014SPLITTERBooleanFilter.inputTrue TO Tufani_Skip014Timer.set_enabled }
-Group24.AddRoute(BooleanFilter963.EventInputTrue, TimeSensor659.FdEnabled.EventIn);
+SafeAddRoute(Group24, BooleanFilter963.EventInputTrue, TimeSensor659.AnyEvent('set_enabled', False));
 { ROUTE Tufani_Skip014SPLITTERBooleanFilter.inputFalse TO Tufani_Skip014Timer.set_enabled }
-Group24.AddRoute(BooleanFilter963.EventInputFalse, TimeSensor659.FdEnabled.EventIn);
+SafeAddRoute(Group24, BooleanFilter963.EventInputFalse, TimeSensor659.AnyEvent('set_enabled', False));
 { ROUTE Tufani_Skip014OffTimeTrigger.triggerTime TO Tufani_Skip014Timer.set_stopTime }
-Group24.AddRoute(TimeTrigger966.EventTriggerTime, TimeSensor659.FdStopTime.EventIn);
+SafeAddRoute(Group24, TimeTrigger966.EventTriggerTime, TimeSensor659.AnyEvent('set_stopTime', False));
 { ROUTE Tufani_Skip014OnTimeTrigger.triggerTime TO Tufani_Skip014Timer.set_startTime }
-Group24.AddRoute(TimeTrigger967.EventTriggerTime, TimeSensor659.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeTrigger967.EventTriggerTime, TimeSensor659.AnyEvent('set_startTime', False));
 BooleanSequencer976 := TBooleanSequencerNode.Create;
 BooleanSequencer976.X3DName := 'Tufani_Stand015BooleanSequencer';
 BooleanSequencer976.SetKey([0, 0.85, 0.9, 1]);
@@ -720196,25 +720211,25 @@ TimeTrigger981 := TTimeTriggerNode.Create;
 TimeTrigger981.X3DName := 'Tufani_Stand015OnTimeTrigger';
 Group24.FdChildren.Add(TimeTrigger981);
 { ROUTE Tufani_z100sTimer.fraction_changed TO Tufani_Stand015BooleanSequencer.set_fraction }
-Group24.AddRoute(TimeSensor30.AnyEvent('fraction_changed', True), BooleanSequencer976.EventSet_fraction);
+SafeAddRoute(Group24, TimeSensor30.AnyEvent('fraction_changed', False), BooleanSequencer976.EventSet_fraction);
 { ROUTE Tufani_Stand015BooleanSequencer.value_changed TO Tufani_Stand015SPLITTERBooleanFilter.set_boolean }
-Group24.AddRoute(BooleanSequencer976.AnyEvent('value_changed', True), BooleanFilter977.EventSet_boolean);
+SafeAddRoute(Group24, BooleanSequencer976.AnyEvent('value_changed', False), BooleanFilter977.EventSet_boolean);
 { ROUTE Tufani_Stand015SPLITTERBooleanFilter.inputTrue TO Tufani_Stand015OnTimeTrigger.set_boolean }
-Group24.AddRoute(BooleanFilter977.EventInputTrue, TimeTrigger981.EventSet_boolean);
+SafeAddRoute(Group24, BooleanFilter977.EventInputTrue, TimeTrigger981.EventSet_boolean);
 { ROUTE Tufani_Stand015SPLITTERBooleanFilter.inputFalse TO Tufani_Stand015OffTimeTrigger.set_boolean }
-Group24.AddRoute(BooleanFilter977.EventInputFalse, TimeTrigger980.EventSet_boolean);
+SafeAddRoute(Group24, BooleanFilter977.EventInputFalse, TimeTrigger980.EventSet_boolean);
 { ROUTE Tufani_Stand015SPLITTERBooleanFilter.inputTrue TO Tufani_Stand015Timer.set_enabled }
-Group24.AddRoute(BooleanFilter977.EventInputTrue, TimeSensor712.FdEnabled.EventIn);
+SafeAddRoute(Group24, BooleanFilter977.EventInputTrue, TimeSensor712.AnyEvent('set_enabled', False));
 { ROUTE Tufani_Stand015SPLITTERBooleanFilter.inputFalse TO Tufani_Stand015Timer.set_enabled }
-Group24.AddRoute(BooleanFilter977.EventInputFalse, TimeSensor712.FdEnabled.EventIn);
+SafeAddRoute(Group24, BooleanFilter977.EventInputFalse, TimeSensor712.AnyEvent('set_enabled', False));
 end;
 
 procedure InitTufaniAnimatedPart16356;
 begin
 { ROUTE Tufani_Stand015OffTimeTrigger.triggerTime TO Tufani_Stand015Timer.set_stopTime }
-Group24.AddRoute(TimeTrigger980.EventTriggerTime, TimeSensor712.FdStopTime.EventIn);
+SafeAddRoute(Group24, TimeTrigger980.EventTriggerTime, TimeSensor712.AnyEvent('set_stopTime', False));
 { ROUTE Tufani_Stand015OnTimeTrigger.triggerTime TO Tufani_Stand015Timer.set_startTime }
-Group24.AddRoute(TimeTrigger981.EventTriggerTime, TimeSensor712.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeTrigger981.EventTriggerTime, TimeSensor712.AnyEvent('set_startTime', False));
 BooleanSequencer990 := TBooleanSequencerNode.Create;
 BooleanSequencer990.X3DName := 'Tufani_Stand016BooleanSequencer';
 BooleanSequencer990.SetKey([0, 0.9, 1]);
@@ -720236,71 +720251,71 @@ TimeTrigger995 := TTimeTriggerNode.Create;
 TimeTrigger995.X3DName := 'Tufani_Stand016OnTimeTrigger';
 Group24.FdChildren.Add(TimeTrigger995);
 { ROUTE Tufani_z100sTimer.fraction_changed TO Tufani_Stand016BooleanSequencer.set_fraction }
-Group24.AddRoute(TimeSensor30.AnyEvent('fraction_changed', True), BooleanSequencer990.EventSet_fraction);
+SafeAddRoute(Group24, TimeSensor30.AnyEvent('fraction_changed', False), BooleanSequencer990.EventSet_fraction);
 { ROUTE Tufani_Stand016BooleanSequencer.value_changed TO Tufani_Stand016SPLITTERBooleanFilter.set_boolean }
-Group24.AddRoute(BooleanSequencer990.AnyEvent('value_changed', True), BooleanFilter991.EventSet_boolean);
+SafeAddRoute(Group24, BooleanSequencer990.AnyEvent('value_changed', False), BooleanFilter991.EventSet_boolean);
 { ROUTE Tufani_Stand016SPLITTERBooleanFilter.inputTrue TO Tufani_Stand016OnTimeTrigger.set_boolean }
-Group24.AddRoute(BooleanFilter991.EventInputTrue, TimeTrigger995.EventSet_boolean);
+SafeAddRoute(Group24, BooleanFilter991.EventInputTrue, TimeTrigger995.EventSet_boolean);
 { ROUTE Tufani_Stand016SPLITTERBooleanFilter.inputFalse TO Tufani_Stand016OffTimeTrigger.set_boolean }
-Group24.AddRoute(BooleanFilter991.EventInputFalse, TimeTrigger994.EventSet_boolean);
+SafeAddRoute(Group24, BooleanFilter991.EventInputFalse, TimeTrigger994.EventSet_boolean);
 { ROUTE Tufani_Stand016SPLITTERBooleanFilter.inputTrue TO Tufani_Stand016Timer.set_enabled }
-Group24.AddRoute(BooleanFilter991.EventInputTrue, TimeSensor808.FdEnabled.EventIn);
+SafeAddRoute(Group24, BooleanFilter991.EventInputTrue, TimeSensor808.AnyEvent('set_enabled', False));
 { ROUTE Tufani_Stand016SPLITTERBooleanFilter.inputFalse TO Tufani_Stand016Timer.set_enabled }
-Group24.AddRoute(BooleanFilter991.EventInputFalse, TimeSensor808.FdEnabled.EventIn);
+SafeAddRoute(Group24, BooleanFilter991.EventInputFalse, TimeSensor808.AnyEvent('set_enabled', False));
 { ROUTE Tufani_Stand016OffTimeTrigger.triggerTime TO Tufani_Stand016Timer.set_stopTime }
-Group24.AddRoute(TimeTrigger994.EventTriggerTime, TimeSensor808.FdStopTime.EventIn);
+SafeAddRoute(Group24, TimeTrigger994.EventTriggerTime, TimeSensor808.AnyEvent('set_stopTime', False));
 { ROUTE Tufani_Stand016OnTimeTrigger.triggerTime TO Tufani_Stand016Timer.set_startTime }
-Group24.AddRoute(TimeTrigger995.EventTriggerTime, TimeSensor808.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeTrigger995.EventTriggerTime, TimeSensor808.AnyEvent('set_startTime', False));
 end;
 
 procedure InitTufaniAnimatedPart16357;
 begin
 { ROUTE Tufani_Stand010Timer.stopTime_changed TO Tufani_Run011Timer.set_startTime }
-Group24.AddRoute(TimeSensor321.AnyEvent('stopTime_changed', True), TimeSensor417.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeSensor321.AnyEvent('stopTime_changed', False), TimeSensor417.AnyEvent('set_startTime', False));
 { ROUTE Tufani_Stand010Timer.isActive TO Tufani_Run011NEGATERBooleanFilter.set_boolean }
-Group24.AddRoute(TimeSensor321.EventIsActive, BooleanFilter922.EventSet_boolean);
+SafeAddRoute(Group24, TimeSensor321.EventIsActive, BooleanFilter922.EventSet_boolean);
 { ROUTE Tufani_Run011NEGATERBooleanFilter.inputNegate TO Tufani_Stand010BooleanSequencer.next }
-Group24.AddRoute(BooleanFilter922.EventInputNegate, BooleanSequencer903.EventNext);
+SafeAddRoute(Group24, BooleanFilter922.EventInputNegate, BooleanSequencer903.EventNext);
 { ROUTE Tufani_Run011Timer.stopTime_changed TO Tufani_Turn012Timer.set_startTime }
-Group24.AddRoute(TimeSensor417.AnyEvent('stopTime_changed', True), TimeSensor496.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeSensor417.AnyEvent('stopTime_changed', False), TimeSensor496.AnyEvent('set_startTime', False));
 { ROUTE Tufani_Run011Timer.isActive TO Tufani_Turn012NEGATERBooleanFilter.set_boolean }
-Group24.AddRoute(TimeSensor417.EventIsActive, BooleanFilter936.EventSet_boolean);
+SafeAddRoute(Group24, TimeSensor417.EventIsActive, BooleanFilter936.EventSet_boolean);
 { ROUTE Tufani_Turn012NEGATERBooleanFilter.inputNegate TO Tufani_Run011BooleanSequencer.next }
-Group24.AddRoute(BooleanFilter936.EventInputNegate, BooleanSequencer920.EventNext);
+SafeAddRoute(Group24, BooleanFilter936.EventInputNegate, BooleanSequencer920.EventNext);
 { ROUTE Tufani_Turn012Timer.stopTime_changed TO Tufani_Walk013Timer.set_startTime }
-Group24.AddRoute(TimeSensor496.AnyEvent('stopTime_changed', True), TimeSensor575.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeSensor496.AnyEvent('stopTime_changed', False), TimeSensor575.AnyEvent('set_startTime', False));
 { ROUTE Tufani_Turn012Timer.isActive TO Tufani_Walk013NEGATERBooleanFilter.set_boolean }
-Group24.AddRoute(TimeSensor496.EventIsActive, BooleanFilter950.EventSet_boolean);
+SafeAddRoute(Group24, TimeSensor496.EventIsActive, BooleanFilter950.EventSet_boolean);
 { ROUTE Tufani_Walk013NEGATERBooleanFilter.inputNegate TO Tufani_Turn012BooleanSequencer.next }
-Group24.AddRoute(BooleanFilter950.EventInputNegate, BooleanSequencer934.EventNext);
+SafeAddRoute(Group24, BooleanFilter950.EventInputNegate, BooleanSequencer934.EventNext);
 { ROUTE Tufani_Walk013Timer.stopTime_changed TO Tufani_Skip014Timer.set_startTime }
-Group24.AddRoute(TimeSensor575.AnyEvent('stopTime_changed', True), TimeSensor659.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeSensor575.AnyEvent('stopTime_changed', False), TimeSensor659.AnyEvent('set_startTime', False));
 { ROUTE Tufani_Walk013Timer.isActive TO Tufani_Skip014NEGATERBooleanFilter.set_boolean }
-Group24.AddRoute(TimeSensor575.EventIsActive, BooleanFilter964.EventSet_boolean);
+SafeAddRoute(Group24, TimeSensor575.EventIsActive, BooleanFilter964.EventSet_boolean);
 { ROUTE Tufani_Skip014NEGATERBooleanFilter.inputNegate TO Tufani_Walk013BooleanSequencer.next }
-Group24.AddRoute(BooleanFilter964.EventInputNegate, BooleanSequencer948.EventNext);
+SafeAddRoute(Group24, BooleanFilter964.EventInputNegate, BooleanSequencer948.EventNext);
 { ROUTE Tufani_Skip014Timer.stopTime_changed TO Tufani_Stand015Timer.set_startTime }
-Group24.AddRoute(TimeSensor659.AnyEvent('stopTime_changed', True), TimeSensor712.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeSensor659.AnyEvent('stopTime_changed', False), TimeSensor712.AnyEvent('set_startTime', False));
 { ROUTE Tufani_Skip014Timer.isActive TO Tufani_Stand015NEGATERBooleanFilter.set_boolean }
-Group24.AddRoute(TimeSensor659.EventIsActive, BooleanFilter978.EventSet_boolean);
+SafeAddRoute(Group24, TimeSensor659.EventIsActive, BooleanFilter978.EventSet_boolean);
 { ROUTE Tufani_Stand015NEGATERBooleanFilter.inputNegate TO Tufani_Skip014BooleanSequencer.next }
-Group24.AddRoute(BooleanFilter978.EventInputNegate, BooleanSequencer962.EventNext);
+SafeAddRoute(Group24, BooleanFilter978.EventInputNegate, BooleanSequencer962.EventNext);
 { ROUTE Tufani_Stand015Timer.stopTime_changed TO Tufani_Stand016Timer.set_startTime }
-Group24.AddRoute(TimeSensor712.AnyEvent('stopTime_changed', True), TimeSensor808.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeSensor712.AnyEvent('stopTime_changed', False), TimeSensor808.AnyEvent('set_startTime', False));
 { ROUTE Tufani_Stand015Timer.isActive TO Tufani_Stand016NEGATERBooleanFilter.set_boolean }
-Group24.AddRoute(TimeSensor712.EventIsActive, BooleanFilter992.EventSet_boolean);
+SafeAddRoute(Group24, TimeSensor712.EventIsActive, BooleanFilter992.EventSet_boolean);
 { ROUTE Tufani_Stand016NEGATERBooleanFilter.inputNegate TO Tufani_Stand015BooleanSequencer.next }
-Group24.AddRoute(BooleanFilter992.EventInputNegate, BooleanSequencer976.EventNext);
+SafeAddRoute(Group24, BooleanFilter992.EventInputNegate, BooleanSequencer976.EventNext);
 { ROUTE Tufani_Stand016Timer.stopTime_changed TO Tufani_Stand010Timer.set_startTime }
-Group24.AddRoute(TimeSensor808.AnyEvent('stopTime_changed', True), TimeSensor321.FdStartTime.EventIn);
+SafeAddRoute(Group24, TimeSensor808.AnyEvent('stopTime_changed', False), TimeSensor321.AnyEvent('set_startTime', False));
 { ROUTE Tufani_Stand016Timer.isActive TO Tufani_Stand010NEGATERBooleanFilter.set_boolean }
-Group24.AddRoute(TimeSensor808.EventIsActive, BooleanFilter905.EventSet_boolean);
+SafeAddRoute(Group24, TimeSensor808.EventIsActive, BooleanFilter905.EventSet_boolean);
 end;
 
 procedure InitTufaniAnimatedPart16358;
 begin
 { ROUTE Tufani_Stand010NEGATERBooleanFilter.inputNegate TO Tufani_Stand016BooleanSequencer.next }
-Group24.AddRoute(BooleanFilter905.EventInputNegate, BooleanSequencer990.EventNext);
+SafeAddRoute(Group24, BooleanFilter905.EventInputNegate, BooleanSequencer990.EventNext);
 X3D0.AddChildren([Group24]);
 end;
 

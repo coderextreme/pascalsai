@@ -10,7 +10,22 @@ function CreateTouchMe: TX3DRootNode;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors;
+uses Classes, SysUtils, X3DLoad, CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -283,46 +298,57 @@ IntegerSequencer53.SetKeyValue([0, 0]);
 IntegerSequencer53.FieldOrEvent('next', True).IsClauseNamesAdd('untoggle');
 Group28.FdChildren.Add(IntegerSequencer53);
 { ROUTE clickBetweenStates.value_changed TO veryTrue.set_boolean }
-Group28.AddRoute(BooleanSequencer51.AnyEvent('value_changed', True), BooleanFilter49.EventSet_boolean);
+SafeAddRoute(Group28, BooleanSequencer51.AnyEvent('value_changed', False), BooleanFilter49.EventSet_boolean);
 { ROUTE veryTrue.inputTrue TO startTime.set_boolean }
-Group28.AddRoute(BooleanFilter49.EventInputTrue, TimeTrigger47.EventSet_boolean);
+SafeAddRoute(Group28, BooleanFilter49.EventInputTrue, TimeTrigger47.EventSet_boolean);
 { ROUTE clickBetweenStates.value_changed TO veryFalse.set_boolean }
-Group28.AddRoute(BooleanSequencer51.AnyEvent('value_changed', True), BooleanFilter50.EventSet_boolean);
+SafeAddRoute(Group28, BooleanSequencer51.AnyEvent('value_changed', False), BooleanFilter50.EventSet_boolean);
 { ROUTE veryFalse.inputFalse TO stopTime.set_boolean }
-Group28.AddRoute(BooleanFilter50.EventInputFalse, TimeTrigger48.EventSet_boolean);
+SafeAddRoute(Group28, BooleanFilter50.EventInputFalse, TimeTrigger48.EventSet_boolean);
 { ROUTE StartStopAnimationUnit_Sensor.isActive TO toggler.next }
-Group28.AddRoute(TouchSensor30.EventIsActive, IntegerSequencer52.EventNext);
+SafeAddRoute(Group28, TouchSensor30.EventIsActive, IntegerSequencer52.EventNext);
 { ROUTE toggler.value_changed TO itemMaterial.whichChoice }
-Group28.AddRoute(IntegerSequencer52.AnyEvent('value_changed', True), Switch38.FdWhichChoice.EventIn);
+SafeAddRoute(Group28, IntegerSequencer52.AnyEvent('value_changed', False), Switch38.FdWhichChoice.EventIn);
 { ROUTE untoggler.value_changed TO itemMaterial.whichChoice }
-Group28.AddRoute(IntegerSequencer53.AnyEvent('value_changed', True), Switch38.FdWhichChoice.EventIn);
+SafeAddRoute(Group28, IntegerSequencer53.AnyEvent('value_changed', False), Switch38.FdWhichChoice.EventIn);
 { ROUTE StartStopAnimationUnit_Sensor.isActive TO clickBetweenStates.next }
-Group28.AddRoute(TouchSensor30.EventIsActive, BooleanSequencer51.EventNext);
+SafeAddRoute(Group28, TouchSensor30.EventIsActive, BooleanSequencer51.EventNext);
 ProtoDeclare14.Node.FdChildren.Add(Group28);
 X3D0.AddPrototype(ProtoDeclare14);
 ProtoInstance62 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare14);
 ProtoInstance62.X3DName := 'AUJinJawDrop';
-if ProtoInstance62.Field('translation') <> nil then (ProtoInstance62.Field('translation') as TSFVec3f).Value := Vector3(0, 0, 0);
-if ProtoInstance62.Field('textTranslation') <> nil then (ProtoInstance62.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
-if ProtoInstance62.Field('description') <> nil then (ProtoInstance62.Field('description') as TSFString).Value := 'Jin Jaw Drop';
-if ProtoInstance62.Field('menuItemString') <> nil then (ProtoInstance62.Field('menuItemString') as TMFString).Send(['JinJawDrop']);
-if ProtoInstance62.Field('size') <> nil then (ProtoInstance62.Field('size') as TSFVec2f).Value := Vector2(40, 3);
-if ProtoInstance62.Field('fontSize') <> nil then (ProtoInstance62.Field('fontSize') as TSFFloat).Value := 2.4;
-if ProtoInstance62.Field('spacing') <> nil then (ProtoInstance62.Field('spacing') as TSFFloat).Value := 1.2;
-ProtoInstance62Inst := ProtoInstance62.Instantiate;
-Group10.FdChildren.Add(ProtoInstance62Inst);
+if (ProtoInstance62 <> nil) and (ProtoInstance62.Field('translation') <> nil) then (ProtoInstance62.Field('translation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if (ProtoInstance62 <> nil) and (ProtoInstance62.Field('textTranslation') <> nil) then (ProtoInstance62.Field('textTranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if (ProtoInstance62 <> nil) and (ProtoInstance62.Field('description') <> nil) then (ProtoInstance62.Field('description') as TSFString).Value := 'Jin Jaw Drop';
+if (ProtoInstance62 <> nil) and (ProtoInstance62.Field('menuItemString') <> nil) then (ProtoInstance62.Field('menuItemString') as TMFString).Send(['JinJawDrop']);
+if (ProtoInstance62 <> nil) and (ProtoInstance62.Field('size') <> nil) then (ProtoInstance62.Field('size') as TSFVec2f).Value := Vector2(40, 3);
+if (ProtoInstance62 <> nil) and (ProtoInstance62.Field('fontSize') <> nil) then (ProtoInstance62.Field('fontSize') as TSFFloat).Value := 2.4;
+if (ProtoInstance62 <> nil) and (ProtoInstance62.Field('spacing') <> nil) then (ProtoInstance62.Field('spacing') as TSFFloat).Value := 1.2;
+ProtoInstance62Inst := nil;
+if ProtoInstance62 <> nil then
+  try
+    ProtoInstance62Inst := ProtoInstance62.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance62);
+      ProtoInstance62Inst := nil;
+    end;
+  end;
+if ProtoInstance62Inst <> nil then Group10.FdChildren.Add(ProtoInstance62Inst);
 { ROUTE JinJawDrop_Clock.fraction_changed TO AnimationAdapter_JinJawDrop.set_fraction }
 end;
 
 procedure InitTouchMePart5;
 begin
-Group10.AddRoute(TimeSensor13.AnyEvent('fraction_changed', True), ScalarInterpolator12.EventSet_fraction);
+SafeAddRoute(Group10, TimeSensor13.AnyEvent('fraction_changed', False), ScalarInterpolator12.EventSet_fraction);
 { ROUTE AUJinJawDrop.startTime TO JinJawDrop_Clock.startTime }
-Group10.AddRoute(ProtoInstance62.FieldOrEvent('startTime'), TimeSensor13.FdStartTime.EventIn);
+if ProtoInstance62 <> nil then SafeAddRoute(Group10, ProtoInstance62.FieldOrEvent('startTime'), TimeSensor13.FdStartTime.EventIn);
 { ROUTE AUJinJawDrop.stopTime TO JinJawDrop_Clock.stopTime }
-Group10.AddRoute(ProtoInstance62.FieldOrEvent('stopTime'), TimeSensor13.FdStopTime.EventIn);
+if ProtoInstance62 <> nil then SafeAddRoute(Group10, ProtoInstance62.FieldOrEvent('stopTime'), TimeSensor13.FdStopTime.EventIn);
 { ROUTE AUJinJawDrop.enabled TO JinJawDrop_Clock.enabled }
-Group10.AddRoute(ProtoInstance62.FieldOrEvent('enabled'), TimeSensor13.FdEnabled.EventIn);
+if ProtoInstance62 <> nil then SafeAddRoute(Group10, ProtoInstance62.FieldOrEvent('enabled'), TimeSensor13.FdEnabled.EventIn);
 X3D0.AddChildren([Group10]);
 end;
 

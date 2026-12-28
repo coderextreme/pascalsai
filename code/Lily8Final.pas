@@ -10,7 +10,22 @@ function CreateLily8Final: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -718723,7 +718738,7 @@ OrientationInterpolator91.SetKey([0, 0.100000001490116, 0.200000002980232, 0.300
 OrientationInterpolator91.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.800000011920929), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 2), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, -0.800000011920929), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, -2), Vector4(0, 0, 1, 0)]);
 Group17.FdChildren.Add(OrientationInterpolator91);
 { ROUTE Lily_Pitch012Interpolator.value_changed TO Lily_r_carpal_distal_interphalangeal_5.set_rotation }
-Group17.AddRoute(OrientationInterpolator91.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator91.AnyEvent('value_changed', False), HAnimJoint82.AnyEvent('set_rotation', False));
 Group93 := TGroupNode.Create;
 Group93.X3DName := 'Lily_Stand010Animation';
 TimeSensor94 := TTimeSensorNode.Create;
@@ -718894,147 +718909,147 @@ end;
 
 procedure InitLily8FinalPart16331;
 begin
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator96.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator96.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_r_kneeRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator97.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator97.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_r_hipRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator98.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator98.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_l_talocruralRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator99.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator99.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_l_kneeRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator100.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator100.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_l_hipRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator101.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator101.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_lower_bodyRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator110.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator110.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_r_radiocarpalRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator102.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator102.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_r_elbowRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator103.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator103.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_r_shoulderRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator104.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator104.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_l_radiocarpalRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator105.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator105.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_l_elbowRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator106.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator106.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_l_shoulderRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator107.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator107.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_headRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator108.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator108.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_neckRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator109.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator109.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_upper_bodyRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator111.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator111.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_whole_bodyRotInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator112.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator112.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_whole_bodyTransInterp.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), PositionInterpolator113.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), PositionInterpolator113.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_l_sternoclavicularRoll.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator114.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator114.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_r_sternoclavicularRoll.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator115.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator115.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_r_metatarsophalangeal_2Pitch.set_fraction }
 end;
 
 procedure InitLily8FinalPart16332;
 begin
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator95.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator95.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_sacroiliacYaw.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator116.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator116.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_vl5Yaw.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator117.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator117.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_vc6Yaw.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator118.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator118.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_l_carpometacarpal_1Pitch.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator119.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator119.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_r_carpometacarpal_1Pitch.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator120.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator120.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_r_carpal_proximal_interphalangeal_2Roll.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator121.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator121.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_r_metacarpophalangeal_2Roll.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator122.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator122.EventSet_fraction);
 { ROUTE Lily_Stand010Timer.fraction_changed TO Lily_Stand010_r_carpal_distal_interphalangeal_2Roll.set_fraction }
-Group93.AddRoute(TimeSensor94.AnyEvent('fraction_changed', True), OrientationInterpolator123.EventSet_fraction);
+SafeAddRoute(Group93, TimeSensor94.AnyEvent('fraction_changed', False), OrientationInterpolator123.EventSet_fraction);
 { ROUTE Lily_Stand010_r_talocruralRotInterp.value_changed TO Lily_r_talocrural.set_rotation }
-Group93.AddRoute(OrientationInterpolator96.AnyEvent('value_changed', True), HAnimJoint37.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator96.AnyEvent('value_changed', False), HAnimJoint37.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_kneeRotInterp.value_changed TO Lily_r_knee.set_rotation }
-Group93.AddRoute(OrientationInterpolator97.AnyEvent('value_changed', True), HAnimJoint36.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator97.AnyEvent('value_changed', False), HAnimJoint36.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_hipRotInterp.value_changed TO Lily_r_hip.set_rotation }
-Group93.AddRoute(OrientationInterpolator98.AnyEvent('value_changed', True), HAnimJoint35.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator98.AnyEvent('value_changed', False), HAnimJoint35.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_l_talocruralRotInterp.value_changed TO Lily_l_talocrural.set_rotation }
-Group93.AddRoute(OrientationInterpolator99.AnyEvent('value_changed', True), HAnimJoint33.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator99.AnyEvent('value_changed', False), HAnimJoint33.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_l_kneeRotInterp.value_changed TO Lily_l_knee.set_rotation }
-Group93.AddRoute(OrientationInterpolator100.AnyEvent('value_changed', True), HAnimJoint32.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator100.AnyEvent('value_changed', False), HAnimJoint32.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_l_hipRotInterp.value_changed TO Lily_l_hip.set_rotation }
-Group93.AddRoute(OrientationInterpolator101.AnyEvent('value_changed', True), HAnimJoint31.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator101.AnyEvent('value_changed', False), HAnimJoint31.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_radiocarpalRotInterp.value_changed TO Lily_r_radiocarpal.set_rotation }
-Group93.AddRoute(OrientationInterpolator102.AnyEvent('value_changed', True), HAnimJoint67.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator102.AnyEvent('value_changed', False), HAnimJoint67.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_elbowRotInterp.value_changed TO Lily_r_elbow.set_rotation }
-Group93.AddRoute(OrientationInterpolator103.AnyEvent('value_changed', True), HAnimJoint66.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator103.AnyEvent('value_changed', False), HAnimJoint66.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_shoulderRotInterp.value_changed TO Lily_r_shoulder.set_rotation }
-Group93.AddRoute(OrientationInterpolator104.AnyEvent('value_changed', True), HAnimJoint65.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator104.AnyEvent('value_changed', False), HAnimJoint65.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_l_radiocarpalRotInterp.value_changed TO Lily_l_radiocarpal.set_rotation }
-Group93.AddRoute(OrientationInterpolator105.AnyEvent('value_changed', True), HAnimJoint48.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator105.AnyEvent('value_changed', False), HAnimJoint48.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_l_elbowRotInterp.value_changed TO Lily_l_elbow.set_rotation }
-Group93.AddRoute(OrientationInterpolator106.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator106.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_l_shoulderRotInterp.value_changed TO Lily_l_shoulder.set_rotation }
 end;
 
 procedure InitLily8FinalPart16333;
 begin
-Group93.AddRoute(OrientationInterpolator107.AnyEvent('value_changed', True), HAnimJoint46.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator107.AnyEvent('value_changed', False), HAnimJoint46.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_headRotInterp.value_changed TO Lily_skullbase.set_rotation }
-Group93.AddRoute(OrientationInterpolator108.AnyEvent('value_changed', True), HAnimJoint44.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator108.AnyEvent('value_changed', False), HAnimJoint44.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_lower_bodyRotInterp.value_changed TO Lily_sacroiliac.set_rotation }
-Group93.AddRoute(OrientationInterpolator110.AnyEvent('value_changed', True), HAnimJoint30.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator110.AnyEvent('value_changed', False), HAnimJoint30.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_whole_bodyRotInterp.value_changed TO Lily_humanoid_root.set_rotation }
-Group93.AddRoute(OrientationInterpolator112.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator112.AnyEvent('value_changed', False), HAnimJoint29.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_whole_bodyTransInterp.value_changed TO Lily_humanoid_root.set_translation }
-Group93.AddRoute(PositionInterpolator113.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+SafeAddRoute(Group93, PositionInterpolator113.AnyEvent('value_changed', False), HAnimJoint29.AnyEvent('set_translation', False));
 { ROUTE Lily_Stand010_l_sternoclavicularRoll.value_changed TO Lily_l_sternoclavicular.set_rotation }
-Group93.AddRoute(OrientationInterpolator114.AnyEvent('value_changed', True), HAnimJoint45.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator114.AnyEvent('value_changed', False), HAnimJoint45.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_sternoclavicularRoll.value_changed TO Lily_r_sternoclavicular.set_rotation }
-Group93.AddRoute(OrientationInterpolator115.AnyEvent('value_changed', True), HAnimJoint64.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator115.AnyEvent('value_changed', False), HAnimJoint64.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_metatarsophalangeal_2Pitch.value_changed TO Lily_l_metatarsophalangeal_2.set_rotation }
-Group93.AddRoute(OrientationInterpolator95.AnyEvent('value_changed', True), HAnimJoint34.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator95.AnyEvent('value_changed', False), HAnimJoint34.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_metatarsophalangeal_2Pitch.value_changed TO Lily_r_metatarsophalangeal_2.set_rotation }
-Group93.AddRoute(OrientationInterpolator95.AnyEvent('value_changed', True), HAnimJoint38.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator95.AnyEvent('value_changed', False), HAnimJoint38.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_sacroiliacYaw.value_changed TO Lily_sacroiliac.set_rotation }
-Group93.AddRoute(OrientationInterpolator116.AnyEvent('value_changed', True), HAnimJoint30.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator116.AnyEvent('value_changed', False), HAnimJoint30.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_vl5Yaw.value_changed TO Lily_vl5.set_rotation }
-Group93.AddRoute(OrientationInterpolator117.AnyEvent('value_changed', True), HAnimJoint39.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator117.AnyEvent('value_changed', False), HAnimJoint39.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_l_carpometacarpal_1Pitch.value_changed TO Lily_l_carpometacarpal_1.set_rotation }
-Group93.AddRoute(OrientationInterpolator119.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator119.AnyEvent('value_changed', False), HAnimJoint49.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_carpometacarpal_1Pitch.value_changed TO Lily_r_carpometacarpal_1.set_rotation }
-Group93.AddRoute(OrientationInterpolator120.AnyEvent('value_changed', True), HAnimJoint68.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator120.AnyEvent('value_changed', False), HAnimJoint68.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Lily_r_carpal_proximal_interphalangeal_2.set_rotation }
-Group93.AddRoute(OrientationInterpolator121.AnyEvent('value_changed', True), HAnimJoint71.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator121.AnyEvent('value_changed', False), HAnimJoint71.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_metacarpophalangeal_2.set_rotation }
-Group93.AddRoute(OrientationInterpolator122.AnyEvent('value_changed', True), HAnimJoint72.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator122.AnyEvent('value_changed', False), HAnimJoint72.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_carpal_distal_interphalangeal_2.set_rotation }
-Group93.AddRoute(OrientationInterpolator122.AnyEvent('value_changed', True), HAnimJoint73.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator122.AnyEvent('value_changed', False), HAnimJoint73.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Lily_r_carpal_proximal_interphalangeal_3.set_rotation }
-Group93.AddRoute(OrientationInterpolator121.AnyEvent('value_changed', True), HAnimJoint74.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator121.AnyEvent('value_changed', False), HAnimJoint74.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_metacarpophalangeal_3.set_rotation }
-Group93.AddRoute(OrientationInterpolator122.AnyEvent('value_changed', True), HAnimJoint75.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator122.AnyEvent('value_changed', False), HAnimJoint75.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_carpal_distal_interphalangeal_3.set_rotation }
-Group93.AddRoute(OrientationInterpolator122.AnyEvent('value_changed', True), HAnimJoint76.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator122.AnyEvent('value_changed', False), HAnimJoint76.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Lily_r_carpal_proximal_interphalangeal_4.set_rotation }
-Group93.AddRoute(OrientationInterpolator121.AnyEvent('value_changed', True), HAnimJoint77.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator121.AnyEvent('value_changed', False), HAnimJoint77.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_metacarpophalangeal_4.set_rotation }
 end;
 
 procedure InitLily8FinalPart16334;
 begin
-Group93.AddRoute(OrientationInterpolator122.AnyEvent('value_changed', True), HAnimJoint78.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator122.AnyEvent('value_changed', False), HAnimJoint78.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_carpal_distal_interphalangeal_4.set_rotation }
-Group93.AddRoute(OrientationInterpolator122.AnyEvent('value_changed', True), HAnimJoint79.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator122.AnyEvent('value_changed', False), HAnimJoint79.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Lily_r_carpal_proximal_interphalangeal_5.set_rotation }
-Group93.AddRoute(OrientationInterpolator121.AnyEvent('value_changed', True), HAnimJoint80.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator121.AnyEvent('value_changed', False), HAnimJoint80.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_metacarpophalangeal_5.set_rotation }
-Group93.AddRoute(OrientationInterpolator122.AnyEvent('value_changed', True), HAnimJoint81.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator122.AnyEvent('value_changed', False), HAnimJoint81.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand010_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_carpal_distal_interphalangeal_5.set_rotation }
-Group93.AddRoute(OrientationInterpolator122.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
+SafeAddRoute(Group93, OrientationInterpolator122.AnyEvent('value_changed', False), HAnimJoint82.AnyEvent('set_rotation', False));
 Group17.FdChildren.Add(Group93);
 Group189 := TGroupNode.Create;
 Group189.X3DName := 'Lily_Run011Animation';
@@ -719187,119 +719202,119 @@ OrientationInterpolator216.SetKey([0, 0.200000002980232, 0.400000005960464, 0.60
 OrientationInterpolator216.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, -0.25), Vector4(1, 0, 0, -0.699999988079071), Vector4(1, 0, 0, -0.270000010728836), Vector4(1, 0, 0, -0.200000002980232), Vector4(0, 0, 1, 0)]);
 Group189.FdChildren.Add(OrientationInterpolator216);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_r_talocruralRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator197.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator197.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_r_kneeRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator196.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator196.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_r_hipRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator195.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator195.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_l_talocruralRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator194.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator194.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_l_kneeRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator193.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator193.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_l_hipRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator192.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator192.EventSet_fraction);
 end;
 
 procedure InitLily8FinalPart16338;
 begin
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_lower_bodyRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator204.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator204.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_r_radiocarpalRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator203.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator203.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_r_elbowRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator202.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator202.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_r_shoulderRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator201.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator201.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_l_radiocarpalRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator200.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator200.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_l_elbowRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator199.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator199.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_l_shoulderRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator198.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator198.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_headRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator205.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator205.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_neckRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator206.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator206.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_upper_bodyRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator207.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator207.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_whole_bodyRotInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator208.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator208.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_whole_bodyTranInterp_Lily_Run011.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), PositionInterpolator209.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), PositionInterpolator209.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_l_sternoclavicularRoll.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator210.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator210.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_r_sternoclavicularRoll.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator211.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator211.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_r_metatarsophalangeal_2Pitch.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator191.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator191.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_sacroiliacYaw.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator212.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator212.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_vl5Yaw.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator213.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator213.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_vc6Yaw.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator214.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator214.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_l_carpometacarpal_1Pitch.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator215.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator215.EventSet_fraction);
 { ROUTE Lily_Run011Timer.fraction_changed TO Lily_Run011_r_carpometacarpal_1Pitch.set_fraction }
-Group189.AddRoute(TimeSensor190.AnyEvent('fraction_changed', True), OrientationInterpolator216.EventSet_fraction);
+SafeAddRoute(Group189, TimeSensor190.AnyEvent('fraction_changed', False), OrientationInterpolator216.EventSet_fraction);
 end;
 
 procedure InitLily8FinalPart16339;
 begin
 { ROUTE Lily_Run011_r_talocruralRotInterp_Lily_Run011.value_changed TO Lily_r_talocrural.set_rotation }
-Group189.AddRoute(OrientationInterpolator197.AnyEvent('value_changed', True), HAnimJoint37.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator197.AnyEvent('value_changed', False), HAnimJoint37.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_r_kneeRotInterp_Lily_Run011.value_changed TO Lily_r_knee.set_rotation }
-Group189.AddRoute(OrientationInterpolator196.AnyEvent('value_changed', True), HAnimJoint36.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator196.AnyEvent('value_changed', False), HAnimJoint36.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_r_hipRotInterp_Lily_Run011.value_changed TO Lily_r_hip.set_rotation }
-Group189.AddRoute(OrientationInterpolator195.AnyEvent('value_changed', True), HAnimJoint35.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator195.AnyEvent('value_changed', False), HAnimJoint35.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_l_talocruralRotInterp_Lily_Run011.value_changed TO Lily_l_talocrural.set_rotation }
-Group189.AddRoute(OrientationInterpolator194.AnyEvent('value_changed', True), HAnimJoint33.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator194.AnyEvent('value_changed', False), HAnimJoint33.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_l_kneeRotInterp_Lily_Run011.value_changed TO Lily_l_knee.set_rotation }
-Group189.AddRoute(OrientationInterpolator193.AnyEvent('value_changed', True), HAnimJoint32.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator193.AnyEvent('value_changed', False), HAnimJoint32.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_l_hipRotInterp_Lily_Run011.value_changed TO Lily_l_hip.set_rotation }
-Group189.AddRoute(OrientationInterpolator192.AnyEvent('value_changed', True), HAnimJoint31.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator192.AnyEvent('value_changed', False), HAnimJoint31.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_r_radiocarpalRotInterp_Lily_Run011.value_changed TO Lily_r_radiocarpal.set_rotation }
-Group189.AddRoute(OrientationInterpolator203.AnyEvent('value_changed', True), HAnimJoint67.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator203.AnyEvent('value_changed', False), HAnimJoint67.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_r_elbowRotInterp_Lily_Run011.value_changed TO Lily_r_elbow.set_rotation }
-Group189.AddRoute(OrientationInterpolator202.AnyEvent('value_changed', True), HAnimJoint66.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator202.AnyEvent('value_changed', False), HAnimJoint66.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_r_shoulderRotInterp_Lily_Run011.value_changed TO Lily_r_shoulder.set_rotation }
-Group189.AddRoute(OrientationInterpolator201.AnyEvent('value_changed', True), HAnimJoint65.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator201.AnyEvent('value_changed', False), HAnimJoint65.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_l_radiocarpalRotInterp_Lily_Run011.value_changed TO Lily_l_radiocarpal.set_rotation }
-Group189.AddRoute(OrientationInterpolator200.AnyEvent('value_changed', True), HAnimJoint48.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator200.AnyEvent('value_changed', False), HAnimJoint48.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_l_elbowRotInterp_Lily_Run011.value_changed TO Lily_l_elbow.set_rotation }
-Group189.AddRoute(OrientationInterpolator199.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator199.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_l_shoulderRotInterp_Lily_Run011.value_changed TO Lily_l_shoulder.set_rotation }
-Group189.AddRoute(OrientationInterpolator198.AnyEvent('value_changed', True), HAnimJoint46.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator198.AnyEvent('value_changed', False), HAnimJoint46.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_lower_bodyRotInterp_Lily_Run011.value_changed TO Lily_sacroiliac.set_rotation }
-Group189.AddRoute(OrientationInterpolator204.AnyEvent('value_changed', True), HAnimJoint30.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator204.AnyEvent('value_changed', False), HAnimJoint30.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_headRotInterp_Lily_Run011.value_changed TO Lily_skullbase.set_rotation }
-Group189.AddRoute(OrientationInterpolator205.AnyEvent('value_changed', True), HAnimJoint44.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator205.AnyEvent('value_changed', False), HAnimJoint44.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_neckRotInterp_Lily_Run011.value_changed TO Lily_vc4.set_rotation }
-Group189.AddRoute(OrientationInterpolator206.AnyEvent('value_changed', True), HAnimJoint43.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator206.AnyEvent('value_changed', False), HAnimJoint43.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_whole_bodyRotInterp_Lily_Run011.value_changed TO Lily_humanoid_root.set_rotation }
-Group189.AddRoute(OrientationInterpolator208.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator208.AnyEvent('value_changed', False), HAnimJoint29.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_whole_bodyTranInterp_Lily_Run011.value_changed TO Lily_humanoid_root.set_translation }
-Group189.AddRoute(PositionInterpolator209.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+SafeAddRoute(Group189, PositionInterpolator209.AnyEvent('value_changed', False), HAnimJoint29.AnyEvent('set_translation', False));
 { ROUTE Lily_Run011_l_sternoclavicularRoll.value_changed TO Lily_l_sternoclavicular.set_rotation }
-Group189.AddRoute(OrientationInterpolator210.AnyEvent('value_changed', True), HAnimJoint45.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator210.AnyEvent('value_changed', False), HAnimJoint45.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_r_sternoclavicularRoll.value_changed TO Lily_r_sternoclavicular.set_rotation }
-Group189.AddRoute(OrientationInterpolator211.AnyEvent('value_changed', True), HAnimJoint64.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator211.AnyEvent('value_changed', False), HAnimJoint64.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_r_metatarsophalangeal_2Pitch.value_changed TO Lily_l_metatarsophalangeal_2.set_rotation }
-Group189.AddRoute(OrientationInterpolator191.AnyEvent('value_changed', True), HAnimJoint34.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator191.AnyEvent('value_changed', False), HAnimJoint34.AnyEvent('set_rotation', False));
 end;
 
 procedure InitLily8FinalPart16340;
 begin
 { ROUTE Lily_Run011_r_metatarsophalangeal_2Pitch.value_changed TO Lily_r_metatarsophalangeal_2.set_rotation }
-Group189.AddRoute(OrientationInterpolator191.AnyEvent('value_changed', True), HAnimJoint38.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator191.AnyEvent('value_changed', False), HAnimJoint38.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_sacroiliacYaw.value_changed TO Lily_sacroiliac.set_rotation }
-Group189.AddRoute(OrientationInterpolator212.AnyEvent('value_changed', True), HAnimJoint30.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator212.AnyEvent('value_changed', False), HAnimJoint30.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_vl5Yaw.value_changed TO Lily_vl5.set_rotation }
-Group189.AddRoute(OrientationInterpolator213.AnyEvent('value_changed', True), HAnimJoint39.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator213.AnyEvent('value_changed', False), HAnimJoint39.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_l_carpometacarpal_1Pitch.value_changed TO Lily_l_carpometacarpal_1.set_rotation }
-Group189.AddRoute(OrientationInterpolator215.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator215.AnyEvent('value_changed', False), HAnimJoint49.AnyEvent('set_rotation', False));
 { ROUTE Lily_Run011_r_carpometacarpal_1Pitch.value_changed TO Lily_r_carpometacarpal_1.set_rotation }
-Group189.AddRoute(OrientationInterpolator216.AnyEvent('value_changed', True), HAnimJoint68.FdRotation.EventIn);
+SafeAddRoute(Group189, OrientationInterpolator216.AnyEvent('value_changed', False), HAnimJoint68.AnyEvent('set_rotation', False));
 Group17.FdChildren.Add(Group189);
 Group268 := TGroupNode.Create;
 Group268.X3DName := 'Lily_Turn012sAnimation';
@@ -719453,119 +719468,119 @@ OrientationInterpolator295.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)
 Group268.FdChildren.Add(OrientationInterpolator295);
 Group17.FdChildren.Add(Group268);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_r_talocruralRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator271.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator271.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_r_kneeRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator272.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator272.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_r_hipRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator273.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator273.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_l_talocruralRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator274.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator274.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_l_kneeRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator275.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator275.EventSet_fraction);
 end;
 
 procedure InitLily8FinalPart16344;
 begin
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_l_hipRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator276.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator276.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_lower_bodyRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator286.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator286.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_r_radiocarpalRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator277.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator277.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_r_elbowRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator278.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator278.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_r_shoulderRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator279.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator279.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_l_radiocarpalRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator280.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator280.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_l_elbowRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator281.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator281.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_l_shoulderRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator282.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator282.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_headRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator283.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator283.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_neckRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator284.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator284.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_upper_bodyRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator285.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator285.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_whole_bodyRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator287.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator287.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012s_whole_bodyTransInterp.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), PositionInterpolator288.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), PositionInterpolator288.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012_l_sternoclavicularRoll.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator289.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator289.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012_r_sternoclavicularRoll.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator290.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator290.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012_r_metatarsophalangeal_2Pitch.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator270.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator270.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012_sacroiliacLily_Turn012.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator291.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator291.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012_vl5Lily_Turn012.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator292.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator292.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012_vc6Lily_Turn012.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator293.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator293.EventSet_fraction);
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012_l_carpometacarpal_1Pitch.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator294.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator294.EventSet_fraction);
 end;
 
 procedure InitLily8FinalPart16345;
 begin
 { ROUTE Lily_Turn012Timer.fraction_changed TO Lily_Turn012_r_carpometacarpal_1Pitch.set_fraction }
-Group17.AddRoute(TimeSensor269.AnyEvent('fraction_changed', True), OrientationInterpolator295.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('fraction_changed', False), OrientationInterpolator295.EventSet_fraction);
 { ROUTE Lily_Turn012s_r_talocruralRotInterp.value_changed TO Lily_r_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator271.AnyEvent('value_changed', True), HAnimJoint37.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator271.AnyEvent('value_changed', False), HAnimJoint37.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_r_kneeRotInterp.value_changed TO Lily_r_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator272.AnyEvent('value_changed', True), HAnimJoint36.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator272.AnyEvent('value_changed', False), HAnimJoint36.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_r_hipRotInterp.value_changed TO Lily_r_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator273.AnyEvent('value_changed', True), HAnimJoint35.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator273.AnyEvent('value_changed', False), HAnimJoint35.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_l_talocruralRotInterp.value_changed TO Lily_l_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator274.AnyEvent('value_changed', True), HAnimJoint33.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator274.AnyEvent('value_changed', False), HAnimJoint33.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_l_kneeRotInterp.value_changed TO Lily_l_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator275.AnyEvent('value_changed', True), HAnimJoint32.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator275.AnyEvent('value_changed', False), HAnimJoint32.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_l_hipRotInterp.value_changed TO Lily_l_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator276.AnyEvent('value_changed', True), HAnimJoint31.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator276.AnyEvent('value_changed', False), HAnimJoint31.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_lower_bodyRotInterp.value_changed TO Lily_sacroiliac.set_rotation }
-Group17.AddRoute(OrientationInterpolator286.AnyEvent('value_changed', True), HAnimJoint30.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator286.AnyEvent('value_changed', False), HAnimJoint30.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_r_radiocarpalRotInterp.value_changed TO Lily_r_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator277.AnyEvent('value_changed', True), HAnimJoint67.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator277.AnyEvent('value_changed', False), HAnimJoint67.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_r_elbowRotInterp.value_changed TO Lily_r_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator278.AnyEvent('value_changed', True), HAnimJoint66.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator278.AnyEvent('value_changed', False), HAnimJoint66.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_r_shoulderRotInterp.value_changed TO Lily_r_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator279.AnyEvent('value_changed', True), HAnimJoint65.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator279.AnyEvent('value_changed', False), HAnimJoint65.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_l_radiocarpalRotInterp.value_changed TO Lily_l_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator280.AnyEvent('value_changed', True), HAnimJoint48.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator280.AnyEvent('value_changed', False), HAnimJoint48.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_l_elbowRotInterp.value_changed TO Lily_l_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator281.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator281.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_l_shoulderRotInterp.value_changed TO Lily_l_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator282.AnyEvent('value_changed', True), HAnimJoint46.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator282.AnyEvent('value_changed', False), HAnimJoint46.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_headRotInterp.value_changed TO Lily_skullbase.set_rotation }
-Group17.AddRoute(OrientationInterpolator283.AnyEvent('value_changed', True), HAnimJoint44.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator283.AnyEvent('value_changed', False), HAnimJoint44.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_neckRotInterp.value_changed TO Lily_vc4.set_rotation }
-Group17.AddRoute(OrientationInterpolator284.AnyEvent('value_changed', True), HAnimJoint43.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator284.AnyEvent('value_changed', False), HAnimJoint43.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_whole_bodyRotInterp.value_changed TO Lily_humanoid_root.set_rotation }
-Group17.AddRoute(OrientationInterpolator287.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator287.AnyEvent('value_changed', False), HAnimJoint29.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012s_whole_bodyTransInterp.value_changed TO Lily_humanoid_root.set_translation }
-Group17.AddRoute(PositionInterpolator288.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+SafeAddRoute(Group17, PositionInterpolator288.AnyEvent('value_changed', False), HAnimJoint29.AnyEvent('set_translation', False));
 { ROUTE Lily_Turn012_l_sternoclavicularRoll.value_changed TO Lily_l_sternoclavicular.set_rotation }
-Group17.AddRoute(OrientationInterpolator289.AnyEvent('value_changed', True), HAnimJoint45.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator289.AnyEvent('value_changed', False), HAnimJoint45.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012_r_sternoclavicularRoll.value_changed TO Lily_r_sternoclavicular.set_rotation }
-Group17.AddRoute(OrientationInterpolator290.AnyEvent('value_changed', True), HAnimJoint64.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator290.AnyEvent('value_changed', False), HAnimJoint64.AnyEvent('set_rotation', False));
 end;
 
 procedure InitLily8FinalPart16346;
 begin
 { ROUTE Lily_Turn012_r_metatarsophalangeal_2Pitch.value_changed TO Lily_l_metatarsophalangeal_2.set_rotation }
-Group17.AddRoute(OrientationInterpolator270.AnyEvent('value_changed', True), HAnimJoint34.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator270.AnyEvent('value_changed', False), HAnimJoint34.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012_r_metatarsophalangeal_2Pitch.value_changed TO Lily_r_metatarsophalangeal_2.set_rotation }
-Group17.AddRoute(OrientationInterpolator270.AnyEvent('value_changed', True), HAnimJoint38.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator270.AnyEvent('value_changed', False), HAnimJoint38.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012_sacroiliacLily_Turn012.value_changed TO Lily_sacroiliac.set_rotation }
-Group17.AddRoute(OrientationInterpolator291.AnyEvent('value_changed', True), HAnimJoint30.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator291.AnyEvent('value_changed', False), HAnimJoint30.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012_vl5Lily_Turn012.value_changed TO Lily_vl5.set_rotation }
-Group17.AddRoute(OrientationInterpolator292.AnyEvent('value_changed', True), HAnimJoint39.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator292.AnyEvent('value_changed', False), HAnimJoint39.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012_l_carpometacarpal_1Pitch.value_changed TO Lily_l_carpometacarpal_1.set_rotation }
-Group17.AddRoute(OrientationInterpolator294.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator294.AnyEvent('value_changed', False), HAnimJoint49.AnyEvent('set_rotation', False));
 { ROUTE Lily_Turn012_r_carpometacarpal_1Pitch.value_changed TO Lily_r_carpometacarpal_1.set_rotation }
-Group17.AddRoute(OrientationInterpolator295.AnyEvent('value_changed', True), HAnimJoint68.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator295.AnyEvent('value_changed', False), HAnimJoint68.AnyEvent('set_rotation', False));
 Group347 := TGroupNode.Create;
 Group347.X3DName := 'Lily_Walk013Animation';
 TimeSensor348 := TTimeSensorNode.Create;
@@ -719732,121 +719747,121 @@ procedure InitLily8FinalPart16350;
 begin
 Group17.FdChildren.Add(Group347);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_r_ankleRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator350.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator350.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_r_kneeRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator351.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator351.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_r_hipRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator352.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator352.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_l_ankleRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator353.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator353.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_l_kneeRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator354.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator354.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_l_hipRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator355.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator355.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_lower_bodyRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator356.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator356.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_r_wristRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator357.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator357.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_r_elbowRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator358.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator358.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_r_shoulderRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator359.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator359.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_l_wristRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator360.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator360.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_l_elbowRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator361.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator361.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_l_shoulderRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator362.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator362.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_headRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator363.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator363.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_neckRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator364.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator364.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_upper_bodyRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator365.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator365.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_whole_bodyRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator366.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator366.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_whole_bodyTranInterp.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), PositionInterpolator367.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), PositionInterpolator367.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_l_sternoclavicularRoll.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator368.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator368.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_l_acromioclavicularRoll.set_fraction }
 end;
 
 procedure InitLily8FinalPart16351;
 begin
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator369.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator369.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_r_sternoclavicularRoll.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator370.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator370.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_r_acromioclavicularRoll.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator371.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator371.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_r_metatarsalPitch.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator349.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator349.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_sacroiliacYaw.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator372.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator372.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_vl5Yaw.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator373.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator373.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_vc6Yaw.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator374.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator374.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_l_thumb1Pitch.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator375.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator375.EventSet_fraction);
 { ROUTE Lily_Walk013Timer.fraction_changed TO Lily_Walk013_r_thumb1Pitch.set_fraction }
-Group17.AddRoute(TimeSensor348.AnyEvent('fraction_changed', True), OrientationInterpolator376.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('fraction_changed', False), OrientationInterpolator376.EventSet_fraction);
 { ROUTE Lily_Walk013_r_ankleRotInterp.value_changed TO Lily_r_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator350.AnyEvent('value_changed', True), HAnimJoint37.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator350.AnyEvent('value_changed', False), HAnimJoint37.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_r_kneeRotInterp.value_changed TO Lily_r_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator351.AnyEvent('value_changed', True), HAnimJoint36.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator351.AnyEvent('value_changed', False), HAnimJoint36.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_r_hipRotInterp.value_changed TO Lily_r_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator352.AnyEvent('value_changed', True), HAnimJoint35.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator352.AnyEvent('value_changed', False), HAnimJoint35.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_l_ankleRotInterp.value_changed TO Lily_l_talocrural.set_rotation }
-Group17.AddRoute(OrientationInterpolator353.AnyEvent('value_changed', True), HAnimJoint33.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator353.AnyEvent('value_changed', False), HAnimJoint33.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_l_kneeRotInterp.value_changed TO Lily_l_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator354.AnyEvent('value_changed', True), HAnimJoint32.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator354.AnyEvent('value_changed', False), HAnimJoint32.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_l_hipRotInterp.value_changed TO Lily_l_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator355.AnyEvent('value_changed', True), HAnimJoint31.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator355.AnyEvent('value_changed', False), HAnimJoint31.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_lower_bodyRotInterp.value_changed TO Lily_sacroiliac.set_rotation }
-Group17.AddRoute(OrientationInterpolator356.AnyEvent('value_changed', True), HAnimJoint30.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator356.AnyEvent('value_changed', False), HAnimJoint30.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_r_wristRotInterp.value_changed TO Lily_r_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator357.AnyEvent('value_changed', True), HAnimJoint67.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator357.AnyEvent('value_changed', False), HAnimJoint67.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_r_elbowRotInterp.value_changed TO Lily_r_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator358.AnyEvent('value_changed', True), HAnimJoint66.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator358.AnyEvent('value_changed', False), HAnimJoint66.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_r_shoulderRotInterp.value_changed TO Lily_r_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator359.AnyEvent('value_changed', True), HAnimJoint65.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator359.AnyEvent('value_changed', False), HAnimJoint65.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_l_wristRotInterp.value_changed TO Lily_l_radiocarpal.set_rotation }
-Group17.AddRoute(OrientationInterpolator360.AnyEvent('value_changed', True), HAnimJoint48.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator360.AnyEvent('value_changed', False), HAnimJoint48.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_l_elbowRotInterp.value_changed TO Lily_l_elbow.set_rotation }
 end;
 
 procedure InitLily8FinalPart16352;
 begin
-Group17.AddRoute(OrientationInterpolator361.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator361.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_l_shoulderRotInterp.value_changed TO Lily_l_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator362.AnyEvent('value_changed', True), HAnimJoint46.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator362.AnyEvent('value_changed', False), HAnimJoint46.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_headRotInterp.value_changed TO Lily_skullbase.set_rotation }
-Group17.AddRoute(OrientationInterpolator363.AnyEvent('value_changed', True), HAnimJoint44.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator363.AnyEvent('value_changed', False), HAnimJoint44.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_neckRotInterp.value_changed TO Lily_vc4.set_rotation }
-Group17.AddRoute(OrientationInterpolator364.AnyEvent('value_changed', True), HAnimJoint43.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator364.AnyEvent('value_changed', False), HAnimJoint43.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_upper_bodyRotInterp.value_changed TO Lily_vl2.set_rotation }
-Group17.AddRoute(OrientationInterpolator365.AnyEvent('value_changed', True), HAnimJoint40.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator365.AnyEvent('value_changed', False), HAnimJoint40.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_whole_bodyRotInterp.value_changed TO Lily_humanoid_root.set_rotation }
-Group17.AddRoute(OrientationInterpolator366.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator366.AnyEvent('value_changed', False), HAnimJoint29.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_whole_bodyTranInterp.value_changed TO Lily_humanoid_root.set_translation }
-Group17.AddRoute(PositionInterpolator367.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+SafeAddRoute(Group17, PositionInterpolator367.AnyEvent('value_changed', False), HAnimJoint29.AnyEvent('set_translation', False));
 { ROUTE Lily_Walk013_l_sternoclavicularRoll.value_changed TO Lily_l_sternoclavicular.set_rotation }
-Group17.AddRoute(OrientationInterpolator368.AnyEvent('value_changed', True), HAnimJoint45.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator368.AnyEvent('value_changed', False), HAnimJoint45.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_r_sternoclavicularRoll.value_changed TO Lily_r_sternoclavicular.set_rotation }
-Group17.AddRoute(OrientationInterpolator370.AnyEvent('value_changed', True), HAnimJoint64.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator370.AnyEvent('value_changed', False), HAnimJoint64.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_r_metatarsalPitch.value_changed TO Lily_l_metatarsophalangeal_2.set_rotation }
-Group17.AddRoute(OrientationInterpolator349.AnyEvent('value_changed', True), HAnimJoint34.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator349.AnyEvent('value_changed', False), HAnimJoint34.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_r_metatarsalPitch.value_changed TO Lily_r_metatarsophalangeal_2.set_rotation }
-Group17.AddRoute(OrientationInterpolator349.AnyEvent('value_changed', True), HAnimJoint38.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator349.AnyEvent('value_changed', False), HAnimJoint38.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_sacroiliacYaw.value_changed TO Lily_sacroiliac.set_rotation }
-Group17.AddRoute(OrientationInterpolator372.AnyEvent('value_changed', True), HAnimJoint30.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator372.AnyEvent('value_changed', False), HAnimJoint30.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_vl5Yaw.value_changed TO Lily_vl5.set_rotation }
-Group17.AddRoute(OrientationInterpolator373.AnyEvent('value_changed', True), HAnimJoint39.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator373.AnyEvent('value_changed', False), HAnimJoint39.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_l_thumb1Pitch.value_changed TO Lily_l_carpometacarpal_1.set_rotation }
-Group17.AddRoute(OrientationInterpolator375.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator375.AnyEvent('value_changed', False), HAnimJoint49.AnyEvent('set_rotation', False));
 { ROUTE Lily_Walk013_r_thumb1Pitch.value_changed TO Lily_r_carpometacarpal_1.set_rotation }
-Group17.AddRoute(OrientationInterpolator376.AnyEvent('value_changed', True), HAnimJoint68.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator376.AnyEvent('value_changed', False), HAnimJoint68.AnyEvent('set_rotation', False));
 Group431 := TGroupNode.Create;
 Group431.X3DName := 'Lily_Skip014Animation';
 TimeSensor432 := TTimeSensorNode.Create;
@@ -719910,41 +719925,41 @@ OrientationInterpolator441.SetKeyValue([Vector4(1, 0, 0, 0), Vector4(1, 0, 0, -0
 Group431.FdChildren.Add(OrientationInterpolator441);
 Group17.FdChildren.Add(Group431);
 { ROUTE Lily_Skip014Timer.fraction_changed TO Lily_Skip014_r_kneeRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor432.AnyEvent('fraction_changed', True), OrientationInterpolator433.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor432.AnyEvent('fraction_changed', False), OrientationInterpolator433.EventSet_fraction);
 { ROUTE Lily_Skip014Timer.fraction_changed TO Lily_Skip014_r_hipRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor432.AnyEvent('fraction_changed', True), OrientationInterpolator434.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor432.AnyEvent('fraction_changed', False), OrientationInterpolator434.EventSet_fraction);
 { ROUTE Lily_Skip014Timer.fraction_changed TO Lily_Skip014_l_kneeRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor432.AnyEvent('fraction_changed', True), OrientationInterpolator435.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor432.AnyEvent('fraction_changed', False), OrientationInterpolator435.EventSet_fraction);
 { ROUTE Lily_Skip014Timer.fraction_changed TO Lily_Skip014_l_hipRotInterp.set_fraction }
-Group17.AddRoute(TimeSensor432.AnyEvent('fraction_changed', True), OrientationInterpolator436.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor432.AnyEvent('fraction_changed', False), OrientationInterpolator436.EventSet_fraction);
 { ROUTE Lily_Skip014Timer.fraction_changed TO Lily_Skip014_whole_bodyTranInterp.set_fraction }
-Group17.AddRoute(TimeSensor432.AnyEvent('fraction_changed', True), PositionInterpolator437.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor432.AnyEvent('fraction_changed', False), PositionInterpolator437.EventSet_fraction);
 { ROUTE Lily_Skip014Timer.fraction_changed TO Lily_Skip014_l_shoulderPitch.set_fraction }
-Group17.AddRoute(TimeSensor432.AnyEvent('fraction_changed', True), OrientationInterpolator439.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor432.AnyEvent('fraction_changed', False), OrientationInterpolator439.EventSet_fraction);
 { ROUTE Lily_Skip014Timer.fraction_changed TO Lily_Skip014_r_shoulderPitch.set_fraction }
-Group17.AddRoute(TimeSensor432.AnyEvent('fraction_changed', True), OrientationInterpolator438.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor432.AnyEvent('fraction_changed', False), OrientationInterpolator438.EventSet_fraction);
 { ROUTE Lily_Skip014Timer.fraction_changed TO Lily_Skip014_l_elbowPitch.set_fraction }
-Group17.AddRoute(TimeSensor432.AnyEvent('fraction_changed', True), OrientationInterpolator441.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor432.AnyEvent('fraction_changed', False), OrientationInterpolator441.EventSet_fraction);
 { ROUTE Lily_Skip014Timer.fraction_changed TO Lily_Skip014_r_elbowPitch.set_fraction }
-Group17.AddRoute(TimeSensor432.AnyEvent('fraction_changed', True), OrientationInterpolator440.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor432.AnyEvent('fraction_changed', False), OrientationInterpolator440.EventSet_fraction);
 { ROUTE Lily_Skip014_r_kneeRotInterp.value_changed TO Lily_r_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator433.AnyEvent('value_changed', True), HAnimJoint36.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator433.AnyEvent('value_changed', False), HAnimJoint36.AnyEvent('set_rotation', False));
 { ROUTE Lily_Skip014_r_hipRotInterp.value_changed TO Lily_r_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator434.AnyEvent('value_changed', True), HAnimJoint35.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator434.AnyEvent('value_changed', False), HAnimJoint35.AnyEvent('set_rotation', False));
 { ROUTE Lily_Skip014_l_kneeRotInterp.value_changed TO Lily_l_knee.set_rotation }
-Group17.AddRoute(OrientationInterpolator435.AnyEvent('value_changed', True), HAnimJoint32.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator435.AnyEvent('value_changed', False), HAnimJoint32.AnyEvent('set_rotation', False));
 { ROUTE Lily_Skip014_l_hipRotInterp.value_changed TO Lily_l_hip.set_rotation }
-Group17.AddRoute(OrientationInterpolator436.AnyEvent('value_changed', True), HAnimJoint31.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator436.AnyEvent('value_changed', False), HAnimJoint31.AnyEvent('set_rotation', False));
 { ROUTE Lily_Skip014_whole_bodyTranInterp.value_changed TO Lily_humanoid_root.set_translation }
-Group17.AddRoute(PositionInterpolator437.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+SafeAddRoute(Group17, PositionInterpolator437.AnyEvent('value_changed', False), HAnimJoint29.AnyEvent('set_translation', False));
 { ROUTE Lily_Skip014_r_shoulderPitch.value_changed TO Lily_r_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator438.AnyEvent('value_changed', True), HAnimJoint65.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator438.AnyEvent('value_changed', False), HAnimJoint65.AnyEvent('set_rotation', False));
 { ROUTE Lily_Skip014_l_shoulderPitch.value_changed TO Lily_l_shoulder.set_rotation }
-Group17.AddRoute(OrientationInterpolator439.AnyEvent('value_changed', True), HAnimJoint46.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator439.AnyEvent('value_changed', False), HAnimJoint46.AnyEvent('set_rotation', False));
 { ROUTE Lily_Skip014_r_elbowPitch.value_changed TO Lily_r_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator440.AnyEvent('value_changed', True), HAnimJoint66.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator440.AnyEvent('value_changed', False), HAnimJoint66.AnyEvent('set_rotation', False));
 { ROUTE Lily_Skip014_l_elbowPitch.value_changed TO Lily_l_elbow.set_rotation }
-Group17.AddRoute(OrientationInterpolator441.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator441.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 Group460 := TGroupNode.Create;
 end;
 
@@ -720115,151 +720130,151 @@ OrientationInterpolator490.SetKey([0, 0.200000002980232, 0.400000005960464, 0.5,
 OrientationInterpolator490.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.200000002980232), Vector4(0, 0, 1, 0.300000011920929), Vector4(0, 0, 1, 0.349999994039536), Vector4(0, 0, 1, 0.200000002980232), Vector4(0, 0, 1, 0)]);
 Group460.FdChildren.Add(OrientationInterpolator490);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_r_talocruralRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator463.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator463.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_r_kneeRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator464.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator464.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_r_hipRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator465.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator465.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_l_talocruralRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator466.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator466.EventSet_fraction);
 end;
 
 procedure InitLily8FinalPart16359;
 begin
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_l_kneeRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator467.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator467.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_l_hipRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator468.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator468.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_lower_bodyRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator477.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator477.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_r_radiocarpalRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator469.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator469.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_r_elbowRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator470.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator470.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_r_shoulderRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator471.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator471.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_l_radiocarpalRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator472.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator472.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_l_elbowRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator473.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator473.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_l_shoulderRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator474.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator474.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_headRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator475.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator475.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_neckRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator476.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator476.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_upper_bodyRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator478.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator478.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_whole_bodyRotInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator479.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator479.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_whole_bodyTransInterp.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), PositionInterpolator480.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), PositionInterpolator480.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_l_sternoclavicularRoll.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator481.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator481.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_r_sternoclavicularRoll.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator482.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator482.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_r_metatarsophalangeal_2Pitch.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator462.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator462.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_sacroiliacYaw.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator483.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator483.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_vl5Yaw.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator484.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator484.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_vc6Yaw.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator485.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator485.EventSet_fraction);
 end;
 
 procedure InitLily8FinalPart16360;
 begin
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_l_carpometacarpal_1Pitch.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator486.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator486.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_r_carpometacarpal_1Pitch.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator487.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator487.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_r_carpal_proximal_interphalangeal_2Roll.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator488.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator488.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_r_metacarpophalangeal_2Roll.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator489.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator489.EventSet_fraction);
 { ROUTE Lily_Stand015Timer.fraction_changed TO Lily_Stand015_r_carpal_distal_interphalangeal_2Roll.set_fraction }
-Group460.AddRoute(TimeSensor461.AnyEvent('fraction_changed', True), OrientationInterpolator490.EventSet_fraction);
+SafeAddRoute(Group460, TimeSensor461.AnyEvent('fraction_changed', False), OrientationInterpolator490.EventSet_fraction);
 { ROUTE Lily_Stand015_r_talocruralRotInterp.value_changed TO Lily_r_talocrural.set_rotation }
-Group460.AddRoute(OrientationInterpolator463.AnyEvent('value_changed', True), HAnimJoint37.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator463.AnyEvent('value_changed', False), HAnimJoint37.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_kneeRotInterp.value_changed TO Lily_r_knee.set_rotation }
-Group460.AddRoute(OrientationInterpolator464.AnyEvent('value_changed', True), HAnimJoint36.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator464.AnyEvent('value_changed', False), HAnimJoint36.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_hipRotInterp.value_changed TO Lily_r_hip.set_rotation }
-Group460.AddRoute(OrientationInterpolator465.AnyEvent('value_changed', True), HAnimJoint35.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator465.AnyEvent('value_changed', False), HAnimJoint35.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_l_talocruralRotInterp.value_changed TO Lily_l_talocrural.set_rotation }
-Group460.AddRoute(OrientationInterpolator466.AnyEvent('value_changed', True), HAnimJoint33.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator466.AnyEvent('value_changed', False), HAnimJoint33.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_l_kneeRotInterp.value_changed TO Lily_l_knee.set_rotation }
-Group460.AddRoute(OrientationInterpolator467.AnyEvent('value_changed', True), HAnimJoint32.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator467.AnyEvent('value_changed', False), HAnimJoint32.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_l_hipRotInterp.value_changed TO Lily_l_hip.set_rotation }
-Group460.AddRoute(OrientationInterpolator468.AnyEvent('value_changed', True), HAnimJoint31.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator468.AnyEvent('value_changed', False), HAnimJoint31.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_radiocarpalRotInterp.value_changed TO Lily_r_radiocarpal.set_rotation }
-Group460.AddRoute(OrientationInterpolator469.AnyEvent('value_changed', True), HAnimJoint67.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator469.AnyEvent('value_changed', False), HAnimJoint67.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_elbowRotInterp.value_changed TO Lily_r_elbow.set_rotation }
-Group460.AddRoute(OrientationInterpolator470.AnyEvent('value_changed', True), HAnimJoint66.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator470.AnyEvent('value_changed', False), HAnimJoint66.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_shoulderRotInterp.value_changed TO Lily_r_shoulder.set_rotation }
-Group460.AddRoute(OrientationInterpolator471.AnyEvent('value_changed', True), HAnimJoint65.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator471.AnyEvent('value_changed', False), HAnimJoint65.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_l_radiocarpalRotInterp.value_changed TO Lily_l_radiocarpal.set_rotation }
-Group460.AddRoute(OrientationInterpolator472.AnyEvent('value_changed', True), HAnimJoint48.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator472.AnyEvent('value_changed', False), HAnimJoint48.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_l_elbowRotInterp.value_changed TO Lily_l_elbow.set_rotation }
-Group460.AddRoute(OrientationInterpolator473.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator473.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_l_shoulderRotInterp.value_changed TO Lily_l_shoulder.set_rotation }
-Group460.AddRoute(OrientationInterpolator474.AnyEvent('value_changed', True), HAnimJoint46.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator474.AnyEvent('value_changed', False), HAnimJoint46.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_headRotInterp.value_changed TO Lily_skullbase.set_rotation }
-Group460.AddRoute(OrientationInterpolator475.AnyEvent('value_changed', True), HAnimJoint44.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator475.AnyEvent('value_changed', False), HAnimJoint44.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_lower_bodyRotInterp.value_changed TO Lily_sacroiliac.set_rotation }
-Group460.AddRoute(OrientationInterpolator477.AnyEvent('value_changed', True), HAnimJoint30.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator477.AnyEvent('value_changed', False), HAnimJoint30.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_whole_bodyRotInterp.value_changed TO Lily_humanoid_root.set_rotation }
-Group460.AddRoute(OrientationInterpolator479.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator479.AnyEvent('value_changed', False), HAnimJoint29.AnyEvent('set_rotation', False));
 end;
 
 procedure InitLily8FinalPart16361;
 begin
 { ROUTE Lily_Stand015_whole_bodyTransInterp.value_changed TO Lily_humanoid_root.set_translation }
-Group460.AddRoute(PositionInterpolator480.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+SafeAddRoute(Group460, PositionInterpolator480.AnyEvent('value_changed', False), HAnimJoint29.AnyEvent('set_translation', False));
 { ROUTE Lily_Stand015_l_sternoclavicularRoll.value_changed TO Lily_l_sternoclavicular.set_rotation }
-Group460.AddRoute(OrientationInterpolator481.AnyEvent('value_changed', True), HAnimJoint45.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator481.AnyEvent('value_changed', False), HAnimJoint45.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_sternoclavicularRoll.value_changed TO Lily_r_sternoclavicular.set_rotation }
-Group460.AddRoute(OrientationInterpolator482.AnyEvent('value_changed', True), HAnimJoint64.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator482.AnyEvent('value_changed', False), HAnimJoint64.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_metatarsophalangeal_2Pitch.value_changed TO Lily_l_metatarsophalangeal_2.set_rotation }
-Group460.AddRoute(OrientationInterpolator462.AnyEvent('value_changed', True), HAnimJoint34.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator462.AnyEvent('value_changed', False), HAnimJoint34.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_metatarsophalangeal_2Pitch.value_changed TO Lily_r_metatarsophalangeal_2.set_rotation }
-Group460.AddRoute(OrientationInterpolator462.AnyEvent('value_changed', True), HAnimJoint38.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator462.AnyEvent('value_changed', False), HAnimJoint38.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_sacroiliacYaw.value_changed TO Lily_sacroiliac.set_rotation }
-Group460.AddRoute(OrientationInterpolator483.AnyEvent('value_changed', True), HAnimJoint30.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator483.AnyEvent('value_changed', False), HAnimJoint30.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_vl5Yaw.value_changed TO Lily_vl5.set_rotation }
-Group460.AddRoute(OrientationInterpolator484.AnyEvent('value_changed', True), HAnimJoint39.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator484.AnyEvent('value_changed', False), HAnimJoint39.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_l_carpometacarpal_1Pitch.value_changed TO Lily_l_carpometacarpal_1.set_rotation }
-Group460.AddRoute(OrientationInterpolator486.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator486.AnyEvent('value_changed', False), HAnimJoint49.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_carpometacarpal_1Pitch.value_changed TO Lily_r_carpometacarpal_1.set_rotation }
-Group460.AddRoute(OrientationInterpolator487.AnyEvent('value_changed', True), HAnimJoint68.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator487.AnyEvent('value_changed', False), HAnimJoint68.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Lily_r_carpal_proximal_interphalangeal_2.set_rotation }
-Group460.AddRoute(OrientationInterpolator488.AnyEvent('value_changed', True), HAnimJoint71.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator488.AnyEvent('value_changed', False), HAnimJoint71.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_metacarpophalangeal_2.set_rotation }
-Group460.AddRoute(OrientationInterpolator489.AnyEvent('value_changed', True), HAnimJoint72.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator489.AnyEvent('value_changed', False), HAnimJoint72.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_carpal_distal_interphalangeal_2.set_rotation }
-Group460.AddRoute(OrientationInterpolator489.AnyEvent('value_changed', True), HAnimJoint73.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator489.AnyEvent('value_changed', False), HAnimJoint73.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Lily_r_carpal_proximal_interphalangeal_3.set_rotation }
-Group460.AddRoute(OrientationInterpolator488.AnyEvent('value_changed', True), HAnimJoint74.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator488.AnyEvent('value_changed', False), HAnimJoint74.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_metacarpophalangeal_3.set_rotation }
-Group460.AddRoute(OrientationInterpolator489.AnyEvent('value_changed', True), HAnimJoint75.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator489.AnyEvent('value_changed', False), HAnimJoint75.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_carpal_distal_interphalangeal_3.set_rotation }
-Group460.AddRoute(OrientationInterpolator489.AnyEvent('value_changed', True), HAnimJoint76.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator489.AnyEvent('value_changed', False), HAnimJoint76.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Lily_r_carpal_proximal_interphalangeal_4.set_rotation }
-Group460.AddRoute(OrientationInterpolator488.AnyEvent('value_changed', True), HAnimJoint77.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator488.AnyEvent('value_changed', False), HAnimJoint77.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_metacarpophalangeal_4.set_rotation }
-Group460.AddRoute(OrientationInterpolator489.AnyEvent('value_changed', True), HAnimJoint78.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator489.AnyEvent('value_changed', False), HAnimJoint78.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_carpal_distal_interphalangeal_4.set_rotation }
-Group460.AddRoute(OrientationInterpolator489.AnyEvent('value_changed', True), HAnimJoint79.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator489.AnyEvent('value_changed', False), HAnimJoint79.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Lily_r_carpal_proximal_interphalangeal_5.set_rotation }
-Group460.AddRoute(OrientationInterpolator488.AnyEvent('value_changed', True), HAnimJoint80.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator488.AnyEvent('value_changed', False), HAnimJoint80.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_metacarpophalangeal_5.set_rotation }
-Group460.AddRoute(OrientationInterpolator489.AnyEvent('value_changed', True), HAnimJoint81.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator489.AnyEvent('value_changed', False), HAnimJoint81.AnyEvent('set_rotation', False));
 end;
 
 procedure InitLily8FinalPart16362;
 begin
 { ROUTE Lily_Stand015_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_carpal_distal_interphalangeal_5.set_rotation }
-Group460.AddRoute(OrientationInterpolator489.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
+SafeAddRoute(Group460, OrientationInterpolator489.AnyEvent('value_changed', False), HAnimJoint82.AnyEvent('set_rotation', False));
 Group17.FdChildren.Add(Group460);
 Group556 := TGroupNode.Create;
 Group556.X3DName := 'Lily_Stand016Animation';
@@ -720427,151 +720442,151 @@ OrientationInterpolator586.SetKey([0, 0.200000002980232, 0.400000005960464, 0.5,
 OrientationInterpolator586.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0.200000002980232), Vector4(0, 0, 1, 0.300000011920929), Vector4(0, 0, 1, 0.349999994039536), Vector4(0, 0, 1, 0.200000002980232), Vector4(0, 0, 1, 0)]);
 Group556.FdChildren.Add(OrientationInterpolator586);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_r_talocruralRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator559.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator559.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_r_kneeRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator560.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator560.EventSet_fraction);
 end;
 
 procedure InitLily8FinalPart16366;
 begin
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_r_hipRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator561.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator561.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_l_talocruralRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator562.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator562.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_l_kneeRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator563.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator563.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_l_hipRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator564.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator564.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_lower_bodyRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator573.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator573.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_r_radiocarpalRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator565.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator565.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_r_elbowRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator566.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator566.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_r_shoulderRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator567.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator567.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_l_radiocarpalRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator568.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator568.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_l_elbowRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator569.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator569.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_l_shoulderRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator570.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator570.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_headRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator571.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator571.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_neckRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator572.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator572.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_upper_bodyRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator574.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator574.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_whole_bodyRotInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator575.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator575.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_whole_bodyTransInterp.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), PositionInterpolator576.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), PositionInterpolator576.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_l_sternoclavicularRoll.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator577.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator577.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_r_sternoclavicularRoll.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator578.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator578.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_r_metatarsophalangeal_2Pitch.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator558.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator558.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_sacroiliacYaw.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator579.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator579.EventSet_fraction);
 end;
 
 procedure InitLily8FinalPart16367;
 begin
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_vl5Yaw.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator580.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator580.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_vc6Yaw.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator581.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator581.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_l_carpometacarpal_1Pitch.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator582.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator582.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_r_carpometacarpal_1Pitch.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator583.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator583.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_r_carpal_proximal_interphalangeal_2Roll.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator584.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator584.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_r_metacarpophalangeal_2Roll.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator585.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator585.EventSet_fraction);
 { ROUTE Lily_Stand016Timer.fraction_changed TO Lily_Stand016_r_carpal_distal_interphalangeal_2Roll.set_fraction }
-Group556.AddRoute(TimeSensor557.AnyEvent('fraction_changed', True), OrientationInterpolator586.EventSet_fraction);
+SafeAddRoute(Group556, TimeSensor557.AnyEvent('fraction_changed', False), OrientationInterpolator586.EventSet_fraction);
 { ROUTE Lily_Stand016_r_talocruralRotInterp.value_changed TO Lily_r_talocrural.set_rotation }
-Group556.AddRoute(OrientationInterpolator559.AnyEvent('value_changed', True), HAnimJoint37.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator559.AnyEvent('value_changed', False), HAnimJoint37.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_kneeRotInterp.value_changed TO Lily_r_knee.set_rotation }
-Group556.AddRoute(OrientationInterpolator560.AnyEvent('value_changed', True), HAnimJoint36.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator560.AnyEvent('value_changed', False), HAnimJoint36.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_hipRotInterp.value_changed TO Lily_r_hip.set_rotation }
-Group556.AddRoute(OrientationInterpolator561.AnyEvent('value_changed', True), HAnimJoint35.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator561.AnyEvent('value_changed', False), HAnimJoint35.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_l_talocruralRotInterp.value_changed TO Lily_l_talocrural.set_rotation }
-Group556.AddRoute(OrientationInterpolator562.AnyEvent('value_changed', True), HAnimJoint33.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator562.AnyEvent('value_changed', False), HAnimJoint33.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_l_kneeRotInterp.value_changed TO Lily_l_knee.set_rotation }
-Group556.AddRoute(OrientationInterpolator563.AnyEvent('value_changed', True), HAnimJoint32.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator563.AnyEvent('value_changed', False), HAnimJoint32.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_l_hipRotInterp.value_changed TO Lily_l_hip.set_rotation }
-Group556.AddRoute(OrientationInterpolator564.AnyEvent('value_changed', True), HAnimJoint31.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator564.AnyEvent('value_changed', False), HAnimJoint31.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_radiocarpalRotInterp.value_changed TO Lily_r_radiocarpal.set_rotation }
-Group556.AddRoute(OrientationInterpolator565.AnyEvent('value_changed', True), HAnimJoint67.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator565.AnyEvent('value_changed', False), HAnimJoint67.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_elbowRotInterp.value_changed TO Lily_r_elbow.set_rotation }
-Group556.AddRoute(OrientationInterpolator566.AnyEvent('value_changed', True), HAnimJoint66.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator566.AnyEvent('value_changed', False), HAnimJoint66.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_shoulderRotInterp.value_changed TO Lily_r_shoulder.set_rotation }
-Group556.AddRoute(OrientationInterpolator567.AnyEvent('value_changed', True), HAnimJoint65.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator567.AnyEvent('value_changed', False), HAnimJoint65.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_l_radiocarpalRotInterp.value_changed TO Lily_l_radiocarpal.set_rotation }
-Group556.AddRoute(OrientationInterpolator568.AnyEvent('value_changed', True), HAnimJoint48.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator568.AnyEvent('value_changed', False), HAnimJoint48.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_l_elbowRotInterp.value_changed TO Lily_l_elbow.set_rotation }
-Group556.AddRoute(OrientationInterpolator569.AnyEvent('value_changed', True), HAnimJoint47.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator569.AnyEvent('value_changed', False), HAnimJoint47.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_l_shoulderRotInterp.value_changed TO Lily_l_shoulder.set_rotation }
-Group556.AddRoute(OrientationInterpolator570.AnyEvent('value_changed', True), HAnimJoint46.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator570.AnyEvent('value_changed', False), HAnimJoint46.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_headRotInterp.value_changed TO Lily_skullbase.set_rotation }
-Group556.AddRoute(OrientationInterpolator571.AnyEvent('value_changed', True), HAnimJoint44.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator571.AnyEvent('value_changed', False), HAnimJoint44.AnyEvent('set_rotation', False));
 end;
 
 procedure InitLily8FinalPart16368;
 begin
 { ROUTE Lily_Stand016_lower_bodyRotInterp.value_changed TO Lily_sacroiliac.set_rotation }
-Group556.AddRoute(OrientationInterpolator573.AnyEvent('value_changed', True), HAnimJoint30.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator573.AnyEvent('value_changed', False), HAnimJoint30.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_whole_bodyRotInterp.value_changed TO Lily_humanoid_root.set_rotation }
-Group556.AddRoute(OrientationInterpolator575.AnyEvent('value_changed', True), HAnimJoint29.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator575.AnyEvent('value_changed', False), HAnimJoint29.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_whole_bodyTransInterp.value_changed TO Lily_humanoid_root.set_translation }
-Group556.AddRoute(PositionInterpolator576.AnyEvent('value_changed', True), HAnimJoint29.FdTranslation.EventIn);
+SafeAddRoute(Group556, PositionInterpolator576.AnyEvent('value_changed', False), HAnimJoint29.AnyEvent('set_translation', False));
 { ROUTE Lily_Stand016_l_sternoclavicularRoll.value_changed TO Lily_l_sternoclavicular.set_rotation }
-Group556.AddRoute(OrientationInterpolator577.AnyEvent('value_changed', True), HAnimJoint45.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator577.AnyEvent('value_changed', False), HAnimJoint45.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_sternoclavicularRoll.value_changed TO Lily_r_sternoclavicular.set_rotation }
-Group556.AddRoute(OrientationInterpolator578.AnyEvent('value_changed', True), HAnimJoint64.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator578.AnyEvent('value_changed', False), HAnimJoint64.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_metatarsophalangeal_2Pitch.value_changed TO Lily_l_metatarsophalangeal_2.set_rotation }
-Group556.AddRoute(OrientationInterpolator558.AnyEvent('value_changed', True), HAnimJoint34.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator558.AnyEvent('value_changed', False), HAnimJoint34.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_metatarsophalangeal_2Pitch.value_changed TO Lily_r_metatarsophalangeal_2.set_rotation }
-Group556.AddRoute(OrientationInterpolator558.AnyEvent('value_changed', True), HAnimJoint38.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator558.AnyEvent('value_changed', False), HAnimJoint38.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_sacroiliacYaw.value_changed TO Lily_sacroiliac.set_rotation }
-Group556.AddRoute(OrientationInterpolator579.AnyEvent('value_changed', True), HAnimJoint30.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator579.AnyEvent('value_changed', False), HAnimJoint30.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_vl5Yaw.value_changed TO Lily_vl5.set_rotation }
-Group556.AddRoute(OrientationInterpolator580.AnyEvent('value_changed', True), HAnimJoint39.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator580.AnyEvent('value_changed', False), HAnimJoint39.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_l_carpometacarpal_1Pitch.value_changed TO Lily_l_carpometacarpal_1.set_rotation }
-Group556.AddRoute(OrientationInterpolator582.AnyEvent('value_changed', True), HAnimJoint49.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator582.AnyEvent('value_changed', False), HAnimJoint49.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_carpometacarpal_1Pitch.value_changed TO Lily_r_carpometacarpal_1.set_rotation }
-Group556.AddRoute(OrientationInterpolator583.AnyEvent('value_changed', True), HAnimJoint68.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator583.AnyEvent('value_changed', False), HAnimJoint68.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Lily_r_carpal_proximal_interphalangeal_2.set_rotation }
-Group556.AddRoute(OrientationInterpolator584.AnyEvent('value_changed', True), HAnimJoint71.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator584.AnyEvent('value_changed', False), HAnimJoint71.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_metacarpophalangeal_2.set_rotation }
-Group556.AddRoute(OrientationInterpolator585.AnyEvent('value_changed', True), HAnimJoint72.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator585.AnyEvent('value_changed', False), HAnimJoint72.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_carpal_distal_interphalangeal_2.set_rotation }
-Group556.AddRoute(OrientationInterpolator585.AnyEvent('value_changed', True), HAnimJoint73.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator585.AnyEvent('value_changed', False), HAnimJoint73.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Lily_r_carpal_proximal_interphalangeal_3.set_rotation }
-Group556.AddRoute(OrientationInterpolator584.AnyEvent('value_changed', True), HAnimJoint74.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator584.AnyEvent('value_changed', False), HAnimJoint74.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_metacarpophalangeal_3.set_rotation }
-Group556.AddRoute(OrientationInterpolator585.AnyEvent('value_changed', True), HAnimJoint75.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator585.AnyEvent('value_changed', False), HAnimJoint75.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_carpal_distal_interphalangeal_3.set_rotation }
-Group556.AddRoute(OrientationInterpolator585.AnyEvent('value_changed', True), HAnimJoint76.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator585.AnyEvent('value_changed', False), HAnimJoint76.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Lily_r_carpal_proximal_interphalangeal_4.set_rotation }
-Group556.AddRoute(OrientationInterpolator584.AnyEvent('value_changed', True), HAnimJoint77.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator584.AnyEvent('value_changed', False), HAnimJoint77.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_metacarpophalangeal_4.set_rotation }
-Group556.AddRoute(OrientationInterpolator585.AnyEvent('value_changed', True), HAnimJoint78.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator585.AnyEvent('value_changed', False), HAnimJoint78.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_carpal_distal_interphalangeal_4.set_rotation }
-Group556.AddRoute(OrientationInterpolator585.AnyEvent('value_changed', True), HAnimJoint79.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator585.AnyEvent('value_changed', False), HAnimJoint79.AnyEvent('set_rotation', False));
 end;
 
 procedure InitLily8FinalPart16369;
 begin
 { ROUTE Lily_Stand016_r_carpal_proximal_interphalangeal_2Roll.value_changed TO Lily_r_carpal_proximal_interphalangeal_5.set_rotation }
-Group556.AddRoute(OrientationInterpolator584.AnyEvent('value_changed', True), HAnimJoint80.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator584.AnyEvent('value_changed', False), HAnimJoint80.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_metacarpophalangeal_5.set_rotation }
-Group556.AddRoute(OrientationInterpolator585.AnyEvent('value_changed', True), HAnimJoint81.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator585.AnyEvent('value_changed', False), HAnimJoint81.AnyEvent('set_rotation', False));
 { ROUTE Lily_Stand016_r_metacarpophalangeal_2Roll.value_changed TO Lily_r_carpal_distal_interphalangeal_5.set_rotation }
-Group556.AddRoute(OrientationInterpolator585.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
+SafeAddRoute(Group556, OrientationInterpolator585.AnyEvent('value_changed', False), HAnimJoint82.AnyEvent('set_rotation', False));
 Group17.FdChildren.Add(Group556);
 TimeSensor652 := TTimeSensorNode.Create;
 TimeSensor652.X3DName := 'Lily_z100sTimer';
@@ -720583,16 +720598,16 @@ ProximitySensor653.X3DName := 'Lily_ActivateSensor';
 ProximitySensor653.Size := Vector3(1000000, 1000000, 1000000);
 Group17.FdChildren.Add(ProximitySensor653);
 { ROUTE Lily_ActivateSensor.enterTime TO Lily_z100sTimer.set_startTime }
-Group17.AddRoute(ProximitySensor653.EventEnterTime, TimeSensor652.FdStartTime.EventIn);
+SafeAddRoute(Group17, ProximitySensor653.EventEnterTime, TimeSensor652.AnyEvent('set_startTime', False));
 OrientationInterpolator655 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator655.X3DName := 'Lily_Pitch2Interpolator';
 OrientationInterpolator655.SetKey([0, 0.100000001490116, 0.159999996423721, 0.25, 0.330000013113022, 0.379999995231628, 0.46000000834465, 0.600000023841858, 0.689999997615814, 0.769999980926514, 0.839999973773956, 0.899999976158142, 1]);
 OrientationInterpolator655.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.800000011920929), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 2), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.800000011920929), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, -0.800000011920929), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, -2), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0)]);
 Group17.FdChildren.Add(OrientationInterpolator655);
 { ROUTE Lily_z100sTimer.fraction_changed TO Lily_Pitch012Interpolator.set_fraction }
-Group17.AddRoute(TimeSensor652.AnyEvent('fraction_changed', True), OrientationInterpolator91.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor652.AnyEvent('fraction_changed', False), OrientationInterpolator91.EventSet_fraction);
 { ROUTE Lily_z100sTimer.fraction_changed TO Lily_Pitch2Interpolator.set_fraction }
-Group17.AddRoute(TimeSensor652.AnyEvent('fraction_changed', True), OrientationInterpolator655.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor652.AnyEvent('fraction_changed', False), OrientationInterpolator655.EventSet_fraction);
 OrientationInterpolator658 := TOrientationInterpolatorNode.Create;
 OrientationInterpolator658.X3DName := 'Lily_RotationInterpolator';
 OrientationInterpolator658.SetKey([0, 0.230000004172325, 0.540000021457672, 0.75, 1]);
@@ -720604,7 +720619,7 @@ OrientationInterpolator659.SetKey([0, 0.100000001490116, 0.200000002980232, 0.30
 OrientationInterpolator659.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 0.100000001490116, -1), Vector4(0, 0, 0.200000002980232, -1), Vector4(0, 0, 0.300000011920929, -1), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 0.100000001490116, -1), Vector4(0, 0, 0.200000002980232, -1), Vector4(0, 0, 0.200000002980232, 1), Vector4(0, 0, 0.400000005960464, -1), Vector4(0, 0, 1, 0)]);
 Group17.FdChildren.Add(OrientationInterpolator659);
 { ROUTE Lily_z100sTimer.fraction_changed TO Lily_RollLeftFingers2.set_fraction }
-Group17.AddRoute(TimeSensor652.AnyEvent('fraction_changed', True), OrientationInterpolator659.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor652.AnyEvent('fraction_changed', False), OrientationInterpolator659.EventSet_fraction);
 OrientationInterpolator661 := TOrientationInterpolatorNode.Create;
 end;
 
@@ -720615,7 +720630,7 @@ OrientationInterpolator661.SetKey([0, 0.100000001490116, 0.200000002980232, 0.30
 OrientationInterpolator661.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(0, 0, 0.100000001490116, 1), Vector4(0, 0, 0.200000002980232, 1), Vector4(0, 0, 0.300000011920929, 1), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(0, 0, 0.100000001490116, 1), Vector4(0, 0, 0.200000002980232, 1), Vector4(0, 0, 0.200000002980232, -1), Vector4(0, 0, 0.400000005960464, 1), Vector4(0, 0, 1, 0)]);
 Group17.FdChildren.Add(OrientationInterpolator661);
 { ROUTE Lily_z100sTimer.fraction_changed TO Lily_RollRightFingers2.set_fraction }
-Group17.AddRoute(TimeSensor652.AnyEvent('fraction_changed', True), OrientationInterpolator661.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor652.AnyEvent('fraction_changed', False), OrientationInterpolator661.EventSet_fraction);
 BooleanSequencer663 := TBooleanSequencerNode.Create;
 BooleanSequencer663.X3DName := 'Lily_Stand010BooleanSequencer';
 BooleanSequencer663.SetKey([0, 0.224999994039536, 0.435000002384186, 0.629999995231628, 0.730000019073486, 0.899999976158142, 1]);
@@ -720637,27 +720652,27 @@ TimeTrigger668 := TTimeTriggerNode.Create;
 TimeTrigger668.X3DName := 'Lily_Stand010OnTimeTrigger';
 Group17.FdChildren.Add(TimeTrigger668);
 { ROUTE Lily_z100sTimer.isActive TO Lily_Stand010SPLITTERBooleanFilter.set_boolean }
-Group17.AddRoute(TimeSensor652.EventIsActive, BooleanFilter664.EventSet_boolean);
+SafeAddRoute(Group17, TimeSensor652.EventIsActive, BooleanFilter664.EventSet_boolean);
 { ROUTE Lily_z100sTimer.fraction_changed TO Lily_Stand010BooleanSequencer.set_fraction }
-Group17.AddRoute(TimeSensor652.AnyEvent('fraction_changed', True), BooleanSequencer663.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor652.AnyEvent('fraction_changed', False), BooleanSequencer663.EventSet_fraction);
 { ROUTE Lily_Stand010BooleanSequencer.value_changed TO Lily_Stand010SPLITTERBooleanFilter.set_boolean }
-Group17.AddRoute(BooleanSequencer663.AnyEvent('value_changed', True), BooleanFilter664.EventSet_boolean);
+SafeAddRoute(Group17, BooleanSequencer663.AnyEvent('value_changed', False), BooleanFilter664.EventSet_boolean);
 { ROUTE Lily_Stand010SPLITTERBooleanFilter.inputTrue TO Lily_Stand010OnTimeTrigger.set_boolean }
-Group17.AddRoute(BooleanFilter664.EventInputTrue, TimeTrigger668.EventSet_boolean);
+SafeAddRoute(Group17, BooleanFilter664.EventInputTrue, TimeTrigger668.EventSet_boolean);
 { ROUTE Lily_Stand010SPLITTERBooleanFilter.inputFalse TO Lily_Stand010OffTimeTrigger.set_boolean }
-Group17.AddRoute(BooleanFilter664.EventInputFalse, TimeTrigger667.EventSet_boolean);
+SafeAddRoute(Group17, BooleanFilter664.EventInputFalse, TimeTrigger667.EventSet_boolean);
 { ROUTE Lily_Stand010SPLITTERBooleanFilter.inputTrue TO Lily_Stand010Timer.set_enabled }
-Group17.AddRoute(BooleanFilter664.EventInputTrue, TimeSensor94.FdEnabled.EventIn);
+SafeAddRoute(Group17, BooleanFilter664.EventInputTrue, TimeSensor94.AnyEvent('set_enabled', False));
 { ROUTE Lily_Stand010SPLITTERBooleanFilter.inputFalse TO Lily_Stand010Timer.set_enabled }
-Group17.AddRoute(BooleanFilter664.EventInputFalse, TimeSensor94.FdEnabled.EventIn);
+SafeAddRoute(Group17, BooleanFilter664.EventInputFalse, TimeSensor94.AnyEvent('set_enabled', False));
 end;
 
 procedure InitLily8FinalPart16371;
 begin
 { ROUTE Lily_Stand010OffTimeTrigger.triggerTime TO Lily_Stand010Timer.set_stopTime }
-Group17.AddRoute(TimeTrigger667.EventTriggerTime, TimeSensor94.FdStopTime.EventIn);
+SafeAddRoute(Group17, TimeTrigger667.EventTriggerTime, TimeSensor94.AnyEvent('set_stopTime', False));
 { ROUTE Lily_Stand010OnTimeTrigger.triggerTime TO Lily_Stand010Timer.set_startTime }
-Group17.AddRoute(TimeTrigger668.EventTriggerTime, TimeSensor94.FdStartTime.EventIn);
+SafeAddRoute(Group17, TimeTrigger668.EventTriggerTime, TimeSensor94.AnyEvent('set_startTime', False));
 BooleanSequencer678 := TBooleanSequencerNode.Create;
 BooleanSequencer678.X3DName := 'Lily_Run011BooleanSequencer';
 BooleanSequencer678.SetKey([0, 0.224999994039536, 0.435000002384186, 0.629999995231628, 0.730000019073486, 0.899999976158142, 1]);
@@ -720679,21 +720694,21 @@ TimeTrigger683 := TTimeTriggerNode.Create;
 TimeTrigger683.X3DName := 'Lily_Run011OnTimeTrigger';
 Group17.FdChildren.Add(TimeTrigger683);
 { ROUTE Lily_z100sTimer.fraction_changed TO Lily_Run011BooleanSequencer.set_fraction }
-Group17.AddRoute(TimeSensor652.AnyEvent('fraction_changed', True), BooleanSequencer678.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor652.AnyEvent('fraction_changed', False), BooleanSequencer678.EventSet_fraction);
 { ROUTE Lily_Run011BooleanSequencer.value_changed TO Lily_Run011SPLITTERBooleanFilter.set_boolean }
-Group17.AddRoute(BooleanSequencer678.AnyEvent('value_changed', True), BooleanFilter679.EventSet_boolean);
+SafeAddRoute(Group17, BooleanSequencer678.AnyEvent('value_changed', False), BooleanFilter679.EventSet_boolean);
 { ROUTE Lily_Run011SPLITTERBooleanFilter.inputTrue TO Lily_Run011OnTimeTrigger.set_boolean }
-Group17.AddRoute(BooleanFilter679.EventInputTrue, TimeTrigger683.EventSet_boolean);
+SafeAddRoute(Group17, BooleanFilter679.EventInputTrue, TimeTrigger683.EventSet_boolean);
 { ROUTE Lily_Run011SPLITTERBooleanFilter.inputFalse TO Lily_Run011OffTimeTrigger.set_boolean }
-Group17.AddRoute(BooleanFilter679.EventInputFalse, TimeTrigger682.EventSet_boolean);
+SafeAddRoute(Group17, BooleanFilter679.EventInputFalse, TimeTrigger682.EventSet_boolean);
 { ROUTE Lily_Run011SPLITTERBooleanFilter.inputTrue TO Lily_Run011Timer.set_enabled }
-Group17.AddRoute(BooleanFilter679.EventInputTrue, TimeSensor190.FdEnabled.EventIn);
+SafeAddRoute(Group17, BooleanFilter679.EventInputTrue, TimeSensor190.AnyEvent('set_enabled', False));
 { ROUTE Lily_Run011SPLITTERBooleanFilter.inputFalse TO Lily_Run011Timer.set_enabled }
-Group17.AddRoute(BooleanFilter679.EventInputFalse, TimeSensor190.FdEnabled.EventIn);
+SafeAddRoute(Group17, BooleanFilter679.EventInputFalse, TimeSensor190.AnyEvent('set_enabled', False));
 { ROUTE Lily_Run011OffTimeTrigger.triggerTime TO Lily_Run011Timer.set_stopTime }
-Group17.AddRoute(TimeTrigger682.EventTriggerTime, TimeSensor190.FdStopTime.EventIn);
+SafeAddRoute(Group17, TimeTrigger682.EventTriggerTime, TimeSensor190.AnyEvent('set_stopTime', False));
 { ROUTE Lily_Run011OnTimeTrigger.triggerTime TO Lily_Run011Timer.set_startTime }
-Group17.AddRoute(TimeTrigger683.EventTriggerTime, TimeSensor190.FdStartTime.EventIn);
+SafeAddRoute(Group17, TimeTrigger683.EventTriggerTime, TimeSensor190.AnyEvent('set_startTime', False));
 end;
 
 procedure InitLily8FinalPart16372;
@@ -720719,21 +720734,21 @@ TimeTrigger697 := TTimeTriggerNode.Create;
 TimeTrigger697.X3DName := 'Lily_Turn012OnTimeTrigger';
 Group17.FdChildren.Add(TimeTrigger697);
 { ROUTE Lily_z100sTimer.fraction_changed TO Lily_Turn012BooleanSequencer.set_fraction }
-Group17.AddRoute(TimeSensor652.AnyEvent('fraction_changed', True), BooleanSequencer692.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor652.AnyEvent('fraction_changed', False), BooleanSequencer692.EventSet_fraction);
 { ROUTE Lily_Turn012BooleanSequencer.value_changed TO Lily_Turn012SPLITTERBooleanFilter.set_boolean }
-Group17.AddRoute(BooleanSequencer692.AnyEvent('value_changed', True), BooleanFilter693.EventSet_boolean);
+SafeAddRoute(Group17, BooleanSequencer692.AnyEvent('value_changed', False), BooleanFilter693.EventSet_boolean);
 { ROUTE Lily_Turn012SPLITTERBooleanFilter.inputTrue TO Lily_Turn012OnTimeTrigger.set_boolean }
-Group17.AddRoute(BooleanFilter693.EventInputTrue, TimeTrigger697.EventSet_boolean);
+SafeAddRoute(Group17, BooleanFilter693.EventInputTrue, TimeTrigger697.EventSet_boolean);
 { ROUTE Lily_Turn012SPLITTERBooleanFilter.inputFalse TO Lily_Turn012OffTimeTrigger.set_boolean }
-Group17.AddRoute(BooleanFilter693.EventInputFalse, TimeTrigger696.EventSet_boolean);
+SafeAddRoute(Group17, BooleanFilter693.EventInputFalse, TimeTrigger696.EventSet_boolean);
 { ROUTE Lily_Turn012SPLITTERBooleanFilter.inputTrue TO Lily_Turn012Timer.set_enabled }
-Group17.AddRoute(BooleanFilter693.EventInputTrue, TimeSensor269.FdEnabled.EventIn);
+SafeAddRoute(Group17, BooleanFilter693.EventInputTrue, TimeSensor269.AnyEvent('set_enabled', False));
 { ROUTE Lily_Turn012SPLITTERBooleanFilter.inputFalse TO Lily_Turn012Timer.set_enabled }
-Group17.AddRoute(BooleanFilter693.EventInputFalse, TimeSensor269.FdEnabled.EventIn);
+SafeAddRoute(Group17, BooleanFilter693.EventInputFalse, TimeSensor269.AnyEvent('set_enabled', False));
 { ROUTE Lily_Turn012OffTimeTrigger.triggerTime TO Lily_Turn012Timer.set_stopTime }
-Group17.AddRoute(TimeTrigger696.EventTriggerTime, TimeSensor269.FdStopTime.EventIn);
+SafeAddRoute(Group17, TimeTrigger696.EventTriggerTime, TimeSensor269.AnyEvent('set_stopTime', False));
 { ROUTE Lily_Turn012OnTimeTrigger.triggerTime TO Lily_Turn012Timer.set_startTime }
-Group17.AddRoute(TimeTrigger697.EventTriggerTime, TimeSensor269.FdStartTime.EventIn);
+SafeAddRoute(Group17, TimeTrigger697.EventTriggerTime, TimeSensor269.AnyEvent('set_startTime', False));
 BooleanSequencer706 := TBooleanSequencerNode.Create;
 BooleanSequencer706.X3DName := 'Lily_Walk013BooleanSequencer';
 BooleanSequencer706.SetKey([0, 0.224999994039536, 0.435000002384186, 0.629999995231628, 0.730000019073486, 0.899999976158142, 1]);
@@ -720759,21 +720774,21 @@ TimeTrigger711 := TTimeTriggerNode.Create;
 TimeTrigger711.X3DName := 'Lily_Walk013OnTimeTrigger';
 Group17.FdChildren.Add(TimeTrigger711);
 { ROUTE Lily_z100sTimer.fraction_changed TO Lily_Walk013BooleanSequencer.set_fraction }
-Group17.AddRoute(TimeSensor652.AnyEvent('fraction_changed', True), BooleanSequencer706.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor652.AnyEvent('fraction_changed', False), BooleanSequencer706.EventSet_fraction);
 { ROUTE Lily_Walk013BooleanSequencer.value_changed TO Lily_Walk013SPLITTERBooleanFilter.set_boolean }
-Group17.AddRoute(BooleanSequencer706.AnyEvent('value_changed', True), BooleanFilter707.EventSet_boolean);
+SafeAddRoute(Group17, BooleanSequencer706.AnyEvent('value_changed', False), BooleanFilter707.EventSet_boolean);
 { ROUTE Lily_Walk013SPLITTERBooleanFilter.inputTrue TO Lily_Walk013OnTimeTrigger.set_boolean }
-Group17.AddRoute(BooleanFilter707.EventInputTrue, TimeTrigger711.EventSet_boolean);
+SafeAddRoute(Group17, BooleanFilter707.EventInputTrue, TimeTrigger711.EventSet_boolean);
 { ROUTE Lily_Walk013SPLITTERBooleanFilter.inputFalse TO Lily_Walk013OffTimeTrigger.set_boolean }
-Group17.AddRoute(BooleanFilter707.EventInputFalse, TimeTrigger710.EventSet_boolean);
+SafeAddRoute(Group17, BooleanFilter707.EventInputFalse, TimeTrigger710.EventSet_boolean);
 { ROUTE Lily_Walk013SPLITTERBooleanFilter.inputTrue TO Lily_Walk013Timer.set_enabled }
-Group17.AddRoute(BooleanFilter707.EventInputTrue, TimeSensor348.FdEnabled.EventIn);
+SafeAddRoute(Group17, BooleanFilter707.EventInputTrue, TimeSensor348.AnyEvent('set_enabled', False));
 { ROUTE Lily_Walk013SPLITTERBooleanFilter.inputFalse TO Lily_Walk013Timer.set_enabled }
-Group17.AddRoute(BooleanFilter707.EventInputFalse, TimeSensor348.FdEnabled.EventIn);
+SafeAddRoute(Group17, BooleanFilter707.EventInputFalse, TimeSensor348.AnyEvent('set_enabled', False));
 { ROUTE Lily_Walk013OffTimeTrigger.triggerTime TO Lily_Walk013Timer.set_stopTime }
-Group17.AddRoute(TimeTrigger710.EventTriggerTime, TimeSensor348.FdStopTime.EventIn);
+SafeAddRoute(Group17, TimeTrigger710.EventTriggerTime, TimeSensor348.AnyEvent('set_stopTime', False));
 { ROUTE Lily_Walk013OnTimeTrigger.triggerTime TO Lily_Walk013Timer.set_startTime }
-Group17.AddRoute(TimeTrigger711.EventTriggerTime, TimeSensor348.FdStartTime.EventIn);
+SafeAddRoute(Group17, TimeTrigger711.EventTriggerTime, TimeSensor348.AnyEvent('set_startTime', False));
 BooleanSequencer720 := TBooleanSequencerNode.Create;
 BooleanSequencer720.X3DName := 'Lily_Skip014BooleanSequencer';
 BooleanSequencer720.SetKey([0, 0.224999994039536, 0.435000002384186, 0.629999995231628, 0.730000019073486, 0.899999976158142, 1]);
@@ -720799,21 +720814,21 @@ TimeTrigger725 := TTimeTriggerNode.Create;
 TimeTrigger725.X3DName := 'Lily_Skip014OnTimeTrigger';
 Group17.FdChildren.Add(TimeTrigger725);
 { ROUTE Lily_z100sTimer.fraction_changed TO Lily_Skip014BooleanSequencer.set_fraction }
-Group17.AddRoute(TimeSensor652.AnyEvent('fraction_changed', True), BooleanSequencer720.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor652.AnyEvent('fraction_changed', False), BooleanSequencer720.EventSet_fraction);
 { ROUTE Lily_Skip014BooleanSequencer.value_changed TO Lily_Skip014SPLITTERBooleanFilter.set_boolean }
-Group17.AddRoute(BooleanSequencer720.AnyEvent('value_changed', True), BooleanFilter721.EventSet_boolean);
+SafeAddRoute(Group17, BooleanSequencer720.AnyEvent('value_changed', False), BooleanFilter721.EventSet_boolean);
 { ROUTE Lily_Skip014SPLITTERBooleanFilter.inputTrue TO Lily_Skip014OnTimeTrigger.set_boolean }
-Group17.AddRoute(BooleanFilter721.EventInputTrue, TimeTrigger725.EventSet_boolean);
+SafeAddRoute(Group17, BooleanFilter721.EventInputTrue, TimeTrigger725.EventSet_boolean);
 { ROUTE Lily_Skip014SPLITTERBooleanFilter.inputFalse TO Lily_Skip014OffTimeTrigger.set_boolean }
-Group17.AddRoute(BooleanFilter721.EventInputFalse, TimeTrigger724.EventSet_boolean);
+SafeAddRoute(Group17, BooleanFilter721.EventInputFalse, TimeTrigger724.EventSet_boolean);
 { ROUTE Lily_Skip014SPLITTERBooleanFilter.inputTrue TO Lily_Skip014Timer.set_enabled }
-Group17.AddRoute(BooleanFilter721.EventInputTrue, TimeSensor432.FdEnabled.EventIn);
+SafeAddRoute(Group17, BooleanFilter721.EventInputTrue, TimeSensor432.AnyEvent('set_enabled', False));
 { ROUTE Lily_Skip014SPLITTERBooleanFilter.inputFalse TO Lily_Skip014Timer.set_enabled }
-Group17.AddRoute(BooleanFilter721.EventInputFalse, TimeSensor432.FdEnabled.EventIn);
+SafeAddRoute(Group17, BooleanFilter721.EventInputFalse, TimeSensor432.AnyEvent('set_enabled', False));
 { ROUTE Lily_Skip014OffTimeTrigger.triggerTime TO Lily_Skip014Timer.set_stopTime }
-Group17.AddRoute(TimeTrigger724.EventTriggerTime, TimeSensor432.FdStopTime.EventIn);
+SafeAddRoute(Group17, TimeTrigger724.EventTriggerTime, TimeSensor432.AnyEvent('set_stopTime', False));
 { ROUTE Lily_Skip014OnTimeTrigger.triggerTime TO Lily_Skip014Timer.set_startTime }
-Group17.AddRoute(TimeTrigger725.EventTriggerTime, TimeSensor432.FdStartTime.EventIn);
+SafeAddRoute(Group17, TimeTrigger725.EventTriggerTime, TimeSensor432.AnyEvent('set_startTime', False));
 BooleanSequencer734 := TBooleanSequencerNode.Create;
 BooleanSequencer734.X3DName := 'Lily_Stand015BooleanSequencer';
 BooleanSequencer734.SetKey([0, 0.224999994039536, 0.435000002384186, 0.629999995231628, 0.730000019073486, 0.899999976158142, 1]);
@@ -720839,21 +720854,21 @@ TimeTrigger739 := TTimeTriggerNode.Create;
 TimeTrigger739.X3DName := 'Lily_Stand015OnTimeTrigger';
 Group17.FdChildren.Add(TimeTrigger739);
 { ROUTE Lily_z100sTimer.fraction_changed TO Lily_Stand015BooleanSequencer.set_fraction }
-Group17.AddRoute(TimeSensor652.AnyEvent('fraction_changed', True), BooleanSequencer734.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor652.AnyEvent('fraction_changed', False), BooleanSequencer734.EventSet_fraction);
 { ROUTE Lily_Stand015BooleanSequencer.value_changed TO Lily_Stand015SPLITTERBooleanFilter.set_boolean }
-Group17.AddRoute(BooleanSequencer734.AnyEvent('value_changed', True), BooleanFilter735.EventSet_boolean);
+SafeAddRoute(Group17, BooleanSequencer734.AnyEvent('value_changed', False), BooleanFilter735.EventSet_boolean);
 { ROUTE Lily_Stand015SPLITTERBooleanFilter.inputTrue TO Lily_Stand015OnTimeTrigger.set_boolean }
-Group17.AddRoute(BooleanFilter735.EventInputTrue, TimeTrigger739.EventSet_boolean);
+SafeAddRoute(Group17, BooleanFilter735.EventInputTrue, TimeTrigger739.EventSet_boolean);
 { ROUTE Lily_Stand015SPLITTERBooleanFilter.inputFalse TO Lily_Stand015OffTimeTrigger.set_boolean }
-Group17.AddRoute(BooleanFilter735.EventInputFalse, TimeTrigger738.EventSet_boolean);
+SafeAddRoute(Group17, BooleanFilter735.EventInputFalse, TimeTrigger738.EventSet_boolean);
 { ROUTE Lily_Stand015SPLITTERBooleanFilter.inputTrue TO Lily_Stand015Timer.set_enabled }
-Group17.AddRoute(BooleanFilter735.EventInputTrue, TimeSensor461.FdEnabled.EventIn);
+SafeAddRoute(Group17, BooleanFilter735.EventInputTrue, TimeSensor461.AnyEvent('set_enabled', False));
 { ROUTE Lily_Stand015SPLITTERBooleanFilter.inputFalse TO Lily_Stand015Timer.set_enabled }
-Group17.AddRoute(BooleanFilter735.EventInputFalse, TimeSensor461.FdEnabled.EventIn);
+SafeAddRoute(Group17, BooleanFilter735.EventInputFalse, TimeSensor461.AnyEvent('set_enabled', False));
 { ROUTE Lily_Stand015OffTimeTrigger.triggerTime TO Lily_Stand015Timer.set_stopTime }
-Group17.AddRoute(TimeTrigger738.EventTriggerTime, TimeSensor461.FdStopTime.EventIn);
+SafeAddRoute(Group17, TimeTrigger738.EventTriggerTime, TimeSensor461.AnyEvent('set_stopTime', False));
 { ROUTE Lily_Stand015OnTimeTrigger.triggerTime TO Lily_Stand015Timer.set_startTime }
-Group17.AddRoute(TimeTrigger739.EventTriggerTime, TimeSensor461.FdStartTime.EventIn);
+SafeAddRoute(Group17, TimeTrigger739.EventTriggerTime, TimeSensor461.AnyEvent('set_startTime', False));
 BooleanSequencer748 := TBooleanSequencerNode.Create;
 BooleanSequencer748.X3DName := 'Lily_Stand016BooleanSequencer';
 BooleanSequencer748.SetKey([0, 0.224999994039536, 0.435000002384186, 0.629999995231628, 0.730000019073486, 0.899999976158142, 1]);
@@ -720879,78 +720894,78 @@ TimeTrigger753 := TTimeTriggerNode.Create;
 TimeTrigger753.X3DName := 'Lily_Stand016OnTimeTrigger';
 Group17.FdChildren.Add(TimeTrigger753);
 { ROUTE Lily_z100sTimer.cycleTime TO Lily_Stand016Timer.set_stopTime }
-Group17.AddRoute(TimeSensor652.EventCycleTime, TimeSensor557.FdStopTime.EventIn);
+SafeAddRoute(Group17, TimeSensor652.EventCycleTime, TimeSensor557.AnyEvent('set_stopTime', False));
 { ROUTE Lily_z100sTimer.isActive TO Lily_Stand016Timer.set_enabled }
-Group17.AddRoute(TimeSensor652.EventIsActive, TimeSensor557.FdEnabled.EventIn);
+SafeAddRoute(Group17, TimeSensor652.EventIsActive, TimeSensor557.AnyEvent('set_enabled', False));
 TimeTrigger756 := TTimeTriggerNode.Create;
 TimeTrigger756.X3DName := 'Lily_Stand016FINALETimeTrigger';
 Group17.FdChildren.Add(TimeTrigger756);
 { ROUTE Lily_Stand016FINALEBooleanFilter.inputFalse TO Lily_Stand016FINALETimeTrigger.set_boolean }
-Group17.AddRoute(BooleanFilter750.EventInputFalse, TimeTrigger756.EventSet_boolean);
+SafeAddRoute(Group17, BooleanFilter750.EventInputFalse, TimeTrigger756.EventSet_boolean);
 { ROUTE Lily_Stand016FINALETimeTrigger.triggerTime TO Lily_Stand016Timer.set_stopTime }
-Group17.AddRoute(TimeTrigger756.EventTriggerTime, TimeSensor557.FdStopTime.EventIn);
+SafeAddRoute(Group17, TimeTrigger756.EventTriggerTime, TimeSensor557.AnyEvent('set_stopTime', False));
 { ROUTE Lily_z100sTimer.fraction_changed TO Lily_Stand016BooleanSequencer.set_fraction }
-Group17.AddRoute(TimeSensor652.AnyEvent('fraction_changed', True), BooleanSequencer748.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor652.AnyEvent('fraction_changed', False), BooleanSequencer748.EventSet_fraction);
 { ROUTE Lily_Stand016BooleanSequencer.value_changed TO Lily_Stand016SPLITTERBooleanFilter.set_boolean }
-Group17.AddRoute(BooleanSequencer748.AnyEvent('value_changed', True), BooleanFilter749.EventSet_boolean);
+SafeAddRoute(Group17, BooleanSequencer748.AnyEvent('value_changed', False), BooleanFilter749.EventSet_boolean);
 { ROUTE Lily_Stand016SPLITTERBooleanFilter.inputTrue TO Lily_Stand016OnTimeTrigger.set_boolean }
-Group17.AddRoute(BooleanFilter749.EventInputTrue, TimeTrigger753.EventSet_boolean);
+SafeAddRoute(Group17, BooleanFilter749.EventInputTrue, TimeTrigger753.EventSet_boolean);
 { ROUTE Lily_Stand016SPLITTERBooleanFilter.inputFalse TO Lily_Stand016OffTimeTrigger.set_boolean }
-Group17.AddRoute(BooleanFilter749.EventInputFalse, TimeTrigger752.EventSet_boolean);
+SafeAddRoute(Group17, BooleanFilter749.EventInputFalse, TimeTrigger752.EventSet_boolean);
 { ROUTE Lily_Stand016SPLITTERBooleanFilter.inputTrue TO Lily_Stand016Timer.set_enabled }
-Group17.AddRoute(BooleanFilter749.EventInputTrue, TimeSensor557.FdEnabled.EventIn);
+SafeAddRoute(Group17, BooleanFilter749.EventInputTrue, TimeSensor557.AnyEvent('set_enabled', False));
 { ROUTE Lily_Stand016SPLITTERBooleanFilter.inputFalse TO Lily_Stand016Timer.set_enabled }
-Group17.AddRoute(BooleanFilter749.EventInputFalse, TimeSensor557.FdEnabled.EventIn);
+SafeAddRoute(Group17, BooleanFilter749.EventInputFalse, TimeSensor557.AnyEvent('set_enabled', False));
 { ROUTE Lily_Stand016OffTimeTrigger.triggerTime TO Lily_Stand016Timer.set_stopTime }
-Group17.AddRoute(TimeTrigger752.EventTriggerTime, TimeSensor557.FdStopTime.EventIn);
+SafeAddRoute(Group17, TimeTrigger752.EventTriggerTime, TimeSensor557.AnyEvent('set_stopTime', False));
 { ROUTE Lily_Stand016OnTimeTrigger.triggerTime TO Lily_Stand016Timer.set_startTime }
-Group17.AddRoute(TimeTrigger753.EventTriggerTime, TimeSensor557.FdStartTime.EventIn);
+SafeAddRoute(Group17, TimeTrigger753.EventTriggerTime, TimeSensor557.AnyEvent('set_startTime', False));
 { ROUTE Lily_Stand010Timer.stopTime_changed TO Lily_Run011Timer.set_startTime }
-Group17.AddRoute(TimeSensor94.AnyEvent('stopTime_changed', True), TimeSensor190.FdStartTime.EventIn);
+SafeAddRoute(Group17, TimeSensor94.AnyEvent('stopTime_changed', False), TimeSensor190.AnyEvent('set_startTime', False));
 { ROUTE Lily_Stand010Timer.isActive TO Lily_Run011NEGATERBooleanFilter.set_boolean }
-Group17.AddRoute(TimeSensor94.EventIsActive, BooleanFilter681.EventSet_boolean);
+SafeAddRoute(Group17, TimeSensor94.EventIsActive, BooleanFilter681.EventSet_boolean);
 { ROUTE Lily_Run011NEGATERBooleanFilter.inputNegate TO Lily_Stand010BooleanSequencer.next }
-Group17.AddRoute(BooleanFilter681.EventInputNegate, BooleanSequencer663.EventNext);
+SafeAddRoute(Group17, BooleanFilter681.EventInputNegate, BooleanSequencer663.EventNext);
 { ROUTE Lily_Run011Timer.stopTime_changed TO Lily_Turn012Timer.set_startTime }
-Group17.AddRoute(TimeSensor190.AnyEvent('stopTime_changed', True), TimeSensor269.FdStartTime.EventIn);
+SafeAddRoute(Group17, TimeSensor190.AnyEvent('stopTime_changed', False), TimeSensor269.AnyEvent('set_startTime', False));
 { ROUTE Lily_Run011Timer.isActive TO Lily_Turn012NEGATERBooleanFilter.set_boolean }
 end;
 
 procedure InitLily8FinalPart16377;
 begin
-Group17.AddRoute(TimeSensor190.EventIsActive, BooleanFilter695.EventSet_boolean);
+SafeAddRoute(Group17, TimeSensor190.EventIsActive, BooleanFilter695.EventSet_boolean);
 { ROUTE Lily_Turn012NEGATERBooleanFilter.inputNegate TO Lily_Run011BooleanSequencer.next }
-Group17.AddRoute(BooleanFilter695.EventInputNegate, BooleanSequencer678.EventNext);
+SafeAddRoute(Group17, BooleanFilter695.EventInputNegate, BooleanSequencer678.EventNext);
 { ROUTE Lily_Turn012Timer.stopTime_changed TO Lily_Walk013Timer.set_startTime }
-Group17.AddRoute(TimeSensor269.AnyEvent('stopTime_changed', True), TimeSensor348.FdStartTime.EventIn);
+SafeAddRoute(Group17, TimeSensor269.AnyEvent('stopTime_changed', False), TimeSensor348.AnyEvent('set_startTime', False));
 { ROUTE Lily_Turn012Timer.isActive TO Lily_Walk013NEGATERBooleanFilter.set_boolean }
-Group17.AddRoute(TimeSensor269.EventIsActive, BooleanFilter709.EventSet_boolean);
+SafeAddRoute(Group17, TimeSensor269.EventIsActive, BooleanFilter709.EventSet_boolean);
 { ROUTE Lily_Walk013NEGATERBooleanFilter.inputNegate TO Lily_Turn012BooleanSequencer.next }
-Group17.AddRoute(BooleanFilter709.EventInputNegate, BooleanSequencer692.EventNext);
+SafeAddRoute(Group17, BooleanFilter709.EventInputNegate, BooleanSequencer692.EventNext);
 { ROUTE Lily_Walk013Timer.stopTime_changed TO Lily_Skip014Timer.set_startTime }
-Group17.AddRoute(TimeSensor348.AnyEvent('stopTime_changed', True), TimeSensor432.FdStartTime.EventIn);
+SafeAddRoute(Group17, TimeSensor348.AnyEvent('stopTime_changed', False), TimeSensor432.AnyEvent('set_startTime', False));
 { ROUTE Lily_Walk013Timer.isActive TO Lily_Skip014NEGATERBooleanFilter.set_boolean }
-Group17.AddRoute(TimeSensor348.EventIsActive, BooleanFilter723.EventSet_boolean);
+SafeAddRoute(Group17, TimeSensor348.EventIsActive, BooleanFilter723.EventSet_boolean);
 { ROUTE Lily_Skip014NEGATERBooleanFilter.inputNegate TO Lily_Walk013BooleanSequencer.next }
-Group17.AddRoute(BooleanFilter723.EventInputNegate, BooleanSequencer706.EventNext);
+SafeAddRoute(Group17, BooleanFilter723.EventInputNegate, BooleanSequencer706.EventNext);
 { ROUTE Lily_Skip014Timer.stopTime_changed TO Lily_Stand015Timer.set_startTime }
-Group17.AddRoute(TimeSensor432.AnyEvent('stopTime_changed', True), TimeSensor461.FdStartTime.EventIn);
+SafeAddRoute(Group17, TimeSensor432.AnyEvent('stopTime_changed', False), TimeSensor461.AnyEvent('set_startTime', False));
 { ROUTE Lily_Skip014Timer.isActive TO Lily_Stand015NEGATERBooleanFilter.set_boolean }
-Group17.AddRoute(TimeSensor432.EventIsActive, BooleanFilter737.EventSet_boolean);
+SafeAddRoute(Group17, TimeSensor432.EventIsActive, BooleanFilter737.EventSet_boolean);
 { ROUTE Lily_Stand015NEGATERBooleanFilter.inputNegate TO Lily_Skip014BooleanSequencer.next }
-Group17.AddRoute(BooleanFilter737.EventInputNegate, BooleanSequencer720.EventNext);
+SafeAddRoute(Group17, BooleanFilter737.EventInputNegate, BooleanSequencer720.EventNext);
 { ROUTE Lily_Stand015Timer.stopTime_changed TO Lily_Stand016Timer.set_startTime }
-Group17.AddRoute(TimeSensor461.AnyEvent('stopTime_changed', True), TimeSensor557.FdStartTime.EventIn);
+SafeAddRoute(Group17, TimeSensor461.AnyEvent('stopTime_changed', False), TimeSensor557.AnyEvent('set_startTime', False));
 { ROUTE Lily_Stand015Timer.isActive TO Lily_Stand016NEGATERBooleanFilter.set_boolean }
-Group17.AddRoute(TimeSensor461.EventIsActive, BooleanFilter751.EventSet_boolean);
+SafeAddRoute(Group17, TimeSensor461.EventIsActive, BooleanFilter751.EventSet_boolean);
 { ROUTE Lily_Stand016NEGATERBooleanFilter.inputNegate TO Lily_Stand015BooleanSequencer.next }
-Group17.AddRoute(BooleanFilter751.EventInputNegate, BooleanSequencer734.EventNext);
+SafeAddRoute(Group17, BooleanFilter751.EventInputNegate, BooleanSequencer734.EventNext);
 { ROUTE Lily_Stand016Timer.stopTime_changed TO Lily_Stand010Timer.set_startTime }
-Group17.AddRoute(TimeSensor557.AnyEvent('stopTime_changed', True), TimeSensor94.FdStartTime.EventIn);
+SafeAddRoute(Group17, TimeSensor557.AnyEvent('stopTime_changed', False), TimeSensor94.AnyEvent('set_startTime', False));
 { ROUTE Lily_Stand016Timer.isActive TO Lily_Stand010NEGATERBooleanFilter.set_boolean }
-Group17.AddRoute(TimeSensor557.EventIsActive, BooleanFilter666.EventSet_boolean);
+SafeAddRoute(Group17, TimeSensor557.EventIsActive, BooleanFilter666.EventSet_boolean);
 { ROUTE Lily_Stand010NEGATERBooleanFilter.inputNegate TO Lily_Stand016BooleanSequencer.next }
-Group17.AddRoute(BooleanFilter666.EventInputNegate, BooleanSequencer748.EventNext);
+SafeAddRoute(Group17, BooleanFilter666.EventInputNegate, BooleanSequencer748.EventNext);
 X3D0.AddChildren([Group17]);
 end;
 

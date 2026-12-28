@@ -127,7 +127,7 @@ ImageTexture33.SetUrl(['https://coderextreme.net/X3DJSONLD/src/main/resources/im
 ComposedCubeMapTexture27.Top := ImageTexture33;
 Appearance25.Texture := ComposedCubeMapTexture27;
 { <ComposedShader language='GLSL'> }
-{ <field name='chromaticDispertion' accessType='inputOutput' type='SFVec3f' value='0.98 1 1.033'></field> }
+{ <field name='chromaticDispersion' accessType='inputOutput' type='SFVec3f' value='0.98 1 1.033'></field> }
 { <field name='cube' type='SFNode' accessType="inputOutput"> }
 end;
 
@@ -143,7 +143,7 @@ begin
 { </ComposedShader> }
 { <ComposedShader DEF="shader" language="GLSL"> }
 { <field name='cube' type='SFInt32' accessType='inputOutput' value='0'></field> }
-{ <field name='chromaticDispertion' accessType='initializeOnly' type='SFVec3f' value='0.98 1.0 1.033'></field> }
+{ <field name='chromaticDispersion' accessType='initializeOnly' type='SFVec3f' value='0.98 1.0 1.033'></field> }
 { <field name='bias' type='SFFloat' accessType='inputOutput' value='0.5'></field> }
 { <field name='scale' type='SFFloat' accessType='inputOutput' value='0.5'></field> }
 { <field name='power' type='SFFloat' accessType='inputOutput' value='2'></field> }
@@ -152,7 +152,7 @@ begin
 { </ComposedShader> }
 ComposedShader34 := TComposedShaderNode.Create;
 ComposedShader34.Language := slGLSL;
-FieldVal35 := TSFVec3f.Create(ComposedShader34, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+FieldVal35 := TSFVec3f.Create(ComposedShader34, False, 'chromaticDispersion', Vector3(0.98, 1, 1.033));
 ComposedShader34.AddCustomFieldOrEvent(FieldVal35);
 FieldVal36 := TSFNode.CreateUndefined(ComposedShader34, False, 'cube');
 ComposedShader34.AddCustomFieldOrEvent(FieldVal36);

@@ -10,7 +10,22 @@ function CreateNew2TemplateNoBoxes: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -718484,7 +718499,7 @@ OrientationInterpolator91.SetKey([0, 0.100000001490116, 0.200000002980232, 0.300
 OrientationInterpolator91.SetKeyValue([Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 0.800000011920929), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, 2), Vector4(0, 0, 1, 0), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, -0.800000011920929), Vector4(0, 0, 1, 0), Vector4(1, 0, 0, -2), Vector4(0, 0, 1, 0)]);
 Group17.FdChildren.Add(OrientationInterpolator91);
 { ROUTE Toddler_Pitch012Interpolator.value_changed TO Toddler_r_carpal_distal_interphalangeal_5.set_rotation }
-Group17.AddRoute(OrientationInterpolator91.AnyEvent('value_changed', True), HAnimJoint82.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator91.AnyEvent('value_changed', False), HAnimJoint82.AnyEvent('set_rotation', False));
 X3D0.AddChildren([Group17]);
 end;
 

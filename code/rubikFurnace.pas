@@ -10,7 +10,7 @@ function CreaterubikFurnace: TX3DRootNode;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors;
+uses Classes, SysUtils, X3DLoad, CastleVectors, CastleLog;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -179,24 +179,57 @@ FieldVal23.Add(Shape24);
 Transform29 := TTransformNode.Create;
 Transform29.FieldOrEvent('translation', True).IsClauseNamesAdd('ytranslation');
 ProtoInstance30 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10);
-if ProtoInstance30.Field('xtranslation') <> nil then (ProtoInstance30.Field('xtranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if (ProtoInstance30 <> nil) and (ProtoInstance30.Field('xtranslation') <> nil) then (ProtoInstance30.Field('xtranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
 ProtoInstance30.FieldOrEvent('myShape', True).IsClauseNamesAdd('myShape');
-ProtoInstance30Inst := ProtoInstance30.Instantiate;
-Transform29.FdChildren.Add(ProtoInstance30Inst);
+ProtoInstance30Inst := nil;
+if ProtoInstance30 <> nil then
+  try
+    ProtoInstance30Inst := ProtoInstance30.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance30);
+      ProtoInstance30Inst := nil;
+    end;
+  end;
+if ProtoInstance30Inst <> nil then Transform29.FdChildren.Add(ProtoInstance30Inst);
 ProtoInstance32 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10);
-if ProtoInstance32.Field('xtranslation') <> nil then (ProtoInstance32.Field('xtranslation') as TSFVec3f).Value := Vector3(2, 0, 0);
+if (ProtoInstance32 <> nil) and (ProtoInstance32.Field('xtranslation') <> nil) then (ProtoInstance32.Field('xtranslation') as TSFVec3f).Value := Vector3(2, 0, 0);
 ProtoInstance32.FieldOrEvent('myShape', True).IsClauseNamesAdd('myShape');
-ProtoInstance32Inst := ProtoInstance32.Instantiate;
-Transform29.FdChildren.Add(ProtoInstance32Inst);
+ProtoInstance32Inst := nil;
+if ProtoInstance32 <> nil then
+  try
+    ProtoInstance32Inst := ProtoInstance32.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance32);
+      ProtoInstance32Inst := nil;
+    end;
+  end;
+if ProtoInstance32Inst <> nil then Transform29.FdChildren.Add(ProtoInstance32Inst);
 ProtoInstance34 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare10);
-if ProtoInstance34.Field('xtranslation') <> nil then (ProtoInstance34.Field('xtranslation') as TSFVec3f).Value := Vector3(-2, 0, 0);
+if (ProtoInstance34 <> nil) and (ProtoInstance34.Field('xtranslation') <> nil) then (ProtoInstance34.Field('xtranslation') as TSFVec3f).Value := Vector3(-2, 0, 0);
 ProtoInstance34.FieldOrEvent('myShape', True).IsClauseNamesAdd('myShape');
-ProtoInstance34Inst := ProtoInstance34.Instantiate;
+ProtoInstance34Inst := nil;
+if ProtoInstance34 <> nil then
+  try
+    ProtoInstance34Inst := ProtoInstance34.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance34);
+      ProtoInstance34Inst := nil;
+    end;
+  end;
 end;
 
 procedure InitrubikFurnacePart2;
 begin
-Transform29.FdChildren.Add(ProtoInstance34Inst);
+if ProtoInstance34Inst <> nil then Transform29.FdChildren.Add(ProtoInstance34Inst);
 ProtoDeclare20.Node.FdChildren.Add(Transform29);
 X3D0.AddPrototype(ProtoDeclare20);
 ProtoDeclare36 := CreateEmptyPrototype('nine');
@@ -223,24 +256,57 @@ FieldVal39.Add(Shape40);
 Transform45 := TTransformNode.Create;
 Transform45.FieldOrEvent('translation', True).IsClauseNamesAdd('ztranslation');
 ProtoInstance46 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare20);
-if ProtoInstance46.Field('ytranslation') <> nil then (ProtoInstance46.Field('ytranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if (ProtoInstance46 <> nil) and (ProtoInstance46.Field('ytranslation') <> nil) then (ProtoInstance46.Field('ytranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
 ProtoInstance46.FieldOrEvent('myShape', True).IsClauseNamesAdd('myShape');
-ProtoInstance46Inst := ProtoInstance46.Instantiate;
-Transform45.FdChildren.Add(ProtoInstance46Inst);
+ProtoInstance46Inst := nil;
+if ProtoInstance46 <> nil then
+  try
+    ProtoInstance46Inst := ProtoInstance46.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance46);
+      ProtoInstance46Inst := nil;
+    end;
+  end;
+if ProtoInstance46Inst <> nil then Transform45.FdChildren.Add(ProtoInstance46Inst);
 ProtoInstance48 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare20);
-if ProtoInstance48.Field('ytranslation') <> nil then (ProtoInstance48.Field('ytranslation') as TSFVec3f).Value := Vector3(0, 2, 0);
+if (ProtoInstance48 <> nil) and (ProtoInstance48.Field('ytranslation') <> nil) then (ProtoInstance48.Field('ytranslation') as TSFVec3f).Value := Vector3(0, 2, 0);
 ProtoInstance48.FieldOrEvent('myShape', True).IsClauseNamesAdd('myShape');
-ProtoInstance48Inst := ProtoInstance48.Instantiate;
-Transform45.FdChildren.Add(ProtoInstance48Inst);
+ProtoInstance48Inst := nil;
+if ProtoInstance48 <> nil then
+  try
+    ProtoInstance48Inst := ProtoInstance48.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance48);
+      ProtoInstance48Inst := nil;
+    end;
+  end;
+if ProtoInstance48Inst <> nil then Transform45.FdChildren.Add(ProtoInstance48Inst);
 ProtoInstance50 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare20);
-if ProtoInstance50.Field('ytranslation') <> nil then (ProtoInstance50.Field('ytranslation') as TSFVec3f).Value := Vector3(0, -2, 0);
+if (ProtoInstance50 <> nil) and (ProtoInstance50.Field('ytranslation') <> nil) then (ProtoInstance50.Field('ytranslation') as TSFVec3f).Value := Vector3(0, -2, 0);
 ProtoInstance50.FieldOrEvent('myShape', True).IsClauseNamesAdd('myShape');
-ProtoInstance50Inst := ProtoInstance50.Instantiate;
+ProtoInstance50Inst := nil;
+if ProtoInstance50 <> nil then
+  try
+    ProtoInstance50Inst := ProtoInstance50.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance50);
+      ProtoInstance50Inst := nil;
+    end;
+  end;
 end;
 
 procedure InitrubikFurnacePart3;
 begin
-Transform45.FdChildren.Add(ProtoInstance50Inst);
+if ProtoInstance50Inst <> nil then Transform45.FdChildren.Add(ProtoInstance50Inst);
 ProtoDeclare36.Node.FdChildren.Add(Transform45);
 X3D0.AddPrototype(ProtoDeclare36);
 ProtoDeclare52 := CreateEmptyPrototype('twentyseven');
@@ -267,28 +333,61 @@ FieldVal55.Add(Shape56);
 Transform61 := TTransformNode.Create;
 Transform61.FieldOrEvent('translation', True).IsClauseNamesAdd('ttranslation');
 ProtoInstance62 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare36);
-if ProtoInstance62.Field('ztranslation') <> nil then (ProtoInstance62.Field('ztranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if (ProtoInstance62 <> nil) and (ProtoInstance62.Field('ztranslation') <> nil) then (ProtoInstance62.Field('ztranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
 ProtoInstance62.FieldOrEvent('myShape', True).IsClauseNamesAdd('myShape');
-ProtoInstance62Inst := ProtoInstance62.Instantiate;
-Transform61.FdChildren.Add(ProtoInstance62Inst);
+ProtoInstance62Inst := nil;
+if ProtoInstance62 <> nil then
+  try
+    ProtoInstance62Inst := ProtoInstance62.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance62);
+      ProtoInstance62Inst := nil;
+    end;
+  end;
+if ProtoInstance62Inst <> nil then Transform61.FdChildren.Add(ProtoInstance62Inst);
 ProtoInstance64 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare36);
-if ProtoInstance64.Field('ztranslation') <> nil then (ProtoInstance64.Field('ztranslation') as TSFVec3f).Value := Vector3(0, 0, 2);
+if (ProtoInstance64 <> nil) and (ProtoInstance64.Field('ztranslation') <> nil) then (ProtoInstance64.Field('ztranslation') as TSFVec3f).Value := Vector3(0, 0, 2);
 ProtoInstance64.FieldOrEvent('myShape', True).IsClauseNamesAdd('myShape');
-ProtoInstance64Inst := ProtoInstance64.Instantiate;
-Transform61.FdChildren.Add(ProtoInstance64Inst);
+ProtoInstance64Inst := nil;
+if ProtoInstance64 <> nil then
+  try
+    ProtoInstance64Inst := ProtoInstance64.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance64);
+      ProtoInstance64Inst := nil;
+    end;
+  end;
+if ProtoInstance64Inst <> nil then Transform61.FdChildren.Add(ProtoInstance64Inst);
 ProtoInstance66 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare36);
-if ProtoInstance66.Field('ztranslation') <> nil then (ProtoInstance66.Field('ztranslation') as TSFVec3f).Value := Vector3(0, 0, -2);
+if (ProtoInstance66 <> nil) and (ProtoInstance66.Field('ztranslation') <> nil) then (ProtoInstance66.Field('ztranslation') as TSFVec3f).Value := Vector3(0, 0, -2);
 ProtoInstance66.FieldOrEvent('myShape', True).IsClauseNamesAdd('myShape');
-ProtoInstance66Inst := ProtoInstance66.Instantiate;
+ProtoInstance66Inst := nil;
+if ProtoInstance66 <> nil then
+  try
+    ProtoInstance66Inst := ProtoInstance66.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance66);
+      ProtoInstance66Inst := nil;
+    end;
+  end;
 end;
 
 procedure InitrubikFurnacePart4;
 begin
-Transform61.FdChildren.Add(ProtoInstance66Inst);
+if ProtoInstance66Inst <> nil then Transform61.FdChildren.Add(ProtoInstance66Inst);
 ProtoDeclare52.Node.FdChildren.Add(Transform61);
 X3D0.AddPrototype(ProtoDeclare52);
 ProtoInstance68 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare52);
-if ProtoInstance68.Field('ttranslation') <> nil then (ProtoInstance68.Field('ttranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
+if (ProtoInstance68 <> nil) and (ProtoInstance68.Field('ttranslation') <> nil) then (ProtoInstance68.Field('ttranslation') as TSFVec3f).Value := Vector3(0, 0, 0);
 Shape71 := TShapeNode.Create;
 Box72 := TBoxNode.Create;
 Box72.Size := Vector3(1, 1, 1);
@@ -298,10 +397,21 @@ Material74 := TMaterialNode.Create;
 Material74.DiffuseColor := Vector3(0, 1, 0);
 Appearance73.Material := Material74;
 Shape71.Appearance := Appearance73;
-if ProtoInstance68.Field('myShape') <> nil then (ProtoInstance68.Field('myShape') as TMFNode).Clear;
-if ProtoInstance68.Field('myShape') <> nil then (ProtoInstance68.Field('myShape') as TMFNode).Add(Shape71);
-ProtoInstance68Inst := ProtoInstance68.Instantiate;
-Group7.FdChildren.Add(ProtoInstance68Inst);
+if (ProtoInstance68 <> nil) and (ProtoInstance68.Field('myShape') <> nil) then (ProtoInstance68.Field('myShape') as TMFNode).Clear;
+if (ProtoInstance68 <> nil) and (ProtoInstance68.Field('myShape') <> nil) then (ProtoInstance68.Field('myShape') as TMFNode).Add(Shape71);
+ProtoInstance68Inst := nil;
+if ProtoInstance68 <> nil then
+  try
+    ProtoInstance68Inst := ProtoInstance68.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance68);
+      ProtoInstance68Inst := nil;
+    end;
+  end;
+if ProtoInstance68Inst <> nil then Group7.FdChildren.Add(ProtoInstance68Inst);
 X3D0.AddChildren([Group7]);
 end;
 

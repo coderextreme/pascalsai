@@ -10,7 +10,22 @@ function CreateJinLOA1RigidBody: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -20519,45 +20534,45 @@ Transform457.Translation := Vector3(0, -3, 0);
 Transform457.FdChildren.Add(Shape398);
 Group27.FdChildren.Add(Transform457);
 { ROUTE hanim_humanoid_root_rb.orientation TO hanim_humanoid_root.rotation }
-Group27.AddRoute(RigidBody387.FdOrientation.EventOut, HAnimJoint31.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody387.FdOrientation.EventOut, HAnimJoint31.FdRotation.EventIn);
 { ROUTE hanim_sacroiliac_rb.orientation TO hanim_sacroiliac.rotation }
-Group27.AddRoute(RigidBody378.FdOrientation.EventOut, HAnimJoint41.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody378.FdOrientation.EventOut, HAnimJoint41.FdRotation.EventIn);
 { ROUTE hanim_l_hip_rb.orientation TO hanim_l_hip.rotation }
-Group27.AddRoute(RigidBody360.FdOrientation.EventOut, HAnimJoint51.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody360.FdOrientation.EventOut, HAnimJoint51.FdRotation.EventIn);
 { ROUTE hanim_l_knee_rb.orientation TO hanim_l_knee.rotation }
-Group27.AddRoute(RigidBody342.FdOrientation.EventOut, HAnimJoint61.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody342.FdOrientation.EventOut, HAnimJoint61.FdRotation.EventIn);
 { ROUTE hanim_l_talocrural_rb.orientation TO hanim_l_talocrural.rotation }
-Group27.AddRoute(RigidBody333.FdOrientation.EventOut, HAnimJoint71.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody333.FdOrientation.EventOut, HAnimJoint71.FdRotation.EventIn);
 { ROUTE hanim_l_metatarsophalangeal_2_rb.orientation TO hanim_l_metatarsophalangeal_2.rotation }
-Group27.AddRoute(RigidBody324.FdOrientation.EventOut, HAnimJoint81.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody324.FdOrientation.EventOut, HAnimJoint81.FdRotation.EventIn);
 { ROUTE hanim_r_hip_rb.orientation TO hanim_r_hip.rotation }
-Group27.AddRoute(RigidBody351.FdOrientation.EventOut, HAnimJoint91.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody351.FdOrientation.EventOut, HAnimJoint91.FdRotation.EventIn);
 { ROUTE hanim_r_knee_rb.orientation TO hanim_r_knee.rotation }
-Group27.AddRoute(RigidBody315.FdOrientation.EventOut, HAnimJoint101.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody315.FdOrientation.EventOut, HAnimJoint101.FdRotation.EventIn);
 { ROUTE hanim_r_talocrural_rb.orientation TO hanim_r_talocrural.rotation }
-Group27.AddRoute(RigidBody306.FdOrientation.EventOut, HAnimJoint111.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody306.FdOrientation.EventOut, HAnimJoint111.FdRotation.EventIn);
 { ROUTE hanim_r_metatarsophalangeal_2_rb.orientation TO hanim_r_metatarsophalangeal_2.rotation }
-Group27.AddRoute(RigidBody297.FdOrientation.EventOut, HAnimJoint121.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody297.FdOrientation.EventOut, HAnimJoint121.FdRotation.EventIn);
 { ROUTE hanim_vl5_rb.orientation TO hanim_vl5.rotation }
-Group27.AddRoute(RigidBody369.FdOrientation.EventOut, HAnimJoint131.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody369.FdOrientation.EventOut, HAnimJoint131.FdRotation.EventIn);
 { ROUTE hanim_skullbase_rb.orientation TO hanim_skullbase.rotation }
-Group27.AddRoute(RigidBody288.FdOrientation.EventOut, HAnimJoint141.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody288.FdOrientation.EventOut, HAnimJoint141.FdRotation.EventIn);
 { ROUTE hanim_l_shoulder_rb.orientation TO hanim_l_shoulder.rotation }
-Group27.AddRoute(RigidBody279.FdOrientation.EventOut, HAnimJoint151.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody279.FdOrientation.EventOut, HAnimJoint151.FdRotation.EventIn);
 { ROUTE hanim_l_elbow_rb.orientation TO hanim_l_elbow.rotation }
 end;
 
 procedure InitJinLOA1RigidBodyPart459;
 begin
-Group27.AddRoute(RigidBody261.FdOrientation.EventOut, HAnimJoint161.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody261.FdOrientation.EventOut, HAnimJoint161.FdRotation.EventIn);
 { ROUTE hanim_l_radiocarpal_rb.orientation TO hanim_l_radiocarpal.rotation }
-Group27.AddRoute(RigidBody252.FdOrientation.EventOut, HAnimJoint171.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody252.FdOrientation.EventOut, HAnimJoint171.FdRotation.EventIn);
 { ROUTE hanim_r_shoulder_rb.orientation TO hanim_r_shoulder.rotation }
-Group27.AddRoute(RigidBody270.FdOrientation.EventOut, HAnimJoint181.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody270.FdOrientation.EventOut, HAnimJoint181.FdRotation.EventIn);
 { ROUTE hanim_r_elbow_rb.orientation TO hanim_r_elbow.rotation }
-Group27.AddRoute(RigidBody243.FdOrientation.EventOut, HAnimJoint191.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody243.FdOrientation.EventOut, HAnimJoint191.FdRotation.EventIn);
 { ROUTE hanim_r_radiocarpal_rb.orientation TO hanim_r_radiocarpal.rotation }
-Group27.AddRoute(RigidBody234.FdOrientation.EventOut, HAnimJoint201.FdRotation.EventIn);
+SafeAddRoute(Group27, RigidBody234.FdOrientation.EventOut, HAnimJoint201.FdRotation.EventIn);
 X3D0.AddChildren([Group27]);
 end;
 

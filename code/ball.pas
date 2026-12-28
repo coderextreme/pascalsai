@@ -113,7 +113,7 @@ ComposedCubeMapTexture24.Top := ImageTexture30;
 Appearance22.Texture := ComposedCubeMapTexture24;
 { <ProgramShader DEF='ProgramShader' containerField='shaders' language='GLSL'> }
 { <ShaderProgram url='"https://coderextreme.net/X3DJSONLD/src/main/shaders/freewrl.vs"' containerField='programs'> }
-{ <field name='chromaticDispertion' accessType='initializeOnly' type='SFVec3f' value='0.98 1 1.033'/> }
+{ <field name='chromaticDispersion' accessType='initializeOnly' type='SFVec3f' value='0.98 1 1.033'/> }
 { <field name='bias' accessType='initializeOnly' type='SFFloat' value='0.5'/> }
 { <field name='scale' accessType='initializeOnly' type='SFFloat' value='0.5'/> }
 { <field name='power' accessType='initializeOnly' type='SFFloat' value='2'/> }
@@ -121,7 +121,7 @@ Appearance22.Texture := ComposedCubeMapTexture24;
 { <ShaderProgram url='"https://coderextreme.net/X3DJSONLD/src/main/shaders/freewrl.fs"' containerField='programs' type='FRAGMENT'/> }
 { </ProgramShader> }
 { <ComposedShader language='GLSL'> }
-{ <field name='chromaticDispertion' accessType='inputOutput' type='SFVec3f' value='0.98 1 1.033'></field> }
+{ <field name='chromaticDispersion' accessType='inputOutput' type='SFVec3f' value='0.98 1 1.033'></field> }
 { <field name='cube' type='SFNode' accessType="inputOutput"> }
 { <ComposedCubeMapTexture USE="texture"></ComposedCubeMapTexture> }
 { </field> }
@@ -136,7 +136,7 @@ begin
 { <ShaderPart DEF='commonfs' url='"../shaders/common.fs" "https://coderextreme.net/X3DJSONLD/src/main/shaders/common.fs"' type='FRAGMENT'></ShaderPart> }
 { </ComposedShader> }
 { <ComposedShader language='GLSL'> }
-{ <field name='chromaticDispertion' accessType='initializeOnly' type='SFVec3f' value='0.98 1 1.033'></field> }
+{ <field name='chromaticDispersion' accessType='initializeOnly' type='SFVec3f' value='0.98 1 1.033'></field> }
 { <field name='fw_Texture_unit0' type='SFNode' accessType="initializeOnly"> }
 { <ComposedCubeMapTexture USE="texture"></ComposedCubeMapTexture> }
 { </field> }
@@ -147,7 +147,7 @@ begin
 { <ShaderPart USE='commonfs'></ShaderPart> }
 { </ComposedShader> }
 { <ComposedShader language='GLSL'> }
-{ <field name='chromaticDispertion' accessType='inputOutput' type='SFVec3f' value='0.98 1 1.033'></field> }
+{ <field name='chromaticDispersion' accessType='inputOutput' type='SFVec3f' value='0.98 1 1.033'></field> }
 { <field name='cube' type='SFNode' accessType="inputOutput"> }
 { <ComposedCubeMapTexture USE="texture"></ComposedCubeMapTexture> }
 { </field> }
@@ -158,7 +158,7 @@ begin
 { <ShaderPart USE='commonfs'></ShaderPart> }
 { </ComposedShader> }
 { <ComposedShader language='GLSL'> }
-{ <field name='chromaticDispertion' accessType='initializeOnly' type='SFVec3f' value='0.98 1 1.033'></field> }
+{ <field name='chromaticDispersion' accessType='initializeOnly' type='SFVec3f' value='0.98 1 1.033'></field> }
 { <field name='cube' accessType='initializeOnly' type='SFInt32' value='0'></field> }
 { <field name='bias' accessType='initializeOnly' type='SFFloat' value='0.5'></field> }
 { <field name='scale' accessType='initializeOnly' type='SFFloat' value='0.5'></field> }
@@ -167,7 +167,7 @@ begin
 { <ShaderPart USE='commonfs'></ShaderPart> }
 { </ComposedShader> }
 { <ComposedShader language='GLSL'> }
-{ <field name='chromaticDispertion' accessType='inputOutput' type='SFVec3f' value='0.98 1 1.033'></field> }
+{ <field name='chromaticDispersion' accessType='inputOutput' type='SFVec3f' value='0.98 1 1.033'></field> }
 { <field name='cube' type='SFNode' accessType="inputOutput"> }
 { <ComposedCubeMapTexture USE="texture"></ComposedCubeMapTexture> }
 end;
@@ -183,7 +183,7 @@ begin
 { </ComposedShader> }
 ComposedShader31 := TComposedShaderNode.Create;
 ComposedShader31.Language := slGLSL;
-FieldVal32 := TSFVec3f.Create(ComposedShader31, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+FieldVal32 := TSFVec3f.Create(ComposedShader31, False, 'chromaticDispersion', Vector3(0.98, 1, 1.033));
 ComposedShader31.AddCustomFieldOrEvent(FieldVal32);
 FieldVal33 := TSFNode.CreateUndefined(ComposedShader31, False, 'cube');
 ComposedShader31.AddCustomFieldOrEvent(FieldVal33);

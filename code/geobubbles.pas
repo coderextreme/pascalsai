@@ -14,7 +14,22 @@ function HandleKeygeobubblesScripts(const AKey: String; const AShift: Boolean = 
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleProjection;
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleProjection, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TScript18Script_JsTimerKind = (TScript18Script_tkSayLater, TScript18Script_tkDelayedBeep, TScript18Script_tkGeneric);
@@ -797,13 +812,13 @@ Script18.SetUrl(['compiled:' + LineEnding +
   'set_cycle=Script18_set_cycle']);
 Group8.FdChildren.Add(Script18);
 { ROUTE TourTime.cycleTime TO RandomTourTime.set_cycle }
-Group8.AddRoute(TimeSensor16.EventCycleTime, FieldVal19);
+SafeAddRoute(Group8, TimeSensor16.EventCycleTime, FieldVal19);
 { ROUTE RandomTourTime.position TO TourPosition.keyValue }
-Group8.AddRoute(FieldVal22.EventOut, GeoPositionInterpolator17.FdKeyValue.EventIn);
+SafeAddRoute(Group8, FieldVal22.EventOut, GeoPositionInterpolator17.FdKeyValue.EventIn);
 { ROUTE TourTime.fraction_changed TO TourPosition.set_fraction }
-Group8.AddRoute(TimeSensor16.AnyEvent('fraction_changed', True), GeoPositionInterpolator17.EventSet_fraction);
+SafeAddRoute(Group8, TimeSensor16.AnyEvent('fraction_changed', False), GeoPositionInterpolator17.EventSet_fraction);
 { ROUTE TourPosition.geovalue_changed TO Tour.set_position }
-Group8.AddRoute(GeoPositionInterpolator17.AnyEvent('geovalue_changed', True), GeoViewpoint9.FdPosition.EventIn);
+SafeAddRoute(Group8, GeoPositionInterpolator17.AnyEvent('geovalue_changed', False), GeoViewpoint9.AnyEvent('set_position', False));
 X3D0.AddChildren([Group8]);
 end;
 

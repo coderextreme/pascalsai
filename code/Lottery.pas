@@ -14,7 +14,7 @@ function HandleKeyLotteryScripts(const AKey: String; const AShift: Boolean = Fal
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -756,9 +756,20 @@ ProtoDeclare11.Node.FdChildren.Add(Group15);
 X3D0.AddPrototype(ProtoDeclare11);
 ProtoInstance23 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
 ProtoInstance23.X3DName := 'lotto';
-if ProtoInstance23.Field('lotteryTickets') <> nil then (ProtoInstance23.Field('lotteryTickets') as TMFString).Send(['Scratcher', 'Power Ball']);
-ProtoInstance23Inst := ProtoInstance23.Instantiate;
-Group9.FdChildren.Add(ProtoInstance23Inst);
+if (ProtoInstance23 <> nil) and (ProtoInstance23.Field('lotteryTickets') <> nil) then (ProtoInstance23.Field('lotteryTickets') as TMFString).Send(['Scratcher', 'Power Ball']);
+ProtoInstance23Inst := nil;
+if ProtoInstance23 <> nil then
+  try
+    ProtoInstance23Inst := ProtoInstance23.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance23);
+      ProtoInstance23Inst := nil;
+    end;
+  end;
+if ProtoInstance23Inst <> nil then Group9.FdChildren.Add(ProtoInstance23Inst);
 X3D0.AddChildren([Group9]);
 end;
 

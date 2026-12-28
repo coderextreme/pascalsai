@@ -14,7 +14,22 @@ function HandleKeyMenuJinScripts(const AKey: String; const AShift: Boolean = Fal
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TScript10Script_JsTimerKind = (TScript10Script_tkSayLater, TScript10Script_tkDelayedBeep, TScript10Script_tkGeneric);
@@ -18326,9 +18341,9 @@ Shape166.Geometry := IndexedFaceSet169;
 Transform159.FdChildren.Add(Shape166);
 Group7.FdChildren.Add(Transform159);
 { ROUTE JinBlink_Sensor.touchTime TO Choice0.touchTime }
-Group7.AddRoute(TouchSensor160.EventTouchTime, FieldVal11);
+SafeAddRoute(Group7, TouchSensor160.EventTouchTime, FieldVal11);
 { ROUTE Choice0.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal12, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal12, Switch8.FdWhichChoice.EventIn);
 Transform173 := TTransformNode.Create;
 Transform173.Translation := Vector3(48, 60.4, 0);
 TouchSensor174 := TTouchSensorNode.Create;
@@ -18370,9 +18385,9 @@ Shape180.Geometry := IndexedFaceSet183;
 Transform173.FdChildren.Add(Shape180);
 Group7.FdChildren.Add(Transform173);
 { ROUTE JinBrowLowerer_Sensor.touchTime TO Choice1.touchTime }
-Group7.AddRoute(TouchSensor174.EventTouchTime, FieldVal16);
+SafeAddRoute(Group7, TouchSensor174.EventTouchTime, FieldVal16);
 { ROUTE Choice1.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal17, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal17, Switch8.FdWhichChoice.EventIn);
 Transform187 := TTransformNode.Create;
 Transform187.Translation := Vector3(48, 57.39999999999999, 0);
 TouchSensor188 := TTouchSensorNode.Create;
@@ -18414,9 +18429,9 @@ Shape194.Geometry := IndexedFaceSet197;
 Transform187.FdChildren.Add(Shape194);
 Group7.FdChildren.Add(Transform187);
 { ROUTE JinCheekPuffer_Sensor.touchTime TO Choice2.touchTime }
-Group7.AddRoute(TouchSensor188.EventTouchTime, FieldVal21);
+SafeAddRoute(Group7, TouchSensor188.EventTouchTime, FieldVal21);
 { ROUTE Choice2.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal22, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal22, Switch8.FdWhichChoice.EventIn);
 Transform201 := TTransformNode.Create;
 Transform201.Translation := Vector3(48, 54.39999999999999, 0);
 TouchSensor202 := TTouchSensorNode.Create;
@@ -18458,9 +18473,9 @@ Shape208.Geometry := IndexedFaceSet211;
 Transform201.FdChildren.Add(Shape208);
 Group7.FdChildren.Add(Transform201);
 { ROUTE JinCheekRaiser_Sensor.touchTime TO Choice3.touchTime }
-Group7.AddRoute(TouchSensor202.EventTouchTime, FieldVal26);
+SafeAddRoute(Group7, TouchSensor202.EventTouchTime, FieldVal26);
 { ROUTE Choice3.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal27, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal27, Switch8.FdWhichChoice.EventIn);
 Transform215 := TTransformNode.Create;
 Transform215.Translation := Vector3(48, 51.39999999999999, 0);
 TouchSensor216 := TTouchSensorNode.Create;
@@ -18502,9 +18517,9 @@ Shape222.Geometry := IndexedFaceSet225;
 Transform215.FdChildren.Add(Shape222);
 Group7.FdChildren.Add(Transform215);
 { ROUTE JinChinRaiser_Sensor.touchTime TO Choice4.touchTime }
-Group7.AddRoute(TouchSensor216.EventTouchTime, FieldVal31);
+SafeAddRoute(Group7, TouchSensor216.EventTouchTime, FieldVal31);
 { ROUTE Choice4.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal32, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal32, Switch8.FdWhichChoice.EventIn);
 Transform229 := TTransformNode.Create;
 Transform229.Translation := Vector3(48, 48.39999999999999, 0);
 TouchSensor230 := TTouchSensorNode.Create;
@@ -18546,9 +18561,9 @@ Shape236.Geometry := IndexedFaceSet239;
 Transform229.FdChildren.Add(Shape236);
 Group7.FdChildren.Add(Transform229);
 { ROUTE JinDimpler_Sensor.touchTime TO Choice5.touchTime }
-Group7.AddRoute(TouchSensor230.EventTouchTime, FieldVal36);
+SafeAddRoute(Group7, TouchSensor230.EventTouchTime, FieldVal36);
 { ROUTE Choice5.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal37, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal37, Switch8.FdWhichChoice.EventIn);
 Transform243 := TTransformNode.Create;
 Transform243.Translation := Vector3(48, 45.39999999999999, 0);
 TouchSensor244 := TTouchSensorNode.Create;
@@ -18590,9 +18605,9 @@ Shape250.Geometry := IndexedFaceSet253;
 Transform243.FdChildren.Add(Shape250);
 Group7.FdChildren.Add(Transform243);
 { ROUTE JinEyesClosed_Sensor.touchTime TO Choice6.touchTime }
-Group7.AddRoute(TouchSensor244.EventTouchTime, FieldVal41);
+SafeAddRoute(Group7, TouchSensor244.EventTouchTime, FieldVal41);
 { ROUTE Choice6.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal42, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal42, Switch8.FdWhichChoice.EventIn);
 Transform257 := TTransformNode.Create;
 Transform257.Translation := Vector3(48, 42.39999999999999, 0);
 TouchSensor258 := TTouchSensorNode.Create;
@@ -18634,9 +18649,9 @@ Shape264.Geometry := IndexedFaceSet267;
 Transform257.FdChildren.Add(Shape264);
 Group7.FdChildren.Add(Transform257);
 { ROUTE JinInnerBrowRaiser_Sensor.touchTime TO Choice7.touchTime }
-Group7.AddRoute(TouchSensor258.EventTouchTime, FieldVal46);
+SafeAddRoute(Group7, TouchSensor258.EventTouchTime, FieldVal46);
 { ROUTE Choice7.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal47, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal47, Switch8.FdWhichChoice.EventIn);
 Transform271 := TTransformNode.Create;
 Transform271.Translation := Vector3(48, 39.39999999999999, 0);
 TouchSensor272 := TTouchSensorNode.Create;
@@ -18678,9 +18693,9 @@ Shape278.Geometry := IndexedFaceSet281;
 Transform271.FdChildren.Add(Shape278);
 Group7.FdChildren.Add(Transform271);
 { ROUTE JinJawDrop_Sensor.touchTime TO Choice8.touchTime }
-Group7.AddRoute(TouchSensor272.EventTouchTime, FieldVal51);
+SafeAddRoute(Group7, TouchSensor272.EventTouchTime, FieldVal51);
 { ROUTE Choice8.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal52, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal52, Switch8.FdWhichChoice.EventIn);
 Transform285 := TTransformNode.Create;
 Transform285.Translation := Vector3(48, 36.39999999999999, 0);
 TouchSensor286 := TTouchSensorNode.Create;
@@ -18722,9 +18737,9 @@ Shape292.Geometry := IndexedFaceSet295;
 Transform285.FdChildren.Add(Shape292);
 Group7.FdChildren.Add(Transform285);
 { ROUTE JinLidDroop_Sensor.touchTime TO Choice9.touchTime }
-Group7.AddRoute(TouchSensor286.EventTouchTime, FieldVal56);
+SafeAddRoute(Group7, TouchSensor286.EventTouchTime, FieldVal56);
 { ROUTE Choice9.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal57, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal57, Switch8.FdWhichChoice.EventIn);
 Transform299 := TTransformNode.Create;
 Transform299.Translation := Vector3(48, 33.39999999999999, 0);
 TouchSensor300 := TTouchSensorNode.Create;
@@ -18766,9 +18781,9 @@ Shape306.Geometry := IndexedFaceSet309;
 Transform299.FdChildren.Add(Shape306);
 Group7.FdChildren.Add(Transform299);
 { ROUTE JinLidTightener_Sensor.touchTime TO Choice10.touchTime }
-Group7.AddRoute(TouchSensor300.EventTouchTime, FieldVal61);
+SafeAddRoute(Group7, TouchSensor300.EventTouchTime, FieldVal61);
 { ROUTE Choice10.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal62, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal62, Switch8.FdWhichChoice.EventIn);
 Transform313 := TTransformNode.Create;
 Transform313.Translation := Vector3(48, 30.399999999999995, 0);
 TouchSensor314 := TTouchSensorNode.Create;
@@ -18810,9 +18825,9 @@ Shape320.Geometry := IndexedFaceSet323;
 Transform313.FdChildren.Add(Shape320);
 Group7.FdChildren.Add(Transform313);
 { ROUTE JinLipCornerDepressor_Sensor.touchTime TO Choice11.touchTime }
-Group7.AddRoute(TouchSensor314.EventTouchTime, FieldVal66);
+SafeAddRoute(Group7, TouchSensor314.EventTouchTime, FieldVal66);
 { ROUTE Choice11.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal67, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal67, Switch8.FdWhichChoice.EventIn);
 Transform327 := TTransformNode.Create;
 Transform327.Translation := Vector3(48, 27.399999999999995, 0);
 TouchSensor328 := TTouchSensorNode.Create;
@@ -18854,9 +18869,9 @@ Shape334.Geometry := IndexedFaceSet337;
 Transform327.FdChildren.Add(Shape334);
 Group7.FdChildren.Add(Transform327);
 { ROUTE JinLipCornerPuller_Sensor.touchTime TO Choice12.touchTime }
-Group7.AddRoute(TouchSensor328.EventTouchTime, FieldVal71);
+SafeAddRoute(Group7, TouchSensor328.EventTouchTime, FieldVal71);
 { ROUTE Choice12.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal72, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal72, Switch8.FdWhichChoice.EventIn);
 Transform341 := TTransformNode.Create;
 Transform341.Translation := Vector3(48, 24.399999999999995, 0);
 TouchSensor342 := TTouchSensorNode.Create;
@@ -18898,9 +18913,9 @@ Shape348.Geometry := IndexedFaceSet351;
 Transform341.FdChildren.Add(Shape348);
 Group7.FdChildren.Add(Transform341);
 { ROUTE JinLipFunneler_Sensor.touchTime TO Choice13.touchTime }
-Group7.AddRoute(TouchSensor342.EventTouchTime, FieldVal76);
+SafeAddRoute(Group7, TouchSensor342.EventTouchTime, FieldVal76);
 { ROUTE Choice13.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal77, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal77, Switch8.FdWhichChoice.EventIn);
 Transform355 := TTransformNode.Create;
 Transform355.Translation := Vector3(48, 21.399999999999995, 0);
 TouchSensor356 := TTouchSensorNode.Create;
@@ -18942,9 +18957,9 @@ Shape362.Geometry := IndexedFaceSet365;
 Transform355.FdChildren.Add(Shape362);
 Group7.FdChildren.Add(Transform355);
 { ROUTE JinLipPressor_Sensor.touchTime TO Choice14.touchTime }
-Group7.AddRoute(TouchSensor356.EventTouchTime, FieldVal81);
+SafeAddRoute(Group7, TouchSensor356.EventTouchTime, FieldVal81);
 { ROUTE Choice14.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal82, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal82, Switch8.FdWhichChoice.EventIn);
 Transform369 := TTransformNode.Create;
 Transform369.Translation := Vector3(48, 18.4, 0);
 TouchSensor370 := TTouchSensorNode.Create;
@@ -18986,9 +19001,9 @@ Shape376.Geometry := IndexedFaceSet379;
 Transform369.FdChildren.Add(Shape376);
 Group7.FdChildren.Add(Transform369);
 { ROUTE JinLipPuckerer_Sensor.touchTime TO Choice15.touchTime }
-Group7.AddRoute(TouchSensor370.EventTouchTime, FieldVal86);
+SafeAddRoute(Group7, TouchSensor370.EventTouchTime, FieldVal86);
 { ROUTE Choice15.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal87, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal87, Switch8.FdWhichChoice.EventIn);
 Transform383 := TTransformNode.Create;
 Transform383.Translation := Vector3(48, 15.399999999999997, 0);
 TouchSensor384 := TTouchSensorNode.Create;
@@ -19030,9 +19045,9 @@ Shape390.Geometry := IndexedFaceSet393;
 Transform383.FdChildren.Add(Shape390);
 Group7.FdChildren.Add(Transform383);
 { ROUTE JinLipsPart_Sensor.touchTime TO Choice16.touchTime }
-Group7.AddRoute(TouchSensor384.EventTouchTime, FieldVal91);
+SafeAddRoute(Group7, TouchSensor384.EventTouchTime, FieldVal91);
 { ROUTE Choice16.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal92, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal92, Switch8.FdWhichChoice.EventIn);
 Transform397 := TTransformNode.Create;
 Transform397.Translation := Vector3(48, 12.399999999999999, 0);
 TouchSensor398 := TTouchSensorNode.Create;
@@ -19074,9 +19089,9 @@ Shape404.Geometry := IndexedFaceSet407;
 Transform397.FdChildren.Add(Shape404);
 Group7.FdChildren.Add(Transform397);
 { ROUTE JinLipStretcher_Sensor.touchTime TO Choice17.touchTime }
-Group7.AddRoute(TouchSensor398.EventTouchTime, FieldVal96);
+SafeAddRoute(Group7, TouchSensor398.EventTouchTime, FieldVal96);
 { ROUTE Choice17.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal97, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal97, Switch8.FdWhichChoice.EventIn);
 Transform411 := TTransformNode.Create;
 Transform411.Translation := Vector3(48, 9.399999999999999, 0);
 TouchSensor412 := TTouchSensorNode.Create;
@@ -19118,9 +19133,9 @@ Shape418.Geometry := IndexedFaceSet421;
 Transform411.FdChildren.Add(Shape418);
 Group7.FdChildren.Add(Transform411);
 { ROUTE JinLipSuck_Sensor.touchTime TO Choice18.touchTime }
-Group7.AddRoute(TouchSensor412.EventTouchTime, FieldVal101);
+SafeAddRoute(Group7, TouchSensor412.EventTouchTime, FieldVal101);
 { ROUTE Choice18.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal102, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal102, Switch8.FdWhichChoice.EventIn);
 Transform425 := TTransformNode.Create;
 Transform425.Translation := Vector3(48, 6.399999999999999, 0);
 TouchSensor426 := TTouchSensorNode.Create;
@@ -19162,9 +19177,9 @@ Shape432.Geometry := IndexedFaceSet435;
 Transform425.FdChildren.Add(Shape432);
 Group7.FdChildren.Add(Transform425);
 { ROUTE JinLipTightener_Sensor.touchTime TO Choice19.touchTime }
-Group7.AddRoute(TouchSensor426.EventTouchTime, FieldVal106);
+SafeAddRoute(Group7, TouchSensor426.EventTouchTime, FieldVal106);
 { ROUTE Choice19.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal107, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal107, Switch8.FdWhichChoice.EventIn);
 Transform439 := TTransformNode.Create;
 Transform439.Translation := Vector3(48, 3.399999999999995, 0);
 TouchSensor440 := TTouchSensorNode.Create;
@@ -19206,9 +19221,9 @@ Shape446.Geometry := IndexedFaceSet449;
 Transform439.FdChildren.Add(Shape446);
 Group7.FdChildren.Add(Transform439);
 { ROUTE JinLowerLipDepressor_Sensor.touchTime TO Choice20.touchTime }
-Group7.AddRoute(TouchSensor440.EventTouchTime, FieldVal111);
+SafeAddRoute(Group7, TouchSensor440.EventTouchTime, FieldVal111);
 { ROUTE Choice20.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal112, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal112, Switch8.FdWhichChoice.EventIn);
 Transform453 := TTransformNode.Create;
 Transform453.Translation := Vector3(48, 0.399999999999995, 0);
 TouchSensor454 := TTouchSensorNode.Create;
@@ -19250,9 +19265,9 @@ Shape460.Geometry := IndexedFaceSet463;
 Transform453.FdChildren.Add(Shape460);
 Group7.FdChildren.Add(Transform453);
 { ROUTE JinMouthStretch_Sensor.touchTime TO Choice21.touchTime }
-Group7.AddRoute(TouchSensor454.EventTouchTime, FieldVal116);
+SafeAddRoute(Group7, TouchSensor454.EventTouchTime, FieldVal116);
 { ROUTE Choice21.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal117, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal117, Switch8.FdWhichChoice.EventIn);
 Transform467 := TTransformNode.Create;
 Transform467.Translation := Vector3(48, -2.6000000000000085, 0);
 TouchSensor468 := TTouchSensorNode.Create;
@@ -19294,9 +19309,9 @@ Shape474.Geometry := IndexedFaceSet477;
 Transform467.FdChildren.Add(Shape474);
 Group7.FdChildren.Add(Transform467);
 { ROUTE JinNasolabialDeepener_Sensor.touchTime TO Choice22.touchTime }
-Group7.AddRoute(TouchSensor468.EventTouchTime, FieldVal121);
+SafeAddRoute(Group7, TouchSensor468.EventTouchTime, FieldVal121);
 { ROUTE Choice22.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal122, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal122, Switch8.FdWhichChoice.EventIn);
 Transform481 := TTransformNode.Create;
 Transform481.Translation := Vector3(48, -5.6000000000000085, 0);
 TouchSensor482 := TTouchSensorNode.Create;
@@ -19338,9 +19353,9 @@ Shape488.Geometry := IndexedFaceSet491;
 Transform481.FdChildren.Add(Shape488);
 Group7.FdChildren.Add(Transform481);
 { ROUTE JinNoseWrinkler_Sensor.touchTime TO Choice23.touchTime }
-Group7.AddRoute(TouchSensor482.EventTouchTime, FieldVal126);
+SafeAddRoute(Group7, TouchSensor482.EventTouchTime, FieldVal126);
 { ROUTE Choice23.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal127, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal127, Switch8.FdWhichChoice.EventIn);
 Transform495 := TTransformNode.Create;
 Transform495.Translation := Vector3(48, -8.600000000000009, 0);
 TouchSensor496 := TTouchSensorNode.Create;
@@ -19382,9 +19397,9 @@ Shape502.Geometry := IndexedFaceSet505;
 Transform495.FdChildren.Add(Shape502);
 Group7.FdChildren.Add(Transform495);
 { ROUTE JinOuterBrowRaiser_Sensor.touchTime TO Choice24.touchTime }
-Group7.AddRoute(TouchSensor496.EventTouchTime, FieldVal131);
+SafeAddRoute(Group7, TouchSensor496.EventTouchTime, FieldVal131);
 { ROUTE Choice24.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal132, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal132, Switch8.FdWhichChoice.EventIn);
 Transform509 := TTransformNode.Create;
 Transform509.Translation := Vector3(48, -11.600000000000009, 0);
 TouchSensor510 := TTouchSensorNode.Create;
@@ -19426,9 +19441,9 @@ Shape516.Geometry := IndexedFaceSet519;
 Transform509.FdChildren.Add(Shape516);
 Group7.FdChildren.Add(Transform509);
 { ROUTE JinSlit_Sensor.touchTime TO Choice25.touchTime }
-Group7.AddRoute(TouchSensor510.EventTouchTime, FieldVal136);
+SafeAddRoute(Group7, TouchSensor510.EventTouchTime, FieldVal136);
 { ROUTE Choice25.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal137, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal137, Switch8.FdWhichChoice.EventIn);
 Transform523 := TTransformNode.Create;
 Transform523.Translation := Vector3(48, -14.600000000000001, 0);
 TouchSensor524 := TTouchSensorNode.Create;
@@ -19470,9 +19485,9 @@ Shape530.Geometry := IndexedFaceSet533;
 Transform523.FdChildren.Add(Shape530);
 Group7.FdChildren.Add(Transform523);
 { ROUTE JinSquint_Sensor.touchTime TO Choice26.touchTime }
-Group7.AddRoute(TouchSensor524.EventTouchTime, FieldVal141);
+SafeAddRoute(Group7, TouchSensor524.EventTouchTime, FieldVal141);
 { ROUTE Choice26.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal142, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal142, Switch8.FdWhichChoice.EventIn);
 Transform537 := TTransformNode.Create;
 Transform537.Translation := Vector3(48, -17.6, 0);
 TouchSensor538 := TTouchSensorNode.Create;
@@ -19514,9 +19529,9 @@ Shape544.Geometry := IndexedFaceSet547;
 Transform537.FdChildren.Add(Shape544);
 Group7.FdChildren.Add(Transform537);
 { ROUTE JinUpperLidRaiser_Sensor.touchTime TO Choice27.touchTime }
-Group7.AddRoute(TouchSensor538.EventTouchTime, FieldVal146);
+SafeAddRoute(Group7, TouchSensor538.EventTouchTime, FieldVal146);
 { ROUTE Choice27.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal147, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal147, Switch8.FdWhichChoice.EventIn);
 Transform551 := TTransformNode.Create;
 Transform551.Translation := Vector3(48, -20.6, 0);
 TouchSensor552 := TTouchSensorNode.Create;
@@ -19558,9 +19573,9 @@ Shape558.Geometry := IndexedFaceSet561;
 Transform551.FdChildren.Add(Shape558);
 Group7.FdChildren.Add(Transform551);
 { ROUTE JinUpperLipRaiser_Sensor.touchTime TO Choice28.touchTime }
-Group7.AddRoute(TouchSensor552.EventTouchTime, FieldVal151);
+SafeAddRoute(Group7, TouchSensor552.EventTouchTime, FieldVal151);
 { ROUTE Choice28.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal152, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal152, Switch8.FdWhichChoice.EventIn);
 Transform565 := TTransformNode.Create;
 Transform565.Translation := Vector3(48, -23.599999999999994, 0);
 TouchSensor566 := TTouchSensorNode.Create;
@@ -19602,9 +19617,9 @@ Shape572.Geometry := IndexedFaceSet575;
 Transform565.FdChildren.Add(Shape572);
 Group7.FdChildren.Add(Transform565);
 { ROUTE JinWink_Sensor.touchTime TO Choice29.touchTime }
-Group7.AddRoute(TouchSensor566.EventTouchTime, FieldVal156);
+SafeAddRoute(Group7, TouchSensor566.EventTouchTime, FieldVal156);
 { ROUTE Choice29.choice TO SceneSwitcher.whichChoice }
-Group7.AddRoute(FieldVal157, Switch8.FdWhichChoice.EventIn);
+SafeAddRoute(Group7, FieldVal157, Switch8.FdWhichChoice.EventIn);
 Group5.FdChildren.Add(Group7);
 X3D0.AddChildren([Group5]);
 end;

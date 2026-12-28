@@ -14,7 +14,22 @@ function HandleKeyflowerprotoScripts(const AKey: String; const AShift: Boolean =
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions;
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -987,7 +1002,7 @@ ComposedShader33.Language := slGLSL;
 FieldVal34 := TSFNode.CreateUndefined(ComposedShader33, True, 'cube');
 ComposedShader33.AddCustomFieldOrEvent(FieldVal34);
 FieldVal34.Value := ComposedCubeMapTexture26;
-FieldVal36 := TSFVec3f.Create(ComposedShader33, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+FieldVal36 := TSFVec3f.Create(ComposedShader33, False, 'chromaticDispersion', Vector3(0.98, 1, 1.033));
 ComposedShader33.AddCustomFieldOrEvent(FieldVal36);
 FieldVal37 := TSFFloat.CreateEvent(ComposedShader33, 'bias', True);
 ComposedShader33.AddCustomFieldOrEvent(FieldVal37);
@@ -1059,21 +1074,21 @@ TimeSensor59.CycleInterval := 5;
 TimeSensor59.Loop := True;
 Transform22.FdChildren.Add(TimeSensor59);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-Transform22.AddRoute(TimeSensor59.AnyEvent('fraction_changed', True), FieldVal52);
+SafeAddRoute(Transform22, TimeSensor59.AnyEvent('fraction_changed', False), FieldVal52);
 { ROUTE Animate.translation_changed TO transform.set_translation }
-Transform22.AddRoute(FieldVal50.EventOut, Transform22.FdTranslation.EventIn);
+SafeAddRoute(Transform22, FieldVal50.EventOut, Transform22.AnyEvent('set_translation', False));
 { ROUTE Animate.a TO shader.a }
-Transform22.AddRoute(FieldVal53, FieldVal40);
+SafeAddRoute(Transform22, FieldVal53, FieldVal40);
 { ROUTE Animate.b TO shader.b }
-Transform22.AddRoute(FieldVal54, FieldVal41);
+SafeAddRoute(Transform22, FieldVal54, FieldVal41);
 { ROUTE Animate.c TO shader.c }
-Transform22.AddRoute(FieldVal55, FieldVal42);
+SafeAddRoute(Transform22, FieldVal55, FieldVal42);
 { ROUTE Animate.d TO shader.d }
-Transform22.AddRoute(FieldVal56, FieldVal43);
+SafeAddRoute(Transform22, FieldVal56, FieldVal43);
 { ROUTE Animate.tdelta TO shader.tdelta }
-Transform22.AddRoute(FieldVal57, FieldVal44);
+SafeAddRoute(Transform22, FieldVal57, FieldVal44);
 { ROUTE Animate.pdelta TO shader.pdelta }
-Transform22.AddRoute(FieldVal58, FieldVal45);
+SafeAddRoute(Transform22, FieldVal58, FieldVal45);
 ProtoDeclare17.Node.FdChildren.Add(Transform22);
 X3D0.AddPrototype(ProtoDeclare17);
 X3D0.AddChildren([Group16]);

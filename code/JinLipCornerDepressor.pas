@@ -10,7 +10,22 @@ function CreateJinLipCornerDepressor: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -47883,101 +47898,101 @@ HAnimJoint28.FdChildren.Add(HAnimJoint33);
 HAnimHumanoid27.FdSkeleton.Add(HAnimJoint28);
 Group22.FdChildren.Add(HAnimHumanoid27);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Lower_teeth_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer44.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer44.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Tongue_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer418.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer418.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Upper_teeth_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer427.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer427.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Mid_upper_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer238.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer238.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Neck_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer256.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer256.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Occipital_scalp_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer265.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer265.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_ear_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer111.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer111.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Mid_forehead_MorphInterpolator_JinLipCornerDepressor.weight }
 end;
 
 procedure InitJinLipCornerDepressorPart1081;
 begin
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer220.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer220.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_forehead_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer129.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer129.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Glabella_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer75.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer75.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Chin_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer66.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer66.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_lower_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer147.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer147.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Center_lower_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer57.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer57.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_eyebrow_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer120.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer120.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_bulbar_conjunctiva_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer84.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer84.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_temple_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer183.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer183.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Mid_nasal_dorsum_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer229.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer229.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Nasal_tip_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer247.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer247.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_nostril_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer165.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer165.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_dorsum_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer102.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer102.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_nasolabial_cheek_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer156.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer156.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_cheek_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer93.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer93.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_upper_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer210.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer210.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_upper_cutaneous_lip_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer192.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer192.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Philtrum_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer274.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer274.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_forehead_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer328.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer328.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_eyebrow_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer319.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer319.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_upper_eyelid_MorphInterpolator_JinLipCornerDepressor.weight }
 end;
 
 procedure InitJinLipCornerDepressorPart1082;
 begin
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer201.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer201.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_lower_eyelid_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer138.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer138.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Left_pupil_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer174.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer174.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_ear_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer310.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer310.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_cheek_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer292.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer292.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_dorsum_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer301.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer301.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_bulbar_conjunctiva_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer283.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer283.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_lower_eyelid_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer337.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer337.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_nasolabial_cheek_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer355.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer355.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_nostril_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer364.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer364.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_pupil_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer373.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer373.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_temple_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer382.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer382.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_upper_cutaneous_lip_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer391.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer391.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_upper_eyelid_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer400.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer400.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_upper_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer409.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer409.FdWeight.EventIn);
 { ROUTE AnimationAdapter_JinLipCornerDepressor.value_changed TO Right_lower_vermillion_lip_MorphInterpolator_JinLipCornerDepressor.weight }
-Group22.AddRoute(ScalarInterpolator26.AnyEvent('value_changed', True), HAnimDisplacer346.FdWeight.EventIn);
+SafeAddRoute(Group22, ScalarInterpolator26.AnyEvent('value_changed', False), HAnimDisplacer346.FdWeight.EventIn);
 { ROUTE JinLipCornerDepressor_Clock.fraction_changed TO AnimationAdapter_JinLipCornerDepressor.set_fraction }
-Group22.AddRoute(TimeSensor24.AnyEvent('fraction_changed', True), ScalarInterpolator26.EventSet_fraction);
+SafeAddRoute(Group22, TimeSensor24.AnyEvent('fraction_changed', False), ScalarInterpolator26.EventSet_fraction);
 X3D0.AddChildren([Group22]);
 end;
 

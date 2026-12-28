@@ -10,7 +10,7 @@ function Createqq3: TX3DRootNode;
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors;
+uses Classes, SysUtils, X3DLoad, CastleVectors, CastleLog;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -140,13 +140,35 @@ Group10.FdChildren.Add(Viewpoint28);
 Transform29 := TTransformNode.Create;
 Transform29.Translation := Vector3(0, -2.5, 0);
 ProtoInstance30 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
-ProtoInstance30Inst := ProtoInstance30.Instantiate;
-Transform29.FdChildren.Add(ProtoInstance30Inst);
+ProtoInstance30Inst := nil;
+if ProtoInstance30 <> nil then
+  try
+    ProtoInstance30Inst := ProtoInstance30.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance30);
+      ProtoInstance30Inst := nil;
+    end;
+  end;
+if ProtoInstance30Inst <> nil then Transform29.FdChildren.Add(ProtoInstance30Inst);
 Group10.FdChildren.Add(Transform29);
 Transform31 := TTransformNode.Create;
 ProtoInstance32 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
-ProtoInstance32Inst := ProtoInstance32.Instantiate;
-Transform31.FdChildren.Add(ProtoInstance32Inst);
+ProtoInstance32Inst := nil;
+if ProtoInstance32 <> nil then
+  try
+    ProtoInstance32Inst := ProtoInstance32.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance32);
+      ProtoInstance32Inst := nil;
+    end;
+  end;
+if ProtoInstance32Inst <> nil then Transform31.FdChildren.Add(ProtoInstance32Inst);
 Group10.FdChildren.Add(Transform31);
 Transform33 := TTransformNode.Create;
 Transform33.Translation := Vector3(0, 2.5, 0);
@@ -155,8 +177,19 @@ end;
 procedure Initqq3Part2;
 begin
 ProtoInstance34 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
-ProtoInstance34Inst := ProtoInstance34.Instantiate;
-Transform33.FdChildren.Add(ProtoInstance34Inst);
+ProtoInstance34Inst := nil;
+if ProtoInstance34 <> nil then
+  try
+    ProtoInstance34Inst := ProtoInstance34.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance34);
+      ProtoInstance34Inst := nil;
+    end;
+  end;
+if ProtoInstance34Inst <> nil then Transform33.FdChildren.Add(ProtoInstance34Inst);
 Group10.FdChildren.Add(Transform33);
 X3D0.AddChildren([Group10]);
 end;

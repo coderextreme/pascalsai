@@ -14,7 +14,22 @@ function HandleKeyflowersScripts(const AKey: String; const AShift: Boolean = Fal
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions;
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -1025,7 +1040,7 @@ Appearance23.Texture := ComposedCubeMapTexture25;
 { <field name='cube' type='SFNode' accessType="inputOutput"> }
 { <ComposedCubeMapTexture USE="texture"/> }
 { </field> }
-{ <field name='chromaticDispertion' accessType='initializeOnly' type='SFVec3f' value='0.98 1.0 1.033'></field> }
+{ <field name='chromaticDispersion' accessType='initializeOnly' type='SFVec3f' value='0.98 1.0 1.033'></field> }
 { <field name='bias' type='SFFloat' accessType='inputOutput' value='0.5'></field> }
 { <field name='scale' type='SFFloat' accessType='inputOutput' value='0.5'></field> }
 { <field name='power' type='SFFloat' accessType='inputOutput' value='2'></field> }
@@ -1048,7 +1063,7 @@ ComposedShader32.Language := slGLSL;
 FieldVal33 := TSFNode.CreateUndefined(ComposedShader32, True, 'cube');
 ComposedShader32.AddCustomFieldOrEvent(FieldVal33);
 FieldVal33.Value := ComposedCubeMapTexture25;
-FieldVal35 := TSFVec3f.Create(ComposedShader32, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+FieldVal35 := TSFVec3f.Create(ComposedShader32, False, 'chromaticDispersion', Vector3(0.98, 1, 1.033));
 ComposedShader32.AddCustomFieldOrEvent(FieldVal35);
 FieldVal36 := TSFFloat.CreateEvent(ComposedShader32, 'bias', True);
 ComposedShader32.AddCustomFieldOrEvent(FieldVal36);
@@ -1116,25 +1131,25 @@ TimeSensor58.CycleInterval := 5;
 TimeSensor58.Loop := True;
 ProtoDeclare19.Node.FdChildren.Add(TimeSensor58);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-ProtoDeclare19.Node.AddRoute(TimeSensor58.AnyEvent('fraction_changed', True), FieldVal51);
+SafeAddRoute(ProtoDeclare19.Node, TimeSensor58.AnyEvent('fraction_changed', False), FieldVal51);
 { ROUTE Animate.translation_changed TO animate_transform.set_translation }
-ProtoDeclare19.Node.AddRoute(FieldVal49.EventOut, Transform21.FdTranslation.EventIn);
+SafeAddRoute(ProtoDeclare19.Node, FieldVal49.EventOut, Transform21.AnyEvent('set_translation', False));
 { ROUTE Animate.a TO x_ite.a }
-ProtoDeclare19.Node.AddRoute(FieldVal52.EventOut, FieldVal39);
+SafeAddRoute(ProtoDeclare19.Node, FieldVal52.EventOut, FieldVal39);
 { ROUTE Animate.b TO x_ite.b }
-ProtoDeclare19.Node.AddRoute(FieldVal53.EventOut, FieldVal40);
+SafeAddRoute(ProtoDeclare19.Node, FieldVal53.EventOut, FieldVal40);
 { ROUTE Animate.c TO x_ite.c }
-ProtoDeclare19.Node.AddRoute(FieldVal54.EventOut, FieldVal41);
+SafeAddRoute(ProtoDeclare19.Node, FieldVal54.EventOut, FieldVal41);
 { ROUTE Animate.d TO x_ite.d }
-ProtoDeclare19.Node.AddRoute(FieldVal55.EventOut, FieldVal42);
+SafeAddRoute(ProtoDeclare19.Node, FieldVal55.EventOut, FieldVal42);
 { ROUTE Animate.pdelta TO x_ite.pdelta }
-ProtoDeclare19.Node.AddRoute(FieldVal57.EventOut, FieldVal44);
+SafeAddRoute(ProtoDeclare19.Node, FieldVal57.EventOut, FieldVal44);
 end;
 
 procedure InitflowersPart4;
 begin
 { ROUTE Animate.tdelta TO x_ite.tdelta }
-ProtoDeclare19.Node.AddRoute(FieldVal56.EventOut, FieldVal43);
+SafeAddRoute(ProtoDeclare19.Node, FieldVal56.EventOut, FieldVal43);
 { <ROUTE fromNode='Animate' fromField='a' toNode='x3dom' toField='a'/> }
 { <ROUTE fromNode='Animate' fromField='b' toNode='x3dom' toField='b'/> }
 { <ROUTE fromNode='Animate' fromField='c' toNode='x3dom' toField='c'/> }
@@ -1143,14 +1158,47 @@ ProtoDeclare19.Node.AddRoute(FieldVal56.EventOut, FieldVal43);
 { <ROUTE fromNode='Animate' fromField='tdelta' toNode='x3dom' toField='tdelta'/> }
 X3D0.AddPrototype(ProtoDeclare19);
 ProtoInstance67 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare19);
-ProtoInstance67Inst := ProtoInstance67.Instantiate;
-Group16.FdChildren.Add(ProtoInstance67Inst);
+ProtoInstance67Inst := nil;
+if ProtoInstance67 <> nil then
+  try
+    ProtoInstance67Inst := ProtoInstance67.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance67);
+      ProtoInstance67Inst := nil;
+    end;
+  end;
+if ProtoInstance67Inst <> nil then Group16.FdChildren.Add(ProtoInstance67Inst);
 ProtoInstance68 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare19);
-ProtoInstance68Inst := ProtoInstance68.Instantiate;
-Group16.FdChildren.Add(ProtoInstance68Inst);
+ProtoInstance68Inst := nil;
+if ProtoInstance68 <> nil then
+  try
+    ProtoInstance68Inst := ProtoInstance68.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance68);
+      ProtoInstance68Inst := nil;
+    end;
+  end;
+if ProtoInstance68Inst <> nil then Group16.FdChildren.Add(ProtoInstance68Inst);
 ProtoInstance69 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare19);
-ProtoInstance69Inst := ProtoInstance69.Instantiate;
-Group16.FdChildren.Add(ProtoInstance69Inst);
+ProtoInstance69Inst := nil;
+if ProtoInstance69 <> nil then
+  try
+    ProtoInstance69Inst := ProtoInstance69.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance69);
+      ProtoInstance69Inst := nil;
+    end;
+  end;
+if ProtoInstance69Inst <> nil then Group16.FdChildren.Add(ProtoInstance69Inst);
 X3D0.AddChildren([Group16]);
 end;
 

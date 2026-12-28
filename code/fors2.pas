@@ -14,7 +14,22 @@ function HandleKeyfors2Scripts(const AKey: String; const AShift: Boolean = False
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -1512,13 +1527,13 @@ TimeSensor27.CycleInterval := 3;
 TimeSensor27.Loop := True;
 Group15.FdChildren.Add(TimeSensor27);
 { ROUTE nodeClock.cycleTime TO MoveBall.set_cycle }
-Group15.AddRoute(TimeSensor27.EventCycleTime, FieldVal25);
+SafeAddRoute(Group15, TimeSensor27.EventCycleTime, FieldVal25);
 { ROUTE nodeClock.fraction_changed TO NodePosition.set_fraction }
-Group15.AddRoute(TimeSensor27.AnyEvent('fraction_changed', True), PositionInterpolator21.EventSet_fraction);
+SafeAddRoute(Group15, TimeSensor27.AnyEvent('fraction_changed', False), PositionInterpolator21.EventSet_fraction);
 { ROUTE MoveBall.keyValue TO NodePosition.keyValue }
-Group15.AddRoute(FieldVal26, PositionInterpolator21.FdKeyValue.EventIn);
+SafeAddRoute(Group15, FieldVal26, PositionInterpolator21.FdKeyValue.EventIn);
 { ROUTE NodePosition.value_changed TO transform.set_translation }
-Group15.AddRoute(PositionInterpolator21.AnyEvent('value_changed', True), Transform16.FdTranslation.EventIn);
+SafeAddRoute(Group15, PositionInterpolator21.AnyEvent('value_changed', False), Transform16.AnyEvent('set_translation', False));
 ProtoDeclare11.Node.FdChildren.Add(Group15);
 X3D0.AddPrototype(ProtoDeclare11);
 ProtoDeclare32 := CreateEmptyPrototype('cyl');
@@ -1568,34 +1583,67 @@ Script42.SetUrl(['compiled:' + LineEnding +
   'endB=Script42_endB']);
 Group37.FdChildren.Add(Script42);
 { ROUTE MoveCylinder.spine TO extrusion.set_spine }
-Group37.AddRoute(FieldVal43.EventOut, Extrusion39.EventSet_spine);
+SafeAddRoute(Group37, FieldVal43.EventOut, Extrusion39.EventSet_spine);
 ProtoDeclare32.Node.FdChildren.Add(Group37);
 X3D0.AddPrototype(ProtoDeclare32);
 Transform47 := TTransformNode.Create;
 Transform47.Scale := Vector3(0.1, 0.1, 0.1);
 ProtoInstance48 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
 ProtoInstance48.X3DName := 'nodeA';
-if ProtoInstance48.Field('position') <> nil then (ProtoInstance48.Field('position') as TSFVec3f).Value := Vector3(-50, -50, -50);
-ProtoInstance48Inst := ProtoInstance48.Instantiate;
-Transform47.FdChildren.Add(ProtoInstance48Inst);
+if (ProtoInstance48 <> nil) and (ProtoInstance48.Field('position') <> nil) then (ProtoInstance48.Field('position') as TSFVec3f).Value := Vector3(-50, -50, -50);
+ProtoInstance48Inst := nil;
+if ProtoInstance48 <> nil then
+  try
+    ProtoInstance48Inst := ProtoInstance48.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance48);
+      ProtoInstance48Inst := nil;
+    end;
+  end;
+if ProtoInstance48Inst <> nil then Transform47.FdChildren.Add(ProtoInstance48Inst);
 end;
 
 procedure Initfors2Part3;
 begin
 ProtoInstance50 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare11);
 ProtoInstance50.X3DName := 'nodeB';
-if ProtoInstance50.Field('position') <> nil then (ProtoInstance50.Field('position') as TSFVec3f).Value := Vector3(50, 50, 50);
-ProtoInstance50Inst := ProtoInstance50.Instantiate;
-Transform47.FdChildren.Add(ProtoInstance50Inst);
+if (ProtoInstance50 <> nil) and (ProtoInstance50.Field('position') <> nil) then (ProtoInstance50.Field('position') as TSFVec3f).Value := Vector3(50, 50, 50);
+ProtoInstance50Inst := nil;
+if ProtoInstance50 <> nil then
+  try
+    ProtoInstance50Inst := ProtoInstance50.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance50);
+      ProtoInstance50Inst := nil;
+    end;
+  end;
+if ProtoInstance50Inst <> nil then Transform47.FdChildren.Add(ProtoInstance50Inst);
 ProtoInstance52 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare32);
 ProtoInstance52.X3DName := 'linkA';
-ProtoInstance52Inst := ProtoInstance52.Instantiate;
-Transform47.FdChildren.Add(ProtoInstance52Inst);
+ProtoInstance52Inst := nil;
+if ProtoInstance52 <> nil then
+  try
+    ProtoInstance52Inst := ProtoInstance52.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance52);
+      ProtoInstance52Inst := nil;
+    end;
+  end;
+if ProtoInstance52Inst <> nil then Transform47.FdChildren.Add(ProtoInstance52Inst);
 Group10.FdChildren.Add(Transform47);
 { ROUTE nodeA.position TO linkA.positionA }
-Group10.AddRoute(ProtoInstance48.FieldOrEvent('position'), ProtoInstance52.FieldOrEvent('positionA'));
+if (ProtoInstance48 <> nil) and (ProtoInstance52 <> nil) then SafeAddRoute(Group10, ProtoInstance48.FieldOrEvent('position'), ProtoInstance52.FieldOrEvent('positionA'));
 { ROUTE nodeB.position TO linkA.positionB }
-Group10.AddRoute(ProtoInstance50.FieldOrEvent('position'), ProtoInstance52.FieldOrEvent('positionB'));
+if (ProtoInstance50 <> nil) and (ProtoInstance52 <> nil) then SafeAddRoute(Group10, ProtoInstance50.FieldOrEvent('position'), ProtoInstance52.FieldOrEvent('positionB'));
 X3D0.AddChildren([Group10]);
 end;
 

@@ -14,7 +14,22 @@ function HandleKeyJoeExampleScripts(const AKey: String; const AShift: Boolean = 
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TScript4Script_JsTimerKind = (TScript4Script_tkSayLater, TScript4Script_tkDelayedBeep, TScript4Script_tkGeneric);
@@ -684,11 +699,11 @@ begin
 TouchSensor15.X3DName := 'TS';
 Group3.FdChildren.Add(TouchSensor15);
 { ROUTE TS.isOver TO OpenVault.combinationEntered }
-Group3.AddRoute(TouchSensor15.EventIsOver, FieldVal6);
+SafeAddRoute(Group3, TouchSensor15.EventIsOver, FieldVal6);
 { ROUTE TS.touchTime TO OpenVault.openVault }
-Group3.AddRoute(TouchSensor15.EventTouchTime, FieldVal5);
+SafeAddRoute(Group3, TouchSensor15.EventTouchTime, FieldVal5);
 { ROUTE OpenVault.vaultUnlocked TO Click.startTime }
-Group3.AddRoute(FieldVal7, AudioClip14.FdStartTime.EventIn);
+SafeAddRoute(Group3, FieldVal7, AudioClip14.FdStartTime.EventIn);
 X3D0.AddChildren([Group3]);
 end;
 

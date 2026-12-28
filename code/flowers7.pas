@@ -14,7 +14,22 @@ function HandleKeyflowers7Scripts(const AKey: String; const AShift: Boolean = Fa
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions;
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TScript62Script_JsTimerKind = (TScript62Script_tkSayLater, TScript62Script_tkDelayedBeep, TScript62Script_tkGeneric);
@@ -1790,7 +1805,7 @@ ComposedShader31.Language := slGLSL;
 FieldVal32 := TSFNode.CreateUndefined(ComposedShader31, True, 'cube');
 ComposedShader31.AddCustomFieldOrEvent(FieldVal32);
 FieldVal32.Value := ComposedCubeMapTexture24;
-FieldVal34 := TSFVec3f.Create(ComposedShader31, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+FieldVal34 := TSFVec3f.Create(ComposedShader31, False, 'chromaticDispersion', Vector3(0.98, 1, 1.033));
 ComposedShader31.AddCustomFieldOrEvent(FieldVal34);
 FieldVal35 := TSFFloat.Create(ComposedShader31, True, 'bias', 0.5);
 ComposedShader31.AddCustomFieldOrEvent(FieldVal35);
@@ -1829,7 +1844,7 @@ ComposedShader46.Language := slGLSL;
 FieldVal47 := TSFNode.CreateUndefined(ComposedShader46, True, 'cube');
 ComposedShader46.AddCustomFieldOrEvent(FieldVal47);
 FieldVal47.Value := ComposedCubeMapTexture24;
-FieldVal49 := TSFVec3f.Create(ComposedShader46, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+FieldVal49 := TSFVec3f.Create(ComposedShader46, False, 'chromaticDispersion', Vector3(0.98, 1, 1.033));
 ComposedShader46.AddCustomFieldOrEvent(FieldVal49);
 FieldVal50 := TSFFloat.CreateEvent(ComposedShader46, 'bias', True);
 ComposedShader46.AddCustomFieldOrEvent(FieldVal50);
@@ -1936,31 +1951,31 @@ TimeSensor85.CycleInterval := 5;
 TimeSensor85.Loop := True;
 Group16.FdChildren.Add(TimeSensor85);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-Group16.AddRoute(TimeSensor85.AnyEvent('fraction_changed', True), FieldVal78);
+SafeAddRoute(Group16, TimeSensor85.AnyEvent('fraction_changed', False), FieldVal78);
 { ROUTE Animate.a TO x_ite.a }
-Group16.AddRoute(FieldVal79.EventOut, FieldVal53);
+SafeAddRoute(Group16, FieldVal79.EventOut, FieldVal53);
 { ROUTE Animate.b TO x_ite.b }
-Group16.AddRoute(FieldVal80.EventOut, FieldVal54);
+SafeAddRoute(Group16, FieldVal80.EventOut, FieldVal54);
 { ROUTE Animate.c TO x_ite.c }
-Group16.AddRoute(FieldVal81.EventOut, FieldVal55);
+SafeAddRoute(Group16, FieldVal81.EventOut, FieldVal55);
 { ROUTE Animate.d TO x_ite.d }
-Group16.AddRoute(FieldVal82.EventOut, FieldVal56);
+SafeAddRoute(Group16, FieldVal82.EventOut, FieldVal56);
 { ROUTE Animate.pdelta TO x_ite.pdelta }
-Group16.AddRoute(FieldVal84.EventOut, FieldVal58);
+SafeAddRoute(Group16, FieldVal84.EventOut, FieldVal58);
 { ROUTE Animate.tdelta TO x_ite.tdelta }
-Group16.AddRoute(FieldVal83.EventOut, FieldVal57);
+SafeAddRoute(Group16, FieldVal83.EventOut, FieldVal57);
 { ROUTE Animate.a TO x3dom.a }
-Group16.AddRoute(FieldVal79.EventOut, FieldVal38.EventIn);
+SafeAddRoute(Group16, FieldVal79.EventOut, FieldVal38.EventIn);
 { ROUTE Animate.b TO x3dom.b }
-Group16.AddRoute(FieldVal80.EventOut, FieldVal39.EventIn);
+SafeAddRoute(Group16, FieldVal80.EventOut, FieldVal39.EventIn);
 { ROUTE Animate.c TO x3dom.c }
-Group16.AddRoute(FieldVal81.EventOut, FieldVal40.EventIn);
+SafeAddRoute(Group16, FieldVal81.EventOut, FieldVal40.EventIn);
 { ROUTE Animate.d TO x3dom.d }
-Group16.AddRoute(FieldVal82.EventOut, FieldVal41.EventIn);
+SafeAddRoute(Group16, FieldVal82.EventOut, FieldVal41.EventIn);
 { ROUTE Animate.pdelta TO x3dom.pdelta }
-Group16.AddRoute(FieldVal84.EventOut, FieldVal43.EventIn);
+SafeAddRoute(Group16, FieldVal84.EventOut, FieldVal43.EventIn);
 { ROUTE Animate.tdelta TO x3dom.tdelta }
-Group16.AddRoute(FieldVal83.EventOut, FieldVal42.EventIn);
+SafeAddRoute(Group16, FieldVal83.EventOut, FieldVal42.EventIn);
 X3D0.AddChildren([Group16]);
 end;
 

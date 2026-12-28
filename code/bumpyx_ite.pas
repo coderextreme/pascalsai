@@ -124,7 +124,7 @@ Appearance23.Texture := ComposedCubeMapTexture25;
 ComposedShader32 := TComposedShaderNode.Create;
 ComposedShader32.X3DName := 'x_iteShader';
 ComposedShader32.Language := slGLSL;
-FieldVal33 := TSFVec3f.CreateEvent(ComposedShader32, 'chromaticDispertion', True);
+FieldVal33 := TSFVec3f.CreateEvent(ComposedShader32, 'chromaticDispersion', True);
 ComposedShader32.AddCustomFieldOrEvent(FieldVal33);
 FieldVal34 := TSFNode.CreateUndefined(ComposedShader32, True, 'cube');
 ComposedShader32.AddCustomFieldOrEvent(FieldVal34);

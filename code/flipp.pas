@@ -10,7 +10,22 @@ function Createflipp: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -3853,15 +3868,15 @@ CoordinateInterpolator24.FdKeyValue.Items.Add(Vector3(260.278, 13.1461, 73.15));
 CoordinateInterpolator24.FdKeyValue.Items.Add(Vector3(263.392, 37.7359, 21.59));
 Group9.FdChildren.Add(CoordinateInterpolator24);
 { ROUTE ci.value_changed TO pointList.set_point }
-Group9.AddRoute(CoordinateInterpolator24.AnyEvent('value_changed', True), Coordinate21.FdPoint.EventIn);
+SafeAddRoute(Group9, CoordinateInterpolator24.AnyEvent('value_changed', False), Coordinate21.AnyEvent('set_point', False));
 { ROUTE si.value_changed TO ci.set_fraction }
-Group9.AddRoute(ScalarInterpolator23.AnyEvent('value_changed', True), CoordinateInterpolator24.EventSet_fraction);
+SafeAddRoute(Group9, ScalarInterpolator23.AnyEvent('value_changed', False), CoordinateInterpolator24.EventSet_fraction);
 { ROUTE ts.fraction_changed TO si.set_fraction }
 end;
 
 procedure InitflippPart87;
 begin
-Group9.AddRoute(TimeSensor22.AnyEvent('fraction_changed', True), ScalarInterpolator23.EventSet_fraction);
+SafeAddRoute(Group9, TimeSensor22.AnyEvent('fraction_changed', False), ScalarInterpolator23.EventSet_fraction);
 X3D0.AddChildren([Group9]);
 end;
 

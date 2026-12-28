@@ -10,7 +10,22 @@ function CreateHAnimPoseExample: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -432,7 +447,7 @@ TouchSensor73.X3DName := 'T_PoseTouchSensor';
 TouchSensor73.Description := 'select to move shoulders to "T" pose, leave other joints unchanged';
 Transform64.FdChildren.Add(TouchSensor73);
 { ROUTE T_PoseTouchSensor.isActive TO T_Pose.commencePose }
-Transform64.AddRoute(TouchSensor73.EventIsActive, HAnimPose27.EventCommencePose);
+SafeAddRoute(Transform64, TouchSensor73.EventIsActive, HAnimPose27.EventCommencePose);
 Group57.FdChildren.Add(Transform64);
 Transform75 := TTransformNode.Create;
 Transform75.X3DName := 'A_PoseInterface';
@@ -456,7 +471,7 @@ TouchSensor83.X3DName := 'A_PoseTouchSensor';
 TouchSensor83.Description := 'select to move shoulders to "A" pose, leave other joints unchanged';
 Transform75.FdChildren.Add(TouchSensor83);
 { ROUTE A_PoseTouchSensor.isActive TO A_Pose.commencePose }
-Transform75.AddRoute(TouchSensor83.EventIsActive, HAnimPose31.EventCommencePose);
+SafeAddRoute(Transform75, TouchSensor83.EventIsActive, HAnimPose31.EventCommencePose);
 Group57.FdChildren.Add(Transform75);
 Transform85 := TTransformNode.Create;
 Transform85.X3DName := 'TouchDown_PoseInterface';
@@ -484,7 +499,7 @@ TouchSensor93.X3DName := 'TouchDown_PoseTouchSensor';
 TouchSensor93.Description := 'select to transition all joints to TouchDown pose';
 Transform85.FdChildren.Add(TouchSensor93);
 { ROUTE TouchDown_PoseTouchSensor.isActive TO TouchDown_Pose.commencePose }
-Transform85.AddRoute(TouchSensor93.EventIsActive, HAnimPose34.EventCommencePose);
+SafeAddRoute(Transform85, TouchSensor93.EventIsActive, HAnimPose34.EventCommencePose);
 Group57.FdChildren.Add(Transform85);
 Transform95 := TTransformNode.Create;
 Transform95.X3DName := 'I_PoseInterface';
@@ -508,7 +523,7 @@ TouchSensor103.X3DName := 'I_PoseTouchSensor';
 TouchSensor103.Description := 'select to transition all joints to "I" pose';
 Transform95.FdChildren.Add(TouchSensor103);
 { ROUTE I_PoseTouchSensor.isActive TO I_Pose.commencePose }
-Transform95.AddRoute(TouchSensor103.EventIsActive, HAnimPose51.EventCommencePose);
+SafeAddRoute(Transform95, TouchSensor103.EventIsActive, HAnimPose51.EventCommencePose);
 Group57.FdChildren.Add(Transform95);
 Transform105 := TTransformNode.Create;
 end;
@@ -535,7 +550,7 @@ TouchSensor113.X3DName := 'FaceLeftTouchSensor';
 TouchSensor113.Description := 'select to rotate body and Face Left, leave other joints unchanged';
 Transform105.FdChildren.Add(TouchSensor113);
 { ROUTE FaceLeftTouchSensor.isActive TO FaceLeft_Pose.commencePose }
-Transform105.AddRoute(TouchSensor113.EventIsActive, HAnimPose53.EventCommencePose);
+SafeAddRoute(Transform105, TouchSensor113.EventIsActive, HAnimPose53.EventCommencePose);
 Group57.FdChildren.Add(Transform105);
 Transform115 := TTransformNode.Create;
 Transform115.X3DName := 'FaceRightPoseInterface';
@@ -563,7 +578,7 @@ TouchSensor123.X3DName := 'FaceRightTouchSensor';
 TouchSensor123.Description := 'select to rotate body and Face Right, leave other joints unchanged';
 Transform115.FdChildren.Add(TouchSensor123);
 { ROUTE FaceRightTouchSensor.isActive TO FaceRight_Pose.commencePose }
-Transform115.AddRoute(TouchSensor123.EventIsActive, HAnimPose55.EventCommencePose);
+SafeAddRoute(Transform115, TouchSensor123.EventIsActive, HAnimPose55.EventCommencePose);
 Group57.FdChildren.Add(Transform115);
 Transform125 := TTransformNode.Create;
 Transform125.X3DName := 'AnimatePosesInterface';
@@ -607,11 +622,11 @@ ScalarInterpolator136.SetKey([0, 0.05, 0.45, 0.55, 0.95, 1]);
 ScalarInterpolator136.SetKeyValue([0, 0, 1, 1, 0, 0]);
 Transform125.FdChildren.Add(ScalarInterpolator136);
 { ROUTE AnimatePosesTouchSensor.touchTime TO AnimatePosesClock.startTime }
-Transform125.AddRoute(TouchSensor134.EventTouchTime, TimeSensor135.FdStartTime.EventIn);
+SafeAddRoute(Transform125, TouchSensor134.EventTouchTime, TimeSensor135.FdStartTime.EventIn);
 { ROUTE AnimatePosesClock.fraction_changed TO AnimatePosesLoopInterpolator.set_fraction }
-Transform125.AddRoute(TimeSensor135.AnyEvent('fraction_changed', True), ScalarInterpolator136.EventSet_fraction);
+SafeAddRoute(Transform125, TimeSensor135.AnyEvent('fraction_changed', False), ScalarInterpolator136.EventSet_fraction);
 { ROUTE AnimatePosesLoopInterpolator.value_changed TO I_Pose.set_fraction }
-Transform125.AddRoute(ScalarInterpolator136.AnyEvent('value_changed', True), HAnimPose51.EventSet_fraction);
+SafeAddRoute(Transform125, ScalarInterpolator136.AnyEvent('value_changed', False), HAnimPose51.EventSet_fraction);
 Group57.FdChildren.Add(Transform125);
 Transform140 := TTransformNode.Create;
 Transform140.X3DName := 'ResetDefaultPoseInterface';
@@ -635,7 +650,7 @@ TouchSensor148.X3DName := 'ResetPoseTouchSensor';
 TouchSensor148.Description := 'select to immediately Rezero All Joints (to default "I" Pose) by sending resetAllJoints event';
 Transform140.FdChildren.Add(TouchSensor148);
 { ROUTE ResetPoseTouchSensor.isActive TO FaceLeft_Pose.resetAllJoints }
-Transform140.AddRoute(TouchSensor148.EventIsActive, HAnimPose53.EventResetAllJoints);
+SafeAddRoute(Transform140, TouchSensor148.EventIsActive, HAnimPose53.EventResetAllJoints);
 Group57.FdChildren.Add(Transform140);
 Group17.FdChildren.Add(Group57);
 { not needed for native node implementation <Group DEF='HandleInlineLoadsensorRouting'> <ROUTE fromField='isLoaded' fromNode='HumanoidInlineLoadSensor' toField='commencePose' toNode='A_Pose'/> <ROUTE fromField='isLoaded' fromNode='HumanoidInlineLoadSensor' toField='commencePose' toNode='H_Pose'/> <ROUTE fromField='isLoaded' fromNode='HumanoidInlineLoadSensor' toField='commencePose' toNode='I_Pose'/> <ROUTE fromField='isLoaded' fromNode='HumanoidInlineLoadSensor' toField='commencePose' toNode='T_Pose'/> <ROUTE fromField='isLoaded' fromNode='HumanoidInlineLoadSensor' toField='commencePose' toNode='FaceLeft_Pose'/> <ROUTE fromField='isLoaded' fromNode='HumanoidInlineLoadSensor' toField='commencePose' toNode='FaceRight_Pose'/> <ROUTE fromField='isLoaded' fromNode='HumanoidInlineLoadSensor' toField='commencePose' toNode='TouchDown_Pose'/> </Group> }

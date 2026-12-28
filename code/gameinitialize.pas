@@ -107,7 +107,6 @@ gridBack,
 GridXZ_20x20Fixed,
 HalloweenPumpkinLanternKnight,
 HAnimBehaviorPrototypes,
-hanimdisplacersupport,
 HAnimGimbalJointController22,
 HAnimGimbalJointController23,
 HAnimModelFootLeft,
@@ -322,7 +321,7 @@ const
   { Shadow volumes are finicky; set false to check plain lighting first. }
   UseShadows = false;
   { Seconds each scene stays on screen before advancing. }
-  SceneViewDuration = 5.0;
+  SceneViewDuration = 0.1;
 
 type
   TCreateRootFunc = function: TX3DRootNode;
@@ -494,13 +493,9 @@ AddEntry('fors', @Createfors, @RegisterforsScripts, @DetachforsScripts);
 AddEntry('freewrlflowers', @Createfreewrlflowers);
 AddEntry('fwparticleflowers', @Createfwparticleflowers, @RegisterfwparticleflowersScripts, @DetachfwparticleflowersScripts);
 AddEntry('gears', @Creategears);
-{ CORE DUMP
 AddEntry('geobubbles', @Creategeobubbles, @RegistergeobubblesScripts, @DetachgeobubblesScripts);
-}
 AddEntry('geo', @Creategeo);
-{ CORE DUMP
 AddEntry('glflowers', @Createglflowers);
-}
 AddEntry('gridBack', @CreategridBack);
 AddEntry('GridXZ_20x20Fixed', @CreateGridXZ_20x20Fixed);
 AddEntry('HalloweenPumpkinLanternKnight', @CreateHalloweenPumpkinLanternKnight);
@@ -657,9 +652,7 @@ AddEntry('particleballs', @Createparticleballs);
 AddEntry('particleflowers', @Createparticleflowers, @RegisterparticleflowersScripts, @DetachparticleflowersScripts);
 AddEntry('Pathway', @CreatePathway);
 AddEntry('personal', @Createpersonal);
-{ CORE DUMP
 AddEntry('plainflowers', @Createplainflowers);
-}
 AddEntry('PoseCollection', @CreatePoseCollection);
 AddEntry('pp3', @Createpp3, @Registerpp3Scripts, @Detachpp3Scripts);
 AddEntry('qq3', @Createqq3);
@@ -676,9 +669,7 @@ AddEntry('SimpleShader', @CreateSimpleShader);
 AddEntry('SingleMenuJin', @CreateSingleMenuJin, @RegisterSingleMenuJinScripts, @DetachSingleMenuJinScripts);
 // AddEntry('Size2tExample_revision2', @CreateSize2tExample_revision2);
 AddEntry('sliders', @Createsliders, @RegisterslidersScripts, @DetachslidersScripts);
-{ CORE DUMP
 AddEntry('SmokeTestProgramOutputCanonical', @CreateSmokeTestProgramOutputCanonical, @RegisterSmokeTestProgramOutputCanonicalScripts, @DetachSmokeTestProgramOutputCanonicalScripts);
-}
 AddEntry('SmokeTestProgramOutput_CommandLine', @CreateSmokeTestProgramOutput_CommandLine, @RegisterSmokeTestProgramOutput_CommandLineScripts, @DetachSmokeTestProgramOutput_CommandLineScripts);
 AddEntry('SmokeTestProgramOutput_CommandLineUnzipped', @CreateSmokeTestProgramOutput_CommandLineUnzipped, @RegisterSmokeTestProgramOutput_CommandLineUnzippedScripts, @DetachSmokeTestProgramOutput_CommandLineUnzippedScripts);
 // AddEntry('SmokeTestProgramOutput_JavaExport', @CreateSmokeTestProgramOutput_JavaExport, @RegisterSmokeTestProgramOutput_JavaExportScripts, @DetachSmokeTestProgramOutput_JavaExportScripts);
@@ -713,9 +704,7 @@ AddEntry('ViewFrustumExample', @CreateViewFrustumExample);
 AddEntry('ViewFrustumPrototype', @CreateViewFrustumPrototype);
 AddEntry('x3dconnector', @Createx3dconnector, @Registerx3dconnectorScripts, @Detachx3dconnectorScripts);
 AddEntry('x3dconnectorProto', @Createx3dconnectorProto, @Registerx3dconnectorProtoScripts, @Detachx3dconnectorProtoScripts);
-{ CORE DUMP
 AddEntry('x3domflowers', @Createx3domflowers);
-}
 { OUT OF MEMORY
 AddEntry('YehudiMenuJin', @CreateYehudiMenuJin, @RegisterYehudiMenuJinScripts, @DetachYehudiMenuJinScripts);
 }

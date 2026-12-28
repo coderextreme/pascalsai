@@ -10,7 +10,22 @@ function CreateObliqueStrategies: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -224,7 +239,7 @@ Appearance63.Material := Material64;
 Shape60.Appearance := Appearance63;
 Transform59.FdChildren.Add(Shape60);
 { ROUTE TextScript.string_changed TO CardText.string }
-Transform59.AddRoute(FieldVal52, Text61.FdString.EventIn);
+SafeAddRoute(Transform59, FieldVal52, Text61.FdString.EventIn);
 Sound66 := TSoundNode.Create;
 Sound66.X3DName := 'CardSoundSpatialization';
 Sound66.MaxBack := 100;
@@ -242,9 +257,9 @@ AudioClip67.SetUrl(['http://translate.google.com/translate_tts?tl=en&amp;q=Feed%
 Sound66.Source := AudioClip67;
 Transform59.FdChildren.Add(Sound66);
 { ROUTE TextScript.textToSpeechUrl TO TextToSpeechAudioClip.url }
-Transform59.AddRoute(FieldVal53, AudioClip67.FdUrl.EventIn);
+SafeAddRoute(Transform59, FieldVal53, AudioClip67.FdUrl.EventIn);
 { ROUTE TextScript.newCardTime TO TextToSpeechAudioClip.startTime }
-Transform59.AddRoute(FieldVal54, AudioClip67.FdStartTime.EventIn);
+SafeAddRoute(Transform59, FieldVal54, AudioClip67.FdStartTime.EventIn);
 Group33.FdChildren.Add(Transform59);
 Transform70 := TTransformNode.Create;
 Transform70.Scale := Vector3(0.4, 0.4, 0.4);
@@ -258,7 +273,7 @@ TouchSensor71.X3DName := 'PreviousTextClickedSensor';
 TouchSensor71.Description := 'Select to see previous strategy';
 Transform70.FdChildren.Add(TouchSensor71);
 { ROUTE PreviousTextClickedSensor.isActive TO TextScript.selectPreviousCard }
-Transform70.AddRoute(TouchSensor71.EventIsActive, FieldVal55);
+SafeAddRoute(Transform70, TouchSensor71.EventIsActive, FieldVal55);
 Shape73 := TShapeNode.Create;
 Text74 := TTextNode.Create;
 Text74.SetText(['previous']);
@@ -303,7 +318,7 @@ TouchSensor85.X3DName := 'NextTextClickedSensor';
 TouchSensor85.Description := 'Select to see next strategy';
 Transform84.FdChildren.Add(TouchSensor85);
 { ROUTE NextTextClickedSensor.isActive TO TextScript.selectNextCard }
-Transform84.AddRoute(TouchSensor85.EventIsActive, FieldVal56);
+SafeAddRoute(Transform84, TouchSensor85.EventIsActive, FieldVal56);
 Shape87 := TShapeNode.Create;
 Text88 := TTextNode.Create;
 Text88.SetText(['next']);
@@ -321,7 +336,7 @@ Transform93.Scale := Vector3(0.4, 0.4, 0.4);
 Transform93.Translation := Vector3(-3.3, -0.5, 0);
 Transform93.FdChildren.Add(TouchSensor38);
 { ROUTE RandomTextClickedSensor.isActive TO TextScript.selectRandomCard }
-Transform93.AddRoute(TouchSensor38.EventIsActive, FieldVal57);
+SafeAddRoute(Transform93, TouchSensor38.EventIsActive, FieldVal57);
 Shape96 := TShapeNode.Create;
 Text97 := TTextNode.Create;
 Text97.SetText(['random']);
@@ -347,7 +362,7 @@ Anchor103.Description := 'text to speech in browser';
 Anchor103.SetParameter(['target=_blank']);
 Anchor103.SetUrl(['http://translate.google.com/translate_tts?tl=en&amp;q=Overtly%20resist%20change']);
 { ROUTE TextScript.textToSpeechUrl TO TextToSpeechAnchor.url }
-Anchor103.AddRoute(FieldVal53, Anchor103.FdUrl.EventIn);
+SafeAddRoute(Anchor103, FieldVal53, Anchor103.FdUrl.EventIn);
 Shape105 := TShapeNode.Create;
 Text106 := TTextNode.Create;
 Text106.SetText(['speech']);

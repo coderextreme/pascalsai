@@ -14,7 +14,22 @@ function HandleKeyflowerprotofreewrlScripts(const AKey: String; const AShift: Bo
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions;
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -1082,7 +1097,7 @@ ComposedShader36.X3DName := 'shader';
 ComposedShader36.Language := slGLSL;
 FieldVal37 := TSFInt32.Create(ComposedShader36, True, 'fw_textureCoordGenType', 0);
 ComposedShader36.AddCustomFieldOrEvent(FieldVal37);
-FieldVal38 := TSFVec3f.Create(ComposedShader36, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+FieldVal38 := TSFVec3f.Create(ComposedShader36, False, 'chromaticDispersion', Vector3(0.98, 1, 1.033));
 end;
 
 procedure InitflowerprotofreewrlPart2;
@@ -1159,21 +1174,21 @@ TimeSensor61.CycleInterval := 5;
 TimeSensor61.Loop := True;
 Transform25.FdChildren.Add(TimeSensor61);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-Transform25.AddRoute(TimeSensor61.AnyEvent('fraction_changed', True), FieldVal54.EventIn);
+SafeAddRoute(Transform25, TimeSensor61.AnyEvent('fraction_changed', False), FieldVal54.EventIn);
 { ROUTE Animate.translation_changed TO transform.set_translation }
-Transform25.AddRoute(FieldVal52.EventOut, Transform25.FdTranslation.EventIn);
+SafeAddRoute(Transform25, FieldVal52.EventOut, Transform25.AnyEvent('set_translation', False));
 { ROUTE Animate.a TO shader.a }
-Transform25.AddRoute(FieldVal55.EventOut, FieldVal42.EventIn);
+SafeAddRoute(Transform25, FieldVal55.EventOut, FieldVal42.EventIn);
 { ROUTE Animate.b TO shader.b }
-Transform25.AddRoute(FieldVal56.EventOut, FieldVal43.EventIn);
+SafeAddRoute(Transform25, FieldVal56.EventOut, FieldVal43.EventIn);
 { ROUTE Animate.c TO shader.c }
-Transform25.AddRoute(FieldVal57.EventOut, FieldVal44.EventIn);
+SafeAddRoute(Transform25, FieldVal57.EventOut, FieldVal44.EventIn);
 { ROUTE Animate.d TO shader.d }
-Transform25.AddRoute(FieldVal58.EventOut, FieldVal45.EventIn);
+SafeAddRoute(Transform25, FieldVal58.EventOut, FieldVal45.EventIn);
 { ROUTE Animate.tdelta TO shader.tdelta }
-Transform25.AddRoute(FieldVal59.EventOut, FieldVal46.EventIn);
+SafeAddRoute(Transform25, FieldVal59.EventOut, FieldVal46.EventIn);
 { ROUTE Animate.pdelta TO shader.pdelta }
-Transform25.AddRoute(FieldVal60.EventOut, FieldVal47.EventIn);
+SafeAddRoute(Transform25, FieldVal60.EventOut, FieldVal47.EventIn);
 end;
 
 procedure InitflowerprotofreewrlPart4;
@@ -1181,10 +1196,21 @@ begin
 ProtoDeclare20.Node.FdChildren.Add(Transform25);
 X3D0.AddPrototype(ProtoDeclare20);
 ProtoInstance70 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare20);
-if ProtoInstance70.Field('vertex') <> nil then (ProtoInstance70.Field('vertex') as TMFString).Send(['../shaders/freewrl_flowers_chromatic.vs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/freewrl_flowers_chromatic.vs']);
-if ProtoInstance70.Field('fragment') <> nil then (ProtoInstance70.Field('fragment') as TMFString).Send(['../shaders/freewrl.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/freewrl.fs']);
-ProtoInstance70Inst := ProtoInstance70.Instantiate;
-Group16.FdChildren.Add(ProtoInstance70Inst);
+if (ProtoInstance70 <> nil) and (ProtoInstance70.Field('vertex') <> nil) then (ProtoInstance70.Field('vertex') as TMFString).Send(['../shaders/freewrl_flowers_chromatic.vs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/freewrl_flowers_chromatic.vs']);
+if (ProtoInstance70 <> nil) and (ProtoInstance70.Field('fragment') <> nil) then (ProtoInstance70.Field('fragment') as TMFString).Send(['../shaders/freewrl.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/freewrl.fs']);
+ProtoInstance70Inst := nil;
+if ProtoInstance70 <> nil then
+  try
+    ProtoInstance70Inst := ProtoInstance70.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance70);
+      ProtoInstance70Inst := nil;
+    end;
+  end;
+if ProtoInstance70Inst <> nil then Group16.FdChildren.Add(ProtoInstance70Inst);
 X3D0.AddChildren([Group16]);
 end;
 

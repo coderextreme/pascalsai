@@ -113,7 +113,7 @@ ComposedCubeMapTexture25.Top := ImageTexture31;
 Appearance23.Texture := ComposedCubeMapTexture25;
 ComposedShader32 := TComposedShaderNode.Create;
 ComposedShader32.Language := slGLSL;
-FieldVal33 := TSFVec3f.Create(ComposedShader32, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+FieldVal33 := TSFVec3f.Create(ComposedShader32, False, 'chromaticDispersion', Vector3(0.98, 1, 1.033));
 ComposedShader32.AddCustomFieldOrEvent(FieldVal33);
 FieldVal34 := TSFNode.CreateUndefined(ComposedShader32, False, 'cube');
 ComposedShader32.AddCustomFieldOrEvent(FieldVal34);

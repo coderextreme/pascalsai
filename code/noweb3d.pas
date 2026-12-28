@@ -14,7 +14,22 @@ function HandleKeynoweb3dScripts(const AKey: String; const AShift: Boolean = Fal
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions;
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -1020,7 +1035,7 @@ ComposedShader31.X3DName := 'shader';
 ComposedShader31.Language := slGLSL;
 FieldVal32 := TSFNode.CreateEvent(ComposedShader31, 'cube', True);
 ComposedShader31.AddCustomFieldOrEvent(FieldVal32);
-FieldVal33 := TSFVec3f.Create(ComposedShader31, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+FieldVal33 := TSFVec3f.Create(ComposedShader31, False, 'chromaticDispersion', Vector3(0.98, 1, 1.033));
 ComposedShader31.AddCustomFieldOrEvent(FieldVal33);
 FieldVal34 := TSFFloat.CreateEvent(ComposedShader31, 'bias', True);
 ComposedShader31.AddCustomFieldOrEvent(FieldVal34);
@@ -1093,21 +1108,21 @@ TimeSensor56.Loop := True;
 Transform20.FdChildren.Add(TimeSensor56);
 ProtoDeclare15.Node.FdChildren.Add(Transform20);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-ProtoDeclare15.Node.AddRoute(TimeSensor56.AnyEvent('fraction_changed', True), FieldVal49);
+SafeAddRoute(ProtoDeclare15.Node, TimeSensor56.AnyEvent('fraction_changed', False), FieldVal49);
 { ROUTE Animate.translation_changed TO transform.set_translation }
-ProtoDeclare15.Node.AddRoute(FieldVal47.EventOut, Transform20.FdTranslation.EventIn);
+SafeAddRoute(ProtoDeclare15.Node, FieldVal47.EventOut, Transform20.AnyEvent('set_translation', False));
 { ROUTE Animate.a TO shader.a }
-ProtoDeclare15.Node.AddRoute(FieldVal50, FieldVal37);
+SafeAddRoute(ProtoDeclare15.Node, FieldVal50, FieldVal37);
 { ROUTE Animate.b TO shader.b }
-ProtoDeclare15.Node.AddRoute(FieldVal51, FieldVal38);
+SafeAddRoute(ProtoDeclare15.Node, FieldVal51, FieldVal38);
 { ROUTE Animate.c TO shader.c }
-ProtoDeclare15.Node.AddRoute(FieldVal52, FieldVal39);
+SafeAddRoute(ProtoDeclare15.Node, FieldVal52, FieldVal39);
 { ROUTE Animate.d TO shader.d }
-ProtoDeclare15.Node.AddRoute(FieldVal53, FieldVal40);
+SafeAddRoute(ProtoDeclare15.Node, FieldVal53, FieldVal40);
 { ROUTE Animate.tdelta TO shader.tdelta }
-ProtoDeclare15.Node.AddRoute(FieldVal54, FieldVal41);
+SafeAddRoute(ProtoDeclare15.Node, FieldVal54, FieldVal41);
 { ROUTE Animate.pdelta TO shader.pdelta }
-ProtoDeclare15.Node.AddRoute(FieldVal55, FieldVal42);
+SafeAddRoute(ProtoDeclare15.Node, FieldVal55, FieldVal42);
 X3D0.AddPrototype(ProtoDeclare15);
 NavigationInfo65 := TNavigationInfoNode.Create;
 Group14.FdChildren.Add(NavigationInfo65);
@@ -1121,96 +1136,261 @@ Background66.SetBottomUrl(['../resources/images/all_probes/stpeters_cross/stpete
 Group14.FdChildren.Add(Background66);
 Group67 := TGroupNode.Create;
 ProtoInstance68 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
-if ProtoInstance68.Field('vertex') <> nil then (ProtoInstance68.Field('vertex') as TMFString).Send(['../shaders/x_ite_flowers_chromatic.vs']);
-if ProtoInstance68.Field('fragment') <> nil then (ProtoInstance68.Field('fragment') as TMFString).Send(['../shaders/x_ite.fs']);
-ProtoInstance68Inst := ProtoInstance68.Instantiate;
-Group67.FdChildren.Add(ProtoInstance68Inst);
+if (ProtoInstance68 <> nil) and (ProtoInstance68.Field('vertex') <> nil) then (ProtoInstance68.Field('vertex') as TMFString).Send(['../shaders/x_ite_flowers_chromatic.vs']);
+if (ProtoInstance68 <> nil) and (ProtoInstance68.Field('fragment') <> nil) then (ProtoInstance68.Field('fragment') as TMFString).Send(['../shaders/x_ite.fs']);
+ProtoInstance68Inst := nil;
+if ProtoInstance68 <> nil then
+  try
+    ProtoInstance68Inst := ProtoInstance68.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance68);
+      ProtoInstance68Inst := nil;
+    end;
+  end;
+if ProtoInstance68Inst <> nil then Group67.FdChildren.Add(ProtoInstance68Inst);
 ProtoInstance71 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
-if ProtoInstance71.Field('vertex') <> nil then (ProtoInstance71.Field('vertex') as TMFString).Send(['../shaders/x_ite_flowers_chromatic.vs']);
+if (ProtoInstance71 <> nil) and (ProtoInstance71.Field('vertex') <> nil) then (ProtoInstance71.Field('vertex') as TMFString).Send(['../shaders/x_ite_flowers_chromatic.vs']);
 end;
 
 procedure Initnoweb3dPart4;
 begin
-if ProtoInstance71.Field('fragment') <> nil then (ProtoInstance71.Field('fragment') as TMFString).Send(['../shaders/x_ite.fs']);
-ProtoInstance71Inst := ProtoInstance71.Instantiate;
-Group67.FdChildren.Add(ProtoInstance71Inst);
+if (ProtoInstance71 <> nil) and (ProtoInstance71.Field('fragment') <> nil) then (ProtoInstance71.Field('fragment') as TMFString).Send(['../shaders/x_ite.fs']);
+ProtoInstance71Inst := nil;
+if ProtoInstance71 <> nil then
+  try
+    ProtoInstance71Inst := ProtoInstance71.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance71);
+      ProtoInstance71Inst := nil;
+    end;
+  end;
+if ProtoInstance71Inst <> nil then Group67.FdChildren.Add(ProtoInstance71Inst);
 ProtoInstance74 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
-if ProtoInstance74.Field('vertex') <> nil then (ProtoInstance74.Field('vertex') as TMFString).Send(['../shaders/x_ite_flowers_chromatic.vs']);
-if ProtoInstance74.Field('fragment') <> nil then (ProtoInstance74.Field('fragment') as TMFString).Send(['../shaders/x_ite.fs']);
-ProtoInstance74Inst := ProtoInstance74.Instantiate;
-Group67.FdChildren.Add(ProtoInstance74Inst);
+if (ProtoInstance74 <> nil) and (ProtoInstance74.Field('vertex') <> nil) then (ProtoInstance74.Field('vertex') as TMFString).Send(['../shaders/x_ite_flowers_chromatic.vs']);
+if (ProtoInstance74 <> nil) and (ProtoInstance74.Field('fragment') <> nil) then (ProtoInstance74.Field('fragment') as TMFString).Send(['../shaders/x_ite.fs']);
+ProtoInstance74Inst := nil;
+if ProtoInstance74 <> nil then
+  try
+    ProtoInstance74Inst := ProtoInstance74.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance74);
+      ProtoInstance74Inst := nil;
+    end;
+  end;
+if ProtoInstance74Inst <> nil then Group67.FdChildren.Add(ProtoInstance74Inst);
 Group14.FdChildren.Add(Group67);
 Group77 := TGroupNode.Create;
 ProtoInstance78 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
-if ProtoInstance78.Field('vertex') <> nil then (ProtoInstance78.Field('vertex') as TMFString).Send(['../shaders/x3dom_flowers_chromatic.vs']);
-if ProtoInstance78.Field('fragment') <> nil then (ProtoInstance78.Field('fragment') as TMFString).Send(['../shaders/common.fs']);
-ProtoInstance78Inst := ProtoInstance78.Instantiate;
-Group77.FdChildren.Add(ProtoInstance78Inst);
+if (ProtoInstance78 <> nil) and (ProtoInstance78.Field('vertex') <> nil) then (ProtoInstance78.Field('vertex') as TMFString).Send(['../shaders/x3dom_flowers_chromatic.vs']);
+if (ProtoInstance78 <> nil) and (ProtoInstance78.Field('fragment') <> nil) then (ProtoInstance78.Field('fragment') as TMFString).Send(['../shaders/common.fs']);
+ProtoInstance78Inst := nil;
+if ProtoInstance78 <> nil then
+  try
+    ProtoInstance78Inst := ProtoInstance78.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance78);
+      ProtoInstance78Inst := nil;
+    end;
+  end;
+if ProtoInstance78Inst <> nil then Group77.FdChildren.Add(ProtoInstance78Inst);
 ProtoInstance81 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
-if ProtoInstance81.Field('vertex') <> nil then (ProtoInstance81.Field('vertex') as TMFString).Send(['../shaders/x3dom_flowers_chromatic.vs']);
-if ProtoInstance81.Field('fragment') <> nil then (ProtoInstance81.Field('fragment') as TMFString).Send(['../shaders/common.fs']);
-ProtoInstance81Inst := ProtoInstance81.Instantiate;
-Group77.FdChildren.Add(ProtoInstance81Inst);
+if (ProtoInstance81 <> nil) and (ProtoInstance81.Field('vertex') <> nil) then (ProtoInstance81.Field('vertex') as TMFString).Send(['../shaders/x3dom_flowers_chromatic.vs']);
+if (ProtoInstance81 <> nil) and (ProtoInstance81.Field('fragment') <> nil) then (ProtoInstance81.Field('fragment') as TMFString).Send(['../shaders/common.fs']);
+ProtoInstance81Inst := nil;
+if ProtoInstance81 <> nil then
+  try
+    ProtoInstance81Inst := ProtoInstance81.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance81);
+      ProtoInstance81Inst := nil;
+    end;
+  end;
+if ProtoInstance81Inst <> nil then Group77.FdChildren.Add(ProtoInstance81Inst);
 ProtoInstance84 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
-if ProtoInstance84.Field('vertex') <> nil then (ProtoInstance84.Field('vertex') as TMFString).Send(['../shaders/x3dom_flowers_chromatic.vs']);
-if ProtoInstance84.Field('fragment') <> nil then (ProtoInstance84.Field('fragment') as TMFString).Send(['../shaders/common.fs']);
-ProtoInstance84Inst := ProtoInstance84.Instantiate;
-Group77.FdChildren.Add(ProtoInstance84Inst);
+if (ProtoInstance84 <> nil) and (ProtoInstance84.Field('vertex') <> nil) then (ProtoInstance84.Field('vertex') as TMFString).Send(['../shaders/x3dom_flowers_chromatic.vs']);
+if (ProtoInstance84 <> nil) and (ProtoInstance84.Field('fragment') <> nil) then (ProtoInstance84.Field('fragment') as TMFString).Send(['../shaders/common.fs']);
+ProtoInstance84Inst := nil;
+if ProtoInstance84 <> nil then
+  try
+    ProtoInstance84Inst := ProtoInstance84.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance84);
+      ProtoInstance84Inst := nil;
+    end;
+  end;
+if ProtoInstance84Inst <> nil then Group77.FdChildren.Add(ProtoInstance84Inst);
 Group14.FdChildren.Add(Group77);
 Group87 := TGroupNode.Create;
 ProtoInstance88 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
-if ProtoInstance88.Field('vertex') <> nil then (ProtoInstance88.Field('vertex') as TMFString).Send(['../shaders/gl_flowers_plain.vs']);
-if ProtoInstance88.Field('fragment') <> nil then (ProtoInstance88.Field('fragment') as TMFString).Send(['../shaders/plain.fs']);
-ProtoInstance88Inst := ProtoInstance88.Instantiate;
-Group87.FdChildren.Add(ProtoInstance88Inst);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('vertex') <> nil) then (ProtoInstance88.Field('vertex') as TMFString).Send(['../shaders/gl_flowers_plain.vs']);
+if (ProtoInstance88 <> nil) and (ProtoInstance88.Field('fragment') <> nil) then (ProtoInstance88.Field('fragment') as TMFString).Send(['../shaders/plain.fs']);
+ProtoInstance88Inst := nil;
+if ProtoInstance88 <> nil then
+  try
+    ProtoInstance88Inst := ProtoInstance88.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance88);
+      ProtoInstance88Inst := nil;
+    end;
+  end;
+if ProtoInstance88Inst <> nil then Group87.FdChildren.Add(ProtoInstance88Inst);
 ProtoInstance91 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
-if ProtoInstance91.Field('vertex') <> nil then (ProtoInstance91.Field('vertex') as TMFString).Send(['../shaders/gl_flowers_plain.vs']);
-if ProtoInstance91.Field('fragment') <> nil then (ProtoInstance91.Field('fragment') as TMFString).Send(['../shaders/plain.fs']);
-ProtoInstance91Inst := ProtoInstance91.Instantiate;
-Group87.FdChildren.Add(ProtoInstance91Inst);
+if (ProtoInstance91 <> nil) and (ProtoInstance91.Field('vertex') <> nil) then (ProtoInstance91.Field('vertex') as TMFString).Send(['../shaders/gl_flowers_plain.vs']);
+if (ProtoInstance91 <> nil) and (ProtoInstance91.Field('fragment') <> nil) then (ProtoInstance91.Field('fragment') as TMFString).Send(['../shaders/plain.fs']);
+ProtoInstance91Inst := nil;
+if ProtoInstance91 <> nil then
+  try
+    ProtoInstance91Inst := ProtoInstance91.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance91);
+      ProtoInstance91Inst := nil;
+    end;
+  end;
+if ProtoInstance91Inst <> nil then Group87.FdChildren.Add(ProtoInstance91Inst);
 ProtoInstance94 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
-if ProtoInstance94.Field('vertex') <> nil then (ProtoInstance94.Field('vertex') as TMFString).Send(['../shaders/gl_flowers_plain.vs']);
-if ProtoInstance94.Field('fragment') <> nil then (ProtoInstance94.Field('fragment') as TMFString).Send(['../shaders/plain.fs']);
+if (ProtoInstance94 <> nil) and (ProtoInstance94.Field('vertex') <> nil) then (ProtoInstance94.Field('vertex') as TMFString).Send(['../shaders/gl_flowers_plain.vs']);
+if (ProtoInstance94 <> nil) and (ProtoInstance94.Field('fragment') <> nil) then (ProtoInstance94.Field('fragment') as TMFString).Send(['../shaders/plain.fs']);
 end;
 
 procedure Initnoweb3dPart5;
 begin
-ProtoInstance94Inst := ProtoInstance94.Instantiate;
-Group87.FdChildren.Add(ProtoInstance94Inst);
+ProtoInstance94Inst := nil;
+if ProtoInstance94 <> nil then
+  try
+    ProtoInstance94Inst := ProtoInstance94.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance94);
+      ProtoInstance94Inst := nil;
+    end;
+  end;
+if ProtoInstance94Inst <> nil then Group87.FdChildren.Add(ProtoInstance94Inst);
 Group14.FdChildren.Add(Group87);
 Group97 := TGroupNode.Create;
 ProtoInstance98 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
-if ProtoInstance98.Field('vertex') <> nil then (ProtoInstance98.Field('vertex') as TMFString).Send(['../shaders/pc_flowers.vs']);
-if ProtoInstance98.Field('fragment') <> nil then (ProtoInstance98.Field('fragment') as TMFString).Send(['../shaders/pc_flowers.fs']);
-ProtoInstance98Inst := ProtoInstance98.Instantiate;
-Group97.FdChildren.Add(ProtoInstance98Inst);
+if (ProtoInstance98 <> nil) and (ProtoInstance98.Field('vertex') <> nil) then (ProtoInstance98.Field('vertex') as TMFString).Send(['../shaders/pc_flowers.vs']);
+if (ProtoInstance98 <> nil) and (ProtoInstance98.Field('fragment') <> nil) then (ProtoInstance98.Field('fragment') as TMFString).Send(['../shaders/pc_flowers.fs']);
+ProtoInstance98Inst := nil;
+if ProtoInstance98 <> nil then
+  try
+    ProtoInstance98Inst := ProtoInstance98.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance98);
+      ProtoInstance98Inst := nil;
+    end;
+  end;
+if ProtoInstance98Inst <> nil then Group97.FdChildren.Add(ProtoInstance98Inst);
 ProtoInstance101 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
-if ProtoInstance101.Field('vertex') <> nil then (ProtoInstance101.Field('vertex') as TMFString).Send(['../shaders/pc_flowers.vs']);
-if ProtoInstance101.Field('fragment') <> nil then (ProtoInstance101.Field('fragment') as TMFString).Send(['../shaders/pc_flowers.fs']);
-ProtoInstance101Inst := ProtoInstance101.Instantiate;
-Group97.FdChildren.Add(ProtoInstance101Inst);
+if (ProtoInstance101 <> nil) and (ProtoInstance101.Field('vertex') <> nil) then (ProtoInstance101.Field('vertex') as TMFString).Send(['../shaders/pc_flowers.vs']);
+if (ProtoInstance101 <> nil) and (ProtoInstance101.Field('fragment') <> nil) then (ProtoInstance101.Field('fragment') as TMFString).Send(['../shaders/pc_flowers.fs']);
+ProtoInstance101Inst := nil;
+if ProtoInstance101 <> nil then
+  try
+    ProtoInstance101Inst := ProtoInstance101.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance101);
+      ProtoInstance101Inst := nil;
+    end;
+  end;
+if ProtoInstance101Inst <> nil then Group97.FdChildren.Add(ProtoInstance101Inst);
 ProtoInstance104 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
-if ProtoInstance104.Field('vertex') <> nil then (ProtoInstance104.Field('vertex') as TMFString).Send(['../shaders/pc_flowers.vs']);
-if ProtoInstance104.Field('fragment') <> nil then (ProtoInstance104.Field('fragment') as TMFString).Send(['../shaders/pc_flowers.fs']);
-ProtoInstance104Inst := ProtoInstance104.Instantiate;
-Group97.FdChildren.Add(ProtoInstance104Inst);
+if (ProtoInstance104 <> nil) and (ProtoInstance104.Field('vertex') <> nil) then (ProtoInstance104.Field('vertex') as TMFString).Send(['../shaders/pc_flowers.vs']);
+if (ProtoInstance104 <> nil) and (ProtoInstance104.Field('fragment') <> nil) then (ProtoInstance104.Field('fragment') as TMFString).Send(['../shaders/pc_flowers.fs']);
+ProtoInstance104Inst := nil;
+if ProtoInstance104 <> nil then
+  try
+    ProtoInstance104Inst := ProtoInstance104.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance104);
+      ProtoInstance104Inst := nil;
+    end;
+  end;
+if ProtoInstance104Inst <> nil then Group97.FdChildren.Add(ProtoInstance104Inst);
 Group14.FdChildren.Add(Group97);
 Group107 := TGroupNode.Create;
 ProtoInstance108 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
-if ProtoInstance108.Field('vertex') <> nil then (ProtoInstance108.Field('vertex') as TMFString).Send(['../shaders/castle_flowers_chromatic.vs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/castle_flowers_chromatic.vs']);
-if ProtoInstance108.Field('fragment') <> nil then (ProtoInstance108.Field('fragment') as TMFString).Send(['../shaders/castle.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/castle.fs']);
-ProtoInstance108Inst := ProtoInstance108.Instantiate;
-Group107.FdChildren.Add(ProtoInstance108Inst);
+if (ProtoInstance108 <> nil) and (ProtoInstance108.Field('vertex') <> nil) then (ProtoInstance108.Field('vertex') as TMFString).Send(['../shaders/castle_flowers_chromatic.vs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/castle_flowers_chromatic.vs']);
+if (ProtoInstance108 <> nil) and (ProtoInstance108.Field('fragment') <> nil) then (ProtoInstance108.Field('fragment') as TMFString).Send(['../shaders/castle.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/castle.fs']);
+ProtoInstance108Inst := nil;
+if ProtoInstance108 <> nil then
+  try
+    ProtoInstance108Inst := ProtoInstance108.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance108);
+      ProtoInstance108Inst := nil;
+    end;
+  end;
+if ProtoInstance108Inst <> nil then Group107.FdChildren.Add(ProtoInstance108Inst);
 ProtoInstance111 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
-if ProtoInstance111.Field('vertex') <> nil then (ProtoInstance111.Field('vertex') as TMFString).Send(['../shaders/castle_flowers_chromatic.vs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/castle_flowers_chromatic.vs']);
-if ProtoInstance111.Field('fragment') <> nil then (ProtoInstance111.Field('fragment') as TMFString).Send(['../shaders/castle.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/castle.fs']);
-ProtoInstance111Inst := ProtoInstance111.Instantiate;
-Group107.FdChildren.Add(ProtoInstance111Inst);
+if (ProtoInstance111 <> nil) and (ProtoInstance111.Field('vertex') <> nil) then (ProtoInstance111.Field('vertex') as TMFString).Send(['../shaders/castle_flowers_chromatic.vs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/castle_flowers_chromatic.vs']);
+if (ProtoInstance111 <> nil) and (ProtoInstance111.Field('fragment') <> nil) then (ProtoInstance111.Field('fragment') as TMFString).Send(['../shaders/castle.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/castle.fs']);
+ProtoInstance111Inst := nil;
+if ProtoInstance111 <> nil then
+  try
+    ProtoInstance111Inst := ProtoInstance111.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance111);
+      ProtoInstance111Inst := nil;
+    end;
+  end;
+if ProtoInstance111Inst <> nil then Group107.FdChildren.Add(ProtoInstance111Inst);
 ProtoInstance114 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare15);
-if ProtoInstance114.Field('vertex') <> nil then (ProtoInstance114.Field('vertex') as TMFString).Send(['../shaders/castle_flowers_chromatic.vs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/castle_flowers_chromatic.vs']);
-if ProtoInstance114.Field('fragment') <> nil then (ProtoInstance114.Field('fragment') as TMFString).Send(['../shaders/castle.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/castle.fs']);
-ProtoInstance114Inst := ProtoInstance114.Instantiate;
-Group107.FdChildren.Add(ProtoInstance114Inst);
+if (ProtoInstance114 <> nil) and (ProtoInstance114.Field('vertex') <> nil) then (ProtoInstance114.Field('vertex') as TMFString).Send(['../shaders/castle_flowers_chromatic.vs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/castle_flowers_chromatic.vs']);
+if (ProtoInstance114 <> nil) and (ProtoInstance114.Field('fragment') <> nil) then (ProtoInstance114.Field('fragment') as TMFString).Send(['../shaders/castle.fs', 'https://coderextreme.net/X3DJSONLD/src/main/shaders/castle.fs']);
+ProtoInstance114Inst := nil;
+if ProtoInstance114 <> nil then
+  try
+    ProtoInstance114Inst := ProtoInstance114.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance114);
+      ProtoInstance114Inst := nil;
+    end;
+  end;
+if ProtoInstance114Inst <> nil then Group107.FdChildren.Add(ProtoInstance114Inst);
 Group14.FdChildren.Add(Group107);
 X3D0.AddChildren([Group14]);
 end;

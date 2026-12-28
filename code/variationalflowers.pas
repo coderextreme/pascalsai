@@ -14,7 +14,22 @@ function HandleKeyvariationalflowersScripts(const AKey: String; const AShift: Bo
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions;
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleRenderOptions, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TScript42Script_JsTimerKind = (TScript42Script_tkSayLater, TScript42Script_tkDelayedBeep, TScript42Script_tkGeneric);
@@ -836,7 +851,7 @@ ImageTexture31.SetUrl(['../resources/images/all_probes/stpeters_cross/stpeters_t
 ComposedCubeMapTexture25.Top := ImageTexture31;
 Appearance23.Texture := ComposedCubeMapTexture25;
 { <ComposedShader language='GLSL'> }
-{ <field name='chromaticDispertion' accessType='inputOutput' type='SFVec3f' value='0.98 1 1.033'></field> }
+{ <field name='chromaticDispersion' accessType='inputOutput' type='SFVec3f' value='0.98 1 1.033'></field> }
 { <field name='cube' type='SFNode' accessType="inputOutput"> }
 end;
 
@@ -852,7 +867,7 @@ begin
 { </ComposedShader> }
 { <ComposedShader DEF="shader" language="GLSL"> }
 { <field name='cube' type='SFInt32' accessType='inputOutput' value='0'></field> }
-{ <field name='chromaticDispertion' accessType='initializeOnly' type='SFVec3f' value='0.98 1.0 1.033'></field> }
+{ <field name='chromaticDispersion' accessType='initializeOnly' type='SFVec3f' value='0.98 1.0 1.033'></field> }
 { <field name='bias' type='SFFloat' accessType='inputOutput' value='0.5'></field> }
 { <field name='scale' type='SFFloat' accessType='inputOutput' value='0.5'></field> }
 { <field name='power' type='SFFloat' accessType='inputOutput' value='2'></field> }
@@ -862,7 +877,7 @@ begin
 ComposedShader32 := TComposedShaderNode.Create;
 ComposedShader32.X3DName := 'x_ite';
 ComposedShader32.Language := slGLSL;
-FieldVal33 := TSFVec3f.Create(ComposedShader32, False, 'chromaticDispertion', Vector3(0.98, 1, 1.033));
+FieldVal33 := TSFVec3f.Create(ComposedShader32, False, 'chromaticDispersion', Vector3(0.98, 1, 1.033));
 ComposedShader32.AddCustomFieldOrEvent(FieldVal33);
 FieldVal34 := TSFNode.CreateUndefined(ComposedShader32, False, 'cube');
 ComposedShader32.AddCustomFieldOrEvent(FieldVal34);
@@ -911,9 +926,9 @@ TimeSensor48.CycleInterval := 45;
 TimeSensor48.Loop := True;
 Transform19.FdChildren.Add(TimeSensor48);
 { ROUTE TourTime.fraction_changed TO Animate.set_fraction }
-Transform19.AddRoute(TimeSensor48.AnyEvent('fraction_changed', True), FieldVal43);
+SafeAddRoute(Transform19, TimeSensor48.AnyEvent('fraction_changed', False), FieldVal43);
 { ROUTE Animate.values TO x_ite.x3d_ParticleValues }
-Transform19.AddRoute(FieldVal44.EventOut, FieldVal39.EventIn);
+SafeAddRoute(Transform19, FieldVal44.EventOut, FieldVal39.EventIn);
 Group14.FdChildren.Add(Transform19);
 X3D0.AddChildren([Group14]);
 end;

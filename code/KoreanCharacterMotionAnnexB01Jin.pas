@@ -10,7 +10,22 @@ function CreateKoreanCharacterMotionAnnexB01Jin: TX3DRootNode;
 
 implementation
 
-uses CastleVectors;
+uses CastleVectors, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 var
   X3D0: TX3DRootNode;
@@ -10374,89 +10389,89 @@ OrientationInterpolator225.SetKey([0, 1]);
 OrientationInterpolator225.SetKeyValue([Vector4(0, 0, 0, 0), Vector4(0, 0, 0, 0)]);
 Group205.FdChildren.Add(OrientationInterpolator225);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_HumanoidRootTranslation.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), PositionInterpolator207.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), PositionInterpolator207.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_HumanoidRootOrientation.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator208.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator208.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_sacroiliac.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator209.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator209.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_l_shoulder.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator210.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator210.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_l_elbow.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator211.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator211.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_l_radiocarpal.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator212.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator212.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_r_shoulder.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator213.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator213.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_r_elbow.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator214.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator214.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_r_radiocarpal.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator215.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator215.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_vl5.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator216.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator216.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_skullbase.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator217.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator217.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_l_hip.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator218.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator218.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_l_knee.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator219.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator219.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_l_talocrural.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator220.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator220.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_l_metatarsophalangeal.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator221.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator221.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_r_hip.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator222.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator222.EventSet_fraction);
 end;
 
 procedure InitKoreanCharacterMotionAnnexB01JinPart232;
 begin
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_r_knee.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator223.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator223.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_r_talocrural.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator224.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator224.EventSet_fraction);
 { ROUTE KeyframeTimer.fraction_changed TO Keyframe_r_metatarsophalangeal.set_fraction }
-Group205.AddRoute(TimeSensor206.AnyEvent('fraction_changed', True), OrientationInterpolator225.EventSet_fraction);
+SafeAddRoute(Group205, TimeSensor206.AnyEvent('fraction_changed', False), OrientationInterpolator225.EventSet_fraction);
 { ROUTE Keyframe_HumanoidRootTranslation.value_changed TO hanim_HumanoidRoot.translation }
-Group205.AddRoute(PositionInterpolator207.AnyEvent('value_changed', True), HAnimJoint25.FdTranslation.EventIn);
+SafeAddRoute(Group205, PositionInterpolator207.AnyEvent('value_changed', False), HAnimJoint25.FdTranslation.EventIn);
 { ROUTE Keyframe_HumanoidRootOrientation.value_changed TO hanim_HumanoidRoot.rotation }
-Group205.AddRoute(OrientationInterpolator208.AnyEvent('value_changed', True), HAnimJoint25.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator208.AnyEvent('value_changed', False), HAnimJoint25.FdRotation.EventIn);
 { ROUTE Keyframe_sacroiliac.value_changed TO hanim_sacroiliac.rotation }
-Group205.AddRoute(OrientationInterpolator209.AnyEvent('value_changed', True), HAnimJoint35.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator209.AnyEvent('value_changed', False), HAnimJoint35.FdRotation.EventIn);
 { ROUTE Keyframe_l_shoulder.value_changed TO hanim_l_shoulder.rotation }
-Group205.AddRoute(OrientationInterpolator210.AnyEvent('value_changed', True), HAnimJoint145.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator210.AnyEvent('value_changed', False), HAnimJoint145.FdRotation.EventIn);
 { ROUTE Keyframe_l_elbow.value_changed TO hanim_l_elbow.rotation }
-Group205.AddRoute(OrientationInterpolator211.AnyEvent('value_changed', True), HAnimJoint155.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator211.AnyEvent('value_changed', False), HAnimJoint155.FdRotation.EventIn);
 { ROUTE Keyframe_l_radiocarpal.value_changed TO hanim_l_radiocarpal.rotation }
-Group205.AddRoute(OrientationInterpolator212.AnyEvent('value_changed', True), HAnimJoint165.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator212.AnyEvent('value_changed', False), HAnimJoint165.FdRotation.EventIn);
 { ROUTE Keyframe_r_shoulder.value_changed TO hanim_r_shoulder.rotation }
-Group205.AddRoute(OrientationInterpolator213.AnyEvent('value_changed', True), HAnimJoint175.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator213.AnyEvent('value_changed', False), HAnimJoint175.FdRotation.EventIn);
 { ROUTE Keyframe_r_elbow.value_changed TO hanim_r_elbow.rotation }
-Group205.AddRoute(OrientationInterpolator214.AnyEvent('value_changed', True), HAnimJoint185.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator214.AnyEvent('value_changed', False), HAnimJoint185.FdRotation.EventIn);
 { ROUTE Keyframe_r_radiocarpal.value_changed TO hanim_r_radiocarpal.rotation }
-Group205.AddRoute(OrientationInterpolator215.AnyEvent('value_changed', True), HAnimJoint195.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator215.AnyEvent('value_changed', False), HAnimJoint195.FdRotation.EventIn);
 { ROUTE Keyframe_vl5.value_changed TO hanim_vl5.rotation }
-Group205.AddRoute(OrientationInterpolator216.AnyEvent('value_changed', True), HAnimJoint125.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator216.AnyEvent('value_changed', False), HAnimJoint125.FdRotation.EventIn);
 { ROUTE Keyframe_skullbase.value_changed TO hanim_skullbase.rotation }
-Group205.AddRoute(OrientationInterpolator217.AnyEvent('value_changed', True), HAnimJoint135.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator217.AnyEvent('value_changed', False), HAnimJoint135.FdRotation.EventIn);
 { ROUTE Keyframe_l_hip.value_changed TO hanim_l_hip.rotation }
-Group205.AddRoute(OrientationInterpolator218.AnyEvent('value_changed', True), HAnimJoint45.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator218.AnyEvent('value_changed', False), HAnimJoint45.FdRotation.EventIn);
 { ROUTE Keyframe_l_knee.value_changed TO hanim_l_knee.rotation }
-Group205.AddRoute(OrientationInterpolator219.AnyEvent('value_changed', True), HAnimJoint55.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator219.AnyEvent('value_changed', False), HAnimJoint55.FdRotation.EventIn);
 { ROUTE Keyframe_l_talocrural.value_changed TO hanim_l_talocrural.rotation }
-Group205.AddRoute(OrientationInterpolator220.AnyEvent('value_changed', True), HAnimJoint65.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator220.AnyEvent('value_changed', False), HAnimJoint65.FdRotation.EventIn);
 { ROUTE Keyframe_l_talocrural.value_changed TO hanim_l_metatarsophalangeal.rotation }
-Group205.AddRoute(OrientationInterpolator220.AnyEvent('value_changed', True), HAnimJoint75.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator220.AnyEvent('value_changed', False), HAnimJoint75.FdRotation.EventIn);
 { ROUTE Keyframe_r_hip.value_changed TO hanim_r_hip.rotation }
-Group205.AddRoute(OrientationInterpolator222.AnyEvent('value_changed', True), HAnimJoint85.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator222.AnyEvent('value_changed', False), HAnimJoint85.FdRotation.EventIn);
 { ROUTE Keyframe_r_knee.value_changed TO hanim_r_knee.rotation }
-Group205.AddRoute(OrientationInterpolator223.AnyEvent('value_changed', True), HAnimJoint95.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator223.AnyEvent('value_changed', False), HAnimJoint95.FdRotation.EventIn);
 end;
 
 procedure InitKoreanCharacterMotionAnnexB01JinPart233;
 begin
 { ROUTE Keyframe_l_talocrural.value_changed TO hanim_r_talocrural.rotation }
-Group205.AddRoute(OrientationInterpolator220.AnyEvent('value_changed', True), HAnimJoint105.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator220.AnyEvent('value_changed', False), HAnimJoint105.FdRotation.EventIn);
 { ROUTE Keyframe_l_talocrural.value_changed TO hanim_r_metatarsophalangeal.rotation }
-Group205.AddRoute(OrientationInterpolator220.AnyEvent('value_changed', True), HAnimJoint115.FdRotation.EventIn);
+SafeAddRoute(Group205, OrientationInterpolator220.AnyEvent('value_changed', False), HAnimJoint115.FdRotation.EventIn);
 Group21.FdChildren.Add(Group205);
 X3D0.AddChildren([Group21]);
 end;

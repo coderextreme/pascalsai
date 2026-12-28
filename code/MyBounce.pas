@@ -14,7 +14,22 @@ function HandleKeyMyBounceScripts(const AKey: String; const AShift: Boolean = Fa
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TScript14Script_JsTimerKind = (TScript14Script_tkSayLater, TScript14Script_tkDelayedBeep, TScript14Script_tkGeneric);
@@ -756,9 +771,9 @@ TimeSensor20.CycleInterval := 0.15;
 TimeSensor20.Loop := True;
 Group7.FdChildren.Add(TimeSensor20);
 { ROUTE TourTime.cycleTime TO Bounce2.set_fraction }
-Group7.AddRoute(TimeSensor20.EventCycleTime, FieldVal19);
+SafeAddRoute(Group7, TimeSensor20.EventCycleTime, FieldVal19);
 { ROUTE Bounce2.translation_changed TO transform.set_translation }
-Group7.AddRoute(FieldVal16, Transform9.FdTranslation.EventIn);
+SafeAddRoute(Group7, FieldVal16, Transform9.AnyEvent('set_translation', False));
 X3D0.AddChildren([Group7]);
 end;
 

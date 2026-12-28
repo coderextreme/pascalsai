@@ -14,7 +14,22 @@ function HandleKeyCameraPrototypesScripts(const AKey: String; const AShift: Bool
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -6158,9 +6173,9 @@ OrientationInterpolator47.SetKeyValue([Vector4(0, 1, 0, 0), Vector4(0, 1, 0, 0)]
 OrientationInterpolator47.FieldOrEvent('set_fraction', True).IsClauseNamesAdd('set_fraction');
 ProtoDeclare17.Node.FdChildren.Add(OrientationInterpolator47);
 { ROUTE CameraPositionInterpolator.value_changed TO CameraViewpoint.position }
-ProtoDeclare17.Node.AddRoute(PositionInterpolator46.AnyEvent('value_changed', True), Viewpoint43.FdPosition.EventIn);
+SafeAddRoute(ProtoDeclare17.Node, PositionInterpolator46.AnyEvent('value_changed', False), Viewpoint43.FdPosition.EventIn);
 { ROUTE CameraOrientationInterpolator.value_changed TO CameraViewpoint.orientation }
-ProtoDeclare17.Node.AddRoute(OrientationInterpolator47.AnyEvent('value_changed', True), Viewpoint43.FdOrientation.EventIn);
+SafeAddRoute(ProtoDeclare17.Node, OrientationInterpolator47.AnyEvent('value_changed', False), Viewpoint43.FdOrientation.EventIn);
 Script50 := TScriptNode.Create;
 Script50.X3DName := 'CameraScript';
 Script50.DirectOutput := True;
@@ -6300,19 +6315,19 @@ Script50.SetUrl(['compiled:' + LineEnding +
   'animated=Script50_animated']);
 ProtoDeclare17.Node.FdChildren.Add(Script50);
 { ROUTE CameraScript.position TO CameraViewpoint.position }
-ProtoDeclare17.Node.AddRoute(FieldVal52.EventOut, Viewpoint43.FdPosition.EventIn);
+SafeAddRoute(ProtoDeclare17.Node, FieldVal52.EventOut, Viewpoint43.FdPosition.EventIn);
 { ROUTE CameraScript.orientation TO CameraViewpoint.orientation }
-ProtoDeclare17.Node.AddRoute(FieldVal53.EventOut, Viewpoint43.FdOrientation.EventIn);
+SafeAddRoute(ProtoDeclare17.Node, FieldVal53.EventOut, Viewpoint43.FdOrientation.EventIn);
 { ROUTE CameraScript.isActive TO CameraViewpoint.set_bind }
-ProtoDeclare17.Node.AddRoute(FieldVal65, Viewpoint43.EventSet_bind);
+SafeAddRoute(ProtoDeclare17.Node, FieldVal65, Viewpoint43.EventSet_bind);
 { ROUTE CameraScript.isActive TO CameraNavInfo.set_bind }
 end;
 
 procedure InitCameraPrototypesPart7;
 begin
-ProtoDeclare17.Node.AddRoute(FieldVal65, NavigationInfo44.EventSet_bind);
+SafeAddRoute(ProtoDeclare17.Node, FieldVal65, NavigationInfo44.EventSet_bind);
 { ROUTE CameraScript.isActive TO CameraDirectionalLight.on }
-ProtoDeclare17.Node.AddRoute(FieldVal65, DirectionalLight45.FdOn.EventIn);
+SafeAddRoute(ProtoDeclare17.Node, FieldVal65, DirectionalLight45.FdOn.EventIn);
 X3D0.AddPrototype(ProtoDeclare17);
 { =============== CameraShot ============== }
 ProtoDeclare92 := CreateEmptyPrototype('CameraShot');

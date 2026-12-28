@@ -14,7 +14,22 @@ function HandleKeyforce_tidyScripts(const AKey: String; const AShift: Boolean = 
 
 implementation
 
-uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses Classes, SysUtils, X3DLoad, CastleVectors, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 function CreateEmptyPrototype(const AName: String): TX3DPrototype;
 var
@@ -2135,17 +2150,17 @@ TimeSensor34.CycleInterval := 3;
 TimeSensor34.Loop := True;
 Group16.FdChildren.Add(TimeSensor34);
 { ROUTE nodeClock.cycleTime TO MoveBall.set_cycle }
-Group16.AddRoute(TimeSensor34.EventCycleTime, FieldVal32);
+SafeAddRoute(Group16, TimeSensor34.EventCycleTime, FieldVal32);
 { ROUTE nodeClock.fraction_changed TO NodePosition.set_fraction }
-Group16.AddRoute(TimeSensor34.AnyEvent('fraction_changed', True), PositionInterpolator28.EventSet_fraction);
+SafeAddRoute(Group16, TimeSensor34.AnyEvent('fraction_changed', False), PositionInterpolator28.EventSet_fraction);
 { ROUTE MoveBall.keyValue TO NodePosition.set_keyValue }
 end;
 
 procedure Initforce_tidyPart2;
 begin
-Group16.AddRoute(FieldVal33, PositionInterpolator28.FdKeyValue.EventIn);
+SafeAddRoute(Group16, FieldVal33, PositionInterpolator28.AnyEvent('set_keyValue', False));
 { ROUTE NodePosition.value_changed TO transform.set_translation }
-Group16.AddRoute(PositionInterpolator28.AnyEvent('value_changed', True), Transform17.FdTranslation.EventIn);
+SafeAddRoute(Group16, PositionInterpolator28.AnyEvent('value_changed', False), Transform17.AnyEvent('set_translation', False));
 ProtoDeclare12.Node.FdChildren.Add(Group16);
 X3D0.AddPrototype(ProtoDeclare12);
 ProtoDeclare39 := CreateEmptyPrototype('cyl');
@@ -2195,7 +2210,7 @@ Script49.SetUrl(['compiled:' + LineEnding +
   'endB=Script49_endB']);
 Group44.FdChildren.Add(Script49);
 { ROUTE MoveCylinder.spine_changed TO extrusion.set_spine }
-Group44.AddRoute(FieldVal50.EventOut, Extrusion48.EventSet_spine);
+SafeAddRoute(Group44, FieldVal50.EventOut, Extrusion48.EventSet_spine);
 ProtoDeclare39.Node.FdChildren.Add(Group44);
 X3D0.AddPrototype(ProtoDeclare39);
 Transform54 := TTransformNode.Create;
@@ -2209,40 +2224,117 @@ PlaneSensor55.MaxPosition := Vector2(50, 50);
 Transform54.FdChildren.Add(PlaneSensor55);
 ProtoInstance56 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
 ProtoInstance56.X3DName := 'nodeA';
-if ProtoInstance56.Field('position') <> nil then (ProtoInstance56.Field('position') as TSFVec3f).Value := Vector3(0, 1.388333, 0);
-ProtoInstance56Inst := ProtoInstance56.Instantiate;
-Transform54.FdChildren.Add(ProtoInstance56Inst);
+if (ProtoInstance56 <> nil) and (ProtoInstance56.Field('position') <> nil) then (ProtoInstance56.Field('position') as TSFVec3f).Value := Vector3(0, 1.388333, 0);
+ProtoInstance56Inst := nil;
+if ProtoInstance56 <> nil then
+  try
+    ProtoInstance56Inst := ProtoInstance56.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance56);
+      ProtoInstance56Inst := nil;
+    end;
+  end;
+if ProtoInstance56Inst <> nil then Transform54.FdChildren.Add(ProtoInstance56Inst);
 ProtoInstance58 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
 ProtoInstance58.X3DName := 'nodeB';
-if ProtoInstance58.Field('position') <> nil then (ProtoInstance58.Field('position') as TSFVec3f).Value := Vector3(0, 1.388333, 0);
-ProtoInstance58Inst := ProtoInstance58.Instantiate;
-Transform54.FdChildren.Add(ProtoInstance58Inst);
+if (ProtoInstance58 <> nil) and (ProtoInstance58.Field('position') <> nil) then (ProtoInstance58.Field('position') as TSFVec3f).Value := Vector3(0, 1.388333, 0);
+ProtoInstance58Inst := nil;
+if ProtoInstance58 <> nil then
+  try
+    ProtoInstance58Inst := ProtoInstance58.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance58);
+      ProtoInstance58Inst := nil;
+    end;
+  end;
+if ProtoInstance58Inst <> nil then Transform54.FdChildren.Add(ProtoInstance58Inst);
 ProtoInstance60 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
 ProtoInstance60.X3DName := 'nodeC';
-if ProtoInstance60.Field('position') <> nil then (ProtoInstance60.Field('position') as TSFVec3f).Value := Vector3(0, 1.388333, 0);
-ProtoInstance60Inst := ProtoInstance60.Instantiate;
-Transform54.FdChildren.Add(ProtoInstance60Inst);
+if (ProtoInstance60 <> nil) and (ProtoInstance60.Field('position') <> nil) then (ProtoInstance60.Field('position') as TSFVec3f).Value := Vector3(0, 1.388333, 0);
+ProtoInstance60Inst := nil;
+if ProtoInstance60 <> nil then
+  try
+    ProtoInstance60Inst := ProtoInstance60.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance60);
+      ProtoInstance60Inst := nil;
+    end;
+  end;
+if ProtoInstance60Inst <> nil then Transform54.FdChildren.Add(ProtoInstance60Inst);
 ProtoInstance62 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare12);
 ProtoInstance62.X3DName := 'nodeD';
-if ProtoInstance62.Field('position') <> nil then (ProtoInstance62.Field('position') as TSFVec3f).Value := Vector3(0, 1.388333, 0);
-ProtoInstance62Inst := ProtoInstance62.Instantiate;
-Transform54.FdChildren.Add(ProtoInstance62Inst);
+if (ProtoInstance62 <> nil) and (ProtoInstance62.Field('position') <> nil) then (ProtoInstance62.Field('position') as TSFVec3f).Value := Vector3(0, 1.388333, 0);
+ProtoInstance62Inst := nil;
+if ProtoInstance62 <> nil then
+  try
+    ProtoInstance62Inst := ProtoInstance62.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance62);
+      ProtoInstance62Inst := nil;
+    end;
+  end;
+if ProtoInstance62Inst <> nil then Transform54.FdChildren.Add(ProtoInstance62Inst);
 ProtoInstance64 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare39);
 ProtoInstance64.X3DName := 'linkA';
-ProtoInstance64Inst := ProtoInstance64.Instantiate;
-Transform54.FdChildren.Add(ProtoInstance64Inst);
+ProtoInstance64Inst := nil;
+if ProtoInstance64 <> nil then
+  try
+    ProtoInstance64Inst := ProtoInstance64.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance64);
+      ProtoInstance64Inst := nil;
+    end;
+  end;
+if ProtoInstance64Inst <> nil then Transform54.FdChildren.Add(ProtoInstance64Inst);
 end;
 
 procedure Initforce_tidyPart4;
 begin
 ProtoInstance65 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare39);
 ProtoInstance65.X3DName := 'linkB';
-ProtoInstance65Inst := ProtoInstance65.Instantiate;
-Transform54.FdChildren.Add(ProtoInstance65Inst);
+ProtoInstance65Inst := nil;
+if ProtoInstance65 <> nil then
+  try
+    ProtoInstance65Inst := ProtoInstance65.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance65);
+      ProtoInstance65Inst := nil;
+    end;
+  end;
+if ProtoInstance65Inst <> nil then Transform54.FdChildren.Add(ProtoInstance65Inst);
 ProtoInstance66 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare39);
 ProtoInstance66.X3DName := 'linkC';
-ProtoInstance66Inst := ProtoInstance66.Instantiate;
-Transform54.FdChildren.Add(ProtoInstance66Inst);
+ProtoInstance66Inst := nil;
+if ProtoInstance66 <> nil then
+  try
+    ProtoInstance66Inst := ProtoInstance66.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance66);
+      ProtoInstance66Inst := nil;
+    end;
+  end;
+if ProtoInstance66Inst <> nil then Transform54.FdChildren.Add(ProtoInstance66Inst);
 Group11.FdChildren.Add(Transform54);
 Script67 := TScriptNode.Create;
 Script67.X3DName := 'clickHandler';
@@ -2256,19 +2348,19 @@ Script67.SetUrl(['compiled:' + LineEnding +
   'add_node=Script67_add_node']);
 Group11.FdChildren.Add(Script67);
 { ROUTE clickGenerator.isActive TO clickHandler.add_node }
-Group11.AddRoute(PlaneSensor55.EventIsActive, FieldVal70);
+SafeAddRoute(Group11, PlaneSensor55.EventIsActive, FieldVal70);
 { ROUTE nodeA.position_changed TO linkA.set_positionA }
-Group11.AddRoute(ProtoInstance56.FieldOrEvent('position_changed'), ProtoInstance64.FieldOrEvent('set_positionA'));
+if (ProtoInstance56 <> nil) and (ProtoInstance64 <> nil) then SafeAddRoute(Group11, ProtoInstance56.FieldOrEvent('position_changed'), ProtoInstance64.FieldOrEvent('set_positionA'));
 { ROUTE nodeB.position_changed TO linkA.set_positionB }
-Group11.AddRoute(ProtoInstance58.FieldOrEvent('position_changed'), ProtoInstance64.FieldOrEvent('set_positionB'));
+if (ProtoInstance58 <> nil) and (ProtoInstance64 <> nil) then SafeAddRoute(Group11, ProtoInstance58.FieldOrEvent('position_changed'), ProtoInstance64.FieldOrEvent('set_positionB'));
 { ROUTE nodeA.position_changed TO linkB.set_positionA }
-Group11.AddRoute(ProtoInstance56.FieldOrEvent('position_changed'), ProtoInstance65.FieldOrEvent('set_positionA'));
+if (ProtoInstance56 <> nil) and (ProtoInstance65 <> nil) then SafeAddRoute(Group11, ProtoInstance56.FieldOrEvent('position_changed'), ProtoInstance65.FieldOrEvent('set_positionA'));
 { ROUTE nodeC.position_changed TO linkB.set_positionB }
-Group11.AddRoute(ProtoInstance60.FieldOrEvent('position_changed'), ProtoInstance65.FieldOrEvent('set_positionB'));
+if (ProtoInstance60 <> nil) and (ProtoInstance65 <> nil) then SafeAddRoute(Group11, ProtoInstance60.FieldOrEvent('position_changed'), ProtoInstance65.FieldOrEvent('set_positionB'));
 { ROUTE nodeA.position_changed TO linkC.set_positionA }
-Group11.AddRoute(ProtoInstance56.FieldOrEvent('position_changed'), ProtoInstance66.FieldOrEvent('set_positionA'));
+if (ProtoInstance56 <> nil) and (ProtoInstance66 <> nil) then SafeAddRoute(Group11, ProtoInstance56.FieldOrEvent('position_changed'), ProtoInstance66.FieldOrEvent('set_positionA'));
 { ROUTE nodeD.position_changed TO linkC.set_positionB }
-Group11.AddRoute(ProtoInstance62.FieldOrEvent('position_changed'), ProtoInstance66.FieldOrEvent('set_positionB'));
+if (ProtoInstance62 <> nil) and (ProtoInstance66 <> nil) then SafeAddRoute(Group11, ProtoInstance62.FieldOrEvent('position_changed'), ProtoInstance66.FieldOrEvent('set_positionB'));
 X3D0.AddChildren([Group11]);
 end;
 

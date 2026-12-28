@@ -14,7 +14,22 @@ function HandleKeyTrebuchetScripts(const AKey: String; const AShift: Boolean = F
 
 implementation
 
-uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif};
+uses SysUtils, CastleVectors, Classes, Math, X3DTime, CastleSoundEngine{$ifdef FPC}, Process{$endif}{$ifdef MSWINDOWS}, ComObj{$endif}{$if defined(ANDROID) or defined(IOS) or defined(CASTLE_IOS)}, CastleMessaging{$endif}, CastleLog;
+
+procedure SafeAddRoute(const Parent: TX3DNode; const Source, Destination: TX3DFieldOrEvent);
+begin
+  if (Parent = nil) or (Source = nil) or (Destination = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with nil endpoint or parent');
+    Exit;
+  end;
+  if (Source.ParentNode = nil) or (Destination.ParentNode = nil) then
+  begin
+    WriteLnWarning('ROUTE', 'Skipping route with detached endpoint');
+    Exit;
+  end;
+  Parent.AddRoute(Source, Destination);
+end;
 
 type
   TScript333Script_JsTimerKind = (TScript333Script_tkSayLater, TScript333Script_tkDelayedBeep, TScript333Script_tkGeneric);
@@ -3909,65 +3924,65 @@ PositionInterpolator357.SetKey([0, 0.2, 0.98, 0.99]);
 PositionInterpolator357.SetKeyValue([Vector3(1, 1, 1), Vector3(0.01, 0.01, 0.01), Vector3(0.01, 0.01, 0.01), Vector3(1, 1, 1)]);
 Group17.FdChildren.Add(PositionInterpolator357);
 { ROUTE clock.fraction_changed TO invisiable.set_fraction }
-Group17.AddRoute(TimeSensor352.AnyEvent('fraction_changed', True), PositionInterpolator357.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor352.AnyEvent('fraction_changed', False), PositionInterpolator357.EventSet_fraction);
 { ROUTE invisiable.value_changed TO projectiletransform.set_scale }
-Group17.AddRoute(PositionInterpolator357.AnyEvent('value_changed', True), Transform208.FdScale.EventIn);
+SafeAddRoute(Group17, PositionInterpolator357.AnyEvent('value_changed', False), Transform208.AnyEvent('set_scale', False));
 { ROUTE WeightScript.CounterWeight TO Mover.set_MassCounterWeight }
-Group17.AddRoute(FieldVal336, FieldVal346);
+SafeAddRoute(Group17, FieldVal336, FieldVal346);
 end;
 
 procedure InitTrebuchetPart25;
 begin
 { ROUTE LauncheeScript.ProjectileWeight TO Mover.set_MassProjectileWeight }
-Group17.AddRoute(FieldVal340, FieldVal347);
+SafeAddRoute(Group17, FieldVal340, FieldVal347);
 { ROUTE clock.fraction_changed TO Mover.set_fraction }
-Group17.AddRoute(TimeSensor352.AnyEvent('fraction_changed', True), FieldVal345);
+SafeAddRoute(Group17, TimeSensor352.AnyEvent('fraction_changed', False), FieldVal345);
 { ROUTE Mover.value_changed TO ProjectileTransform.set_translation }
-Group17.AddRoute(FieldVal351, Transform323.FdTranslation.EventIn);
+SafeAddRoute(Group17, FieldVal351, Transform323.AnyEvent('set_translation', False));
 { ROUTE Mover.transparent TO ProjectileTransform.set_scale }
-Group17.AddRoute(FieldVal350, Transform323.FdScale.EventIn);
+SafeAddRoute(Group17, FieldVal350, Transform323.AnyEvent('set_scale', False));
 { ROUTE Launch.touchTime TO clock.set_startTime }
-Group17.AddRoute(TouchSensor76.EventTouchTime, TimeSensor352.FdStartTime.EventIn);
+SafeAddRoute(Group17, TouchSensor76.EventTouchTime, TimeSensor352.AnyEvent('set_startTime', False));
 { ROUTE Launch.isActive TO PigdogMonkScript.set_boolean }
-Group17.AddRoute(TouchSensor76.EventIsActive, FieldVal342);
+SafeAddRoute(Group17, TouchSensor76.EventIsActive, FieldVal342);
 { ROUTE Launch.touchTime TO PigDogSound.set_startTime }
-Group17.AddRoute(TouchSensor76.EventTouchTime, AudioClip72.FdStartTime.EventIn);
+SafeAddRoute(Group17, TouchSensor76.EventTouchTime, AudioClip72.AnyEvent('set_startTime', False));
 { ROUTE Launch.touchTime TO MonkSound.set_startTime }
-Group17.AddRoute(TouchSensor76.EventTouchTime, AudioClip75.FdStartTime.EventIn);
+SafeAddRoute(Group17, TouchSensor76.EventTouchTime, AudioClip75.AnyEvent('set_startTime', False));
 { ROUTE PigdogMonkScript.whichchoice TO PigdogMonk.whichChoice }
-Group17.AddRoute(FieldVal343, Switch69.FdWhichChoice.EventIn);
+SafeAddRoute(Group17, FieldVal343, Switch69.FdWhichChoice.EventIn);
 { ROUTE LauncheeChoice.touchTime TO HolyHandGrenadeSound.set_startTime }
-Group17.AddRoute(TouchSensor207.EventTouchTime, AudioClip85.FdStartTime.EventIn);
+SafeAddRoute(Group17, TouchSensor207.EventTouchTime, AudioClip85.AnyEvent('set_startTime', False));
 { ROUTE LauncheeChoice.touchTime TO CowSound.set_startTime }
-Group17.AddRoute(TouchSensor207.EventTouchTime, AudioClip92.FdStartTime.EventIn);
+SafeAddRoute(Group17, TouchSensor207.EventTouchTime, AudioClip92.AnyEvent('set_startTime', False));
 { ROUTE LauncheeChoice.touchTime TO HamsterSound.set_startTime }
-Group17.AddRoute(TouchSensor207.EventTouchTime, AudioClip99.FdStartTime.EventIn);
+SafeAddRoute(Group17, TouchSensor207.EventTouchTime, AudioClip99.AnyEvent('set_startTime', False));
 { ROUTE LauncheeChoice.isActive TO LauncheeScript.set_boolean }
-Group17.AddRoute(TouchSensor207.EventIsActive, FieldVal338);
+SafeAddRoute(Group17, TouchSensor207.EventIsActive, FieldVal338);
 { ROUTE LauncheeScript.whichchoice TO projectile.whichChoice }
-Group17.AddRoute(FieldVal339, Switch209.FdWhichChoice.EventIn);
+SafeAddRoute(Group17, FieldVal339, Switch209.FdWhichChoice.EventIn);
 { ROUTE LauncheeScript.whichchoice TO projectilename.whichChoice }
-Group17.AddRoute(FieldVal339, Switch78.FdWhichChoice.EventIn);
+SafeAddRoute(Group17, FieldVal339, Switch78.FdWhichChoice.EventIn);
 { ROUTE weightselector.isActive TO WeightScript.set_boolean }
-Group17.AddRoute(TouchSensor50.EventIsActive, FieldVal334);
+SafeAddRoute(Group17, TouchSensor50.EventIsActive, FieldVal334);
 { ROUTE WeightScript.whichchoice TO Weight.whichChoice }
-Group17.AddRoute(FieldVal335, Switch33.FdWhichChoice.EventIn);
+SafeAddRoute(Group17, FieldVal335, Switch33.FdWhichChoice.EventIn);
 { ROUTE clock.fraction_changed TO flingerangles.set_fraction }
-Group17.AddRoute(TimeSensor352.AnyEvent('fraction_changed', True), OrientationInterpolator354.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor352.AnyEvent('fraction_changed', False), OrientationInterpolator354.EventSet_fraction);
 { ROUTE flingerangles.value_changed TO flinger.set_rotation }
-Group17.AddRoute(OrientationInterpolator354.AnyEvent('value_changed', True), Transform129.FdRotation.EventIn);
+SafeAddRoute(Group17, OrientationInterpolator354.AnyEvent('value_changed', False), Transform129.AnyEvent('set_rotation', False));
 { ROUTE clock.fraction_changed TO verticalweightpath.set_fraction }
-Group17.AddRoute(TimeSensor352.AnyEvent('fraction_changed', True), PositionInterpolator353.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor352.AnyEvent('fraction_changed', False), PositionInterpolator353.EventSet_fraction);
 end;
 
 procedure InitTrebuchetPart26;
 begin
 { ROUTE verticalweightpath.value_changed TO verticalweight.set_translation }
-Group17.AddRoute(PositionInterpolator353.AnyEvent('value_changed', True), Transform227.FdTranslation.EventIn);
+SafeAddRoute(Group17, PositionInterpolator353.AnyEvent('value_changed', False), Transform227.AnyEvent('set_translation', False));
 { ROUTE clock.fraction_changed TO pinpath.set_fraction }
-Group17.AddRoute(TimeSensor352.AnyEvent('fraction_changed', True), PositionInterpolator355.EventSet_fraction);
+SafeAddRoute(Group17, TimeSensor352.AnyEvent('fraction_changed', False), PositionInterpolator355.EventSet_fraction);
 { ROUTE pinpath.value_changed TO Pin.set_translation }
-Group17.AddRoute(PositionInterpolator355.AnyEvent('value_changed', True), Transform256.FdTranslation.EventIn);
+SafeAddRoute(Group17, PositionInterpolator355.AnyEvent('value_changed', False), Transform256.AnyEvent('set_translation', False));
 X3D0.AddChildren([Group17]);
 end;
 
