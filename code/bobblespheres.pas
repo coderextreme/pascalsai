@@ -755,8 +755,8 @@ end;
 
 procedure TScript41Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_color', {$ifdef FPC}@{$endif}Set_color);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_roughness', {$ifdef FPC}@{$endif}Set_roughness);
@@ -1260,8 +1260,8 @@ end;
 
 procedure TScript60Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_roughness', {$ifdef FPC}@{$endif}Set_roughness);
 end;
@@ -1671,8 +1671,9 @@ procedure RegisterbobblespheresScripts(const Scene: TCastleSceneCore);
 var
   _i: Integer;
 begin
+  if Scene = nil then Exit;
   Randomize;
-  if Scene <> nil then Scene.ListenPressRelease := True;
+  Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript41List) do
   begin
     CompiledScript41List[_i].RegisterHandlers(Scene);

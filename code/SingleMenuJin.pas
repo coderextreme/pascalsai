@@ -5651,8 +5651,8 @@ begin
 end;
 procedure TScript3056Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -6247,8 +6247,8 @@ begin
 end;
 procedure TScript3083Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -6843,8 +6843,8 @@ begin
 end;
 procedure TScript3110Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -7439,8 +7439,8 @@ begin
 end;
 procedure TScript3137Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -8035,8 +8035,8 @@ begin
 end;
 procedure TScript3164Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -8631,8 +8631,8 @@ begin
 end;
 procedure TScript3191Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -9227,8 +9227,8 @@ begin
 end;
 procedure TScript3218Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -9823,8 +9823,8 @@ begin
 end;
 procedure TScript3245Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -10419,8 +10419,8 @@ begin
 end;
 procedure TScript3272Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -11015,8 +11015,8 @@ begin
 end;
 procedure TScript3299Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -11611,8 +11611,8 @@ begin
 end;
 procedure TScript3326Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -12207,8 +12207,8 @@ begin
 end;
 procedure TScript3353Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -12803,8 +12803,8 @@ begin
 end;
 procedure TScript3380Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -13399,8 +13399,8 @@ begin
 end;
 procedure TScript3407Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -13995,8 +13995,8 @@ begin
 end;
 procedure TScript3434Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -14591,8 +14591,8 @@ begin
 end;
 procedure TScript3461Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -15187,8 +15187,8 @@ begin
 end;
 procedure TScript3488Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -15783,8 +15783,8 @@ begin
 end;
 procedure TScript3515Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -16379,8 +16379,8 @@ begin
 end;
 procedure TScript3542Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -16975,8 +16975,8 @@ begin
 end;
 procedure TScript3569Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -17571,8 +17571,8 @@ begin
 end;
 procedure TScript3596Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -18167,8 +18167,8 @@ begin
 end;
 procedure TScript3623Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -18763,8 +18763,8 @@ begin
 end;
 procedure TScript3650Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -19359,8 +19359,8 @@ begin
 end;
 procedure TScript3677Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -19955,8 +19955,8 @@ begin
 end;
 procedure TScript3704Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -20551,8 +20551,8 @@ begin
 end;
 procedure TScript3731Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -21147,8 +21147,8 @@ begin
 end;
 procedure TScript3758Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -21743,8 +21743,8 @@ begin
 end;
 procedure TScript3785Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -22339,8 +22339,8 @@ begin
 end;
 procedure TScript3812Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -22935,8 +22935,8 @@ begin
 end;
 procedure TScript3839Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
 
@@ -87592,8 +87592,9 @@ procedure RegisterSingleMenuJinScripts(const Scene: TCastleSceneCore);
 var
   _i: Integer;
 begin
+  if Scene = nil then Exit;
   Randomize;
-  if Scene <> nil then Scene.ListenPressRelease := True;
+  Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript3056List) do
   begin
     CompiledScript3056List[_i].RegisterHandlers(Scene);

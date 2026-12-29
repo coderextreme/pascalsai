@@ -846,8 +846,8 @@ begin
 end;
 procedure TScript58Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_fraction', {$ifdef FPC}@{$endif}Set_fraction);
 end;
@@ -1537,8 +1537,9 @@ procedure RegisterallflowersScripts(const Scene: TCastleSceneCore);
 var
   _i: Integer;
 begin
+  if Scene = nil then Exit;
   Randomize;
-  if Scene <> nil then Scene.ListenPressRelease := True;
+  Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript58List) do
   begin
     CompiledScript58List[_i].RegisterHandlers(Scene);

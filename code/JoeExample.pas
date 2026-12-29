@@ -600,8 +600,8 @@ begin
 end;
 procedure TScript4Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'combinationEntered', {$ifdef FPC}@{$endif}CombinationEntered);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'openVault', {$ifdef FPC}@{$endif}OpenVault);
 end;
@@ -732,8 +732,9 @@ procedure RegisterJoeExampleScripts(const Scene: TCastleSceneCore);
 var
   _i: Integer;
 begin
+  if Scene = nil then Exit;
   Randomize;
-  if Scene <> nil then Scene.ListenPressRelease := True;
+  Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript4List) do
   begin
     CompiledScript4List[_i].RegisterHandlers(Scene);

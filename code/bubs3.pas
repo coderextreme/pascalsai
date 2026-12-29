@@ -1020,8 +1020,8 @@ begin
 end;
 procedure TScript16Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_fraction', {$ifdef FPC}@{$endif}Set_fraction);
 end;
@@ -1641,8 +1641,8 @@ begin
 end;
 procedure TScript31Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_fraction', {$ifdef FPC}@{$endif}Set_fraction);
 end;
@@ -2262,8 +2262,8 @@ begin
 end;
 procedure TScript46Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_fraction', {$ifdef FPC}@{$endif}Set_fraction);
 end;
@@ -2883,8 +2883,8 @@ begin
 end;
 procedure TScript61Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_fraction', {$ifdef FPC}@{$endif}Set_fraction);
 end;
@@ -3255,8 +3255,9 @@ procedure Registerbubs3Scripts(const Scene: TCastleSceneCore);
 var
   _i: Integer;
 begin
+  if Scene = nil then Exit;
   Randomize;
-  if Scene <> nil then Scene.ListenPressRelease := True;
+  Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript16List) do
   begin
     CompiledScript16List[_i].RegisterHandlers(Scene);

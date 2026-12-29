@@ -504,8 +504,10 @@ AddEntry('gridBack', @CreategridBack);
 AddEntry('GridXZ_20x20Fixed', @CreateGridXZ_20x20Fixed);
 AddEntry('HalloweenPumpkinLanternKnight', @CreateHalloweenPumpkinLanternKnight);
 AddEntry('HAnimBehaviorPrototypes', @CreateHAnimBehaviorPrototypes);
+}
 AddEntry('HAnimGimbalJointController22', @CreateHAnimGimbalJointController22, @RegisterHAnimGimbalJointController22Scripts, @DetachHAnimGimbalJointController22Scripts);
 AddEntry('HAnimGimbalJointController23', @CreateHAnimGimbalJointController23, @RegisterHAnimGimbalJointController23Scripts, @DetachHAnimGimbalJointController23Scripts);
+{
 AddEntry('HAnimModelFootLeft', @CreateHAnimModelFootLeft);
 AddEntry('HAnimModelFootRight', @CreateHAnimModelFootRight);
 AddEntry('HAnimModelHandLeft', @CreateHAnimModelHandLeft);

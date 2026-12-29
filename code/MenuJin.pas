@@ -3331,8 +3331,8 @@ begin
 end;
 procedure TScript10Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -3816,8 +3816,8 @@ begin
 end;
 procedure TScript15Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -4301,8 +4301,8 @@ begin
 end;
 procedure TScript20Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -4786,8 +4786,8 @@ begin
 end;
 procedure TScript25Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -5271,8 +5271,8 @@ begin
 end;
 procedure TScript30Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -5756,8 +5756,8 @@ begin
 end;
 procedure TScript35Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -6241,8 +6241,8 @@ begin
 end;
 procedure TScript40Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -6726,8 +6726,8 @@ begin
 end;
 procedure TScript45Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -7211,8 +7211,8 @@ begin
 end;
 procedure TScript50Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -7696,8 +7696,8 @@ begin
 end;
 procedure TScript55Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -8181,8 +8181,8 @@ begin
 end;
 procedure TScript60Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -8666,8 +8666,8 @@ begin
 end;
 procedure TScript65Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -9151,8 +9151,8 @@ begin
 end;
 procedure TScript70Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -9636,8 +9636,8 @@ begin
 end;
 procedure TScript75Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -10121,8 +10121,8 @@ begin
 end;
 procedure TScript80Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -10606,8 +10606,8 @@ begin
 end;
 procedure TScript85Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -11091,8 +11091,8 @@ begin
 end;
 procedure TScript90Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -11576,8 +11576,8 @@ begin
 end;
 procedure TScript95Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -12061,8 +12061,8 @@ begin
 end;
 procedure TScript100Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -12546,8 +12546,8 @@ begin
 end;
 procedure TScript105Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -13031,8 +13031,8 @@ begin
 end;
 procedure TScript110Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -13516,8 +13516,8 @@ begin
 end;
 procedure TScript115Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -14001,8 +14001,8 @@ begin
 end;
 procedure TScript120Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -14486,8 +14486,8 @@ begin
 end;
 procedure TScript125Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -14971,8 +14971,8 @@ begin
 end;
 procedure TScript130Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -15456,8 +15456,8 @@ begin
 end;
 procedure TScript135Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -15941,8 +15941,8 @@ begin
 end;
 procedure TScript140Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -16426,8 +16426,8 @@ begin
 end;
 procedure TScript145Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -16911,8 +16911,8 @@ begin
 end;
 procedure TScript150Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -17396,8 +17396,8 @@ begin
 end;
 procedure TScript155Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_touchTime', {$ifdef FPC}@{$endif}Set_touchTime);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'touchTime', {$ifdef FPC}@{$endif}TouchTime);
 end;
@@ -19783,8 +19783,9 @@ procedure RegisterMenuJinScripts(const Scene: TCastleSceneCore);
 var
   _i: Integer;
 begin
+  if Scene = nil then Exit;
   Randomize;
-  if Scene <> nil then Scene.ListenPressRelease := True;
+  Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript10List) do
   begin
     CompiledScript10List[_i].RegisterHandlers(Scene);

@@ -1236,8 +1236,8 @@ begin
 end;
 procedure TScript75Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_a', {$ifdef FPC}@{$endif}Set_a);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'a', {$ifdef FPC}@{$endif}Set_a);
@@ -2040,8 +2040,8 @@ end;
 
 procedure TScript122Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_protoScale', {$ifdef FPC}@{$endif}Set_protoScale);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'protoScale', {$ifdef FPC}@{$endif}Set_protoScale);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_petNames', {$ifdef FPC}@{$endif}Set_petNames);
@@ -2899,8 +2899,8 @@ end;
 
 procedure TScript195Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'avatarData', {$ifdef FPC}@{$endif}AvatarData);
 end;
@@ -3896,8 +3896,9 @@ procedure RegisterbumpyreducedurlScripts(const Scene: TCastleSceneCore);
 var
   _i: Integer;
 begin
+  if Scene = nil then Exit;
   Randomize;
-  if Scene <> nil then Scene.ListenPressRelease := True;
+  Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript75List) do
   begin
     CompiledScript75List[_i].RegisterHandlers(Scene);

@@ -902,8 +902,8 @@ end;
 
 procedure TScript259Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_toggle', {$ifdef FPC}@{$endif}Set_toggle);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_frame', {$ifdef FPC}@{$endif}Set_frame);
@@ -27911,8 +27911,9 @@ procedure RegisterJin_LOA1_OneMesh_Ragdoll_ExplosionScripts(const Scene: TCastle
 var
   _i: Integer;
 begin
+  if Scene = nil then Exit;
   Randomize;
-  if Scene <> nil then Scene.ListenPressRelease := True;
+  Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript259List) do
   begin
     CompiledScript259List[_i].RegisterHandlers(Scene);

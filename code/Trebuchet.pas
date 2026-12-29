@@ -1135,8 +1135,8 @@ end;
 
 procedure TScript333Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_boolean', {$ifdef FPC}@{$endif}Set_boolean);
 end;
@@ -1682,8 +1682,8 @@ end;
 
 procedure TScript337Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_boolean', {$ifdef FPC}@{$endif}Set_boolean);
 end;
 
@@ -2187,8 +2187,8 @@ begin
 end;
 procedure TScript341Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_boolean', {$ifdef FPC}@{$endif}Set_boolean);
 end;
 
@@ -2704,8 +2704,8 @@ end;
 
 procedure TScript344Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_MassProjectileWeight', {$ifdef FPC}@{$endif}Set_MassProjectileWeight);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_MassCounterWeight', {$ifdef FPC}@{$endif}Set_MassCounterWeight);
@@ -4049,8 +4049,9 @@ procedure RegisterTrebuchetScripts(const Scene: TCastleSceneCore);
 var
   _i: Integer;
 begin
+  if Scene = nil then Exit;
   Randomize;
-  if Scene <> nil then Scene.ListenPressRelease := True;
+  Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript333List) do
   begin
     CompiledScript333List[_i].RegisterHandlers(Scene);

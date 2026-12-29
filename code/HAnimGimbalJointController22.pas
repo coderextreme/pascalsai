@@ -6341,8 +6341,8 @@ end;
 
 procedure TScript3068Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'slideX', {$ifdef FPC}@{$endif}SlideX);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'slideY', {$ifdef FPC}@{$endif}SlideY);
@@ -28490,8 +28490,9 @@ procedure RegisterHAnimGimbalJointController22Scripts(const Scene: TCastleSceneC
 var
   _i: Integer;
 begin
+  if Scene = nil then Exit;
   Randomize;
-  if Scene <> nil then Scene.ListenPressRelease := True;
+  Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript3068List) do
   begin
     CompiledScript3068List[_i].RegisterHandlers(Scene);

@@ -658,8 +658,8 @@ end;
 
 procedure TScript21Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_lotteryTickets', {$ifdef FPC}@{$endif}Set_lotteryTickets);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'lotteryTickets', {$ifdef FPC}@{$endif}Set_lotteryTickets);
 end;
@@ -804,8 +804,9 @@ procedure RegisterLotteryScripts(const Scene: TCastleSceneCore);
 var
   _i: Integer;
 begin
+  if Scene = nil then Exit;
   Randomize;
-  if Scene <> nil then Scene.ListenPressRelease := True;
+  Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript21List) do
   begin
     CompiledScript21List[_i].RegisterHandlers(Scene);

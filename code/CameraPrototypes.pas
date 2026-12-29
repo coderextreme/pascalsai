@@ -2493,8 +2493,8 @@ end;
 
 procedure TScript50Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_fraction', {$ifdef FPC}@{$endif}Set_fraction);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_bind', {$ifdef FPC}@{$endif}Set_bind);
@@ -4115,8 +4115,8 @@ end;
 
 procedure TScript107Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_description', {$ifdef FPC}@{$endif}Set_description);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'description', {$ifdef FPC}@{$endif}Set_description);
@@ -5199,8 +5199,8 @@ end;
 
 procedure TScript138Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_goalAimPoint', {$ifdef FPC}@{$endif}Set_goalAimPoint);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'goalAimPoint', {$ifdef FPC}@{$endif}Set_goalAimPoint);
@@ -6093,8 +6093,8 @@ begin
 end;
 procedure TScript165Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_description', {$ifdef FPC}@{$endif}Set_description);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'description', {$ifdef FPC}@{$endif}Set_description);
@@ -7205,8 +7205,9 @@ procedure RegisterCameraPrototypesScripts(const Scene: TCastleSceneCore);
 var
   _i: Integer;
 begin
+  if Scene = nil then Exit;
   Randomize;
-  if Scene <> nil then Scene.ListenPressRelease := True;
+  Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript50List) do
   begin
     CompiledScript50List[_i].RegisterHandlers(Scene);

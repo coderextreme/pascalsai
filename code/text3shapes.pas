@@ -581,8 +581,8 @@ begin
 end;
 procedure TScript25Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
 end;
 
 procedure Ttext3shapesScriptBinder.BindNode(Node: TX3DNode);
@@ -684,8 +684,9 @@ procedure Registertext3shapesScripts(const Scene: TCastleSceneCore);
 var
   _i: Integer;
 begin
+  if Scene = nil then Exit;
   Randomize;
-  if Scene <> nil then Scene.ListenPressRelease := True;
+  Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript25List) do
   begin
     CompiledScript25List[_i].RegisterHandlers(Scene);

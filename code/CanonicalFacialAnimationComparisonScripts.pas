@@ -1477,8 +1477,8 @@ end;
 
 procedure TScript1035Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   FScene := Scene;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'inTime', {$ifdef FPC}@{$endif}InTime);
 end;
@@ -57116,8 +57116,9 @@ procedure RegisterCanonicalFacialAnimationComparisonScriptsScripts(const Scene: 
 var
   _i: Integer;
 begin
+  if Scene = nil then Exit;
   Randomize;
-  if Scene <> nil then Scene.ListenPressRelease := True;
+  Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript1035List) do
   begin
     CompiledScript1035List[_i].RegisterHandlers(Scene);

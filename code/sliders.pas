@@ -89,15 +89,13 @@ type
     FScriptInitialized: Boolean;
     FScriptNode: TScriptNode;
     Fcoordinates: TScript60Script_MFVec3Array;
-    FField_coordinates: TMFVec3f;
+    FEvent_coordinates: TX3DEvent;
     FBack_coordinates: TMFVec3f;
     FDirty_coordinates: Boolean;
-    FFlushing_coordinates: Boolean;
     FcoordIndexes: TScript60Script_MFInt32Array;
-    FField_coordIndexes: TMFInt32;
+    FEvent_coordIndexes: TX3DEvent;
     FBack_coordIndexes: TMFInt32;
     FDirty_coordIndexes: Boolean;
-    FFlushing_coordIndexes: Boolean;
     Fa: Single;
     FField_a: TSFFloat;
     FBack_a: TSFFloat;
@@ -139,7 +137,7 @@ type
     FLastTime_set_d: TX3DTime;
     FLastTime_set_pdelta: TX3DTime;
     FLastTime_set_tdelta: TX3DTime;
-    FLastTime_resolution: TX3DTime;
+    FLastTime_set_resolution: TX3DTime;
     FMasterGain: Single;
     FTimers: TScript60Script_JsTimerArray;
     FNextTimerId: Integer;
@@ -165,7 +163,7 @@ type
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
   public
-    constructor Create(const AHandlerPrefix: String; const AField_coordinates: TMFVec3f = nil; const AField_coordIndexes: TMFInt32 = nil; const AField_a: TSFFloat = nil; const AField_b: TSFFloat = nil; const AField_c: TSFFloat = nil; const AField_d: TSFFloat = nil; const AField_pdelta: TSFFloat = nil; const AField_tdelta: TSFFloat = nil; const AField_resolution: TSFInt32 = nil);
+    constructor Create(const AHandlerPrefix: String; const AEvent_coordinates: TX3DEvent = nil; const AEvent_coordIndexes: TX3DEvent = nil; const AField_a: TSFFloat = nil; const AField_b: TSFFloat = nil; const AField_c: TSFFloat = nil; const AField_d: TSFFloat = nil; const AField_pdelta: TSFFloat = nil; const AField_tdelta: TSFFloat = nil; const AField_resolution: TSFInt32 = nil);
     class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript60Script;
     destructor Destroy; override;
     procedure Detach;
@@ -191,15 +189,15 @@ type
     procedure OnNotif_set_pdelta(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
     procedure Set_tdelta(Value: TX3DField; const Time: TX3DTime);
     procedure OnNotif_set_tdelta(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
-    procedure Resolution(Value: TX3DField; const Time: TX3DTime);
-    procedure OnNotif_resolution(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+    procedure Set_resolution(Value: TX3DField; const Time: TX3DTime);
+    procedure OnNotif_set_resolution(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
     procedure GenerateCoordinates(const Time: TX3DTime);
   end;
 
-  TScript107Script_JsTimerKind = (TScript107Script_tkSayLater, TScript107Script_tkDelayedBeep, TScript107Script_tkGeneric);
-  TScript107Script_JsTimer = record
+  TScript108Script_JsTimerKind = (TScript108Script_tkSayLater, TScript108Script_tkDelayedBeep, TScript108Script_tkGeneric);
+  TScript108Script_JsTimer = record
     Id: Integer;
-    Kind: TScript107Script_JsTimerKind;
+    Kind: TScript108Script_JsTimerKind;
     RemainingSec: Single;
     Msg: String;
     Freq: Single;
@@ -208,21 +206,21 @@ type
     Pan: Single;
     WaveType: String;
   end;
-  TScript107Script_JsTimerArray = array of TScript107Script_JsTimer;
-  TScript107Script_JsKeyEvent = record
+  TScript108Script_JsTimerArray = array of TScript108Script_JsTimer;
+  TScript108Script_JsKeyEvent = record
     Key: String;
     ShiftKey: Boolean;
     AltKey: Boolean;
     CtrlKey: Boolean;
     MetaKey: Boolean;
   end;
-  TScript107Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
-  TScript107Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
-  TScript107Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
-  TScript107Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
-  TScript107Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
-  TScript107Script_MFStringArray = array of String;
-  TScript107Script = class
+  TScript108Script_JsBeepEvent = procedure(Sender: TObject; const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single) of object;
+  TScript108Script_JsSpeechEvent = procedure(Sender: TObject; const AMsg: String; const ARate: Single) of object;
+  TScript108Script_JsStopSpeechEvent = procedure(Sender: TObject) of object;
+  TScript108Script_JsSaveTextEvent = procedure(Sender: TObject; const AFName, AText: String) of object;
+  TScript108Script_JsApplyImportEvent = procedure(Sender: TObject; const AText, AFName: String) of object;
+  TScript108Script_MFStringArray = array of String;
+  TScript108Script = class
   private
     FScriptHandlerPrefix: String;
     FScriptInitialized: Boolean;
@@ -232,6 +230,7 @@ type
     FBack_protoScale: TSFFloat;
     FDirty_protoScale: Boolean;
     FFlushing_protoScale: Boolean;
+    FpetNames: TScript108Script_MFStringArray;
     FprotoParameterName: String;
     FField_protoParameterName: TSFString;
     FBack_protoParameterName: TSFString;
@@ -242,33 +241,28 @@ type
     FBack_protoScript: TSFNode;
     FDirty_protoScript: Boolean;
     FFlushing_protoScript: Boolean;
-    FprotoValue: Single;
-    FField_protoValue: TSFFloat;
-    FBack_protoValue: TSFFloat;
-    FDirty_protoValue: Boolean;
-    FFlushing_protoValue: Boolean;
-    FprotoText: TScript107Script_MFStringArray;
-    FField_protoText: TMFString;
-    FBack_protoText: TMFString;
-    FDirty_protoText: Boolean;
-    FFlushing_protoText: Boolean;
-    FLastTime_set_protoScale: TX3DTime;
-    FLastTime_set_protoParameterName: TX3DTime;
-    FLastTime_set_protoScript: TX3DTime;
-    FLastTime_set_protoValue: TX3DTime;
-    FLastTime_set_protoText: TX3DTime;
+    FcurrentValue: Single;
+    FhasValue: Boolean;
+    FprotoValue_changed: Single;
+    FEvent_protoValue_changed: TX3DEvent;
+    FBack_protoValue_changed: TSFFloat;
+    FDirty_protoValue_changed: Boolean;
+    FprotoText_changed: TScript108Script_MFStringArray;
+    FEvent_protoText_changed: TX3DEvent;
+    FBack_protoText_changed: TMFString;
+    FDirty_protoText_changed: Boolean;
     FMasterGain: Single;
-    FTimers: TScript107Script_JsTimerArray;
+    FTimers: TScript108Script_JsTimerArray;
     FNextTimerId: Integer;
     FSayTimer: Integer;
     {$ifdef MSWINDOWS}
     FSapiVoice: Variant;
     {$endif}
-    FOnBeep: TScript107Script_JsBeepEvent;
-    FOnSpeak: TScript107Script_JsSpeechEvent;
-    FOnStopSpeech: TScript107Script_JsStopSpeechEvent;
-    FOnSaveText: TScript107Script_JsSaveTextEvent;
-    FOnApplyImport: TScript107Script_JsApplyImportEvent;
+    FOnBeep: TScript108Script_JsBeepEvent;
+    FOnSpeak: TScript108Script_JsSpeechEvent;
+    FOnStopSpeech: TScript108Script_JsStopSpeechEvent;
+    FOnSaveText: TScript108Script_JsSaveTextEvent;
+    FOnApplyImport: TScript108Script_JsApplyImportEvent;
     procedure FlushOutputs(const Time: TX3DTime);
     function JsAudioInit: Boolean;
     procedure JsAudioSetMasterGain(const AGain: Single);
@@ -276,41 +270,29 @@ type
     procedure JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
     procedure JsSpeechSpeak(const AMsg: String; const ARate: Single);
     procedure JsSpeechCancel;
-    function JsSetTimeout(const AKind: TScript107Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
+    function JsSetTimeout(const AKind: TScript108Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String = ''): Integer;
     procedure JsClearTimeout(const AId: Integer);
     function JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
     procedure Consume(const E: TX3DNode); overload;
     procedure Consume(const E: String); overload;
-    function FieldToMFString(const Field: TX3DField): TScript107Script_MFStringArray;
     function JsToFixed(const V: Double; const Digits: Integer): String;
     procedure SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
   public
-    constructor Create(const AHandlerPrefix: String; const AField_protoScale: TSFFloat = nil; const AField_protoParameterName: TSFString = nil; const AField_protoScript: TSFNode = nil; const AField_protoValue: TSFFloat = nil; const AField_protoText: TMFString = nil);
-    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript107Script;
+    constructor Create(const AHandlerPrefix: String; const AField_protoScale: TSFFloat = nil; const AField_petNames: TMFString = nil; const AField_protoParameterName: TSFString = nil; const AField_protoScript: TSFNode = nil; const AField_currentValue: TSFFloat = nil; const AField_hasValue: TSFBool = nil; const AEvent_protoValue_changed: TX3DEvent = nil; const AEvent_protoText_changed: TX3DEvent = nil);
+    class function CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript108Script;
     destructor Destroy; override;
     procedure Detach;
     procedure RegisterHandlers(const Scene: TCastleSceneCore);
     property Initialized: Boolean read FScriptInitialized;
     procedure Update(const SecondsPassed: Single);
     property MasterGain: Single read FMasterGain write JsAudioSetMasterGain;
-    property OnBeep: TScript107Script_JsBeepEvent read FOnBeep write FOnBeep;
-    property OnSpeak: TScript107Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
-    property OnStopSpeech: TScript107Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
-    property OnSaveText: TScript107Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
-    property OnApplyImport: TScript107Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
-    procedure Set_protoScale(Value: TX3DField; const Time: TX3DTime);
-    procedure OnNotif_set_protoScale(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
-    procedure Set_protoParameterName(Value: TX3DField; const Time: TX3DTime);
-    procedure OnNotif_set_protoParameterName(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
-    procedure Set_protoScript(Value: TX3DField; const Time: TX3DTime);
-    procedure OnNotif_set_protoScript(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
-    procedure Set_protoValue(Value: TX3DField; const Time: TX3DTime);
-    procedure Set_protoValue_Value(const value: Single; const Time: TX3DTime);
-    procedure OnNotif_set_protoValue(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
-    procedure Set_protoText(Value: TX3DField; const Time: TX3DTime);
-    procedure Set_protoText_Value(const value: TScript107Script_MFStringArray; const Time: TX3DTime);
-    procedure OnNotif_set_protoText(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+    property OnBeep: TScript108Script_JsBeepEvent read FOnBeep write FOnBeep;
+    property OnSpeak: TScript108Script_JsSpeechEvent read FOnSpeak write FOnSpeak;
+    property OnStopSpeech: TScript108Script_JsStopSpeechEvent read FOnStopSpeech write FOnStopSpeech;
+    property OnSaveText: TScript108Script_JsSaveTextEvent read FOnSaveText write FOnSaveText;
+    property OnApplyImport: TScript108Script_JsApplyImportEvent read FOnApplyImport write FOnApplyImport;
     procedure NewTranslation(Value: TX3DField; const Time: TX3DTime);
+    procedure Set_isActive(Value: TX3DField; const Time: TX3DTime);
   end;
 
   TslidersScriptBinder = class
@@ -360,8 +342,8 @@ var
   Appearance58: TAppearanceNode;
   Material59: TMaterialNode;
   Script60: TScriptNode;
-  FieldVal61: TMFVec3f;
-  FieldVal62: TMFInt32;
+  FieldVal61: TX3DEvent;
+  FieldVal62: TX3DEvent;
   FieldVal63: TSFFloat;
   FieldVal64: TSFFloat;
   FieldVal65: TSFFloat;
@@ -389,51 +371,57 @@ var
   FieldDecl89: TX3DInterfaceDeclaration;
   FieldVal89: TSFVec3f;
   FieldDecl90: TX3DInterfaceDeclaration;
-  FieldVal90: TMFString;
+  FieldVal90: TSFVec3f;
   FieldDecl91: TX3DInterfaceDeclaration;
-  FieldVal91: TSFFloat;
+  FieldVal91: TX3DEvent;
   FieldDecl92: TX3DInterfaceDeclaration;
-  FieldVal92: TSFString;
+  FieldVal92: TMFString;
   FieldDecl93: TX3DInterfaceDeclaration;
-  FieldVal93: TSFNode;
-  Group95: TGroupNode;
-  Transform96: TTransformNode;
-  PlaneSensor97: TPlaneSensorNode;
-  Transform98: TTransformNode;
+  FieldVal93: TSFFloat;
+  FieldDecl94: TX3DInterfaceDeclaration;
+  FieldVal94: TSFString;
+  FieldDecl95: TX3DInterfaceDeclaration;
+  FieldVal95: TMFString;
+  FieldDecl96: TX3DInterfaceDeclaration;
+  FieldVal96: TSFNode;
+  Group98: TGroupNode;
   Transform99: TTransformNode;
-  TouchSensor100: TTouchSensorNode;
-  Transform101: TTransformNode;
-  Shape102: TShapeNode;
-  Text103: TTextNode;
-  FontStyle104: TFontStyleNode;
-  Appearance105: TAppearanceNode;
-  Material106: TMaterialNode;
-  Script107: TScriptNode;
-  FieldVal108: TSFFloat;
-  FieldVal109: TSFString;
-  FieldVal110: TX3DEvent;
-  FieldVal111: TSFNode;
-  FieldVal112: TSFFloat;
-  FieldVal113: TMFString;
-  CompiledScript107List: array of TScript107Script;
-  ProtoInstance117: TX3DPrototypeNode;
-  ProtoInstance117Inst: TX3DNode;
-  ProtoInstance124: TX3DPrototypeNode;
-  ProtoInstance124Inst: TX3DNode;
-  ProtoInstance131: TX3DPrototypeNode;
-  ProtoInstance131Inst: TX3DNode;
-  ProtoInstance138: TX3DPrototypeNode;
-  ProtoInstance138Inst: TX3DNode;
-  ProtoInstance145: TX3DPrototypeNode;
-  ProtoInstance145Inst: TX3DNode;
-  ProtoInstance152: TX3DPrototypeNode;
-  ProtoInstance152Inst: TX3DNode;
-  Layer159: TLayerNode;
-  Viewpoint160: TViewpointNode;
+  Transform100: TTransformNode;
+  PlaneSensor101: TPlaneSensorNode;
+  Transform102: TTransformNode;
+  Shape103: TShapeNode;
+  Text104: TTextNode;
+  FontStyle105: TFontStyleNode;
+  Appearance106: TAppearanceNode;
+  Material107: TMaterialNode;
+  Script108: TScriptNode;
+  FieldVal109: TSFFloat;
+  FieldVal110: TMFString;
+  FieldVal111: TSFString;
+  FieldVal112: TSFNode;
+  FieldVal113: TX3DEvent;
+  FieldVal114: TX3DEvent;
+  FieldVal115: TSFFloat;
+  FieldVal116: TSFBool;
+  FieldVal117: TX3DEvent;
+  FieldVal118: TX3DEvent;
+  CompiledScript108List: array of TScript108Script;
+  ProtoInstance123: TX3DPrototypeNode;
+  ProtoInstance123Inst: TX3DNode;
+  ProtoInstance132: TX3DPrototypeNode;
+  ProtoInstance132Inst: TX3DNode;
+  ProtoInstance141: TX3DPrototypeNode;
+  ProtoInstance141Inst: TX3DNode;
+  ProtoInstance150: TX3DPrototypeNode;
+  ProtoInstance150Inst: TX3DNode;
+  ProtoInstance159: TX3DPrototypeNode;
+  ProtoInstance159Inst: TX3DNode;
+  ProtoInstance168: TX3DPrototypeNode;
+  ProtoInstance168Inst: TX3DNode;
+  Layer177: TLayerNode;
+  Viewpoint178: TViewpointNode;
 
-constructor TScript60Script.Create(const AHandlerPrefix: String; const AField_coordinates: TMFVec3f = nil; const AField_coordIndexes: TMFInt32 = nil; const AField_a: TSFFloat = nil; const AField_b: TSFFloat = nil; const AField_c: TSFFloat = nil; const AField_d: TSFFloat = nil; const AField_pdelta: TSFFloat = nil; const AField_tdelta: TSFFloat = nil; const AField_resolution: TSFInt32 = nil);
-var
-  _i: Integer;
+constructor TScript60Script.Create(const AHandlerPrefix: String; const AEvent_coordinates: TX3DEvent = nil; const AEvent_coordIndexes: TX3DEvent = nil; const AField_a: TSFFloat = nil; const AField_b: TSFFloat = nil; const AField_c: TSFFloat = nil; const AField_d: TSFFloat = nil; const AField_pdelta: TSFFloat = nil; const AField_tdelta: TSFFloat = nil; const AField_resolution: TSFInt32 = nil);
 begin
   inherited Create;
     FMasterGain := 0.6;
@@ -442,15 +430,13 @@ begin
   FScriptInitialized := False;
   FScriptNode := nil;
   Fcoordinates := nil;
-  FField_coordinates := nil;
+  FEvent_coordinates := nil;
   FBack_coordinates := TMFVec3f.CreateUndefined(nil, False, 'coordinates');
   FDirty_coordinates := False;
-  FFlushing_coordinates := False;
   FcoordIndexes := nil;
-  FField_coordIndexes := nil;
+  FEvent_coordIndexes := nil;
   FBack_coordIndexes := TMFInt32.CreateUndefined(nil, False, 'coordIndexes');
   FDirty_coordIndexes := False;
-  FFlushing_coordIndexes := False;
   Fa := 0.0;
   FField_a := nil;
   FBack_a := TSFFloat.Create(nil, False, 'a', 0.0);
@@ -492,21 +478,9 @@ begin
   FLastTime_set_d := TX3DTime.Oldest;
   FLastTime_set_pdelta := TX3DTime.Oldest;
   FLastTime_set_tdelta := TX3DTime.Oldest;
-  FLastTime_resolution := TX3DTime.Oldest;
-  FField_coordinates := AField_coordinates;
-  if AField_coordinates <> nil then
-  begin
-    SetLength(Fcoordinates, AField_coordinates.Items.Count);
-    for _i := 0 to AField_coordinates.Items.Count - 1 do
-      Fcoordinates[_i] := AField_coordinates.Items[_i];
-  end;
-  FField_coordIndexes := AField_coordIndexes;
-  if AField_coordIndexes <> nil then
-  begin
-    SetLength(FcoordIndexes, AField_coordIndexes.Items.Count);
-    for _i := 0 to AField_coordIndexes.Items.Count - 1 do
-      FcoordIndexes[_i] := AField_coordIndexes.Items[_i];
-  end;
+  FLastTime_set_resolution := TX3DTime.Oldest;
+  FEvent_coordinates := AEvent_coordinates;
+  FEvent_coordIndexes := AEvent_coordIndexes;
   FField_a := AField_a;
   if AField_a <> nil then Fa := AField_a.Value;
   FField_b := AField_b;
@@ -534,12 +508,12 @@ begin
   if FField_tdelta <> nil then
     FField_tdelta.EventIn.AddNotification({$ifdef FPC}@{$endif}OnNotif_set_tdelta);
   if FField_resolution <> nil then
-    FField_resolution.EventIn.AddNotification({$ifdef FPC}@{$endif}OnNotif_resolution);
+    FField_resolution.EventIn.AddNotification({$ifdef FPC}@{$endif}OnNotif_set_resolution);
 end;
 
 class function TScript60Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript60Script;
 begin
-  Result := TScript60Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('coordinates') as TMFVec3f, AScriptNode.FieldOrEvent('coordIndexes') as TMFInt32, AScriptNode.FieldOrEvent('a') as TSFFloat, AScriptNode.FieldOrEvent('b') as TSFFloat, AScriptNode.FieldOrEvent('c') as TSFFloat, AScriptNode.FieldOrEvent('d') as TSFFloat, AScriptNode.FieldOrEvent('pdelta') as TSFFloat, AScriptNode.FieldOrEvent('tdelta') as TSFFloat, AScriptNode.FieldOrEvent('resolution') as TSFInt32);
+  Result := TScript60Script.Create(AHandlerPrefix, AScriptNode.AnyEvent('coordinates'), AScriptNode.AnyEvent('coordIndexes'), AScriptNode.FieldOrEvent('a') as TSFFloat, AScriptNode.FieldOrEvent('b') as TSFFloat, AScriptNode.FieldOrEvent('c') as TSFFloat, AScriptNode.FieldOrEvent('d') as TSFFloat, AScriptNode.FieldOrEvent('pdelta') as TSFFloat, AScriptNode.FieldOrEvent('tdelta') as TSFFloat, AScriptNode.FieldOrEvent('resolution') as TSFInt32);
   Result.FScriptNode := AScriptNode;
 end;
 
@@ -596,7 +570,7 @@ begin
   end;
   if FField_resolution <> nil then
   begin
-    FField_resolution.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_resolution);
+    FField_resolution.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_resolution);
     FField_resolution := nil;
   end;
     SetLength(FTimers, 0);
@@ -609,47 +583,21 @@ begin
   if FDirty_coordinates then
   begin
     FDirty_coordinates := False;
-    if FField_coordinates <> nil then
+    if FEvent_coordinates <> nil then
     begin
-      FField_coordinates.Items.Clear;
       FBack_coordinates.Items.Clear;
-      for _i := 0 to High(Fcoordinates) do
-      begin
-        FField_coordinates.Items.Add(Fcoordinates[_i]);
-        FBack_coordinates.Items.Add(Fcoordinates[_i]);
-      end;
-      FFlushing_coordinates := True;
-      try
-        if (FField_coordinates.ParentNode is TX3DNode) and (TX3DNode(FField_coordinates.ParentNode).Scene <> nil) then
-          FField_coordinates.EventOut.Send(FBack_coordinates, TX3DNode(FField_coordinates.ParentNode).Scene.NextEventTime)
-        else
-          FField_coordinates.EventOut.Send(FBack_coordinates, Time);
-      finally
-        FFlushing_coordinates := False;
-      end;
+      for _i := 0 to High(Fcoordinates) do FBack_coordinates.Items.Add(Fcoordinates[_i]);
+      FEvent_coordinates.Send(FBack_coordinates, Time);
     end;
   end;
   if FDirty_coordIndexes then
   begin
     FDirty_coordIndexes := False;
-    if FField_coordIndexes <> nil then
+    if FEvent_coordIndexes <> nil then
     begin
-      FField_coordIndexes.Items.Clear;
       FBack_coordIndexes.Items.Clear;
-      for _i := 0 to High(FcoordIndexes) do
-      begin
-        FField_coordIndexes.Items.Add(FcoordIndexes[_i]);
-        FBack_coordIndexes.Items.Add(FcoordIndexes[_i]);
-      end;
-      FFlushing_coordIndexes := True;
-      try
-        if (FField_coordIndexes.ParentNode is TX3DNode) and (TX3DNode(FField_coordIndexes.ParentNode).Scene <> nil) then
-          FField_coordIndexes.EventOut.Send(FBack_coordIndexes, TX3DNode(FField_coordIndexes.ParentNode).Scene.NextEventTime)
-        else
-          FField_coordIndexes.EventOut.Send(FBack_coordIndexes, Time);
-      finally
-        FFlushing_coordIndexes := False;
-      end;
+      for _i := 0 to High(FcoordIndexes) do FBack_coordIndexes.Items.Add(FcoordIndexes[_i]);
+      FEvent_coordIndexes.Send(FBack_coordIndexes, Time);
     end;
   end;
   if FDirty_a then
@@ -1195,8 +1143,8 @@ begin
 end;
 procedure TScript60Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'initialize', {$ifdef FPC}@{$endif}Initialize);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_a', {$ifdef FPC}@{$endif}Set_a);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'a', {$ifdef FPC}@{$endif}Set_a);
@@ -1210,45 +1158,51 @@ begin
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'pdelta', {$ifdef FPC}@{$endif}Set_pdelta);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_tdelta', {$ifdef FPC}@{$endif}Set_tdelta);
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'tdelta', {$ifdef FPC}@{$endif}Set_tdelta);
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'resolution', {$ifdef FPC}@{$endif}Resolution);
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_resolution', {$ifdef FPC}@{$endif}Resolution);
+  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_resolution', {$ifdef FPC}@{$endif}Set_resolution);
+  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'resolution', {$ifdef FPC}@{$endif}Set_resolution);
 end;
 
 procedure TScript60Script.Initialize(Value: TX3DField; const Time: TX3DTime);
 var
-  arrIndex: Integer;
+  cis: TScript60Script_MFInt32Array;
   i: Integer;
   j: Integer;
+  p0: Integer;
+  p1: Integer;
+  p2: Integer;
+  p3: Integer;
 begin
   FScriptInitialized := True;
   GenerateCoordinates(Time);
-  arrIndex := 0;
+  cis := nil;
   for i := 0 to (Fresolution - 1) - 1 do
   begin
     for j := 0 to (Fresolution - 1) - 1 do
     begin
-      if (System.Trunc(arrIndex)) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (System.Trunc(arrIndex)) + 1);
-      FcoordIndexes[System.Trunc(arrIndex)] := i * Fresolution + j;
-      arrIndex := arrIndex + 1;
-      FDirty_coordIndexes := True;
-      if (System.Trunc(arrIndex)) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (System.Trunc(arrIndex)) + 1);
-      FcoordIndexes[System.Trunc(arrIndex)] := i * Fresolution + j + 1;
-      arrIndex := arrIndex + 1;
-      FDirty_coordIndexes := True;
-      if (System.Trunc(arrIndex)) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (System.Trunc(arrIndex)) + 1);
-      FcoordIndexes[System.Trunc(arrIndex)] := (i + 1) * Fresolution + j + 1;
-      arrIndex := arrIndex + 1;
-      FDirty_coordIndexes := True;
-      if (System.Trunc(arrIndex)) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (System.Trunc(arrIndex)) + 1);
-      FcoordIndexes[System.Trunc(arrIndex)] := (i + 1) * Fresolution + j;
-      arrIndex := arrIndex + 1;
-      FDirty_coordIndexes := True;
-      if (System.Trunc(arrIndex)) >= Length(FcoordIndexes) then SetLength(FcoordIndexes, (System.Trunc(arrIndex)) + 1);
-      FcoordIndexes[System.Trunc(arrIndex)] := -1;
-      arrIndex := arrIndex + 1;
-      FDirty_coordIndexes := True;
+      p0 := i * Fresolution + j;
+      p1 := p0 + 1;
+      p2 := (i + 1) * Fresolution + j + 1;
+      p3 := (i + 1) * Fresolution + j;
+      SetLength(cis, Length(cis) + 1);
+      cis[High(cis)] := p0;
+      SetLength(cis, Length(cis) + 1);
+      cis[High(cis)] := p1;
+      SetLength(cis, Length(cis) + 1);
+      cis[High(cis)] := p2;
+      SetLength(cis, Length(cis) + 1);
+      cis[High(cis)] := -1;
+      SetLength(cis, Length(cis) + 1);
+      cis[High(cis)] := p0;
+      SetLength(cis, Length(cis) + 1);
+      cis[High(cis)] := p2;
+      SetLength(cis, Length(cis) + 1);
+      cis[High(cis)] := p3;
+      SetLength(cis, Length(cis) + 1);
+      cis[High(cis)] := -1;
     end;
   end;
+  FcoordIndexes := cis;
+  FDirty_coordIndexes := True;
   FlushOutputs(Time);
 end;
 
@@ -1262,9 +1216,6 @@ begin
   if FFlushing_a then Exit;
   if (Time.Seconds = FLastTime_set_a.Seconds) and (Time.PlusTicks = FLastTime_set_a.PlusTicks) then Exit;
   FLastTime_set_a := Time;
-  if not (Value is TSFFloat) then Exit;
-  Fa := (TSFFloat(Value)).Value;
-  FDirty_a := True;
   GenerateCoordinates(Time);
   FlushOutputs(Time);
 end;
@@ -1279,9 +1230,6 @@ begin
   if FFlushing_b then Exit;
   if (Time.Seconds = FLastTime_set_b.Seconds) and (Time.PlusTicks = FLastTime_set_b.PlusTicks) then Exit;
   FLastTime_set_b := Time;
-  if not (Value is TSFFloat) then Exit;
-  Fb := (TSFFloat(Value)).Value;
-  FDirty_b := True;
   GenerateCoordinates(Time);
   FlushOutputs(Time);
 end;
@@ -1296,9 +1244,6 @@ begin
   if FFlushing_c then Exit;
   if (Time.Seconds = FLastTime_set_c.Seconds) and (Time.PlusTicks = FLastTime_set_c.PlusTicks) then Exit;
   FLastTime_set_c := Time;
-  if not (Value is TSFFloat) then Exit;
-  Fc := (TSFFloat(Value)).Value;
-  FDirty_c := True;
   GenerateCoordinates(Time);
   FlushOutputs(Time);
 end;
@@ -1313,9 +1258,6 @@ begin
   if FFlushing_d then Exit;
   if (Time.Seconds = FLastTime_set_d.Seconds) and (Time.PlusTicks = FLastTime_set_d.PlusTicks) then Exit;
   FLastTime_set_d := Time;
-  if not (Value is TSFFloat) then Exit;
-  Fd := (TSFFloat(Value)).Value;
-  FDirty_d := True;
   GenerateCoordinates(Time);
   FlushOutputs(Time);
 end;
@@ -1330,9 +1272,6 @@ begin
   if FFlushing_pdelta then Exit;
   if (Time.Seconds = FLastTime_set_pdelta.Seconds) and (Time.PlusTicks = FLastTime_set_pdelta.PlusTicks) then Exit;
   FLastTime_set_pdelta := Time;
-  if not (Value is TSFFloat) then Exit;
-  Fpdelta := (TSFFloat(Value)).Value;
-  FDirty_pdelta := True;
   GenerateCoordinates(Time);
   FlushOutputs(Time);
 end;
@@ -1347,26 +1286,20 @@ begin
   if FFlushing_tdelta then Exit;
   if (Time.Seconds = FLastTime_set_tdelta.Seconds) and (Time.PlusTicks = FLastTime_set_tdelta.PlusTicks) then Exit;
   FLastTime_set_tdelta := Time;
-  if not (Value is TSFFloat) then Exit;
-  Ftdelta := (TSFFloat(Value)).Value;
-  FDirty_tdelta := True;
   GenerateCoordinates(Time);
   FlushOutputs(Time);
 end;
 
-procedure TScript60Script.OnNotif_resolution(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
+procedure TScript60Script.OnNotif_set_resolution(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
 begin
-  Resolution(Value, Time);
+  Set_resolution(Value, Time);
 end;
 
-procedure TScript60Script.Resolution(Value: TX3DField; const Time: TX3DTime);
+procedure TScript60Script.Set_resolution(Value: TX3DField; const Time: TX3DTime);
 begin
   if FFlushing_resolution then Exit;
-  if (Time.Seconds = FLastTime_resolution.Seconds) and (Time.PlusTicks = FLastTime_resolution.PlusTicks) then Exit;
-  FLastTime_resolution := Time;
-  if not (Value is TSFInt32) then Exit;
-  Fresolution := (TSFInt32(Value)).Value;
-  FDirty_resolution := True;
+  if (Time.Seconds = FLastTime_set_resolution.Seconds) and (Time.PlusTicks = FLastTime_set_resolution.PlusTicks) then Exit;
+  FLastTime_set_resolution := Time;
   Initialize(nil, Time);
   FlushOutputs(Time);
 end;
@@ -1376,7 +1309,7 @@ var
   theta: Single;
   phi: Single;
   delta: Single;
-  arrIndex: Integer;
+  crds: TScript60Script_MFVec3Array;
   i: Integer;
   j: Integer;
   rho: Single;
@@ -1384,23 +1317,23 @@ begin
   theta := 0.0;
   phi := 0.0;
   delta := 2 * 3.141592653 / (Fresolution - 1);
-  arrIndex := 0;
+  crds := nil;
   for i := 0 to (Fresolution) - 1 do
   begin
     for j := 0 to (Fresolution) - 1 do
     begin
       rho := Fa + Fb * Cos(Fc * theta + Ftdelta) * Cos(Fd * phi + Fpdelta);
-      if (System.Trunc(arrIndex)) >= Length(Fcoordinates) then SetLength(Fcoordinates, (System.Trunc(arrIndex)) + 1);
-      Fcoordinates[System.Trunc(arrIndex)] := Vector3(rho * Cos(phi) * Cos(theta), rho * Cos(phi) * Sin(theta), rho * Sin(phi));
-      arrIndex := arrIndex + 1;
-      FDirty_coordinates := True;
+      SetLength(crds, Length(crds) + 1);
+      crds[High(crds)] := Vector3(rho * Cos(phi) * Cos(theta), rho * Cos(phi) * Sin(theta), rho * Sin(phi));
       theta := theta + (delta);
     end;
     phi := phi + (delta);
   end;
+  Fcoordinates := crds;
+  FDirty_coordinates := True;
 end;
 
-constructor TScript107Script.Create(const AHandlerPrefix: String; const AField_protoScale: TSFFloat = nil; const AField_protoParameterName: TSFString = nil; const AField_protoScript: TSFNode = nil; const AField_protoValue: TSFFloat = nil; const AField_protoText: TMFString = nil);
+constructor TScript108Script.Create(const AHandlerPrefix: String; const AField_protoScale: TSFFloat = nil; const AField_petNames: TMFString = nil; const AField_protoParameterName: TSFString = nil; const AField_protoScript: TSFNode = nil; const AField_currentValue: TSFFloat = nil; const AField_hasValue: TSFBool = nil; const AEvent_protoValue_changed: TX3DEvent = nil; const AEvent_protoText_changed: TX3DEvent = nil);
 var
   _i: Integer;
 begin
@@ -1415,6 +1348,7 @@ begin
   FBack_protoScale := TSFFloat.Create(nil, False, 'protoScale', 0.0);
   FDirty_protoScale := False;
   FFlushing_protoScale := False;
+  FpetNames := nil;
   FprotoParameterName := '';
   FField_protoParameterName := nil;
   FBack_protoParameterName := TSFString.Create(nil, False, 'protoParameterName', '');
@@ -1425,61 +1359,47 @@ begin
   FBack_protoScript := TSFNode.CreateUndefined(nil, False, 'protoScript');
   FDirty_protoScript := False;
   FFlushing_protoScript := False;
-  FprotoValue := 0.0;
-  FField_protoValue := nil;
-  FBack_protoValue := TSFFloat.Create(nil, False, 'protoValue', 0.0);
-  FDirty_protoValue := False;
-  FFlushing_protoValue := False;
-  FprotoText := nil;
-  FField_protoText := nil;
-  FBack_protoText := TMFString.CreateUndefined(nil, False, 'protoText');
-  FDirty_protoText := False;
-  FFlushing_protoText := False;
-  FLastTime_set_protoScale := TX3DTime.Oldest;
-  FLastTime_set_protoParameterName := TX3DTime.Oldest;
-  FLastTime_set_protoScript := TX3DTime.Oldest;
-  FLastTime_set_protoValue := TX3DTime.Oldest;
-  FLastTime_set_protoText := TX3DTime.Oldest;
+  FcurrentValue := 0.0;
+  FhasValue := False;
+  FprotoValue_changed := 0.0;
+  FEvent_protoValue_changed := nil;
+  FBack_protoValue_changed := TSFFloat.Create(nil, False, 'protoValue_changed', 0.0);
+  FDirty_protoValue_changed := False;
+  FprotoText_changed := nil;
+  FEvent_protoText_changed := nil;
+  FBack_protoText_changed := TMFString.CreateUndefined(nil, False, 'protoText_changed');
+  FDirty_protoText_changed := False;
   FField_protoScale := AField_protoScale;
   if AField_protoScale <> nil then FprotoScale := AField_protoScale.Value;
+  if AField_petNames <> nil then
+  begin
+    SetLength(FpetNames, AField_petNames.Items.Count);
+    for _i := 0 to AField_petNames.Items.Count - 1 do
+      FpetNames[_i] := AField_petNames.Items[_i];
+  end;
   FField_protoParameterName := AField_protoParameterName;
   if AField_protoParameterName <> nil then FprotoParameterName := AField_protoParameterName.Value;
   FField_protoScript := AField_protoScript;
   if AField_protoScript <> nil then FprotoScript := AField_protoScript.Value;
-  FField_protoValue := AField_protoValue;
-  if AField_protoValue <> nil then FprotoValue := AField_protoValue.Value;
-  FField_protoText := AField_protoText;
-  if AField_protoText <> nil then
-  begin
-    SetLength(FprotoText, AField_protoText.Items.Count);
-    for _i := 0 to AField_protoText.Items.Count - 1 do
-      FprotoText[_i] := AField_protoText.Items[_i];
-  end;
-  if FField_protoScale <> nil then
-    FField_protoScale.EventIn.AddNotification({$ifdef FPC}@{$endif}OnNotif_set_protoScale);
-  if FField_protoParameterName <> nil then
-    FField_protoParameterName.EventIn.AddNotification({$ifdef FPC}@{$endif}OnNotif_set_protoParameterName);
-  if FField_protoScript <> nil then
-    FField_protoScript.EventIn.AddNotification({$ifdef FPC}@{$endif}OnNotif_set_protoScript);
-  if FField_protoValue <> nil then
-    FField_protoValue.EventIn.AddNotification({$ifdef FPC}@{$endif}OnNotif_set_protoValue);
-  if FField_protoText <> nil then
-    FField_protoText.EventIn.AddNotification({$ifdef FPC}@{$endif}OnNotif_set_protoText);
+  if AField_currentValue <> nil then FcurrentValue := AField_currentValue.Value;
+  if AField_hasValue <> nil then FhasValue := AField_hasValue.Value;
+  FEvent_protoValue_changed := AEvent_protoValue_changed;
+  FEvent_protoText_changed := AEvent_protoText_changed;
 end;
 
-class function TScript107Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript107Script;
+class function TScript108Script.CreateForNode(const AScriptNode: TScriptNode; const AHandlerPrefix: String): TScript108Script;
 begin
-  Result := TScript107Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('protoScale') as TSFFloat, AScriptNode.FieldOrEvent('protoParameterName') as TSFString, AScriptNode.FieldOrEvent('protoScript') as TSFNode, AScriptNode.FieldOrEvent('protoValue') as TSFFloat, AScriptNode.FieldOrEvent('protoText') as TMFString);
+  Result := TScript108Script.Create(AHandlerPrefix, AScriptNode.FieldOrEvent('protoScale') as TSFFloat, AScriptNode.FieldOrEvent('petNames') as TMFString, AScriptNode.FieldOrEvent('protoParameterName') as TSFString, AScriptNode.FieldOrEvent('protoScript') as TSFNode, AScriptNode.FieldOrEvent('currentValue') as TSFFloat, AScriptNode.FieldOrEvent('hasValue') as TSFBool, AScriptNode.AnyEvent('protoValue_changed'), AScriptNode.AnyEvent('protoText_changed'));
   Result.FScriptNode := AScriptNode;
 end;
 
-destructor TScript107Script.Destroy;
+destructor TScript108Script.Destroy;
 begin
   FreeAndNil(FBack_protoScale);
   FreeAndNil(FBack_protoParameterName);
   FreeAndNil(FBack_protoScript);
-  FreeAndNil(FBack_protoValue);
-  FreeAndNil(FBack_protoText);
+  FreeAndNil(FBack_protoValue_changed);
+  FreeAndNil(FBack_protoText_changed);
     SetLength(FTimers, 0);
     {$ifdef MSWINDOWS}
     FSapiVoice := Unassigned;
@@ -1487,38 +1407,13 @@ begin
   inherited Destroy;
 end;
 
-procedure TScript107Script.Detach;
+procedure TScript108Script.Detach;
 begin
   FScriptNode := nil;
-  if FField_protoScale <> nil then
-  begin
-    FField_protoScale.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_protoScale);
-    FField_protoScale := nil;
-  end;
-  if FField_protoParameterName <> nil then
-  begin
-    FField_protoParameterName.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_protoParameterName);
-    FField_protoParameterName := nil;
-  end;
-  if FField_protoScript <> nil then
-  begin
-    FField_protoScript.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_protoScript);
-    FField_protoScript := nil;
-  end;
-  if FField_protoValue <> nil then
-  begin
-    FField_protoValue.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_protoValue);
-    FField_protoValue := nil;
-  end;
-  if FField_protoText <> nil then
-  begin
-    FField_protoText.EventIn.RemoveNotification({$ifdef FPC}@{$endif}OnNotif_set_protoText);
-    FField_protoText := nil;
-  end;
     SetLength(FTimers, 0);
 end;
 
-procedure TScript107Script.FlushOutputs(const Time: TX3DTime);
+procedure TScript108Script.FlushOutputs(const Time: TX3DTime);
 var
   _i: Integer;
 begin
@@ -1576,50 +1471,28 @@ begin
       end;
     end;
   end;
-  if FDirty_protoValue then
+  if FDirty_protoValue_changed then
   begin
-    FDirty_protoValue := False;
-    if FField_protoValue <> nil then
+    FDirty_protoValue_changed := False;
+    if FEvent_protoValue_changed <> nil then
     begin
-      FField_protoValue.Value := FprotoValue;
-      FBack_protoValue.Value := FprotoValue;
-      FFlushing_protoValue := True;
-      try
-        if (FField_protoValue.ParentNode is TX3DNode) and (TX3DNode(FField_protoValue.ParentNode).Scene <> nil) then
-          FField_protoValue.EventOut.Send(FBack_protoValue, TX3DNode(FField_protoValue.ParentNode).Scene.NextEventTime)
-        else
-          FField_protoValue.EventOut.Send(FBack_protoValue, Time);
-      finally
-        FFlushing_protoValue := False;
-      end;
+      FBack_protoValue_changed.Value := FprotoValue_changed;
+      FEvent_protoValue_changed.Send(FBack_protoValue_changed, Time);
     end;
   end;
-  if FDirty_protoText then
+  if FDirty_protoText_changed then
   begin
-    FDirty_protoText := False;
-    if FField_protoText <> nil then
+    FDirty_protoText_changed := False;
+    if FEvent_protoText_changed <> nil then
     begin
-      FField_protoText.Items.Clear;
-      FBack_protoText.Items.Clear;
-      for _i := 0 to High(FprotoText) do
-      begin
-        FField_protoText.Items.Add(FprotoText[_i]);
-        FBack_protoText.Items.Add(FprotoText[_i]);
-      end;
-      FFlushing_protoText := True;
-      try
-        if (FField_protoText.ParentNode is TX3DNode) and (TX3DNode(FField_protoText.ParentNode).Scene <> nil) then
-          FField_protoText.EventOut.Send(FBack_protoText, TX3DNode(FField_protoText.ParentNode).Scene.NextEventTime)
-        else
-          FField_protoText.EventOut.Send(FBack_protoText, Time);
-      finally
-        FFlushing_protoText := False;
-      end;
+      FBack_protoText_changed.Items.Clear;
+      for _i := 0 to High(FprotoText_changed) do FBack_protoText_changed.Items.Add(FprotoText_changed[_i]);
+      FEvent_protoText_changed.Send(FBack_protoText_changed, Time);
     end;
   end;
 end;
 
-function TScript107Script.JsAudioInit: Boolean;
+function TScript108Script.JsAudioInit: Boolean;
 begin
   try
     SoundEngine.Enabled := True;
@@ -1629,12 +1502,12 @@ begin
   end;
 end;
 
-procedure TScript107Script.JsAudioSetMasterGain(const AGain: Single);
+procedure TScript108Script.JsAudioSetMasterGain(const AGain: Single);
 begin
   FMasterGain := AGain;
 end;
 
-procedure TScript107Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript108Script.JsAudioBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 const
   RIFF_HDR: array[0..3] of Byte = ($52, $49, $46, $46);
   WAVE_HDR: array[0..3] of Byte = ($57, $41, $56, $45);
@@ -1757,7 +1630,7 @@ begin
   end;
 end;
 
-procedure TScript107Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
+procedure TScript108Script.JsScheduleBeep(const AFreq, ADur: Single; const AType: String; const AVol, APan, ADelay: Single);
 var
   Idx: Integer;
 begin
@@ -1765,7 +1638,7 @@ begin
   Idx := Length(FTimers);
   SetLength(FTimers, Idx + 1);
   FTimers[Idx].Id := FNextTimerId;
-  FTimers[Idx].Kind := TScript107Script_tkDelayedBeep;
+  FTimers[Idx].Kind := TScript108Script_tkDelayedBeep;
   FTimers[Idx].RemainingSec := Max(0.0, ADelay);
   FTimers[Idx].Msg := '';
   FTimers[Idx].Freq := AFreq;
@@ -1775,7 +1648,7 @@ begin
   FTimers[Idx].Pan := APan;
 end;
 
-procedure TScript107Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
+procedure TScript108Script.JsSpeechSpeak(const AMsg: String; const ARate: Single);
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -1883,7 +1756,7 @@ begin
   end;
 end;
 
-procedure TScript107Script.JsSpeechCancel;
+procedure TScript108Script.JsSpeechCancel;
 {$ifdef MSWINDOWS}
 var
   SavedMask: {$ifdef FPC}TFPUExceptionMask{$else}TArithmeticExceptionMask{$endif};
@@ -1943,7 +1816,7 @@ begin
   {$endif}
 end;
 
-function TScript107Script.JsSetTimeout(const AKind: TScript107Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
+function TScript108Script.JsSetTimeout(const AKind: TScript108Script_JsTimerKind; const AMilliseconds: Single; const AMsg: String): Integer;
 var
   Idx: Integer;
 begin
@@ -1962,7 +1835,7 @@ begin
   FTimers[Idx].WaveType := '';
 end;
 
-procedure TScript107Script.JsClearTimeout(const AId: Integer);
+procedure TScript108Script.JsClearTimeout(const AId: Integer);
 var
   _i, _j: Integer;
 begin
@@ -1979,23 +1852,23 @@ begin
   end;
 end;
 
-function TScript107Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
+function TScript108Script.JsScheduleSay(const AMsg: String; const AMilliseconds: Single): Integer;
 begin
-  Result := JsSetTimeout(TScript107Script_tkSayLater, AMilliseconds, AMsg);
+  Result := JsSetTimeout(TScript108Script_tkSayLater, AMilliseconds, AMsg);
 end;
 
-procedure TScript107Script.Consume(const E: TX3DNode);
-begin
-end;
-
-procedure TScript107Script.Consume(const E: String);
+procedure TScript108Script.Consume(const E: TX3DNode);
 begin
 end;
 
-procedure TScript107Script.Update(const SecondsPassed: Single);
+procedure TScript108Script.Consume(const E: String);
+begin
+end;
+
+procedure TScript108Script.Update(const SecondsPassed: Single);
 var
   _i, _newLen: Integer;
-  _fired: array of TScript107Script_JsTimer;
+  _fired: array of TScript108Script_JsTimer;
 begin
   if Length(FTimers) = 0 then Exit;
   SetLength(_fired, 0);
@@ -2019,33 +1892,20 @@ begin
   for _i := 0 to High(_fired) do
   begin
     case _fired[_i].Kind of
-      TScript107Script_tkSayLater:
+      TScript108Script_tkSayLater:
         begin
           if FSayTimer = _fired[_i].Id then
             FSayTimer := 0;
           JsSpeechSpeak(_fired[_i].Msg, 1.15);
         end;
-      TScript107Script_tkDelayedBeep:
+      TScript108Script_tkDelayedBeep:
         begin
           JsAudioBeep(_fired[_i].Freq, _fired[_i].Dur, _fired[_i].WaveType, _fired[_i].Vol, _fired[_i].Pan, 0);
         end;
     end;
   end;
 end;
-function TScript107Script.FieldToMFString(const Field: TX3DField): TScript107Script_MFStringArray;
-var
-  _i: Integer;
-begin
-  Result := nil;
-  if Field is TMFString then
-  begin
-    SetLength(Result, TMFString(Field).Items.Count);
-    for _i := 0 to TMFString(Field).Items.Count - 1 do
-      Result[_i] := TMFString(Field).Items[_i];
-  end;
-end;
-
-function TScript107Script.JsToFixed(const V: Double; const Digits: Integer): String;
+function TScript108Script.JsToFixed(const V: Double; const Digits: Integer): String;
 var
   FS: TFormatSettings;
   D: Integer;
@@ -2056,7 +1916,7 @@ begin
   Result := FloatToStrF(V, ffFixed, 18, D, FS);
 end;
 
-procedure TScript107Script.SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
+procedure TScript108Script.SendNodeFloat(const Node: TX3DNode; const EventName: String; const Val: Double; const Time: TX3DTime);
 var
   FOE: TX3DFieldOrEvent;
   E: TX3DEvent;
@@ -2076,122 +1936,47 @@ begin
   else if E is TSFBoolEvent then TSFBoolEvent(E).Send(Val <> 0, Time);
 end;
 
-procedure TScript107Script.RegisterHandlers(const Scene: TCastleSceneCore);
+procedure TScript108Script.RegisterHandlers(const Scene: TCastleSceneCore);
 begin
-  if Scene <> nil then
-    Scene.ListenPressRelease := True;
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_protoScale', {$ifdef FPC}@{$endif}Set_protoScale);
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'protoScale', {$ifdef FPC}@{$endif}Set_protoScale);
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_protoParameterName', {$ifdef FPC}@{$endif}Set_protoParameterName);
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'protoParameterName', {$ifdef FPC}@{$endif}Set_protoParameterName);
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_protoScript', {$ifdef FPC}@{$endif}Set_protoScript);
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'protoScript', {$ifdef FPC}@{$endif}Set_protoScript);
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_protoValue', {$ifdef FPC}@{$endif}Set_protoValue);
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'protoValue', {$ifdef FPC}@{$endif}Set_protoValue);
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_protoText', {$ifdef FPC}@{$endif}Set_protoText);
-  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'protoText', {$ifdef FPC}@{$endif}Set_protoText);
+  if Scene = nil then Exit;
+  Scene.ListenPressRelease := True;
   Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'newTranslation', {$ifdef FPC}@{$endif}NewTranslation);
+  Scene.RegisterCompiledScript(FScriptHandlerPrefix + 'set_isActive', {$ifdef FPC}@{$endif}Set_isActive);
 end;
 
-procedure TScript107Script.OnNotif_set_protoScale(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
-begin
-  Set_protoScale(Value, Time);
-end;
-
-procedure TScript107Script.Set_protoScale(Value: TX3DField; const Time: TX3DTime);
-begin
-  if FFlushing_protoScale then Exit;
-  if (Time.Seconds = FLastTime_set_protoScale.Seconds) and (Time.PlusTicks = FLastTime_set_protoScale.PlusTicks) then Exit;
-  FLastTime_set_protoScale := Time;
-  if not (Value is TSFFloat) then Exit;
-  FprotoScale := (TSFFloat(Value)).Value;
-  FDirty_protoScale := True;
-  FlushOutputs(Time);
-end;
-
-procedure TScript107Script.OnNotif_set_protoParameterName(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
-begin
-  Set_protoParameterName(Value, Time);
-end;
-
-procedure TScript107Script.Set_protoParameterName(Value: TX3DField; const Time: TX3DTime);
-begin
-  if FFlushing_protoParameterName then Exit;
-  if (Time.Seconds = FLastTime_set_protoParameterName.Seconds) and (Time.PlusTicks = FLastTime_set_protoParameterName.PlusTicks) then Exit;
-  FLastTime_set_protoParameterName := Time;
-  if not (Value is TSFString) then Exit;
-  FprotoParameterName := (TSFString(Value)).Value;
-  FDirty_protoParameterName := True;
-  FlushOutputs(Time);
-end;
-
-procedure TScript107Script.OnNotif_set_protoScript(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
-begin
-  Set_protoScript(Value, Time);
-end;
-
-procedure TScript107Script.Set_protoScript(Value: TX3DField; const Time: TX3DTime);
-begin
-  if FFlushing_protoScript then Exit;
-  if (Time.Seconds = FLastTime_set_protoScript.Seconds) and (Time.PlusTicks = FLastTime_set_protoScript.PlusTicks) then Exit;
-  FLastTime_set_protoScript := Time;
-  if not (Value is TSFNode) then Exit;
-  FprotoScript := (TSFNode(Value)).Value;
-  FDirty_protoScript := True;
-  FlushOutputs(Time);
-end;
-
-procedure TScript107Script.OnNotif_set_protoValue(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
-begin
-  Set_protoValue(Value, Time);
-end;
-
-procedure TScript107Script.Set_protoValue_Value(const value: Single; const Time: TX3DTime);
-begin
-  FprotoValue := value;
-  FDirty_protoValue := True;
-  FlushOutputs(Time);
-end;
-
-procedure TScript107Script.Set_protoValue(Value: TX3DField; const Time: TX3DTime);
-begin
-  if FFlushing_protoValue then Exit;
-  if (Time.Seconds = FLastTime_set_protoValue.Seconds) and (Time.PlusTicks = FLastTime_set_protoValue.PlusTicks) then Exit;
-  FLastTime_set_protoValue := Time;
-  if not (Value is TSFFloat) then Exit;
-  Set_protoValue_Value(TSFFloat(Value).Value, Time);
-end;
-
-procedure TScript107Script.OnNotif_set_protoText(const Event: TX3DEvent; const Value: TX3DField; const Time: TX3DTime);
-begin
-  Set_protoText(Value, Time);
-end;
-
-procedure TScript107Script.Set_protoText_Value(const value: TScript107Script_MFStringArray; const Time: TX3DTime);
-begin
-  FprotoText := value;
-  FDirty_protoText := True;
-  FlushOutputs(Time);
-end;
-
-procedure TScript107Script.Set_protoText(Value: TX3DField; const Time: TX3DTime);
-begin
-  if FFlushing_protoText then Exit;
-  if (Time.Seconds = FLastTime_set_protoText.Seconds) and (Time.PlusTicks = FLastTime_set_protoText.PlusTicks) then Exit;
-  FLastTime_set_protoText := Time;
-  Set_protoText_Value(FieldToMFString(Value), Time);
-end;
-
-procedure TScript107Script.NewTranslation(Value: TX3DField; const Time: TX3DTime);
+procedure TScript108Script.NewTranslation(Value: TX3DField; const Time: TX3DTime);
 var
-  _mf0: TScript107Script_MFStringArray;
+  scaled: Single;
+  _mf0: TScript108Script_MFStringArray;
 begin
   if not (Value is TSFVec3f) then Exit;
-  Set_protoValue_Value(((TSFVec3f(Value)).Value.X + 2.0) / 4.0 * FprotoScale, Time);
+  scaled := (TSFVec3f(Value)).Value.X * FprotoScale;
+  FcurrentValue := scaled;
+  FhasValue := True;
+  FprotoValue_changed := scaled;
+  FDirty_protoValue_changed := True;
   SetLength(_mf0, 1);
-  _mf0[0] := FprotoParameterName + '=' + JsToFixed(FprotoValue, 2);
-  Set_protoText_Value(_mf0, Time);
-  SendNodeFloat(FprotoScript, FprotoParameterName, FprotoValue, Time);
+  _mf0[0] := FprotoParameterName + '=' + JsToFixed(scaled, 2);
+  FprotoText_changed := _mf0;
+  FDirty_protoText_changed := True;
+  FlushOutputs(Time);
+end;
+
+procedure TScript108Script.Set_isActive(Value: TX3DField; const Time: TX3DTime);
+begin
+  if not (Value is TSFBool) then Exit;
+  if (not ((TSFBool(Value)).Value)) and (FhasValue) then
+  begin
+    if ((FprotoScript) <> nil) then
+    begin
+      SendNodeFloat(FprotoScript, FprotoParameterName, FcurrentValue, Time);
+    end
+    else
+    begin
+      WriteLn('SliderProto: no orbScript for ' + FprotoParameterName);
+    end;
+    FhasValue := False;
+  end;
   FlushOutputs(Time);
 end;
 
@@ -2226,30 +2011,21 @@ begin
       'pdelta=' + Prefix + 'pdelta' + LineEnding +
       'set_tdelta=' + Prefix + 'set_tdelta' + LineEnding +
       'tdelta=' + Prefix + 'tdelta' + LineEnding +
-      'resolution=' + Prefix + 'resolution' + LineEnding +
-      'set_resolution=' + Prefix + 'set_resolution']);
+      'set_resolution=' + Prefix + 'set_resolution' + LineEnding +
+      'resolution=' + Prefix + 'resolution']);
     SetLength(CompiledScript60List, Idx + 1);
     CompiledScript60List[Idx] := TScript60Script.CreateForNode(S, Prefix);
     Exit;
   end;
-  if Pos('=Script107_', UrlText) > 0 then
+  if Pos('=Script108_', UrlText) > 0 then
   begin
-    Idx := Length(CompiledScript107List);
-    Prefix := 'Script107_' + IntToStr(Idx) + '_';
+    Idx := Length(CompiledScript108List);
+    Prefix := 'Script108_' + IntToStr(Idx) + '_';
     S.SetUrl(['compiled:' + LineEnding +
-      'set_protoScale=' + Prefix + 'set_protoScale' + LineEnding +
-      'protoScale=' + Prefix + 'protoScale' + LineEnding +
-      'set_protoParameterName=' + Prefix + 'set_protoParameterName' + LineEnding +
-      'protoParameterName=' + Prefix + 'protoParameterName' + LineEnding +
-      'set_protoScript=' + Prefix + 'set_protoScript' + LineEnding +
-      'protoScript=' + Prefix + 'protoScript' + LineEnding +
-      'set_protoValue=' + Prefix + 'set_protoValue' + LineEnding +
-      'protoValue=' + Prefix + 'protoValue' + LineEnding +
-      'set_protoText=' + Prefix + 'set_protoText' + LineEnding +
-      'protoText=' + Prefix + 'protoText' + LineEnding +
-      'newTranslation=' + Prefix + 'newTranslation']);
-    SetLength(CompiledScript107List, Idx + 1);
-    CompiledScript107List[Idx] := TScript107Script.CreateForNode(S, Prefix);
+      'newTranslation=' + Prefix + 'newTranslation' + LineEnding +
+      'set_isActive=' + Prefix + 'set_isActive']);
+    SetLength(CompiledScript108List, Idx + 1);
+    CompiledScript108List[Idx] := TScript108Script.CreateForNode(S, Prefix);
     Exit;
   end;
 end;
@@ -2259,7 +2035,7 @@ begin
 X3D0 := TX3DRootNode.Create;
 X3D0.Profile := 'Full';
 X3D0.ForceVersion.Major := 4;
-X3D0.ForceVersion.Minor := 0;
+X3D0.ForceVersion.Minor := 1;
 { <component name='Shape' level='4'></component> }
 X3D0.Components['Scripting'] := 1;
 X3D0.Components['EnvironmentalEffects'] := 3;
@@ -2293,7 +2069,7 @@ DirectionalLight20.AmbientIntensity := 0.2;
 DirectionalLight20.Direction := Vector3(-1, -0.1, -1);
 Layer17.FdChildren.Add(DirectionalLight20);
 Viewpoint21 := TViewpointNode.Create;
-Viewpoint21.Description := 'My Overview';
+Viewpoint21.Description := 'Bumpy Flower View';
 Viewpoint21.FieldOfView := 1.570796;
 Viewpoint21.Position := Vector3(0, 1.75, 60);
 end;
@@ -2398,7 +2174,6 @@ Transform53.X3DName := 'FlowerTransform';
 Transform54 := TTransformNode.Create;
 Shape55 := TShapeNode.Create;
 IndexedFaceSet56 := TIndexedFaceSetNode.Create;
-IndexedFaceSet56.Convex := False;
 IndexedFaceSet56.X3DName := 'Orbit';
 Coordinate57 := TCoordinateNode.Create;
 Coordinate57.X3DName := 'OrbitCoordinates';
@@ -2415,9 +2190,9 @@ Transform53.FdChildren.Add(Transform54);
 Layer17.FdChildren.Add(Transform53);
 Script60 := TScriptNode.Create;
 Script60.X3DName := 'OrbitScript';
-FieldVal61 := TMFVec3f.CreateUndefined(Script60, True, 'coordinates');
+FieldVal61 := TMFVec3f.CreateEvent(Script60, 'coordinates', False);
 Script60.AddCustomFieldOrEvent(FieldVal61);
-FieldVal62 := TMFInt32.CreateUndefined(Script60, True, 'coordIndexes');
+FieldVal62 := TMFInt32.CreateEvent(Script60, 'coordIndexes', False);
 Script60.AddCustomFieldOrEvent(FieldVal62);
 FieldVal63 := TSFFloat.Create(Script60, True, 'a', 5);
 Script60.AddCustomFieldOrEvent(FieldVal63);
@@ -2428,14 +2203,14 @@ Script60.AddCustomFieldOrEvent(FieldVal65);
 FieldVal66 := TSFFloat.Create(Script60, True, 'd', 5);
 Script60.AddCustomFieldOrEvent(FieldVal66);
 FieldVal67 := TSFFloat.Create(Script60, True, 'pdelta', 0);
+Script60.AddCustomFieldOrEvent(FieldVal67);
 end;
 
 procedure InitslidersPart4;
 begin
-Script60.AddCustomFieldOrEvent(FieldVal67);
 FieldVal68 := TSFFloat.Create(Script60, True, 'tdelta', 0);
 Script60.AddCustomFieldOrEvent(FieldVal68);
-FieldVal69 := TSFInt32.Create(Script60, True, 'resolution', 50);
+FieldVal69 := TSFInt32.Create(Script60, True, 'resolution', 100);
 Script60.AddCustomFieldOrEvent(FieldVal69);
 Script60.SetUrl(['compiled:' + LineEnding +
   'initialize=Script60_initialize' + LineEnding +
@@ -2451,13 +2226,13 @@ Script60.SetUrl(['compiled:' + LineEnding +
   'pdelta=Script60_pdelta' + LineEnding +
   'set_tdelta=Script60_set_tdelta' + LineEnding +
   'tdelta=Script60_tdelta' + LineEnding +
-  'resolution=Script60_resolution' + LineEnding +
-  'set_resolution=Script60_set_resolution']);
+  'set_resolution=Script60_set_resolution' + LineEnding +
+  'resolution=Script60_resolution']);
 Layer17.FdChildren.Add(Script60);
 { ROUTE OrbitScript.coordIndexes TO Orbit.set_coordIndex }
-SafeAddRoute(Layer17, FieldVal62.EventOut, IndexedFaceSet56.EventSet_coordIndex);
+SafeAddRoute(Layer17, FieldVal62, IndexedFaceSet56.EventSet_coordIndex);
 { ROUTE OrbitScript.coordinates TO OrbitCoordinates.set_point }
-SafeAddRoute(Layer17, FieldVal61.EventOut, Coordinate57.AnyEvent('set_point', False));
+SafeAddRoute(Layer17, FieldVal61, Coordinate57.AnyEvent('set_point', False));
 LayerSet16.FdLayers.Add(Layer17);
 LayoutLayer72 := TLayoutLayerNode.Create;
 LayoutLayer72.Pickable := True;
@@ -2487,16 +2262,17 @@ LayoutLayer72.FdChildren.Add(Transform75);
 Transform80 := TTransformNode.Create;
 Transform80.X3DName := 'equationTransform';
 Transform81 := TTransformNode.Create;
+Transform81.Translation := Vector3(0, 0, -20);
 end;
 
 procedure InitslidersPart5;
 begin
-Transform81.Translation := Vector3(0, 0, -20);
 Shape82 := TShapeNode.Create;
 Text83 := TTextNode.Create;
 Text83.X3DName := 'equation';
 Text83.SetText(['r = a + b * cos(c * theta + tdelta) * cos (d * phi + pdelta)']);
 FontStyle84 := TFontStyleNode.Create;
+FontStyle84.Style := fsBold;
 FontStyle84.Size := 0.09;
 Text83.FontStyle := FontStyle84;
 Shape82.Geometry := Text83;
@@ -2511,22 +2287,22 @@ LayoutLayer72.FdChildren.Add(Transform80);
 { The slider parameters }
 ProtoDeclare87 := CreateEmptyPrototype('SliderProto');
 ProtoDeclare87.X3DName := 'SliderProto';
-FieldVal89 := TSFVec3f.Create(nil, True, 'sliderTranslation', Vector3(0, 0, 0));
+FieldVal89 := TSFVec3f.Create(nil, True, 'sliderTranslation', Vector3(0, 0.7, 0));
 FieldDecl89 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl89.FieldOrEvent := FieldVal89;
 FieldVal89.ParentInterfaceDeclaration := FieldDecl89;
 ProtoDeclare87.InterfaceDeclarations.Add(FieldDecl89);
-FieldVal90 := TMFString.Create(nil, True, 'textString', ['x=']);
+FieldVal90 := TSFVec3f.Create(nil, True, 'transformTranslation', Vector3(0, 0, 0.1));
 FieldDecl90 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl90.FieldOrEvent := FieldVal90;
 FieldVal90.ParentInterfaceDeclaration := FieldDecl90;
 ProtoDeclare87.InterfaceDeclarations.Add(FieldDecl90);
-FieldVal91 := TSFFloat.Create(nil, True, 'parameterScale', 15);
+FieldVal91 := TSFVec3f.CreateEvent(nil, 'sensorTranslation', False);
 FieldDecl91 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl91.FieldOrEvent := FieldVal91;
 FieldVal91.ParentInterfaceDeclaration := FieldDecl91;
 ProtoDeclare87.InterfaceDeclarations.Add(FieldDecl91);
-FieldVal92 := TSFString.Create(nil, True, 'parameterName', 'x');
+FieldVal92 := TMFString.Create(nil, True, 'textString', ['a=']);
 FieldDecl92 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl92.FieldOrEvent := FieldVal92;
 FieldVal92.ParentInterfaceDeclaration := FieldDecl92;
@@ -2535,232 +2311,260 @@ end;
 
 procedure InitslidersPart6;
 begin
-FieldVal93 := TSFNode.CreateUndefined(nil, True, 'orbScript');
+FieldVal93 := TSFFloat.Create(nil, True, 'parameterScale', 30);
 FieldDecl93 := TX3DInterfaceDeclaration.Create(nil);
 FieldDecl93.FieldOrEvent := FieldVal93;
 FieldVal93.ParentInterfaceDeclaration := FieldDecl93;
 ProtoDeclare87.InterfaceDeclarations.Add(FieldDecl93);
-Group95 := TGroupNode.Create;
-Transform96 := TTransformNode.Create;
-Transform96.X3DName := 'protoSlider';
-Transform96.Translation := Vector3(0, 0.7, 0);
-Transform96.FieldOrEvent('translation', True).IsClauseNamesAdd('sliderTranslation');
-PlaneSensor97 := TPlaneSensorNode.Create;
-PlaneSensor97.X3DName := 'protoSensor';
-PlaneSensor97.Description := 'Grab with mouse to adjust slider';
-PlaneSensor97.MinPosition := Vector2(-2, 0);
-PlaneSensor97.MaxPosition := Vector2(2, 0);
-PlaneSensor97.Offset := Vector3(0, 0, 0.1);
-Transform96.FdChildren.Add(PlaneSensor97);
-Transform98 := TTransformNode.Create;
-Transform98.X3DName := 'protoTransform';
-Transform98.Translation := Vector3(0, 0, 0.1);
+FieldVal94 := TSFString.Create(nil, True, 'parameterName', 'a');
+FieldDecl94 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl94.FieldOrEvent := FieldVal94;
+FieldVal94.ParentInterfaceDeclaration := FieldDecl94;
+ProtoDeclare87.InterfaceDeclarations.Add(FieldDecl94);
+FieldVal95 := TMFString.CreateUndefined(nil, False, 'petNames');
+FieldDecl95 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl95.FieldOrEvent := FieldVal95;
+FieldVal95.ParentInterfaceDeclaration := FieldDecl95;
+ProtoDeclare87.InterfaceDeclarations.Add(FieldDecl95);
+FieldVal96 := TSFNode.CreateUndefined(nil, True, 'orbScript');
+FieldDecl96 := TX3DInterfaceDeclaration.Create(nil);
+FieldDecl96.FieldOrEvent := FieldVal96;
+FieldVal96.ParentInterfaceDeclaration := FieldDecl96;
+ProtoDeclare87.InterfaceDeclarations.Add(FieldDecl96);
+Group98 := TGroupNode.Create;
 Transform99 := TTransformNode.Create;
-Transform99.Translation := Vector3(0, 0, 0);
-TouchSensor100 := TTouchSensorNode.Create;
-TouchSensor100.Description := 'Maybe start dragging this?';
-TouchSensor100.X3DName := 'protoTS';
-Transform99.FdChildren.Add(TouchSensor100);
-Transform98.FdChildren.Add(Transform99);
-Transform101 := TTransformNode.Create;
-Shape102 := TShapeNode.Create;
-Text103 := TTextNode.Create;
-Text103.X3DName := 'protoText';
-Text103.SetText(['a=']);
-Text103.FieldOrEvent('string', True).IsClauseNamesAdd('textString');
-FontStyle104 := TFontStyleNode.Create;
-FontStyle104.Style := fsBold;
-FontStyle104.Size := 0.23;
-Text103.FontStyle := FontStyle104;
-Shape102.Geometry := Text103;
-Appearance105 := TAppearanceNode.Create;
-Material106 := TMaterialNode.Create;
+Transform99.X3DName := 'protoSlider';
+Transform99.Translation := Vector3(0, 0.7, 0);
+Transform99.FieldOrEvent('translation', True).IsClauseNamesAdd('sliderTranslation');
+Transform100 := TTransformNode.Create;
+Transform100.X3DName := 'protoTransform';
+Transform100.Translation := Vector3(0, 0, 0.1);
+Transform100.FieldOrEvent('translation', True).IsClauseNamesAdd('transformTranslation');
+PlaneSensor101 := TPlaneSensorNode.Create;
+PlaneSensor101.X3DName := 'protoSensor';
+PlaneSensor101.Description := 'Grab with mouse to adjust slider';
+PlaneSensor101.MaxPosition := Vector2(1, 0);
+PlaneSensor101.FieldOrEvent('translation_changed', True).IsClauseNamesAdd('sensorTranslation');
+Transform100.FdChildren.Add(PlaneSensor101);
+Transform102 := TTransformNode.Create;
+Shape103 := TShapeNode.Create;
+Text104 := TTextNode.Create;
+Text104.X3DName := 'protoText';
+Text104.SetText(['a=']);
 end;
 
 procedure InitslidersPart7;
 begin
-Appearance105.Material := Material106;
-Shape102.Appearance := Appearance105;
-Transform101.FdChildren.Add(Shape102);
-Transform98.FdChildren.Add(Transform101);
-Transform96.FdChildren.Add(Transform98);
-Group95.FdChildren.Add(Transform96);
-Script107 := TScriptNode.Create;
-Script107.X3DName := 'protoValueTransformerScript';
-FieldVal108 := TSFFloat.CreateUndefined(Script107, True, 'protoScale');
-Script107.AddCustomFieldOrEvent(FieldVal108);
-FieldVal109 := TSFString.CreateUndefined(Script107, True, 'protoParameterName');
-Script107.AddCustomFieldOrEvent(FieldVal109);
-FieldVal110 := TSFVec3f.CreateEvent(Script107, 'newTranslation', True);
-Script107.AddCustomFieldOrEvent(FieldVal110);
-FieldVal111 := TSFNode.CreateUndefined(Script107, True, 'protoScript');
-Script107.AddCustomFieldOrEvent(FieldVal111);
-FieldVal112 := TSFFloat.Create(Script107, True, 'protoValue', 1);
-Script107.AddCustomFieldOrEvent(FieldVal112);
-FieldVal113 := TMFString.Create(Script107, True, 'protoText', ['1.0']);
-Script107.AddCustomFieldOrEvent(FieldVal113);
-Script107.FieldOrEvent('protoScale', True).IsClauseNamesAdd('parameterScale');
-Script107.FieldOrEvent('protoParameterName', True).IsClauseNamesAdd('parameterName');
-Script107.FieldOrEvent('protoScript', True).IsClauseNamesAdd('orbScript');
-Script107.SetUrl(['compiled:' + LineEnding +
-  'set_protoScale=Script107_set_protoScale' + LineEnding +
-  'protoScale=Script107_protoScale' + LineEnding +
-  'set_protoParameterName=Script107_set_protoParameterName' + LineEnding +
-  'protoParameterName=Script107_protoParameterName' + LineEnding +
-  'set_protoScript=Script107_set_protoScript' + LineEnding +
-  'protoScript=Script107_protoScript' + LineEnding +
-  'set_protoValue=Script107_set_protoValue' + LineEnding +
-  'protoValue=Script107_protoValue' + LineEnding +
-  'set_protoText=Script107_set_protoText' + LineEnding +
-  'protoText=Script107_protoText' + LineEnding +
-  'newTranslation=Script107_newTranslation']);
-Group95.FdChildren.Add(Script107);
-{ ROUTE protoSensor.translation_changed TO protoTransform.set_translation }
-SafeAddRoute(Group95, PlaneSensor97.AnyEvent('translation_changed', False), Transform98.AnyEvent('set_translation', False));
-{ ROUTE protoSensor.translation_changed TO protoValueTransformerScript.newTranslation }
-SafeAddRoute(Group95, PlaneSensor97.AnyEvent('translation_changed', False), FieldVal110);
-{ ROUTE protoValueTransformerScript.protoText TO protoText.string }
-SafeAddRoute(Group95, FieldVal113.EventOut, Text103.FdString.EventIn);
-ProtoDeclare87.Node.FdChildren.Add(Group95);
-X3D0.AddPrototype(ProtoDeclare87);
-ProtoInstance117 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
-ProtoInstance117.X3DName := 'aPI';
-if (ProtoInstance117 <> nil) and (ProtoInstance117.Field('sliderTranslation') <> nil) then (ProtoInstance117.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.7, 0);
-if (ProtoInstance117 <> nil) and (ProtoInstance117.Field('textString') <> nil) then (ProtoInstance117.Field('textString') as TMFString).Send(['a=']);
-if (ProtoInstance117 <> nil) and (ProtoInstance117.Field('parameterScale') <> nil) then (ProtoInstance117.Field('parameterScale') as TSFFloat).Value := 30;
-if (ProtoInstance117 <> nil) and (ProtoInstance117.Field('parameterName') <> nil) then (ProtoInstance117.Field('parameterName') as TSFString).Value := 'a';
-if (ProtoInstance117 <> nil) and (ProtoInstance117.Field('orbScript') <> nil) then (ProtoInstance117.Field('orbScript') as TSFNode).Value := Script60;
+Text104.FieldOrEvent('string', True).IsClauseNamesAdd('textString');
+FontStyle105 := TFontStyleNode.Create;
+FontStyle105.Style := fsBold;
+FontStyle105.Size := 0.23;
+Text104.FontStyle := FontStyle105;
+Shape103.Geometry := Text104;
+Appearance106 := TAppearanceNode.Create;
+Material107 := TMaterialNode.Create;
+Appearance106.Material := Material107;
+Shape103.Appearance := Appearance106;
+Transform102.FdChildren.Add(Shape103);
+Transform100.FdChildren.Add(Transform102);
+Transform99.FdChildren.Add(Transform100);
+Group98.FdChildren.Add(Transform99);
+Script108 := TScriptNode.Create;
+Script108.X3DName := 'protoValueTransformerScript';
+Script108.DirectOutput := True;
+Script108.MustEvaluate := True;
+FieldVal109 := TSFFloat.CreateUndefined(Script108, True, 'protoScale');
+Script108.AddCustomFieldOrEvent(FieldVal109);
+FieldVal110 := TMFString.CreateUndefined(Script108, False, 'petNames');
+Script108.AddCustomFieldOrEvent(FieldVal110);
+FieldVal111 := TSFString.CreateUndefined(Script108, True, 'protoParameterName');
+Script108.AddCustomFieldOrEvent(FieldVal111);
+FieldVal112 := TSFNode.CreateUndefined(Script108, True, 'protoScript');
+Script108.AddCustomFieldOrEvent(FieldVal112);
+FieldVal113 := TSFVec3f.CreateEvent(Script108, 'newTranslation', True);
+Script108.AddCustomFieldOrEvent(FieldVal113);
+FieldVal114 := TSFBool.CreateEvent(Script108, 'set_isActive', True);
+Script108.AddCustomFieldOrEvent(FieldVal114);
+FieldVal115 := TSFFloat.Create(Script108, False, 'currentValue', 0);
+Script108.AddCustomFieldOrEvent(FieldVal115);
+FieldVal116 := TSFBool.Create(Script108, False, 'hasValue', False);
+Script108.AddCustomFieldOrEvent(FieldVal116);
+FieldVal117 := TSFFloat.CreateEvent(Script108, 'protoValue_changed', False);
+Script108.AddCustomFieldOrEvent(FieldVal117);
+FieldVal118 := TMFString.CreateEvent(Script108, 'protoText_changed', False);
+Script108.AddCustomFieldOrEvent(FieldVal118);
+Script108.FieldOrEvent('protoScale', True).IsClauseNamesAdd('parameterScale');
+Script108.FieldOrEvent('petNames', True).IsClauseNamesAdd('petNames');
 end;
 
 procedure InitslidersPart8;
 begin
-ProtoInstance117Inst := nil;
-if ProtoInstance117 <> nil then
+Script108.FieldOrEvent('protoParameterName', True).IsClauseNamesAdd('parameterName');
+Script108.FieldOrEvent('protoScript', True).IsClauseNamesAdd('orbScript');
+Script108.SetUrl(['compiled:' + LineEnding +
+  'newTranslation=Script108_newTranslation' + LineEnding +
+  'set_isActive=Script108_set_isActive']);
+Group98.FdChildren.Add(Script108);
+{ ROUTE protoSensor.translation_changed TO protoTransform.set_translation }
+SafeAddRoute(Group98, PlaneSensor101.AnyEvent('translation_changed', False), Transform100.AnyEvent('set_translation', False));
+{ ROUTE protoSensor.translation_changed TO protoValueTransformerScript.newTranslation }
+SafeAddRoute(Group98, PlaneSensor101.AnyEvent('translation_changed', False), FieldVal113);
+{ ROUTE protoSensor.isActive TO protoValueTransformerScript.set_isActive }
+SafeAddRoute(Group98, PlaneSensor101.EventIsActive, FieldVal114);
+{ ROUTE protoValueTransformerScript.protoText_changed TO protoText.string }
+SafeAddRoute(Group98, FieldVal118, Text104.FdString.EventIn);
+ProtoDeclare87.Node.FdChildren.Add(Group98);
+X3D0.AddPrototype(ProtoDeclare87);
+ProtoInstance123 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
+ProtoInstance123.X3DName := 'aPI';
+if (ProtoInstance123 <> nil) and (ProtoInstance123.Field('sliderTranslation') <> nil) then (ProtoInstance123.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.7, 0);
+if (ProtoInstance123 <> nil) and (ProtoInstance123.Field('transformTranslation') <> nil) then (ProtoInstance123.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
+if (ProtoInstance123 <> nil) and (ProtoInstance123.Field('textString') <> nil) then (ProtoInstance123.Field('textString') as TMFString).Send(['a=']);
+if (ProtoInstance123 <> nil) and (ProtoInstance123.Field('parameterScale') <> nil) then (ProtoInstance123.Field('parameterScale') as TSFFloat).Value := 30;
+if (ProtoInstance123 <> nil) and (ProtoInstance123.Field('parameterName') <> nil) then (ProtoInstance123.Field('parameterName') as TSFString).Value := 'a';
+if (ProtoInstance123 <> nil) and (ProtoInstance123.Field('petNames') <> nil) then (ProtoInstance123.Field('petNames') as TMFString).Send(['yottzumm', 'group1-petname']);
+if (ProtoInstance123 <> nil) and (ProtoInstance123.Field('orbScript') <> nil) then (ProtoInstance123.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance123Inst := nil;
+if ProtoInstance123 <> nil then
   try
-    ProtoInstance117Inst := ProtoInstance117.Instantiate;
+    ProtoInstance123Inst := ProtoInstance123.Instantiate;
   except
     on E: EX3DPrototypeInstantiateError do
     begin
       WriteLnWarning('ProtoInstance', E.Message);
-      FreeAndNil(ProtoInstance117);
-      ProtoInstance117Inst := nil;
+      FreeAndNil(ProtoInstance123);
+      ProtoInstance123Inst := nil;
     end;
   end;
-if ProtoInstance117Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance117Inst);
-ProtoInstance124 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
-ProtoInstance124.X3DName := 'bPI';
-if (ProtoInstance124 <> nil) and (ProtoInstance124.Field('sliderTranslation') <> nil) then (ProtoInstance124.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.4, 0);
-if (ProtoInstance124 <> nil) and (ProtoInstance124.Field('textString') <> nil) then (ProtoInstance124.Field('textString') as TMFString).Send(['b=']);
-if (ProtoInstance124 <> nil) and (ProtoInstance124.Field('parameterScale') <> nil) then (ProtoInstance124.Field('parameterScale') as TSFFloat).Value := 30;
-if (ProtoInstance124 <> nil) and (ProtoInstance124.Field('parameterName') <> nil) then (ProtoInstance124.Field('parameterName') as TSFString).Value := 'b';
-if (ProtoInstance124 <> nil) and (ProtoInstance124.Field('orbScript') <> nil) then (ProtoInstance124.Field('orbScript') as TSFNode).Value := Script60;
-ProtoInstance124Inst := nil;
-if ProtoInstance124 <> nil then
+if ProtoInstance123Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance123Inst);
+ProtoInstance132 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
+ProtoInstance132.X3DName := 'bPI';
+if (ProtoInstance132 <> nil) and (ProtoInstance132.Field('sliderTranslation') <> nil) then (ProtoInstance132.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.4, 0);
+if (ProtoInstance132 <> nil) and (ProtoInstance132.Field('transformTranslation') <> nil) then (ProtoInstance132.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
+if (ProtoInstance132 <> nil) and (ProtoInstance132.Field('textString') <> nil) then (ProtoInstance132.Field('textString') as TMFString).Send(['b=']);
+if (ProtoInstance132 <> nil) and (ProtoInstance132.Field('parameterScale') <> nil) then (ProtoInstance132.Field('parameterScale') as TSFFloat).Value := 30;
+if (ProtoInstance132 <> nil) and (ProtoInstance132.Field('parameterName') <> nil) then (ProtoInstance132.Field('parameterName') as TSFString).Value := 'b';
+if (ProtoInstance132 <> nil) and (ProtoInstance132.Field('petNames') <> nil) then (ProtoInstance132.Field('petNames') as TMFString).Send(['yottzumm', 'group1-petname']);
+if (ProtoInstance132 <> nil) and (ProtoInstance132.Field('orbScript') <> nil) then (ProtoInstance132.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance132Inst := nil;
+if ProtoInstance132 <> nil then
   try
-    ProtoInstance124Inst := ProtoInstance124.Instantiate;
+    ProtoInstance132Inst := ProtoInstance132.Instantiate;
   except
     on E: EX3DPrototypeInstantiateError do
     begin
       WriteLnWarning('ProtoInstance', E.Message);
-      FreeAndNil(ProtoInstance124);
-      ProtoInstance124Inst := nil;
+      FreeAndNil(ProtoInstance132);
+      ProtoInstance132Inst := nil;
     end;
   end;
-if ProtoInstance124Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance124Inst);
-ProtoInstance131 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
-ProtoInstance131.X3DName := 'cPI';
-if (ProtoInstance131 <> nil) and (ProtoInstance131.Field('sliderTranslation') <> nil) then (ProtoInstance131.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.1, 0);
-if (ProtoInstance131 <> nil) and (ProtoInstance131.Field('textString') <> nil) then (ProtoInstance131.Field('textString') as TMFString).Send(['c=']);
-if (ProtoInstance131 <> nil) and (ProtoInstance131.Field('parameterScale') <> nil) then (ProtoInstance131.Field('parameterScale') as TSFFloat).Value := 20;
-if (ProtoInstance131 <> nil) and (ProtoInstance131.Field('parameterName') <> nil) then (ProtoInstance131.Field('parameterName') as TSFString).Value := 'c';
-if (ProtoInstance131 <> nil) and (ProtoInstance131.Field('orbScript') <> nil) then (ProtoInstance131.Field('orbScript') as TSFNode).Value := Script60;
-ProtoInstance131Inst := nil;
-if ProtoInstance131 <> nil then
-  try
-    ProtoInstance131Inst := ProtoInstance131.Instantiate;
-  except
-    on E: EX3DPrototypeInstantiateError do
-    begin
-      WriteLnWarning('ProtoInstance', E.Message);
-      FreeAndNil(ProtoInstance131);
-      ProtoInstance131Inst := nil;
-    end;
-  end;
-if ProtoInstance131Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance131Inst);
-ProtoInstance138 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
-ProtoInstance138.X3DName := 'dPI';
-if (ProtoInstance138 <> nil) and (ProtoInstance138.Field('sliderTranslation') <> nil) then (ProtoInstance138.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.2, 0);
-if (ProtoInstance138 <> nil) and (ProtoInstance138.Field('textString') <> nil) then (ProtoInstance138.Field('textString') as TMFString).Send(['d=']);
-if (ProtoInstance138 <> nil) and (ProtoInstance138.Field('parameterScale') <> nil) then (ProtoInstance138.Field('parameterScale') as TSFFloat).Value := 20;
-if (ProtoInstance138 <> nil) and (ProtoInstance138.Field('parameterName') <> nil) then (ProtoInstance138.Field('parameterName') as TSFString).Value := 'd';
-if (ProtoInstance138 <> nil) and (ProtoInstance138.Field('orbScript') <> nil) then (ProtoInstance138.Field('orbScript') as TSFNode).Value := Script60;
-ProtoInstance138Inst := nil;
-if ProtoInstance138 <> nil then
-  try
-    ProtoInstance138Inst := ProtoInstance138.Instantiate;
-  except
-    on E: EX3DPrototypeInstantiateError do
-    begin
-      WriteLnWarning('ProtoInstance', E.Message);
-      FreeAndNil(ProtoInstance138);
-      ProtoInstance138Inst := nil;
-    end;
-  end;
-if ProtoInstance138Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance138Inst);
-ProtoInstance145 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
-ProtoInstance145.X3DName := 'tdeltaPI';
-if (ProtoInstance145 <> nil) and (ProtoInstance145.Field('sliderTranslation') <> nil) then (ProtoInstance145.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.5, 0);
-if (ProtoInstance145 <> nil) and (ProtoInstance145.Field('textString') <> nil) then (ProtoInstance145.Field('textString') as TMFString).Send(['tdelta=']);
-if (ProtoInstance145 <> nil) and (ProtoInstance145.Field('parameterScale') <> nil) then (ProtoInstance145.Field('parameterScale') as TSFFloat).Value := 6.28;
-if (ProtoInstance145 <> nil) and (ProtoInstance145.Field('parameterName') <> nil) then (ProtoInstance145.Field('parameterName') as TSFString).Value := 'tdelta';
-if (ProtoInstance145 <> nil) and (ProtoInstance145.Field('orbScript') <> nil) then (ProtoInstance145.Field('orbScript') as TSFNode).Value := Script60;
-ProtoInstance145Inst := nil;
-if ProtoInstance145 <> nil then
-  try
-    ProtoInstance145Inst := ProtoInstance145.Instantiate;
-  except
-    on E: EX3DPrototypeInstantiateError do
-    begin
-      WriteLnWarning('ProtoInstance', E.Message);
-      FreeAndNil(ProtoInstance145);
-      ProtoInstance145Inst := nil;
-    end;
-  end;
-if ProtoInstance145Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance145Inst);
-ProtoInstance152 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
-ProtoInstance152.X3DName := 'pdeltaPI';
+if ProtoInstance132Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance132Inst);
+ProtoInstance141 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
+ProtoInstance141.X3DName := 'cPI';
+if (ProtoInstance141 <> nil) and (ProtoInstance141.Field('sliderTranslation') <> nil) then (ProtoInstance141.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, 0.1, 0);
+if (ProtoInstance141 <> nil) and (ProtoInstance141.Field('transformTranslation') <> nil) then (ProtoInstance141.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
 end;
 
 procedure InitslidersPart9;
 begin
-if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('sliderTranslation') <> nil) then (ProtoInstance152.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.8, 0);
-if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('textString') <> nil) then (ProtoInstance152.Field('textString') as TMFString).Send(['pdelta=']);
-if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('parameterScale') <> nil) then (ProtoInstance152.Field('parameterScale') as TSFFloat).Value := 6.28;
-if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('parameterName') <> nil) then (ProtoInstance152.Field('parameterName') as TSFString).Value := 'pdelta';
-if (ProtoInstance152 <> nil) and (ProtoInstance152.Field('orbScript') <> nil) then (ProtoInstance152.Field('orbScript') as TSFNode).Value := Script60;
-ProtoInstance152Inst := nil;
-if ProtoInstance152 <> nil then
+if (ProtoInstance141 <> nil) and (ProtoInstance141.Field('textString') <> nil) then (ProtoInstance141.Field('textString') as TMFString).Send(['c=']);
+if (ProtoInstance141 <> nil) and (ProtoInstance141.Field('parameterScale') <> nil) then (ProtoInstance141.Field('parameterScale') as TSFFloat).Value := 20;
+if (ProtoInstance141 <> nil) and (ProtoInstance141.Field('parameterName') <> nil) then (ProtoInstance141.Field('parameterName') as TSFString).Value := 'c';
+if (ProtoInstance141 <> nil) and (ProtoInstance141.Field('petNames') <> nil) then (ProtoInstance141.Field('petNames') as TMFString).Send(['yottzumm', 'yottzumm2', 'group1-petname']);
+if (ProtoInstance141 <> nil) and (ProtoInstance141.Field('orbScript') <> nil) then (ProtoInstance141.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance141Inst := nil;
+if ProtoInstance141 <> nil then
   try
-    ProtoInstance152Inst := ProtoInstance152.Instantiate;
+    ProtoInstance141Inst := ProtoInstance141.Instantiate;
   except
     on E: EX3DPrototypeInstantiateError do
     begin
       WriteLnWarning('ProtoInstance', E.Message);
-      FreeAndNil(ProtoInstance152);
-      ProtoInstance152Inst := nil;
+      FreeAndNil(ProtoInstance141);
+      ProtoInstance141Inst := nil;
     end;
   end;
-if ProtoInstance152Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance152Inst);
+if ProtoInstance141Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance141Inst);
+ProtoInstance150 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
+ProtoInstance150.X3DName := 'dPI';
+if (ProtoInstance150 <> nil) and (ProtoInstance150.Field('sliderTranslation') <> nil) then (ProtoInstance150.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.2, 0);
+if (ProtoInstance150 <> nil) and (ProtoInstance150.Field('transformTranslation') <> nil) then (ProtoInstance150.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
+if (ProtoInstance150 <> nil) and (ProtoInstance150.Field('textString') <> nil) then (ProtoInstance150.Field('textString') as TMFString).Send(['d=']);
+if (ProtoInstance150 <> nil) and (ProtoInstance150.Field('parameterScale') <> nil) then (ProtoInstance150.Field('parameterScale') as TSFFloat).Value := 20;
+if (ProtoInstance150 <> nil) and (ProtoInstance150.Field('parameterName') <> nil) then (ProtoInstance150.Field('parameterName') as TSFString).Value := 'd';
+if (ProtoInstance150 <> nil) and (ProtoInstance150.Field('petNames') <> nil) then (ProtoInstance150.Field('petNames') as TMFString).Send(['yottzumm', 'yottzumm2', 'group1-petname']);
+if (ProtoInstance150 <> nil) and (ProtoInstance150.Field('orbScript') <> nil) then (ProtoInstance150.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance150Inst := nil;
+if ProtoInstance150 <> nil then
+  try
+    ProtoInstance150Inst := ProtoInstance150.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance150);
+      ProtoInstance150Inst := nil;
+    end;
+  end;
+if ProtoInstance150Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance150Inst);
+ProtoInstance159 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
+ProtoInstance159.X3DName := 'tdeltaPI';
+if (ProtoInstance159 <> nil) and (ProtoInstance159.Field('sliderTranslation') <> nil) then (ProtoInstance159.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.5, 0);
+if (ProtoInstance159 <> nil) and (ProtoInstance159.Field('transformTranslation') <> nil) then (ProtoInstance159.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
+if (ProtoInstance159 <> nil) and (ProtoInstance159.Field('textString') <> nil) then (ProtoInstance159.Field('textString') as TMFString).Send(['tdelta=']);
+if (ProtoInstance159 <> nil) and (ProtoInstance159.Field('parameterScale') <> nil) then (ProtoInstance159.Field('parameterScale') as TSFFloat).Value := 6.28;
+if (ProtoInstance159 <> nil) and (ProtoInstance159.Field('parameterName') <> nil) then (ProtoInstance159.Field('parameterName') as TSFString).Value := 'tdelta';
+if (ProtoInstance159 <> nil) and (ProtoInstance159.Field('petNames') <> nil) then (ProtoInstance159.Field('petNames') as TMFString).Send(['yottzumm2', 'group1-petname']);
+if (ProtoInstance159 <> nil) and (ProtoInstance159.Field('orbScript') <> nil) then (ProtoInstance159.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance159Inst := nil;
+if ProtoInstance159 <> nil then
+  try
+    ProtoInstance159Inst := ProtoInstance159.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance159);
+      ProtoInstance159Inst := nil;
+    end;
+  end;
+if ProtoInstance159Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance159Inst);
+ProtoInstance168 := TX3DPrototypeNode.CreatePrototypeNode('', '', ProtoDeclare87);
+ProtoInstance168.X3DName := 'pdeltaPI';
+if (ProtoInstance168 <> nil) and (ProtoInstance168.Field('sliderTranslation') <> nil) then (ProtoInstance168.Field('sliderTranslation') as TSFVec3f).Value := Vector3(0, -0.8, 0);
+if (ProtoInstance168 <> nil) and (ProtoInstance168.Field('transformTranslation') <> nil) then (ProtoInstance168.Field('transformTranslation') as TSFVec3f).Value := Vector3(0, 0, 0.1);
+if (ProtoInstance168 <> nil) and (ProtoInstance168.Field('textString') <> nil) then (ProtoInstance168.Field('textString') as TMFString).Send(['pdelta=']);
+if (ProtoInstance168 <> nil) and (ProtoInstance168.Field('parameterScale') <> nil) then (ProtoInstance168.Field('parameterScale') as TSFFloat).Value := 6.28;
+if (ProtoInstance168 <> nil) and (ProtoInstance168.Field('parameterName') <> nil) then (ProtoInstance168.Field('parameterName') as TSFString).Value := 'pdelta';
+if (ProtoInstance168 <> nil) and (ProtoInstance168.Field('petNames') <> nil) then (ProtoInstance168.Field('petNames') as TMFString).Send(['yottzumm2', 'group1-petname']);
+if (ProtoInstance168 <> nil) and (ProtoInstance168.Field('orbScript') <> nil) then (ProtoInstance168.Field('orbScript') as TSFNode).Value := Script60;
+ProtoInstance168Inst := nil;
+if ProtoInstance168 <> nil then
+  try
+    ProtoInstance168Inst := ProtoInstance168.Instantiate;
+  except
+    on E: EX3DPrototypeInstantiateError do
+    begin
+      WriteLnWarning('ProtoInstance', E.Message);
+      FreeAndNil(ProtoInstance168);
+      ProtoInstance168Inst := nil;
+    end;
+  end;
+if ProtoInstance168Inst <> nil then LayoutLayer72.FdChildren.Add(ProtoInstance168Inst);
+end;
+
+procedure InitslidersPart10;
+begin
 LayerSet16.FdLayers.Add(LayoutLayer72);
-Layer159 := TLayerNode.Create;
-Layer159.Pickable := True;
-Layer159.SetObjectType(['ALL']);
-Viewpoint160 := TViewpointNode.Create;
-Viewpoint160.Description := 'My Humanoids';
-Viewpoint160.FieldOfView := 1.570796;
-Viewpoint160.Position := Vector3(0, 1.75, 80);
-Layer159.FdChildren.Add(Viewpoint160);
-LayerSet16.FdLayers.Add(Layer159);
+Layer177 := TLayerNode.Create;
+Layer177.Pickable := True;
+Layer177.SetObjectType(['ALL']);
+Viewpoint178 := TViewpointNode.Create;
+Viewpoint178.Description := 'My Humanoids';
+Viewpoint178.FieldOfView := 1.570796;
+Viewpoint178.Position := Vector3(0, 1.75, 80);
+Layer177.FdChildren.Add(Viewpoint178);
+LayerSet16.FdLayers.Add(Layer177);
 X3D0.FdChildren.Add(LayerSet16);
 end;
 
@@ -2772,9 +2576,9 @@ begin
   for _i := 0 to High(CompiledScript60List) do
     FreeAndNil(CompiledScript60List[_i]);
   SetLength(CompiledScript60List, 0);
-  for _i := 0 to High(CompiledScript107List) do
-    FreeAndNil(CompiledScript107List[_i]);
-  SetLength(CompiledScript107List, 0);
+  for _i := 0 to High(CompiledScript108List) do
+    FreeAndNil(CompiledScript108List[_i]);
+  SetLength(CompiledScript108List, 0);
   InitslidersPart0;
   InitslidersPart1;
   InitslidersPart2;
@@ -2785,6 +2589,7 @@ begin
   InitslidersPart7;
   InitslidersPart8;
   InitslidersPart9;
+  InitslidersPart10;
   Binder := TslidersScriptBinder.Create;
   try
     X3D0.EnumerateNodes(TScriptNode, {$ifdef FPC}@{$endif}Binder.BindNode, False);
@@ -2798,17 +2603,18 @@ procedure RegisterslidersScripts(const Scene: TCastleSceneCore);
 var
   _i: Integer;
 begin
+  if Scene = nil then Exit;
   Randomize;
-  if Scene <> nil then Scene.ListenPressRelease := True;
+  Scene.ListenPressRelease := True;
   for _i := 0 to High(CompiledScript60List) do
   begin
     CompiledScript60List[_i].RegisterHandlers(Scene);
     if (Scene.RootNode <> nil) and Scene.ProcessEvents and (not CompiledScript60List[_i].Initialized) then
       CompiledScript60List[_i].Initialize(nil, Scene.NextEventTime);
   end;
-  for _i := 0 to High(CompiledScript107List) do
+  for _i := 0 to High(CompiledScript108List) do
   begin
-    CompiledScript107List[_i].RegisterHandlers(Scene);
+    CompiledScript108List[_i].RegisterHandlers(Scene);
   end;
 end;
 
@@ -2822,12 +2628,12 @@ begin
     FreeAndNil(CompiledScript60List[_i]);
   end;
   SetLength(CompiledScript60List, 0);
-  for _i := 0 to High(CompiledScript107List) do
+  for _i := 0 to High(CompiledScript108List) do
   begin
-    CompiledScript107List[_i].Detach;
-    FreeAndNil(CompiledScript107List[_i]);
+    CompiledScript108List[_i].Detach;
+    FreeAndNil(CompiledScript108List[_i]);
   end;
-  SetLength(CompiledScript107List, 0);
+  SetLength(CompiledScript108List, 0);
 end;
 
 procedure UpdateslidersScripts(const SecondsPassed: Single);
@@ -2836,8 +2642,8 @@ var
 begin
   for _i := 0 to High(CompiledScript60List) do
     CompiledScript60List[_i].Update(SecondsPassed);
-  for _i := 0 to High(CompiledScript107List) do
-    CompiledScript107List[_i].Update(SecondsPassed);
+  for _i := 0 to High(CompiledScript108List) do
+    CompiledScript108List[_i].Update(SecondsPassed);
 end;
 
 function HandleKeyslidersScripts(const AKey: String; const AShift: Boolean; const AAlt: Boolean; const ACtrl: Boolean): Boolean;
@@ -2851,9 +2657,9 @@ finalization
     FreeAndNil(CompiledScript60List[High(CompiledScript60List)]);
     SetLength(CompiledScript60List, Length(CompiledScript60List) - 1);
   end;
-  while Length(CompiledScript107List) > 0 do
+  while Length(CompiledScript108List) > 0 do
   begin
-    FreeAndNil(CompiledScript107List[High(CompiledScript107List)]);
-    SetLength(CompiledScript107List, Length(CompiledScript107List) - 1);
+    FreeAndNil(CompiledScript108List[High(CompiledScript108List)]);
+    SetLength(CompiledScript108List, Length(CompiledScript108List) - 1);
   end;
 end.
