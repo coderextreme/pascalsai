@@ -323,7 +323,7 @@ const
   { Shadow volumes are finicky; set false to check plain lighting first. }
   UseShadows = false;
   { Seconds each scene stays on screen before advancing. }
-  SceneViewDuration = 10.0;
+  SceneViewDuration = 20.0;
 
 type
   TCreateRootFunc = function: TX3DRootNode;
@@ -405,6 +405,7 @@ end;
 
 procedure TSceneSlideshow.BuildPlaylist;
 begin
+{
 AddEntry('geobubbles', @Creategeobubbles, @RegistergeobubblesScripts, @DetachgeobubblesScripts);
 AddEntry('glflowers', @Createglflowers);
 AddEntry('plainflowers', @Createplainflowers);
@@ -463,7 +464,9 @@ AddEntry('cgeflowers', @Createcgeflowers);
 AddEntry('cgeparticleflowers', @Createcgeparticleflowers, @RegistercgeparticleflowersScripts, @DetachcgeparticleflowersScripts);
 AddEntry('CleanedMultiFacialAnimationMenu', @CreateCleanedMultiFacialAnimationMenu, @RegisterCleanedMultiFacialAnimationMenuScripts, @DetachCleanedMultiFacialAnimationMenuScripts);
 AddEntry('CleanedWink', @CreateCleanedWink);
+}
 AddEntry('CleanedYouClocks', @CreateCleanedYouClocks);
+{
 AddEntry('CleatClamp_MeshLabLauncherTidy', @CreateCleatClamp_MeshLabLauncherTidy);
 AddEntry('CleatClamp_MeshLab', @CreateCleatClamp_MeshLab);
 AddEntry('CleatClamp', @CreateCleatClamp);
@@ -670,8 +673,10 @@ AddEntry('SimpleShader', @CreateSimpleShader);
 AddEntry('SingleMenuJin', @CreateSingleMenuJin, @RegisterSingleMenuJinScripts, @DetachSingleMenuJinScripts);
 // AddEntry('Size2tExample_revision2', @CreateSize2tExample_revision2);
 AddEntry('sliders', @Createsliders, @RegisterslidersScripts, @DetachslidersScripts);
+}
 AddEntry('x_itesliders', @Createx_itesliders, @Registerx_iteslidersScripts, @Detachx_iteslidersScripts);
 AddEntry('freewrlsliders', @Createfreewrlsliders, @RegisterfreewrlslidersScripts, @DetachfreewrlslidersScripts);
+{
 AddEntry('SmokeTestProgramOutputCanonical', @CreateSmokeTestProgramOutputCanonical, @RegisterSmokeTestProgramOutputCanonicalScripts, @DetachSmokeTestProgramOutputCanonicalScripts);
 AddEntry('SmokeTestProgramOutput_CommandLine', @CreateSmokeTestProgramOutput_CommandLine, @RegisterSmokeTestProgramOutput_CommandLineScripts, @DetachSmokeTestProgramOutput_CommandLineScripts);
 AddEntry('SmokeTestProgramOutput_CommandLineUnzipped', @CreateSmokeTestProgramOutput_CommandLineUnzipped, @RegisterSmokeTestProgramOutput_CommandLineUnzippedScripts, @DetachSmokeTestProgramOutput_CommandLineUnzippedScripts);
@@ -708,6 +713,7 @@ AddEntry('ViewFrustumPrototype', @CreateViewFrustumPrototype);
 AddEntry('x3dconnector', @Createx3dconnector, @Registerx3dconnectorScripts, @Detachx3dconnectorScripts);
 AddEntry('x3dconnectorProto', @Createx3dconnectorProto, @Registerx3dconnectorProtoScripts, @Detachx3dconnectorProtoScripts);
 AddEntry('x3domflowers', @Createx3domflowers);
+}
 { OUT OF MEMORY
 AddEntry('YehudiMenuJin', @CreateYehudiMenuJin, @RegisterYehudiMenuJinScripts, @DetachYehudiMenuJinScripts);
 }
@@ -867,7 +873,7 @@ begin
   Light.Color := Vector3(1, 1, 1);
   Light.Shadows := UseShadows;
   Viewport.Items.Add(Light);
-  WritelnLog('BoxEm', 'Light direction: ' + Light.Direction.ToString);
+  WritelnLog('gameinitialize', 'Light direction: ' + Light.Direction.ToString);
 
   { Fill light attached to the camera (a "headlight", as in CGE examples),
     so whatever faces the camera is lit even if the world light is off. }
