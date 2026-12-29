@@ -16,7 +16,6 @@ uses Classes, SysUtils,
   CastleKeysMouse, X3DNodes, CastleTransform,
 
 abox,
-AllBonesLOA5SkeletonsInlineAnimation,
 AllenBox,
 AllenDutton,
 allflowers,
@@ -41,6 +40,7 @@ ballx3dom,
 ballx_ite,
 blenderSkeleton,
 bobblespheres,
+BoxEm,
 // boxprototype,
 browser,
 bubble,
@@ -280,7 +280,7 @@ freewrlsliders,
 SmokeTestProgramOutputCanonical,
 SmokeTestProgramOutput_CommandLine,
 SmokeTestProgramOutput_CommandLineUnzipped,
-// SmokeTestProgramOutput_JavaExport,
+//SmokeTestProgramOutput_JavaExport,
 SmokeTestProgramOutput_MeshLabImport,
 SmokeTestProgramOutput,
 SmokeTestProgramOutput_ReloadedDOM,
@@ -405,14 +405,12 @@ end;
 
 procedure TSceneSlideshow.BuildPlaylist;
 begin
-{
 AddEntry('geobubbles', @Creategeobubbles, @RegistergeobubblesScripts, @DetachgeobubblesScripts);
 AddEntry('glflowers', @Createglflowers);
 AddEntry('plainflowers', @Createplainflowers);
 AddEntry('SmokeTestProgramOutputCanonical', @CreateSmokeTestProgramOutputCanonical, @RegisterSmokeTestProgramOutputCanonicalScripts, @DetachSmokeTestProgramOutputCanonicalScripts);
 AddEntry('x3domflowers', @Createx3domflowers);
 AddEntry('abox', @Createabox);
-AddEntry('AllBonesLOA5SkeletonsInlineAnimation', @CreateAllBonesLOA5SkeletonsInlineAnimation);
 AddEntry('AllenBox', @CreateAllenBox);
 AddEntry('AllenDutton', @CreateAllenDutton);
 AddEntry('allflowers', @Createallflowers, @RegisterallflowersScripts, @DetachallflowersScripts);
@@ -437,7 +435,7 @@ AddEntry('ballx3dom', @Createballx3dom);
 AddEntry('ballx_ite', @Createballx_ite);
 AddEntry('blenderSkeleton', @CreateblenderSkeleton);
 AddEntry('bobblespheres', @Createbobblespheres, @RegisterbobblespheresScripts, @DetachbobblespheresScripts);
-// AddEntry('BoxEm', @CreateBoxEm);
+AddEntry('BoxEm', @CreateBoxEm);
 AddEntry('browser', @Createbrowser, @RegisterbrowserScripts, @DetachbrowserScripts);
 AddEntry('bubble', @Createbubble, @RegisterbubbleScripts, @DetachbubbleScripts);
 AddEntry('Bubbles', @CreateBubbles);
@@ -503,7 +501,6 @@ AddEntry('gridBack', @CreategridBack);
 AddEntry('GridXZ_20x20Fixed', @CreateGridXZ_20x20Fixed);
 AddEntry('HalloweenPumpkinLanternKnight', @CreateHalloweenPumpkinLanternKnight);
 AddEntry('HAnimBehaviorPrototypes', @CreateHAnimBehaviorPrototypes);
-}
 AddEntry('HAnimGimbalJointController22', @CreateHAnimGimbalJointController22, @RegisterHAnimGimbalJointController22Scripts, @DetachHAnimGimbalJointController22Scripts);
 AddEntry('HAnimGimbalJointController23', @CreateHAnimGimbalJointController23, @RegisterHAnimGimbalJointController23Scripts, @DetachHAnimGimbalJointController23Scripts);
 AddEntry('HAnimModelFootLeft', @CreateHAnimModelFootLeft);
